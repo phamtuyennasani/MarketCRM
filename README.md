@@ -52,3 +52,5 @@ Nếu muốn nạp tồn DEMO trên database local đã chạy DevelopmentSeeder
 Thông báo dùng scheduler mỗi phút: chạy `../scripts/php.sh artisan schedule:work` ở terminal riêng hoặc cấu hình `schedule:run` theo [vận hành](docs/operations.md). Gửi dự kiến, nhận lệch, hoàn tất phiếu và các bước gửi/duyệt/trả kiểm kê/đóng ca và xuất/nhận/khai báo lệch điều chuyển ghi outbox cùng transaction; inbox kiểm lại quyền nguồn. Gateway production hiện bị vô hiệu; fixture dùng gateway fake trong test. Push FCM/APNs thật triển khai ở B24.
 
 [Hướng dẫn vận hành](docs/operations.md) ghi đầy đủ phiên bản/cách chọn PHP, cấu hình môi trường, chạy worker/scheduler và lệnh PHPUnit/Dusk. Các lệnh và đường dẫn trong README tính từ repository hiện tại, không phụ thuộc nơi clone dự án.
+
+[Backup database](backups/database/README.md) lưu bản SQL đầy đủ của database dev cùng checksum, thông tin snapshot và hướng dẫn khôi phục. Snapshot đã được thử restore riêng và đối soát kho; không thay nghiệm thu production.

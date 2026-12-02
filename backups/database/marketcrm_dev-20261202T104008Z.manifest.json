@@ -1,0 +1,385 @@
+{
+    "format": "marketcrm-mysql-sql-backup-v1",
+    "created_at_utc": "2026-12-02T10:40:08Z",
+    "source_database": "marketcrm_dev",
+    "environment": "local",
+    "schema_profile": "core",
+    "source_revision": "af914ca3edad7bb55ad32cf3db329cd742f29d6f",
+    "mysql_server_version": "8.4.13",
+    "dump_client_version": "mysqldump  Ver 8.4.13 for macos26.6 on arm64 (Homebrew)",
+    "scope": "Full schema and data from the dev database only; no MySQL users/grants, environment files or private attachment files.",
+    "encrypted": false,
+    "backup_file": "marketcrm_dev-20261202T104008Z.sql",
+    "sql_bytes": 177357,
+    "sql_sha256": "0132039f85127d6372561ca0eced706cd297fe1df5c2b14228af150e431cc302",
+    "tables": {
+        "attachments": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "2b70b04288c6bacedd51425e1cc5ab8c6f58f952d71bdd025965ad08e32a9526"
+        },
+        "audit_logs": {
+            "rows": 16,
+            "rows_sha256": "09df8ca534178fccf3dc3c6fb1f4e729aab4520c6683b51caaf0f4a32984bdf8",
+            "schema_sha256": "2fd2de81de7ea1bda0ee635445ca2b79372d312624a752c516dc27fb5603b56d"
+        },
+        "auth_devices": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "44ac189a5b8d7011d65d3d3aa9e7da517ce7f5f5f7d0f6500ffc12889c95f21e"
+        },
+        "business_period_sites": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "b2591e7f6b61b7ec0dffe1397e8cec7cd9baf8c0a7b1ed5b1a5d196e6909291c"
+        },
+        "business_periods": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "f28aee0c4a204887b20e9f09775b137de439586490798af14960bcdd5a22f8c7"
+        },
+        "cache": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "77e9d7136494066629606896af02ca4a3e9dacf432b80389aed0c9927a77f3e7"
+        },
+        "cache_locks": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "4667945417dc5d14a53daf6fbcb6a93782d7e4f92c958b135519a43b4dc99ad6"
+        },
+        "calendar_locks": {
+            "rows": 1,
+            "rows_sha256": "17b8f05acf0721b3e61aa05812daace546b04f8e7bc483c497c35537c8d3f215",
+            "schema_sha256": "74a9cf4f1236921afc6a8f97f29ab7a2ed469b6145d7b1252d3b2a04716c6039"
+        },
+        "customers": {
+            "rows": 1,
+            "rows_sha256": "4bc5bf3cf35cfa9789f918a995eec8b9fa7d91f6226bb681874d4e90f0a7e48d",
+            "schema_sha256": "c92ecdf18ae1f9d0fb474cf1d1bd11cc233f81166bcdbb4032cc5cb742609397"
+        },
+        "failed_jobs": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "8d9f895c92008a7b6ce9ab75021b173178981a968008ea5a2661a6331196ac45"
+        },
+        "goods_receipt_attachments": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "6298ca32f2a5bc877ce12ee54370b912dc3c995957bf2a3426cf900a6bfd60d5"
+        },
+        "goods_receipt_lines": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "b11116e714d114c2b769ad90830be7610185424e89a940b46dcb112c9074e6f6"
+        },
+        "goods_receipts": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "b39201452285607649251754f822b768004287160c6933b4adbae2370be68180"
+        },
+        "inventory_adjustment_lines": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "ca5aa9bb978cb617fb7163ee5008afd99d749ebba9c32a1ac26f8982161b3916"
+        },
+        "inventory_adjustments": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "9134a578ff898ac8a29ac0776437143c2828ddfc456b0a130a109893005b67bb"
+        },
+        "job_batches": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "da3b2c40e7e12719c4d162b323aa94ef6745bc293a5d6bdc80874ed61e5cc444"
+        },
+        "jobs": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "db2ca355cd860d8aed6f4054d49100169f5ce293d46e77c10d9b64eed762352f"
+        },
+        "lot_cost_versions": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "9a7544ddf8f676e7c5488af575b50f8579a1041e2f51dca5fa16a3762bdfeb41"
+        },
+        "lot_sale_price_suggestions": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "c1aa23a9ec7d2998424f1bbfd1a78970eb2dbefda0fcd952dfe7521756cc040c"
+        },
+        "lots": {
+            "rows": 3,
+            "rows_sha256": "76851660fd3e37d7865843dd166b47543b4b2b25d088be73390a64cb3d2e21c0",
+            "schema_sha256": "146ed46e5c664779e3efea931b3f8c74acbe67bcbe49711207c5fd764cbfcd63"
+        },
+        "migrations": {
+            "rows": 17,
+            "rows_sha256": "2813864f27942f031415fdd673a57fd722ead3887738eba37b39aa6ddaf33b48",
+            "schema_sha256": "447696eb0f6d927acdfccbe0f2d95b8dc93a5b09e80b40e659068e1e84060dc2"
+        },
+        "notification_cursors": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "a91c3af35d1d9220daffd1672923abc1cdbfbae23401b0286f3d5b02e84eef0b"
+        },
+        "notification_deliveries": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "46de988ebcfb30b00d2a0bb37d54228cd5515bba2c6b4b24772c13ea7dcc5bb6"
+        },
+        "notification_events": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "cc5be8682dd528014ac19a49c5ad831c116bf6d77918ac495e0aa63c646ccdfe"
+        },
+        "notification_inbox": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "8fc42d166dc4e64e5b8cb00f32e053e7c5033ff197cd1ee0af4c8a5b92d3013b"
+        },
+        "notification_preferences": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "5541462347d7d213e153069663c17a533842ee53a8ac9a1b1b8d1508ad209553"
+        },
+        "opening_balance_lines": {
+            "rows": 5,
+            "rows_sha256": "5a8e5782f879aa00c9c85f2c0c657bd914b120000db279802f06049652f87409",
+            "schema_sha256": "db2576e63911d05ffb3889238d1dc8c9a8ecd34a48186e30e1b4f5119359e0e2"
+        },
+        "opening_balances": {
+            "rows": 4,
+            "rows_sha256": "c05236f0b682b0b190b5f19142312b0fb381cd013c2c9716743641d4955b81a8",
+            "schema_sha256": "9f9322c412f27b9739cea5d0fd3e52927c9a1ef74cefbb3123577c21d781f13c"
+        },
+        "passkeys": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "4698e7a4037218765145cfb1d10f71e2ac8f5d2e3a44019e2600eeda6916d104"
+        },
+        "password_reset_tokens": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "7f5bbb3f476a135bc94f5b1b6e6f335b3cb30f4348bb0342dffbb3d8a4955a8b"
+        },
+        "permissions": {
+            "rows": 43,
+            "rows_sha256": "7fab761afe6f90abf1cd49dd0751ee613bcb0a40edcb125a4eaee643f273b532",
+            "schema_sha256": "3a0aa5b15462c745ccdcb9259f745ab1d2b19e79dca79b03ee2c8bbf42e0dd5a"
+        },
+        "personal_access_tokens": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "e33e34d3c5b5848d8c7667a7314652b4f3c9751f86feabd46de234820a723e28"
+        },
+        "products": {
+            "rows": 2,
+            "rows_sha256": "406fe37c2b33ea5a8979ab73a9b371550276d7ae92061f9c0d3017f04aab2b34",
+            "schema_sha256": "a8dc58fe247700cce1a7b482d4580ce4993abc74324d4bf83c26057f72f54586"
+        },
+        "purchase_plan_lines": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "6c1d2ec82ad9589b9f7939c59b643cdb15361cd58e1f74911b5ccbbcc1864a94"
+        },
+        "purchase_plans": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "9cd30fe94b7440581ceceda1e68e0ea51e0b192587895028fc00f9387c56f54a"
+        },
+        "push_installations": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "1c2b3ba28079d3e7077e512cc3ba4af23e71bc961f8cdbe4ff5e15fe0bd21ec3"
+        },
+        "reasons": {
+            "rows": 2,
+            "rows_sha256": "3ec5976a93590209ca067470fe7aec96cd79a3fa06ef47f75f37fe0a24cf8348",
+            "schema_sha256": "caf92fae6dd3fdd5f23b9f7b32a6397b3a2b345c25b8b7281c87c9934424d64b"
+        },
+        "request_results": {
+            "rows": 8,
+            "rows_sha256": "434132ab5256106a8041e57f047d204b9baa328e0270ce507a9133a4847561f3",
+            "schema_sha256": "8f478b25af2a00c4c2f7af8e74e1993f250704e8ff78ecd8025a87870181eb0b"
+        },
+        "role_permission": {
+            "rows": 84,
+            "rows_sha256": "affe6b333908b33eb66771ed64d4d59a8f6e0b848ae003cc90afd6ade69529de",
+            "schema_sha256": "40dcab4e5408c5cbfc2ebff05db23e853fcc4aa965b2ff33e84bcf20c57f7bbe"
+        },
+        "role_user": {
+            "rows": 9,
+            "rows_sha256": "0dd29be0c241afbbc36584aa4f7ef333ece1282189bb555be2203318f8d7d401",
+            "schema_sha256": "3b5f8b2303a81708a0a4a2b8ade74f934c46b67d5db2399f8ae1f6f2081ce710"
+        },
+        "roles": {
+            "rows": 3,
+            "rows_sha256": "c133fc5a9543ccdda8d192bc7a4a10cb2389f854e6d22c0c82cb86e7316163ba",
+            "schema_sha256": "c88af847e7a655ee86ef4888eef15701f4f2a91e92d1b7e1b3a602efac5acd7a"
+        },
+        "sale_correction_lines": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "6ee912581618351bded9ff1740fa77a3f74aafe3901a7277f78a1a5907e39cad"
+        },
+        "sale_corrections": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "23ac99e019e064700c470edcf8475dd581ea650ea9075ba94cc7e9671ea11526"
+        },
+        "sale_groups": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "03484db4d59b6ac950b5de3d9ba7d6d395913d5cfbd0eed8bf0017221b5a927b"
+        },
+        "sale_items": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "0acb45b05a655a75a473bda31001c42c79903a2726c0f14329d1f24a6e4f3e2a"
+        },
+        "sale_return_lines": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "7428d67b86d55eff242a91f54ca07e78fc4c5faf40c834ca5c4ac3aa5fba1ea3"
+        },
+        "sale_returns": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "7360a84d3764149bf10895afd002900c11b939295b142457a511dd115b494812"
+        },
+        "sales": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "dd92f93dc783d92e6ae1c03cc52cec39be22c35ed234c2d91c7287a96526df0c"
+        },
+        "sessions": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "c140b13c488a44aee2da470b0b83964037efb897473864cf260e41e73e7b67c4"
+        },
+        "shift_close_cost_lots": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "ed93840ad459067a93ccb6529384acc4b5f518afbbfecd5b1a6f722881a6d5de"
+        },
+        "shift_close_snapshots": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "e6b1ffa08f8ba7c6aceb95f3386dbff6006bea91a14c6d9c67b3143d94df2b3a"
+        },
+        "shifts": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "3d9c7d64f894df2bf473530c66a70d4937c2c06b9fa9d50763bc4c8a1f769864"
+        },
+        "sites": {
+            "rows": 4,
+            "rows_sha256": "54ade024ac9f75b52ad087e23f6da18a7381d9aa29281c686239e2b067d43098",
+            "schema_sha256": "42423562907148011760c0cb4b338ca8abd824d648a471ab941d3d1a35bbdb3f"
+        },
+        "stock_balances": {
+            "rows": 5,
+            "rows_sha256": "c1cd4d433d3dc6b3f8fe098fb73f4c097703d4b1f4d52484cc669db016d15f5b",
+            "schema_sha256": "a05ab212629448edc6f05aa0994f344a357259cc7aefa1fedb0432a0138cc304"
+        },
+        "stock_condition_change_lines": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "18a068ae7b50099fc7c4fcdcac49cbb7eb2f214d03c0f0d13659fac3c9d9b476"
+        },
+        "stock_condition_changes": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "a719b6940ec71fb9b40bc55c406cb4ba736c30134a10540ec4a1b093892410bb"
+        },
+        "stock_count_lines": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "684c4611cf91d17eff20a7ba0af150d6dab499006e46e74f5b0aee6fa26e1176"
+        },
+        "stock_counts": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "55163328a3780a721ec86ff8163f6cf7e3e923cf07bcb9d004960a46100f46ce"
+        },
+        "stock_events": {
+            "rows": 4,
+            "rows_sha256": "501830d2a4c4ab74e7b186e66cfec87946e35700092db4bcaf7dcfd9ac595e27",
+            "schema_sha256": "b7df45624ce1ccd51ad03715ffc927661b681a6e147d7377daf0004498426a10"
+        },
+        "stock_locations": {
+            "rows": 4,
+            "rows_sha256": "2c80fd83742ef0d27f318aaf9ff2e74989383b598e4b776ff259fe8819790043",
+            "schema_sha256": "73822a46ffbcb446fa17c81819653cbe0c2c09779513275e0693090790e8d355"
+        },
+        "stock_movements": {
+            "rows": 5,
+            "rows_sha256": "0f64c26b187c1088541106f5e0d8078e62bb3a1e46e1587537022ae80e17ccd9",
+            "schema_sha256": "fbaec7a455df7f21a8b548f96fa3c412d57b3552e73cfef3448bcdea4a704935"
+        },
+        "suppliers": {
+            "rows": 1,
+            "rows_sha256": "278881e7beca8eeb9c47911eae030a713ad3c429e0de5727819855a839f20be1",
+            "schema_sha256": "c233ef6b9714469557809e773484b950ab3ca8078ccfa91c0ba2aed09a4b952a"
+        },
+        "user_sites": {
+            "rows": 12,
+            "rows_sha256": "88b08fcede14090f7abcd5b310d44300c69f3af7202d4b31f7e992ff27b1d90d",
+            "schema_sha256": "d4653aeeefa3169c71697246c431af780e42bbcf067d7c582fc11a210eb04694"
+        },
+        "users": {
+            "rows": 9,
+            "rows_sha256": "da5875215496ba7bd616acd8f5b64fcf354a507dce5f732e4245f8dcc64814d1",
+            "schema_sha256": "fd1323cefddfd84235aee15e2f28590bbae7b75a487ecaf5607c9e7a7a6a684f"
+        },
+        "waste_document_lines": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "3b4f6bdced673cdb7aa87ab9130adea1791f3d7d43fac64593536b294429c691"
+        },
+        "waste_documents": {
+            "rows": 0,
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "schema_sha256": "e3cf700fd622d293d141e1f7205a63649ffaace56c68379059d34c51a8911d0b"
+        }
+    },
+    "table_count": 66,
+    "total_rows": 242,
+    "migrations": [
+        "0001_01_01_000000_create_users_table",
+        "0001_01_01_000001_create_cache_table",
+        "0001_01_01_000002_create_jobs_table",
+        "2024_01_01_000000_create_passkeys_table",
+        "2025_08_14_170933_add_two_factor_columns_to_users_table",
+        "2026_12_02_045216_create_personal_access_tokens_table",
+        "2026_12_02_060000_create_request_results_table",
+        "2026_12_02_060001_create_audit_logs_table",
+        "2026_12_02_080000_create_identity_tables",
+        "2026_12_02_090000_create_catalog_tables",
+        "2026_12_02_100000_create_notification_tables",
+        "2026_12_02_110000_create_shifts_tables",
+        "2026_12_02_120000_create_inventory_tables",
+        "2026_12_02_130000_create_purchasing_tables",
+        "2026_12_02_140000_create_sales_tables",
+        "2026_12_02_150000_create_stock_count_tables",
+        "2026_12_02_160000_create_sale_return_tables"
+    ],
+    "pending_migration": "2026_12_02_170000_create_transfer_tables",
+    "verification": {
+        "restored_to_separate_database": "passed",
+        "table_schema_row_counts_and_content_hashes": "passed",
+        "foreign_key_constraints_checked": 147,
+        "foreign_key_orphan_rows": 0,
+        "check_constraints_checked": 100,
+        "check_constraint_violations": 0,
+        "inventory_reconciliation": "passed; zero mismatches",
+        "original_database_modified": false,
+        "temporary_database_removed": true
+    },
+    "notes": [
+        "B09 M07 has not been applied to this dev snapshot. Apply pending core migrations after restoring for current source.",
+        "Plain SQL backup requested by repository owner.",
+        "This local checkpoint does not close B12/B19 backup/restore acceptance gates."
+    ]
+}
