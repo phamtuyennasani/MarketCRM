@@ -1,0 +1,185 @@
+name: CRM backend
+
+on:
+  push:
+    paths:
+      - 'backend/**'
+      - 'scripts/**'
+      - '.github/workflows/backend.yml'
+  pull_request:
+    paths:
+      - 'backend/**'
+      - 'scripts/**'
+      - '.github/workflows/backend.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backend-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  APP_ENV: testing
+  APP_DEBUG: 'false'
+  APP_LOCALE: vi
+  APP_FALLBACK_LOCALE: en
+  DB_CONNECTION: mysql
+  DB_HOST: 127.0.0.1
+  DB_PORT: '3306'
+  DB_SOCKET: ''
+  DB_URL: ''
+  CRM_SCHEMA_PROFILE: core
+  CRM_TEST_DATABASES: marketcrm_test,marketcrm_browser_test
+  CRM_TEST_HOSTS: 127.0.0.1,localhost
+  MAIL_MAILER: array
+  BCRYPT_ROUNDS: '4'
+  BROADCAST_CONNECTION: 'null'
+
+jobs:
+  core:
+    name: Core / MySQL 8.4.13
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      DB_DATABASE: marketcrm_test
+      DB_USERNAME: marketcrm_test
+      DB_PASSWORD: ci-core-only
+      CACHE_STORE: array
+      SESSION_DRIVER: array
+      QUEUE_CONNECTION: sync
+    services:
+      mysql:
+        image: mysql:8.4.13
+        env:
+          MYSQL_ROOT_PASSWORD: ci-container-root
+          MYSQL_DATABASE: marketcrm_test
+          MYSQL_USER: marketcrm_test
+          MYSQL_PASSWORD: ci-core-only
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -pci-container-root --silent"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4.27'
+          extensions: pdo_mysql, bcmath, sodium, pcntl, intl, mbstring
+          coverage: none
+          tools: composer:2.10.2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26.0.0'
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - name: Install locked dependencies
+        run: |
+          cp .env.example .env
+          cp .env.example .env.testing
+          composer install --no-interaction --prefer-dist --no-progress
+          composer check-platform-reqs
+          npm ci
+          php artisan key:generate --env=testing
+      - name: Verify pinned runtime
+        run: |
+          php -r 'exit(PHP_VERSION === "8.4.27" ? 0 : 1);'
+          node -e 'if (process.versions.node !== "26.0.0") process.exit(1)'
+      - name: Guard and migrate isolated test database
+        run: |
+          php artisan config:clear
+          php artisan crm:assert-test-database --env=testing
+          php artisan migrate --path=database/migrations/core --env=testing --force
+      - name: Build CRM assets before rendering view tests
+        run: npm run build
+      - name: Static analysis
+        run: vendor/bin/phpstan analyse --memory-limit=1G
+      - name: Unit, Core and real MySQL concurrency tests
+        run: |
+          php artisan test --testsuite=Unit,Core --log-junit=storage/logs/core-junit.xml
+          php artisan test --testsuite=CoreConcurrency --log-junit=storage/logs/concurrency-junit.xml
+          vendor/bin/pint --test
+      - name: Store failure evidence
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: core-failure-${{ github.run_attempt }}
+          path: |
+            backend/storage/logs/*.log
+            backend/storage/logs/*-junit.xml
+          if-no-files-found: ignore
+          retention-days: 7
+
+  browser:
+    name: CRM browser smoke
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      APP_URL: http://127.0.0.1:8001
+      DB_DATABASE: marketcrm_browser_test
+      DB_USERNAME: marketcrm_browser_test
+      DB_PASSWORD: ci-browser-only
+      CACHE_STORE: database
+      SESSION_DRIVER: database
+      QUEUE_CONNECTION: database
+    services:
+      mysql:
+        image: mysql:8.4.13
+        env:
+          MYSQL_ROOT_PASSWORD: ci-container-root
+          MYSQL_DATABASE: marketcrm_browser_test
+          MYSQL_USER: marketcrm_browser_test
+          MYSQL_PASSWORD: ci-browser-only
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -pci-container-root --silent"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4.27'
+          extensions: pdo_mysql, bcmath, sodium, pcntl, intl, mbstring
+          coverage: none
+          tools: composer:2.10.2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26.0.0'
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - name: Install locked dependencies and browser environment
+        run: |
+          cp .env.example .env
+          cp .env.example .env.browser
+          composer install --no-interaction --prefer-dist --no-progress
+          composer check-platform-reqs
+          npm ci
+          npm run build
+          php artisan key:generate --env=browser
+      - name: Run CRM browser smoke on its own HTTP server
+        working-directory: .
+        run: bash scripts/browser-test.sh
+      - name: Store browser failure evidence
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: browser-failure-${{ github.run_attempt }}
+          path: |
+            backend/tests/Browser/screenshots/**
+            backend/tests/Browser/console/**
+            backend/storage/logs/*.log
+          if-no-files-found: ignore
+          retention-days: 7

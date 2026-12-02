@@ -1,0 +1,364 @@
+# Chạy và kiểm tra MarketCRM
+
+Tài liệu cho source Laravel/CRM B01–B09: Identity, Catalog/ảnh, nền hộp thư/outbox, kỳ/ca/tồn đầu, mua hàng, bán FIFO, HOLD/hao hụt, kiểm kê/chốt kho đảo/trả/sửa giá và điều chuyển STOCK_ONLY. Đọc [đặc tả Laravel](CRM_LARAVEL_IMPLEMENTATION.md), [database](database.md) và [OpenAPI hiện hành](openapi.yaml) cùng hướng dẫn này. Chỉ triển khai app Flutter sau cổng G-CRM; chưa có quy trình phát hành mobile hoặc gateway native thật.
+
+## Chuẩn bị máy
+
+Môi trường nền được chọn: PHP 8.4.27 (pdo_mysql, bcmath, sodium, pcntl, intl, mbstring), Composer 2.10.2, Node 26.0.0 và MySQL 8.4.13. Source phụ thuộc chính xác nằm trong composer.lock/package-lock.json. Kiểm tra CLI và PHP của web server cùng phiên bản; MySQL server được kiểm tra từ kết nối thực.
+
+Starter được lấy từ nhánh dev-main chính thức tại commit `b5cff47d1430738194bf0ff4de154efae6a02262`: bản stable Packagist v1.0.1 còn Laravel 12 nên không đúng stack đã chốt. Source khởi tạo được giữ trong repository; các lần dựng lại dùng lockfile, không tải lại dev-main. Lockfile của nền hiện tại khóa Laravel 13.45 và Livewire 4.4.10.
+
+`scripts/php.sh` chọn PHP 8.4, thử `php84` khi `php` trên PATH khác major/minor. Có thể đặt `CRM_PHP_BINARY` thành PHP executable 8.4 của máy; wrapper từ chối phiên bản khác. CI setup PHP 8.4.27 nên dùng `php` trực tiếp. Các helper shell cần Bash trên macOS/Linux/WSL; đường dẫn repository được tính từ vị trí script, không phụ thuộc thư mục clone hoặc tên tài khoản.
+
+Từ thư mục gốc repository:
+
+```sh
+scripts/php.sh -v
+scripts/php.sh "$(command -v composer)" --version
+node --version
+npm --version
+mysql --version
+bash scripts/local-database.sh
+```
+
+Script local-database khởi động MySQL riêng tại 127.0.0.1:13306 và sinh backend/.env, .env.testing, .env.browser cùng credential local. Không đưa các file này hoặc data directory MySQL vào git. Khi chạy lại, giữ cấu hình/dữ liệu đã có; đọc thông báo của script nếu cổng đã bị chiếm hoặc thiếu binary mysqld. Mỗi bản clone được cấu hình riêng; cổng 13306 là mặc định local, không phải dịch vụ production.
+
+Cài source từ lockfile trong backend:
+
+```sh
+cd backend
+../scripts/php.sh "$(command -v composer)" install
+../scripts/php.sh "$(command -v composer)" check-platform-reqs
+npm ci
+../scripts/php.sh artisan config:clear
+../scripts/php.sh artisan migrate
+npm run build
+```
+
+APP_KEY phải có giá trị trước khi chạy app; môi trường được sinh có khóa riêng cho local/test/browser. Khi dùng MySQL được quản trị bên ngoài thay cho script, tự tạo ba database/tài khoản biệt lập và cấu hình .env tương ứng theo database.md. Không dùng database có dữ liệu thật cho reset/migrate của test.
+
+## Dữ liệu phát triển B03
+
+Trong `backend/.env` local, đặt `CRM_DEVELOPMENT_PASSWORD` thành mật khẩu riêng tối thiểu12 ký tự, hoặc cấp qua environment của process. Không có mật khẩu dự phòng trong source. `config/crm.php` đọc biến này; sau khi sửa cấu hình phải `config:clear` ở local hoặc dựng lại config cache của đúng môi trường. Không chia sẻ/commit `.env` và không dùng tài khoản mẫu trên production.
+
+Chạy từ backend sau khi migration đã hoàn tất:
+
+```sh
+../scripts/php.sh artisan config:clear
+../scripts/php.sh artisan db:seed --class=DevelopmentSeeder
+```
+
+`DevelopmentSeeder` chỉ chạy với APP_ENV local/testing; testing còn phải qua database guard. Seeder tạo:
+
+| Dữ liệu | Nội dung |
+|---|---|
+| Điểm | D01–D04, tên Điểm 1–4, active, opening_status=NOT_READY, ready_at=null |
+| Quản lý | manager@marketcrm.test, role manager có toàn bộ mã quyền đã định nghĩa và phân công cả bốn điểm |
+| Trưởng điểm | leader.1@marketcrm.test đến leader.4@marketcrm.test, chỉ điểm tương ứng |
+| Nhân viên | staff.1@marketcrm.test đến staff.4@marketcrm.test, chỉ điểm tương ứng |
+| Sản phẩm | DEMO_CA_CHUA, DEMO_CAI_XANH; đơn vị kg, danh mục thử |
+| Nhà cung cấp/khách | DEMO_NCC, DEMO_KHACH; dữ liệu mẫu để thử form, không phải danh sách khách thật |
+| Lý do | DEMO_HU_HONG (WASTE), DEMO_DIEU_CHINH (ADJUSTMENT) |
+
+Tất cả tài khoản mới lấy mật khẩu ban đầu từ biến đã cấp. Chạy lại không reset mật khẩu, tên/trạng thái danh mục hoặc điểm đã tồn tại; PermissionSeeder và assignment của tài khoản mẫu được đồng bộ lại. Đây là công cụ dựng dữ liệu dev/test, không thay màn hình quản trị tài khoản thực. Leader/staff mặc định không có costs.view/costs.manage, hold.release hoặc quyền hoàn tiền. Tên vai trò không tạo quyền ngầm.
+
+Seeder không tạo kỳ, ca, tồn đầu, stock balance, ledger hoặc thông báo giả. Chuỗi readiness là NOT_READY → OPENING_IN_PROGRESS → READY_TO_OPERATE; B03 chỉ tạo NOT_READY và không cho admin sửa trực tiếp readiness. Quy trình tồn đầu và sẵn sàng vận hành được bổ sung ở B04. Không tự sửa site thành READY_TO_OPERATE để bỏ qua quy trình.
+
+## Chạy CRM local
+
+Mỗi terminal chạy một tiến trình trong backend:
+
+| Tiến trình | Lệnh |
+|---|---|
+| Web/API | `../scripts/php.sh artisan serve --host=127.0.0.1 --port=8000` |
+| Vite khi phát triển giao diện | `npm run dev` |
+| Database queue, khi có job nền | `../scripts/php.sh artisan queue:work --tries=3` |
+| Scheduler local | `../scripts/php.sh artisan schedule:work` |
+
+Mở http://127.0.0.1:8000/login. API health tại /api/v1/health; response không chứa credential hoặc đường dẫn máy. Không có tự đăng ký tài khoản công khai. Dùng tài khoản đã seed trên local hoặc tài khoản do người có identity.manage tạo. Dashboard vẫn là trạng thái chưa có số liệu nghiệp vụ kho/tiền, không dùng KPI mẫu làm báo cáo.
+
+| Trang CRM | Hành vi/quyền hiện có |
+|---|---|
+| Bộ chọn điểm | Chỉ điểm active được phân công; ngữ cảnh session `crm.site_id`, mọi action kiểm lại scope |
+| /crm/sites, /crm/users, /crm/roles | identity.manage; tạo/sửa theo version, vai trò và assignment; khóa user/giảm quyền thu hồi truy cập |
+| /crm/products, /crm/reasons | Tra cứu bằng catalog.view tại điểm; quản lý bằng catalog.manage toàn cục |
+| /crm/suppliers | suppliers.view tại điểm hoặc suppliers.manage toàn cục |
+| /crm/customers | customers.view tại điểm; quản lý bằng customers.manage; customers.create chỉ cho tạo nhanh tại điểm active được phân công |
+| Danh mục /create, /{id}, /{id}/edit | Tạo/chi tiết/sửa; ngừng dùng bằng is_active=false, không có luồng xóa |
+| /crm/notifications, /crm/notifications/{id} | Hộp thư/chi tiết theo user và quyền nguồn hiện tại; không chạy nghiệp vụ khi bấm đọc |
+| /crm/notification-preferences | Bật/tắt push theo nhóm của tài khoản hiện hành; vẫn giữ hộp thư |
+| /settings/profile, /settings/security | Thông tin tài khoản và đổi mật khẩu; thay mật khẩu thu hồi các phiên/token cũ |
+
+Ảnh sản phẩm upload JPEG/PNG/WebP tối đa3072KiB và6000×6000px; lưu private tại `storage/app/private/catalog/`. URL ảnh vẫn cần session/token và Policy. Không dùng `storage:link` để công khai ảnh private. Chứng từ kho và ảnh chứng từ chưa thuộc phạm vi upload B03.
+
+Nếu dùng Herd, trỏ site vào backend/public, sửa APP_URL cho phù hợp và dùng PHP 8.4.27. Không chạy hai HTTP server trên cùng cổng. Dashboard chưa có dữ liệu nghiệp vụ phải hiển thị đúng trạng thái, không dùng số mock làm báo cáo.
+
+## API và vòng đời thiết bị
+
+[OpenAPI](openapi.yaml) phiên bản 0.9.0 đối chiếu 121 thao tác thực trong source, gồm Identity/Catalog/Attachments/Notifications, kỳ/ca/tồn đầu/tra kho, Purchasing, Sales, HOLD/hao hụt/kiểm kê/chốt ca đảo/trả/sửa giá/ảnh nghiệp vụ và điều chuyển. Bốn thao tác bán gốc là POST `/sales/preview`, POST `/sales`, GET `/sales` và GET `/sales/{sale}`, dưới `/api/v1`. Tạo/sửa user/site/role hiện chỉ qua CRM và `IdentityAdministration`; chưa có REST CRUD Identity hoặc API tiền. Không thêm đường dẫn dự kiến vào client như thể endpoint đã sẵn.
+
+Từ repository root, chạy `scripts/php.sh scripts/check-openapi.php` sau khi thay route hoặc hợp đồng. Script kiểm YAML, toàn bộ reference nội bộ, operation ID duy nhất và tập method/path khớp route Laravel thực; đầu ra JSON có SHA-256 của hợp đồng. Đây là kiểm cấu trúc và độ phủ route, cần dùng thêm specification validator khi kiểm toàn bộ chuẩn OpenAPI.
+
+`POST /api/v1/auth/login` nhận email/password/device_name/platform (android, ios hoặc ipados); trả201 với access_token, token_type=Bearer, device UUID do server cấp, user, sites và quyền. Login có giới hạn5 lần/phút theo email/IP. API hiện không hỗ trợ nhập mã2FA; tài khoản có2FA được từ chối để không bỏ qua bảo vệ. Fortify web vẫn là luồng đăng nhập riêng.
+
+Gửi `Authorization: Bearer <access_token>` cho API được bảo vệ. Middleware `auth:sanctum`, `active`, `auth.device` kiểm PAT thật, tài khoản active, thiết bị đúng chủ/token, chưa thu hồi và chưa hết hạn; cookie web hoặc Sanctum transient token không đủ. `X-Device-ID` không bắt buộc, nhưng nếu gửi phải khớp thiết bị của token. `CRM_AUTH_TOKEN_TTL_DAYS` mặc định30 ngày; cấu hình thời hạn ở backend trước khi cấp phiên, không nhận thời hạn/actor/quyền từ body login.
+
+`POST /auth/logout` chỉ thu hồi thiết bị hiện hành. `DELETE /auth/devices/{id}` chỉ nhận thiết bị thuộc chính user; khóa user, đổi mật khẩu hoặc giảm quyền/phân công thu hồi toàn bộ phiên/token/thiết bị và push binding liên quan trong transaction. Middleware vẫn kiểm trạng thái tài khoản mỗi request. Không xóa bản ghi thiết bị lịch sử; đặt token_id=null trước khi xóa PAT để giữ FK. Khi bảo trì token hết hạn phải đi qua luồng thu hồi thiết bị, không xóa PAT đang được FK tham chiếu bằng SQL hoặc prune trực tiếp.
+
+Các lệnh Catalog/ảnh nhận `Idempotency-Key` header hoặc `request_key` trong body JSON/multipart; nếu gửi cả hai phải cùng chuỗi chính xác. Header-only/body-only dùng chung kết quả replay. Key chỉ nhận chuỗi ASCII in được, không whitespace, dài1–128 ký tự; thiếu/sai kiểu/multi-value/mismatch trả422 tại request_key. Không lấy key từ query. Giữ key/nội dung khi mất phản hồi hoặc nhận202 REQUEST_IN_PROGRESS; key khác nội dung trả409. Tạo/sửa danh mục đều trả200; update cần version, PUT gửi đầy đủ trường cần giữ vì trường bỏ qua áp dụng default/null. Trùng điện thoại khách trả409 CUSTOMER_PHONE_DUPLICATE để người dùng kiểm tra rồi xác nhận tạo riêng, không tự gộp. Mã danh mục trùng hoặc sai kiểu dữ liệu trả422. Lỗi có code/message/details/request_id; details.errors chứa validation theo trường.
+
+## Vận hành thông báo B03
+
+`CrmServiceProvider` mặc định bind DisabledPushGateway. Không có credentials FCM/APNs hoặc producer nghiệp vụ giả; test bind FakePushGateway và resolver fixture riêng. Chỉ bật gateway thật sau bước B24 cùng SDK/native testing. B05 đã đăng ký producer/resolver gửi dự kiến, nhận lệch và hoàn tất phiếu; môi trường vừa seed chưa có chứng từ nên hộp thư có thể rỗng. Nguồn bán/điều chuyển bổ sung theo module.
+
+Scheduler đã đăng ký `crm:recover-notifications` mỗi phút với `withoutOverlapping(5)`. Recovery quét event pending/lease quá hạn, tạo inbox theo quyền hiện tại và xử lý delivery đến hạn. Đây là đường phục hồi từ DB, không phụ thuộc enqueue thành công. B03 command xử lý trực tiếp trong scheduler; queue worker không thay cho scheduler này.
+
+Trong backend, có thể kiểm tra lịch hoặc chạy phục hồi thủ công:
+
+```sh
+../scripts/php.sh artisan schedule:list
+../scripts/php.sh artisan crm:recover-notifications --limit=100
+```
+
+`--limit` là1–1000, áp dụng tối đa cho mỗi lượt quét event/delivery. Command trả JSON counters events/deliveries/errors; đọc cả errors và application log, không coi exit0 là bằng chứng đã gửi push. Ở local dùng schedule:work; môi trường triển khai cấu hình dịch vụ hoặc cron gọi `artisan schedule:run` mỗi phút tại đúng thư mục backend, dùng PHP/env/cache của ứng dụng. Khi nhiều scheduler, dùng cache lock dùng chung để `withoutOverlapping` có hiệu lực. Restart tiến trình lâu sống sau khi đổi code/config.
+
+Mặc định TTL push24giờ, lease120giây, tối đa10 lần gửi; cấu hình trong config/notifications.php. TIMEOUT/429/5xx retry có backoff/jitter và Retry-After. Hết TTL vẫn giữ/tạo inbox lịch sử nếu còn quyền, không gửi delivery quá hạn. Provider accepted chỉ là PROVIDER_ACCEPTED, không phải đã nhận/đọc. UNREGISTERED hoặc lỗi địa chỉ được xác định mới thu hồi binding; lỗi payload không thu hồi thiết bị.
+
+CONFIGURATION_ERROR tạm dừng delivery, ghi cảnh báo. Sau khi sửa đúng cấu hình gateway của môi trường được phép, operator gọi `RecoverNotificationOutbox::retryConfigurationFailures()` qua công cụ quản trị bảo mật, rồi chạy recovery. Không có command/endpoint công khai reset trạng thái này ở B03; không chỉnh inbox read_at để xử lý lỗi gửi. Mỗi lần thay owner/FID tăng binding_version; response của worker lease cũ không được sửa delivery/binding mới. Chi tiết luồng, quyền và fixtures tại [notifications.md](notifications.md).
+
+## Kiểm tra backend
+
+Trong backend, .env.testing phải trỏ marketcrm_test:
+
+```sh
+../scripts/php.sh artisan config:clear
+../scripts/php.sh artisan crm:assert-test-database --env=testing
+../scripts/php.sh artisan migrate --path=database/migrations/core --env=testing
+npm run build
+../scripts/php.sh artisan test --testsuite=Unit,Core
+../scripts/php.sh artisan test --testsuite=CoreConcurrency
+../scripts/php.sh vendor/bin/pint --test
+../scripts/php.sh vendor/bin/phpstan analyse --memory-limit=1G
+```
+
+Build assets trước Core vì test login render view có Vite manifest. Không bỏ qua Vite trong test để che lỗi thiếu build.
+
+Năm suite cấu hình là Unit, Core, CoreConcurrency, Payments, PaymentsConcurrency. B03 Core gồm Bootstrap, Shared, Identity, Catalog và Notifications; CoreConcurrency gồm Shared và Notifications. Chạy từng command tuần tự trên cùng database test. Các suite payments chưa có test phải ghi chưa triển khai; không dùng exit code0 của suite rỗng để đánh dấu đạt. B13–B19 thêm full/payments và hồi quy core. Nếu PHPstan worker local crash native khi chạy song song, dùng `--debug --memory-limit=1G` để phân tích tuần tự và đọc lỗi thật; không giảm level hoặc suppress.
+
+## Kiểm tra browser Dusk
+
+Trình duyệt Chrome và ChromeDriver phải tương thích; dev dependency laravel/dusk chỉ dùng ở môi trường phát triển/CI. Từ gốc repository:
+
+```sh
+bash scripts/browser-test.sh
+```
+
+Script sử dụng backend/.env.browser, APP_URL http://127.0.0.1:8001, database marketcrm_browser_test. File được nạp tường minh trong DuskTestCase; guard chấp nhận APP_ENV testing hoặc browser, vẫn yêu cầu đúng MySQL/database/host allowlist. Script guard trước reset, khởi động HTTP server bằng `artisan serve --env=browser --no-reload` để process con giữ đúng credential, rồi chạy Dusk classes trực tiếp bằng PHPUnit:
+
+```sh
+../scripts/php.sh vendor/bin/phpunit --configuration=phpunit.dusk.xml --group=crm-core
+```
+
+Lệnh PHPUnit trên minh họa phần bên trong script và chỉ chạy trong backend khi server/browser environment đã chuẩn bị. Laravel 13 validation của command `artisan dusk` từ chối `--group` ở cấu hình hiện tại nên không dùng `artisan dusk --group`. Test process và HTTP server phải nhìn cùng database browser, không để server tự nạp .env.testing. Fixture phải commit để process HTTP đọc được. Không dùng transaction chưa commit bao ngoài ca browser. Không chạy Dusk vào server dev/database dev.
+
+Khi lỗi, đọc output command, backend/storage/logs và backend/tests/Browser/screenshots/console. Lưu ảnh/log cần thiết vào bằng chứng đã loại token/password. B01 browser smoke kiểm tra login/layout; WEB01–WEB08 hoàn thiện đến G-KHO, WEB01–WEB12 đến G-CRM theo đặc tả Laravel mục 5.
+
+## CI và cách đọc bằng chứng
+
+[Workflow backend](../.github/workflows/backend.yml) có hai job độc lập trên ubuntu-24.04: core/MySQL và browser smoke. Mỗi job có container mysql:8.4.13 và tài khoản chỉ được cấp database của job. PHP/Node khóa theo phiên bản nêu trên; cài dependency bằng lockfile. Core chạy guard/migration/tests/Pint/build. Browser build assets, chuẩn bị ChromeDriver, dùng server port8001 và database browser riêng.
+
+Workflow được chạy khi source backend/scripts/workflow thay đổi hoặc qua workflow_dispatch. Có log/screenshot khi thất bại. Một workflow được viết chưa có nghĩa CI remote đã chạy; trạng thái và số test thực phải lấy từ output job hoặc bằng chứng local tương ứng. Chưa chạy các suite tiền rỗng ở B01. Cách cấu hình service/action theo [GitHub checkout](https://github.com/actions/checkout), [setup-node](https://github.com/actions/setup-node) và [setup-php](https://github.com/shivammathur/setup-php).
+
+## Lưu trữ, worker và phát hành sau này
+
+Ảnh B03 dùng private disk, truy cập qua quyền; chứng từ bổ sung sau cũng phải giữ private. Queue dispatch sau commit; scheduler chỉ đăng ký module đã có. Khi triển khai môi trường thật, cấu hình worker/scheduler chạy như dịch vụ có tự khởi động lại, log lỗi/failed jobs và restart worker sau khi đổi code.
+
+Chưa thực hiện production/cutover trong B01–B03. B12/B19 sẽ bổ sung backup/restore DB cùng ảnh, đối chiếu ledger, giám sát, mục tiêu RPO/RTO và dry run chuyển phần tiền. Mỗi lần chạy lưu revision/working diff, môi trường, command, số test và phần chưa chạy vào docs/evidence; không tự tick checkbox từ tài liệu hướng dẫn.
+
+## Kiểm tra nền lệnh B02
+
+[Hợp đồng lệnh](commands.md) mô tả trách nhiệm action và runner. Chạy tuần tự Unit/Core rồi CoreConcurrency, không chạy song song hai suite cùng reset database test. Full profile có thể kiểm tra bằng `CRM_SCHEMA_PROFILE=full`; trước B13 chưa có schema payments nên không dùng kết quả này để tuyên bố nghiệp vụ tiền đã đạt. Workflow hiện chạy Unit/Core, CoreConcurrency và browser trong các job biệt lập; job full có payments bổ sung khi B13 bắt đầu.
+
+## Tồn đầu và kỳ ca B04
+
+Sau migration B04, nhập tồn đầu trong `/crm/opening-balances`: chọn điểm chưa READY, khai từng lô/SELLABLE hoặc HOLD/kg, nguồn và ngày gốc nếu biết. Ngày giờ form theo múi giờ nghiệp vụ; không rõ ngày gốc cần lý do FIFO ước tính. Lưu nháp, đọc lại, đối chiếu số cân rồi xác nhận ghi sổ. Tồn0 nhập tổng0 và xác nhận riêng, không tạo dòng0kg. Chỉ một OPENING đã ghi/site; sau chốt dùng chứng từ điều chỉnh của B07, không sửa ledger.
+
+Quản lý tạo/kích hoạt kỳ tại `/crm/periods`, sau đó mở ca tại `/crm/shifts` cho điểm đã READY. Core cấp STOCK_ONLY từ server. Khi kích hoạt kỳ mới, kỳ cũ chuyển CLOSING và các ca cũ giữ kỳ gốc; chưa có đường đóng ca kho B07 trong B04. Quyền lịch toàn chợ không tự cấp quyền xem ca chi tiết của điểm ngoài phân công.
+
+Dữ liệu tồn DEMO được nạp tùy chọn sau DevelopmentSeeder, trong backend:
+
+```sh
+../scripts/php.sh artisan db:seed --class=DevelopmentOpeningSeeder
+../scripts/php.sh artisan crm:reconcile-inventory
+```
+
+Seeder chỉ chạy local/testing, sử dụng action thực với mã yêu cầu riêng cho từng điểm; có tồn0, HOLD và lô dùng chung. Không tự seed trong luồng khởi tạo tài khoản. Điểm READY giữ nguyên, nháp tồn đầu hiện có phải được kiểm tra trên CRM. Không chạy cho số dư thật. Command đối soát trả0 nếu khớp, trả1 nếu lệch; in location/lot/condition/lượng sổ/lượng balance và lý do, kể cả thiếu row khi tổng0. Lưu bằng chứng rồi tìm chứng từ gây lệch; command không tự cập nhật số dư.
+
+Chạy kiểm tra B04 trên DB test biệt lập, tuần tự:
+
+```sh
+../scripts/php.sh artisan test tests/Feature/Core/Shifts tests/Feature/Core/Inventory
+../scripts/php.sh artisan test tests/Concurrency/Core/Shifts tests/Concurrency/Core/Inventory
+CRM_SCHEMA_PROFILE=full ../scripts/php.sh artisan test tests/Feature/Core/Shifts tests/Feature/Core/Inventory
+```
+
+Từ gốc repository, `bash scripts/browser-test.sh crm-b04` chạy WEB03; `bash scripts/browser-test.sh` chạy suite chung. Browser DB tách PHPUnit DB nên hai nhóm có thể chạy đồng thời. Một lượt xanh không đủ kết luận lỗi browser chập chờn đã hết; ghi cả failure và scope đạt vào bằng chứng. Lịch sử kho theo as_of cộng movements theo event.posted_at UTC, không theo mốc tồn đầu hay balance hiện tại. Tra toàn chợ chỉ cho product và lượng/mốc theo site; không dùng quyền đó để mở lô, NCC hoặc giá ngoài scope.
+
+## Phiếu dự kiến và thực nhận B05
+
+Chạy migration core M04 trước khi mở màn mua hàng. Tại `/crm/purchase-plans`, chọn điểm, NCC và sản phẩm rồi nhập kg dự kiến; giá bán đề xuất và giá vốn dự kiến là hai trường riêng, giá vốn chịu quyền costs.view/costs.manage. Lưu nháp và gửi phiếu không tăng tồn. Nháp sửa được; phiếu đã gửi theo dõi từng lần nhận. Quản lý có thể hủy khi chưa nhận, đóng thiếu phần còn chờ với lý do hoặc sao chép thành nháp mới.
+
+Để nhận hàng, điểm phải READY, có ca OPEN trong kỳ hợp lệ. Mở chi tiết phiếu → nhận hàng, nhập **kg tịnh đã trừ bì** theo từng sản phẩm. Nút điền lượng còn chờ chỉ điền form; cần xem lại và xác nhận trước khi ghi kho. Nhận thừa phải có lý do; nhận thiếu giữ phần còn chờ. Có thể nhận SELLABLE hoặc HOLD. Mỗi dòng sản phẩm trong mỗi lần nhận tạo lô mới; lịch sử ở `/crm/goods-receipts` là chỉ đọc. Giá vốn dự kiến không tự trở thành giá vốn thực tế của lô.
+
+Ảnh chứng từ tùy chọn, JPEG/PNG/WebP tối đa3072KiB và6000×6000px, lưu private. File phải do người nhận upload tại đúng điểm và chưa gắn vào lần nhận khác. URL web kiểm session/quyền nguồn, URL API kiểm bearer/AuthDevice/quyền nguồn; không cấu hình storage:link cho ảnh. Thiếu hoặc lỗi upload không bắt người dùng cung cấp ảnh để nhận hàng.
+
+`CRM_SUPPLIER_COST_DUE_DAYS` mặc định2, được chụp vào lô theo ngày lịch nhận thực tế Asia/Ho_Chi_Minh. Server cấp origin_received_at/fifo_at, không lấy giờ nhận từ client. Đổi cấu hình chỉ áp dụng lần nhận mới. Giá vốn chưa biết là null/PENDING, khác giá0 đã xác nhận. Nhắc quá hẹn và báo cáo giá bổ sung ở B11.
+
+CRM giữ operation/key/payload trong khi kết quả chưa xác định; dùng nút tra kết quả hoặc thử lại cùng yêu cầu. Không tạo mã mới khi phản hồi bị mất hoặc tra trả404. `GET /api/v1/request-results` nhận operation/request_key/site_id; hỗ trợ các operation mua/bán/kho/ảnh/điều chuyển đã đăng ký trong OpenAPI hiện hành, chỉ chủ yêu cầu có quyền đọc nguồn hiện tại mới lấy được kết quả.202 REQUEST_IN_PROGRESS cần chờ và tra lại;404 REQUEST_RESULT_NOT_FOUND không chứng minh lần ghi chưa xảy ra. Ca chuyển COUNTING sau commit vẫn cho replay kết quả hợp lệ, không tăng tồn lần nữa.
+
+Gửi phiếu, nhận lệch và nhận đủ ghi outbox cùng transaction. Scheduler phục hồi thông báo như B03; gateway native vẫn tắt. Kiểm tra module trên DB test riêng, chạy tuần tự:
+
+```sh
+../scripts/php.sh artisan test tests/Feature/Core/Purchasing
+../scripts/php.sh artisan test tests/Concurrency/Core/Purchasing
+CRM_SCHEMA_PROFILE=full ../scripts/php.sh artisan test tests/Feature/Core/Purchasing
+```
+
+Từ gốc repository, `bash scripts/browser-test.sh crm-b05` chạy luồng lập/gửi/nhận96+4 và quyền đọc trên desktop/tablet. Xem [B05](evidence/B05-20261202.md) để phân biệt kết quả riêng module với hồi quy browser chung.
+
+## Bán FIFO B06
+
+Chạy migration core M05 trước khi mở màn bán. Chọn điểm đã READY và ca OPEN ở STOCK_ONLY; tài khoản cần `sales.create` và `sales.view` tại điểm được phân công. Tại `/crm/sales/create`, chọn Khách lẻ hoặc Khách sỉ rồi thêm các nhóm sản phẩm, kg tịnh và đơn giá/kg. Khách sỉ bắt buộc hồ sơ đang hoạt động thuộc loại WHOLESALE. Tra/chọn hồ sơ cần `customers.view`; tạo nhanh khách dùng quyền `customers.create` hoặc quyền quản lý danh mục khách, có xác nhận riêng khi trùng số điện thoại. Tạo khách không làm mất giỏ đang nhập.
+
+Nháp nằm trên biểu mẫu, chưa có dòng sales, chưa giữ hoặc trừ tồn. Đổi điểm/rời form cần xác nhận bỏ nội dung chưa chốt. Một nhóm dùng một giá qua các lô; để bán cùng sản phẩm hai giá, thêm hai nhóm. Giá/kg và kg là chuỗi decimal, tối đa 4 và 3 số lẻ tương ứng; không gửi JSON number. Ở STOCK_ONLY, giao diện xác nhận xuất bán và chưa ghi thu tiền hoặc công nợ.
+
+Bấm “Xem phân bổ FIFO” để đọc lô SELLABLE tại đúng điểm theo `fifo_at`, sau đó ID lô. Màn hình hiển thị mã lô, kg lấy, tiền từng lô/nhóm và tổng đơn do máy chủ tính. Nhóm làm tròn HALF_UP đến đồng; đồng dư phân theo phần lẻ lớn nhất, khi bằng nhau theo FIFO. Với lô A 8 kg/B 30 kg, bán 12 kg giá 15000đ/kg lấy 8+4 kg, tổng 180000đ; hai lô thuộc một đơn. Bản xem trước không giữ hàng và có token mã hóa sống 300 giây, gắn actor/site/ca/nội dung/tập tồn/phiên bản.
+
+“Xác nhận xuất bán” gửi đúng token và nội dung đã xem. Máy chủ khóa điểm/ca/tập FIFO, tính lại rồi ghi đơn, nhóm, dòng lô, ledger/balance, audit và kết quả yêu cầu trong một transaction. Sửa sản phẩm/kg/giá trên form sẽ bỏ preview; `STOCK_CHANGED`, `SALE_PREVIEW_INVALID` hoặc `SALE_PREVIEW_EXPIRED` giữ nội dung và yêu cầu bấm xem lại phân bổ mới, sau đó xác nhận riêng. Nếu ca đã đổi, “Đọc lại ca” giữ giỏ nhưng bỏ preview. Không tự chuyển đơn sang ca khác hoặc chốt phân bổ mới sau lỗi.
+
+Khi mất phản hồi hoặc chưa rõ kết quả, giữ nguyên operation `sales.post`, request_key, payload và preview_token; không sửa giỏ hay tạo key mới. Dùng “Tra kết quả” hoặc “Thử lại cùng nội dung”.404 tra cứu vẫn là chưa xác định; 202 phải chờ theo Retry-After. Nếu lệnh đã commit, replay/lookup trả đúng đơn cũ trong quyền `sales.view` hiện tại tại điểm, kể cả token đã hết hạn, ca đã đóng hoặc quyền tạo đơn bị thu hồi. Thu hồi quyền đọc hoặc assignment phải chặn trả kết quả.
+
+Danh sách `/crm/sales` lọc mã/loại đơn/ngày giờ theo múi giờ nghiệp vụ; API còn lọc ca, kỳ, người bán và khách trong quyền. Chi tiết `/crm/sales/{sale}` chỉ đọc các nhóm/lô và giải thích làm tròn. Thiếu `customers.view` thì HTML/JSON bỏ cả tên và ID khách, vẫn giữ loại đơn; không có giá vốn/NCC trong projection bán. Quyền xem đơn không tự cấp quyền mở lô kho. Chứng từ đảo/trả và chỉnh giá bổ sung ở B08, phần thu/nợ ở B14.
+
+Kiểm tra trên database thử biệt lập, chạy tuần tự trong backend:
+
+```sh
+CRM_SCHEMA_PROFILE=core ../scripts/php.sh artisan test tests/Unit/Sales tests/Feature/Core/Sales
+CRM_SCHEMA_PROFILE=core ../scripts/php.sh artisan test tests/Concurrency/Core/Sales
+CRM_SCHEMA_PROFILE=full ../scripts/php.sh artisan test tests/Unit/Sales tests/Feature/Core/Sales
+CRM_SCHEMA_PROFILE=full ../scripts/php.sh artisan test tests/Concurrency/Core/Sales
+../scripts/php.sh artisan crm:reconcile-inventory --env=testing
+```
+
+WEB04–WEB05 kiểm riêng thao tác browser: preview 8/4 → một đơn 180000đ, hai phiên khiến preview cũ và mất phản hồi sau commit→tra/retry đúng đơn cũ. Kết quả browser, concurrency và suite chung lấy từ bằng chứng thực chạy; kiểm thử API/Livewire đạt không thay thế các bước này.
+
+
+## Kiểm kê, hao hụt và chốt kho B07
+
+Migration core M06 phải chạy trước khi dùng `/crm/stock/condition-changes`, `/crm/waste` và `/crm/stock-counts`. Hợp đồng B07 có95 thao tác; hợp đồng hiện hành [OpenAPI](openapi.yaml) có các mở rộng sau B07. Ca vẫn là STOCK_ONLY: chốt kho không thu tiền, chốt quỹ hoặc bàn giao tiền.
+
+Tạm giữ chuyển SELLABLE→HOLD cần `hold.create`; giải tỏa HOLD→SELLABLE cần `hold.release`. Chọn mã lô/sản phẩm từ tồn tại điểm, nhập kg và lý do, xem lại rồi xác nhận. Hai movement âm/dương giữ tổngkg, nguồn và FIFO của lô; HOLD không được bán. Hao hụt thường cần `wastage.create`, chọn đúng tình trạng nguồn, kg đã cân và lý do WASTE đang dùng. Các lệnh này chỉ chạy trong ca OPEN, không đòi giá vốn và không sửa sổ cũ.
+
+Bắt đầu kiểm kê cần `inventory.count`, đồng thời có `stock.view` và `shifts.view` tại điểm được phân công. Kiểm tra ca và xác nhận “Dừng giao dịch và bắt đầu đếm”. Máy chủ đợi lệnh kho trước hoàn tất, chuyển ca sang COUNTING, chụp tập nguồn và tồn theo lô/tình trạng. Các giao dịch kho thường dừng tại điểm trong lúc kiểm kê. Tập lô gồm tồn tại điểm và lô có hoạt động trong ca kể cả đã hết; không thêm lô không rõ nguồn vào form. Hàng chỉ có ở ca cũ và tồn0 không tự trở lại tập lô.
+
+Nhập thực cân cho từng dòng SELLABLE/HOLD: bỏ trống là chưa đếm, **0 là đã cân và không còn hàng**. Chỉ khai hao hụt mới chưa ghi, không nhập lại hao hụt đã có chứng từ trong ca. `expected_qty = book_qty − new_waste_qty`; `adjustment_qty = actual_qty − expected_qty`. Hao hụt mới không vượt tồn sổ, cần lý do WASTE; chênh lệch còn lại cần lý do ADJUSTMENT, tăng tồn phải ghi căn cứ xác minh lô đã biết. “Lưu số cân” chưa ghi kho. Form giữ phần đang nhập khi version cũ; đọc lại để kiểm tra rõ ràng trước khi dùng bản mới.
+
+Thứ tự xử lý và quyền:
+
+| Bước | Quyền | Tác động |
+|---|---|---|
+| Bắt đầu/lưu/hủy nháp | inventory.count | Hủy chỉ DRAFT, ca về OPEN, không ghi kho; lần bắt đầu sau lấy mốc mới |
+| Gửi duyệt | shifts.close.request | Đòi thực cân đầy đủ, DRAFT→SUBMITTED, chưa đổi kho |
+| Duyệt / trả lại | inventory.adjust | SUBMITTED→APPROVED hoặc về DRAFT với lý do trả; chưa đổi kho |
+| Chốt ca | shifts.close | Xác nhận riêng, đúng count/shift version đã xem; ghi kho và đóng ca nguyên tử |
+
+Không bắt buộc hai người khác nhau nếu tài khoản có đủ quyền. SUBMITTED muốn sửa phải được trả lại; APPROVED chỉ chốt bằng đúng phiên bản/fingerprint đã duyệt. Không hủy SUBMITTED hoặc APPROVED, không mở lại ca CLOSED. Sai sót sau đóng cần chứng từ liên kết tại ca hiện tại ở B08, không sửa biên bản hay ledger.
+
+Chốt ghi hao hụt mới trước, sau đó điều chỉnh phần chênh lệch còn lại, tạo biên bản và đóng ca trong cùng giao dịch với audit, kết quả lệnh và outbox. Không sinh event/movement0kg, không trừ lại hao hụt đã ghi. Lô PENDING vẫn chốt được. Biên bản `/crm/shifts/{shift}/close-report` giữ tên lô/sản phẩm, tập nguồn và tình trạng/phiên bản giá tại lúc chốt; giá bổ sung về sau không viết lại biên bản. Người chỉ đọc kho không nhận doanh thu/tổng bán/nguồn đơn bán, và biên bản không chứa số tiền giá vốn hoặc lãi.
+
+Ảnh kiểm kê/hao hụt/chuyển tình trạng là tùy chọn, dùng ba purpose private riêng. JPEG/PNG/WebP tối đa3072KiB và6000×6000px, tối đa10 ảnh/tài liệu. Tải trước rồi lưu `attachment_ids`; file mới phải cùng chủ/điểm/purpose, không gắn sang source khác. Sau liên kết, người đọc tài liệu hợp lệ được xem qua route có session/token; không dùng storage:link. Ảnh kiểm kê giữ nguồn/purpose khi chốt sinh hao hụt, không nhân bản ảnh để đổi quyền.
+
+Lỗi mạng/timeout chưa xác định phải giữ operation, key và payload. “Tra kết quả” hoặc “Thử lại cùng nội dung” dùng cùng yêu cầu;404 lookup không chứng minh lần ghi chưa xảy ra. Lệnh đã commit được replay bằng quyền đọc hiện tại kể cả quyền ghi bị thu hồi hoặc ca đã đóng. Lỗi validation/version đã xác định rollback mở lại biểu mẫu; vẫn phải kiểm tra và xác nhận lại, không tự chốt phần nhập mới.
+
+Nguồn thông báo thật: `stock-count.submitted`, `stock-count.approved`, `stock-count.returned`, `shift.closed`. Người được gửi duyệt cần `inventory.adjust`; thông báo kết quả đóng hướng đến người có `inventory.adjust` hoặc `shifts.close` trong scope, luôn kiểm lại quyền đọc nguồn khi đưa vào inbox/mở link. Scheduler hiện hành tiếp tục xử lý outbox; chưa có FCM/APNs production.
+
+Kiểm tra trên database test biệt lập, chạy tuần tự:
+
+```sh
+CRM_SCHEMA_PROFILE=core ../scripts/php.sh artisan test tests/Feature/Core/StockCounts
+CRM_SCHEMA_PROFILE=core ../scripts/php.sh artisan test tests/Concurrency/Core/StockCounts
+CRM_SCHEMA_PROFILE=full ../scripts/php.sh artisan test tests/Feature/Core/StockCounts
+CRM_SCHEMA_PROFILE=full ../scripts/php.sh artisan test tests/Concurrency/Core/StockCounts
+../scripts/php.sh artisan crm:reconcile-inventory --env=testing
+```
+
+Các lệnh trên là hướng dẫn chạy, không phải kết quả nghiệm thu. WEB06 phần kiểm kê/chốt và hồi quy browser phải có output riêng; phần trả hàng của WEB06 thuộc B08. Trạng thái thực chạy xem bảng tiến độ/bằng chứng, không suy từ tài liệu API hoặc kết quả Feature.
+
+
+## B08 — Đảo đơn, nhận trả và điều chỉnh giá
+
+Chạy migration M05 mở rộng `2026_12_02_160000_create_sale_return_tables.php` trước khi dùng chức năng sau bán. Mở đơn tại `/crm/sales/{sale}` rồi chọn hành động đúng quyền; lịch sử nhận trả tại `/crm/returns`, lịch sử đảo/chỉnh giá tại `/crm/sale-corrections`. Chỉ chế độ STOCK_ONLY đã được nối. Giao diện giữ số kg, giá và tiền gốc; phần đã trả, lượng/giá trị còn lại và các chứng từ sau bán được hiển thị riêng.
+
+| Thao tác | Quyền tại điểm bán gốc | Điều kiện và kết quả |
+|---|---|---|
+| Đảo toàn bộ | sales.view + sales.reverse | Chính ca bán gốc OPEN, chưa nhận trả; lý do và xác nhận toàn bộ hàng chưa giao. Tạo VOID riêng, trả lượng xuất về đúng lô, doanh thu còn lại về0; Sale gốc không bị sửa |
+| Nhận hàng trả | sales.view + sales.return | Ca hiện tại tại điểm bán gốc OPEN; đơn gốc có thể thuộc ca đã đóng. Chọn dòng lô gốc, kg và tình trạng SELLABLE/HOLD/DESTROY |
+| Hủy ngay hàng trả | Thêm wastage.create | Mỗi dòng DESTROY cần lý do WASTE đang hoạt động. Nhận vào HOLD rồi ghi hao hụt đúng lượng trong cùng giao dịch |
+| Điều chỉnh giá | sales.view + sales.prices.correct | Ca hiện tại OPEN; xem trước và xác nhận chênh lệch. Chỉ lượng chưa trả được áp dụng basis giá mới; không có movement kho |
+
+Không dùng tên vai trò để vượt phân công điểm. Quyền `sales.prices.correct` chỉ được seed mặc định cho manager; thay quyền chủ động phải qua quản trị. `sales.view` đủ đọc tài liệu sau bán tại điểm được giao, kể cả lịch sử điểm ngừng hoạt động; không đòi quyền ghi, stock.view hoặc shifts.view. Thiếu customers.view thì toàn bộ ID/tên khách bị bỏ. Ảnh trả hàng dùng private `SALE_RETURN_IMAGE`, cùng quy định JPEG/PNG/WebP3MiB/6000px, tối đa10; chưa liên kết chỉ chủ có quyền tạo đọc, đã liên kết kiểm sales.view và manifest nguồn hiện tại. Không đưa PAT lên URL ảnh; CRM dùng `/crm/sale-return-images/{attachment}`.
+
+Nhận trả có thể tách nhiều tình trạng của cùng dòng lô; không lặp cùng cặp dòng bán/tình trạng, tổng mọi phần không vượt lượng còn được trả. Giữ nguyên lô, nguồn và FIFO. Tiền trả gốc dùng lũy kế để các lần trả hết khớp tiền dòng ban đầu; tiền trả hiệu lực dùng phiên giá bất biến mới nhất. `financial_status=PENDING_REVIEW` là **chờ xử lý tài chính**; thao tác nhận hàng không tạo phiếu thu/chi, hoàn tiền hoặc giảm nợ.
+
+API mới dưới `/api/v1`: POST `/sales/{sale}/void`; POST `/sales/{sale}/returns/preview` và `/sales/{sale}/returns`; GET `/returns` và `/returns/{return}`; POST `/sales/{sale}/price-corrections/preview` và `/sales/{sale}/price-corrections`; GET `/sale-corrections` và `/sale-corrections/{correction}`; POST/GET `/sale-return-images[/{attachment}]`. List bắt buộc site_id; các trường lọc, dòng lô và body đều allowlist, kg/giá/tiền là chuỗi thập phân, không nhận float. Preview trả token300giây gắn actor/đơn/ca/nội dung/nguồn; POST giá yêu cầu `confirmed_price_change=true`, preview không nhận boolean đó. VOID dùng `confirmed_not_delivered=true` và source_fingerprint lấy từ GET đơn gốc.
+
+Operation tra kết quả: `sales.void`, `sales.return.receive`, `sales.price-correction.post`, `sales.sale-return-image.store`. Lệnh ghi dùng Idempotency-Key hoặc body.request_key, nếu có cả hai phải giống chính xác. Chưa rõ kết quả thì giữ nguyên key, token và payload; tra kết quả hoặc thử lại cùng yêu cầu. Bản xem trước hết hạn/lịch sử thay đổi là lỗi xác định rollback: giữ form và yêu cầu người dùng chủ động xem lại; không tự nhận bản mới. Lệnh đã commit replay theo quyền đọc hiện tại trước điều kiện ca, hạn token hoặc quyền ghi.
+
+Biên bản kiểm kê/chốt mới có snapshot doanh thu bán gốc, đảo, trả, chênh lệch giá và doanh thu thuần, chỉ trả cho người có sales.view tại điểm. Doanh thu xử lý thuộc ca ghi chứng từ hiện tại, kể cả trả đơn thuộc ca trước, nên doanh thu thuần có thể âm. Nguồn server được đóng băng tại Begin; PRICE không có movement vẫn nằm trong tập nguồn. Snapshot cũ thiếu revenue_totals được giữ nguyên, không tính lại hoặc bổ sung lịch sử. B08 chưa có producer thông báo nhận trả/điều chỉnh giá; phần thông báo trả hàng và tài chính thuộc B16. Scheduler tiếp tục xử lý các producer đã có; chưa có native push production.
+
+Kiểm tra MySQL test biệt lập và chạy tuần tự theo cơ chế khóa DB của dự án:
+
+```sh
+CRM_SCHEMA_PROFILE=core ../scripts/php.sh artisan test tests/Feature/Core/SaleReturns
+CRM_SCHEMA_PROFILE=full ../scripts/php.sh artisan test tests/Feature/Core/SaleReturns
+CRM_SCHEMA_PROFILE=core ../scripts/php.sh artisan test tests/Concurrency/Core/SaleReturns
+CRM_SCHEMA_PROFILE=full ../scripts/php.sh artisan test tests/Concurrency/Core/SaleReturns
+```
+
+Các lệnh là hướng dẫn vận hành; kết quả Feature/concurrency/browser thực tế được ghi riêng trong bằng chứng nghiệm thu. Không suy trạng thái PASS từ OpenAPI hay nội dung hướng dẫn.
+
+
+## B09 — Điều chuyển giữa các điểm
+
+Chạy migration core M07 `2026_12_02_170000_create_transfer_tables.php` bằng `artisan migrate --path=database/migrations/core`. Migration bổ sung chứng từ điều chuyển, TRANSIT theo chuyến và phần vật lý kiểm kê; không dùng một Site giả để thay TRANSIT. `down` từ chối nếu có lịch sử nghiệp vụ cần giữ. Sao lưu trước thay đổi schema trên dữ liệu thật; không xóa chứng từ hoặc ledger để làm rollback đi qua.
+
+Mở `/crm/transfers` tại điểm đang làm việc. Bộ lọc hướng đi/đến và trạng thái chỉ trong điểm được phân công. Từ nguồn, lập nháp với điểm đích active khác nguồn, đúng lô SELLABLE và kg net dự kiến. Nháp không giữ hoặc trừ tồn, còn được sửa/hủy theo phiên bản. Kiểm tra rồi xác nhận xuất mới giảm SITE nguồn và tăng TRANSIT của chuyến; đích chưa tăng tồn. Lô và FIFO gốc giữ nguyên.
+
+| Thao tác | Quyền hiện tại tại đầu thao tác | Điều kiện ghi mới |
+|---|---|---|
+| Lập/sửa/hủy nháp | transfers.view + transfers.create; chọn lô cần stock.view | Nguồn được phân công, nháp đúng version; tạo/sửa chọn đích active khác nguồn |
+| Xuất chuyển | transfers.view + transfers.create + stock.view ở nguồn | Nguồn READY, ca OPEN/STOCK_ONLY, token và version đúng; đích active, không buộc đích cùng kỳ/OPEN |
+| Nhận một đợt | transfers.view + transfers.receive ở đích | Đích READY, ca OPEN/STOCK_ONLY; đúng phiếu/version, mã lần cân và token |
+| Báo kiểm xong | transfers.view + transfers.receive ở đích | Kiểm toàn bộ chuyến, lý do bắt buộc, đúng version/ca; tạo biên bản và SHORT, không movement |
+| Hao hụt vận chuyển | transfers.view + transfers.reconcile + wastage.create ở đầu chịu trách nhiệm | Đầu nguồn hoặc đích đang chọn có ca OPEN; SHORT đang mở đúng dòng, kg không vượt phần thiếu/TRANSIT tự do, lý do WASTE active |
+
+Một lần cân là một dòng cho mỗi dòng lô gốc. Nhập `declared_qty` một lần rồi phân bổ tối đa một phần SELLABLE và một phần HOLD. Tổng phân bổ là lượng được ghi nhận; phần cân vượt lượng này là EXCESS cần vị trí giữ riêng và lý do. Không tự giảm số cân, tự nhận hết vào HOLD hoặc tạo nguồn mua mới. Ví dụ xuất20kg, cân21kg, nhận12 SELLABLE và8 HOLD: SITE đích tăng20kg, EXCESS1kg vẫn ngoài tồn đã ghi sổ. `receipt_ref` giữ nguyên cho đúng lần cân, kể cả khi tra/gửi lại yêu cầu.
+
+Báo kiểm xong có thể đánh dấu cùng lần nhận cuối hoặc dùng màn hình riêng khi không nhận thêm. Nếu còn TRANSIT phải ghi căn cứ phần thiếu; thao tác tạo SHORT và giữ hàng trong TRANSIT. Chỉ chứng từ nhận bổ sung hoặc hao hụt đã xác minh mới làm giảm phần thiếu. Hao hụt vận chuyển giảm TRANSIT, không trừ kho SITE lần nữa. Mở `/crm/transfer-discrepancies` để xem nguồn khai báo, lượng chưa xử lý và liên kết chứng từ đã giải thích.
+
+Tại kiểm kê, `physical_lots` tách kg vật lý, lượng quan sát chưa xác minh phải loại trừ và xác nhận đã giữ riêng. Server lấy lượng loại trừ từ nguồn cố định tại Begin, tự tính kg đối chiếu sổ. Book20kg và quan sát1kg, cân vật lý21kg thì actual20kg, không adjustment+1kg. Không nhận field excluded/source từ client. Không nhận diện hoặc giữ riêng được phần quan sát thì tiếp tục nháp để làm rõ; không dùng checkbox để bỏ nguồn. Biên bản cũ thiếu phần này giữ nguyên dữ liệu cũ.
+
+API: GET `/transfer-options?site_id=...`, GET/POST `/transfers`, GET/PATCH `/transfers/{transfer}`, POST `/cancel`, `/dispatch/preview`, `/dispatch`, `/receipts/preview`, `/receipts`, `/inspections`, `/transit-wastes/preview`, `/transit-wastes` dưới phiếu; GET `/transfer-discrepancies` và `/{discrepancy}`. Tất cả dưới `/api/v1`, cần PAT/AuthDevice. Query list cần site_id; body/query từ chối field lạ. Kg là chuỗi tối đa3 chữ số thập phân, boolean đúng kiểu. Preview không ghi dữ liệu, token300giây gắn actor/phiếu/đầu/ca/version/phân bổ và nguồn.
+
+Tra kết quả theo 7 operation: `transfers.create`, `transfers.update`, `transfers.cancel`, `transfers.dispatch`, `transfers.receipt.post`, `transfers.inspection.complete`, `transfers.transit-waste.post`. Idempotency-Key hoặc body.request_key phải giống chính xác nếu có cả hai. UI kiểm tra trước, đóng băng input/key/ref rồi mới ghi. Khi mất phản hồi, giữ nguyên yêu cầu và dùng “Tra kết quả” hoặc “Thử lại cùng nội dung”; lookup404 chưa chứng minh chưa ghi. Quyền đọc hiện tại cho replay đã commit dù quyền ghi bị thu hồi hoặc ca/điểm làm việc đổi. Lệnh mới vẫn kiểm đúng đầu đang chọn, ca và quyền ghi. Cần đọc lại/xem lại chủ động sau lỗi version/token đã xác định.
+
+Thông báo thật `transfer.dispatched`, `transfer.received`, `transfer.discrepancy` ghi outbox cùng transaction nghiệp vụ. Người nhận được chụp theo assignment/quyền nguồn hiện tại; worker và mở link kiểm lại quyền/TTL/tùy chọn. Link chỉ mở phiếu/chênh lệch để xem; không tự nhận hoặc ghi hao hụt. Người được phân công sau không nhận lịch sử cũ. Payload push không có kg, giá vốn, NCC, ghi chú hoặc manifest. Gateway fake kiểm chứng đường đi máy chủ; FCM/APNs native chưa nghiệm thu.
+
+Kiểm tra trên database test biệt lập, mỗi database chỉ một process; chạy từ backend:
+
+```sh
+CRM_SCHEMA_PROFILE=core ../scripts/php.sh artisan test tests/Feature/Core/Transfers
+CRM_SCHEMA_PROFILE=full ../scripts/php.sh artisan test tests/Feature/Core/Transfers
+```
+
+Dusk `crm-b09` có luồng native draft/xuất/nhận tách tình trạng, mất body sau commit và kiểm xong/hao hụt riêng. Dùng helper browser theo mục kiểm thử ở trên, trên database/account browser riêng sau khi PHPUnit đã dừng. Các lệnh là hướng dẫn, không phải bằng chứng đã PASS. Kết quả và giới hạn native input phải ghi riêng; API/Livewire không thay nghiệm thu browser hoặc iPad native. B10 (trả điều chuyển) và Flutter tiếp tục theo cổng trong plan.

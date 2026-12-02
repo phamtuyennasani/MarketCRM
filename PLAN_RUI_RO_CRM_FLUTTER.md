@@ -1,0 +1,285 @@
+# Plan rủi ro CRM và Flutter
+
+> Tài liệu này rà soát các mâu thuẫn, điểm chưa hợp lý và rủi ro triển khai trong `PLAN_CRM_FLUTTER.md` phiên bản 1.3 ngày 02/12/2026.
+>
+> Mục đích là tạo danh sách rủi ro để xử lý trước khi viết migration, API, giao diện CRM và ứng dụng Flutter. Đây là tài liệu quản trị rủi ro, không thay thế đặc tả nghiệp vụ gốc.
+
+## 1. Tóm tắt điều hành
+
+Plan gốc có nền tảng nghiệp vụ tốt ở các phần FIFO, sổ kho bất biến, chống ghi trùng, điều chuyển giữ mã lô, kỳ ca dùng chung và phân biệt doanh thu với tiền thực thu. Tuy vậy, một số điểm nếu đem triển khai ngay có thể dẫn đến sai phạm vi, số dư không đối chiếu được hoặc phải sửa lại mô hình dữ liệu giữa chừng.
+
+Các rủi ro ưu tiên cao nhất là: phạm vi chốt ca và quỹ giữa phần 1 và phần 2 chưa tách rõ; giá vốn có thể thay đổi sau khi chốt nhưng chưa xác định snapshot; nghiệp vụ trả điều chuyển chưa có chứng từ và API hoàn chỉnh; công nợ cộng dồn khiến xử lý hàng trả phụ thuộc phán đoán của admin; nguồn chuẩn của sổ tiền mặt chưa được xác định; và trạng thái thanh toán của đơn chưa được mô hình hóa đầy đủ.
+
+Không nên bắt đầu lập trình toàn bộ trước khi các rủi ro P0 được quyết định và chuyển thành ràng buộc dữ liệu, trạng thái chứng từ, API contract và kịch bản nghiệm thu.
+
+## 2. Thang mức độ
+
+| Mức | Ý nghĩa | Cách xử lý |
+|---|---|---|
+| P0 - Chặn triển khai | Có thể làm sai tồn, tiền, công nợ hoặc khiến hai phần của hệ thống hiểu khác nhau | Phải quyết định trước migration/API đầu tiên |
+| P1 - Cao | Có thể gây sai báo cáo, khó đối soát hoặc phải sửa mô hình khi vận hành | Phải có thiết kế và test trước pilot |
+| P2 - Trung bình | Có thể gây lỗi vận hành, trải nghiệm hoặc tăng chi phí bảo trì | Hoàn tất trước khi mở rộng 4 điểm |
+| P3 - Thấp | Cải tiến hoặc tài liệu hóa, chưa chặn MVP | Đưa vào backlog có thời hạn |
+
+## 3. Danh sách rủi ro tổng hợp
+
+| ID | Rủi ro | Mức | Nhóm | Trạng thái |
+|---|---|---:|---|---|
+| R-001 | Phần 1 yêu cầu chốt quỹ dù phần 2 mới có quỹ | P0 | Phạm vi/ca | Chưa xử lý |
+| R-002 | Biên bản chốt ca và giá vốn cập nhật sau chốt chưa có quy tắc snapshot | P0 | Báo cáo/giá vốn | Chưa xử lý |
+| R-003 | Trả điều chuyển có trong công thức nhưng thiếu chứng từ và API | P0 | Điều chuyển | Chưa xử lý |
+| R-004 | Công nợ cộng dồn không tự xác định được phần tiền của đơn trả hàng | P0 | Công nợ/trả hàng | Chưa xử lý |
+| R-005 | Nguồn chuẩn của sổ tiền mặt và cách chống đếm hai lần chưa đủ rõ | P0 | Thanh toán/quỹ | Chưa xử lý |
+| R-006 | Trạng thái thanh toán của đơn chưa được mô hình hóa riêng | P1 | Dữ liệu/API | Chưa xử lý |
+| R-007 | Thiếu ràng buộc điều kiện giữa loại phiếu và dữ liệu liên quan | P1 | Dữ liệu | Chưa xử lý |
+| R-008 | Kỳ ca và ca chưa có đầy đủ quy tắc chống chồng lấn/trùng | P1 | Ca/báo cáo | Chưa xử lý |
+| R-009 | Các trường tài chính trả hàng có thể lệch nhau | P1 | Trả hàng | Chưa xử lý |
+| R-010 | Đối soát điều chuyển phức tạp và khó thao tác thực tế | P1 | Điều chuyển/vận hành | Chưa xử lý |
+| R-011 | Tồn đầu kỳ chưa rõ phạm vi khóa theo từng điểm | P1 | Dữ liệu chuyển đổi | Chưa xử lý |
+| R-012 | Hạn bổ sung giá chưa quy định rõ ngày lịch và múi giờ | P1 | Giá vốn/thời gian | Chưa xử lý |
+| R-013 | Offline lưu dữ liệu khách trên thiết bị nhưng thiếu chính sách bảo vệ | P1 | Bảo mật/mobile | Chưa xử lý |
+| R-014 | Ước lượng phần 1 quá lạc quan so với phạm vi | P1 | Tiến độ | Chưa xử lý |
+| R-015 | Phần 1 và phần 2 trộn lẫn trong cùng đặc tả | P2 | Tài liệu/phạm vi | Cần tách tài liệu |
+| R-016 | Thiếu trạng thái và ràng buộc chi tiết cho chứng từ thanh toán | P2 | Thanh toán | Chưa xử lý |
+| R-017 | Thiếu quy tắc kỳ ca khi điểm mở muộn, đóng muộn hoặc bỏ ca | P2 | Vận hành/báo cáo | Chưa xử lý |
+| R-018 | Kiểm thử giá nhập sau 2 ngày và các phiên bản định giá chưa có cách mô phỏng | P2 | Kiểm thử | Chưa xử lý |
+
+## 4. Chi tiết rủi ro
+
+### R-001 — Phạm vi chốt ca và quỹ bị trộn giữa phần 1 và phần 2
+
+**Tham chiếu:** mục 1, mục 10 và mục 24.11 của plan gốc.
+
+**Mô tả:** Phần 1 chưa bao gồm thu tiền và quỹ, nhưng mục 10 lại nói MVP chặn mở ca mới khi ca cũ chưa hoàn tất chốt kho và quỹ. Mục 24.11 sau đó mới mô tả phiên quỹ và bàn giao tiền.
+
+**Tác động:** Backend không biết `close shift` của phần 1 cần kiểm tra những gì. Nếu triển khai theo cách hiểu phần 2, phần 1 sẽ bị phụ thuộc vào bảng quỹ chưa tồn tại. Nếu triển khai theo cách hiểu phần 1, khi bật phần 2 có thể phải thay đổi state machine của ca.
+
+**Dấu hiệu phát hiện:** Không xác định được điều kiện tối thiểu để `POST /shifts/{id}/close` thành công trong từng phiên bản.
+
+**Mức:** P0.
+
+**Điều kiện đóng rủi ro:** Đặc tả riêng state machine chốt ca phần 1 và phần 2; có test cho cả hai chế độ.
+
+### R-002 — Giá vốn thay đổi sau chốt nhưng snapshot báo cáo chưa rõ
+
+**Tham chiếu:** mục 6, mục 10, mục 11 và mục 24.6.
+
+**Mô tả:** Giá nhập có thể được bổ sung hoặc sửa sau khi ca đã khóa. Plan đồng thời nói biên bản chốt ca không thay đổi và báo cáo giá vốn lịch sử dùng giá chốt mới nhất.
+
+**Tác động:** Cùng một ca có thể có hai lãi gộp khác nhau mà không biết đâu là số tại thời điểm chốt, đâu là số tính lại. Người vận hành có thể coi báo cáo sau đối soát là số đã được chốt.
+
+**Dấu hiệu phát hiện:** Không có khái niệm rõ ràng về `cost_as_of`, `cost_snapshot_version` hoặc chế độ báo cáo giá vốn tại thời điểm khóa ca.
+
+**Mức:** P0.
+
+**Điều kiện đóng rủi ro:** Quy định biên bản đóng ca có hoặc không chứa giá vốn; nếu có thì lưu phiên bản giá; nếu không thì tất cả màn hình phải gắn nhãn “tính lại sau đối soát”.
+
+### R-003 — Trả điều chuyển chưa có chứng từ hoàn chỉnh
+
+**Tham chiếu:** mục 8, mục 9, mục 15 và mục 16.
+
+**Mô tả:** Plan có sự kiện trả điều chuyển và công thức giảm hàng đang chuyển bằng lượng trả về nguồn, nhưng chưa có bảng, trạng thái và endpoint riêng cho nghiệp vụ này. `transfer_resolutions` mới được mô tả chung.
+
+**Tác động:** Không thể bảo đảm hàng TRANSIT giảm đúng một lần, nguồn chỉ tăng sau khi xác nhận nhận lại, và hai điểm cùng tham chiếu cùng một lần trả.
+
+**Mức:** P0.
+
+**Điều kiện đóng rủi ro:** Chọn mô hình chứng từ trả điều chuyển riêng hoặc mở rộng `transfer_resolutions` với loại xử lý, người gửi, người nhận, ca hai đầu, lượng gửi trả, lượng nhận lại và trạng thái idempotent.
+
+### R-004 — Công nợ cộng dồn làm xử lý trả hàng phụ thuộc admin
+
+**Tham chiếu:** mục 24.1, 24.2, 24.3 và 24.12.
+
+**Mô tả:** Khoản thu nợ không được phân bổ về đơn cũ. Khi khách trả một đơn, admin phải tự xác nhận phần đã thanh toán để hoàn tiền và phần chưa thanh toán để giảm nợ.
+
+**Tác động:** Hệ thống không thể tự kiểm chứng phần giảm nợ có thuộc đúng đơn hay không. Hai người có thể đưa ra kết quả khác nhau cho cùng một lịch sử thu nợ.
+
+**Mức:** P0.
+
+**Điều kiện đóng rủi ro:** Bắt buộc căn cứ, ghi chú và người duyệt; có giới hạn theo số nợ ghi nhận tại lần mua; có báo cáo các quyết định thủ công; không cho tự động hoàn tất khi thiếu bằng chứng.
+
+### R-005 — Nguy cơ đếm tiền hai lần giữa phiếu thu và sổ quỹ
+
+**Tham chiếu:** mục 24.5, 24.6, 24.8 và 24.11.
+
+**Mô tả:** Plan có `payment_receipts`, `receipt_components` và `cash_events`, đồng thời yêu cầu báo cáo không cộng trùng. Nhưng chưa xác định rõ bảng nào là nguồn chuẩn cho từng loại báo cáo.
+
+**Tác động:** Có thể cộng phiếu thu rồi cộng lại `cash_events`, hoặc vừa dùng phiên bản phiếu có hiệu lực vừa cộng chênh lệch sửa sai lần nữa.
+
+**Mức:** P0.
+
+**Điều kiện đóng rủi ro:** Quy định `payment_receipts` là nguồn nghiệp vụ, `cash_events` là sổ tiền mặt; mỗi dòng tiền chỉ sinh một cash event; tài liệu hóa công thức báo cáo và kiểm thử đối chiếu.
+
+### R-006 — Trạng thái thanh toán của đơn chưa tách rõ trong mô hình
+
+**Tham chiếu:** mục 7, mục 15 và mục 24.8.
+
+**Mô tả:** Plan yêu cầu trạng thái đơn và trạng thái thu tiền độc lập, nhưng bảng `sales` chưa có trạng thái thanh toán và chưa có entity settlement có state machine hoàn chỉnh.
+
+**Tác động:** Khó lọc đơn chưa trả, trả một phần, đã trả đủ và khách lẻ; dễ suy luận khác nhau giữa CRM, Flutter và báo cáo.
+
+**Mức:** P1.
+
+**Điều kiện đóng rủi ro:** Thêm `payment_status` hoặc bảng settlement chính thức với các trạng thái và lịch sử chuyển trạng thái.
+
+### R-007 — Thiếu ràng buộc điều kiện giữa loại phiếu và dữ liệu
+
+**Tham chiếu:** mục 15 và mục 24.8.
+
+**Mô tả:** Một số quy tắc mới chỉ nằm trong văn bản: khách sỉ phải có khách hàng; `DEBT_COLLECTION` phải có khách và không có đơn; khách lẻ không được phát sinh nợ; `CHECKOUT` phải gắn đúng đơn.
+
+**Tác động:** Dữ liệu không hợp lệ có thể được tạo qua API dù giao diện không cho phép.
+
+**Mức:** P1.
+
+**Điều kiện đóng rủi ro:** Bổ sung validation máy chủ, constraint cơ sở dữ liệu nếu phù hợp và bộ test lỗi 422/409.
+
+### R-008 — Kỳ ca và ca chưa có đầy đủ ràng buộc chống trùng
+
+**Tham chiếu:** mục 10, mục 15 và mục 24.11.
+
+**Mô tả:** Plan quy định một ca hoạt động hoặc kiểm kê tại một điểm, nhưng chưa nói rõ kỳ ca có được chồng lấn không, một điểm có thể có nhiều ca trong cùng kỳ không, hoặc một ca có được mở lại sau khi đóng hay không.
+
+**Tác động:** Báo cáo theo kỳ có thể đếm trùng hoặc bỏ sót; giao dịch có thể gắn vào ca không còn hợp lệ.
+
+**Mức:** P1.
+
+**Điều kiện đóng rủi ro:** Đặc tả state machine của `business_periods` và `shifts`, unique/exclusion constraint, quy tắc mở lại và quy tắc xử lý điểm bỏ ca.
+
+### R-009 — Các trường tài chính trả hàng có thể lệch nhau
+
+**Tham chiếu:** mục 24.8 và mục 24.12.
+
+**Mô tả:** `return_financial_resolutions` lưu cả phần xác nhận đã trả/chưa trả và phần hoàn tiền/giảm nợ, nhưng chưa có ràng buộc bắt buộc hai cặp này bằng nhau.
+
+**Tác động:** Có thể tạo nghĩa vụ hoàn hoặc giảm nợ khác với quyết định admin đã xác nhận.
+
+**Mức:** P1.
+
+**Điều kiện đóng rủi ro:** Áp dụng ràng buộc `refund_amount = confirmed_paid_amount`, `debt_cancel_amount = confirmed_unpaid_amount` và tổng bằng `return_value`.
+
+### R-010 — Đối soát điều chuyển khó thao tác và khó đào tạo
+
+**Tham chiếu:** mục 8, đặc biệt ví dụ ghi xuất 20 kg nhưng thực tế gửi 21 kg.
+
+**Mô tả:** Quy trình sửa có thể phải hoàn điều chỉnh cũ, xuất bổ sung, nhận bổ sung và phân loại lại chênh lệch.
+
+**Tác động:** Nhân viên dễ thao tác sai thứ tự; người vận hành khó hiểu tại sao có nhiều chứng từ kỹ thuật cho một chênh lệch vật lý.
+
+**Mức:** P1.
+
+**Điều kiện đóng rủi ro:** Tạo một workflow đối soát có hướng dẫn từng bước, trạng thái chờ, quyền xác nhận hai đầu và nhật ký liên kết tự động.
+
+### R-011 — Tồn đầu kỳ chưa rõ khóa theo từng điểm
+
+**Tham chiếu:** mục 4, mục 15 và mục 24.9.
+
+**Mô tả:** Plan nói OPENING phải được ghi trước khi điểm bắt đầu vận hành, nhưng chưa phân biệt khóa khởi tạo toàn hệ thống với khóa khởi tạo từng điểm.
+
+**Tác động:** Một điểm đã vận hành có thể vô tình bị chặn do điểm khác chưa nhập tồn, hoặc ngược lại có thể nhập OPENING lần hai cho cùng điểm.
+
+**Mức:** P1.
+
+**Điều kiện đóng rủi ro:** Dùng khóa theo `site_id`, trạng thái go-live riêng từng điểm và constraint chỉ một chứng từ OPENING hợp lệ cho mỗi nguồn/lô/điểm.
+
+### R-012 — Hạn bổ sung giá chưa rõ quy tắc ngày và múi giờ
+
+**Tham chiếu:** mục 2, mục 6 và mục 18.
+
+**Mô tả:** Timestamp lưu UTC nhưng hạn giá tính theo “ngày nhận cộng 2 ngày theo lịch”.
+
+**Tác động:** Lô nhận gần nửa đêm có thể bị xác định ngày có giá khác nhau giữa backend, CRM và Flutter.
+
+**Mức:** P1.
+
+**Điều kiện đóng rủi ro:** Tính hạn từ ngày nghiệp vụ UTC+7, lưu ngày nguồn và công thức/cấu hình đã dùng; không suy ra lại từ timestamp khi báo cáo.
+
+### R-013 — Dữ liệu offline trên Flutter chưa có chính sách bảo vệ đầy đủ
+
+**Tham chiếu:** mục 13, mục 14 và mục 18.
+
+**Mô tả:** SQLite lưu nháp và dữ liệu đọc gần nhất, có thể bao gồm khách hàng, số điện thoại, giá bán và tồn, nhưng chưa có quy định mã hóa, xóa khi đăng xuất hoặc xử lý thiết bị mất.
+
+**Tác động:** Rò rỉ thông tin khách hàng và dữ liệu vận hành; dữ liệu người dùng cũ có thể còn trên thiết bị dùng chung.
+
+**Mức:** P1.
+
+**Điều kiện đóng rủi ro:** Mã hóa database hoặc dữ liệu nhạy cảm, secure storage cho khóa, xóa/khóa dữ liệu khi logout hoặc thu hồi thiết bị, và test đổi tài khoản trên cùng máy.
+
+### R-014 — Tiến độ phần 1 có nguy cơ không thực tế
+
+**Tham chiếu:** mục 19 và mục 20.
+
+**Mô tả:** 10–14 tuần bao gồm nhiều nghiệp vụ có tính sổ cái và đồng thời cao, cùng 60 kịch bản nghiệm thu. Phần điều chuyển, báo cáo và offline được ước lượng ngắn.
+
+**Tác động:** Dễ cắt giảm kiểm thử hoặc giao một hệ thống chưa đủ an toàn cho dữ liệu tồn.
+
+**Mức:** P1.
+
+**Điều kiện đóng rủi ro:** Chia pilot thành các mốc có thể chạy được, đánh giá lại sau vertical slice đầu tiên và không coi tất cả AC là cùng mức ưu tiên.
+
+### R-015 — Phần 1 và phần 2 trộn trong cùng plan
+
+**Tham chiếu:** mục 1, mục 7, mục 10, mục 11 và mục 24.
+
+**Mô tả:** Quy tắc phần 2 xuất hiện xen kẽ trong nhiều mục phần 1.
+
+**Tác động:** Developer có thể triển khai thanh toán trước khi nền tảng kho ổn định hoặc hiểu sai điều kiện hoàn tất MVP.
+
+**Mức:** P2.
+
+**Điều kiện đóng rủi ro:** Giữ plan tổng quan, đồng thời tách thành đặc tả phần 1, đặc tả phần 2 và tài liệu giao diện chung.
+
+### R-016 — Thiếu state machine chi tiết cho thanh toán, sửa phiếu và hoàn tiền
+
+**Tham chiếu:** mục 24.5, 24.8, 24.11 và 24.12.
+
+**Mô tả:** Các trạng thái như nháp, đã nhận, đã ghi sổ, chờ sửa, chờ hoàn, đã duyệt và đã chi được nhắc đến nhưng chưa có bảng chuyển trạng thái và điều kiện chuyển đầy đủ.
+
+**Tác động:** Có thể cho chi hoàn trước duyệt, đóng ca khi giao dịch còn pending hoặc sửa cùng một phần nhiều lần.
+
+**Mức:** P2.
+
+**Điều kiện đóng rủi ro:** Viết state diagram và bảng transition cho payment receipt, return resolution, refund obligation, cash session và cash handover.
+
+### R-017 — Thiếu quy tắc vận hành cho điểm mở/đóng không đồng nhất
+
+**Tham chiếu:** mục 2, mục 10, mục 11 và mục 21.
+
+**Mô tả:** Bốn điểm có giờ mở đóng khác nhau nhưng chưa có quy tắc đầy đủ cho điểm mở muộn, đóng muộn, bỏ kỳ hoặc chưa chốt khi toàn hệ thống xem báo cáo.
+
+**Tác động:** Người dùng có thể hiểu “toàn chợ đã chốt” trong khi một điểm chưa chốt hoặc đang có dữ liệu chờ xử lý.
+
+**Mức:** P2.
+
+**Điều kiện đóng rủi ro:** Báo cáo phải hiển thị trạng thái từng điểm; quy định rõ `NOT_OPENED`, `OPEN`, `COUNTING`, `CLOSED`, `PENDING_HANDOVER` và ảnh hưởng của từng trạng thái.
+
+### R-018 — Kiểm thử thời gian và định giá chưa có cơ chế mô phỏng
+
+**Tham chiếu:** mục 6, mục 19 và mục 20.
+
+**Mô tả:** Nhiều test phụ thuộc việc chờ hai ngày hoặc chạy job cập nhật giá vốn, nhưng chưa có yêu cầu clock abstraction, seed dữ liệu hoặc cách chạy job tại thời điểm giả lập.
+
+**Tác động:** Không kiểm thử đáng tin cậy hạn giá, báo cáo giá vốn và việc job chạy lại không ghi đè phiên bản mới.
+
+**Mức:** P2.
+
+**Điều kiện đóng rủi ro:** Dùng clock injectable trong backend, dữ liệu test có ngày cố định và test job idempotent theo phiên bản giá.
+
+## 5. Rủi ro không nên giải quyết bằng giao diện
+
+Các vấn đề sau phải được bảo vệ ở backend và database, không chỉ ẩn nút trên màn hình: chốt quỹ và ca; giới hạn số lượng trả/đảo; số dư công nợ không âm; một lần nhận hoặc trả điều chuyển; một lần chi hoàn; idempotency; phiên bản preview; khóa đồng thời; quyền theo điểm; và phân loại khách sỉ/khách lẻ.
+
+## 6. Điều kiện trước khi bắt đầu migration
+
+Trước migration đầu tiên cần có quyết định được ký xác nhận cho: state machine ca và quỹ; snapshot giá vốn; mô hình trả điều chuyển; mô hình settlement; nguồn chuẩn của cash ledger; giới hạn công nợ khi trả hàng; quy tắc kỳ ca; và khóa OPENING theo từng điểm.
+
+## 7. Điều kiện trước pilot hai điểm
+
+Pilot chỉ nên bắt đầu khi các luồng sau đã có test tự động và đối chiếu sổ: nhận hai lần tạo hai lô; bán FIFO qua hai lô; xuất và nhận điều chuyển; nhận thiếu; xử lý trả nguồn; bổ sung giá sau thời hạn; chốt ca phần 1; và gửi lại cùng mã yêu cầu sau mất phản hồi.
+
+Phần thanh toán chỉ nên pilot sau khi các test thu lúc bán, thu nợ, sửa phiếu, trả hàng có phần đã trả/chưa trả, chi hoàn và bàn giao quỹ đều đối chiếu được với sổ nguồn.
+
+## 8. Tiêu chí chấp nhận việc đóng rủi ro
+
+Một rủi ro chỉ được đánh dấu đã đóng khi có đủ ba thứ: quyết định nghiệp vụ được ghi trong đặc tả; ràng buộc hoặc xử lý ở backend/database; và ít nhất một test tự động hoặc test nghiệm thu chứng minh kết quả.
