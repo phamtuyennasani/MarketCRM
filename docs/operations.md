@@ -85,6 +85,18 @@ Starter được lấy từ nhánh dev-main chính thức tại commit `b5cff47d
 
 `scripts/php.sh` chọn PHP 8.4, thử `php84` khi `php` trên PATH khác major/minor. Có thể đặt `CRM_PHP_BINARY` thành PHP executable 8.4 của máy; wrapper từ chối phiên bản khác. Workflow thủ công setup PHP 8.4 nên dùng `php` trực tiếp. Các helper shell cần Bash trên macOS/Linux/WSL; đường dẫn repository được tính từ vị trí script, không phụ thuộc thư mục clone hoặc tên tài khoản.
 
+Nếu đã đặt `DEBUGBAR_ENABLED=true` nhưng Debugbar chưa xuất hiện, kiểm tra cả `APP_ENV=local`, `APP_DEBUG=true` và package discovery. Package có trong `vendor/` chưa bảo đảm cache `bootstrap/cache/packages.php` đã nạp provider. Chạy từ repository bằng PHP 8.4:
+
+```sh
+cd backend
+../scripts/php.sh -v
+../scripts/php.sh artisan package:discover
+../scripts/php.sh artisan config:clear
+../scripts/php.sh artisan route:list --path=_debugbar
+```
+
+Nếu dùng PowerShell/FlyEnv, gọi executable PHP 8.4 của máy cho các lệnh Artisan trên; kiểm tra `php -v` trước khi dùng tên `php` trên PATH. PHP 8.3 sẽ bị Composer platform check chặn trước khi Artisan chạy. Không bỏ qua platform check. Khi đã nạp đúng, có năm route `_debugbar`, trang HTML có mã khởi tạo Debugbar và hai asset CSS/JavaScript trả HTTP200. Debugbar4.4.5 không bật trong `testing`/`production` và không chèn thanh công cụ vào JSON. [Kiểm chứng và cách sửa local 04/12/2026](evidence/DEBUGBAR-20261204.md); [package discovery của Laravel](https://laravel.com/php/docs/13.x/packages#package-discovery).
+
 Từ thư mục gốc repository:
 
 ```sh

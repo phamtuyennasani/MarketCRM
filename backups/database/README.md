@@ -14,12 +14,12 @@ Quy định áp dụng từ 03/12/2026. Thư mục hiện chỉ giữ bộ mới
 
 | File | Nội dung |
 |---|---|
-| [marketcrm_dev-20261203T174125Z.sql](marketcrm_dev-20261203T174125Z.sql) | **Mới nhất — schema chung**, UTC03/12/2026 lúc17:41:25, MySQL9.6.0/native FK ON,118 bảng/304 dòng/29 migration, 486296 bytes |
-| [marketcrm_dev-20261203T174125Z.manifest.json](marketcrm_dev-20261203T174125Z.manifest.json) | SHA-256 SQL, fingerprint schema/dữ liệu, canonical và kiểm chứng restore |
+| [marketcrm_dev-20261203T183354Z.sql](marketcrm_dev-20261203T183354Z.sql) | **Mới nhất — kiểm tra Debugbar local**, UTC03/12/2026 18:33:54, MySQL9.6.0/native FK ON,118 bảng/281 dòng/29 migration, 468609 bytes |
+| [marketcrm_dev-20261203T183354Z.manifest.json](marketcrm_dev-20261203T183354Z.manifest.json) | SHA-256 SQL, fingerprint schema/dữ liệu, canonical và kiểm chứng restore |
 
-Ứng dụng chỉ có một schema đầy đủ, không còn cấu hình core/full; `CRM_PAYMENTS_ENABLED=true`. SHA-256 SQL `beb08220f6f308e2c8baa0282c8aeedfefa0881fe8d1ceb505fc504e96c915a4`. Bản SQL đã khôi phục riêng: toàn bộ canonical/schema/data/constraints/objects khớp,446FK/206CHECK đạt,0orphan/vi phạm, scope1104statements PASS. [Biên bản schema chung](../../docs/evidence/DATABASE-single-schema-20261204.md).
+Ứng dụng dùng schema chung; `CRM_PAYMENTS_ENABLED=true`. SHA-256 SQL `b654fb4cff8e96a0061a83fa1a9006139a7b726b975d2f22a89cd80a321e6cb0`. Bản SQL đã khôi phục vào database riêng: canonical/schema/data/constraints/objects khớp snapshot nguồn,446FK/206CHECK đạt,0orphan/vi phạm. Nguồn giữ nguyên trong lúc dump; đến khi restore xác minh xong, nguồn không đổi. Backup phản ánh thời điểm snapshot. Đích cùng credential tạm đã dọn.
 
-Đợt sửa code không ghi database nguồn; fingerprint cuối khớp mốc đầu. Snapshot này cập nhật dữ liệu phiên khách đã thay đổi kể từ backup trước. Chỉ giữ bộ mới nhất sau xác minh. Bộ trước ở [commit d197ed4](https://github.com/phamtuyennasani/MarketCRM/tree/d197ed42c9eb663642d8ca46176e4e09e385bc97/backups/database); các bộ kho cũ còn trong lịch sử đã dẫn ở bằng chứng.
+Các bảng đổi so với snapshot trước: `sessions`. Các GET kiểm tra Debugbar tạo phiên khách; không có seed, migration hoặc ghi dữ liệu nghiệp vụ trong hạng mục. [Bằng chứng Debugbar](../../docs/evidence/DEBUGBAR-20261204.md). Bộ trước còn tại [commit ad42d11](https://github.com/phamtuyennasani/MarketCRM/tree/ad42d11cf0834b91174b07274fb026df06423e89/backups/database); chỉ dọn SQL/manifest cũ sau khi bộ mới đạt kiểm tra.
 
 ## Khôi phục
 

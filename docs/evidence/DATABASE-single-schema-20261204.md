@@ -25,7 +25,7 @@ Workflow duy nhất chỉ nhận `workflow_dispatch`, không còn trigger push/p
 
 Fingerprint dữ liệu phiên khách đã đổi so với snapshot của mốc trước, nên cập nhật backup một lần:
 
-- [SQL](../../backups/database/marketcrm_dev-20261203T174125Z.sql) / [manifest](../../backups/database/marketcrm_dev-20261203T174125Z.manifest.json),486296 bytes, SHA256 `beb08220f6f308e2c8baa0282c8aeedfefa0881fe8d1ceb505fc504e96c915a4`.
+- [SQL](https://github.com/phamtuyennasani/MarketCRM/blob/ad42d11cf0834b91174b07274fb026df06423e89/backups/database/marketcrm_dev-20261203T174125Z.sql) / [manifest](https://github.com/phamtuyennasani/MarketCRM/blob/ad42d11cf0834b91174b07274fb026df06423e89/backups/database/marketcrm_dev-20261203T174125Z.manifest.json),486296 bytes, SHA256 `beb08220f6f308e2c8baa0282c8aeedfefa0881fe8d1ceb505fc504e96c915a4`.
 - Native two-pass restore vào database trống riêng; raw SQL bất biến,FKchecks1, grouped FK và exact CHECK. Toàn bộ canonical/schema/data/constraints/objects khớp nguồn,446FK/206CHECK đạt, SQL scope1104statements PASS.
 - Nguồn sau đối soát khớp backup. Đích xác minh và credential tạm đã dọn. Chỉ sau PASS mới xóa bộ16:59:40 cũ; lịch sử còn tại [commit d197ed4](https://github.com/phamtuyennasani/MarketCRM/tree/d197ed42c9eb663642d8ca46176e4e09e385bc97/backups/database).
 

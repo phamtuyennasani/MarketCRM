@@ -2,6 +2,10 @@
 
 Căn cứ [plan nghiệp vụ1.9](../PLAN_CRM_FLUTTER.md) và [checklist kỹ thuật1.6](../PLAN_KY_THUAT_CRM_FLUTTER.md). Cập nhật 03/12/2026: **B01–B19 hoàn tất local; G-KHO và G-CRM DAT**. Flutter0/68 chưa bắt đầu; G-APP chưa đạt.
 
+## Sửa Debugbar local — 04/12/2026
+
+Đã xác nhận `.env` đúng nhưng cache package discovery thiếu provider Debugbar; không có route `_debugbar`. Chạy lại `artisan package:discover` bằng PHP8.4.28 khôi phục đủ năm route. GET `/login` trả200 và chứa mã khởi tạo Debugbar; CSS113549bytes và JavaScript194735bytes đều200. Lệnh `php` trên PATH dùng8.3.30, bị Composer platform check chặn, nên hướng dẫn vận hành yêu cầu chọn đúng PHP8.4. Không sửa source nghiệp vụ hoặc dependency; checklist giữ210/278. HTTP kiểm tra có ghi phiên khách, vì vậy cập nhật SQL/manifest và chỉ dọn bộ cũ sau khi khôi phục riêng đạt. [Bằng chứng và kết quả backup](evidence/DEBUGBAR-20261204.md).
+
 ## Thiết kế lại đăng nhập cho người quản lý sạp chợ, 04/12/2026
 
 Đã sửa mô tả trên layout xác thực chung thành “Chỉ tài khoản được cấp quyền mới có thể truy cập hệ thống.”, áp dụng cho đăng nhập và quên mật khẩu. Hướng dẫn xin tài khoản chuyển sang liên hệ quản trị viên để cấp quyền truy cập. Pint và kiểm tra source đạt; đây là sửa nội dung hiển thị, không thay logic phân quyền hoặc database, không backup SQL.

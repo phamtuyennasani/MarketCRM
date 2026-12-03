@@ -40,6 +40,8 @@ Mỗi bước lưu bằng chứng vào `docs/evidence/Bxx-YYYYMMDD-HHMM.md`, g�
 
 **Thống nhất database 04/12/2026:** code/config/công cụ chỉ còn một schema đầy đủ, bỏ lựa chọn core/full. Các module kho, thu chi/công nợ, hoàn tiền và báo cáo luôn được nạp; migration đã áp dụng và dữ liệu nguồn được giữ nguyên. [Bằng chứng kiểm tra và backup](docs/evidence/DATABASE-single-schema-20261204.md). Checklist vẫn 210/278.
 
+**Debugbar local 04/12/2026:** Đã tạo lại package discovery bằng PHP8.4.28, khôi phục provider/năm route Debugbar; `/login` có mã khởi tạo, CSS và JavaScript đều HTTP200. PHP mặc định trên PATH là8.3.30 và bị platform check chặn; dùng đúng PHP8.4 cho Artisan/Composer. [Bằng chứng và backup phiên khách](docs/evidence/DEBUGBAR-20261204.md). Giữ tổng checklist nghiệp vụ210/278.
+
 ## 1. Công nghệ và môi trường
 
 **Checkpoint lịch sử 03/12/2026:** Checklist **210/278**, CRM **210/210**. B01–B19 hoàn tất local; **G-KHO và G-CRM DAT**. [Nghiệm thu B19](docs/evidence/B19-crm-acceptance-20261203.md): 139 phần CRM/API đạt, hồi quy core 2.006/full 2.772 ID, browser WEB01–WEB12 đủ 46/46, restore core/full, OpenAPI0.19.0, API handoff và runbook đã kiểm. [Source và lineage](docs/evidence/assets/B19-regression-source-lineage.json) xác định đúng các lượt/target; không cộng trùng ID. Điểm tiếp theo **B20.01**; Flutter **0/68**, G-APP chưa đạt. Tiền thực mặc định tắt; database dev không migrate/reset/seed. [Tiến độ](docs/implementation-progress.md).
@@ -402,7 +404,7 @@ B01–B19 hoàn thiện toàn bộ CRM/API trước khi bắt đầu app. Các l
 - [x] **B01.06** Tạo CI PHP/MySQL, npm ci/build, Pint và browser smoke Dusk với Chrome/DB biệt lập theo đặc tả mục 5.4. Cài dependency từ lockfile, khóa phiên bản; thêm job full khi B13 bắt đầu.
 - [x] **B01.07** Định nghĩa Unit, Core, CoreConcurrency, Payments và PaymentsConcurrency trong phpunit.xml; Dusk cấu hình riêng. TestCase nạp migration theo profile và có crm:assert-test-database cùng guard trước reset ở hook test. Concurrency/browser dùng fixture đã commit, connection/process riêng.
 - [x] **B01.08** Tạo Bootstrap tests cho health, cấu hình MySQL, profile và đăng nhập CRM; Dusk smoke login/layout trên browser thật. Một suite chưa có test giữ trạng thái chưa có, không dùng kết quả rỗng để đánh dấu đạt.
-- [x] **B01.09** Ghi hướng dẫn clone sạch từ lockfile, URL mở CRM, bốn tiến trình web/Vite/worker/scheduler và cách chạy test tại đặc tả mục 1/5. Ghi cấu hình Herd nếu sử dụng. Để cấu hình native, signing và CI mobile ở B20.
+- [x] **B01.09** Ghi hướng dẫn clone sạch từ lockfile, URL mở CRM, bốn tiến trình web/Vite/worker/scheduler và cách chạy test tại đặc tả mục 1/5. Ghi cấu hình Herd nếu sử dụng. Để cấu hình native, signing và CI mobile ở B20. Bổ sung cách chọn PHP8.4 và tạo lại package discovery khi Debugbar local không xuất hiện; [kiểm chứng 04/12/2026](docs/evidence/DEBUGBAR-20261204.md).
 
 Đầu ra CRM/API là CRM mở được trên trình duyệt, API health và MySQL test chạy đúng cấu hình, CI backend hoạt động.
 
