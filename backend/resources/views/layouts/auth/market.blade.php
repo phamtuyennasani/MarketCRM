@@ -23,7 +23,7 @@
                 </div>
             </section>
 
-            <section class="market-auth-access" aria-label="Đăng nhập tài khoản">
+            <section class="market-auth-access" aria-label="{{ $title ?? 'Truy cập tài khoản' }}">
                 <div class="market-auth-form-wrap">{{ $slot }}</div>
                 <p class="market-auth-privacy">
                     <flux:icon.lock-closed variant="outline" aria-hidden="true" />

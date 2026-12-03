@@ -4,6 +4,8 @@ Căn cứ [plan nghiệp vụ1.9](../PLAN_CRM_FLUTTER.md) và [checklist kỹ th
 
 ## Thiết kế lại đăng nhập cho người quản lý sạp chợ, 04/12/2026
 
+Màn `/forgot-password` đã đồng bộ bố cục Soft Minimalism, form420px, xanh lá và minh họa quầy chợ hiện hành. Có hướng dẫn email, trạng thái đang gửi/thành công/lỗi, chặn gửi lặp và đường quay về đăng nhập. Build/Pint và WebDriver7 viewport cùng8 kiểm tra tương tác đạt; kiểm tra POST Fortify trên SQLite dùng riêng, mailer=array, tạo token và chặn gửi lại trong thời gian chờ. [Ảnh và bằng chứng quên mật khẩu](evidence/FORGOT-PASSWORD-design-20261204.md). Database ứng dụng không đổi, không backup SQL; giữ checklist210/278.
+
 Đăng nhập có bố cục toàn chiều rộng, màu xanh lá, minh họa quầy chợ hòa nền và nội dung hàng hóa/công nợ/thu chi. Điều chỉnh theo ảnh phản hồi: thu form về420px, phóng minh họa theo phần trống bên trái, bỏ ba mục tính năng dưới ảnh. Build/Pint và WebDriver7 kích thước320–2560px đạt, kiểm tra bàn phím, hiện mật khẩu, ghi nhớ và khôi phục mật khẩu; desktop/laptop không cần cuộn. Điện thoại ưu tiên form; nhãn, hiện mật khẩu và lỗi xác thực dùng tiếng Việt. Giữ luồng xác thực và các kiểm tra quyền hiện hành. Đã bổ sung bằng chứng vào B03.02, không thay tổng checklist210/278. [Ảnh và kết quả kiểm tra](evidence/LOGIN-design-20261204.md). Database ứng dụng không thay đổi, bỏ qua backup SQL.
 
 ## Thống nhất một schema database — 04/12/2026

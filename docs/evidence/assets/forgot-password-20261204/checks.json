@@ -1,0 +1,96 @@
+{
+    "ultrawide": {
+        "buttonBottom": 848.53125,
+        "buttonHeight": 52,
+        "formWidth": 420,
+        "height": 1440,
+        "illustrationVisible": true,
+        "imageLoaded": true,
+        "scrollHeight": 1440,
+        "scrollWidth": 2560,
+        "title": "Quên mật khẩu - MarketCRM",
+        "width": 2560
+    },
+    "desktop": {
+        "buttonBottom": 578.53125,
+        "buttonHeight": 52,
+        "formWidth": 420,
+        "height": 900,
+        "illustrationVisible": true,
+        "imageLoaded": true,
+        "scrollHeight": 900,
+        "scrollWidth": 1440,
+        "title": "Quên mật khẩu - MarketCRM",
+        "width": 1440
+    },
+    "laptop": {
+        "buttonBottom": 468.078125,
+        "buttonHeight": 52,
+        "formWidth": 420,
+        "height": 720,
+        "illustrationVisible": true,
+        "imageLoaded": true,
+        "scrollHeight": 720,
+        "scrollWidth": 1280,
+        "title": "Quên mật khẩu - MarketCRM",
+        "width": 1280
+    },
+    "tablet-landscape": {
+        "buttonBottom": 488.78125,
+        "buttonHeight": 52,
+        "formWidth": 420,
+        "height": 768,
+        "illustrationVisible": true,
+        "imageLoaded": true,
+        "scrollHeight": 768,
+        "scrollWidth": 1024,
+        "title": "Quên mật khẩu - MarketCRM",
+        "width": 1024
+    },
+    "tablet": {
+        "buttonBottom": 646.78125,
+        "buttonHeight": 52,
+        "formWidth": 420,
+        "height": 1024,
+        "illustrationVisible": false,
+        "imageLoaded": true,
+        "scrollHeight": 1024,
+        "scrollWidth": 768,
+        "title": "Quên mật khẩu - MarketCRM",
+        "width": 768
+    },
+    "mobile": {
+        "buttonBottom": 545.40625,
+        "buttonHeight": 52,
+        "formWidth": 342,
+        "height": 844,
+        "illustrationVisible": false,
+        "imageLoaded": true,
+        "scrollHeight": 844,
+        "scrollWidth": 390,
+        "title": "Quên mật khẩu - MarketCRM",
+        "width": 390
+    },
+    "small-mobile": {
+        "buttonBottom": 492.5,
+        "buttonHeight": 52,
+        "formWidth": 265,
+        "height": 640,
+        "illustrationVisible": false,
+        "imageLoaded": true,
+        "scrollHeight": 757,
+        "scrollWidth": 305,
+        "title": "Quên mật khẩu - MarketCRM",
+        "width": 320
+    },
+    "interactions": {
+        "email_validation": true,
+        "keyboard_order": true,
+        "email_retained_on_error": true,
+        "localized_error": true,
+        "reset_link_success": true,
+        "throttle": true,
+        "return_to_login": true,
+        "navigate_from_login": true
+    }
+}
