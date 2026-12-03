@@ -27,7 +27,7 @@
                 <div class="market-auth-form-wrap">{{ $slot }}</div>
                 <p class="market-auth-privacy">
                     <flux:icon.lock-closed variant="outline" aria-hidden="true" />
-                    Mỗi tài khoản chỉ truy cập các sạp được phân quyền.
+                    Chỉ tài khoản được cấp quyền mới có thể truy cập hệ thống.
                 </p>
             </section>
         </main>

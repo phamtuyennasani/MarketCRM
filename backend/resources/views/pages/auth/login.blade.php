@@ -57,7 +57,7 @@
 
         <div class="market-login-help">
             <flux:icon.information-circle variant="outline" aria-hidden="true" />
-            <p>Chưa có tài khoản? Liên hệ người quản lý để được cấp quyền vào sạp.</p>
+            <p>Chưa có tài khoản? Liên hệ quản trị viên để được cấp quyền truy cập.</p>
         </div>
     </div>
 </x-layouts::auth.market>

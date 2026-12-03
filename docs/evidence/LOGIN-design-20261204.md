@@ -1,5 +1,11 @@
 # Giao diện đăng nhập cho người quản lý sạp chợ, 04/12/2026
 
+## Sửa mô tả quyền truy cập hệ thống, 04/12/2026
+
+Theo xác nhận của người dùng, CRM chỉ dành cho tài khoản được cấp quyền truy cập hệ thống. Footer trong layout auth chung đã đổi thành **“Chỉ tài khoản được cấp quyền mới có thể truy cập hệ thống.”** trên cả `/login` và `/forgot-password`. Hướng dẫn xin tài khoản tại đăng nhập đổi thành liên hệ quản trị viên để cấp quyền truy cập. Đây là điều chỉnh nội dung hiển thị; không sửa cơ chế xác thực/phân quyền hoặc database.
+
+Pint kiểm tra hai file Blade đạt; kiểm tra source xác nhận hai câu mới và không còn mô tả cũ trong các view liên quan. Không chạy lại build/test chức năng cho thay đổi chỉ có chữ. Các ảnh ở phần dưới lưu bằng chứng của những checkpoint trước chỉnh nội dung này. Database không thay đổi, không backup SQL.
+
 ## Phạm vi và thiết kế
 
 Màn `/login` trước đây dùng layout auth mẫu: logo giữa trang, form hẹp, màu trung tính và mô tả hệ thống nội bộ. Luồng hiện hành gồm username, mật khẩu, ghi nhớ đăng nhập và khôi phục mật khẩu; giữ nguyên thứ tự trường, tên field, route POST và selector `login-button`. Logo cửa hàng và font Instrument Sans đang có được giữ lại.
