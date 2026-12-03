@@ -1,0 +1,503 @@
+{
+  "feature": {
+    "scope": "Latest result per exact test ID; all attempts listed",
+    "tests": 65,
+    "assertions": 717,
+    "failures": [],
+    "skipped": [],
+    "attempts": [
+      {
+        "junit": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml",
+        "classname_prefix": "",
+        "tests": 65,
+        "failures": [
+          "Tests.Feature.Core.Sales.DocumentListScopeTest::test_sales_default_to_all_authorized_history_and_filter_without_changing_command_context"
+        ],
+        "skipped": []
+      },
+      {
+        "junit": "backend/storage/logs/crm-ui-focused-sales-scope-rerun-20261204-junit.xml",
+        "classname_prefix": "",
+        "tests": 7,
+        "failures": [],
+        "skipped": []
+      }
+    ],
+    "cases": [
+      {
+        "id": "Tests.Feature.Core.Sales.UiTest::test_cart_preview_and_explicit_confirmation_sell_eight_and_four_as_one_read_only_document",
+        "status": "PASSED",
+        "assertions": 21,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Sales.UiTest::test_kg_validation_and_editing_preview_keep_draft_without_reserving_stock",
+        "status": "PASSED",
+        "assertions": 11,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Sales.UiTest::test_repeated_product_with_two_prices_stays_two_groups_and_uses_shared_fifo_stock",
+        "status": "PASSED",
+        "assertions": 8,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Sales.UiTest::test_decimal_rounding_preview_and_detail_keep_server_group_total_equal_to_lot_lines",
+        "status": "PASSED",
+        "assertions": 10,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Sales.UiTest::test_stock_changed_keeps_cart_and_key_then_requires_explicit_new_preview_before_posting",
+        "status": "PASSED",
+        "assertions": 16,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Sales.UiTest::test_expired_preview_never_posts_until_the_operator_explicitly_requests_another_allocation",
+        "status": "PASSED",
+        "assertions": 9,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Sales.UiTest::test_unknown_failure_and_missing_lookup_preserve_exact_cart_payload_and_key_for_retry",
+        "status": "PASSED",
+        "assertions": 13,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Sales.UiTest::test_lost_committed_response_can_be_looked_up_after_shift_close_expiry_and_write_permission_revoke",
+        "status": "PASSED",
+        "assertions": 4,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Sales.UiTest::test_pending_cart_cannot_repreview_or_rotate_key_before_outcome_is_known",
+        "status": "PASSED",
+        "assertions": 3,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Sales.UiTest::test_inline_customer_duplicate_confirmation_preserves_cart_and_selects_only_one_new_profile",
+        "status": "PASSED",
+        "assertions": 18,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Sales.UiTest::test_sales_read_without_customer_permission_hides_profiles_in_html_and_cannot_open_other_site",
+        "status": "PASSED",
+        "assertions": 5,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Sales.UiTest::test_selection_and_local_date_filter_errors_preserve_form_and_never_create_a_sale",
+        "status": "PASSED",
+        "assertions": 8,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Sales.CheckoutFieldsTest::test_stock_only_sales_form_does_not_offer_tendered_cash",
+        "status": "PASSED",
+        "assertions": 4,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Sales.DocumentListScopeTest::test_sales_default_to_all_authorized_history_and_filter_without_changing_command_context",
+        "status": "PASSED",
+        "assertions": 21,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-scope-rerun-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Sales.DocumentListScopeTest::test_sales_use_one_global_order_and_page_across_sites_and_reset_page_on_local_filter",
+        "status": "PASSED",
+        "assertions": 3,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-scope-rerun-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Sales.DocumentListScopeTest::test_return_and_correction_lists_share_all_site_scope_and_reject_explicit_unassigned_site",
+        "status": "PASSED",
+        "assertions": 13,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-scope-rerun-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Sales.DocumentListScopeTest::test_purchase_and_receipt_lists_include_inactive_history_and_recheck_assignment_on_filter_refresh",
+        "status": "PASSED",
+        "assertions": 17,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-scope-rerun-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Sales.DocumentListScopeTest::test_receiving_only_reader_can_list_plans_at_each_assigned_site_without_supplier_profiles",
+        "status": "PASSED",
+        "assertions": 5,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-scope-rerun-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Sales.DocumentListScopeTest::test_shift_list_filter_is_separate_from_opening_form_and_command_key",
+        "status": "PASSED",
+        "assertions": 10,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-scope-rerun-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Sales.DocumentListScopeTest::test_api_filter_contract_still_requires_one_explicit_site_for_each_document_family",
+        "status": "PASSED",
+        "assertions": 5,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-scope-rerun-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.SaleReturns.UiTest::test_receive_form_uses_original_lot_labels_and_requires_review_then_confirmation",
+        "status": "PASSED",
+        "assertions": 13,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.SaleReturns.UiTest::test_return_fragments_can_separate_sellable_and_hold_without_manual_lot_ids",
+        "status": "PASSED",
+        "assertions": 5,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.SaleReturns.UiTest::test_preview_validation_retains_form_and_clear_field_changes_requires_new_review",
+        "status": "PASSED",
+        "assertions": 9,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.SaleReturns.UiTest::test_stale_return_history_is_known_rollback_and_requires_explicit_new_preview",
+        "status": "PASSED",
+        "assertions": 10,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.SaleReturns.UiTest::test_unknown_outcome_and_missing_lookup_keep_exact_input_and_key_until_retry",
+        "status": "PASSED",
+        "assertions": 11,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.SaleReturns.UiTest::test_committed_lost_response_can_lookup_with_read_permission_after_write_revoke",
+        "status": "PASSED",
+        "assertions": 3,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.SaleReturns.UiTest::test_pending_form_cannot_refresh_repreview_remove_lines_or_rotate_key",
+        "status": "PASSED",
+        "assertions": 7,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.SaleReturns.UiTest::test_changed_selected_site_blocks_fresh_post_but_preserves_payload_and_key_for_review",
+        "status": "PASSED",
+        "assertions": 7,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.SaleReturns.UiTest::test_price_confirmation_and_zero_price_are_explicit_and_original_price_is_preserved",
+        "status": "PASSED",
+        "assertions": 14,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.SaleReturns.UiTest::test_void_form_requires_not_delivered_confirmation_and_redirects_to_immutable_document",
+        "status": "PASSED",
+        "assertions": 13,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.SaleReturns.UiTest::test_filters_keep_invalid_local_date_visible_and_readonly_links_do_not_offer_stock_bypass",
+        "status": "PASSED",
+        "assertions": 8,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.SaleReturns.ImagesTest::test_private_api_upload_without_stock_permissions_replays_once_and_web_and_api_stream_safe_images",
+        "status": "PASSED",
+        "assertions": 24,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.SaleReturns.ImagesTest::test_linked_image_uses_current_sales_read_acl_and_history_assignment_without_requiring_write_or_stock_access",
+        "status": "PASSED",
+        "assertions": 5,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.SaleReturns.ImagesTest::test_unlinked_image_requires_current_owner_return_and_view_permissions_and_active_site",
+        "status": "PASSED",
+        "assertions": 4,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.SaleReturns.ImagesTest::test_claim_requires_the_return_transaction_and_rolls_back_with_it",
+        "status": "PASSED",
+        "assertions": 5,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.SaleReturns.ImagesTest::test_claim_rejects_another_owner_site_purpose_or_second_return_without_rebinding",
+        "status": "PASSED",
+        "assertions": 4,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.SaleReturns.ImagesTest::test_claim_rejects_wrong_manifest_and_finalized_source_and_duplicate_ids",
+        "status": "PASSED",
+        "assertions": 4,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.SaleReturns.ImagesTest::test_upload_replay_after_final_binding_uses_current_read_permission_without_return_permission",
+        "status": "PASSED",
+        "assertions": 3,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.SaleReturns.ImagesTest::test_strict_upload_dto_mime_size_dimensions_and_idempotency_mismatch_write_nothing",
+        "status": "PASSED",
+        "assertions": 13,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.SaleReturns.ImagesTest::test_manifest_tampering_cross_site_and_storage_path_cannot_expose_an_image",
+        "status": "PASSED",
+        "assertions": 3,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.SaleReturns.ImagesTest::test_other_image_purpose_endpoints_and_revoked_api_device_cannot_open_the_return_file",
+        "status": "PASSED",
+        "assertions": 3,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.SaleReturns.ImagesTest::test_failed_attachment_persistence_rolls_back_result_audit_and_private_file",
+        "status": "PASSED",
+        "assertions": 5,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Checkout.UiTest::test_review_posts_one_collection_and_links_immutable_receipt_pages_without_cash_aggregate",
+        "status": "PASSED",
+        "assertions": 50,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Checkout.UiTest::test_zero_collection_preview_has_no_confirmation_key_or_source",
+        "status": "PASSED",
+        "assertions": 10,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Checkout.UiTest::test_lookup_of_committed_collection_clears_old_amount_and_preview_without_a_second_receipt",
+        "status": "PASSED",
+        "assertions": 9,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Checkout.UiTest::test_cash_history_names_customer_receipt_and_collection_review_identifies_customer",
+        "status": "PASSED",
+        "assertions": 6,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Checkout.UiTest::test_lost_committed_response_survives_read_revocation_and_replays_with_write_revoked_once",
+        "status": "PASSED",
+        "assertions": 48,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Checkout.UiTest::test_pending_work_site_switch_only_looks_up_old_key_and_keeps_404_input_without_writing",
+        "status": "PASSED",
+        "assertions": 12,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Checkout.UiTest::test_new_write_revocation_keeps_confirmed_request_and_granted_retry_posts_same_key_once",
+        "status": "PASSED",
+        "assertions": 14,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Checkout.UiTest::test_stale_collection_keeps_customer_money_and_requires_explicit_new_review",
+        "status": "PASSED",
+        "assertions": 15,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Checkout.UiTest::test_wholesale_selection_and_stale_sale_keep_cart_money_until_explicit_repreview",
+        "status": "PASSED",
+        "assertions": 21,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Checkout.UiTest::test_real_key_conflict_keeps_pending_key_and_payload_instead_of_creating_another_collection",
+        "status": "PASSED",
+        "assertions": 8,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.UiTest::test_begin_is_separately_confirmed_and_pauses_the_shift_without_changing_stock",
+        "status": "PASSED",
+        "assertions": 12,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.UiTest::test_save_submit_and_approve_do_not_post_until_explicit_close_creates_one_report",
+        "status": "PASSED",
+        "assertions": 24,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.UiTest::test_stale_begin_clears_confirmation_before_the_operator_explicitly_reads_the_shift_again",
+        "status": "PASSED",
+        "assertions": 14,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.UiTest::test_null_actual_is_preserved_while_zero_is_a_completed_count_and_known_validation_unlocks",
+        "status": "PASSED",
+        "assertions": 11,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.UiTest::test_stale_save_preserves_entered_values_and_requires_explicit_reload_before_using_new_version",
+        "status": "PASSED",
+        "assertions": 9,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.UiTest::test_dirty_count_cannot_be_submitted_and_submitted_reason_labels_are_visible_for_review",
+        "status": "PASSED",
+        "assertions": 5,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.UiTest::test_unknown_close_outcome_preserves_exact_payload_and_key_until_lookup_or_retry_resolves",
+        "status": "PASSED",
+        "assertions": 15,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.UiTest::test_lost_committed_close_response_is_lookupable_after_write_permission_is_removed",
+        "status": "PASSED",
+        "assertions": 4,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.UiTest::test_pending_count_cannot_rotate_key_or_reload_input_before_outcome_is_known",
+        "status": "PASSED",
+        "assertions": 7,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.UiTest::test_readback_failure_after_save_commit_preserves_key_and_payload_until_lookup_recovers",
+        "status": "PASSED",
+        "assertions": 13,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.UiTest::test_waste_form_uses_lot_and_reason_names_and_unlocks_after_known_quantity_validation",
+        "status": "PASSED",
+        "assertions": 19,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.UiTest::test_condition_form_has_separate_review_and_preserves_total_quantity",
+        "status": "PASSED",
+        "assertions": 7,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.UiTest::test_stock_reader_cannot_gain_count_approval_or_sales_amounts_from_the_ui",
+        "status": "PASSED",
+        "assertions": 7,
+        "verified_in": "backend/storage/logs/crm-ui-focused-sales-feature-20261204-junit.xml"
+      }
+    ]
+  },
+  "browser": {
+    "scope": "Latest result per exact test ID; all attempts listed",
+    "tests": 11,
+    "assertions": 405,
+    "failures": [],
+    "skipped": [],
+    "attempts": [
+      {
+        "junit": "backend/storage/logs/crm-ui-targeted-sales-20261204-junit.xml",
+        "classname_prefix": "",
+        "tests": 11,
+        "failures": [],
+        "skipped": []
+      }
+    ],
+    "cases": [
+      {
+        "id": "Tests.Browser.Core.ReceiveAndSellTest::test_web04_native_sale_of_twelve_kg_uses_eight_and_four_and_read_back_total_is_180000",
+        "status": "PASSED",
+        "assertions": 32,
+        "verified_in": "backend/storage/logs/crm-ui-targeted-sales-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Browser.Core.StaleAndPendingSaleTest::test_web05_two_browser_sessions_require_an_explicit_new_preview_after_stock_changed",
+        "status": "PASSED",
+        "assertions": 31,
+        "verified_in": "backend/storage/logs/crm-ui-targeted-sales-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Browser.Core.StaleAndPendingSaleTest::test_web05_lost_response_after_real_commit_keeps_cart_and_retries_same_key_after_shift_closed",
+        "status": "PASSED",
+        "assertions": 22,
+        "verified_in": "backend/storage/logs/crm-ui-targeted-sales-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Browser.Core.SaleReturnsTest::test_web06_native_mixed_return_of_closed_shift_sale_preserves_original_snapshot_and_fifo",
+        "status": "PASSED",
+        "assertions": 36,
+        "verified_in": "backend/storage/logs/crm-ui-targeted-sales-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Browser.Core.SaleReturnsTest::test_native_lost_return_response_retries_same_frozen_request_once_with_linked_destroy_waste",
+        "status": "PASSED",
+        "assertions": 34,
+        "verified_in": "backend/storage/logs/crm-ui-targeted-sales-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Browser.Core.SaleReturnsTest::test_native_price_confirmation_changes_only_remaining_value_and_never_original_sale_or_stock",
+        "status": "PASSED",
+        "assertions": 18,
+        "verified_in": "backend/storage/logs/crm-ui-targeted-sales-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Browser.Payments.CheckoutTest::test_native_partial_checkout_then_collection_response_loss_preserves_snapshot_and_writes_once",
+        "status": "PASSED",
+        "assertions": 53,
+        "verified_in": "backend/storage/logs/crm-ui-targeted-sales-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Browser.Payments.CheckoutTest::test_native_stale_collection_keeps_input_and_requires_a_new_review",
+        "status": "PASSED",
+        "assertions": 24,
+        "verified_in": "backend/storage/logs/crm-ui-targeted-sales-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Browser.Payments.CheckoutTest::test_native_zero_checkout_creates_credit_without_zero_receipt_and_zero_collection_cannot_post",
+        "status": "PASSED",
+        "assertions": 33,
+        "verified_in": "backend/storage/logs/crm-ui-targeted-sales-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Browser.Payments.CheckoutTest::test_native_retail_requires_full_payment_and_never_changes_wholesale_account",
+        "status": "PASSED",
+        "assertions": 23,
+        "verified_in": "backend/storage/logs/crm-ui-targeted-sales-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Browser.Design.SalesUiCaptureTest::test_sales_returns_void_and_price_screens",
+        "status": "PASSED",
+        "assertions": 99,
+        "verified_in": "backend/storage/logs/crm-ui-targeted-sales-20261204-junit.xml"
+      }
+    ]
+  }
+}

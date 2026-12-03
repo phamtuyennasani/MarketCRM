@@ -1,0 +1,322 @@
+{
+    "light-sales-index-1440x900": {
+        "heading": "Đơn bán",
+        "height": 900,
+        "images": 0,
+        "rows": 3,
+        "scrollWidth": 1440,
+        "shell": true,
+        "theme": "light",
+        "width": 1440
+    },
+    "dark-sales-index-390x844": {
+        "heading": "Đơn bán",
+        "height": 844,
+        "images": 0,
+        "rows": 3,
+        "scrollWidth": 375,
+        "shell": true,
+        "theme": "dark",
+        "width": 390
+    },
+    "light-sale-create-1440x900": {
+        "heading": "Bán hàng",
+        "height": 900,
+        "images": 0,
+        "rows": 0,
+        "scrollWidth": 1425,
+        "shell": true,
+        "theme": "light",
+        "width": 1440
+    },
+    "dark-sale-create-390x844": {
+        "heading": "Bán hàng",
+        "height": 844,
+        "images": 0,
+        "rows": 0,
+        "scrollWidth": 375,
+        "shell": true,
+        "theme": "dark",
+        "width": 390
+    },
+    "light-sale-partial-1440x900": {
+        "heading": "BH-20261204-2E01AA872A54",
+        "height": 900,
+        "images": 0,
+        "rows": 2,
+        "scrollWidth": 1425,
+        "shell": true,
+        "theme": "light",
+        "width": 1440
+    },
+    "dark-sale-partial-390x844": {
+        "heading": "BH-20261204-2E01AA872A54",
+        "height": 844,
+        "images": 0,
+        "rows": 2,
+        "scrollWidth": 375,
+        "shell": true,
+        "theme": "dark",
+        "width": 390
+    },
+    "light-sale-voided-1440x900": {
+        "heading": "BH-20261204-7916DE76E0B8",
+        "height": 900,
+        "images": 0,
+        "rows": 1,
+        "scrollWidth": 1425,
+        "shell": true,
+        "theme": "light",
+        "width": 1440
+    },
+    "dark-sale-voided-390x844": {
+        "heading": "BH-20261204-7916DE76E0B8",
+        "height": 844,
+        "images": 0,
+        "rows": 1,
+        "scrollWidth": 375,
+        "shell": true,
+        "theme": "dark",
+        "width": 390
+    },
+    "light-returns-index-1440x900": {
+        "heading": "Phiếu nhận trả",
+        "height": 900,
+        "images": 0,
+        "rows": 1,
+        "scrollWidth": 1440,
+        "shell": true,
+        "theme": "light",
+        "width": 1440
+    },
+    "dark-returns-index-390x844": {
+        "heading": "Phiếu nhận trả",
+        "height": 844,
+        "images": 0,
+        "rows": 1,
+        "scrollWidth": 375,
+        "shell": true,
+        "theme": "dark",
+        "width": 390
+    },
+    "light-return-create-1440x900": {
+        "heading": "Nhận hàng trả",
+        "height": 900,
+        "images": 0,
+        "rows": 0,
+        "scrollWidth": 1425,
+        "shell": true,
+        "theme": "light",
+        "width": 1440
+    },
+    "dark-return-create-390x844": {
+        "heading": "Nhận hàng trả",
+        "height": 844,
+        "images": 0,
+        "rows": 0,
+        "scrollWidth": 375,
+        "shell": true,
+        "theme": "dark",
+        "width": 390
+    },
+    "light-return-show-1440x900": {
+        "heading": "TH-20261204-D3A3BF2C1788",
+        "height": 900,
+        "images": 0,
+        "rows": 1,
+        "scrollWidth": 1440,
+        "shell": true,
+        "theme": "light",
+        "width": 1440
+    },
+    "dark-return-show-390x844": {
+        "heading": "TH-20261204-D3A3BF2C1788",
+        "height": 844,
+        "images": 0,
+        "rows": 1,
+        "scrollWidth": 375,
+        "shell": true,
+        "theme": "dark",
+        "width": 390
+    },
+    "light-void-create-1440x900": {
+        "heading": "Đảo toàn bộ đơn chưa giao",
+        "height": 900,
+        "images": 0,
+        "rows": 0,
+        "scrollWidth": 1440,
+        "shell": true,
+        "theme": "light",
+        "width": 1440
+    },
+    "dark-void-create-390x844": {
+        "heading": "Đảo toàn bộ đơn chưa giao",
+        "height": 844,
+        "images": 0,
+        "rows": 0,
+        "scrollWidth": 375,
+        "shell": true,
+        "theme": "dark",
+        "width": 390
+    },
+    "light-price-create-1440x900": {
+        "heading": "Điều chỉnh giá bán",
+        "height": 900,
+        "images": 0,
+        "rows": 0,
+        "scrollWidth": 1425,
+        "shell": true,
+        "theme": "light",
+        "width": 1440
+    },
+    "dark-price-create-390x844": {
+        "heading": "Điều chỉnh giá bán",
+        "height": 844,
+        "images": 0,
+        "rows": 0,
+        "scrollWidth": 375,
+        "shell": true,
+        "theme": "dark",
+        "width": 390
+    },
+    "light-corrections-index-1440x900": {
+        "heading": "Đảo đơn và điều chỉnh giá",
+        "height": 900,
+        "images": 0,
+        "rows": 2,
+        "scrollWidth": 1440,
+        "shell": true,
+        "theme": "light",
+        "width": 1440
+    },
+    "dark-corrections-index-390x844": {
+        "heading": "Đảo đơn và điều chỉnh giá",
+        "height": 844,
+        "images": 0,
+        "rows": 2,
+        "scrollWidth": 375,
+        "shell": true,
+        "theme": "dark",
+        "width": 390
+    },
+    "light-price-show-1440x900": {
+        "heading": "SG-20261204-026E1D7BC21B",
+        "height": 900,
+        "images": 0,
+        "rows": 2,
+        "scrollWidth": 1440,
+        "shell": true,
+        "theme": "light",
+        "width": 1440
+    },
+    "dark-price-show-390x844": {
+        "heading": "SG-20261204-026E1D7BC21B",
+        "height": 844,
+        "images": 0,
+        "rows": 2,
+        "scrollWidth": 375,
+        "shell": true,
+        "theme": "dark",
+        "width": 390
+    },
+    "light-void-show-1440x900": {
+        "heading": "DB-20261204-1C53BAD365E5",
+        "height": 900,
+        "images": 0,
+        "rows": 1,
+        "scrollWidth": 1440,
+        "shell": true,
+        "theme": "light",
+        "width": 1440
+    },
+    "dark-void-show-390x844": {
+        "heading": "DB-20261204-1C53BAD365E5",
+        "height": 844,
+        "images": 0,
+        "rows": 1,
+        "scrollWidth": 375,
+        "shell": true,
+        "theme": "dark",
+        "width": 390
+    },
+    "light-return-form-edge-320x640": {
+        "heading": "Nhận hàng trả",
+        "height": 640,
+        "images": 0,
+        "rows": 0,
+        "scrollWidth": 305,
+        "shell": true,
+        "theme": "light",
+        "width": 320
+    },
+    "dark-return-form-edge-768x1024": {
+        "heading": "Nhận hàng trả",
+        "height": 1024,
+        "images": 0,
+        "rows": 0,
+        "scrollWidth": 753,
+        "shell": true,
+        "theme": "dark",
+        "width": 768
+    },
+    "light-return-form-edge-1280x720": {
+        "heading": "Nhận hàng trả",
+        "height": 720,
+        "images": 0,
+        "rows": 0,
+        "scrollWidth": 1265,
+        "shell": true,
+        "theme": "light",
+        "width": 1280
+    },
+    "dark-return-form-edge-1024x768": {
+        "heading": "Nhận hàng trả",
+        "height": 768,
+        "images": 0,
+        "rows": 0,
+        "scrollWidth": 1009,
+        "shell": true,
+        "theme": "dark",
+        "width": 1024
+    },
+    "light-return-preview-320x640": {
+        "heading": "Nhận hàng trả",
+        "height": 640,
+        "images": 0,
+        "rows": 0,
+        "scrollWidth": 305,
+        "shell": true,
+        "theme": "light",
+        "width": 320
+    },
+    "dark-return-preview-390x844": {
+        "heading": "Nhận hàng trả",
+        "height": 844,
+        "images": 0,
+        "rows": 0,
+        "scrollWidth": 375,
+        "shell": true,
+        "theme": "dark",
+        "width": 390
+    },
+    "light-return-preview-1440x900": {
+        "heading": "Nhận hàng trả",
+        "height": 900,
+        "images": 0,
+        "rows": 0,
+        "scrollWidth": 1425,
+        "shell": true,
+        "theme": "light",
+        "width": 1440
+    },
+    "light-sale-wide-2560x1440": {
+        "heading": "BH-20261204-2E01AA872A54",
+        "height": 1440,
+        "images": 0,
+        "rows": 2,
+        "scrollWidth": 2545,
+        "shell": true,
+        "theme": "light",
+        "width": 2560
+    }
+}

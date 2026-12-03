@@ -1,0 +1,94 @@
+{
+    "light-stock-320x640": {
+        "clientWidth": 305,
+        "heading": "Tồn kho trong quyền xem",
+        "height": 640,
+        "outside": [],
+        "scrollWidth": 305,
+        "theme": "light",
+        "width": 320
+    },
+    "light-stock-date-control-320x640": {
+        "clientWidth": 305,
+        "heading": "Tồn kho trong quyền xem",
+        "height": 640,
+        "outside": [],
+        "scrollWidth": 305,
+        "theme": "light",
+        "width": 320,
+        "date_control": {
+            "type": "datetime-local",
+            "value": "",
+            "width": 241
+        }
+    },
+    "light-opening-edit-320x640": {
+        "clientWidth": 305,
+        "heading": "Sửa nháp tồn đầu",
+        "height": 640,
+        "outside": [],
+        "scrollWidth": 305,
+        "theme": "light",
+        "width": 320
+    },
+    "light-opening-edit-date-control-320x640": {
+        "clientWidth": 305,
+        "heading": "Sửa nháp tồn đầu",
+        "height": 640,
+        "outside": [],
+        "scrollWidth": 305,
+        "theme": "light",
+        "width": 320,
+        "date_control": {
+            "type": "datetime-local",
+            "value": "2026-12-04T03:56",
+            "width": 239
+        }
+    },
+    "dark-stock-320x640": {
+        "clientWidth": 305,
+        "heading": "Tồn kho trong quyền xem",
+        "height": 640,
+        "outside": [],
+        "scrollWidth": 305,
+        "theme": "dark",
+        "width": 320
+    },
+    "dark-stock-date-control-320x640": {
+        "clientWidth": 305,
+        "heading": "Tồn kho trong quyền xem",
+        "height": 640,
+        "outside": [],
+        "scrollWidth": 305,
+        "theme": "dark",
+        "width": 320,
+        "date_control": {
+            "type": "datetime-local",
+            "value": "",
+            "width": 241
+        }
+    },
+    "dark-opening-edit-320x640": {
+        "clientWidth": 305,
+        "heading": "Sửa nháp tồn đầu",
+        "height": 640,
+        "outside": [],
+        "scrollWidth": 305,
+        "theme": "dark",
+        "width": 320
+    },
+    "dark-opening-edit-date-control-320x640": {
+        "clientWidth": 305,
+        "heading": "Sửa nháp tồn đầu",
+        "height": 640,
+        "outside": [],
+        "scrollWidth": 305,
+        "theme": "dark",
+        "width": 320,
+        "date_control": {
+            "type": "datetime-local",
+            "value": "2026-12-04T03:56",
+            "width": 239
+        }
+    }
+}

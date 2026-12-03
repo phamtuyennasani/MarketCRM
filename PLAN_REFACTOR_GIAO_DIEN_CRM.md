@@ -202,10 +202,12 @@ Luồng chính: **UI00→UI01→UI02→UI03**, sau đó lần lượt UI04–UI1
 
 ### UI08 — Bán hàng, trả hàng và sửa đơn
 
-- [ ] **UI08.01** Hoàn thiện sales index/create/show từ pilot; thông tin khách, kg/giá/FIFO, thanh toán/nợ/tiền thừa và chứng từ sau commit.
-- [ ] **UI08.02** Nhận trả, đảo đơn và chỉnh giá: form và danh sách/chi tiết; giữ lý do, ảnh, chứng từ gốc và phần tài chính liên quan.
+- [x] **UI08.01** Hoàn thiện sales index/create/show từ pilot; thông tin khách, kg/giá/FIFO, thanh toán/nợ/tiền thừa và chứng từ sau commit.
+- [x] **UI08.02** Nhận trả, đảo đơn và chỉnh giá: form và danh sách/chi tiết; giữ lý do, ảnh, chứng từ gốc và phần tài chính liên quan.
 
 **Gate:** giữ quy trình xem phân bổ→xác nhận; pending/stale không mất key hoặc payload; xác nhận luôn nêu đúng sạp, ca, kg và số tiền.
+
+**Đầu ra UI08:** [Bán hàng và xử lý sau bán](docs/evidence/UI08-sales-returns-20261204.md),76 ca cuối/1122 assertions và50 ảnh đạt local; có đính chính phép đo320px của UI03/UI06.
 
 ### UI09 — Điều chuyển và xử lý chênh lệch
 

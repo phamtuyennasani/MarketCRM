@@ -44,7 +44,9 @@
 .crm-app :is(.text-amber-600,.text-amber-700,.text-amber-800) { color: var(--crm-warning); }
 .crm-app [data-flux-button] { min-height: 44px; min-width: 44px; border-radius: var(--crm-control-radius); font-weight: 600; box-shadow: none; }
 .crm-app :is(input,select,textarea) { min-width: 0; max-width: 100%; }
-.crm-app .crm-wrap-button,.crm-form-actions [data-flux-button],.crm-notice [data-flux-button] { max-width: 100%; height: auto; padding-block: 10px; white-space: normal; overflow-wrap: anywhere; }
+/* Flux field grids must allow native date inputs to shrink with their column. */
+.crm-app [data-flux-field] > [data-flux-input] { min-width: 0; }
+.crm-app .crm-wrap-button,.crm-form-actions [data-flux-button],.crm-notice [data-flux-button],.crm-preview-panel [data-flux-button] { max-width: 100%; height: auto; padding-block: 10px; white-space: normal; overflow-wrap: anywhere; }
 .crm-app [data-flux-button]:active { transform: translateY(1px); }
 .crm-app [data-flux-button]:disabled { transform: none; }
 .crm-app .crm-table-scroll { position: relative; min-width: 0; overflow-x: auto; border: 1px solid var(--crm-line); border-radius: var(--crm-panel-radius); background: var(--crm-surface); }
@@ -107,6 +109,9 @@
     .crm-section,.crm-preview-panel { padding: 20px 16px; }
     .crm-filter-bar { padding: 16px; }
     .crm-app .crm-table :is(th,td) { padding-inline: 14px; }
+    .crm-preview-totals { grid-template-columns: minmax(0,1fr); gap: 6px; }
+    .crm-preview-totals dd { text-align: left; white-space: normal; overflow-wrap: anywhere; }
+    .crm-preview-totals dd + dt { margin-top: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .crm-app *, .crm-app *::before, .crm-app *::after { scroll-behavior: auto; transition-duration: 0s !important; animation-duration: 0s !important; } }
 
