@@ -19,14 +19,11 @@ use App\Support\Clock\BusinessCalendar;
 use App\Support\Clock\Clock;
 use Carbon\CarbonImmutable;
 use Database\Seeders\PermissionSeeder;
-use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Laravel\Dusk\Browser;
 use Tests\DuskTestCase;
 
 abstract class StockCountBrowserTestCase extends DuskTestCase
 {
-    use DatabaseMigrations;
-
     protected Site $site;
 
     protected User $actor;
@@ -83,6 +80,7 @@ abstract class StockCountBrowserTestCase extends DuskTestCase
                     .every(input => !!input._x_model);
             })()
             JS);
+        $this->activateBrowser($browser);
         $browser->driver->executeAsyncScript('const done = arguments[arguments.length - 1]; requestAnimationFrame(() => requestAnimationFrame(done));');
         $browser->driver->takeScreenshot();
     }

@@ -32,11 +32,14 @@ use Illuminate\Foundation\Testing\TestCase;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Validation\ValidationException;
 use RuntimeException;
+use Tests\Support\UsesCommittedTransferDatabase;
 use Tests\Unit\Shared\FrozenClock;
 
 class ReceiveGoodsTest extends TestCase
 {
-    use DatabaseMigrations;
+    use DatabaseMigrations, UsesCommittedTransferDatabase {
+        UsesCommittedTransferDatabase::runDatabaseMigrations insteadof DatabaseMigrations;
+    }
 
     private User $actor;
 

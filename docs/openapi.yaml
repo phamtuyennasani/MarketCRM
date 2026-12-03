@@ -1,23 +1,22 @@
 openapi: 3.1.0
 info:
   title: MarketCRM API
-  version: 0.9.0
-  description: 'Hợp đồng source B01–B09 đang có: tài khoản/danh mục/hộp thư, kỳ/ca, tồn đầu/sổ kho và dự kiến nhập→thực nhận nhiều đợt→cộng kho
+  version: 0.13.0
+  description: 'Hợp đồng source B01–B13 đang có: tài khoản/danh mục/hộp thư, kỳ/ca, tồn đầu/sổ kho và dự kiến nhập→thực nhận nhiều đợt→cộng kho
     theo số cân thật; bán FIFO có preview token và chốt nguyên tử. Các API dưới /api/v1 dùng JSON; upload ảnh dùng multipart, tải ảnh private
     trả binary. Ngoại trừ health/login, cần Sanctum PAT gắn AuthDevice còn hiệu lực. Lệnh ghi nhận Idempotency-Key hoặc body.request_key; gửi
     cả hai phải giống chính xác. Query request_key chỉ hợp lệ ở GET /request-results; không phải transport cho lệnh ghi. Kết quả lệnh là snapshot
     đã commit, replay kiểm quyền đọc hiện tại trước các điều kiện ghi/version/ca hiện tại. DTO/query/multipart Purchasing dùng allowlist và từ
     chối field lạ; không dùng float cho kg/giá. Nhận thực tạo lô, sổ kho, phiếu nhận, audit/request result và notification outbox nguyên tử. Producer
     purchase-plan.sent/purchase-plan.completed/goods-receipt.discrepancy dùng nguồn và recipient snapshot thật, không có endpoint phát thông báo
-    tùy ý. Core chưa có schema payments và mở ca STOCK_ONLY. Chưa có API tiền; Flutter và native push delivery thuộc đợt sau. Identity CRUD hiện
+    tùy ý. Core không có bảng payments và mở ca STOCK_ONLY. B13 thêm11 API nền tiền/nợ chỉ profile full, default vận hành disabled đến B19; Flutter và native push delivery thuộc đợt sau. Identity CRUD hiện
     dùng action từ CRM, chưa có API CRUD riêng. B07 có HOLD/giải tỏa, hao hụt thường, kiểm kê null≠0, gửi/duyệt/trả/hủy và chốt ca theo mốc nguồn
     server; ảnh private và outbox thông báo thật. Chốt chỉ kho STOCK_ONLY; không đóng quỹ hoặc native push. B08 có đảo đơn chưa giao, nhận trả
     giữ lô/FIFO và phiên giá bất biến cho lượng chưa trả. Nhận trả chưa hoàn tiền/giảm nợ; không có producer thông báo B08. Snapshot doanh thu
     mới gross/net được đóng băng tại Begin, source manifest private, snapshot cũ không viết lại. B09 có điều chuyển SITE→TRANSIT gắn phiếu→SITE
     nhiều đợt, số cân thật tách lượng ghi sổ, báo kiểm xong/SHORT/EXCESS và hao hụt TRANSIT có điểm chịu trách nhiệm. Chỉ đầu đang thao tác cần
-    ca OPEN STOCK_ONLY; đầu kia có thể đóng/COUNTING. TRANSIT không lẫn tồn SITE; EXCESS frozen được loại khỏi kiểm kê sổ qua physical_lots. Chưa
-    có trả hàng về nguồn hoặc reservation B10. Hoàn thành phiếu không cho tạo nhận/kiểm/hao hụt mới; lịch sử và replay theo current ACL vẫn đọc
-    được. Có3 producer thông báo điều chuyển thật và31 operation lookup.'
+    ca OPEN STOCK_ONLY; đầu kia có thể đóng/COUNTING. TRANSIT không lẫn tồn SITE; EXCESS frozen được loại khỏi kiểm kê sổ qua physical_lots. B10 có phiếu trả nguồn, reservation, nhận nhiều lần tại nguồn và xác minh/đóng phần dư; bù sai số21/20 có hồ sơ WAITING, hai đầu xác nhận căn cứ và chuỗi bù/xuất/nhận bổ sung nguyên tử; dùng đúng ca OPEN hiện tại của cả hai đầu, không sửa lịch sử đã khóa. Hoàn thành phiếu không cho tạo nhận/kiểm/hao hụt mới; lịch sử và replay theo current ACL vẫn đọc
+    được. Có thông báo điều chuyển/trả nguồn thật và tra lại kết quả lệnh theo current ACL.'
 servers:
 - url: /api/v1
 security:
@@ -48,6 +47,8 @@ tags:
 - name: SaleReturnImages
 - name: Transfers
 - name: TransferDiscrepancies
+- name: Receivables
+- name: Cash
 paths:
   /health:
     get:
@@ -2345,6 +2346,12 @@ paths:
       description: Cần stock.view tại điểm. Count/rows/related values cùng snapshot REPEATABLE READ trên mysql_report; quyền đọc kiểm hiện tại.
         Lọc from_at/to_at chỉ áp dụng movements, theo event.posted_at.
       parameters:
+      - name: cost_as_of
+        in: query
+        required: false
+        description: Mốc chọn phiên giá riêng với as_of số lượng; mặc định giá hiện tại trong snapshot. Cần costs.view để trả giá.
+        schema:
+          $ref: '#/components/schemas/Timestamp'
       - $ref: '#/components/parameters/DeviceId'
       - *id001
       - *id002
@@ -2413,6 +2420,12 @@ paths:
       description: Cần stock.view tại điểm. Count/rows/related values cùng snapshot REPEATABLE READ trên mysql_report; quyền đọc kiểm hiện tại.
         Lọc from_at/to_at chỉ áp dụng movements, theo event.posted_at.
       parameters:
+      - name: cost_as_of
+        in: query
+        required: false
+        description: Mốc chọn phiên giá riêng với as_of số lượng; mặc định giá hiện tại trong snapshot. Cần costs.view để trả giá.
+        schema:
+          $ref: '#/components/schemas/Timestamp'
       - $ref: '#/components/parameters/DeviceId'
       - *id001
       - *id002
@@ -2454,6 +2467,12 @@ paths:
       description: Cần stock.view tại điểm. Count/rows/related values cùng snapshot REPEATABLE READ trên mysql_report; quyền đọc kiểm hiện tại.
         Lọc from_at/to_at chỉ áp dụng movements, theo event.posted_at.
       parameters:
+      - name: cost_as_of
+        in: query
+        required: false
+        description: Mốc chọn phiên giá riêng với as_of số lượng; mặc định giá hiện tại trong snapshot. Cần costs.view để trả giá.
+        schema:
+          $ref: '#/components/schemas/Timestamp'
       - $ref: '#/components/parameters/DeviceId'
       - *id001
       - *id002
@@ -3401,13 +3420,13 @@ paths:
       summary: Tra kết quả lệnh mua/bán/kho/điều chuyển sau timeout
       tags:
       - RequestResults
-      description: 'Chỉ31 operation trong registry. Query operation/request_key/site_id bắt buộc, field lạ422. Kiểm active actor, đúng chủ lệnh/site
+      description: 'Chỉ operation thuộc registry theo profile core41/full45. Query operation/request_key/site_id bắt buộc, field lạ422. Kiểm active actor, đúng chủ lệnh/site
         và current read ACL của nguồn: kho/kiểm kê/chốt cần stock.view AND shifts.view; bán sales.view; mua hàng/ảnh theo policy nguồn. Không
         cần giữ quyền ghi cho lệnh đã commit. Trả snapshot kết quả gốc trước kiểm ca/version/trạng thái hiện tại; không thực thi lại handler.
         202 REQUEST_IN_PROGRESS/Retry-After1 khi chưa completed và còn scope đọc. 404 REQUEST_RESULT_NOT_FOUND không chứng minh lệnh chưa commit;
         giữ nguyên key/payload, tra lại hoặc gửi lại lệnh cũ. Không có tra cứu Catalog/Identity/Opening/notification. B09 thêm7 lệnh transfers;
         tra đúng source/destination/responsibility site scope đã commit và current transfers.view tại ít nhất một đầu của phiếu. Pending vẫn202,
-        kết quả không xác định404 không cho phép đổi key.'
+        kết quả không xác định404 không cho phép đổi key. B10 có4 lệnh trả nguồn theo đầu cố định và4 lệnh compensation create/confirm/resolve/cancel theo site_id gốc; core41 operation; full thêm4 lệnh nền tiền/nợ. Thu nợ đầu/điều chỉnh cần payments.view; cấp quỹ cần cash.view hiện tại, không cần giữ quyền ghi hoặc site ACTIVE/runtime enabled. Riêng kết quả cash.sources.confirm của chính chủ lệnh cho phép cash.view hoặc cash.sources.confirm còn hiệu lực tại site vì chỉ trả nguồn thực nhận của người đó, không trả số dư quỹ. WAITING là snapshot thành công, không tự áp lại khi lookup/replay.'
       parameters:
       - $ref: '#/components/parameters/DeviceId'
       - name: operation
@@ -6204,7 +6223,7 @@ paths:
       - TransferDiscrepancies
       description: Cần transfers.view hiện tại tại ít nhất một đầu được phân công; show không đòi cả hai đầu. Read snapshot mysql_report nhất
         quán. Không cấp quyền lô/giá/điểm khác; danh sách bắt buộc site_id được phân công, query lạ422, from_at≤to_at. Bộ lọc type SHORT|EXCESS,
-        status OPEN|RESOLVED; không có endpoint giải EXCESS hoặc trả nguồn B10.
+        status OPEN|RESOLVED; trả nguồn xử lý SHORT, hồ sơ compensation liên kết bù/xuất/nhận bổ sung để giải EXCESS có căn cứ.
       parameters:
       - $ref: '#/components/parameters/DeviceId'
       - name: site_id
@@ -6334,6 +6353,1785 @@ paths:
           $ref: '#/components/responses/422'
         '500':
           $ref: '#/components/responses/500'
+  '/transfers/{transfer}/resolutions':
+    post:
+      operationId: transfersReturnCreate
+      summary: 'Tạo phiếu trả TRANSIT về nguồn'
+      tags:
+        - Transfers
+      description: 'Idempotency-Key hoặc body.request_key bắt buộc và phải exact nếu gửi cả hai; query key không hợp lệ. Replay theo actor/site/hash và current read ACL trước điều kiện ghi/version/ca. 202 hoặc timeout giữ key/payload để tra GET /request-results; không tự đổi mã. Khóa hai Site theo UUID tăng dần, chỉ đầu thao tác cần OPEN/STOCK_ONLY. version là transfer version; các thao tác sau tạo cần resolution_version. Không nhận preview_token hoặc fingerprint thô từ client. Đích có transfers.view+transfers.reconcile lập phiếu RETURN_TO_SOURCE từ đúng SHORT và dòng còn TRANSIT tự do. code ổn định theo dòng và khác Idempotency-Key; key mới trùng code trả TRANSFER_RETURN_CODE_CONFLICT/document_id. Dành qty, không movement, SHORT không giảm khi chỉ gửi trả. Nguồn có thể COUNTING/chưa mở ca; phải chờ nguồn OPEN để nhận.'
+      parameters:
+        -
+          $ref: '#/components/parameters/DeviceId'
+        -
+          name: transfer
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+        -
+          $ref: '#/components/parameters/IdempotencyKey'
+      x-laravel-middleware:
+        - 'auth:sanctum'
+        - active
+        - auth.device
+      responses:
+        '200':
+          description: 'Thành công'
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransferReturnCreateResult'
+        '202':
+          $ref: '#/components/responses/202'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '409':
+          description: 'Nguồn/phiên bản/ca hoặc xác nhận không còn hợp lệ; giữ key và nội dung khi kết quả chưa xác định.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransferConflict'
+        '422':
+          $ref: '#/components/responses/422'
+        '500':
+          $ref: '#/components/responses/500'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransferReturnCreateInput'
+  '/transfers/{transfer}/resolutions/{resolution}/receipts':
+    post:
+      operationId: transfersReturnReceive
+      summary: 'Nguồn xác nhận thực nhận hàng trả'
+      tags:
+        - Transfers
+      description: 'Idempotency-Key hoặc body.request_key bắt buộc và phải exact nếu gửi cả hai; query key không hợp lệ. Replay theo actor/site/hash và current read ACL trước điều kiện ghi/version/ca. 202 hoặc timeout giữ key/payload để tra GET /request-results; không tự đổi mã. Khóa hai Site theo UUID tăng dần, chỉ đầu thao tác cần OPEN/STOCK_ONLY. version là transfer version; các thao tác sau tạo cần resolution_version. Không nhận preview_token hoặc fingerprint thô từ client. Nguồn có transfers.view+transfers.receive xác nhận kg thực nhận và SELLABLE/HOLD, không vượt phần dành. receipt_ref ổn định theo resolution, key mới trùng ref trả TRANSFER_RETURN_RECEIPT_REF_CONFLICT/document_id. Giảm TRANSIT và tăng SITE nguồn đúng lô; giảm reserved và SHORT cùng transaction. Đích có thể COUNTING/đóng ca.'
+      parameters:
+        -
+          $ref: '#/components/parameters/DeviceId'
+        -
+          name: transfer
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+        -
+          name: resolution
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+        -
+          $ref: '#/components/parameters/IdempotencyKey'
+      x-laravel-middleware:
+        - 'auth:sanctum'
+        - active
+        - auth.device
+      responses:
+        '200':
+          description: 'Thành công'
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransferReturnReceiveResult'
+        '202':
+          $ref: '#/components/responses/202'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '409':
+          description: 'Nguồn/phiên bản/ca hoặc xác nhận không còn hợp lệ; giữ key và nội dung khi kết quả chưa xác định.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransferConflict'
+        '422':
+          $ref: '#/components/responses/422'
+        '500':
+          $ref: '#/components/responses/500'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransferReturnReceiveInput'
+  '/transfers/{transfer}/resolutions/{resolution}/confirm-remainder':
+    post:
+      operationId: transfersReturnConfirm
+      summary: 'Nguồn xác minh phần trả chưa nhận'
+      tags:
+        - Transfers
+      description: 'Idempotency-Key hoặc body.request_key bắt buộc và phải exact nếu gửi cả hai; query key không hợp lệ. Replay theo actor/site/hash và current read ACL trước điều kiện ghi/version/ca. 202 hoặc timeout giữ key/payload để tra GET /request-results; không tự đổi mã. Khóa hai Site theo UUID tăng dần, chỉ đầu thao tác cần OPEN/STOCK_ONLY. version là transfer version; các thao tác sau tạo cần resolution_version. Không nhận preview_token hoặc fingerprint thô từ client. Nguồn có transfers.view+transfers.reconcile ghi căn cứ đã kiểm phần chưa nhận. Không ghi movement, không giảm reservation hoặc tăng transfer/resolution version; lưu fingerprint, shift/version và received/reserved. Sau thay đổi nguồn hoặc ca, cần xác minh lại.'
+      parameters:
+        -
+          $ref: '#/components/parameters/DeviceId'
+        -
+          name: transfer
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+        -
+          name: resolution
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+        -
+          $ref: '#/components/parameters/IdempotencyKey'
+      x-laravel-middleware:
+        - 'auth:sanctum'
+        - active
+        - auth.device
+      responses:
+        '200':
+          description: 'Thành công'
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransferReturnConfirmResult'
+        '202':
+          $ref: '#/components/responses/202'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '409':
+          description: 'Nguồn/phiên bản/ca hoặc xác nhận không còn hợp lệ; giữ key và nội dung khi kết quả chưa xác định.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransferConflict'
+        '422':
+          $ref: '#/components/responses/422'
+        '500':
+          $ref: '#/components/responses/500'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransferReturnConfirmInput'
+  '/transfers/{transfer}/resolutions/{resolution}/close-remainder':
+    post:
+      operationId: transfersReturnClose
+      summary: 'Đích đóng hoặc hủy phần trả còn chờ'
+      tags:
+        - Transfers
+      description: 'Idempotency-Key hoặc body.request_key bắt buộc và phải exact nếu gửi cả hai; query key không hợp lệ. Replay theo actor/site/hash và current read ACL trước điều kiện ghi/version/ca. 202 hoặc timeout giữ key/payload để tra GET /request-results; không tự đổi mã. Khóa hai Site theo UUID tăng dần, chỉ đầu thao tác cần OPEN/STOCK_ONLY. version là transfer version; các thao tác sau tạo cần resolution_version. Không nhận preview_token hoặc fingerprint thô từ client. Đích có transfers.view+transfers.reconcile đóng phần còn chờ dựa trên xác nhận nguồn hiện còn hợp lệ. Kiểm current ACL của người xác nhận, ca nguồn OPEN/đúng version, fingerprint và cả version. Nguồn COUNTING/đã đóng/chưa sẵn sàng thì giữ phiếu chờ, không giải phóng. Chưa nhận kg nào thành CANCELLED; đã nhận một phần thành CLOSED_WITH_REMAINDER. Phần giải phóng còn TRANSIT, không cộng nguồn hoặc tự ghi hao hụt.'
+      parameters:
+        -
+          $ref: '#/components/parameters/DeviceId'
+        -
+          name: transfer
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+        -
+          name: resolution
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+        -
+          $ref: '#/components/parameters/IdempotencyKey'
+      x-laravel-middleware:
+        - 'auth:sanctum'
+        - active
+        - auth.device
+      responses:
+        '200':
+          description: 'Thành công'
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransferReturnCloseResult'
+        '202':
+          $ref: '#/components/responses/202'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '409':
+          description: 'Nguồn/phiên bản/ca hoặc xác nhận không còn hợp lệ; giữ key và nội dung khi kết quả chưa xác định.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransferConflict'
+        '422':
+          $ref: '#/components/responses/422'
+        '500':
+          $ref: '#/components/responses/500'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransferReturnCloseInput'
+  '/transfers/{transfer}/resolutions/{resolution}':
+    get:
+      operationId: transfersReturnShow
+      summary: 'Xem hồ sơ trả nguồn và chuỗi chứng từ'
+      tags:
+        - Transfers
+      description: 'Current transfers.view tại ít nhất một đầu được phân công. Đọc transfer, phiếu trả, nhận nguồn, xác minh và đóng phần còn lại trong cùng mysql_report ReadSnapshot. Không lộ giá vốn, nhà cung cấp hoặc source manifest nội bộ. Fingerprint xác minh là output, không phải input tùy ý.'
+      parameters:
+        -
+          $ref: '#/components/parameters/DeviceId'
+        -
+          name: transfer
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+        -
+          name: resolution
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+      x-laravel-middleware:
+        - 'auth:sanctum'
+        - active
+        - auth.device
+      responses:
+        '200':
+          description: 'Thành công'
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransferReturnResponse'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '500':
+          $ref: '#/components/responses/500'
+  '/transfers/{transfer}/compensation-options':
+    get:
+      operationId: transfersCompensationOptions
+      summary: 'Chọn căn cứ bù sai số điều chuyển'
+      tags:
+        - Transfers
+      description: 'Current transfers.view tại ít nhất một đầu đang được phân công. UUID ngoài scope404; field lạ422. Các số kg là chuỗi thập phân, không dùng float. Có transfers.reconcile tại site_id. Chỉ liệt kê điều chỉnh âm SELLABLE cùng lô tại nguồn, từ StockCount POSTED/ca CLOSED. remaining_qty trừ các hồ sơ POSTED; không phải phê duyệt nguồn và không giữ lượng.'
+      parameters:
+        -
+          $ref: '#/components/parameters/DeviceId'
+        -
+          name: transfer
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+        -
+          name: site_id
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+          description: 'Một đầu được phân công và có transfers.view + transfers.reconcile.'
+      x-laravel-middleware:
+        - 'auth:sanctum'
+        - active
+        - auth.device
+      responses:
+        '200':
+          description: 'Thành công'
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransferCompensationOptionsResponse'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '409':
+          description: 'Xung đột phiên bản, fingerprint/preview hoặc nguồn không còn hợp lệ. Không đổi key khi kết quả cũ chưa xác định. WAITING nghiệp vụ trả200 cùng lý do chờ.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransferConflict'
+        '422':
+          $ref: '#/components/responses/422'
+        '500':
+          $ref: '#/components/responses/500'
+  '/transfers/{transfer}/compensations':
+    post:
+      operationId: transfersCompensationCreate
+      summary: 'Lập hồ sơ bù sai số từ EXCESS'
+      tags:
+        - Transfers
+      description: 'Current transfers.view tại ít nhất một đầu đang được phân công. UUID ngoài scope404; field lạ422. Các số kg là chuỗi thập phân, không dùng float. Idempotency-Key hoặc body.request_key bắt buộc; gửi cả hai phải giống chính xác. Replay kiểm actor/site/hash và current read ACL trước điều kiện ghi. 202/timeout giữ key và payload để GET /request-results. Cần transfers.reconcile tại site_id của một đầu. Lưu hồ sơ WAITING có mã ổn định duy nhất trên dòng gốc. Không sửa lượng xuất gốc hoặc cộng tồn EXCESS. Không yêu cầu ca mở để lập hồ sơ.'
+      parameters:
+        -
+          $ref: '#/components/parameters/DeviceId'
+        -
+          name: transfer
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+        -
+          $ref: '#/components/parameters/IdempotencyKey'
+      x-laravel-middleware:
+        - 'auth:sanctum'
+        - active
+        - auth.device
+      responses:
+        '200':
+          description: 'Kết quả lệnh đã commit; WAITING cũng là thành công, chưa ghi kho.'
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransferCompensationCreateResult'
+        '202':
+          $ref: '#/components/responses/202'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '409':
+          description: 'Xung đột phiên bản, fingerprint/preview hoặc nguồn không còn hợp lệ. Không đổi key khi kết quả cũ chưa xác định. WAITING nghiệp vụ trả200 cùng lý do chờ.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransferConflict'
+        '422':
+          $ref: '#/components/responses/422'
+        '500':
+          $ref: '#/components/responses/500'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransferCompensationCreateInput'
+  '/transfers/{transfer}/compensations/{compensation}':
+    get:
+      operationId: transfersCompensationShow
+      summary: 'Xem căn cứ, xác nhận và chuỗi chứng từ bù'
+      tags:
+        - Transfers
+      description: 'Current transfers.view tại ít nhất một đầu đang được phân công. UUID ngoài scope404; field lạ422. Các số kg là chuỗi thập phân, không dùng float. Trả căn cứ hiện hành, xác nhận theo đầu, ca hiện tại, lý do chờ và liên kết chứng từ. Dữ liệu đổi ở đầu nào yêu cầu đầu đó xác nhận lại; đổi ca đơn thuần không làm mất chứng cứ nguyên vẹn.'
+      parameters:
+        -
+          $ref: '#/components/parameters/DeviceId'
+        -
+          name: transfer
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+        -
+          name: compensation
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+      x-laravel-middleware:
+        - 'auth:sanctum'
+        - active
+        - auth.device
+      responses:
+        '200':
+          description: 'Thành công'
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransferCompensationResponse'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '409':
+          description: 'Xung đột phiên bản, fingerprint/preview hoặc nguồn không còn hợp lệ. Không đổi key khi kết quả cũ chưa xác định. WAITING nghiệp vụ trả200 cùng lý do chờ.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransferConflict'
+        '422':
+          $ref: '#/components/responses/422'
+        '500':
+          $ref: '#/components/responses/500'
+  '/transfers/{transfer}/compensations/{compensation}/postings/{posting}':
+    get:
+      operationId: transfersCompensationPosting
+      summary: 'Mở chứng từ bù, xuất hoặc nhận bổ sung'
+      tags:
+        - Transfers
+      description: 'Current transfers.view tại ít nhất một đầu đang được phân công. UUID ngoài scope404; field lạ422. Các số kg là chuỗi thập phân, không dùng float. Chỉ chứng từ POSTED của đúng hồ sơ. Trả sự kiện và từng movement có đúng lô, điểm chịu trách nhiệm, ca/kỳ và dấu số kg; không có giá vốn.'
+      parameters:
+        -
+          $ref: '#/components/parameters/DeviceId'
+        -
+          name: transfer
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+        -
+          name: compensation
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+        -
+          name: posting
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+      x-laravel-middleware:
+        - 'auth:sanctum'
+        - active
+        - auth.device
+      responses:
+        '200':
+          description: 'Thành công'
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransferCompensationPostingResponse'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '409':
+          description: 'Xung đột phiên bản, fingerprint/preview hoặc nguồn không còn hợp lệ. Không đổi key khi kết quả cũ chưa xác định. WAITING nghiệp vụ trả200 cùng lý do chờ.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransferConflict'
+        '422':
+          $ref: '#/components/responses/422'
+        '500':
+          $ref: '#/components/responses/500'
+  '/transfers/{transfer}/compensations/{compensation}/confirm':
+    post:
+      operationId: transfersCompensationConfirm
+      summary: 'Xác nhận căn cứ tại đầu của mình'
+      tags:
+        - Transfers
+      description: 'Current transfers.view tại ít nhất một đầu đang được phân công. UUID ngoài scope404; field lạ422. Các số kg là chuỗi thập phân, không dùng float. Idempotency-Key hoặc body.request_key bắt buộc; gửi cả hai phải giống chính xác. Replay kiểm actor/site/hash và current read ACL trước điều kiện ghi. 202/timeout giữ key và payload để GET /request-results. Nguồn cần transfers.view, transfers.reconcile, transfers.create và stock.view, thêm inventory.adjust khi COUNT_CORRECTION; đích cần transfers.view, transfers.reconcile và transfers.receive tại site_id. Endpoint suy từ site_id. Lưu sequence và fingerprint riêng; không ghi kho hoặc tự đại diện đầu còn lại.'
+      parameters:
+        -
+          $ref: '#/components/parameters/DeviceId'
+        -
+          name: transfer
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+        -
+          name: compensation
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+        -
+          $ref: '#/components/parameters/IdempotencyKey'
+      x-laravel-middleware:
+        - 'auth:sanctum'
+        - active
+        - auth.device
+      responses:
+        '200':
+          description: 'Kết quả lệnh đã commit; WAITING cũng là thành công, chưa ghi kho.'
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransferCompensationConfirmResult'
+        '202':
+          $ref: '#/components/responses/202'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '409':
+          description: 'Xung đột phiên bản, fingerprint/preview hoặc nguồn không còn hợp lệ. Không đổi key khi kết quả cũ chưa xác định. WAITING nghiệp vụ trả200 cùng lý do chờ.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransferConflict'
+        '422':
+          $ref: '#/components/responses/422'
+        '500':
+          $ref: '#/components/responses/500'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransferCompensationConfirmInput'
+  '/transfers/{transfer}/compensations/{compensation}/preview':
+    post:
+      operationId: transfersCompensationPreview
+      summary: 'Xem trước chuỗi bù và điều kiện chờ'
+      tags:
+        - Transfers
+      description: 'Current transfers.view tại ít nhất một đầu đang được phân công. UUID ngoài scope404; field lạ422. Các số kg là chuỗi thập phân, không dùng float. Preview không ghi nghiệp vụ và không dùng request_key. Cần transfers.reconcile tại site_id. Đọc lại hai đầu, căn cứ, xác nhận và ca hiện tại; token ràng buộc actor/site/hồ sơ/căn cứ. Các nguyên nhân chưa sẵn sàng được trả trong dữ liệu chờ.'
+      parameters:
+        -
+          $ref: '#/components/parameters/DeviceId'
+        -
+          name: transfer
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+        -
+          name: compensation
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+      x-laravel-middleware:
+        - 'auth:sanctum'
+        - active
+        - auth.device
+      responses:
+        '200':
+          description: 'Thành công'
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransferCompensationPreviewResponse'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '409':
+          description: 'Xung đột phiên bản, fingerprint/preview hoặc nguồn không còn hợp lệ. Không đổi key khi kết quả cũ chưa xác định. WAITING nghiệp vụ trả200 cùng lý do chờ.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransferConflict'
+        '422':
+          $ref: '#/components/responses/422'
+        '500':
+          $ref: '#/components/responses/500'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransferCompensationPreviewInput'
+  '/transfers/{transfer}/compensations/{compensation}/resolve':
+    post:
+      operationId: transfersCompensationResolve
+      summary: 'Tiếp tục hồ sơ và ghi nguyên tử chuỗi bù'
+      tags:
+        - Transfers
+      description: 'Current transfers.view tại ít nhất một đầu đang được phân công. UUID ngoài scope404; field lạ422. Các số kg là chuỗi thập phân, không dùng float. Idempotency-Key hoặc body.request_key bắt buộc; gửi cả hai phải giống chính xác. Replay kiểm actor/site/hash và current read ACL trước điều kiện ghi. 202/timeout giữ key và payload để GET /request-results. Khóa cả hai Site theo thứ tự cố định, kiểm lại token, quyền hai người xác nhận và ca OPEN/STOCK_ONLY hiện tại. COUNT_CORRECTION bù +kg đúng dòng kiểm kê âm còn được bù, rồi xuất −SITE/+TRANSIT và nhận −TRANSIT/+SITE đích; AVAILABLE_STOCK chỉ xuất/nhận. Ba bước có chứng từ/sự kiện riêng nhưng một transaction. COUNTING/chưa mở ca hoặc thiếu xác nhận hợp lệ giữ WAITING và không ghi bước nào. Không sửa ca/chứng từ đã khóa. Sau POSTED, nhận bổ sung giải quyết EXCESS tương ứng đúng một lần.'
+      parameters:
+        -
+          $ref: '#/components/parameters/DeviceId'
+        -
+          name: transfer
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+        -
+          name: compensation
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+        -
+          $ref: '#/components/parameters/IdempotencyKey'
+      x-laravel-middleware:
+        - 'auth:sanctum'
+        - active
+        - auth.device
+      responses:
+        '200':
+          description: 'Kết quả lệnh đã commit; WAITING cũng là thành công, chưa ghi kho.'
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransferCompensationResolveResult'
+        '202':
+          $ref: '#/components/responses/202'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '409':
+          description: 'Xung đột phiên bản, fingerprint/preview hoặc nguồn không còn hợp lệ. Không đổi key khi kết quả cũ chưa xác định. WAITING nghiệp vụ trả200 cùng lý do chờ.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransferConflict'
+        '422':
+          $ref: '#/components/responses/422'
+        '500':
+          $ref: '#/components/responses/500'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransferCompensationResolveInput'
+  '/transfers/{transfer}/compensations/{compensation}/cancel':
+    post:
+      operationId: transfersCompensationCancel
+      summary: 'Hủy hồ sơ bù chưa ghi sổ'
+      tags:
+        - Transfers
+      description: 'Current transfers.view tại ít nhất một đầu đang được phân công. UUID ngoài scope404; field lạ422. Các số kg là chuỗi thập phân, không dùng float. Idempotency-Key hoặc body.request_key bắt buộc; gửi cả hai phải giống chính xác. Replay kiểm actor/site/hash và current read ACL trước điều kiện ghi. 202/timeout giữ key và payload để GET /request-results. Cần transfers.reconcile tại site_id. Chỉ hủy WAITING, lưu người/thời điểm/lý do riêng, không sửa reason gốc, không tạo hoặc đảo movement. Hồ sơ đã POSTED không hủy bằng lệnh này.'
+      parameters:
+        -
+          $ref: '#/components/parameters/DeviceId'
+        -
+          name: transfer
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+        -
+          name: compensation
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+        -
+          $ref: '#/components/parameters/IdempotencyKey'
+      x-laravel-middleware:
+        - 'auth:sanctum'
+        - active
+        - auth.device
+      responses:
+        '200':
+          description: 'Kết quả lệnh đã commit; WAITING cũng là thành công, chưa ghi kho.'
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransferCompensationCancelResult'
+        '202':
+          $ref: '#/components/responses/202'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '409':
+          description: 'Xung đột phiên bản, fingerprint/preview hoặc nguồn không còn hợp lệ. Không đổi key khi kết quả cũ chưa xác định. WAITING nghiệp vụ trả200 cùng lý do chờ.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransferConflict'
+        '422':
+          $ref: '#/components/responses/422'
+        '500':
+          $ref: '#/components/responses/500'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransferCompensationCancelInput'
+  /lot-costs:
+    get:
+      operationId: lotCostsIndex
+      summary: 'Lô chờ giá, kể cả đã hết hàng'
+      tags:
+        - Reports
+      security:
+        -
+          bearerAuth: []
+      parameters:
+        -
+          $ref: '#/components/parameters/DeviceId'
+        -
+          name: site_id
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+        -
+          name: status
+          in: query
+          required: false
+          schema:
+            enum:
+              - PENDING
+              - KNOWN
+              - ALL
+        -
+          name: search
+          in: query
+          required: false
+          schema:
+            type: string
+        -
+          name: product_id
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/Uuid'
+        -
+          name: overdue
+          in: query
+          required: false
+          schema:
+            type: boolean
+        -
+          name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+        -
+          name: per_page
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+        -
+          name: supplier_id
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/Uuid'
+          description: 'Cần suppliers.view tại điểm.'
+        -
+          name: from_date
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date
+        -
+          name: to_date
+          in: query
+          required: false
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: 'Thành công'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LotCostListResponse'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '500':
+          $ref: '#/components/responses/500'
+  /lot-costs/bulk:
+    post:
+      operationId: lotCostsBulk
+      summary: 'Lưu độc lập mỗi lô, mỗi dòng giữ key riêng'
+      tags:
+        - Reports
+      security:
+        -
+          bearerAuth: []
+      parameters:
+        -
+          $ref: '#/components/parameters/DeviceId'
+      responses:
+        '200':
+          description: 'Thành công'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LotCostBulkResponse'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '500':
+          $ref: '#/components/responses/500'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LotCostBulkInput'
+  '/lots/{lot}/costs':
+    get:
+      operationId: lotCostsHistory
+      summary: 'Lịch sử phiên giá và trạng thái tính vốn'
+      tags:
+        - Reports
+      security:
+        -
+          bearerAuth: []
+      parameters:
+        -
+          $ref: '#/components/parameters/DeviceId'
+        -
+          name: lot
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+        -
+          name: site_id
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+      responses:
+        '200':
+          description: 'Thành công'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LotCostHistoryResponse'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '500':
+          $ref: '#/components/responses/500'
+    post:
+      operationId: lotCostsPost
+      summary: 'Ghi phiên giá mới dưới khóa lô'
+      tags:
+        - Reports
+      security:
+        -
+          bearerAuth: []
+      parameters:
+        -
+          $ref: '#/components/parameters/DeviceId'
+        -
+          name: lot
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+        -
+          $ref: '#/components/parameters/IdempotencyKey'
+      responses:
+        '200':
+          description: 'Thành công'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LotCostCommandResult'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '500':
+          $ref: '#/components/responses/500'
+        '202':
+          $ref: '#/components/responses/202'
+        '409':
+          $ref: '#/components/responses/409'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LotCostPostInput'
+      description: 'costs.manage tại site_id có nguồn/lịch sử lô. Không cần ca OPEN hoặc còn tồn. Giá0 hợp lệ, null không hợp lệ. Giá áp dụng toàn lô ở mọi điểm. Giá/actor/reason/version/request tính vốn ghi cùng transaction; enqueue lỗi được scheduler phục hồi. Replay không ghi phiên lần hai và kiểm ACL hiện tại.'
+  '/reports/{kind}':
+    get:
+      operationId: reportsShow
+      summary: 'Báo cáo theo kỳ, as_of và cost_as_of độc lập'
+      tags:
+        - Reports
+      security:
+        -
+          bearerAuth: []
+      parameters:
+        -
+          $ref: '#/components/parameters/DeviceId'
+        -
+          name: kind
+          in: path
+          required: true
+          schema:
+            type: string
+            enum:
+              - dashboard
+              - sales
+              - stock
+              - costs
+              - waste
+              - transfers
+        -
+          name: site_ids
+          in: query
+          required: false
+          schema:
+            type: array
+            minItems: 1
+            maxItems: 100
+            uniqueItems: true
+            items:
+              $ref: '#/components/schemas/Uuid'
+          style: form
+          explode: true
+        -
+          name: product_id
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/Uuid'
+        -
+          name: lot_id
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/Uuid'
+        -
+          name: supplier_id
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/Uuid'
+        -
+          name: seller_id
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/Uuid'
+        -
+          name: customer_id
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/Uuid'
+        -
+          name: condition
+          in: query
+          required: false
+          schema:
+            enum:
+              - SELLABLE
+              - HOLD
+        -
+          name: business_period_id
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/Uuid'
+        -
+          name: from_period_id
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/Uuid'
+        -
+          name: to_period_id
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/Uuid'
+        -
+          name: as_of
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/Timestamp'
+        -
+          name: cost_as_of
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/Timestamp'
+        -
+          name: from_at
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/Timestamp'
+        -
+          name: include_costs
+          in: query
+          required: false
+          schema:
+            type: boolean
+        -
+          name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+        -
+          name: per_page
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+      responses:
+        '200':
+          description: 'Thành công'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportResponse'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '500':
+          $ref: '#/components/responses/500'
+  '/reports/{kind}/exports':
+    post:
+      operationId: reportsExport
+      summary: 'Lưu snapshot và CSV private có thể tái đối chiếu'
+      tags:
+        - Reports
+      security:
+        -
+          bearerAuth: []
+      parameters:
+        -
+          $ref: '#/components/parameters/DeviceId'
+        -
+          name: kind
+          in: path
+          required: true
+          schema:
+            type: string
+            enum:
+              - dashboard
+              - sales
+              - stock
+              - costs
+              - waste
+              - transfers
+        -
+          $ref: '#/components/parameters/IdempotencyKey'
+      responses:
+        '200':
+          description: 'Thành công'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportExportResponse'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '500':
+          $ref: '#/components/responses/500'
+        '202':
+          $ref: '#/components/responses/202'
+        '409':
+          $ref: '#/components/responses/409'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReportExportInput'
+  '/report-exports/{export}':
+    get:
+      operationId: reportsDownload
+      summary: 'Tải CSV sau kiểm lại quyền toàn bộ phạm vi cũ'
+      tags:
+        - Reports
+      security:
+        -
+          bearerAuth: []
+      parameters:
+        -
+          $ref: '#/components/parameters/DeviceId'
+        -
+          name: export
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+      responses:
+        '200':
+          description: 'CSV UTF-8 có BOM, bảo vệ ô bắt đầu công thức; không chứa path private hoặc manifest nội bộ.'
+          content:
+            text/csv:
+              schema:
+                type: string
+                format: binary
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '500':
+          $ref: '#/components/responses/500'
+  /customer-accounts:
+    get:
+      operationId: customerAccountsIndex
+      summary: 'Tài khoản nợ theo điểm, gồm khách chưa khởi tạo'
+      tags:
+        - Receivables
+      x-schema-profiles:
+        - full
+      x-laravel-middleware:
+        - 'auth:sanctum'
+        - active
+        - auth.device
+      description: 'Chỉ profile full, cần payments.view tại site. Missing account vẫn hiện NOT_INITIALIZED/balance=null/version0. Read-only snapshot không tạo tài khoản hoặc suy nợ từ đơn cũ.'
+      parameters:
+        -
+          $ref: '#/components/parameters/DeviceId'
+        -
+          name: site_id
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+        -
+          name: search
+          in: query
+          required: false
+          schema:
+            type: string
+            maxLength: 100
+        -
+          name: status
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/ReceivableInitializationStatus'
+        -
+          $ref: '#/components/parameters/Page'
+        -
+          $ref: '#/components/parameters/PerPage'
+      responses:
+        '200':
+          description: 'Thành công'
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerAccountPage'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '500':
+          $ref: '#/components/responses/500'
+  '/customer-accounts/{account}':
+    get:
+      operationId: customerAccountsShow
+      summary: 'Số dư và sổ phát sinh của tài khoản'
+      tags:
+        - Receivables
+      x-schema-profiles:
+        - full
+      x-laravel-middleware:
+        - 'auth:sanctum'
+        - active
+        - auth.device
+      description: 'Cần payments.view đúng site của account. Ledger cộng dồn có source/semantic leg, sequence dạng chuỗi; không phân bổ trả nợ vào hóa đơn cũ.'
+      parameters:
+        -
+          $ref: '#/components/parameters/DeviceId'
+        -
+          name: account
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+        -
+          $ref: '#/components/parameters/Page'
+        -
+          $ref: '#/components/parameters/PerPage'
+      responses:
+        '200':
+          description: 'Thành công'
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerAccountDetailResponse'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '500':
+          $ref: '#/components/responses/500'
+  '/customers/{customer}/opening-receivable':
+    get:
+      operationId: openingReceivableContext
+      summary: 'Đọc account/batch/căn cứ trước xác nhận nợ đầu'
+      tags:
+        - Receivables
+      x-schema-profiles:
+        - full
+      x-laravel-middleware:
+        - 'auth:sanctum'
+        - active
+        - auth.device
+      description: 'Cần payments.view tại site. Không ghi/khởi tạo account; cutoff/fingerprint có thể null ở PREPARING, không dùng làm căn cứ post final opening.'
+      parameters:
+        -
+          $ref: '#/components/parameters/DeviceId'
+        -
+          name: customer
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+        -
+          name: site_id
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+      responses:
+        '200':
+          description: 'Thành công'
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerAccountContextResponse'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '500':
+          $ref: '#/components/responses/500'
+  /opening-receivables:
+    post:
+      operationId: openingReceivablesPost
+      summary: 'Xác nhận nợ sổ cũ kể cả0 đúng một lần'
+      tags:
+        - Receivables
+      x-schema-profiles:
+        - full
+      x-laravel-middleware:
+        - 'auth:sanctum'
+        - active
+        - auth.device
+      description: 'Cần receivables.initialize và payments.view tại site. Kiểm batch frozen/active, legacy basis thực và account version dưới khóa site/account. Một opening/account xuyên mọi batch/key; không cần ca giả. Lỗi ACCOUNT/basis/version409 giữ nguyên sổ. Idempotency-Key hoặc body.request_key bắt buộc; cả hai phải khớp. Gửi lại trả snapshot cũ sau current result ACL trước kiểm ca/version; không ghi thêm. Giữ nguyên key/payload khi timeout/202/404 lookup. DTO từ chối field lạ, tiền chỉ dạng chuỗi.'
+      parameters:
+        -
+          $ref: '#/components/parameters/DeviceId'
+        -
+          $ref: '#/components/parameters/IdempotencyKey'
+      responses:
+        '200':
+          description: 'Thành công'
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OpeningReceivableCommandResult'
+        '202':
+          $ref: '#/components/responses/202'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '409':
+          $ref: '#/components/responses/409'
+        '422':
+          $ref: '#/components/responses/422'
+        '500':
+          $ref: '#/components/responses/500'
+        '503':
+          $ref: '#/components/responses/503'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PostOpeningReceivableInput'
+  /receivable-adjustments:
+    post:
+      operationId: receivableAdjustmentsPost
+      summary: 'Điều chỉnh công nợ có căn cứ và duyệt'
+      tags:
+        - Receivables
+      x-schema-profiles:
+        - full
+      x-laravel-middleware:
+        - 'auth:sanctum'
+        - active
+        - auth.device
+      description: 'Cần receivables.adjust và payments.view. Chỉ site tiền ACTIVE, runtime enabled, account READY và đúng ca OPEN STOCK_AND_CASH. Delta khác0, giảm không âm balance; không phải thu tiền/hoàn tiền, không tạo cash event. Idempotency-Key hoặc body.request_key bắt buộc; cả hai phải khớp. Gửi lại trả snapshot cũ sau current result ACL trước kiểm ca/version; không ghi thêm. Giữ nguyên key/payload khi timeout/202/404 lookup. DTO từ chối field lạ, tiền chỉ dạng chuỗi.'
+      parameters:
+        -
+          $ref: '#/components/parameters/DeviceId'
+        -
+          $ref: '#/components/parameters/IdempotencyKey'
+      responses:
+        '200':
+          description: 'Thành công'
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReceivableAdjustmentCommandResult'
+        '202':
+          $ref: '#/components/responses/202'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '409':
+          $ref: '#/components/responses/409'
+        '422':
+          $ref: '#/components/responses/422'
+        '500':
+          $ref: '#/components/responses/500'
+        '503':
+          $ref: '#/components/responses/503'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PostReceivableAdjustmentInput'
+  /cash-sources:
+    get:
+      operationId: cashSourcesIndex
+      summary: 'Nguồn tiền đã xác nhận và tình trạng sử dụng'
+      tags:
+        - Cash
+      x-schema-profiles:
+        - full
+      x-laravel-middleware:
+        - 'auth:sanctum'
+        - active
+        - auth.device
+      description: 'Cần cash.view tại site. Snapshot có pagination/meta và use projection đã batch; nguồn chưa dùng không phải số dư quỹ đã mở.'
+      parameters:
+        -
+          $ref: '#/components/parameters/DeviceId'
+        -
+          name: site_id
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+        -
+          name: unused_only
+          in: query
+          required: false
+          schema:
+              type: boolean
+              description: 'Query nhận true/false hoặc0/1.'
+        -
+          name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        -
+          name: per_page
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 50
+      responses:
+        '200':
+          description: 'Thành công'
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CashSourcePage'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '500':
+          $ref: '#/components/responses/500'
+    post:
+      operationId: cashSourcesConfirm
+      summary: 'Người nhận xác nhận nguồn cấp quỹ dương'
+      tags:
+        - Cash
+      x-schema-profiles:
+        - full
+      x-laravel-middleware:
+        - 'auth:sanctum'
+        - active
+        - auth.device
+      description: 'Cần cash.sources.confirm; receiver_id phải là actor đang xác nhận, cả người giao/nhận active và assigned tại site. Chỉ MANAGER_FUNDING_RECEIPT dương, mã unique tại site. Chưa consume, chưa tạo cash event; ZERO không tạo qua endpoint này. Replay/lookup của chính chủ lệnh cần cash.view hoặc cash.sources.confirm còn hiệu lực tại site; kết quả chỉ chứa nguồn thực nhận của người đó, không có số dư quỹ tổng. Idempotency-Key hoặc body.request_key bắt buộc; cả hai phải khớp. Gửi lại trả snapshot cũ sau current result ACL trước kiểm ca/version; không ghi thêm. Giữ nguyên key/payload khi timeout/202/404 lookup. DTO từ chối field lạ, tiền chỉ dạng chuỗi.'
+      parameters:
+        -
+          $ref: '#/components/parameters/DeviceId'
+        -
+          $ref: '#/components/parameters/IdempotencyKey'
+      responses:
+        '200':
+          description: 'Thành công'
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CashSourceCommandResult'
+        '202':
+          $ref: '#/components/responses/202'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '409':
+          $ref: '#/components/responses/409'
+        '422':
+          $ref: '#/components/responses/422'
+        '500':
+          $ref: '#/components/responses/500'
+        '503':
+          $ref: '#/components/responses/503'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConfirmCashSourceInput'
+  '/cash-sources/{source}':
+    get:
+      operationId: cashSourcesShow
+      summary: 'Xem nguồn tiền và liên kết một lần sử dụng'
+      tags:
+        - Cash
+      x-schema-profiles:
+        - full
+      x-laravel-middleware:
+        - 'auth:sanctum'
+        - active
+        - auth.device
+      description: 'Cần cash.view đúng site; use=null khi chưa tiêu thụ. Không công khai credentials hoặc đường dẫn private.'
+      parameters:
+        -
+          $ref: '#/components/parameters/DeviceId'
+        -
+          name: source
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+      responses:
+        '200':
+          description: 'Thành công'
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CashSourceDetailResponse'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '500':
+          $ref: '#/components/responses/500'
+  /cash-sessions:
+    get:
+      operationId: cashSessionsIndex
+      summary: 'Danh sách phiên quỹ tại điểm'
+      tags:
+        - Cash
+      x-schema-profiles:
+        - full
+      x-laravel-middleware:
+        - 'auth:sanctum'
+        - active
+        - auth.device
+      description: 'Cần cash.view tại site, snapshot/pagination/meta. Không tạo hoặc tự kích hoạt quỹ khi đọc.'
+      parameters:
+        -
+          $ref: '#/components/parameters/DeviceId'
+        -
+          name: site_id
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+        -
+          name: shift_id
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/Uuid'
+        -
+          name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        -
+          name: per_page
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 50
+      responses:
+        '200':
+          description: 'Thành công'
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CashSessionPage'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '500':
+          $ref: '#/components/responses/500'
+  '/cash-sessions/{session}':
+    get:
+      operationId: cashSessionsShow
+      summary: 'Phiên quỹ, các nguồn dùng và cash ledger'
+      tags:
+        - Cash
+      x-schema-profiles:
+        - full
+      x-laravel-middleware:
+        - 'auth:sanctum'
+        - active
+        - auth.device
+      description: 'Cần cash.view đúng site. OPENING là một event tổng của các uses, posted_balance đã gồm opening; không cộng header thêm lần nữa. POSTING chỉ là trạng thái nội bộ, reconcile báo lỗi nếu còn committed.'
+      parameters:
+        -
+          $ref: '#/components/parameters/DeviceId'
+        -
+          name: session
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+      responses:
+        '200':
+          description: 'Thành công'
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CashSessionDetailResponse'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '500':
+          $ref: '#/components/responses/500'
+  /cash-sessions/fund:
+    post:
+      operationId: cashSessionsFund
+      summary: 'Cấp nguồn đã xác nhận vào phiên quỹ đang mở'
+      tags:
+        - Cash
+      x-schema-profiles:
+        - full
+      x-laravel-middleware:
+        - 'auth:sanctum'
+        - active
+        - auth.device
+      description: 'Lệnh ghi mới cần cả cash.sessions.fund và cash.view tại site, site ACTIVE/runtime enabled, đúng shift/session OPEN STOCK_AND_CASH và version. Nguồn dương cùng điểm chưa từng dùng OPENING hoặc FUNDING, consume trọn số confirmed một lần. Số tiền do server lấy từ source, không client nhập lại. Replay/lookup phải còn cash.view và đúng chủ lệnh/site vì kết quả có số dư quỹ tổng; quyền write riêng không thay thế quyền đọc này. Replay không cần giữ cash.sessions.fund hoặc site ACTIVE/runtime enabled, trả snapshot cũ trước kiểm ca/version và không ghi thêm. Idempotency-Key hoặc body.request_key bắt buộc; cả hai phải khớp. Giữ nguyên key/payload khi timeout/202/404 lookup. DTO từ chối field lạ, tiền chỉ dạng chuỗi.'
+      parameters:
+        -
+          $ref: '#/components/parameters/DeviceId'
+        -
+          $ref: '#/components/parameters/IdempotencyKey'
+      responses:
+        '200':
+          description: 'Thành công'
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FundCashSessionResult'
+        '202':
+          $ref: '#/components/responses/202'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '409':
+          $ref: '#/components/responses/409'
+        '422':
+          $ref: '#/components/responses/422'
+        '500':
+          $ref: '#/components/responses/500'
+        '503':
+          $ref: '#/components/responses/503'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FundCashSessionInput'
 components:
   securitySchemes:
     bearerAuth:
@@ -7912,9 +9710,10 @@ components:
           - 'null'
           description: Đường dẫn nội bộ đã được kiểm soát; client phải đọc lại detail theo quyền trước điều hướng.
       additionalProperties: false
-      description: Nguồn được server mô tả lại theo ACL hiện tại, không trả raw source_ref/private payload. B09 thêm transfer.dispatched, transfer.received,
-        transfer.discrepancy category transfer; route allowlist /crm/transfers/{id} hoặc /crm/transfer-discrepancies/{id}. Cần notifications.view+transfers.view
-        tại ít nhất một đầu hiện được phân công.
+      description: Nguồn được server mô tả lại theo ACL hiện tại, không trả raw source_ref/private payload. Category transfer có thông báo xuất/nhận/lệch,
+        transfer.return.requested/received/confirmed/closed và transfer.compensation.created/confirmed/posted/cancelled. Route nội bộ là
+        /crm/transfers/{id}, /crm/transfer-discrepancies/{id} hoặc /crm/transfers/{transfer}/compensations/{compensation}. Cần notifications.view+transfers.view
+        tại ít nhất một đầu hiện được phân công. Xác nhận compensation thông báo đầu còn lại; recipient snapshot được ghi cùng transaction, worker kiểm lại quyền trước khi phát.
     Notification:
       type: object
       required:
@@ -10088,62 +11887,122 @@ components:
     PurchasingRequestOperation:
       type: string
       enum:
-      - purchasing.purchase-plan.save
-      - purchasing.purchase-plan.send
-      - purchasing.purchase-plan.cancel
-      - purchasing.purchase-plan.close-short
-      - purchasing.purchase-plan.copy
-      - purchasing.goods-receipt.receive
-      - purchasing.receipt-image.store
-      - sales.post
-      - inventory.stock-count.begin
-      - inventory.stock-count.save
-      - inventory.stock-count.submit
-      - inventory.stock-count.approve
-      - inventory.stock-count.return
-      - inventory.stock-count.cancel
-      - inventory.condition-change.post
-      - inventory.waste.post
-      - shifts.close
-      - inventory.waste-image.store
-      - inventory.stock-count-image.store
-      - inventory.stock-condition-image.store
-      - sales.void
-      - sales.return.receive
-      - sales.price-correction.post
-      - sales.sale-return-image.store
-      - transfers.create
-      - transfers.update
-      - transfers.cancel
-      - transfers.dispatch
-      - transfers.receipt.post
-      - transfers.inspection.complete
-      - transfers.transit-waste.post
-      description: Registry31 operation thực Purchasing/Sales/kho/chốt/ảnh/điều chuyển; operation lạ422. Tên component được giữ để tương thích
-        client cũ.
+        - purchasing.purchase-plan.save
+        - purchasing.purchase-plan.send
+        - purchasing.purchase-plan.cancel
+        - purchasing.purchase-plan.close-short
+        - purchasing.purchase-plan.copy
+        - purchasing.goods-receipt.receive
+        - purchasing.receipt-image.store
+        - sales.post
+        - inventory.stock-count.begin
+        - inventory.stock-count.save
+        - inventory.stock-count.submit
+        - inventory.stock-count.approve
+        - inventory.stock-count.return
+        - inventory.stock-count.cancel
+        - inventory.condition-change.post
+        - inventory.waste.post
+        - shifts.close
+        - inventory.waste-image.store
+        - inventory.stock-count-image.store
+        - inventory.stock-condition-image.store
+        - sales.void
+        - sales.return.receive
+        - sales.price-correction.post
+        - sales.sale-return-image.store
+        - transfers.create
+        - transfers.update
+        - transfers.cancel
+        - transfers.dispatch
+        - transfers.receipt.post
+        - transfers.inspection.complete
+        - transfers.transit-waste.post
+        - transfers.return.create
+        - transfers.return.receive
+        - transfers.return.confirm-remainder
+        - transfers.return.close-remainder
+        - transfers.compensation.create
+        - transfers.compensation.confirm
+        - transfers.compensation.resolve
+        - transfers.compensation.cancel
+        - inventory.lot-cost.post
+        - reports.export.create
+        - receivables.opening.post
+        - receivables.adjustment.post
+        - cash.sources.confirm
+        - cash.sessions.fund
+      description: 'Core registry41 operations; full bổ sung4 lệnh nền tiền/nợ. Operation full-only bị422 ở core. Giữ tên component tương thích; không Catalog/Identity hoặc activation endpoint.'
+      x-full-only-values:
+        - receivables.opening.post
+        - receivables.adjustment.post
+        - cash.sources.confirm
+        - cash.sessions.fund
     PurchasingRequestResult:
       oneOf:
-      - $ref: '#/components/schemas/PurchasePlanCommandResult'
-      - $ref: '#/components/schemas/ReceiveGoodsResult'
-      - $ref: '#/components/schemas/ReceiptImageUploadResult'
-      - $ref: '#/components/schemas/SaleCommandResult'
-      - $ref: '#/components/schemas/StockCountCommandResult'
-      - $ref: '#/components/schemas/StockConditionCommandResult'
-      - $ref: '#/components/schemas/WasteCommandResult'
-      - $ref: '#/components/schemas/ShiftCloseResult'
-      - $ref: '#/components/schemas/InventoryImageUploadResult'
-      - $ref: '#/components/schemas/SaleReturnResult'
-      - $ref: '#/components/schemas/SaleCorrectionResult'
-      - $ref: '#/components/schemas/SaleReturnImageUploadResult'
-      - $ref: '#/components/schemas/TransferDraftResult'
-      - $ref: '#/components/schemas/TransferDispatchResult'
-      - $ref: '#/components/schemas/TransferReceiptResult'
-      - $ref: '#/components/schemas/TransferInspectionResult'
-      - $ref: '#/components/schemas/TransferWasteResult'
-      description: 'Root JSON là allowlist kết quả lệnh gốc + operation/request_key/site_id, không có wrapper data và không trả result_payload
-        tự do. Chỉ chủ lệnh được tra đúng site; current read ACL được kiểm lại từng lần. Ảnh rebuild URL private từ source hiện tại. Điều chuyển
-        tra đúng site scope của lệnh: create/update/cancel/dispatch=nguồn; receipt/inspection=đích; transit-waste=điểm chịu trách nhiệm. Vẫn phải
-        là chủ lệnh và có current transfers.view tại ít nhất một đầu đang được phân công.'
+        -
+          $ref: '#/components/schemas/PurchasePlanCommandResult'
+        -
+          $ref: '#/components/schemas/ReceiveGoodsResult'
+        -
+          $ref: '#/components/schemas/ReceiptImageUploadResult'
+        -
+          $ref: '#/components/schemas/SaleCommandResult'
+        -
+          $ref: '#/components/schemas/StockCountCommandResult'
+        -
+          $ref: '#/components/schemas/StockConditionCommandResult'
+        -
+          $ref: '#/components/schemas/WasteCommandResult'
+        -
+          $ref: '#/components/schemas/ShiftCloseResult'
+        -
+          $ref: '#/components/schemas/InventoryImageUploadResult'
+        -
+          $ref: '#/components/schemas/SaleReturnResult'
+        -
+          $ref: '#/components/schemas/SaleCorrectionResult'
+        -
+          $ref: '#/components/schemas/SaleReturnImageUploadResult'
+        -
+          $ref: '#/components/schemas/TransferDraftResult'
+        -
+          $ref: '#/components/schemas/TransferDispatchResult'
+        -
+          $ref: '#/components/schemas/TransferReceiptResult'
+        -
+          $ref: '#/components/schemas/TransferInspectionResult'
+        -
+          $ref: '#/components/schemas/TransferWasteResult'
+        -
+          $ref: '#/components/schemas/TransferReturnCreateResult'
+        -
+          $ref: '#/components/schemas/TransferReturnReceiveResult'
+        -
+          $ref: '#/components/schemas/TransferReturnConfirmResult'
+        -
+          $ref: '#/components/schemas/TransferReturnCloseResult'
+        -
+          $ref: '#/components/schemas/TransferCompensationCreateResult'
+        -
+          $ref: '#/components/schemas/TransferCompensationConfirmResult'
+        -
+          $ref: '#/components/schemas/TransferCompensationResolveResult'
+        -
+          $ref: '#/components/schemas/TransferCompensationCancelResult'
+        -
+          $ref: '#/components/schemas/LotCostCommandResult'
+        -
+          $ref: '#/components/schemas/ReportExportLookup'
+        -
+          $ref: '#/components/schemas/OpeningReceivableCommandResult'
+        -
+          $ref: '#/components/schemas/ReceivableAdjustmentCommandResult'
+        -
+          $ref: '#/components/schemas/CashSourceCommandResult'
+        -
+          $ref: '#/components/schemas/FundCashSessionResult'
+      description: 'Root JSON là allowlist kết quả lệnh gốc + operation/request_key/site_id, không có wrapper data và không trả result_payload tự do. Chỉ chủ lệnh được tra đúng site; current read ACL được kiểm lại từng lần. Ảnh rebuild URL private từ source hiện tại. Điều chuyển tra đúng site scope của lệnh: create/update/cancel/dispatch=nguồn; receipt/inspection=đích; transit-waste=điểm chịu trách nhiệm. Vẫn phải là chủ lệnh và có current transfers.view tại ít nhất một đầu đang được phân công. Trả nguồn dùng đúng scope gốc: create/close-remainder=đích; receive/confirm-remainder=nguồn; kết quả giữ nguyên snapshot gốc. Compensation tra theo đúng site_id lệnh và chủ lệnh; WAITING chưa ghi kho vẫn giữ snapshot cũ, tiếp tục bằng preview và resolve key mới. Full thêm4financial snapshot; receivables yêu cầu payments.view. Kết quả cấp quỹ cần cash.view hiện tại, không yêu cầu quyền write hoặc ACTIVE/runtime enabled mới. Riêng kết quả cash.sources.confirm của chính chủ lệnh cho phép cash.view hoặc cash.sources.confirm còn hiệu lực tại site; nguồn thực nhận riêng không trả aggregate quỹ. Không chạy lại handler khi lookup.'
     RequestResultNotFound:
       allOf:
       - $ref: '#/components/schemas/DomainError'
@@ -10419,6 +12278,8 @@ components:
     SaleSummary:
       type: object
       properties:
+        payment_status:
+          $ref: '#/components/schemas/PaymentStatus'
         id:
           $ref: '#/components/schemas/Uuid'
         code:
@@ -10537,6 +12398,7 @@ components:
           - $ref: '#/components/schemas/SaleCurrentShift'
           - type: 'null'
       required:
+      - payment_status
       - id
       - code
       - status
@@ -10662,6 +12524,8 @@ components:
     Sale:
       type: object
       properties:
+        payment_status:
+          $ref: '#/components/schemas/PaymentStatus'
         id:
           $ref: '#/components/schemas/Uuid'
         code:
@@ -10792,6 +12656,7 @@ components:
           items:
             $ref: '#/components/schemas/SaleReturnHistory'
       required:
+      - payment_status
       - id
       - code
       - status
@@ -13831,7 +15696,15 @@ components:
         accepted_qty: *id120
         sellable_qty: *id120
         hold_qty: *id120
+        additional_dispatched_qty:
+          $ref: '#/components/schemas/Quantity'
+        additional_received_qty:
+          $ref: '#/components/schemas/Quantity'
         transit_waste_qty: *id120
+        returned_qty:
+          $ref: '#/components/schemas/Quantity'
+        return_released_qty:
+          $ref: '#/components/schemas/Quantity'
         transit_qty: *id120
         reserved_qty: *id120
         free_qty: *id120
@@ -13843,14 +15716,18 @@ components:
       - accepted_qty
       - sellable_qty
       - hold_qty
+      - additional_dispatched_qty
+      - additional_received_qty
       - transit_waste_qty
+      - returned_qty
+      - return_released_qty
       - transit_qty
       - reserved_qty
       - free_qty
       - excess_qty
       - short_qty
       additionalProperties: false
-      description: Kg chính xác theo nguồn POSTED. transit=dispatched−accepted−transit_waste; free=transit−reserved. B09 reserved luôn0.000; EXCESS
+      description: Kg chính xác theo nguồn POSTED. dispatched_qty là xuất gốc cộng additional_dispatched_qty; accepted_qty là nhận gốc cộng additional_received_qty. Dòng xuất gốc trong DB bất biến. transit=dispatched−accepted−transit_waste−returned; free=transit−reserved. returned là nguồn thực nhận lại; return_released chỉ giải phóng phần dành, không trừ TRANSIT. EXCESS
         chưa vào sổ và không là HOLD. SHORT là phần TRANSIT đã khai thiếu, không tự tạo hao hụt.
     TransferLineState:
       type: object
@@ -13868,7 +15745,15 @@ components:
         accepted_qty: *id122
         sellable_qty: *id122
         hold_qty: *id122
+        additional_dispatched_qty:
+          $ref: '#/components/schemas/Quantity'
+        additional_received_qty:
+          $ref: '#/components/schemas/Quantity'
         transit_waste_qty: *id122
+        returned_qty:
+          $ref: '#/components/schemas/Quantity'
+        return_released_qty:
+          $ref: '#/components/schemas/Quantity'
         transit_qty: *id122
         reserved_qty: *id122
         free_qty: *id122
@@ -13884,7 +15769,11 @@ components:
       - accepted_qty
       - sellable_qty
       - hold_qty
+      - additional_dispatched_qty
+      - additional_received_qty
       - transit_waste_qty
+      - returned_qty
+      - return_released_qty
       - transit_qty
       - reserved_qty
       - free_qty
@@ -13907,7 +15796,15 @@ components:
         accepted_qty: *id124
         sellable_qty: *id124
         hold_qty: *id124
+        additional_dispatched_qty:
+          $ref: '#/components/schemas/Quantity'
+        additional_received_qty:
+          $ref: '#/components/schemas/Quantity'
         transit_waste_qty: *id124
+        returned_qty:
+          $ref: '#/components/schemas/Quantity'
+        return_released_qty:
+          $ref: '#/components/schemas/Quantity'
         transit_qty: *id124
         reserved_qty: *id124
         free_qty: *id124
@@ -13953,7 +15850,11 @@ components:
       - accepted_qty
       - sellable_qty
       - hold_qty
+      - additional_dispatched_qty
+      - additional_received_qty
       - transit_waste_qty
+      - returned_qty
+      - return_released_qty
       - transit_qty
       - reserved_qty
       - free_qty
@@ -14268,8 +16169,18 @@ components:
           enum:
           - RECEIVE_ADDITIONAL
           - TRANSIT_WASTE
+          - RETURN_TO_SOURCE
+          - COMPENSATION_RECEIPT
         source_document_id: *id134
         source_line_id: *id134
+        compensation_id:
+          anyOf:
+          - $ref: '#/components/schemas/Uuid'
+          - type: 'null'
+        resolution_id:
+          anyOf:
+          - $ref: '#/components/schemas/Uuid'
+          - type: 'null'
         qty:
           $ref: '#/components/schemas/Quantity'
       required:
@@ -14277,10 +16188,12 @@ components:
       - type
       - source_document_id
       - source_line_id
+      - compensation_id
+      - resolution_id
       - qty
       additionalProperties: false
-      description: 'Liên kết tiến độ có nguồn POSTED đúng phiếu/dòng: receipt line cho nhận thêm hoặc chứng từ hao hụt TRANSIT. Không phải endpoint
-        xử lý EXCESS.'
+      description: 'Liên kết tiến độ có nguồn POSTED đúng phiếu/dòng: receipt line cho nhận thêm, chứng từ hao hụt TRANSIT hoặc return receipt
+        của RETURN_TO_SOURCE. Trả nguồn chỉ giảm SHORT khi nguồn thực nhận; source_document_id và source_line_id cùng là return receipt ID. COMPENSATION_RECEIPT giải EXCESS bằng chứng từ SUPPLEMENT_RECEIPT đã POSTED; source_document_id và source_line_id đều là posting ID. compensation_id/resolution_id nullable chỉ đúng hồ sơ liên quan, dùng để mở đúng màn chứng từ.'
     TransferDiscrepancy:
       type: object
       properties:
@@ -14363,7 +16276,7 @@ components:
       - links
       additionalProperties: false
       description: SHORT là lượng đang chuyển chưa nhận, chỉ giải quyết bằng nhận bổ sung hoặc hao hụt có nguồn. EXCESS là quan sát tách riêng
-        tại đích, không cộng SITE/TRANSIT/HOLD; B09 không có endpoint nhập thêm, trả về nguồn hoặc tự đóng EXCESS.
+        tại đích, không cộng SITE/TRANSIT/HOLD. EXCESS chỉ được giải bằng chứng từ nhận bổ sung của hồ sơ compensation đã xác minh; không tự cộng tồn hoặc tự đóng.
     TransferDiscrepancyDetail:
       type: object
       properties:
@@ -14545,6 +16458,14 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/TransferTransitWaste'
+        returns:
+          type: array
+          items:
+            $ref: '#/components/schemas/TransferReturnSummary'
+        compensations:
+          type: array
+          items:
+            $ref: '#/components/schemas/TransferCompensationSummary'
         source_context:
           anyOf:
           - $ref: '#/components/schemas/TransferSiteContext'
@@ -14564,6 +16485,12 @@ components:
               type: boolean
             inspection:
               type: boolean
+            return:
+              type: boolean
+            compensation_sites:
+              type: array
+              items:
+                $ref: '#/components/schemas/Uuid'
             waste_sites:
               type: array
               items:
@@ -14573,6 +16500,8 @@ components:
           - dispatch
           - receive
           - inspection
+          - return
+          - compensation_sites
           - waste_sites
           additionalProperties: false
       required:
@@ -14602,6 +16531,8 @@ components:
       - inspections
       - discrepancies
       - transit_wastes
+      - returns
+      - compensations
       - source_context
       - destination_context
       - permissions
@@ -15697,7 +17628,7 @@ components:
       description: '409 xác định: TRANSFER_VERSION_CONFLICT/STATE_INVALID/STOCK_INSUFFICIENT/FREE_QTY_EXCEEDED/RECEIPT_REF_CONFLICT, TRANSFER_PREVIEW_INVALID/EXPIRED, TRANSFER_CHANGED,
         SHIFT_NOT_OPEN, STOCK_SITE_NOT_READY, REQUEST_KEY_CONFLICT hoặc nguồn ledger không khớp. Không tự đổi qty/lô/key hoặc tự ghi EXCESS. Conflict
         receipt_ref có document_id phiếu cân cũ trong details. Unknown timeout/202/404 lookup giữ nguyên key+payload để tra hoặc gửi lại lệnh
-        cũ.'
+        cũ. Trả nguồn có thêm TRANSFER_RESOLUTION_VERSION_CONFLICT, TRANSFER_RETURN_STATE_INVALID, TRANSFER_RETURN_CODE_CONFLICT, TRANSFER_RETURN_QTY_EXCEEDED, TRANSFER_RETURN_RECEIPT_REF_CONFLICT, TRANSFER_RETURN_CONFIRMATION_STALE và TRANSFER_RETURN_HISTORY_INVALID.'
     StockCountPhysicalLotInput:
       type: object
       properties:
@@ -15760,3 +17691,3770 @@ components:
       description: Theo COUNT+LOT, không chia EXCESS vào SELLABLE/HOLD. excluded_qty và quan sát được chụp tại Begin; physical_qty=sum actual_qty
         các condition+excluded_qty. IDs transfer/discrepancy chỉ xuất hiện khi current transfers.view tại điểm kiểm. Không trả observation_manifest
         nội bộ.
+    TransferReturnStatus:
+      type: string
+      enum:
+        - PENDING_RECEIPT
+        - PARTIALLY_RECEIVED
+        - RECEIVED
+        - CANCELLED
+        - CLOSED_WITH_REMAINDER
+    TransferReturnSummary:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/Uuid'
+        code:
+          type: string
+          minLength: 1
+          maxLength: 64
+        type:
+          const: RETURN_TO_SOURCE
+        transfer_line_id:
+          $ref: '#/components/schemas/Uuid'
+        discrepancy_id:
+          $ref: '#/components/schemas/Uuid'
+        qty:
+          $ref: '#/components/schemas/Quantity'
+        received_qty:
+          $ref: '#/components/schemas/Quantity'
+        reserved_qty:
+          $ref: '#/components/schemas/Quantity'
+        released_qty:
+          $ref: '#/components/schemas/Quantity'
+        status:
+          $ref: '#/components/schemas/TransferReturnStatus'
+        version:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+      required:
+        - id
+        - code
+        - type
+        - transfer_line_id
+        - discrepancy_id
+        - qty
+        - received_qty
+        - reserved_qty
+        - released_qty
+        - status
+        - version
+      additionalProperties: false
+      description: 'Lượng dành vẫn ở TRANSIT tới khi nguồn xác nhận nhận lại. qty=received_qty+reserved_qty+released_qty; phần giải phóng trở lại TRANSIT tự do, không tự tăng tồn nguồn.'
+    TransferReturnReceipt:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/Uuid'
+        code:
+          type: string
+        receipt_ref:
+          type: string
+          minLength: 1
+          maxLength: 128
+        qty:
+          $ref: '#/components/schemas/Quantity'
+        condition:
+          enum:
+            - SELLABLE
+            - HOLD
+          type: string
+        status:
+          const: POSTED
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        shift_id:
+          $ref: '#/components/schemas/Uuid'
+        business_period_id:
+          $ref: '#/components/schemas/Uuid'
+        posted_by:
+          $ref: '#/components/schemas/Uuid'
+        notes:
+          anyOf:
+            -
+              type: string
+            -
+              type: 'null'
+        posted_at:
+          $ref: '#/components/schemas/Timestamp'
+        stock_event_id:
+          anyOf:
+            -
+              $ref: '#/components/schemas/Uuid'
+            -
+              type: 'null'
+      required:
+        - id
+        - code
+        - receipt_ref
+        - qty
+        - condition
+        - status
+        - site_id
+        - shift_id
+        - business_period_id
+        - posted_by
+        - notes
+        - posted_at
+        - stock_event_id
+      additionalProperties: false
+    TransferReturnConfirmation:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/Uuid'
+        resolution_version:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+        shift_version:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+        source_fingerprint:
+          type: string
+          pattern: '^[a-f0-9]{64}$'
+        received_qty:
+          $ref: '#/components/schemas/Quantity'
+        reserved_qty:
+          $ref: '#/components/schemas/Quantity'
+        confirmed_by:
+          $ref: '#/components/schemas/Uuid'
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        shift_id:
+          $ref: '#/components/schemas/Uuid'
+        business_period_id:
+          $ref: '#/components/schemas/Uuid'
+        proof_note:
+          type: string
+        confirmed_at:
+          $ref: '#/components/schemas/Timestamp'
+        current:
+          type: boolean
+      required:
+        - id
+        - resolution_version
+        - shift_version
+        - source_fingerprint
+        - received_qty
+        - reserved_qty
+        - confirmed_by
+        - site_id
+        - shift_id
+        - business_period_id
+        - proof_note
+        - confirmed_at
+        - current
+      additionalProperties: false
+      description: 'Nguồn xác minh phần chưa nhận; không ghi kho hoặc tăng phiên bản nghiệp vụ. current kiểm fingerprint, version và ca nguồn. Khi đóng còn kiểm lại current ACL của người xác nhận.'
+    TransferReturnClosure:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/Uuid'
+        confirmation_id:
+          $ref: '#/components/schemas/Uuid'
+        qty:
+          $ref: '#/components/schemas/Quantity'
+        reason:
+          type: string
+        closed_by:
+          $ref: '#/components/schemas/Uuid'
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        shift_id:
+          $ref: '#/components/schemas/Uuid'
+        business_period_id:
+          $ref: '#/components/schemas/Uuid'
+        closed_at:
+          $ref: '#/components/schemas/Timestamp'
+      required:
+        - id
+        - confirmation_id
+        - qty
+        - reason
+        - closed_by
+        - site_id
+        - shift_id
+        - business_period_id
+        - closed_at
+      additionalProperties: false
+      description: 'Chứng từ giải phóng phần chưa nhận, không hoàn kho giả. Những lần nguồn đã nhận vẫn bất biến.'
+    TransferReturnDetail:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/Uuid'
+        code:
+          type: string
+          minLength: 1
+          maxLength: 64
+        type:
+          const: RETURN_TO_SOURCE
+        transfer_line_id:
+          $ref: '#/components/schemas/Uuid'
+        discrepancy_id:
+          $ref: '#/components/schemas/Uuid'
+        qty:
+          $ref: '#/components/schemas/Quantity'
+        received_qty:
+          $ref: '#/components/schemas/Quantity'
+        reserved_qty:
+          $ref: '#/components/schemas/Quantity'
+        released_qty:
+          $ref: '#/components/schemas/Quantity'
+        status:
+          $ref: '#/components/schemas/TransferReturnStatus'
+        version:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+        transfer_id:
+          $ref: '#/components/schemas/Uuid'
+        lot_id:
+          $ref: '#/components/schemas/Uuid'
+        product_id:
+          $ref: '#/components/schemas/Uuid'
+        source_site_id:
+          $ref: '#/components/schemas/Uuid'
+        destination_site_id:
+          $ref: '#/components/schemas/Uuid'
+        handed_over_by:
+          type: string
+        reason:
+          type: string
+        created_by:
+          $ref: '#/components/schemas/Uuid'
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        shift_id:
+          $ref: '#/components/schemas/Uuid'
+        business_period_id:
+          $ref: '#/components/schemas/Uuid'
+        created_at:
+          anyOf:
+            -
+              $ref: '#/components/schemas/Timestamp'
+            -
+              type: 'null'
+        receipts:
+          type: array
+          items:
+            $ref: '#/components/schemas/TransferReturnReceipt'
+        confirmations:
+          type: array
+          items:
+            $ref: '#/components/schemas/TransferReturnConfirmation'
+        closure:
+          anyOf:
+            -
+              $ref: '#/components/schemas/TransferReturnClosure'
+            -
+              type: 'null'
+        permissions:
+          type: object
+          properties:
+            receive:
+              type: boolean
+            confirm:
+              type: boolean
+            close:
+              type: boolean
+          required:
+            - receive
+            - confirm
+            - close
+          additionalProperties: false
+      required:
+        - id
+        - code
+        - type
+        - transfer_line_id
+        - discrepancy_id
+        - qty
+        - received_qty
+        - reserved_qty
+        - released_qty
+        - status
+        - version
+        - transfer_id
+        - lot_id
+        - product_id
+        - source_site_id
+        - destination_site_id
+        - handed_over_by
+        - reason
+        - created_by
+        - site_id
+        - shift_id
+        - business_period_id
+        - created_at
+        - receipts
+        - confirmations
+        - closure
+        - permissions
+      additionalProperties: false
+    TransferReturnResponse:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            transfer:
+              $ref: '#/components/schemas/Transfer'
+            resolution:
+              $ref: '#/components/schemas/TransferReturnDetail'
+          required:
+            - transfer
+            - resolution
+          additionalProperties: false
+      required:
+        - data
+      additionalProperties: false
+    TransferReturnCreateInput:
+      type: object
+      properties:
+        request_key:
+          $ref: '#/components/schemas/RequestKey'
+        version:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+        expected_shift_id:
+          $ref: '#/components/schemas/Uuid'
+        type:
+          const: RETURN_TO_SOURCE
+        code:
+          type: string
+          pattern: '^[\x21-\x7e]{1,64}$'
+          minLength: 1
+          maxLength: 64
+        transfer_line_id:
+          $ref: '#/components/schemas/Uuid'
+        discrepancy_id:
+          $ref: '#/components/schemas/Uuid'
+        qty:
+          $ref: '#/components/schemas/PositiveQuantityInput'
+        handed_over_by:
+          type: string
+          pattern: \S
+          maxLength: 255
+        reason:
+          type: string
+          pattern: \S
+          maxLength: 2000
+      required:
+        - version
+        - expected_shift_id
+        - type
+        - code
+        - transfer_line_id
+        - discrepancy_id
+        - qty
+        - handed_over_by
+        - reason
+      additionalProperties: false
+    TransferReturnReceiveInput:
+      type: object
+      properties:
+        request_key:
+          $ref: '#/components/schemas/RequestKey'
+        version:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+        expected_shift_id:
+          $ref: '#/components/schemas/Uuid'
+        resolution_version:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+        receipt_ref:
+          type: string
+          pattern: '^[\x21-\x7e]{1,128}$'
+          minLength: 1
+          maxLength: 128
+        qty:
+          $ref: '#/components/schemas/PositiveQuantityInput'
+        condition:
+          type: string
+          enum:
+            - SELLABLE
+            - HOLD
+        notes:
+          anyOf:
+            -
+              type: string
+              maxLength: 5000
+            -
+              type: 'null'
+      required:
+        - version
+        - expected_shift_id
+        - resolution_version
+        - receipt_ref
+        - qty
+        - condition
+      additionalProperties: false
+    TransferReturnConfirmInput:
+      type: object
+      properties:
+        request_key:
+          $ref: '#/components/schemas/RequestKey'
+        version:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+        expected_shift_id:
+          $ref: '#/components/schemas/Uuid'
+        resolution_version:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+        proof_note:
+          type: string
+          pattern: \S
+          maxLength: 2000
+      required:
+        - version
+        - expected_shift_id
+        - resolution_version
+        - proof_note
+      additionalProperties: false
+    TransferReturnCloseInput:
+      type: object
+      properties:
+        request_key:
+          $ref: '#/components/schemas/RequestKey'
+        version:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+        expected_shift_id:
+          $ref: '#/components/schemas/Uuid'
+        resolution_version:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+        confirmation_id:
+          $ref: '#/components/schemas/Uuid'
+        reason:
+          type: string
+          pattern: \S
+          maxLength: 2000
+      required:
+        - version
+        - expected_shift_id
+        - resolution_version
+        - confirmation_id
+        - reason
+      additionalProperties: false
+    TransferReturnResultBase:
+      type: object
+      properties:
+        document_id:
+          $ref: '#/components/schemas/Uuid'
+        type:
+          type: string
+          enum:
+            - TRANSFER_RESOLUTION
+            - TRANSFER_RETURN_RECEIPT
+            - TRANSFER_RETURN_CONFIRMATION
+            - TRANSFER_RETURN_CLOSURE
+        operation:
+          type: string
+          enum:
+            - transfers.return.create
+            - transfers.return.receive
+            - transfers.return.confirm-remainder
+            - transfers.return.close-remainder
+        request_key:
+          $ref: '#/components/schemas/RequestKey'
+        transfer_id:
+          $ref: '#/components/schemas/Uuid'
+        resolution_id:
+          $ref: '#/components/schemas/Uuid'
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        shift_id:
+          $ref: '#/components/schemas/Uuid'
+        business_period_id:
+          $ref: '#/components/schemas/Uuid'
+        status:
+          $ref: '#/components/schemas/TransferReturnStatus'
+        version:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+        resolution_version:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+        received_qty:
+          $ref: '#/components/schemas/Quantity'
+        reserved_qty:
+          $ref: '#/components/schemas/Quantity'
+        released_qty:
+          $ref: '#/components/schemas/Quantity'
+        posted_at:
+          $ref: '#/components/schemas/Timestamp'
+        stock_event_id:
+          anyOf:
+            -
+              $ref: '#/components/schemas/Uuid'
+            -
+              type: 'null'
+        confirmation_id:
+          $ref: '#/components/schemas/Uuid'
+        receipt_ref:
+          type: string
+        qty:
+          $ref: '#/components/schemas/Quantity'
+        condition:
+          type: string
+          enum:
+            - SELLABLE
+            - HOLD
+        code:
+          type: string
+      required:
+        - document_id
+        - type
+        - operation
+        - request_key
+        - transfer_id
+        - resolution_id
+        - site_id
+        - shift_id
+        - business_period_id
+        - status
+        - version
+        - resolution_version
+        - received_qty
+        - reserved_qty
+        - released_qty
+        - posted_at
+        - stock_event_id
+      additionalProperties: false
+      description: 'Root JSON snapshot của lệnh gốc, không wrapper data. status là trạng thái phiếu trả, version là phiên bản transfer; resolution_version riêng. Chỉ RECEIVE có stock_event_id, ba lệnh còn lại trả null. Replay không tính lại số lượng/status hiện tại.'
+    TransferReturnCreateResult:
+      allOf:
+        -
+          $ref: '#/components/schemas/TransferReturnResultBase'
+        -
+          type: object
+          properties:
+            operation:
+              const: transfers.return.create
+            type:
+              const: TRANSFER_RESOLUTION
+    TransferReturnReceiveResult:
+      allOf:
+        -
+          $ref: '#/components/schemas/TransferReturnResultBase'
+        -
+          type: object
+          properties:
+            operation:
+              const: transfers.return.receive
+            type:
+              const: TRANSFER_RETURN_RECEIPT
+          required:
+            - receipt_ref
+            - qty
+            - condition
+            - code
+    TransferReturnConfirmResult:
+      allOf:
+        -
+          $ref: '#/components/schemas/TransferReturnResultBase'
+        -
+          type: object
+          properties:
+            operation:
+              const: transfers.return.confirm-remainder
+            type:
+              const: TRANSFER_RETURN_CONFIRMATION
+          required:
+            - confirmation_id
+    TransferReturnCloseResult:
+      allOf:
+        -
+          $ref: '#/components/schemas/TransferReturnResultBase'
+        -
+          type: object
+          properties:
+            operation:
+              const: transfers.return.close-remainder
+            type:
+              const: TRANSFER_RETURN_CLOSURE
+    TransferCompensationMode:
+      type: string
+      enum:
+        - AVAILABLE_STOCK
+        - COUNT_CORRECTION
+    TransferCompensationStatus:
+      type: string
+      enum:
+        - WAITING
+        - POSTING
+        - POSTED
+        - CANCELLED
+    TransferCompensationEndpoint:
+      type: string
+      enum:
+        - SOURCE
+        - DESTINATION
+    TransferCompensationStage:
+      type: string
+      enum:
+        - COUNT_CORRECTION
+        - SUPPLEMENT_DISPATCH
+        - SUPPLEMENT_RECEIPT
+    TransferCompensationWaitReason:
+      type: object
+      properties:
+        code:
+          type: string
+        endpoint:
+          $ref: '#/components/schemas/TransferCompensationEndpoint'
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        message:
+          type: string
+      required:
+        - code
+        - endpoint
+        - site_id
+        - message
+      additionalProperties: false
+    TransferCompensationChainLine:
+      type: object
+      properties:
+        stage:
+          $ref: '#/components/schemas/TransferCompensationStage'
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        qty:
+          $ref: '#/components/schemas/Quantity'
+        condition:
+          type: string
+          enum:
+            - SELLABLE
+            - HOLD
+        lot_id:
+          $ref: '#/components/schemas/Uuid'
+      required:
+        - stage
+        - site_id
+        - qty
+        - condition
+        - lot_id
+      additionalProperties: false
+    TransferCompensationCorrection:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/Uuid'
+        lot_id:
+          $ref: '#/components/schemas/Uuid'
+        product_id:
+          $ref: '#/components/schemas/Uuid'
+        qty_delta:
+          $ref: '#/components/schemas/Quantity'
+        remaining_qty:
+          $ref: '#/components/schemas/Quantity'
+        code:
+          type: string
+        count_id:
+          $ref: '#/components/schemas/Uuid'
+        count_code:
+          type: string
+        shift_id:
+          $ref: '#/components/schemas/Uuid'
+        posted_at:
+          $ref: '#/components/schemas/Timestamp'
+        can_view_count:
+          type: boolean
+      required:
+        - id
+        - lot_id
+        - product_id
+        - qty_delta
+        - remaining_qty
+        - code
+        - count_id
+        - count_code
+        - shift_id
+        - posted_at
+        - can_view_count
+      additionalProperties: false
+    TransferCompensationConfirmation:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/Uuid'
+        endpoint:
+          $ref: '#/components/schemas/TransferCompensationEndpoint'
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        plan_version:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+        sequence:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+        basis_fingerprint:
+          type: string
+          pattern: '^[a-f0-9]{64}$'
+        confirmed_by:
+          $ref: '#/components/schemas/Uuid'
+        proof_note:
+          type: string
+        confirmed_at:
+          $ref: '#/components/schemas/Timestamp'
+        actor:
+          $ref: '#/components/schemas/TransferActorLabel'
+        used:
+          type: boolean
+        current:
+          type: boolean
+      required:
+        - id
+        - endpoint
+        - site_id
+        - plan_version
+        - sequence
+        - basis_fingerprint
+        - confirmed_by
+        - proof_note
+        - confirmed_at
+        - actor
+        - used
+        - current
+      additionalProperties: false
+    TransferCompensationPosting:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/Uuid'
+        code:
+          type: string
+        stage:
+          $ref: '#/components/schemas/TransferCompensationStage'
+        status:
+          const: POSTED
+        version:
+          const: 1
+          type: integer
+        source_confirmation_id:
+          $ref: '#/components/schemas/Uuid'
+        destination_confirmation_id:
+          $ref: '#/components/schemas/Uuid'
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        shift_id:
+          $ref: '#/components/schemas/Uuid'
+        business_period_id:
+          $ref: '#/components/schemas/Uuid'
+        qty:
+          $ref: '#/components/schemas/Quantity'
+        condition:
+          type: string
+          enum:
+            - SELLABLE
+            - HOLD
+        created_by:
+          $ref: '#/components/schemas/Uuid'
+        posted_by:
+          $ref: '#/components/schemas/Uuid'
+        posted_at:
+          $ref: '#/components/schemas/Timestamp'
+        actor:
+          $ref: '#/components/schemas/TransferActorLabel'
+        stock_event_id:
+          anyOf:
+            -
+              $ref: '#/components/schemas/Uuid'
+            -
+              type: 'null'
+      required:
+        - id
+        - code
+        - stage
+        - status
+        - version
+        - source_confirmation_id
+        - destination_confirmation_id
+        - site_id
+        - shift_id
+        - business_period_id
+        - qty
+        - condition
+        - created_by
+        - posted_by
+        - posted_at
+        - actor
+        - stock_event_id
+      additionalProperties: false
+    TransferCompensationShift:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/Uuid'
+        status:
+          type: string
+          enum:
+            - OPEN
+            - COUNTING
+        version:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        business_period_id:
+          $ref: '#/components/schemas/Uuid'
+        operating_mode:
+          type: string
+          enum:
+            - STOCK_ONLY
+            - STOCK_AND_CASH
+        period:
+          $ref: '#/components/schemas/TransferPeriodLabel'
+      required:
+        - id
+        - status
+        - version
+        - site_id
+        - business_period_id
+        - operating_mode
+        - period
+      additionalProperties: false
+    TransferCompensationSummary:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/Uuid'
+        code:
+          type: string
+        mode:
+          $ref: '#/components/schemas/TransferCompensationMode'
+        transfer_line_id:
+          $ref: '#/components/schemas/Uuid'
+        discrepancy_id:
+          $ref: '#/components/schemas/Uuid'
+        qty:
+          $ref: '#/components/schemas/Quantity'
+        receipt_condition:
+          type: string
+          enum:
+            - SELLABLE
+            - HOLD
+        status:
+          $ref: '#/components/schemas/TransferCompensationStatus'
+        version:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+      required:
+        - id
+        - code
+        - mode
+        - transfer_line_id
+        - discrepancy_id
+        - qty
+        - receipt_condition
+        - status
+        - version
+      additionalProperties: false
+    TransferCompensationDetail:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/Uuid'
+        code:
+          type: string
+        mode:
+          $ref: '#/components/schemas/TransferCompensationMode'
+        transfer_id:
+          $ref: '#/components/schemas/Uuid'
+        transfer_line_id:
+          $ref: '#/components/schemas/Uuid'
+        discrepancy_id:
+          $ref: '#/components/schemas/Uuid'
+        lot_id:
+          $ref: '#/components/schemas/Uuid'
+        product_id:
+          $ref: '#/components/schemas/Uuid'
+        source_site_id:
+          $ref: '#/components/schemas/Uuid'
+        destination_site_id:
+          $ref: '#/components/schemas/Uuid'
+        correction_of_line_id:
+          anyOf:
+            -
+              $ref: '#/components/schemas/Uuid'
+            -
+              type: 'null'
+        qty:
+          $ref: '#/components/schemas/Quantity'
+        receipt_condition:
+          type: string
+          enum:
+            - SELLABLE
+            - HOLD
+        plan_version:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+        version:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+        status:
+          $ref: '#/components/schemas/TransferCompensationStatus'
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        created_by:
+          $ref: '#/components/schemas/Uuid'
+        reason:
+          type: string
+        applied_by:
+          anyOf:
+            -
+              $ref: '#/components/schemas/Uuid'
+            -
+              type: 'null'
+        cancelled_by:
+          anyOf:
+            -
+              $ref: '#/components/schemas/Uuid'
+            -
+              type: 'null'
+        cancellation_reason:
+          anyOf:
+            -
+              type: string
+            -
+              type: 'null'
+        created_at:
+          anyOf:
+            -
+              $ref: '#/components/schemas/Timestamp'
+            -
+              type: 'null'
+        applied_at:
+          anyOf:
+            -
+              $ref: '#/components/schemas/Timestamp'
+            -
+              type: 'null'
+        cancelled_at:
+          anyOf:
+            -
+              $ref: '#/components/schemas/Timestamp'
+            -
+              type: 'null'
+        last_wait_reasons:
+          type: array
+          items:
+            $ref: '#/components/schemas/TransferCompensationWaitReason'
+        wait_reasons:
+          type: array
+          items:
+            $ref: '#/components/schemas/TransferCompensationWaitReason'
+        ready_to_apply:
+          type: boolean
+        chain:
+          type: array
+          items:
+            $ref: '#/components/schemas/TransferCompensationChainLine'
+        basis_fingerprints:
+          type: object
+          properties:
+            SOURCE:
+              type: string
+              pattern: '^[a-f0-9]{64}$'
+            DESTINATION:
+              type: string
+              pattern: '^[a-f0-9]{64}$'
+          required:
+            - SOURCE
+            - DESTINATION
+          additionalProperties: false
+        source_available_qty:
+          $ref: '#/components/schemas/Quantity'
+        correction:
+          anyOf:
+            -
+              $ref: '#/components/schemas/TransferCompensationCorrection'
+            -
+              type: 'null'
+        confirmations:
+          type: array
+          items:
+            $ref: '#/components/schemas/TransferCompensationConfirmation'
+        postings:
+          type: array
+          items:
+            $ref: '#/components/schemas/TransferCompensationPosting'
+        shifts:
+          type: object
+          properties:
+            SOURCE:
+              anyOf:
+                -
+                  $ref: '#/components/schemas/TransferCompensationShift'
+                -
+                  type: 'null'
+            DESTINATION:
+              anyOf:
+                -
+                  $ref: '#/components/schemas/TransferCompensationShift'
+                -
+                  type: 'null'
+          required:
+            - SOURCE
+            - DESTINATION
+          additionalProperties: false
+        permissions:
+          type: object
+          properties:
+            confirm_source:
+              type: boolean
+            confirm_destination:
+              type: boolean
+            resolve_sites:
+              type: array
+              items:
+                $ref: '#/components/schemas/Uuid'
+            cancel_sites:
+              type: array
+              items:
+                $ref: '#/components/schemas/Uuid'
+          required:
+            - confirm_source
+            - confirm_destination
+            - resolve_sites
+            - cancel_sites
+          additionalProperties: false
+      required:
+        - id
+        - code
+        - mode
+        - transfer_id
+        - transfer_line_id
+        - discrepancy_id
+        - lot_id
+        - product_id
+        - source_site_id
+        - destination_site_id
+        - correction_of_line_id
+        - qty
+        - receipt_condition
+        - plan_version
+        - version
+        - status
+        - site_id
+        - created_by
+        - reason
+        - applied_by
+        - cancelled_by
+        - cancellation_reason
+        - created_at
+        - applied_at
+        - cancelled_at
+        - last_wait_reasons
+        - wait_reasons
+        - ready_to_apply
+        - chain
+        - basis_fingerprints
+        - source_available_qty
+        - correction
+        - confirmations
+        - postings
+        - shifts
+        - permissions
+      additionalProperties: false
+      description: 'Hồ sơ EXCESS ở hai đầu. wait_reasons hiện hành được tính lại, last_wait_reasons giữ kết quả lần ghi gần nhất. Căn cứ xác nhận không chứa ID/trạng thái ca hiện tại; current chỉ đúng với xác nhận mới nhất của đầu đó, đúng fingerprint và quyền hiện hành. POSTED/CANCELLED chỉ đọc; không lộ posting_snapshot nội bộ hoặc giá vốn.'
+    TransferCompensationOptionsResponse:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            transfer:
+              $ref: '#/components/schemas/Transfer'
+            site_id:
+              $ref: '#/components/schemas/Uuid'
+            corrections:
+              type: array
+              items:
+                $ref: '#/components/schemas/TransferCompensationCorrection'
+          required:
+            - transfer
+            - site_id
+            - corrections
+          additionalProperties: false
+      required:
+        - data
+      additionalProperties: false
+    TransferCompensationResponse:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            transfer:
+              $ref: '#/components/schemas/Transfer'
+            compensation:
+              $ref: '#/components/schemas/TransferCompensationDetail'
+          required:
+            - transfer
+            - compensation
+          additionalProperties: false
+      required:
+        - data
+      additionalProperties: false
+    TransferCompensationMovement:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/Uuid'
+        line_no:
+          type: integer
+          minimum: 1
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        shift_id:
+          $ref: '#/components/schemas/Uuid'
+        business_period_id:
+          $ref: '#/components/schemas/Uuid'
+        location_type:
+          type: string
+          enum:
+            - SITE
+            - TRANSIT
+        lot_id:
+          $ref: '#/components/schemas/Uuid'
+        condition:
+          type: string
+          enum:
+            - SELLABLE
+            - HOLD
+        qty_delta:
+          $ref: '#/components/schemas/Quantity'
+        lot_code:
+          type: string
+        product:
+          $ref: '#/components/schemas/ProductLabel'
+      required:
+        - id
+        - line_no
+        - site_id
+        - shift_id
+        - business_period_id
+        - location_type
+        - lot_id
+        - condition
+        - qty_delta
+        - lot_code
+        - product
+      additionalProperties: false
+    TransferCompensationPostingResponse:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            transfer:
+              type: object
+              properties:
+                id:
+                  $ref: '#/components/schemas/Uuid'
+                code:
+                  type: string
+              required:
+                - id
+                - code
+              additionalProperties: false
+            compensation:
+              type: object
+              properties:
+                id:
+                  $ref: '#/components/schemas/Uuid'
+                code:
+                  type: string
+                mode:
+                  $ref: '#/components/schemas/TransferCompensationMode'
+                correction_of_line_id:
+                  anyOf:
+                    -
+                      $ref: '#/components/schemas/Uuid'
+                    -
+                      type: 'null'
+                discrepancy_id:
+                  $ref: '#/components/schemas/Uuid'
+              required:
+                - id
+                - code
+                - mode
+                - correction_of_line_id
+                - discrepancy_id
+              additionalProperties: false
+            posting:
+              type: object
+              properties:
+                id:
+                  $ref: '#/components/schemas/Uuid'
+                code:
+                  type: string
+                stage:
+                  $ref: '#/components/schemas/TransferCompensationStage'
+                status:
+                  const: POSTED
+                version:
+                  const: 1
+                  type: integer
+                source_confirmation_id:
+                  $ref: '#/components/schemas/Uuid'
+                destination_confirmation_id:
+                  $ref: '#/components/schemas/Uuid'
+                site_id:
+                  $ref: '#/components/schemas/Uuid'
+                shift_id:
+                  $ref: '#/components/schemas/Uuid'
+                business_period_id:
+                  $ref: '#/components/schemas/Uuid'
+                qty:
+                  $ref: '#/components/schemas/Quantity'
+                condition:
+                  type: string
+                  enum:
+                    - SELLABLE
+                    - HOLD
+                created_by:
+                  $ref: '#/components/schemas/Uuid'
+                posted_by:
+                  $ref: '#/components/schemas/Uuid'
+                posted_at:
+                  $ref: '#/components/schemas/Timestamp'
+                actor:
+                  $ref: '#/components/schemas/TransferActorLabel'
+                stock_event_id:
+                  anyOf:
+                    -
+                      $ref: '#/components/schemas/Uuid'
+                    -
+                      type: 'null'
+                event_type:
+                  type: string
+                  enum:
+                    - COUNT_COMPENSATION
+                    - TRANSFER_ADDITIONAL_DISPATCH
+                    - TRANSFER_ADDITIONAL_RECEIPT
+                movements:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/TransferCompensationMovement'
+              required:
+                - id
+                - code
+                - stage
+                - status
+                - version
+                - source_confirmation_id
+                - destination_confirmation_id
+                - site_id
+                - shift_id
+                - business_period_id
+                - qty
+                - condition
+                - created_by
+                - posted_by
+                - posted_at
+                - actor
+                - stock_event_id
+                - event_type
+                - movements
+              additionalProperties: false
+          required:
+            - transfer
+            - compensation
+            - posting
+          additionalProperties: false
+      required:
+        - data
+      additionalProperties: false
+    TransferCompensationCreateInput:
+      type: object
+      properties:
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        version:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+        code:
+          type: string
+          pattern: '^[!-~]{1,64}$'
+          maxLength: 64
+        discrepancy_id:
+          $ref: '#/components/schemas/Uuid'
+        qty:
+          $ref: '#/components/schemas/OpeningQuantityInput'
+        mode:
+          $ref: '#/components/schemas/TransferCompensationMode'
+        correction_of_line_id:
+          anyOf:
+            -
+              $ref: '#/components/schemas/Uuid'
+            -
+              type: 'null'
+        receipt_condition:
+          type: string
+          enum:
+            - SELLABLE
+            - HOLD
+        reason:
+          type: string
+          pattern: \S
+          maxLength: 2000
+        request_key:
+          $ref: '#/components/schemas/RequestKey'
+      required:
+        - site_id
+        - version
+        - code
+        - discrepancy_id
+        - qty
+        - mode
+        - receipt_condition
+        - reason
+      additionalProperties: false
+      description: 'version là transfer version; site_id là một đầu có quyền tạo hồ sơ. qty phải >0. COUNT_CORRECTION bắt buộc correction_of_line_id, AVAILABLE_STOCK phải null/không gửi. Không cần ca mở để lập hồ sơ WAITING; không dành hoặc ghi kho khi tạo.'
+    TransferCompensationConfirmInput:
+      type: object
+      properties:
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        version:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+        basis_fingerprint:
+          type: string
+          pattern: '^[a-f0-9]{64}$'
+        proof_note:
+          type: string
+          pattern: \S
+          maxLength: 2000
+        request_key:
+          $ref: '#/components/schemas/RequestKey'
+      required:
+        - site_id
+        - version
+        - basis_fingerprint
+        - proof_note
+      additionalProperties: false
+      description: 'version là compensation version; endpoint suy từ site_id. Gửi đúng basis_fingerprints của đầu mình từ GET hồ sơ. Backend lưu xác nhận mới với sequence tăng theo đầu, không sửa xác nhận cũ và không ghi kho.'
+    TransferCompensationPreviewInput:
+      type: object
+      properties:
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        version:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+      required:
+        - site_id
+        - version
+      additionalProperties: false
+    TransferCompensationResolveInput:
+      type: object
+      properties:
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        version:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+        preview_token:
+          type: string
+          maxLength: 30000
+        request_key:
+          $ref: '#/components/schemas/RequestKey'
+      required:
+        - site_id
+        - version
+        - preview_token
+      additionalProperties: false
+    TransferCompensationCancelInput:
+      type: object
+      properties:
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        version:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+        reason:
+          type: string
+          pattern: \S
+          maxLength: 2000
+        request_key:
+          $ref: '#/components/schemas/RequestKey'
+      required:
+        - site_id
+        - version
+        - reason
+      additionalProperties: false
+    TransferCompensationResultBase:
+      type: object
+      properties:
+        document_id:
+          $ref: '#/components/schemas/Uuid'
+        type:
+          type: string
+          enum:
+            - TRANSFER_COMPENSATION
+            - TRANSFER_COMPENSATION_CONFIRMATION
+        operation:
+          type: string
+          enum:
+            - transfers.compensation.create
+            - transfers.compensation.confirm
+            - transfers.compensation.resolve
+            - transfers.compensation.cancel
+        request_key:
+          $ref: '#/components/schemas/RequestKey'
+        compensation_id:
+          $ref: '#/components/schemas/Uuid'
+        transfer_id:
+          $ref: '#/components/schemas/Uuid'
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        version:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+        transfer_version:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+        status:
+          $ref: '#/components/schemas/TransferCompensationStatus'
+        wait_reasons:
+          type: array
+          items:
+            $ref: '#/components/schemas/TransferCompensationWaitReason'
+        posting_ids:
+          type: array
+          items:
+            $ref: '#/components/schemas/Uuid'
+        stock_event_ids:
+          type: array
+          items:
+            $ref: '#/components/schemas/Uuid'
+        confirmation_id:
+          $ref: '#/components/schemas/Uuid'
+        posted_at:
+          anyOf:
+            - $ref: '#/components/schemas/Timestamp'
+            - type: 'null'
+      required:
+        - document_id
+        - type
+        - operation
+        - request_key
+        - compensation_id
+        - transfer_id
+        - site_id
+        - version
+        - transfer_version
+        - status
+        - wait_reasons
+        - posting_ids
+        - stock_event_ids
+        - posted_at
+      additionalProperties: false
+      description: 'Root JSON snapshot đã commit, không wrapper data. WAITING là kết quả HTTP200 hợp lệ; posting_ids/stock_event_ids rỗng và không có bút ghi một phần. Khi POSTED, hai hoặc ba chứng từ/sự kiện cùng commit. Replay cùng key/payload trả snapshot gốc sau current read ACL, kể cả ca đã đóng; không tự áp lại hồ sơ WAITING. Tiếp tục bằng preview mới rồi resolve request mới.'
+    TransferCompensationCreateResult:
+      allOf:
+        -
+          $ref: '#/components/schemas/TransferCompensationResultBase'
+        -
+          type: object
+          properties:
+            operation:
+              const: transfers.compensation.create
+            type:
+              const: TRANSFER_COMPENSATION
+    TransferCompensationConfirmResult:
+      allOf:
+        -
+          $ref: '#/components/schemas/TransferCompensationResultBase'
+        -
+          type: object
+          properties:
+            operation:
+              const: transfers.compensation.confirm
+            type:
+              const: TRANSFER_COMPENSATION_CONFIRMATION
+          required:
+            - confirmation_id
+    TransferCompensationResolveResult:
+      allOf:
+        -
+          $ref: '#/components/schemas/TransferCompensationResultBase'
+        -
+          type: object
+          properties:
+            operation:
+              const: transfers.compensation.resolve
+            type:
+              const: TRANSFER_COMPENSATION
+    TransferCompensationCancelResult:
+      allOf:
+        -
+          $ref: '#/components/schemas/TransferCompensationResultBase'
+        -
+          type: object
+          properties:
+            operation:
+              const: transfers.compensation.cancel
+            type:
+              const: TRANSFER_COMPENSATION
+    TransferCompensationPreviewData:
+      type: object
+      properties:
+        compensation_id:
+          $ref: '#/components/schemas/Uuid'
+        transfer_id:
+          $ref: '#/components/schemas/Uuid'
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        version:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+        transfer_version:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+        status:
+          $ref: '#/components/schemas/TransferCompensationStatus'
+        chain:
+          type: array
+          items:
+            $ref: '#/components/schemas/TransferCompensationChainLine'
+        wait_reasons:
+          type: array
+          items:
+            $ref: '#/components/schemas/TransferCompensationWaitReason'
+        preview_token:
+          type: string
+        expires_at:
+          $ref: '#/components/schemas/Timestamp'
+      required:
+        - compensation_id
+        - transfer_id
+        - site_id
+        - version
+        - transfer_version
+        - status
+        - chain
+        - wait_reasons
+        - preview_token
+        - expires_at
+      additionalProperties: false
+    TransferCompensationPreviewResponse:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/TransferCompensationPreviewData'
+      required:
+        - data
+      additionalProperties: false
+    LotCostPostInput:
+      type: object
+      properties:
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        version:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+        unit_cost:
+          type: string
+          pattern: '^(?:0|[1-9][0-9]{0,13})(?:\.[0-9]{1,4})?$'
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 500
+          pattern: \S
+        request_key:
+          $ref: '#/components/schemas/RequestKey'
+      required:
+        - site_id
+        - version
+        - unit_cost
+        - reason
+      additionalProperties: false
+    LotCostPosted:
+      type: object
+      properties:
+        document_id:
+          $ref: '#/components/schemas/Uuid'
+        type:
+          const: LOT_COST_VERSION
+        lot_id:
+          $ref: '#/components/schemas/Uuid'
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        version:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+        cost_version_id:
+          $ref: '#/components/schemas/Uuid'
+        cost_version:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+        unit_cost:
+          type: string
+          pattern: '^(?:0|[1-9][0-9]{0,13})(?:\.[0-9]{1,4})?$'
+        recorded_at:
+          $ref: '#/components/schemas/Timestamp'
+        valuation_request_id:
+          $ref: '#/components/schemas/Uuid'
+        valuation_status:
+          type: string
+          enum:
+            - PENDING
+            - RUNNING
+            - COMPLETED
+            - FAILED
+      required:
+        - document_id
+        - type
+        - lot_id
+        - site_id
+        - version
+        - cost_version_id
+        - cost_version
+        - unit_cost
+        - recorded_at
+        - valuation_request_id
+        - valuation_status
+      additionalProperties: false
+    LotCostCommandResult:
+      type: object
+      properties:
+        document_id:
+          $ref: '#/components/schemas/Uuid'
+        type:
+          const: LOT_COST_VERSION
+        lot_id:
+          $ref: '#/components/schemas/Uuid'
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        version:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+        cost_version_id:
+          $ref: '#/components/schemas/Uuid'
+        cost_version:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+        unit_cost:
+          type: string
+          pattern: '^(?:0|[1-9][0-9]{0,13})(?:\.[0-9]{1,4})?$'
+        recorded_at:
+          $ref: '#/components/schemas/Timestamp'
+        valuation_request_id:
+          $ref: '#/components/schemas/Uuid'
+        valuation_status:
+          type: string
+          enum:
+            - PENDING
+            - RUNNING
+            - COMPLETED
+            - FAILED
+        operation:
+          const: inventory.lot-cost.post
+        request_key:
+          $ref: '#/components/schemas/RequestKey'
+      required:
+        - document_id
+        - type
+        - lot_id
+        - site_id
+        - version
+        - cost_version_id
+        - cost_version
+        - unit_cost
+        - recorded_at
+        - valuation_request_id
+        - valuation_status
+        - operation
+        - request_key
+      additionalProperties: false
+    LotCostListRow:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/Uuid'
+        lot_code:
+          type: string
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        product:
+          type: object
+          properties:
+            id:
+              $ref: '#/components/schemas/Uuid'
+            code:
+              type: string
+            name:
+              type: string
+          required:
+            - id
+            - code
+            - name
+          additionalProperties: false
+        version:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+        cost_status:
+          enum:
+            - PENDING
+            - KNOWN
+        cost_due_date:
+          anyOf:
+            -
+              type: string
+              format: date
+            -
+              type: 'null'
+        overdue:
+          type: boolean
+        can_manage:
+          type: boolean
+        unit_cost:
+          anyOf:
+            -
+              type: string
+              pattern: '^(?:0|[1-9][0-9]{0,13})(?:\.[0-9]{1,4})?$'
+            -
+              type: 'null'
+        cost_version:
+          anyOf:
+            -
+              type: integer
+              minimum: 1
+              maximum: 4294967295
+            -
+              type: 'null'
+        received_local_date:
+          type:
+            - string
+            - 'null'
+          format: date
+        supplier:
+          anyOf:
+            -
+              type: object
+              properties:
+                id:
+                  $ref: '#/components/schemas/Uuid'
+                code:
+                  type: string
+                name:
+                  type: string
+              required:
+                - id
+                - code
+                - name
+              additionalProperties: false
+            -
+              type: 'null'
+        received_qty:
+          $ref: '#/components/schemas/Quantity'
+        sold_qty:
+          $ref: '#/components/schemas/Quantity'
+        returned_qty:
+          $ref: '#/components/schemas/Quantity'
+        waste_qty:
+          $ref: '#/components/schemas/Quantity'
+        stock_qty:
+          $ref: '#/components/schemas/Quantity'
+        transit_qty:
+          $ref: '#/components/schemas/Quantity'
+      required:
+        - id
+        - lot_code
+        - site_id
+        - product
+        - version
+        - cost_status
+        - cost_due_date
+        - overdue
+        - can_manage
+        - unit_cost
+        - cost_version
+      additionalProperties: false
+      description: 'Supplier chỉ có khi có suppliers.view; các cột lượng chỉ có khi có stock.view tại điểm, transit thêm transfers.view. Lượng theo lịch sử riêng điểm, không lấy original_qty toàn lô làm lượng nhận tại điểm.'
+    LotCostListResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/LotCostListRow'
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+        filters:
+          type: object
+        as_of:
+          $ref: '#/components/schemas/Timestamp'
+      required:
+        - data
+        - pagination
+        - filters
+        - as_of
+      additionalProperties: false
+    LotCostHistoryResponse:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            id:
+              $ref: '#/components/schemas/Uuid'
+            lot_code:
+              type: string
+            site_id:
+              $ref: '#/components/schemas/Uuid'
+            version:
+              type: integer
+              minimum: 1
+              maximum: 4294967295
+            product_name:
+              type: string
+            cost_status:
+              enum:
+                - PENDING
+                - KNOWN
+            cost_due_date:
+              anyOf:
+                -
+                  type: string
+                  format: date
+                -
+                  type: 'null'
+            can_manage:
+              type: boolean
+            can_view:
+              type: boolean
+            valuation_status:
+              anyOf:
+                -
+                  enum:
+                    - PENDING
+                    - RUNNING
+                    - COMPLETED
+                    - FAILED
+                -
+                  type: 'null'
+            history:
+              type: array
+              items:
+                type: object
+                properties:
+                  id:
+                    $ref: '#/components/schemas/Uuid'
+                  version:
+                    type: integer
+                    minimum: 1
+                    maximum: 4294967295
+                  unit_cost:
+                    type: string
+                    pattern: '^(?:0|[1-9][0-9]{0,13})(?:\.[0-9]{1,4})?$'
+                  reason:
+                    anyOf:
+                      -
+                        type: string
+                      -
+                        type: 'null'
+                  recorded_at:
+                    type: string
+                  actor_name:
+                    type: string
+                required:
+                  - id
+                  - version
+                  - unit_cost
+                  - reason
+                  - recorded_at
+                  - actor_name
+                additionalProperties: false
+          required:
+            - id
+            - lot_code
+            - site_id
+            - version
+            - product_name
+            - cost_status
+            - cost_due_date
+            - can_manage
+            - can_view
+            - valuation_status
+            - history
+          additionalProperties: false
+      required:
+        - data
+      additionalProperties: false
+    LotCostBulkInput:
+      type: object
+      properties:
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        rows:
+          type: array
+          minItems: 1
+          maxItems: 50
+          items:
+            type: object
+            properties:
+              version:
+                type: integer
+                minimum: 1
+                maximum: 4294967295
+              unit_cost:
+                type: string
+                pattern: '^(?:0|[1-9][0-9]{0,13})(?:\.[0-9]{1,4})?$'
+              reason:
+                type: string
+                minLength: 1
+                maxLength: 500
+                pattern: \S
+              request_key:
+                $ref: '#/components/schemas/RequestKey'
+              lot_id:
+                $ref: '#/components/schemas/Uuid'
+            required:
+              - lot_id
+              - request_key
+            additionalProperties: false
+      required:
+        - site_id
+        - rows
+      additionalProperties: false
+    LotCostBulkResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            oneOf:
+              -
+                type: object
+                properties:
+                  index:
+                    type: integer
+                  lot_id:
+                    $ref: '#/components/schemas/Uuid'
+                  request_key:
+                    $ref: '#/components/schemas/RequestKey'
+                  status:
+                    const: 200
+                  result:
+                    $ref: '#/components/schemas/LotCostPosted'
+                required:
+                  - index
+                  - lot_id
+                  - request_key
+                  - status
+                  - result
+                additionalProperties: false
+              -
+                type: object
+                properties:
+                  index:
+                    type: integer
+                  lot_id:
+                    $ref: '#/components/schemas/Uuid'
+                  request_key:
+                    $ref: '#/components/schemas/RequestKey'
+                  status:
+                    type: integer
+                    minimum: 202
+                    maximum: 599
+                  error:
+                    type: object
+                required:
+                  - index
+                  - lot_id
+                  - request_key
+                  - status
+                  - error
+                additionalProperties: false
+      required:
+        - data
+      additionalProperties: false
+    ReportFilters:
+      type: object
+      properties:
+        site_ids:
+          type: array
+          minItems: 1
+          maxItems: 100
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/Uuid'
+        product_id:
+          $ref: '#/components/schemas/Uuid'
+        lot_id:
+          $ref: '#/components/schemas/Uuid'
+        supplier_id:
+          $ref: '#/components/schemas/Uuid'
+        seller_id:
+          $ref: '#/components/schemas/Uuid'
+        customer_id:
+          $ref: '#/components/schemas/Uuid'
+        condition:
+          enum:
+            - SELLABLE
+            - HOLD
+        business_period_id:
+          $ref: '#/components/schemas/Uuid'
+        from_period_id:
+          $ref: '#/components/schemas/Uuid'
+        to_period_id:
+          $ref: '#/components/schemas/Uuid'
+        as_of:
+          $ref: '#/components/schemas/Timestamp'
+        cost_as_of:
+          $ref: '#/components/schemas/Timestamp'
+        from_at:
+          $ref: '#/components/schemas/Timestamp'
+        include_costs:
+          type: boolean
+        page:
+          type: integer
+          minimum: 1
+        per_page:
+          type: integer
+          minimum: 1
+          maximum: 100
+      required: []
+      additionalProperties: false
+    ReportExportInput:
+      type: object
+      properties:
+        site_ids:
+          type: array
+          minItems: 1
+          maxItems: 100
+          uniqueItems: true
+          items:
+            $ref: '#/components/schemas/Uuid'
+        product_id:
+          $ref: '#/components/schemas/Uuid'
+        lot_id:
+          $ref: '#/components/schemas/Uuid'
+        supplier_id:
+          $ref: '#/components/schemas/Uuid'
+        seller_id:
+          $ref: '#/components/schemas/Uuid'
+        customer_id:
+          $ref: '#/components/schemas/Uuid'
+        condition:
+          enum:
+            - SELLABLE
+            - HOLD
+        business_period_id:
+          $ref: '#/components/schemas/Uuid'
+        from_period_id:
+          $ref: '#/components/schemas/Uuid'
+        to_period_id:
+          $ref: '#/components/schemas/Uuid'
+        as_of:
+          $ref: '#/components/schemas/Timestamp'
+        cost_as_of:
+          $ref: '#/components/schemas/Timestamp'
+        from_at:
+          $ref: '#/components/schemas/Timestamp'
+        include_costs:
+          type: boolean
+        page:
+          type: integer
+          minimum: 1
+        per_page:
+          type: integer
+          minimum: 1
+          maximum: 100
+        request_key:
+          $ref: '#/components/schemas/RequestKey'
+      required: []
+      additionalProperties: false
+    ReportSourceReference:
+      type: object
+      properties:
+        type:
+          type: string
+        id:
+          $ref: '#/components/schemas/Uuid'
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        posted_at:
+          anyOf:
+            -
+              $ref: '#/components/schemas/Timestamp'
+            -
+              type: 'null'
+        event_id:
+          anyOf:
+            -
+              $ref: '#/components/schemas/Uuid'
+            -
+              type: 'null'
+        can_view:
+          type: boolean
+        route:
+          anyOf:
+            -
+              type: string
+            -
+              type: 'null'
+      required:
+        - type
+        - id
+        - site_id
+        - can_view
+        - route
+      additionalProperties: false
+    ReportData:
+      type: object
+      description: 'Một snapshot READ ONLY/REPEATABLE READ. Số kg là decimal3, đơn giá decimal4, exact cost decimal7; tiền tổng làm tròn HALF_UP một lần về VND. Các trường vốn/lãi và vector phiên giá bị lược hoàn toàn nếu thiếu quyền giá tại bất kỳ điểm đã chọn. Thiếu giá cho kết quả toàn phần null, không dùng0. Dashboard/sales đếm distinct sale ID; seller/customer chỉ lọc phần bán; tồn gồm SITE/TRANSIT theo scope cùng as_of.'
+      properties:
+        rounding:
+          type: object
+          properties:
+            mode:
+              const: HALF_UP
+            scale:
+              const: 0
+            aggregation:
+              const: SUM_EXACT_THEN_ROUND
+          required: [mode, scale, aggregation]
+          additionalProperties: false
+        kind:
+          type: string
+          enum:
+            - dashboard
+            - sales
+            - stock
+            - costs
+            - waste
+            - transfers
+        filters:
+          type: object
+        data_as_of:
+          $ref: '#/components/schemas/Timestamp'
+        as_of:
+          $ref: '#/components/schemas/Timestamp'
+        cost_as_of:
+          $ref: '#/components/schemas/Timestamp'
+        scope:
+          type: object
+        cost_scope:
+          type: object
+        summary:
+          type: object
+        rows:
+          type: array
+          items:
+            type: object
+            properties:
+              source_refs:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ReportSourceReference'
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+        periods:
+          type: array
+          items:
+            type: object
+        sites:
+          type: array
+          items:
+            type: object
+        cost_versions:
+          type: array
+          items:
+            type: object
+        charts:
+          type: object
+          description: 'Chỉ dashboard trả chuỗi doanh thu thuần theo kỳ và theo điểm, tổng hợp toàn bộ các dòng trong quyền trước phân trang. Giá trị VND là chuỗi số nguyên chính xác; chuỗi kỳ gồm cả kỳ không phát sinh.'
+          properties:
+            periods:
+              type: array
+              items:
+                type: object
+                properties:
+                  id:
+                    $ref: '#/components/schemas/Uuid'
+                  label:
+                    type: string
+                  value:
+                    $ref: '#/components/schemas/Money'
+                required: [id, label, value]
+                additionalProperties: false
+            sites:
+              description: 'Map site UUID tới doanh thu thuần. Khi chưa có dòng bán, map rỗng được JSON encode thành [].'
+              oneOf:
+                - type: object
+                  additionalProperties:
+                    $ref: '#/components/schemas/Money'
+                - type: array
+                  maxItems: 0
+          required: [periods, sites]
+          additionalProperties: false
+      required:
+        - kind
+        - filters
+        - data_as_of
+        - as_of
+        - cost_as_of
+        - scope
+        - cost_scope
+        - summary
+        - rows
+        - pagination
+        - periods
+        - sites
+      additionalProperties: false
+    ReportResponse:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/ReportData'
+      required:
+        - data
+      additionalProperties: false
+    ReportExportMetadata:
+      type: object
+      properties:
+        document_id:
+          $ref: '#/components/schemas/Uuid'
+        export_id:
+          $ref: '#/components/schemas/Uuid'
+        type:
+          const: REPORT_EXPORT
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        kind:
+          type: string
+          enum:
+            - dashboard
+            - sales
+            - stock
+            - costs
+            - waste
+            - transfers
+        status:
+          const: READY
+        filename:
+          type: string
+        mime_type:
+          const: 'text/csv; charset=UTF-8'
+        size:
+          type: integer
+          minimum: 0
+        sha256:
+          type: string
+          pattern: '^[a-f0-9]{64}$'
+        as_of:
+          $ref: '#/components/schemas/Timestamp'
+        cost_as_of:
+          $ref: '#/components/schemas/Timestamp'
+        data_as_of:
+          $ref: '#/components/schemas/Timestamp'
+        created_at:
+          $ref: '#/components/schemas/Timestamp'
+        download_url:
+          type: string
+      required:
+        - document_id
+        - export_id
+        - type
+        - site_id
+        - kind
+        - status
+        - filename
+        - mime_type
+        - size
+        - sha256
+        - as_of
+        - cost_as_of
+        - data_as_of
+        - created_at
+        - download_url
+      additionalProperties: false
+    ReportExportResponse:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/ReportExportMetadata'
+      required:
+        - data
+      additionalProperties: false
+    ReportExportLookup:
+      type: object
+      properties:
+        document_id:
+          $ref: '#/components/schemas/Uuid'
+        export_id:
+          $ref: '#/components/schemas/Uuid'
+        type:
+          const: REPORT_EXPORT
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        kind:
+          type: string
+          enum:
+            - dashboard
+            - sales
+            - stock
+            - costs
+            - waste
+            - transfers
+        status:
+          const: READY
+        filename:
+          type: string
+        mime_type:
+          const: 'text/csv; charset=UTF-8'
+        size:
+          type: integer
+          minimum: 0
+        sha256:
+          type: string
+          pattern: '^[a-f0-9]{64}$'
+        as_of:
+          $ref: '#/components/schemas/Timestamp'
+        cost_as_of:
+          $ref: '#/components/schemas/Timestamp'
+        data_as_of:
+          $ref: '#/components/schemas/Timestamp'
+        created_at:
+          $ref: '#/components/schemas/Timestamp'
+        download_url:
+          type: string
+        operation:
+          const: reports.export.create
+        request_key:
+          $ref: '#/components/schemas/RequestKey'
+      required:
+        - document_id
+        - export_id
+        - type
+        - site_id
+        - kind
+        - status
+        - filename
+        - mime_type
+        - size
+        - sha256
+        - as_of
+        - cost_as_of
+        - data_as_of
+        - created_at
+        - download_url
+        - operation
+        - request_key
+      additionalProperties: false
+    PaymentStatus:
+      type: string
+      const: UNKNOWN_PRE_CUTOVER
+      description: 'B13 chưa có settlement snapshot. Cả core và full không suy đơn STOCK_ONLY đã thu hay còn nợ, kể cả sau mốc cutoff đề xuất.'
+    FinancialNonnegativeMoney:
+      type: string
+      pattern: '^[0-9]{1,20}$'
+      description: 'VND nguyên không âm dạng chuỗi, không JSON number/float.'
+    FinancialPositiveMoney:
+      type: string
+      pattern: '^[0-9]{1,20}$'
+      not:
+        pattern: ^0+$
+      description: 'VND nguyên dương dạng chuỗi.'
+    FinancialNonzeroSignedMoney:
+      type: string
+      pattern: '^-?[0-9]{1,20}$'
+      not:
+        pattern: '^-?0+$'
+    FinancialSequence:
+      type: string
+      pattern: '^[0-9]{1,20}$'
+      description: 'Sequence BIGINT xuất dạng chuỗi để không mất chính xác trên client.'
+    FinancialCode:
+      type: string
+      minLength: 1
+      maxLength: 64
+      pattern: '^[A-Za-z0-9_-]+$'
+    ReceivableInitializationStatus:
+      type: string
+      enum:
+        - NOT_INITIALIZED
+        - READY
+    CustomerAccountSummary:
+      type: object
+      properties:
+        customer_id:
+          $ref: '#/components/schemas/Uuid'
+        code:
+          type: string
+        name:
+          type: string
+        is_active:
+          type: boolean
+        account_id:
+          anyOf:
+            -
+              $ref: '#/components/schemas/Uuid'
+            -
+              type: 'null'
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        initialization_status:
+          $ref: '#/components/schemas/ReceivableInitializationStatus'
+        balance:
+          anyOf:
+            -
+              $ref: '#/components/schemas/FinancialNonnegativeMoney'
+            -
+              type: 'null'
+        version:
+          type: integer
+          minimum: 0
+          maximum: 4294967295
+      required:
+        - customer_id
+        - code
+        - name
+        - is_active
+        - account_id
+        - site_id
+        - initialization_status
+        - balance
+        - version
+      additionalProperties: false
+      description: 'Thiếu account tương đương NOT_INITIALIZED, version0, balance=null; READY0 có balance="0". Không trả số dư site khác.'
+      allOf:
+        -
+          if:
+            properties:
+              initialization_status:
+                const: READY
+            required:
+              - initialization_status
+          then:
+            properties:
+              balance:
+                $ref: '#/components/schemas/FinancialNonnegativeMoney'
+          else:
+            properties:
+              balance:
+                type: 'null'
+    CustomerAccountFilters:
+      type: object
+      properties:
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        search:
+          anyOf:
+            -
+              type: string
+              maxLength: 100
+            -
+              type: 'null'
+        status:
+          anyOf:
+            -
+              $ref: '#/components/schemas/ReceivableInitializationStatus'
+            -
+              type: 'null'
+      required:
+        - site_id
+      additionalProperties: false
+    CustomerAccountPage:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/CustomerAccountSummary'
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+        filters:
+          $ref: '#/components/schemas/CustomerAccountFilters'
+        as_of:
+          $ref: '#/components/schemas/Timestamp'
+      required:
+        - data
+        - pagination
+        - filters
+        - as_of
+      additionalProperties: false
+    ReceivableCutoverContext:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/Uuid'
+        state:
+          enum:
+            - PREPARING
+            - LEGACY_FROZEN
+            - ACTIVE
+            - CANCELLED
+        version:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+        cutoff_at:
+          anyOf:
+            -
+              $ref: '#/components/schemas/Timestamp'
+            -
+              type: 'null'
+        legacy_basis_fingerprint:
+          anyOf:
+            -
+              type: string
+              pattern: '^[0-9a-f]{64}$'
+            -
+              type: 'null'
+      required:
+        - id
+        - state
+        - version
+        - cutoff_at
+        - legacy_basis_fingerprint
+      additionalProperties: false
+    OpeningReceivableSummary:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/Uuid'
+        code:
+          $ref: '#/components/schemas/FinancialCode'
+        opening_amount:
+          $ref: '#/components/schemas/FinancialNonnegativeMoney'
+        cutoff_at:
+          $ref: '#/components/schemas/Timestamp'
+        source_note:
+          type: string
+        posted_at:
+          $ref: '#/components/schemas/Timestamp'
+        posted_by:
+          $ref: '#/components/schemas/Uuid'
+      required:
+        - id
+        - code
+        - opening_amount
+        - cutoff_at
+        - source_note
+        - posted_at
+        - posted_by
+      additionalProperties: false
+    CustomerAccountContext:
+      type: object
+      properties:
+        customer_id:
+          $ref: '#/components/schemas/Uuid'
+        code:
+          type: string
+        name:
+          type: string
+        is_active:
+          type: boolean
+        account_id:
+          anyOf:
+            -
+              $ref: '#/components/schemas/Uuid'
+            -
+              type: 'null'
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        initialization_status:
+          $ref: '#/components/schemas/ReceivableInitializationStatus'
+        balance:
+          anyOf:
+            -
+              $ref: '#/components/schemas/FinancialNonnegativeMoney'
+            -
+              type: 'null'
+        version:
+          type: integer
+          minimum: 0
+          maximum: 4294967295
+        last_sequence:
+          $ref: '#/components/schemas/FinancialSequence'
+        batch:
+          anyOf:
+            -
+              $ref: '#/components/schemas/ReceivableCutoverContext'
+            -
+              type: 'null'
+        opening:
+          anyOf:
+            -
+              $ref: '#/components/schemas/OpeningReceivableSummary'
+            -
+              type: 'null'
+      required:
+        - customer_id
+        - code
+        - name
+        - is_active
+        - account_id
+        - site_id
+        - initialization_status
+        - balance
+        - version
+        - last_sequence
+        - batch
+        - opening
+      additionalProperties: false
+      allOf:
+        -
+          if:
+            properties:
+              initialization_status:
+                const: READY
+            required:
+              - initialization_status
+          then:
+            properties:
+              balance:
+                $ref: '#/components/schemas/FinancialNonnegativeMoney'
+          else:
+            properties:
+              balance:
+                type: 'null'
+    CustomerAccountContextResponse:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/CustomerAccountContext'
+      required:
+        - data
+      additionalProperties: false
+    ReceivableLedgerRow:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/Uuid'
+        sequence:
+          $ref: '#/components/schemas/FinancialSequence'
+        entry_type:
+          enum:
+            - OPENING
+            - ADJUSTMENT
+        source_type:
+          enum:
+            - OPENING_RECEIVABLE
+            - RECEIVABLE_ADJUSTMENT
+        source_id:
+          $ref: '#/components/schemas/Uuid'
+        source_leg:
+          enum:
+            - OPENING
+            - ADJUSTMENT
+        signed_amount:
+          $ref: '#/components/schemas/Money'
+        balance_before:
+          $ref: '#/components/schemas/FinancialNonnegativeMoney'
+        balance_after:
+          $ref: '#/components/schemas/FinancialNonnegativeMoney'
+        posted_at:
+          $ref: '#/components/schemas/Timestamp'
+      required:
+        - id
+        - sequence
+        - entry_type
+        - source_type
+        - source_id
+        - source_leg
+        - signed_amount
+        - balance_before
+        - balance_after
+        - posted_at
+      additionalProperties: false
+    ReceivableLedgerPage:
+      type: object
+      properties:
+        total:
+          type: integer
+          minimum: 0
+        page:
+          type: integer
+          minimum: 1
+        per_page:
+          type: integer
+          minimum: 1
+          maximum: 100
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReceivableLedgerRow'
+      required:
+        - total
+        - page
+        - per_page
+        - data
+      additionalProperties: false
+    CustomerAccountDetail:
+      type: object
+      properties:
+        customer_id:
+          $ref: '#/components/schemas/Uuid'
+        code:
+          type: string
+        name:
+          type: string
+        is_active:
+          type: boolean
+        account_id:
+          anyOf:
+            -
+              $ref: '#/components/schemas/Uuid'
+            -
+              type: 'null'
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        initialization_status:
+          $ref: '#/components/schemas/ReceivableInitializationStatus'
+        balance:
+          anyOf:
+            -
+              $ref: '#/components/schemas/FinancialNonnegativeMoney'
+            -
+              type: 'null'
+        version:
+          type: integer
+          minimum: 0
+          maximum: 4294967295
+        last_sequence:
+          $ref: '#/components/schemas/FinancialSequence'
+        batch:
+          anyOf:
+            -
+              $ref: '#/components/schemas/ReceivableCutoverContext'
+            -
+              type: 'null'
+        opening:
+          anyOf:
+            -
+              $ref: '#/components/schemas/OpeningReceivableSummary'
+            -
+              type: 'null'
+        ledger:
+          $ref: '#/components/schemas/ReceivableLedgerPage'
+      required:
+        - customer_id
+        - code
+        - name
+        - is_active
+        - account_id
+        - site_id
+        - initialization_status
+        - balance
+        - version
+        - last_sequence
+        - batch
+        - opening
+        - ledger
+      additionalProperties: false
+      allOf:
+        -
+          if:
+            properties:
+              initialization_status:
+                const: READY
+            required:
+              - initialization_status
+          then:
+            properties:
+              balance:
+                $ref: '#/components/schemas/FinancialNonnegativeMoney'
+          else:
+            properties:
+              balance:
+                type: 'null'
+    CustomerAccountDetailResponse:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/CustomerAccountDetail'
+      required:
+        - data
+      additionalProperties: false
+    PostOpeningReceivableInput:
+      type: object
+      properties:
+        customer_id:
+          $ref: '#/components/schemas/Uuid'
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        version:
+          type: integer
+          minimum: 0
+          maximum: 4294967295
+        cutover_batch_id:
+          $ref: '#/components/schemas/Uuid'
+        batch_version:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+        cutoff_at:
+          type: string
+          format: date-time
+          pattern: '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?Z$'
+        legacy_basis_fingerprint:
+          type: string
+          pattern: '^[0-9a-f]{64}$'
+        opening_amount:
+          $ref: '#/components/schemas/FinancialNonnegativeMoney'
+        code:
+          $ref: '#/components/schemas/FinancialCode'
+        source_note:
+          type: string
+          minLength: 1
+          maxLength: 1000
+        request_key:
+          $ref: '#/components/schemas/RequestKey'
+      required:
+        - customer_id
+        - site_id
+        - version
+        - cutover_batch_id
+        - batch_version
+        - cutoff_at
+        - legacy_basis_fingerprint
+        - opening_amount
+        - code
+        - source_note
+      additionalProperties: false
+      description: 'version0 chỉ khi chưa có account; nếu đã có gửi account version. Lấy batch/cutoff/fingerprint từ context và xác nhận sổ cũ; amount0 vẫn ghi document+OPENING entry, không tạo tiền hoặc doanh thu. Không post dựa cutoff còn PREPARING.'
+    PostReceivableAdjustmentInput:
+      type: object
+      properties:
+        account_id:
+          $ref: '#/components/schemas/Uuid'
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        version:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+        expected_shift_id:
+          $ref: '#/components/schemas/Uuid'
+        code:
+          $ref: '#/components/schemas/FinancialCode'
+        signed_amount:
+          $ref: '#/components/schemas/FinancialNonzeroSignedMoney'
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 500
+        source_reference:
+          type: string
+          minLength: 1
+          maxLength: 1000
+        request_key:
+          $ref: '#/components/schemas/RequestKey'
+      required:
+        - account_id
+        - site_id
+        - version
+        - expected_shift_id
+        - code
+        - signed_amount
+        - reason
+        - source_reference
+      additionalProperties: false
+    OpeningReceivableCommandResult:
+      type: object
+      properties:
+        type:
+          const: OPENING_RECEIVABLE
+        opening_receivable_id:
+          $ref: '#/components/schemas/Uuid'
+        document_id:
+          $ref: '#/components/schemas/Uuid'
+        account_id:
+          $ref: '#/components/schemas/Uuid'
+        customer_id:
+          $ref: '#/components/schemas/Uuid'
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        entry_id:
+          $ref: '#/components/schemas/Uuid'
+        version:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+        balance:
+          $ref: '#/components/schemas/FinancialNonnegativeMoney'
+        last_sequence:
+          $ref: '#/components/schemas/FinancialSequence'
+        initialization_status:
+          const: READY
+        posted_at:
+          $ref: '#/components/schemas/Timestamp'
+        request_key:
+          $ref: '#/components/schemas/RequestKey'
+        operation:
+          const: receivables.opening.post
+      required:
+        - type
+        - opening_receivable_id
+        - document_id
+        - account_id
+        - customer_id
+        - site_id
+        - entry_id
+        - version
+        - balance
+        - last_sequence
+        - initialization_status
+        - posted_at
+        - request_key
+        - operation
+      additionalProperties: false
+    ReceivableAdjustmentCommandResult:
+      type: object
+      properties:
+        type:
+          const: RECEIVABLE_ADJUSTMENT
+        adjustment_id:
+          $ref: '#/components/schemas/Uuid'
+        document_id:
+          $ref: '#/components/schemas/Uuid'
+        account_id:
+          $ref: '#/components/schemas/Uuid'
+        customer_id:
+          $ref: '#/components/schemas/Uuid'
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        entry_id:
+          $ref: '#/components/schemas/Uuid'
+        version:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+        balance:
+          $ref: '#/components/schemas/FinancialNonnegativeMoney'
+        last_sequence:
+          $ref: '#/components/schemas/FinancialSequence'
+        initialization_status:
+          const: READY
+        posted_at:
+          $ref: '#/components/schemas/Timestamp'
+        request_key:
+          $ref: '#/components/schemas/RequestKey'
+        operation:
+          const: receivables.adjustment.post
+      required:
+        - type
+        - adjustment_id
+        - document_id
+        - account_id
+        - customer_id
+        - site_id
+        - entry_id
+        - version
+        - balance
+        - last_sequence
+        - initialization_status
+        - posted_at
+        - request_key
+        - operation
+      additionalProperties: false
+    CashSource:
+      type: object
+      properties:
+        document_id:
+          $ref: '#/components/schemas/Uuid'
+        type:
+          const: CASH_SOURCE
+        cash_source_id:
+          $ref: '#/components/schemas/Uuid'
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        code:
+          $ref: '#/components/schemas/FinancialCode'
+        source_kind:
+          enum:
+            - MANAGER_FUNDING_RECEIPT
+            - ZERO_OPENING_COUNT
+        confirmed_amount:
+          $ref: '#/components/schemas/FinancialNonnegativeMoney'
+        giver_id:
+          anyOf:
+            -
+              $ref: '#/components/schemas/Uuid'
+            -
+              type: 'null'
+        receiver_id:
+          $ref: '#/components/schemas/Uuid'
+        confirmed_by:
+          $ref: '#/components/schemas/Uuid'
+        confirmed_at:
+          $ref: '#/components/schemas/Timestamp'
+        evidence_note:
+          type: string
+        status:
+          const: CONFIRMED
+        version:
+          type: integer
+          const: 1
+        intended_shift_id:
+          anyOf:
+            -
+              $ref: '#/components/schemas/Uuid'
+            -
+              type: 'null'
+        intended_business_period_id:
+          anyOf:
+            -
+              $ref: '#/components/schemas/Uuid'
+            -
+              type: 'null'
+      required:
+        - document_id
+        - type
+        - cash_source_id
+        - site_id
+        - code
+        - source_kind
+        - confirmed_amount
+        - giver_id
+        - receiver_id
+        - confirmed_by
+        - confirmed_at
+        - evidence_note
+        - status
+        - version
+        - intended_shift_id
+        - intended_business_period_id
+      additionalProperties: false
+      allOf:
+        -
+          if:
+            properties:
+              source_kind:
+                const: ZERO_OPENING_COUNT
+            required:
+              - source_kind
+          then:
+            properties:
+              confirmed_amount:
+                const: '0'
+              giver_id:
+                type: 'null'
+              intended_shift_id:
+                $ref: '#/components/schemas/Uuid'
+              intended_business_period_id:
+                $ref: '#/components/schemas/Uuid'
+          else:
+            properties:
+              confirmed_amount:
+                $ref: '#/components/schemas/FinancialPositiveMoney'
+              giver_id:
+                $ref: '#/components/schemas/Uuid'
+              intended_shift_id:
+                type: 'null'
+              intended_business_period_id:
+                type: 'null'
+    CashSourceUse:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/Uuid'
+        cash_source_id:
+          $ref: '#/components/schemas/Uuid'
+        cash_session_id:
+          $ref: '#/components/schemas/Uuid'
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        shift_id:
+          $ref: '#/components/schemas/Uuid'
+        business_period_id:
+          $ref: '#/components/schemas/Uuid'
+        purpose:
+          enum:
+            - OPENING
+            - FUNDING
+        amount:
+          $ref: '#/components/schemas/FinancialNonnegativeMoney'
+        status:
+          enum:
+            - POSTING
+            - POSTED
+        cash_event_id:
+          anyOf:
+            -
+              $ref: '#/components/schemas/Uuid'
+            -
+              type: 'null'
+        actor_id:
+          $ref: '#/components/schemas/Uuid'
+        posted_at:
+          $ref: '#/components/schemas/Timestamp'
+      required:
+        - id
+        - cash_source_id
+        - cash_session_id
+        - site_id
+        - shift_id
+        - business_period_id
+        - purpose
+        - amount
+        - status
+        - cash_event_id
+        - actor_id
+        - posted_at
+      additionalProperties: false
+      allOf:
+        -
+          if:
+            properties:
+              status:
+                const: POSTED
+            required:
+              - status
+          then:
+            properties:
+              cash_event_id:
+                $ref: '#/components/schemas/Uuid'
+          else:
+            properties:
+              cash_event_id:
+                type: 'null'
+    CashSourceDetail:
+      type: object
+      properties:
+        document_id:
+          $ref: '#/components/schemas/Uuid'
+        type:
+          const: CASH_SOURCE
+        cash_source_id:
+          $ref: '#/components/schemas/Uuid'
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        code:
+          $ref: '#/components/schemas/FinancialCode'
+        source_kind:
+          enum:
+            - MANAGER_FUNDING_RECEIPT
+            - ZERO_OPENING_COUNT
+        confirmed_amount:
+          $ref: '#/components/schemas/FinancialNonnegativeMoney'
+        giver_id:
+          anyOf:
+            -
+              $ref: '#/components/schemas/Uuid'
+            -
+              type: 'null'
+        receiver_id:
+          $ref: '#/components/schemas/Uuid'
+        confirmed_by:
+          $ref: '#/components/schemas/Uuid'
+        confirmed_at:
+          $ref: '#/components/schemas/Timestamp'
+        evidence_note:
+          type: string
+        status:
+          const: CONFIRMED
+        version:
+          type: integer
+          const: 1
+        intended_shift_id:
+          anyOf:
+            -
+              $ref: '#/components/schemas/Uuid'
+            -
+              type: 'null'
+        intended_business_period_id:
+          anyOf:
+            -
+              $ref: '#/components/schemas/Uuid'
+            -
+              type: 'null'
+        use:
+          anyOf:
+            -
+              $ref: '#/components/schemas/CashSourceUse'
+            -
+              type: 'null'
+      required:
+        - document_id
+        - type
+        - cash_source_id
+        - site_id
+        - code
+        - source_kind
+        - confirmed_amount
+        - giver_id
+        - receiver_id
+        - confirmed_by
+        - confirmed_at
+        - evidence_note
+        - status
+        - version
+        - intended_shift_id
+        - intended_business_period_id
+        - use
+      additionalProperties: false
+      allOf:
+        -
+          if:
+            properties:
+              source_kind:
+                const: ZERO_OPENING_COUNT
+            required:
+              - source_kind
+          then:
+            properties:
+              confirmed_amount:
+                const: '0'
+              giver_id:
+                type: 'null'
+              intended_shift_id:
+                $ref: '#/components/schemas/Uuid'
+              intended_business_period_id:
+                $ref: '#/components/schemas/Uuid'
+          else:
+            properties:
+              confirmed_amount:
+                $ref: '#/components/schemas/FinancialPositiveMoney'
+              giver_id:
+                $ref: '#/components/schemas/Uuid'
+              intended_shift_id:
+                type: 'null'
+              intended_business_period_id:
+                type: 'null'
+    CashSourceDetailResponse:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/CashSourceDetail'
+      required:
+        - data
+      additionalProperties: false
+    CashPagination:
+      type: object
+      properties:
+        current_page:
+          type: integer
+          minimum: 1
+        per_page:
+          type: integer
+          minimum: 1
+          maximum: 100
+        total:
+          type: integer
+          minimum: 0
+        last_page:
+          type: integer
+          minimum: 1
+      required:
+        - current_page
+        - per_page
+        - total
+        - last_page
+      additionalProperties: false
+    CashSourcePage:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/CashSourceDetail'
+        meta:
+          $ref: '#/components/schemas/CashPagination'
+      required:
+        - data
+        - meta
+      additionalProperties: false
+    ConfirmCashSourceInput:
+      type: object
+      properties:
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        code:
+          $ref: '#/components/schemas/FinancialCode'
+        confirmed_amount:
+          $ref: '#/components/schemas/FinancialPositiveMoney'
+        giver_id:
+          $ref: '#/components/schemas/Uuid'
+        receiver_id:
+          $ref: '#/components/schemas/Uuid'
+        evidence_note:
+          type: string
+          minLength: 1
+          maxLength: 1000
+          pattern: \S
+        request_key:
+          $ref: '#/components/schemas/RequestKey'
+      required:
+        - site_id
+        - code
+        - confirmed_amount
+        - giver_id
+        - receiver_id
+        - evidence_note
+      additionalProperties: false
+    CashSourceCommandResult:
+      type: object
+      properties:
+        document_id:
+          $ref: '#/components/schemas/Uuid'
+        type:
+          const: CASH_SOURCE
+        cash_source_id:
+          $ref: '#/components/schemas/Uuid'
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        code:
+          $ref: '#/components/schemas/FinancialCode'
+        source_kind:
+          const: MANAGER_FUNDING_RECEIPT
+        confirmed_amount:
+          $ref: '#/components/schemas/FinancialPositiveMoney'
+        giver_id:
+          $ref: '#/components/schemas/Uuid'
+        receiver_id:
+          $ref: '#/components/schemas/Uuid'
+        confirmed_by:
+          $ref: '#/components/schemas/Uuid'
+        confirmed_at:
+          $ref: '#/components/schemas/Timestamp'
+        evidence_note:
+          type: string
+        status:
+          const: CONFIRMED
+        version:
+          type: integer
+          const: 1
+        intended_shift_id:
+          type: 'null'
+        intended_business_period_id:
+          type: 'null'
+        operation:
+          const: cash.sources.confirm
+        request_key:
+          $ref: '#/components/schemas/RequestKey'
+      required:
+        - document_id
+        - type
+        - cash_source_id
+        - site_id
+        - code
+        - source_kind
+        - confirmed_amount
+        - giver_id
+        - receiver_id
+        - confirmed_by
+        - confirmed_at
+        - evidence_note
+        - status
+        - version
+        - intended_shift_id
+        - intended_business_period_id
+        - operation
+        - request_key
+      additionalProperties: false
+      allOf:
+        -
+          if:
+            properties:
+              source_kind:
+                const: ZERO_OPENING_COUNT
+            required:
+              - source_kind
+          then:
+            properties:
+              confirmed_amount:
+                const: '0'
+              giver_id:
+                type: 'null'
+              intended_shift_id:
+                $ref: '#/components/schemas/Uuid'
+              intended_business_period_id:
+                $ref: '#/components/schemas/Uuid'
+          else:
+            properties:
+              confirmed_amount:
+                $ref: '#/components/schemas/FinancialPositiveMoney'
+              giver_id:
+                $ref: '#/components/schemas/Uuid'
+              intended_shift_id:
+                type: 'null'
+              intended_business_period_id:
+                type: 'null'
+    CashSession:
+      type: object
+      properties:
+        document_id:
+          $ref: '#/components/schemas/Uuid'
+        type:
+          const: CASH_SESSION
+        cash_session_id:
+          $ref: '#/components/schemas/Uuid'
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        shift_id:
+          $ref: '#/components/schemas/Uuid'
+        business_period_id:
+          $ref: '#/components/schemas/Uuid'
+        responsible_user_id:
+          $ref: '#/components/schemas/Uuid'
+        state:
+          enum:
+            - POSTING
+            - OPEN
+            - COUNTING
+            - CLOSED
+        version:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+        opening_amount:
+          $ref: '#/components/schemas/FinancialNonnegativeMoney'
+        posted_balance:
+          $ref: '#/components/schemas/FinancialNonnegativeMoney'
+        last_sequence:
+          $ref: '#/components/schemas/FinancialSequence'
+        opening_event_id:
+          anyOf:
+            -
+              $ref: '#/components/schemas/Uuid'
+            -
+              type: 'null'
+        opened_by:
+          $ref: '#/components/schemas/Uuid'
+        opened_at:
+          $ref: '#/components/schemas/Timestamp'
+      required:
+        - document_id
+        - type
+        - cash_session_id
+        - site_id
+        - shift_id
+        - business_period_id
+        - responsible_user_id
+        - state
+        - version
+        - opening_amount
+        - posted_balance
+        - last_sequence
+        - opening_event_id
+        - opened_by
+        - opened_at
+      additionalProperties: false
+      allOf:
+        -
+          if:
+            properties:
+              state:
+                const: POSTING
+            required:
+              - state
+          then:
+            properties:
+              opening_event_id:
+                type: 'null'
+          else:
+            properties:
+              opening_event_id:
+                $ref: '#/components/schemas/Uuid'
+    CashEvent:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/Uuid'
+        sequence:
+          $ref: '#/components/schemas/FinancialSequence'
+        event_type:
+          enum:
+            - OPENING
+            - FUNDING
+        signed_amount:
+          $ref: '#/components/schemas/FinancialNonnegativeMoney'
+        source_type:
+          enum:
+            - CASH_SESSION
+            - CASH_SOURCE_USE
+        source_id:
+          $ref: '#/components/schemas/Uuid'
+        cash_source_use_id:
+          anyOf:
+            -
+              $ref: '#/components/schemas/Uuid'
+            -
+              type: 'null'
+        actor_id:
+          $ref: '#/components/schemas/Uuid'
+        event_at:
+          $ref: '#/components/schemas/Timestamp'
+        posted_at:
+          $ref: '#/components/schemas/Timestamp'
+      required:
+        - id
+        - sequence
+        - event_type
+        - signed_amount
+        - source_type
+        - source_id
+        - cash_source_use_id
+        - actor_id
+        - event_at
+        - posted_at
+      additionalProperties: false
+    CashSessionDetail:
+      type: object
+      properties:
+        document_id:
+          $ref: '#/components/schemas/Uuid'
+        type:
+          const: CASH_SESSION
+        cash_session_id:
+          $ref: '#/components/schemas/Uuid'
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        shift_id:
+          $ref: '#/components/schemas/Uuid'
+        business_period_id:
+          $ref: '#/components/schemas/Uuid'
+        responsible_user_id:
+          $ref: '#/components/schemas/Uuid'
+        state:
+          enum:
+            - POSTING
+            - OPEN
+            - COUNTING
+            - CLOSED
+        version:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+        opening_amount:
+          $ref: '#/components/schemas/FinancialNonnegativeMoney'
+        posted_balance:
+          $ref: '#/components/schemas/FinancialNonnegativeMoney'
+        last_sequence:
+          $ref: '#/components/schemas/FinancialSequence'
+        opening_event_id:
+          anyOf:
+            -
+              $ref: '#/components/schemas/Uuid'
+            -
+              type: 'null'
+        opened_by:
+          $ref: '#/components/schemas/Uuid'
+        opened_at:
+          $ref: '#/components/schemas/Timestamp'
+        uses:
+          type: array
+          items:
+            $ref: '#/components/schemas/CashSourceUse'
+        events:
+          type: array
+          items:
+            $ref: '#/components/schemas/CashEvent'
+      required:
+        - document_id
+        - type
+        - cash_session_id
+        - site_id
+        - shift_id
+        - business_period_id
+        - responsible_user_id
+        - state
+        - version
+        - opening_amount
+        - posted_balance
+        - last_sequence
+        - opening_event_id
+        - opened_by
+        - opened_at
+        - uses
+        - events
+      additionalProperties: false
+      allOf:
+        -
+          if:
+            properties:
+              state:
+                const: POSTING
+            required:
+              - state
+          then:
+            properties:
+              opening_event_id:
+                type: 'null'
+          else:
+            properties:
+              opening_event_id:
+                $ref: '#/components/schemas/Uuid'
+    CashSessionDetailResponse:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/CashSessionDetail'
+      required:
+        - data
+      additionalProperties: false
+    CashSessionPage:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/CashSession'
+        meta:
+          $ref: '#/components/schemas/CashPagination'
+      required:
+        - data
+        - meta
+      additionalProperties: false
+    FundCashSessionInput:
+      type: object
+      properties:
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        shift_id:
+          $ref: '#/components/schemas/Uuid'
+        cash_session_id:
+          $ref: '#/components/schemas/Uuid'
+        version:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+        cash_source_id:
+          $ref: '#/components/schemas/Uuid'
+        request_key:
+          $ref: '#/components/schemas/RequestKey'
+      required:
+        - site_id
+        - shift_id
+        - cash_session_id
+        - version
+        - cash_source_id
+      additionalProperties: false
+    FundCashSessionResult:
+      type: object
+      properties:
+        document_id:
+          $ref: '#/components/schemas/Uuid'
+        type:
+          const: CASH_SESSION
+        cash_session_id:
+          $ref: '#/components/schemas/Uuid'
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        shift_id:
+          $ref: '#/components/schemas/Uuid'
+        business_period_id:
+          $ref: '#/components/schemas/Uuid'
+        responsible_user_id:
+          $ref: '#/components/schemas/Uuid'
+        state:
+          const: OPEN
+        version:
+          type: integer
+          minimum: 1
+          maximum: 4294967295
+        opening_amount:
+          $ref: '#/components/schemas/FinancialNonnegativeMoney'
+        posted_balance:
+          $ref: '#/components/schemas/FinancialNonnegativeMoney'
+        last_sequence:
+          $ref: '#/components/schemas/FinancialSequence'
+        opening_event_id:
+          anyOf:
+            -
+              $ref: '#/components/schemas/Uuid'
+            -
+              type: 'null'
+        opened_by:
+          $ref: '#/components/schemas/Uuid'
+        opened_at:
+          $ref: '#/components/schemas/Timestamp'
+        cash_event_id:
+          $ref: '#/components/schemas/Uuid'
+        cash_source_use_id:
+          $ref: '#/components/schemas/Uuid'
+        cash_source_id:
+          $ref: '#/components/schemas/Uuid'
+        funding_amount:
+          $ref: '#/components/schemas/FinancialPositiveMoney'
+        operation:
+          const: cash.sessions.fund
+        request_key:
+          $ref: '#/components/schemas/RequestKey'
+      required:
+        - document_id
+        - type
+        - cash_session_id
+        - site_id
+        - shift_id
+        - business_period_id
+        - responsible_user_id
+        - state
+        - version
+        - opening_amount
+        - posted_balance
+        - last_sequence
+        - opening_event_id
+        - opened_by
+        - opened_at
+        - cash_event_id
+        - cash_source_use_id
+        - cash_source_id
+        - funding_amount
+        - operation
+        - request_key
+      additionalProperties: false
+      allOf:
+        -
+          if:
+            properties:
+              state:
+                const: POSTING
+            required:
+              - state
+          then:
+            properties:
+              opening_event_id:
+                type: 'null'
+          else:
+            properties:
+              opening_event_id:
+                $ref: '#/components/schemas/Uuid'

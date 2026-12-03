@@ -13,6 +13,8 @@ use Illuminate\Support\Str;
 use RuntimeException;
 use Tests\Support\Concurrency\CommandScenarios;
 use Tests\Support\Concurrency\ProcessHarness;
+use Tests\Support\TestSandboxLease;
+use Tests\Support\TestSchemaLifecycle;
 
 /**
  * No RefreshDatabase transaction: all fixtures must be visible to both processes.
@@ -23,6 +25,8 @@ class CommandConcurrencyTest extends TestCase
 
     private User $actor;
 
+    private string $sandboxIdentity;
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -30,15 +34,19 @@ class CommandConcurrencyTest extends TestCase
         if (! in_array(config('crm.schema_profile'), ['core', 'full'], true) || DB::transactionLevel() !== 0) {
             throw new RuntimeException('Concurrency suite needs an isolated test database with a valid profile and no outer transaction.');
         }
-        if (Artisan::call('migrate', ['--force' => true]) !== 0) {
-            throw new RuntimeException('Concurrency fixture migration failed: '.Artisan::output());
-        }
-        if (! Schema::hasTable(CommandScenarios::TABLE)) {
-            Schema::create(CommandScenarios::TABLE, function (Blueprint $table): void {
-                $table->string('id', 100)->primary();
-                $table->unsignedInteger('value')->default(0);
-            });
-        }
+        $this->sandboxIdentity = TestSandboxLease::acquire()['key'];
+        TestSchemaLifecycle::runDdl($this->sandboxIdentity, function (): void {
+            if (Artisan::call('migrate', ['--force' => true]) !== 0) {
+                throw new RuntimeException('Concurrency fixture migration failed: '.Artisan::output());
+            }
+            TestSandboxLease::verifyOwned(DB::connection());
+            if (! Schema::hasTable(CommandScenarios::TABLE)) {
+                Schema::create(CommandScenarios::TABLE, function (Blueprint $table): void {
+                    $table->string('id', 100)->primary();
+                    $table->unsignedInteger('value')->default(0);
+                });
+            }
+        });
         $this->runId = str_replace('-', '', (string) Str::uuid());
         $this->actor = User::factory()->create();
         DB::table(CommandScenarios::TABLE)->insert([
@@ -52,6 +60,9 @@ class CommandConcurrencyTest extends TestCase
         try {
             if (isset($this->runId) && isset($this->actor)) {
                 app(TestDatabaseGuard::class)->assertSafe();
+                if (TestSandboxLease::verifyOwned(DB::connection())['key'] !== $this->sandboxIdentity) {
+                    throw new RuntimeException('Refusing cleanup after the connected sandbox changed.');
+                }
                 DB::table('audit_logs')->where('actor_user_id', $this->actor->id)->delete();
                 DB::table('request_results')->where('actor_user_id', $this->actor->id)->delete();
                 DB::table(CommandScenarios::TABLE)->whereIn('id', [$this->runId.'-one', $this->runId.'-two'])->delete();

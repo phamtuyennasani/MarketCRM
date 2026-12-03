@@ -1,5 +1,5 @@
 @php($statuses = ['DRAFT'=>'Nháp','ACTIVE'=>'Đang vận hành','CLOSING'=>'Đang chốt','CLOSED'=>'Đã đóng','CANCELLED'=>'Đã hủy'])
-<div class="mx-auto max-w-7xl space-y-6" dusk="periods-index">
+<div class="min-w-0 w-full space-y-6" dusk="periods-index">
     <header class="flex flex-wrap items-start justify-between gap-4 border-b border-zinc-200 pb-6 dark:border-zinc-800"><div><p class="mb-2 text-sm text-zinc-500">Vận hành toàn chợ</p><h1 class="text-2xl font-semibold">Kỳ kinh doanh</h1><p class="mt-2 text-sm text-zinc-500">Mỗi kỳ mang cặp ngày bắt đầu → kết thúc. Các điểm mở ca trong cùng kỳ đang vận hành.</p></div>@if($canManage)<flux:button variant="primary" wire:click="create" dusk="period-create">Tạo kỳ</flux:button>@endif</header>
     @include('livewire.shifts.messages')
     @if($formOpen)

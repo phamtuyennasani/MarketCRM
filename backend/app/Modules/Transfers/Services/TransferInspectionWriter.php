@@ -6,11 +6,13 @@ namespace App\Modules\Transfers\Services;
 
 use App\Models\Shift;
 use App\Models\Transfer;
+use App\Models\TransferCompensationPosting;
 use App\Models\TransferDiscrepancy;
 use App\Models\TransferDiscrepancyLink;
 use App\Models\TransferInspection;
 use App\Models\TransferInspectionLine;
 use App\Models\TransferReceiptLine;
+use App\Models\TransferReturnReceipt;
 use App\Models\TransferTransitWaste;
 use App\Models\User;
 use App\Support\Clock\Clock;
@@ -20,7 +22,7 @@ use Illuminate\Support\Str;
 
 final class TransferInspectionWriter
 {
-    public function __construct(private TransferLineState $state, private Clock $clock) {}
+    public function __construct(private TransferLineState $state, private TransferReturnState $returnState, private Clock $clock) {}
 
     /** Called in the command transaction under both Site/Transfer locks.
      * @return array{inspection: TransferInspection, discrepancies: list<TransferDiscrepancy>}
@@ -35,7 +37,7 @@ final class TransferInspectionWriter
             'source_manifest' => $state['lines'], 'notes' => $reason]);
         $discrepancies = [];
         foreach ($state['lines'] as $index => $line) {
-            $short = Quantity::of($line['free_qty'])->minus(Quantity::of($line['short_qty']));
+            $short = Quantity::of($line['transit_qty'])->minus(Quantity::of($line['short_qty']));
             if ($short->isNegative()) {
                 throw new DomainError('TRANSFER_HISTORY_INVALID', 'Chênh thiếu đã vượt phần đang chuyển.');
             }
@@ -61,13 +63,17 @@ final class TransferInspectionWriter
     public function receivedAdditional(TransferReceiptLine $source): void
     {
         $remaining = Quantity::of($source->accepted_qty);
+        $state = $this->returnState->read($source->transfer, lock: true);
         $shorts = TransferDiscrepancy::query()->where('transfer_id', $source->transfer_id)->where('transfer_line_id', $source->transfer_line_id)
             ->where('type', 'SHORT')->where('status', 'OPEN')->orderBy('created_at')->orderBy('id')->lockForUpdate()->get();
         foreach ($shorts as $short) {
             if (! $remaining->isPositive()) {
                 break;
             }
-            $unresolved = Quantity::of($short->unresolved_qty);
+            $unresolved = Quantity::of($short->unresolved_qty)->minus(Quantity::of($state['reserved_by_discrepancy'][$short->id] ?? '0'));
+            if (! $unresolved->isPositive()) {
+                continue;
+            }
             $qty = $remaining->compareTo($unresolved) > 0 ? $unresolved : $remaining;
             $this->resolve($short, $qty, 'RECEIVE_ADDITIONAL', $source->transfer_receipt_id, $source->id);
             $remaining = $remaining->minus($qty);
@@ -78,6 +84,21 @@ final class TransferInspectionWriter
     {
         $short = TransferDiscrepancy::query()->whereKey($source->discrepancy_id)->where('type', 'SHORT')->lockForUpdate()->firstOrFail();
         $this->resolve($short, Quantity::of($source->qty), 'TRANSIT_WASTE', $source->id, $source->id);
+    }
+
+    public function returned(TransferReturnReceipt $source): void
+    {
+        $short = TransferDiscrepancy::query()->whereKey($source->resolution->discrepancy_id)->where('type', 'SHORT')->lockForUpdate()->firstOrFail();
+        $this->resolve($short, Quantity::of($source->qty), 'RETURN_TO_SOURCE', $source->id, $source->id);
+    }
+
+    public function compensated(TransferCompensationPosting $source): void
+    {
+        if ($source->stage !== 'SUPPLEMENT_RECEIPT' || $source->status !== 'POSTED' || $source->compensation->status !== 'POSTED') {
+            throw new DomainError('TRANSFER_COMPENSATION_STATE_INVALID', 'Chỉ giải quyết chênh thừa bằng chuỗi bù đã ghi đủ.');
+        }
+        $excess = TransferDiscrepancy::query()->whereKey($source->compensation->discrepancy_id)->where('type', 'EXCESS')->lockForUpdate()->firstOrFail();
+        $this->resolve($excess, Quantity::of($source->qty), 'COMPENSATION_RECEIPT', $source->id, $source->id);
     }
 
     private function resolve(TransferDiscrepancy $short, Quantity $qty, string $type, string $documentId, string $lineId): void

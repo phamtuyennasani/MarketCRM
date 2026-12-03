@@ -20,4 +20,6 @@ Route::middleware(['auth', 'auth.session', 'active'])->prefix('crm')->group(func
     require __DIR__.'/shifts-crm.php';
     require __DIR__.'/inventory-crm.php';
     require __DIR__.'/transfers-crm.php';
+    require __DIR__.'/reports-crm.php';
+    require __DIR__.'/payments-crm.php';
 });

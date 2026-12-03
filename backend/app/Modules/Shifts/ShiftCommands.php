@@ -6,6 +6,7 @@ use App\Models\BusinessPeriod;
 use App\Models\Shift;
 use App\Models\User;
 use App\Modules\Audit\AuditWriter;
+use App\Modules\Payments\Contracts\ShiftModePolicy;
 use App\Support\Clock\Clock;
 use App\Support\Commands\CommandContext;
 use App\Support\Commands\CommandRunner;
@@ -18,7 +19,7 @@ use Illuminate\Validation\ValidationException;
 
 final class ShiftCommands
 {
-    public function __construct(private CommandRunner $runner, private CalendarLocks $locks, private PeriodPolicy $periodPolicy, private ShiftPolicy $shiftPolicy, private AuditWriter $audit, private Clock $clock) {}
+    public function __construct(private CommandRunner $runner, private CalendarLocks $locks, private PeriodPolicy $periodPolicy, private ShiftPolicy $shiftPolicy, private AuditWriter $audit, private Clock $clock, private ShiftModePolicy $modes) {}
 
     /**
      * @param  array<string, mixed>  $data
@@ -172,6 +173,13 @@ final class ShiftCommands
         return $this->runner->run($context, $data, function () use ($actor, $values, $context): array {
             $this->shiftPolicy->authorizeOpen($actor, $values['site_id']);
             $site = $this->locks->acquire([$values['site_id']])->firstOrFail();
+            $mode = $this->modes->modeForLockedSite($site);
+            // Public cash operation is admitted at B19 only, together with atomic
+            // cash opening, checkout, cash count and handover. Never fall back to
+            // STOCK_ONLY after a site's legacy books have been frozen or activated.
+            if ($mode !== 'STOCK_ONLY') {
+                throw new DomainError('PAYMENTS_ACTIVATION_PENDING', 'Điểm bán đã chuyển sổ; luồng mở ca thu tiền chưa được nghiệm thu để vận hành.', 409);
+            }
             $period = BusinessPeriod::query()->lockForUpdate()->whereKey($values['business_period_id'])->firstOrFail();
             $this->requireStatus($period, ['ACTIVE']);
             if (! $site->is_active || $site->opening_status !== 'READY_TO_OPERATE') {
@@ -196,8 +204,7 @@ final class ShiftCommands
             } elseif ($participant->participation_status === 'NOT_OPERATING') {
                 $participant->fill(['participation_status' => 'PARTICIPATING'])->save();
             }
-            // Mode is a server decision. Payments activation is implemented in its own stage.
-            $shift = Shift::query()->create(['site_id' => $site->id, 'business_period_id' => $period->id, 'operating_mode' => 'STOCK_ONLY', 'status' => 'OPEN', 'responsible_user_id' => $responsibleId, 'opened_by' => $actor->id, 'opened_at' => $this->clock->now(), 'version' => 1]);
+            $shift = Shift::query()->create(['site_id' => $site->id, 'business_period_id' => $period->id, 'operating_mode' => $mode, 'status' => 'OPEN', 'responsible_user_id' => $responsibleId, 'opened_by' => $actor->id, 'opened_at' => $this->clock->now(), 'version' => 1]);
             $result = ['document_id' => $shift->id, 'business_period_id' => $period->id, 'site_id' => $site->id, 'status' => $shift->status, 'operating_mode' => $shift->operating_mode, 'version' => $shift->version];
             $this->audit->record($context, 'shifts.opened', after: [...$result, 'responsible_user_id' => $responsibleId], documentId: $shift->id);
 

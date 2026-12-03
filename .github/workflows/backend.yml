@@ -39,13 +39,19 @@ env:
 
 jobs:
   core:
-    name: Core / MySQL 8.4.13
+    name: Backend (${{ matrix.profile }}) / MySQL 9.6.0
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [core, full]
     defaults:
       run:
         working-directory: backend
     env:
+      CRM_SCHEMA_PROFILE: ${{ matrix.profile }}
+      CRM_PAYMENTS_ENABLED: 'false'
       DB_DATABASE: marketcrm_test
       DB_USERNAME: marketcrm_test
       DB_PASSWORD: ci-core-only
@@ -54,7 +60,7 @@ jobs:
       QUEUE_CONNECTION: sync
     services:
       mysql:
-        image: mysql:8.4.13
+        image: mysql:9.6.0
         env:
           MYSQL_ROOT_PASSWORD: ci-container-root
           MYSQL_DATABASE: marketcrm_test
@@ -63,12 +69,16 @@ jobs:
         ports:
           - 3306:3306
         options: >-
+          --label marketcrm.ci.owner=${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.profile }}
           --health-cmd="mysqladmin ping -h 127.0.0.1 -pci-container-root --silent"
           --health-interval=5s
           --health-timeout=5s
           --health-retries=20
     steps:
       - uses: actions/checkout@v7
+      - name: Enable native foreign keys on the job-owned MySQL service
+        working-directory: .
+        run: bash scripts/ci-mysql-native-foreign-keys.sh '${{ job.services.mysql.id }}' '${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.profile }}'
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4.27'
@@ -95,8 +105,9 @@ jobs:
       - name: Guard and migrate isolated test database
         run: |
           php artisan config:clear
+          php artisan crm:check-database --env=testing
           php artisan crm:assert-test-database --env=testing
-          php artisan migrate --path=database/migrations/core --env=testing --force
+          php artisan migrate --env=testing --force
       - name: Build CRM assets before rendering view tests
         run: npm run build
       - name: Static analysis
@@ -106,11 +117,18 @@ jobs:
           php artisan test --testsuite=Unit,Core --log-junit=storage/logs/core-junit.xml
           php artisan test --testsuite=CoreConcurrency --log-junit=storage/logs/concurrency-junit.xml
           vendor/bin/pint --test
+      - name: Financial foundation and real MySQL financial concurrency tests
+        if: matrix.profile == 'full'
+        run: |
+          php artisan test --testsuite=Payments --log-junit=storage/logs/payments-junit.xml
+          php artisan test --testsuite=PaymentsConcurrency --log-junit=storage/logs/payments-concurrency-junit.xml
+          php artisan crm:reconcile-receivables --env=testing
+          php artisan crm:reconcile-cash --env=testing
       - name: Store failure evidence
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: core-failure-${{ github.run_attempt }}
+          name: backend-${{ matrix.profile }}-failure-${{ github.run_attempt }}
           path: |
             backend/storage/logs/*.log
             backend/storage/logs/*-junit.xml
@@ -118,13 +136,20 @@ jobs:
           retention-days: 7
 
   browser:
-    name: CRM browser smoke
+    name: CRM browser (${{ matrix.profile }})
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [core, full]
     defaults:
       run:
         working-directory: backend
     env:
+      CRM_SCHEMA_PROFILE: ${{ matrix.profile }}
+      CRM_PAYMENTS_ENABLED: ${{ matrix.profile == 'full' && 'true' || 'false' }}
+      CHROME_TEST_VERSION: '153.0.8010.52'
       APP_URL: http://127.0.0.1:8001
       DB_DATABASE: marketcrm_browser_test
       DB_USERNAME: marketcrm_browser_test
@@ -134,7 +159,7 @@ jobs:
       QUEUE_CONNECTION: database
     services:
       mysql:
-        image: mysql:8.4.13
+        image: mysql:9.6.0
         env:
           MYSQL_ROOT_PASSWORD: ci-container-root
           MYSQL_DATABASE: marketcrm_browser_test
@@ -143,12 +168,16 @@ jobs:
         ports:
           - 3306:3306
         options: >-
+          --label marketcrm.ci.owner=${{ github.run_id }}-${{ github.run_attempt }}-browser-${{ matrix.profile }}
           --health-cmd="mysqladmin ping -h 127.0.0.1 -pci-container-root --silent"
           --health-interval=5s
           --health-timeout=5s
           --health-retries=20
     steps:
       - uses: actions/checkout@v7
+      - name: Enable native foreign keys on the job-owned MySQL service
+        working-directory: .
+        run: bash scripts/ci-mysql-native-foreign-keys.sh '${{ job.services.mysql.id }}' '${{ github.run_id }}-${{ github.run_attempt }}-browser-${{ matrix.profile }}'
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4.27'
@@ -169,14 +198,32 @@ jobs:
           npm ci
           npm run build
           php artisan key:generate --env=browser
+          php artisan crm:check-database --env=browser
+      - name: Install pinned Chrome Headless Shell and matching driver
+        run: |
+          browser_dir="$RUNNER_TEMP/marketcrm-chrome"
+          mkdir -p "$browser_dir"
+          curl --fail --silent --show-error --location "https://storage.googleapis.com/chrome-for-testing-public/$CHROME_TEST_VERSION/linux64/chrome-headless-shell-linux64.zip" --output "$browser_dir/chrome.zip"
+          curl --fail --silent --show-error --location "https://storage.googleapis.com/chrome-for-testing-public/$CHROME_TEST_VERSION/linux64/chromedriver-linux64.zip" --output "$browser_dir/driver.zip"
+          unzip -q "$browser_dir/chrome.zip" -d "$browser_dir"
+          unzip -q "$browser_dir/driver.zip" -d "$browser_dir"
+          chmod +x "$browser_dir/chrome-headless-shell-linux64/chrome-headless-shell" "$browser_dir/chromedriver-linux64/chromedriver"
+          echo "CHROME_BINARY=$browser_dir/chrome-headless-shell-linux64/chrome-headless-shell" >> "$GITHUB_ENV"
+          echo "DUSK_CHROMEDRIVER_PATH=$browser_dir/chromedriver-linux64/chromedriver" >> "$GITHUB_ENV"
+          "$browser_dir/chromedriver-linux64/chromedriver" --version
       - name: Run CRM browser smoke on its own HTTP server
         working-directory: .
-        run: bash scripts/browser-test.sh
+        run: |
+          if [ '${{ matrix.profile }}' = full ]; then
+            bash scripts/browser-test.sh crm-core,crm-payments
+          else
+            bash scripts/browser-test.sh crm-core
+          fi
       - name: Store browser failure evidence
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: browser-failure-${{ github.run_attempt }}
+          name: browser-${{ matrix.profile }}-failure-${{ github.run_attempt }}
           path: |
             backend/tests/Browser/screenshots/**
             backend/tests/Browser/console/**

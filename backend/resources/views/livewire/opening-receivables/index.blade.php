@@ -1,0 +1,9 @@
+<div class="min-w-0 w-full space-y-6" dusk="customer-accounts">
+    <header class="border-b border-zinc-200 pb-6 dark:border-zinc-800"><h1 class="text-2xl font-semibold">Công nợ khách hàng · {{ $site->name }}</h1><p class="mt-2 text-sm text-zinc-500">Số dư cộng dồn tại điểm bán. Khách chưa đối chiếu nợ đầu được ghi rõ trạng thái.</p></header>
+    <div class="flex flex-wrap gap-4"><flux:input wire:model.live.debounce.300ms="search" label="Tìm khách" placeholder="Mã hoặc tên khách"/><flux:select wire:model.live="status" label="Khởi tạo"><option value="">Tất cả</option><option value="NOT_INITIALIZED">Chưa đối chiếu</option><option value="READY">Đã xác nhận</option></flux:select></div>
+    <div class="overflow-x-auto rounded-lg border border-zinc-200 dark:border-zinc-800"><table class="w-full text-left text-sm"><thead><tr><th class="p-3">Khách hàng</th><th class="p-3">Trạng thái</th><th class="p-3 text-right">Còn nợ (đ)</th><th class="p-3">Thao tác</th></tr></thead><tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+    @forelse($rows as $row)
+        <tr><td class="p-3">{{ $row['code'] }} · {{ $row['name'] }}</td><td class="p-3">{{ $row['initialization_status']==='READY' ? 'Đã xác nhận' : 'Chưa đối chiếu' }}</td><td class="p-3 text-right font-mono">{{ $row['balance'] ?? 'Chưa xác định' }}</td><td class="p-3"><a class="underline" href="{{ route('crm.opening-receivables.form', ['customer'=>$row['customer_id'],'site_id'=>$siteId]) }}" wire:navigate>{{ $row['initialization_status']==='READY' ? 'Xem nợ đầu' : 'Đối chiếu nợ đầu' }}</a>@if($row['account_id']) · <a class="underline" href="{{ route('crm.customer-accounts.show',$row['account_id']) }}" wire:navigate>Sổ nợ</a>@endif</td></tr>
+    @empty<tr><td class="p-6 text-zinc-500" colspan="4">Không có khách phù hợp.</td></tr>@endforelse
+    </tbody></table></div>{{ $rows->links() }}
+</div>

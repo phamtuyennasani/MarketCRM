@@ -18,10 +18,13 @@ use Illuminate\Foundation\Testing\TestCase;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Livewire\Livewire;
+use Tests\Support\UsesCommittedTransferDatabase;
 
 class IdentityUiTest extends TestCase
 {
-    use DatabaseMigrations;
+    use DatabaseMigrations, UsesCommittedTransferDatabase {
+        UsesCommittedTransferDatabase::runDatabaseMigrations insteadof DatabaseMigrations;
+    }
 
     private User $manager;
 

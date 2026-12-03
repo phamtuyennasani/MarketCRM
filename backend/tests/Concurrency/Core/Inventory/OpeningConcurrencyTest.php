@@ -23,10 +23,13 @@ use App\Support\Database\TestDatabaseGuard;
 use Database\Seeders\PermissionSeeder;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Illuminate\Foundation\Testing\TestCase;
+use Tests\Support\UsesGuardedDatabaseMigrations;
 
 class OpeningConcurrencyTest extends TestCase
 {
-    use DatabaseMigrations;
+    use DatabaseMigrations, UsesGuardedDatabaseMigrations {
+        UsesGuardedDatabaseMigrations::runDatabaseMigrations insteadof DatabaseMigrations;
+    }
 
     private User $actor;
 

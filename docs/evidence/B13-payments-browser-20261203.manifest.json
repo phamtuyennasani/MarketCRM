@@ -1,0 +1,66 @@
+{
+    "status": "PASS",
+    "source_profile": "full",
+    "database": "marketcrm_b13_full_20261203_6526408b3f",
+    "mysql": "9.6.0",
+    "native_foreign_keys": true,
+    "browser": "Chrome Headless Shell 153.0.8010.52",
+    "driver": "ChromeDriver 153.0.8010.52",
+    "tests": 3,
+    "assertions": 75,
+    "skipped": 0,
+    "exit_code": 0,
+    "junit_seconds": "582.121941",
+    "junit_sha256": "f3781a7bbdbc10f75dd8fe2caa284558d4aae1d5f94ed6596d4cc21f14613972",
+    "test_source_sha256": "e3f19c6460f8828f56b5beb4b5997f5b9e50397e6f57d5945e5b1754818f3f00",
+    "screenshots_visual_qa": "ALL_7_VIEWED",
+    "ports_released": [
+        8001,
+        9515
+    ],
+    "http_recorder": "DISABLED",
+    "images": [
+        {
+            "file": "assets/B13-20261203-mysql96-shell153-opening-posted-1440x900.png",
+            "width": 1440,
+            "height": 900,
+            "sha256": "7b090fad86fd62b8dfece66bf0ac58a1191b14aa0324cc88997aeb5eea7b8a84"
+        },
+        {
+            "file": "assets/B13-20261203-mysql96-shell153-opening-ledger-768x1024.png",
+            "width": 768,
+            "height": 1024,
+            "sha256": "9b34171c515b5acb33097188ed2c60053cb41dbb3c19ba015c7fa95f900664e1"
+        },
+        {
+            "file": "assets/B13-20261203-mysql96-shell153-opening-reader-1280x800.png",
+            "width": 1280,
+            "height": 800,
+            "sha256": "54d138f356d3bb1b7030a875325a18b07aa8c5a09412b8d63b3cf99e8ef2ade5"
+        },
+        {
+            "file": "assets/B13-20261203-mysql96-shell153-opening-zero-1280x800.png",
+            "width": 1280,
+            "height": 800,
+            "sha256": "b73ea664c47b28c256c2ea2249c995dda248c73829d943034cc167483b5c84f4"
+        },
+        {
+            "file": "assets/B13-20261203-mysql96-shell153-cash-sources-1440x900.png",
+            "width": 1440,
+            "height": 900,
+            "sha256": "e85d65a1462bcbb2812d4b77819f0fddfa92233b59646038321488dd3c1e0a3a"
+        },
+        {
+            "file": "assets/B13-20261203-mysql96-shell153-cash-sources-page2-768x1024.png",
+            "width": 768,
+            "height": 1024,
+            "sha256": "fe1e2a547df567db39a72e51efeea4a92d4ff143d0677b1d1c5ab2443c1f4e94"
+        },
+        {
+            "file": "assets/B13-20261203-mysql96-shell153-cash-session-history-768x1024.png",
+            "width": 768,
+            "height": 1024,
+            "sha256": "3a6ab986ddacd6e6aa696d563187c81b58dc499993a3452c273705b93e3fc130"
+        }
+    ]
+}

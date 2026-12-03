@@ -1,0 +1,742 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:marketcrm:backup-manifest:1",
+  "title": "MarketCRM immutable READY backup manifest v1",
+  "type": "object",
+  "properties": {
+    "format_version": {
+      "const": 1
+    },
+    "backup_id": {
+      "$ref": "#/$defs/uuid"
+    },
+    "status": {
+      "const": "READY"
+    },
+    "created_at": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "quiesced_at": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "snapshot_at": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "completed_at": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "type": "string",
+          "minLength": 1
+        },
+        "server_version": {
+          "type": "string",
+          "pattern": "^9\\.6\\.0(?:$|[-+])"
+        },
+        "host_identity": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "engine": {
+          "const": "InnoDB"
+        },
+        "schema_profile": {
+          "enum": [
+            "core",
+            "full"
+          ]
+        },
+        "session_isolation": {
+          "const": "REPEATABLE-READ"
+        },
+        "time_zone": {
+          "const": "+00:00"
+        },
+        "sql_mode": {
+          "type": "string",
+          "minLength": 1
+        },
+        "charset": {
+          "const": "utf8mb4"
+        },
+        "collation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "innodb_native_foreign_keys": {
+          "const": true
+        }
+      },
+      "required": [
+        "schema",
+        "server_version",
+        "host_identity",
+        "engine",
+        "schema_profile",
+        "session_isolation",
+        "time_zone",
+        "sql_mode",
+        "charset",
+        "collation",
+        "innodb_native_foreign_keys"
+      ],
+      "additionalProperties": false
+    },
+    "application": {
+      "type": "object",
+      "properties": {
+        "git_revision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40,64}$"
+        },
+        "dirty_diff_sha256": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_bundle_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "source_bundle_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source_fingerprint_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "composer_lock_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "package_lock_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "php_version": {
+          "type": "string",
+          "pattern": "^8\\.4\\."
+        },
+        "migrations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": [
+                  "string",
+                  "integer"
+                ]
+              },
+              "migration": {
+                "type": "string",
+                "minLength": 1
+              },
+              "batch": {
+                "type": [
+                  "string",
+                  "integer"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "migration",
+              "batch"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "git_revision",
+        "dirty_diff_sha256",
+        "source_bundle_sha256",
+        "source_bundle_bytes",
+        "source_fingerprint_sha256",
+        "composer_lock_sha256",
+        "package_lock_sha256",
+        "php_version",
+        "migrations"
+      ],
+      "additionalProperties": false
+    },
+    "sql": {
+      "type": "object",
+      "properties": {
+        "relative_path": {
+          "const": "database.sql"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "client_version": {
+          "const": "9.6.0"
+        },
+        "server_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "scope_check": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "const": "PASS"
+            },
+            "statements": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "scanner": {
+              "const": "mysql-quoted-stream-v1"
+            }
+          },
+          "required": [
+            "status",
+            "statements",
+            "scanner"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "relative_path",
+        "bytes",
+        "sha256",
+        "client_version",
+        "server_version",
+        "options",
+        "scope_check"
+      ],
+      "additionalProperties": false
+    },
+    "canonical_algorithm": {
+      "const": "typed-base64-columns-sort-row-sha256-v1"
+    },
+    "tables": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "row_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "schema_sha256": {
+            "$ref": "#/$defs/sha256"
+          },
+          "rows_sha256": {
+            "$ref": "#/$defs/sha256"
+          },
+          "engine": {
+            "const": "InnoDB"
+          }
+        },
+        "required": [
+          "row_count",
+          "schema_sha256",
+          "rows_sha256",
+          "engine"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "properties": {
+        "table_constraints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "boolean",
+                "null"
+              ]
+            }
+          },
+          "minItems": 0
+        },
+        "keys": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "boolean",
+                "null"
+              ]
+            }
+          },
+          "minItems": 0
+        },
+        "foreign_rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "boolean",
+                "null"
+              ]
+            }
+          },
+          "minItems": 0
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "boolean",
+                "null"
+              ]
+            }
+          },
+          "minItems": 0
+        },
+        "indexes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number",
+                "boolean",
+                "null"
+              ]
+            }
+          },
+          "minItems": 0
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "table_constraints",
+        "keys",
+        "foreign_rules",
+        "checks",
+        "indexes",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "objects": {
+      "type": "object",
+      "properties": {
+        "views": {
+          "type": "array",
+          "maxItems": 0
+        },
+        "triggers": {
+          "type": "array",
+          "maxItems": 0
+        },
+        "routines": {
+          "type": "array",
+          "maxItems": 0
+        },
+        "events": {
+          "type": "array",
+          "maxItems": 0
+        }
+      },
+      "required": [
+        "views",
+        "triggers",
+        "routines",
+        "events"
+      ],
+      "additionalProperties": false
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "relative_path": {
+            "$ref": "#/$defs/relativePath"
+          },
+          "attachment_id": {
+          "$ref": "#/$defs/applicationUuid"
+          },
+          "disk": {
+            "const": "local"
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "mime_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "$ref": "#/$defs/sha256"
+          },
+          "owner_user_id": {
+          "$ref": "#/$defs/applicationUuid"
+          },
+          "site_id": {
+            "anyOf": [
+              {
+              "$ref": "#/$defs/applicationUuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "bound_source_type": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "bound_source_id": {
+            "anyOf": [
+              {
+              "$ref": "#/$defs/applicationUuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "relative_path",
+          "attachment_id",
+          "disk",
+          "purpose",
+          "size",
+          "mime_type",
+          "sha256",
+          "owner_user_id",
+          "site_id",
+          "bound_source_type",
+          "bound_source_id"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "file_totals": {
+      "type": "object",
+      "properties": {
+        "referenced": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "copied": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "missing": {
+          "const": 0
+        },
+        "extra": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "referenced",
+        "count",
+        "copied",
+        "bytes",
+        "missing",
+        "extra"
+      ],
+      "additionalProperties": false
+    },
+    "application_keys": {
+      "type": "object",
+      "properties": {
+        "key_bundle_id": {
+          "$ref": "#/$defs/uuid"
+        },
+        "cipher": {
+          "const": "AES-256-CBC"
+        },
+        "key_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "key_bundle_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "key_bundle_id",
+        "cipher",
+        "key_count",
+        "key_bundle_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "services": {
+      "type": "object",
+      "properties": {
+        "adapter": {
+          "const": "owned_local_processes"
+        },
+        "before": {
+          "$ref": "#/$defs/serviceSummary"
+        },
+        "quiesced_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "locked_table_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source_services_resumed": {
+          "const": "PASS"
+        },
+        "resume": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "const": "PASS"
+            },
+            "resumed_at": {
+              "$ref": "#/$defs/timestamp"
+            },
+            "after": {
+              "$ref": "#/$defs/serviceSummary"
+            }
+          },
+          "required": [
+            "status",
+            "resumed_at",
+            "after"
+          ],
+          "additionalProperties": false
+        },
+        "outage_ms": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "adapter",
+        "before",
+        "quiesced_at",
+        "locked_table_count",
+        "source_services_resumed",
+        "resume",
+        "outage_ms"
+      ],
+      "additionalProperties": false
+    },
+    "verification": {
+      "type": "object",
+      "properties": {
+        "checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/check"
+          },
+          "minItems": 0
+        },
+        "application_restore": {
+          "const": "NOT_RUN"
+        },
+        "backup_elapsed_ms": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "checks",
+        "application_restore",
+        "backup_elapsed_ms"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "format_version",
+    "backup_id",
+    "status",
+    "created_at",
+    "quiesced_at",
+    "snapshot_at",
+    "completed_at",
+    "source",
+    "application",
+    "sql",
+    "canonical_algorithm",
+    "tables",
+    "constraints",
+    "objects",
+    "files",
+    "file_totals",
+    "application_keys",
+    "services",
+    "verification"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "applicationUuid": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "uuid": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "relativePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*[\\\\:\\x00-\\x1f])(?!.*//).+$"
+    },
+    "serviceSummary": {
+      "type": "object",
+      "properties": {
+        "owner_id": {
+          "$ref": "#/$defs/uuid"
+        },
+        "admission_closed": {
+          "type": "boolean"
+        },
+        "processes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "role": {
+                "enum": [
+                  "web",
+                  "worker",
+                  "scheduler"
+                ]
+              },
+              "pid": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "running": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "role",
+              "pid",
+              "running"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "owner_id",
+        "admission_closed",
+        "processes"
+      ],
+      "additionalProperties": false
+    },
+    "check": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^BR(?:0[1-9]|1[0-3])$"
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "NOT_RUN"
+          ]
+        },
+        "counts": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z][a-z0-9_]{0,63}$"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "required": [
+        "id",
+        "status"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "description": "READY proves a complete source bundle after successful resume. Application restore is explicitly NOT_RUN until restore-check produces separate private evidence. MySQL metadata arrays are version-specific scalar rows; their exact fingerprints are compared on restore."
+}

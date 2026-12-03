@@ -1,0 +1,689 @@
+{
+    "format_version": 1,
+    "status": "DRAFT_ONLY_NOT_APPLIED_NOT_INTEGRATION_TESTED",
+    "created_at_utc": "2026-12-03T00:31:20+00:00",
+    "checkpoint": "B13 complete local; B14 zero checklist items accepted",
+    "preserves": "Interrupted B14 draft source, not active CRM code",
+    "files": {
+        "backend/app/Http/Controllers/Api/V1/Payments/DebtCollectionsController.php": {
+            "original_sha256": null,
+            "actual_at_checkpoint_sha256": null,
+            "draft_sha256": "7bf188c6a1ca581deb4f9e5cb4c9235949a0fb7bb99bdefc372cf003beaa2edd",
+            "bytes": 1220,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Http/Controllers/Api/V1/Payments/PaymentReceiptsController.php": {
+            "original_sha256": null,
+            "actual_at_checkpoint_sha256": null,
+            "draft_sha256": "1ae0ac1b17461e4ba363007a36a1da6fbabb0cdf74c397b1faacecbed0f9cde6",
+            "bytes": 685,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Livewire/DebtCollections/Form.php": {
+            "original_sha256": null,
+            "actual_at_checkpoint_sha256": null,
+            "draft_sha256": "28dba4a6151cdccd01eae42fc35ba475c7cca953d854111d7e27c60a6075a964",
+            "bytes": 6027,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Livewire/PaymentReceipts/Index.php": {
+            "original_sha256": null,
+            "actual_at_checkpoint_sha256": null,
+            "draft_sha256": "19a28658bf25751b9d157c06f49a04433cda3d10030d82873ad13bdb70d44df4",
+            "bytes": 1443,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Livewire/PaymentReceipts/Show.php": {
+            "original_sha256": null,
+            "actual_at_checkpoint_sha256": null,
+            "draft_sha256": "6c2811f2d013550d6320f595fb840f08e27331d57d0fba63b1ee79b320d0ee0a",
+            "bytes": 597,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Livewire/Payments/FinancialCommandForm.php": {
+            "original_sha256": "25d4ba9ae3c794f2551d0433a2c614934d2987258aa69b6770aa874f2e15dafe",
+            "actual_at_checkpoint_sha256": "25d4ba9ae3c794f2551d0433a2c614934d2987258aa69b6770aa874f2e15dafe",
+            "draft_sha256": "dcf905a81447b3cd774c886f493b942273b9bf6d32f53f775e8ff4e6b0726eb7",
+            "bytes": 5593,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Livewire/Sales/Create.php": {
+            "original_sha256": "90ac05c96a6dc11b295cc6780eb57fb49f1e7a33778edc8a0a674362f64e95ab",
+            "actual_at_checkpoint_sha256": "90ac05c96a6dc11b295cc6780eb57fb49f1e7a33778edc8a0a674362f64e95ab",
+            "draft_sha256": "fd53964af6c6e2982a5ce377fa5f7837cb305646bc30d29c99351b4dbb98e74d",
+            "bytes": 15507,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Models/CashEvent.php": {
+            "original_sha256": "d4fbc799c589229c9db6e7837dce0d449fa1c21f82f176821bb29a044e31a054",
+            "actual_at_checkpoint_sha256": "d4fbc799c589229c9db6e7837dce0d449fa1c21f82f176821bb29a044e31a054",
+            "draft_sha256": "65fe1059cfc1a2d902c1bbd07aeb79eaff28df2524bf82253b6201910a5868ac",
+            "bytes": 2517,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Models/PaymentReceipt.php": {
+            "original_sha256": null,
+            "actual_at_checkpoint_sha256": null,
+            "draft_sha256": "99c34b4b31a694f21034f547a2f6610ebbdf9458cb90ec786b80b360b27b6815",
+            "bytes": 4829,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Models/ReceiptComponent.php": {
+            "original_sha256": null,
+            "actual_at_checkpoint_sha256": null,
+            "draft_sha256": "e880c92aa3bed4a9b32b4f9e8caed9510bb72d35617b98302a35e6859f6405a1",
+            "bytes": 973,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Models/ReceivableEntry.php": {
+            "original_sha256": "e2f74cc8c464d3550b148bfe33621b90e3288f619fa6b04fc09831f1d4df5808",
+            "actual_at_checkpoint_sha256": "e2f74cc8c464d3550b148bfe33621b90e3288f619fa6b04fc09831f1d4df5808",
+            "draft_sha256": "dd77fc0cde65c3b53f0258e02d564ca2b1885ae5e4eedb1f963e482d39b6d3d8",
+            "bytes": 3659,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Models/SaleSettlementSnapshot.php": {
+            "original_sha256": null,
+            "actual_at_checkpoint_sha256": null,
+            "draft_sha256": "90dc6d2ab8dcb7de0a72cb2551fba7bacfcffec3419267bb6fe8ab450ff6d601",
+            "bytes": 4592,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Modules/Cash/Actions/PostCashEvent.php": {
+            "original_sha256": "b1ab51c214b6480c58d0ec1f12249f0c00b7d1fa262dde94ab0655dae2f3a499",
+            "actual_at_checkpoint_sha256": "b1ab51c214b6480c58d0ec1f12249f0c00b7d1fa262dde94ab0655dae2f3a499",
+            "draft_sha256": "60a91b555b7a461e574ee6f16a3daf9f4da1f4adb2200de1f5a26b353b448ecc",
+            "bytes": 5401,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Modules/Cash/Queries/CashReconciliation.php": {
+            "original_sha256": "eab966703928f9cc0842947f48143808d430896d8e8a9c978484054eaddb8671",
+            "actual_at_checkpoint_sha256": "eab966703928f9cc0842947f48143808d430896d8e8a9c978484054eaddb8671",
+            "draft_sha256": "59307ec848ddb8eb734f21a842797490228f1449beb27a9ae6759b9bc262974f",
+            "bytes": 12051,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Modules/Cash/Sources/CashSourceRegistry.php": {
+            "original_sha256": "633658289d2b34e0f3f660c91e3f5c1b96b28547934faa3d1fa8ac8efd575c01",
+            "actual_at_checkpoint_sha256": "633658289d2b34e0f3f660c91e3f5c1b96b28547934faa3d1fa8ac8efd575c01",
+            "draft_sha256": "749c64b03e56bf444c20e22acc96928bea2efe8b5000bf790fd4a7d42712677d",
+            "bytes": 6547,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Modules/Payments/Actions/CollectDebt.php": {
+            "original_sha256": null,
+            "actual_at_checkpoint_sha256": null,
+            "draft_sha256": "2715d2063a2f90ae94fea042d320f98c9db23e1b20926000ecdbc3882ab7a1f6",
+            "bytes": 4726,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Modules/Payments/Actions/PostSettlement.php": {
+            "original_sha256": null,
+            "actual_at_checkpoint_sha256": null,
+            "draft_sha256": "5fa2850dfea9405f2b8da54841b6622ad95c672bb4b7eeffd4c3cda2a6f3a651",
+            "bytes": 20707,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Modules/Payments/Actions/PreviewDebtCollection.php": {
+            "original_sha256": null,
+            "actual_at_checkpoint_sha256": null,
+            "draft_sha256": "52e81a384db5fb62ba77ba0e8e7aeb68d3f38c0d5a869759fea786eabf104047",
+            "bytes": 1940,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Modules/Payments/CheckoutResultLookup.php": {
+            "original_sha256": null,
+            "actual_at_checkpoint_sha256": null,
+            "draft_sha256": "4f5879f4fe526fff89f585e75052f32e6463f7d00f40385bfd1ff3ae0dded2fb",
+            "bytes": 3070,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Modules/Payments/Contracts/CheckoutContextProvider.php": {
+            "original_sha256": null,
+            "actual_at_checkpoint_sha256": null,
+            "draft_sha256": "a8fd92a7cd2c57dd3a6073de677981f2d7e523c893181169c17051b35b502170",
+            "bytes": 429,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Modules/Payments/Contracts/PaymentInformation.php": {
+            "original_sha256": "70e6e3d635301f49b5853806974a04592e4f16787db2d0f6f0d8b98d8e923c1b",
+            "actual_at_checkpoint_sha256": "70e6e3d635301f49b5853806974a04592e4f16787db2d0f6f0d8b98d8e923c1b",
+            "draft_sha256": "1643d9d36ab71498f8e551d070d55f9128e32c161cb838d9db5841ba0da49b31",
+            "bytes": 513,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Modules/Payments/Data/DebtCollectionData.php": {
+            "original_sha256": null,
+            "actual_at_checkpoint_sha256": null,
+            "draft_sha256": "2cb4fb5b8ade7ba42b292142ac00d12c71503689931aa06dd8ffe4749e2412a5",
+            "bytes": 3099,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Modules/Payments/FinancialResultLookup.php": {
+            "original_sha256": "4a87df93c7c71867ece0896fdbe70a4a349f33bef0d87c0f9496b4452798269d",
+            "actual_at_checkpoint_sha256": "4a87df93c7c71867ece0896fdbe70a4a349f33bef0d87c0f9496b4452798269d",
+            "draft_sha256": "84879893649e5e7e56ed9c4e420a1fa36c93e8c45eeb9976095a026c4aff7401",
+            "bytes": 6602,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Modules/Payments/FullPaymentInformation.php": {
+            "original_sha256": "1fd99c9ec8665f86e67c1f705180c01d9e3a3fc93d9bb6200b09a0215f22c639",
+            "actual_at_checkpoint_sha256": "1fd99c9ec8665f86e67c1f705180c01d9e3a3fc93d9bb6200b09a0215f22c639",
+            "draft_sha256": "d83ba6527abd3da17f52979663993ea389d781b7ec448b00f987f465c41e88b7",
+            "bytes": 3659,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Modules/Payments/NullCheckoutContextProvider.php": {
+            "original_sha256": null,
+            "actual_at_checkpoint_sha256": null,
+            "draft_sha256": "3a7abbd59da33c6e48f3775200b178a16c26bd3ea232e76f15ddf4ff10a29466",
+            "bytes": 1170,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Modules/Payments/NullPaymentInformation.php": {
+            "original_sha256": "98a4fdba5f6c516989fa6a7de824e842ad9009cd98e710cbeeff71ed15b0b068",
+            "actual_at_checkpoint_sha256": "98a4fdba5f6c516989fa6a7de824e842ad9009cd98e710cbeeff71ed15b0b068",
+            "draft_sha256": "24c04ce35892135c28afb752e3afcc44f6ab8d3e542f4ca211aac3c98083f50e",
+            "bytes": 1181,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Modules/Payments/Queries/PaymentReceiptQuery.php": {
+            "original_sha256": null,
+            "actual_at_checkpoint_sha256": null,
+            "draft_sha256": "6bde0a886dfdb93f1076da71380337e76dd3ad6c9c29f85424b24e24f2fa93a2",
+            "bytes": 8278,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Modules/Payments/Services/CalculateSettlement.php": {
+            "original_sha256": null,
+            "actual_at_checkpoint_sha256": null,
+            "draft_sha256": "8138f4a88399d8b85fb48e18eafb7f8c6526b0ab63c04de16bcabae70501355c",
+            "bytes": 2882,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Modules/Payments/Services/DebtCollectionToken.php": {
+            "original_sha256": null,
+            "actual_at_checkpoint_sha256": null,
+            "draft_sha256": "32c4d3907e6171790857690b37b3ee2834758f749697a074b358c924ee0f4988",
+            "bytes": 4924,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Modules/Payments/Services/PaymentContext.php": {
+            "original_sha256": null,
+            "actual_at_checkpoint_sha256": null,
+            "draft_sha256": "d0240cd57f4f64d7b6177facc6adcd6fbdf8f4820c42eda531e69f1e1d1e6e49",
+            "bytes": 4475,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Modules/Payments/Services/PaymentContexts.php": {
+            "original_sha256": null,
+            "actual_at_checkpoint_sha256": null,
+            "draft_sha256": "516f2eec3e50519613f1a0e4769268ff9866a3c38fea01fcec97785a7d7c92f9",
+            "bytes": 7896,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Modules/Payments/Services/PrepareSettlement.php": {
+            "original_sha256": null,
+            "actual_at_checkpoint_sha256": null,
+            "draft_sha256": "346cdc93b7727dc186f7a70fad4128e10b40efd6b8e2696faab2c8491cda43e2",
+            "bytes": 1455,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Modules/Payments/Services/SettlementPlan.php": {
+            "original_sha256": null,
+            "actual_at_checkpoint_sha256": null,
+            "draft_sha256": "ef7f607ecd6270ab30dc4bcae6fc15eed3e3d6ff78ba97235bb38e60afa99a5b",
+            "bytes": 2627,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Modules/Payments/Sources/PaymentSourceProof.php": {
+            "original_sha256": null,
+            "actual_at_checkpoint_sha256": null,
+            "draft_sha256": "b479922b2b403737a1d412dfa9c8c7985f0659e0c50ee872b18cac1a5caede7c",
+            "bytes": 23957,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Modules/Receivables/Actions/PostEntry.php": {
+            "original_sha256": "0b2a56c640362950a3de5d999e71e47f7aaf3ded4f83db1aa9896f5983a6f738",
+            "actual_at_checkpoint_sha256": "0b2a56c640362950a3de5d999e71e47f7aaf3ded4f83db1aa9896f5983a6f738",
+            "draft_sha256": "d0ea7f9c5584bb5a08fcce51722313f7ec6d6f5518634dde2208a2ecab5a5c8f",
+            "bytes": 10562,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Modules/Receivables/Queries/ReconcileReceivablesQuery.php": {
+            "original_sha256": "8c30a7caa18260ac8f7003353e3e79fbb46c574c04feded6e3596b3f40120ba6",
+            "actual_at_checkpoint_sha256": "8c30a7caa18260ac8f7003353e3e79fbb46c574c04feded6e3596b3f40120ba6",
+            "draft_sha256": "a304aea002f58d55cb9d999e94ff8d87354855086ec420b9ed42f8de0a9e1bef",
+            "bytes": 12043,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Modules/Receivables/Sources/ReceivableSourceRegistry.php": {
+            "original_sha256": "828ab001a0b010c6fabf74b95ab4df6bad10562f6fcabfc251fb4c586310fc4c",
+            "actual_at_checkpoint_sha256": "828ab001a0b010c6fabf74b95ab4df6bad10562f6fcabfc251fb4c586310fc4c",
+            "draft_sha256": "cfdffc66151ebfc652b94b447aa0f15cbdaf769ea2016c469614863fc0be99a6",
+            "bytes": 3242,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Modules/Sales/Actions/PostSale.php": {
+            "original_sha256": "0d20801bdee001a57706076f5bb9a3c28f1a43fb8daa110798fc744ff8ad5e3f",
+            "actual_at_checkpoint_sha256": "0d20801bdee001a57706076f5bb9a3c28f1a43fb8daa110798fc744ff8ad5e3f",
+            "draft_sha256": "4ab7ed71cc3e86a3fa43bfb83e9d8d1edd3d2b89d2450b380dab4b6439a264f4",
+            "bytes": 6993,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Modules/Sales/Actions/PreviewSale.php": {
+            "original_sha256": "ff77d1bf3ebb009dc754ec58d05d38c93216d5d31cc8c4781547abf29f1142e8",
+            "actual_at_checkpoint_sha256": "ff77d1bf3ebb009dc754ec58d05d38c93216d5d31cc8c4781547abf29f1142e8",
+            "draft_sha256": "f43e194fe7e7592356f9dcc77c5c1c1f9719fd571e04b215bc3586cc1905ce99",
+            "bytes": 1939,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Modules/Sales/Data/SaleData.php": {
+            "original_sha256": "dd87080cc75365f703ffea76c7c55150f2d392f84ef6d9809d85552170e8693e",
+            "actual_at_checkpoint_sha256": "dd87080cc75365f703ffea76c7c55150f2d392f84ef6d9809d85552170e8693e",
+            "draft_sha256": "16b88fa5511d8908884af63e396b91a02592e1f7d5840af3a606f8f010435b17",
+            "bytes": 5787,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Modules/Sales/Resources/SaleResource.php": {
+            "original_sha256": "ed5aa1edb4eae749b993848236b97887ee0db93689a9c143fafd3de3909c5977",
+            "actual_at_checkpoint_sha256": "ed5aa1edb4eae749b993848236b97887ee0db93689a9c143fafd3de3909c5977",
+            "draft_sha256": "e96c91d785bb82754541a88395e4f529d90f5206e11564208b6cedeeaaee5bd0",
+            "bytes": 5911,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Modules/Sales/Services/SaleAllocation.php": {
+            "original_sha256": "6d3decbbbcdbd03657730f46182f6c0b75c2f1fcda8b3063322e5450b4961b51",
+            "actual_at_checkpoint_sha256": "6d3decbbbcdbd03657730f46182f6c0b75c2f1fcda8b3063322e5450b4961b51",
+            "draft_sha256": "75b30a86c4be981a241a3614927919a030652f91b25cdbc385ff0c731ccd5764",
+            "bytes": 6560,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Modules/Sales/Services/SaleCorrectionPreparation.php": {
+            "original_sha256": "75144e8d63763942f47b8ac4893fe59aff055f4e84abd71504dec3797576fa8c",
+            "actual_at_checkpoint_sha256": "75144e8d63763942f47b8ac4893fe59aff055f4e84abd71504dec3797576fa8c",
+            "draft_sha256": "9baac2d0d2faa8b9fa6cc59c9422016b2690c91cf18f84c1529aec64fa8cdae9",
+            "bytes": 8914,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Modules/Sales/Services/SalePreviewToken.php": {
+            "original_sha256": "d969885f6b5d28edced746ba5610050fb03f8e96d94a3ee86bc9f63aa56c162a",
+            "actual_at_checkpoint_sha256": "d969885f6b5d28edced746ba5610050fb03f8e96d94a3ee86bc9f63aa56c162a",
+            "draft_sha256": "ef8a4cb049bb2fd10444cc041551bc963a1bddb7ac19c19f832087dbc060cff2",
+            "bytes": 6382,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Providers/PaymentsServiceProvider.php": {
+            "original_sha256": "072ecc23b19e5986466af96169737ac802a57fa73b63293a993c8d64c0b12cfe",
+            "actual_at_checkpoint_sha256": "072ecc23b19e5986466af96169737ac802a57fa73b63293a993c8d64c0b12cfe",
+            "draft_sha256": "33159a13b39920e0de4184b13b0184b925e59a98cd16c58168c4192077f5ec1a",
+            "bytes": 1493,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/app/Support/Commands/RequestResultLookup.php": {
+            "original_sha256": "ec09e262913525d01618783ab61f3562beed3178bbe94b05a75df3ac8cf15d57",
+            "actual_at_checkpoint_sha256": "ec09e262913525d01618783ab61f3562beed3178bbe94b05a75df3ac8cf15d57",
+            "draft_sha256": "2e32a27059849f3dc2bdff1495fd8f67b3be962363d4573b284f63e236f47616",
+            "bytes": 22881,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/database/migrations/payments/2026_12_03_010000_create_checkout_payment_tables.php": {
+            "original_sha256": null,
+            "actual_at_checkpoint_sha256": null,
+            "draft_sha256": "1dc230be8c93a6f27a23fb2f3799cbcc1155d1626c17d1e8b84b174e8749a688",
+            "bytes": 22857,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/resources/views/components/crm/financial-command.blade.php": {
+            "original_sha256": null,
+            "actual_at_checkpoint_sha256": null,
+            "draft_sha256": "9541fa154c63be879905b06d64a1e633674b1ec89e207c7ce7311fcd32a5af59",
+            "bytes": 1539,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/resources/views/components/crm/navigation.blade.php": {
+            "original_sha256": "df868883f410b0d34d0a21649ba85203e81c074fb8599ae391ce21b0ff19a574",
+            "actual_at_checkpoint_sha256": "df868883f410b0d34d0a21649ba85203e81c074fb8599ae391ce21b0ff19a574",
+            "draft_sha256": "fb284c16c7e0078acc806d22f57591d930f7977c224d19d3d1e5a10a9bfa2e31",
+            "bytes": 9051,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/resources/views/livewire/cash-sessions/show.blade.php": {
+            "original_sha256": "ba2bd2a6d29d1ef6cf80021c20d318ca56975bb64e9f4ee555741ad5d1e4e768",
+            "actual_at_checkpoint_sha256": "ba2bd2a6d29d1ef6cf80021c20d318ca56975bb64e9f4ee555741ad5d1e4e768",
+            "draft_sha256": "20ad48835676d2923005126aac97eaef80df03ac3cc7f04fb9c0a279e1636609",
+            "bytes": 2557,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/resources/views/livewire/cash-sessions/sources.blade.php": {
+            "original_sha256": "d07230272cf323f10341bc1bfe5a472f6313cb782f002e0a07d8771c28b9d72b",
+            "actual_at_checkpoint_sha256": "d07230272cf323f10341bc1bfe5a472f6313cb782f002e0a07d8771c28b9d72b",
+            "draft_sha256": "7002ec4307ede8ecdd36c3c6cb40ebe65748e3a958ff90f900b7cd73a3050ece",
+            "bytes": 2428,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/resources/views/livewire/debt-collections/form.blade.php": {
+            "original_sha256": null,
+            "actual_at_checkpoint_sha256": null,
+            "draft_sha256": "6b10600aa40a254c327c52445bb38fee06fc662bb2256c4257aad8b3eaae9d43",
+            "bytes": 3703,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/resources/views/livewire/opening-receivables/form.blade.php": {
+            "original_sha256": "561479b254d9a2b1c78778a1968d6c82fce913c4ef17e5a1dd0a5171f359db52",
+            "actual_at_checkpoint_sha256": "561479b254d9a2b1c78778a1968d6c82fce913c4ef17e5a1dd0a5171f359db52",
+            "draft_sha256": "aa110f769350849086b7aef23da4e26e7fb3a891a62e51cec8c84fa01c8b6880",
+            "bytes": 2591,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/resources/views/livewire/payment-receipts/index.blade.php": {
+            "original_sha256": null,
+            "actual_at_checkpoint_sha256": null,
+            "draft_sha256": "fc83d05ab5d3f2df5df10fec7909224a5c014bbe46fc6290e920aae099c1aed9",
+            "bytes": 2058,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/resources/views/livewire/payment-receipts/show.blade.php": {
+            "original_sha256": null,
+            "actual_at_checkpoint_sha256": null,
+            "draft_sha256": "5eff732faf3711bf6aff57ee44576138c65abd9a4301094f7b2af200752438aa",
+            "bytes": 2856,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/resources/views/livewire/payments/confirmation.blade.php": {
+            "original_sha256": "ee84af985966a199930ec64b80f3ff4b9466e926e4f6396a433284c85af17c34",
+            "actual_at_checkpoint_sha256": "ee84af985966a199930ec64b80f3ff4b9466e926e4f6396a433284c85af17c34",
+            "draft_sha256": "68627656b4cac63cc2e8dd27ff608cd93b77a64bd8162474793a524f3686289b",
+            "bytes": 2171,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/resources/views/livewire/sales/create.blade.php": {
+            "original_sha256": "1b8a33ee00c3d86c9364e1e6123584477b072f9bd8cc7fec84e75e57290f68ee",
+            "actual_at_checkpoint_sha256": "1b8a33ee00c3d86c9364e1e6123584477b072f9bd8cc7fec84e75e57290f68ee",
+            "draft_sha256": "ffaa9b21ff84760106ba1cfdb7e11058df66887b43025012fb3bbd4444a4ef7f",
+            "bytes": 14169,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/resources/views/livewire/sales/show.blade.php": {
+            "original_sha256": "2aa79cbd3fdaf37e189fc2ddaea38d4e942e89db3e8ef6016e22a71931345112",
+            "actual_at_checkpoint_sha256": "2aa79cbd3fdaf37e189fc2ddaea38d4e942e89db3e8ef6016e22a71931345112",
+            "draft_sha256": "bda0c5ce17170024f20e2e0e0f3522f4845b6e86db91e53df0dc40e597a1ca9c",
+            "bytes": 8037,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/routes/payments-api.php": {
+            "original_sha256": "862e3bc93c2cd36b1a657dbdedef0d57bb28807de4baffa75c4d11d24780b6bf",
+            "actual_at_checkpoint_sha256": "862e3bc93c2cd36b1a657dbdedef0d57bb28807de4baffa75c4d11d24780b6bf",
+            "draft_sha256": "bcf38567dfb1d135e237b8e960b26a0d0f22f1aaff627aded8e6f99fb962d91f",
+            "bytes": 2435,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/routes/payments-crm.php": {
+            "original_sha256": "ff5f8db1a918d3b1f4c44d5238890d4f6c7ebfe04ae3d4b52c7ffde1bb430169",
+            "actual_at_checkpoint_sha256": "ff5f8db1a918d3b1f4c44d5238890d4f6c7ebfe04ae3d4b52c7ffde1bb430169",
+            "draft_sha256": "b0b122daf069a48191aba5100c89e23f54a2ce1275e01ce5fd562db753481fd2",
+            "bytes": 1391,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/tests/Feature/Core/Sales/CheckoutFieldsTest.php": {
+            "original_sha256": null,
+            "actual_at_checkpoint_sha256": null,
+            "draft_sha256": "fef6c900bb095b997da6b352918c6d994959eec980750cae1231110e1329b54e",
+            "bytes": 663,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/tests/Feature/Payments/Checkout/ApiTest.php": {
+            "original_sha256": null,
+            "actual_at_checkpoint_sha256": null,
+            "draft_sha256": "c985ee11c44b49fad0ff96a291b0214c3f84cbae6578a7b8403052932bac06f9",
+            "bytes": 17156,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/tests/Feature/Payments/Checkout/ArchivedCollectionPolicyTest.php": {
+            "original_sha256": null,
+            "actual_at_checkpoint_sha256": null,
+            "draft_sha256": "ef9509d72afb7cd4638de21c3b62857d37102c5761f210a21b2773356f767cc5",
+            "bytes": 3157,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/tests/Feature/Payments/Checkout/CashCounterIndependenceTest.php": {
+            "original_sha256": null,
+            "actual_at_checkpoint_sha256": null,
+            "draft_sha256": "f4f66ec73ce855209686a8bbdc36be8ffc28c7fbb12c2be64b67e43a8d11f808",
+            "bytes": 3154,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/tests/Feature/Payments/Checkout/CheckoutApiTestCase.php": {
+            "original_sha256": null,
+            "actual_at_checkpoint_sha256": null,
+            "draft_sha256": "15eb3c41e0a1532dc28621aa805cdc35c07b0cacbf6d35021f6e3858c0d97ca0",
+            "bytes": 5463,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/tests/Feature/Payments/Checkout/CheckoutSchemaFixtures.php": {
+            "original_sha256": null,
+            "actual_at_checkpoint_sha256": null,
+            "draft_sha256": "2ac4292117562cace7b947754a196b94b32ccee9e3819ea0927d66847fd6cc50",
+            "bytes": 6646,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/tests/Feature/Payments/Checkout/QueryTest.php": {
+            "original_sha256": null,
+            "actual_at_checkpoint_sha256": null,
+            "draft_sha256": "cda23f42a3ac7d62a3b6a3c48a73314e279d365b4d5eea25d7d850ed9c4ef09d",
+            "bytes": 3633,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/tests/Feature/Payments/Checkout/SchemaTest.php": {
+            "original_sha256": null,
+            "actual_at_checkpoint_sha256": null,
+            "draft_sha256": "263691d4fb770e1f6751c5084758ab6034c939c95c1d80aa3d8e1192c128d2dd",
+            "bytes": 10706,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/tests/Feature/Payments/Checkout/SchemaUpgradeTest.php": {
+            "original_sha256": null,
+            "actual_at_checkpoint_sha256": null,
+            "draft_sha256": "c54ee040f055276bd85aefb04e8870322c4f86a547d4cc1e5d136a41ef608efe",
+            "bytes": 6827,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/tests/Feature/Payments/Checkout/UiTest.php": {
+            "original_sha256": null,
+            "actual_at_checkpoint_sha256": null,
+            "draft_sha256": "15406a7047f7f8f323b81dd63e1de85e49862ce41c27495a8c12279fec324f6b",
+            "bytes": 16189,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/tests/Feature/Payments/Opening/SchemaUpgradeTest.php": {
+            "original_sha256": "5c693c61cfb1bbff8734fa4d242cbaf8bd8d278fb9afd26360f0e9bc16311e25",
+            "actual_at_checkpoint_sha256": "5c693c61cfb1bbff8734fa4d242cbaf8bd8d278fb9afd26360f0e9bc16311e25",
+            "draft_sha256": "ed1b1dcf2cbe7293b7f900045081b5645dfed06af599a6026246e46fcf2203a1",
+            "bytes": 6485,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/tests/Fixtures/Payments/settlement-vectors.json": {
+            "original_sha256": null,
+            "actual_at_checkpoint_sha256": null,
+            "draft_sha256": "123550e4b3dbbc5e6d08f5cc5e7a46e311e64e31ea97e8ccc1ac37f09cbc144b",
+            "bytes": 21826,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/tests/Unit/Payments/CalculateSettlementTest.php": {
+            "original_sha256": null,
+            "actual_at_checkpoint_sha256": null,
+            "draft_sha256": "e5a4b4122d7f3290bfcf8ddb5fb36832cce1423af6eb4dd7bd389ca9b3a89382",
+            "bytes": 7293,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/tests/Unit/Payments/PaymentContextLimitsTest.php": {
+            "original_sha256": null,
+            "actual_at_checkpoint_sha256": null,
+            "draft_sha256": "c664d0d54e508e7150a0764d487c498e9111f492d2a768fd3e9eb7d132705384",
+            "bytes": 6222,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "backend/tests/Unit/Sales/SalePaymentTokenTest.php": {
+            "original_sha256": null,
+            "actual_at_checkpoint_sha256": null,
+            "draft_sha256": "ff95c6246149ae3c30b081c3fe38052825b854458cd267ebae4aab651be87b4c",
+            "bytes": 19913,
+            "applied": false,
+            "requires_manual_base_review": false
+        },
+        "docs/openapi.yaml": {
+            "original_sha256": "edadb36fa796ac4c9b3cad70241beb7cf9e6bb5dbf36526a4eb29a2a56af02e5",
+            "actual_at_checkpoint_sha256": "edadb36fa796ac4c9b3cad70241beb7cf9e6bb5dbf36526a4eb29a2a56af02e5",
+            "draft_sha256": "62bde60616613f78b93de1810d0583bca3c103d48cfc5bbc2c3064342cbdc822",
+            "bytes": 727943,
+            "applied": false,
+            "requires_manual_base_review": false
+        }
+    },
+    "existing_paths": 34,
+    "new_paths": 42,
+    "php_syntax_lint": {
+        "backend/app/Http/Controllers/Api/V1/Payments/DebtCollectionsController.php": 0,
+        "backend/app/Http/Controllers/Api/V1/Payments/PaymentReceiptsController.php": 0,
+        "backend/app/Livewire/DebtCollections/Form.php": 0,
+        "backend/app/Livewire/PaymentReceipts/Index.php": 0,
+        "backend/app/Livewire/PaymentReceipts/Show.php": 0,
+        "backend/app/Livewire/Payments/FinancialCommandForm.php": 0,
+        "backend/app/Livewire/Sales/Create.php": 0,
+        "backend/app/Models/CashEvent.php": 0,
+        "backend/app/Models/PaymentReceipt.php": 0,
+        "backend/app/Models/ReceiptComponent.php": 0,
+        "backend/app/Models/ReceivableEntry.php": 0,
+        "backend/app/Models/SaleSettlementSnapshot.php": 0,
+        "backend/app/Modules/Cash/Actions/PostCashEvent.php": 0,
+        "backend/app/Modules/Cash/Queries/CashReconciliation.php": 0,
+        "backend/app/Modules/Cash/Sources/CashSourceRegistry.php": 0,
+        "backend/app/Modules/Payments/Actions/CollectDebt.php": 0,
+        "backend/app/Modules/Payments/Actions/PostSettlement.php": 0,
+        "backend/app/Modules/Payments/Actions/PreviewDebtCollection.php": 0,
+        "backend/app/Modules/Payments/CheckoutResultLookup.php": 0,
+        "backend/app/Modules/Payments/Contracts/CheckoutContextProvider.php": 0,
+        "backend/app/Modules/Payments/Contracts/PaymentInformation.php": 0,
+        "backend/app/Modules/Payments/Data/DebtCollectionData.php": 0,
+        "backend/app/Modules/Payments/FinancialResultLookup.php": 0,
+        "backend/app/Modules/Payments/FullPaymentInformation.php": 0,
+        "backend/app/Modules/Payments/NullCheckoutContextProvider.php": 0,
+        "backend/app/Modules/Payments/NullPaymentInformation.php": 0,
+        "backend/app/Modules/Payments/Queries/PaymentReceiptQuery.php": 0,
+        "backend/app/Modules/Payments/Services/CalculateSettlement.php": 0,
+        "backend/app/Modules/Payments/Services/DebtCollectionToken.php": 0,
+        "backend/app/Modules/Payments/Services/PaymentContext.php": 0,
+        "backend/app/Modules/Payments/Services/PaymentContexts.php": 0,
+        "backend/app/Modules/Payments/Services/PrepareSettlement.php": 0,
+        "backend/app/Modules/Payments/Services/SettlementPlan.php": 0,
+        "backend/app/Modules/Payments/Sources/PaymentSourceProof.php": 0,
+        "backend/app/Modules/Receivables/Actions/PostEntry.php": 0,
+        "backend/app/Modules/Receivables/Queries/ReconcileReceivablesQuery.php": 0,
+        "backend/app/Modules/Receivables/Sources/ReceivableSourceRegistry.php": 0,
+        "backend/app/Modules/Sales/Actions/PostSale.php": 0,
+        "backend/app/Modules/Sales/Actions/PreviewSale.php": 0,
+        "backend/app/Modules/Sales/Data/SaleData.php": 0,
+        "backend/app/Modules/Sales/Resources/SaleResource.php": 0,
+        "backend/app/Modules/Sales/Services/SaleAllocation.php": 0,
+        "backend/app/Modules/Sales/Services/SaleCorrectionPreparation.php": 0,
+        "backend/app/Modules/Sales/Services/SalePreviewToken.php": 0,
+        "backend/app/Providers/PaymentsServiceProvider.php": 0,
+        "backend/app/Support/Commands/RequestResultLookup.php": 0,
+        "backend/database/migrations/payments/2026_12_03_010000_create_checkout_payment_tables.php": 0,
+        "backend/routes/payments-api.php": 0,
+        "backend/routes/payments-crm.php": 0,
+        "backend/tests/Feature/Core/Sales/CheckoutFieldsTest.php": 0,
+        "backend/tests/Feature/Payments/Checkout/ApiTest.php": 0,
+        "backend/tests/Feature/Payments/Checkout/ArchivedCollectionPolicyTest.php": 0,
+        "backend/tests/Feature/Payments/Checkout/CashCounterIndependenceTest.php": 0,
+        "backend/tests/Feature/Payments/Checkout/CheckoutApiTestCase.php": 0,
+        "backend/tests/Feature/Payments/Checkout/CheckoutSchemaFixtures.php": 0,
+        "backend/tests/Feature/Payments/Checkout/QueryTest.php": 0,
+        "backend/tests/Feature/Payments/Checkout/SchemaTest.php": 0,
+        "backend/tests/Feature/Payments/Checkout/SchemaUpgradeTest.php": 0,
+        "backend/tests/Feature/Payments/Checkout/UiTest.php": 0,
+        "backend/tests/Feature/Payments/Opening/SchemaUpgradeTest.php": 0,
+        "backend/tests/Unit/Payments/CalculateSettlementTest.php": 0,
+        "backend/tests/Unit/Payments/PaymentContextLimitsTest.php": 0,
+        "backend/tests/Unit/Sales/SalePaymentTokenTest.php": 0
+    },
+    "manual_base_reviews": [],
+    "restore_policy": "Review diffs and original hashes before integrating. Never copy over backend or run migrations blindly.",
+    "integration_tests_run": false,
+    "migrations_applied": false,
+    "runtime_finance_activated": false
+}

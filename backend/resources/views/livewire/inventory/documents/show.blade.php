@@ -1,4 +1,4 @@
-<div class="mx-auto max-w-6xl space-y-6" dusk="{{ $kind==='waste'?'waste-show':'condition-change-show' }}">
+<div class="min-w-0 w-full space-y-6" dusk="{{ $kind==='waste'?'waste-show':'condition-change-show' }}">
     @php($base=$kind==='waste'?'crm.waste':'crm.condition-changes')
     @php($segment=$kind==='waste'?($entry['stock_count_id']?'stock-count-images':'waste-images'):'stock-condition-images')
     <a href="{{ route($base.'.index') }}" wire:navigate class="text-sm underline underline-offset-4">← {{ $kind==='waste'?'Hao hụt':'Tạm giữ / giải tỏa' }}</a><header class="space-y-2 border-b border-zinc-200 pb-6 dark:border-zinc-800"><p class="text-sm text-zinc-500">{{ $entry['site']['code'] }} · {{ $entry['site']['name'] }} · {{ $entry['period']['label'] }}</p><h1 class="text-2xl font-semibold">{{ $entry['code'] }}</h1><p class="text-sm text-zinc-500">Đã ghi sổ · {{ \Carbon\CarbonImmutable::parse($entry['posted_at'])->setTimezone(config('crm.business_timezone'))->format('d/m/Y H:i:s') }}</p></header>

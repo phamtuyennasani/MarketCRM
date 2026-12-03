@@ -10,30 +10,20 @@ use App\Models\Role;
 use App\Models\Site;
 use App\Models\StockLocation;
 use App\Models\User;
-use App\Modules\Inventory\Sources\ConditionChangeStockSourceResolver;
-use App\Modules\Inventory\Sources\CountAdjustmentStockSourceResolver;
-use App\Modules\Inventory\Sources\CountWasteStockSourceResolver;
-use App\Modules\Inventory\Sources\GoodsReceiptStockSourceResolver;
-use App\Modules\Inventory\Sources\OpeningStockSourceResolver;
-use App\Modules\Inventory\Sources\SaleReturnStockSourceResolver;
-use App\Modules\Inventory\Sources\SaleReturnWasteStockSourceResolver;
-use App\Modules\Inventory\Sources\SaleStockSourceResolver;
-use App\Modules\Inventory\Sources\SaleVoidStockSourceResolver;
 use App\Modules\Inventory\Sources\StockSourceRegistry;
-use App\Modules\Inventory\Sources\TransferDispatchStockSourceResolver;
-use App\Modules\Inventory\Sources\TransferReceiptStockSourceResolver;
-use App\Modules\Inventory\Sources\TransferTransitWasteStockSourceResolver;
-use App\Modules\Inventory\Sources\WasteDocumentStockSourceResolver;
 use App\Support\Clock\Clock;
 use App\Support\Database\TestDatabaseGuard;
 use App\Support\Decimal\Quantity;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Illuminate\Foundation\Testing\TestCase;
 use Illuminate\Support\Str;
+use Tests\Support\UsesCommittedTransferDatabase;
 
 abstract class InventoryPostingTestCase extends TestCase
 {
-    use DatabaseMigrations;
+    use DatabaseMigrations, UsesCommittedTransferDatabase {
+        UsesCommittedTransferDatabase::runDatabaseMigrations insteadof DatabaseMigrations;
+    }
 
     protected function beforeRefreshingDatabase(): void
     {
@@ -80,10 +70,8 @@ abstract class InventoryPostingTestCase extends TestCase
     {
         $id = (string) Str::uuid();
         // A fresh test registry cannot replace the production OPENING resolver.
-        $registry = new StockSourceRegistry(app(OpeningStockSourceResolver::class), app(GoodsReceiptStockSourceResolver::class), app(SaleStockSourceResolver::class),
-            app(ConditionChangeStockSourceResolver::class), app(WasteDocumentStockSourceResolver::class), app(CountWasteStockSourceResolver::class), app(CountAdjustmentStockSourceResolver::class),
-            app(SaleVoidStockSourceResolver::class), app(SaleReturnStockSourceResolver::class), app(SaleReturnWasteStockSourceResolver::class),
-            app(TransferDispatchStockSourceResolver::class), app(TransferReceiptStockSourceResolver::class), app(TransferTransitWasteStockSourceResolver::class));
+        /** @var StockSourceRegistry $registry */
+        $registry = $this->app->build(StockSourceRegistry::class);
         $registry->register('FIXTURE', new FixtureStockSourceResolver($id, $sites, $lines));
         $this->app->instance(StockSourceRegistry::class, $registry);
 

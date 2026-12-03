@@ -1,10 +1,20 @@
 # Chạy và kiểm tra MarketCRM
 
-Tài liệu cho source Laravel/CRM B01–B09: Identity, Catalog/ảnh, nền hộp thư/outbox, kỳ/ca/tồn đầu, mua hàng, bán FIFO, HOLD/hao hụt, kiểm kê/chốt kho đảo/trả/sửa giá và điều chuyển STOCK_ONLY. Đọc [đặc tả Laravel](CRM_LARAVEL_IMPLEMENTATION.md), [database](database.md) và [OpenAPI hiện hành](openapi.yaml) cùng hướng dẫn này. Chỉ triển khai app Flutter sau cổng G-CRM; chưa có quy trình phát hành mobile hoặc gateway native thật.
+Tài liệu cho source Laravel/CRM B01–B11: Identity, Catalog/ảnh, hộp thư/outbox, kỳ/ca/tồn đầu, mua/bán FIFO, HOLD/hao hụt, kiểm kê/chốt kho, đảo/trả/sửa giá, điều chuyển/trả nguồn/bù sai số STOCK_ONLY và giá vốn/báo cáo. Đọc [đặc tả Laravel](CRM_LARAVEL_IMPLEMENTATION.md), [database](database.md) và [OpenAPI hiện hành](openapi.yaml). Chỉ triển khai app Flutter sau G-CRM; chưa có quy trình phát hành mobile hoặc gateway native thật.
+
+## Vận hành B11
+
+`crm:recover-lot-valuations` chạy mỗi phút; request được lưu trong transaction giá nên lỗi queue không làm mất việc. Tối đa5 lần lỗi tự động, giữ FAILED để kiểm tra nguồn/log; sau khi sửa dùng `crm:recover-lot-valuations --retry-failed --limit=100`. Cờ này chỉ operator gọi, không dùng trong scheduler; không hồi sinh phiên đã bị thay thế. Job có timeout60s/lease120s, worker cũ không được publish sau khi hết lease. Xem [contract](costs-and-reports.md) và [bằng chứng](evidence/B11-costs-reports-20261202.md).
+
+`crm:remind-overdue-lot-costs` mỗi15 phút theo Asia/Ho_Chi_Minh; tối đa một digest/người/ngày, có outbox và recheck quyền/giá trước gửi. Worker xử lý notification delivery như nền B03; không gọi provider trong transaction giá/kho. Lô hết hàng vẫn phải nhập giá; giá0 hợp lệ.
+
+Backup DB phải gồm `report_exports.csv_content`, manifest và các phiên giá/run. CSV private `reports/{id}.csv` là cache, tải sẽ kiểm checksum và tạo lại từ DB nếu thiếu; không cần phục hồi cache để giữ artifact gốc. Tiếp tục backup ảnh private/APP_KEY như runbook B12, không coi thử lỗi DDL B11 là toàn bộ phục hồi vận hành.
 
 ## Chuẩn bị máy
 
-Môi trường nền được chọn: PHP 8.4.27 (pdo_mysql, bcmath, sodium, pcntl, intl, mbstring), Composer 2.10.2, Node 26.0.0 và MySQL 8.4.13. Source phụ thuộc chính xác nằm trong composer.lock/package-lock.json. Kiểm tra CLI và PHP của web server cùng phiên bản; MySQL server được kiểm tra từ kết nối thực.
+Môi trường nền được chọn: PHP 8.4.27 (pdo_mysql, bcmath, sodium và các extension theo platform check), Composer, Node 26/npm 11 và MySQL 9.6.0. MySQL được đổi sang bản FlyEnv theo yêu cầu người dùng ngày 02/12/2026; các kết quả kiểm thử trước đó trên 8.4.13 giữ trong bằng chứng lịch sử. Source phụ thuộc chính xác nằm trong composer.lock/package-lock.json. Kiểm tra CLI và PHP của web server cùng phiên bản; MySQL server được kiểm tra từ kết nối thực. CI tiếp tục dùng Composer 2.10.2 và Node 26.0.0; bản Windows đang chạy Node 26.13.1/npm 11.20.0.
+
+MySQL9.6 phải khởi động với `innodb_native_foreign_keys=ON`. Trước migration/test/release chạy `php artisan crm:check-database`; kết quả phải9.6.0/ON/1. Biến native là cấu hình startup, thay đổi cần owner restart server; CLI/guard không tự sửa FlyEnv. Khi server dùng chung, backup, xác nhận thao tác restart và kiểm lại dữ liệu sau restart. FlyEnv3306 đã được chuyển theo xác nhận người dùng ngày03/12, [biên bản](evidence/MYSQL96-native-fk-20261203.md). Helper local chỉ cấu hình instance do nó sở hữu; CI chỉ restart container đúng ID/image/owner của job. Cấu hình CI mới đã kiểm tĩnh/mock, chưa chứng nhận remote CI.
 
 Starter được lấy từ nhánh dev-main chính thức tại commit `b5cff47d1430738194bf0ff4de154efae6a02262`: bản stable Packagist v1.0.1 còn Laravel 12 nên không đúng stack đã chốt. Source khởi tạo được giữ trong repository; các lần dựng lại dùng lockfile, không tải lại dev-main. Lockfile của nền hiện tại khóa Laravel 13.45 và Livewire 4.4.10.
 
@@ -95,7 +105,7 @@ Nếu dùng Herd, trỏ site vào backend/public, sửa APP_URL cho phù hợp v
 
 ## API và vòng đời thiết bị
 
-[OpenAPI](openapi.yaml) phiên bản 0.9.0 đối chiếu 121 thao tác thực trong source, gồm Identity/Catalog/Attachments/Notifications, kỳ/ca/tồn đầu/tra kho, Purchasing, Sales, HOLD/hao hụt/kiểm kê/chốt ca đảo/trả/sửa giá/ảnh nghiệp vụ và điều chuyển. Bốn thao tác bán gốc là POST `/sales/preview`, POST `/sales`, GET `/sales` và GET `/sales/{sale}`, dưới `/api/v1`. Tạo/sửa user/site/role hiện chỉ qua CRM và `IdentityAdministration`; chưa có REST CRUD Identity hoặc API tiền. Không thêm đường dẫn dự kiến vào client như thể endpoint đã sẵn.
+[OpenAPI](openapi.yaml) phiên bản 0.10.1 đối chiếu 134 thao tác thực trong source, gồm Identity/Catalog/Attachments/Notifications, kỳ/ca/tồn đầu/tra kho, Purchasing, Sales, HOLD/hao hụt/kiểm kê/chốt ca đảo/trả/sửa giá/ảnh nghiệp vụ, điều chuyển, trả nguồn và đối soát nguyên tử B10. Bốn thao tác bán gốc là POST `/sales/preview`, POST `/sales`, GET `/sales` và GET `/sales/{sale}`, dưới `/api/v1`. Tạo/sửa user/site/role hiện chỉ qua CRM và `IdentityAdministration`; chưa có REST CRUD Identity hoặc API tiền. Không thêm đường dẫn dự kiến vào client như thể endpoint đã sẵn.
 
 Từ repository root, chạy `scripts/php.sh scripts/check-openapi.php` sau khi thay route hoặc hợp đồng. Script kiểm YAML, toàn bộ reference nội bộ, operation ID duy nhất và tập method/path khớp route Laravel thực; đầu ra JSON có SHA-256 của hợp đồng. Đây là kiểm cấu trúc và độ phủ route, cần dùng thêm specification validator khi kiểm toàn bộ chuẩn OpenAPI.
 
@@ -149,6 +159,8 @@ Năm suite cấu hình là Unit, Core, CoreConcurrency, Payments, PaymentsConcur
 
 Trình duyệt Chrome và ChromeDriver phải tương thích; dev dependency laravel/dusk chỉ dùng ở môi trường phát triển/CI. Từ gốc repository:
 
+CI khóa **Chrome Headless Shell và ChromeDriver 153.0.8010.52** từ Chrome for Testing. Chrome thường158 và153 vẫn có lỗi native input/click gián đoạn trong các lượt full headless; có [báo cáo Chromium trùng triệu chứng](https://issues.chromium.org/issues/571158512), không coi đây là bằng chứng duy nhất về nguyên nhân của mọi lỗi. Headless Shell153 đã đạt 21/21 test CRM với577assertions bằng WebDriver nhập/click/xác nhận thật; không có JS gán giá trị hoặc retry để bỏ qua form. Dùng binary portable riêng qua `CHROME_BINARY` và `DUSK_CHROMEDRIVER_PATH`, giữ Chrome cá nhân của máy. [Bằng chứng từng lượt](evidence/B09-browser-windows-20261202.md), [nguồn tải CfT chính thức](https://github.com/GoogleChromeLabs/chrome-for-testing), [tài liệu Headless Shell/WebDriver](https://developer.chrome.com/docs/automation-and-testing/headless-chrome-shell#can-i-use-this-with-selenium-webdriver-chromedriver). Lượt local này không thay kết quả CI Linux chưa chạy.
+
 ```sh
 bash scripts/browser-test.sh
 ```
@@ -163,9 +175,34 @@ Lệnh PHPUnit trên minh họa phần bên trong script và chỉ chạy trong 
 
 Khi lỗi, đọc output command, backend/storage/logs và backend/tests/Browser/screenshots/console. Lưu ảnh/log cần thiết vào bằng chứng đã loại token/password. B01 browser smoke kiểm tra login/layout; WEB01–WEB08 hoàn thiện đến G-KHO, WEB01–WEB12 đến G-CRM theo đặc tả Laravel mục 5.
 
+### Chạy kiểm thử trên Windows
+
+Chuẩn bị PHP 8.4 với các extension trong `composer check-platform-reqs`, Node 26/npm 11 và MySQL 9.6.0 (có thể dùng FlyEnv). Dùng cùng lockfile; nếu registry npm của máy không truy cập được, truyền `npm ci --registry=https://registry.npmjs.org` thay vì sửa registry toàn máy hoặc đổi phiên bản package. Thư mục data của MySQL kiểm thử nên ở ổ cục bộ; không đặt trên ổ WebDAV/ổ mạng vì mỗi lần migrate và ghi đồng bộ có thể chậm đáng kể. Database dev, PHPUnit và browser vẫn phải có tài khoản/phạm vi riêng như mục database.
+
+PowerShell có thể gọi PHP trực tiếp, không cần Bash. Ví dụ chạy từ gốc repository sau khi đặt `CRM_PHP_BINARY` thành đường dẫn PHP 8.4 trên máy:
+
+```powershell
+& $env:CRM_PHP_BINARY backend/artisan crm:assert-test-database --env=testing
+Push-Location backend
+try {
+    & $env:CRM_PHP_BINARY vendor/bin/phpunit --testsuite=Unit,Core
+    & $env:CRM_PHP_BINARY vendor/bin/phpunit --testsuite=CoreConcurrency
+} finally {
+    Pop-Location
+}
+```
+
+Script Dusk Windows sử dụng cùng `.env.browser`, database guard, nhóm test và cổng 8001 với script Bash:
+
+```powershell
+.\scripts\browser-test.ps1 -Group crm-core -LogJunit storage/logs/browser-windows-core-junit.xml
+```
+
+`CHROME_BINARY` và `DUSK_CHROMEDRIVER_PATH` là đường dẫn tùy chọn nếu dùng Chrome/driver đã chuẩn bị; nếu không có driver, script gọi `dusk:chrome-driver --detect`. Tham số `-Filter` chỉ chạy nhóm tình huống cần kiểm lại. Script kiểm cổng trước khi mở HTTP server và đóng đúng cây process của server do nó tạo trong `finally`; không tự dừng server khác đang chiếm cổng.
+
 ## CI và cách đọc bằng chứng
 
-[Workflow backend](../.github/workflows/backend.yml) có hai job độc lập trên ubuntu-24.04: core/MySQL và browser smoke. Mỗi job có container mysql:8.4.13 và tài khoản chỉ được cấp database của job. PHP/Node khóa theo phiên bản nêu trên; cài dependency bằng lockfile. Core chạy guard/migration/tests/Pint/build. Browser build assets, chuẩn bị ChromeDriver, dùng server port8001 và database browser riêng.
+[Workflow backend](../.github/workflows/backend.yml) có hai job độc lập trên ubuntu-24.04: core/MySQL và browser smoke. Mỗi job có container mysql:9.6.0 và tài khoản chỉ được cấp database của job. PHP/Node khóa theo phiên bản nêu trên; cài dependency bằng lockfile. Core chạy guard/migration/tests/Pint/build. Browser build assets, chuẩn bị ChromeDriver, dùng server port8001 và database browser riêng.
 
 Workflow được chạy khi source backend/scripts/workflow thay đổi hoặc qua workflow_dispatch. Có log/screenshot khi thất bại. Một workflow được viết chưa có nghĩa CI remote đã chạy; trạng thái và số test thực phải lấy từ output job hoặc bằng chứng local tương ứng. Chưa chạy các suite tiền rỗng ở B01. Cách cấu hình service/action theo [GitHub checkout](https://github.com/actions/checkout), [setup-node](https://github.com/actions/setup-node) và [setup-php](https://github.com/shivammathur/setup-php).
 

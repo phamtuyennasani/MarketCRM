@@ -1,0 +1,5 @@
+# Keep SQL snapshot bytes stable when Git checks out files on Windows.
+backups/database/*.sql text eol=lf
+
+# Preserve draft checkpoint hashes and recognize their original CRLF endings.
+drafts/b14/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

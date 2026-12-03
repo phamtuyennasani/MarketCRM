@@ -17,10 +17,14 @@ use Illuminate\Foundation\Testing\TestCase;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
 use Tests\Support\AuthenticatesApiDevice;
+use Tests\Support\UsesCommittedTransferDatabase;
 
 class IdentityAdministrationTest extends TestCase
 {
-    use AuthenticatesApiDevice, DatabaseMigrations;
+    use AuthenticatesApiDevice;
+    use DatabaseMigrations, UsesCommittedTransferDatabase {
+        UsesCommittedTransferDatabase::runDatabaseMigrations insteadof DatabaseMigrations;
+    }
 
     protected function beforeRefreshingDatabase(): void
     {

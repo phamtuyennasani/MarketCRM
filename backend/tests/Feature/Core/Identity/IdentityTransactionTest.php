@@ -22,11 +22,15 @@ use Illuminate\Support\Str;
 use PDOException;
 use RuntimeException;
 use Tests\Support\AuthenticatesApiDevice;
+use Tests\Support\UsesCommittedTransferDatabase;
 
 class IdentityTransactionTest extends TestCase
 {
     // Test real transaction ownership without a RefreshDatabase outer transaction.
-    use AuthenticatesApiDevice, DatabaseMigrations;
+    use AuthenticatesApiDevice;
+    use DatabaseMigrations, UsesCommittedTransferDatabase {
+        UsesCommittedTransferDatabase::runDatabaseMigrations insteadof DatabaseMigrations;
+    }
 
     protected function beforeRefreshingDatabase(): void
     {

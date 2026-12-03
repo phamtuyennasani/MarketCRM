@@ -28,10 +28,14 @@ use LogicException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use RuntimeException;
 use Tests\Support\AuthenticatesApiDevice;
+use Tests\Support\UsesCommittedTransferDatabase;
 
 class InventoryImagesTest extends TestCase
 {
-    use AuthenticatesApiDevice, DatabaseMigrations;
+    use AuthenticatesApiDevice;
+    use DatabaseMigrations, UsesCommittedTransferDatabase {
+        UsesCommittedTransferDatabase::runDatabaseMigrations insteadof DatabaseMigrations;
+    }
 
     private Site $site;
 

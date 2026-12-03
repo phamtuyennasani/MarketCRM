@@ -14,6 +14,13 @@ for ($attempt = 0; $attempt < 50; $attempt++) {
         usleep(100000);
     }
 }
+$serverVersion = (string) $pdo->query('SELECT VERSION()')->fetchColumn();
+if (! preg_match('/^9\.6\.0(?:$|[-+])/', $serverVersion)) {
+    throw new RuntimeException('MarketCRM requires a MySQL 9.6.0 server before provisioning.');
+}
+if ((int) $pdo->query('SELECT @@GLOBAL.innodb_native_foreign_keys')->fetchColumn() !== 1) {
+    throw new RuntimeException('Provisioning refused: innodb_native_foreign_keys must be ON. Ask the instance owner to configure and restart it; this helper will not restart a running server.');
+}
 if ($secrets === null) {
     $secrets = ['admin' => bin2hex(random_bytes(24)), 'databases' => []];
     foreach (['marketcrm_dev', 'marketcrm_test', 'marketcrm_browser_test'] as $name) {

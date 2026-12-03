@@ -27,11 +27,14 @@ use LogicException;
 use PDOException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use RuntimeException;
+use Tests\Support\UsesCommittedTransferDatabase;
 
 class CommandRunnerTest extends TestCase
 {
     // The runner must own a real outer transaction; fixtures are committed.
-    use DatabaseMigrations;
+    use DatabaseMigrations, UsesCommittedTransferDatabase {
+        UsesCommittedTransferDatabase::runDatabaseMigrations insteadof DatabaseMigrations;
+    }
 
     protected function beforeRefreshingDatabase(): void
     {

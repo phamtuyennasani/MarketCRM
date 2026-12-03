@@ -1,4 +1,4 @@
-<div class="mx-auto max-w-5xl space-y-6" dusk="transfer-draft-form" data-crm-dirty="true" data-command-source="{{ $this->getId() }}"
+<div class="min-w-0 w-full space-y-6" dusk="transfer-draft-form" data-crm-dirty="true" data-command-source="{{ $this->getId() }}"
     x-data="{ unresolved: false }" x-on:crm-command-resolved.window="if ($event.detail.source === $el.dataset.commandSource) unresolved = false">
     <a href="{{ $transferId ? route('crm.transfers.show',$transferId) : route('crm.transfers.index') }}" wire:navigate wire:confirm="Rời nội dung đang nhập? Nếu chưa rõ kết quả, hãy tra trước." class="text-sm underline underline-offset-4">← Điều chuyển</a>
     <header class="border-b border-zinc-200 pb-6 dark:border-zinc-800"><p class="mb-2 text-sm text-zinc-500">Điểm gửi {{ $options['source_site']['name'] }}</p><h1 class="text-2xl font-semibold">{{ $transferId ? 'Sửa phiếu chưa xuất' : 'Lập phiếu điều chuyển' }}</h1><p class="mt-2 text-sm text-zinc-500">Nháp chưa giữ hoặc trừ tồn. Người gửi cần xác nhận đúng lô thực chuyển khi xuất.</p></header>

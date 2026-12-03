@@ -7,9 +7,14 @@ namespace App\Modules\Transfers\Resources;
 use App\Models\Shift;
 use App\Models\Site;
 use App\Models\Transfer;
+use App\Models\TransferCompensation;
+use App\Models\TransferCompensationPosting;
 use App\Models\TransferDiscrepancy;
+use App\Models\TransferDiscrepancyLink;
 use App\Models\TransferInspection;
 use App\Models\TransferLine;
+use App\Models\TransferResolution;
+use App\Models\TransferReturnReceipt;
 use App\Models\TransferTransitWaste;
 use App\Models\User;
 use App\Modules\Identity\Access;
@@ -112,6 +117,25 @@ final class TransferResource
             }
         }
         $result['permissions']['waste_sites'] = $wasteSites;
+        $result['permissions']['return'] = $posted && $destinationOpen
+            && $this->reads->allowsAt($actor, $transfer, 'transfers.reconcile', $transfer->destination_site_id)
+            && $state['totals']['free_qty'] !== '0.000' && $state['totals']['short_qty'] !== '0.000';
+        $result['returns'] = TransferResolution::on($transfer->getConnectionName())->where('transfer_id', $transfer->id)
+            ->orderBy('created_at')->orderBy('id')->get()->map(fn (TransferResolution $resolution): array => $resolution->only([
+                'id', 'code', 'type', 'transfer_line_id', 'discrepancy_id', 'qty', 'received_qty', 'reserved_qty', 'released_qty', 'status', 'version',
+            ]))->all();
+        $result['permissions']['compensation_sites'] = [];
+        if ($state['totals']['excess_qty'] !== '0.000') {
+            foreach ([$transfer->source_site_id, $transfer->destination_site_id] as $site) {
+                if ($this->reads->allowsAt($actor, $transfer, 'transfers.reconcile', $site)) {
+                    $result['permissions']['compensation_sites'][] = $site;
+                }
+            }
+        }
+        $result['compensations'] = TransferCompensation::on($transfer->getConnectionName())->where('transfer_id', $transfer->id)
+            ->orderBy('created_at')->orderBy('id')->get()->map(fn (TransferCompensation $case): array => $case->only([
+                'id', 'code', 'mode', 'transfer_line_id', 'discrepancy_id', 'qty', 'receipt_condition', 'status', 'version',
+            ]))->all();
 
         return $result;
     }
@@ -127,7 +151,27 @@ final class TransferResource
             'transfer' => ['id' => $transfer->id, 'code' => $transfer->code,
                 'source_site' => $transfer->sourceSite->only(['id', 'code', 'name']), 'destination_site' => $transfer->destinationSite->only(['id', 'code', 'name'])],
             'created_at' => $discrepancy->created_at?->utc()->format('Y-m-d\TH:i:s.u\Z'),
-            'links' => $discrepancy->links()->orderBy('id')->get()->map(fn ($link): array => $link->only(['id', 'type', 'source_document_id', 'source_line_id', 'qty']))->all()];
+            'links' => $discrepancy->links()->orderBy('id')->get()->map(fn (TransferDiscrepancyLink $link): array => $this->discrepancyLink($link, $discrepancy))->all()];
+    }
+
+    /** @return array<string, mixed> */
+    private function discrepancyLink(TransferDiscrepancyLink $link, TransferDiscrepancy $discrepancy): array
+    {
+        $compensationId = null;
+        $resolutionId = null;
+        if ($link->type === 'COMPENSATION_RECEIPT') {
+            $posting = TransferCompensationPosting::on($link->getConnectionName())->whereKey($link->source_document_id)->where('status', 'POSTED')
+                ->where('stage', 'SUPPLEMENT_RECEIPT')->where('transfer_id', $discrepancy->transfer_id)
+                ->whereHas('compensation', fn ($query) => $query->where('discrepancy_id', $discrepancy->id)->where('status', 'POSTED'))->first();
+            $compensationId = $posting?->compensation_id;
+        } elseif ($link->type === 'RETURN_TO_SOURCE') {
+            $receipt = TransferReturnReceipt::on($link->getConnectionName())->whereKey($link->source_document_id)->where('status', 'POSTED')
+                ->where('transfer_id', $discrepancy->transfer_id)->whereHas('resolution', fn ($query) => $query->where('discrepancy_id', $discrepancy->id))->first();
+            $resolutionId = $receipt?->resolution_id;
+        }
+
+        return [...$link->only(['id', 'type', 'source_document_id', 'source_line_id', 'qty']),
+            'compensation_id' => $compensationId, 'resolution_id' => $resolutionId];
     }
 
     /** @return array<string, mixed>|null */

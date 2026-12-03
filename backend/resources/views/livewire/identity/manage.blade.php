@@ -1,5 +1,5 @@
 @php($labels = ['sites' => 'Điểm bán', 'users' => 'Người dùng', 'roles' => 'Vai trò và quyền'])
-<div class="mx-auto max-w-7xl space-y-6" dusk="identity-{{ $kind }}">
+<div class="min-w-0 w-full space-y-6" dusk="identity-{{ $kind }}">
     <header class="flex flex-wrap items-start justify-between gap-4 border-b border-zinc-200 pb-6 dark:border-zinc-800">
         <div>
             <p class="mb-2 text-sm text-zinc-500">Cấu hình hệ thống</p>

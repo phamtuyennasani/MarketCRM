@@ -1,4 +1,4 @@
-<section class="mx-auto max-w-4xl space-y-6" dusk="catalog-show">
+<section class="min-w-0 w-full space-y-6" dusk="catalog-show">
     <header class="flex flex-wrap items-start justify-between gap-4 border-b border-zinc-200 pb-6 dark:border-zinc-800">
         <div><p class="mb-2 font-mono text-sm text-zinc-500">{{ $entry['code'] }}</p><flux:heading size="xl" level="1">{{ $entry['name'] }}</flux:heading><flux:badge :color="$entry['is_active'] ? 'green' : 'zinc'" class="mt-3">{{ $entry['is_active'] ? 'Đang sử dụng' : 'Ngừng sử dụng' }}</flux:badge></div>
         @if ($canManage)<flux:button :href="route('crm.'.$kind->value.'.edit', ['id' => $entry['id']])" dusk="catalog-edit" variant="primary" wire:navigate>Sửa / ngừng dùng</flux:button>@endif

@@ -29,10 +29,14 @@ use LogicException;
 use RuntimeException;
 use Symfony\Component\HttpKernel\Exception\HttpException;
 use Tests\Support\AuthenticatesApiDevice;
+use Tests\Support\UsesCommittedTransferDatabase;
 
 class NotificationsTest extends TestCase
 {
-    use AuthenticatesApiDevice, DatabaseMigrations;
+    use AuthenticatesApiDevice;
+    use DatabaseMigrations, UsesCommittedTransferDatabase {
+        UsesCommittedTransferDatabase::runDatabaseMigrations insteadof DatabaseMigrations;
+    }
 
     protected function beforeRefreshingDatabase(): void
     {

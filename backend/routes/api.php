@@ -17,3 +17,5 @@ require __DIR__.'/stock-counts-api.php';
 
 require __DIR__.'/sale-corrections-api.php';
 require __DIR__.'/transfers-api.php';
+require __DIR__.'/reports-api.php';
+require __DIR__.'/payments-api.php';

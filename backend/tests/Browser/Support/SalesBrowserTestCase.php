@@ -17,14 +17,11 @@ use App\Support\Clock\BusinessCalendar;
 use App\Support\Clock\Clock;
 use Carbon\CarbonImmutable;
 use Database\Seeders\PermissionSeeder;
-use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Laravel\Dusk\Browser;
 use Tests\DuskTestCase;
 
 abstract class SalesBrowserTestCase extends DuskTestCase
 {
-    use DatabaseMigrations;
-
     protected Site $site;
 
     protected User $actor;
@@ -49,8 +46,8 @@ abstract class SalesBrowserTestCase extends DuskTestCase
             'site_id' => $this->site->id, 'code' => 'WEB-SALE-OPENING', 'opening_at' => $clock->now()->modify('-1 minute')->format('Y-m-d\TH:i:s.u\Z'),
             'counted_total_qty' => '38', 'count_confirmed' => true,
             'lines' => [
-                ['lot_code' => 'WEB-FIFO-A', 'product_id' => $this->product->id, 'condition' => 'SELLABLE', 'qty' => '8', 'origin_received_at' => $clock->now()->modify('-2 days')->format('Y-m-d\TH:i:s.u\Z')],
-                ['lot_code' => 'WEB-FIFO-B', 'product_id' => $this->product->id, 'condition' => 'SELLABLE', 'qty' => '30', 'origin_received_at' => $clock->now()->modify('-1 day')->format('Y-m-d\TH:i:s.u\Z')],
+                ['lot_code' => 'WEB-FIFO-A', 'product_id' => $this->product->id, 'condition' => 'SELLABLE', 'qty' => '8', 'origin_received_at' => $clock->now()->modify('-2 days')->format('Y-m-d\TH:i:s.u\Z'), 'cost_due_date' => $this->openingCostDueDate()],
+                ['lot_code' => 'WEB-FIFO-B', 'product_id' => $this->product->id, 'condition' => 'SELLABLE', 'qty' => '30', 'origin_received_at' => $clock->now()->modify('-1 day')->format('Y-m-d\TH:i:s.u\Z'), 'cost_due_date' => $this->openingCostDueDate()],
             ],
         ]);
         app(PostOpeningBalance::class)->handle($this->actor, 'web-sale-opening-post', ['opening_balance_id' => $opening['document_id'], 'version' => 1]);
@@ -59,6 +56,11 @@ abstract class SalesBrowserTestCase extends DuskTestCase
         app(ActivateBusinessPeriod::class)->handle($this->actor, 'web-sale-period-activate', ['business_period_id' => $period['document_id'], 'version' => 1]);
         $this->shiftId = app(OpenShift::class)->handle($this->actor, 'web-sale-shift-open', ['site_id' => $this->site->id, 'business_period_id' => $period['document_id']])['document_id'];
         $this->lots = Lot::query()->orderBy('fifo_at')->orderBy('id')->get()->all();
+    }
+
+    protected function openingCostDueDate(): ?string
+    {
+        return null;
     }
 
     protected function salesActor(string $name): User
@@ -107,6 +109,7 @@ abstract class SalesBrowserTestCase extends DuskTestCase
         $this->activateBrowser($browser);
         $browser->select('@sale-product-0', $this->product->id)->assertSelected('@sale-product-0', $this->product->id)
             ->keys('@sale-product-0', '{escape}', '{tab}')
+            ->click('@sale-qty-0')->waitUntil('document.activeElement === document.querySelector(\'[dusk="sale-qty-0"]\')')
             ->type('@sale-qty-0', $qty)->assertInputValue('@sale-qty-0', $qty)
             ->type('@sale-price-0', '15000')->assertInputValue('@sale-price-0', '15000')
             ->waitForLivewire(fn (Browser $page) => $page->press('@sale-preview'))->waitFor('@sale-confirm');

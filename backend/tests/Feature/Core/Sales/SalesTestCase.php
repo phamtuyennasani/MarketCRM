@@ -21,11 +21,14 @@ use Database\Seeders\PermissionSeeder;
 use DateTimeImmutable;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Illuminate\Foundation\Testing\TestCase;
+use Tests\Support\UsesCommittedTransferDatabase;
 use Tests\Unit\Shared\FrozenClock;
 
 abstract class SalesTestCase extends TestCase
 {
-    use DatabaseMigrations;
+    use DatabaseMigrations, UsesCommittedTransferDatabase {
+        UsesCommittedTransferDatabase::runDatabaseMigrations insteadof DatabaseMigrations;
+    }
 
     protected User $actor;
 

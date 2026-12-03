@@ -1,5 +1,5 @@
 @php($categoryLabels = ['purchase' => 'Nhập hàng', 'transfer' => 'Điều chuyển', 'cost' => 'Giá nhập', 'stocktake' => 'Kiểm kê', 'shift' => 'Kỳ ca', 'finance' => 'Tiền và công nợ', 'cash_handover' => 'Bàn giao quỹ'])
-<div class="mx-auto max-w-5xl space-y-6" dusk="notification-inbox" wire:poll.visible.30s>
+<div class="min-w-0 w-full space-y-6" dusk="notification-inbox" wire:poll.visible.30s>
     <header class="flex flex-wrap items-start justify-between gap-4 border-b border-zinc-200 pb-6 dark:border-zinc-800">
         <div><p class="mb-2 text-sm text-zinc-500">Công việc cần theo dõi</p><h1 class="text-2xl font-semibold">Hộp thư <span class="ms-2 text-base font-normal text-zinc-500" dusk="unread-count">{{ $listing['unread_count'] }} chưa đọc</span></h1><p class="mt-2 text-sm text-zinc-500">Chỉ hiển thị nội dung bạn còn quyền xem. Đọc thông báo không xác nhận giao dịch.</p></div>
         <a href="{{ route('crm.notification-preferences') }}" wire:navigate class="text-sm underline underline-offset-4">Tùy chọn nhận</a>

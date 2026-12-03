@@ -1,0 +1,105 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Modules\Cash\Sources;
+
+use App\Models\CashSession;
+use App\Models\CashSource;
+use App\Models\CashSourceUse;
+use App\Models\RequestResult;
+use App\Models\User;
+use App\Support\Decimal\Money;
+use App\Support\Errors\DomainError;
+use Illuminate\Database\Eloquent\Collection;
+
+/** Typed M08 source proof; callers cannot register arbitrary cash deltas. */
+final class CashSourceRegistry
+{
+    /** @return array{amount:string,uses:Collection<int,CashSourceUse>} */
+    public function prove(User $actor, CashSession $session, string $eventType, string $sourceType, string $sourceId): array
+    {
+        if ($eventType === 'OPENING' && $sourceType === 'CASH_SESSION' && $sourceId === $session->id) {
+            if ($session->state !== 'POSTING' || $session->opened_by !== $actor->id || $session->opening_event_id !== null || $session->last_sequence !== '0') {
+                $this->invalid();
+            }
+            $uses = CashSourceUse::query()->where('cash_session_id', $session->id)->orderBy('cash_source_id')->lockForUpdate()->get();
+            if ($uses->isEmpty() || $uses->contains(fn (CashSourceUse $use): bool => $use->purpose !== 'OPENING')) {
+                $this->invalid();
+            }
+            $total = Money::of('0');
+            foreach ($uses as $use) {
+                $this->use($actor, $session, $use);
+                $source = CashSource::query()->whereKey($use->cash_source_id)->lockForUpdate()->firstOrFail();
+                $this->source($session, $use, $source);
+                if (Money::of($session->opening_amount)->isZero()) {
+                    if ($uses->count() !== 1 || $source->source_kind !== 'ZERO_OPENING_COUNT' || $source->intended_shift_id !== $session->shift_id
+                        || $source->intended_business_period_id !== $session->business_period_id || $source->receiver_id !== $actor->id || $source->giver_id !== null) {
+                        $this->invalid();
+                    }
+                } elseif ($source->source_kind !== 'MANAGER_FUNDING_RECEIPT' || ! Money::of($source->confirmed_amount)->isPositive()) {
+                    $this->invalid();
+                }
+                $total = $total->plus(Money::of($use->amount));
+            }
+            if ($total->compareTo(Money::of($session->opening_amount)) !== 0) {
+                $this->invalid();
+            }
+
+            return ['amount' => $total->toString(), 'uses' => $uses];
+        }
+        if ($eventType === 'FUNDING' && $sourceType === 'CASH_SOURCE_USE') {
+            if ($session->state !== 'OPEN' || $session->opening_event_id === null) {
+                $this->invalid();
+            }
+            $use = CashSourceUse::query()->whereKey($sourceId)->lockForUpdate()->firstOrFail();
+            $this->use($actor, $session, $use);
+            if ($use->purpose !== 'FUNDING' || ! Money::of($use->amount)->isPositive()) {
+                $this->invalid();
+            }
+            $source = CashSource::query()->whereKey($use->cash_source_id)->lockForUpdate()->firstOrFail();
+            $this->source($session, $use, $source);
+            if ($source->source_kind !== 'MANAGER_FUNDING_RECEIPT') {
+                $this->invalid();
+            }
+
+            return ['amount' => $use->amount, 'uses' => new Collection([$use])];
+        }
+
+        throw new DomainError('CASH_SOURCE_UNSUPPORTED', 'Loại nguồn tiền chưa được triển khai.');
+    }
+
+    private function use(User $actor, CashSession $session, CashSourceUse $use): void
+    {
+        if ($use->status !== 'POSTING' || $use->cash_event_id !== null || $use->actor_id !== $actor->id || $use->cash_session_id !== $session->id
+            || $use->site_id !== $session->site_id || $use->shift_id !== $session->shift_id || $use->business_period_id !== $session->business_period_id) {
+            $this->invalid();
+        }
+    }
+
+    private function source(CashSession $session, CashSourceUse $use, CashSource $source): void
+    {
+        if ($source->status !== 'CONFIRMED' || $source->version !== 1 || $source->site_id !== $session->site_id || $source->confirmed_by !== $source->receiver_id
+            || Money::of($source->confirmed_amount)->compareTo(Money::of($use->amount)) !== 0
+            || $source->confirmed_at->isAfter($use->posted_at)
+            || CashSourceUse::query()->where('cash_source_id', $source->id)->whereKeyNot($use->id)->exists()) {
+            $this->invalid();
+        }
+        if ($source->source_kind === 'MANAGER_FUNDING_RECEIPT' && ($source->giver_id === null || $source->intended_shift_id !== null || $source->intended_business_period_id !== null)) {
+            $this->invalid();
+        }
+        $request = RequestResult::query()->whereKey($source->request_result_id)->first();
+        $zero = $source->source_kind === 'ZERO_OPENING_COUNT';
+        if (! $request || $request->site_id !== $source->site_id || $request->actor_user_id !== $source->confirmed_by
+            || $request->operation !== ($zero ? 'shifts.open' : 'cash.sources.confirm')
+            || ($zero && ($request->posted_at !== null || $request->result_reference !== null || $request->result_payload !== null))
+            || (! $zero && ($request->posted_at === null || $request->result_reference !== $source->id))) {
+            $this->invalid();
+        }
+    }
+
+    private function invalid(): never
+    {
+        throw new DomainError('CASH_SOURCE_PROOF_INVALID', 'Nguồn tiền không chứng minh đầy đủ số tiền, người thực hiện và phạm vi ghi sổ.');
+    }
+}

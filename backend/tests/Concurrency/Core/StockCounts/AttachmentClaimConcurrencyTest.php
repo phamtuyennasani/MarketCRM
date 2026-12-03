@@ -16,10 +16,13 @@ use Illuminate\Foundation\Testing\TestCase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Tests\Support\InventoryAttachments\ClaimHarness;
+use Tests\Support\UsesGuardedDatabaseMigrations;
 
 class AttachmentClaimConcurrencyTest extends TestCase
 {
-    use DatabaseMigrations;
+    use DatabaseMigrations, UsesGuardedDatabaseMigrations {
+        UsesGuardedDatabaseMigrations::runDatabaseMigrations insteadof DatabaseMigrations;
+    }
 
     protected function beforeRefreshingDatabase(): void
     {

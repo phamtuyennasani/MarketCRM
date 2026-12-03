@@ -16,6 +16,7 @@ use App\Modules\Identity\Access;
 use App\Modules\Inventory\Data\OpeningBalanceData;
 use App\Modules\Inventory\InventoryAccess;
 use App\Modules\Inventory\OpeningCatalog;
+use App\Modules\Inventory\Services\LotValuationRequests;
 use App\Support\Clock\BusinessCalendar;
 use App\Support\Clock\Clock;
 use App\Support\Commands\CommandContext;
@@ -31,7 +32,7 @@ use OverflowException;
 final class PostOpeningBalance
 {
     public function __construct(private CommandRunner $commands, private Access $access, private InventoryAccess $reads,
-        private PostStockEvent $stock, private AuditWriter $audit, private Clock $clock, private BusinessCalendar $calendar, private OpeningCatalog $catalog) {}
+        private PostStockEvent $stock, private AuditWriter $audit, private Clock $clock, private BusinessCalendar $calendar, private OpeningCatalog $catalog, private LotValuationRequests $valuations) {}
 
     /** @param array<string, mixed> $input
      * @return array<string, mixed>
@@ -107,6 +108,7 @@ final class PostOpeningBalance
                                 $cost = LotCostVersion::query()->create(['lot_id' => $lot->id, 'unit_cost' => $line['unit_cost'], 'version' => 1,
                                     'recorded_by' => $actor->id, 'recorded_at' => $this->clock->now(), 'reason' => 'Giá xác nhận tại tồn đầu '.$document->code]);
                                 $lot->forceFill(['current_cost_version_id' => $cost->id, 'cost_status' => 'KNOWN'])->save();
+                                $this->valuations->recordWithinTransaction($lot, $cost);
                             }
                             $newLots[$line['lot_code']] = $lot;
                         }

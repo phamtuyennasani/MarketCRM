@@ -7,6 +7,7 @@ use App\Models\Customer;
 use App\Models\Product;
 use App\Models\User;
 use App\Modules\Audit\AuditWriter;
+use App\Modules\Payments\Contracts\CustomerFinancialInitialization;
 use App\Support\Clock\Clock;
 use App\Support\Commands\CommandContext;
 use App\Support\Commands\CommandRunner;
@@ -18,7 +19,7 @@ use Illuminate\Validation\ValidationException;
 
 final class SaveCatalogEntry
 {
-    public function __construct(private CommandRunner $commands, private CatalogAccess $access, private AuditWriter $audit, private Clock $clock) {}
+    public function __construct(private CommandRunner $commands, private CatalogAccess $access, private AuditWriter $audit, private Clock $clock, private CustomerFinancialInitialization $financialInitialization) {}
 
     /** @param array<string, mixed> $input
      * @return array<string, mixed>
@@ -36,6 +37,12 @@ final class SaveCatalogEntry
         try {
             return $this->commands->run($context, ['id' => $id, 'fields' => $data->fields, 'version' => $data->version, 'confirm_duplicate_phone' => $data->confirmDuplicatePhone], function () use ($actor, $kind, $data, $id, $creating, $siteId, $context): array {
                 $this->access->authorizeWrite($actor->fresh(), $kind, $creating, $siteId);
+                $financialContext = $creating && $kind === CatalogKind::Customers
+                    ? $this->financialInitialization->beforeCreate($actor, $siteId, $context) : null;
+                if ($financialContext !== null) {
+                    // A financial site lock may have waited while a manager revoked creation rights.
+                    $this->access->authorizeWrite($actor->fresh(), $kind, true, $siteId);
+                }
                 $record = $creating ? new ($kind->model()) : $kind->model()::query()->lockForUpdate()->findOrFail($id);
                 if (! $creating && $record->version !== $data->version) {
                     throw new DomainError('CATALOG_VERSION_CONFLICT', 'Danh mục đã thay đổi. Vui lòng đọc lại trước khi lưu.', 409, ['current' => CatalogResource::entry($kind, $record, $siteId)]);
@@ -69,6 +76,9 @@ final class SaveCatalogEntry
                 $record->fill($data->fields);
                 $record->version = $creating ? 1 : $record->version + 1;
                 $record->save();
+                if ($record instanceof Customer && $financialContext !== null) {
+                    $this->financialInitialization->afterCreate($actor, $record, $financialContext, $context);
+                }
                 $entry = CatalogResource::entry($kind, $record, $siteId);
                 $this->audit->record($context, 'catalog.'.$kind->value.'.saved', $before, $entry, $record->id);
 

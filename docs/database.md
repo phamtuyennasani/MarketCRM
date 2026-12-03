@@ -1,6 +1,8 @@
 # Database MarketCRM
 
-Tài liệu schema hiện có đến M06/B07: xác thực/phân quyền, danh mục/ảnh private, request result/audit, hộp thư/outbox, kỳ/ca, tồn đầu, sổ kho, mua hàng/thực nhận, bán FIFO và kiểm kê/đóng ca STOCK_ONLY. Quy tắc nghiệp vụ và thứ tự M01–M11 nằm trong [plan kỹ thuật](../PLAN_KY_THUAT_CRM_FLUTTER.md). Schema đảo/trả bán, điều chuyển và tiền/công nợ chưa có; profile `full` hiện chưa có migration payments. Trạng thái kiểm thử/nghiệm thu theo [bảng tiến độ](implementation-progress.md).
+Schema core hiện có đến B11: xác thực/phân quyền, danh mục/ảnh private, request result/audit, hộp thư/outbox, kỳ/ca, tồn đầu/sổ kho, mua hàng/thực nhận, bán FIFO, kiểm kê/chốt STOCK_ONLY, đảo/trả/sửa giá bán, điều chuyển/trả nguồn/bù sai số, phiên giá/yêu cầu định giá và artifact báo cáo. FlyEnv dev hiện88bảng/22migration; xem [bằng chứng B11](evidence/B11-costs-reports-20261202.md). Quy tắc và thứ tự M01–M11 nằm trong [plan kỹ thuật](../PLAN_KY_THUAT_CRM_FLUTTER.md). B13 đang triển khai M08 trong `migrations/payments`, chỉ áp dụng ở các database full kiểm thử riêng; chưa nâng schema tiền của dev và chưa kích hoạt thu tiền. Trạng thái nghiệm thu theo [bảng tiến độ](implementation-progress.md).
+
+Hai migration200000/210000 là phần core B11, không phải số M09/M10 của nghiệp vụ payments. Ba bảng `lot_valuation_requests/runs/rows` giữ đúng lô/phiên giá bằng composite FK; `lots.current_valuation_run_id` chỉ trỏ kết quả của phiên hiện tại. `report_exports` giữ bộ lọc/mốc/vector giá/manifest/result/CSV trong cùng transaction, file private chỉ là cache. Không down khi có lịch sử. [Contract](costs-and-reports.md) mô tả lease/recovery, precision và ACL.
 
 ## Môi trường và phạm vi quyền
 
@@ -9,14 +11,20 @@ Tài liệu schema hiện có đến M06/B07: xác thực/phân quyền, danh m�
 | Local phát triển | marketcrm_dev | MySQL riêng của dự án trên 127.0.0.1:13306 |
 | PHPUnit/transaction | marketcrm_test | MySQL riêng, credential chỉ có quyền trên database test |
 | Dusk browser | marketcrm_browser_test | Database và tài khoản khác dev/PHPUnit; HTTP test tại 127.0.0.1:8001 |
-| CI core | marketcrm_test | Container mysql:8.4.13 riêng cho job |
-| CI browser | marketcrm_browser_test | Container mysql:8.4.13 riêng cho job |
+| CI core | marketcrm_test | Container mysql:9.6.0 riêng cho job |
+| CI browser | marketcrm_browser_test | Container mysql:9.6.0 riêng cho job |
 
 Khởi động local theo [hướng dẫn vận hành](operations.md). Script tạo MySQL riêng và sinh cấu hình local bị gitignore; không thay cấu hình dịch vụ MySQL khác trên máy. Credential thật không đưa vào tài liệu/git. CI dùng credential chỉ dành cho container tạm, tài khoản ứng dụng không dùng root và không có quyền sang database khác.
 
+Máy Windows/FlyEnv hiện tại dùng MySQL 9.6.0 tại cổng 3306 cho cả dev và hai database thử, mỗi database thử có tài khoản riêng và không có quyền đọc dev. Cổng 13306 là mặc định của helper Bash khi dựng instance riêng, không ghi đè cấu hình FlyEnv. Helper từ chối binary khác 9.6.0 và không tự nâng cấp data directory cũ; chuyển máy hoặc phiên bản bằng backup/restore có đối chiếu.
+
+MySQL9.6 của dự án cần **`innodb_native_foreign_keys=ON`** tại startup và `FOREIGN_KEY_CHECKS=1` trên kết nối thông thường. Đã tái hiện trường hợp SQL-layer bỏ qua khóa ngoại khi chỉ mục chứa cột nullable ngoài khóa; khóa giá vốn có thể trỏ sang sai lô dù metadata FK vẫn tồn tại. [Báo cáo MySQL](https://bugs.mysql.com/bug.php?id=121438), [thay đổi xử lý FK từ9.6](https://dev.mysql.com/doc/relnotes/mysql/9.7/en/news-9-6-0.html). Đây là yêu cầu cấu hình, không sửa/xóa FK hoặc đổi phiên bản MySQL để làm test đạt.
+
+Ngày03/12/2026 đã áp dụng đúng một dòng cấu hình FlyEnv sau khi người dùng xác nhận, backup và restart graceful; nativeON/FK1,88 bảng dev/22 migration giữ nguyên. Test/reset guard kiểm native mode sau isolation allowlist; CLI `crm:check-database` kiểm chỉ đọc cho test/release, không tự sửa hoặc restart server. [Bằng chứng](evidence/MYSQL96-native-fk-20261203.md).
+
 ## Connection và kiểu dữ liệu
 
-- MySQL 8.4.13, InnoDB, charset utf8mb4, collation mặc định utf8mb4_0900_ai_ci.
+- MySQL 9.6.0 theo FlyEnv và quyết định người dùng ngày 02/12/2026, InnoDB, charset utf8mb4, collation mặc định utf8mb4_0900_ai_ci. Kết quả 8.4.13 trong bằng chứng cũ giữ nguyên và không tự coi là hồi quy 9.6 đã đạt.
 - Connection ghi dùng UTC (`+00:00`), strict SQL mode và isolation READ COMMITTED. Connection báo cáo dùng REPEATABLE READ để mở transaction đọc nhất quán; không thay isolation của connection ghi dùng lại bởi worker.
 - Khóa nghiệp vụ UUID: CHAR(36), charset ascii, collation ascii_bin. Khóa tham chiếu cùng kiểu, charset và collation.
 - `users.id`, `sessions.user_id` và `personal_access_tokens.tokenable_id` là các khóa UUID liên quan xác thực. Token row ID, session ID, cache key, jobs/failed_jobs/job_batches giữ kiểu framework yêu cầu; không thay tất cả ID thành UUID.
@@ -34,6 +42,34 @@ Kiểm tra bằng SELECT trên connection thực tế, không suy cấu hình se
 `CRM_SCHEMA_PROFILE` chọn module/schema nạp vào ứng dụng; `operating_mode` của mỗi ca chọn STOCK_ONLY hoặc STOCK_AND_CASH khi nghiệp vụ ca được triển khai. Profile full vẫn phải xử lý lịch sử STOCK_ONLY. Không chỉnh mode lịch sử chỉ vì chuyển profile.
 
 DomainServiceProvider đăng ký đường dẫn migration theo profile. Migration starter đã chuyển vào core, không để bản trùng ở thư mục cha. Mỗi migration được thử trên database sạch và nâng cấp từ bước trước; MySQL DDL không có rollback transaction toàn nhóm như dữ liệu DML. Việc phục hồi migration dữ liệu thực phải có hướng dẫn riêng và đối chiếu tổng.
+
+### M08 đang triển khai: nợ đầu và nền quỹ
+
+Migration `payments/2026_12_03_000000_create_payments_foundation_tables.php` thêm11bảng khi profile=full. Migration không tạo số dư, tự suy nợ từ đơn cũ hoặc bật thu tiền. Dev vẫn dùng88bảng core; M08 hiện chỉ được thử trong các schema full biệt lập. [Schema14/110](evidence/B13-schema-foundation-20261203.md), [nghiệp vụ/CRM/API](evidence/B13-receivables-20261203.md), [hợp đồng chi tiết](b13-payments-foundation-contract.md).
+
+| Bảng | Vai trò và ràng buộc |
+|---|---|
+| receivable_cutover_batches | Đợt chuyển sổ theo site, mặc định PREPARING; final cutoff DATETIME(6), ca/snapshot cũ, fingerprint và activation epoch. Chuyển sổ thật được triển khai ở B19 |
+| site_payment_settings | Một setting/site, mặc định disabled; FK tới đúng batch/site, epoch kích hoạt. Cài schema full không tự chuyển ca sang thu tiền |
+| customer_financial_provenance | Chứng cứ bất biến từ lệnh tạo khách, site/state/epoch đã quan sát, origin và fingerprint lịch sử; không suy từ created_at |
+| customer_site_accounts | UNIQUE(customer_id,site_id), balance DECIMAL(20,0), version/last_sequence và initialization_status. READY cần một trong hai nguồn LEGACY_OPENING hoặc NEW_CUSTOMER_ZERO với đủ reference đúng epoch/origin |
+| opening_receivables | Một chứng từ/account, kể cả nợ0; cutoff/basis/source_note/actor/request_result. Không có ca hoặc cash movement giả cho nợ chuyển từ sổ ngoài |
+| receivable_adjustments | Nguồn điều chỉnh có lý do, chứng cứ, phê duyệt và ca tiền OPEN. Chứng từ bất biến; không sửa trực tiếp balance |
+| receivable_entries | Append-only; UNIQUE(account,sequence) và UNIQUE(source_type,source_id,source_leg). Typed FK opening/adjustment cùng account/customer/site, CHECK đúng một nhánh và source_id/leg tương ứng |
+| cash_sources | Nguồn đã thực nhận: MANAGER_FUNDING_RECEIPT dương hoặc ZERO_OPENING_COUNT0 gắn chính ca/kỳ mở. Người xác nhận là người nhận; nguồn không đổi sau xác nhận |
+| cash_sessions | Một quỹ/ca, đúng site/period/responsible user; expected_operating_mode là cột thường ascii_bin, CHECK=STOCK_AND_CASH và FK tới tuple site/shift/period/mode |
+| cash_source_uses | UNIQUE(cash_source_id) chung cho OPENING/FUNDING, không dùng lại nguồn; scope session/site/shift/period và typed event FK. Số dùng bằng toàn bộ confirmed_amount dưới lock |
+| cash_events | Append-only; UNIQUE(session,sequence) và UNIQUE(source_type,source_id,event_type), typed FK giữ đúng nguồn. OPENING là một event tổng của session; FUNDING là một event của từng source use |
+
+UUID dùng CHAR(36)/ascii_bin, scope FK composite RESTRICT; tiền là chuỗi nguyên đồng ở API/PHP, không float; DATETIME(6) so sánh bằng binding UTC có đủ microseconds. Các CHECK ghép nhánh còn kiểm IS NOT NULL để không lọt SQL UNKNOWN/NULL. M08 thêm supporting UNIQUE trên shifts và shift_close_snapshots qua migration mới, không sửa core migration đã áp dụng hoặc đổi mode lịch sử.
+
+Nguồn/ledger chỉ ghi qua `Receivables/Actions/PostEntry` và `Cash/Actions/PostCashEvent`, bắt buộc outer transaction. Request claim, chứng từ, entry/event, số dư, version, audit và kết quả cùng commit. Session/use được phép POSTING nội bộ để nối FK vòng ngay lập tức; phải hoàn tất OPEN/POSTED cùng transaction, không trả thành công khi còn POSTING. `posted_balance=SUM(cash_events.signed_amount)`, OPENING đã nằm trong tổng và không cộng header lần nữa.
+
+Khách cũ thiếu account vẫn được đọc như NOT_INITIALIZED/balance=null; GET không tự tạo account hoặc nợ0. Nhập nợ đầu đã đối chiếu kể cả0 tạo entry sequence1. Khách native mới trong ACTIVE đúng site/epoch và không có khoảng lịch sử chưa rõ có thể READY0 với proof, sequence0, không tạo OPENING giả. Các loại khách và đơn cũ không đủ settlement snapshot vẫn UNKNOWN_PRE_CUTOVER.
+
+Hai CLI `crm:reconcile-receivables` và `crm:reconcile-cash` chỉ đọc trên một consistent report snapshot cùng database; kiểm hai chiều source/ledger, scope, sequence và projection; exit khác0 nếu lệch. Core từ chối module trước mọi payments SQL. Public mở ca dùng binding theo profile; full đã freeze không được lùi về STOCK_ONLY; public cash opening hiện bị chặn tới B19.
+
+Down kiểm mọi bảng trước DDL và từ chối khi có lịch sử, kể cả balance0, READY0 hoặc nguồn CONFIRMED chưa dùng. Empty down tháo FK vòng trước parent/index. [Recovery M08 đã đạt cả5phase](evidence/B13-m08-upgrade-recovery-20261203.md): core88bảng/330dòng → fault thực89bảng → restore canonical ban đầu → forward99bảng/331dòng/23migration; dữ liệu core, mode, snapshot và giá giữ nguyên,11bảng tiền mới rỗng. Các phiên import/drop chỉ tạm tắt FK trong session riêng của schema phục hồi; app/verify FK1/nativeON và297FK/155CHECK không vi phạm. Đây là SQL-only recovery; full bundle/ảnh/keys có kiểm chứng B12 riêng.
 
 ## Guard cho database kiểm thử
 
@@ -241,3 +277,17 @@ Migration `2026_12_02_170000_create_transfer_tables.php` mở rộng M03/M06 b�
 Query tồn/sổ/kiểm kê theo điểm phải giới hạn location type SITE; đối soát ledger toàn location và tổng tồn hệ thống vẫn bao gồm TRANSIT. EXCESS là quan sát ngoài balance, không có stock condition; Begin freeze theo count+lot và Close giữ bản sao. Chi tiết tại [thiết kế điều chuyển](transfers-design.md) và [kiểm kê quan sát](transfer-count-observations.md). B09 chưa có reservation hoặc RETURN_TO_SOURCE của B10.
 
 `down()` kiểm guard **trước DDL**: từ chối nếu có lịch sử transfer/receipt/inspection/waste/physical count, vị trí hoặc movement TRANSIT kể cả balance đã0, hay physical_lots snapshot không rỗng. Không tự xóa lịch sử để rollback. Chỉ schema chưa có các dữ liệu này mới được tháo M07 và khôi phục ràng buộc SITE; trường hợp có lịch sử dùng forward migration đã review hoặc phục hồi bản sao lưu.
+
+## Mở rộng trả nguồn B10.01–.03
+
+Migration mới `2026_12_02_180000_create_transfer_return_tables.php` chạy sau M07; không sửa migration đã áp dụng. Bốn bảng `transfer_resolutions`, `transfer_return_receipts`, `transfer_return_confirmations`, `transfer_return_closures` lưu lượng dành và các chứng từ hai đầu. Invariant `qty = received_qty + reserved_qty + released_qty`; mã phiếu duy nhất trên dòng gốc và receipt_ref duy nhất trong hồ sơ. FK composite giữ đúng SHORT/dòng/lô/hai điểm/ca. Nhận thực dùng typed source `TRANSFER_RETURN_RECEIPT`, giữ nguyên lô/FIFO.
+
+Down từ chối khi có lịch sử trả, link RETURN_TO_SOURCE hoặc typed event; chỉ được tháo schema trống. Khi kiểm tra down M07 trống, phải tháo190000 rồi180000 trước, lên lại theo thứ tự ngược như Laravel quản lý dependency. Đây là các phần mở rộng core điều chuyển, không phải nhóm M08 tiền trong plan. Checkpoint180000 là81bảng/19migrations, xem [contract trả](transfer-returns.md) và [bằng chứng trước](evidence/B10-20261202.md).
+
+## Đối soát và bù sai số B10.04–.07
+
+Migration `2026_12_02_190000_create_transfer_compensation_tables.php` thêm `transfer_compensations`, `transfer_compensation_confirmations`, `transfer_compensation_postings`; các migration đã áp dụng giữ nguyên. Header dẫn EXCESS/dòng/lô/hai đầu và optional negative adjustment line. FK giữ cùng nguồn/lô/SELLABLE; typed proof mới kiểm tính âm, POSTED/CLOSED, lịch sử movement/snapshot và giới hạn chưa được bù. Có hai mode AVAILABLE_STOCK/COUNT_CORRECTION và2/3stage events, với quyền hai người xác nhận hiện tại.
+
+Confirmation lưu fingerprint riêng từng đầu, tách khỏi ca hiện tại. Metadata WAITING không ghi kho; chỉ apply trong hai ca OPEN hiện tại mới ghi toàn chuỗi một transaction. Stage POSTING không được reader cộng vào tồn. Link COMPENSATION_RECEIPT giải đúng EXCESS; dòng xuất/receipt/count/snapshot gốc bất biến.
+
+Dev FlyEnv hiện84bảng/20migrations. Ba bảng mới trống, hash80bảng cũ ngoài migrations giữ nguyên, đối chiếu kho0lệch. Recovery sau lỗi DDL đã thử trên schema/user riêng bằng backup trước nâng cấp:81/19→partial82/19→restore81/19→forward84/20, dữ liệu cũ/FK giữ đúng. Không dùng down để xóa lịch sử và không gọi đây là nghiệm thu backup đầy đủ B12. [Contract](transfer-compensations.md), [bằng chứng](evidence/B10-compensation-20261202.md), [recovery](evidence/B10-compensation-ddl-recovery-20261202.md).

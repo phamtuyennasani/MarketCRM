@@ -12,7 +12,6 @@ use App\Models\Role;
 use App\Models\Site;
 use App\Models\User;
 use Database\Seeders\PermissionSeeder;
-use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Laravel\Dusk\Browser;
 use PHPUnit\Framework\Attributes\Group;
 use Tests\DuskTestCase;
@@ -21,8 +20,6 @@ use Tests\DuskTestCase;
 #[Group('crm-b03')]
 class B03Test extends DuskTestCase
 {
-    use DatabaseMigrations;
-
     protected function setUp(): void
     {
         // Each case rebuilds the database and has a different actor. Also reset the

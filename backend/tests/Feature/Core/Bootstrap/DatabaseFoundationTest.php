@@ -7,7 +7,6 @@ use App\Providers\DomainServiceProvider;
 use App\Support\Database\TestDatabaseGuard;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\QueryException;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -18,8 +17,6 @@ use Tests\TestCase;
 
 class DatabaseFoundationTest extends TestCase
 {
-    use RefreshDatabase;
-
     public function test_mysql_connection_and_reconnect_preserve_required_session_settings(): void
     {
         $this->assertSame('mysql', DB::connection()->getDriverName());
@@ -32,7 +29,7 @@ class DatabaseFoundationTest extends TestCase
                 }
                 $settings = DB::connection('bootstrap_probe')->selectOne('SELECT VERSION() AS version, @@session.time_zone AS timezone, @@session.transaction_isolation AS isolation, @@session.sql_mode AS modes, @@session.character_set_connection AS charset');
 
-                $this->assertStringStartsWith('8.4.', $settings->version);
+                $this->assertSame('9.6.0', $settings->version);
                 $this->assertSame('+00:00', $settings->timezone);
                 $this->assertSame('READ-COMMITTED', $settings->isolation);
                 $this->assertStringContainsString('STRICT_TRANS_TABLES', $settings->modes);

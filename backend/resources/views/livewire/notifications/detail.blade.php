@@ -1,4 +1,4 @@
-<div class="mx-auto max-w-3xl space-y-6" dusk="notification-detail">
+<div class="min-w-0 w-full space-y-6" dusk="notification-detail">
     <a href="{{ route('crm.notifications.index') }}" wire:navigate class="text-sm underline underline-offset-4">← Hộp thư</a>
     <header class="border-b border-zinc-200 pb-5 dark:border-zinc-800"><p class="mb-2 text-sm text-zinc-500">{{ \Carbon\CarbonImmutable::parse($entry['created_at'])->setTimezone(config('crm.business_timezone'))->format('d/m/Y H:i') }}</p><h1 class="text-2xl font-semibold">{{ $entry['source']['title'] ?? 'Thông báo công việc' }}</h1></header>
     <p class="whitespace-pre-line">{{ $entry['source']['body'] ?? '' }}</p>

@@ -1,4 +1,4 @@
-<div class="mx-auto max-w-6xl space-y-6" dusk="opening-form" data-crm-dirty="true">
+<div class="min-w-0 w-full space-y-6" dusk="opening-form" data-crm-dirty="true">
     <a href="{{ route('crm.opening.index') }}" wire:navigate wire:confirm="Rời biểu mẫu và bỏ thay đổi chưa lưu?" class="text-sm underline underline-offset-4">← Tồn đầu</a><header class="border-b border-zinc-200 pb-6 dark:border-zinc-800"><h1 class="text-2xl font-semibold">{{ $openingId ? 'Sửa nháp tồn đầu' : 'Nhập tồn đầu' }}</h1><p class="mt-2 text-sm text-zinc-500">Số kg tịnh theo từng lô và tình trạng. Ngày giờ nhập theo {{ config('crm.business_timezone') }}; lưu nháp để kiểm tra trước khi chốt.</p></header>
     @if($failure)<div role="alert" class="rounded-lg border border-red-300 p-3 text-sm text-red-600">{{ $failure }} Nội dung và mã yêu cầu vẫn được giữ. Nếu phiên bản đã đổi, hãy đọc lại chứng từ trước khi quyết định.</div>@endif
     @if($errors->any())<div role="alert" class="rounded-lg border border-red-300 p-3 text-sm text-red-600"><ul class="list-inside list-disc">@foreach($errors->all() as $message)<li>{{ $message }}</li>@endforeach</ul></div>@endif

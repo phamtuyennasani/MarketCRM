@@ -1,0 +1,315 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:marketcrm:backup-config:1",
+  "title": "MarketCRM private backup configuration v1",
+  "type": "object",
+  "properties": {
+    "format_version": {
+      "const": 1
+    },
+    "profile": {
+      "enum": [
+        "core",
+        "full"
+      ]
+    },
+    "runtime": {
+      "type": "object",
+      "properties": {
+        "php_binary": {
+          "$ref": "#/$defs/absolutePath"
+        },
+        "mysql_binary": {
+          "$ref": "#/$defs/absolutePath"
+        },
+        "mysqldump_binary": {
+          "$ref": "#/$defs/absolutePath"
+        },
+        "expected_mysql_version": {
+          "const": "9.6.0"
+        }
+      },
+      "required": [
+        "php_binary",
+        "mysql_binary",
+        "mysqldump_binary",
+        "expected_mysql_version"
+      ],
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "purpose": {
+          "enum": [
+            "isolated_fixture",
+            "application"
+          ]
+        },
+        "env_file": {
+          "$ref": "#/$defs/absolutePath"
+        },
+        "database": {
+          "$ref": "#/$defs/database"
+        },
+        "private_storage_root": {
+          "$ref": "#/$defs/absolutePath"
+        }
+      },
+      "required": [
+        "purpose",
+        "env_file",
+        "database",
+        "private_storage_root"
+      ],
+      "additionalProperties": false
+    },
+    "target": {
+      "type": "object",
+      "properties": {
+        "env_file": {
+          "$ref": "#/$defs/absolutePath"
+        },
+        "database": {
+          "$ref": "#/$defs/database"
+        },
+        "private_storage_root": {
+          "$ref": "#/$defs/absolutePath"
+        },
+        "loopback_base_url": {
+          "type": "string",
+          "pattern": "^http://(?:127\\.0\\.0\\.1|localhost|\\[::1\\]):[0-9]{1,5}$"
+        }
+      },
+      "required": [
+        "env_file",
+        "database",
+        "private_storage_root",
+        "loopback_base_url"
+      ],
+      "additionalProperties": false
+    },
+    "paths": {
+      "type": "object",
+      "properties": {
+        "bundle_parent": {
+          "$ref": "#/$defs/absolutePath"
+        },
+        "work_parent": {
+          "$ref": "#/$defs/absolutePath"
+        },
+        "secret_bundle_parent": {
+          "$ref": "#/$defs/absolutePath"
+        },
+        "evidence_parent": {
+          "$ref": "#/$defs/absolutePath"
+        }
+      },
+      "required": [
+        "bundle_parent",
+        "work_parent",
+        "secret_bundle_parent",
+        "evidence_parent"
+      ],
+      "additionalProperties": false
+    },
+    "guards": {
+      "type": "object",
+      "properties": {
+        "allowed_source_databases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "allowed_target_databases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "denied_target_databases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "allow_reset_owned_target": {
+          "type": "boolean"
+        },
+        "require_empty_target": {
+          "const": true
+        },
+        "require_no_symlinks": {
+          "const": true
+        }
+      },
+      "required": [
+        "allowed_source_databases",
+        "allowed_target_databases",
+        "denied_target_databases",
+        "allow_reset_owned_target",
+        "require_empty_target",
+        "require_no_symlinks"
+      ],
+      "additionalProperties": false
+    },
+    "services": {
+      "type": "object",
+      "properties": {
+        "adapter": {
+          "const": "owned_local_processes"
+        },
+        "state_file": {
+          "$ref": "#/$defs/absolutePath"
+        },
+        "drain_timeout_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 600
+        },
+        "restore_network": {
+          "const": "loopback_only"
+        },
+        "push_gateway": {
+          "const": "disabled"
+        }
+      },
+      "required": [
+        "adapter",
+        "state_file",
+        "drain_timeout_seconds",
+        "restore_network",
+        "push_gateway"
+      ],
+      "additionalProperties": false
+    },
+    "proof": {
+      "type": "object",
+      "properties": {
+        "fixture_manifest": {
+          "$ref": "#/$defs/absolutePath"
+        },
+        "require_attachment_purposes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true,
+          "allOf": [
+            {
+              "contains": {
+                "const": "PRODUCT_IMAGE"
+              }
+            },
+            {
+              "contains": {
+                "const": "GOODS_RECEIPT_IMAGE"
+              }
+            },
+            {
+              "contains": {
+                "const": "WASTE_IMAGE"
+              }
+            },
+            {
+              "contains": {
+                "const": "STOCK_COUNT_IMAGE"
+              }
+            },
+            {
+              "contains": {
+                "const": "STOCK_CONDITION_IMAGE"
+              }
+            },
+            {
+              "contains": {
+                "const": "SALE_RETURN_IMAGE"
+              }
+            }
+          ]
+        },
+        "require_encrypted_fid": {
+          "const": true
+        },
+        "require_two_sites": {
+          "const": true
+        },
+        "require_two_actors": {
+          "const": true
+        }
+      },
+      "required": [
+        "fixture_manifest",
+        "require_attachment_purposes",
+        "require_encrypted_fid",
+        "require_two_sites",
+        "require_two_actors"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "format_version",
+    "profile",
+    "runtime",
+    "source",
+    "target",
+    "paths",
+    "guards",
+    "services",
+    "proof"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "absolutePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?:[A-Za-z]:[/\\\\]|/(?!/))"
+    },
+    "database": {
+      "type": "object",
+      "properties": {
+        "host": {
+          "enum": [
+            "127.0.0.1",
+            "localhost",
+            "::1"
+          ]
+        },
+        "port": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "name": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$"
+        },
+        "account": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_]{1,32}@(127\\.0\\.0\\.1|localhost|::1)$"
+        }
+      },
+      "required": [
+        "host",
+        "port",
+        "name",
+        "account"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "description": "Paths, loopback URL port, actual MySQL identity/grants, source/target separation, private ACLs, environment isolation and ownership markers are additionally checked by PHP preflight before mutation. This public example/schema contains no credentials."
+}

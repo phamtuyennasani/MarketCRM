@@ -18,10 +18,13 @@ use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Illuminate\Foundation\Testing\TestCase;
 use Illuminate\Validation\ValidationException;
+use Tests\Support\UsesCommittedTransferDatabase;
 
 class OpeningDraftTest extends TestCase
 {
-    use DatabaseMigrations;
+    use DatabaseMigrations, UsesCommittedTransferDatabase {
+        UsesCommittedTransferDatabase::runDatabaseMigrations insteadof DatabaseMigrations;
+    }
 
     private User $actor;
 

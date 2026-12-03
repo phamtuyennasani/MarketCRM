@@ -22,5 +22,8 @@ final class TestDatabaseGuard
         if ($actual !== $database->getDatabaseName()) {
             throw new LogicException('Connected database differs from test configuration.');
         }
+
+        $requirements = app(MySqlNativeForeignKeys::class);
+        $requirements->assertSafe($requirements->inspect($database));
     }
 }

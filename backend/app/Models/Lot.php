@@ -28,6 +28,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property CarbonImmutable|null $cost_due_date
  * @property string $cost_status
  * @property string|null $current_cost_version_id
+ * @property string|null $current_valuation_run_id
  * @property int $version
  */
 class Lot extends CrmModel
@@ -81,6 +82,12 @@ class Lot extends CrmModel
     public function currentCostVersion(): BelongsTo
     {
         return $this->belongsTo(LotCostVersion::class, 'current_cost_version_id');
+    }
+
+    /** @return BelongsTo<LotValuationRun, $this> */
+    public function currentValuationRun(): BelongsTo
+    {
+        return $this->belongsTo(LotValuationRun::class, 'current_valuation_run_id');
     }
 
     /** @return HasMany<StockBalance, $this> */

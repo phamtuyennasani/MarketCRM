@@ -27,10 +27,14 @@ use Illuminate\Validation\ValidationException;
 use LogicException;
 use RuntimeException;
 use Tests\Support\AuthenticatesApiDevice;
+use Tests\Support\UsesCommittedTransferDatabase;
 
 class ImagesTest extends TestCase
 {
-    use AuthenticatesApiDevice, DatabaseMigrations;
+    use AuthenticatesApiDevice;
+    use DatabaseMigrations, UsesCommittedTransferDatabase {
+        UsesCommittedTransferDatabase::runDatabaseMigrations insteadof DatabaseMigrations;
+    }
 
     private Site $site;
 

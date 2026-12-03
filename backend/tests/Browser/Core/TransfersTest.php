@@ -22,14 +22,11 @@ use Illuminate\Support\Facades\Artisan;
 use Laravel\Dusk\Browser;
 use PHPUnit\Framework\Attributes\Group;
 use Tests\Browser\Support\SalesBrowserTestCase;
-use Tests\Support\UsesCommittedTransferDatabase;
 
 #[Group('crm-core')]
 #[Group('crm-b09')]
 class TransfersTest extends SalesBrowserTestCase
 {
-    use UsesCommittedTransferDatabase;
-
     private Site $destination;
 
     private string $destinationShift;

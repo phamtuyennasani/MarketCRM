@@ -23,11 +23,14 @@ use Illuminate\Foundation\Testing\TestCase;
 use Illuminate\Support\Facades\Event;
 use Livewire\Livewire;
 use RuntimeException;
+use Tests\Support\UsesCommittedTransferDatabase;
 use Tests\Unit\Shared\FrozenClock;
 
 class PlansUiTest extends TestCase
 {
-    use DatabaseMigrations;
+    use DatabaseMigrations, UsesCommittedTransferDatabase {
+        UsesCommittedTransferDatabase::runDatabaseMigrations insteadof DatabaseMigrations;
+    }
 
     private Site $site;
 

@@ -2,7 +2,7 @@
 
 Kế hoạch triển khai CRM web và ứng dụng Flutter cho 4 điểm bán trong cùng một chợ đầu mối. Mục tiêu là theo dõi chính xác hàng từ lúc lên kế hoạch nhập, nhận theo lô, bán FIFO, điều chuyển giữa sạp đến kiểm kê và chốt ca; giá nhập được bổ sung sau khoảng 2 ngày.
 
-**Phiên bản 1.8 ngày 02/12/2026.** CRM được viết bằng PHP 8.4, Laravel 13, Livewire 4, Blade/Tailwind; CRM và API Flutter dùng chung MySQL 8.4 LTS với InnoDB. Flutter phục vụ điện thoại Android, iPhone và iPad, có hộp thư thông báo và push theo quyền của người dùng nội bộ. Kế hoạch mô tả nghiệp vụ và tiêu chí cho phần mềm sẽ xây dựng. Các mặc định triển khai và ước lượng được ghi riêng với các quyết định vận hành đã thống nhất. Mục 25 đối chiếu 18 rủi ro tester nêu trên phiên bản 1.3 với các mục đã cập nhật và bằng chứng nghiệm thu cần thu thập.
+**Phiên bản 1.9 ngày 02/12/2026.** CRM được viết bằng PHP 8.4, Laravel 13, Livewire 4, Blade/Tailwind; CRM và API Flutter dùng chung MySQL 9.6.0 với InnoDB. Flutter phục vụ điện thoại Android, iPhone và iPad, có hộp thư thông báo và push theo quyền của người dùng nội bộ. Kế hoạch mô tả nghiệp vụ và tiêu chí cho phần mềm sẽ xây dựng. Các mặc định triển khai và ước lượng được ghi riêng với các quyết định vận hành đã thống nhất. Mục 25 đối chiếu 18 rủi ro tester nêu trên phiên bản 1.3 với các mục đã cập nhật và bằng chứng nghiệm thu cần thu thập.
 
 **Thứ tự triển khai bắt buộc:** hoàn thiện CRM, backend và API cho toàn bộ kho, bán, tiền, công nợ và báo cáo trước. Sau khi CRM đạt nghiệm thu mới tạo và lập trình app Flutter. “Phần 1” và “Phần 2” dưới đây chỉ hai phạm vi nghiệp vụ kho/tiền, không phải lịch xen kẽ CRM và app.
 
@@ -386,7 +386,7 @@ CRM phải phân biệt rõ lượng dự kiến và thực nhận; tồn tại 
 
 ### 12.1 Cách triển khai CRM Laravel để giao lập trình
 
-[Plan kỹ thuật 1.5](PLAN_KY_THUAT_CRM_FLUTTER.md) chứa 25 bước/278 checkbox. [Đặc tả CRM Laravel](docs/CRM_LARAVEL_IMPLEMENTATION.md) là phần triển khai bắt buộc: lệnh tạo dự án trong backend, cấu hình MySQL/local/test, migration UUID trước lần chạy đầu, cấu trúc action/Policy/API/Livewire, route web, trường nhập, nút thao tác và trạng thái từng màn hình. Mục 4.9–4.13 của đặc tả bao gồm toàn bộ màn tiền/công nợ/bàn giao ở phần 24, không để các luồng đó chỉ thực hiện qua API.
+[Plan kỹ thuật 1.6](PLAN_KY_THUAT_CRM_FLUTTER.md) chứa 25 bước/278 checkbox. [Đặc tả CRM Laravel](docs/CRM_LARAVEL_IMPLEMENTATION.md) là phần triển khai bắt buộc: lệnh tạo dự án trong backend, cấu hình MySQL/local/test, migration UUID trước lần chạy đầu, cấu trúc action/Policy/API/Livewire, route web, trường nhập, nút thao tác và trạng thái từng màn hình. Mục 4.9–4.13 của đặc tả bao gồm toàn bộ màn tiền/công nợ/bàn giao ở phần 24, không để các luồng đó chỉ thực hiện qua API.
 
 Mỗi chức năng đi theo thứ tự schema/ràng buộc → model/DTO/Policy → action/query → API → component Livewire/Blade → test → bằng chứng. CRM và API gọi cùng action nghiệp vụ; một form chỉ hiển thị hoặc một endpoint trả JSON chưa đủ để nghiệm thu chức năng CRM. Không ghi trực tiếp kho/nợ/quỹ trong component.
 
@@ -467,7 +467,7 @@ Kiến trúc đã chọn là backend Laravel theo module, CRM web và API cho Fl
 | CRM | PHP 8.4, Laravel 13, Livewire 4, Blade/Tailwind; component class gọi action nghiệp vụ |
 | API | Laravel REST API tại /api/v1; dùng chung action/query/Policy với CRM |
 | Ứng dụng nhân viên | Flutter cho điện thoại Android, iPhone và iPad; giao diện theo kích thước cửa sổ |
-| Cơ sở dữ liệu | MySQL 8.4 LTS, InnoDB, utf8mb4 |
+| Cơ sở dữ liệu | MySQL 9.6.0, InnoDB, utf8mb4 |
 | Xác thực | Phiên đăng nhập web; token thiết bị cho Flutter qua Sanctum |
 | Lưu nháp và dữ liệu đọc gần nhất | SQLite trên thiết bị |
 | Tệp ảnh | Kho tệp riêng, kiểm soát quyền truy cập |

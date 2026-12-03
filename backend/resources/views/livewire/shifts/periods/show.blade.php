@@ -1,6 +1,6 @@
 @php($statuses=['DRAFT'=>'Nháp','ACTIVE'=>'Đang vận hành','CLOSING'=>'Đang chốt','CLOSED'=>'Đã đóng','CANCELLED'=>'Đã hủy'])
 @php($actions=['activate'=>'Kích hoạt kỳ','cancel'=>'Hủy kỳ nháp','close'=>'Đóng kỳ','skip'=>'Xác nhận điểm nghỉ'])
-<div class="mx-auto max-w-7xl space-y-6" dusk="period-show">
+<div class="min-w-0 w-full space-y-6" dusk="period-show">
     <a href="{{ route('crm.periods.index') }}" wire:navigate class="text-sm underline underline-offset-4">← Danh sách kỳ</a>
     <header class="flex flex-wrap items-start justify-between gap-4 border-b border-zinc-200 pb-6 dark:border-zinc-800"><div><p class="mb-2 text-sm text-zinc-500">{{ $entry['code'] }}</p><h1 class="text-2xl font-semibold">{{ $entry['label'] }}</h1><p class="mt-2 text-sm text-zinc-500">{{ $statuses[$entry['status']] }} · {{ $entry['timezone'] }} · Phiên bản {{ $entry['version'] }}</p></div>@if($entry['permissions']['manage'])<div class="flex flex-wrap gap-3">@if($entry['status']==='DRAFT')<flux:button variant="primary" wire:click="prepare('activate')" dusk="period-activate">Kích hoạt</flux:button><flux:button wire:click="prepare('cancel')">Hủy kỳ nháp</flux:button>@elseif(in_array($entry['status'],['ACTIVE','CLOSING']))<flux:button wire:click="prepare('close')" dusk="period-close">Đóng kỳ</flux:button>@endif</div>@endif</header>
     @include('livewire.shifts.messages')

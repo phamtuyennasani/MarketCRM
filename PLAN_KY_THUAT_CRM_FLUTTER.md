@@ -1,6 +1,6 @@
 # Kế hoạch kỹ thuật triển khai CRM và Flutter
 
-Phiên bản 1.5, ngày 02/12/2026. Căn cứ nghiệp vụ là PLAN_CRM_FLUTTER.md phiên bản 1.8, gồm 69 AC, 64 CN, 6 MB cho thiết bị và 10 NT cho thông báo, tổng cộng 149 kịch bản. CRM được viết bằng PHP 8.4, Laravel 13, Livewire 4 và Blade/Tailwind; CRM và API dùng chung MySQL 8.4 LTS với InnoDB. Flutter bắt buộc hỗ trợ điện thoại Android, iPhone và iPad, có hộp thư và push. Thứ tự bắt buộc là CRM/backend/API B01–B19, đạt G-CRM rồi mới triển khai app B20–B25. Khi bàn giao phiên bản này, chưa có code ứng dụng và toàn bộ checkbox để trống; trạng thái về sau lấy từ checklist và bảng tiến độ. [Kế hoạch nghiệp vụ](PLAN_CRM_FLUTTER.md)
+Phiên bản 1.6, ngày 02/12/2026; checkpoint triển khai cập nhật03/12/2026. Căn cứ nghiệp vụ là PLAN_CRM_FLUTTER.md phiên bản 1.9, gồm69AC,64CN,6MB và10NT, tổng149 kịch bản. CRM dùng PHP8.4, Laravel13, Livewire4, Blade/Tailwind và MySQL9.6.0/InnoDB; Flutter hỗ trợ Android, iPhone và iPad, hộp thư và push. Thứ tự bắt buộc là CRM/backend/API B01–B19, đạt G-CRM rồi mới triển khai app B20–B25. B01–B13 hoàn tất local, G-KHO đã đạt; trạng thái thực tế lấy từ checkbox, bằng chứng và bảng tiến độ. [Kế hoạch nghiệp vụ](PLAN_CRM_FLUTTER.md)
 
 Đợt đầu hoàn thiện CRM và backend cho kho, bán, điều chuyển, giá, thu chi, công nợ, chốt/bàn giao và báo cáo. Mốc G-KHO kiểm chứng nền kho, G-CRM kiểm chứng toàn bộ CRM/API. Sau G-CRM mới tạo dự án Flutter và tích hợp điện thoại Android, iPhone, iPad, offline và push.
 
@@ -8,11 +8,11 @@ Phiên bản 1.5, ngày 02/12/2026. Căn cứ nghiệp vụ là PLAN_CRM_FLUTTER
 
 Dùng [prompt bàn giao](PROMPT_AI_CODING_CRM_FLUTTER.md) để bắt đầu hoặc tiếp tục. Checklist code duy nhất nằm ở mục 5 và 6 của tài liệu này. [Bảng tiến độ](docs/implementation-progress.md) ghi trạng thái từng bước, việc bị chặn và mục tiếp theo. [Bảng nghiệm thu](docs/acceptance.md) có đủ 149 mã để gắn test và bằng chứng thực chạy.
 
-**Đọc bắt buộc khi code CRM:** [Đặc tả triển khai Laravel](docs/CRM_LARAVEL_IMPLEMENTATION.md). Mục 1 chỉ rõ lệnh khởi tạo/local/MySQL; mục 2 chỉ rõ cách viết một chức năng; mục 3–4 chỉ rõ layout, route, field, nút, quyền và lỗi từng màn; mục 5 chỉ rõ PHPUnit/Livewire/Dusk/CI; mục 6 ánh xạ B01–B19. Bản 1.5 giữ nguyên 25 bước và 278 checkbox, bổ sung chi tiết thực thi cho các mục đang có.
+**Đọc bắt buộc khi code CRM:** [Đặc tả triển khai Laravel](docs/CRM_LARAVEL_IMPLEMENTATION.md). Mục 1 chỉ rõ lệnh khởi tạo/local/MySQL; mục 2 chỉ rõ cách viết một chức năng; mục 3–4 chỉ rõ layout, route, field, nút, quyền và lỗi từng màn; mục 5 chỉ rõ PHPUnit/Livewire/Dusk/CI; mục 6 ánh xạ B01–B19. Bản 1.6 giữ nguyên 25 bước và 278 checkbox, bổ sung chi tiết thực thi cho các mục đang có.
 
 ### 0.1 Quy tắc thực hiện
 
-1. Đọc yêu cầu mới nhất của người dùng, plan nghiệp vụ, quy ước kỹ thuật ở mục 1–3, đặc tả Laravel và bước sẽ làm. Báo cáo tester cùng đề xuất cũ dùng để hiểu nguyên nhân, không thay quy tắc đã tích hợp trong plan gốc 1.8.
+1. Đọc yêu cầu mới nhất của người dùng, plan nghiệp vụ, quy ước kỹ thuật ở mục 1–3, đặc tả Laravel và bước sẽ làm. Báo cáo tester cùng đề xuất cũ dùng để hiểu nguyên nhân, không thay quy tắc đã tích hợp trong plan gốc 1.9.
 2. Kiểm tra source và git status thực tế trước khi code. Nếu đã có phần triển khai, đối chiếu với checklist rồi tiếp tục từ mục còn thiếu. Giữ các thay đổi đang có của người dùng.
 3. Mỗi dòng có mã Bxx.yy là một đầu việc độc lập để theo dõi. Chỉ đổi [ ] thành [x] khi đã có file hoặc hành vi yêu cầu và kiểm tra tương ứng đạt. Không tick toàn bộ bước chỉ vì đã tạo khung thư mục.
 4. Đợt CRM làm schema/ràng buộc → action → API/Policy/Resource → CRM → test → tài liệu. Đợt app làm API client → state/repository → màn hình Flutter → offline/push → test thiết bị. B01–B19 không tạo scaffold, source, CI mobile hoặc luồng native; chỉ chuẩn bị hợp đồng API cho app.
@@ -28,11 +28,17 @@ Lệnh `php artisan`, `composer`, `vendor/bin/pint` và `npm` chạy trong backe
 
 Trước integration_test, chạy `flutter devices`, chọn đúng máy trong docs/devices.md và đặt biến `TEST_DEVICE_ID` bằng ID thực tế trong phiên shell. Chạy lại trên từng máy thuộc kịch bản, ghi API URL/môi trường thử đã cấu hình. Thiếu máy hoặc dịch vụ thì giữ kiểm tra tương ứng ở trạng thái chờ.
 
-B01 tạo health/smoke test và cấu hình test. Từ B02, test lỗi, rollback và tranh chấp dùng MySQL 8.4 thật trong database riêng. Migration mới phải được thử cả database sạch và bản nâng cấp có dữ liệu của bước trước. Trước lệnh có thể xóa/tạo lại schema, xác minh connection thực tế là database kiểm thử biệt lập.
+B01 tạo health/smoke test và cấu hình test. Từ B02, test lỗi, rollback và tranh chấp dùng MySQL 9.6.0 thật trong database riêng. Migration mới phải được thử cả database sạch và bản nâng cấp có dữ liệu của bước trước. Trước lệnh có thể xóa/tạo lại schema, xác minh connection thực tế là database kiểm thử biệt lập.
 
 Mỗi bước lưu bằng chứng vào `docs/evidence/Bxx-YYYYMMDD-HHMM.md`, gồm source revision hoặc mô tả working diff, phiên bản môi trường, lệnh, kết quả, mã nghiệm thu liên quan và phần còn chờ. Một lệnh chưa chạy giữ trạng thái chưa kiểm tra. Kết quả chạy với gateway fake chỉ chứng minh hành vi backend, không thay kết quả FCM/APNs và thiết bị thật.
 
 ## 1. Công nghệ và môi trường
+
+**Checkpoint03/12/2026:** B01–B13 hoàn tất local, **G-KHO DAT** với73/73phầnCRM/API kho/thông báo. Checklist **143/278**,riêngCRM **143/210**. B13 đạt87/623, browser3/75, recoveryM08 và hai lượt hồi quy: core954/12442, full954/12453; cả hai đủIDs/0skip, các reconcile và native preflight cuối đạt. [B13](docs/evidence/B13-payments-foundation-20261203.md), [tiến độ](docs/implementation-progress.md). Tiếp B14 thu tiền/checkout; không kích hoạt tiền thực trướcB19, chưa tạoFlutter. MySQL9.6.0 FlyEnv/nativeFKON,PHP8.4.27;CIremote/pilot/nativeapp chưa nghiệm thu.
+
+**Checkpoint B09 trước đó 02/12/2026:** B03.K2–B09.K2 đã đóng trong phạm vi triển khai hiện hành sau khi Unit/Pint/PHPStan/build, kiểm tra backend B09/hồi quy liên quan và toàn bộ Dusk crm-core21/21 (577 assertions) đạt trên MySQL9.6.0 + Headless Shell153.0.8010.52. Khi đó100/278 mục. Các đoạn ghi số liệu8.4 hoặc lỗi browser cũ bên dưới là lịch sử; xem [kiểm chứng9.6](docs/evidence/B09-mysql96-20261202.md) và [browser cuối](docs/evidence/B09-browser-windows-20261202.md). Không suy toàn bộ suite backend9.6, CI remote, G-KHO/G-CRM hoặc Flutter đã đạt.
+
+Ngày 02/12/2026 người dùng quyết định chuyển từ MySQL 8.4 LTS sang MySQL **9.6.0 của FlyEnv** cho phát triển và kiểm thử. CI khóa image `mysql:9.6.0`. Đây là nhánh Innovation, không gọi là LTS. Bằng chứng đã chạy trên 8.4.13 bên dưới được giữ làm lịch sử; hồi quy 9.6 phải có kết quả riêng trước khi đóng các cổng. [Release notes MySQL 9.6](https://dev.mysql.com/doc/relnotes/mysql/9.7/en/news-9-6-0.html)
 
 ### 1.1 Bộ công nghệ dùng để bắt đầu
 
@@ -40,7 +46,7 @@ Mỗi bước lưu bằng chứng vào `docs/evidence/Bxx-YYYYMMDD-HHMM.md`, g�
 |---|---|---|
 | Backend và API | PHP 8.4, Laravel 13.x, REST dưới /api/v1 | Cài bản vá tương thích, ghi chính xác vào composer.lock và phiên bản runtime của CI |
 | CRM | Livewire 4 từ starter kit chính thức, Blade và Tailwind theo starter | Đăng nhập web, build assets và kiểm thử một form có quyền |
-| MySQL | MySQL 8.4 LTS, InnoDB, utf8mb4 cho local, CI và staging | Kiểm tra server và mysql client, hai database riêng cho phát triển và kiểm thử. Khóa bản vá 8.4.x đã chạy thử trong CI |
+| MySQL | MySQL 9.6.0, InnoDB, utf8mb4 cho local, CI và staging | Kiểm tra server và mysql client, hai database riêng cho phát triển và kiểm thử. Khóa 9.6.0; kết quả CI phải được xác minh riêng |
 | Xác thực | Session web và CSRF cho CRM, Sanctum token theo thiết bị cho Flutter | Thu hồi thiết bị, phiên web và tài khoản được thử trên API |
 | Việc nền | Queue database của Laravel, worker và scheduler riêng | Job chạy sau commit, lỗi job hiện trong giám sát và có thể chạy lại |
 | Số thập phân | brick/math ở PHP, API truyền kg và tiền bằng chuỗi | Đúng HALF_UP và phân bổ phần lẻ ở ví dụ 37.875đ |
@@ -54,9 +60,9 @@ Mỗi bước lưu bằng chứng vào `docs/evidence/Bxx-YYYYMMDD-HHMM.md`, g�
 
 Laravel 13 hỗ trợ PHP 8.3–8.5. Starter kit Livewire hiện dùng Livewire 4. Các bản vá thư viện được chốt bằng lockfile sau khi chạy thử môi trường ở B01. [Laravel releases](https://laravel.com/docs/13.x/releases) · [Livewire starter kit](https://laravel.com/docs/13.x/starter-kits)
 
-MySQL dùng DECIMAL cho kg và tiền. Ràng buộc duy nhất theo trạng thái được thực hiện bằng cột sinh STORED và UNIQUE, chi tiết ở mục 3.1. Dùng MySQL 8.4/InnoDB cho kiểm thử transaction và các môi trường triển khai. [DECIMAL](https://dev.mysql.com/doc/refman/8.4/en/precision-math-decimal-characteristics.html) · [Generated columns](https://dev.mysql.com/doc/refman/8.4/en/create-table-generated-columns.html)
+MySQL dùng DECIMAL cho kg và tiền. Ràng buộc duy nhất theo trạng thái được thực hiện bằng cột sinh STORED và UNIQUE, chi tiết ở mục 3.1. Dùng MySQL 9.6.0/InnoDB cho kiểm thử transaction và các môi trường triển khai. [DECIMAL](https://dev.mysql.com/doc/refman/8.4/en/precision-math-decimal-characteristics.html) · [Generated columns](https://dev.mysql.com/doc/refman/8.4/en/create-table-generated-columns.html)
 
-Flutter tổ chức view, ViewModel và repository theo tính năng. Phần ghi sổ yêu cầu API online, dữ liệu local hỗ trợ đọc và lưu nháp theo nghiệp vụ 1.8. [Flutter architecture](https://docs.flutter.dev/app-architecture/recommendations) · [Online-only writing](https://docs.flutter.dev/app-architecture/design-patterns/offline-first)
+Flutter tổ chức view, ViewModel và repository theo tính năng. Phần ghi sổ yêu cầu API online, dữ liệu local hỗ trợ đọc và lưu nháp theo nghiệp vụ 1.9. [Flutter architecture](https://docs.flutter.dev/app-architecture/recommendations) · [Online-only writing](https://docs.flutter.dev/app-architecture/design-patterns/offline-first)
 
 ### 1.2 Kết quả kiểm tra máy lúc lập kế hoạch
 
@@ -201,7 +207,7 @@ Migration tách thành core và payments. Chứng từ đã ghi sổ và ledger 
 | M04 · Mua và nhận | purchase_plans, purchase_plan_lines, goods_receipts, goods_receipt_lines, lot_sale_price_suggestions. Thêm FK lô → dòng thực nhận |
 | M05 · Bán | sales, sale_groups, sale_items, sale_corrections, sale_returns, sale_return_lines |
 | M06 · Kiểm kê | waste_documents/lines, stock_condition_changes/lines, stock_counts/lines, inventory_adjustments/lines, shift_close_snapshots, shift_close_cost_lots |
-| M07 · Điều chuyển | transfers/lines, transfer_receipts/lines, transfer_discrepancies, transfer_resolutions/links, transfer_return_receipts. Bổ sung FK stock_locations.transfer_id và cho phép vị trí TRANSIT |
+| M07 · Điều chuyển | transfers/lines, transfer_receipts/lines, transfer_discrepancies, transfer_resolutions/links, transfer_return_receipts, transfer_compensations/confirmations/postings. Bổ sung FK stock_locations.transfer_id và cho phép vị trí TRANSIT |
 | M08 · Phần 2 cơ sở | customer_site_accounts, opening_receivables, receivable_entries, receivable_adjustments, cash_sessions, cash_events, cash_sources, cash_source_uses |
 | M09 · Thu và sửa | payment_receipts, receipt_components, sale_settlement_snapshots, settlement_corrections, correction_refund_sources, refund_obligations. Nghĩa vụ hoàn có trước nghiệp vụ sửa phiếu |
 | M10 · Trả và chi | return_financial_resolutions, refund_payout_intents, refund_payouts. Liên kết refund_obligations đã có từ M09 |
@@ -261,7 +267,7 @@ Sanctum token giới hạn theo thiết bị, mọi API tiếp tục kiểm tra 
 
 ### 3.5 Báo cáo, định giá và việc nền
 
-Nguồn chuẩn theo nghiệp vụ 1.8 gồm stock_movements cho kho, sales và chứng từ giảm doanh thu cho bán, receivable_entries cho nợ, cash_events cùng các sửa nguồn hợp lệ cho quỹ. Bảng số dư được đối chiếu với ledger bằng lệnh chỉ đọc.
+Nguồn chuẩn theo nghiệp vụ 1.9 gồm stock_movements cho kho, sales và chứng từ giảm doanh thu cho bán, receivable_entries cho nợ, cash_events cùng các sửa nguồn hợp lệ cho quỹ. Bảng số dư được đối chiếu với ledger bằng lệnh chỉ đọc.
 
 Một báo cáo gồm nhiều câu SQL dùng connection đọc riêng vào cùng database, đặt REPEATABLE READ trước khi bắt đầu transaction và mở WITH CONSISTENT SNAPSHOT, READ ONLY. Toàn bộ truy vấn báo cáo là consistent read trong transaction đó, không xen locking read hoặc ghi dữ liệu. Kết thúc bằng commit/rollback kể cả khi xuất lỗi, không để thiết lập này làm đổi connection ghi của request/worker sau. Biên bản chốt được ghi trong transaction nghiệp vụ đang giữ khóa ca và điểm. Báo cáo toàn hệ thống dùng chung snapshot và mốc as_of cho bốn điểm cùng TRANSIT. Báo cáo định giá nhận thêm cost_as_of, chọn phiên bản từng lô trong cùng snapshot đọc. [MySQL transaction isolation](https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html)
 
@@ -378,7 +384,7 @@ B01–B19 hoàn thiện toàn bộ CRM/API trước khi bắt đầu app. Các l
 
 **Checklist code**
 
-- [x] **B01.01** Kiểm tra PHP/pdo_mysql, Composer, Node và MySQL server/client. Khóa PHP/Laravel/Livewire, Node và bản vá MySQL 8.4.x sau khi build starter thành công.
+- [x] **B01.01** Kiểm tra PHP/pdo_mysql, Composer, Node và MySQL server/client. Khóa PHP/Laravel/Livewire, Node và MySQL 9.6.0 sau khi build starter thành công.
 - [x] **B01.02** Khởi tạo backend bằng starter chính thức theo lệnh ở đặc tả Laravel mục 1.1, dùng PHP 8.4/Laravel 13/Livewire 4/PHPUnit; kiểm tra scripts trước migrate. Cấu hình session login, tắt tự đăng ký, tạo layout/sidebar/header context theo mục 3 và route health. Giữ tài liệu/source đang có.
 - [x] **B01.03** Đưa migration starter vào migrations/core, đăng ký DomainServiceProvider và profile core/full. Đồng bộ UUID/PK/FK và tokenable_id tham chiếu user; giữ session ID/queue/cache theo framework như mục 1.3. Tạo DB dev/test/browser riêng, .env.example và config/crm.php theo đặc tả mục 1.2 trước lần migrate đầu tiên.
 - [x] **B01.04** Cấu hình InnoDB, utf8mb4, collation đúng loại trường, strict SQL mode, UTC và READ COMMITTED cho connection ghi. Báo cáo dùng connection/snapshot theo mục 3.5. Ghi kiểm chứng vào docs/database.md.
@@ -493,12 +499,12 @@ php artisan test tests/Feature/Core/Notifications
 php artisan test tests/Concurrency/Core/Notifications
 ```
 
-- [ ] **B03.K2** Chạy kiểm tra chung mục 8 cho phạm vi CRM/API, sửa lỗi rồi chạy lại tập liên quan. Kiểm tra trình duyệt/gateway fake có bằng chứng riêng, không yêu cầu native.
+- [x] **B03.K2** Chạy kiểm tra chung mục 8 cho phạm vi CRM/API, sửa lỗi rồi chạy lại tập liên quan. Kiểm tra trình duyệt/gateway fake có bằng chứng riêng, không yêu cầu native.
 - [x] **B03.D1** Cập nhật hợp đồng/tài liệu thay đổi, cột CRM/API trong docs/acceptance.md, bằng chứng docs/evidence và điểm tiếp tục trong docs/implementation-progress.md.
 
 **Điều kiện hoàn tất:** Seed bốn điểm và tài khoản theo vai trò chạy được. API/CRM cùng policy, người khác điểm không đọc được dữ liệu. Hộp thư/outbox qua gateway fake và vòng đời liên kết thiết bị phía server được kiểm tra, chưa tính là đạt push native.
 
-Bằng chứng B03: [API, Livewire, browser và outbox](docs/evidence/B03-20261202.md). B03.03 hoàn tất projection toàn chợ từ ledger/balance B04, có API test chỉ trả product/lượng/mốc và chặn đọc lô ngoài quyền. B03.K2 còn mở vì suite browser chung chưa chạy lặp ổn định: lượt mới7/8 ca đạt/111assertions, mã khách B03 vẫn rỗng sau native type trước submit. B04 được tiếp tục theo đầu vào identity/catalog đã đạt. WEB02 sẽ bổ sung lịch sử giao dịch ở B05 trở đi; resolver/producer thật bổ sung theo module, push native ở B24. Các mã nghiệm thu tích hợp còn CHO_XAC_MINH trong bảng nghiệm thu.
+**Lịch sử trước lượt Headless Shell153:** Bằng chứng B03: [API, Livewire, browser và outbox](docs/evidence/B03-20261202.md). B03.03 hoàn tất projection toàn chợ từ ledger/balance B04, có API test chỉ trả product/lượng/mốc và chặn đọc lô ngoài quyền. B03.K2 còn mở vì suite browser chung chưa chạy lặp ổn định: lượt mới7/8 ca đạt/111assertions, mã khách B03 vẫn rỗng sau native type trước submit. B04 được tiếp tục theo đầu vào identity/catalog đã đạt. WEB02 sẽ bổ sung lịch sử giao dịch ở B05 trở đi; resolver/producer thật bổ sung theo module, push native ở B24. Các mã nghiệm thu tích hợp còn CHO_XAC_MINH trong bảng nghiệm thu.
 
 ### B04 · Kỳ ca, sổ kho và tồn đầu từng điểm
 
@@ -538,12 +544,12 @@ php artisan test tests/Concurrency/Core/Shifts
 php artisan crm:reconcile-inventory --env=testing
 ```
 
-- [ ] **B04.K2** Chạy kiểm tra chung mục 8 cho phạm vi CRM/API, sửa lỗi rồi chạy lại tập liên quan. Kiểm tra trình duyệt/gateway fake có bằng chứng riêng, không yêu cầu native.
+- [x] **B04.K2** Chạy kiểm tra chung mục 8 cho phạm vi CRM/API, sửa lỗi rồi chạy lại tập liên quan. Kiểm tra trình duyệt/gateway fake có bằng chứng riêng, không yêu cầu native.
 - [x] **B04.D1** Cập nhật hợp đồng/tài liệu thay đổi, cột CRM/API trong docs/acceptance.md, bằng chứng docs/evidence và điểm tiếp tục trong docs/implementation-progress.md.
 
 **Điều kiện hoàn tất:** Các ràng buộc ca/kỳ và OPENING chịu được hai lệnh cạnh tranh. Điểm chưa READY không mở ca, điểm tồn 0 có xác nhận riêng, đối chiếu toàn bộ fixture không lệch.
 
-Bằng chứng [B04](docs/evidence/B04-20261202.md): Unit/Core337/2531, full modules112/1069, concurrency17/291 mỗi profile, WEB03 riêng2/42 đạt. B04.K2 còn mở vì suite browser chung7/8/111 vẫn lỗi native input ở B03 trước submit; không coi toàn bước hoặc G-KHO đã đạt. Seed DEMO qua action và đối soát đã chạy local, không dùng số dư thật. B05 có thể tiếp tục phần nhận hàng độc lập trên nền action/ledger đã kiểm tra; AC66/67 còn ca tích hợp ở B06–B07.
+**Lịch sử trước lượt Headless Shell153:** Bằng chứng [B04](docs/evidence/B04-20261202.md): Unit/Core337/2531, full modules112/1069, concurrency17/291 mỗi profile, WEB03 riêng2/42 đạt. B04.K2 còn mở vì suite browser chung7/8/111 vẫn lỗi native input ở B03 trước submit; không coi toàn bước hoặc G-KHO đã đạt. Seed DEMO qua action và đối soát đã chạy local, không dùng số dư thật. B05 có thể tiếp tục phần nhận hàng độc lập trên nền action/ledger đã kiểm tra; AC66/67 còn ca tích hợp ở B06–B07.
 
 ### B05 · Phiếu dự kiến, thực nhận và tạo lô
 
@@ -581,12 +587,12 @@ php artisan test tests/Concurrency/Core/Purchasing
 php artisan crm:reconcile-inventory --env=testing
 ```
 
-- [ ] **B05.K2** Chạy kiểm tra chung mục 8 cho phạm vi CRM/API, sửa lỗi rồi chạy lại tập liên quan. Kiểm tra trình duyệt/gateway fake có bằng chứng riêng, không yêu cầu native.
+- [x] **B05.K2** Chạy kiểm tra chung mục 8 cho phạm vi CRM/API, sửa lỗi rồi chạy lại tập liên quan. Kiểm tra trình duyệt/gateway fake có bằng chứng riêng, không yêu cầu native.
 - [x] **B05.D1** Cập nhật hợp đồng/tài liệu thay đổi, cột CRM/API trong docs/acceptance.md, bằng chứng docs/evidence và điểm tiếp tục trong docs/implementation-progress.md.
 
 **Điều kiện hoàn tất:** Hai lần nhận có hai chứng từ/lô đúng lượng, thiếu/thừa được phân loại, ảnh tùy chọn không chặn nhận. Ngày hẹn dùng UTC+7 đúng AC68, lô giá null khác giá 0, ledger và balance khớp.
 
-Bằng chứng [B05](docs/evidence/B05-20261202.md): M04, Purchasing action/API/CRM, ảnh private và nguồn outbox thực đã có. Profile full108/986 và concurrency22/525 đạt; core UI/ảnh37/326 đạt. Browser phần nhận96+4 riêng2/45 đạt; browser chung lượt10ca còn lỗi nhập mã OPENING và mở form mua hàng, đang xử lý harness và chạy lại. Giữ K2 mở đến khi có kết quả hồi quy ổn định; không suy G-KHO/G-CRM đã đạt. AC59 mới kiểm nhận hàng, bán/chuyển kiểm tiếp B06/B09; cảnh báo giá bổ sung B11.
+**Lịch sử trước lượt Headless Shell153:** Bằng chứng [B05](docs/evidence/B05-20261202.md): M04, Purchasing action/API/CRM, ảnh private và nguồn outbox thực đã có. Profile full108/986 và concurrency22/525 đạt; core UI/ảnh37/326 đạt. Browser phần nhận96+4 riêng2/45 đạt; browser chung lượt10ca còn lỗi nhập mã OPENING và mở form mua hàng, đang xử lý harness và chạy lại. Giữ K2 mở đến khi có kết quả hồi quy ổn định; không suy G-KHO/G-CRM đã đạt. AC59 mới kiểm nhận hàng, bán/chuyển kiểm tiếp B06/B09; cảnh báo giá bổ sung B11.
 
 ### B06 · Preview và bán FIFO
 
@@ -627,12 +633,12 @@ php artisan test tests/Concurrency/Core/Sales
 php artisan crm:reconcile-inventory --env=testing
 ```
 
-- [ ] **B06.K2** Chạy kiểm tra chung mục 8 cho phạm vi CRM/API, sửa lỗi rồi chạy lại tập liên quan. Kiểm tra trình duyệt/gateway fake có bằng chứng riêng, không yêu cầu native.
+- [x] **B06.K2** Chạy kiểm tra chung mục 8 cho phạm vi CRM/API, sửa lỗi rồi chạy lại tập liên quan. Kiểm tra trình duyệt/gateway fake có bằng chứng riêng, không yêu cầu native.
 - [x] **B06.D1** Cập nhật hợp đồng/tài liệu thay đổi, cột CRM/API trong docs/acceptance.md, bằng chứng docs/evidence và điểm tiếp tục trong docs/implementation-progress.md.
 
 **Điều kiện hoàn tất:** Chốt 12 kg tạo một đơn với dòng 8/4 kg, không âm kho khi tranh lượng cuối. Cùng key trả đúng đơn cũ, preview đổi yêu cầu xác nhận lại và giao diện đọc tiền chuẩn từ server.
 
-Implementation B06 gồm nháp form trước chốt (không thêm draft CRUD), M05 chỉ ba bảng bán gốc; schema đảo/trả thêm ở B08. Unit FIFO/làm tròn29/182, schema8/162 mỗi profile, API/UI20/202 mỗi profile và sáu cạnh tranh core6/223 đã đạt. Hồi quy toàn Unit/Core527/4337, full concurrency28/748, fresh full84 (83PASS,1lỗi import test đã sửa và chạy lại PostSale14/92 PASS), global PHPStan0/Pint/build đạt. Browser WEB04–05 riêng3/84 đạt; suite chung13 vẫn có native input gián đoạn nên K2 còn mở. K1/D1 đã có [bằng chứng](docs/evidence/B06-20261202.md); B07 tiếp tục trên nền action/ledger đã kiểm. AC13 còn chạy lại với Transfer thật B09, AC50 luồng đóng ca thật B07. [Tiến độ](docs/implementation-progress.md) là điểm tiếp tục, chưa có G-KHO/G-CRM.
+**Lịch sử trước lượt Headless Shell153:** Implementation B06 gồm nháp form trước chốt (không thêm draft CRUD), M05 chỉ ba bảng bán gốc; schema đảo/trả thêm ở B08. Unit FIFO/làm tròn29/182, schema8/162 mỗi profile, API/UI20/202 mỗi profile và sáu cạnh tranh core6/223 đã đạt. Hồi quy toàn Unit/Core527/4337, full concurrency28/748, fresh full84 (83PASS,1lỗi import test đã sửa và chạy lại PostSale14/92 PASS), global PHPStan0/Pint/build đạt. Browser WEB04–05 riêng3/84 đạt; suite chung13 vẫn có native input gián đoạn nên K2 còn mở. K1/D1 đã có [bằng chứng](docs/evidence/B06-20261202.md); B07 tiếp tục trên nền action/ledger đã kiểm. AC13 còn chạy lại với Transfer thật B09, AC50 luồng đóng ca thật B07. [Tiến độ](docs/implementation-progress.md) là điểm tiếp tục, chưa có G-KHO/G-CRM.
 
 ### B07 · HOLD, hao hụt, kiểm kê và đóng ca kho
 
@@ -671,7 +677,7 @@ php artisan test tests/Concurrency/Core/StockCounts
 php artisan crm:reconcile-inventory --env=testing
 ```
 
-- [ ] **B07.K2** Chạy kiểm tra chung mục 8 cho phạm vi CRM/API, sửa lỗi rồi chạy lại tập liên quan. Kiểm tra trình duyệt/gateway fake có bằng chứng riêng, không yêu cầu native.
+- [x] **B07.K2** Chạy kiểm tra chung mục 8 cho phạm vi CRM/API, sửa lỗi rồi chạy lại tập liên quan. Kiểm tra trình duyệt/gateway fake có bằng chứng riêng, không yêu cầu native.
 - [x] **B07.D1** Cập nhật hợp đồng/tài liệu thay đổi, cột CRM/API trong docs/acceptance.md, bằng chứng docs/evidence và điểm tiếp tục trong docs/implementation-progress.md.
 
 **Điều kiện hoàn tất:** Luồng nhận hai lô → bán → kiểm kê → chốt chạy được. COUNTING chặn lệnh thường, chỉ điều chỉnh của phiên đã duyệt được ghi khi chốt, retry không nhân đôi và core không phụ thuộc payments.
@@ -682,7 +688,7 @@ php artisan crm:reconcile-inventory --env=testing
 
 **Đầu vào:** B07 có đơn/ca mở và đóng cùng snapshot. Đọc plan gốc 7, 9 và quy tắc trả/đảo.
 
-**Contract triển khai B08:** [Blueprint đảo/trả/sửa giá](docs/sale-corrections.md) chốt mở rộng M05 bằng migration riêng sau B07; M07 vẫn dành cho điều chuyển B09. Tiền trả gốc giữ công thức lũy kế trên `sale_items.line_amount` bất biến. Sửa giá chỉ áp dụng lượng còn lại và tạo price basis bất biến; tiền trả ròng tính lũy kế trên số tiền còn lại của basis, kèm signed linked revenue adjustment bằng tiền gốc trừ tiền ròng. Cách này giữ từng phiếu trả không âm và trả hết về doanh thu ròng 0, kể cả nhiều lần sửa giá. Hỗ trợ nhiều tình trạng của cùng dòng bán trong một lần trả, thứ tự máy chủ ổn định; chỉ nhận tại điểm bán gốc trong ca hiện tại OPEN. Quyền sửa giá riêng `sales.prices.correct` có phạm vi điểm, mặc định chỉ manager. COUNTING chặn cả sửa giá để giữ cutoff; doanh thu ròng có dấu và nguồn PRICE không có movement được chụp riêng trong cutoff JSON. Schema, action, API/CRM và nguồn đã có code; trạng thái thực chạy lấy tại [bằng chứng B08](docs/evidence/B08-20261202.md), B08.01–.07/K1/D1 đã tick. Commands core/full22/438, API/UI mỗi profile21/228, concurrency mỗi profile9/326, schema10/313, ảnh/nguồn18/117 và nguồn guard-final7/47 đã đạt. Browser riêng2/3/55, mixed native click còn lỗi; B08.K2 giữ mở.
+**Lịch sử trước lượt Headless Shell153:** **Contract triển khai B08:** [Blueprint đảo/trả/sửa giá](docs/sale-corrections.md) chốt mở rộng M05 bằng migration riêng sau B07; M07 vẫn dành cho điều chuyển B09. Tiền trả gốc giữ công thức lũy kế trên `sale_items.line_amount` bất biến. Sửa giá chỉ áp dụng lượng còn lại và tạo price basis bất biến; tiền trả ròng tính lũy kế trên số tiền còn lại của basis, kèm signed linked revenue adjustment bằng tiền gốc trừ tiền ròng. Cách này giữ từng phiếu trả không âm và trả hết về doanh thu ròng 0, kể cả nhiều lần sửa giá. Hỗ trợ nhiều tình trạng của cùng dòng bán trong một lần trả, thứ tự máy chủ ổn định; chỉ nhận tại điểm bán gốc trong ca hiện tại OPEN. Quyền sửa giá riêng `sales.prices.correct` có phạm vi điểm, mặc định chỉ manager. COUNTING chặn cả sửa giá để giữ cutoff; doanh thu ròng có dấu và nguồn PRICE không có movement được chụp riêng trong cutoff JSON. Schema, action, API/CRM và nguồn đã có code; trạng thái thực chạy lấy tại [bằng chứng B08](docs/evidence/B08-20261202.md), B08.01–.07/K1/D1 đã tick. Commands core/full22/438, API/UI mỗi profile21/228, concurrency mỗi profile9/326, schema10/313, ảnh/nguồn18/117 và nguồn guard-final7/47 đã đạt. Browser riêng2/3/55, mixed native click còn lỗi; B08.K2 giữ mở.
 
 **Tạo/sửa chính**
 
@@ -715,7 +721,7 @@ php artisan test tests/Concurrency/Core/SaleReturns
 php artisan crm:reconcile-inventory --env=testing
 ```
 
-- [ ] **B08.K2** Chạy kiểm tra chung mục 8 cho phạm vi CRM/API, sửa lỗi rồi chạy lại tập liên quan. Kiểm tra trình duyệt/gateway fake có bằng chứng riêng, không yêu cầu native.
+- [x] **B08.K2** Chạy kiểm tra chung mục 8 cho phạm vi CRM/API, sửa lỗi rồi chạy lại tập liên quan. Kiểm tra trình duyệt/gateway fake có bằng chứng riêng, không yêu cầu native.
 - [x] **B08.D1** Cập nhật hợp đồng/tài liệu thay đổi, cột CRM/API trong docs/acceptance.md, bằng chứng docs/evidence và điểm tiếp tục trong docs/implementation-progress.md.
 
 **Điều kiện hoàn tất:** Tổng kg trả không vượt bán, tổng tiền trả lũy kế tới lần cuối bằng tiền gốc. Hàng tốt/HOLD/hủy giữ đúng lô; đảo và trả tranh cùng nguồn chỉ ghi phần hợp lệ.
@@ -740,15 +746,15 @@ php artisan crm:reconcile-inventory --env=testing
 - [x] **B09.04** Lưu số cân thực tế riêng. Phần nhận vượt nguồn đã xác minh đi vào discrepancy với vị trí quan sát và lượng unresolved.
 - [x] **B09.05** Ghi hao hụt vận chuyển dưới quyền và ca của điểm chịu trách nhiệm được lưu trên hồ sơ, liên kết dòng chuyển. Kiểm tra cùng giới hạn TRANSIT tự do.
 - [x] **B09.06** CRM có chuyển đi, nhận nhiều lần, báo kiểm xong thiếu/thừa và lịch sử hai đầu.
-- [ ] **B09.07** Gắn thông báo xuất/nhận/lệch theo đầu cần thao tác. Chạy lại AC13 với DispatchTransfer thật, thử đích COUNTING và hai điểm mở ca khác kỳ.
+- [x] **B09.07** Gắn thông báo xuất/nhận/lệch theo đầu cần thao tác. Chạy lại AC13 với DispatchTransfer thật, thử đích COUNTING và hai điểm mở ca khác kỳ.
 
-Checkpoint 02/12/2026: **B09.01–.06 và D1 đã hoàn thành trong phạm vi source/kiểm tra tương ứng**; xem [bằng chứng B09](docs/evidence/B09-20261202.md) và [API/Livewire](docs/evidence/B09-api-ui-20261202.md). .07 còn AC13 với Transfer thật, đích COUNTING và hai đầu khác kỳ. K1/K2 còn kiểm thử cạnh tranh, action adversarial, hồi quy và browser; chưa nghiệm thu B09 hoặc chuyển B10. 25 ca API/UI/notification có các lượt PASS sau sửa hai lỗi test, chưa có lượt chạy lại sạch toàn bộ25.
+Checkpoint mới 02/12/2026: **B09.01–.07/K1/K2/D1 đã đạt trong phạm vi local**; xem [bằng chứng9.6](docs/evidence/B09-mysql96-20261202.md). Core51/839 gồm API/Livewire/notification/schema/down, concurrency core8/211, full functional40/363, full concurrency8/211 và hồi quy Inventory/StockCounts10/94 đều PASS. Full không chạy lặp11schema/down đã kiểm ở core. AC13 dùng PostSale/DispatchTransfer thật; COUNTING, nhận qua kỳ và FIFO tại đích đã kiểm. K2 đóng sau Dusk toàn bộ21/577 PASS trên Headless Shell153 và các kiểm tra chung đạt. B10.01 là mục tiếp theo; các cổng G-KHO/G-CRM vẫn chưa đạt. [Checkpoint cũ](docs/evidence/B09-20261202.md) và [API/Livewire cũ](docs/evidence/B09-api-ui-20261202.md) giữ nguyên lịch sử8.4.
 
 Đầu ra CRM/API là gửi 20 kg và nhận 12 rồi 8 kg, qua kỳ vẫn đối chiếu được. Chạy AC20–AC24, AC26–AC28 và AC37. Chạy lại AC13 với xuất điều chuyển thật.
 
 **Kiểm tra và cập nhật tiến độ**
 
-- [ ] **B09.K1** Viết và chạy test của bước, gắn các mã CRM/API được phân công ở mục 7.1. Ghi số ca, kết quả và lỗi còn lại, không tính suite rỗng hoặc chưa chạy là đạt.
+- [x] **B09.K1** Viết và chạy test của bước, gắn các mã CRM/API được phân công ở mục 7.1. Ghi số ca, kết quả và lỗi còn lại, không tính suite rỗng hoặc chưa chạy là đạt.
 
 Chạy trong `backend/`.
 
@@ -759,7 +765,7 @@ php artisan test tests/Concurrency/Core/Sales
 php artisan crm:reconcile-inventory --env=testing
 ```
 
-- [ ] **B09.K2** Chạy kiểm tra chung mục 8 cho phạm vi CRM/API, sửa lỗi rồi chạy lại tập liên quan. Kiểm tra trình duyệt/gateway fake có bằng chứng riêng, không yêu cầu native.
+- [x] **B09.K2** Chạy kiểm tra chung mục 8 cho phạm vi CRM/API, sửa lỗi rồi chạy lại tập liên quan. Kiểm tra trình duyệt/gateway fake có bằng chứng riêng, không yêu cầu native.
 - [x] **B09.D1** Cập nhật hợp đồng/tài liệu thay đổi, cột CRM/API trong docs/acceptance.md, bằng chứng docs/evidence và điểm tiếp tục trong docs/implementation-progress.md.
 
 **Điều kiện hoàn tất:** Nguồn giảm bằng TRANSIT tăng, nhận 12+8 kg giải phóng đúng 20 kg. Lượng quan sát thừa chưa xác minh không thành tồn bán được, giữ nguyên lot/fifo_at và đối chiếu cả hai đầu.
@@ -772,36 +778,38 @@ php artisan crm:reconcile-inventory --env=testing
 
 **Tạo/sửa chính**
 
-- Backend: `backend/app/Modules/Transfers/Actions/`, `backend/app/Modules/Transfers/Services/ResolveTransferDifference.php`, `backend/database/migrations/core/`.
+- Backend: `backend/app/Modules/Transfers/Actions/ResolveTransferDifference.php`, `backend/app/Modules/Transfers/TransferCompensationCommands.php`, `backend/app/Modules/Transfers/Services/TransferCompensation*`, `backend/database/migrations/core/`.
 - CRM: `backend/app/Livewire/TransferResolutions/`.
-- Test: `backend/tests/Feature/Core/TransferResolutions/`, `backend/tests/Concurrency/Core/TransferResolutions/`.
+- Test: `backend/tests/Feature/Core/TransferResolutions/`, `backend/tests/Feature/Core/TransferCompensations/`, `backend/tests/Concurrency/Core/TransferResolutions/`, `backend/tests/Concurrency/Core/TransferCompensations/`.
 
 **Checklist code**
 
-- [ ] **B10.01** CreateTransferReturn dành lượng trên dòng TRANSIT, lưu mã phiếu trả ổn định, người giao và ca đích. Khóa dòng gốc với các lệnh nhận và hao hụt.
-- [ ] **B10.02** ReceiveTransferReturn sử dụng receipt_ref cho một lần cân, chỉ nguồn xác nhận kg thực nhận. Giảm TRANSIT và tăng nguồn cùng transaction, giảm lượng dành.
-- [ ] **B10.03** CloseTransferReturnRemainder xác minh hai đầu và xử lý phần chưa nhận bằng chứng từ, lưu lượng còn ở TRANSIT.
-- [ ] **B10.04** Viết hồ sơ bù sai số 21/20 kg. Hai bên xác nhận phiên bản nguồn. Khi đủ điều kiện, ghi bù kiểm kê, xuất bổ sung và nhận bổ sung cùng transaction.
-- [ ] **B10.05** Xử lý điểm đang kiểm kê hoặc chưa có ca bằng trạng thái chờ. Khi tiếp tục, kiểm tra lại quyền, ca và các phiên bản được xác nhận.
-- [ ] **B10.06** Màn hình một hồ sơ dẫn tới tất cả chứng từ. Chỉ cho hoàn tất khi TRANSIT, lượng quan sát và mọi chênh lệch đã được giải quyết.
-- [ ] **B10.07** Gắn outbox cho yêu cầu trả nguồn, các xác nhận và kết quả đối soát. Dựng fixture hai tài khoản đại diện hai đầu; khi căn cứ thay đổi, xác nhận cũ phải bị yêu cầu làm lại.
+- [x] **B10.01** CreateTransferReturn dành lượng trên dòng TRANSIT, lưu mã phiếu trả ổn định, người giao và ca đích. Khóa dòng gốc với các lệnh nhận và hao hụt.
+- [x] **B10.02** ReceiveTransferReturn sử dụng receipt_ref cho một lần cân, chỉ nguồn xác nhận kg thực nhận. Giảm TRANSIT và tăng nguồn cùng transaction, giảm lượng dành.
+- [x] **B10.03** CloseTransferReturnRemainder xác minh hai đầu và xử lý phần chưa nhận bằng chứng từ, lưu lượng còn ở TRANSIT.
+- [x] **B10.04** Viết hồ sơ bù sai số 21/20 kg. Hai bên xác nhận phiên bản nguồn. Khi đủ điều kiện, ghi bù kiểm kê, xuất bổ sung và nhận bổ sung cùng transaction.
+- [x] **B10.05** Xử lý điểm đang kiểm kê hoặc chưa có ca bằng trạng thái chờ. Khi tiếp tục, kiểm tra lại quyền, ca và các phiên bản được xác nhận.
+- [x] **B10.06** Màn hình một hồ sơ dẫn tới tất cả chứng từ. Chỉ cho hoàn tất khi TRANSIT, lượng quan sát và mọi chênh lệch đã được giải quyết.
+- [x] **B10.07** Gắn outbox cho yêu cầu trả nguồn, các xác nhận và kết quả đối soát. Dựng fixture hai tài khoản đại diện hai đầu; khi căn cứ thay đổi, xác nhận cũ phải bị yêu cầu làm lại.
 
 Đầu ra CRM/API là gửi trả 1 kg vẫn được theo dõi tại TRANSIT đến khi nguồn nhận. Chạy AC25, AC47–AC49, AC63 và AC64. Hai người vận hành thử cả nhận đủ, nhận thiếu và đóng phần dư.
 
 **Kiểm tra và cập nhật tiến độ**
 
-- [ ] **B10.K1** Viết và chạy test của bước, gắn các mã CRM/API được phân công ở mục 7.1. Ghi số ca, kết quả và lỗi còn lại, không tính suite rỗng hoặc chưa chạy là đạt.
+- [x] **B10.K1** Viết và chạy test của bước, gắn các mã CRM/API được phân công ở mục 7.1. Ghi số ca, kết quả và lỗi còn lại, không tính suite rỗng hoặc chưa chạy là đạt.
 
 Chạy trong `backend/`.
 
 ```sh
 php artisan test tests/Feature/Core/TransferResolutions
+php artisan test tests/Feature/Core/TransferCompensations
 php artisan test tests/Concurrency/Core/TransferResolutions
+php artisan test tests/Concurrency/Core/TransferCompensations
 php artisan crm:reconcile-inventory --env=testing
 ```
 
-- [ ] **B10.K2** Chạy kiểm tra chung mục 8 cho phạm vi CRM/API, sửa lỗi rồi chạy lại tập liên quan. Kiểm tra trình duyệt/gateway fake có bằng chứng riêng, không yêu cầu native.
-- [ ] **B10.D1** Cập nhật hợp đồng/tài liệu thay đổi, cột CRM/API trong docs/acceptance.md, bằng chứng docs/evidence và điểm tiếp tục trong docs/implementation-progress.md.
+- [x] **B10.K2** Chạy kiểm tra chung mục 8 cho phạm vi CRM/API, sửa lỗi rồi chạy lại tập liên quan. Kiểm tra trình duyệt/gateway fake có bằng chứng riêng, không yêu cầu native.
+- [x] **B10.D1** Cập nhật hợp đồng/tài liệu thay đổi, cột CRM/API trong docs/acceptance.md, bằng chứng docs/evidence và điểm tiếp tục trong docs/implementation-progress.md.
 
 **Điều kiện hoàn tất:** Trả 1 kg còn nằm ở TRANSIT đến khi nguồn nhận; cân 0,4+0,6 kg ghi đúng từng receipt_ref. Bù 21/20 kg có chuỗi chứng từ truy vết, thiếu một điều kiện thì toàn bộ chuỗi chờ hoặc rollback.
 
@@ -819,20 +827,20 @@ php artisan crm:reconcile-inventory --env=testing
 
 **Checklist code**
 
-- [ ] **B11.01** PostLotCostVersion khóa lot, ghi phiên bản tăng dần, người nhập và lý do. Giá 0 hợp lệ, null biểu thị thiếu giá.
-- [ ] **B11.02** Viết truy vấn chọn phiên bản theo cost_as_of. Biên bản chốt đọc snapshot riêng.
-- [ ] **B11.03** Viết RebuildLotValuation theo phiên bản cùng cơ chế khôi phục yêu cầu còn chờ ở mục 3.5. Test job cũ chạy sau job mới.
-- [ ] **B11.04** Dashboard bán tính số đơn distinct, lượng và doanh thu theo kỳ. Bảng nhập xuất tồn dùng phát sinh gốc, đảo, trả và nhận lại nguồn theo đúng cột.
-- [ ] **B11.05** Truy vấn tồn lịch sử theo as_of chung, gồm TRANSIT và SELLABLE/HOLD. Giá vốn hàng trả hoàn lại phần đã bán, hao hụt hỏng tính riêng.
-- [ ] **B11.06** CRM có lô chờ giá, nhập giá nhiều lô, báo cáo, mở chứng từ và CSV trong quyền. Phiên bản mỗi lô được xử lý độc lập, nhập nhiều dòng trả kết quả rõ cho từng lô.
-- [ ] **B11.07** CRM hiển thị tình trạng đủ/thiếu giá trong quyền, mốc cập nhật và trạng thái kỳ/điểm.
-- [ ] **B11.08** Viết scheduler nhắc giá và recovery job giá vốn, đăng ký lịch chạy trong backend/routes/console.php. Test quá hạn theo clock cố định, một nhắc/người/ngày và lô vừa được chốt giá trước lúc gửi.
+- [x] **B11.01** PostLotCostVersion khóa lot, ghi phiên bản tăng dần, người nhập và lý do. Giá 0 hợp lệ, null biểu thị thiếu giá.
+- [x] **B11.02** Viết truy vấn chọn phiên bản theo cost_as_of. Biên bản chốt đọc snapshot riêng.
+- [x] **B11.03** Viết RebuildLotValuation theo phiên bản cùng cơ chế khôi phục yêu cầu còn chờ ở mục 3.5. Test job cũ chạy sau job mới.
+- [x] **B11.04** Dashboard bán tính số đơn distinct, lượng và doanh thu theo kỳ. Bảng nhập xuất tồn dùng phát sinh gốc, đảo, trả và nhận lại nguồn theo đúng cột.
+- [x] **B11.05** Truy vấn tồn lịch sử theo as_of chung, gồm TRANSIT và SELLABLE/HOLD. Giá vốn hàng trả hoàn lại phần đã bán, hao hụt hỏng tính riêng.
+- [x] **B11.06** CRM có lô chờ giá, nhập giá nhiều lô, báo cáo, mở chứng từ và CSV trong quyền. Phiên bản mỗi lô được xử lý độc lập, nhập nhiều dòng trả kết quả rõ cho từng lô.
+- [x] **B11.07** CRM hiển thị tình trạng đủ/thiếu giá trong quyền, mốc cập nhật và trạng thái kỳ/điểm.
+- [x] **B11.08** Viết scheduler nhắc giá và recovery job giá vốn, đăng ký lịch chạy trong backend/routes/console.php. Test quá hạn theo clock cố định, một nhắc/người/ngày và lô vừa được chốt giá trước lúc gửi.
 
 Đầu ra CRM/API là báo cáo đối chiếu được với ledger và bản chốt, nhắc giá đúng người và ngày. Chạy AC06–AC10, AC35, AC36, AC39, AC56–AC58, AC62 và NT08.
 
 **Kiểm tra và cập nhật tiến độ**
 
-- [ ] **B11.K1** Viết và chạy test của bước, gắn các mã CRM/API được phân công ở mục 7.1. Ghi số ca, kết quả và lỗi còn lại, không tính suite rỗng hoặc chưa chạy là đạt.
+- [x] **B11.K1** Viết và chạy test của bước, gắn các mã CRM/API được phân công ở mục 7.1. Ghi số ca, kết quả và lỗi còn lại, không tính suite rỗng hoặc chưa chạy là đạt.
 
 Chạy trong `backend/`.
 
@@ -842,8 +850,8 @@ php artisan test tests/Concurrency/Core/Reporting
 php artisan test tests/Feature/Core/CostReminders
 ```
 
-- [ ] **B11.K2** Chạy kiểm tra chung mục 8 cho phạm vi CRM/API, sửa lỗi rồi chạy lại tập liên quan. Kiểm tra trình duyệt/gateway fake có bằng chứng riêng, không yêu cầu native.
-- [ ] **B11.D1** Cập nhật hợp đồng/tài liệu thay đổi, cột CRM/API trong docs/acceptance.md, bằng chứng docs/evidence và điểm tiếp tục trong docs/implementation-progress.md.
+- [x] **B11.K2** Chạy kiểm tra chung mục 8 cho phạm vi CRM/API, sửa lỗi rồi chạy lại tập liên quan. Kiểm tra trình duyệt/gateway fake có bằng chứng riêng, không yêu cầu native.
+- [x] **B11.D1** Cập nhật hợp đồng/tài liệu thay đổi, cột CRM/API trong docs/acceptance.md, bằng chứng docs/evidence và điểm tiếp tục trong docs/implementation-progress.md.
 
 **Điều kiện hoàn tất:** Giá v1/v2 và báo cáo cost_as_of đúng, biên bản cũ không đổi, job cũ không đè mới. Tổng toàn chợ gồm TRANSIT và snapshot nhất quán; nhắc giá đúng quyền/ngày.
 
@@ -861,19 +869,19 @@ php artisan test tests/Feature/Core/CostReminders
 
 **Checklist code**
 
-- [ ] **B12.01** Chạy schema chỉ core và nghiệm thu phần CRM/API của AC01–AC69, ngoại trừ AC17/AC69 dành cho offline app. Chạy phần backend/CRM của NT01–NT03 và NT06–NT08. Cột Flutter giữ CHUA_LAM.
-- [ ] **B12.02** Viết và chạy Dusk WEB01–WEB08 theo đặc tả Laravel mục 5.3, trình diễn hai tài khoản/hai điểm: OPENING → nhận hai lô → bán FIFO → trả/đảo → điều chuyển đủ/thiếu/thừa/trả nguồn → bổ sung giá → kiểm kê/chốt. Các màn có đầy đủ trường/nút/quyền/lỗi theo mục 4.1–4.8.
-- [ ] **B12.03** Thử dữ liệu và migration sạch/nâng cấp; rollback giữa transaction, replay qua ca đóng và lệnh cạnh tranh. Chạy lại AC13 với điều chuyển thật.
-- [ ] **B12.04** Đối chiếu ledger/balance và snapshot hai điểm cùng TRANSIT, gồm đối soát 21/20 kg và lượng trả từng lần. Sai lệch chưa giải thích làm G-KHO chưa đạt.
-- [ ] **B12.05** Đo các thao tác CRM/API, quyền trên trang/URL/export/ảnh và số liệu báo cáo bằng fixture có tổng kỳ vọng độc lập.
-- [ ] **B12.06** Thử backup/restore DB cùng ảnh vào đích biệt lập, đọc lại chứng từ và kiểm tra quyền. Ghi cách phục hồi worker/scheduler và outbox.
-- [ ] **B12.07** Chốt OpenAPI của phần kho, fixture và bằng chứng CRM. Chỉ khi G-KHO đạt mới chuyển B13; thiết bị và SDK app thuộc B20–B25.
+- [x] **B12.01** Chạy schema chỉ core và nghiệm thu phần CRM/API của AC01–AC69, ngoại trừ AC17/AC69 dành cho offline app. Chạy phần backend/CRM của NT01–NT03 và NT06–NT08. Cột Flutter giữ CHUA_LAM.
+- [x] **B12.02** Viết và chạy Dusk WEB01–WEB08 theo đặc tả Laravel mục 5.3, trình diễn hai tài khoản/hai điểm: OPENING → nhận hai lô → bán FIFO → trả/đảo → điều chuyển đủ/thiếu/thừa/trả nguồn → bổ sung giá → kiểm kê/chốt. Các màn có đầy đủ trường/nút/quyền/lỗi theo mục 4.1–4.8.
+- [x] **B12.03** Thử dữ liệu và migration sạch/nâng cấp; rollback giữa transaction, replay qua ca đóng và lệnh cạnh tranh. Chạy lại AC13 với điều chuyển thật.
+- [x] **B12.04** Đối chiếu ledger/balance và snapshot hai điểm cùng TRANSIT, gồm đối soát 21/20 kg và lượng trả từng lần. Sai lệch chưa giải thích làm G-KHO chưa đạt.
+- [x] **B12.05** Đo các thao tác CRM/API, quyền trên trang/URL/export/ảnh và số liệu báo cáo bằng fixture có tổng kỳ vọng độc lập.
+- [x] **B12.06** Thử backup/restore DB cùng ảnh vào đích biệt lập, đọc lại chứng từ và kiểm tra quyền. Ghi cách phục hồi worker/scheduler và outbox.
+- [x] **B12.07** Chốt OpenAPI của phần kho, fixture và bằng chứng CRM. Chỉ khi G-KHO đạt mới chuyển B13; thiết bị và SDK app thuộc B20–B25.
 
 Đầu ra CRM/API là 73 phần kiểm tra CRM/API đạt: 67 AC áp dụng và 6 NT backend/CRM, cùng bằng chứng trình duyệt và restore. AC17/AC69, MB và kiểm tra native vẫn chờ đợt app.
 
 **Kiểm tra và cập nhật tiến độ**
 
-- [ ] **B12.K1** Viết và chạy test của bước, gắn các mã CRM/API được phân công ở mục 7.1. Ghi số ca, kết quả và lỗi còn lại, không tính suite rỗng hoặc chưa chạy là đạt.
+- [x] **B12.K1** Viết và chạy test của bước, gắn các mã CRM/API được phân công ở mục 7.1. Ghi số ca, kết quả và lỗi còn lại, không tính suite rỗng hoặc chưa chạy là đạt.
 
 Chạy trong `backend/`.
 
@@ -886,9 +894,9 @@ vendor/bin/pint --test
 npm run build
 ```
 
-- [ ] **B12.K2** Chạy kiểm tra chung mục 8 cho phạm vi CRM/API, sửa lỗi rồi chạy lại tập liên quan. Kiểm tra trình duyệt/gateway fake có bằng chứng riêng, không yêu cầu native.
-- [ ] **B12.D1** Cập nhật hợp đồng/tài liệu thay đổi, cột CRM/API trong docs/acceptance.md, bằng chứng docs/evidence và điểm tiếp tục trong docs/implementation-progress.md.
-- [ ] **B12.V1** Thực hiện kịch bản hai điểm trên CRM ở môi trường thử, lưu tài khoản/điểm, chứng từ, kết quả đối chiếu và người kiểm tra. Không yêu cầu thiết bị di động để đóng mốc này.
+- [x] **B12.K2** Chạy kiểm tra chung mục 8 cho phạm vi CRM/API, sửa lỗi rồi chạy lại tập liên quan. Kiểm tra trình duyệt/gateway fake có bằng chứng riêng, không yêu cầu native.
+- [x] **B12.D1** Cập nhật hợp đồng/tài liệu thay đổi, cột CRM/API trong docs/acceptance.md, bằng chứng docs/evidence và điểm tiếp tục trong docs/implementation-progress.md.
+- [x] **B12.V1** Thực hiện kịch bản hai điểm trên CRM ở môi trường thử, lưu tài khoản/điểm, chứng từ, kết quả đối chiếu và người kiểm tra. Không yêu cầu thiết bị di động để đóng mốc này.
 
 **Điều kiện hoàn tất:** G-KHO đạt khi toàn bộ phần CRM/API áp dụng, đối chiếu, browser flow và restore có bằng chứng. Đây là nghiệm thu kho trên CRM, chưa tuyên bố nghiệm thu app.
 
@@ -906,20 +914,20 @@ npm run build
 
 **Checklist code**
 
-- [ ] **B13.01** Thêm migrations/payments M08, cấu hình khả năng bật phần 2 theo điểm và operating_mode đã lưu trên ca.
-- [ ] **B13.02** Tạo customer_site_accounts với unique(customer_id, site_id), balance, version và initialization_status. Tài khoản khách cũ bắt đầu NOT_INITIALIZED.
-- [ ] **B13.03** PostOpeningReceivable ghi số nợ đã đối chiếu kể cả 0, nguồn sổ cũ, cutoff_at và chuyển READY trong một transaction. Unique khởi tạo theo account bảo vệ cả hai mã yêu cầu khác nhau.
-- [ ] **B13.04** Khách mới sau mốc được tạo READY với 0 và dấu vết tạo mới. Đơn phần 1 thiếu dữ liệu thanh toán hiển thị UNKNOWN_PRE_CUTOVER.
-- [ ] **B13.05** Tạo Receivables/PostEntry và Cash/PostEvent làm nơi ghi duy nhất cho ledger tương ứng. Balance/version được cập nhật cùng giao dịch.
-- [ ] **B13.06** Tạo cash_sources và cash_source_uses để ghi số thực nhận và một lần sử dụng nguồn. Mở phiên quỹ bằng nguồn đã xác nhận, gắn một quỹ với một ca.
-- [ ] **B13.07** Viết lệnh đối chiếu nợ và tiền. API/CRM vẫn phục vụ ca STOCK_ONLY trên schema chỉ core. Chỉ kích hoạt thực tế tại B19 sau khi các luồng tiền đã đạt.
-- [ ] **B13.08** Xây lệnh đối chiếu chỉ đọc crm:reconcile-receivables và crm:reconcile-cash, snapshot thống nhất, trả mã khác 0 nếu lệch. Test nâng cấp từ fixture phần 1 và giữ đơn cũ UNKNOWN_PRE_CUTOVER.
+- [x] **B13.01** Thêm migrations/payments M08, cấu hình khả năng bật phần 2 theo điểm và operating_mode đã lưu trên ca.
+- [x] **B13.02** Tạo customer_site_accounts với unique(customer_id, site_id), balance, version và initialization_status. Tài khoản khách cũ bắt đầu NOT_INITIALIZED.
+- [x] **B13.03** PostOpeningReceivable ghi số nợ đã đối chiếu kể cả 0, nguồn sổ cũ, cutoff_at và chuyển READY trong một transaction. Unique khởi tạo theo account bảo vệ cả hai mã yêu cầu khác nhau.
+- [x] **B13.04** Khách mới sau mốc được tạo READY với 0 và dấu vết tạo mới. Đơn phần 1 thiếu dữ liệu thanh toán hiển thị UNKNOWN_PRE_CUTOVER.
+- [x] **B13.05** Tạo Receivables/PostEntry và Cash/PostEvent làm nơi ghi duy nhất cho ledger tương ứng. Balance/version được cập nhật cùng giao dịch.
+- [x] **B13.06** Tạo cash_sources và cash_source_uses để ghi số thực nhận và một lần sử dụng nguồn. Mở phiên quỹ bằng nguồn đã xác nhận, gắn một quỹ với một ca.
+- [x] **B13.07** Viết lệnh đối chiếu nợ và tiền. API/CRM vẫn phục vụ ca STOCK_ONLY trên schema chỉ core. Chỉ kích hoạt thực tế tại B19 sau khi các luồng tiền đã đạt.
+- [x] **B13.08** Xây lệnh đối chiếu chỉ đọc crm:reconcile-receivables và crm:reconcile-cash, snapshot thống nhất, trả mã khác 0 nếu lệch. Test nâng cấp từ fixture phần 1 và giữ đơn cũ UNKNOWN_PRE_CUTOVER.
 
 Đầu ra CRM/API là nâng schema có thể chạy lại an toàn và tài khoản/nguồn quỹ khởi tạo đúng một lần. Chạy CN19, CN26, CN28 và CN29 trên dữ liệu chuyển từ phần 1.
 
 **Kiểm tra và cập nhật tiến độ**
 
-- [ ] **B13.K1** Viết và chạy test của bước, gắn các mã CRM/API được phân công ở mục 7.1. Ghi số ca, kết quả và lỗi còn lại, không tính suite rỗng hoặc chưa chạy là đạt.
+- [x] **B13.K1** Viết và chạy test của bước, gắn các mã CRM/API được phân công ở mục 7.1. Ghi số ca, kết quả và lỗi còn lại, không tính suite rỗng hoặc chưa chạy là đạt.
 
 Chạy trong `backend/`.
 
@@ -931,8 +939,8 @@ php artisan crm:reconcile-receivables --env=testing
 php artisan crm:reconcile-cash --env=testing
 ```
 
-- [ ] **B13.K2** Chạy kiểm tra chung mục 8 cho phạm vi CRM/API, sửa lỗi rồi chạy lại tập liên quan. Kiểm tra trình duyệt/gateway fake có bằng chứng riêng, không yêu cầu native.
-- [ ] **B13.D1** Cập nhật hợp đồng/tài liệu thay đổi, cột CRM/API trong docs/acceptance.md, bằng chứng docs/evidence và điểm tiếp tục trong docs/implementation-progress.md.
+- [x] **B13.K2** Chạy kiểm tra chung mục 8 cho phạm vi CRM/API, sửa lỗi rồi chạy lại tập liên quan. Kiểm tra trình duyệt/gateway fake có bằng chứng riêng, không yêu cầu native.
+- [x] **B13.D1** Cập nhật hợp đồng/tài liệu thay đổi, cột CRM/API trong docs/acceptance.md, bằng chứng docs/evidence và điểm tiếp tục trong docs/implementation-progress.md.
 
 **Điều kiện hoàn tất:** Nợ đầu/tài khoản READY và nguồn tiền chỉ được ghi/tiêu thụ một lần. Schema core vẫn chạy độc lập; dữ liệu tiền chỉ dùng môi trường thử cho đến cổng B19.
 
@@ -1522,7 +1530,7 @@ G-APP tại B25 đóng toàn bộ 149 mã sau khi từng phần áp dụng có b
 
 - Unit kiểm tra FIFO, làm tròn nhóm và trả lũy kế, công thức D/S/P, hạn giá, điều kiện chuyển trạng thái.
 - Feature/API kiểm tra quyền, input, loại phiếu, ca, idempotency, transaction rollback và JSON theo OpenAPI.
-- Integration database chạy MySQL 8.4/InnoDB thật cho cột sinh STORED + UNIQUE, CHECK, FK, DECIMAL, snapshot và đối chiếu ledger.
+- Integration database chạy MySQL 9.6.0/InnoDB thật cho cột sinh STORED + UNIQUE, CHECK, FK, DECIMAL, snapshot và đối chiếu ledger.
 - Concurrency dùng process/connection riêng với dữ liệu đã commit trước khi chạy, dựng điểm hẹn ở vị trí cần tranh khóa. Đối chiếu kết quả sau khi cả hai transaction kết thúc.
 - CRM chạy PHPUnit/Livewire tests cho form và quyền trong Feature của từng module; Dusk chạy 12 luồng WEB01–WEB12 nhận → bán → chốt và bán/thu → trả → hoàn → bàn giao theo [đặc tả Laravel mục 5](docs/CRM_LARAVEL_IMPLEMENTATION.md#5-kế-hoạch-kiểm-thử-laravel-và-giao-diện). Có DB browser riêng, HTTP server, assets và fixture đã commit.
 - Từ B20, Flutter chạy unit/widget tests theo chiều rộng/text scale và integration_test trên Android/iPhone/iPad thật. Có ngắt phản hồi sau commit, xoay/resize, nâng cấp app và mở lại.
@@ -1546,7 +1554,7 @@ G-APP tại B25 đóng toàn bộ 149 mã sau khi từng phần áp dụng có b
 
 ### 7.4 Lệnh kiểm tra dự kiến khi đã có source
 
-Định nghĩa các suite Unit, Core, CoreConcurrency, Payments và PaymentsConcurrency trong phpunit.xml khi phát triển test tương ứng. Unit trỏ tests/Unit, Core trỏ tests/Feature/Core, CoreConcurrency trỏ tests/Concurrency/Core, Payments trỏ tests/Feature/Payments và PaymentsConcurrency trỏ tests/Concurrency/Payments. Unit dùng phép tính thuần. Các suite khác dùng database MySQL 8.4/InnoDB thử riêng. Core chứa phần test backend của NT01–NT03 và NT06–NT08 với gateway fake, Payments thêm NT09–NT10; phần thiết bị thật được theo dõi riêng. CI có một job chỉ core và một job core + payments, cùng bản vá MySQL đã khóa. Mỗi job kiểm tra kết nối và cấu hình B01 trước migration. Suite chưa có test ở bước sớm được ghi chưa có, không dùng kết quả rỗng để đóng bước. `CRM_SCHEMA_PROFILE` từ job không bị phpunit.xml ghi đè; TestCase/guard kiểm tra schema thực. Dusk chạy riêng theo đặc tả Laravel mục 5.4.
+Định nghĩa các suite Unit, Core, CoreConcurrency, Payments và PaymentsConcurrency trong phpunit.xml khi phát triển test tương ứng. Unit trỏ tests/Unit, Core trỏ tests/Feature/Core, CoreConcurrency trỏ tests/Concurrency/Core, Payments trỏ tests/Feature/Payments và PaymentsConcurrency trỏ tests/Concurrency/Payments. Unit dùng phép tính thuần. Các suite khác dùng database MySQL 9.6.0/InnoDB thử riêng. Core chứa phần test backend của NT01–NT03 và NT06–NT08 với gateway fake, Payments thêm NT09–NT10; phần thiết bị thật được theo dõi riêng. CI có một job chỉ core và một job core + payments, cùng bản vá MySQL đã khóa. Mỗi job kiểm tra kết nối và cấu hình B01 trước migration. Suite chưa có test ở bước sớm được ghi chưa có, không dùng kết quả rỗng để đóng bước. `CRM_SCHEMA_PROFILE` từ job không bị phpunit.xml ghi đè; TestCase/guard kiểm tra schema thực. Dusk chạy riêng theo đặc tả Laravel mục 5.4.
 
 Chạy trong backend ở job chỉ core.
 

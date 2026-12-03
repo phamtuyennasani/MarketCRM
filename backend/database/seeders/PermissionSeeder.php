@@ -18,6 +18,8 @@ class PermissionSeeder extends Seeder
             'transfers.view', 'transfers.create', 'transfers.receive', 'transfers.reconcile', 'inventory.count', 'inventory.adjust',
             'shifts.view', 'shifts.open', 'shifts.close.request', 'shifts.close', 'opening-balances.manage', 'reports.view',
             'payments.view', 'payments.receive', 'payments.correct', 'refund.approve', 'refund.pay', 'cash.handover',
+            'payments.cutover.manage', 'receivables.initialize', 'receivables.adjust',
+            'cash.view', 'cash.sources.confirm', 'cash.sessions.open', 'cash.sessions.fund',
         ];
         $names = [
             'catalog.view' => 'Xem danh mục', 'catalog.manage' => 'Quản lý danh mục',
@@ -37,6 +39,11 @@ class PermissionSeeder extends Seeder
             'opening-balances.manage' => 'Nhập và ghi sổ tồn đầu', 'reports.view' => 'Xem báo cáo tại điểm',
             'payments.view' => 'Xem tiền và công nợ', 'payments.receive' => 'Ghi nhận thu tiền', 'payments.correct' => 'Sửa phiếu thu theo quy trình',
             'refund.approve' => 'Duyệt hồ sơ hoàn tiền', 'refund.pay' => 'Chi hoàn tiền', 'cash.handover' => 'Bàn giao quỹ',
+            'payments.cutover.manage' => 'Chuẩn bị chuyển sổ tiền và công nợ',
+            'receivables.initialize' => 'Đối chiếu và nhập công nợ đầu',
+            'receivables.adjust' => 'Điều chỉnh công nợ có chứng từ',
+            'cash.view' => 'Xem quỹ tiền mặt', 'cash.sources.confirm' => 'Xác nhận thực nhận nguồn quỹ',
+            'cash.sessions.open' => 'Xác nhận tiền đầu ca', 'cash.sessions.fund' => 'Nhận cấp thêm quỹ trong ca',
         ];
         foreach ([...$global, ...$scoped] as $code) {
             Permission::query()->updateOrCreate(['code' => $code], ['name' => $names[$code], 'is_site_scoped' => ! in_array($code, $global, true)]);

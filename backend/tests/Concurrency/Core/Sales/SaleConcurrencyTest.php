@@ -31,11 +31,14 @@ use Illuminate\Foundation\Testing\TestCase;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Str;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Tests\Support\UsesGuardedDatabaseMigrations;
 use Tests\Unit\Shared\FrozenClock;
 
 class SaleConcurrencyTest extends TestCase
 {
-    use DatabaseMigrations;
+    use DatabaseMigrations, UsesGuardedDatabaseMigrations {
+        UsesGuardedDatabaseMigrations::runDatabaseMigrations insteadof DatabaseMigrations;
+    }
 
     private User $actor;
 

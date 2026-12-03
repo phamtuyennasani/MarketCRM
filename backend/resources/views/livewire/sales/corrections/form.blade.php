@@ -1,6 +1,6 @@
 @php($prefix = match($kind) { 'VOID' => 'void', 'PRICE' => 'price-correction', default => 'return' })
 @php($title = match($kind) { 'VOID' => 'Đảo toàn bộ đơn chưa giao', 'PRICE' => 'Điều chỉnh giá bán', default => 'Nhận hàng trả' })
-<div class="mx-auto max-w-7xl space-y-6" dusk="{{ $prefix }}-form" data-crm-dirty="true"
+<div class="min-w-0 w-full space-y-6" dusk="{{ $prefix }}-form" data-crm-dirty="true"
     data-command-source="{{ $this->getId() }}" x-data="{ unresolved: false, unresolvedImage: false }"
     x-on:crm-command-resolved.window="if ($event.detail.source === $el.dataset.commandSource) unresolved = false"
     x-on:crm-image-resolved.window="if ($event.detail.source === $el.dataset.commandSource) unresolvedImage = false">

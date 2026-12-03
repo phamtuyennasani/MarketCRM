@@ -32,6 +32,9 @@ final class PostStockEvent
         'TRANSFER_DISPATCH|TRANSFER',
         'TRANSFER_RECEIPT|TRANSFER_RECEIPT',
         'TRANSIT_WASTE|TRANSFER_TRANSIT_WASTE',
+        'TRANSFER_RETURN_RECEIPT|TRANSFER_RETURN_RECEIPT',
+        'TRANSFER_ADDITIONAL_DISPATCH|TRANSFER_COMPENSATION_POSTING',
+        'TRANSFER_ADDITIONAL_RECEIPT|TRANSFER_COMPENSATION_POSTING',
     ];
 
     public function __construct(private DatabaseManager $database, private StockSourceRegistry $sources, private Clock $clock) {}

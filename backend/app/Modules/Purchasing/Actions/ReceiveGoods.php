@@ -20,6 +20,7 @@ use App\Modules\Identity\Access;
 use App\Modules\Inventory\Actions\PostStockEvent;
 use App\Modules\Inventory\OpeningCatalog;
 use App\Modules\Inventory\Services\CostDueDate;
+use App\Modules\Inventory\Services\LotValuationRequests;
 use App\Modules\Purchasing\Data\ReceiveGoodsData;
 use App\Modules\Purchasing\Notifications\PurchasingNotifications;
 use App\Modules\Purchasing\PurchasingAccess;
@@ -37,7 +38,7 @@ use OverflowException;
 
 final class ReceiveGoods
 {
-    public function __construct(private CommandRunner $commands, private Access $access, private PurchasingAccess $reads, private PostStockEvent $stock, private OpeningCatalog $catalog, private CostDueDate $dueDate, private PurchasingNotifications $notifications, private AuditWriter $audit, private Clock $clock) {}
+    public function __construct(private CommandRunner $commands, private Access $access, private PurchasingAccess $reads, private PostStockEvent $stock, private OpeningCatalog $catalog, private CostDueDate $dueDate, private PurchasingNotifications $notifications, private AuditWriter $audit, private Clock $clock, private LotValuationRequests $valuations) {}
 
     /** @param array<string, mixed> $input
      * @return array<string, mixed>
@@ -128,6 +129,7 @@ final class ReceiveGoods
                         $cost = LotCostVersion::query()->create(['lot_id' => $lot->id, 'unit_cost' => $line['unit_cost'], 'version' => 1,
                             'recorded_by' => $actor->id, 'recorded_at' => $now, 'reason' => 'Giá xác nhận tại phiếu nhận '.$receipt->code]);
                         $lot->fill(['current_cost_version_id' => $cost->id, 'cost_status' => 'KNOWN'])->save();
+                        $this->valuations->recordWithinTransaction($lot, $cost);
                     }
                     if ($source->proposed_sale_price !== null) {
                         LotSalePriceSuggestion::query()->create(['lot_id' => $lot->id, 'site_id' => $site->id, 'suggested_price' => $source->proposed_sale_price,

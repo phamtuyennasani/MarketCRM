@@ -3,15 +3,12 @@
 namespace Tests\Feature\Core\Bootstrap;
 
 use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Livewire\Livewire;
 use Tests\TestCase;
 
 class AuthenticationTest extends TestCase
 {
-    use RefreshDatabase;
-
     public function test_guests_are_redirected_to_login_and_login_page_loads(): void
     {
         $this->get('/crm/dashboard')->assertRedirect('/login');

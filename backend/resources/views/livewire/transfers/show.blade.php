@@ -1,4 +1,4 @@
-<div class="mx-auto max-w-7xl space-y-6" dusk="transfer-show">
+<div class="min-w-0 w-full space-y-6" dusk="transfer-show">
     <a href="{{ route('crm.transfers.index') }}" wire:navigate class="text-sm underline underline-offset-4">← Điều chuyển</a>
     <header class="flex flex-wrap items-start justify-between gap-4 border-b border-zinc-200 pb-6 dark:border-zinc-800"><div><p class="mb-2 text-sm text-zinc-500">{{ $entry['source_site']['name'] }} → {{ $entry['destination_site']['name'] }}</p><h1 class="text-2xl font-semibold">{{ $entry['code'] }}</h1><p class="mt-2 text-sm" dusk="transfer-status">{{ match($entry['status']) {'DRAFT'=>'Nháp, chưa giữ tồn','IN_TRANSIT'=>'Đang chuyển','PARTIALLY_RECEIVED'=>'Nhận một phần','DISCREPANCY'=>'Chờ xử lý chênh lệch','COMPLETED'=>'Hoàn tất',default=>'Đã hủy nháp'} }}</p></div>
         <div class="flex flex-wrap gap-3">
@@ -6,6 +6,8 @@
             @if($entry['permissions']['dispatch'])<flux:button :href="route('crm.transfers.dispatch',$entry['id'])" variant="primary" wire:navigate dusk="transfer-dispatch">Xuất chuyển</flux:button>@endif
             @if($entry['permissions']['receive'])<flux:button :href="route('crm.transfers.receive',$entry['id'])" variant="primary" wire:navigate dusk="transfer-receive">Nhận một đợt</flux:button>@endif
             @if($entry['permissions']['inspection'])<flux:button :href="route('crm.transfers.inspection',$entry['id'])" wire:navigate dusk="transfer-inspection">Báo kiểm xong</flux:button>@endif
+            @if($entry['permissions']['return'] && session('crm.site_id') === $entry['destination_site_id'])<flux:button :href="route('crm.transfers.returns.create', $entry['id'])" wire:navigate dusk="transfer-return-create">Trả hàng về nguồn</flux:button>@endif
+            @if(in_array(session('crm.site_id'), $entry['permissions']['compensation_sites'], true))<flux:button :href="route('crm.transfers.compensations.create', $entry['id'])" wire:navigate dusk="transfer-compensation-create">Đối soát nhận thừa</flux:button>@endif
             @if(in_array(session('crm.site_id'),$entry['permissions']['waste_sites'],true))<flux:button :href="route('crm.transfers.transit-waste',$entry['id'])" wire:navigate dusk="transfer-waste">Ghi hao hụt vận chuyển</flux:button>@endif
         </div>
     </header>
@@ -30,4 +32,17 @@
         @forelse($entry['discrepancies'] as $discrepancy)<div class="flex flex-wrap items-start justify-between gap-3 rounded-lg border border-amber-300 p-4 text-sm"><div><a href="{{ route('crm.transfer-discrepancies.show',$discrepancy['id']) }}" wire:navigate class="font-medium underline">{{ $discrepancy['type']==='SHORT' ? 'Thiếu, còn tại TRANSIT chờ xử lý' : 'Quan sát thừa, chưa ghi sổ' }}</a><p class="mt-2">{{ $discrepancy['reason'] }}</p></div><p class="font-mono">Còn {{ $discrepancy['unresolved_qty'] }} / {{ $discrepancy['declared_qty'] }} kg</p></div>@empty<p class="text-sm text-zinc-500">Chưa có khai báo chênh lệch.</p>@endforelse
     </section>
     <section class="space-y-3"><h2 class="text-lg font-semibold">Hao hụt vận chuyển có căn cứ</h2>@forelse($entry['transit_wastes'] as $waste)<div id="transit-waste-{{ $waste['id'] }}" class="rounded-lg border border-zinc-200 p-4 text-sm dark:border-zinc-800"><p class="font-medium">{{ $waste['code'] }} · {{ $waste['qty'] }} kg</p><p class="mt-2">{{ $waste['responsibility_site']['name'] }} · {{ $waste['period']['label'] }} · {{ $waste['poster']['name'] }}</p><p class="mt-1 text-zinc-500">{{ $waste['reason']['name'] }} · Giảm TRANSIT, không trừ tồn tại điểm lần nữa.</p></div>@empty<p class="text-sm text-zinc-500">Chưa có hao hụt vận chuyển.</p>@endforelse</section>
+    <section class="space-y-3"><h2 class="text-lg font-semibold">Phiếu trả về nguồn</h2>
+        @forelse($entry['returns'] as $return)<a class="block space-y-2 rounded-lg border border-zinc-200 p-4 text-sm dark:border-zinc-800" href="{{ route('crm.transfers.returns.show', [$entry['id'], $return['id']]) }}" wire:navigate><p class="font-medium underline">{{ $return['code'] }}</p><p>Gửi trả {{ $return['qty'] }} kg · nguồn nhận {{ $return['received_qty'] }} kg · còn dành {{ $return['reserved_qty'] }} kg</p><p class="text-zinc-500">{{ $return['status'] }}</p></a>@empty<p class="text-sm text-zinc-500">Chưa có phiếu trả nguồn.</p>@endforelse
+    </section>
+    <section class="space-y-3"><h2 class="text-lg font-semibold">Hồ sơ đối soát nhận thừa</h2>
+        @forelse($entry['compensations'] as $case)
+            <a href="{{ route('crm.transfers.compensations.show', [$entry['id'], $case['id']]) }}" class="block space-y-2 rounded-lg border border-zinc-200 p-4 text-sm dark:border-zinc-800" wire:navigate>
+                <p class="font-medium underline">{{ $case['code'] }}</p>
+                <p>{{ $case['qty'] }} kg · {{ match($case['status']) {'POSTED'=>'Đã ghi toàn bộ chuỗi', 'CANCELLED'=>'Đã hủy hồ sơ', default=>'Chờ xác minh hoặc đủ điều kiện ghi kho'} }}</p>
+            </a>
+        @empty
+            <p class="text-sm text-zinc-500">Chưa có hồ sơ đối soát.</p>
+        @endforelse
+    </section>
 </div>

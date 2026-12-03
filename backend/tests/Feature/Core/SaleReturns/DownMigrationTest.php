@@ -16,10 +16,15 @@ use Illuminate\Foundation\Testing\TestCase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
+use Tests\Support\InvalidatesTestSchema;
+use Tests\Support\UsesGuardedDatabaseMigrations;
 
 class DownMigrationTest extends TestCase
 {
-    use DatabaseMigrations;
+    use DatabaseMigrations, UsesGuardedDatabaseMigrations {
+        UsesGuardedDatabaseMigrations::runDatabaseMigrations insteadof DatabaseMigrations;
+    }
+    use InvalidatesTestSchema;
 
     protected function beforeRefreshingDatabase(): void
     {

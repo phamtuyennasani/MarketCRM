@@ -11,13 +11,20 @@ use Illuminate\Foundation\Testing\TestCase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use RuntimeException;
+use Tests\Support\InvalidatesTestSchema;
+use Tests\Support\TestSandboxLease;
+use Tests\Support\TestSchemaLifecycle;
 
 class DownMigrationTest extends TestCase
 {
+    use InvalidatesTestSchema;
+
     protected function setUp(): void
     {
         parent::setUp();
         app(TestDatabaseGuard::class)->assertSafe();
+        TestSandboxLease::acquire();
+        TestSchemaLifecycle::invalidate();
         $this->artisan('migrate:fresh', ['--force' => true])->assertSuccessful();
     }
 
@@ -25,11 +32,14 @@ class DownMigrationTest extends TestCase
     {
         try {
             app(TestDatabaseGuard::class)->assertSafe();
+            TestSandboxLease::acquire();
+            TestSchemaLifecycle::invalidate();
             // A guarded rollback must never delete business history. Fresh is
             // only this dedicated test database's cleanup, not migration down.
             $this->artisan('migrate:fresh', ['--force' => true])->assertSuccessful();
             RefreshDatabaseState::$migrated = false;
         } finally {
+            TestSchemaLifecycle::invalidate();
             parent::tearDown();
         }
     }
@@ -39,6 +49,12 @@ class DownMigrationTest extends TestCase
         $this->assertSame(0, DB::transactionLevel());
         $movement = StockMovement::factory()->create();
         $before = $movement->getRawOriginal();
+        // Roll later migrations back first, as Laravel does. M08 has foreign
+        // keys into M07 even when its return/compensation history is empty.
+        $compensations = require database_path('migrations/core/2026_12_02_190000_create_transfer_compensation_tables.php');
+        $compensations->down();
+        $returns = require database_path('migrations/core/2026_12_02_180000_create_transfer_return_tables.php');
+        $returns->down();
         $migration = require database_path('migrations/core/2026_12_02_170000_create_transfer_tables.php');
         $migration->down();
         $this->assertFalse(Schema::hasTable('transfers'));
@@ -55,6 +71,10 @@ class DownMigrationTest extends TestCase
         $this->assertSame('SITE', DB::table('stock_movements')->where('id', $movement->id)->value('location_type'));
         $this->assertSame($legacy['location_id'], DB::table('stock_movements')->where('id', $movement->id)->value('site_location_id'));
         $this->assertSame('YES', DB::selectOne("SELECT IS_NULLABLE FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='stock_locations' AND COLUMN_NAME='site_id'")->IS_NULLABLE);
+        $returns->up();
+        $compensations->up();
+        $this->assertTrue(Schema::hasTable('transfer_resolutions'));
+        $this->assertTrue(Schema::hasTable('transfer_return_receipts'));
     }
 
     public function test_down_refuses_existing_transfer_history_before_any_ddl_or_deletion(): void

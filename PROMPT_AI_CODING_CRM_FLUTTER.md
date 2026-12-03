@@ -1,6 +1,6 @@
 # Prompt giao việc cho AI coding: CRM trước, app sau
 
-Dùng cùng [checklist kỹ thuật 1.5](PLAN_KY_THUAT_CRM_FLUTTER.md), [tiến độ](docs/implementation-progress.md) và [bảng nghiệm thu theo nền tảng](docs/acceptance.md). Dùng khối dưới đây để giao việc cho bất kỳ công cụ AI coding nào có quyền truy cập repository.
+Dùng cùng [checklist kỹ thuật 1.6](PLAN_KY_THUAT_CRM_FLUTTER.md), [tiến độ](docs/implementation-progress.md) và [bảng nghiệm thu theo nền tảng](docs/acceptance.md). Dùng khối dưới đây để giao việc cho bất kỳ công cụ AI coding nào có quyền truy cập repository.
 
 ## Prompt bắt đầu
 
@@ -31,7 +31,7 @@ Trong B01–B19 không tạo mobile/, source Flutter, CI mobile hoặc luồng n
 Công nghệ/phạm vi cố định:
 - CRM viết bằng PHP 8.4 + Laravel 13 + Livewire 4 + Blade/Tailwind. Dự án nằm trong backend/, dùng starter chính thức và PHPUnit. Làm bootstrap theo đặc tả mục 1, chuẩn hóa MySQL/UUID trước lần migrate đầu.
 - Livewire class + Blade gọi trực tiếp action/query dùng chung với API; không gọi HTTP vòng lại ứng dụng hoặc ghi ledger trong component.
-- MySQL 8.4 LTS/InnoDB; transaction/concurrency test chạy MySQL thật trong DB test riêng.
+- MySQL 9.6.0/InnoDB theo quyết định dùng FlyEnv ngày 02/12/2026; transaction/concurrency test chạy MySQL thật trong DB test riêng. Không thay kết quả lịch sử trên 8.4 thành kết quả đã chạy trên 9.6.
 - Core STOCK_ONLY độc lập schema payments; phần tiền dùng STOCK_AND_CASH theo ca.
 - Giữ FIFO, decimal chính xác, idempotency, khóa, phiên bản và giới hạn kho/nợ/quỹ.
 - Đợt app bắt buộc Android, iPhone và iPad, offline an toàn và push FCM/APNs.

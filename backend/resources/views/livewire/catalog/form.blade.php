@@ -1,4 +1,4 @@
-<section class="mx-auto max-w-3xl space-y-6" dusk="catalog-form">
+<section class="min-w-0 w-full space-y-6" dusk="catalog-form">
     <header class="border-b border-zinc-200 pb-6 dark:border-zinc-800">
         <flux:heading size="xl" level="1">{{ $id ? 'Sửa' : 'Tạo' }} {{ $kind->label() }}</flux:heading>
         <flux:text class="mt-2">Mã là duy nhất. Danh mục ngừng sử dụng vẫn giữ nguyên lịch sử.</flux:text>

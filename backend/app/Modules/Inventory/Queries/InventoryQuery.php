@@ -31,7 +31,7 @@ final class InventoryQuery
             $data = [];
             foreach ($rows as $row) {
                 $lot = Lot::on('mysql_report')->with('product')->whereKey($row->lot_id)->firstOrFail();
-                $data[] = ['site_id' => $filters['site_id'], 'location_id' => $row->location_id, 'lot' => $this->lots->make($actor, $lot, $filters['site_id'], $filters['as_of'] ?? null), 'condition' => $row->condition, 'qty' => self::quantity($row->qty), 'updated_at' => self::timestamp($row->updated_at)];
+                $data[] = ['site_id' => $filters['site_id'], 'location_id' => $row->location_id, 'lot' => $this->lots->make($actor, $lot, $filters['site_id'], $filters['cost_as_of'] ?? null), 'condition' => $row->condition, 'qty' => self::quantity($row->qty), 'updated_at' => self::timestamp($row->updated_at)];
             }
 
             return ['data' => $data, 'total' => $rows->total()];
@@ -76,7 +76,7 @@ final class InventoryQuery
             $data = [];
             foreach ($rows as $row) {
                 $lot = Lot::on('mysql_report')->with('product')->whereKey($row->lot_id)->firstOrFail();
-                $data[] = ['id' => $row->id, 'event_id' => $row->event_id, 'event_type' => $row->type, 'posted_at' => self::timestamp($row->posted_at), 'site_id' => $filters['site_id'], 'lot' => $this->lots->make($actor, $lot, $filters['site_id'], $filters['as_of'] ?? null), 'condition' => $row->condition, 'qty_delta' => self::quantity($row->qty_delta), 'shift_id' => $row->shift_id, 'business_period_id' => $row->business_period_id, 'source' => ['type' => $row->source_document_type, 'id' => $row->source_document_id]];
+                $data[] = ['id' => $row->id, 'event_id' => $row->event_id, 'event_type' => $row->type, 'posted_at' => self::timestamp($row->posted_at), 'site_id' => $filters['site_id'], 'lot' => $this->lots->make($actor, $lot, $filters['site_id'], $filters['cost_as_of'] ?? null), 'condition' => $row->condition, 'qty_delta' => self::quantity($row->qty_delta), 'shift_id' => $row->shift_id, 'business_period_id' => $row->business_period_id, 'source' => ['type' => $row->source_document_type, 'id' => $row->source_document_id]];
             }
 
             return ['data' => $data, 'total' => $rows->total()];

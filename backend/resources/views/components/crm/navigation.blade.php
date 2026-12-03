@@ -56,10 +56,27 @@
 @if($can('notifications.view'))
     <flux:sidebar.group heading="Công việc" class="mt-6 grid"><flux:sidebar.item icon="bell" :href="route('crm.notifications.index')" :current="request()->routeIs('crm.notifications.*','crm.notification-preferences')" wire:navigate>Hộp thư</flux:sidebar.item></flux:sidebar.group>
 @endif
+@if($can('costs.view') || $can('costs.manage') || $can('reports.view'))
+    <flux:sidebar.group heading="Giá nhập và báo cáo" class="mt-6 grid">
+        @if($can('costs.view') || $can('costs.manage'))
+            <flux:sidebar.item icon="currency-dollar" :href="route('crm.lot-costs.index')" :current="request()->routeIs('crm.lot-costs.*')" wire:navigate>Giá nhập theo lô</flux:sidebar.item>
+        @endif
+        @if($can('reports.view') && ($can('sales.view') || $can('stock.view')))
+            <flux:sidebar.item icon="chart-bar" :href="route('crm.reports.show', $can('sales.view') ? 'dashboard' : 'stock')" :current="request()->routeIs('crm.reports.*')" wire:navigate>Báo cáo hoạt động</flux:sidebar.item>
+        @endif
+    </flux:sidebar.group>
+@endif
+@if(config('crm.schema_profile')==='full' && ($can('payments.view') || $can('cash.view')))
+    <flux:sidebar.group heading="Công nợ và tiền mặt" class="mt-6 grid">
+        @if($can('payments.view'))<flux:sidebar.item icon="book-open" :href="route('crm.customer-accounts.index')" :current="request()->routeIs('crm.customer-accounts.*','crm.opening-receivables.*')" wire:navigate>Công nợ và nợ đầu</flux:sidebar.item>@endif
+        @if($can('cash.view'))<flux:sidebar.item icon="banknotes" :href="route('crm.cash-sources.index')" :current="request()->routeIs('crm.cash-sources.*')" wire:navigate>Nguồn tiền đã nhận</flux:sidebar.item><flux:sidebar.item icon="wallet" :href="route('crm.cash-sessions.index')" :current="request()->routeIs('crm.cash-sessions.*')" wire:navigate>Quỹ theo ca</flux:sidebar.item>@endif
+    </flux:sidebar.group>
+@endif
 @if($can('identity.manage'))
     <flux:sidebar.group heading="Quản trị" class="mt-6 grid">
         <flux:sidebar.item icon="building-storefront" :href="route('crm.sites.index')" :current="request()->routeIs('crm.sites.*')" wire:navigate>Điểm bán</flux:sidebar.item>
         <flux:sidebar.item icon="users" :href="route('crm.users.index')" :current="request()->routeIs('crm.users.*')" wire:navigate>Người dùng</flux:sidebar.item>
         <flux:sidebar.item icon="key" :href="route('crm.roles.index')" :current="request()->routeIs('crm.roles.*')" wire:navigate>Vai trò và quyền</flux:sidebar.item>
+        <flux:sidebar.item icon="document-magnifying-glass" :href="route('crm.audit.index')" :current="request()->routeIs('crm.audit.*')" wire:navigate>Nhật ký thao tác</flux:sidebar.item>
     </flux:sidebar.group>
 @endif

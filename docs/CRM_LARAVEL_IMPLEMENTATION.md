@@ -1,8 +1,8 @@
 # Đặc tả triển khai CRM bằng Laravel
 
-Phiên bản 1.0 ngày 02/12/2026. Tài liệu bắt buộc đọc cùng [plan kỹ thuật 1.5](../PLAN_KY_THUAT_CRM_FLUTTER.md) và [nghiệp vụ 1.8](../PLAN_CRM_FLUTTER.md). Đây là hướng dẫn code cho B01–B19, gồm khởi tạo, tổ chức Laravel, màn hình, luồng xử lý và kiểm thử. Checklist để đánh dấu hoàn thành vẫn là 278 mục trong plan kỹ thuật; các mục dưới đây mô tả đầu ra của checklist, không tạo bảng tiến độ thứ hai.
+Phiên bản 1.1 ngày 02/12/2026. Tài liệu bắt buộc đọc cùng [plan kỹ thuật 1.6](../PLAN_KY_THUAT_CRM_FLUTTER.md) và [nghiệp vụ 1.9](../PLAN_CRM_FLUTTER.md). Đây là hướng dẫn code cho B01–B19, gồm khởi tạo, tổ chức Laravel, màn hình, luồng xử lý và kiểm thử. Checklist để đánh dấu hoàn thành vẫn là 278 mục trong plan kỹ thuật; các mục dưới đây mô tả đầu ra của checklist, không tạo bảng tiến độ thứ hai.
 
-**CRM web được viết bằng PHP 8.4 + Laravel 13 + Livewire 4 + Blade/Tailwind; database là MySQL 8.4 LTS/InnoDB.** Laravel đồng thời cung cấp REST API cho app sau này. Hoàn tất kho, tiền, công nợ, báo cáo và G-CRM trước khi tạo Flutter ở B20. Những đường dẫn source, command `crm:*` và test nêu dưới đây là đầu ra phải lập trình, chưa phải code đã tồn tại.
+**CRM web được viết bằng PHP 8.4 + Laravel 13 + Livewire 4 + Blade/Tailwind; database là MySQL 9.6.0/InnoDB.** Đây là phiên bản người dùng chọn từ FlyEnv ngày 02/12/2026, thay cho 8.4 LTS trong kế hoạch ban đầu. Laravel đồng thời cung cấp REST API cho app sau này. Hoàn tất kho, tiền, công nợ, báo cáo và G-CRM trước khi tạo Flutter ở B20. Những đường dẫn source, command `crm:*` và test nêu dưới đây được đối chiếu với tiến độ thực tế trước khi tiếp tục.
 
 ## 1. Khởi tạo dự án Laravel tại B01
 
@@ -318,7 +318,9 @@ Action VoidSale/ReceiveSaleReturn/AdjustSalePrice dùng cùng khóa nguồn, gi�
 |---|---|---|
 | `/crm/transfers`, `/create`, `/{transfer}` / `Transfers/Index`, `Form`, `Show` | Điểm gửi/nhận, sản phẩm/lô/kg xuất, lịch sử; Lưu nháp/Xuất chuyển | DispatchTransfer giảm nguồn và tăng TRANSIT cùng transaction; chỉ điểm gửi cần ca phù hợp lúc xuất |
 | `/crm/transfers/{transfer}/receive` / `Transfers/ReceiveForm` | Kg gửi, đã nhận, còn đang chuyển, số cân từng lần, tình trạng nhận, lý do chênh | ReceiveTransfer khóa hai điểm/nguồn; nhận từng phần, không nhận vượt TRANSIT; ca đích hợp lệ |
-| `/crm/transfers/{transfer}/return` / `Transfers/ReturnForm`, `ReturnReceiptForm` | Lượng còn lại đủ điều kiện trả, lý do, số đang dành cho phiếu trả; nguồn xác nhận lượng thực nhận | Lập trả chưa tăng kho nguồn; giữ TRANSIT đến khi nguồn xác nhận, không nhận/chốt hao hụt trùng lượng đang dành |
+| `/crm/transfers/{transfer}/return` / `TransferResolutions/ReturnForm` | Lượng còn lại đủ điều kiện trả, lý do, số đang dành cho phiếu trả; nguồn xác nhận lượng thực nhận | Lập trả chưa tăng kho nguồn; giữ TRANSIT đến khi nguồn xác nhận, không nhận/chốt hao hụt trùng lượng đang dành |
+| `/crm/transfers/{transfer}/returns/{resolution}` và `/receive`, `/confirm-remainder`, `/close-remainder` / `TransferResolutions/Show`, `ReceiveForm`, `ConfirmForm`, `CloseForm` | Thực thi B10.01–.03: mã phiếu/lần cân ổn định, kg gửi/nhận/dành/giải phóng, lịch sử chứng từ và xác nhận hai đầu | `TransferResolutions/ReturnForm` là component lập trả hiện hành. Nguồn xác minh phần chưa nhận; đích đóng dựa trên fingerprint/phiên bản/ca/quyền còn hiệu lực. Chi tiết [contract trả nguồn](transfer-returns.md); bù21/20kg hiện có ở B10.04–.07 bên dưới |
+| `/crm/transfers/{transfer}/compensations/create`, `/{compensation}`, `/confirm`, `/apply`, `/cancel`, `/postings/{posting}` / `TransferResolutions/Compensations/*` | Thực thi B10.04–.07: một hồ sơ, căn cứ âm/EXCESS, hai xác nhận độc lập, WAITING, preview và các movement từng stage | Create/confirm không cần ca OPEN vì chưa ghi kho. Apply kiểm hai ca/quyền/căn cứ và ghi nguyên tử2/3typed events. Không sửa biên bản cũ; partial và reserved RETURN phải còn chờ. [Contract hiện hành](transfer-compensations.md), [nghiệm thu local](evidence/B10-compensation-20261202.md) |
 | `/crm/transfer-discrepancies`, `/{discrepancy}` / `Transfers/Discrepancies/Index`, `Show`, `ResolveForm` | Kg hai đầu, các lần nhận/kiểm kê liên quan, phiên bản, bằng chứng; chọn phương án hợp lệ và preview các bút toán hai đầu | Resolution atomic và version check; 21/20 kg không cho sửa số nguồn/đích bằng hai form độc lập; ghi link mọi chứng từ bù/điều chỉnh |
 
 Code query khả dụng TRANSIT và phần được dành trước UI, rồi action dispatch/receive/return/resolution. Mọi màn chỉ rõ tồn SITE khác TRANSIT; phiếu đã gửi không có nút Hủy làm mất dấu. Test hai người cùng nhận/trả phần cuối và đối soát khi nguồn vừa bị thay đổi.
@@ -327,11 +329,11 @@ Code query khả dụng TRANSIT và phần được dành trước UI, rồi act
 
 | Route / component | Trường, dữ liệu và nút | Action/query và quy tắc |
 |---|---|---|
-| `/crm/costs/pending` / `Costs/Pending`, `BatchForm` | Lô/sản phẩm/NCC/ngày nhận/ngày hẹn/kg nhận-bán-hao-tồn-TRANSIT; lọc NCC/ngày/chờ/quá hạn; Nhập giá nhiều dòng/Xem lại/Xác nhận | UpdateLotCost dưới khóa lô, ghi phiên bản/lý do/người cập nhật. Mỗi dòng thành công/lỗi rõ; không báo toàn bộ thành công khi có dòng lỗi |
-| `/crm/lots/{lot}/cost-history` / `Costs/History` | Giá cũ/mới, version, thời gian/lý do, trạng thái định giá | Chỉ người có quyền giá vốn; giá null khác 0, hết tồn vẫn ở danh sách chờ giá |
+| `/crm/lot-costs` (alias `/crm/costs/pending`) / `Reports/LotCosts` | Lô/sản phẩm/NCC/ngày nhận/ngày hẹn/kg nhận-bán-trả-hao-tồn-TRANSIT; lọc NCC/ngày/chờ/quá hạn; Nhập giá nhiều dòng/Xem lại/Xác nhận | PostLotCostVersion dưới khóa lô, phiên bản/lý do/người cập nhật. Mỗi dòng thành công/lỗi rõ; source/key được giữ trước khi ghi. Số kg cần stock.view, NCC cần suppliers.view, TRANSIT cần transfers.view |
+| `/crm/lot-costs/{lot}` (alias `/crm/lots/{lot}/cost-history`) / `Reports/LotCostHistory` | Giá cũ/mới, version, thời gian/lý do, trạng thái định giá | Chỉ người có quyền giá vốn; giá null khác0, hết tồn vẫn ở danh sách chờ giá |
 | `/crm/dashboard` / `Dashboard` | Doanh thu, số đơn, lượng bán, SELLABLE/HOLD/TRANSIT, cảnh báo; lọc điểm/kỳ, mở chi tiết | Query snapshot; quyền lãi riêng, thiếu giá không thành lãi đầy đủ. Module chưa có dữ liệu không lấy số mock |
 | `/crm/reports/stock`, `/sales`, `/costs`, `/waste`, `/transfers` / `Reports/Stock/*` | Kỳ/as_of, điểm, sản phẩm, nhóm/supplier theo quyền; báo cáo giá có cost_as_of riêng; mở nguồn/Xuất CSV | Reporting queries + authorized export; mốc số lượng và mốc định giá riêng, ghi phiên bản; cảnh báo thiếu giá/đang tính lại |
-| `/crm/audit` / `Audit/Index`, `Show` | Actor/điểm/thời gian/operation/source/request key, thay đổi trước-sau được phép xem | Chỉ người được cấp quyền, không trả token/password hoặc ảnh không có quyền |
+| `/crm/audit` và `/{audit}` / `Reports/AuditPage` | Actor/điểm/thời gian/operation/source/request key, thay đổi trước-sau được phép xem | identity.manage và đủ quyền đọc nghiệp vụ core ở điểm; payload global cần quyền domain tương ứng. Redact lại secret của dữ liệu lịch sử; URL/điểm ngoài quyền bị chặn |
 
 Job định giá đọc đúng cost version, recovery quét yêu cầu pending. Reminder lấy ngày lịch nhận + số ngày đã lưu, không lấy nhãn kỳ. B12 nghiệm thu các màn 4.1–4.8 trên browser và 73 phần CRM/API.
 
@@ -339,13 +341,15 @@ Job định giá đọc đúng cost version, recovery quét yêu cầu pending. 
 
 | Route / component | Trường, dữ liệu và nút | Action/query và quy tắc |
 |---|---|---|
-| `/crm/opening-receivables` / `CustomerAccounts/OpeningForm`, `OpeningIndex` | Khách/điểm, cutoff, nợ đã xác nhận kể cả 0, chứng cứ/ghi chú; preview/chốt | PostOpeningReceivable một lần/account, chuyển READY; không tự suy nợ từ đơn STOCK_ONLY |
-| `/crm/customer-accounts`, `/{account}` / `CustomerAccounts/Index`, `Show` | Khách/điểm, READY, số dư tại mốc; tab sổ nợ/chứng từ/nghĩa vụ hoàn; lọc/ngày/mở nguồn/Thu nợ | Account scope theo điểm; nợ cộng dồn. Tổng các điểm chỉ trong quyền; dữ liệu sửa và hoàn đầy đủ ở B15–B18 |
-| `/crm/cash-sessions`, `/{session}`, `/crm/cash-sources` / `Cash/Sessions`, `Cash/Sources` | Ca/quỹ, nguồn thực nhận, số đã dùng/còn dùng; Mở quỹ/Cấp tiền giữa ca theo nguồn | Action tạo cash session/source/use có unique; cùng nguồn không dùng lại. B17 nối nguồn từ bàn giao thật |
+| `/crm/opening-receivables`, `/{customer}` / `OpeningReceivables/Index`, `Form` | Khách/điểm, cutoff từ đợt chuyển sổ, nợ đã xác nhận kể cả 0, chứng cứ/ghi chú; kiểm tra/chốt | PostOpeningReceivable một lần/account, chuyển READY; GET không tạo account, không tự suy nợ từ đơn STOCK_ONLY |
+| `/crm/customer-accounts`, `/{account}` / `OpeningReceivables/Index`, `Show` | Khách/điểm, READY, số dư hiện tại và sổ nợ phân trang; xem chứng từ nợ đầu. Các tab chứng từ/hoàn/thu nợ bổ sung B14–B18 | Account scope theo điểm; nợ cộng dồn. Tổng các điểm chỉ trong quyền và triển khai ở B18 |
+| `/crm/cash-sessions`, `/{session}`, `/crm/cash-sources` / `CashSessions/Index`, `Show`, `Sources` | Ca/quỹ, nguồn thực nhận phân trang, nguồn đã dùng/còn dùng; cấp tiền giữa ca theo nguồn cùng điểm | Mở quỹ nguyên tử cùng mở ca khi B19 được nghiệm thu, không có endpoint mở quỹ rời. Unique nguồn dùng một lần; B17 nối nguồn từ bàn giao thật |
 | `/crm/payments/collect-debt` / `Payments/CollectDebtForm` | Khách/điểm, dư nợ hiện tại, tiền đưa, phần thu nợ/tiền thừa/giữ lại, version; Preview/Xác nhận | PreviewDebtCollection/CollectDebt; không có dòng hàng/sale_id, không tạo doanh thu hay kho |
 | `/crm/payment-receipts`, `/{receipt}` / `Payments/Receipts/Index`, `Show` | Loại CHECKOUT/DEBT_COLLECTION, khách, người thu, ca, tiền đưa/thừa/giữ lại, cấu phần, nguồn đơn nếu có; link sửa | Phiếu gốc bất biến, các cấu phần cộng đúng tiền giữ lại. Thu tại mua và số dư hiện tại hiển thị riêng |
 
 Màn bán ở mục 4.4 được mở rộng tại B14. Schema payments chỉ bắt đầu sau G-KHO, đăng ký provider/routes/navigation theo profile full; chuyển mode chỉ áp dụng ca mới đủ điều kiện, không đổi ngược lịch sử.
+
+Fund/Open session trả số dư quỹ nên yêu cầu cash.view hiện tại; write còn phải có quyền tương ứng. Replay/lookup không cần giữ quyền write hoặc ca ACTIVE, nhưng vẫn cần quyền read/scope hiện tại. Xác nhận nguồn thực nhận chỉ trả biên nhận của chính lệnh nên cho cash.view hoặc quyền xác nhận nguồn còn hiệu lực. Audit tiền kiểm thêm quyền tài chính theo nguồn; quyền quản trị và quyền xem kho không tự mở before/after chứa tiền.
 
 ### 4.10 B15 — yêu cầu sửa thu và sửa nhầm khách
 
@@ -461,7 +465,7 @@ npm run build
 
 Từ B13, job full dùng database thử riêng, đặt `CRM_SCHEMA_PROFILE=full`, migrate core rồi payments và chạy lại Unit/Core/CoreConcurrency, sau đó Payments/PaymentsConcurrency. `.env.testing` và phpunit.xml phải cho profile từ job có hiệu lực; thêm smoke assertion profile/schema để không chạy nhầm. Không coi exit code 0 với 0 test là đạt.
 
-B01 đã kiểm chứng Laravel 13 yêu cầu chạy Dusk qua PHPUnit trực tiếp; lệnh Artisan chuyển tiếp `--group` bị từ chối ở bộ thư viện đã khóa. Dùng `bash scripts/browser-test.sh crm-core` hoặc `crm-payments` để chuẩn bị đúng môi trường.
+B01 đã kiểm chứng Laravel 13 yêu cầu chạy Dusk qua PHPUnit trực tiếp; lệnh Artisan chuyển tiếp `--group` bị từ chối ở bộ thư viện đã khóa. Dùng `bash scripts/browser-test.sh crm-core` hoặc `crm-payments` để chuẩn bị đúng môi trường. Trên Windows dùng `scripts/browser-test.ps1 -Group crm-core` với PHP 8.4 qua `CRM_PHP_BINARY`; xem [hướng dẫn Windows](operations.md#chạy-kiểm-thử-trên-windows). Cả hai script giữ database browser riêng và không gọi vào server dev.
 
 Dusk chạy ở checkout/workdir kiểm thử riêng với `.env` chỉ trỏ `marketcrm_browser_test`, APP_ENV=testing, APP_URL `http://127.0.0.1:8001`, profile core hoặc full tương ứng job, mail/gateway fake và storage ảnh thử riêng. Nếu dùng `.env.dusk.local`, tách cả web server/process khỏi phiên dev vì Dusk có cơ chế thay file môi trường tạm thời. API và process chạy browser phải nhìn cùng database test; có assertion tên DB trước seed/reset. [Dusk environment](https://laravel.com/docs/13.x/dusk#environment-handling)
 

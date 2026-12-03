@@ -1,6 +1,6 @@
 @php($prefix = match($kind) {'DISPATCH'=>'transfer-dispatch','RECEIPT'=>'transfer-receipt','INSPECTION'=>'transfer-inspection',default=>'transit-waste'})
 @php($title = match($kind) {'DISPATCH'=>'Xuất chuyển từ điểm gửi','RECEIPT'=>'Kiểm nhận một đợt','INSPECTION'=>'Xác nhận đã kiểm xong cả chuyến',default=>'Ghi hao hụt trong vận chuyển'})
-<div class="mx-auto max-w-7xl space-y-6" dusk="{{ $prefix }}-form" data-crm-dirty="true" data-command-source="{{ $this->getId() }}"
+<div class="min-w-0 w-full space-y-6" dusk="{{ $prefix }}-form" data-crm-dirty="true" data-command-source="{{ $this->getId() }}"
     x-data="{ unresolved: false }" x-on:crm-command-resolved.window="if ($event.detail.source === $el.dataset.commandSource) unresolved = false">
     <a href="{{ route('crm.transfers.show',$transferId) }}" wire:navigate wire:confirm="Rời nội dung chưa xác nhận? Nếu chưa rõ kết quả, hãy tra trước." class="text-sm underline underline-offset-4">← {{ $entry['code'] }}</a>
     <header class="border-b border-zinc-200 pb-6 dark:border-zinc-800"><p class="mb-2 text-sm text-zinc-500">{{ $entry['source_site']['name'] }} → {{ $entry['destination_site']['name'] }}</p><h1 class="text-2xl font-semibold">{{ $title }}</h1></header>

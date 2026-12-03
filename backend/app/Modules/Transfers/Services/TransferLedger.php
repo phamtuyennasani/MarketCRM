@@ -47,6 +47,13 @@ final class TransferLedger
         return [$this->line($shift, $transitLocationId, $lotId, 'SELLABLE', Quantity::of($qty)->negated()->toString())];
     }
 
+    /** @return list<array<string, mixed>> */
+    public function returnReceipt(Shift $shift, string $sourceLocationId, string $transitLocationId, string $lotId, string $qty, string $condition): array
+    {
+        return [$this->line($shift, $transitLocationId, $lotId, 'SELLABLE', Quantity::of($qty)->negated()->toString()),
+            $this->line($shift, $sourceLocationId, $lotId, $condition, $qty)];
+    }
+
     /** @return array<string, mixed> */
     private function line(Shift $shift, string $locationId, string $lotId, string $condition, string $delta): array
     {

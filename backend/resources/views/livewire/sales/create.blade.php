@@ -1,4 +1,4 @@
-<div class="mx-auto max-w-7xl space-y-6" dusk="sales-create" data-crm-dirty="true"
+<div class="min-w-0 w-full space-y-6" dusk="sales-create" data-crm-dirty="true"
     x-data="{ unresolved: false, unresolvedCustomer: false }" data-command-source="{{ $this->getId() }}"
     x-on:crm-command-resolved.window="if ($event.detail.source === $el.dataset.commandSource) unresolved = false"
     x-on:crm-customer-resolved.window="if ($event.detail.source === $el.dataset.commandSource) unresolvedCustomer = false">

@@ -1,8 +1,27 @@
-<div class="mx-auto max-w-5xl space-y-6" dusk="transfer-discrepancy-show">
+<div class="min-w-0 w-full space-y-6" dusk="transfer-discrepancy-show">
     <a href="{{ route('crm.transfer-discrepancies.index') }}" wire:navigate class="text-sm underline underline-offset-4">← Thiếu và thừa cần đối chiếu</a>
     <header class="border-b border-zinc-200 pb-6 dark:border-zinc-800"><p class="text-sm text-zinc-500">{{ $entry['transfer']['source_site']['name'] }} → {{ $entry['transfer']['destination_site']['name'] }}</p><h1 class="mt-2 text-2xl font-semibold">{{ $entry['type']==='SHORT' ? 'Khai báo thiếu' : 'Quan sát thừa chưa xác minh' }}</h1><a class="mt-3 inline-block underline" href="{{ route('crm.transfers.show',$entry['transfer_id']) }}" wire:navigate>{{ $entry['transfer']['code'] }} · Mở toàn bộ phiếu</a></header>
     <dl class="grid gap-5 rounded-lg border border-zinc-200 p-5 sm:grid-cols-3 dark:border-zinc-800"><div><dt class="text-sm text-zinc-500">Kg khai ban đầu</dt><dd class="mt-1 font-mono text-xl">{{ $entry['declared_qty'] }}</dd></div><div><dt class="text-sm text-zinc-500">Kg còn xử lý</dt><dd class="mt-1 font-mono text-xl">{{ $entry['unresolved_qty'] }}</dd></div><div><dt class="text-sm text-zinc-500">Trạng thái</dt><dd class="mt-1">{{ $entry['status']==='OPEN' ? 'Còn cần xác minh' : 'Đã có chứng từ xử lý' }}</dd></div></dl>
     <p class="whitespace-pre-wrap text-sm">{{ $entry['reason'] }}</p>
     @if($entry['type']==='EXCESS')<div class="rounded-lg border border-amber-300 p-4 text-sm"><p>Giữ hàng riêng tại: {{ $entry['observed_location'] }}</p><p class="mt-2">Lượng này chưa thuộc SELLABLE/HOLD hoặc tổng tồn ghi sổ. Khi kiểm kê cần nhận diện và loại trừ đúng lượng quan sát đã chụp tại mốc.</p></div>@else<p class="rounded-lg border border-zinc-200 p-4 text-sm dark:border-zinc-800">Lượng thiếu vẫn ở TRANSIT cho đến khi có nhận bổ sung, nguồn xác nhận nhận trả hoặc chứng từ hao hụt có căn cứ.</p>@endif
-    <section class="space-y-3"><h2 class="text-lg font-semibold">Chứng từ đã giải thích lượng lệch</h2>@forelse($entry['links'] as $link)<div class="rounded-lg border border-zinc-200 p-4 text-sm dark:border-zinc-800"><p>{{ $link['type']==='RECEIVE_ADDITIONAL' ? 'Nhận bổ sung' : 'Hao hụt vận chuyển' }} · {{ $link['qty'] }} kg</p><a href="{{ route('crm.transfers.show',$entry['transfer_id']) }}#{{ $link['type']==='RECEIVE_ADDITIONAL' ? 'receipt-' : 'transit-waste-' }}{{ $link['source_document_id'] }}" wire:navigate class="mt-2 inline-block underline underline-offset-4">Xem chứng từ trên phiếu gốc</a></div>@empty<p class="text-sm text-zinc-500">Chưa có chứng từ xử lý. Mở phiếu gốc để thực hiện bước phù hợp với quyền và ca hiện tại.</p>@endforelse</section>
+    @if($entry['type'] === 'EXCESS' && $entry['status'] === 'OPEN' && in_array(session('crm.site_id'), [$entry['transfer']['source_site']['id'], $entry['transfer']['destination_site']['id']], true) && app(\App\Modules\Identity\Access::class)->allows(auth()->user(), 'transfers.reconcile', session('crm.site_id')))
+        <flux:button :href="route('crm.transfers.compensations.create', $entry['transfer_id'])" wire:navigate variant="primary">Lập hồ sơ đối soát</flux:button>
+    @endif
+    <section class="space-y-3">
+        <h2 class="text-lg font-semibold">Chứng từ đã giải thích lượng lệch</h2>
+        @forelse($entry['links'] as $link)
+            <div class="rounded-lg border border-zinc-200 p-4 text-sm dark:border-zinc-800">
+                <p>{{ match($link['type']) {'RECEIVE_ADDITIONAL'=>'Nhận bổ sung', 'TRANSIT_WASTE'=>'Hao hụt vận chuyển', 'RETURN_TO_SOURCE'=>'Nguồn nhận hàng trả', default=>'Nhận bổ sung sau đối soát'} }} · {{ $link['qty'] }} kg</p>
+                @if($link['compensation_id'])
+                    <a href="{{ route('crm.transfers.compensations.posting', [$entry['transfer_id'], $link['compensation_id'], $link['source_document_id']]) }}" class="mt-2 inline-block underline" wire:navigate>Mở chứng từ nhận bổ sung</a>
+                @elseif($link['resolution_id'])
+                    <a href="{{ route('crm.transfers.returns.show', [$entry['transfer_id'], $link['resolution_id']]) }}" class="mt-2 inline-block underline" wire:navigate>Mở hồ sơ nhận trả về nguồn</a>
+                @else
+                    <a href="{{ route('crm.transfers.show', $entry['transfer_id']) }}#{{ $link['type'] === 'RECEIVE_ADDITIONAL' ? 'receipt-' : 'transit-waste-' }}{{ $link['source_document_id'] }}" class="mt-2 inline-block underline" wire:navigate>Mở chứng từ trên phiếu gốc</a>
+                @endif
+            </div>
+        @empty
+            <p class="text-sm text-zinc-500">Chưa có chứng từ xử lý. Mở phiếu gốc để thực hiện bước phù hợp với quyền và ca hiện tại.</p>
+        @endforelse
+    </section>
 </div>

@@ -1,4 +1,4 @@
-<section class="mx-auto max-w-6xl space-y-6" dusk="catalog-index">
+<section class="min-w-0 w-full space-y-6" dusk="catalog-index">
     <header class="flex flex-wrap items-start justify-between gap-4 border-b border-zinc-200 pb-6 dark:border-zinc-800">
         <div>
             <flux:heading size="xl" level="1">{{ $kind->label() }}</flux:heading>

@@ -10,13 +10,14 @@ use App\Models\SaleItem;
 use App\Models\Shift;
 use App\Models\User;
 use App\Modules\Identity\Access;
+use App\Modules\Payments\Contracts\PaymentInformation;
 use App\Modules\Sales\SalesAccess;
 use App\Modules\Sales\Services\SaleCorrectionState;
 use App\Support\Decimal\Quantity;
 
 final class SaleResource
 {
-    public function __construct(private SalesAccess $reads, private Access $access, private SaleCorrectionState $states) {}
+    public function __construct(private SalesAccess $reads, private Access $access, private SaleCorrectionState $states, private PaymentInformation $payments) {}
 
     /** @param array<string, mixed>|null $state
      * @return array<string, mixed>
@@ -33,7 +34,7 @@ final class SaleResource
             'site_id' => $sale->site_id, 'site' => $sale->site->only(['id', 'code', 'name']),
             'shift_id' => $sale->shift_id, 'business_period_id' => $sale->business_period_id,
             'period' => ['id' => $sale->period->id, 'code' => $sale->period->code, 'label' => $sale->period->label],
-            'operating_mode' => $sale->shift->operating_mode, 'sale_kind' => $sale->sale_kind,
+            'operating_mode' => $sale->shift->operating_mode, 'sale_kind' => $sale->sale_kind, 'payment_status' => $this->payments->saleStatus($sale),
             'seller' => $sale->seller->only(['id', 'name']), 'posted_at' => $sale->posted_at->utc()->format('Y-m-d\TH:i:s.u\Z'),
             'total_qty' => $sale->total_qty, 'total_amount' => $sale->total_amount, 'notes' => $sale->notes,
             'display_status' => $state['is_voided'] ? 'VOIDED' : ($state['returned_qty'] === '0.000' ? 'POSTED' : ($remaining ? 'PARTIALLY_RETURNED' : 'FULLY_RETURNED')),

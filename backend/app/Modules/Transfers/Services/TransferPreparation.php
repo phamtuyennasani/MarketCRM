@@ -126,7 +126,8 @@ final class TransferPreparation
                     throw ValidationException::withMessages(['discrepancy_id' => 'Chọn chênh thiếu đang mở của đúng dòng chuyển.']);
                 }
                 $qty = Quantity::of($data['qty']);
-                if ($qty->compareTo(Quantity::of($line['free_qty'])) > 0 || $qty->compareTo(Quantity::of($discrepancy->unresolved_qty)) > 0) {
+                $unreservedShort = Quantity::of($discrepancy->unresolved_qty)->minus(Quantity::of($state['reserved_by_discrepancy'][$discrepancy->id] ?? '0'));
+                if ($qty->compareTo(Quantity::of($line['free_qty'])) > 0 || $qty->compareTo($unreservedShort) > 0) {
                     throw new DomainError('TRANSFER_FREE_QTY_EXCEEDED', 'Hao hụt không được vượt TRANSIT tự do hoặc phần thiếu chưa xử lý.');
                 }
                 $reason = Reason::on($connection)->whereKey($data['reason_id'])->when($lock, fn ($query) => $query->lockForUpdate())->first();

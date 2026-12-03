@@ -21,7 +21,6 @@ use App\Support\Clock\BusinessCalendar;
 use App\Support\Clock\Clock;
 use Carbon\CarbonImmutable;
 use Database\Seeders\PermissionSeeder;
-use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Laravel\Dusk\Browser;
 use PHPUnit\Framework\Attributes\Group;
 use Tests\DuskTestCase;
@@ -30,8 +29,6 @@ use Tests\DuskTestCase;
 #[Group('crm-b05')]
 class ReceivingTest extends DuskTestCase
 {
-    use DatabaseMigrations;
-
     private Site $site;
 
     private User $manager;
@@ -82,6 +79,7 @@ class ReceivingTest extends DuskTestCase
                     .every(input => !!input._x_model && !input.disabled && !input.closest('[inert]'));
             })()
             JS);
+        $this->activateBrowser($browser);
         $browser->driver->executeAsyncScript('const done = arguments[arguments.length - 1]; requestAnimationFrame(() => requestAnimationFrame(done));');
         $browser->driver->takeScreenshot();
     }

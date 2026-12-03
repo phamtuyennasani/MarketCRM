@@ -7,14 +7,78 @@ use Facebook\WebDriver\Chrome\ChromeOptions;
 use Facebook\WebDriver\Remote\DesiredCapabilities;
 use Facebook\WebDriver\Remote\RemoteWebDriver;
 use Illuminate\Contracts\Console\Kernel;
+use Illuminate\Foundation\Testing\DatabaseTruncation;
+use Illuminate\Foundation\Testing\RefreshDatabaseState;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 use Laravel\Dusk\Browser;
 use Laravel\Dusk\TestCase as BaseTestCase;
 use PHPUnit\Framework\Attributes\BeforeClass;
+use Tests\Support\CommittedTestSchemaState;
+use Tests\Support\TestSandboxLease;
+use Tests\Support\TestSchemaLifecycle;
+use Throwable;
 
 abstract class DuskTestCase extends BaseTestCase
 {
+    use DatabaseTruncation;
     use SupportDatabaseSafety;
+
+    // This migration-created singleton is a lock row, not fixture data; its
+    // contents never change and must exist before opening a business period.
+    protected array $exceptTables = ['calendar_locks'];
+
+    protected function beforeTruncatingDatabase(): void
+    {
+        $identity = TestSandboxLease::acquire()['key'];
+        if (CommittedTestSchemaState::needsRebuild($identity, (string) config('crm.schema_profile'), RefreshDatabaseState::$migrated)) {
+            RefreshDatabaseState::$migrated = false;
+            static::$allTables = [];
+        }
+    }
+
+    protected function truncateDatabaseTables(): void
+    {
+        $this->beforeTruncatingDatabase();
+        $identity = TestSandboxLease::acquire()['key'];
+        try {
+            if (! RefreshDatabaseState::$migrated) {
+                TestSchemaLifecycle::invalidate($identity);
+                $this->artisan('migrate:fresh', $this->migrateFreshUsing())->assertSuccessful();
+                $this->app[Kernel::class]->setArtisan(null);
+                $connection = DB::connection();
+                TestSandboxLease::verifyOwned($connection);
+                CommittedTestSchemaState::markReady($identity, (string) config('crm.schema_profile'),
+                    $connection->getSchemaBuilder()->getTableListing(schemaQualified: false), CommittedTestSchemaState::generation($identity));
+                RefreshDatabaseState::$migrated = true;
+
+                return;
+            }
+            $this->truncateTablesForAllConnections();
+            if ($seeder = $this->seeder()) {
+                $this->artisan('db:seed', ['--class' => $seeder])->assertSuccessful();
+            } elseif ($this->shouldSeed()) {
+                $this->artisan('db:seed')->assertSuccessful();
+            }
+            $this->afterTruncatingDatabase();
+        } catch (Throwable $error) {
+            TestSchemaLifecycle::invalidate($identity);
+            static::$allTables = [];
+            throw $error;
+        }
+    }
+
+    protected function truncateTablesForAllConnections(): void
+    {
+        foreach ($this->connectionsToTruncate() as $name) {
+            $connection = DB::connection($name);
+            TestSandboxLease::acquire($connection);
+            TestSchemaLifecycle::cleanFixtures($connection, fn () => $this->truncateTablesForConnection($connection, $name));
+            if ($connection->table('calendar_locks')->count() !== 1 || (int) $connection->table('calendar_locks')->value('id') !== 1) {
+                throw new \LogicException('Browser cleanup must preserve the calendar singleton.');
+            }
+        }
+    }
 
     public function createApplication()
     {
@@ -105,8 +169,9 @@ abstract class DuskTestCase extends BaseTestCase
 
     protected function activateBrowser(Browser $browser): void
     {
-        // Activate the current page before native input, including when returning
-        // to one of two browser sessions. DOM focus alone does not activate a tab.
+        // Activate the current page after navigation and before native input,
+        // including when returning to one of two browser sessions. DOM focus
+        // alone does not activate the browser's input target.
         $browser->driver->switchTo()->window($browser->driver->getWindowHandle());
         (new ChromeDevToolsDriver($browser->driver))->execute('Page.bringToFront');
         $browser->waitUntil('document.hasFocus() && document.visibilityState === "visible"');
@@ -136,7 +201,7 @@ abstract class DuskTestCase extends BaseTestCase
                 $snapshot['headless'] = ! $this->hasHeadlessDisabled();
                 $snapshot['browser_version'] = $browser->driver->getCapabilities()->getCapability('browserVersion');
                 file_put_contents($directory.'/'.$this->getCallerName().'-'.$index.'-'.$stage.'.json', json_encode($snapshot, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR));
-            } catch (\Throwable $error) {
+            } catch (Throwable $error) {
                 file_put_contents($directory.'/'.$this->getCallerName().'-'.$index.'-'.$stage.'.json', json_encode(['diagnostic_error' => $error->getMessage()], JSON_THROW_ON_ERROR));
             }
         }

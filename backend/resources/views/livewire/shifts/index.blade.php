@@ -1,5 +1,5 @@
 @php($statuses=['OPEN'=>'Đang mở','COUNTING'=>'Đang kiểm kê','CLOSED'=>'Đã chốt'])
-<div class="mx-auto max-w-7xl space-y-6" dusk="shifts-index">
+<div class="min-w-0 w-full space-y-6" dusk="shifts-index">
     <header class="flex flex-wrap items-start justify-between gap-4 border-b border-zinc-200 pb-6 dark:border-zinc-800"><div><p class="mb-2 text-sm text-zinc-500">Vận hành tại điểm</p><h1 class="text-2xl font-semibold">Ca làm việc</h1><p class="mt-2 text-sm text-zinc-500">Mỗi điểm chỉ có một ca đang mở hoặc kiểm kê. Ca giữ nguyên kỳ kể cả qua nửa đêm.</p></div>@if($sites->isNotEmpty())<flux:button variant="primary" wire:click="openForm" dusk="shift-open">Mở ca</flux:button>@endif</header>
     @include('livewire.shifts.messages')
     @if($formOpen)<form wire:submit="save" class="space-y-4 rounded-lg border border-zinc-200 p-5 dark:border-zinc-800" dusk="shift-form" data-crm-dirty="true"><h2 class="text-lg font-semibold">Mở ca tại điểm</h2>

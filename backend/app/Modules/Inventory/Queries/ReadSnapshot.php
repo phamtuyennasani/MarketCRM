@@ -4,6 +4,7 @@ namespace App\Modules\Inventory\Queries;
 
 use Closure;
 use Illuminate\Database\Connection;
+use Illuminate\Database\Connectors\MySqlConnector;
 use Illuminate\Database\DatabaseManager;
 use LogicException;
 
@@ -24,8 +25,20 @@ final class ReadSnapshot
             throw new LogicException('Inventory reads require their own report snapshot on the same database.');
         }
 
-        // mysql_report uses REPEATABLE READ. Count, rows and related values share
-        // the snapshot established by the first SELECT; no write uses this connection.
+        // Only the named report connection gets this transaction implementation.
+        // Laravel still owns its level/retry bookkeeping, so a lost connection
+        // cannot silently reconnect and continue a report outside its snapshot.
+        if (! $connection instanceof ReadSnapshotConnection) {
+            $this->database->extend('mysql_report', static function (array $config, string $name): ReadSnapshotConnection {
+                $config['name'] = $name;
+
+                return new ReadSnapshotConnection(fn () => (new MySqlConnector)->connect($config),
+                    $config['database'], $config['prefix'] ?? '', $config);
+            });
+            $this->database->purge('mysql_report');
+            $connection = $this->database->connection('mysql_report');
+        }
+
         return $connection->transaction(fn () => $read($connection), 1);
     }
 }

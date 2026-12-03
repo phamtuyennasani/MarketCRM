@@ -1,0 +1,357 @@
+{
+    "schema_version": 1,
+    "run_id": "b12-v1-two-sites-20261203-r2",
+    "test_id": "Tests\\Browser\\Core\\TransferReturnsTest::test_two_endpoint_operators_reserve_one_kg_and_source_weighs_point_four_then_point_six_without_duplication",
+    "phase": "existing_reconcile_command_finished_before_test_teardown",
+    "collector_status": "PASS",
+    "test_status_at_capture": "AWAITING_TERMINAL_JUNIT",
+    "run_started_at_utc": "2026-12-02T19:59:21Z",
+    "captured_at_utc": "2026-12-02T20:01:32Z",
+    "capture_finished_at_utc": "2026-12-02T20:01:32Z",
+    "checked_by": "Codex automated technical verification",
+    "human_pilot_signoff": false,
+    "runtime": {
+        "database": "marketcrm_browser_test",
+        "profile": "core",
+        "server_version": "9.6.0",
+        "native_foreign_keys": true,
+        "foreign_key_checks": true
+    },
+    "source_sha256": {
+        "return_test": "3485109fd152148a8c493da704db1dda26724e5640eb569ae336142d0a2c4b53",
+        "fixture": "f6ff3ce73b77fe2b0db12afc0c5605bacb606f4c719696b6e9ccdd2f3a552a7d",
+        "dusk_harness": "b4fec13f29f6193652971e1c7f7aedf2e2d6c8a06ef8d46725c21a4f8385ded0",
+        "collector": "5775f7bae11de9fecdecad572e3f11f2ef996d4c1cae3de6a9fffb16f948b714",
+        "bootstrap": "fa50dfc063c94e747cede89329619c21ddf3e9cfb9824d8fac2de6544ef4c005"
+    },
+    "reconciliation": {
+        "command": "crm:reconcile-inventory",
+        "exit_code": 0,
+        "capture_before_teardown": true
+    },
+    "read_only_capture": {
+        "before": {
+            "stock_events": {
+                "count": 6,
+                "sha256": "fb7f6118a603d7657d3c252e6e8c5a9ac475653e6c100ba1b62ab927f9ea8b96"
+            },
+            "stock_movements": {
+                "count": 10,
+                "sha256": "4ff592506007cc433c1cb1caa0942778512dd328069b52967acce86e8bedcca6"
+            },
+            "stock_balances": {
+                "count": 5,
+                "sha256": "af6f9cb9a4e6df7e99242915f48680c2aa8eac9edbf37b2de070126c080a9042"
+            }
+        },
+        "after": {
+            "stock_events": {
+                "count": 6,
+                "sha256": "fb7f6118a603d7657d3c252e6e8c5a9ac475653e6c100ba1b62ab927f9ea8b96"
+            },
+            "stock_movements": {
+                "count": 10,
+                "sha256": "4ff592506007cc433c1cb1caa0942778512dd328069b52967acce86e8bedcca6"
+            },
+            "stock_balances": {
+                "count": 5,
+                "sha256": "af6f9cb9a4e6df7e99242915f48680c2aa8eac9edbf37b2de070126c080a9042"
+            }
+        },
+        "unchanged": true
+    },
+    "snapshot": {
+        "actors": {
+            "source_operator": {
+                "id": "01a23858-a2ae-7241-abb1-2ff047537392",
+                "fixture_name": "Nguồn nhận hàng trả",
+                "roles": [
+                    "manager"
+                ],
+                "assigned_site_ids": [
+                    "01a23858-9f25-7c93-b433-fd4566c48dff"
+                ]
+            },
+            "destination_operator": {
+                "id": "01a23858-a2d8-70d4-920a-a6ba9725ac89",
+                "fixture_name": "Đích giao hàng trả",
+                "roles": [
+                    "manager"
+                ],
+                "assigned_site_ids": [
+                    "01a23858-a04b-73e7-8830-8c3efeb6d1a8"
+                ]
+            },
+            "setup_actor": {
+                "id": "01a23858-9f34-7f53-9da3-53c5d5fe354b",
+                "fixture_name": "Người bán FIFO",
+                "roles": [
+                    "manager"
+                ],
+                "assigned_site_ids": [
+                    "01a23858-9f25-7c93-b433-fd4566c48dff",
+                    "01a23858-a04b-73e7-8830-8c3efeb6d1a8"
+                ]
+            }
+        },
+        "sites": [
+            {
+                "id": "01a23858-9f25-7c93-b433-fd4566c48dff",
+                "code": "WEB-FIFO",
+                "name": "Điểm bán FIFO trình duyệt"
+            },
+            {
+                "id": "01a23858-a04b-73e7-8830-8c3efeb6d1a8",
+                "code": "WEB-RETURN-DEST",
+                "name": "Điểm lập trả nguồn"
+            }
+        ],
+        "lots": [
+            {
+                "id": "01a23858-9fcf-71fb-8a35-5fda3c96f137",
+                "code": "WEB-FIFO-A",
+                "product_id": "01a23858-9f57-734b-bec5-64e5b7811c60",
+                "product_code": "WEB-FIFO-RAU",
+                "fifo_at": "2026-11-30T20:01:01.797961Z"
+            },
+            {
+                "id": "01a23858-9fd7-7953-a118-0dc80d02aed5",
+                "code": "WEB-FIFO-B",
+                "product_id": "01a23858-9f57-734b-bec5-64e5b7811c60",
+                "product_code": "WEB-FIFO-RAU",
+                "fifo_at": "2026-12-01T20:01:01.797980Z"
+            }
+        ],
+        "shifts": [
+            {
+                "id": "01a23858-a03f-7845-a95f-520fa5ed4114",
+                "site_id": "01a23858-9f25-7c93-b433-fd4566c48dff",
+                "business_period_id": "01a23858-a010-7c5e-b735-1a79421fbb4f",
+                "operating_mode": "STOCK_ONLY",
+                "status": "OPEN",
+                "responsible_user_id": "01a23858-9f34-7f53-9da3-53c5d5fe354b"
+            },
+            {
+                "id": "01a23858-a0a7-74bc-b301-78d3c37cf033",
+                "site_id": "01a23858-a04b-73e7-8830-8c3efeb6d1a8",
+                "business_period_id": "01a23858-a010-7c5e-b735-1a79421fbb4f",
+                "operating_mode": "STOCK_ONLY",
+                "status": "OPEN",
+                "responsible_user_id": "01a23858-9f34-7f53-9da3-53c5d5fe354b"
+            }
+        ],
+        "business_periods": [
+            {
+                "id": "01a23858-a010-7c5e-b735-1a79421fbb4f",
+                "label": "03/12/2026 → 04/12/2026",
+                "start_date": "2026-12-03",
+                "end_date": "2026-12-04"
+            }
+        ],
+        "setup_actions": {
+            "scope": "Real domain actions in fixture setup; not claimed as native CRM steps.",
+            "transfer": {
+                "id": "01a23858-a0c7-764d-a4b3-a86964e6bb8b",
+                "code": "DC-20261203-A638D752FB3A",
+                "source_site_id": "01a23858-9f25-7c93-b433-fd4566c48dff",
+                "destination_site_id": "01a23858-a04b-73e7-8830-8c3efeb6d1a8",
+                "status": "COMPLETED",
+                "version": 6,
+                "created_by": "01a23858-9f34-7f53-9da3-53c5d5fe354b",
+                "dispatch_shift_id": "01a23858-a03f-7845-a95f-520fa5ed4114",
+                "dispatch_business_period_id": "01a23858-a010-7c5e-b735-1a79421fbb4f",
+                "dispatched_by": "01a23858-9f34-7f53-9da3-53c5d5fe354b"
+            },
+            "transfer_lines": [
+                {
+                    "id": "01a23858-a0cb-7c7a-854c-bc3876acc9c2",
+                    "transfer_id": "01a23858-a0c7-764d-a4b3-a86964e6bb8b",
+                    "lot_id": "01a23858-9fd7-7953-a118-0dc80d02aed5",
+                    "product_id": "01a23858-9f57-734b-bec5-64e5b7811c60",
+                    "planned_qty": "20.000",
+                    "dispatched_qty": "20.000"
+                }
+            ],
+            "destination_receipt": {
+                "id": "01a23858-a21c-7578-8759-25453046026c",
+                "code": "NC-20261203-6DCD28A47146",
+                "receipt_ref": "web-return-destination-19",
+                "site_id": "01a23858-a04b-73e7-8830-8c3efeb6d1a8",
+                "shift_id": "01a23858-a0a7-74bc-b301-78d3c37cf033",
+                "business_period_id": "01a23858-a010-7c5e-b735-1a79421fbb4f",
+                "posted_by": "01a23858-9f34-7f53-9da3-53c5d5fe354b",
+                "total_declared_qty": "19.000",
+                "total_accepted_qty": "19.000",
+                "total_excess_qty": "0.000"
+            }
+        },
+        "native_crm_actions": {
+            "scope": "Two independent authenticated browser sessions and site-assigned operators.",
+            "return_resolution": {
+                "id": "01a23858-cbea-71ba-afd9-0841828126bd",
+                "code": "TR-20261203-259AC06245FB",
+                "transfer_id": "01a23858-a0c7-764d-a4b3-a86964e6bb8b",
+                "transfer_line_id": "01a23858-a0cb-7c7a-854c-bc3876acc9c2",
+                "discrepancy_id": "01a23858-a256-74c4-9077-a78dd542dcf3",
+                "lot_id": "01a23858-9fd7-7953-a118-0dc80d02aed5",
+                "source_site_id": "01a23858-9f25-7c93-b433-fd4566c48dff",
+                "destination_site_id": "01a23858-a04b-73e7-8830-8c3efeb6d1a8",
+                "site_id": "01a23858-a04b-73e7-8830-8c3efeb6d1a8",
+                "shift_id": "01a23858-a0a7-74bc-b301-78d3c37cf033",
+                "business_period_id": "01a23858-a010-7c5e-b735-1a79421fbb4f",
+                "qty": "1.000",
+                "received_qty": "1.000",
+                "reserved_qty": "0.000",
+                "released_qty": "0.000",
+                "status": "RECEIVED",
+                "version": 3,
+                "created_by": "01a23858-a2d8-70d4-920a-a6ba9725ac89"
+            },
+            "source_receipts": [
+                {
+                    "id": "01a23858-f82f-79f3-bbd4-dc6c83747fc2",
+                    "code": "NTR-20261202-CD7EB3E3CEEC",
+                    "receipt_ref": "2112ac0b-a1f0-4700-8ecd-fd5bb433bd6f",
+                    "resolution_id": "01a23858-cbea-71ba-afd9-0841828126bd",
+                    "transfer_id": "01a23858-a0c7-764d-a4b3-a86964e6bb8b",
+                    "site_id": "01a23858-9f25-7c93-b433-fd4566c48dff",
+                    "shift_id": "01a23858-a03f-7845-a95f-520fa5ed4114",
+                    "business_period_id": "01a23858-a010-7c5e-b735-1a79421fbb4f",
+                    "qty": "0.400",
+                    "condition": "SELLABLE",
+                    "status": "POSTED",
+                    "created_by": "01a23858-a2ae-7241-abb1-2ff047537392",
+                    "posted_by": "01a23858-a2ae-7241-abb1-2ff047537392",
+                    "version": 1
+                },
+                {
+                    "id": "01a23859-11d9-7a18-a209-9e19f62f60d3",
+                    "code": "NTR-20261202-C2F8DB714D15",
+                    "receipt_ref": "9000b45c-855b-4292-8831-409e9d6ef8f9",
+                    "resolution_id": "01a23858-cbea-71ba-afd9-0841828126bd",
+                    "transfer_id": "01a23858-a0c7-764d-a4b3-a86964e6bb8b",
+                    "site_id": "01a23858-9f25-7c93-b433-fd4566c48dff",
+                    "shift_id": "01a23858-a03f-7845-a95f-520fa5ed4114",
+                    "business_period_id": "01a23858-a010-7c5e-b735-1a79421fbb4f",
+                    "qty": "0.600",
+                    "condition": "HOLD",
+                    "status": "POSTED",
+                    "created_by": "01a23858-a2ae-7241-abb1-2ff047537392",
+                    "posted_by": "01a23858-a2ae-7241-abb1-2ff047537392",
+                    "version": 1
+                }
+            ]
+        },
+        "stock_events": [
+            {
+                "id": "01a23858-9ff2-7b3b-b174-b04c549d1074",
+                "type": "OPENING",
+                "source_document_type": "OPENING",
+                "source_document_id": "01a23858-9f8d-72ac-bca4-62204eea7e09",
+                "actor_id": "01a23858-9f34-7f53-9da3-53c5d5fe354b",
+                "posted_at": "2026-12-02 20:01:01.938415"
+            },
+            {
+                "id": "01a23858-a08e-7b9d-b61a-fd96026a5ca4",
+                "type": "OPENING",
+                "source_document_type": "OPENING",
+                "source_document_id": "01a23858-a06a-7747-bfd3-11f4014c9a30",
+                "actor_id": "01a23858-9f34-7f53-9da3-53c5d5fe354b",
+                "posted_at": "2026-12-02 20:01:02.094542"
+            },
+            {
+                "id": "01a23858-a194-7974-974e-5cd2e039ec85",
+                "type": "TRANSFER_DISPATCH",
+                "source_document_type": "TRANSFER",
+                "source_document_id": "01a23858-a0c7-764d-a4b3-a86964e6bb8b",
+                "actor_id": "01a23858-9f34-7f53-9da3-53c5d5fe354b",
+                "posted_at": "2026-12-02 20:01:02.356403"
+            },
+            {
+                "id": "01a23858-a243-7b5c-8814-dbff42162110",
+                "type": "TRANSFER_RECEIPT",
+                "source_document_type": "TRANSFER_RECEIPT",
+                "source_document_id": "01a23858-a21c-7578-8759-25453046026c",
+                "actor_id": "01a23858-9f34-7f53-9da3-53c5d5fe354b",
+                "posted_at": "2026-12-02 20:01:02.531514"
+            },
+            {
+                "id": "01a23858-f85c-7fba-a145-8c82e7171903",
+                "type": "TRANSFER_RETURN_RECEIPT",
+                "source_document_type": "TRANSFER_RETURN_RECEIPT",
+                "source_document_id": "01a23858-f82f-79f3-bbd4-dc6c83747fc2",
+                "actor_id": "01a23858-a2ae-7241-abb1-2ff047537392",
+                "posted_at": "2026-12-02 20:01:24.572649"
+            },
+            {
+                "id": "01a23859-1206-79ce-869e-0420d3c08f21",
+                "type": "TRANSFER_RETURN_RECEIPT",
+                "source_document_type": "TRANSFER_RETURN_RECEIPT",
+                "source_document_id": "01a23859-11d9-7a18-a209-9e19f62f60d3",
+                "actor_id": "01a23858-a2ae-7241-abb1-2ff047537392",
+                "posted_at": "2026-12-02 20:01:31.142386"
+            }
+        ],
+        "balances": [
+            {
+                "id": "01a23858-9ff7-7f70-a7e3-887ca34e38d5",
+                "location_id": "01a23858-9fca-7f22-b273-27916e2319ca",
+                "lot_id": "01a23858-9fcf-71fb-8a35-5fda3c96f137",
+                "condition": "SELLABLE",
+                "qty": "8.000",
+                "version": 1,
+                "site_id": "01a23858-9f25-7c93-b433-fd4566c48dff",
+                "location_type": "SITE"
+            },
+            {
+                "id": "01a23859-1209-7d95-bdc1-2ab12c5957bf",
+                "location_id": "01a23858-9fca-7f22-b273-27916e2319ca",
+                "lot_id": "01a23858-9fd7-7953-a118-0dc80d02aed5",
+                "condition": "HOLD",
+                "qty": "0.600",
+                "version": 1,
+                "site_id": "01a23858-9f25-7c93-b433-fd4566c48dff",
+                "location_type": "SITE"
+            },
+            {
+                "id": "01a23858-9ff8-792b-878d-8b47e80515ef",
+                "location_id": "01a23858-9fca-7f22-b273-27916e2319ca",
+                "lot_id": "01a23858-9fd7-7953-a118-0dc80d02aed5",
+                "condition": "SELLABLE",
+                "qty": "10.400",
+                "version": 3,
+                "site_id": "01a23858-9f25-7c93-b433-fd4566c48dff",
+                "location_type": "SITE"
+            },
+            {
+                "id": "01a23858-a245-7dfb-9ba8-322d8fe38875",
+                "location_id": "01a23858-a083-7c51-8fc0-b85d057f5ed0",
+                "lot_id": "01a23858-9fd7-7953-a118-0dc80d02aed5",
+                "condition": "SELLABLE",
+                "qty": "19.000",
+                "version": 1,
+                "site_id": "01a23858-a04b-73e7-8830-8c3efeb6d1a8",
+                "location_type": "SITE"
+            },
+            {
+                "id": "01a23858-a197-7978-90e9-5870837d5fc2",
+                "location_id": "01a23858-a183-7d2f-b5e0-5d690c6311ff",
+                "lot_id": "01a23858-9fd7-7953-a118-0dc80d02aed5",
+                "condition": "SELLABLE",
+                "qty": "0.000",
+                "version": 4,
+                "site_id": null,
+                "location_type": "TRANSIT"
+            }
+        ],
+        "final_transferred_lot_qty": {
+            "source_sellable": "10.400",
+            "source_hold": "0.600",
+            "destination_sellable": "19.000",
+            "transit": "0.000",
+            "reserved": "0.000",
+            "returned": "1.000"
+        },
+        "total_fixture_product_qty": "38.000"
+    }
+}

@@ -25,11 +25,14 @@ use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Illuminate\Foundation\Testing\TestCase;
 use Illuminate\Support\Facades\Artisan;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Tests\Support\UsesGuardedDatabaseMigrations;
 use Tests\Unit\Shared\FrozenClock;
 
 class ReceiveGoodsConcurrencyTest extends TestCase
 {
-    use DatabaseMigrations;
+    use DatabaseMigrations, UsesGuardedDatabaseMigrations {
+        UsesGuardedDatabaseMigrations::runDatabaseMigrations insteadof DatabaseMigrations;
+    }
 
     private User $actor;
 

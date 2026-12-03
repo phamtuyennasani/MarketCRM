@@ -1,0 +1,80 @@
+{
+  "format_version": 1,
+  "profile": "core",
+  "runtime": {
+    "php_binary": "W:/PhuocCho/.runtime/php84/php.exe",
+    "mysql_binary": "C:/Users/Admin/AppData/Local/Programs/FlyEnv-Data/app/mysql-9.6.0/mysql-9.6.0-winx64/bin/mysql.exe",
+    "mysqldump_binary": "C:/Users/Admin/AppData/Local/Programs/FlyEnv-Data/app/mysql-9.6.0/mysql-9.6.0-winx64/bin/mysqldump.exe",
+    "expected_mysql_version": "9.6.0"
+  },
+  "source": {
+    "purpose": "isolated_fixture",
+    "env_file": "W:/PhuocCho/.runtime/b12/source/source.env",
+    "database": {
+      "host": "127.0.0.1",
+      "port": 3306,
+      "name": "marketcrm_b12_source_test",
+      "account": "marketcrm_b12_source@localhost"
+    },
+    "private_storage_root": "W:/PhuocCho/.runtime/b12/source-private"
+  },
+  "target": {
+    "env_file": "W:/PhuocCho/.runtime/b12/target/restore.env",
+    "database": {
+      "host": "127.0.0.1",
+      "port": 3306,
+      "name": "marketcrm_b12_restore_test",
+      "account": "marketcrm_b12_restore@localhost"
+    },
+    "private_storage_root": "W:/PhuocCho/.runtime/b12/restore-private",
+    "loopback_base_url": "http://127.0.0.1:8002"
+  },
+  "paths": {
+    "bundle_parent": "W:/PhuocCho/.runtime/b12/bundles",
+    "work_parent": "W:/PhuocCho/.runtime/b12/work",
+    "secret_bundle_parent": "W:/PhuocCho/.runtime/b12/keys",
+    "evidence_parent": "W:/PhuocCho/.runtime/b12/evidence"
+  },
+  "guards": {
+    "allowed_source_databases": [
+      "marketcrm_b12_source_test"
+    ],
+    "allowed_target_databases": [
+      "marketcrm_b12_restore_test"
+    ],
+    "denied_target_databases": [
+      "marketcrm_dev",
+      "marketcrm_test",
+      "marketcrm_browser_test",
+      "marketcrm_cc_test",
+      "mysql",
+      "sys",
+      "performance_schema",
+      "information_schema"
+    ],
+    "allow_reset_owned_target": false,
+    "require_empty_target": true,
+    "require_no_symlinks": true
+  },
+  "services": {
+    "adapter": "owned_local_processes",
+    "state_file": "W:/PhuocCho/.runtime/b12/services.json",
+    "drain_timeout_seconds": 180,
+    "restore_network": "loopback_only",
+    "push_gateway": "disabled"
+  },
+  "proof": {
+    "fixture_manifest": "W:/PhuocCho/.runtime/b12/expected-fixture.json",
+    "require_attachment_purposes": [
+      "PRODUCT_IMAGE",
+      "GOODS_RECEIPT_IMAGE",
+      "WASTE_IMAGE",
+      "STOCK_COUNT_IMAGE",
+      "STOCK_CONDITION_IMAGE",
+      "SALE_RETURN_IMAGE"
+    ],
+    "require_encrypted_fid": true,
+    "require_two_sites": true,
+    "require_two_actors": true
+  }
+}

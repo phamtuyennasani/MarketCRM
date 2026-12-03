@@ -1,0 +1,232 @@
+{
+  "format_version": 1,
+  "status": "ORACLE_ONLY_NOT_IMPLEMENTED",
+  "currency": "VND",
+  "money_precision": 20,
+  "money_scale": 0,
+  "max_money": "99999999999999999999",
+  "scope": "B14 business oracle authored as literal inputs and expected outputs; no calculator, endpoint, test result or gate claim.",
+  "assumptions": [
+    "D is the READY account balance at this site immediately before the command; debt at another site is excluded.",
+    "S is the sale total already confirmed after group rounding; standalone collection has S=null and never creates a sale.",
+    "P is the cash tendered; all monetary inputs and outputs are exact integer strings.",
+    "For retail D=0 is a calculation convention; there is no customer-site account or receivable entry.",
+    "The site, shift and cash session are otherwise valid and OPEN STOCK_AND_CASH; relevant ACL, versions and stock are valid.",
+    "Zero receipt components are omitted; every positive retained amount produces one receipt and one cash event.",
+    "Every checkout has one immutable settlement snapshot, including unpaid and zero-total sales.",
+    "NO_COLLECTION is a business outcome with no receipt, ledger or cash event; its HTTP status is intentionally not specified.",
+    "Error categories are independent oracle labels, not published API error codes; rejected commands leave all business records unchanged."
+  ],
+  "valid_vectors": [
+    {
+      "id": "wholesale_p0",
+      "operation": "CHECKOUT",
+      "sale_kind": "WHOLESALE",
+      "inputs": {"D": "1000000", "S": "400000", "P": "0", "cash_before": "0"},
+      "expected": {"outcome": "POST", "paid_at_checkout": "0", "debt_added_at_checkout": "400000", "debt_collection_amount": "0", "change_amount": "0", "retained_amount": "0", "debt_after": "1400000", "cash_after": "0", "payment_status_at_checkout": "UNPAID", "receipt_kind": null, "receipt_count": 0, "components": [], "receivable_entries": [{"type": "SALE_CREDIT", "signed_amount": "400000"}], "cash_event_count": 0, "settlement_snapshot_count": 1},
+      "reason": "Khách sỉ chưa trả tiền chỉ tăng nợ phần đơn mới và có snapshot UNPAID, không tạo thu tiền 0đ."
+    },
+    {
+      "id": "wholesale_p250k",
+      "operation": "CHECKOUT",
+      "sale_kind": "WHOLESALE",
+      "inputs": {"D": "1000000", "S": "400000", "P": "250000", "cash_before": "0"},
+      "expected": {"outcome": "POST", "paid_at_checkout": "250000", "debt_added_at_checkout": "150000", "debt_collection_amount": "0", "change_amount": "0", "retained_amount": "250000", "debt_after": "1150000", "cash_after": "250000", "payment_status_at_checkout": "PARTIALLY_PAID", "receipt_kind": "CHECKOUT", "receipt_count": 1, "components": [{"kind": "CURRENT_SALE", "amount": "250000"}], "receivable_entries": [{"type": "SALE_CREDIT", "signed_amount": "150000"}], "cash_event_count": 1, "settlement_snapshot_count": 1},
+      "reason": "Toàn bộ250.000đ trả đơn mới, chỉ150.000đ còn thiếu được cộng vào nợ."
+    },
+    {
+      "id": "wholesale_p400k",
+      "operation": "CHECKOUT",
+      "sale_kind": "WHOLESALE",
+      "inputs": {"D": "1000000", "S": "400000", "P": "400000", "cash_before": "0"},
+      "expected": {"outcome": "POST", "paid_at_checkout": "400000", "debt_added_at_checkout": "0", "debt_collection_amount": "0", "change_amount": "0", "retained_amount": "400000", "debt_after": "1000000", "cash_after": "400000", "payment_status_at_checkout": "PAID", "receipt_kind": "CHECKOUT", "receipt_count": 1, "components": [{"kind": "CURRENT_SALE", "amount": "400000"}], "receivable_entries": [], "cash_event_count": 1, "settlement_snapshot_count": 1},
+      "reason": "Thu đủ đúng đơn mới giữ nguyên nợ cũ, không ghi thêm phát sinh công nợ."
+    },
+    {
+      "id": "wholesale_p700k",
+      "operation": "CHECKOUT",
+      "sale_kind": "WHOLESALE",
+      "inputs": {"D": "1000000", "S": "400000", "P": "700000", "cash_before": "0"},
+      "expected": {"outcome": "POST", "paid_at_checkout": "400000", "debt_added_at_checkout": "0", "debt_collection_amount": "300000", "change_amount": "0", "retained_amount": "700000", "debt_after": "700000", "cash_after": "700000", "payment_status_at_checkout": "PAID", "receipt_kind": "CHECKOUT", "receipt_count": 1, "components": [{"kind": "CURRENT_SALE", "amount": "400000"}, {"kind": "DEBT_COLLECTION", "amount": "300000"}], "receivable_entries": [{"type": "DEBT_COLLECTION", "signed_amount": "-300000"}], "cash_event_count": 1, "settlement_snapshot_count": 1},
+      "reason": "Sau400.000đ trả đơn mới,300.000đ còn lại giảm nợ cộng dồn trong cùng một phiếu thu."
+    },
+    {
+      "id": "wholesale_p1500k",
+      "operation": "CHECKOUT",
+      "sale_kind": "WHOLESALE",
+      "inputs": {"D": "1000000", "S": "400000", "P": "1500000", "cash_before": "0"},
+      "expected": {"outcome": "POST", "paid_at_checkout": "400000", "debt_added_at_checkout": "0", "debt_collection_amount": "1000000", "change_amount": "100000", "retained_amount": "1400000", "debt_after": "0", "cash_after": "1400000", "payment_status_at_checkout": "PAID", "receipt_kind": "CHECKOUT", "receipt_count": 1, "components": [{"kind": "CURRENT_SALE", "amount": "400000"}, {"kind": "DEBT_COLLECTION", "amount": "1000000"}], "receivable_entries": [{"type": "DEBT_COLLECTION", "signed_amount": "-1000000"}], "cash_event_count": 1, "settlement_snapshot_count": 1},
+      "reason": "Trả hết đơn và nợ cũ rồi hoàn100.000đ tiền thừa, không tạo số dư trả trước."
+    },
+    {
+      "id": "retail_exact",
+      "operation": "CHECKOUT",
+      "sale_kind": "RETAIL",
+      "inputs": {"D": "0", "S": "400000", "P": "400000", "cash_before": "100000"},
+      "expected": {"outcome": "POST", "paid_at_checkout": "400000", "debt_added_at_checkout": "0", "debt_collection_amount": "0", "change_amount": "0", "retained_amount": "400000", "debt_after": "0", "cash_after": "500000", "payment_status_at_checkout": "PAID", "receipt_kind": "CHECKOUT", "receipt_count": 1, "components": [{"kind": "CURRENT_SALE", "amount": "400000"}], "receivable_entries": [], "cash_event_count": 1, "settlement_snapshot_count": 1},
+      "reason": "Khách lẻ trả đủ từng đơn và không có tài khoản hay phát sinh nợ."
+    },
+    {
+      "id": "retail_excess",
+      "operation": "CHECKOUT",
+      "sale_kind": "RETAIL",
+      "inputs": {"D": "0", "S": "400000", "P": "500000", "cash_before": "100000"},
+      "expected": {"outcome": "POST", "paid_at_checkout": "400000", "debt_added_at_checkout": "0", "debt_collection_amount": "0", "change_amount": "100000", "retained_amount": "400000", "debt_after": "0", "cash_after": "500000", "payment_status_at_checkout": "PAID", "receipt_kind": "CHECKOUT", "receipt_count": 1, "components": [{"kind": "CURRENT_SALE", "amount": "400000"}], "receivable_entries": [], "cash_event_count": 1, "settlement_snapshot_count": 1},
+      "reason": "Quỹ chỉ tăng400.000đ thực giữ,100.000đ tiền khách đưa dư phải trả lại ngay."
+    },
+    {
+      "id": "standalone_partial",
+      "operation": "DEBT_COLLECTION",
+      "sale_kind": null,
+      "inputs": {"D": "1150000", "S": null, "P": "500000", "cash_before": "100000"},
+      "expected": {"outcome": "POST", "paid_at_checkout": "0", "debt_added_at_checkout": "0", "debt_collection_amount": "500000", "change_amount": "0", "retained_amount": "500000", "debt_after": "650000", "cash_after": "600000", "payment_status_at_checkout": null, "receipt_kind": "DEBT_COLLECTION", "receipt_count": 1, "components": [{"kind": "DEBT_COLLECTION", "amount": "500000"}], "receivable_entries": [{"type": "DEBT_COLLECTION", "signed_amount": "-500000"}], "cash_event_count": 1, "settlement_snapshot_count": 0},
+      "reason": "Thu nợ riêng500.000đ giảm số dư còn650.000đ, không tạo đơn bán hoặc doanh thu."
+    },
+    {
+      "id": "standalone_exact",
+      "operation": "DEBT_COLLECTION",
+      "sale_kind": null,
+      "inputs": {"D": "650000", "S": null, "P": "650000", "cash_before": "0"},
+      "expected": {"outcome": "POST", "paid_at_checkout": "0", "debt_added_at_checkout": "0", "debt_collection_amount": "650000", "change_amount": "0", "retained_amount": "650000", "debt_after": "0", "cash_after": "650000", "payment_status_at_checkout": null, "receipt_kind": "DEBT_COLLECTION", "receipt_count": 1, "components": [{"kind": "DEBT_COLLECTION", "amount": "650000"}], "receivable_entries": [{"type": "DEBT_COLLECTION", "signed_amount": "-650000"}], "cash_event_count": 1, "settlement_snapshot_count": 0},
+      "reason": "Tiền trả đúng toàn bộ số dư chỉ tạo một thu nợ và đưa nợ về0."
+    },
+    {
+      "id": "standalone_excess",
+      "operation": "DEBT_COLLECTION",
+      "sale_kind": null,
+      "inputs": {"D": "650000", "S": null, "P": "700000", "cash_before": "0"},
+      "expected": {"outcome": "POST", "paid_at_checkout": "0", "debt_added_at_checkout": "0", "debt_collection_amount": "650000", "change_amount": "50000", "retained_amount": "650000", "debt_after": "0", "cash_after": "650000", "payment_status_at_checkout": null, "receipt_kind": "DEBT_COLLECTION", "receipt_count": 1, "components": [{"kind": "DEBT_COLLECTION", "amount": "650000"}], "receivable_entries": [{"type": "DEBT_COLLECTION", "signed_amount": "-650000"}], "cash_event_count": 1, "settlement_snapshot_count": 0},
+      "reason": "Chỉ giữ650.000đ tương ứng nợ thực, trả50.000đ thừa và không làm nợ âm."
+    },
+    {
+      "id": "standalone_no_debt",
+      "operation": "DEBT_COLLECTION",
+      "sale_kind": null,
+      "inputs": {"D": "0", "S": null, "P": "50000", "cash_before": "100000"},
+      "expected": {"outcome": "NO_COLLECTION", "paid_at_checkout": "0", "debt_added_at_checkout": "0", "debt_collection_amount": "0", "change_amount": "50000", "retained_amount": "0", "debt_after": "0", "cash_after": "100000", "payment_status_at_checkout": null, "receipt_kind": null, "receipt_count": 0, "components": [], "receivable_entries": [], "cash_event_count": 0, "settlement_snapshot_count": 0},
+      "reason": "Khách không còn nợ thì không có khoản cần thu và không biến tiền đưa thành trả trước hay doanh thu."
+    },
+    {
+      "id": "standalone_zero_tendered",
+      "operation": "DEBT_COLLECTION",
+      "sale_kind": null,
+      "inputs": {"D": "500000", "S": null, "P": "0", "cash_before": "100000"},
+      "expected": {"outcome": "NO_COLLECTION", "paid_at_checkout": "0", "debt_added_at_checkout": "0", "debt_collection_amount": "0", "change_amount": "0", "retained_amount": "0", "debt_after": "500000", "cash_after": "100000", "payment_status_at_checkout": null, "receipt_kind": null, "receipt_count": 0, "components": [], "receivable_entries": [], "cash_event_count": 0, "settlement_snapshot_count": 0},
+      "reason": "Chưa thực nhận tiền thì không phát hành phiếu thu0đ hoặc giảm số dư."
+    },
+    {
+      "id": "wholesale_zero_sale_zero_tendered",
+      "operation": "CHECKOUT",
+      "sale_kind": "WHOLESALE",
+      "inputs": {"D": "1000000", "S": "0", "P": "0", "cash_before": "0"},
+      "expected": {"outcome": "POST", "paid_at_checkout": "0", "debt_added_at_checkout": "0", "debt_collection_amount": "0", "change_amount": "0", "retained_amount": "0", "debt_after": "1000000", "cash_after": "0", "payment_status_at_checkout": "PAID", "receipt_kind": null, "receipt_count": 0, "components": [], "receivable_entries": [], "cash_event_count": 0, "settlement_snapshot_count": 1},
+      "reason": "Đơn tổng0 có snapshot PAID đã biết nhưng không tạo tiền thu0đ và không thay đổi nợ cũ."
+    },
+    {
+      "id": "wholesale_zero_sale_collect_old_debt",
+      "operation": "CHECKOUT",
+      "sale_kind": "WHOLESALE",
+      "inputs": {"D": "1000000", "S": "0", "P": "250000", "cash_before": "100000"},
+      "expected": {"outcome": "POST", "paid_at_checkout": "0", "debt_added_at_checkout": "0", "debt_collection_amount": "250000", "change_amount": "0", "retained_amount": "250000", "debt_after": "750000", "cash_after": "350000", "payment_status_at_checkout": "PAID", "receipt_kind": "CHECKOUT", "receipt_count": 1, "components": [{"kind": "DEBT_COLLECTION", "amount": "250000"}], "receivable_entries": [{"type": "DEBT_COLLECTION", "signed_amount": "-250000"}], "cash_event_count": 1, "settlement_snapshot_count": 1},
+      "reason": "Đơn tổng0 đã trả đủ nên toàn bộ250.000đ được dùng thu nợ cũ, không thêm CURRENT_SALE0."
+    },
+    {
+      "id": "wholesale_zero_sale_no_debt_excess",
+      "operation": "CHECKOUT",
+      "sale_kind": "WHOLESALE",
+      "inputs": {"D": "0", "S": "0", "P": "100000", "cash_before": "100000"},
+      "expected": {"outcome": "POST", "paid_at_checkout": "0", "debt_added_at_checkout": "0", "debt_collection_amount": "0", "change_amount": "100000", "retained_amount": "0", "debt_after": "0", "cash_after": "100000", "payment_status_at_checkout": "PAID", "receipt_kind": null, "receipt_count": 0, "components": [], "receivable_entries": [], "cash_event_count": 0, "settlement_snapshot_count": 1},
+      "reason": "Không có tiền đơn hoặc nợ cần thu thì trả toàn bộ tiền đưa và chỉ lưu snapshot của đơn."
+    },
+    {
+      "id": "retail_zero_sale_zero_tendered",
+      "operation": "CHECKOUT",
+      "sale_kind": "RETAIL",
+      "inputs": {"D": "0", "S": "0", "P": "0", "cash_before": "0"},
+      "expected": {"outcome": "POST", "paid_at_checkout": "0", "debt_added_at_checkout": "0", "debt_collection_amount": "0", "change_amount": "0", "retained_amount": "0", "debt_after": "0", "cash_after": "0", "payment_status_at_checkout": "PAID", "receipt_kind": null, "receipt_count": 0, "components": [], "receivable_entries": [], "cash_event_count": 0, "settlement_snapshot_count": 1},
+      "reason": "Khách lẻ mua đơn tổng0 vẫn PAID tại lúc mua và không cần chứng từ thu giả."
+    },
+    {
+      "id": "retail_zero_sale_excess",
+      "operation": "CHECKOUT",
+      "sale_kind": "RETAIL",
+      "inputs": {"D": "0", "S": "0", "P": "100000", "cash_before": "100000"},
+      "expected": {"outcome": "POST", "paid_at_checkout": "0", "debt_added_at_checkout": "0", "debt_collection_amount": "0", "change_amount": "100000", "retained_amount": "0", "debt_after": "0", "cash_after": "100000", "payment_status_at_checkout": "PAID", "receipt_kind": null, "receipt_count": 0, "components": [], "receivable_entries": [], "cash_event_count": 0, "settlement_snapshot_count": 1},
+      "reason": "Đơn lẻ tổng0 trả lại toàn bộ tiền đưa và không tăng quỹ."
+    },
+    {
+      "id": "boundary_debt_plus_sale_overflows_but_exact_checkout_valid",
+      "operation": "CHECKOUT",
+      "sale_kind": "WHOLESALE",
+      "inputs": {"D": "99999999999999999999", "S": "1", "P": "1", "cash_before": "0"},
+      "expected": {"outcome": "POST", "paid_at_checkout": "1", "debt_added_at_checkout": "0", "debt_collection_amount": "0", "change_amount": "0", "retained_amount": "1", "debt_after": "99999999999999999999", "cash_after": "1", "payment_status_at_checkout": "PAID", "receipt_kind": "CHECKOUT", "receipt_count": 1, "components": [{"kind": "CURRENT_SALE", "amount": "1"}], "receivable_entries": [], "cash_event_count": 1, "settlement_snapshot_count": 1},
+      "reason": "D+S vượt20chữ số nhưng đơn mới trả đủ nên nợ thật không tăng và giao dịch phải hợp lệ."
+    },
+    {
+      "id": "boundary_max_debt_and_max_sale_paid_exactly",
+      "operation": "CHECKOUT",
+      "sale_kind": "WHOLESALE",
+      "inputs": {"D": "99999999999999999999", "S": "99999999999999999999", "P": "99999999999999999999", "cash_before": "0"},
+      "expected": {"outcome": "POST", "paid_at_checkout": "99999999999999999999", "debt_added_at_checkout": "0", "debt_collection_amount": "0", "change_amount": "0", "retained_amount": "99999999999999999999", "debt_after": "99999999999999999999", "cash_after": "99999999999999999999", "payment_status_at_checkout": "PAID", "receipt_kind": "CHECKOUT", "receipt_count": 1, "components": [{"kind": "CURRENT_SALE", "amount": "99999999999999999999"}], "receivable_entries": [], "cash_event_count": 1, "settlement_snapshot_count": 1},
+      "reason": "Hai số D và S đều tối đa nhưng không được ghi debit toàn S trước credit phần đã trả để gây tràn trung gian."
+    },
+    {
+      "id": "boundary_debt_reaches_max_exactly",
+      "operation": "CHECKOUT",
+      "sale_kind": "WHOLESALE",
+      "inputs": {"D": "99999999999999999998", "S": "1", "P": "0", "cash_before": "0"},
+      "expected": {"outcome": "POST", "paid_at_checkout": "0", "debt_added_at_checkout": "1", "debt_collection_amount": "0", "change_amount": "0", "retained_amount": "0", "debt_after": "99999999999999999999", "cash_after": "0", "payment_status_at_checkout": "UNPAID", "receipt_kind": null, "receipt_count": 0, "components": [], "receivable_entries": [{"type": "SALE_CREDIT", "signed_amount": "1"}], "cash_event_count": 0, "settlement_snapshot_count": 1},
+      "reason": "Nợ cuối đúng giới hạn20chữ số được ghi, không từ chối nhầm tại giá trị tối đa hợp lệ."
+    },
+    {
+      "id": "boundary_cash_reaches_max_exactly",
+      "operation": "CHECKOUT",
+      "sale_kind": "RETAIL",
+      "inputs": {"D": "0", "S": "1", "P": "1", "cash_before": "99999999999999999998"},
+      "expected": {"outcome": "POST", "paid_at_checkout": "1", "debt_added_at_checkout": "0", "debt_collection_amount": "0", "change_amount": "0", "retained_amount": "1", "debt_after": "0", "cash_after": "99999999999999999999", "payment_status_at_checkout": "PAID", "receipt_kind": "CHECKOUT", "receipt_count": 1, "components": [{"kind": "CURRENT_SALE", "amount": "1"}], "receivable_entries": [], "cash_event_count": 1, "settlement_snapshot_count": 1},
+      "reason": "Quỹ cuối đúng giới hạn20chữ số vẫn hợp lệ khi chỉ tăng1đ."
+    },
+    {
+      "id": "boundary_zero_sale_collects_max_debt",
+      "operation": "CHECKOUT",
+      "sale_kind": "WHOLESALE",
+      "inputs": {"D": "99999999999999999999", "S": "0", "P": "99999999999999999999", "cash_before": "0"},
+      "expected": {"outcome": "POST", "paid_at_checkout": "0", "debt_added_at_checkout": "0", "debt_collection_amount": "99999999999999999999", "change_amount": "0", "retained_amount": "99999999999999999999", "debt_after": "0", "cash_after": "99999999999999999999", "payment_status_at_checkout": "PAID", "receipt_kind": "CHECKOUT", "receipt_count": 1, "components": [{"kind": "DEBT_COLLECTION", "amount": "99999999999999999999"}], "receivable_entries": [{"type": "DEBT_COLLECTION", "signed_amount": "-99999999999999999999"}], "cash_event_count": 1, "settlement_snapshot_count": 1},
+      "reason": "Toàn bộ số tiền tối đa trả nợ ở đơn tổng0 cần một cấu phần thu nợ và một event quỹ, không có CURRENT_SALE0."
+    }
+  ],
+  "invalid_vectors": [
+    {
+      "id": "retail_underpaid",
+      "operation": "CHECKOUT",
+      "sale_kind": "RETAIL",
+      "inputs": {"D": "0", "S": "400000", "P": "250000", "cash_before": "100000"},
+      "expected_error": {"category": "RETAIL_UNDERPAID", "atomic_no_write": true, "sale_count_delta": 0, "stock_event_count_delta": 0, "receipt_count_delta": 0, "cash_event_count_delta": 0, "receivable_entry_count_delta": 0, "settlement_snapshot_count_delta": 0, "debt_after": "0", "cash_after": "100000"},
+      "reason": "Thiếu150.000đ không được biến thành nợ khách lẻ hoặc chốt một phần đơn và kho."
+    },
+    {
+      "id": "boundary_debt_after_overflow",
+      "operation": "CHECKOUT",
+      "sale_kind": "WHOLESALE",
+      "inputs": {"D": "99999999999999999999", "S": "1", "P": "0", "cash_before": "0"},
+      "expected_error": {"category": "DEBT_BALANCE_LIMIT", "atomic_no_write": true, "unbounded_candidate_debt_after": "100000000000000000000", "sale_count_delta": 0, "stock_event_count_delta": 0, "receipt_count_delta": 0, "cash_event_count_delta": 0, "receivable_entry_count_delta": 0, "settlement_snapshot_count_delta": 0, "debt_after": "99999999999999999999", "cash_after": "0"},
+      "reason": "Nợ cuối thật vượt giới hạn vì phát sinh thêm1đ nên từ chối toàn giao dịch trước mọi ghi sổ."
+    },
+    {
+      "id": "boundary_cash_after_overflow_checkout",
+      "operation": "CHECKOUT",
+      "sale_kind": "RETAIL",
+      "inputs": {"D": "0", "S": "1", "P": "1", "cash_before": "99999999999999999999"},
+      "expected_error": {"category": "CASH_BALANCE_LIMIT", "atomic_no_write": true, "unbounded_candidate_cash_after": "100000000000000000000", "sale_count_delta": 0, "stock_event_count_delta": 0, "receipt_count_delta": 0, "cash_event_count_delta": 0, "receivable_entry_count_delta": 0, "settlement_snapshot_count_delta": 0, "debt_after": "0", "cash_after": "99999999999999999999"},
+      "reason": "Quỹ cuối thật vượt giới hạn phải chặn cả sale và stock, không chỉ bỏ qua cash event."
+    },
+    {
+      "id": "boundary_cash_after_overflow_debt_collection",
+      "operation": "DEBT_COLLECTION",
+      "sale_kind": null,
+      "inputs": {"D": "1", "S": null, "P": "1", "cash_before": "99999999999999999999"},
+      "expected_error": {"category": "CASH_BALANCE_LIMIT", "atomic_no_write": true, "unbounded_candidate_cash_after": "100000000000000000000", "sale_count_delta": 0, "stock_event_count_delta": 0, "receipt_count_delta": 0, "cash_event_count_delta": 0, "receivable_entry_count_delta": 0, "settlement_snapshot_count_delta": 0, "debt_after": "1", "cash_after": "99999999999999999999"},
+      "reason": "Không được giảm1đ nợ khi khoản thu tương ứng không thể ghi nguyên tử vào quỹ đã đầy."
+    }
+  ]
+}
