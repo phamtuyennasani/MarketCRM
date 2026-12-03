@@ -36,6 +36,8 @@ Mỗi bước lưu bằng chứng vào `docs/evidence/Bxx-YYYYMMDD-HHMM.md`, g�
 
 **Triển khai database 04/12/2026:** database đang dùng đã chuyển full, bật thu chi/công nợ,118bảng/29migration; bảo toàn dữ liệu cũ, kiểm tra và backup restore đạt. [Biên bản nâng full](docs/evidence/DATABASE-full-upgrade-20261204.md). Tổng checklist giữ210/278; kết quả CI và app vẫn theo phạm vi riêng.
 
+**CI/CD 04/12/2026:** tạm dừng chạy tự động khi push/PR theo yêu cầu; chỉ giữ chạy thủ công. [Bằng chứng](docs/evidence/CI-paused-20261204.md). Checklist không đổi.
+
 ## 1. Công nghệ và môi trường
 
 **Checkpoint hiện tại 03/12/2026:** Checklist **210/278**, CRM **210/210**. B01–B19 hoàn tất local; **G-KHO và G-CRM DAT**. [Nghiệm thu B19](docs/evidence/B19-crm-acceptance-20261203.md): 139 phần CRM/API đạt, hồi quy core 2.006/full 2.772 ID, browser WEB01–WEB12 đủ 46/46, restore core/full, OpenAPI0.19.0, API handoff và runbook đã kiểm. [Source và lineage](docs/evidence/assets/B19-regression-source-lineage.json) xác định đúng các lượt/target; không cộng trùng ID. Điểm tiếp theo **B20.01**; Flutter **0/68**, G-APP chưa đạt. Tiền thực mặc định tắt; database dev không migrate/reset/seed. [Tiến độ](docs/implementation-progress.md).

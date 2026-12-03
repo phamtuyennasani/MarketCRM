@@ -1,16 +1,7 @@
 name: CRM backend
 
 on:
-  push:
-    paths:
-      - 'backend/**'
-      - 'scripts/**'
-      - '.github/workflows/backend.yml'
-  pull_request:
-    paths:
-      - 'backend/**'
-      - 'scripts/**'
-      - '.github/workflows/backend.yml'
+  # Automatic CI is temporarily paused; run explicitly from GitHub Actions.
   workflow_dispatch:
 
 permissions:

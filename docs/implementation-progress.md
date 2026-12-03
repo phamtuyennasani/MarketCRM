@@ -2,6 +2,10 @@
 
 Căn cứ [plan nghiệp vụ1.9](../PLAN_CRM_FLUTTER.md) và [checklist kỹ thuật1.6](../PLAN_KY_THUAT_CRM_FLUTTER.md). Cập nhật 03/12/2026: **B01–B19 hoàn tất local; G-KHO và G-CRM DAT**. Flutter0/68 chưa bắt đầu; G-APP chưa đạt.
 
+## Tạm dừng CI/CD tự động — 04/12/2026
+
+Theo yêu cầu người dùng, workflow CRM chỉ giữ workflow_dispatch, bỏ trigger push/pull_request. Commit Git và mở PR không tự chạy pipeline; có thể chạy thủ công khi cần. [Bằng chứng](evidence/CI-paused-20261204.md). Lỗi CI lịch sử không được đổi thành PASS. Việc thống nhất schema duy nhất đang thực hiện; checklist vẫn 210/278. Database không có thao tác ghi trong hạng mục này.
+
 ## Database đang dùng đã nâng đầy đủ chức năng — 04/12/2026
 
 Đã chuyển `marketcrm_dev` trên FlyEnv3306/MySQL9.6.0 sang **full**, bật `CRM_PAYMENTS_ENABLED=true`: **118 bảng/304 dòng/29 migration**. Sáu forward migration và11permission/11grant bổ sung cho manager;88bảng cũ giữ nguyên từng dòng/từng cột, tài khoản/mật khẩu/quyền cũ và kho không đổi. Năm reconcile và446FK/206CHECK đạt; CRM đã mở lại, health200 và các route tiền hiện diện. Targeted79ID/973assertions đạt theo kết quả cuối sau khi chạy lại nhóm HTTP bị bảo trì chặn trong storage riêng. [Biên bản, giới hạn và inventory](evidence/DATABASE-full-upgrade-20261204.md).
