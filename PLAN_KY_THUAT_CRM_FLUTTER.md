@@ -32,6 +32,8 @@ B01 tạo health/smoke test và cấu hình test. Từ B02, test lỗi, rollback
 
 Mỗi bước lưu bằng chứng vào `docs/evidence/Bxx-YYYYMMDD-HHMM.md`, gồm source revision hoặc mô tả working diff, phiên bản môi trường, lệnh, kết quả, mã nghiệm thu liên quan và phần còn chờ. Một lệnh chưa chạy giữ trạng thái chưa kiểm tra. Kết quả chạy với gateway fake chỉ chứng minh hành vi backend, không thay kết quả FCM/APNs và thiết bị thật.
 
+**Rà soát 03/12/2026:** giữ210/278 theo nghiệm thu local, nhưng CI remote hiện KHONG_DAT và database đang dùng chỉ bật core; Flutter vẫn0/68. [Chi tiết CI, runtime và lượt test local bị chặn](docs/evidence/CRM-completion-audit-20261203.md). Không coi toàn bộ dự án hoặc điều kiện kiểm tra trên CI đã hoàn tất.
+
 ## 1. Công nghệ và môi trường
 
 **Checkpoint hiện tại 03/12/2026:** Checklist **210/278**, CRM **210/210**. B01–B19 hoàn tất local; **G-KHO và G-CRM DAT**. [Nghiệm thu B19](docs/evidence/B19-crm-acceptance-20261203.md): 139 phần CRM/API đạt, hồi quy core 2.006/full 2.772 ID, browser WEB01–WEB12 đủ 46/46, restore core/full, OpenAPI0.19.0, API handoff và runbook đã kiểm. [Source và lineage](docs/evidence/assets/B19-regression-source-lineage.json) xác định đúng các lượt/target; không cộng trùng ID. Điểm tiếp theo **B20.01**; Flutter **0/68**, G-APP chưa đạt. Tiền thực mặc định tắt; database dev không migrate/reset/seed. [Tiến độ](docs/implementation-progress.md).

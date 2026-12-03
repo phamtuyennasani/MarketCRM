@@ -2,16 +2,18 @@
     "status": "PASS",
     "scope": "SQL_ONLY_DATABASE_BACKUP_AND_ISOLATED_RESTORE",
     "database": "marketcrm_dev",
-    "created_at_utc": "20261203T091338Z",
-    "server_version": "8.4.13",
+    "created_at_utc": "20261203T163943Z",
+    "server_version": "9.6.0",
     "schema_profile": "core",
-    "native_foreign_keys": null,
+    "source_host": "localhost",
+    "source_port": 3306,
+    "native_foreign_keys": true,
     "foreign_key_checks": 1,
     "tables": 88,
-    "rows": 274,
-    "migrations": 22,
+    "rows": 276,
+    "migrations": 23,
     "source_unchanged_during_snapshot": true,
-    "canonical_sha256": "4ac3c74c6535f83f9b1ef061955594398e3ee2d788b8b3d2795953619d7d1a9b",
+    "canonical_sha256": "5304dfe1fe9cdaeff531d81f1b40cd21804e30366c460a5265c2358b1fc6d258",
     "canonical_method": "typed-base64-columns-sort-row-sha256-v1",
     "restored_canonical_identical": true,
     "integrity": {
@@ -20,11 +22,17 @@
         "orphans": 0,
         "check_violations": 0
     },
-    "sql_file": "marketcrm_dev-20261203T091338Z.sql",
-    "sql_bytes": 287576,
-    "sql_sha256": "70efcc005360adff9b8df014062d1cd2dcda35ace0b3b09d327081d38e4c12fd",
+    "sql_file": "marketcrm_dev-20261203T163943Z.sql",
+    "sql_bytes": 288833,
+    "sql_sha256": "0feb25b48a6134159ceb5be75ee318e8883e8365b77ec72a9dd63994a3794a14",
     "temporary_credentials_removed": true,
     "owned_verification_database_removed": true,
+    "sql_scope": {
+        "status": "PASS",
+        "statements": 834,
+        "scanner": "mysql-quoted-stream-v1"
+    },
+    "files_and_app_keys_included": false,
     "table_fingerprints": {
         "attachments": {
             "row_count": 0,
@@ -165,9 +173,9 @@
             "engine": "InnoDB"
         },
         "migrations": {
-            "row_count": 22,
-            "schema_sha256": "f0eb671c02ff92d257662e828ee8dad27cfa1ba62ca0bc3a1b33e7fe9e0f5af2",
-            "rows_sha256": "9be99949136b97afcf73e2d2a8e2affd641c0dfa19ae35f6fde94dec84496862",
+            "row_count": 23,
+            "schema_sha256": "85d10f49f5302ff98e655e7b643caf9dcfce4e2df03981abbf7a2e5e00febb4e",
+            "rows_sha256": "39ef00c31689358bed262fd412a33b5d57d43b0b4356d9a51fdf9e8814f9e737",
             "engine": "InnoDB"
         },
         "notification_cursors": {
@@ -339,9 +347,9 @@
             "engine": "InnoDB"
         },
         "sessions": {
-            "row_count": 25,
+            "row_count": 26,
             "schema_sha256": "8d5029e6b50d46288c0ff9cc825d9ada9ced7225177555c6b8db360bad466e0d",
-            "rows_sha256": "3532b0d5626d220d1411b8fc0acf156846fcd77e3043a828176998f4b68423f1",
+            "rows_sha256": "39e91722203d846bdd91d400125c5d0ac04b5b4af5c6f406981c3845b2e657b8",
             "engine": "InnoDB"
         },
         "shift_close_cost_lots": {
@@ -538,8 +546,8 @@
         },
         "users": {
             "row_count": 9,
-            "schema_sha256": "0a01c27a7118e85d5f2be56f97dc464de71ad8e12c7207be95a40cf84b14ce26",
-            "rows_sha256": "9b0a43d48141276fb3cba89ac6ef615005a167c017a8d305e74d152f78e430a1",
+            "schema_sha256": "c4aed35ba6369f710f89c07a73ad3a0b580e8bff03e37e4495e1ac2d1db9fe2c",
+            "rows_sha256": "8cf378412860a9ba5ebf7eb39235ca7de840653f4c7cc0561d2b20d134c6f7b5",
             "engine": "InnoDB"
         },
         "waste_document_lines": {
@@ -555,10 +563,5 @@
             "engine": "InnoDB"
         }
     },
-    "sql_scope": {
-        "status": "PASS",
-        "statements": 834,
-        "scanner": "mysql-quoted-stream-v1"
-    },
-    "files_and_app_keys_included": false
+    "reason": "Completion audit observed a new interactive browser guest session; no audit business writes or migrations."
 }

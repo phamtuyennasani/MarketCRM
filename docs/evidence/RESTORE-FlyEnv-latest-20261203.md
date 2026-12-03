@@ -4,7 +4,7 @@ Theo yêu cầu người dùng, khôi phục snapshot mới nhất trong reposit
 
 ## Nguồn và đích thực tế
 
-- Nguồn: `backups/database/marketcrm_dev-20261203T093506Z.sql`, tạo lúc 09:35:06 UTC (16:35:06 giờ Việt Nam), MySQL 8.4.13, profile core.
+- Nguồn: [marketcrm_dev-20261203T093506Z.sql tại commit 9279920](https://github.com/phamtuyennasani/MarketCRM/blob/9279920ee8d597bdfd4489865b10ed2615c80460/backups/database/marketcrm_dev-20261203T093506Z.sql), tạo lúc 09:35:06 UTC (16:35:06 giờ Việt Nam), MySQL 8.4.13, profile core. Bộ này được chuyển sang tham chiếu lịch sử sau lần backup đã xác minh lúc 16:39:43 UTC cùng ngày.
 - SQL 287.858 bytes; SHA-256 `d8e4d336e52ac2c12a10cf2906b6e0f29ee74df007f488ef8fc1c4a4af457cdd`, khớp manifest. Bộ kiểm phạm vi SQL đạt với 834 statements, không có lệnh chọn/đổi database hoặc thao tác server ngoài phạm vi.
 - Đích: `marketcrm_dev`, cấu hình thực tế `backend/.env`, localhost:3306, MySQL 9.6.0 của FlyEnv, profile core. Config cache không tồn tại.
 - PHP thực chạy 8.4.28. `crm:check-database` xác nhận native foreign keys ON và session foreign_key_checks=1.

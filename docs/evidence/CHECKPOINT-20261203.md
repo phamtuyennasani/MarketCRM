@@ -11,7 +11,7 @@ Trạng thái chi tiết nằm trong [checklist kỹ thuật](../../PLAN_KY_THUA
 
 ## Backup database đầy đủ
 
-Theo yêu cầu đưa nguyên database backup lên Git, repository chứa [file SQL](../../backups/database/marketcrm_dev-20261203T002852Z.sql) và [manifest](../../backups/database/marketcrm_dev-20261203T002852Z.manifest.json).
+Theo yêu cầu đưa nguyên database backup lên Git, repository chứa [file SQL](https://github.com/phamtuyennasani/MarketCRM/blob/9279920ee8d597bdfd4489865b10ed2615c80460/backups/database/marketcrm_dev-20261203T002852Z.sql) và [manifest](https://github.com/phamtuyennasani/MarketCRM/blob/9279920ee8d597bdfd4489865b10ed2615c80460/backups/database/marketcrm_dev-20261203T002852Z.manifest.json).
 
 | Nội dung | Kết quả |
 |---|---|

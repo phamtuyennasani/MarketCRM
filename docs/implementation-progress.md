@@ -2,6 +2,12 @@
 
 Căn cứ [plan nghiệp vụ1.9](../PLAN_CRM_FLUTTER.md) và [checklist kỹ thuật1.6](../PLAN_KY_THUAT_CRM_FLUTTER.md). Cập nhật 03/12/2026: **B01–B19 hoàn tất local; G-KHO và G-CRM DAT**. Flutter0/68 chưa bắt đầu; G-APP chưa đạt.
 
+## Rà soát mức hoàn thành và CI — 03/12/2026
+
+Kiểm đếm thực tế vẫn **210/278**: CRM/API B01–B19 210/210 đã nghiệm thu local, Flutter B20–B25 0/68; bảng nghiệp vụ CRM/API 139 DAT/10 KAD. CRM đang chạy tại `marketcrm.local`, health200; database hiện tại là core, chưa bật payments. **CI remote KHONG_DAT**: lượt mới nhất `47078600806` có backend core/full lỗi kiểm PHP8.4.27 so với runtime8.4.28, browser full không có test được chạy; browser core đạt. Lượt rà UI local 273 ID bị guard chặn sau khi môi trường test bị xóa trong lúc người dùng chỉnh dự án; chưa có lượt mới PASS và không sửa thay đổi của người dùng. [Biên bản rà soát](evidence/CRM-completion-audit-20261203.md). Cần hoàn tất CI và cấu hình test trước khi khẳng định kiểm tra trên source hiện tại đã đạt; điểm app tiếp theo vẫn B20.01.
+
+Database phát sinh phiên Chrome mới trong hoạt động người dùng. Đã backup snapshot nguồn đang dùng thành `marketcrm_dev-20261203T163943Z.sql`/marketcrm_dev-20261203T163943Z.manifest.json: 88 bảng/276 dòng/23 migration, restore riêng và 238 FK/137 CHECK đạt. Chỉ sau xác minh mới dọn các bộ SQL/manifest cũ, giữ bộ mới nhất; link lịch sử chuyển về commit9279920. Không áp migration hoặc bật payments.
+
 ## Cập nhật database FlyEnv từ snapshot mới nhất — 03/12/2026
 
 Đã khôi phục `marketcrm_dev-20261203T093506Z.sql` vào database đang dùng `marketcrm_dev` trên FlyEnv MySQL 9.6.0/localhost:3306, giữ profile core. Trước ghi đã tạo và khôi phục thử bản dự phòng local; snapshot mới cũng được kiểm chứng riêng. Sau cập nhật: 88 bảng/275 dòng/23 migration, cả 88 fingerprint schema/dữ liệu khớp manifest, 238 FK và 137 CHECK đạt, đối soát kho không lệch. Database xác minh/credential tạm đã dọn và ứng dụng thoát bảo trì. Dùng lại SQL/manifest đã bao phủ đúng trạng thái mới, không tạo snapshot trùng hoặc dọn bản cũ. [Biên bản và lệnh thực chạy](evidence/RESTORE-FlyEnv-latest-20261203.md). Tổng checklist giữ 210/278; tiếp B20.01.
@@ -14,7 +20,7 @@ Căn cứ [plan nghiệp vụ1.9](../PLAN_CRM_FLUTTER.md) và [checklist kỹ th
 
 **Hoàn tất đăng nhập web/API bằng username và mật khẩu**, quản trị username tại `/crm/users`, chuẩn hóa và kiểm trùng không phân biệt hoa/thường. Đã cập nhật checklist B03.02 và yêu cầu app B20.05; giữ tổng210/278. [Bằng chứng và lệnh kiểm thử](evidence/USERNAME-login-20261203.md) ghi web/offline20/118, API core18/109 và full18/109, data/admin/upgrade username43/350, payments schema/upgrade full51/617 và core reporting18/95, native browser9/114, Pint/PHPStan0/build/OpenAPI đều PASS theo phạm vi thay đổi.
 
-Đã backup trước rồi áp dụng riêng migration username vào dev core MySQL8.4.13/cổng3306. Cả9 tài khoản hiện có được cấp username từ email (`manager`, `leader.1`–`leader.4`, `staff.1`–`staff.4`), mọi thuộc tính cũ/mật khẩu/quyền và dữ liệu bảng khác khớp trước thay đổi. Dev hiện88 bảng/275 dòng/23 migration. [SQL sau thay đổi](../backups/database/marketcrm_dev-20261203T093506Z.sql) và [manifest](../backups/database/marketcrm_dev-20261203T093506Z.manifest.json) đã restore riêng và kiểm tra schema/dữ liệu/238FK/137CHECK đạt. API vẫn hỗ trợ email cho client cũ; email liên hệ và reset mật khẩu tiếp tục dùng email. Flutter chưa triển khai.
+Đã backup trước rồi áp dụng riêng migration username vào dev core MySQL8.4.13/cổng3306. Cả9 tài khoản hiện có được cấp username từ email (`manager`, `leader.1`–`leader.4`, `staff.1`–`staff.4`), mọi thuộc tính cũ/mật khẩu/quyền và dữ liệu bảng khác khớp trước thay đổi. Dev hiện88 bảng/275 dòng/23 migration. [SQL sau thay đổi](https://github.com/phamtuyennasani/MarketCRM/blob/9279920ee8d597bdfd4489865b10ed2615c80460/backups/database/marketcrm_dev-20261203T093506Z.sql) và [manifest](https://github.com/phamtuyennasani/MarketCRM/blob/9279920ee8d597bdfd4489865b10ed2615c80460/backups/database/marketcrm_dev-20261203T093506Z.manifest.json) đã restore riêng và kiểm tra schema/dữ liệu/238FK/137CHECK đạt. API vẫn hỗ trợ email cho client cũ; email liên hệ và reset mật khẩu tiếp tục dùng email. Flutter chưa triển khai.
 
 ## Điểm tiếp tục
 
@@ -95,7 +101,7 @@ B01–B19 nghiệm thu phần CRM/API. Các cột Flutter chưa làm không cả
 
 ## Việc đang bị chặn
 
-G-KHO và G-CRM đã đạt local; không có blocker còn mở trong phạm vi CRM B01–B19. Câu hỏi tùy chọn về sửa giá bán sau chốt thuộc phần mở rộng về sau, không chặn nền tài khoản/nợ đầu/quỹ. CIremote và pilot thật chưa chạy.
+G-KHO và G-CRM đã đạt local; không có blocker còn mở trong phạm vi CRM B01–B19. Câu hỏi tùy chọn về sửa giá bán sau chốt thuộc phần mở rộng về sau, không chặn nền tài khoản/nợ đầu/quỹ. CI remote đã kiểm tra: **KHONG_DAT** ở lượt47078600806 (backend core/full lỗi kiểm phiên bản PHP, browser full không chạy test); browser core đạt. Pilot thật chưa có bằng chứng mới. Xem [rà soát hiện tại](evidence/CRM-completion-audit-20261203.md).
 
 | Checkbox | Đợt | Vấn đề đã xác minh | Đầu vào cần có | Việc có thể tiếp tục | Cập nhật |
 |---|---|---|---|---|---|
