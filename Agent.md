@@ -10,27 +10,38 @@ Hạng mục lớn gồm một bước Bxx trong plan, một tính năng hoàn c
 
 1. Chạy kiểm tra phù hợp với phần đã làm và xử lý các lỗi phát hiện được.
 2. Cập nhật checkbox đã hoàn thành trong `PLAN_KY_THUAT_CRM_FLUTTER.md`, tiến độ trong `docs/implementation-progress.md` và bằng chứng liên quan. Ghi kết quả thực chạy và phần còn chờ.
-3. Tự backup database ứng dụng hiện tại thành file SQL trong `backups/database/`, theo hướng dẫn tại `backups/database/README.md`.
-4. Kiểm tra bản backup, tạo manifest và cập nhật danh sách bản sao lưu.
-5. Commit source, checklist, tài liệu và bản backup thuộc hạng mục vừa hoàn thành.
+3. Xác định database ứng dụng nguồn có thay đổi schema hoặc dữ liệu hay không. Chỉ khi có thay đổi mới tự backup thành file SQL trong `backups/database/`, theo hướng dẫn tại `backups/database/README.md`. Nếu database không thay đổi, bỏ qua bước backup và dọn bản cũ.
+4. Khi có backup mới: kiểm tra bản backup, tạo manifest; sau khi xác minh thành công, xóa các bản SQL và manifest cũ của cùng database trong thư mục, chỉ giữ bộ mới nhất, rồi cập nhật README.
+5. Commit source, checklist và tài liệu thuộc hạng mục vừa hoàn thành. Nếu có backup mới, commit cả SQL/manifest mới và việc xóa các bản cũ.
 6. Push commit lên remote và nhánh đang theo dõi, rồi kiểm tra remote đã nhận đúng commit.
-7. Báo ngắn gọn hạng mục hoàn thành, file SQL, kết quả kiểm tra, mã commit và nhánh đã push.
+7. Báo ngắn gọn hạng mục hoàn thành, kết quả kiểm tra, mã commit và nhánh đã push. Nếu có backup, ghi file SQL mới; nếu bỏ qua, ghi rõ database không thay đổi.
 
-Người dùng đã cho phép tự backup SQL không mã hóa, commit và push theo quy trình này. Chủ động thực hiện mỗi lần đến mốc hoàn thành.
+Người dùng đã cho phép tự backup SQL không mã hóa khi database thay đổi, xóa bản backup cũ sau khi bản mới được xác minh thành công, commit và push theo quy trình này. Chủ động thực hiện mỗi lần đến mốc hoàn thành.
+
+## Khi nào cần backup
+
+- Xét database ứng dụng nguồn đang dùng trong workspace hoặc database được người dùng chỉ định. Thay đổi ở database test/browser, fixture và database xác minh tạm không làm phát sinh backup cho database nguồn.
+- Thay đổi thực tế gồm migration/DDL đã áp dụng, seed/import hoặc thêm/sửa/xóa dữ liệu trên database nguồn. Chỉ sửa source, giao diện, tài liệu hoặc viết migration chưa chạy trên nguồn thì không cần backup nếu database nguồn vẫn giữ nguyên.
+- Khi cần đối chiếu với bản backup gần nhất, dùng fingerprint chuẩn hóa của schema và dữ liệu cùng danh tính database trong manifest. Không chỉ dựa vào số dòng, số migration hoặc checksum file SQL, vì dữ liệu có thể đổi mà số dòng giữ nguyên và dump có thể khác timestamp.
+- Nếu đã có bản backup được xác minh bao phủ đúng trạng thái hiện tại của nguồn, dùng lại bản đó; không tạo thêm một bản trùng trạng thái. Nếu chưa xác định được trạng thái nguồn sau một thao tác ghi, kiểm tra lại trước khi kết luận không cần backup.
+- Với hạng mục chỉ sửa tài liệu, nếu xác nhận database nguồn không thay đổi thì bỏ qua backup và dọn bản cũ.
 
 ## Yêu cầu cho bản backup
 
 - Nguồn mặc định là database dev của MarketCRM đang dùng trong workspace. Lấy thông tin từ cấu hình kết nối thực tế và xác minh tên database, host, port, phiên bản MySQL. Với môi trường khác, dùng database đã được người dùng chỉ định cho nhiệm vụ.
 - Sao lưu đầy đủ schema và dữ liệu ứng dụng bằng công cụ phù hợp với máy chủ. Với InnoDB, dùng snapshot nhất quán như `mysqldump --single-transaction`.
-- Đặt tên `<database>-<YYYYMMDDTHHMMSSZ>.sql` theo UTC và giữ các bản trước để tra lịch sử.
+- Đặt tên `<database>-<YYYYMMDDTHHMMSSZ>.sql` theo UTC.
 - Kiểm tra lệnh xuất thành công, SQL có nội dung và phạm vi đúng database nguồn. Lưu file `.manifest.json` cùng tên, gồm thời điểm, database, phiên bản MySQL, profile, số migration đã áp dụng, kích thước và SHA-256 của SQL, cùng kết quả xác minh thực tế.
 - Thử khôi phục vào database trống riêng khi môi trường hỗ trợ và ghi kết quả. Đích xác minh phải tách khỏi database đang sử dụng.
 - Ghi file SQL hoàn chỉnh rồi mới đưa vào Git. Dùng cấu hình credential riêng của từng máy và giữ credential trong vùng private.
+- Chỉ sau khi SQL mới và manifest đã được kiểm tra thành công mới xóa các bộ SQL/manifest cũ của cùng database trong `backups/database/`. Nếu xuất, kiểm tra hoặc khôi phục thử thất bại, giữ nguyên bản cũ và xử lý lỗi trước khi dọn.
+- Chỉ một tiến trình được backup/dọn bản cũ của cùng database tại một thời điểm; phối hợp với các agent khác để tránh xóa file đang được tạo hoặc xác minh.
+- Thư mục chỉ giữ bộ SQL và manifest mới nhất của mỗi database sau lần backup thành công. Giữ README và các file hướng dẫn; cập nhật danh sách/đường dẫn backup hiện hành. Bằng chứng cần tham chiếu SQL cũ phải dẫn tới commit Git còn chứa file đó. Không viết lại lịch sử hoặc force-push để xóa chúng.
 - Chỉ đưa bản SQL ứng dụng cùng manifest vào `backups/database/`. Giữ `.env`, mật khẩu kết nối, APP_KEY, private key và cấu hình client MySQL trong vùng private.
 
 ## Yêu cầu khi commit và push
 
-- Rà `git status` và diff, stage các thay đổi thuộc hạng mục cùng bản backup. Giữ các thay đổi ngoài phạm vi của người dùng để xử lý theo công việc tương ứng.
+- Rà `git status` và diff, stage các thay đổi thuộc hạng mục. Chỉ stage SQL/manifest mới và việc xóa bản cũ khi có backup mới đã được xác minh. Giữ các thay đổi ngoài phạm vi của người dùng để xử lý theo công việc tương ứng.
 - Viết commit message mô tả kết quả đã hoàn thành. Xác định remote và nhánh từ Git hiện tại, dùng cấu hình upstream nếu có.
 - Push theo luồng Git thông thường. Khi remote có thay đổi mới, fetch và tích hợp phù hợp với lịch sử nhánh, chạy lại kiểm tra phần bị ảnh hưởng rồi thử push tiếp.
 - Giữ lịch sử Git của người dùng. Force-push, reset hoặc xóa dữ liệu cần chỉ dẫn rõ ràng của người dùng.

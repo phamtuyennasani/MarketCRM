@@ -2,6 +2,16 @@
 
 Snapshot đầy đủ schema và dữ liệu của **marketcrm_dev**, lưu dưới dạng SQL không mã hóa theo yêu cầu. Không sao lưu database test/browser hoặc tài khoản và quyền MySQL server.
 
+## Quy định tạo và giữ backup
+
+Chỉ tạo SQL mới khi schema hoặc dữ liệu database ứng dụng nguồn có thay đổi. Hạng mục chỉ sửa code/giao diện/tài liệu mà database nguồn không thay đổi thì bỏ qua backup. Nếu bản gần nhất đã được xác minh bao phủ đúng trạng thái hiện tại, dùng lại bản đó. Khi cần so sánh, dùng fingerprint schema/dữ liệu và danh tính nguồn trong manifest; số dòng hoặc checksum dump không đủ để kết luận database có thay đổi. Chi tiết ở [Agent.md](../../Agent.md).
+
+Sau khi xuất và xác minh thành công SQL mới cùng manifest, xóa SQL và manifest cũ của cùng database trong thư mục này, chỉ giữ bộ mới nhất; cập nhật danh sách và lệnh khôi phục. Thử restore riêng khi môi trường hỗ trợ. Nếu backup hoặc kiểm tra lỗi, giữ nguyên bản cũ. Commit cả bản mới và việc xóa bản cũ, giữ README; các bản đã commit trước đây còn tra được trong lịch sử Git.
+
+Quy định mới áp dụng từ03/12/2026. Danh sách dưới phản ánh các file đang có; các bản cũ được dọn ở lần backup thành công kế tiếp.
+
+## Các bản hiện có
+
 | File | Nội dung |
 |---|---|
 | [marketcrm_dev-20261203T093506Z.sql](marketcrm_dev-20261203T093506Z.sql) | **Mới nhất**, ngày 03/12/2026 lúc 09:35:06 UTC (16:35:06 giờ Việt Nam). Sau migration username, MySQL 8.4.13, 88 bảng, 275 dòng, 23 migrations, 287.858 bytes |
@@ -21,7 +31,7 @@ Snapshot mới nhất chứa nguyên schema và dữ liệu database dev, đư�
 
 Snapshot 00:28:52 UTC có SHA-256 `2f6c544e12f69900e135decf212b52e0c2b4af37eca67aa64fdc90d5dd7c7cfb`. Kết quả khôi phục trên MySQL 9.6.0 được lưu trong [checkpoint trước](../../docs/evidence/CHECKPOINT-20261203.md).
 
-Snapshot cũ ngày 02/12 đã được import riêng, đối chiếu toàn bộ schema/số dòng/hash dữ liệu, kiểm 147 khóa ngoại và 100 CHECK constraints; chạy `crm:reconcile-inventory` không có sai lệch. File cũ được giữ để tra lịch sử.
+Snapshot cũ ngày 02/12 đã được import riêng, đối chiếu toàn bộ schema/số dòng/hash dữ liệu, kiểm 147 khóa ngoại và 100 CHECK constraints; chạy `crm:reconcile-inventory` không có sai lệch. File cũ hiện còn trong thư mục; sau lần backup thành công kế tiếp, tra bản này qua lịch sử Git.
 
 ## Khôi phục
 

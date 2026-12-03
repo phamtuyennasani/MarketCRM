@@ -2,6 +2,10 @@
 
 Căn cứ [plan nghiệp vụ1.9](../PLAN_CRM_FLUTTER.md) và [checklist kỹ thuật1.6](../PLAN_KY_THUAT_CRM_FLUTTER.md). Cập nhật 03/12/2026: **B01–B19 hoàn tất local; G-KHO và G-CRM DAT**. Flutter0/68 chưa bắt đầu; G-APP chưa đạt.
 
+## Cập nhật quy định backup — 03/12/2026
+
+Đã đồng bộ `AGENTS.md`, `Agent.md` và hướng dẫn backup: chỉ backup khi schema/dữ liệu database ứng dụng nguồn có thay đổi. Sau khi bản mới được xác minh thành công, xóa SQL/manifest cũ của cùng database trong thư mục, chỉ giữ bộ mới nhất; bản cũ còn trong lịch sử Git. Cập nhật checklist, commit và push sau hạng mục lớn tiếp tục áp dụng. Lượt này chỉ sửa tài liệu; đối chiếu fingerprint schema/dữ liệu của dev core với manifest `marketcrm_dev-20261203T093506Z` xác nhận không thay đổi, nên không tạo backup mới hoặc dọn bản cũ. Tổng checklist giữ210/278. Đã rà tính nhất quán của quy định và kiểm tra diff.
+
 ## Bổ sung username — 03/12/2026
 
 **Hoàn tất đăng nhập web/API bằng username và mật khẩu**, quản trị username tại `/crm/users`, chuẩn hóa và kiểm trùng không phân biệt hoa/thường. Đã cập nhật checklist B03.02 và yêu cầu app B20.05; giữ tổng210/278. [Bằng chứng và lệnh kiểm thử](evidence/USERNAME-login-20261203.md) ghi web/offline20/118, API core18/109 và full18/109, data/admin/upgrade username43/350, payments schema/upgrade full51/617 và core reporting18/95, native browser9/114, Pint/PHPStan0/build/OpenAPI đều PASS theo phạm vi thay đổi.
