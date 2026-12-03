@@ -85,6 +85,8 @@ Starter được lấy từ nhánh dev-main chính thức tại commit `b5cff47d
 
 `scripts/php.sh` chọn PHP 8.4, thử `php84` khi `php` trên PATH khác major/minor. Có thể đặt `CRM_PHP_BINARY` thành PHP executable 8.4 của máy; wrapper từ chối phiên bản khác. Workflow thủ công setup PHP 8.4 nên dùng `php` trực tiếp. Các helper shell cần Bash trên macOS/Linux/WSL; đường dẫn repository được tính từ vị trí script, không phụ thuộc thư mục clone hoặc tên tài khoản.
 
+Windows/FlyEnv đã chuyển PHP mặc định trên PATH sang 8.4.28 ngày 04/12/2026; Composer 2.8.1 cũng chạy bằng bản này. Trong `backend`, kiểm tra `php -v`, `composer --version` và `composer check-platform-reqs` trước khi cài dependency. Composer dùng PHP thực trên PATH; `config.platform.php` chỉ đặt mục tiêu giải dependency, không đổi executable PHP. Nếu CLI lại dùng 8.3, chuyển CLI version của FlyEnv sang 8.4 đã cài rồi kiểm tra lại. [Bằng chứng local](evidence/PHP-CLI-Composer-20261204.md).
+
 Nếu đã đặt `DEBUGBAR_ENABLED=true` nhưng Debugbar chưa xuất hiện, kiểm tra cả `APP_ENV=local`, `APP_DEBUG=true` và package discovery. Package có trong `vendor/` chưa bảo đảm cache `bootstrap/cache/packages.php` đã nạp provider. Chạy từ repository bằng PHP 8.4:
 
 ```sh

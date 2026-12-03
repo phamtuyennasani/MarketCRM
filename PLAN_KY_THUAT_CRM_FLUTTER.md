@@ -42,6 +42,8 @@ Mỗi bước lưu bằng chứng vào `docs/evidence/Bxx-YYYYMMDD-HHMM.md`, g�
 
 **Debugbar local 04/12/2026:** Đã tạo lại package discovery bằng PHP8.4.28, khôi phục provider/năm route Debugbar; `/login` có mã khởi tạo, CSS và JavaScript đều HTTP200. PHP mặc định trên PATH là8.3.30 và bị platform check chặn; dùng đúng PHP8.4 cho Artisan/Composer. [Bằng chứng và backup phiên khách](docs/evidence/DEBUGBAR-20261204.md). Giữ tổng checklist nghiệp vụ210/278.
 
+**PHP CLI và Composer 04/12/2026:** đã chuyển PHP mặc định của FlyEnv từ 8.3.30 sang 8.4.28. `php`, Composer 2.8.1 và Artisan đều dùng đúng PHP 8.4; Composer validate/platform check đạt. Không đổi dependency hoặc database, không backup SQL; tổng checklist giữ 210/278. [Bằng chứng](docs/evidence/PHP-CLI-Composer-20261204.md).
+
 ## 1. Công nghệ và môi trường
 
 **Checkpoint lịch sử 03/12/2026:** Checklist **210/278**, CRM **210/210**. B01–B19 hoàn tất local; **G-KHO và G-CRM DAT**. [Nghiệm thu B19](docs/evidence/B19-crm-acceptance-20261203.md): 139 phần CRM/API đạt, hồi quy core 2.006/full 2.772 ID, browser WEB01–WEB12 đủ 46/46, restore core/full, OpenAPI0.19.0, API handoff và runbook đã kiểm. [Source và lineage](docs/evidence/assets/B19-regression-source-lineage.json) xác định đúng các lượt/target; không cộng trùng ID. Điểm tiếp theo **B20.01**; Flutter **0/68**, G-APP chưa đạt. Tiền thực mặc định tắt; database dev không migrate/reset/seed. [Tiến độ](docs/implementation-progress.md).

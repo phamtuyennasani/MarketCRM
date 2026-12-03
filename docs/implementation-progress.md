@@ -2,6 +2,10 @@
 
 Căn cứ [plan nghiệp vụ1.9](../PLAN_CRM_FLUTTER.md) và [checklist kỹ thuật1.6](../PLAN_KY_THUAT_CRM_FLUTTER.md). Cập nhật 03/12/2026: **B01–B19 hoàn tất local; G-KHO và G-CRM DAT**. Flutter0/68 chưa bắt đầu; G-APP chưa đạt.
 
+## PHP CLI và Composer dùng PHP 8.4 — 04/12/2026
+
+Đã chuyển junction PHP mặc định của FlyEnv từ 8.3.30 sang 8.4.28; `php -v` và `composer --version` xác nhận PHP 8.4.28. Composer 2.8.1 giữ nguyên; `composer validate --strict --no-check-publish`, toàn bộ 21 yêu cầu trong `composer check-platform-reqs` và `php artisan --version` đều đạt. Không sửa dependency hoặc lockfile. [Bằng chứng và nguyên nhân](evidence/PHP-CLI-Composer-20261204.md). Checklist giữ 210/278, CRM 210/210 local, Flutter 0/68; database không thay đổi, không backup SQL.
+
 ## Sửa Debugbar local — 04/12/2026
 
 Đã xác nhận `.env` đúng nhưng cache package discovery thiếu provider Debugbar; không có route `_debugbar`. Chạy lại `artisan package:discover` bằng PHP8.4.28 khôi phục đủ năm route. GET `/login` trả200 và chứa mã khởi tạo Debugbar; CSS113549bytes và JavaScript194735bytes đều200. Lệnh `php` trên PATH dùng8.3.30, bị Composer platform check chặn, nên hướng dẫn vận hành yêu cầu chọn đúng PHP8.4. Không sửa source nghiệp vụ hoặc dependency; checklist giữ210/278. HTTP kiểm tra có ghi phiên khách, vì vậy cập nhật SQL/manifest và chỉ dọn bộ cũ sau khi khôi phục riêng đạt. [Bằng chứng và kết quả backup](evidence/DEBUGBAR-20261204.md).
