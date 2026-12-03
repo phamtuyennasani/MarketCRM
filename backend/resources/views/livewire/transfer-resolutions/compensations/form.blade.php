@@ -1,11 +1,9 @@
 <div class="min-w-0 w-full space-y-6" dusk="compensation-form" data-crm-dirty="true" data-command-source="{{ $this->getId() }}" x-data="{ unresolved: false }" x-on:crm-command-resolved.window="if ($event.detail.source === $el.dataset.commandSource) unresolved = false">
-    <a href="{{ isset($compensation) ? route('crm.transfers.compensations.show', [$transfer['id'], $compensation['id']]) : route('crm.transfers.show', $transfer['id']) }}" wire:navigate class="text-sm underline">← {{ $compensation['code'] ?? $transfer['code'] }}</a>
-    <header class="space-y-2">
-        <h1 class="text-2xl font-semibold">{{ match($kind) {'CREATE'=>'Lập hồ sơ đối soát nhận thừa', 'CONFIRM'=>'Xác nhận căn cứ tại điểm này', 'RESOLVE'=>'Kiểm tra toàn bộ chuỗi ghi kho', default=>'Hủy hồ sơ chưa ghi kho'} }}</h1>
-        <p class="text-sm text-zinc-500">{{ $transfer['source_site']['name'] }} → {{ $transfer['destination_site']['name'] }}</p>
-    </header>
+    <a href="{{ isset($compensation) ? route('crm.transfers.compensations.show', [$transfer['id'], $compensation['id']]) : route('crm.transfers.show', $transfer['id']) }}" wire:navigate class="crm-document-reference text-sm underline">← {{ $compensation['code'] ?? $transfer['code'] }}</a>
+    <header class="crm-page-header"><div class="min-w-0 space-y-2"><h1 class="text-2xl font-semibold">{{ match($kind) {'CREATE'=>'Lập hồ sơ đối soát nhận thừa', 'CONFIRM'=>'Xác nhận căn cứ tại điểm này', 'RESOLVE'=>'Kiểm tra toàn bộ chuỗi ghi kho', default=>'Hủy hồ sơ chưa ghi kho'} }}</h1>
+        <p class="text-sm text-zinc-500">{{ $transfer['source_site']['name'] }} → {{ $transfer['destination_site']['name'] }}</p></div></header>
     @if($failure)
-        <p role="alert" class="rounded-lg border border-red-300 p-4 text-sm text-red-700" dusk="compensation-failure">{{ $failure }}</p>
+        <p role="alert" class="crm-notice text-sm text-red-700" dusk="compensation-failure" data-tone="danger">{{ $failure }}</p>
     @endif
     @if($notice)
         <p role="status" class="text-sm">{{ $notice }}</p>
@@ -14,15 +12,15 @@
         <ul role="alert" class="list-inside list-disc text-sm text-red-700">@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
     @endif
     @if(!$siteMatches || !$canWrite)
-        <p class="rounded-lg border border-amber-300 p-4 text-sm">Chọn đúng điểm thao tác và kiểm tra quyền/trạng thái hồ sơ. Nội dung đang nhập được giữ.</p>
+        <p class="crm-notice text-sm" data-tone="warning">Chọn đúng điểm thao tác và kiểm tra quyền/trạng thái hồ sơ. Nội dung đang nhập được giữ.</p>
     @endif
     <flux:button wire:click="refreshSource" x-bind:disabled="unresolved || $wire.pending" dusk="compensation-refresh-source">Đọc lại căn cứ và ca</flux:button>
-    <aside x-show="unresolved || $wire.pending" x-cloak role="status" class="space-y-3 rounded-lg border border-amber-300 p-5" dusk="compensation-pending">
+    <aside x-show="unresolved || $wire.pending" x-cloak role="status" class="crm-notice space-y-3" dusk="compensation-pending" data-tone="warning">
         <p class="text-sm">Chưa xác định kết quả. Giữ nguyên mã hồ sơ, nội dung và mã yêu cầu.</p>
         <flux:button wire:click="lookupResult" wire:loading.attr="disabled" dusk="compensation-lookup">Tra kết quả</flux:button>
         <flux:button wire:click="retry" wire:loading.attr="disabled" dusk="compensation-retry">Thử lại cùng yêu cầu</flux:button>
     </aside>
-    <div class="grid gap-6 md:grid-cols-2">
+    <div class="crm-form-grid">
         <form wire:submit="review" class="space-y-4">
             <fieldset class="space-y-4" x-bind:disabled="unresolved || $wire.pending || {{ $canWrite ? 'false' : 'true' }}">
                 @if($kind === 'CREATE')
@@ -85,7 +83,7 @@
                 <flux:button type="submit" variant="primary" :disabled="!$siteMatches" wire:loading.attr="disabled" dusk="compensation-review">Kiểm tra trước khi xác nhận</flux:button>
             </fieldset>
         </form>
-        <aside class="space-y-4 rounded-lg border border-zinc-200 p-5 dark:border-zinc-800" dusk="compensation-preview">
+        <aside class="crm-preview-panel space-y-4" dusk="compensation-preview">
             <h2 class="text-lg font-semibold">Nội dung cần xác nhận</h2>
             @if($reviewedInput)
                 @if($kind === 'RESOLVE')

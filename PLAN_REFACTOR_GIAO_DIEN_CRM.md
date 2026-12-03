@@ -211,10 +211,12 @@ Luồng chính: **UI00→UI01→UI02→UI03**, sau đó lần lượt UI04–UI1
 
 ### UI09 — Điều chuyển và xử lý chênh lệch
 
-- [ ] **UI09.01** Draft/edit/show, dispatch, receive, inspection, transit-waste và danh sách/chi tiết discrepancy; hai đầu và trạng thái rõ ràng.
-- [ ] **UI09.02** Trả về/nhận lại, confirm-remainder/close-remainder; compensations create/show/confirm/apply/cancel và chi tiết posting.
+- [x] **UI09.01** Draft/edit/show, dispatch, receive, inspection, transit-waste và danh sách/chi tiết discrepancy; hai đầu và trạng thái rõ ràng.
+- [x] **UI09.02** Trả về/nhận lại, confirm-remainder/close-remainder; compensations create/show/confirm/apply/cancel và chi tiết posting.
 
 **Gate:** test cả hai đầu, nhiều lần nhận, thiếu/thừa và phần còn lại; các nút nhìn giống nhau không được trỏ nhầm decision hoặc nhầm chứng từ.
+
+**Đầu ra UI09:** [Điều chuyển và đối soát](docs/evidence/UI09-transfers-20261204.md),37 test/761 assertions và84 ảnh đạt local, đủ21 route.
 
 ### UI10 — Kỳ và ca
 

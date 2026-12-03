@@ -1,0 +1,172 @@
+{
+  "feature": {
+    "junit": "backend/storage/logs/crm-ui-focused-transfers-feature-20261204-junit.xml",
+    "classname_prefix": "",
+    "tests": 28,
+    "assertions": 313,
+    "failures": [],
+    "skipped": 0,
+    "passed": 28,
+    "cases": [
+      {
+        "id": "Tests.Feature.Core.Transfers.UiTest::test_draft_form_prepares_before_writing_and_supports_edit_cancel",
+        "assertions": 12
+      },
+      {
+        "id": "Tests.Feature.Core.Transfers.UiTest::test_dispatch_receipt_one_physical_weighing_split_sellable_hold_and_excess_are_visible",
+        "assertions": 17
+      },
+      {
+        "id": "Tests.Feature.Core.Transfers.UiTest::test_inspection_is_separate_zero_movement_then_waste_needs_short_and_reason",
+        "assertions": 14
+      },
+      {
+        "id": "Tests.Feature.Core.Transfers.UiTest::test_unknown_post_and_missing_lookup_keep_exact_payload_key_and_receipt_reference",
+        "assertions": 13
+      },
+      {
+        "id": "Tests.Feature.Core.Transfers.UiTest::test_committed_lost_response_retries_after_write_revocation_and_site_change_without_duplicate",
+        "assertions": 3
+      },
+      {
+        "id": "Tests.Feature.Core.Transfers.UiTest::test_stale_preview_and_changed_site_preserve_user_input_and_require_review",
+        "assertions": 12
+      },
+      {
+        "id": "Tests.Feature.Core.Transfers.UiTest::test_pending_form_cannot_refresh_or_change_frozen_request",
+        "assertions": 5
+      },
+      {
+        "id": "Tests.Feature.Core.Transfers.UiTest::test_filters_retain_invalid_local_date_and_readonly_detail_hides_stock_links",
+        "assertions": 6
+      },
+      {
+        "id": "Tests.Feature.Core.TransferResolutions.UiTest::test_crm_review_then_create_and_source_receipts_are_read_back_with_distinct_stock_states",
+        "assertions": 23
+      },
+      {
+        "id": "Tests.Feature.Core.TransferResolutions.UiTest::test_crm_source_confirmation_and_destination_close_show_the_remaining_transit_without_new_stock_event",
+        "assertions": 10
+      },
+      {
+        "id": "Tests.Feature.Core.TransferResolutions.UiTest::test_changing_selected_site_after_review_requires_review_again_and_does_not_create_a_return",
+        "assertions": 7
+      },
+      {
+        "id": "Tests.Feature.Core.TransferResolutions.UiTest::test_unknown_create_result_keeps_the_business_code_payload_and_request_key_until_retry",
+        "assertions": 14
+      },
+      {
+        "id": "Tests.Feature.Core.TransferResolutions.UiTest::test_write_revoke_after_review_stops_the_first_post_without_an_unknown_result_or_a_new_request",
+        "assertions": 14
+      },
+      {
+        "id": "Tests.Feature.Core.TransferResolutions.UiTest::test_pending_return_receipt_retries_an_already_committed_result_after_site_change_and_write_revoke",
+        "assertions": 9
+      },
+      {
+        "id": "Tests.Feature.Core.TransferResolutions.UiTest::test_lost_response_before_client_pending_sync_retries_the_committed_receipt_after_write_revoke_and_site_change",
+        "assertions": 17
+      },
+      {
+        "id": "Tests.Feature.Core.TransferResolutions.UiTest::test_a_new_source_version_keeps_typed_input_and_requires_explicit_re_review",
+        "assertions": 12
+      },
+      {
+        "id": "Tests.Feature.Core.TransferResolutions.UiTest::test_read_only_source_sees_history_but_has_no_write_routes_or_action_links",
+        "assertions": 8
+      },
+      {
+        "id": "Tests.Feature.Core.TransferResolutions.UiTest::test_revoked_source_confirmer_is_not_presented_as_current_in_the_close_form",
+        "assertions": 1
+      },
+      {
+        "id": "Tests.Feature.Core.TransferResolutions.AccessTest::test_source_and_destination_permissions_cannot_be_used_as_the_other_endpoint",
+        "assertions": 10
+      },
+      {
+        "id": "Tests.Feature.Core.TransferResolutions.AccessTest::test_remainder_confirmation_does_not_change_versions_and_becomes_stale_when_source_authority_is_revoked",
+        "assertions": 8
+      },
+      {
+        "id": "Tests.Feature.Core.TransferCompensations.UiTest::test_crm_two_actors_create_confirm_review_and_apply_the_chain_with_links_to_each_posting",
+        "assertions": 24
+      },
+      {
+        "id": "Tests.Feature.Core.TransferCompensations.UiTest::test_crm_waiting_case_identifies_the_unready_endpoint_and_refresh_does_not_post_when_it_becomes_ready",
+        "assertions": 11
+      },
+      {
+        "id": "Tests.Feature.Core.TransferCompensations.UiTest::test_changed_source_facts_keep_the_typed_proof_and_require_explicit_refresh_and_review",
+        "assertions": 10
+      },
+      {
+        "id": "Tests.Feature.Core.TransferCompensations.UiTest::test_initial_write_revoke_after_create_review_retains_fields_and_key_without_entering_unknown_pending",
+        "assertions": 11
+      },
+      {
+        "id": "Tests.Feature.Core.TransferCompensations.UiTest::test_lost_resolve_response_retries_the_committed_result_from_client_pending_false_after_write_revoke_and_site_change",
+        "assertions": 12
+      },
+      {
+        "id": "Tests.Feature.Core.TransferCompensations.UiTest::test_unknown_create_response_keeps_the_stable_code_payload_and_key_for_lookup_and_retry",
+        "assertions": 13
+      },
+      {
+        "id": "Tests.Feature.Core.TransferCompensations.UiTest::test_read_only_endpoint_can_follow_posting_history_but_has_no_mutation_routes_or_buttons",
+        "assertions": 10
+      },
+      {
+        "id": "Tests.Feature.Core.TransferCompensations.UiTest::test_crm_cancel_keeps_the_original_excess_and_posts_no_stock_document",
+        "assertions": 7
+      }
+    ]
+  },
+  "browser": {
+    "junit": "backend/storage/logs/crm-ui-targeted-transfers-20261204-junit.xml",
+    "classname_prefix": "",
+    "tests": 9,
+    "assertions": 448,
+    "failures": [],
+    "skipped": 0,
+    "passed": 9,
+    "cases": [
+      {
+        "id": "Tests.Browser.Core.TransfersTest::test_web07_native_draft_dispatch_mixed_receipt_keeps_unverified_excess_outside_stock",
+        "assertions": 30
+      },
+      {
+        "id": "Tests.Browser.Core.TransfersTest::test_native_receipt_response_loss_retries_same_receipt_reference_and_key_once",
+        "assertions": 19
+      },
+      {
+        "id": "Tests.Browser.Core.TransfersTest::test_native_check_complete_is_zero_movement_and_waste_has_separate_evidence",
+        "assertions": 20
+      },
+      {
+        "id": "Tests.Browser.Core.TransferReturnsTest::test_two_endpoint_operators_reserve_one_kg_and_source_weighs_point_four_then_point_six_without_duplication",
+        "assertions": 38
+      },
+      {
+        "id": "Tests.Browser.Core.TransferReturnsTest::test_source_confirms_unreceived_remainder_and_destination_closes_it_without_erasing_transit",
+        "assertions": 33
+      },
+      {
+        "id": "Tests.Browser.Core.TransferCompensationsTest::test_web07_two_native_actors_post_the_count_chain_and_follow_child_documents_and_the_unchanged_close_report",
+        "assertions": 28
+      },
+      {
+        "id": "Tests.Browser.Core.TransferCompensationsTest::test_web07_counting_waits_without_a_half_chain_and_continues_after_count_cancel_without_reconfirming_unchanged_facts",
+        "assertions": 25
+      },
+      {
+        "id": "Tests.Browser.Core.TransferCompensationsTest::test_web07_revoked_source_confirmation_waits_until_a_current_source_actor_confirms_again",
+        "assertions": 28
+      },
+      {
+        "id": "Tests.Browser.Design.TransferUiCaptureTest::test_capture_transfer_ui_routes_and_real_resolution_chain",
+        "assertions": 227
+      }
+    ]
+  }
+}
