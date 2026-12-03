@@ -204,6 +204,8 @@ Form ở bước 6 gửi key trước lệnh đầu, không tạo key mới mỗ
 
 ## 3. Khung giao diện CRM phải triển khai
 
+Kế hoạch làm lại giao diện theo Soft Minimalism được tách tại [PLAN_REFACTOR_GIAO_DIEN_CRM.md](../PLAN_REFACTOR_GIAO_DIEN_CRM.md), gồm UI00–UI16, inventory route/view và gate nghiệm thu. Đây là lộ trình bổ sung, chưa phải xác nhận đã refactor toàn CRM; các yêu cầu quyền, trạng thái và thao tác trong đặc tả này vẫn phải được bảo toàn.
+
 ### 3.1 Layout, menu và thành phần dùng chung
 
 CRM ưu tiên thao tác trên laptop/desktop, dùng được trên trình duyệt tablet. Mốc kiểm tra web: 1440×900, 1280×800 và 768×1024. Đây là kiểm tra CRM responsive; nghiệm thu ứng dụng native iPad nằm ở đợt app.

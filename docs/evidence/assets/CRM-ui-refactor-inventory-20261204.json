@@ -1,0 +1,2747 @@
+{
+    "generated_on": "2026-12-04",
+    "source_revision": "0d207df760cbf1b8343c3d2402a7107d1c2f4f89",
+    "route_count": 147,
+    "route_counts_by_kind": {
+        "redirect": 1,
+        "resource": 8,
+        "screen": 137,
+        "json_endpoint": 1
+    },
+    "routes": [
+        {
+            "uri": "/",
+            "name": "home",
+            "kind": "redirect",
+            "action": "\\Illuminate\\Routing\\RedirectController",
+            "middleware": [
+                "web"
+            ],
+            "constraints": [],
+            "owner_phase": "UI02",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/attachments/{attachment}",
+            "name": "crm.attachments.show",
+            "kind": "resource",
+            "action": "App\\Http\\Controllers\\Api\\V1\\AttachmentController@show",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "attachment": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI03",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/audit",
+            "name": "crm.audit.index",
+            "kind": "screen",
+            "action": "App\\Livewire\\Reports\\AuditPage",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI15",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/audit/{audit}",
+            "name": "crm.audit.show",
+            "kind": "screen",
+            "action": "App\\Livewire\\Reports\\AuditPage",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "audit": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI15",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/cash-counts",
+            "name": "crm.cash-counts.index",
+            "kind": "screen",
+            "action": "App\\Livewire\\CashCounts\\Index",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI13",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/cash-counts/{count}",
+            "name": "crm.cash-counts.show",
+            "kind": "screen",
+            "action": "App\\Livewire\\CashCounts\\Show",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "count": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI13",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/cash-counts/{count}/{decision}",
+            "name": "crm.cash-counts.form",
+            "kind": "screen",
+            "action": "App\\Livewire\\CashCounts\\Form",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "count": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+                "decision": "save|submit|return|approve|close"
+            },
+            "owner_phase": "UI13",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/cash-counts/{source}/handover/create",
+            "name": "crm.cash-handovers.create",
+            "kind": "screen",
+            "action": "App\\Livewire\\CashHandovers\\Form",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "source": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI13",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/cash-fund-movements",
+            "name": "crm.cash-fund-movements.index",
+            "kind": "screen",
+            "action": "App\\Livewire\\CashFundMovements\\Index",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI13",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/cash-fund-movements/{movement}",
+            "name": "crm.cash-fund-movements.show",
+            "kind": "screen",
+            "action": "App\\Livewire\\CashFundMovements\\Show",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "movement": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI13",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/cash-fund-movements/{movement}/{decision}",
+            "name": "crm.cash-fund-movements.decision",
+            "kind": "screen",
+            "action": "App\\Livewire\\CashFundMovements\\DecisionForm",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "movement": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+                "decision": "confirm|cancel"
+            },
+            "owner_phase": "UI13",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/cash-handover-lines/{line}/{decision}",
+            "name": "crm.cash-handovers.line",
+            "kind": "screen",
+            "action": "App\\Livewire\\CashHandovers\\LineForm",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "line": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+                "decision": "release|receive|dispute|resolve"
+            },
+            "owner_phase": "UI13",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/cash-handovers",
+            "name": "crm.cash-handovers.index",
+            "kind": "screen",
+            "action": "App\\Livewire\\CashHandovers\\Index",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI13",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/cash-handovers/{handover}",
+            "name": "crm.cash-handovers.show",
+            "kind": "screen",
+            "action": "App\\Livewire\\CashHandovers\\Show",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "handover": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI13",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/cash-handovers/{source}/{decision}",
+            "name": "crm.cash-handovers.form",
+            "kind": "screen",
+            "action": "App\\Livewire\\CashHandovers\\Form",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "source": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+                "decision": "save|send"
+            },
+            "owner_phase": "UI13",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/cash-sessions",
+            "name": "crm.cash-sessions.index",
+            "kind": "screen",
+            "action": "App\\Livewire\\CashSessions\\Index",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI13",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/cash-sessions/{session}",
+            "name": "crm.cash-sessions.show",
+            "kind": "screen",
+            "action": "App\\Livewire\\CashSessions\\Show",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "session": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI13",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/cash-sessions/{session}/fund-movements/create",
+            "name": "crm.cash-fund-movements.create",
+            "kind": "screen",
+            "action": "App\\Livewire\\CashFundMovements\\CreateForm",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "session": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI13",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/cash-sources",
+            "name": "crm.cash-sources.index",
+            "kind": "screen",
+            "action": "App\\Livewire\\CashSessions\\Sources",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI13",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/costs/pending",
+            "name": "crm.costs.pending",
+            "kind": "screen",
+            "action": "App\\Livewire\\Reports\\LotCosts",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI07",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/customer-accounts",
+            "name": "crm.customer-accounts.index",
+            "kind": "screen",
+            "action": "App\\Livewire\\OpeningReceivables\\Index",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI11",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/customer-accounts/{account}",
+            "name": "crm.customer-accounts.show",
+            "kind": "screen",
+            "action": "App\\Livewire\\OpeningReceivables\\Show",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "account": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI11",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/customers",
+            "name": "crm.customers.index",
+            "kind": "screen",
+            "action": "App\\Livewire\\Catalog\\Customers\\Index",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI05",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/customers/create",
+            "name": "crm.customers.create",
+            "kind": "screen",
+            "action": "App\\Livewire\\Catalog\\Customers\\Form",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI05",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/customers/{id}",
+            "name": "crm.customers.show",
+            "kind": "screen",
+            "action": "App\\Livewire\\Catalog\\Customers\\Show",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "id": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI05",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/customers/{id}/edit",
+            "name": "crm.customers.edit",
+            "kind": "screen",
+            "action": "App\\Livewire\\Catalog\\Customers\\Form",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "id": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI05",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/dashboard",
+            "name": "dashboard",
+            "kind": "screen",
+            "action": "\\Illuminate\\Routing\\ViewController",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI04",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/debt-collections/create",
+            "name": "crm.debt-collections.create",
+            "kind": "screen",
+            "action": "App\\Livewire\\DebtCollections\\Form",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI11",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/goods-receipts",
+            "name": "crm.goods-receipts.index",
+            "kind": "screen",
+            "action": "App\\Livewire\\Purchasing\\ReceiptsIndex",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI07",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/goods-receipts/{receipt}",
+            "name": "crm.goods-receipts.show",
+            "kind": "screen",
+            "action": "App\\Livewire\\Purchasing\\ReceiptShow",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "receipt": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI07",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/lot-costs",
+            "name": "crm.lot-costs.index",
+            "kind": "screen",
+            "action": "App\\Livewire\\Reports\\LotCosts",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI07",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/lot-costs/{lot}",
+            "name": "crm.lot-costs.show",
+            "kind": "screen",
+            "action": "App\\Livewire\\Reports\\LotCostHistory",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "lot": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI07",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/lots/{lot}",
+            "name": "crm.lots.show",
+            "kind": "screen",
+            "action": "App\\Livewire\\Inventory\\LotShow",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "lot": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI06",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/lots/{lot}/cost-history",
+            "name": "crm.costs.history",
+            "kind": "screen",
+            "action": "App\\Livewire\\Reports\\LotCostHistory",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "lot": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI07",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/notification-preferences",
+            "name": "crm.notification-preferences",
+            "kind": "screen",
+            "action": "App\\Livewire\\Notifications\\Preferences",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI14",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/notifications",
+            "name": "crm.notifications.index",
+            "kind": "screen",
+            "action": "App\\Livewire\\Notifications\\Inbox",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI14",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/notifications/{notification}",
+            "name": "crm.notifications.show",
+            "kind": "screen",
+            "action": "App\\Livewire\\Notifications\\Detail",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI14",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/opening-balances",
+            "name": "crm.opening.index",
+            "kind": "screen",
+            "action": "App\\Livewire\\Inventory\\Opening\\Index",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI06",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/opening-balances/create",
+            "name": "crm.opening.create",
+            "kind": "screen",
+            "action": "App\\Livewire\\Inventory\\Opening\\Form",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI06",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/opening-balances/{opening}",
+            "name": "crm.opening.show",
+            "kind": "screen",
+            "action": "App\\Livewire\\Inventory\\Opening\\Show",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "opening": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI06",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/opening-balances/{opening}/edit",
+            "name": "crm.opening.edit",
+            "kind": "screen",
+            "action": "App\\Livewire\\Inventory\\Opening\\Form",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "opening": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI06",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/opening-receivables",
+            "name": "crm.opening-receivables.index",
+            "kind": "screen",
+            "action": "App\\Livewire\\OpeningReceivables\\Index",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI11",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/opening-receivables/{customer}",
+            "name": "crm.opening-receivables.form",
+            "kind": "screen",
+            "action": "App\\Livewire\\OpeningReceivables\\Form",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "customer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI11",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/payment-receipts",
+            "name": "crm.payment-receipts.index",
+            "kind": "screen",
+            "action": "App\\Livewire\\PaymentReceipts\\Index",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI11",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/payment-receipts/{receipt}",
+            "name": "crm.payment-receipts.show",
+            "kind": "screen",
+            "action": "App\\Livewire\\PaymentReceipts\\Show",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "receipt": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI11",
+            "pilot_in_UI03": true,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/payment-receipts/{receipt}/corrections/create",
+            "name": "crm.settlement-corrections.create",
+            "kind": "screen",
+            "action": "App\\Livewire\\SettlementCorrections\\Form",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "receipt": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI11",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/periods",
+            "name": "crm.periods.index",
+            "kind": "screen",
+            "action": "App\\Livewire\\Shifts\\Periods\\Index",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI10",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/periods/{period}",
+            "name": "crm.periods.show",
+            "kind": "screen",
+            "action": "App\\Livewire\\Shifts\\Periods\\Show",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "period": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI10",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/products",
+            "name": "crm.products.index",
+            "kind": "screen",
+            "action": "App\\Livewire\\Catalog\\Products\\Index",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI05",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/products/create",
+            "name": "crm.products.create",
+            "kind": "screen",
+            "action": "App\\Livewire\\Catalog\\Products\\Form",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI05",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/products/{id}",
+            "name": "crm.products.show",
+            "kind": "screen",
+            "action": "App\\Livewire\\Catalog\\Products\\Show",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "id": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI05",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/products/{id}/edit",
+            "name": "crm.products.edit",
+            "kind": "screen",
+            "action": "App\\Livewire\\Catalog\\Products\\Form",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "id": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI05",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/purchase-plans",
+            "name": "crm.purchase-plans.index",
+            "kind": "screen",
+            "action": "App\\Livewire\\Purchasing\\Plans\\Index",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI07",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/purchase-plans/create",
+            "name": "crm.purchase-plans.create",
+            "kind": "screen",
+            "action": "App\\Livewire\\Purchasing\\Plans\\Form",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI07",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/purchase-plans/{plan}",
+            "name": "crm.purchase-plans.show",
+            "kind": "screen",
+            "action": "App\\Livewire\\Purchasing\\Plans\\Show",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "plan": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI07",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/purchase-plans/{plan}/edit",
+            "name": "crm.purchase-plans.edit",
+            "kind": "screen",
+            "action": "App\\Livewire\\Purchasing\\Plans\\Form",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "plan": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI07",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/purchase-plans/{plan}/receive",
+            "name": "crm.purchase-plans.receive",
+            "kind": "screen",
+            "action": "App\\Livewire\\Purchasing\\ReceiveForm",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "plan": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI07",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/reasons",
+            "name": "crm.reasons.index",
+            "kind": "screen",
+            "action": "App\\Livewire\\Catalog\\Reasons\\Index",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI05",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/reasons/create",
+            "name": "crm.reasons.create",
+            "kind": "screen",
+            "action": "App\\Livewire\\Catalog\\Reasons\\Form",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI05",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/reasons/{id}",
+            "name": "crm.reasons.show",
+            "kind": "screen",
+            "action": "App\\Livewire\\Catalog\\Reasons\\Show",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "id": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI05",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/reasons/{id}/edit",
+            "name": "crm.reasons.edit",
+            "kind": "screen",
+            "action": "App\\Livewire\\Catalog\\Reasons\\Form",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "id": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI05",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/receipt-images/{attachment}",
+            "name": "crm.receipt-images.show",
+            "kind": "resource",
+            "action": "App\\Http\\Controllers\\Api\\V1\\Purchasing\\ReceiptImagesController@show",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "attachment": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI07",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/receivable-cutovers",
+            "name": "crm.cutovers.index",
+            "kind": "screen",
+            "action": "App\\Livewire\\Cutovers\\Index",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI13",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/receivable-cutovers/prepare",
+            "name": "crm.cutovers.prepare",
+            "kind": "screen",
+            "action": "App\\Livewire\\Cutovers\\Form",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI13",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/receivable-cutovers/{batch}",
+            "name": "crm.cutovers.show",
+            "kind": "screen",
+            "action": "App\\Livewire\\Cutovers\\Show",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "batch": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI13",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/receivable-cutovers/{batch}/{decision}",
+            "name": "crm.cutovers.form",
+            "kind": "screen",
+            "action": "App\\Livewire\\Cutovers\\Form",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "batch": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+                "decision": "freeze|activate"
+            },
+            "owner_phase": "UI13",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/refund-obligations",
+            "name": "crm.refund-obligations.index",
+            "kind": "screen",
+            "action": "App\\Livewire\\RefundObligations\\Index",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI12",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/refund-obligations/{obligation}",
+            "name": "crm.refund-obligations.show",
+            "kind": "screen",
+            "action": "App\\Livewire\\RefundObligations\\Show",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "obligation": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI12",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/refund-obligations/{obligation}/payout-intents/create",
+            "name": "crm.refund-obligations.intent",
+            "kind": "screen",
+            "action": "App\\Livewire\\RefundPayouts\\IntentForm",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "obligation": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI12",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/refund-payouts/{intent}",
+            "name": "crm.refund-payouts.show",
+            "kind": "screen",
+            "action": "App\\Livewire\\RefundPayouts\\Show",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "intent": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI12",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/refund-payouts/{intent}/{decision}",
+            "name": "crm.refund-payouts.decision",
+            "kind": "screen",
+            "action": "App\\Livewire\\RefundPayouts\\ConfirmationForm",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "intent": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+                "decision": "confirm|cancel"
+            },
+            "owner_phase": "UI12",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/report-exports/{export}",
+            "name": "crm.reports.exports.download",
+            "kind": "resource",
+            "action": "App\\Http\\Controllers\\Api\\V1\\Reports\\ReportsController@download",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "export": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI04",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/reports/payments/exports/{export}",
+            "name": "crm.reports.payments.exports.download",
+            "kind": "resource",
+            "action": "App\\Http\\Controllers\\Api\\V1\\Reports\\FinancialReportsController@download",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "export": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI15",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/reports/payments/{kind}",
+            "name": "crm.reports.payments.show",
+            "kind": "screen",
+            "action": "App\\Livewire\\Reports\\Payments\\ReportPage",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "kind": "revenue|collections|receivables|refunds|cash|handovers"
+            },
+            "owner_phase": "UI15",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/reports/{kind}",
+            "name": "crm.reports.show",
+            "kind": "screen",
+            "action": "App\\Livewire\\Reports\\ReportPage",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "kind": "dashboard|sales|stock|costs|waste|transfers"
+            },
+            "owner_phase": "UI04",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/return-financial-resolutions",
+            "name": "crm.return-financial-resolutions.index",
+            "kind": "screen",
+            "action": "App\\Livewire\\ReturnFinancialResolutions\\Index",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI12",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/return-financial-resolutions/{resolution}",
+            "name": "crm.return-financial-resolutions.show",
+            "kind": "screen",
+            "action": "App\\Livewire\\ReturnFinancialResolutions\\Show",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "resolution": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI12",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/return-financial-resolutions/{resolution}/approve",
+            "name": "crm.return-financial-resolutions.approve",
+            "kind": "screen",
+            "action": "App\\Livewire\\ReturnFinancialResolutions\\ReviewForm",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "resolution": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI12",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/returns",
+            "name": "crm.returns.index",
+            "kind": "screen",
+            "action": "App\\Livewire\\Returns\\Index",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI08",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/returns/{return}",
+            "name": "crm.returns.show",
+            "kind": "screen",
+            "action": "App\\Livewire\\Returns\\Show",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "return": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI08",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/roles",
+            "name": "crm.roles.index",
+            "kind": "screen",
+            "action": "App\\Livewire\\Identity\\Roles",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI05",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/sale-corrections",
+            "name": "crm.sale-corrections.index",
+            "kind": "screen",
+            "action": "App\\Livewire\\Sales\\Corrections\\Index",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI08",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/sale-corrections/{correction}",
+            "name": "crm.sale-corrections.show",
+            "kind": "screen",
+            "action": "App\\Livewire\\Sales\\Corrections\\Show",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "correction": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI08",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/sale-corrections/{source}/financial-resolution/create",
+            "name": "crm.return-financial-resolutions.void-register",
+            "kind": "screen",
+            "action": "App\\Livewire\\ReturnFinancialResolutions\\RegistrationForm",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "source": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI12",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/sale-return-images/{attachment}",
+            "name": "crm.sale-return-images.show",
+            "kind": "resource",
+            "action": "App\\Http\\Controllers\\Api\\V1\\Sales\\SaleReturnImagesController@show",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "attachment": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI08",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/sale-returns/{source}/financial-resolution/create",
+            "name": "crm.return-financial-resolutions.return-register",
+            "kind": "screen",
+            "action": "App\\Livewire\\ReturnFinancialResolutions\\RegistrationForm",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "source": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI12",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/sales",
+            "name": "crm.sales.index",
+            "kind": "screen",
+            "action": "App\\Livewire\\Sales\\Index",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI08",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/sales/create",
+            "name": "crm.sales.create",
+            "kind": "screen",
+            "action": "App\\Livewire\\Sales\\Create",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI08",
+            "pilot_in_UI03": true,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/sales/{sale}",
+            "name": "crm.sales.show",
+            "kind": "screen",
+            "action": "App\\Livewire\\Sales\\Show",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "sale": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI08",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/sales/{sale}/price-correction",
+            "name": "crm.sales.price-correction",
+            "kind": "screen",
+            "action": "App\\Livewire\\Sales\\PriceCorrectionForm",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "sale": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI08",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/sales/{sale}/return",
+            "name": "crm.sales.return",
+            "kind": "screen",
+            "action": "App\\Livewire\\Returns\\Form",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "sale": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI08",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/sales/{sale}/void",
+            "name": "crm.sales.void",
+            "kind": "screen",
+            "action": "App\\Livewire\\Sales\\VoidForm",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "sale": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI08",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/settlement-corrections",
+            "name": "crm.settlement-corrections.index",
+            "kind": "screen",
+            "action": "App\\Livewire\\SettlementCorrections\\Index",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI11",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/settlement-corrections/{correction}",
+            "name": "crm.settlement-corrections.show",
+            "kind": "screen",
+            "action": "App\\Livewire\\SettlementCorrections\\Show",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "correction": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI11",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/settlement-corrections/{correction}/{decision}",
+            "name": "crm.settlement-corrections.decision",
+            "kind": "screen",
+            "action": "App\\Livewire\\SettlementCorrections\\DecisionForm",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "correction": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+                "decision": "approve|reject"
+            },
+            "owner_phase": "UI11",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/shifts",
+            "name": "crm.shifts.index",
+            "kind": "screen",
+            "action": "App\\Livewire\\Shifts\\Index",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI10",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/shifts/{shift}",
+            "name": "crm.shifts.show",
+            "kind": "screen",
+            "action": "App\\Livewire\\Shifts\\Show",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "shift": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI10",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/shifts/{shift}/cash-count",
+            "name": "crm.shifts.cash-count",
+            "kind": "screen",
+            "action": "App\\Livewire\\CashCounts\\Shift",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "shift": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI13",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/shifts/{shift}/close-report",
+            "name": "crm.shifts.close-report",
+            "kind": "screen",
+            "action": "App\\Livewire\\Shifts\\CloseReport",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "shift": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI13",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/sites",
+            "name": "crm.sites.index",
+            "kind": "screen",
+            "action": "App\\Livewire\\Identity\\Sites",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI05",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/stock",
+            "name": "crm.stock.index",
+            "kind": "screen",
+            "action": "App\\Livewire\\Inventory\\Stock\\Index",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI06",
+            "pilot_in_UI03": true,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/stock-condition-images/{attachment}",
+            "name": "crm.stock-condition-images.show",
+            "kind": "resource",
+            "action": "App\\Http\\Controllers\\Api\\V1\\Inventory\\InventoryImagesController@show",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "attachment": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI06",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/stock-count-images/{attachment}",
+            "name": "crm.stock-count-images.show",
+            "kind": "resource",
+            "action": "App\\Http\\Controllers\\Api\\V1\\Inventory\\InventoryImagesController@show",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "attachment": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI06",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/stock-counts",
+            "name": "crm.stock-counts.index",
+            "kind": "screen",
+            "action": "App\\Livewire\\Inventory\\Counts\\Index",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI06",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/stock-counts/{count}",
+            "name": "crm.stock-counts.show",
+            "kind": "screen",
+            "action": "App\\Livewire\\Inventory\\Counts\\Show",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "count": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI06",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/stock/condition-changes",
+            "name": "crm.condition-changes.index",
+            "kind": "screen",
+            "action": "App\\Livewire\\Inventory\\ConditionChanges\\Index",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI06",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/stock/condition-changes/create",
+            "name": "crm.condition-changes.create",
+            "kind": "screen",
+            "action": "App\\Livewire\\Inventory\\ConditionChanges\\Form",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI06",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/stock/condition-changes/{document}",
+            "name": "crm.condition-changes.show",
+            "kind": "screen",
+            "action": "App\\Livewire\\Inventory\\ConditionChanges\\Show",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "document": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI06",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/stock/market",
+            "name": "crm.stock.market",
+            "kind": "screen",
+            "action": "App\\Livewire\\Inventory\\Stock\\Market",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI06",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/suppliers",
+            "name": "crm.suppliers.index",
+            "kind": "screen",
+            "action": "App\\Livewire\\Catalog\\Suppliers\\Index",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI05",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/suppliers/create",
+            "name": "crm.suppliers.create",
+            "kind": "screen",
+            "action": "App\\Livewire\\Catalog\\Suppliers\\Form",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI05",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/suppliers/{id}",
+            "name": "crm.suppliers.show",
+            "kind": "screen",
+            "action": "App\\Livewire\\Catalog\\Suppliers\\Show",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "id": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI05",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/suppliers/{id}/edit",
+            "name": "crm.suppliers.edit",
+            "kind": "screen",
+            "action": "App\\Livewire\\Catalog\\Suppliers\\Form",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "id": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI05",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/transfer-discrepancies",
+            "name": "crm.transfer-discrepancies.index",
+            "kind": "screen",
+            "action": "App\\Livewire\\Transfers\\Discrepancies\\Index",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI09",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/transfer-discrepancies/{discrepancy}",
+            "name": "crm.transfer-discrepancies.show",
+            "kind": "screen",
+            "action": "App\\Livewire\\Transfers\\Discrepancies\\Show",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "discrepancy": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI09",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/transfers",
+            "name": "crm.transfers.index",
+            "kind": "screen",
+            "action": "App\\Livewire\\Transfers\\Index",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI09",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/transfers/create",
+            "name": "crm.transfers.create",
+            "kind": "screen",
+            "action": "App\\Livewire\\Transfers\\Form",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI09",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/transfers/{transfer}",
+            "name": "crm.transfers.show",
+            "kind": "screen",
+            "action": "App\\Livewire\\Transfers\\Show",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI09",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/transfers/{transfer}/compensations/create",
+            "name": "crm.transfers.compensations.create",
+            "kind": "screen",
+            "action": "App\\Livewire\\TransferResolutions\\Compensations\\Form",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI09",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/transfers/{transfer}/compensations/{compensation}",
+            "name": "crm.transfers.compensations.show",
+            "kind": "screen",
+            "action": "App\\Livewire\\TransferResolutions\\Compensations\\Show",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+                "compensation": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI09",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/transfers/{transfer}/compensations/{compensation}/apply",
+            "name": "crm.transfers.compensations.apply",
+            "kind": "screen",
+            "action": "App\\Livewire\\TransferResolutions\\Compensations\\ApplyForm",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+                "compensation": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI09",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/transfers/{transfer}/compensations/{compensation}/cancel",
+            "name": "crm.transfers.compensations.cancel",
+            "kind": "screen",
+            "action": "App\\Livewire\\TransferResolutions\\Compensations\\CancelForm",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+                "compensation": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI09",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/transfers/{transfer}/compensations/{compensation}/confirm",
+            "name": "crm.transfers.compensations.confirm",
+            "kind": "screen",
+            "action": "App\\Livewire\\TransferResolutions\\Compensations\\ConfirmForm",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+                "compensation": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI09",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/transfers/{transfer}/compensations/{compensation}/postings/{posting}",
+            "name": "crm.transfers.compensations.posting",
+            "kind": "screen",
+            "action": "App\\Livewire\\TransferResolutions\\Compensations\\PostingShow",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+                "compensation": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+                "posting": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI09",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/transfers/{transfer}/dispatch",
+            "name": "crm.transfers.dispatch",
+            "kind": "screen",
+            "action": "App\\Livewire\\Transfers\\DispatchForm",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI09",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/transfers/{transfer}/edit",
+            "name": "crm.transfers.edit",
+            "kind": "screen",
+            "action": "App\\Livewire\\Transfers\\Form",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI09",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/transfers/{transfer}/inspection",
+            "name": "crm.transfers.inspection",
+            "kind": "screen",
+            "action": "App\\Livewire\\Transfers\\InspectionForm",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI09",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/transfers/{transfer}/receive",
+            "name": "crm.transfers.receive",
+            "kind": "screen",
+            "action": "App\\Livewire\\Transfers\\ReceiveForm",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI09",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/transfers/{transfer}/return",
+            "name": "crm.transfers.returns.create",
+            "kind": "screen",
+            "action": "App\\Livewire\\TransferResolutions\\ReturnForm",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI09",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/transfers/{transfer}/returns/{resolution}",
+            "name": "crm.transfers.returns.show",
+            "kind": "screen",
+            "action": "App\\Livewire\\TransferResolutions\\Show",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+                "resolution": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI09",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/transfers/{transfer}/returns/{resolution}/close-remainder",
+            "name": "crm.transfers.returns.close",
+            "kind": "screen",
+            "action": "App\\Livewire\\TransferResolutions\\CloseForm",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+                "resolution": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI09",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/transfers/{transfer}/returns/{resolution}/confirm-remainder",
+            "name": "crm.transfers.returns.confirm",
+            "kind": "screen",
+            "action": "App\\Livewire\\TransferResolutions\\ConfirmForm",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+                "resolution": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI09",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/transfers/{transfer}/returns/{resolution}/receive",
+            "name": "crm.transfers.returns.receive",
+            "kind": "screen",
+            "action": "App\\Livewire\\TransferResolutions\\ReceiveForm",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+                "resolution": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI09",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/transfers/{transfer}/transit-waste",
+            "name": "crm.transfers.transit-waste",
+            "kind": "screen",
+            "action": "App\\Livewire\\Transfers\\TransitWasteForm",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI09",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/users",
+            "name": "crm.users.index",
+            "kind": "screen",
+            "action": "App\\Livewire\\Identity\\Users",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI05",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/waste",
+            "name": "crm.waste.index",
+            "kind": "screen",
+            "action": "App\\Livewire\\Inventory\\Waste\\Index",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI06",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/waste-images/{attachment}",
+            "name": "crm.waste-images.show",
+            "kind": "resource",
+            "action": "App\\Http\\Controllers\\Api\\V1\\Inventory\\InventoryImagesController@show",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "attachment": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI06",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/waste/create",
+            "name": "crm.waste.create",
+            "kind": "screen",
+            "action": "App\\Livewire\\Inventory\\Waste\\Form",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI06",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/crm/waste/{document}",
+            "name": "crm.waste.show",
+            "kind": "screen",
+            "action": "App\\Livewire\\Inventory\\Waste\\Show",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": {
+                "document": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+            },
+            "owner_phase": "UI06",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/forgot-password",
+            "name": "password.request",
+            "kind": "screen",
+            "action": "Laravel\\Fortify\\Http\\Controllers\\PasswordResetLinkController@create",
+            "middleware": [
+                "web",
+                "guest:web"
+            ],
+            "constraints": [],
+            "owner_phase": "UI14",
+            "pilot_in_UI03": false,
+            "approved_reference": true
+        },
+        {
+            "uri": "/login",
+            "name": "login",
+            "kind": "screen",
+            "action": "Laravel\\Fortify\\Http\\Controllers\\AuthenticatedSessionController@create",
+            "middleware": [
+                "web",
+                "guest:web"
+            ],
+            "constraints": [],
+            "owner_phase": "UI14",
+            "pilot_in_UI03": false,
+            "approved_reference": true
+        },
+        {
+            "uri": "/reset-password/{token}",
+            "name": "password.reset",
+            "kind": "screen",
+            "action": "Laravel\\Fortify\\Http\\Controllers\\NewPasswordController@create",
+            "middleware": [
+                "web",
+                "guest:web"
+            ],
+            "constraints": [],
+            "owner_phase": "UI14",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/settings/appearance",
+            "name": "appearance.edit",
+            "kind": "screen",
+            "action": "Livewire\\Mechanisms\\HandleRouting\\LivewirePageController",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI14",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/settings/profile",
+            "name": "profile.edit",
+            "kind": "screen",
+            "action": "Livewire\\Mechanisms\\HandleRouting\\LivewirePageController",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active"
+            ],
+            "constraints": [],
+            "owner_phase": "UI14",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/settings/security",
+            "name": "security.edit",
+            "kind": "screen",
+            "action": "Livewire\\Mechanisms\\HandleRouting\\LivewirePageController",
+            "middleware": [
+                "web",
+                "auth",
+                "auth.session",
+                "active",
+                "password.confirm"
+            ],
+            "constraints": [],
+            "owner_phase": "UI14",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/user/confirm-password",
+            "name": "password.confirm",
+            "kind": "screen",
+            "action": "Laravel\\Fortify\\Http\\Controllers\\ConfirmablePasswordController@show",
+            "middleware": [
+                "web",
+                "auth:web"
+            ],
+            "constraints": [],
+            "owner_phase": "UI14",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        },
+        {
+            "uri": "/user/confirmed-password-status",
+            "name": "password.confirmation",
+            "kind": "json_endpoint",
+            "action": "Laravel\\Fortify\\Http\\Controllers\\ConfirmedPasswordStatusController@show",
+            "middleware": [
+                "web",
+                "auth:web"
+            ],
+            "constraints": [],
+            "owner_phase": "UI14",
+            "pilot_in_UI03": false,
+            "approved_reference": false
+        }
+    ],
+    "blade_view_count": 155,
+    "views": [
+        "backend/resources/views/components/app-logo-icon.blade.php",
+        "backend/resources/views/components/app-logo.blade.php",
+        "backend/resources/views/components/auth-header.blade.php",
+        "backend/resources/views/components/auth-session-status.blade.php",
+        "backend/resources/views/components/crm/charts/bars.blade.php",
+        "backend/resources/views/components/crm/financial-command.blade.php",
+        "backend/resources/views/components/crm/money-input.blade.php",
+        "backend/resources/views/components/crm/navigation.blade.php",
+        "backend/resources/views/components/crm/report-site-filter.blade.php",
+        "backend/resources/views/components/crm/site-filter.blade.php",
+        "backend/resources/views/components/desktop-user-menu.blade.php",
+        "backend/resources/views/components/passkey-registration.blade.php",
+        "backend/resources/views/components/passkey-verify.blade.php",
+        "backend/resources/views/components/placeholder-pattern.blade.php",
+        "backend/resources/views/dashboard.blade.php",
+        "backend/resources/views/errors/403.blade.php",
+        "backend/resources/views/errors/404.blade.php",
+        "backend/resources/views/errors/500.blade.php",
+        "backend/resources/views/errors/503.blade.php",
+        "backend/resources/views/errors/layout.blade.php",
+        "backend/resources/views/flux/icon/book-open-text.blade.php",
+        "backend/resources/views/flux/icon/chevrons-up-down.blade.php",
+        "backend/resources/views/flux/icon/folder-git-2.blade.php",
+        "backend/resources/views/flux/icon/layout-grid.blade.php",
+        "backend/resources/views/flux/navlist/group.blade.php",
+        "backend/resources/views/layouts/app.blade.php",
+        "backend/resources/views/layouts/app/header.blade.php",
+        "backend/resources/views/layouts/app/sidebar.blade.php",
+        "backend/resources/views/layouts/auth.blade.php",
+        "backend/resources/views/layouts/auth/card.blade.php",
+        "backend/resources/views/layouts/auth/market.blade.php",
+        "backend/resources/views/layouts/auth/simple.blade.php",
+        "backend/resources/views/layouts/auth/split.blade.php",
+        "backend/resources/views/livewire/cash-counts/form.blade.php",
+        "backend/resources/views/livewire/cash-counts/shift.blade.php",
+        "backend/resources/views/livewire/cash-counts/show.blade.php",
+        "backend/resources/views/livewire/cash-fund-movements/create-form.blade.php",
+        "backend/resources/views/livewire/cash-fund-movements/decision-form.blade.php",
+        "backend/resources/views/livewire/cash-fund-movements/show.blade.php",
+        "backend/resources/views/livewire/cash-handovers/form.blade.php",
+        "backend/resources/views/livewire/cash-handovers/line-form.blade.php",
+        "backend/resources/views/livewire/cash-handovers/show.blade.php",
+        "backend/resources/views/livewire/cash-sessions/index.blade.php",
+        "backend/resources/views/livewire/cash-sessions/show.blade.php",
+        "backend/resources/views/livewire/cash-sessions/sources.blade.php",
+        "backend/resources/views/livewire/cash/actor.blade.php",
+        "backend/resources/views/livewire/cash/command-confirmation.blade.php",
+        "backend/resources/views/livewire/cash/index.blade.php",
+        "backend/resources/views/livewire/catalog/form.blade.php",
+        "backend/resources/views/livewire/catalog/index.blade.php",
+        "backend/resources/views/livewire/catalog/select-site.blade.php",
+        "backend/resources/views/livewire/catalog/show.blade.php",
+        "backend/resources/views/livewire/catalog/site-filter.blade.php",
+        "backend/resources/views/livewire/context/operating-context.blade.php",
+        "backend/resources/views/livewire/context/site-switcher.blade.php",
+        "backend/resources/views/livewire/cutovers/form.blade.php",
+        "backend/resources/views/livewire/cutovers/index.blade.php",
+        "backend/resources/views/livewire/cutovers/show.blade.php",
+        "backend/resources/views/livewire/debt-collections/form.blade.php",
+        "backend/resources/views/livewire/identity/manage.blade.php",
+        "backend/resources/views/livewire/inventory/counts/index.blade.php",
+        "backend/resources/views/livewire/inventory/counts/show.blade.php",
+        "backend/resources/views/livewire/inventory/documents/form.blade.php",
+        "backend/resources/views/livewire/inventory/documents/index.blade.php",
+        "backend/resources/views/livewire/inventory/documents/show.blade.php",
+        "backend/resources/views/livewire/inventory/lot-show.blade.php",
+        "backend/resources/views/livewire/inventory/opening/form.blade.php",
+        "backend/resources/views/livewire/inventory/opening/index.blade.php",
+        "backend/resources/views/livewire/inventory/opening/show.blade.php",
+        "backend/resources/views/livewire/inventory/site-filter.blade.php",
+        "backend/resources/views/livewire/inventory/stock/index.blade.php",
+        "backend/resources/views/livewire/inventory/stock/market.blade.php",
+        "backend/resources/views/livewire/notifications/detail.blade.php",
+        "backend/resources/views/livewire/notifications/inbox.blade.php",
+        "backend/resources/views/livewire/notifications/preferences.blade.php",
+        "backend/resources/views/livewire/opening-receivables/form.blade.php",
+        "backend/resources/views/livewire/opening-receivables/index.blade.php",
+        "backend/resources/views/livewire/opening-receivables/show.blade.php",
+        "backend/resources/views/livewire/payment-receipts/index.blade.php",
+        "backend/resources/views/livewire/payment-receipts/show.blade.php",
+        "backend/resources/views/livewire/payments/confirmation.blade.php",
+        "backend/resources/views/livewire/purchasing/plans/form.blade.php",
+        "backend/resources/views/livewire/purchasing/plans/index.blade.php",
+        "backend/resources/views/livewire/purchasing/plans/show.blade.php",
+        "backend/resources/views/livewire/purchasing/receipt-show.blade.php",
+        "backend/resources/views/livewire/purchasing/receipts-index.blade.php",
+        "backend/resources/views/livewire/purchasing/receive-form.blade.php",
+        "backend/resources/views/livewire/refund-obligations/index.blade.php",
+        "backend/resources/views/livewire/refund-obligations/show.blade.php",
+        "backend/resources/views/livewire/refund-payouts/command-confirmation.blade.php",
+        "backend/resources/views/livewire/refund-payouts/confirmation-form.blade.php",
+        "backend/resources/views/livewire/refund-payouts/intent-form.blade.php",
+        "backend/resources/views/livewire/refund-payouts/recipient.blade.php",
+        "backend/resources/views/livewire/refund-payouts/show.blade.php",
+        "backend/resources/views/livewire/reports/audit-page.blade.php",
+        "backend/resources/views/livewire/reports/dashboard-loading.blade.php",
+        "backend/resources/views/livewire/reports/dashboard-overview.blade.php",
+        "backend/resources/views/livewire/reports/lot-cost-history.blade.php",
+        "backend/resources/views/livewire/reports/lot-costs.blade.php",
+        "backend/resources/views/livewire/reports/payments/customer-links.blade.php",
+        "backend/resources/views/livewire/reports/payments/customer-summary.blade.php",
+        "backend/resources/views/livewire/reports/payments/nested.blade.php",
+        "backend/resources/views/livewire/reports/payments/report-page.blade.php",
+        "backend/resources/views/livewire/reports/payments/row.blade.php",
+        "backend/resources/views/livewire/reports/report-page.blade.php",
+        "backend/resources/views/livewire/return-financial-resolutions/index.blade.php",
+        "backend/resources/views/livewire/return-financial-resolutions/registration-form.blade.php",
+        "backend/resources/views/livewire/return-financial-resolutions/review-form.blade.php",
+        "backend/resources/views/livewire/return-financial-resolutions/sale-link.blade.php",
+        "backend/resources/views/livewire/return-financial-resolutions/show.blade.php",
+        "backend/resources/views/livewire/sales/corrections/form.blade.php",
+        "backend/resources/views/livewire/sales/corrections/index.blade.php",
+        "backend/resources/views/livewire/sales/corrections/show.blade.php",
+        "backend/resources/views/livewire/sales/create.blade.php",
+        "backend/resources/views/livewire/sales/index.blade.php",
+        "backend/resources/views/livewire/sales/revenue-snapshot.blade.php",
+        "backend/resources/views/livewire/sales/show.blade.php",
+        "backend/resources/views/livewire/settlement-corrections/decision-form.blade.php",
+        "backend/resources/views/livewire/settlement-corrections/form.blade.php",
+        "backend/resources/views/livewire/settlement-corrections/index.blade.php",
+        "backend/resources/views/livewire/settlement-corrections/preview.blade.php",
+        "backend/resources/views/livewire/settlement-corrections/show.blade.php",
+        "backend/resources/views/livewire/settlement-corrections/state.blade.php",
+        "backend/resources/views/livewire/shifts/close-report.blade.php",
+        "backend/resources/views/livewire/shifts/index.blade.php",
+        "backend/resources/views/livewire/shifts/messages.blade.php",
+        "backend/resources/views/livewire/shifts/periods/index.blade.php",
+        "backend/resources/views/livewire/shifts/periods/show.blade.php",
+        "backend/resources/views/livewire/shifts/show.blade.php",
+        "backend/resources/views/livewire/transfer-resolutions/compensations/form.blade.php",
+        "backend/resources/views/livewire/transfer-resolutions/compensations/posting.blade.php",
+        "backend/resources/views/livewire/transfer-resolutions/compensations/show.blade.php",
+        "backend/resources/views/livewire/transfer-resolutions/form.blade.php",
+        "backend/resources/views/livewire/transfer-resolutions/show.blade.php",
+        "backend/resources/views/livewire/transfers/command.blade.php",
+        "backend/resources/views/livewire/transfers/discrepancy.blade.php",
+        "backend/resources/views/livewire/transfers/form.blade.php",
+        "backend/resources/views/livewire/transfers/index.blade.php",
+        "backend/resources/views/livewire/transfers/show.blade.php",
+        "backend/resources/views/pages/auth/confirm-password.blade.php",
+        "backend/resources/views/pages/auth/forgot-password.blade.php",
+        "backend/resources/views/pages/auth/login.blade.php",
+        "backend/resources/views/pages/auth/register.blade.php",
+        "backend/resources/views/pages/auth/reset-password.blade.php",
+        "backend/resources/views/pages/auth/two-factor-challenge.blade.php",
+        "backend/resources/views/pages/auth/verify-email.blade.php",
+        "backend/resources/views/pages/settings/layout.blade.php",
+        "backend/resources/views/pages/settings/two-factor/⚡recovery-codes.blade.php",
+        "backend/resources/views/pages/settings/⚡appearance.blade.php",
+        "backend/resources/views/pages/settings/⚡profile.blade.php",
+        "backend/resources/views/pages/settings/⚡security.blade.php",
+        "backend/resources/views/pages/settings/⚡two-factor-setup-modal.blade.php",
+        "backend/resources/views/partials/head.blade.php",
+        "backend/resources/views/partials/settings-heading.blade.php",
+        "backend/resources/views/welcome.blade.php"
+    ],
+    "database_queries": 0,
+    "scope": "registered GET web routes; excludes API, framework assets, health and redirects except root; parameterized routes are patterns, not counts of unique rendered screens",
+    "screen_routes_by_phase": {
+        "UI04": 2,
+        "UI05": 19,
+        "UI06": 15,
+        "UI07": 11,
+        "UI08": 10,
+        "UI09": 21,
+        "UI10": 4,
+        "UI11": 11,
+        "UI12": 10,
+        "UI13": 21,
+        "UI14": 10,
+        "UI15": 3
+    },
+    "view_counts_by_directory": {
+        "components": 14,
+        "dashboard.blade.php": 1,
+        "errors": 5,
+        "flux": 5,
+        "layouts": 8,
+        "livewire": 106,
+        "pages": 13,
+        "partials": 2,
+        "welcome.blade.php": 1
+    },
+    "non_route_references": [
+        "backend/resources/views/errors/404.blade.php",
+        "backend/resources/views/errors/403.blade.php",
+        "backend/resources/views/errors/500.blade.php",
+        "backend/resources/views/errors/503.blade.php"
+    ],
+    "operational_report_variants": [
+        "dashboard",
+        "sales",
+        "stock",
+        "costs",
+        "waste",
+        "transfers"
+    ],
+    "financial_report_variants": [
+        "revenue",
+        "collections",
+        "receivables",
+        "refunds",
+        "cash",
+        "handovers"
+    ]
+}

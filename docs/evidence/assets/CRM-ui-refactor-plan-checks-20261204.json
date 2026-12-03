@@ -1,0 +1,18 @@
+{
+    "status": "PASS",
+    "scope": "planning and source inventory only",
+    "phases": 17,
+    "ui_tasks": 45,
+    "completed_tasks": [
+        "UI00.01"
+    ],
+    "all_implementation_tasks_pending": true,
+    "route_records": 147,
+    "screen_route_patterns": 137,
+    "route_phase_assignments_valid": true,
+    "blade_views": 155,
+    "view_paths_valid": true,
+    "local_plan_links_checked": 16,
+    "database_queries": 0,
+    "frontend_or_business_source_changed": false
+}
