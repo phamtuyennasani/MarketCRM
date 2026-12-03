@@ -1,0 +1,129 @@
+{
+    "stage": "baseline-final-20261204",
+    "screenshots": 80,
+    "roles": [
+        "manager",
+        "leader",
+        "staff",
+        "restricted"
+    ],
+    "pages": [
+        "dashboard",
+        "stock",
+        "sale",
+        "receipt",
+        "users"
+    ],
+    "sizes": [
+        [
+            1440,
+            900
+        ],
+        [
+            1280,
+            720
+        ],
+        [
+            768,
+            1024
+        ],
+        [
+            390,
+            844
+        ]
+    ],
+    "horizontal_overflow": [],
+    "http": [
+        {
+            "route": "crm.payment-receipts.show",
+            "status": 200,
+            "samples": 4,
+            "query_count_min": 56,
+            "query_count_max": 56,
+            "query_count_median": 56.0,
+            "response_ms_median": 661.52
+        },
+        {
+            "route": "crm.payment-receipts.show",
+            "status": 403,
+            "samples": 12,
+            "query_count_min": 4,
+            "query_count_max": 4,
+            "query_count_median": 4.0,
+            "response_ms_median": 485.88
+        },
+        {
+            "route": "crm.sales.create",
+            "status": 200,
+            "samples": 4,
+            "query_count_min": 26,
+            "query_count_max": 26,
+            "query_count_median": 26.0,
+            "response_ms_median": 551.06
+        },
+        {
+            "route": "crm.sales.create",
+            "status": 403,
+            "samples": 12,
+            "query_count_min": 3,
+            "query_count_max": 6,
+            "query_count_median": 6.0,
+            "response_ms_median": 451.67
+        },
+        {
+            "route": "crm.stock.index",
+            "status": 200,
+            "samples": 12,
+            "query_count_min": 26,
+            "query_count_max": 29,
+            "query_count_median": 29.0,
+            "response_ms_median": 599.79
+        },
+        {
+            "route": "crm.stock.index",
+            "status": 403,
+            "samples": 4,
+            "query_count_min": 5,
+            "query_count_max": 5,
+            "query_count_median": 5.0,
+            "response_ms_median": 452.59
+        },
+        {
+            "route": "crm.users.index",
+            "status": 200,
+            "samples": 4,
+            "query_count_min": 21,
+            "query_count_max": 21,
+            "query_count_median": 21.0,
+            "response_ms_median": 541.06
+        },
+        {
+            "route": "crm.users.index",
+            "status": 403,
+            "samples": 12,
+            "query_count_min": 3,
+            "query_count_max": 3,
+            "query_count_median": 3.0,
+            "response_ms_median": 453.16
+        },
+        {
+            "route": "dashboard",
+            "status": 200,
+            "samples": 20,
+            "query_count_min": 14,
+            "query_count_max": 18,
+            "query_count_median": 16.5,
+            "response_ms_median": 513.43
+        },
+        {
+            "route": "login",
+            "status": 200,
+            "samples": 4,
+            "query_count_min": 0,
+            "query_count_max": 0,
+            "query_count_median": 0.0,
+            "response_ms_median": 435.71
+        }
+    ],
+    "metrics_scope": "owned test HTTP server; no SQL text, bindings, cookies, request bodies or credentials stored"
+}

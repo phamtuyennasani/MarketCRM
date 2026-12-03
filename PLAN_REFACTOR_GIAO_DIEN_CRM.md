@@ -131,11 +131,11 @@ Luồng chính: **UI00→UI01→UI02→UI03**, sau đó lần lượt UI04–UI1
 ### UI00 — Chốt baseline trước khi sửa
 
 - [x] **UI00.01** Kiểm kê router và 155 Blade; phân phase cho 147 GET web, gồm 137 route UI; lưu revision và xác nhận không truy vấn database.
-- [ ] **UI00.02** Chụp ảnh hiện trạng trên database thử biệt lập, tối thiểu1440×900,1280×720,768×1024,390×844; có admin, người quản lý, nhân viên/thu ngân và vai trò thiếu quyền, theo role thực tế của hệ thống.
-- [ ] **UI00.03** Lập ma trận route/biến thể/trạng thái và ánh xạ155 view sang active/partial/conditional/unused. Mở rộng `{kind}` và `{decision}`; không chỉ chụp trang mặc định.
-- [ ] **UI00.04** Ghi baseline query/round-trip, thời gian chuyển màn, số hàng/table, hành vi bàn phím và danh sách kiểm thử áp dụng; cập nhật inventory khi route phát sinh.
+- [x] **UI00.02** Chụp ảnh hiện trạng trên database thử biệt lập, tối thiểu1440×900,1280×720,768×1024,390×844; có admin, người quản lý, nhân viên/thu ngân và vai trò thiếu quyền, theo role thực tế của hệ thống.
+- [x] **UI00.03** Lập ma trận route/biến thể/trạng thái và ánh xạ155 view sang active/partial/conditional/unused. Mở rộng `{kind}` và `{decision}`; không chỉ chụp trang mặc định.
+- [x] **UI00.04** Ghi baseline query/round-trip, thời gian chuyển màn, số hàng/table, hành vi bàn phím và danh sách kiểm thử áp dụng; cập nhật inventory khi route phát sinh.
 
-**Đầu ra:** ảnh trước sửa, screen/state matrix và baseline đo. Các ảnh CRM sau đăng nhập chưa được kiểm trong lần lập plan này; không coi audit source là nghiệm thu thị giác.
+**Đầu ra:** [UI00 baseline](docs/evidence/UI00-baseline-20261204.md) có80 ảnh, ma trận source/route/trạng thái và số đo query/HTTP. Đây là baseline trước refactor; trạng thái nghiệp vụ tiếp tục được kiểm runtime ở gate từng module.
 
 ### UI01 — Hệ thiết kế dùng chung
 
