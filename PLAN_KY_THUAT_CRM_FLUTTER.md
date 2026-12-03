@@ -897,7 +897,7 @@ npm run build
 ```
 
 - [x] **B12.K2** Chạy kiểm tra chung mục 8 cho phạm vi CRM/API, sửa lỗi rồi chạy lại tập liên quan. Kiểm tra trình duyệt/gateway fake có bằng chứng riêng, không yêu cầu native.
-- [x] **B12.D1** Cập nhật hợp đồng/tài liệu thay đổi, cột CRM/API trong docs/acceptance.md, bằng chứng docs/evidence và điểm tiếp tục trong docs/implementation-progress.md.
+- [x] **B12.D1** Cập nhật hợp đồng/tài liệu thay đổi, cột CRM/API trong docs/acceptance.md, bằng chứng docs/evidence và điểm tiếp tục trong docs/implementation-progress.md. [Cập nhật database FlyEnv từ snapshot mới nhất 03/12/2026](docs/evidence/RESTORE-FlyEnv-latest-20261203.md): đã kiểm bản dự phòng, khôi phục và đối chiếu schema/dữ liệu; giữ tổng checklist.
 - [x] **B12.V1** Thực hiện kịch bản hai điểm trên CRM ở môi trường thử, lưu tài khoản/điểm, chứng từ, kết quả đối chiếu và người kiểm tra. Không yêu cầu thiết bị di động để đóng mốc này.
 
 **Điều kiện hoàn tất:** G-KHO đạt khi toàn bộ phần CRM/API áp dụng, đối chiếu, browser flow và restore có bằng chứng. Đây là nghiệm thu kho trên CRM, chưa tuyên bố nghiệm thu app.
