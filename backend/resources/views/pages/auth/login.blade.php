@@ -25,7 +25,6 @@
                 spellcheck="false"
                 maxlength="64"
                 placeholder="Nhập tên đăng nhập"
-                size="lg"
             />
 
             <flux:input
@@ -35,7 +34,6 @@
                 required
                 autocomplete="current-password"
                 placeholder="Nhập mật khẩu"
-                size="lg"
                 viewable
             />
 
@@ -48,11 +46,13 @@
                 @endif
             </div>
 
-            <flux:button variant="primary" type="submit" size="lg" class="market-login-submit"
+            <button type="submit" class="market-login-submit"
                 x-bind:disabled="submitting" data-test="login-button" dusk="login-button">
-                <span x-text="submitting ? 'Đang đăng nhập…' : 'Đăng nhập'">Đăng nhập</span>
-                <flux:icon.arrow-right variant="mini" aria-hidden="true" />
-            </flux:button>
+                <span class="market-login-submit-content">
+                    <span x-text="submitting ? 'Đang đăng nhập…' : 'Đăng nhập'">Đăng nhập</span>
+                    <flux:icon.arrow-right variant="mini" aria-hidden="true" />
+                </span>
+            </button>
         </form>
 
         <div class="market-login-help">

@@ -1,0 +1,138 @@
+{
+    "ultrawide": {
+        "brandVisible": true,
+        "buttonBottom": 906.78125,
+        "buttonHeight": 52,
+        "height": 1440,
+        "illustrationVisible": true,
+        "imageLoaded": true,
+        "labels": [
+            "Tên đăng nhập",
+            "Mật khẩu",
+            "Ghi nhớ đăng nhập"
+        ],
+        "scrollHeight": 1440,
+        "scrollWidth": 2560,
+        "title": "Đăng nhập - MarketCRM",
+        "width": 2560
+    },
+    "desktop": {
+        "brandVisible": true,
+        "buttonBottom": 636.78125,
+        "buttonHeight": 52,
+        "height": 900,
+        "illustrationVisible": true,
+        "imageLoaded": true,
+        "labels": [
+            "Tên đăng nhập",
+            "Mật khẩu",
+            "Ghi nhớ đăng nhập"
+        ],
+        "scrollHeight": 900,
+        "scrollWidth": 1440,
+        "title": "Đăng nhập - MarketCRM",
+        "width": 1440
+    },
+    "laptop": {
+        "brandVisible": true,
+        "buttonBottom": 546.328125,
+        "buttonHeight": 52,
+        "height": 720,
+        "illustrationVisible": true,
+        "imageLoaded": true,
+        "labels": [
+            "Tên đăng nhập",
+            "Mật khẩu",
+            "Ghi nhớ đăng nhập"
+        ],
+        "scrollHeight": 720,
+        "scrollWidth": 1280,
+        "title": "Đăng nhập - MarketCRM",
+        "width": 1280
+    },
+    "tablet-landscape": {
+        "brandVisible": true,
+        "buttonBottom": 567.03125,
+        "buttonHeight": 52,
+        "height": 768,
+        "illustrationVisible": true,
+        "imageLoaded": true,
+        "labels": [
+            "Tên đăng nhập",
+            "Mật khẩu",
+            "Ghi nhớ đăng nhập"
+        ],
+        "scrollHeight": 768,
+        "scrollWidth": 1024,
+        "title": "Đăng nhập - MarketCRM",
+        "width": 1024
+    },
+    "tablet": {
+        "brandVisible": true,
+        "buttonBottom": 705.03125,
+        "buttonHeight": 52,
+        "height": 1024,
+        "illustrationVisible": false,
+        "imageLoaded": true,
+        "labels": [
+            "Tên đăng nhập",
+            "Mật khẩu",
+            "Ghi nhớ đăng nhập"
+        ],
+        "scrollHeight": 1024,
+        "scrollWidth": 768,
+        "title": "Đăng nhập - MarketCRM",
+        "width": 768
+    },
+    "mobile": {
+        "brandVisible": true,
+        "buttonBottom": 603.65625,
+        "buttonHeight": 52,
+        "height": 844,
+        "illustrationVisible": false,
+        "imageLoaded": true,
+        "labels": [
+            "Tên đăng nhập",
+            "Mật khẩu",
+            "Ghi nhớ đăng nhập"
+        ],
+        "scrollHeight": 844,
+        "scrollWidth": 390,
+        "title": "Đăng nhập - MarketCRM",
+        "width": 390
+    },
+    "small-mobile": {
+        "brandVisible": true,
+        "buttonBottom": 555,
+        "buttonHeight": 52,
+        "height": 640,
+        "illustrationVisible": false,
+        "imageLoaded": true,
+        "labels": [
+            "Tên đăng nhập",
+            "Mật khẩu",
+            "Ghi nhớ đăng nhập"
+        ],
+        "scrollHeight": 766,
+        "scrollWidth": 305,
+        "title": "Đăng nhập - MarketCRM",
+        "width": 320
+    },
+    "light_button_contrast": 7.357170701520237,
+    "dark": {
+        "background": "rgb(21, 35, 29)",
+        "foreground": "rgb(237, 244, 237)"
+    },
+    "dark_button_contrast": 9.765926019801721,
+    "invalid_login": {
+        "inline_error": true,
+        "username_retained": true,
+        "password_cleared": true
+    },
+    "interactions": {
+        "keyboard_order": true,
+        "password_reveal_hide": true,
+        "remember_toggle": true,
+        "password_reset_navigation": true
+    }
+}

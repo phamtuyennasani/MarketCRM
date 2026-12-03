@@ -2,6 +2,10 @@
 
 Căn cứ [plan nghiệp vụ1.9](../PLAN_CRM_FLUTTER.md) và [checklist kỹ thuật1.6](../PLAN_KY_THUAT_CRM_FLUTTER.md). Cập nhật 03/12/2026: **B01–B19 hoàn tất local; G-KHO và G-CRM DAT**. Flutter0/68 chưa bắt đầu; G-APP chưa đạt.
 
+## Thiết kế lại đăng nhập cho người quản lý sạp chợ, 04/12/2026
+
+Đăng nhập có bố cục toàn chiều rộng, màu xanh lá, minh họa quầy chợ hòa nền và nội dung hàng hóa/công nợ/thu chi. Điện thoại ưu tiên form; nhãn, hiện mật khẩu và lỗi xác thực dùng tiếng Việt. Giữ đăng nhập username, ghi nhớ phiên, khôi phục mật khẩu và các kiểm tra quyền hiện hành. Đã bổ sung bằng chứng vào B03.02, không thay tổng checklist 210/278. [Ảnh và kết quả kiểm tra](evidence/LOGIN-design-20261204.md). Database ứng dụng không thay đổi, bỏ qua backup SQL.
+
 ## Thống nhất một schema database — 04/12/2026
 
 Đã bỏ lựa chọn core/full khỏi config, provider, service bindings, route/menu, worker kiểm thử và script vận hành. Mọi lần `artisan migrate` đều nạp 29 migration; schema gồm đủ 118 bảng kho và tài chính. Giữ nguyên nội dung migration đã áp dụng và dữ liệu `marketcrm_dev`; các bản ghi STOCK_ONLY cũ vẫn giữ ý nghĩa nghiệp vụ. `CRM_PAYMENTS_ENABLED` mặc định true, chỉ là công tắc tạm dừng lệnh ghi tiền.

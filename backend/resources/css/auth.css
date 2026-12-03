@@ -6,6 +6,7 @@
     --auth-story: #edf2e9;
     --auth-ink: #203c31;
     --auth-muted: #52655b;
+    --auth-error: #b42323;
     --auth-line: #c9d4cb;
     --auth-accent: #286047;
     --auth-hover: #1e4d38;
@@ -25,6 +26,7 @@
     --auth-story: #1c3025;
     --auth-ink: #edf4ed;
     --auth-muted: #b2c3b6;
+    --auth-error: #ffaaa4;
     --auth-line: #536c5c;
     --auth-accent: #9ed5b0;
     --auth-hover: #b7e3c5;
@@ -37,7 +39,6 @@
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
     min-height: 100dvh;
-    max-width: 1920px;
     margin-inline: auto;
 }
 
@@ -77,14 +78,14 @@
 .market-auth-intro > p:last-child { margin: 22px 0 0; font-size: 17px; line-height: 1.7; color: var(--auth-muted); }
 
 .market-auth-illustration { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 160px; margin: 12px -20px 4px; }
-.market-auth-illustration img { display: block; width: 100%; max-width: 540px; height: auto; max-height: 320px; object-fit: contain; mix-blend-mode: multiply; }
-.dark .market-auth-illustration img { mix-blend-mode: normal; border-radius: 14px; opacity: 0.88; }
+.market-auth-illustration img { display: block; width: 100%; height: auto; max-height: 320px; object-fit: contain; mix-blend-mode: multiply; }
+.dark .market-auth-illustration img { mix-blend-mode: normal; opacity: 0.88; }
 .market-auth-features { display: flex; justify-content: space-between; gap: 16px; padding: 24px 0 0; margin: 0; list-style: none; border-top: 1px solid var(--auth-line); }
 .market-auth-features li { display: flex; flex-direction: column; align-items: flex-start; gap: 9px; font-size: 12px; font-weight: 500; color: var(--auth-muted); }
 .market-auth-features svg { width: 21px; height: 21px; color: var(--auth-accent); }
 
 .market-auth-access { display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 72px 48px 32px; position: relative; }
-.market-auth-form-wrap { width: 100%; max-width: 390px; margin-block: auto; padding-block: 42px; }
+.market-auth-form-wrap { width: 100%; margin-block: auto; padding-block: 42px; }
 .market-login-heading { margin-bottom: 36px; }
 .market-login-heading h1 { margin: 0; font-size: clamp(28px, 2.6vw, 34px); line-height: 1.25; letter-spacing: -1px; font-weight: 650; }
 .market-login-heading p { margin-top: 12px; color: var(--auth-muted); font-size: 15px; line-height: 1.6; }
@@ -94,6 +95,7 @@
 .market-login input[data-flux-control] { min-height: 52px; border-color: var(--auth-line); border-radius: 10px; background: var(--auth-page); color: var(--auth-ink); font-size: 16px; box-shadow: none; }
 .market-login input[data-flux-control]::placeholder { color: var(--auth-muted); opacity: 1; }
 .market-login input[aria-invalid='true'] { border-color: #c13c38; }
+.market-login [data-flux-error] { color: var(--auth-error); }
 .market-login input:focus[data-flux-control] { outline: 2px solid var(--auth-accent); outline-offset: 3px; --tw-ring-shadow: 0 0 #0000; }
 .market-login [data-flux-input] button { color: var(--auth-muted); min-width: 44px; min-height: 44px; }
 .market-login-options { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; margin-top: -7px; }
@@ -101,21 +103,23 @@
 .market-login-options a { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; font-weight: 600; color: var(--auth-accent); text-decoration: none; }
 .market-login-options a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .market-login-options [data-flux-field] { min-height: 44px; align-items: center; }
-.market-login .market-login-submit { width: 100%; min-height: 52px; border: 0; border-radius: 10px; background: var(--auth-accent); color: var(--color-accent-foreground); box-shadow: none; font-size: 16px; font-weight: 600; white-space: nowrap; transition: background-color 150ms ease, transform 150ms ease; }
+.market-login .market-login-submit { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; border: 0; border-radius: 10px; background: var(--auth-accent); color: var(--color-accent-foreground); box-shadow: none; font-size: 16px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: transform 150ms ease; }
 .market-login .market-login-submit:hover { background: var(--auth-hover); }
+.market-login-submit-content { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
 .market-login .market-login-submit:active { transform: translateY(1px); }
 .market-login .market-login-submit:disabled { opacity: 0.65; cursor: wait; }
 .market-login-help { display: flex; align-items: flex-start; gap: 10px; margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--auth-line); color: var(--auth-muted); }
 .market-login-help svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px; }
 .market-login-help p { margin: 0; font-size: 13px; line-height: 1.75; }
-.market-auth-privacy { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; max-width: 390px; font-size: 12px; line-height: 1.6; color: var(--auth-muted); }
+.market-auth-privacy { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; font-size: 12px; line-height: 1.6; color: var(--auth-muted); }
 .market-auth-privacy svg { width: 15px; height: 15px; flex-shrink: 0; }
 .market-auth :is(a, button, ui-checkbox):focus-visible { outline: 2px solid var(--auth-accent); outline-offset: 4px; }
 
-@media (min-width: 901px) and (max-height: 760px) {
+@media (min-width: 901px) and (max-height: 820px) {
+    .market-auth-story { padding-block: 28px 24px; }
     .market-auth-intro { margin-top: 32px; }
     .market-auth-intro h2 { font-size: 44px; }
-    .market-auth-illustration img { max-height: 230px; }
+    .market-auth-illustration img { max-height: 210px; }
     .market-auth-features { padding-top: 18px; }
 }
 
@@ -128,14 +132,14 @@
 @media (max-width: 900px) {
     .market-auth-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
     .market-auth-story { padding: 28px 24px; background: var(--auth-page); overflow: visible; }
-    .market-auth-brand { width: 100%; max-width: 420px; align-self: center; }
+    .market-auth-brand { width: 100%; align-self: center; }
     .market-auth-brand-mark { width: 44px; height: 44px; }
     .market-auth-brand-name { font-size: 21px; }
     .market-auth-intro, .market-auth-illustration, .market-auth-features { display: none; }
     .market-auth-access { padding: 0 24px 24px; }
-    .market-auth-form-wrap { max-width: 420px; padding-block: 36px 48px; }
+    .market-auth-form-wrap { padding-block: 36px 48px; }
     .market-login-heading { margin-bottom: 32px; }
-    .market-auth-privacy { max-width: 420px; justify-content: flex-start; }
+    .market-auth-privacy { justify-content: flex-start; }
 }
 
 @media (max-width: 380px) {

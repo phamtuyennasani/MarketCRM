@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Browser\Core\UsernameLoginTest" file="W:\PhuocCho\backend\tests\Browser\Core\UsernameLoginTest.php" tests="3" assertions="32" errors="0" failures="0" skipped="0" time="133.532095">
+    <testcase name="test_username_password_login_opens_crm_and_logout_closes_the_session" file="W:\PhuocCho\backend\tests\Browser\Core\UsernameLoginTest.php" line="20" class="Tests\Browser\Core\UsernameLoginTest" classname="Tests.Browser.Core.UsernameLoginTest" assertions="11" time="120.782666"/>
+    <testcase name="test_wrong_password_returns_an_error_and_keeps_the_user_logged_out" file="W:\PhuocCho\backend\tests\Browser\Core\UsernameLoginTest.php" line="38" class="Tests\Browser\Core\UsernameLoginTest" classname="Tests.Browser.Core.UsernameLoginTest" assertions="11" time="6.485062"/>
+    <testcase name="test_disabled_account_cannot_log_in_with_its_username_and_correct_password" file="W:\PhuocCho\backend\tests\Browser\Core\UsernameLoginTest.php" line="52" class="Tests\Browser\Core\UsernameLoginTest" classname="Tests.Browser.Core.UsernameLoginTest" assertions="10" time="6.264367"/>
+  </testsuite>
+</testsuites>
