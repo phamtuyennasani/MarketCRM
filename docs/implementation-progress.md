@@ -8,6 +8,8 @@ Căn cứ [plan nghiệp vụ1.9](../PLAN_CRM_FLUTTER.md) và [checklist kỹ th
 
 ## Thiết kế lại đăng nhập cho người quản lý sạp chợ, 04/12/2026
 
+Đã bổ sung giao diện lỗi404/403/500/503 với tông xanh, minh họa quầy chợ, thông báo tiếng Việt và điều hướng về trang chủ. Layout có CSS riêng trong HTML, không cần Vite/Livewire hoặc truy vấn database; hỗ trợ sáng/tối và điện thoại. Build/Pint,28 trường hợp bố cục (4 trang×7 viewport),4 mã HTTP/JSON, bàn phím, tương phản và503 bảo trì prerender riêng đều đạt. Giữ Retry-After và API error envelope; không hiển thị exception nội bộ. [Ảnh và kết quả trang lỗi](evidence/ERROR-PAGES-design-20261204.md). B03.05 bổ sung bằng chứng; checklist210/278 giữ nguyên. Database ứng dụng không đổi, không backup SQL.
+
 Đã sửa mô tả trên layout xác thực chung thành “Chỉ tài khoản được cấp quyền mới có thể truy cập hệ thống.”, áp dụng cho đăng nhập và quên mật khẩu. Hướng dẫn xin tài khoản chuyển sang liên hệ quản trị viên để cấp quyền truy cập. Pint và kiểm tra source đạt; đây là sửa nội dung hiển thị, không thay logic phân quyền hoặc database, không backup SQL.
 
 Màn `/forgot-password` đã đồng bộ bố cục Soft Minimalism, form420px, xanh lá và minh họa quầy chợ hiện hành. Có hướng dẫn email, trạng thái đang gửi/thành công/lỗi, chặn gửi lặp và đường quay về đăng nhập. Build/Pint và WebDriver7 viewport cùng8 kiểm tra tương tác đạt; kiểm tra POST Fortify trên SQLite dùng riêng, mailer=array, tạo token và chặn gửi lại trong thời gian chờ. [Ảnh và bằng chứng quên mật khẩu](evidence/FORGOT-PASSWORD-design-20261204.md). Database ứng dụng không đổi, không backup SQL; giữ checklist210/278.

@@ -1,0 +1,42 @@
+{
+    "403": {
+        "html_status": 403,
+        "json_status": 403,
+        "json_code": "FORBIDDEN",
+        "retry_after": null,
+        "exception_hidden": true,
+        "standalone_styles": true
+    },
+    "404": {
+        "html_status": 404,
+        "json_status": 404,
+        "json_code": "NOT_FOUND",
+        "retry_after": null,
+        "exception_hidden": true,
+        "standalone_styles": true
+    },
+    "500": {
+        "html_status": 500,
+        "json_status": 500,
+        "json_code": "INTERNAL_SERVER_ERROR",
+        "retry_after": null,
+        "exception_hidden": true,
+        "standalone_styles": true
+    },
+    "503": {
+        "html_status": 503,
+        "json_status": 503,
+        "json_code": "SERVICE_UNAVAILABLE",
+        "retry_after": "120",
+        "exception_hidden": true,
+        "standalone_styles": true
+    },
+    "additional": {
+        "web_accept_json": true,
+        "post_error_no_replay": true,
+        "maintenance_pre_render": true,
+        "maintenance_retry_after": 120,
+        "source_maintenance_unchanged": true,
+        "database": "sqlite :memory:"
+    }
+}
