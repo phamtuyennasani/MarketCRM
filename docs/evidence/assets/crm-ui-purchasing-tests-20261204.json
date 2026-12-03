@@ -1,0 +1,268 @@
+{
+  "feature": {
+    "junit": "backend/storage/logs/crm-ui-focused-purchasing-feature-20261204-junit.xml",
+    "classname_prefix": "",
+    "tests": 57,
+    "assertions": 454,
+    "failures": [],
+    "skipped": 0,
+    "passed": 57,
+    "cases": [
+      {
+        "id": "Tests.Feature.Core.Purchasing.PlansUiTest::test_create_uses_friendly_catalog_names_decimal_strings_and_per_line_dates_without_stock",
+        "assertions": 14
+      },
+      {
+        "id": "Tests.Feature.Core.Purchasing.PlansUiTest::test_list_retains_date_filter_errors_without_unassigned_site_data",
+        "assertions": 6
+      },
+      {
+        "id": "Tests.Feature.Core.Purchasing.PlansUiTest::test_no_command_site_still_lists_authorized_points_but_creation_requires_selection",
+        "assertions": 8
+      },
+      {
+        "id": "Tests.Feature.Core.Purchasing.PlansUiTest::test_send_has_separate_confirmation_and_sent_detail_is_read_only_without_stock_writes",
+        "assertions": 10
+      },
+      {
+        "id": "Tests.Feature.Core.Purchasing.PlansUiTest::test_receiving_staff_reads_sent_plan_without_supplier_costs_or_management_controls",
+        "assertions": 8
+      },
+      {
+        "id": "Tests.Feature.Core.Purchasing.PlansUiTest::test_copy_creates_new_draft_at_source_site_with_new_dates_and_zero_received_quantity",
+        "assertions": 8
+      },
+      {
+        "id": "Tests.Feature.Core.Purchasing.PlansUiTest::test_cancel_and_close_short_require_reason_and_keep_request_key_until_resolved",
+        "assertions": 11
+      },
+      {
+        "id": "Tests.Feature.Core.Purchasing.PlansUiTest::test_stale_form_keeps_data_and_key_and_does_not_automatically_send",
+        "assertions": 7
+      },
+      {
+        "id": "Tests.Feature.Core.Purchasing.PlansUiTest::test_cost_reader_without_cost_manage_preserves_existing_price_while_editing_notes",
+        "assertions": 6
+      },
+      {
+        "id": "Tests.Feature.Core.Purchasing.PlansUiTest::test_known_validation_releases_browser_pending_without_private_livewire_internals",
+        "assertions": 8
+      },
+      {
+        "id": "Tests.Feature.Core.Purchasing.PlansUiTest::test_lookup_missing_keeps_original_payload_for_retry_after_first_response_was_lost",
+        "assertions": 9
+      },
+      {
+        "id": "Tests.Feature.Core.Purchasing.PlansUiTest::test_plan_lookup_after_committed_save_uses_current_read_without_manage_permission",
+        "assertions": 5
+      },
+      {
+        "id": "Tests.Feature.Core.Purchasing.PlansUiTest::test_open_priced_draft_fails_closed_when_cost_read_is_revoked_mid_form",
+        "assertions": 3
+      },
+      {
+        "id": "Tests.Feature.Core.Purchasing.PlansUiTest::test_copy_unknown_failure_and_missing_lookup_retry_same_payload_without_duplicate_draft",
+        "assertions": 12
+      },
+      {
+        "id": "Tests.Feature.Core.Purchasing.PlansUiTest::test_copy_committed_with_lost_response_looks_up_after_manage_revoke_without_creating_again",
+        "assertions": 4
+      },
+      {
+        "id": "Tests.Feature.Core.Purchasing.PlansUiTest::test_unknown_plan_action_cannot_be_closed_to_rotate_the_request_key",
+        "assertions": 3
+      },
+      {
+        "id": "Tests.Feature.Core.Purchasing.ReceiptsUiTest::test_fill_remaining_and_review_do_not_post_until_explicit_confirmation_then_only_actual_kg_is_added",
+        "assertions": 26
+      },
+      {
+        "id": "Tests.Feature.Core.Purchasing.ReceiptsUiTest::test_over_receipt_validation_releases_pending_explicitly_and_keeps_weights_and_key_for_correction",
+        "assertions": 14
+      },
+      {
+        "id": "Tests.Feature.Core.Purchasing.ReceiptsUiTest::test_multiple_products_keep_decimal_weights_and_hold_condition",
+        "assertions": 7
+      },
+      {
+        "id": "Tests.Feature.Core.Purchasing.ReceiptsUiTest::test_stale_version_keeps_form_until_explicit_reload_and_never_posts_automatically",
+        "assertions": 12
+      },
+      {
+        "id": "Tests.Feature.Core.Purchasing.ReceiptsUiTest::test_shift_changed_rejects_receipt_and_no_open_shift_prepare_retains_weights",
+        "assertions": 12
+      },
+      {
+        "id": "Tests.Feature.Core.Purchasing.ReceiptsUiTest::test_private_image_uses_cookie_web_route_and_links_only_on_confirmation",
+        "assertions": 13
+      },
+      {
+        "id": "Tests.Feature.Core.Purchasing.ReceiptsUiTest::test_unassigned_documents_and_receipt_without_current_read_are_forbidden",
+        "assertions": 3
+      },
+      {
+        "id": "Tests.Feature.Core.Purchasing.ReceiptsUiTest::test_receipt_filters_use_business_local_time_retain_bad_calendar_and_keep_other_site_hidden",
+        "assertions": 8
+      },
+      {
+        "id": "Tests.Feature.Core.Purchasing.ReceiptsUiTest::test_unknown_failure_and_missing_result_keep_exact_payload_and_key_for_retry",
+        "assertions": 14
+      },
+      {
+        "id": "Tests.Feature.Core.Purchasing.ReceiptsUiTest::test_committed_result_lookup_after_lost_response_needs_current_read_but_no_write_permission",
+        "assertions": 5
+      },
+      {
+        "id": "Tests.Feature.Core.Purchasing.ReceiptsUiTest::test_pending_result_cannot_be_discarded_by_reload_or_editor_actions",
+        "assertions": 3
+      },
+      {
+        "id": "Tests.Feature.Core.Purchasing.ReceiptImagesTest::test_header_only_multipart_upload_replays_body_transport_without_duplicate_file_or_path_leak",
+        "assertions": 30
+      },
+      {
+        "id": "Tests.Feature.Core.Purchasing.ReceiptImagesTest::test_unlinked_image_is_only_visible_to_current_owner_with_create_permission_at_its_actual_site",
+        "assertions": 4
+      },
+      {
+        "id": "Tests.Feature.Core.Purchasing.ReceiptImagesTest::test_linked_image_uses_receipt_read_permission_instead_of_upload_ownership_and_never_crosses_sites",
+        "assertions": 6
+      },
+      {
+        "id": "Tests.Feature.Core.Purchasing.ReceiptImagesTest::test_upload_replay_after_linking_needs_current_read_access_but_does_not_require_create_permission_again",
+        "assertions": 4
+      },
+      {
+        "id": "Tests.Feature.Core.Purchasing.ReceiptImagesTest::test_oversize_svg_text_and_excessive_dimensions_are_rejected_without_file_claim_or_audit",
+        "assertions": 8
+      },
+      {
+        "id": "Tests.Feature.Core.Purchasing.ReceiptImagesTest::test_upload_requires_active_actor_assignment_create_permission_and_active_site",
+        "assertions": 8
+      },
+      {
+        "id": "Tests.Feature.Core.Purchasing.ReceiptImagesTest::test_unknown_site_and_client_storage_fields_fail_validation_before_claim_or_file_write",
+        "assertions": 13
+      },
+      {
+        "id": "Tests.Feature.Core.Purchasing.ReceiptImagesTest::test_product_purpose_corrupt_cross_site_link_and_unsafe_or_missing_path_cannot_be_served",
+        "assertions": 5
+      },
+      {
+        "id": "Tests.Feature.Core.Purchasing.ReceiptImagesTest::test_failed_attachment_database_write_removes_private_file_and_rolls_back_claim_and_audit",
+        "assertions": 5
+      },
+      {
+        "id": "Tests.Feature.Core.Purchasing.ReceiptImagesTest::test_conflicting_header_body_keys_and_invalid_site_type_do_not_upload_a_file",
+        "assertions": 9
+      },
+      {
+        "id": "Tests.Feature.Core.Reporting.LotCostsUiApiTest::test_bulk_has_independent_results_and_replays_successful_rows_without_duplicate_costs",
+        "assertions": 18
+      },
+      {
+        "id": "Tests.Feature.Core.Reporting.LotCostsUiApiTest::test_review_freezes_keys_without_writing_then_commit_uses_the_reviewed_values",
+        "assertions": 8
+      },
+      {
+        "id": "Tests.Feature.Core.Reporting.LotCostsUiApiTest::test_lost_commit_response_replays_frozen_intent_even_after_site_context_changes",
+        "assertions": 3
+      },
+      {
+        "id": "Tests.Feature.Core.Reporting.LotCostsUiApiTest::test_uncommitted_intent_keeps_its_key_after_site_change_without_posting_at_a_different_site",
+        "assertions": 3
+      },
+      {
+        "id": "Tests.Feature.Core.Reporting.LotCostsUiApiTest::test_stale_lot_version_requires_explicit_refresh_without_overwriting_the_new_price",
+        "assertions": 4
+      },
+      {
+        "id": "Tests.Feature.Core.Reporting.LotCostsUiApiTest::test_report_export_review_retains_key_before_write_and_recovers_lost_response",
+        "assertions": 5
+      },
+      {
+        "id": "Tests.Feature.Core.Reporting.LotCostsUiApiTest::test_crm_local_cost_cutoff_selects_the_matching_version_and_leaves_sales_totals_unchanged",
+        "assertions": 11
+      },
+      {
+        "id": "Tests.Feature.Core.Reporting.LotCostsUiApiTest::test_cost_list_metrics_and_supplier_filters_cannot_bypass_stock_or_supplier_rights",
+        "assertions": 8
+      },
+      {
+        "id": "Tests.Feature.Core.Reporting.LotCostsUiApiTest::test_deep_link_names_its_target_site_and_requires_matching_context_before_preparing_a_price",
+        "assertions": 10
+      },
+      {
+        "id": "Tests.Feature.Core.Reporting.LotCostCommandsTest::test_ac06_ac08_ac62_exhausted_pending_lot_can_sell_close_then_receive_price_without_rewriting_frozen_history",
+        "assertions": 8
+      },
+      {
+        "id": "Tests.Feature.Core.Reporting.LotCostCommandsTest::test_zero_is_known_and_same_timestamp_uses_the_higher_cost_version",
+        "assertions": 4
+      },
+      {
+        "id": "Tests.Feature.Core.Reporting.LotCostCommandsTest::test_invalid_costs_do_not_create_a_version_request_or_command_result with data set \"null\"",
+        "assertions": 5
+      },
+      {
+        "id": "Tests.Feature.Core.Reporting.LotCostCommandsTest::test_invalid_costs_do_not_create_a_version_request_or_command_result with data set \"float\"",
+        "assertions": 5
+      },
+      {
+        "id": "Tests.Feature.Core.Reporting.LotCostCommandsTest::test_invalid_costs_do_not_create_a_version_request_or_command_result with data set \"integer\"",
+        "assertions": 5
+      },
+      {
+        "id": "Tests.Feature.Core.Reporting.LotCostCommandsTest::test_invalid_costs_do_not_create_a_version_request_or_command_result with data set \"negative\"",
+        "assertions": 5
+      },
+      {
+        "id": "Tests.Feature.Core.Reporting.LotCostCommandsTest::test_invalid_costs_do_not_create_a_version_request_or_command_result with data set \"five fractions\"",
+        "assertions": 5
+      },
+      {
+        "id": "Tests.Feature.Core.Reporting.LotCostCommandsTest::test_invalid_costs_do_not_create_a_version_request_or_command_result with data set \"overflow\"",
+        "assertions": 5
+      },
+      {
+        "id": "Tests.Feature.Core.Reporting.LotCostCommandsTest::test_invalid_costs_do_not_create_a_version_request_or_command_result with data set \"exponent\"",
+        "assertions": 5
+      },
+      {
+        "id": "Tests.Feature.Core.Reporting.LotCostCommandsTest::test_replay_survives_version_change_but_enforces_current_read_permission_and_rejects_changed_payload",
+        "assertions": 3
+      },
+      {
+        "id": "Tests.Feature.Core.Reporting.LotCostCommandsTest::test_scope_cannot_use_an_assigned_but_unrelated_site_or_invented_payload_fields",
+        "assertions": 3
+      }
+    ]
+  },
+  "browser": {
+    "junit": "backend/storage/logs/crm-ui-targeted-purchasing-20261204-junit.xml",
+    "classname_prefix": "",
+    "tests": 4,
+    "assertions": 253,
+    "failures": [],
+    "skipped": 0,
+    "passed": 4,
+    "cases": [
+      {
+        "id": "Tests.Browser.Core.ReceivingTest::test_native_plan_create_validate_send_receive_96_then_4_creates_two_lots_and_exact_stock",
+        "assertions": 36
+      },
+      {
+        "id": "Tests.Browser.Core.ReceivingTest::test_native_receipt_reader_sees_own_lot_without_supplier_or_cost_fields",
+        "assertions": 10
+      },
+      {
+        "id": "Tests.Browser.Core.CostsReportsInboxTest::test_exhausted_pending_lot_receives_price_and_reports_and_csv_obey_current_rights_on_desktop_and_tablet",
+        "assertions": 109
+      },
+      {
+        "id": "Tests.Browser.Design.PurchasingUiCaptureTest::test_purchasing_pricing_screens_and_aliases",
+        "assertions": 98
+      }
+    ]
+  }
+}

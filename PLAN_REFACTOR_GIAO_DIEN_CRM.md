@@ -193,10 +193,12 @@ Luồng chính: **UI00→UI01→UI02→UI03**, sau đó lần lượt UI04–UI1
 
 ### UI07 — Nhập hàng và giá nhập
 
-- [ ] **UI07.01** Purchase-plans index/create/edit/show/receive, goods-receipts index/show: so sánh dự kiến, đã nhận, thực nhận, còn chờ; ảnh và lý do thừa/thiếu.
-- [ ] **UI07.02** Lot-costs, lịch sử giá, lô chờ giá và alias `/crm/costs/pending`, `/crm/lots/{lot}/cost-history`; không tạo hai cách trình bày lệch nhau cho cùng dữ liệu.
+- [x] **UI07.01** Purchase-plans index/create/edit/show/receive, goods-receipts index/show: so sánh dự kiến, đã nhận, thực nhận, còn chờ; ảnh và lý do thừa/thiếu.
+- [x] **UI07.02** Lot-costs, lịch sử giá, lô chờ giá và alias `/crm/costs/pending`, `/crm/lots/{lot}/cost-history`; không tạo hai cách trình bày lệch nhau cho cùng dữ liệu.
 
 **Gate:** nhiều đợt nhận/pending/thiếu giá rõ ràng, giá chỉ đến người có quyền; sửa giá không tự đổi ý nghĩa báo cáo tại mốc cũ.
+
+**Đầu ra UI07:** [Nhập hàng và giá nhập](docs/evidence/UI07-purchasing-pricing-20261204.md),61 test/707 assertions,32 ảnh ma trận và5 ảnh native đạt local.
 
 ### UI08 — Bán hàng, trả hàng và sửa đơn
 

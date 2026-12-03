@@ -1,0 +1,322 @@
+{
+    "light-plans-index-1440x900": {
+        "heading": "Phiếu dự kiến",
+        "height": 900,
+        "images": 0,
+        "rows": 2,
+        "scrollWidth": 1440,
+        "shell": true,
+        "theme": "light",
+        "width": 1440
+    },
+    "dark-plans-index-390x844": {
+        "heading": "Phiếu dự kiến",
+        "height": 844,
+        "images": 0,
+        "rows": 2,
+        "scrollWidth": 375,
+        "shell": true,
+        "theme": "dark",
+        "width": 390
+    },
+    "light-plan-create-1440x900": {
+        "heading": "Tạo phiếu dự kiến",
+        "height": 900,
+        "images": 0,
+        "rows": 0,
+        "scrollWidth": 1425,
+        "shell": true,
+        "theme": "light",
+        "width": 1440
+    },
+    "dark-plan-create-390x844": {
+        "heading": "Tạo phiếu dự kiến",
+        "height": 844,
+        "images": 0,
+        "rows": 0,
+        "scrollWidth": 375,
+        "shell": true,
+        "theme": "dark",
+        "width": 390
+    },
+    "light-plan-edit-1440x900": {
+        "heading": "Sửa nháp dự kiến",
+        "height": 900,
+        "images": 0,
+        "rows": 0,
+        "scrollWidth": 1425,
+        "shell": true,
+        "theme": "light",
+        "width": 1440
+    },
+    "dark-plan-edit-390x844": {
+        "heading": "Sửa nháp dự kiến",
+        "height": 844,
+        "images": 0,
+        "rows": 0,
+        "scrollWidth": 375,
+        "shell": true,
+        "theme": "dark",
+        "width": 390
+    },
+    "light-plan-draft-1440x900": {
+        "heading": "UI07-DRAFT-20261204",
+        "height": 900,
+        "images": 0,
+        "rows": 3,
+        "scrollWidth": 1440,
+        "shell": true,
+        "theme": "light",
+        "width": 1440
+    },
+    "dark-plan-draft-390x844": {
+        "heading": "UI07-DRAFT-20261204",
+        "height": 844,
+        "images": 0,
+        "rows": 3,
+        "scrollWidth": 375,
+        "shell": true,
+        "theme": "dark",
+        "width": 390
+    },
+    "light-plan-partial-1440x900": {
+        "heading": "UI07-PARTIAL-20261204",
+        "height": 900,
+        "images": 0,
+        "rows": 1,
+        "scrollWidth": 1440,
+        "shell": true,
+        "theme": "light",
+        "width": 1440
+    },
+    "dark-plan-partial-390x844": {
+        "heading": "UI07-PARTIAL-20261204",
+        "height": 844,
+        "images": 0,
+        "rows": 1,
+        "scrollWidth": 375,
+        "shell": true,
+        "theme": "dark",
+        "width": 390
+    },
+    "light-receive-1440x900": {
+        "heading": "Nhận hàng thực tế",
+        "height": 900,
+        "images": 0,
+        "rows": 0,
+        "scrollWidth": 1425,
+        "shell": true,
+        "theme": "light",
+        "width": 1440
+    },
+    "dark-receive-390x844": {
+        "heading": "Nhận hàng thực tế",
+        "height": 844,
+        "images": 0,
+        "rows": 0,
+        "scrollWidth": 375,
+        "shell": true,
+        "theme": "dark",
+        "width": 390
+    },
+    "light-receipts-index-1440x900": {
+        "heading": "Thực nhận hàng",
+        "height": 900,
+        "images": 0,
+        "rows": 1,
+        "scrollWidth": 1440,
+        "shell": true,
+        "theme": "light",
+        "width": 1440
+    },
+    "dark-receipts-index-390x844": {
+        "heading": "Thực nhận hàng",
+        "height": 844,
+        "images": 0,
+        "rows": 1,
+        "scrollWidth": 375,
+        "shell": true,
+        "theme": "dark",
+        "width": 390
+    },
+    "light-receipt-1440x900": {
+        "heading": "NH-20261204-2A1C41751018",
+        "height": 900,
+        "images": 0,
+        "rows": 1,
+        "scrollWidth": 1440,
+        "shell": true,
+        "theme": "light",
+        "width": 1440
+    },
+    "dark-receipt-390x844": {
+        "heading": "NH-20261204-2A1C41751018",
+        "height": 844,
+        "images": 0,
+        "rows": 1,
+        "scrollWidth": 375,
+        "shell": true,
+        "theme": "dark",
+        "width": 390
+    },
+    "light-costs-1440x900": {
+        "heading": "Bổ sung giá nhập",
+        "height": 900,
+        "images": 0,
+        "rows": 1,
+        "scrollWidth": 1440,
+        "shell": true,
+        "theme": "light",
+        "width": 1440
+    },
+    "dark-costs-390x844": {
+        "heading": "Bổ sung giá nhập",
+        "height": 844,
+        "images": 0,
+        "rows": 1,
+        "scrollWidth": 375,
+        "shell": true,
+        "theme": "dark",
+        "width": 390
+    },
+    "light-pending-alias-1440x900": {
+        "heading": "Bổ sung giá nhập",
+        "height": 900,
+        "images": 0,
+        "rows": 1,
+        "scrollWidth": 1440,
+        "shell": true,
+        "theme": "light",
+        "width": 1440
+    },
+    "dark-pending-alias-390x844": {
+        "heading": "Bổ sung giá nhập",
+        "height": 844,
+        "images": 0,
+        "rows": 1,
+        "scrollWidth": 375,
+        "shell": true,
+        "theme": "dark",
+        "width": 390
+    },
+    "light-cost-history-1440x900": {
+        "heading": "WEB-COUNT-LOT · Lịch sử giá nhập",
+        "height": 900,
+        "images": 0,
+        "rows": 1,
+        "scrollWidth": 1440,
+        "shell": true,
+        "theme": "light",
+        "width": 1440
+    },
+    "dark-cost-history-390x844": {
+        "heading": "WEB-COUNT-LOT · Lịch sử giá nhập",
+        "height": 844,
+        "images": 0,
+        "rows": 1,
+        "scrollWidth": 390,
+        "shell": true,
+        "theme": "dark",
+        "width": 390
+    },
+    "light-history-alias-1440x900": {
+        "heading": "WEB-COUNT-LOT · Lịch sử giá nhập",
+        "height": 900,
+        "images": 0,
+        "rows": 1,
+        "scrollWidth": 1440,
+        "shell": true,
+        "theme": "light",
+        "width": 1440
+    },
+    "dark-history-alias-390x844": {
+        "heading": "WEB-COUNT-LOT · Lịch sử giá nhập",
+        "height": 844,
+        "images": 0,
+        "rows": 1,
+        "scrollWidth": 390,
+        "shell": true,
+        "theme": "dark",
+        "width": 390
+    },
+    "light-plan-edge-320x640": {
+        "heading": "Sửa nháp dự kiến",
+        "height": 640,
+        "images": 0,
+        "rows": 0,
+        "scrollWidth": 305,
+        "shell": true,
+        "theme": "light",
+        "width": 320
+    },
+    "light-costs-edge-320x640": {
+        "heading": "Bổ sung giá nhập",
+        "height": 640,
+        "images": 0,
+        "rows": 1,
+        "scrollWidth": 305,
+        "shell": true,
+        "theme": "light",
+        "width": 320
+    },
+    "dark-plan-edge-768x1024": {
+        "heading": "Sửa nháp dự kiến",
+        "height": 1024,
+        "images": 0,
+        "rows": 0,
+        "scrollWidth": 753,
+        "shell": true,
+        "theme": "dark",
+        "width": 768
+    },
+    "dark-costs-edge-768x1024": {
+        "heading": "Bổ sung giá nhập",
+        "height": 1024,
+        "images": 0,
+        "rows": 1,
+        "scrollWidth": 753,
+        "shell": true,
+        "theme": "dark",
+        "width": 768
+    },
+    "light-plan-edge-1280x720": {
+        "heading": "Sửa nháp dự kiến",
+        "height": 720,
+        "images": 0,
+        "rows": 0,
+        "scrollWidth": 1265,
+        "shell": true,
+        "theme": "light",
+        "width": 1280
+    },
+    "light-costs-edge-1280x720": {
+        "heading": "Bổ sung giá nhập",
+        "height": 720,
+        "images": 0,
+        "rows": 1,
+        "scrollWidth": 1265,
+        "shell": true,
+        "theme": "light",
+        "width": 1280
+    },
+    "dark-plan-edge-1024x768": {
+        "heading": "Sửa nháp dự kiến",
+        "height": 768,
+        "images": 0,
+        "rows": 0,
+        "scrollWidth": 1009,
+        "shell": true,
+        "theme": "dark",
+        "width": 1024
+    },
+    "dark-costs-edge-1024x768": {
+        "heading": "Bổ sung giá nhập",
+        "height": 768,
+        "images": 0,
+        "rows": 1,
+        "scrollWidth": 1009,
+        "shell": true,
+        "theme": "dark",
+        "width": 1024
+    }
+}
