@@ -1,0 +1,74 @@
+{
+    "light-opening-editable-320x640": {
+        "clientWidth": 305,
+        "heading": "Nợ đầu · UI11-OPENING-XXXXXXXXXXXXXXXXXX · Nguyễn Thị Ngọc Phương — khách cần đối chiếu số dư sổ cũ tại chợ đầu mối",
+        "height": 640,
+        "scrollWidth": 305,
+        "shell": true,
+        "theme": "light",
+        "width": 320
+    },
+    "light-opening-fields-320x640": {
+        "clientWidth": 305,
+        "heading": "Nợ đầu · UI11-OPENING-XXXXXXXXXXXXXXXXXX · Nguyễn Thị Ngọc Phương — khách cần đối chiếu số dư sổ cũ tại chợ đầu mối",
+        "height": 640,
+        "scrollWidth": 305,
+        "shell": true,
+        "theme": "light",
+        "width": 320
+    },
+    "light-opening-billion-preview-320x640": {
+        "clientWidth": 305,
+        "heading": "Nợ đầu · UI11-OPENING-XXXXXXXXXXXXXXXXXX · Nguyễn Thị Ngọc Phương — khách cần đối chiếu số dư sổ cũ tại chợ đầu mối",
+        "height": 640,
+        "scrollWidth": 305,
+        "shell": true,
+        "theme": "light",
+        "width": 320
+    },
+    "light-zero-collection-320x640": {
+        "clientWidth": 305,
+        "heading": "Thu nợ · Sạp thực phẩm Nguyễn Thị Ngọc Phương tại khu chợ đầu mối",
+        "height": 640,
+        "scrollWidth": 305,
+        "shell": true,
+        "theme": "light",
+        "width": 320
+    },
+    "dark-opening-editable-320x640": {
+        "clientWidth": 305,
+        "heading": "Nợ đầu · UI11-OPENING-XXXXXXXXXXXXXXXXXX · Nguyễn Thị Ngọc Phương — khách cần đối chiếu số dư sổ cũ tại chợ đầu mối",
+        "height": 640,
+        "scrollWidth": 305,
+        "shell": true,
+        "theme": "dark",
+        "width": 320
+    },
+    "dark-opening-fields-320x640": {
+        "clientWidth": 305,
+        "heading": "Nợ đầu · UI11-OPENING-XXXXXXXXXXXXXXXXXX · Nguyễn Thị Ngọc Phương — khách cần đối chiếu số dư sổ cũ tại chợ đầu mối",
+        "height": 640,
+        "scrollWidth": 305,
+        "shell": true,
+        "theme": "dark",
+        "width": 320
+    },
+    "dark-opening-billion-preview-320x640": {
+        "clientWidth": 305,
+        "heading": "Nợ đầu · UI11-OPENING-XXXXXXXXXXXXXXXXXX · Nguyễn Thị Ngọc Phương — khách cần đối chiếu số dư sổ cũ tại chợ đầu mối",
+        "height": 640,
+        "scrollWidth": 305,
+        "shell": true,
+        "theme": "dark",
+        "width": 320
+    },
+    "dark-zero-collection-320x640": {
+        "clientWidth": 305,
+        "heading": "Thu nợ · Sạp thực phẩm Nguyễn Thị Ngọc Phương tại khu chợ đầu mối",
+        "height": 640,
+        "scrollWidth": 305,
+        "shell": true,
+        "theme": "dark",
+        "width": 320
+    }
+}

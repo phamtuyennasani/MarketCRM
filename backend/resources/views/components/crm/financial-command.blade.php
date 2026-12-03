@@ -13,9 +13,9 @@
         dirty = unresolved || $wire.pending || JSON.stringify($wire.form) !== initial;
     "
     x-bind:data-crm-dirty="dirty ? 'true' : 'false'">
-    <section x-show="unresolved || $wire.pending" x-cloak class="space-y-3 rounded-lg border border-amber-300 p-4" role="status" dusk="financial-command-unknown">
+    <section x-show="unresolved || $wire.pending" x-cloak class="crm-notice space-y-3" data-tone="warning" role="status" dusk="financial-command-unknown">
         <p>Chưa xác định được kết quả. Giữ nguyên nội dung và mã yêu cầu để tra lại.</p>
-        <div class="flex flex-wrap gap-3"><flux:button wire:click="lookupResult" wire:loading.attr="disabled" dusk="financial-command-lookup">Tra kết quả</flux:button><flux:button wire:click="post" x-on:click="unresolved = true" wire:loading.attr="disabled" dusk="financial-command-retry">Thử lại cùng yêu cầu</flux:button></div>
+        <div class="flex flex-wrap gap-3"><flux:button class="crm-wrap-button" wire:click="lookupResult" wire:loading.attr="disabled" dusk="financial-command-lookup">Tra kết quả</flux:button><flux:button class="crm-wrap-button" wire:click="post" x-on:click="unresolved = true" wire:loading.attr="disabled" dusk="financial-command-retry">Thử lại cùng yêu cầu</flux:button></div>
     </section>
     <div class="space-y-6" x-bind:inert="unresolved || $wire.pending" dusk="financial-command-content">{{ $slot }}</div>
 </div>

@@ -1,0 +1,18 @@
+# UI11 — Công nợ, thu tiền và sửa phiếu thu
+
+Ngày04/12/2026, tiếp tục từ `b0f558b`.
+
+Đồng bộ12 Blade của công nợ/nợ đầu, thu nợ, phiếu thu và sửa phiếu thu cho11 route, gồm alias customer-accounts/opening-receivables. Header, bộ lọc, bảng cuộn riêng, section và vùng nhập dùng hệ CRM; căn phải số tiền, cho phép ngắt mã chứng từ và xuống dòng ở nút dài. Giữ pilot chi tiết phiếu thu, số gốc và số đang có hiệu lực, phần phân bổ cho từng khách, sổ nợ tại mốc và lịch sử bản sửa. Khối xác nhận thu nợ/lập yêu cầu/duyệt sửa được đặt sau phần đối chiếu để người dùng đọc căn cứ và số tiền trước nút ghi sổ.
+
+Đồng bộ thêm2 partial dùng chung `payments.confirmation` và `crm.financial-command`: thông báo lỗi/thành công/chưa rõ kết quả, section xác nhận và nút dài dùng token CRM sáng/tối. Giữ nguyên wire/Alpine/Dusk, inert/pending, key/payload xác nhận, version, dữ liệu và mọi bước ghi/tra cứu. Không đổi class PHP, action/policy, query, polling hoặc endpoint. B13 phần nguồn/quỹ chỉ hồi quy partial chung; giao diện của các màn đó còn thuộc UI13.
+
+## Kiểm tra
+
+- Feature/Livewire cuối cùng68 test/1912 assertions đạt: nợ đầu0/giới hạn tiền, đọc sổ theo quyền tại nhiều sạp, phiếu gốc/phân bổ, tạo/duyệt/từ chối sửa, che tham chiếu ngoài quyền, thu hồi quyền ngay trước ghi, stale/pending/lookup và snapshot bán/thu nợ. [Kết quả từng ca và mọi lượt](assets/crm-ui-receivables-tests-20261204.json). Các lớp UI chịu ảnh hưởng thứ tự khối xác nhận đã chạy lại sau thay đổi.
+- Browser cuối cùng13 test/475 assertions đạt. B13 đối chiếu nợ đầu1 triệu/0 và tải lại, người chỉ đọc/ngoài sạp; nguồn tiền phân trang và dùng một lần hồi quy partial chung. B14 bán ghi nợ→thu riêng mất phản hồi/tra lại, stale buộc xem lại, không tạo phiếu thu0, khách lẻ trả đủ. B15 sửa nhầm khách toàn bộ/một phần, nghĩa vụ hoàn chưa chi, mất phản hồi giữ key/payload, dữ liệu cũ giữ thông tin thực tế, quỹ gốc đã đóng, từ chối và khóa khách của phiếu thu tại lúc mua. B15 đã chạy lại sau khi chuyển khối xác nhận xuống dưới phần đối chiếu.
+- Visual/native bổ sung đi qua form, đề xuất chuyển100000đ, gửi yêu cầu, xem/duyệt bằng click/input thật; sổ khách nhầm còn800000 và khách đúng900000, quỹ vẫn300000 và reconcile đạt. Fixture kích hoạt của SettlementCorrectionsBrowserTestCase là metadata kiểm thử; không dùng thay bằng chứng chuyển sổ công khai của B19/UI10.
+- [45 ảnh ma trận](assets/crm-ui-receivables-20261204/screens.json): đủ11 route (gồm approve/reject và alias), sáng1440×900/tối390×844, thêm320×640,768×1024,1280×720,1024×768,2560×1440. Có rỗng/chờ/đã duyệt, nhiều người nhận, tên sạp/khách Việt dài và tiền khách đưa1 tỷ đồng với phần thực thu/tiền thừa riêng. Ảnh preview cuộn tới phần đối chiếu; có thêm góc chụp nút xác nhận cuối sáng/tối.
+- [8 ảnh bổ sung320px](assets/crm-ui-receivables-extra-20261204/screens.json): form nợ đầu nhập được, mã dài, xem lại1 tỷ đồng và thu0 sáng/tối. Dùng native keyboard/click; xem lại không tạo nợ đầu/tài khoản. Lượt đầu phát hiện mã dài trong xác nhận làm body rộng424px so với client305px; đã thêm ngắt dòng cho chính mã chứng từ và chạy lại8 ảnh đạt, không che overflow ở body. [Số đo trước sửa](assets/crm-ui-receivables-extra-20261204/overflow-before.json). Toàn bộ53 ảnh ma trận/bổ sung cuối đạt `scrollWidth <= clientWidth`; thêm25 ảnh native mới với tiền tố `flow-`, tổng78 ảnh.
+- Tổng81 ca cuối/2387 assertions, không error/failure/skipped. Build, Pint, hook155 view và diff-check đạt. Chuyển style giữ multiset biểu thức Blade/hook, việc dời include xác nhận giữ nguyên contract. UI11 đạt local; UI12–UI16 và CI/production còn chờ.
+
+Database nguồn không thay đổi; fixture, phiên và storage dùng sandbox riêng, không backup SQL.

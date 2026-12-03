@@ -229,10 +229,12 @@ Luồng chính: **UI00→UI01→UI02→UI03**, sau đó lần lượt UI04–UI1
 
 ### UI11 — Công nợ và thu tiền
 
-- [ ] **UI11.01** Opening-receivables/customer-accounts, thu nợ riêng và phiếu thu index/show; nguồn phát sinh, số dư tại mốc và chứng từ liên quan dễ tra.
-- [ ] **UI11.02** Settlement-corrections create/show/list và decision approve/reject; hiển thị trước/sau, khách/sạp/số tiền/căn cứ.
+- [x] **UI11.01** Opening-receivables/customer-accounts, thu nợ riêng và phiếu thu index/show; nguồn phát sinh, số dư tại mốc và chứng từ liên quan dễ tra.
+- [x] **UI11.02** Settlement-corrections create/show/list và decision approve/reject; hiển thị trước/sau, khách/sạp/số tiền/căn cứ.
 
 **Gate:** giữ dữ liệu xác nhận và pending/replay; không làm mất phân biệt tiền thực nhận, trả nợ, nợ tăng và tiền trả lại khách; quyền sửa/duyệt vẫn kiểm ở server.
+
+**Đầu ra UI11:** [Công nợ và thu tiền](docs/evidence/UI11-receivables-collections-20261204.md),81 ca cuối/2387 assertions và78 ảnh đạt local.
 
 ### UI12 — Tài chính trả/đảo và hoàn tiền
 
