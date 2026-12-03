@@ -41,14 +41,14 @@ final class TwoSiteCutoverUpgradeTest extends CutoverCommandTestCase
     {
         $core = $this->coreFixture();
         $this->assertSame('core', $core['schema_profile']);
-        $this->assertSame(22, $core['migration_count']);
+        $this->assertSame(23, $core['migration_count']);
         $this->assertTrue($core['financial_tables_absent']);
         $this->assertSame(1, $core['foreign_key_checks']);
         $this->assertSame(0, $core['transaction_level']);
         $this->assertFalse(Schema::hasTable('customer_site_accounts'));
         $this->artisan('migrate', ['--force' => true])->assertSuccessful();
-        $this->assertSame(28, DB::table('migrations')->count());
-        $this->assertSame($core['migrations'], DB::table('migrations')->where('id', '<=', 22)->orderBy('id')->get()->map(fn ($row) => (array) $row)->all());
+        $this->assertSame(29, DB::table('migrations')->count());
+        $this->assertSame($core['migrations'], DB::table('migrations')->where('id', '<=', $core['migration_count'])->orderBy('id')->get()->map(fn ($row) => (array) $row)->all());
         foreach ($core['tables'] as $table => $facts) {
             $this->assertSame($facts['hash'], $this->tableHash($table, $facts['columns']), $table.' changed while upgrading.');
         }

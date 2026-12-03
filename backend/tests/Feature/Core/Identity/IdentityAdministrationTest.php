@@ -86,12 +86,35 @@ class IdentityAdministrationTest extends TestCase
         $result = app(IdentityAdministration::class)->saveUser($actor, 'new-user', $data);
         $user = User::query()->findOrFail($result['document_id']);
         $this->assertTrue(Hash::check($data['password'], $user->password));
+        $this->assertSame('new.staff', $user->username);
         $this->assertSame([$role->id], $user->roles()->pluck('roles.id')->all());
         $this->assertSame([$site->id], $user->sites()->pluck('sites.id')->all());
         $this->assertSame(1, $user->version);
         $this->assertStringNotContainsString($data['password'], AuditLog::all()->toJson());
         $this->assertEquals($result, app(IdentityAdministration::class)->saveUser($actor, 'new-user', $data));
         $this->assertSame(2, User::count());
+    }
+
+    public function test_username_is_normalized_and_renamed_without_changing_the_password_or_legacy_updates(): void
+    {
+        $actor = $this->admin();
+        $data = ['name' => 'Tài khoản riêng', 'username' => '  Employee.01  ', 'email' => 'contact@example.test', 'password' => 'Sensitive-test-password-123', 'is_active' => true, 'role_ids' => [], 'site_ids' => []];
+        $action = app(IdentityAdministration::class);
+        $created = $action->saveUser($actor, 'username-create', $data);
+        $user = User::query()->findOrFail($created['document_id']);
+        $this->assertSame('employee.01', $user->username);
+        $hash = $user->password;
+        unset($data['password']);
+        $data['username'] = 'Employee.02';
+        $action->saveUser($actor, 'username-edit', [...$data, 'version' => 1], $user->id);
+        $this->assertSame('employee.02', $user->fresh()->username);
+        $this->assertSame($hash, $user->fresh()->password);
+        unset($data['username']);
+        $action->saveUser($actor, 'legacy-user-edit', [...$data, 'version' => 2], $user->id);
+        $this->assertSame('employee.02', $user->fresh()->username);
+        $this->assertSame($hash, $user->fresh()->password);
+        $this->assertStringContainsString('employee.02', AuditLog::all()->toJson());
+        $this->assertStringNotContainsString($hash, AuditLog::all()->toJson());
     }
 
     public function test_removing_site_assignment_revokes_existing_access_in_the_same_command(): void

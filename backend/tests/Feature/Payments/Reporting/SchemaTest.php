@@ -33,7 +33,7 @@ final class SchemaTest extends SchemaTestCase
         $this->reject(fn () => $this->artifact('pay_unknown'), 3819);
         $this->reject(fn () => $this->artifact('PAY_CASH'), 3819);
         $this->assertSame($full ? 12 : 6, DB::table('report_exports')->count());
-        $this->assertSame($full ? 28 : 22, DB::table('migrations')->count());
+        $this->assertSame($full ? 29 : 23, DB::table('migrations')->count());
         $this->assertSame($full ? 1 : 0, DB::table('migrations')->where('migration', self::M12)->count());
         $checks = DB::select("SELECT ENFORCED AS enforced FROM information_schema.table_constraints WHERE CONSTRAINT_SCHEMA=DATABASE() AND TABLE_NAME='report_exports' AND CONSTRAINT_TYPE='CHECK'");
         $this->assertCount(2, $checks);

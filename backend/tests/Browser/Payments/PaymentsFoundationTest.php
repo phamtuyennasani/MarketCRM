@@ -221,7 +221,7 @@ class PaymentsFoundationTest extends SalesBrowserTestCase
         $this->activateBrowser($browser);
         $browser->resize(1280, 800)->visit('/login');
         $this->ready($browser, 'login-button');
-        $browser->type('email', $actor->email)->assertInputValue('email', $actor->email)->type('password', 'password')->assertInputValue('password', 'password')
+        $browser->type('username', $actor->username)->assertInputValue('username', $actor->username)->type('password', 'password')->assertInputValue('password', 'password')
             ->click('@login-button')->waitForLocation('/crm/dashboard');
         $this->ready($browser, 'site-switcher');
         $browser->select('@site-select', $this->site->id)->keys('@site-select', '{escape}', '{tab}');

@@ -27,7 +27,7 @@
                     <thead class="bg-zinc-50 text-zinc-500 dark:bg-zinc-950"><tr><th class="p-3">{{ $kind === 'users' ? 'Tài khoản' : 'Mã / tên' }}</th><th class="p-3">{{ $kind === 'users' ? 'Vai trò / điểm bán' : ($kind === 'roles' ? 'Quyền được cấp' : 'Trạng thái') }}</th><th class="p-3"><span class="sr-only">Thao tác</span></th></tr></thead>
                     <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
                     @forelse($records as $record)
-                        <tr wire:key="identity-{{ $record->id }}"><td class="p-3"><strong class="font-medium">{{ $record->name }}</strong><div class="mt-1 text-xs text-zinc-500">{{ $kind === 'users' ? $record->email : $record->code }}</div></td>
+                        <tr wire:key="identity-{{ $record->id }}"><td class="p-3"><strong class="font-medium">{{ $record->name }}</strong><div class="mt-1 text-xs text-zinc-500">{{ $kind === 'users' ? $record->username : $record->code }}</div>@if($kind === 'users')<div class="mt-1 text-xs text-zinc-500">{{ $record->email }}</div>@endif</td>
                             <td class="p-3">
                                 @if($kind === 'users')
                                     <div>{{ $record->roles->pluck('name')->join(', ') ?: 'Chưa có vai trò' }}</div><div class="mt-1 text-xs text-zinc-500">{{ $record->sites->pluck('code')->join(', ') ?: 'Chưa phân công điểm' }} · {{ $record->is_active ? 'Hoạt động' : 'Đã khóa' }}</div>
@@ -53,7 +53,9 @@
                 @if($kind !== 'users')<flux:input wire:model="form.code" label="Mã duy nhất" required dusk="identity-code"/>@endif
                 <flux:input wire:model="form.name" label="Tên" required dusk="identity-name"/>
                 @if($kind === 'users')
-                    <flux:input wire:model="form.email" type="email" label="Email đăng nhập" required dusk="identity-email"/>
+                    <flux:input wire:model="form.username" label="Tên đăng nhập" maxlength="64" required autocomplete="off" dusk="identity-username"/>
+                    <p class="text-xs text-zinc-500">Bắt đầu bằng chữ hoặc số; có thể dùng dấu chấm, gạch dưới và gạch ngang. Không phân biệt hoa thường.</p>
+                    <flux:input wire:model="form.email" type="email" label="Email liên hệ" required dusk="identity-email"/>
                     <flux:input wire:model="form.password" type="password" :label="$editingId ? 'Mật khẩu mới (để trống nếu giữ nguyên)' : 'Mật khẩu'" autocomplete="new-password" dusk="identity-password"/>
                     <fieldset class="space-y-2"><legend class="mb-2 text-sm font-medium">Vai trò</legend>
                         @foreach($roles as $role)<label class="flex items-center gap-2 text-sm"><input type="checkbox" wire:model="form.role_ids" value="{{ $role->id }}">{{ $role->name }}</label>@endforeach

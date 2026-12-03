@@ -81,7 +81,7 @@ class ReportsAndPermissionsTest extends GoldenReportTestCase
         $this->browse(function (Browser $browser) use ($g): void {
             $browser->visit('/login');
             $this->ready($browser, 'login-button');
-            $this->nativeInput($browser, 'input[name="email"]', $this->actor->email);
+            $this->nativeInput($browser, 'input[name="username"]', $this->actor->username);
             $this->nativeInput($browser, 'input[name="password"]', 'password');
             $browser->click('@login-button')->waitForLocation('/crm/dashboard');
             $input = ['site_ids' => [$this->site->id], 'business_period_id' => $g['period_a'], 'as_of' => $g['as_of'], 'mode' => 'ORIGINAL'];

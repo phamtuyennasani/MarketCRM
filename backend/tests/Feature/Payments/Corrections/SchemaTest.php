@@ -28,7 +28,7 @@ final class SchemaTest extends CorrectionSchemaTestCase
     public function test_clean_schema_supports_regular_self_anchor_refund_entry_cycles_and_posted_only_tip(): void
     {
         $this->assertDdlOwner();
-        $this->assertSame(28, DB::table('migrations')->count());
+        $this->assertSame(29, DB::table('migrations')->count());
         $graph = $this->refundGraph();
         $root = SettlementCorrectionRoot::query()->sole();
         $this->assertSame($this->correctionSource['receipt'], $root->id);

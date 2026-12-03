@@ -4,7 +4,11 @@ Snapshot đầy đủ schema và dữ liệu của **marketcrm_dev**, lưu dư�
 
 | File | Nội dung |
 |---|---|
-| [marketcrm_dev-20261203T092408Z.sql](marketcrm_dev-20261203T092408Z.sql) | **Mới nhất**, ngày 03/12/2026 lúc 09:24:08 UTC (16:24:08 giờ Việt Nam). MySQL 8.4.13, 88 bảng, 274 dòng, 22 migrations, 287.576 bytes |
+| [marketcrm_dev-20261203T093506Z.sql](marketcrm_dev-20261203T093506Z.sql) | **Mới nhất**, ngày 03/12/2026 lúc 09:35:06 UTC (16:35:06 giờ Việt Nam). Sau migration username, MySQL 8.4.13, 88 bảng, 275 dòng, 23 migrations, 287.858 bytes |
+| [marketcrm_dev-20261203T093506Z.manifest.json](marketcrm_dev-20261203T093506Z.manifest.json) | SHA-256 SQL, hash schema và dữ liệu từng bảng, kết quả khôi phục và kiểm tra tính toàn vẹn |
+| [marketcrm_dev-20261203T093124Z.sql](marketcrm_dev-20261203T093124Z.sql) | Trước migration username, ngày 03/12/2026 lúc 09:31:24 UTC (16:31:24 giờ Việt Nam). MySQL 8.4.13, 88 bảng, 274 dòng, 22 migrations, 287.576 bytes |
+| [marketcrm_dev-20261203T093124Z.manifest.json](marketcrm_dev-20261203T093124Z.manifest.json) | Kết quả snapshot và khôi phục độc lập trước khi bổ sung username |
+| [marketcrm_dev-20261203T092408Z.sql](marketcrm_dev-20261203T092408Z.sql) | Ngày 03/12/2026 lúc 09:24:08 UTC (16:24:08 giờ Việt Nam). MySQL 8.4.13, 88 bảng, 274 dòng, 22 migrations, 287.576 bytes |
 | [marketcrm_dev-20261203T092408Z.manifest.json](marketcrm_dev-20261203T092408Z.manifest.json) | SHA-256 SQL, hash schema và dữ liệu từng bảng, kết quả khôi phục và kiểm tra tính toàn vẹn |
 | [marketcrm_dev-20261203T091338Z.sql](marketcrm_dev-20261203T091338Z.sql) | Ngày 03/12/2026 lúc 09:13:38 UTC (16:13:38 giờ Việt Nam). MySQL 8.4.13, 88 bảng, 274 dòng, 22 migrations, 287.576 bytes |
 | [marketcrm_dev-20261203T091338Z.manifest.json](marketcrm_dev-20261203T091338Z.manifest.json) | SHA-256 SQL, hash schema và dữ liệu từng bảng, kết quả khôi phục và kiểm tra tính toàn vẹn |
@@ -13,7 +17,7 @@ Snapshot đầy đủ schema và dữ liệu của **marketcrm_dev**, lưu dư�
 | [marketcrm_dev-20261202T104008Z.sql](marketcrm_dev-20261202T104008Z.sql) | Snapshot ngày02/12/2026 lúc10:40:08UTC (17:40:08 giờ Việt Nam), 66 bảng / 242 dòng / 177.357bytes |
 | [marketcrm_dev-20261202T104008Z.manifest.json](marketcrm_dev-20261202T104008Z.manifest.json) | SHA-256, phiên bản nguồn/MySQL, danh sách migrations, số dòng và hash dữ liệu/schema từng bảng, kết quả khôi phục |
 
-Snapshot mới nhất chứa nguyên schema và dữ liệu database dev, được đưa vào Git theo yêu cầu. SHA-256 của SQL là `6c885a86df13754ddf3708b0f0b33bff00e12a6ff914c5212e3a49020a5cf2a3`. Đã import vào database trống riêng trên MySQL 8.4.13 và đối chiếu schema, dữ liệu chuẩn hóa khớp hoàn toàn. Kiểm tra 238 khóa ngoại và 137 CHECK constraints đạt, với 0 dòng mồ côi và 0 vi phạm. Bộ kiểm phạm vi SQL đạt với 834 statements. Database xác minh và file cấu hình client tạm đã được dọn sau kiểm tra. Manifest ghi phiên bản máy chủ thực tế tại thời điểm chụp.
+Snapshot mới nhất chứa nguyên schema và dữ liệu database dev, được đưa vào Git theo yêu cầu. SHA-256 của SQL là `d8e4d336e52ac2c12a10cf2906b6e0f29ee74df007f488ef8fc1c4a4af457cdd`. Đã import vào database trống riêng trên MySQL 8.4.13 và đối chiếu schema, dữ liệu chuẩn hóa khớp hoàn toàn. Kiểm tra 238 khóa ngoại và 137 CHECK constraints đạt, với 0 dòng mồ côi và 0 vi phạm. Bộ kiểm phạm vi SQL đạt với 834 statements. Database xác minh và file cấu hình client tạm đã được dọn sau kiểm tra. Manifest ghi phiên bản máy chủ thực tế tại thời điểm chụp. Migration username giữ nguyên toàn bộ thuộc tính cũ của 9 tài khoản, mật khẩu, quyền và dữ liệu các bảng khác; số dòng tăng 1 do ghi nhận migration mới. [Kiểm chứng](../../docs/evidence/USERNAME-login-20261203.md).
 
 Snapshot 00:28:52 UTC có SHA-256 `2f6c544e12f69900e135decf212b52e0c2b4af37eca67aa64fdc90d5dd7c7cfb`. Kết quả khôi phục trên MySQL 9.6.0 được lưu trong [checkpoint trước](../../docs/evidence/CHECKPOINT-20261203.md).
 
@@ -29,7 +33,7 @@ Tạo database đích trống trước khi import. Thay `TEN_TAI_KHOAN_MYSQL`, h
 mysql --host=127.0.0.1 --port=3306 --user=TEN_TAI_KHOAN_MYSQL --password \
   --execute="CREATE DATABASE marketcrm_restore CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;"
 mysql --host=127.0.0.1 --port=3306 --user=TEN_TAI_KHOAN_MYSQL --password \
-  --database=marketcrm_restore < backups/database/marketcrm_dev-20261203T092408Z.sql
+  --database=marketcrm_restore < backups/database/marketcrm_dev-20261203T093506Z.sql
 ```
 
 Host/port và tài khoản dùng cấu hình của máy khôi phục. Dump không có `CREATE DATABASE` hoặc `USE` cố định, nên database đích được chọn bằng `--database`. Cấu hình `backend/.env` trỏ tới database đã phục hồi, rồi chạy trong `backend/`:
@@ -41,7 +45,7 @@ Host/port và tài khoản dùng cấu hình của máy khôi phục. Dump khôn
 ../scripts/php.sh artisan crm:reconcile-inventory
 ```
 
-Snapshot mới nhất đã có 22 migrations core hiện hành. Các migration phần payments chưa áp dụng trên database dev này; việc B13 đã nghiệm thu code không có nghĩa module tiền được bật trên dev. Khôi phục phải giữ đúng chế độ module của snapshot; chỉ nâng cấp/bật payments theo quy trình triển khai tương ứng. Không seed lại để thay thế dữ liệu snapshot.
+Snapshot mới nhất đã có 23 migrations core hiện hành, gồm username. Các migration phần payments chưa áp dụng trên database dev này; việc B13 đã nghiệm thu code không có nghĩa module tiền được bật trên dev. Khôi phục phải giữ đúng chế độ module của snapshot; chỉ nâng cấp/bật payments theo quy trình triển khai tương ứng. Không seed lại để thay thế dữ liệu snapshot.
 
 Snapshot cũ ngày 02/12 được tạo trên MySQL 8.4.13, giữ trạng thái dev **trước M07/B09**: 17 migrations đến `2026_12_02_160000_create_sale_return_tables`.
 

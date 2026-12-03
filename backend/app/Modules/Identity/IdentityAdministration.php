@@ -62,10 +62,14 @@ final class IdentityAdministration
 
         return $this->runner->run($context, ['id' => $id, 'data' => $data], function () use ($actor, $data, $id, $context): array {
             $this->access->authorize($actor, 'identity.manage');
-            $this->allowFields($data, ['name', 'email', 'password', 'is_active', 'role_ids', 'site_ids', 'version']);
+            $this->allowFields($data, ['name', 'username', 'email', 'password', 'is_active', 'role_ids', 'site_ids', 'version']);
             $user = $id === null ? new User : User::query()->lockForUpdate()->findOrFail($id);
+            if (array_key_exists('username', $data) && is_string($data['username'])) {
+                $data['username'] = Username::normalize($data['username']);
+            }
             $validated = Validator::make($data, [
                 'name' => ['required', 'string', 'max:255'],
+                'username' => ['sometimes', 'required', 'string', 'max:64', 'regex:/^[a-z0-9][a-z0-9._-]*$/D', Rule::unique('users', 'username')->ignore($user->id)],
                 'email' => ['required', 'string', 'email', 'lowercase', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
                 'password' => [$id === null ? 'required' : 'nullable', 'string', 'min:12', 'max:255'],
                 'is_active' => ['required', 'boolean'],
@@ -133,7 +137,7 @@ final class IdentityAdministration
     private function userSnapshot(User $user): array
     {
         return [
-            ...$user->only(['name', 'email', 'is_active', 'version']),
+            ...$user->only(['name', 'username', 'email', 'is_active', 'version']),
             'role_ids' => $user->exists ? $user->roles()->pluck('roles.id')->sort()->values()->all() : [],
             'site_ids' => $user->exists ? $user->sites()->pluck('sites.id')->sort()->values()->all() : [],
         ];

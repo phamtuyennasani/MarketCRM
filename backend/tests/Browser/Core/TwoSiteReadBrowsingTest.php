@@ -29,7 +29,7 @@ class TwoSiteReadBrowsingTest extends SalesBrowserTestCase
         $this->browse(function (Browser $browser) use ($siteB, $outside): void {
             $browser->resize(1440, 1000)->visit('/login');
             $this->ready($browser, 'login-button');
-            $browser->type('email', $this->actor->email)->type('password', 'password')->press('@login-button')
+            $browser->type('username', $this->actor->username)->type('password', 'password')->press('@login-button')
                 ->waitForLocation('/crm/dashboard')->waitFor('@report-page', 15);
 
             // Set the genuine transaction context first. Read defaults must not

@@ -19,6 +19,56 @@ class AuthenticationTest extends TestCase
 {
     use AuthenticatesApiDevice;
 
+    public function test_username_login_requires_no_email_and_returns_the_account_username(): void
+    {
+        $user = User::factory()->create(['username' => 'nhanvien.01']);
+        $response = $this->postJson('/api/v1/auth/login', $this->usernameCredentials($user))
+            ->assertCreated()->assertJsonPath('user.id', $user->id)->assertJsonPath('user.username', 'nhanvien.01');
+        $this->withToken($response->json('access_token'))->getJson('/api/v1/me')->assertOk()
+            ->assertJsonPath('data.username', 'nhanvien.01');
+        $this->assertDatabaseCount('auth_devices', 1);
+    }
+
+    public function test_username_login_normalizes_case_and_whitespace_and_preserves_generic_failures(): void
+    {
+        $user = User::factory()->create(['username' => 'quanly.01']);
+        $this->postJson('/api/v1/auth/login', [...$this->usernameCredentials($user), 'username' => ' QUANLY.01 '])
+            ->assertCreated()->assertJsonPath('user.id', $user->id);
+        $incorrect = $this->postJson('/api/v1/auth/login', [...$this->usernameCredentials($user), 'password' => 'incorrect'])
+            ->assertUnprocessable()->assertJsonValidationErrors('username', 'details.errors');
+        $missing = $this->postJson('/api/v1/auth/login', [...$this->usernameCredentials($user), 'username' => 'unknown.username'])
+            ->assertUnprocessable()->assertJsonValidationErrors('username', 'details.errors');
+        $user->forceFill(['is_active' => false])->save();
+        $inactive = $this->postJson('/api/v1/auth/login', $this->usernameCredentials($user))
+            ->assertUnprocessable()->assertJsonValidationErrors('username', 'details.errors');
+        $this->assertSame($incorrect->json('details.errors.username'), $missing->json('details.errors.username'));
+        $this->assertSame($incorrect->json('details.errors.username'), $inactive->json('details.errors.username'));
+        $this->assertDatabaseCount('personal_access_tokens', 0);
+    }
+
+    public function test_username_login_validates_identifier_type_and_rejects_ambiguous_identifiers(): void
+    {
+        $user = User::factory()->create();
+        $this->postJson('/api/v1/auth/login', [...$this->usernameCredentials($user), 'username' => ['invalid']])
+            ->assertUnprocessable()->assertJsonValidationErrors('username', 'details.errors');
+        $this->postJson('/api/v1/auth/login', [...$this->usernameCredentials($user), 'email' => $user->email])
+            ->assertUnprocessable()->assertJsonValidationErrors(['username', 'email'], 'details.errors');
+        $this->assertDatabaseCount('auth_devices', 0);
+        $this->assertDatabaseCount('personal_access_tokens', 0);
+    }
+
+    public function test_username_login_rejects_two_factor_accounts_and_throttles_canonical_variants(): void
+    {
+        $user = User::factory()->withTwoFactor()->create(['username' => 'api.twofactor']);
+        $this->postJson('/api/v1/auth/login', $this->usernameCredentials($user))->assertUnprocessable();
+        $this->assertDatabaseCount('auth_devices', 0);
+        for ($attempt = 0; $attempt < 4; $attempt++) {
+            $this->postJson('/api/v1/auth/login', [...$this->usernameCredentials($user), 'username' => ' API.TWOFACTOR ', 'password' => 'wrong'])
+                ->assertUnprocessable();
+        }
+        $this->postJson('/api/v1/auth/login', $this->usernameCredentials($user))->assertTooManyRequests()->assertHeader('Retry-After');
+    }
+
     public function test_login_issues_server_device_and_real_bearer_token_with_allowlisted_data(): void
     {
         $user = User::factory()->create();
@@ -69,7 +119,7 @@ class AuthenticationTest extends TestCase
     public function test_web_login_rejects_array_email_with_validation_instead_of_server_error(): void
     {
         $this->postJson('/login', ['email' => ['invalid'], 'password' => 'password'])
-            ->assertUnprocessable()->assertJsonPath('code', 'VALIDATION_ERROR')->assertJsonValidationErrors('email', 'details.errors');
+            ->assertUnprocessable()->assertJsonPath('code', 'VALIDATION_ERROR')->assertJsonValidationErrors('username', 'details.errors');
         $this->assertGuest();
     }
 
@@ -188,6 +238,11 @@ class AuthenticationTest extends TestCase
     private function credentials(User $user): array
     {
         return ['email' => $user->email, 'password' => 'password', 'device_name' => 'iPad của điểm', 'platform' => 'ipados'];
+    }
+
+    private function usernameCredentials(User $user): array
+    {
+        return ['username' => $user->username, 'password' => 'password', 'device_name' => 'iPad của điểm', 'platform' => 'ipados'];
     }
 
     private function webSession(User $user): void

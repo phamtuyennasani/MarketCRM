@@ -12,7 +12,7 @@ class AuthenticationTest extends TestCase
     public function test_guests_are_redirected_to_login_and_login_page_loads(): void
     {
         $this->get('/crm/dashboard')->assertRedirect('/login');
-        $this->get('/login')->assertOk()->assertSee('name="email"', false)->assertSee('name="password"', false);
+        $this->get('/login')->assertOk()->assertSee('name="username"', false)->assertSee('name="password"', false);
     }
 
     public function test_public_registration_is_unavailable_for_both_get_and_post(): void
@@ -35,7 +35,7 @@ class AuthenticationTest extends TestCase
     {
         $user = User::factory()->create();
 
-        $this->post('/login', ['email' => $user->email, 'password' => 'password'])
+        $this->post('/login', ['username' => $user->username, 'password' => 'password'])
             ->assertSessionHasNoErrors()
             ->assertRedirect('/crm/dashboard');
 
@@ -51,8 +51,36 @@ class AuthenticationTest extends TestCase
         $user = User::factory()->create();
         $user->forceFill(['is_active' => false])->save();
 
+        $this->post('/login', ['username' => $user->username, 'password' => 'password'])
+            ->assertSessionHasErrors('username');
+
+        $this->assertGuest();
+    }
+
+    public function test_username_login_is_case_insensitive_and_trims_surrounding_spaces(): void
+    {
+        $user = User::factory()->create(['username' => 'warehouse.manager', 'email' => 'contact@example.test']);
+
+        $this->post('/login', ['username' => '  WAREHOUSE.Manager  ', 'password' => 'password'])
+            ->assertSessionHasNoErrors()->assertRedirect('/crm/dashboard');
+
+        $this->assertAuthenticatedAs($user);
+    }
+
+    public function test_legacy_email_login_remains_available_to_existing_callers(): void
+    {
+        $user = User::factory()->create();
+
         $this->post('/login', ['email' => $user->email, 'password' => 'password'])
-            ->assertSessionHasErrors('email');
+            ->assertSessionHasNoErrors()->assertRedirect('/crm/dashboard');
+
+        $this->assertAuthenticatedAs($user);
+    }
+
+    public function test_username_must_be_a_string(): void
+    {
+        $this->post('/login', ['username' => ['warehouse.manager'], 'password' => 'password'])
+            ->assertSessionHasErrors('username');
 
         $this->assertGuest();
     }
@@ -72,8 +100,8 @@ class AuthenticationTest extends TestCase
     {
         $user = User::factory()->create();
 
-        $this->post('/login', ['email' => $user->email, 'password' => 'incorrect-password'])
-            ->assertSessionHasErrors('email');
+        $this->post('/login', ['username' => $user->username, 'password' => 'incorrect-password'])
+            ->assertSessionHasErrors('username');
 
         $this->assertGuest();
     }
@@ -81,13 +109,26 @@ class AuthenticationTest extends TestCase
     public function test_login_rate_limit_blocks_repeated_failures(): void
     {
         $user = User::factory()->create();
-        $credentials = ['email' => $user->email, 'password' => 'incorrect-password'];
+        $credentials = ['username' => $user->username, 'password' => 'incorrect-password'];
 
         for ($attempt = 0; $attempt < 5; $attempt++) {
-            $this->post('/login', $credentials)->assertSessionHasErrors('email');
+            $this->post('/login', $credentials)->assertSessionHasErrors('username');
         }
 
         $this->post('/login', $credentials)->assertStatus(429);
+        $this->assertGuest();
+    }
+
+    public function test_case_and_whitespace_variants_share_the_same_login_rate_limit(): void
+    {
+        $user = User::factory()->create(['username' => 'login.throttle']);
+
+        foreach (['login.throttle', 'LOGIN.THROTTLE', ' login.throttle ', 'Login.Throttle', ' LOGIN.THROTTLE '] as $username) {
+            $this->post('/login', ['username' => $username, 'password' => 'incorrect-password'])
+                ->assertSessionHasErrors('username');
+        }
+
+        $this->post('/login', ['username' => $user->username, 'password' => 'password'])->assertStatus(429);
         $this->assertGuest();
     }
 

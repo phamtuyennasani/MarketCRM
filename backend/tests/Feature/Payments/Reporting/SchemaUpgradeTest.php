@@ -48,7 +48,7 @@ final class SchemaUpgradeTest extends SchemaTestCase
             FinancialReportSchemaCheckpoint::remove();
             FinancialReportSchemaCheckpoint::restore($original);
         }
-        $this->assertSame(28, DB::table('migrations')->count());
+        $this->assertSame(29, DB::table('migrations')->count());
         $this->assertSame($original, DB::table('migrations')->where('migration', self::M12)->get()->map(fn ($row): array => (array) $row)->all());
     }
 

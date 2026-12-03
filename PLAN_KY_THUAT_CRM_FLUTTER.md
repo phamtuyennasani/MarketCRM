@@ -475,7 +475,7 @@ Bằng chứng B02: [kết quả MySQL và hồi quy](docs/evidence/B02-20261202
 **Checklist code**
 
 - [x] **B03.01** Tạo users, roles, permissions, user_sites, sites, products, suppliers, customers và token thiết bị. Seed bốn điểm, một quản lý, người dùng riêng từng điểm và bộ dữ liệu thử.
-- [x] **B03.02** Đăng nhập web, đăng xuất, API login/logout/me, danh sách điểm và quyền. Tài khoản bị khóa được thu hồi phiên/token, mỗi API vẫn kiểm tra active.
+- [x] **B03.02** Đăng nhập web/API bằng username và mật khẩu, đăng xuất, API login/logout/me, danh sách điểm và quyền. Quản trị username tại `/crm/users`, unique không phân biệt hoa/thường, migration cấp tên cho tài khoản cũ và xử lý trùng. Tài khoản bị khóa được thu hồi phiên/token, mỗi API vẫn kiểm tra active. API còn hỗ trợ email cho client cũ. [Kiểm chứng username 03/12/2026](docs/evidence/USERNAME-login-20261203.md).
 - [x] **B03.03** Tạo Policies theo hành động và site. Quyền xem tồn toàn chợ chỉ trả sản phẩm, số tồn và mốc cập nhật trong phạm vi đã chốt.
 - [x] **B03.04** CRUD danh mục trên CRM, ngừng dùng danh mục đã có giao dịch, cảnh báo khách trùng số điện thoại.
 - [x] **B03.05** CRM có menu theo quyền và trạng thái người dùng. Màn hình tra cứu mặc định hiển thị tất cả sạp được cấp quyền và có bộ lọc tại màn hình. Header hiển thị sạp thao tác cho lệnh ghi. Đã thử thu hồi session web và token API bằng API client/test.
@@ -1250,7 +1250,7 @@ B20–B25 chỉ bắt đầu sau G-CRM. App dùng cùng API/nghiệp vụ đã c
 - [ ] **B20.02** Tạo Flutter app trong mobile với Android và iOS cho iPhone/iPad. Khóa dependencies, app ID/bundle ID và API URL theo môi trường; cấu hình ký/entitlement được ghi rõ.
 - [ ] **B20.03** Tạo API client, DTO decimal string, lỗi 401/403/409/422/202, pagination và kiểu request_result theo OpenAPI. Không sao chép thuật toán ghi sổ từ backend.
 - [ ] **B20.04** Dựng AppShell một/hai vùng, NavigationBar/NavigationRail và router theo mục 3.6. Giữ state ngoài nhánh layout đổi theo kích thước, thử 599/600 và 839/840 logical pixel.
-- [ ] **B20.05** Làm đăng nhập/đăng xuất, chọn điểm, header điểm/ca/mode, menu theo quyền, secure storage cho token và xử lý phiên bị thu hồi. Dùng API đã nghiệm thu.
+- [ ] **B20.05** Làm đăng nhập bằng username và mật khẩu/đăng xuất, chọn điểm, header điểm/ca/mode, menu theo quyền, secure storage cho token và xử lý phiên bị thu hồi. Dùng API đã nghiệm thu.
 - [ ] **B20.06** Tạo CI Flutter analyze/test, Android build và job macOS build iOS simulator. Chọn máy qua TEST_DEVICE_ID khi chạy integration_test.
 - [ ] **B20.07** Chạy health/login/me trên Android và iOS simulator, layout iPad dọc/ngang/cửa sổ hẹp. Kiểm tra khả năng ký trên thiết bị thật, ghi đầu vào còn thiếu vào docs/devices.md.
 - [ ] **B20.08** Tạo sổ theo dõi lỗi tích hợp với API. Nếu hợp đồng không khớp, sửa backend kèm test hồi quy và cập nhật docs/api-handoff.md trước khi tiếp tục phần phụ thuộc.

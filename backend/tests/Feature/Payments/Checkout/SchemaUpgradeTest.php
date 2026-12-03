@@ -34,7 +34,7 @@ class SchemaUpgradeTest extends TestCase
         TestSchemaLifecycle::invalidate();
         $this->artisan('migrate:fresh', ['--path' => [database_path('migrations/core'), database_path('migrations/payments/'.self::M08.'.php')],
             '--realpath' => true, '--force' => true])->assertSuccessful();
-        $this->assertSame(23, DB::table('migrations')->count());
+        $this->assertSame(24, DB::table('migrations')->count());
         $this->assertFalse(Schema::hasTable('payment_receipts'));
         $this->checkoutSchemaFixture();
         // A legacy STOCK_ONLY sale intentionally lacks settlement; M09 must not infer payment/debt.
@@ -75,7 +75,7 @@ class SchemaUpgradeTest extends TestCase
         $this->artisan('migrate', ['--path' => [database_path('migrations/payments/'.self::M09.'.php')], '--realpath' => true, '--force' => true])->assertSuccessful();
         $this->assertSame($before, $this->oldColumnHashes($baseline['columns']));
         $this->assertSame($baseline['migration_rows'], DB::table('migrations')->where('migration', '<>', self::M09)->orderBy('id')->get()->map(fn ($row) => (array) $row)->all());
-        $this->assertSame(24, DB::table('migrations')->count());
+        $this->assertSame(25, DB::table('migrations')->count());
         foreach (['payment_receipts', 'receipt_components', 'sale_settlement_snapshots'] as $table) {
             $this->assertSame(0, DB::table($table)->count());
         }

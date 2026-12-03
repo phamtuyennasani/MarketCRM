@@ -145,7 +145,7 @@ class RefundsTest extends SettlementCorrectionsBrowserTestCase
         $this->activateBrowser($browser);
         $browser->resize(1440, 900)->visit('/login');
         $this->ready($browser, 'login-button');
-        $browser->type('email', $this->actor->email)->assertInputValue('email', $this->actor->email)
+        $browser->type('username', $this->actor->username)->assertInputValue('username', $this->actor->username)
             ->type('password', 'password')->assertInputValue('password', 'password')->click('@login-button')->waitForLocation('/crm/dashboard');
         $this->ready($browser, 'site-switcher');
         $browser->assertSelected('@site-select', $this->site->id);

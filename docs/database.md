@@ -1,6 +1,6 @@
 # Database MarketCRM
 
-Schema core có 88 bảng/22 migration, gồm nền xác thực, danh mục, kho, mua/bán FIFO, kiểm kê, điều chuyển, giá vốn và báo cáo. Profile full có 118 bảng/28 migration, bổ sung chuyển sổ, công nợ, thanh toán, sửa phiếu thu, hoàn tiền, kiểm đếm/bàn giao quỹ và báo cáo tài chính. B01–B18 đã đạt local; B19 đang nghiệm thu toàn CRM. Các con số là schema kiểm thử, không phải xác nhận đã nâng database phát triển hoặc production. Xem [tiến độ](implementation-progress.md), [hợp đồng B19](b19-crm-acceptance-contract.md) và [plan kỹ thuật](../PLAN_KY_THUAT_CRM_FLUTTER.md).
+Schema core hiện có 88 bảng/23 migration, gồm nền xác thực bằng username, danh mục, kho, mua/bán FIFO, kiểm kê, điều chuyển, giá vốn và báo cáo. Profile full có 118 bảng/29 migration, bổ sung chuyển sổ, công nợ, thanh toán, sửa phiếu thu, hoàn tiền, kiểm đếm/bàn giao quỹ và báo cáo tài chính. B01–B19 đã đạt local. Ngày03/12/2026 đã áp dụng riêng migration username cho database dev core trên MySQL8.4.13, sau backup và kiểm tra bảo toàn dữ liệu; sandbox kiểm thử vẫn MySQL9.6.0. Các số full là schema kiểm thử, chưa xác nhận nâng production. Xem [tiến độ](implementation-progress.md), [kiểm chứng username](evidence/USERNAME-login-20261203.md) và [plan kỹ thuật](../PLAN_KY_THUAT_CRM_FLUTTER.md).
 
 Hai migration200000/210000 là phần core B11, không phải số M09/M10 của nghiệp vụ payments. Ba bảng `lot_valuation_requests/runs/rows` giữ đúng lô/phiên giá bằng composite FK; `lots.current_valuation_run_id` chỉ trỏ kết quả của phiên hiện tại. `report_exports` giữ bộ lọc/mốc/vector giá/manifest/result/CSV trong cùng transaction, file private chỉ là cache. Không down khi có lịch sử. [Contract](costs-and-reports.md) mô tả lease/recovery, precision và ACL.
 
@@ -36,8 +36,8 @@ Kiểm tra bằng SELECT trên connection thực tế, không suy cấu hình se
 
 | Profile | Đường dẫn migration | Phạm vi |
 |---|---|---|
-| core | backend/database/migrations/core | Auth/framework nền và M01–M07 theo tiến độ B01–B11 |
-| full | core + backend/database/migrations/payments | Core + 6 migration payments B13–B18, tổng 28 migration |
+| core | backend/database/migrations/core | Auth/framework nền và M01–M07 theo tiến độ B01–B11, gồm migration bổ sung username, tổng 23 migration |
+| full | core + backend/database/migrations/payments | Core + 6 migration payments B13–B18, tổng 29 migration |
 
 `CRM_SCHEMA_PROFILE` chọn module/schema nạp vào ứng dụng; `operating_mode` của mỗi ca chọn STOCK_ONLY hoặc STOCK_AND_CASH khi nghiệp vụ ca được triển khai. Profile full vẫn phải xử lý lịch sử STOCK_ONLY. Không chỉnh mode lịch sử chỉ vì chuyển profile.
 
@@ -120,11 +120,12 @@ PHP wrapper chọn PHP 8.4 dù PATH đổi khi chuyển thư mục. Test login r
 
 ## M01: Identity tại B03
 
-Migration `2026_12_02_080000_create_identity_tables.php` chạy sau users, Sanctum và B02.
+Migration `2026_12_02_080000_create_identity_tables.php` chạy sau users, Sanctum và B02. Migration bổ sung `2026_12_03_100000_add_usernames_to_users_table.php` cấp username cho tài khoản cũ từ phần trước `@`, chuẩn hóa và xử lý tên trùng theo thứ tự UUID bằng đuôi `.2`, `.3`; chỉ cập nhật cột mới, giữ nguyên mật khẩu, version, timestamps và phân quyền. Có thể chạy lại sau khi dừng ở bước thêm cột nullable.
 
 | Bảng/cột | Kiểu, khóa và ý nghĩa |
 |---|---|
 | users.version | UNSIGNED INTEGER, mặc định1; action quản trị kiểm expected version trước cập nhật |
+| users.username | VARCHAR(64), ASCII/ascii_general_ci, NOT NULL, UNIQUE; định danh đăng nhập không phân biệt hoa/thường. Action quản trị chuẩn hóa chữ thường và khoảng trắng đầu/cuối, giới hạn ký tự `a-z`, `0-9`, `.`, `_`, `-`, bắt đầu bằng chữ/số |
 | sites | UUID PK; code VARCHAR(40) UNIQUE, name VARCHAR(160), location_note VARCHAR(500) nullable, is_active; version mặc định1; created_at/updated_at DATETIME(6) |
 | sites.opening_status / ready_at | ENUM `NOT_READY`, `OPENING_IN_PROGRESS`, `READY_TO_OPERATE`; mặc định NOT_READY; ready_at DATETIME(6) nullable. B03 không cho form quản trị sửa trạng thái/ready_at; quy trình chuẩn bị tồn đầu thuộc B04 |
 | roles | UUID PK; code VARCHAR(100)/ascii_bin UNIQUE, name VARCHAR(160), version, created_at/updated_at DATETIME(6) |

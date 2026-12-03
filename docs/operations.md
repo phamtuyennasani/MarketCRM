@@ -126,14 +126,16 @@ Chạy từ backend sau khi migration đã hoàn tất:
 | Dữ liệu | Nội dung |
 |---|---|
 | Điểm | D01–D04, tên Điểm 1–4, active, opening_status=NOT_READY, ready_at=null |
-| Quản lý | manager@marketcrm.test, role manager có toàn bộ mã quyền đã định nghĩa và phân công cả bốn điểm |
-| Trưởng điểm | leader.1@marketcrm.test đến leader.4@marketcrm.test, chỉ điểm tương ứng |
-| Nhân viên | staff.1@marketcrm.test đến staff.4@marketcrm.test, chỉ điểm tương ứng |
+| Quản lý | Username `manager`, email manager@marketcrm.test, role manager có toàn bộ mã quyền đã định nghĩa và phân công cả bốn điểm |
+| Trưởng điểm | Username `leader.1` đến `leader.4`, email tương ứng @marketcrm.test, chỉ điểm tương ứng |
+| Nhân viên | Username `staff.1` đến `staff.4`, email tương ứng @marketcrm.test, chỉ điểm tương ứng |
 | Sản phẩm | DEMO_CA_CHUA, DEMO_CAI_XANH; đơn vị kg, danh mục thử |
 | Nhà cung cấp/khách | DEMO_NCC, DEMO_KHACH; dữ liệu mẫu để thử form, không phải danh sách khách thật |
 | Lý do | DEMO_HU_HONG (WASTE), DEMO_DIEU_CHINH (ADJUSTMENT) |
 
-Tất cả tài khoản mới lấy mật khẩu ban đầu từ biến đã cấp. Chạy lại không reset mật khẩu, tên/trạng thái danh mục hoặc điểm đã tồn tại; PermissionSeeder và assignment của tài khoản mẫu được đồng bộ lại. Đây là công cụ dựng dữ liệu dev/test, không thay màn hình quản trị tài khoản thực. Leader/staff mặc định không có costs.view/costs.manage, hold.release hoặc quyền hoàn tiền. Tên vai trò không tạo quyền ngầm.
+Tất cả tài khoản mới lấy mật khẩu ban đầu từ biến đã cấp. Chạy lại giữ username, mật khẩu, tên/trạng thái danh mục hoặc điểm đã tồn tại; PermissionSeeder và assignment của tài khoản mẫu được đồng bộ lại. Đây là công cụ dựng dữ liệu dev/test, không thay màn hình quản trị tài khoản thực. Leader/staff mặc định không có costs.view/costs.manage, hold.release hoặc quyền hoàn tiền. Tên vai trò không tạo quyền ngầm.
+
+Web `/login` dùng tên đăng nhập và mật khẩu. Quản trị viên quản lý username tại `/crm/users`. Với database cũ, migration `2026_12_03_100000_add_usernames_to_users_table` lấy phần trước `@`, chuyển về chữ thường và xử lý tên trùng bằng đuôi `.2`, `.3`. Migration chỉ bổ sung username, giữ mật khẩu và phân quyền. Cần backup trước khi chạy migration core trên database đang sử dụng. Email liên hệ tiếp tục phục vụ xác minh/reset mật khẩu.
 
 Seeder không tạo kỳ, ca, tồn đầu, stock balance, ledger hoặc thông báo giả. Chuỗi readiness là NOT_READY → OPENING_IN_PROGRESS → READY_TO_OPERATE; B03 chỉ tạo NOT_READY và không cho admin sửa trực tiếp readiness. Quy trình tồn đầu và sẵn sàng vận hành được bổ sung ở B04. Không tự sửa site thành READY_TO_OPERATE để bỏ qua quy trình.
 
@@ -172,7 +174,7 @@ Nếu dùng Herd, trỏ site vào backend/public, sửa APP_URL cho phù hợp v
 
 Từ repository root, chạy `scripts/php.sh scripts/check-openapi.php` sau khi thay route hoặc hợp đồng. Script kiểm YAML, toàn bộ reference nội bộ, operation ID duy nhất và tập method/path khớp route Laravel thực; đầu ra JSON có SHA-256 của hợp đồng. Đây là kiểm cấu trúc và độ phủ route, cần dùng thêm specification validator khi kiểm toàn bộ chuẩn OpenAPI.
 
-`POST /api/v1/auth/login` nhận email/password/device_name/platform (android, ios hoặc ipados); trả201 với access_token, token_type=Bearer, device UUID do server cấp, user, sites và quyền. Login có giới hạn5 lần/phút theo email/IP. API hiện không hỗ trợ nhập mã2FA; tài khoản có2FA được từ chối để không bỏ qua bảo vệ. Fortify web vẫn là luồng đăng nhập riêng.
+`POST /api/v1/auth/login` nhận username/password/device_name/platform (android, ios hoặc ipados); trả201 với access_token, token_type=Bearer, device UUID do server cấp, user (có username), sites và quyền. API còn nhận email thay cho username để hỗ trợ client cũ; gửi đồng thời cả hai trường bị từ chối. Login có giới hạn5 lần/phút theo định danh/IP, chuẩn hóa chữ thường và khoảng trắng của username. API hiện không hỗ trợ nhập mã2FA; tài khoản có2FA được từ chối để không bỏ qua bảo vệ. Fortify web vẫn là luồng đăng nhập riêng.
 
 Gửi `Authorization: Bearer <access_token>` cho API được bảo vệ. Middleware `auth:sanctum`, `active`, `auth.device` kiểm PAT thật, tài khoản active, thiết bị đúng chủ/token, chưa thu hồi và chưa hết hạn; cookie web hoặc Sanctum transient token không đủ. `X-Device-ID` không bắt buộc, nhưng nếu gửi phải khớp thiết bị của token. `CRM_AUTH_TOKEN_TTL_DAYS` mặc định30 ngày; cấu hình thời hạn ở backend trước khi cấp phiên, không nhận thời hạn/actor/quyền từ body login.
 

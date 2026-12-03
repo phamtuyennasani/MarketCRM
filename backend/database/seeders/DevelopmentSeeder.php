@@ -31,12 +31,12 @@ class DevelopmentSeeder extends Seeder
         DB::transaction(function () use ($password): void {
             $this->call(PermissionSeeder::class);
             $sites = collect(range(1, 4))->map(fn (int $number) => Site::query()->firstOrCreate(['code' => 'D0'.$number], ['name' => 'Điểm '.$number, 'is_active' => true, 'opening_status' => 'NOT_READY', 'version' => 1]));
-            $manager = User::query()->firstOrCreate(['email' => 'manager@marketcrm.test'], ['name' => 'Quản lý', 'password' => $password]);
+            $manager = User::query()->firstOrCreate(['email' => 'manager@marketcrm.test'], ['name' => 'Quản lý', 'username' => 'manager', 'password' => $password]);
             $manager->roles()->sync([Role::query()->where('code', 'manager')->sole()->id]);
             $manager->sites()->sync($sites->pluck('id'));
             foreach ($sites as $index => $site) {
                 foreach (['leader' => 'Trưởng điểm', 'staff' => 'Nhân viên'] as $code => $label) {
-                    $user = User::query()->firstOrCreate(['email' => $code.'.'.($index + 1).'@marketcrm.test'], ['name' => $label.' '.($index + 1), 'password' => $password]);
+                    $user = User::query()->firstOrCreate(['email' => $code.'.'.($index + 1).'@marketcrm.test'], ['name' => $label.' '.($index + 1), 'username' => $code.'.'.($index + 1), 'password' => $password]);
                     $user->roles()->sync([Role::query()->where('code', $code)->sole()->id]);
                     $user->sites()->sync([$site->id]);
                 }

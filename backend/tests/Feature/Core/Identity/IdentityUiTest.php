@@ -62,13 +62,27 @@ class IdentityUiTest extends TestCase
         $site = Site::factory()->create();
         $staff = Role::where('code', 'staff')->sole();
         Livewire::test(Users::class)->call('create')
-            ->set('form.name', 'Nhân viên mới')->set('form.email', 'new-staff@example.test')->set('form.password', 'Local-fixture-pass-123')
+            ->set('form.name', 'Nhân viên mới')->set('form.username', 'New.Staff')->set('form.email', 'new-staff@example.test')->set('form.password', 'Local-fixture-pass-123')
             ->set('form.role_ids', [$staff->id])->set('form.site_ids', [$site->id])
-            ->call('save')->assertHasNoErrors()->assertSee('new-staff@example.test')->assertDontSee('Local-fixture-pass-123');
+            ->call('save')->assertHasNoErrors()->assertSee('new.staff')->assertSee('new-staff@example.test')->assertDontSee('Local-fixture-pass-123');
         $user = User::where('email', 'new-staff@example.test')->sole();
         $this->assertTrue($user->roles()->whereKey($staff->id)->exists());
         $this->assertTrue($user->sites()->whereKey($site->id)->exists());
+        $this->assertSame('new.staff', $user->username);
+        Livewire::test(Users::class)->set('search', 'new.staff')->assertSee('Nhân viên mới');
+        Livewire::test(Users::class)->call('edit', $user->id)->assertSet('form.username', 'new.staff')->assertSet('form.password', '');
         $this->get('/crm/users')->assertOk()->assertDontSee($user->getRawOriginal('password'), false);
+    }
+
+    public function test_user_creation_requires_a_valid_unique_username_and_preserves_unsaved_fields(): void
+    {
+        User::factory()->create(['username' => 'existing.staff']);
+        $component = Livewire::test(Users::class)->call('create')
+            ->set('form.name', 'Tên giữ lại')->set('form.email', 'username-check@example.test')->set('form.password', 'Local-fixture-pass-123');
+        $component->call('save')->assertHasErrors('form.username')->assertSet('form.name', 'Tên giữ lại')->assertSet('formOpen', true);
+        $component->set('form.username', 'Existing.Staff')->call('save')->assertHasErrors('form.username');
+        $component->set('form.username', 'invalid username')->call('save')->assertHasErrors('form.username');
+        $this->assertDatabaseMissing('users', ['email' => 'username-check@example.test']);
     }
 
     public function test_role_form_saves_explicit_permission_selection(): void

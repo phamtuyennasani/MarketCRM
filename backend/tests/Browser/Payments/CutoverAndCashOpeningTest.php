@@ -224,7 +224,7 @@ class CutoverAndCashOpeningTest extends CutoverApiTestCase
     {
         $browser->visit('/login');
         $this->ready($browser, 'login-button');
-        $this->nativeInput($browser, 'input[name="email"]', $this->actor->email);
+        $this->nativeInput($browser, 'input[name="username"]', $this->actor->username);
         $this->nativeInput($browser, 'input[name="password"]', 'password');
         $browser->click('@login-button')->waitForLocation('/crm/dashboard')->waitFor('@site-switcher');
         $this->select($browser, '@site-select', $this->site->id);

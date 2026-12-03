@@ -25,7 +25,7 @@ class NavigationFeedbackTest extends DuskTestCase
         $this->browse(function (Browser $browser) use ($actor): void {
             $browser->resize(1440, 1000)->visit('/login')->waitFor('@login-button')->waitForLivewireToLoad();
             $this->nativeActionReady($browser);
-            $browser->type('email', $actor->email)->assertInputValue('email', $actor->email)
+            $browser->type('username', $actor->username)->assertInputValue('username', $actor->username)
                 ->type('password', 'password')->press('@login-button')
                 ->waitForLocation('/crm/dashboard')->waitFor('@dashboard-shell')->waitFor('@report-page', 15)
                 ->waitUntilMissing('@dashboard-report-loading');

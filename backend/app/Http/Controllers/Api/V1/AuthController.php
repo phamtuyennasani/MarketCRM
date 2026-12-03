@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Modules\Identity\Access;
 use App\Modules\Identity\AccountAccessRevoker;
 use App\Modules\Identity\OfflineReadGrant;
+use App\Modules\Identity\Username;
 use App\Support\Clock\Clock;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -20,8 +21,13 @@ final class AuthController extends Controller
 {
     public function login(Request $request, Clock $clock, Access $access, OfflineReadGrant $offline): JsonResponse
     {
+        $username = $request->input('username');
+        if (is_string($username)) {
+            $request->merge(['username' => Username::normalize($username)]);
+        }
         $data = $request->validate([
-            'email' => ['required', 'string', 'email', 'max:255'],
+            'username' => ['required_without:email', Rule::prohibitedIf($request->filled('email')), 'string', 'max:64', 'regex:/\A[a-z0-9][a-z0-9._-]*\z/D'],
+            'email' => ['required_without:username', Rule::prohibitedIf($request->filled('username')), 'string', 'email', 'max:255'],
             'password' => ['required', 'string', 'max:4096'],
             'device_name' => ['required', 'string', 'max:120'],
             'platform' => ['required', Rule::in(['android', 'ios', 'ipados'])],
@@ -29,9 +35,10 @@ final class AuthController extends Controller
 
         return DB::transaction(function () use ($data, $clock, $access, $offline): JsonResponse {
             // Account lock serializes token issuance against disable/password changes.
-            $user = User::query()->where('email', mb_strtolower($data['email']))->lockForUpdate()->first();
+            $field = isset($data['username']) ? 'username' : 'email';
+            $user = User::query()->where($field, mb_strtolower($data[$field]))->lockForUpdate()->first();
             if (! $user || ! $user->is_active || ! Hash::check($data['password'], $user->password) || $user->hasEnabledTwoFactorAuthentication()) {
-                throw ValidationException::withMessages(['email' => 'Thông tin đăng nhập không hợp lệ.']);
+                throw ValidationException::withMessages([$field => 'Thông tin đăng nhập không hợp lệ.']);
             }
             $expiresAt = $clock->now()->modify('+'.(int) config('crm.auth_token_ttl_days', 30).' days');
             $token = $user->createToken($data['device_name'], ['*'], $expiresAt);
@@ -98,10 +105,10 @@ final class AuthController extends Controller
         return response()->json(['revoked' => true]);
     }
 
-    /** @return array{id: string, name: string, email: string, is_active: bool} */
+    /** @return array{id: string, name: string, username: string, email: string, is_active: bool} */
     private function userData(User $user): array
     {
-        return ['id' => $user->id, 'name' => $user->name, 'email' => $user->email, 'is_active' => (bool) $user->is_active];
+        return ['id' => $user->id, 'name' => $user->name, 'username' => $user->username, 'email' => $user->email, 'is_active' => (bool) $user->is_active];
     }
 
     /** @return array{id: string, name: string, platform: string, expires_at: string|null} */

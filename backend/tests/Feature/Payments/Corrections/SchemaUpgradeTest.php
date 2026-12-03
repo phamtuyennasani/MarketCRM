@@ -26,7 +26,7 @@ final class SchemaUpgradeTest extends CorrectionSchemaTestCase
         $this->artisan('migrate:fresh', ['--path' => [database_path('migrations/core'),
             database_path('migrations/payments/2026_12_03_000000_create_payments_foundation_tables.php'),
             database_path('migrations/payments/2026_12_03_010000_create_checkout_payment_tables.php')], '--realpath' => true, '--force' => true])->assertSuccessful();
-        $this->assertSame(24, DB::table('migrations')->count());
+        $this->assertSame(25, DB::table('migrations')->count());
         $this->assertFalse(Schema::hasTable('settlement_correction_roots'));
         $this->correctionSource = null;
         $this->checkoutSchemaFixture();
@@ -71,7 +71,7 @@ final class SchemaUpgradeTest extends CorrectionSchemaTestCase
         $this->artisan('migrate', ['--path' => [database_path('migrations/payments/'.self::MIGRATION.'.php')], '--realpath' => true, '--force' => true])->assertSuccessful();
         $this->assertSame($before, $this->oldColumnHashes($baseline['columns']));
         $this->assertSame($baseline['migrations'], DB::table('migrations')->where('migration', '<>', self::MIGRATION)->orderBy('id')->get()->map(fn ($row) => (array) $row)->all());
-        $this->assertSame(25, DB::table('migrations')->count());
+        $this->assertSame(26, DB::table('migrations')->count());
         foreach (self::TABLES as $table) {
             $this->assertSame(0, DB::table($table)->count());
         }

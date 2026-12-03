@@ -64,7 +64,7 @@ abstract class ManageIdentity extends Component
         $this->editingId = null;
         $this->requestKey = (string) Str::uuid();
         $this->form = match ($this->kind()) {
-            'users' => ['name' => '', 'email' => '', 'password' => '', 'is_active' => true, 'role_ids' => [], 'site_ids' => []],
+            'users' => ['name' => '', 'username' => '', 'email' => '', 'password' => '', 'is_active' => true, 'role_ids' => [], 'site_ids' => []],
             'roles' => ['code' => '', 'name' => '', 'permission_ids' => []],
             default => ['code' => '', 'name' => '', 'location_note' => '', 'is_active' => true],
         };
@@ -82,7 +82,7 @@ abstract class ManageIdentity extends Component
         $this->requestKey = (string) Str::uuid();
         $this->form = ['name' => $record->name, 'version' => $record->version];
         if ($record instanceof User) {
-            $this->form += ['email' => $record->email, 'password' => '', 'is_active' => (bool) $record->is_active, 'role_ids' => $record->roles->pluck('id')->all(), 'site_ids' => $record->sites->pluck('id')->all()];
+            $this->form += ['username' => $record->username, 'email' => $record->email, 'password' => '', 'is_active' => (bool) $record->is_active, 'role_ids' => $record->roles->pluck('id')->all(), 'site_ids' => $record->sites->pluck('id')->all()];
         } elseif ($record instanceof Role) {
             $this->form += ['code' => $record->code, 'permission_ids' => $record->permissions->pluck('id')->all()];
         } else {
@@ -146,6 +146,9 @@ abstract class ManageIdentity extends Component
             $query->where(function ($query) use ($search, $column): void {
                 $query->whereRaw("name LIKE ? ESCAPE '='", [$search])
                     ->orWhereRaw("CONVERT({$column} USING utf8mb4) LIKE ? ESCAPE '='", [$search]);
+                if ($this->kind() === 'users') {
+                    $query->orWhereRaw("CONVERT(username USING utf8mb4) LIKE ? ESCAPE '='", [$search]);
+                }
             });
         }
         if ($this->kind() !== 'roles' && in_array($this->activeFilter, ['1', '0'], true)) {

@@ -6,6 +6,7 @@ namespace App\Providers;
 use App\Actions\Fortify\CreateNewUser;
 /* @end-chisel-registration */
 use App\Actions\Fortify\ResetUserPassword;
+use App\Http\Requests\LoginRequest;
 /* @chisel-password-confirmation */
 use App\Models\User;
 /* @end-chisel-password-confirmation */
@@ -29,7 +30,7 @@ class FortifyServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->bind(\Laravel\Fortify\Http\Requests\LoginRequest::class, LoginRequest::class);
     }
 
     /**
@@ -38,7 +39,8 @@ class FortifyServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Fortify::authenticateUsing(function (Request $request) {
-            $user = User::where('email', $request->string('email')->lower()->toString())->first();
+            $identifier = $request->string('username')->trim()->lower()->toString();
+            $user = User::where(str_contains($identifier, '@') ? 'email' : 'username', $identifier)->first();
 
             return $user && $user->is_active && Hash::check($request->input('password'), $user->password) ? $user : null;
         });
@@ -105,8 +107,8 @@ class FortifyServiceProvider extends ServiceProvider
         });
 
         RateLimiter::for('login', function (Request $request) {
-            $username = $request->input(Fortify::username());
-            $throttleKey = Str::transliterate(Str::lower(is_string($username) ? $username : '').'|'.$request->ip());
+            $username = $request->input(Fortify::username(), $request->input('email'));
+            $throttleKey = Str::transliterate(Str::lower(is_string($username) ? trim($username) : '').'|'.$request->ip());
 
             return Limit::perMinute(5)->by($throttleKey);
         });

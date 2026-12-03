@@ -11430,7 +11430,7 @@ components:
           schema:
             $ref: '#/components/schemas/ValidationError'
     '429':
-      description: 'RATE_LIMITED: giới hạn đăng nhập 5 lần/phút theo email và IP.'
+      description: 'RATE_LIMITED: giới hạn đăng nhập 5 lần/phút theo tên đăng nhập hoặc email và IP.'
       headers:
         X-Request-ID:
           $ref: '#/components/headers/RequestId'
@@ -11636,6 +11636,7 @@ components:
       required:
       - id
       - name
+      - username
       - email
       - is_active
       properties:
@@ -11643,6 +11644,11 @@ components:
           $ref: '#/components/schemas/Uuid'
         name:
           type: string
+        username:
+          type: string
+          minLength: 1
+          maxLength: 64
+          pattern: '^[a-z0-9][a-z0-9._-]*$'
         email:
           type: string
           format: email
@@ -11724,12 +11730,28 @@ components:
       additionalProperties: false
     LoginInput:
       type: object
+      description: Gửi username và mật khẩu. Username được chuẩn hóa chữ thường và bỏ khoảng trắng đầu cuối. Client cũ có thể gửi email. Chỉ gửi một trong hai trường username hoặc email.
       required:
-      - email
       - password
       - device_name
       - platform
+      oneOf:
+      - required:
+        - username
+        not:
+          required:
+          - email
+      - required:
+        - email
+        not:
+          required:
+          - username
       properties:
+        username:
+          type: string
+          minLength: 1
+          maxLength: 64
+          description: Tên đăng nhập, chấp nhận chữ hoa và khoảng trắng đầu cuối trước khi chuẩn hóa.
         email:
           type: string
           format: email

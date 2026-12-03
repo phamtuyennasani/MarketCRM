@@ -17,8 +17,8 @@ class BootstrapTest extends DuskTestCase
 
         $this->browse(function (Browser $browser) use ($user): void {
             $this->viewport($browser, 1280, 800);
-            $browser->visit('/login')->waitFor('input[name="email"]')->waitForLivewireToLoad()
-                ->type('email', $user->email)->type('password', 'password')
+            $browser->visit('/login')->waitFor('input[name="username"]')->waitForLivewireToLoad()
+                ->type('username', $user->username)->type('password', 'password')
                 ->press('@login-button')->waitForLocation('/crm/dashboard')->waitFor('@dashboard-shell')->waitForLivewireToLoad()
                 ->assertPresent('@dashboard-shell')->assertSee('MarketCRM')
                 ->assertSee('Chưa có dữ liệu')->screenshot('B01-desktop');

@@ -51,7 +51,7 @@ class CostsReportsInboxTest extends SalesBrowserTestCase
             $this->activateBrowser($browser);
             $browser->resize(1280, 900)->visit('/login');
             $this->ready($browser, 'login-button');
-            $browser->type('email', $this->actor->email)->type('password', 'password')->press('@login-button')->waitForLocation('/crm/dashboard');
+            $browser->type('username', $this->actor->username)->type('password', 'password')->press('@login-button')->waitForLocation('/crm/dashboard');
             $this->selectWorkingSite($browser, $emptySite);
             $browser->visit('/crm/notifications')->waitFor('@notification-inbox')->assertSee('Lô chờ bổ sung giá nhập')
                 ->click('a[href="'.route('crm.notifications.show', $inbox->id).'"]')->waitFor('@notification-detail')->assertSee('Lô chờ bổ sung giá nhập')

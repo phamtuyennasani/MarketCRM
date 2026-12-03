@@ -29,7 +29,9 @@ scripts/php.sh scripts/browser-isolated.php --env="$CRM_BROWSER_ENV_FILE" --labe
 
 ## Xác thực, quyền và hạn đọc
 
-`POST /auth/login`: email/password/device_name/platform, platform `android|ios|ipados`. Thành công201 cấp opaque Bearer token, UUID thiết bị từ server, user/sites/permissions và `server_time`/`offline_read_until`. Không coi token là JWT hoặc nhận actor/quyền từ client. Web Fortify session và PAT/AuthDevice là hai luồng riêng; API từ chối cookie/transient token. Tài khoản bật2FA không dùng API password login hiện hành.
+`POST /auth/login` nhận `username`, `password`, `device_name` và `platform`. Giá trị platform gồm `android`, `ios`, `ipados`. Username được chuẩn hóa chữ thường và bỏ khoảng trắng đầu cuối, dài từ 1 đến 64 ký tự, bắt đầu bằng chữ ASCII hoặc số và dùng `a-z`, `0-9`, dấu chấm, gạch dưới, gạch ngang. Client cũ có thể gửi `email` thay cho `username`. Gửi đồng thời cả hai trường trả lỗi validation.
+
+Đăng nhập thành công trả 201, cấp opaque Bearer token, UUID thiết bị từ server, user gồm `username`, sites, permissions, `server_time` và `offline_read_until`. Không coi token là JWT hoặc nhận actor/quyền từ client. Web Fortify dùng session, API dùng PAT gắn AuthDevice và từ chối cookie/transient token. Tài khoản bật 2FA không dùng API password login hiện hành.
 
 Gửi `Authorization: Bearer …`, `Accept: application/json`; JSON ghi dùng Content-Type phù hợp. Nếu gửi `X-Device-ID` phải khớp thiết bị token. GET `/me` trả `data` user cùng device/sites/permissions hiện tại và cấp lại hạn đọc sau xác thực. GET `/sites`, `/me/permissions` đọc phạm vi riêng. Tên role không tạo quyền ngầm; assignment điểm và quyền nguồn được kiểm lại khi đọc/ghi/replay/tải ảnh/CSV.
 

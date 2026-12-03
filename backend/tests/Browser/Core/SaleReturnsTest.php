@@ -187,7 +187,7 @@ class SaleReturnsTest extends SalesBrowserTestCase
         $this->activateBrowser($browser);
         $browser->resize(1280, 900)->visit('/login');
         $this->ready($browser, 'login-button');
-        $browser->type('email', $this->actor->email)->assertInputValue('email', $this->actor->email)
+        $browser->type('username', $this->actor->username)->assertInputValue('username', $this->actor->username)
             ->type('password', 'password')->assertInputValue('password', 'password')
             ->press('@login-button')->waitForLocation('/crm/dashboard');
         $browser->visit('/crm/sales/'.$sale->id);

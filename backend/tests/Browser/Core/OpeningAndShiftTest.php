@@ -55,7 +55,7 @@ class OpeningAndShiftTest extends DuskTestCase
     {
         $browser->resize(1280, 900)->visit('/login');
         $this->ready($browser, 'login-button');
-        $browser->type('email', $actor->email)->assertInputValue('email', $actor->email)
+        $browser->type('username', $actor->username)->assertInputValue('username', $actor->username)
             ->type('password', 'password')->assertInputValue('password', 'password')
             ->press('@login-button')->waitForLocation('/crm/dashboard')->waitFor('@dashboard-shell');
     }

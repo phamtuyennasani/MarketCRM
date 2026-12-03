@@ -39,11 +39,13 @@ class DevelopmentSeederTest extends TestCase
         $this->assertDatabaseCount('reasons', 2);
         $this->assertDatabaseHas('products', ['code' => 'DEMO_CA_CHUA', 'name' => 'Tên được sửa sau khi seed', 'is_active' => false]);
         $manager = User::query()->where('email', 'manager@marketcrm.test')->sole();
+        $this->assertSame('manager', $manager->username);
         $this->assertTrue(Hash::check('Fixture-password-12345', $manager->password));
         $this->assertCount(4, $manager->sites()->get());
         $this->assertSame(['manager'], $manager->roles()->pluck('code')->all());
         foreach (User::query()->where('id', '!=', $manager->id)->get() as $user) {
             $this->assertCount(1, $user->sites()->get());
+            $this->assertSame(explode('@', $user->email, 2)[0], $user->username);
         }
         $this->assertSame(4, Site::query()->where('opening_status', 'NOT_READY')->whereNull('ready_at')->count());
     }

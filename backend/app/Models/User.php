@@ -3,11 +3,13 @@
 namespace App\Models;
 
 use App\Modules\Identity\AccountAccessRevoker;
+use App\Modules\Identity\Username;
 use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -24,6 +26,7 @@ use Laravel\Sanctum\HasApiTokens;
 /**
  * @property string $id
  * @property string $name
+ * @property string $username
  * @property string $email
  * @property Carbon|null $email_verified_at
  * @property string $password
@@ -36,7 +39,7 @@ use Laravel\Sanctum\HasApiTokens;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['name', 'email', 'password'])]
+#[Fillable(['name', 'username', 'email', 'password'])]
 #[Hidden(['password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token'])]
 class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
 {
@@ -47,11 +50,22 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
 
     protected static function booted(): void
     {
+        static::creating(function (User $user): void {
+            if (! isset($user->username)) {
+                $user->username = Username::availableFromEmail($user->email);
+            }
+        });
         static::updated(function (User $user): void {
             if (($user->wasChanged('is_active') && ! $user->is_active) || $user->wasChanged('password')) {
                 app(AccountAccessRevoker::class)->account($user);
             }
         });
+    }
+
+    /** @return Attribute<string, string> */
+    protected function username(): Attribute
+    {
+        return Attribute::make(set: fn (string $value): string => Username::normalize($value));
     }
 
     protected function performUpdate(Builder $query): bool
