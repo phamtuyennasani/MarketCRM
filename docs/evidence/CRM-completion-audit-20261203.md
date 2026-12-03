@@ -51,7 +51,7 @@ Trong lúc rà soát, người dùng xác nhận đang chỉnh/dọn dự án �
 
 Tác vụ không ghi nghiệp vụ hoặc áp migration vào dev. Đối chiếu fingerprint xác nhận chỉ bảng sessions thay đổi; phiên mới là Chrome tương tác của người dùng, không phải test data. Các bảng khác khớp checkpoint trước. Theo quy định tự backup khi nguồn có thay đổi, đã chụp snapshot nhất quán của trạng thái đang dùng:
 
-- [SQL mới](../../backups/database/marketcrm_dev-20261203T163943Z.sql) và [manifest](../../backups/database/marketcrm_dev-20261203T163943Z.manifest.json).
+- [SQL mới](https://github.com/phamtuyennasani/MarketCRM/blob/178daa5fbbcdf0ae66d54234676635813f8d6d97/backups/database/marketcrm_dev-20261203T163943Z.sql) và [manifest](https://github.com/phamtuyennasani/MarketCRM/blob/178daa5fbbcdf0ae66d54234676635813f8d6d97/backups/database/marketcrm_dev-20261203T163943Z.manifest.json).
 - Thời điểm `20261203T163943Z`, 288833 bytes; SHA-256 `0feb25b48a6134159ceb5be75ee318e8883e8365b77ec72a9dd63994a3794a14`.
 - 88 bảng/276 dòng/23 migration. Restore riêng trên MySQL9.6.0 giữ native FK ON/FK checks1; fingerprint/canonical/schema/constraints/objects khớp hoàn toàn.
 - 238 FK, 137 CHECK, 0 orphan/vi phạm; SQL scope 834 statements PASS. Source không thay đổi giữa hai lần capture bao quanh dump.

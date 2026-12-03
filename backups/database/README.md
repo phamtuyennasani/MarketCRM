@@ -14,31 +14,35 @@ Quy định áp dụng từ 03/12/2026. Thư mục hiện chỉ giữ bộ mới
 
 | File | Nội dung |
 |---|---|
-| [marketcrm_dev-20261203T163943Z.sql](marketcrm_dev-20261203T163943Z.sql) | **Mới nhất**, 03/12/2026 lúc16:39:43 UTC (23:39:43 giờ Việt Nam), MySQL9.6.0/native FK ON, core, 88 bảng/276 dòng/23 migration, 288833bytes |
-| [marketcrm_dev-20261203T163943Z.manifest.json](marketcrm_dev-20261203T163943Z.manifest.json) | SHA-256 SQL, fingerprint schema/dữ liệu, canonical và kiểm chứng restore |
+| [marketcrm_dev-20261203T165940Z.sql](marketcrm_dev-20261203T165940Z.sql) | **Mới nhất — full**, UTC03/12/2026 lúc16:59:40, MySQL9.6.0/native FK ON,118bảng/304dòng/29migration, 486296bytes |
+| [marketcrm_dev-20261203T165940Z.manifest.json](marketcrm_dev-20261203T165940Z.manifest.json) | SHA-256 SQL, fingerprint toàn bộ bảng, canonical, cấu hình full và kiểm chứng restore |
 
-SHA-256 SQL `0feb25b48a6134159ceb5be75ee318e8883e8365b77ec72a9dd63994a3794a14`. Snapshot phát sinh sau khi ghi nhận thêm một phiên Chrome trong hoạt động người dùng, không thêm/sửa nghiệp vụ hoặc migration. Đã restore vào database trống riêng trên MySQL9.6.0, đối chiếu toàn bộ canonical và metadata khớp; 238 FK/137 CHECK đạt, 0 orphan/vi phạm, scope 834 statements PASS. Database xác minh và credential client tạm đã dọn. [Biên bản và phạm vi kiểm tra](../../docs/evidence/CRM-completion-audit-20261203.md).
+Database đang dùng đã nâng đầy đủ chức năng, `CRM_SCHEMA_PROFILE=full` và `CRM_PAYMENTS_ENABLED=true`.88bảng cũ giữ nguyên mọi dữ liệu trước nâng; chỉ bổ sung6migration,11permission và11grant cho manager. SHA-256 SQL `d49c51c82d1250ea42562f7adcd36a643a3c8757e560c5313749cc444bac1269`. Đã restore riêng, so toàn bộ canonical/schema/data/constraints/objects khớp;446FK/206CHECK đạt,0orphan/vi phạm, SQL scope1104statements PASS. [Biên bản nâng full, kiểm tra và hậu kiểm nguồn](../../docs/evidence/DATABASE-full-upgrade-20261204.md).
 
-Sau khi xác minh thành công đã dọn các bộ cũ của `marketcrm_dev`; chỉ giữ bộ mới nhất. Các snapshot từ02/12 tới03/12 lúc09:35:06UTC còn ở [commit9279920](https://github.com/phamtuyennasani/MarketCRM/tree/9279920ee8d597bdfd4489865b10ed2615c80460/backups/database). Bằng chứng lịch sử tiếp tục dùng đúng snapshot/phiên bản nguồn của từng đợt, không gán lại vào bản mới.
+Sau xác minh thành công đã dọn bộ core trước đó; chỉ giữ bộ full mới nhất. Bộ core16:39:43UTC còn ở [commit178daa5](https://github.com/phamtuyennasani/MarketCRM/tree/178daa5fbbcdf0ae66d54234676635813f8d6d97/backups/database); các bộ cũ hơn còn ở lịch sử đã tham chiếu trong bằng chứng.
 
 ## Khôi phục
 
-Snapshot mới nhất được chụp từ cấu hình `backend/.env` đang chạy FlyEnv MySQL 9.6.0 tại cổng 3306, profile core, và đã được thử khôi phục trên cùng phiên bản với native FK ON/FK checks1. Cấu hình triển khai ứng dụng hiện hành dùng MySQL 9.6.0 với `innodb_native_foreign_keys=ON`, chi tiết trong [cấu hình database](../../docs/database.md).
+Snapshot mới nhất được chụp từ cấu hình `backend/.env` đang chạy FlyEnv MySQL 9.6.0 tại cổng 3306, profile full, và đã được thử khôi phục trên cùng phiên bản với native FK ON/FK checks1. Cấu hình triển khai ứng dụng hiện hành dùng MySQL 9.6.0 với `innodb_native_foreign_keys=ON`, chi tiết trong [cấu hình database](../../docs/database.md).
 
-Tạo database đích trống riêng trước khi import; host/port và credential lấy từ cấu hình private của máy khôi phục. MySQL 9.6/native FK ON dùng adapter [NativeRestorePlan](../../backend/app/Support/Backup/NativeRestorePlan.php): tách cấu trúc/dữ liệu khỏi FK, nhập hai lượt với FOREIGN_KEY_CHECKS=1, rồi dựng lại nguyên CHECK và đối chiếu canonical như [biên bản kiểm chứng](../../docs/evidence/CRM-completion-audit-20261203.md). Các lệnh thêm FK cùng bảng có thể gom trong một ALTER, giữ nguyên mọi ràng buộc. Artifact SQL gốc giữ nguyên byte/checksum; không nhập thẳng dump có các toggle kiểm tra vào cấu hình native này.
+Tạo database đích trống riêng trước khi import; host/port và credential lấy từ cấu hình private của máy khôi phục. MySQL 9.6/native FK ON dùng adapter [NativeRestorePlan](../../backend/app/Support/Backup/NativeRestorePlan.php): tách cấu trúc/dữ liệu khỏi FK, nhập hai lượt với FOREIGN_KEY_CHECKS=1, rồi dựng lại nguyên CHECK và đối chiếu canonical như [biên bản kiểm chứng full](../../docs/evidence/DATABASE-full-upgrade-20261204.md). Các lệnh thêm FK cùng bảng có thể gom trong một ALTER, giữ nguyên mọi ràng buộc. Artifact SQL gốc giữ nguyên byte/checksum; không nhập thẳng dump có các toggle kiểm tra vào cấu hình native này.
 
 Bộ này là SQL/manifest riêng, không phải full bundle gồm source/ảnh/keys của CLI B12/B19. Dùng [runbook backup/restore](../../docs/backup-restore-cli.md) khi tạo và khôi phục full bundle; runner SQL-only phải thực hiện đủ bước kiểm chứng ở trên. File SQL checkout với LF qua `.gitattributes` để checksum giữ nguyên trên Windows. Dump không có `CREATE DATABASE` hoặc `USE` cố định; mỗi lượt nhập chọn đúng database đích bằng `--database`.
 
-Sau khi khôi phục và kiểm chứng thành công, cấu hình `backend/.env` trỏ tới database đã phục hồi, rồi chạy trong `backend/`:
+Sau khi khôi phục và kiểm chứng thành công, cấu hình `backend/.env` trỏ tới database đã phục hồi, với `CRM_SCHEMA_PROFILE=full` và `CRM_PAYMENTS_ENABLED=true`, rồi chạy trong `backend/`:
 
 ```sh
 ../scripts/php.sh artisan config:clear
+../scripts/php.sh artisan crm:check-database
+../scripts/php.sh artisan migrate --force
 ../scripts/php.sh artisan crm:reconcile-inventory
-../scripts/php.sh artisan migrate --path=database/migrations/core
-../scripts/php.sh artisan crm:reconcile-inventory
+../scripts/php.sh artisan crm:reconcile-receivables
+../scripts/php.sh artisan crm:reconcile-settlement-corrections
+../scripts/php.sh artisan crm:reconcile-refunds
+../scripts/php.sh artisan crm:reconcile-cash
 ```
 
-Snapshot mới nhất đã có 23 migrations core hiện hành, gồm username. Các migration phần payments chưa áp dụng trên database dev này; việc B13 đã nghiệm thu code không có nghĩa module tiền được bật trên dev. Khôi phục phải giữ đúng chế độ module của snapshot; chỉ nâng cấp/bật payments theo quy trình triển khai tương ứng. Không seed lại để thay thế dữ liệu snapshot.
+Snapshot mới nhất đã có đủ29migration hiện hành:23core gồm username và6payments, với đầy đủ module tiền/công nợ. Dùng cấu hình full nêu trên để ứng dụng đăng ký đúng các chức năng sau restore. Các số dư và chứng từ nghiệp vụ giữ theo snapshot; dữ liệu phát sinh được ghi qua CRM.
 
 Snapshot cũ ngày 02/12 được tạo trên MySQL 8.4.13, giữ trạng thái dev **trước M07/B09**: 17 migrations đến `2026_12_02_160000_create_sale_return_tables`.
 

@@ -290,6 +290,832 @@ INSERT INTO `calendar_locks` VALUES (1);
 UNLOCK TABLES;
 
 --
+-- Table structure for table `cash_counts`
+--
+
+DROP TABLE IF EXISTS `cash_counts`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `cash_counts` (
+  `id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `code` varchar(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `site_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `cash_session_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `shift_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `business_period_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `stock_count_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `status` varchar(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'DRAFT',
+  `version` int unsigned NOT NULL DEFAULT '1',
+  `cutoff_sequence` bigint unsigned NOT NULL,
+  `cutoff_cash_version` int unsigned NOT NULL,
+  `expected_amount` decimal(20,0) NOT NULL,
+  `source_manifest` json NOT NULL,
+  `receivable_manifest` json NOT NULL,
+  `cutoff_fingerprint` varchar(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `counted_amount` decimal(20,0) DEFAULT NULL,
+  `difference_amount` decimal(20,0) DEFAULT NULL,
+  `denominations` json DEFAULT NULL,
+  `reason` text,
+  `created_by` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `counted_by` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `counted_at` datetime(6) DEFAULT NULL,
+  `submitted_by` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `submitted_at` datetime(6) DEFAULT NULL,
+  `approved_by` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `approved_at` datetime(6) DEFAULT NULL,
+  `returned_by` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `returned_at` datetime(6) DEFAULT NULL,
+  `cancelled_by` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `cancelled_at` datetime(6) DEFAULT NULL,
+  `posted_by` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `posted_at` datetime(6) DEFAULT NULL,
+  `started_at` datetime(6) NOT NULL,
+  `cutoff_at` datetime(6) NOT NULL,
+  `approved_version` int unsigned DEFAULT NULL,
+  `approved_fingerprint` varchar(64) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `approval_manifest` json DEFAULT NULL,
+  `return_reason` text,
+  `cancel_reason` text,
+  `shift_close_snapshot_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `begin_request_result_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `approve_request_result_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `close_request_result_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `current_request_result_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `current_manifest` json NOT NULL,
+  `live_cash_session_id` char(36) CHARACTER SET ascii COLLATE ascii_bin GENERATED ALWAYS AS ((case when (`status` <> _ascii'CANCELLED') then `cash_session_id` else NULL end)) STORED,
+  `created_at` timestamp(6) NULL DEFAULT NULL,
+  `updated_at` timestamp(6) NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `m11_cash_counts_code` (`site_id`,`code`),
+  UNIQUE KEY `m11_count_stock_once` (`stock_count_id`),
+  UNIQUE KEY `m11_count_session_once` (`live_cash_session_id`),
+  UNIQUE KEY `m11_u002` (`id`,`site_id`,`cash_session_id`,`shift_id`,`business_period_id`,`counted_amount`,`status`),
+  KEY `m11_fk002` (`cash_session_id`,`site_id`,`shift_id`,`business_period_id`),
+  KEY `m11_fk003` (`stock_count_id`,`site_id`,`shift_id`,`business_period_id`),
+  KEY `m11_fk004` (`created_by`),
+  KEY `m11_fk005` (`counted_by`),
+  KEY `m11_fk006` (`submitted_by`),
+  KEY `m11_fk007` (`approved_by`),
+  KEY `m11_fk008` (`returned_by`),
+  KEY `m11_fk009` (`cancelled_by`),
+  KEY `m11_fk010` (`posted_by`),
+  KEY `m11_fk011` (`shift_close_snapshot_id`,`stock_count_id`,`site_id`,`shift_id`,`business_period_id`),
+  KEY `m11_fk012` (`begin_request_result_id`),
+  KEY `m11_fk013` (`approve_request_result_id`),
+  KEY `m11_fk014` (`close_request_result_id`),
+  KEY `m11_fk015` (`current_request_result_id`),
+  KEY `cash_counts_site_id_cutoff_at_id_index` (`site_id`,`cutoff_at`,`id`),
+  CONSTRAINT `m11_fk001` FOREIGN KEY (`site_id`) REFERENCES `sites` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk002` FOREIGN KEY (`cash_session_id`, `site_id`, `shift_id`, `business_period_id`) REFERENCES `cash_sessions` (`id`, `site_id`, `shift_id`, `business_period_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk003` FOREIGN KEY (`stock_count_id`, `site_id`, `shift_id`, `business_period_id`) REFERENCES `stock_counts` (`id`, `site_id`, `shift_id`, `business_period_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk004` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk005` FOREIGN KEY (`counted_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk006` FOREIGN KEY (`submitted_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk007` FOREIGN KEY (`approved_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk008` FOREIGN KEY (`returned_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk009` FOREIGN KEY (`cancelled_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk010` FOREIGN KEY (`posted_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk011` FOREIGN KEY (`shift_close_snapshot_id`, `stock_count_id`, `site_id`, `shift_id`, `business_period_id`) REFERENCES `shift_close_snapshots` (`id`, `stock_count_id`, `site_id`, `shift_id`, `business_period_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk012` FOREIGN KEY (`begin_request_result_id`) REFERENCES `request_results` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk013` FOREIGN KEY (`approve_request_result_id`) REFERENCES `request_results` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk014` FOREIGN KEY (`close_request_result_id`) REFERENCES `request_results` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk015` FOREIGN KEY (`current_request_result_id`) REFERENCES `request_results` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_cash_counts_code_check` CHECK ((char_length(trim(`code`)) > 0)),
+  CONSTRAINT `m11_count_approval` CHECK ((((`status` in (_ascii'DRAFT',_ascii'SUBMITTED',_ascii'CANCELLED')) and (`approved_by` is null) and (`approved_at` is null) and (`approved_version` is null) and (`approved_fingerprint` is null) and (`approval_manifest` is null) and (`approve_request_result_id` is null)) or ((`status` in (_ascii'APPROVED',_ascii'POSTING',_ascii'POSTED')) and (`counted_amount` is not null) and (`approved_by` is not null) and (`approved_at` is not null) and (`approved_version` is not null) and (`approved_version` >= 1) and (`approved_fingerprint` is not null) and regexp_like(`approved_fingerprint`,_ascii'^[0-9a-f]{64}$') and (`approval_manifest` is not null) and (json_type(`approval_manifest`) = _utf8mb4'OBJECT') and (`approve_request_result_id` is not null) and (((`status` in (_ascii'APPROVED',_ascii'POSTING')) and (`version` = `approved_version`)) or ((`status` = _ascii'POSTED') and (`version` = (`approved_version` + 1)))) and ((`difference_amount` = 0) or ((`reason` is not null) and (char_length(trim(`reason`)) > 0)))))),
+  CONSTRAINT `m11_count_cancel` CHECK ((((`status` = _ascii'CANCELLED') and (`cancelled_by` is not null) and (`cancelled_at` is not null) and (`cancel_reason` is not null) and (char_length(trim(`cancel_reason`)) > 0)) or ((`status` <> _ascii'CANCELLED') and (`cancelled_by` is null) and (`cancelled_at` is null) and (`cancel_reason` is null)))),
+  CONSTRAINT `m11_count_close` CHECK ((((`status` not in (_ascii'POSTING',_ascii'POSTED')) and (`close_request_result_id` is null) and (`posted_by` is null) and (`posted_at` is null) and (`shift_close_snapshot_id` is null)) or ((`status` = _ascii'POSTING') and (`close_request_result_id` is not null) and (`posted_by` is null) and (`posted_at` is null) and (`shift_close_snapshot_id` is null)) or ((`status` = _ascii'POSTED') and (`close_request_result_id` is not null) and (`posted_by` is not null) and (`posted_at` is not null) and (`shift_close_snapshot_id` is not null)))),
+  CONSTRAINT `m11_count_input` CHECK ((((`counted_amount` is null) and (`difference_amount` is null) and (`counted_by` is null) and (`counted_at` is null)) or ((`counted_amount` is not null) and (`difference_amount` is not null) and (`counted_by` is not null) and (`counted_at` is not null) and (`counted_amount` >= 0) and (`difference_amount` = (`counted_amount` - `expected_amount`))))),
+  CONSTRAINT `m11_count_returned_pair` CHECK ((((`returned_by` is null) and (`returned_at` is null)) or ((`returned_by` is not null) and (`returned_at` is not null)))),
+  CONSTRAINT `m11_count_submit` CHECK (((`status` <> _ascii'SUBMITTED') or ((`counted_amount` is not null) and (`submitted_by` is not null) and (`submitted_at` is not null) and ((`difference_amount` = 0) or ((`reason` is not null) and (char_length(trim(`reason`)) > 0)))))),
+  CONSTRAINT `m11_count_submitted_pair` CHECK ((((`submitted_by` is null) and (`submitted_at` is null)) or ((`submitted_by` is not null) and (`submitted_at` is not null)))),
+  CONSTRAINT `m11_count_values` CHECK (((`version` >= 1) and (`cutoff_cash_version` >= 1) and (`cutoff_sequence` >= 1) and (`expected_amount` >= 0) and regexp_like(`cutoff_fingerprint`,_ascii'^[0-9a-f]{64}$') and (json_type(`source_manifest`) = _utf8mb4'OBJECT') and (json_type(`receivable_manifest`) = _utf8mb4'ARRAY') and (json_type(`current_manifest`) = _utf8mb4'OBJECT') and (`status` in (_ascii'DRAFT',_ascii'SUBMITTED',_ascii'APPROVED',_ascii'POSTING',_ascii'POSTED',_ascii'CANCELLED')) and ((`denominations` is null) or (json_type(`denominations`) = _utf8mb4'ARRAY'))))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `cash_counts`
+--
+
+LOCK TABLES `cash_counts` WRITE;
+/*!40000 ALTER TABLE `cash_counts` DISABLE KEYS */;
+/*!40000 ALTER TABLE `cash_counts` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `cash_events`
+--
+
+DROP TABLE IF EXISTS `cash_events`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `cash_events` (
+  `id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `cash_session_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `site_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `shift_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `business_period_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `sequence` bigint unsigned NOT NULL,
+  `event_type` varchar(24) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `signed_amount` decimal(20,0) NOT NULL,
+  `source_type` varchar(48) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `source_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `cash_source_use_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `actor_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `event_at` datetime(6) NOT NULL,
+  `posted_at` datetime(6) NOT NULL,
+  `created_at` timestamp(6) NULL DEFAULT NULL,
+  `updated_at` timestamp(6) NULL DEFAULT NULL,
+  `payment_receipt_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `refund_payout_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `cash_fund_movement_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `cash_events_sequence_unique` (`cash_session_id`,`sequence`),
+  UNIQUE KEY `cash_events_source_unique` (`source_type`,`source_id`,`event_type`),
+  UNIQUE KEY `cash_events_scope_unique` (`id`,`cash_session_id`,`site_id`,`shift_id`,`business_period_id`),
+  UNIQUE KEY `cash_events_type_scope_unique` (`id`,`cash_session_id`,`site_id`,`shift_id`,`business_period_id`,`event_type`),
+  UNIQUE KEY `cash_events_receipt_backref_unique` (`id`,`payment_receipt_id`,`cash_session_id`,`site_id`,`shift_id`,`business_period_id`,`event_type`),
+  UNIQUE KEY `m10_u21` (`id`,`refund_payout_id`,`cash_session_id`,`site_id`,`shift_id`,`business_period_id`,`signed_amount`,`actor_id`,`event_type`),
+  UNIQUE KEY `m11_u010` (`id`,`cash_fund_movement_id`,`cash_session_id`,`site_id`,`shift_id`,`business_period_id`,`signed_amount`,`actor_id`,`event_type`),
+  KEY `cash_events_actor_id_fk` (`actor_id`),
+  KEY `cash_events_session_fk` (`cash_session_id`,`site_id`,`shift_id`,`business_period_id`),
+  KEY `cash_events_funding_use_fk` (`cash_source_use_id`,`cash_session_id`,`site_id`,`shift_id`,`business_period_id`),
+  KEY `cash_events_receipt_source_index` (`payment_receipt_id`,`cash_session_id`,`site_id`,`shift_id`,`business_period_id`),
+  KEY `m10_i34` (`refund_payout_id`,`cash_session_id`,`site_id`,`shift_id`,`business_period_id`,`signed_amount`,`actor_id`),
+  KEY `m11_fk059` (`cash_fund_movement_id`,`cash_session_id`,`site_id`,`shift_id`,`business_period_id`,`signed_amount`,`actor_id`),
+  CONSTRAINT `cash_events_actor_id_fk` FOREIGN KEY (`actor_id`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `cash_events_funding_use_fk` FOREIGN KEY (`cash_source_use_id`, `cash_session_id`, `site_id`, `shift_id`, `business_period_id`) REFERENCES `cash_source_uses` (`id`, `cash_session_id`, `site_id`, `shift_id`, `business_period_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `cash_events_receipt_source_fk` FOREIGN KEY (`payment_receipt_id`, `cash_session_id`, `site_id`, `shift_id`, `business_period_id`) REFERENCES `payment_receipts` (`id`, `cash_session_id`, `site_id`, `shift_id`, `business_period_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `cash_events_session_fk` FOREIGN KEY (`cash_session_id`, `site_id`, `shift_id`, `business_period_id`) REFERENCES `cash_sessions` (`id`, `site_id`, `shift_id`, `business_period_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m10_fk34` FOREIGN KEY (`refund_payout_id`, `cash_session_id`, `site_id`, `shift_id`, `business_period_id`, `signed_amount`, `actor_id`) REFERENCES `refund_payouts` (`id`, `cash_session_id`, `site_id`, `shift_id`, `business_period_id`, `cash_signed_amount`, `cashier_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk059` FOREIGN KEY (`cash_fund_movement_id`, `cash_session_id`, `site_id`, `shift_id`, `business_period_id`, `signed_amount`, `actor_id`) REFERENCES `cash_fund_movements` (`id`, `cash_session_id`, `site_id`, `shift_id`, `business_period_id`, `cash_signed_amount`, `confirmed_by`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `cash_events_values_check` CHECK ((((((`sequence` >= 1) and (((`event_type` = _utf8mb4'OPENING') and (`signed_amount` >= 0) and (`source_type` = _utf8mb4'CASH_SESSION') and (`source_id` = `cash_session_id`) and (`cash_source_use_id` is null) and (`payment_receipt_id` is null)) or ((`event_type` = _utf8mb4'FUNDING') and (`signed_amount` > 0) and (`source_type` = _utf8mb4'CASH_SOURCE_USE') and (`cash_source_use_id` is not null) and (`source_id` = `cash_source_use_id`) and (`payment_receipt_id` is null)) or ((`event_type` = _utf8mb4'CUSTOMER_RECEIPT') and (`signed_amount` > 0) and (`source_type` = _utf8mb4'PAYMENT_RECEIPT') and (`payment_receipt_id` is not null) and (`source_id` = `payment_receipt_id`) and (`cash_source_use_id` is null))) and (`refund_payout_id` is null)) or ((`sequence` >= 1) and (`event_type` = _utf8mb4'REFUND_PAYOUT') and (`signed_amount` < 0) and (`source_type` = _utf8mb4'REFUND_PAYOUT') and (`refund_payout_id` is not null) and (`source_id` = `refund_payout_id`) and (`cash_source_use_id` is null) and (`payment_receipt_id` is null))) and (`cash_fund_movement_id` is null)) or ((`sequence` >= 1) and (`event_type` = _utf8mb4'MID_SHIFT_REMITTANCE') and (`signed_amount` < 0) and (`source_type` = _utf8mb4'CASH_FUND_MOVEMENT') and (`cash_fund_movement_id` is not null) and (`source_id` = `cash_fund_movement_id`) and (`cash_source_use_id` is null) and (`payment_receipt_id` is null) and (`refund_payout_id` is null))))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `cash_events`
+--
+
+LOCK TABLES `cash_events` WRITE;
+/*!40000 ALTER TABLE `cash_events` DISABLE KEYS */;
+/*!40000 ALTER TABLE `cash_events` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `cash_fund_movements`
+--
+
+DROP TABLE IF EXISTS `cash_fund_movements`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `cash_fund_movements` (
+  `id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `code` varchar(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `site_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `cash_session_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `shift_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `business_period_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `movement_kind` varchar(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'MID_SHIFT_REMITTANCE',
+  `destination_type` varchar(24) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'MANAGER',
+  `giver_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `recipient_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `created_by` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `amount` decimal(20,0) NOT NULL,
+  `reason` text NOT NULL,
+  `create_request_result_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `create_manifest` json NOT NULL,
+  `status` varchar(24) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'PENDING_CONFIRMATION',
+  `version` int unsigned NOT NULL DEFAULT '1',
+  `finalized_by` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `confirmed_by` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `cancelled_by` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `finalized_at` datetime(6) DEFAULT NULL,
+  `confirmed_at` datetime(6) DEFAULT NULL,
+  `finalize_request_result_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `finalization_manifest` json DEFAULT NULL,
+  `finalization_reason` text,
+  `confirmed_not_delivered` tinyint(1) DEFAULT NULL,
+  `remainder_not_delivered` tinyint(1) DEFAULT NULL,
+  `actual_amount` decimal(20,0) DEFAULT NULL,
+  `cash_signed_amount` decimal(20,0) DEFAULT NULL,
+  `cash_event_type` varchar(24) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'MID_SHIFT_REMITTANCE',
+  `cash_event_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `cash_balance_before` decimal(20,0) DEFAULT NULL,
+  `cash_balance_after` decimal(20,0) DEFAULT NULL,
+  `cash_version_before` int unsigned DEFAULT NULL,
+  `cash_version_after` int unsigned DEFAULT NULL,
+  `cash_sequence_before` bigint unsigned DEFAULT NULL,
+  `cash_sequence_after` bigint unsigned DEFAULT NULL,
+  `created_at` timestamp(6) NULL DEFAULT NULL,
+  `updated_at` timestamp(6) NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `m11_cash_fund_movements_code` (`site_id`,`code`),
+  UNIQUE KEY `m11_movement_create_once` (`create_request_result_id`),
+  UNIQUE KEY `m11_movement_finalize_once` (`finalize_request_result_id`),
+  UNIQUE KEY `m11_movement_event_once` (`cash_event_id`),
+  UNIQUE KEY `m11_u008` (`id`,`cash_session_id`,`site_id`,`shift_id`,`business_period_id`,`cash_signed_amount`,`confirmed_by`),
+  KEY `m11_fk048` (`cash_session_id`,`site_id`,`shift_id`,`business_period_id`),
+  KEY `m11_fk049` (`giver_id`),
+  KEY `m11_fk050` (`recipient_id`),
+  KEY `m11_fk051` (`created_by`),
+  KEY `m11_fk053` (`finalized_by`),
+  KEY `m11_fk054` (`confirmed_by`),
+  KEY `m11_fk055` (`cancelled_by`),
+  KEY `cash_fund_movements_cash_session_id_status_id_index` (`cash_session_id`,`status`,`id`),
+  KEY `m11_fk060` (`cash_event_id`,`id`,`cash_session_id`,`site_id`,`shift_id`,`business_period_id`,`cash_signed_amount`,`confirmed_by`,`cash_event_type`),
+  CONSTRAINT `m11_fk047` FOREIGN KEY (`site_id`) REFERENCES `sites` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk048` FOREIGN KEY (`cash_session_id`, `site_id`, `shift_id`, `business_period_id`) REFERENCES `cash_sessions` (`id`, `site_id`, `shift_id`, `business_period_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk049` FOREIGN KEY (`giver_id`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk050` FOREIGN KEY (`recipient_id`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk051` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk052` FOREIGN KEY (`create_request_result_id`) REFERENCES `request_results` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk053` FOREIGN KEY (`finalized_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk054` FOREIGN KEY (`confirmed_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk055` FOREIGN KEY (`cancelled_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk056` FOREIGN KEY (`finalize_request_result_id`) REFERENCES `request_results` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk060` FOREIGN KEY (`cash_event_id`, `id`, `cash_session_id`, `site_id`, `shift_id`, `business_period_id`, `cash_signed_amount`, `confirmed_by`, `cash_event_type`) REFERENCES `cash_events` (`id`, `cash_fund_movement_id`, `cash_session_id`, `site_id`, `shift_id`, `business_period_id`, `signed_amount`, `actor_id`, `event_type`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_cash_fund_movements_code_check` CHECK ((char_length(trim(`code`)) > 0)),
+  CONSTRAINT `m11_movement_phase` CHECK ((((`status` = _ascii'PENDING_CONFIRMATION') and (`version` = 1) and (`actual_amount` is null) and (`cash_signed_amount` is null) and (`confirmed_by` is null) and (`confirmed_at` is null) and (`remainder_not_delivered` is null) and (`cash_event_id` is null) and (`cash_balance_before` is null) and (`cash_balance_after` is null) and (`cash_version_before` is null) and (`cash_version_after` is null) and (`cash_sequence_before` is null) and (`cash_sequence_after` is null) and (`finalized_by` is null) and (`finalized_at` is null) and (`finalize_request_result_id` is null) and (`finalization_manifest` is null) and (`finalization_reason` is null) and (`cancelled_by` is null) and (`confirmed_not_delivered` is null)) or ((`status` = _ascii'CANCELLED') and (`version` = 2) and (`actual_amount` is null) and (`cash_signed_amount` is null) and (`confirmed_by` is null) and (`confirmed_at` is null) and (`remainder_not_delivered` is null) and (`cash_event_id` is null) and (`cash_balance_before` is null) and (`cash_balance_after` is null) and (`cash_version_before` is null) and (`cash_version_after` is null) and (`cash_sequence_before` is null) and (`cash_sequence_after` is null) and (`finalized_by` is not null) and (`finalized_at` is not null) and (`finalize_request_result_id` is not null) and (`finalization_manifest` is not null) and (json_type(`finalization_manifest`) = _utf8mb4'OBJECT') and (`cancelled_by` is not null) and (`cancelled_by` = `finalized_by`) and (`confirmed_not_delivered` is not null) and (`confirmed_not_delivered` = 1) and (`finalization_reason` is not null) and (char_length(trim(`finalization_reason`)) > 0)) or ((`status` in (_ascii'POSTING',_ascii'POSTED')) and (`finalized_by` is not null) and (`finalized_at` is not null) and (`finalize_request_result_id` is not null) and (`finalization_manifest` is not null) and (json_type(`finalization_manifest`) = _utf8mb4'OBJECT') and (`actual_amount` is not null) and (`actual_amount` > 0) and (`actual_amount` <= `amount`) and (`cash_signed_amount` is not null) and (`cash_signed_amount` = -(`actual_amount`)) and (`confirmed_by` is not null) and (`confirmed_by` = `recipient_id`) and (`finalized_by` = `confirmed_by`) and (`confirmed_at` is not null) and (`cancelled_by` is null) and (`confirmed_not_delivered` is null) and (`remainder_not_delivered` is not null) and (`remainder_not_delivered` in (0,1)) and (`cash_balance_before` is not null) and (`cash_balance_after` is not null) and (`cash_balance_before` >= 0) and (`cash_balance_after` >= 0) and (`cash_balance_after` = (`cash_balance_before` - `actual_amount`)) and (`cash_version_before` is not null) and (`cash_version_before` >= 1) and (`cash_version_after` is not null) and (`cash_version_after` = (`cash_version_before` + 1)) and (`cash_sequence_before` is not null) and (`cash_sequence_before` >= 1) and (`cash_sequence_after` is not null) and (`cash_sequence_after` = (`cash_sequence_before` + 1)) and (((`actual_amount` = `amount`) and (`remainder_not_delivered` = 0)) or ((`actual_amount` < `amount`) and (`remainder_not_delivered` = 1) and (`finalization_reason` is not null) and (char_length(trim(`finalization_reason`)) > 0))) and (((`status` = _ascii'POSTING') and (`version` = 1) and (`cash_event_id` is null)) or ((`status` = _ascii'POSTED') and (`version` = 2) and (`cash_event_id` is not null)))))),
+  CONSTRAINT `m11_movement_values` CHECK (((`movement_kind` = _ascii'MID_SHIFT_REMITTANCE') and (`destination_type` = _ascii'MANAGER') and (`giver_id` <> `recipient_id`) and (`created_by` = `giver_id`) and (`amount` > 0) and (char_length(trim(`reason`)) > 0) and (json_type(`create_manifest`) = _utf8mb4'OBJECT') and (`cash_event_type` = _ascii'MID_SHIFT_REMITTANCE')))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `cash_fund_movements`
+--
+
+LOCK TABLES `cash_fund_movements` WRITE;
+/*!40000 ALTER TABLE `cash_fund_movements` DISABLE KEYS */;
+/*!40000 ALTER TABLE `cash_fund_movements` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `cash_handover_lines`
+--
+
+DROP TABLE IF EXISTS `cash_handover_lines`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `cash_handover_lines` (
+  `id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `handover_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `site_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `source_cash_session_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `source_shift_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `source_period_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `line_no` int unsigned NOT NULL,
+  `line_depth` tinyint unsigned NOT NULL DEFAULT '0',
+  `parent_line_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `parent_line_depth` tinyint unsigned DEFAULT NULL,
+  `parent_destination_type` varchar(24) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `destination_type` varchar(24) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `giver_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `recipient_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `custody_holder_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `created_by` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `amount_sent` decimal(20,0) NOT NULL DEFAULT '0',
+  `accepted_amount` decimal(20,0) NOT NULL DEFAULT '0',
+  `documented_amount` decimal(20,0) NOT NULL DEFAULT '0',
+  `outstanding_amount` decimal(20,0) NOT NULL DEFAULT '0',
+  `status` varchar(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'SENT',
+  `version` int unsigned NOT NULL DEFAULT '1',
+  `create_request_result_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `current_request_result_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `current_manifest` json NOT NULL,
+  `created_at` timestamp(6) NULL DEFAULT NULL,
+  `updated_at` timestamp(6) NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `m11_line_number` (`handover_id`,`line_no`),
+  UNIQUE KEY `m11_u004` (`id`,`handover_id`,`site_id`,`source_cash_session_id`,`source_shift_id`,`source_period_id`,`line_depth`,`destination_type`),
+  UNIQUE KEY `m11_u005` (`id`,`handover_id`,`site_id`,`source_cash_session_id`,`source_shift_id`,`source_period_id`,`destination_type`,`giver_id`,`recipient_id`),
+  UNIQUE KEY `m11_u006` (`id`,`handover_id`,`site_id`,`source_cash_session_id`,`source_shift_id`,`source_period_id`),
+  KEY `m11_fk024` (`site_id`),
+  KEY `m11_fk025` (`source_cash_session_id`,`site_id`,`source_shift_id`,`source_period_id`),
+  KEY `m11_fk026` (`handover_id`,`site_id`,`source_cash_session_id`,`source_shift_id`,`source_period_id`),
+  KEY `m11_fk027` (`giver_id`),
+  KEY `m11_fk028` (`recipient_id`),
+  KEY `m11_fk029` (`custody_holder_id`),
+  KEY `m11_fk030` (`created_by`),
+  KEY `m11_fk031` (`create_request_result_id`),
+  KEY `m11_fk032` (`current_request_result_id`),
+  KEY `m11_fk033` (`parent_line_id`,`handover_id`,`site_id`,`source_cash_session_id`,`source_shift_id`,`source_period_id`,`parent_line_depth`,`parent_destination_type`),
+  CONSTRAINT `m11_fk024` FOREIGN KEY (`site_id`) REFERENCES `sites` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk025` FOREIGN KEY (`source_cash_session_id`, `site_id`, `source_shift_id`, `source_period_id`) REFERENCES `cash_sessions` (`id`, `site_id`, `shift_id`, `business_period_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk026` FOREIGN KEY (`handover_id`, `site_id`, `source_cash_session_id`, `source_shift_id`, `source_period_id`) REFERENCES `cash_handovers` (`id`, `site_id`, `source_cash_session_id`, `source_shift_id`, `source_period_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk027` FOREIGN KEY (`giver_id`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk028` FOREIGN KEY (`recipient_id`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk029` FOREIGN KEY (`custody_holder_id`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk030` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk031` FOREIGN KEY (`create_request_result_id`) REFERENCES `request_results` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk032` FOREIGN KEY (`current_request_result_id`) REFERENCES `request_results` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk033` FOREIGN KEY (`parent_line_id`, `handover_id`, `site_id`, `source_cash_session_id`, `source_shift_id`, `source_period_id`, `parent_line_depth`, `parent_destination_type`) REFERENCES `cash_handover_lines` (`id`, `handover_id`, `site_id`, `source_cash_session_id`, `source_shift_id`, `source_period_id`, `line_depth`, `destination_type`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_line_parent` CHECK ((((`line_depth` = 0) and (`parent_line_id` is null) and (`parent_line_depth` is null) and (`parent_destination_type` is null)) or ((`line_depth` = 1) and (`parent_line_id` is not null) and (`parent_line_id` <> `id`) and (`parent_line_depth` is not null) and (`parent_line_depth` = 0) and (`parent_destination_type` is not null) and (`parent_destination_type` = _ascii'RETAINED') and (`destination_type` in (_ascii'NEXT_SHIFT',_ascii'MANAGER'))))),
+  CONSTRAINT `m11_line_status` CHECK ((((`status` = _utf8mb4'SENT') and (`accepted_amount` = 0) and (`documented_amount` = 0)) or ((`status` = _utf8mb4'PARTIALLY_ACCEPTED') and (`accepted_amount` > 0) and (`outstanding_amount` > 0)) or ((`status` = _utf8mb4'ACCEPTED') and (`accepted_amount` = `amount_sent`) and (`documented_amount` = 0) and (`outstanding_amount` = 0)) or ((`status` = _utf8mb4'DISPUTED') and (`outstanding_amount` > 0)) or ((`status` = _utf8mb4'RESOLVED_WITH_DISCREPANCY') and (`documented_amount` > 0) and (`outstanding_amount` = 0)) or ((`status` = _utf8mb4'RETAINED') and (`destination_type` = _utf8mb4'RETAINED') and (`outstanding_amount` > 0)))),
+  CONSTRAINT `m11_line_values` CHECK (((`line_no` >= 1) and (`version` >= 1) and (`amount_sent` > 0) and (`accepted_amount` >= 0) and (`documented_amount` >= 0) and (`outstanding_amount` >= 0) and (`amount_sent` = ((`accepted_amount` + `documented_amount`) + `outstanding_amount`)) and (json_type(`current_manifest`) = _utf8mb4'OBJECT') and (`destination_type` in (_ascii'NEXT_SHIFT',_ascii'MANAGER',_ascii'RETAINED')) and (`custody_holder_id` = `giver_id`) and ((`destination_type` <> _ascii'MANAGER') or (`giver_id` <> `recipient_id`)) and ((`destination_type` <> _ascii'RETAINED') or (`recipient_id` = `giver_id`))))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `cash_handover_lines`
+--
+
+LOCK TABLES `cash_handover_lines` WRITE;
+/*!40000 ALTER TABLE `cash_handover_lines` DISABLE KEYS */;
+/*!40000 ALTER TABLE `cash_handover_lines` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `cash_handover_receipts`
+--
+
+DROP TABLE IF EXISTS `cash_handover_receipts`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `cash_handover_receipts` (
+  `id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `code` varchar(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `site_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `handover_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `handover_line_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `source_cash_session_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `source_shift_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `source_period_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `destination_type` varchar(24) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `giver_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `receiver_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `confirmed_by` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `accepted_amount` decimal(20,0) NOT NULL,
+  `confirmed_at` datetime(6) NOT NULL,
+  `evidence_note` text NOT NULL,
+  `same_keeper_recount` tinyint(1) NOT NULL DEFAULT '0',
+  `status` varchar(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'POSTING',
+  `version` int unsigned NOT NULL DEFAULT '1',
+  `cash_source_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `request_result_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `receipt_manifest` json NOT NULL,
+  `created_at` timestamp(6) NULL DEFAULT NULL,
+  `updated_at` timestamp(6) NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `m11_cash_handover_receipts_code` (`site_id`,`code`),
+  UNIQUE KEY `m11_receipt_claim_once` (`request_result_id`),
+  UNIQUE KEY `m11_u007` (`id`,`site_id`,`accepted_amount`,`giver_id`,`receiver_id`,`request_result_id`,`destination_type`),
+  UNIQUE KEY `m11_receipt_source_once` (`cash_source_id`),
+  KEY `m11_fk035` (`source_cash_session_id`,`site_id`,`source_shift_id`,`source_period_id`),
+  KEY `m11_fk036` (`giver_id`),
+  KEY `m11_fk037` (`receiver_id`),
+  KEY `m11_fk038` (`confirmed_by`),
+  KEY `m11_fk040` (`handover_line_id`,`handover_id`,`site_id`,`source_cash_session_id`,`source_shift_id`,`source_period_id`,`destination_type`,`giver_id`,`receiver_id`),
+  KEY `m11_fk058` (`cash_source_id`,`site_id`,`id`,`accepted_amount`,`giver_id`,`receiver_id`,`request_result_id`),
+  CONSTRAINT `m11_fk034` FOREIGN KEY (`site_id`) REFERENCES `sites` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk035` FOREIGN KEY (`source_cash_session_id`, `site_id`, `source_shift_id`, `source_period_id`) REFERENCES `cash_sessions` (`id`, `site_id`, `shift_id`, `business_period_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk036` FOREIGN KEY (`giver_id`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk037` FOREIGN KEY (`receiver_id`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk038` FOREIGN KEY (`confirmed_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk039` FOREIGN KEY (`request_result_id`) REFERENCES `request_results` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk040` FOREIGN KEY (`handover_line_id`, `handover_id`, `site_id`, `source_cash_session_id`, `source_shift_id`, `source_period_id`, `destination_type`, `giver_id`, `receiver_id`) REFERENCES `cash_handover_lines` (`id`, `handover_id`, `site_id`, `source_cash_session_id`, `source_shift_id`, `source_period_id`, `destination_type`, `giver_id`, `recipient_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk058` FOREIGN KEY (`cash_source_id`, `site_id`, `id`, `accepted_amount`, `giver_id`, `receiver_id`, `request_result_id`) REFERENCES `cash_sources` (`id`, `site_id`, `handover_receipt_id`, `confirmed_amount`, `giver_id`, `receiver_id`, `request_result_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_cash_handover_receipts_code_check` CHECK ((char_length(trim(`code`)) > 0)),
+  CONSTRAINT `m11_receipt_values` CHECK (((`accepted_amount` > 0) and (`version` = 1) and (`confirmed_by` = `receiver_id`) and (char_length(trim(`evidence_note`)) > 0) and (json_type(`receipt_manifest`) = _utf8mb4'OBJECT') and (`same_keeper_recount` in (0,1)) and (((`giver_id` <> `receiver_id`) and (`same_keeper_recount` = 0)) or ((`giver_id` = `receiver_id`) and (`destination_type` = _ascii'NEXT_SHIFT') and (`same_keeper_recount` = 1))) and (((`destination_type` = _ascii'MANAGER') and (`cash_source_id` is null) and (`status` in (_ascii'POSTING',_ascii'POSTED'))) or ((`destination_type` = _ascii'NEXT_SHIFT') and (((`status` = _ascii'POSTING') and (`cash_source_id` is null)) or ((`status` = _ascii'POSTED') and (`cash_source_id` is not null)))))))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `cash_handover_receipts`
+--
+
+LOCK TABLES `cash_handover_receipts` WRITE;
+/*!40000 ALTER TABLE `cash_handover_receipts` DISABLE KEYS */;
+/*!40000 ALTER TABLE `cash_handover_receipts` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `cash_handover_resolutions`
+--
+
+DROP TABLE IF EXISTS `cash_handover_resolutions`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `cash_handover_resolutions` (
+  `id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `code` varchar(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `site_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `handover_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `handover_line_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `source_cash_session_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `source_shift_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `source_period_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `resolution_kind` varchar(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `amount` decimal(20,0) NOT NULL,
+  `responsible_user_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `actor_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `reason` text NOT NULL,
+  `evidence_note` text NOT NULL,
+  `decided_at` datetime(6) NOT NULL,
+  `request_result_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `version` int unsigned NOT NULL DEFAULT '1',
+  `resolution_manifest` json NOT NULL,
+  `created_at` timestamp(6) NULL DEFAULT NULL,
+  `updated_at` timestamp(6) NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `m11_cash_handover_resolutions_code` (`site_id`,`code`),
+  UNIQUE KEY `m11_resolution_claim_once` (`request_result_id`),
+  KEY `m11_fk042` (`source_cash_session_id`,`site_id`,`source_shift_id`,`source_period_id`),
+  KEY `m11_fk043` (`responsible_user_id`),
+  KEY `m11_fk044` (`actor_id`),
+  KEY `m11_fk046` (`handover_line_id`,`handover_id`,`site_id`,`source_cash_session_id`,`source_shift_id`,`source_period_id`),
+  CONSTRAINT `m11_fk041` FOREIGN KEY (`site_id`) REFERENCES `sites` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk042` FOREIGN KEY (`source_cash_session_id`, `site_id`, `source_shift_id`, `source_period_id`) REFERENCES `cash_sessions` (`id`, `site_id`, `shift_id`, `business_period_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk043` FOREIGN KEY (`responsible_user_id`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk044` FOREIGN KEY (`actor_id`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk045` FOREIGN KEY (`request_result_id`) REFERENCES `request_results` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk046` FOREIGN KEY (`handover_line_id`, `handover_id`, `site_id`, `source_cash_session_id`, `source_shift_id`, `source_period_id`) REFERENCES `cash_handover_lines` (`id`, `handover_id`, `site_id`, `source_cash_session_id`, `source_shift_id`, `source_period_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_cash_handover_resolutions_code_check` CHECK ((char_length(trim(`code`)) > 0)),
+  CONSTRAINT `m11_resolution_values` CHECK (((`version` = 1) and (char_length(trim(`reason`)) > 0) and (char_length(trim(`evidence_note`)) > 0) and (json_type(`resolution_manifest`) = _utf8mb4'OBJECT') and (((`resolution_kind` = _ascii'DISPUTE_ACK') and (`amount` >= 0)) or ((`resolution_kind` = _ascii'RESPONSIBILITY_DECISION') and (`amount` > 0)))))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `cash_handover_resolutions`
+--
+
+LOCK TABLES `cash_handover_resolutions` WRITE;
+/*!40000 ALTER TABLE `cash_handover_resolutions` DISABLE KEYS */;
+/*!40000 ALTER TABLE `cash_handover_resolutions` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `cash_handovers`
+--
+
+DROP TABLE IF EXISTS `cash_handovers`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `cash_handovers` (
+  `id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `code` varchar(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `site_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `source_cash_session_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `source_shift_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `source_period_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `source_cash_count_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `source_count_status` varchar(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'POSTED',
+  `counted_amount` decimal(20,0) NOT NULL,
+  `status` varchar(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'DRAFT',
+  `version` int unsigned NOT NULL DEFAULT '1',
+  `created_by` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `sent_by` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `sent_at` datetime(6) DEFAULT NULL,
+  `sent_manifest` json DEFAULT NULL,
+  `sent_fingerprint` varchar(64) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `create_request_result_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `send_request_result_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `current_request_result_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `current_manifest` json NOT NULL,
+  `created_at` timestamp(6) NULL DEFAULT NULL,
+  `updated_at` timestamp(6) NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `m11_cash_handovers_code` (`site_id`,`code`),
+  UNIQUE KEY `m11_handover_count_once` (`source_cash_count_id`),
+  UNIQUE KEY `m11_u003` (`id`,`site_id`,`source_cash_session_id`,`source_shift_id`,`source_period_id`),
+  KEY `m11_fk017` (`source_cash_session_id`,`site_id`,`source_shift_id`,`source_period_id`),
+  KEY `m11_fk018` (`source_cash_count_id`,`site_id`,`source_cash_session_id`,`source_shift_id`,`source_period_id`,`counted_amount`,`source_count_status`),
+  KEY `m11_fk019` (`created_by`),
+  KEY `m11_fk020` (`sent_by`),
+  KEY `m11_fk021` (`create_request_result_id`),
+  KEY `m11_fk022` (`send_request_result_id`),
+  KEY `m11_fk023` (`current_request_result_id`),
+  CONSTRAINT `m11_fk016` FOREIGN KEY (`site_id`) REFERENCES `sites` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk017` FOREIGN KEY (`source_cash_session_id`, `site_id`, `source_shift_id`, `source_period_id`) REFERENCES `cash_sessions` (`id`, `site_id`, `shift_id`, `business_period_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk018` FOREIGN KEY (`source_cash_count_id`, `site_id`, `source_cash_session_id`, `source_shift_id`, `source_period_id`, `counted_amount`, `source_count_status`) REFERENCES `cash_counts` (`id`, `site_id`, `cash_session_id`, `shift_id`, `business_period_id`, `counted_amount`, `status`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk019` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk020` FOREIGN KEY (`sent_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk021` FOREIGN KEY (`create_request_result_id`) REFERENCES `request_results` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk022` FOREIGN KEY (`send_request_result_id`) REFERENCES `request_results` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk023` FOREIGN KEY (`current_request_result_id`) REFERENCES `request_results` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_cash_handovers_code_check` CHECK ((char_length(trim(`code`)) > 0)),
+  CONSTRAINT `m11_handover_values` CHECK (((`source_count_status` = _ascii'POSTED') and (`counted_amount` >= 0) and (`version` >= 1) and (json_type(`current_manifest`) = _utf8mb4'OBJECT') and (((`status` = _ascii'DRAFT') and (`sent_by` is null) and (`sent_at` is null) and (`sent_manifest` is null) and (`sent_fingerprint` is null) and (`send_request_result_id` is null)) or ((`status` = _ascii'SENT') and (`sent_by` is not null) and (`sent_at` is not null) and (`sent_manifest` is not null) and (json_type(`sent_manifest`) = _utf8mb4'OBJECT') and (`sent_fingerprint` is not null) and regexp_like(`sent_fingerprint`,_ascii'^[0-9a-f]{64}$') and (`send_request_result_id` is not null)))))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `cash_handovers`
+--
+
+LOCK TABLES `cash_handovers` WRITE;
+/*!40000 ALTER TABLE `cash_handovers` DISABLE KEYS */;
+/*!40000 ALTER TABLE `cash_handovers` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `cash_sessions`
+--
+
+DROP TABLE IF EXISTS `cash_sessions`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `cash_sessions` (
+  `id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `site_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `shift_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `business_period_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `expected_operating_mode` varchar(24) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'STOCK_AND_CASH',
+  `responsible_user_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `state` varchar(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'POSTING',
+  `opening_amount` decimal(20,0) NOT NULL,
+  `posted_balance` decimal(20,0) NOT NULL DEFAULT '0',
+  `last_sequence` bigint unsigned NOT NULL DEFAULT '0',
+  `version` int unsigned NOT NULL DEFAULT '1',
+  `opening_event_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `opening_event_type` varchar(24) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'OPENING',
+  `opened_by` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `opened_at` datetime(6) NOT NULL,
+  `closed_by` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `closed_at` datetime(6) DEFAULT NULL,
+  `created_at` timestamp(6) NULL DEFAULT NULL,
+  `updated_at` timestamp(6) NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `cash_sessions_shift_unique` (`shift_id`),
+  UNIQUE KEY `cash_sessions_scope_unique` (`id`,`site_id`,`shift_id`,`business_period_id`),
+  KEY `cash_sessions_shift_mode_fk` (`site_id`,`shift_id`,`business_period_id`,`expected_operating_mode`),
+  KEY `cash_sessions_responsible_user_id_fk` (`responsible_user_id`),
+  KEY `cash_sessions_opened_by_fk` (`opened_by`),
+  KEY `cash_sessions_closed_by_fk` (`closed_by`),
+  KEY `cash_sessions_opening_event_fk` (`opening_event_id`,`id`,`site_id`,`shift_id`,`business_period_id`,`opening_event_type`),
+  CONSTRAINT `cash_sessions_closed_by_fk` FOREIGN KEY (`closed_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `cash_sessions_opened_by_fk` FOREIGN KEY (`opened_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `cash_sessions_opening_event_fk` FOREIGN KEY (`opening_event_id`, `id`, `site_id`, `shift_id`, `business_period_id`, `opening_event_type`) REFERENCES `cash_events` (`id`, `cash_session_id`, `site_id`, `shift_id`, `business_period_id`, `event_type`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `cash_sessions_responsible_user_id_fk` FOREIGN KEY (`responsible_user_id`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `cash_sessions_shift_fk` FOREIGN KEY (`site_id`, `shift_id`, `business_period_id`) REFERENCES `shifts` (`site_id`, `id`, `business_period_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `cash_sessions_shift_mode_fk` FOREIGN KEY (`site_id`, `shift_id`, `business_period_id`, `expected_operating_mode`) REFERENCES `shifts` (`site_id`, `id`, `business_period_id`, `operating_mode`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `cash_sessions_site_id_fk` FOREIGN KEY (`site_id`) REFERENCES `sites` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `cash_sessions_closed_check` CHECK ((((`state` = _ascii'CLOSED') and (`closed_by` is not null) and (`closed_at` is not null) and (`closed_at` >= `opened_at`)) or ((`state` <> _ascii'CLOSED') and (`closed_by` is null) and (`closed_at` is null)))),
+  CONSTRAINT `cash_sessions_values_check` CHECK (((`expected_operating_mode` = _ascii'STOCK_AND_CASH') and (`opening_event_type` = _ascii'OPENING') and (`opening_amount` >= 0) and (`posted_balance` >= 0) and (`version` >= 1) and (((`state` = _ascii'POSTING') and (`opening_event_id` is null)) or ((`state` in (_ascii'OPEN',_ascii'COUNTING',_ascii'CLOSED')) and (`opening_event_id` is not null) and (`last_sequence` >= 1)))))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `cash_sessions`
+--
+
+LOCK TABLES `cash_sessions` WRITE;
+/*!40000 ALTER TABLE `cash_sessions` DISABLE KEYS */;
+/*!40000 ALTER TABLE `cash_sessions` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `cash_source_uses`
+--
+
+DROP TABLE IF EXISTS `cash_source_uses`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `cash_source_uses` (
+  `id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `cash_source_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `site_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `cash_session_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `shift_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `business_period_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `purpose` varchar(24) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `amount` decimal(20,0) NOT NULL,
+  `status` varchar(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'POSTING',
+  `cash_event_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `actor_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `posted_at` datetime(6) NOT NULL,
+  `created_at` timestamp(6) NULL DEFAULT NULL,
+  `updated_at` timestamp(6) NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `cash_source_uses_once_unique` (`cash_source_id`),
+  UNIQUE KEY `cash_source_uses_scope_unique` (`id`,`cash_session_id`,`site_id`,`shift_id`,`business_period_id`),
+  KEY `cash_source_uses_actor_id_fk` (`actor_id`),
+  KEY `cash_source_uses_source_fk` (`cash_source_id`,`site_id`),
+  KEY `cash_source_uses_session_fk` (`cash_session_id`,`site_id`,`shift_id`,`business_period_id`),
+  KEY `cash_source_uses_event_fk` (`cash_event_id`,`cash_session_id`,`site_id`,`shift_id`,`business_period_id`,`purpose`),
+  CONSTRAINT `cash_source_uses_actor_id_fk` FOREIGN KEY (`actor_id`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `cash_source_uses_event_fk` FOREIGN KEY (`cash_event_id`, `cash_session_id`, `site_id`, `shift_id`, `business_period_id`, `purpose`) REFERENCES `cash_events` (`id`, `cash_session_id`, `site_id`, `shift_id`, `business_period_id`, `event_type`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `cash_source_uses_session_fk` FOREIGN KEY (`cash_session_id`, `site_id`, `shift_id`, `business_period_id`) REFERENCES `cash_sessions` (`id`, `site_id`, `shift_id`, `business_period_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `cash_source_uses_source_fk` FOREIGN KEY (`cash_source_id`, `site_id`) REFERENCES `cash_sources` (`id`, `site_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `cash_source_uses_values_check` CHECK (((((`purpose` = _ascii'OPENING') and (`amount` >= 0)) or ((`purpose` = _ascii'FUNDING') and (`amount` > 0))) and (((`status` = _ascii'POSTING') and (`cash_event_id` is null)) or ((`status` = _ascii'POSTED') and (`cash_event_id` is not null)))))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `cash_source_uses`
+--
+
+LOCK TABLES `cash_source_uses` WRITE;
+/*!40000 ALTER TABLE `cash_source_uses` DISABLE KEYS */;
+/*!40000 ALTER TABLE `cash_source_uses` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `cash_sources`
+--
+
+DROP TABLE IF EXISTS `cash_sources`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `cash_sources` (
+  `id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `site_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `code` varchar(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `source_kind` varchar(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `confirmed_amount` decimal(20,0) NOT NULL,
+  `giver_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `receiver_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `confirmed_by` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `confirmed_at` datetime(6) NOT NULL,
+  `evidence_note` text NOT NULL,
+  `status` varchar(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'CONFIRMED',
+  `version` int unsigned NOT NULL DEFAULT '1',
+  `intended_shift_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `intended_business_period_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `request_result_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `created_at` timestamp(6) NULL DEFAULT NULL,
+  `updated_at` timestamp(6) NULL DEFAULT NULL,
+  `handover_receipt_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `handover_destination_type` varchar(24) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `cash_sources_site_code_unique` (`site_id`,`code`),
+  UNIQUE KEY `cash_sources_scope_unique` (`id`,`site_id`),
+  UNIQUE KEY `m11_source_receipt_once` (`handover_receipt_id`),
+  UNIQUE KEY `m11_u009` (`id`,`site_id`,`handover_receipt_id`,`confirmed_amount`,`giver_id`,`receiver_id`,`request_result_id`),
+  KEY `cash_sources_giver_id_fk` (`giver_id`),
+  KEY `cash_sources_receiver_id_fk` (`receiver_id`),
+  KEY `cash_sources_confirmed_by_fk` (`confirmed_by`),
+  KEY `cash_sources_intended_shift_fk` (`site_id`,`intended_shift_id`,`intended_business_period_id`),
+  KEY `cash_sources_request_result_id_fk` (`request_result_id`),
+  KEY `m11_fk057` (`handover_receipt_id`,`site_id`,`confirmed_amount`,`giver_id`,`receiver_id`,`request_result_id`,`handover_destination_type`),
+  CONSTRAINT `cash_sources_confirmed_by_fk` FOREIGN KEY (`confirmed_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `cash_sources_giver_id_fk` FOREIGN KEY (`giver_id`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `cash_sources_intended_shift_fk` FOREIGN KEY (`site_id`, `intended_shift_id`, `intended_business_period_id`) REFERENCES `shifts` (`site_id`, `id`, `business_period_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `cash_sources_receiver_id_fk` FOREIGN KEY (`receiver_id`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `cash_sources_request_result_id_fk` FOREIGN KEY (`request_result_id`) REFERENCES `request_results` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `cash_sources_site_id_fk` FOREIGN KEY (`site_id`) REFERENCES `sites` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m11_fk057` FOREIGN KEY (`handover_receipt_id`, `site_id`, `confirmed_amount`, `giver_id`, `receiver_id`, `request_result_id`, `handover_destination_type`) REFERENCES `cash_handover_receipts` (`id`, `site_id`, `accepted_amount`, `giver_id`, `receiver_id`, `request_result_id`, `destination_type`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `cash_sources_values_check` CHECK ((((`status` = _utf8mb4'CONFIRMED') and (`version` = 1) and (`confirmed_by` = `receiver_id`) and (char_length(trim(`code`)) > 0) and (char_length(trim(`evidence_note`)) > 0) and (((`source_kind` = _utf8mb4'MANAGER_FUNDING_RECEIPT') and (`confirmed_amount` > 0) and (`giver_id` is not null) and (`intended_shift_id` is null) and (`intended_business_period_id` is null)) or ((`source_kind` = _utf8mb4'ZERO_OPENING_COUNT') and (`confirmed_amount` = 0) and (`giver_id` is null) and (`intended_shift_id` is not null) and (`intended_business_period_id` is not null))) and (`handover_receipt_id` is null) and (`handover_destination_type` is null)) or ((`status` = _utf8mb4'CONFIRMED') and (`version` = 1) and (`source_kind` = _utf8mb4'HANDOVER_RECEIPT') and (`confirmed_amount` > 0) and (`giver_id` is not null) and (`confirmed_by` = `receiver_id`) and (`request_result_id` is not null) and (char_length(trim(`code`)) > 0) and (char_length(trim(`evidence_note`)) > 0) and (`intended_shift_id` is null) and (`intended_business_period_id` is null) and (`handover_receipt_id` is not null) and (`handover_destination_type` is not null) and (`handover_destination_type` = _utf8mb4'NEXT_SHIFT'))))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `cash_sources`
+--
+
+LOCK TABLES `cash_sources` WRITE;
+/*!40000 ALTER TABLE `cash_sources` DISABLE KEYS */;
+/*!40000 ALTER TABLE `cash_sources` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `correction_refund_sources`
+--
+
+DROP TABLE IF EXISTS `correction_refund_sources`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `correction_refund_sources` (
+  `id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `correction_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `root_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `receipt_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `site_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `segment_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `customer_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `segment_kind` varchar(24) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'REFUND_PAYABLE',
+  `beneficiary_kind` varchar(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `beneficiary_key` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
+  `recipient_reference` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL,
+  `amount` decimal(20,0) NOT NULL,
+  `created_at` timestamp(6) NULL DEFAULT NULL,
+  `updated_at` timestamp(6) NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `crfs_correction_unique` (`correction_id`),
+  UNIQUE KEY `crfs_segment_unique` (`segment_id`),
+  UNIQUE KEY `crfs_segment_scope_unique` (`id`,`root_id`,`receipt_id`,`site_id`,`beneficiary_kind`,`beneficiary_key`,`amount`),
+  UNIQUE KEY `crfs_obligation_scope_unique` (`id`,`correction_id`,`site_id`,`beneficiary_kind`,`beneficiary_key`,`amount`),
+  KEY `crfs_header_fk` (`correction_id`,`root_id`,`receipt_id`,`site_id`),
+  KEY `crfs_segment_fk` (`segment_id`,`correction_id`,`root_id`,`receipt_id`,`site_id`,`beneficiary_kind`,`beneficiary_key`,`amount`,`segment_kind`),
+  KEY `crfs_customer_fk` (`customer_id`),
+  CONSTRAINT `crfs_customer_fk` FOREIGN KEY (`customer_id`) REFERENCES `customers` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `crfs_header_fk` FOREIGN KEY (`correction_id`, `root_id`, `receipt_id`, `site_id`) REFERENCES `settlement_corrections` (`id`, `root_id`, `receipt_id`, `site_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `crfs_segment_fk` FOREIGN KEY (`segment_id`, `correction_id`, `root_id`, `receipt_id`, `site_id`, `beneficiary_kind`, `beneficiary_key`, `amount`, `segment_kind`) REFERENCES `settlement_correction_segments` (`id`, `correction_id`, `root_id`, `receipt_id`, `site_id`, `beneficiary_kind`, `beneficiary_key`, `amount`, `kind`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `crfs_values_check` CHECK (((`amount` > 0) and (`segment_kind` = _utf8mb4'REFUND_PAYABLE') and (((`beneficiary_kind` = _utf8mb4'CUSTOMER') and (`customer_id` is not null) and (`recipient_reference` is null) and (`beneficiary_key` = `customer_id`)) or ((`beneficiary_kind` = _utf8mb4'REFERENCE') and (`customer_id` is null) and (`recipient_reference` is not null) and (char_length(trim(`recipient_reference`)) > 0) and (`beneficiary_key` = `recipient_reference`)))))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `correction_refund_sources`
+--
+
+LOCK TABLES `correction_refund_sources` WRITE;
+/*!40000 ALTER TABLE `correction_refund_sources` DISABLE KEYS */;
+/*!40000 ALTER TABLE `correction_refund_sources` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `customer_financial_provenance`
+--
+
+DROP TABLE IF EXISTS `customer_financial_provenance`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `customer_financial_provenance` (
+  `id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `customer_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `site_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `origin` varchar(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `observed_financial_state` varchar(24) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `cutover_batch_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `activation_epoch_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `creation_command_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `created_by` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `observed_at` datetime(6) NOT NULL,
+  `legacy_history_fingerprint` varchar(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `source_note` text NOT NULL,
+  `created_at` timestamp(6) NULL DEFAULT NULL,
+  `updated_at` timestamp(6) NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `financial_provenance_customer_site_unique` (`customer_id`,`site_id`),
+  UNIQUE KEY `financial_provenance_scope_unique` (`id`,`customer_id`,`site_id`),
+  UNIQUE KEY `financial_provenance_batch_unique` (`id`,`customer_id`,`site_id`,`cutover_batch_id`),
+  UNIQUE KEY `financial_provenance_native_unique` (`id`,`customer_id`,`site_id`,`cutover_batch_id`,`activation_epoch_id`,`origin`),
+  KEY `customer_financial_provenance_site_id_fk` (`site_id`),
+  KEY `customer_financial_provenance_creation_command_id_fk` (`creation_command_id`),
+  KEY `customer_financial_provenance_created_by_fk` (`created_by`),
+  KEY `financial_provenance_epoch_fk` (`cutover_batch_id`,`site_id`,`activation_epoch_id`),
+  CONSTRAINT `customer_financial_provenance_created_by_fk` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `customer_financial_provenance_creation_command_id_fk` FOREIGN KEY (`creation_command_id`) REFERENCES `request_results` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `customer_financial_provenance_customer_id_fk` FOREIGN KEY (`customer_id`) REFERENCES `customers` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `customer_financial_provenance_site_id_fk` FOREIGN KEY (`site_id`) REFERENCES `sites` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `financial_provenance_batch_fk` FOREIGN KEY (`cutover_batch_id`, `site_id`) REFERENCES `receivable_cutover_batches` (`id`, `site_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `financial_provenance_epoch_fk` FOREIGN KEY (`cutover_batch_id`, `site_id`, `activation_epoch_id`) REFERENCES `receivable_cutover_batches` (`id`, `site_id`, `activation_epoch_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `financial_provenance_epoch_check` CHECK ((((`observed_financial_state` = _utf8mb4'NONE') and (`cutover_batch_id` is null) and (`activation_epoch_id` is null)) or ((`observed_financial_state` in (_utf8mb4'PREPARING',_utf8mb4'LEGACY_FROZEN')) and (`cutover_batch_id` is not null) and (`activation_epoch_id` is null)) or ((`observed_financial_state` = _utf8mb4'ACTIVE') and (`cutover_batch_id` is not null) and (`activation_epoch_id` is not null)))),
+  CONSTRAINT `financial_provenance_values_check` CHECK (((`origin` in (_ascii'NATIVE_NEW',_ascii'LEGACY_IMPORT',_ascii'PRE_CUTOVER_UNKNOWN')) and (`observed_financial_state` in (_ascii'NONE',_ascii'PREPARING',_ascii'LEGACY_FROZEN',_ascii'ACTIVE')) and regexp_like(`legacy_history_fingerprint`,_ascii'^[0-9a-f]{64}$') and (char_length(trim(`source_note`)) > 0) and ((`origin` <> _ascii'NATIVE_NEW') or (`creation_command_id` is not null))))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `customer_financial_provenance`
+--
+
+LOCK TABLES `customer_financial_provenance` WRITE;
+/*!40000 ALTER TABLE `customer_financial_provenance` DISABLE KEYS */;
+/*!40000 ALTER TABLE `customer_financial_provenance` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `customer_site_accounts`
+--
+
+DROP TABLE IF EXISTS `customer_site_accounts`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `customer_site_accounts` (
+  `id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `customer_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `site_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `balance` decimal(20,0) NOT NULL DEFAULT '0',
+  `version` int unsigned NOT NULL DEFAULT '1',
+  `last_sequence` bigint unsigned NOT NULL DEFAULT '0',
+  `initialization_status` varchar(24) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'NOT_INITIALIZED',
+  `initialization_origin` varchar(24) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `initialized_by` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `initialized_at` datetime(6) DEFAULT NULL,
+  `cutover_batch_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `opening_receivable_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `native_provenance_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `native_activation_epoch_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `native_provenance_origin` varchar(32) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `created_at` timestamp(6) NULL DEFAULT NULL,
+  `updated_at` timestamp(6) NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `customer_accounts_customer_site_unique` (`customer_id`,`site_id`),
+  UNIQUE KEY `customer_accounts_scope_unique` (`id`,`customer_id`,`site_id`),
+  KEY `customer_site_accounts_site_id_fk` (`site_id`),
+  KEY `customer_site_accounts_initialized_by_fk` (`initialized_by`),
+  KEY `customer_accounts_batch_fk` (`cutover_batch_id`,`site_id`),
+  KEY `customer_accounts_native_proof_fk` (`native_provenance_id`,`customer_id`,`site_id`,`cutover_batch_id`,`native_activation_epoch_id`,`native_provenance_origin`),
+  KEY `customer_accounts_opening_fk` (`opening_receivable_id`,`id`,`customer_id`,`site_id`,`cutover_batch_id`),
+  CONSTRAINT `customer_accounts_batch_fk` FOREIGN KEY (`cutover_batch_id`, `site_id`) REFERENCES `receivable_cutover_batches` (`id`, `site_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `customer_accounts_native_proof_fk` FOREIGN KEY (`native_provenance_id`, `customer_id`, `site_id`, `cutover_batch_id`, `native_activation_epoch_id`, `native_provenance_origin`) REFERENCES `customer_financial_provenance` (`id`, `customer_id`, `site_id`, `cutover_batch_id`, `activation_epoch_id`, `origin`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `customer_accounts_opening_fk` FOREIGN KEY (`opening_receivable_id`, `id`, `customer_id`, `site_id`, `cutover_batch_id`) REFERENCES `opening_receivables` (`id`, `account_id`, `customer_id`, `site_id`, `cutover_batch_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `customer_site_accounts_customer_id_fk` FOREIGN KEY (`customer_id`) REFERENCES `customers` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `customer_site_accounts_initialized_by_fk` FOREIGN KEY (`initialized_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `customer_site_accounts_site_id_fk` FOREIGN KEY (`site_id`) REFERENCES `sites` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `customer_accounts_state_check` CHECK (((`balance` >= 0) and (`version` >= 1) and (((`initialization_status` = _ascii'NOT_INITIALIZED') and (`balance` = 0) and (`last_sequence` = 0) and (`initialization_origin` is null) and (`initialized_by` is null) and (`initialized_at` is null) and (`cutover_batch_id` is null) and (`opening_receivable_id` is null) and (`native_provenance_id` is null) and (`native_activation_epoch_id` is null) and (`native_provenance_origin` is null)) or ((`initialization_status` = _ascii'READY') and (`initialization_origin` is not null) and (`initialized_by` is not null) and (`initialized_at` is not null) and (`cutover_batch_id` is not null) and (((`initialization_origin` = _ascii'LEGACY_OPENING') and (`opening_receivable_id` is not null) and (`native_provenance_id` is null) and (`native_activation_epoch_id` is null) and (`native_provenance_origin` is null)) or ((`initialization_origin` = _ascii'NEW_CUSTOMER_ZERO') and (`native_provenance_id` is not null) and (`native_activation_epoch_id` is not null) and (`native_provenance_origin` is not null) and (`native_provenance_origin` = _ascii'NATIVE_NEW') and (`opening_receivable_id` is null)))))))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `customer_site_accounts`
+--
+
+LOCK TABLES `customer_site_accounts` WRITE;
+/*!40000 ALTER TABLE `customer_site_accounts` DISABLE KEYS */;
+/*!40000 ALTER TABLE `customer_site_accounts` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `customers`
 --
 
@@ -937,7 +1763,7 @@ CREATE TABLE `migrations` (
   `migration` varchar(255) NOT NULL,
   `batch` int NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=24 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=30 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -946,7 +1772,7 @@ CREATE TABLE `migrations` (
 
 LOCK TABLES `migrations` WRITE;
 /*!40000 ALTER TABLE `migrations` DISABLE KEYS */;
-INSERT INTO `migrations` VALUES (1,'0001_01_01_000000_create_users_table',1),(2,'0001_01_01_000001_create_cache_table',1),(3,'0001_01_01_000002_create_jobs_table',1),(4,'2024_01_01_000000_create_passkeys_table',1),(5,'2025_08_14_170933_add_two_factor_columns_to_users_table',1),(6,'2026_12_02_045216_create_personal_access_tokens_table',1),(7,'2026_12_02_060000_create_request_results_table',2),(8,'2026_12_02_060001_create_audit_logs_table',2),(9,'2026_12_02_080000_create_identity_tables',2),(10,'2026_12_02_090000_create_catalog_tables',2),(11,'2026_12_02_100000_create_notification_tables',2),(12,'2026_12_02_110000_create_shifts_tables',3),(13,'2026_12_02_120000_create_inventory_tables',3),(14,'2026_12_02_130000_create_purchasing_tables',4),(15,'2026_12_02_140000_create_sales_tables',5),(16,'2026_12_02_150000_create_stock_count_tables',6),(17,'2026_12_02_160000_create_sale_return_tables',7),(18,'2026_12_02_170000_create_transfer_tables',8),(19,'2026_12_02_180000_create_transfer_return_tables',9),(20,'2026_12_02_190000_create_transfer_compensation_tables',10),(21,'2026_12_02_200000_create_lot_valuation_tables',11),(22,'2026_12_02_210000_create_report_exports_table',11),(23,'2026_12_03_100000_add_usernames_to_users_table',12);
+INSERT INTO `migrations` VALUES (1,'0001_01_01_000000_create_users_table',1),(2,'0001_01_01_000001_create_cache_table',1),(3,'0001_01_01_000002_create_jobs_table',1),(4,'2024_01_01_000000_create_passkeys_table',1),(5,'2025_08_14_170933_add_two_factor_columns_to_users_table',1),(6,'2026_12_02_045216_create_personal_access_tokens_table',1),(7,'2026_12_02_060000_create_request_results_table',2),(8,'2026_12_02_060001_create_audit_logs_table',2),(9,'2026_12_02_080000_create_identity_tables',2),(10,'2026_12_02_090000_create_catalog_tables',2),(11,'2026_12_02_100000_create_notification_tables',2),(12,'2026_12_02_110000_create_shifts_tables',3),(13,'2026_12_02_120000_create_inventory_tables',3),(14,'2026_12_02_130000_create_purchasing_tables',4),(15,'2026_12_02_140000_create_sales_tables',5),(16,'2026_12_02_150000_create_stock_count_tables',6),(17,'2026_12_02_160000_create_sale_return_tables',7),(18,'2026_12_02_170000_create_transfer_tables',8),(19,'2026_12_02_180000_create_transfer_return_tables',9),(20,'2026_12_02_190000_create_transfer_compensation_tables',10),(21,'2026_12_02_200000_create_lot_valuation_tables',11),(22,'2026_12_02_210000_create_report_exports_table',11),(23,'2026_12_03_100000_add_usernames_to_users_table',12),(24,'2026_12_03_000000_create_payments_foundation_tables',13),(25,'2026_12_03_010000_create_checkout_payment_tables',13),(26,'2026_12_03_020000_create_settlement_corrections_tables',13),(27,'2026_12_03_030000_create_return_refund_tables',13),(28,'2026_12_03_040000_create_cash_close_tables',13),(29,'2026_12_03_050000_extend_financial_report_exports',13);
 /*!40000 ALTER TABLE `migrations` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -1206,6 +2032,56 @@ INSERT INTO `opening_balances` (`id`, `code`, `site_id`, `opening_at`, `status`,
 UNLOCK TABLES;
 
 --
+-- Table structure for table `opening_receivables`
+--
+
+DROP TABLE IF EXISTS `opening_receivables`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `opening_receivables` (
+  `id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `code` varchar(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `account_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `customer_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `site_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `cutover_batch_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `cutoff_at` datetime(6) NOT NULL,
+  `legacy_basis_fingerprint` varchar(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `opening_amount` decimal(20,0) NOT NULL,
+  `source_note` text NOT NULL,
+  `status` varchar(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'POSTING',
+  `posted_by` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `posted_at` datetime(6) NOT NULL,
+  `request_result_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `created_at` timestamp(6) NULL DEFAULT NULL,
+  `updated_at` timestamp(6) NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `opening_receivables_account_unique` (`account_id`),
+  UNIQUE KEY `opening_receivables_site_code_unique` (`site_id`,`code`),
+  UNIQUE KEY `opening_receivables_scope_unique` (`id`,`account_id`,`customer_id`,`site_id`),
+  UNIQUE KEY `opening_receivables_batch_scope_unique` (`id`,`account_id`,`customer_id`,`site_id`,`cutover_batch_id`),
+  KEY `opening_receivables_account_fk` (`account_id`,`customer_id`,`site_id`),
+  KEY `opening_receivables_batch_fk` (`cutover_batch_id`,`site_id`),
+  KEY `opening_receivables_posted_by_fk` (`posted_by`),
+  KEY `opening_receivables_request_result_id_fk` (`request_result_id`),
+  CONSTRAINT `opening_receivables_account_fk` FOREIGN KEY (`account_id`, `customer_id`, `site_id`) REFERENCES `customer_site_accounts` (`id`, `customer_id`, `site_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `opening_receivables_batch_fk` FOREIGN KEY (`cutover_batch_id`, `site_id`) REFERENCES `receivable_cutover_batches` (`id`, `site_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `opening_receivables_posted_by_fk` FOREIGN KEY (`posted_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `opening_receivables_request_result_id_fk` FOREIGN KEY (`request_result_id`) REFERENCES `request_results` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `opening_receivables_values_check` CHECK (((`opening_amount` >= 0) and (`status` in (_utf8mb4'POSTING',_utf8mb4'POSTED')) and (char_length(trim(`code`)) > 0) and (char_length(trim(`source_note`)) > 0) and regexp_like(`legacy_basis_fingerprint`,_utf8mb4'^[0-9a-f]{64}$')))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `opening_receivables`
+--
+
+LOCK TABLES `opening_receivables` WRITE;
+/*!40000 ALTER TABLE `opening_receivables` DISABLE KEYS */;
+/*!40000 ALTER TABLE `opening_receivables` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `passkeys`
 --
 
@@ -1262,6 +2138,92 @@ LOCK TABLES `password_reset_tokens` WRITE;
 UNLOCK TABLES;
 
 --
+-- Table structure for table `payment_receipts`
+--
+
+DROP TABLE IF EXISTS `payment_receipts`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `payment_receipts` (
+  `id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `code` varchar(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `kind` varchar(24) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `method` varchar(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'CASH',
+  `site_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `shift_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `business_period_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `cash_session_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `sale_kind_context` varchar(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `sale_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `customer_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `account_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `cash_event_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `debt_entry_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `amount_tendered` decimal(20,0) NOT NULL,
+  `change_amount` decimal(20,0) NOT NULL,
+  `retained_amount` decimal(20,0) NOT NULL,
+  `debt_before` decimal(20,0) NOT NULL,
+  `debt_after` decimal(20,0) NOT NULL,
+  `account_version_before` int unsigned DEFAULT NULL,
+  `account_version_after` int unsigned DEFAULT NULL,
+  `received_at` datetime(6) NOT NULL,
+  `posted_by` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `request_result_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `posted_at` datetime(6) NOT NULL,
+  `status` varchar(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'POSTING',
+  `version` int unsigned NOT NULL DEFAULT '1',
+  `cash_event_type` varchar(24) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'CUSTOMER_RECEIPT',
+  `notes` text,
+  `created_at` timestamp(6) NULL DEFAULT NULL,
+  `updated_at` timestamp(6) NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `receipts_request_unique` (`request_result_id`),
+  UNIQUE KEY `receipts_site_unique` (`id`,`site_id`),
+  UNIQUE KEY `receipts_component_context_unique` (`id`,`kind`,`sale_kind_context`),
+  UNIQUE KEY `receipts_session_unique` (`id`,`cash_session_id`,`site_id`,`shift_id`,`business_period_id`),
+  UNIQUE KEY `payment_receipts_code_unique` (`code`),
+  UNIQUE KEY `receipts_correction_scope_unique` (`id`,`site_id`,`shift_id`,`business_period_id`,`cash_session_id`,`kind`),
+  UNIQUE KEY `receipts_original_sale_unique` (`sale_id`),
+  UNIQUE KEY `receipts_cash_event_unique` (`cash_event_id`),
+  UNIQUE KEY `receipts_debt_entry_unique` (`debt_entry_id`),
+  UNIQUE KEY `receipts_account_unique` (`id`,`account_id`,`customer_id`,`site_id`,`shift_id`,`business_period_id`),
+  UNIQUE KEY `receipts_checkout_scope_unique` (`id`,`sale_id`,`site_id`,`shift_id`,`business_period_id`,`cash_session_id`,`kind`,`sale_kind_context`),
+  UNIQUE KEY `receipts_customer_unique` (`id`,`customer_id`,`site_id`,`shift_id`,`business_period_id`),
+  UNIQUE KEY `receipts_correction_sale_unique` (`sale_id`,`id`,`site_id`),
+  KEY `receipts_session_fk` (`cash_session_id`,`site_id`,`shift_id`,`business_period_id`),
+  KEY `posted_by_payment_receipts_fk` (`posted_by`),
+  KEY `receipts_sale_scope_fk` (`sale_id`,`site_id`,`shift_id`,`business_period_id`,`sale_kind_context`),
+  KEY `receipts_sale_customer_fk` (`sale_id`,`customer_id`,`site_id`,`shift_id`,`business_period_id`),
+  KEY `receipts_account_fk` (`account_id`,`customer_id`,`site_id`),
+  KEY `receipts_customer_fk` (`customer_id`),
+  KEY `receipts_cash_event_backref_fk` (`cash_event_id`,`id`,`cash_session_id`,`site_id`,`shift_id`,`business_period_id`,`cash_event_type`),
+  KEY `receipts_debt_entry_backref_fk` (`debt_entry_id`,`id`,`account_id`,`customer_id`,`site_id`,`shift_id`,`business_period_id`),
+  CONSTRAINT `payment_receipts_request_fk` FOREIGN KEY (`request_result_id`) REFERENCES `request_results` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `posted_by_payment_receipts_fk` FOREIGN KEY (`posted_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `receipts_account_fk` FOREIGN KEY (`account_id`, `customer_id`, `site_id`) REFERENCES `customer_site_accounts` (`id`, `customer_id`, `site_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `receipts_cash_event_backref_fk` FOREIGN KEY (`cash_event_id`, `id`, `cash_session_id`, `site_id`, `shift_id`, `business_period_id`, `cash_event_type`) REFERENCES `cash_events` (`id`, `payment_receipt_id`, `cash_session_id`, `site_id`, `shift_id`, `business_period_id`, `event_type`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `receipts_customer_fk` FOREIGN KEY (`customer_id`) REFERENCES `customers` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `receipts_debt_entry_backref_fk` FOREIGN KEY (`debt_entry_id`, `id`, `account_id`, `customer_id`, `site_id`, `shift_id`, `business_period_id`) REFERENCES `receivable_entries` (`id`, `payment_receipt_id`, `account_id`, `customer_id`, `site_id`, `shift_id`, `business_period_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `receipts_sale_customer_fk` FOREIGN KEY (`sale_id`, `customer_id`, `site_id`, `shift_id`, `business_period_id`) REFERENCES `sales` (`id`, `customer_id`, `site_id`, `shift_id`, `business_period_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `receipts_sale_scope_fk` FOREIGN KEY (`sale_id`, `site_id`, `shift_id`, `business_period_id`, `sale_kind_context`) REFERENCES `sales` (`id`, `site_id`, `shift_id`, `business_period_id`, `sale_kind`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `receipts_session_fk` FOREIGN KEY (`cash_session_id`, `site_id`, `shift_id`, `business_period_id`) REFERENCES `cash_sessions` (`id`, `site_id`, `shift_id`, `business_period_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `receipts_account_check` CHECK ((((`sale_kind_context` = _ascii'RETAIL') and (`account_id` is null) and (`account_version_before` is null) and (`account_version_after` is null) and (`debt_before` = 0) and (`debt_after` = 0) and (`debt_entry_id` is null)) or ((`sale_kind_context` in (_ascii'WHOLESALE',_ascii'NONE')) and (`customer_id` is not null) and (`account_id` is not null) and (`account_version_before` is not null) and (`account_version_before` >= 1) and (`account_version_after` is not null) and (`account_version_after` >= `account_version_before`)))),
+  CONSTRAINT `receipts_kind_check` CHECK ((((`kind` = _ascii'CHECKOUT') and (`sale_id` is not null) and (`sale_kind_context` in (_ascii'RETAIL',_ascii'WHOLESALE'))) or ((`kind` = _ascii'DEBT_COLLECTION') and (`sale_id` is null) and (`sale_kind_context` = _ascii'NONE') and (`customer_id` is not null) and (`account_id` is not null)))),
+  CONSTRAINT `receipts_posting_check` CHECK ((((`status` = _ascii'POSTING') and (`cash_event_id` is null) and (`debt_entry_id` is null)) or ((`status` = _ascii'POSTED') and (`cash_event_id` is not null) and ((`kind` <> _ascii'DEBT_COLLECTION') or (`debt_entry_id` is not null))))),
+  CONSTRAINT `receipts_values_check` CHECK (((`version` = 1) and (`method` = _ascii'CASH') and (`cash_event_type` = _ascii'CUSTOMER_RECEIPT') and (char_length(trim(`code`)) > 0) and (`retained_amount` > 0) and (`amount_tendered` >= 0) and (`change_amount` >= 0) and (`amount_tendered` = (`change_amount` + `retained_amount`)) and (`debt_before` >= 0) and (`debt_after` >= 0)))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `payment_receipts`
+--
+
+LOCK TABLES `payment_receipts` WRITE;
+/*!40000 ALTER TABLE `payment_receipts` DISABLE KEYS */;
+/*!40000 ALTER TABLE `payment_receipts` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `permissions`
 --
 
@@ -1286,7 +2248,7 @@ CREATE TABLE `permissions` (
 
 LOCK TABLES `permissions` WRITE;
 /*!40000 ALTER TABLE `permissions` DISABLE KEYS */;
-INSERT INTO `permissions` VALUES ('01a2354c-d55f-7ed0-8d62-1f21d879bfb5','catalog.manage','Quản lý danh mục',0,'2026-12-02 05:49:17.536635','2026-12-02 05:49:17.536635'),('01a2354c-d564-731e-8e85-ded7f5a2d819','suppliers.manage','Quản lý nhà cung cấp',0,'2026-12-02 05:49:17.540260','2026-12-02 05:49:17.540260'),('01a2354c-d565-70f1-b5c4-d10216c09f0b','customers.manage','Quản lý khách hàng',0,'2026-12-02 05:49:17.541084','2026-12-02 05:49:17.541084'),('01a2354c-d567-7497-95c3-bd52015b6f58','identity.manage','Quản lý tài khoản, vai trò và điểm',0,'2026-12-02 05:49:17.543353','2026-12-02 05:49:17.543353'),('01a2354c-d568-7370-8b0a-635a7d627e61','stock.market.view','Tra cứu tồn toàn chợ',0,'2026-12-02 05:49:17.544242','2026-12-02 05:49:17.544242'),('01a2354c-d568-7e3d-8b0a-635a7dd1c540','periods.manage','Quản lý kỳ ca toàn chợ',0,'2026-12-02 05:49:17.544929','2026-12-02 05:49:17.544929'),('01a2354c-d569-7887-814b-e6cb7a4a7131','catalog.view','Xem danh mục',1,'2026-12-02 05:49:17.545552','2026-12-02 05:49:17.545552'),('01a2354c-d56a-71c2-846b-99333b1b5ef4','suppliers.view','Xem nhà cung cấp',1,'2026-12-02 05:49:17.546130','2026-12-02 05:49:17.546130'),('01a2354c-d56a-79b2-846b-99333bf713f5','customers.view','Xem khách hàng',1,'2026-12-02 05:49:17.546620','2026-12-02 05:49:17.546620'),('01a2354c-d56b-719d-97d9-f3661e16c6a6','customers.create','Tạo khách hàng',1,'2026-12-02 05:49:17.547118','2026-12-02 05:49:17.547118'),('01a2354c-d56b-7f4f-97d9-f3661f0c740d','costs.view','Xem giá vốn và lãi gộp',1,'2026-12-02 05:49:17.547986','2026-12-02 05:49:17.547986'),('01a2354c-d56c-78a7-b308-a1ef6322dd8c','costs.manage','Nhập và sửa giá vốn',1,'2026-12-02 05:49:17.548567','2026-12-02 05:49:17.548567'),('01a2354c-d56d-78b4-ad86-528f5bdf0c05','notifications.view','Xem thông báo',1,'2026-12-02 05:49:17.549665','2026-12-02 05:49:17.549665'),('01a2354c-d56e-7bef-8042-d7ffcac9fd96','stock.view','Xem tồn tại điểm',1,'2026-12-02 05:49:17.550774','2026-12-02 05:49:17.550774'),('01a2354c-d56f-77ef-b4ea-14ee68318cca','purchase-plans.view','Xem phiếu nhập dự kiến',1,'2026-12-02 05:49:17.551517','2026-12-02 05:49:17.551517'),('01a2354c-d570-7164-bfda-f53e2dd74105','purchase-plans.manage','Lập và sửa phiếu nhập dự kiến',1,'2026-12-02 05:49:17.552104','2026-12-02 05:49:17.552104'),('01a2354c-d570-7aa7-bfda-f53e2e9f4501','goods-receipts.view','Xem phiếu thực nhận',1,'2026-12-02 05:49:17.552683','2026-12-02 05:49:17.552683'),('01a2354c-d571-7297-bf9d-6df201f63c0f','goods-receipts.create','Xác nhận thực nhận hàng',1,'2026-12-02 05:49:17.553177','2026-12-02 05:49:17.553177'),('01a2354c-d571-7a72-bf9d-6df202f19188','sales.view','Xem đơn bán',1,'2026-12-02 05:49:17.553665','2026-12-02 05:49:17.553665'),('01a2354c-d572-727e-9c69-26b054c7ea45','sales.create','Bán hàng',1,'2026-12-02 05:49:17.554171','2026-12-02 05:49:17.554171'),('01a2354c-d572-7a87-9c69-26b05546b06a','sales.reverse','Đảo đơn bán nhập sai',1,'2026-12-02 05:49:17.554671','2026-12-02 05:49:17.554671'),('01a2354c-d573-72a3-90fe-3a2036f322f4','sales.return','Lập phiếu trả hàng',1,'2026-12-02 05:49:17.555186','2026-12-02 05:49:17.555186'),('01a2354c-d573-7ea3-90fe-3a2037376f0e','hold.create','Tạm giữ hàng',1,'2026-12-02 05:49:17.555941','2026-12-02 05:49:17.555941'),('01a2354c-d574-7e10-95c0-e470cf30a0a8','hold.release','Giải tỏa hàng tạm giữ',1,'2026-12-02 05:49:17.556917','2026-12-02 05:49:17.556917'),('01a2354c-d577-7d02-a91f-f57863205bad','wastage.create','Ghi nhận hao hụt',1,'2026-12-02 05:49:17.559880','2026-12-02 05:49:17.559880'),('01a2354c-d57a-75a1-b3b1-265479929fc8','transfers.view','Xem điều chuyển',1,'2026-12-02 05:49:17.562447','2026-12-02 05:49:17.562447'),('01a2354c-d57b-7608-b55e-dafdc247d5b4','transfers.create','Lập và xuất điều chuyển',1,'2026-12-02 05:49:17.563401','2026-12-02 05:49:17.563401'),('01a2354c-d57b-7e20-b55e-dafdc2e10fd3','transfers.receive','Nhận điều chuyển',1,'2026-12-02 05:49:17.563897','2026-12-02 05:49:17.563897'),('01a2354c-d57c-76a3-828d-cb046da3902e','transfers.reconcile','Đối soát chênh lệch điều chuyển',1,'2026-12-02 05:49:17.564432','2026-12-02 05:49:17.564432'),('01a2354c-d57c-7f68-828d-cb046e7654f0','inventory.count','Lập kiểm kê',1,'2026-12-02 05:49:17.564977','2026-12-02 05:49:17.564977'),('01a2354c-d57d-7be7-b723-de47a2c0e3ab','inventory.adjust','Điều chỉnh kho',1,'2026-12-02 05:49:17.565782','2026-12-02 05:49:17.565782'),('01a2354c-d57f-7466-9573-cb06b1899132','shifts.view','Xem ca làm',1,'2026-12-02 05:49:17.567322','2026-12-02 05:49:17.567322'),('01a2354c-d57f-7f4f-9573-cb06b24b4421','shifts.open','Mở ca',1,'2026-12-02 05:49:17.567977','2026-12-02 05:49:17.567977'),('01a2354c-d580-7b3f-b3c6-fa711be08d6b','shifts.close.request','Đề nghị chốt ca',1,'2026-12-02 05:49:17.568727','2026-12-02 05:49:17.568727'),('01a2354c-d581-7439-96b5-466055730a00','shifts.close','Xác nhận và chốt ca',1,'2026-12-02 05:49:17.569279','2026-12-02 05:49:17.569279'),('01a2354c-d581-7d3b-96b5-46605661e4e0','opening-balances.manage','Nhập và ghi sổ tồn đầu',1,'2026-12-02 05:49:17.569843','2026-12-02 05:49:17.569843'),('01a2354c-d582-759d-a5a3-eaa93e11e2cb','reports.view','Xem báo cáo tại điểm',1,'2026-12-02 05:49:17.570369','2026-12-02 05:49:17.570369'),('01a2354c-d582-7f2f-a5a3-eaa93e2ef121','payments.view','Xem tiền và công nợ',1,'2026-12-02 05:49:17.570965','2026-12-02 05:49:17.570965'),('01a2354c-d583-7916-9282-88bcb0394f37','payments.receive','Ghi nhận thu tiền',1,'2026-12-02 05:49:17.571585','2026-12-02 05:49:17.571585'),('01a2354c-d584-7312-83e2-5324a932d571','payments.correct','Sửa phiếu thu theo quy trình',1,'2026-12-02 05:49:17.572210','2026-12-02 05:49:17.572210'),('01a2354c-d584-7c41-83e2-5324a94bb2e2','refund.approve','Duyệt hồ sơ hoàn tiền',1,'2026-12-02 05:49:17.572783','2026-12-02 05:49:17.572783'),('01a2354c-d585-74ed-92ee-3fa11c7bade6','refund.pay','Chi hoàn tiền',1,'2026-12-02 05:49:17.573325','2026-12-02 05:49:17.573325'),('01a2354c-d585-7d58-92ee-3fa11d3c6f1a','cash.handover','Bàn giao quỹ',1,'2026-12-02 05:49:17.573851','2026-12-02 05:49:17.573851');
+INSERT INTO `permissions` VALUES ('01a2354c-d55f-7ed0-8d62-1f21d879bfb5','catalog.manage','Quản lý danh mục',0,'2026-12-02 05:49:17.536635','2026-12-02 05:49:17.536635'),('01a2354c-d564-731e-8e85-ded7f5a2d819','suppliers.manage','Quản lý nhà cung cấp',0,'2026-12-02 05:49:17.540260','2026-12-02 05:49:17.540260'),('01a2354c-d565-70f1-b5c4-d10216c09f0b','customers.manage','Quản lý khách hàng',0,'2026-12-02 05:49:17.541084','2026-12-02 05:49:17.541084'),('01a2354c-d567-7497-95c3-bd52015b6f58','identity.manage','Quản lý tài khoản, vai trò và điểm',0,'2026-12-02 05:49:17.543353','2026-12-02 05:49:17.543353'),('01a2354c-d568-7370-8b0a-635a7d627e61','stock.market.view','Tra cứu tồn toàn chợ',0,'2026-12-02 05:49:17.544242','2026-12-02 05:49:17.544242'),('01a2354c-d568-7e3d-8b0a-635a7dd1c540','periods.manage','Quản lý kỳ ca toàn chợ',0,'2026-12-02 05:49:17.544929','2026-12-02 05:49:17.544929'),('01a2354c-d569-7887-814b-e6cb7a4a7131','catalog.view','Xem danh mục',1,'2026-12-02 05:49:17.545552','2026-12-02 05:49:17.545552'),('01a2354c-d56a-71c2-846b-99333b1b5ef4','suppliers.view','Xem nhà cung cấp',1,'2026-12-02 05:49:17.546130','2026-12-02 05:49:17.546130'),('01a2354c-d56a-79b2-846b-99333bf713f5','customers.view','Xem khách hàng',1,'2026-12-02 05:49:17.546620','2026-12-02 05:49:17.546620'),('01a2354c-d56b-719d-97d9-f3661e16c6a6','customers.create','Tạo khách hàng',1,'2026-12-02 05:49:17.547118','2026-12-02 05:49:17.547118'),('01a2354c-d56b-7f4f-97d9-f3661f0c740d','costs.view','Xem giá vốn và lãi gộp',1,'2026-12-02 05:49:17.547986','2026-12-02 05:49:17.547986'),('01a2354c-d56c-78a7-b308-a1ef6322dd8c','costs.manage','Nhập và sửa giá vốn',1,'2026-12-02 05:49:17.548567','2026-12-02 05:49:17.548567'),('01a2354c-d56d-78b4-ad86-528f5bdf0c05','notifications.view','Xem thông báo',1,'2026-12-02 05:49:17.549665','2026-12-02 05:49:17.549665'),('01a2354c-d56e-7bef-8042-d7ffcac9fd96','stock.view','Xem tồn tại điểm',1,'2026-12-02 05:49:17.550774','2026-12-02 05:49:17.550774'),('01a2354c-d56f-77ef-b4ea-14ee68318cca','purchase-plans.view','Xem phiếu nhập dự kiến',1,'2026-12-02 05:49:17.551517','2026-12-02 05:49:17.551517'),('01a2354c-d570-7164-bfda-f53e2dd74105','purchase-plans.manage','Lập và sửa phiếu nhập dự kiến',1,'2026-12-02 05:49:17.552104','2026-12-02 05:49:17.552104'),('01a2354c-d570-7aa7-bfda-f53e2e9f4501','goods-receipts.view','Xem phiếu thực nhận',1,'2026-12-02 05:49:17.552683','2026-12-02 05:49:17.552683'),('01a2354c-d571-7297-bf9d-6df201f63c0f','goods-receipts.create','Xác nhận thực nhận hàng',1,'2026-12-02 05:49:17.553177','2026-12-02 05:49:17.553177'),('01a2354c-d571-7a72-bf9d-6df202f19188','sales.view','Xem đơn bán',1,'2026-12-02 05:49:17.553665','2026-12-02 05:49:17.553665'),('01a2354c-d572-727e-9c69-26b054c7ea45','sales.create','Bán hàng',1,'2026-12-02 05:49:17.554171','2026-12-02 05:49:17.554171'),('01a2354c-d572-7a87-9c69-26b05546b06a','sales.reverse','Đảo đơn bán nhập sai',1,'2026-12-02 05:49:17.554671','2026-12-02 05:49:17.554671'),('01a2354c-d573-72a3-90fe-3a2036f322f4','sales.return','Lập phiếu trả hàng',1,'2026-12-02 05:49:17.555186','2026-12-02 05:49:17.555186'),('01a2354c-d573-7ea3-90fe-3a2037376f0e','hold.create','Tạm giữ hàng',1,'2026-12-02 05:49:17.555941','2026-12-02 05:49:17.555941'),('01a2354c-d574-7e10-95c0-e470cf30a0a8','hold.release','Giải tỏa hàng tạm giữ',1,'2026-12-02 05:49:17.556917','2026-12-02 05:49:17.556917'),('01a2354c-d577-7d02-a91f-f57863205bad','wastage.create','Ghi nhận hao hụt',1,'2026-12-02 05:49:17.559880','2026-12-02 05:49:17.559880'),('01a2354c-d57a-75a1-b3b1-265479929fc8','transfers.view','Xem điều chuyển',1,'2026-12-02 05:49:17.562447','2026-12-02 05:49:17.562447'),('01a2354c-d57b-7608-b55e-dafdc247d5b4','transfers.create','Lập và xuất điều chuyển',1,'2026-12-02 05:49:17.563401','2026-12-02 05:49:17.563401'),('01a2354c-d57b-7e20-b55e-dafdc2e10fd3','transfers.receive','Nhận điều chuyển',1,'2026-12-02 05:49:17.563897','2026-12-02 05:49:17.563897'),('01a2354c-d57c-76a3-828d-cb046da3902e','transfers.reconcile','Đối soát chênh lệch điều chuyển',1,'2026-12-02 05:49:17.564432','2026-12-02 05:49:17.564432'),('01a2354c-d57c-7f68-828d-cb046e7654f0','inventory.count','Lập kiểm kê',1,'2026-12-02 05:49:17.564977','2026-12-02 05:49:17.564977'),('01a2354c-d57d-7be7-b723-de47a2c0e3ab','inventory.adjust','Điều chỉnh kho',1,'2026-12-02 05:49:17.565782','2026-12-02 05:49:17.565782'),('01a2354c-d57f-7466-9573-cb06b1899132','shifts.view','Xem ca làm',1,'2026-12-02 05:49:17.567322','2026-12-02 05:49:17.567322'),('01a2354c-d57f-7f4f-9573-cb06b24b4421','shifts.open','Mở ca',1,'2026-12-02 05:49:17.567977','2026-12-02 05:49:17.567977'),('01a2354c-d580-7b3f-b3c6-fa711be08d6b','shifts.close.request','Đề nghị chốt ca',1,'2026-12-02 05:49:17.568727','2026-12-02 05:49:17.568727'),('01a2354c-d581-7439-96b5-466055730a00','shifts.close','Xác nhận và chốt ca',1,'2026-12-02 05:49:17.569279','2026-12-02 05:49:17.569279'),('01a2354c-d581-7d3b-96b5-46605661e4e0','opening-balances.manage','Nhập và ghi sổ tồn đầu',1,'2026-12-02 05:49:17.569843','2026-12-02 05:49:17.569843'),('01a2354c-d582-759d-a5a3-eaa93e11e2cb','reports.view','Xem báo cáo tại điểm',1,'2026-12-02 05:49:17.570369','2026-12-02 05:49:17.570369'),('01a2354c-d582-7f2f-a5a3-eaa93e2ef121','payments.view','Xem tiền và công nợ',1,'2026-12-02 05:49:17.570965','2026-12-02 05:49:17.570965'),('01a2354c-d583-7916-9282-88bcb0394f37','payments.receive','Ghi nhận thu tiền',1,'2026-12-02 05:49:17.571585','2026-12-02 05:49:17.571585'),('01a2354c-d584-7312-83e2-5324a932d571','payments.correct','Sửa phiếu thu theo quy trình',1,'2026-12-02 05:49:17.572210','2026-12-02 05:49:17.572210'),('01a2354c-d584-7c41-83e2-5324a94bb2e2','refund.approve','Duyệt hồ sơ hoàn tiền',1,'2026-12-02 05:49:17.572783','2026-12-02 05:49:17.572783'),('01a2354c-d585-74ed-92ee-3fa11c7bade6','refund.pay','Chi hoàn tiền',1,'2026-12-02 05:49:17.573325','2026-12-02 05:49:17.573325'),('01a2354c-d585-7d58-92ee-3fa11d3c6f1a','cash.handover','Bàn giao quỹ',1,'2026-12-02 05:49:17.573851','2026-12-02 05:49:17.573851'),('01a23cd7-a890-78f1-822f-8a113619365c','payments.cutover.manage','Chuẩn bị chuyển sổ tiền và công nợ',1,'2026-12-03 16:58:16.082184','2026-12-03 16:58:16.082184'),('01a23cd7-a897-746a-a509-b5a309a4e6c9','receivables.initialize','Đối chiếu và nhập công nợ đầu',1,'2026-12-03 16:58:16.087331','2026-12-03 16:58:16.087331'),('01a23cd7-a898-7bbe-b755-ba817a3eb90b','receivables.adjust','Điều chỉnh công nợ có chứng từ',1,'2026-12-03 16:58:16.088783','2026-12-03 16:58:16.088783'),('01a23cd7-a89a-708f-b0af-648352a19b70','cash.view','Xem quỹ tiền mặt',1,'2026-12-03 16:58:16.090074','2026-12-03 16:58:16.090074'),('01a23cd7-a89b-7400-9189-0731a0a23d06','cash.sources.confirm','Xác nhận thực nhận nguồn quỹ',1,'2026-12-03 16:58:16.091289','2026-12-03 16:58:16.091289'),('01a23cd7-a89c-7506-96a3-5d7f2120f9d6','cash.sessions.open','Xác nhận tiền đầu ca',1,'2026-12-03 16:58:16.092351','2026-12-03 16:58:16.092351'),('01a23cd7-a89d-74ac-af8e-880325209cf4','cash.sessions.fund','Nhận cấp thêm quỹ trong ca',1,'2026-12-03 16:58:16.093334','2026-12-03 16:58:16.093334'),('01a23cd7-a89e-74d9-b06c-6464327db928','cash.count','Nhập và trình kiểm đếm quỹ',1,'2026-12-03 16:58:16.094341','2026-12-03 16:58:16.094341'),('01a23cd7-a89f-73b2-88c5-9b1f237c533e','cash.count.approve','Duyệt kiểm đếm và chênh lệch quỹ',1,'2026-12-03 16:58:16.095266','2026-12-03 16:58:16.095266'),('01a23cd7-a8a0-73db-a753-1dd64deba0b6','cash.remit','Giao nhận nộp tiền giữa ca',1,'2026-12-03 16:58:16.096285','2026-12-03 16:58:16.096285'),('01a23cd7-a8a1-76f5-b73b-1f0138c8da76','cash.handover.resolve','Xử lý trách nhiệm bàn giao thiếu',1,'2026-12-03 16:58:16.097481','2026-12-03 16:58:16.097481');
 /*!40000 ALTER TABLE `permissions` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -1540,6 +2502,461 @@ INSERT INTO `reasons` VALUES ('01a2354c-e107-7087-9b70-ecf82748662e','DEMO_HU_HO
 UNLOCK TABLES;
 
 --
+-- Table structure for table `receipt_components`
+--
+
+DROP TABLE IF EXISTS `receipt_components`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `receipt_components` (
+  `id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `receipt_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `receipt_kind` varchar(24) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `sale_kind_context` varchar(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `kind` varchar(24) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `amount` decimal(20,0) NOT NULL,
+  `created_at` timestamp(6) NULL DEFAULT NULL,
+  `updated_at` timestamp(6) NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `receipt_components_kind_unique` (`receipt_id`,`kind`),
+  UNIQUE KEY `components_correction_scope_unique` (`id`,`receipt_id`,`kind`),
+  KEY `receipt_components_header_fk` (`receipt_id`,`receipt_kind`,`sale_kind_context`),
+  CONSTRAINT `receipt_components_header_fk` FOREIGN KEY (`receipt_id`, `receipt_kind`, `sale_kind_context`) REFERENCES `payment_receipts` (`id`, `kind`, `sale_kind_context`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `receipt_components_kind_check` CHECK (((`amount` > 0) and (((`kind` = _ascii'CURRENT_SALE') and (`receipt_kind` = _ascii'CHECKOUT') and (`sale_kind_context` in (_ascii'RETAIL',_ascii'WHOLESALE'))) or ((`kind` = _ascii'DEBT_COLLECTION') and (((`receipt_kind` = _ascii'CHECKOUT') and (`sale_kind_context` = _ascii'WHOLESALE')) or ((`receipt_kind` = _ascii'DEBT_COLLECTION') and (`sale_kind_context` = _ascii'NONE')))))))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `receipt_components`
+--
+
+LOCK TABLES `receipt_components` WRITE;
+/*!40000 ALTER TABLE `receipt_components` DISABLE KEYS */;
+/*!40000 ALTER TABLE `receipt_components` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `receivable_adjustments`
+--
+
+DROP TABLE IF EXISTS `receivable_adjustments`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `receivable_adjustments` (
+  `id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `code` varchar(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `account_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `customer_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `site_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `shift_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `business_period_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `signed_amount` decimal(20,0) NOT NULL,
+  `reason` text NOT NULL,
+  `source_reference` text NOT NULL,
+  `approver_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `approved_at` datetime(6) NOT NULL,
+  `status` varchar(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'POSTING',
+  `posted_by` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `posted_at` datetime(6) NOT NULL,
+  `request_result_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `created_at` timestamp(6) NULL DEFAULT NULL,
+  `updated_at` timestamp(6) NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `receivable_adjustments_site_code_unique` (`site_id`,`code`),
+  UNIQUE KEY `receivable_adjustments_scope_unique` (`id`,`account_id`,`customer_id`,`site_id`),
+  KEY `receivable_adjustments_account_fk` (`account_id`,`customer_id`,`site_id`),
+  KEY `receivable_adjustments_shift_fk` (`site_id`,`shift_id`,`business_period_id`),
+  KEY `receivable_adjustments_approver_id_fk` (`approver_id`),
+  KEY `receivable_adjustments_posted_by_fk` (`posted_by`),
+  KEY `receivable_adjustments_request_result_id_fk` (`request_result_id`),
+  CONSTRAINT `receivable_adjustments_account_fk` FOREIGN KEY (`account_id`, `customer_id`, `site_id`) REFERENCES `customer_site_accounts` (`id`, `customer_id`, `site_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `receivable_adjustments_approver_id_fk` FOREIGN KEY (`approver_id`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `receivable_adjustments_posted_by_fk` FOREIGN KEY (`posted_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `receivable_adjustments_request_result_id_fk` FOREIGN KEY (`request_result_id`) REFERENCES `request_results` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `receivable_adjustments_shift_fk` FOREIGN KEY (`site_id`, `shift_id`, `business_period_id`) REFERENCES `shifts` (`site_id`, `id`, `business_period_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `receivable_adjustments_values_check` CHECK (((`signed_amount` <> 0) and (`status` in (_utf8mb4'POSTING',_utf8mb4'POSTED')) and (char_length(trim(`code`)) > 0) and (char_length(trim(`reason`)) > 0) and (char_length(trim(`source_reference`)) > 0)))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `receivable_adjustments`
+--
+
+LOCK TABLES `receivable_adjustments` WRITE;
+/*!40000 ALTER TABLE `receivable_adjustments` DISABLE KEYS */;
+/*!40000 ALTER TABLE `receivable_adjustments` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `receivable_cutover_batches`
+--
+
+DROP TABLE IF EXISTS `receivable_cutover_batches`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `receivable_cutover_batches` (
+  `id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `site_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `code` varchar(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `state` varchar(24) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'PREPARING',
+  `version` int unsigned NOT NULL DEFAULT '1',
+  `proposed_cutoff_at` datetime(6) DEFAULT NULL,
+  `final_cutoff_at` datetime(6) DEFAULT NULL,
+  `frozen_at` datetime(6) DEFAULT NULL,
+  `activated_at` datetime(6) DEFAULT NULL,
+  `cancelled_at` datetime(6) DEFAULT NULL,
+  `legacy_shift_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `legacy_business_period_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `legacy_close_snapshot_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `activation_epoch_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `legacy_basis_fingerprint` varchar(64) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `source_note` text NOT NULL,
+  `created_by` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `frozen_by` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `activated_by` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `cancelled_by` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `effective_business_period_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `cancellation_reason` text,
+  `created_at` timestamp(6) NULL DEFAULT NULL,
+  `updated_at` timestamp(6) NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `cutover_site_code_unique` (`site_id`,`code`),
+  UNIQUE KEY `cutover_site_scope_unique` (`id`,`site_id`),
+  UNIQUE KEY `cutover_epoch_scope_unique` (`id`,`site_id`,`activation_epoch_id`),
+  KEY `receivable_cutover_batches_created_by_fk` (`created_by`),
+  KEY `receivable_cutover_batches_frozen_by_fk` (`frozen_by`),
+  KEY `receivable_cutover_batches_activated_by_fk` (`activated_by`),
+  KEY `receivable_cutover_batches_cancelled_by_fk` (`cancelled_by`),
+  KEY `receivable_cutover_batches_effective_business_period_id_fk` (`effective_business_period_id`),
+  KEY `cutover_legacy_shift_fk` (`site_id`,`legacy_shift_id`,`legacy_business_period_id`),
+  KEY `cutover_legacy_snapshot_fk` (`legacy_close_snapshot_id`,`site_id`,`legacy_shift_id`,`legacy_business_period_id`),
+  CONSTRAINT `cutover_legacy_shift_fk` FOREIGN KEY (`site_id`, `legacy_shift_id`, `legacy_business_period_id`) REFERENCES `shifts` (`site_id`, `id`, `business_period_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `cutover_legacy_snapshot_fk` FOREIGN KEY (`legacy_close_snapshot_id`, `site_id`, `legacy_shift_id`, `legacy_business_period_id`) REFERENCES `shift_close_snapshots` (`id`, `site_id`, `shift_id`, `business_period_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `receivable_cutover_batches_activated_by_fk` FOREIGN KEY (`activated_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `receivable_cutover_batches_cancelled_by_fk` FOREIGN KEY (`cancelled_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `receivable_cutover_batches_created_by_fk` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `receivable_cutover_batches_effective_business_period_id_fk` FOREIGN KEY (`effective_business_period_id`) REFERENCES `business_periods` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `receivable_cutover_batches_frozen_by_fk` FOREIGN KEY (`frozen_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `receivable_cutover_batches_site_id_fk` FOREIGN KEY (`site_id`) REFERENCES `sites` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `cutover_activation_check` CHECK ((((`state` = _ascii'ACTIVE') and (`activation_epoch_id` is not null) and (`activated_by` is not null) and (`activated_at` is not null) and (`effective_business_period_id` is not null)) or ((`state` <> _ascii'ACTIVE') and (`activation_epoch_id` is null) and (`activated_by` is null) and (`activated_at` is null) and (`effective_business_period_id` is null)))),
+  CONSTRAINT `cutover_cancel_check` CHECK ((((`state` = _utf8mb4'CANCELLED') and (`cancelled_by` is not null) and (`cancelled_at` is not null) and (`cancellation_reason` is not null) and (char_length(trim(`cancellation_reason`)) > 0)) or ((`state` <> _utf8mb4'CANCELLED') and (`cancelled_by` is null) and (`cancelled_at` is null) and (`cancellation_reason` is null)))),
+  CONSTRAINT `cutover_freeze_check` CHECK ((((`state` in (_ascii'PREPARING',_ascii'CANCELLED')) and (`final_cutoff_at` is null) and (`legacy_shift_id` is null) and (`legacy_business_period_id` is null) and (`legacy_close_snapshot_id` is null) and (`legacy_basis_fingerprint` is null) and (`frozen_by` is null) and (`frozen_at` is null)) or ((`state` in (_ascii'LEGACY_FROZEN',_ascii'ACTIVE')) and (`final_cutoff_at` is not null) and (`legacy_shift_id` is not null) and (`legacy_business_period_id` is not null) and (`legacy_close_snapshot_id` is not null) and (`legacy_basis_fingerprint` is not null) and regexp_like(`legacy_basis_fingerprint`,_ascii'^[0-9a-f]{64}$') and (`frozen_by` is not null) and (`frozen_at` is not null)))),
+  CONSTRAINT `cutover_values_check` CHECK (((`version` >= 1) and (char_length(trim(`code`)) > 0) and (char_length(trim(`source_note`)) > 0) and (`state` in (_ascii'PREPARING',_ascii'LEGACY_FROZEN',_ascii'ACTIVE',_ascii'CANCELLED'))))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `receivable_cutover_batches`
+--
+
+LOCK TABLES `receivable_cutover_batches` WRITE;
+/*!40000 ALTER TABLE `receivable_cutover_batches` DISABLE KEYS */;
+/*!40000 ALTER TABLE `receivable_cutover_batches` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `receivable_entries`
+--
+
+DROP TABLE IF EXISTS `receivable_entries`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `receivable_entries` (
+  `id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `account_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `customer_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `site_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `sequence` bigint unsigned NOT NULL,
+  `entry_type` varchar(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `signed_amount` decimal(20,0) NOT NULL,
+  `balance_before` decimal(20,0) NOT NULL,
+  `balance_after` decimal(20,0) NOT NULL,
+  `source_type` varchar(48) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `source_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `source_leg` varchar(48) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `opening_receivable_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `receivable_adjustment_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `actor_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `shift_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `business_period_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `posted_at` datetime(6) NOT NULL,
+  `reversal_of_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `created_at` timestamp(6) NULL DEFAULT NULL,
+  `updated_at` timestamp(6) NULL DEFAULT NULL,
+  `sale_settlement_snapshot_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `payment_receipt_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `settlement_correction_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `settlement_correction_effect_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `correction_effect_no` int unsigned DEFAULT NULL,
+  `return_financial_resolution_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `receivable_entries_sequence_unique` (`account_id`,`sequence`),
+  UNIQUE KEY `receivable_entries_source_leg_unique` (`source_type`,`source_id`,`source_leg`),
+  UNIQUE KEY `receivable_entries_scope_unique` (`id`,`account_id`,`customer_id`,`site_id`),
+  UNIQUE KEY `entries_settlement_backref_unique` (`id`,`sale_settlement_snapshot_id`,`account_id`,`customer_id`,`site_id`,`shift_id`,`business_period_id`),
+  UNIQUE KEY `entries_receipt_backref_unique` (`id`,`payment_receipt_id`,`account_id`,`customer_id`,`site_id`,`shift_id`,`business_period_id`),
+  UNIQUE KEY `entries_correction_backref_unique` (`id`,`settlement_correction_effect_id`,`settlement_correction_id`,`correction_effect_no`,`account_id`,`customer_id`,`site_id`,`shift_id`,`business_period_id`),
+  UNIQUE KEY `entries_correction_effect_unique` (`settlement_correction_effect_id`),
+  UNIQUE KEY `m10_u20` (`id`,`return_financial_resolution_id`,`account_id`,`customer_id`,`site_id`,`shift_id`,`business_period_id`,`signed_amount`,`actor_id`),
+  KEY `receivable_entries_account_fk` (`account_id`,`customer_id`,`site_id`),
+  KEY `receivable_entries_actor_id_fk` (`actor_id`),
+  KEY `receivable_entries_shift_fk` (`site_id`,`shift_id`,`business_period_id`),
+  KEY `receivable_entries_opening_fk` (`opening_receivable_id`,`account_id`,`customer_id`,`site_id`),
+  KEY `receivable_entries_adjustment_fk` (`receivable_adjustment_id`,`account_id`,`customer_id`,`site_id`),
+  KEY `receivable_entries_reversal_fk` (`reversal_of_id`,`account_id`,`customer_id`,`site_id`),
+  KEY `entries_settlement_source_index` (`sale_settlement_snapshot_id`,`account_id`,`customer_id`,`site_id`,`shift_id`,`business_period_id`),
+  KEY `entries_receipt_source_index` (`payment_receipt_id`,`account_id`,`customer_id`,`site_id`,`shift_id`,`business_period_id`),
+  KEY `entries_correction_effect_index` (`settlement_correction_effect_id`,`settlement_correction_id`,`correction_effect_no`,`account_id`,`customer_id`,`site_id`,`shift_id`,`business_period_id`),
+  KEY `m10_i33` (`return_financial_resolution_id`,`account_id`,`customer_id`,`site_id`,`shift_id`,`business_period_id`,`signed_amount`,`actor_id`),
+  CONSTRAINT `entries_correction_effect_fk` FOREIGN KEY (`settlement_correction_effect_id`, `settlement_correction_id`, `correction_effect_no`, `account_id`, `customer_id`, `site_id`, `shift_id`, `business_period_id`) REFERENCES `settlement_correction_account_effects` (`id`, `correction_id`, `line_no`, `account_id`, `customer_id`, `site_id`, `posting_shift_id`, `posting_period_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `entries_receipt_source_fk` FOREIGN KEY (`payment_receipt_id`, `account_id`, `customer_id`, `site_id`, `shift_id`, `business_period_id`) REFERENCES `payment_receipts` (`id`, `account_id`, `customer_id`, `site_id`, `shift_id`, `business_period_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `entries_settlement_source_fk` FOREIGN KEY (`sale_settlement_snapshot_id`, `account_id`, `customer_id`, `site_id`, `shift_id`, `business_period_id`) REFERENCES `sale_settlement_snapshots` (`id`, `account_id`, `customer_id`, `site_id`, `shift_id`, `business_period_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m10_fk33` FOREIGN KEY (`return_financial_resolution_id`, `account_id`, `customer_id`, `site_id`, `shift_id`, `business_period_id`, `signed_amount`, `actor_id`) REFERENCES `return_financial_resolutions` (`id`, `account_id`, `customer_id`, `site_id`, `posting_shift_id`, `posting_period_id`, `debt_signed_amount`, `approved_by`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `receivable_entries_account_fk` FOREIGN KEY (`account_id`, `customer_id`, `site_id`) REFERENCES `customer_site_accounts` (`id`, `customer_id`, `site_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `receivable_entries_actor_id_fk` FOREIGN KEY (`actor_id`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `receivable_entries_adjustment_fk` FOREIGN KEY (`receivable_adjustment_id`, `account_id`, `customer_id`, `site_id`) REFERENCES `receivable_adjustments` (`id`, `account_id`, `customer_id`, `site_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `receivable_entries_opening_fk` FOREIGN KEY (`opening_receivable_id`, `account_id`, `customer_id`, `site_id`) REFERENCES `opening_receivables` (`id`, `account_id`, `customer_id`, `site_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `receivable_entries_reversal_fk` FOREIGN KEY (`reversal_of_id`, `account_id`, `customer_id`, `site_id`) REFERENCES `receivable_entries` (`id`, `account_id`, `customer_id`, `site_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `receivable_entries_shift_fk` FOREIGN KEY (`site_id`, `shift_id`, `business_period_id`) REFERENCES `shifts` (`site_id`, `id`, `business_period_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `receivable_entries_reversal_check` CHECK (((`reversal_of_id` is null) or (`reversal_of_id` <> `id`))),
+  CONSTRAINT `receivable_entries_source_check` CHECK ((((((((`source_type` = _utf8mb4'OPENING_RECEIVABLE') and (`source_leg` = _utf8mb4'OPENING') and (`entry_type` = _utf8mb4'OPENING') and (`opening_receivable_id` is not null) and (`opening_receivable_id` = `source_id`) and (`receivable_adjustment_id` is null) and (`sale_settlement_snapshot_id` is null) and (`payment_receipt_id` is null)) or ((`source_type` = _utf8mb4'RECEIVABLE_ADJUSTMENT') and (`source_leg` = _utf8mb4'ADJUSTMENT') and (`entry_type` = _utf8mb4'ADJUSTMENT') and (`receivable_adjustment_id` is not null) and (`receivable_adjustment_id` = `source_id`) and (`opening_receivable_id` is null) and (`sale_settlement_snapshot_id` is null) and (`payment_receipt_id` is null)) or ((`source_type` = _utf8mb4'SALE_SETTLEMENT_SNAPSHOT') and (`source_leg` = _utf8mb4'SALE_CREDIT') and (`entry_type` = _utf8mb4'SALE_CREDIT') and (`sale_settlement_snapshot_id` is not null) and (`sale_settlement_snapshot_id` = `source_id`) and (`opening_receivable_id` is null) and (`receivable_adjustment_id` is null) and (`payment_receipt_id` is null) and (`reversal_of_id` is null)) or ((`source_type` = _utf8mb4'PAYMENT_RECEIPT') and (`source_leg` = _utf8mb4'DEBT_COLLECTION') and (`entry_type` = _utf8mb4'DEBT_COLLECTION') and (`payment_receipt_id` is not null) and (`payment_receipt_id` = `source_id`) and (`opening_receivable_id` is null) and (`receivable_adjustment_id` is null) and (`sale_settlement_snapshot_id` is null) and (`reversal_of_id` is null))) and (`settlement_correction_id` is null) and (`settlement_correction_effect_id` is null) and (`correction_effect_no` is null)) or ((`source_type` = _utf8mb4'SETTLEMENT_CORRECTION') and (`entry_type` = _utf8mb4'CORRECTION') and (`settlement_correction_id` is not null) and (`settlement_correction_effect_id` is not null) and (`correction_effect_no` is not null) and (`correction_effect_no` >= 1) and (`source_id` = `settlement_correction_id`) and (`source_leg` = concat(_utf8mb4'ACCOUNT_EFFECT:',`correction_effect_no`)) and (`signed_amount` <> 0) and (`opening_receivable_id` is null) and (`receivable_adjustment_id` is null) and (`sale_settlement_snapshot_id` is null) and (`payment_receipt_id` is null) and (`reversal_of_id` is null))) and (`return_financial_resolution_id` is null)) or ((`source_type` = _utf8mb4'RETURN_FINANCIAL_RESOLUTION') and (`source_leg` = _utf8mb4'RETURN_DEBT_CANCEL') and (`entry_type` = _utf8mb4'RETURN_DEBT_CANCEL') and (`return_financial_resolution_id` is not null) and (`source_id` = `return_financial_resolution_id`) and (`signed_amount` < 0) and (`opening_receivable_id` is null) and (`receivable_adjustment_id` is null) and (`sale_settlement_snapshot_id` is null) and (`payment_receipt_id` is null) and (`settlement_correction_id` is null) and (`settlement_correction_effect_id` is null) and (`correction_effect_no` is null) and (`reversal_of_id` is null)))),
+  CONSTRAINT `receivable_entries_values_check` CHECK (((`sequence` >= 1) and (`balance_before` >= 0) and (`balance_after` >= 0) and (`balance_after` = (`balance_before` + `signed_amount`)) and (((`entry_type` = _ascii'OPENING') and (`signed_amount` >= 0) and (`shift_id` is null) and (`business_period_id` is null)) or ((`entry_type` = _ascii'ADJUSTMENT') and (`signed_amount` <> 0) and (`shift_id` is not null) and (`business_period_id` is not null)) or ((`entry_type` = _ascii'SALE_CREDIT') and (`signed_amount` > 0) and (`shift_id` is not null) and (`business_period_id` is not null)) or ((`entry_type` = _ascii'DEBT_COLLECTION') and (`signed_amount` < 0) and (`shift_id` is not null) and (`business_period_id` is not null)) or ((`entry_type` = _ascii'CORRECTION') and (`signed_amount` <> 0) and (`shift_id` is not null) and (`business_period_id` is not null)) or ((`entry_type` = _ascii'RETURN_DEBT_CANCEL') and (`signed_amount` < 0) and (`shift_id` is not null) and (`business_period_id` is not null)))))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `receivable_entries`
+--
+
+LOCK TABLES `receivable_entries` WRITE;
+/*!40000 ALTER TABLE `receivable_entries` DISABLE KEYS */;
+/*!40000 ALTER TABLE `receivable_entries` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `refund_obligations`
+--
+
+DROP TABLE IF EXISTS `refund_obligations`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `refund_obligations` (
+  `id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `source_type` varchar(24) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'CORRECTION',
+  `receipt_kind` varchar(24) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `source_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `correction_refund_source_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `site_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `approved_by` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `request_result_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `sale_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `customer_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `beneficiary_kind` varchar(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `beneficiary_key` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
+  `recipient_reference` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL,
+  `approved_amount` decimal(20,0) NOT NULL,
+  `paid_amount` decimal(20,0) NOT NULL DEFAULT '0',
+  `remaining_amount` decimal(20,0) NOT NULL,
+  `reserved_amount` decimal(20,0) NOT NULL DEFAULT '0',
+  `version` int unsigned NOT NULL DEFAULT '1',
+  `status` varchar(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'APPROVED_PENDING_PAYOUT',
+  `approved_at` datetime(6) NOT NULL,
+  `created_at` timestamp(6) NULL DEFAULT NULL,
+  `updated_at` timestamp(6) NULL DEFAULT NULL,
+  `settlement_correction_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `return_financial_resolution_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `robl_source_unique` (`source_type`,`source_id`),
+  UNIQUE KEY `m10_u18` (`id`,`site_id`,`beneficiary_kind`,`beneficiary_key`),
+  UNIQUE KEY `robl_refund_source_unique` (`correction_refund_source_id`),
+  UNIQUE KEY `m10_u17` (`return_financial_resolution_id`),
+  UNIQUE KEY `m10_u19` (`id`,`return_financial_resolution_id`,`sale_id`,`site_id`,`beneficiary_kind`,`beneficiary_key`,`approved_amount`),
+  KEY `robl_customer_fk` (`customer_id`),
+  KEY `m10_i27` (`correction_refund_source_id`,`settlement_correction_id`,`site_id`,`beneficiary_kind`,`beneficiary_key`,`approved_amount`),
+  KEY `m10_i28` (`settlement_correction_id`,`site_id`,`receipt_kind`),
+  KEY `m10_i29` (`settlement_correction_id`,`sale_id`,`site_id`),
+  KEY `m10_i30` (`settlement_correction_id`,`site_id`,`approved_by`,`request_result_id`),
+  KEY `m10_i31` (`return_financial_resolution_id`,`sale_id`,`site_id`,`beneficiary_kind`,`beneficiary_key`,`approved_amount`),
+  KEY `m10_i32` (`return_financial_resolution_id`,`site_id`,`approved_by`,`request_result_id`),
+  CONSTRAINT `m10_fk27` FOREIGN KEY (`correction_refund_source_id`, `settlement_correction_id`, `site_id`, `beneficiary_kind`, `beneficiary_key`, `approved_amount`) REFERENCES `correction_refund_sources` (`id`, `correction_id`, `site_id`, `beneficiary_kind`, `beneficiary_key`, `amount`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m10_fk28` FOREIGN KEY (`settlement_correction_id`, `site_id`, `receipt_kind`) REFERENCES `settlement_corrections` (`id`, `site_id`, `receipt_kind`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m10_fk29` FOREIGN KEY (`settlement_correction_id`, `sale_id`, `site_id`) REFERENCES `settlement_corrections` (`id`, `sale_id`, `site_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m10_fk30` FOREIGN KEY (`settlement_correction_id`, `site_id`, `approved_by`, `request_result_id`) REFERENCES `settlement_corrections` (`id`, `site_id`, `approved_by`, `approve_request_result_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m10_fk31` FOREIGN KEY (`return_financial_resolution_id`, `sale_id`, `site_id`, `beneficiary_kind`, `beneficiary_key`, `approved_amount`) REFERENCES `return_financial_resolutions` (`id`, `sale_id`, `site_id`, `beneficiary_kind`, `beneficiary_key`, `refund_amount`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m10_fk32` FOREIGN KEY (`return_financial_resolution_id`, `site_id`, `approved_by`, `request_result_id`) REFERENCES `return_financial_resolutions` (`id`, `site_id`, `approved_by`, `approve_request_result_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `robl_customer_fk` FOREIGN KEY (`customer_id`) REFERENCES `customers` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `robl_values_check` CHECK (((`approved_amount` > 0) and (`paid_amount` >= 0) and (`remaining_amount` >= 0) and (`approved_amount` = (`paid_amount` + `remaining_amount`)) and (`reserved_amount` >= 0) and (`reserved_amount` <= `remaining_amount`) and (`version` >= 1) and (((`status` = _utf8mb4'APPROVED_PENDING_PAYOUT') and (`paid_amount` = 0) and (`remaining_amount` > 0)) or ((`status` = _utf8mb4'PARTIALLY_PAID') and (`paid_amount` > 0) and (`paid_amount` < `approved_amount`) and (`remaining_amount` > 0)) or ((`status` = _utf8mb4'SETTLED') and (`paid_amount` = `approved_amount`) and (`remaining_amount` = 0) and (`reserved_amount` = 0))) and (((`beneficiary_kind` = _utf8mb4'CUSTOMER') and (`customer_id` is not null) and (`beneficiary_key` = `customer_id`) and (`recipient_reference` is null)) or ((`beneficiary_kind` = _utf8mb4'REFERENCE') and (`customer_id` is null) and (`recipient_reference` is not null) and (char_length(trim(`recipient_reference`)) > 0) and (`beneficiary_key` = `recipient_reference`))) and (((`source_type` = _utf8mb4'CORRECTION') and (`settlement_correction_id` is not null) and (`settlement_correction_id` = `source_id`) and (`correction_refund_source_id` is not null) and (`return_financial_resolution_id` is null) and (`receipt_kind` is not null) and (((`receipt_kind` = _utf8mb4'CHECKOUT') and (`sale_id` is not null)) or ((`receipt_kind` = _utf8mb4'DEBT_COLLECTION') and (`sale_id` is null)))) or ((`source_type` = _utf8mb4'RETURN') and (`return_financial_resolution_id` is not null) and (`return_financial_resolution_id` = `source_id`) and (`sale_id` is not null) and (`settlement_correction_id` is null) and (`correction_refund_source_id` is null) and (`receipt_kind` is null)))))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `refund_obligations`
+--
+
+LOCK TABLES `refund_obligations` WRITE;
+/*!40000 ALTER TABLE `refund_obligations` DISABLE KEYS */;
+/*!40000 ALTER TABLE `refund_obligations` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `refund_payout_intents`
+--
+
+DROP TABLE IF EXISTS `refund_payout_intents`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `refund_payout_intents` (
+  `id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `obligation_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `site_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `cash_session_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `shift_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `business_period_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `cashier_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `created_by` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `create_request_result_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `cancelled_by` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `finalized_by` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `finalize_request_result_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `payout_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `code` varchar(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `status` varchar(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'PENDING_CONFIRMATION',
+  `beneficiary_kind` varchar(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `beneficiary_key` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
+  `recipient_reference` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL,
+  `delivery_reference` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
+  `amount` decimal(20,0) NOT NULL,
+  `created_reserved_before` decimal(20,0) NOT NULL,
+  `created_reserved_after` decimal(20,0) NOT NULL,
+  `finalized_reserved_before` decimal(20,0) DEFAULT NULL,
+  `finalized_reserved_after` decimal(20,0) DEFAULT NULL,
+  `version` int unsigned NOT NULL DEFAULT '1',
+  `created_obligation_version_before` int unsigned NOT NULL,
+  `created_obligation_version_after` int unsigned NOT NULL,
+  `finalized_obligation_version_before` int unsigned DEFAULT NULL,
+  `finalized_obligation_version_after` int unsigned DEFAULT NULL,
+  `confirmed_not_delivered` tinyint(1) DEFAULT NULL,
+  `finalization_reason` text,
+  `finalized_at` datetime(6) DEFAULT NULL,
+  `created_at` timestamp(6) NULL DEFAULT NULL,
+  `updated_at` timestamp(6) NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `m10_u09` (`code`),
+  UNIQUE KEY `m10_u11` (`create_request_result_id`),
+  UNIQUE KEY `m10_u26` (`id`,`obligation_id`,`site_id`,`cash_session_id`,`shift_id`,`business_period_id`,`amount`,`beneficiary_kind`,`beneficiary_key`,`cashier_id`,`delivery_reference`),
+  UNIQUE KEY `m10_u10` (`payout_id`),
+  UNIQUE KEY `m10_u12` (`finalize_request_result_id`),
+  KEY `m10_i14` (`obligation_id`,`site_id`,`beneficiary_kind`,`beneficiary_key`),
+  KEY `m10_i15` (`cash_session_id`,`site_id`,`shift_id`,`business_period_id`),
+  KEY `m10_i16` (`payout_id`,`id`,`obligation_id`,`site_id`,`cash_session_id`,`shift_id`,`business_period_id`,`amount`,`beneficiary_kind`,`beneficiary_key`,`cashier_id`,`delivery_reference`),
+  KEY `m10_i17` (`cashier_id`),
+  KEY `m10_i18` (`created_by`),
+  KEY `m10_i19` (`create_request_result_id`),
+  KEY `m10_i20` (`cancelled_by`),
+  KEY `m10_i21` (`finalized_by`),
+  KEY `m10_i22` (`finalize_request_result_id`),
+  CONSTRAINT `m10_fk14` FOREIGN KEY (`obligation_id`, `site_id`, `beneficiary_kind`, `beneficiary_key`) REFERENCES `refund_obligations` (`id`, `site_id`, `beneficiary_kind`, `beneficiary_key`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m10_fk15` FOREIGN KEY (`cash_session_id`, `site_id`, `shift_id`, `business_period_id`) REFERENCES `cash_sessions` (`id`, `site_id`, `shift_id`, `business_period_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m10_fk16` FOREIGN KEY (`payout_id`, `id`, `obligation_id`, `site_id`, `cash_session_id`, `shift_id`, `business_period_id`, `amount`, `beneficiary_kind`, `beneficiary_key`, `cashier_id`, `delivery_reference`) REFERENCES `refund_payouts` (`id`, `payout_intent_id`, `obligation_id`, `site_id`, `cash_session_id`, `shift_id`, `business_period_id`, `intent_amount`, `beneficiary_kind`, `beneficiary_key`, `cashier_id`, `delivery_reference`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m10_fk17` FOREIGN KEY (`cashier_id`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m10_fk18` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m10_fk19` FOREIGN KEY (`create_request_result_id`) REFERENCES `request_results` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m10_fk20` FOREIGN KEY (`cancelled_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m10_fk21` FOREIGN KEY (`finalized_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m10_fk22` FOREIGN KEY (`finalize_request_result_id`) REFERENCES `request_results` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `rpi_phase_check` CHECK ((((`status` = _utf8mb4'PENDING_CONFIRMATION') and (`version` = 1) and (`finalized_by` is null) and (`finalize_request_result_id` is null) and (`finalized_at` is null) and (`finalized_obligation_version_before` is null) and (`finalized_obligation_version_after` is null) and (`finalized_reserved_before` is null) and (`finalized_reserved_after` is null) and (`payout_id` is null) and (`cancelled_by` is null) and (`confirmed_not_delivered` is null) and (`finalization_reason` is null)) or ((`status` in (_utf8mb4'POSTED',_utf8mb4'CANCELLED')) and (`version` = 2) and (`finalized_by` is not null) and (`finalize_request_result_id` is not null) and (`finalized_at` is not null) and (`finalized_obligation_version_before` is not null) and (`finalized_obligation_version_after` is not null) and (`finalized_reserved_before` is not null) and (`finalized_reserved_after` is not null) and (`finalized_obligation_version_before` >= 1) and (`finalized_obligation_version_before` < 4294967295) and (`finalized_obligation_version_after` = (`finalized_obligation_version_before` + 1)) and (`finalized_reserved_before` >= `amount`) and (`finalized_reserved_after` = (`finalized_reserved_before` - `amount`)) and (((`status` = _utf8mb4'POSTED') and (`payout_id` is not null) and (`finalized_by` = `cashier_id`) and (`cancelled_by` is null) and (`confirmed_not_delivered` is null) and (`finalization_reason` is null)) or ((`status` = _utf8mb4'CANCELLED') and (`payout_id` is null) and (`cancelled_by` is not null) and (`cancelled_by` = `finalized_by`) and (`confirmed_not_delivered` is not null) and (`confirmed_not_delivered` = 1) and (`finalization_reason` is not null) and (char_length(trim(`finalization_reason`)) > 0)))))),
+  CONSTRAINT `rpi_values_check` CHECK (((char_length(trim(`code`)) > 0) and (char_length(trim(`delivery_reference`)) > 0) and (`amount` > 0) and (`created_by` = `cashier_id`) and (`created_obligation_version_before` >= 1) and (`created_obligation_version_before` < 4294967295) and (`created_obligation_version_after` = (`created_obligation_version_before` + 1)) and (`created_reserved_before` >= 0) and (`created_reserved_after` = (`created_reserved_before` + `amount`)) and (`beneficiary_kind` in (_ascii'CUSTOMER',_ascii'REFERENCE')) and (((`beneficiary_kind` = _ascii'CUSTOMER') and (`recipient_reference` is null)) or ((`beneficiary_kind` = _ascii'REFERENCE') and (`recipient_reference` is not null) and (char_length(trim(`recipient_reference`)) > 0) and (`beneficiary_key` = `recipient_reference`)))))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `refund_payout_intents`
+--
+
+LOCK TABLES `refund_payout_intents` WRITE;
+/*!40000 ALTER TABLE `refund_payout_intents` DISABLE KEYS */;
+/*!40000 ALTER TABLE `refund_payout_intents` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `refund_payouts`
+--
+
+DROP TABLE IF EXISTS `refund_payouts`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `refund_payouts` (
+  `id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `obligation_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `payout_intent_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `site_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `cash_session_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `shift_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `business_period_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `cashier_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `request_result_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `cash_event_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `code` varchar(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `status` varchar(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'POSTING',
+  `method` varchar(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `cash_event_type` varchar(24) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `beneficiary_kind` varchar(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `beneficiary_key` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
+  `recipient_reference` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL,
+  `delivery_reference` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
+  `intent_amount` decimal(20,0) NOT NULL,
+  `amount` decimal(20,0) NOT NULL,
+  `cash_signed_amount` decimal(20,0) NOT NULL,
+  `paid_before` decimal(20,0) NOT NULL,
+  `paid_after` decimal(20,0) NOT NULL,
+  `remaining_before` decimal(20,0) NOT NULL,
+  `remaining_after` decimal(20,0) NOT NULL,
+  `reserved_before` decimal(20,0) NOT NULL,
+  `reserved_after` decimal(20,0) NOT NULL,
+  `cash_balance_before` decimal(20,0) NOT NULL,
+  `cash_balance_after` decimal(20,0) NOT NULL,
+  `obligation_version_before` int unsigned NOT NULL,
+  `obligation_version_after` int unsigned NOT NULL,
+  `cash_version_before` int unsigned NOT NULL,
+  `cash_version_after` int unsigned NOT NULL,
+  `cash_sequence_before` bigint unsigned NOT NULL,
+  `cash_sequence_after` bigint unsigned NOT NULL,
+  `remainder_not_delivered` tinyint(1) NOT NULL,
+  `remainder_reason` text,
+  `paid_at` datetime(6) NOT NULL,
+  `posted_at` datetime(6) DEFAULT NULL,
+  `created_at` timestamp(6) NULL DEFAULT NULL,
+  `updated_at` timestamp(6) NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `m10_u13` (`code`),
+  UNIQUE KEY `m10_u14` (`payout_intent_id`),
+  UNIQUE KEY `m10_u16` (`request_result_id`),
+  UNIQUE KEY `m10_u25` (`id`,`payout_intent_id`,`obligation_id`,`site_id`,`cash_session_id`,`shift_id`,`business_period_id`,`intent_amount`,`beneficiary_kind`,`beneficiary_key`,`cashier_id`,`delivery_reference`),
+  UNIQUE KEY `m10_u30` (`id`,`cash_session_id`,`site_id`,`shift_id`,`business_period_id`,`cash_signed_amount`,`cashier_id`),
+  UNIQUE KEY `m10_u15` (`cash_event_id`),
+  KEY `m10_i23` (`payout_intent_id`,`obligation_id`,`site_id`,`cash_session_id`,`shift_id`,`business_period_id`,`intent_amount`,`beneficiary_kind`,`beneficiary_key`,`cashier_id`,`delivery_reference`),
+  KEY `m10_i24` (`cash_event_id`,`id`,`cash_session_id`,`site_id`,`shift_id`,`business_period_id`,`cash_signed_amount`,`cashier_id`,`cash_event_type`),
+  KEY `m10_i25` (`cashier_id`),
+  KEY `m10_i26` (`request_result_id`),
+  CONSTRAINT `m10_fk23` FOREIGN KEY (`payout_intent_id`, `obligation_id`, `site_id`, `cash_session_id`, `shift_id`, `business_period_id`, `intent_amount`, `beneficiary_kind`, `beneficiary_key`, `cashier_id`, `delivery_reference`) REFERENCES `refund_payout_intents` (`id`, `obligation_id`, `site_id`, `cash_session_id`, `shift_id`, `business_period_id`, `amount`, `beneficiary_kind`, `beneficiary_key`, `cashier_id`, `delivery_reference`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m10_fk24` FOREIGN KEY (`cash_event_id`, `id`, `cash_session_id`, `site_id`, `shift_id`, `business_period_id`, `cash_signed_amount`, `cashier_id`, `cash_event_type`) REFERENCES `cash_events` (`id`, `refund_payout_id`, `cash_session_id`, `site_id`, `shift_id`, `business_period_id`, `signed_amount`, `actor_id`, `event_type`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m10_fk25` FOREIGN KEY (`cashier_id`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m10_fk26` FOREIGN KEY (`request_result_id`) REFERENCES `request_results` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `rpay_phase_check` CHECK ((((`status` = _utf8mb4'POSTING') and (`cash_event_id` is null) and (`posted_at` is null)) or ((`status` = _utf8mb4'POSTED') and (`cash_event_id` is not null) and (`posted_at` is not null)))),
+  CONSTRAINT `rpay_values_check` CHECK (((char_length(trim(`code`)) > 0) and (char_length(trim(`delivery_reference`)) > 0) and (`method` = _ascii'CASH') and (`cash_event_type` = _ascii'REFUND_PAYOUT') and (`amount` > 0) and (`amount` <= `intent_amount`) and (`cash_signed_amount` = -(`amount`)) and (`paid_before` >= 0) and (`paid_after` = (`paid_before` + `amount`)) and (`remaining_before` >= `amount`) and (`remaining_after` = (`remaining_before` - `amount`)) and (`reserved_before` >= `intent_amount`) and (`reserved_after` = (`reserved_before` - `intent_amount`)) and (`cash_balance_before` >= `amount`) and (`cash_balance_after` = (`cash_balance_before` - `amount`)) and (`obligation_version_before` >= 1) and (`obligation_version_before` < 4294967295) and (`obligation_version_after` = (`obligation_version_before` + 1)) and (`cash_version_before` >= 1) and (`cash_version_before` < 4294967295) and (`cash_version_after` = (`cash_version_before` + 1)) and (`cash_sequence_before` < 18446744073709551615) and (`cash_sequence_after` > `cash_sequence_before`) and ((`cash_sequence_after` - `cash_sequence_before`) = 1) and (((`amount` = `intent_amount`) and (`remainder_not_delivered` = 0) and (`remainder_reason` is null)) or ((`amount` < `intent_amount`) and (`remainder_not_delivered` = 1) and (`remainder_reason` is not null) and (char_length(trim(`remainder_reason`)) > 0))) and (`beneficiary_kind` in (_ascii'CUSTOMER',_ascii'REFERENCE')) and (((`beneficiary_kind` = _ascii'CUSTOMER') and (`recipient_reference` is null)) or ((`beneficiary_kind` = _ascii'REFERENCE') and (`recipient_reference` is not null) and (char_length(trim(`recipient_reference`)) > 0) and (`beneficiary_key` = `recipient_reference`)))))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `refund_payouts`
+--
+
+LOCK TABLES `refund_payouts` WRITE;
+/*!40000 ALTER TABLE `refund_payouts` DISABLE KEYS */;
+/*!40000 ALTER TABLE `refund_payouts` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `report_exports`
 --
 
@@ -1578,8 +2995,8 @@ CREATE TABLE `report_exports` (
   KEY `report_exports_created_by_created_at_id_index` (`created_by`,`created_at`,`id`),
   CONSTRAINT `report_exports_created_by_foreign` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
   CONSTRAINT `report_exports_site_id_foreign` FOREIGN KEY (`site_id`) REFERENCES `sites` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
-  CONSTRAINT `report_exports_file_check` CHECK (((`disk` = _utf8mb4'local') and (`mime_type` = _utf8mb4'text/csv; charset=UTF-8') and (`storage_path` = concat(_utf8mb4'reports/',`id`,_utf8mb4'.csv')))),
-  CONSTRAINT `report_exports_values_check` CHECK (((`kind` in (_utf8mb4'dashboard',_utf8mb4'sales',_utf8mb4'stock',_utf8mb4'costs',_utf8mb4'waste',_utf8mb4'transfers')) and (`status` = _utf8mb4'READY') and (`version` = 1) and (`size` > 0) and (`size` = length(`csv_content`)) and regexp_like(`sha256`,_utf8mb4'^[a-f0-9]{64}$') and (json_type(`scope_site_ids`) = _utf8mb4'ARRAY') and (json_length(`scope_site_ids`) > 0) and (json_type(`permission_requirements`) = _utf8mb4'ARRAY') and (json_type(`filters`) = _utf8mb4'OBJECT') and (json_type(`cost_versions`) = _utf8mb4'ARRAY') and (json_type(`source_manifest`) = _utf8mb4'OBJECT') and (json_type(`result_snapshot`) = _utf8mb4'OBJECT')))
+  CONSTRAINT `report_exports_file_check` CHECK (((`disk` = _ascii'local') and (`mime_type` = _ascii'text/csv; charset=UTF-8') and (`storage_path` = concat(_ascii'reports/',`id`,_ascii'.csv')))),
+  CONSTRAINT `report_exports_values_check` CHECK (((`kind` in (_utf8mb4'dashboard',_utf8mb4'sales',_utf8mb4'stock',_utf8mb4'costs',_utf8mb4'waste',_utf8mb4'transfers',_utf8mb4'pay_revenue',_utf8mb4'pay_collections',_utf8mb4'pay_receivables',_utf8mb4'pay_refunds',_utf8mb4'pay_cash',_utf8mb4'pay_handovers')) and (`status` = _utf8mb4'READY') and (`version` = 1) and (`size` > 0) and (`size` = length(`csv_content`)) and regexp_like(`sha256`,_utf8mb4'^[a-f0-9]{64}$') and (json_type(`scope_site_ids`) = _utf8mb4'ARRAY') and (json_length(`scope_site_ids`) > 0) and (json_type(`permission_requirements`) = _utf8mb4'ARRAY') and (json_type(`filters`) = _utf8mb4'OBJECT') and (json_type(`cost_versions`) = _utf8mb4'ARRAY') and (json_type(`source_manifest`) = _utf8mb4'OBJECT') and (json_type(`result_snapshot`) = _utf8mb4'OBJECT')))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -1631,6 +3048,138 @@ INSERT INTO `request_results` VALUES ('01a23579-c3f3-7231-b33e-bae9df292011','in
 UNLOCK TABLES;
 
 --
+-- Table structure for table `return_financial_resolutions`
+--
+
+DROP TABLE IF EXISTS `return_financial_resolutions`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `return_financial_resolutions` (
+  `id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `sale_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `site_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `source_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `sale_return_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `sale_correction_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `source_shift_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `source_period_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `created_by` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `create_request_result_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `sale_settlement_snapshot_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `payment_receipt_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `customer_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `account_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `opening_receivable_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `posting_shift_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `posting_period_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `posting_cash_session_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `approved_by` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `approve_request_result_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `debt_entry_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `refund_obligation_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `code` varchar(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `source_kind` varchar(8) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `correction_type` varchar(5) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `basis_kind` varchar(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `status` varchar(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'PENDING_REVIEW',
+  `source_fingerprint` char(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `beneficiary_kind` varchar(16) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `beneficiary_key` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL,
+  `recipient_reference` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL,
+  `source_version` int unsigned NOT NULL,
+  `version` int unsigned NOT NULL DEFAULT '1',
+  `account_version_before` int unsigned DEFAULT NULL,
+  `account_version_after` int unsigned DEFAULT NULL,
+  `effective_source_version` int unsigned DEFAULT NULL,
+  `account_sequence_before` bigint unsigned DEFAULT NULL,
+  `account_sequence_after` bigint unsigned DEFAULT NULL,
+  `return_value` decimal(20,0) NOT NULL,
+  `confirmed_remaining_paid_amount` decimal(20,0) DEFAULT NULL,
+  `confirmed_remaining_unpaid_amount` decimal(20,0) DEFAULT NULL,
+  `confirmed_paid_amount` decimal(20,0) DEFAULT NULL,
+  `confirmed_unpaid_amount` decimal(20,0) DEFAULT NULL,
+  `refund_amount` decimal(20,0) DEFAULT NULL,
+  `debt_cancel_amount` decimal(20,0) DEFAULT NULL,
+  `debt_signed_amount` decimal(20,0) DEFAULT NULL,
+  `effective_sale_total` decimal(20,0) DEFAULT NULL,
+  `effective_paid_amount` decimal(20,0) DEFAULT NULL,
+  `effective_credit_amount` decimal(20,0) DEFAULT NULL,
+  `prior_refund_amount` decimal(20,0) DEFAULT NULL,
+  `prior_debt_cancel_amount` decimal(20,0) DEFAULT NULL,
+  `account_balance_before` decimal(20,0) DEFAULT NULL,
+  `account_balance_after` decimal(20,0) DEFAULT NULL,
+  `legacy_opening_amount` decimal(20,0) DEFAULT NULL,
+  `legacy_sale_unpaid_cap` decimal(20,0) DEFAULT NULL,
+  `legacy_prior_sale_debt_cancel` decimal(20,0) DEFAULT NULL,
+  `legacy_prior_opening_debt_cancel` decimal(20,0) DEFAULT NULL,
+  `source_manifest` json NOT NULL,
+  `approval_manifest` json DEFAULT NULL,
+  `normalized_approval` json DEFAULT NULL,
+  `evidence_refs` json DEFAULT NULL,
+  `reason` text NOT NULL,
+  `evidence_note` text,
+  `legacy_evidence_note` text,
+  `approved_at` datetime(6) DEFAULT NULL,
+  `posted_at` datetime(6) DEFAULT NULL,
+  `created_at` timestamp(6) NULL DEFAULT NULL,
+  `updated_at` timestamp(6) NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `m10_u01` (`code`),
+  UNIQUE KEY `m10_u02` (`source_kind`,`source_id`),
+  UNIQUE KEY `m10_u07` (`create_request_result_id`),
+  UNIQUE KEY `m10_u03` (`sale_return_id`),
+  UNIQUE KEY `m10_u04` (`sale_correction_id`),
+  UNIQUE KEY `m10_u05` (`debt_entry_id`),
+  UNIQUE KEY `m10_u06` (`refund_obligation_id`),
+  UNIQUE KEY `m10_u08` (`approve_request_result_id`),
+  UNIQUE KEY `m10_u27` (`id`,`sale_id`,`site_id`,`beneficiary_kind`,`beneficiary_key`,`refund_amount`),
+  UNIQUE KEY `m10_u28` (`id`,`site_id`,`approved_by`,`approve_request_result_id`),
+  UNIQUE KEY `m10_u29` (`id`,`account_id`,`customer_id`,`site_id`,`posting_shift_id`,`posting_period_id`,`debt_signed_amount`,`approved_by`),
+  KEY `m10_i01` (`sale_return_id`,`sale_id`,`site_id`,`source_shift_id`,`source_period_id`,`source_version`),
+  KEY `m10_i02` (`sale_correction_id`,`sale_id`,`site_id`,`source_shift_id`,`source_period_id`,`source_version`,`correction_type`),
+  KEY `m10_i03` (`account_id`,`customer_id`,`site_id`),
+  KEY `m10_i04` (`opening_receivable_id`,`account_id`,`customer_id`,`site_id`),
+  KEY `m10_i05` (`posting_cash_session_id`,`site_id`,`posting_shift_id`,`posting_period_id`),
+  KEY `m10_i06` (`sale_settlement_snapshot_id`,`sale_id`,`site_id`),
+  KEY `m10_i07` (`sale_id`,`payment_receipt_id`,`site_id`),
+  KEY `m10_i08` (`debt_entry_id`,`id`,`account_id`,`customer_id`,`site_id`,`posting_shift_id`,`posting_period_id`,`debt_signed_amount`,`approved_by`),
+  KEY `m10_i09` (`refund_obligation_id`,`id`,`sale_id`,`site_id`,`beneficiary_kind`,`beneficiary_key`,`refund_amount`),
+  KEY `m10_i10` (`created_by`),
+  KEY `m10_i11` (`create_request_result_id`),
+  KEY `m10_i12` (`approved_by`),
+  KEY `m10_i13` (`approve_request_result_id`),
+  CONSTRAINT `m10_fk01` FOREIGN KEY (`sale_return_id`, `sale_id`, `site_id`, `source_shift_id`, `source_period_id`, `source_version`) REFERENCES `sale_returns` (`id`, `sale_id`, `site_id`, `shift_id`, `business_period_id`, `version`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m10_fk02` FOREIGN KEY (`sale_correction_id`, `sale_id`, `site_id`, `source_shift_id`, `source_period_id`, `source_version`, `correction_type`) REFERENCES `sale_corrections` (`id`, `sale_id`, `site_id`, `shift_id`, `business_period_id`, `version`, `type`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m10_fk03` FOREIGN KEY (`account_id`, `customer_id`, `site_id`) REFERENCES `customer_site_accounts` (`id`, `customer_id`, `site_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m10_fk04` FOREIGN KEY (`opening_receivable_id`, `account_id`, `customer_id`, `site_id`) REFERENCES `opening_receivables` (`id`, `account_id`, `customer_id`, `site_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m10_fk05` FOREIGN KEY (`posting_cash_session_id`, `site_id`, `posting_shift_id`, `posting_period_id`) REFERENCES `cash_sessions` (`id`, `site_id`, `shift_id`, `business_period_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m10_fk06` FOREIGN KEY (`sale_settlement_snapshot_id`, `sale_id`, `site_id`) REFERENCES `sale_settlement_snapshots` (`id`, `sale_id`, `site_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m10_fk07` FOREIGN KEY (`sale_id`, `payment_receipt_id`, `site_id`) REFERENCES `payment_receipts` (`sale_id`, `id`, `site_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m10_fk08` FOREIGN KEY (`debt_entry_id`, `id`, `account_id`, `customer_id`, `site_id`, `posting_shift_id`, `posting_period_id`, `debt_signed_amount`, `approved_by`) REFERENCES `receivable_entries` (`id`, `return_financial_resolution_id`, `account_id`, `customer_id`, `site_id`, `shift_id`, `business_period_id`, `signed_amount`, `actor_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m10_fk09` FOREIGN KEY (`refund_obligation_id`, `id`, `sale_id`, `site_id`, `beneficiary_kind`, `beneficiary_key`, `refund_amount`) REFERENCES `refund_obligations` (`id`, `return_financial_resolution_id`, `sale_id`, `site_id`, `beneficiary_kind`, `beneficiary_key`, `approved_amount`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m10_fk10` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m10_fk11` FOREIGN KEY (`create_request_result_id`) REFERENCES `request_results` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m10_fk12` FOREIGN KEY (`approved_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `m10_fk13` FOREIGN KEY (`approve_request_result_id`) REFERENCES `request_results` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `rfr_account_check` CHECK (((`status` = _ascii'PENDING_REVIEW') or ((`debt_cancel_amount` = 0) and (`debt_entry_id` is null) and (`account_balance_before` is null) and (`account_balance_after` is null) and (`account_version_before` is null) and (`account_version_after` is null) and (`account_sequence_before` is null) and (`account_sequence_after` is null) and (`debt_signed_amount` is null)) or ((`debt_cancel_amount` > 0) and (`account_id` is not null) and (`customer_id` is not null) and (`account_balance_before` is not null) and (`account_balance_after` is not null) and (`account_version_before` is not null) and (`account_version_after` is not null) and (`account_sequence_before` is not null) and (`account_sequence_after` is not null) and (`debt_signed_amount` is not null) and (`debt_signed_amount` = -(`debt_cancel_amount`)) and (`account_balance_before` >= `debt_cancel_amount`) and (`account_balance_after` = (`account_balance_before` - `debt_cancel_amount`)) and (`account_balance_after` >= 0) and (`account_version_before` >= 1) and (`account_version_before` < 4294967295) and (`account_version_after` = (`account_version_before` + 1)) and (`account_sequence_before` < 18446744073709551615) and (`account_sequence_after` > `account_sequence_before`) and ((`account_sequence_after` - `account_sequence_before`) = 1)))),
+  CONSTRAINT `rfr_beneficiary_check` CHECK (((`status` = _utf8mb4'PENDING_REVIEW') or ((`refund_amount` > 0) and (`beneficiary_kind` is not null) and (`beneficiary_key` is not null) and (((`beneficiary_kind` = _utf8mb4'CUSTOMER') and (`customer_id` is not null) and (`beneficiary_key` = `customer_id`) and (`recipient_reference` is null)) or ((`beneficiary_kind` = _utf8mb4'REFERENCE') and (`customer_id` is null) and (`recipient_reference` is not null) and (char_length(trim(`recipient_reference`)) > 0) and (`beneficiary_key` = `recipient_reference`)))) or ((`refund_amount` = 0) and (`beneficiary_kind` is null) and (`beneficiary_key` is null) and (`recipient_reference` is null) and (`refund_obligation_id` is null)))),
+  CONSTRAINT `rfr_identity_check` CHECK (((char_length(trim(`code`)) > 0) and (char_length(trim(`reason`)) > 0) and (`source_version` >= 1) and regexp_like(`source_fingerprint`,_ascii'^[0-9a-f]{64}$') and (json_type(`source_manifest`) = _utf8mb4'OBJECT') and (`return_value` >= 0) and (((`source_kind` = _ascii'RETURN') and (`sale_return_id` is not null) and (`source_id` = `sale_return_id`) and (`sale_correction_id` is null) and (`correction_type` is null)) or ((`source_kind` = _ascii'VOID') and (`sale_correction_id` is not null) and (`source_id` = `sale_correction_id`) and (`sale_return_id` is null) and (`correction_type` is not null) and (`correction_type` = _ascii'VOID'))) and (((`basis_kind` = _ascii'CHECKOUT') and (`sale_settlement_snapshot_id` is not null)) or ((`basis_kind` = _ascii'LEGACY') and (`sale_settlement_snapshot_id` is null) and (`payment_receipt_id` is null))))),
+  CONSTRAINT `rfr_legacy_check` CHECK (((`status` = _ascii'PENDING_REVIEW') or ((`basis_kind` = _ascii'LEGACY') and (`debt_cancel_amount` > 0) and (`opening_receivable_id` is not null) and (`legacy_opening_amount` is not null) and (`legacy_sale_unpaid_cap` is not null) and (`legacy_prior_sale_debt_cancel` is not null) and (`legacy_prior_opening_debt_cancel` is not null) and (`legacy_evidence_note` is not null) and (char_length(trim(`legacy_evidence_note`)) > 0) and (`legacy_opening_amount` >= 0) and (`legacy_sale_unpaid_cap` >= 0) and (`legacy_prior_sale_debt_cancel` >= 0) and (`legacy_prior_opening_debt_cancel` >= 0) and ((`legacy_prior_sale_debt_cancel` + `debt_cancel_amount`) <= `legacy_sale_unpaid_cap`) and ((`legacy_prior_opening_debt_cancel` + `debt_cancel_amount`) <= `legacy_opening_amount`)) or (((`basis_kind` <> _ascii'LEGACY') or (`debt_cancel_amount` = 0)) and (`opening_receivable_id` is null) and (`legacy_opening_amount` is null) and (`legacy_sale_unpaid_cap` is null) and (`legacy_prior_sale_debt_cancel` is null) and (`legacy_prior_opening_debt_cancel` is null) and (`legacy_evidence_note` is null)))),
+  CONSTRAINT `rfr_money_check` CHECK (((`status` = _ascii'PENDING_REVIEW') or ((`confirmed_remaining_paid_amount` >= 0) and (`confirmed_remaining_unpaid_amount` >= 0) and (`confirmed_paid_amount` >= 0) and (`confirmed_unpaid_amount` >= 0) and (`refund_amount` = `confirmed_paid_amount`) and (`debt_cancel_amount` = `confirmed_unpaid_amount`) and ((`refund_amount` + `debt_cancel_amount`) = `return_value`) and (`effective_sale_total` >= 0) and (`prior_refund_amount` >= 0) and (`prior_debt_cancel_amount` >= 0) and ((`confirmed_remaining_paid_amount` + `confirmed_remaining_unpaid_amount`) = ((`effective_sale_total` - `prior_refund_amount`) - `prior_debt_cancel_amount`)) and (`refund_amount` <= `confirmed_remaining_paid_amount`) and (`debt_cancel_amount` <= `confirmed_remaining_unpaid_amount`) and (((`basis_kind` = _ascii'CHECKOUT') and (`effective_paid_amount` is not null) and (`effective_credit_amount` is not null) and (`effective_paid_amount` >= 0) and (`effective_credit_amount` >= 0) and ((`effective_paid_amount` + `effective_credit_amount`) = `effective_sale_total`) and ((`prior_debt_cancel_amount` + `debt_cancel_amount`) <= `effective_credit_amount`) and (`confirmed_remaining_unpaid_amount` <= (`effective_credit_amount` - `prior_debt_cancel_amount`)) and (`confirmed_remaining_paid_amount` >= greatest(0,(`effective_paid_amount` - `prior_refund_amount`)))) or ((`basis_kind` = _ascii'LEGACY') and (`effective_paid_amount` is null) and (`effective_credit_amount` is null)))))),
+  CONSTRAINT `rfr_phase_check` CHECK ((((`status` = _ascii'PENDING_REVIEW') and (`version` = 1) and (`posting_shift_id` is null) and (`posting_period_id` is null) and (`posting_cash_session_id` is null) and (`approved_by` is null) and (`approve_request_result_id` is null) and (`approved_at` is null) and (`approval_manifest` is null) and (`normalized_approval` is null) and (`evidence_refs` is null) and (`evidence_note` is null) and (`confirmed_remaining_paid_amount` is null) and (`confirmed_remaining_unpaid_amount` is null) and (`confirmed_paid_amount` is null) and (`confirmed_unpaid_amount` is null) and (`refund_amount` is null) and (`debt_cancel_amount` is null) and (`effective_sale_total` is null) and (`prior_refund_amount` is null) and (`prior_debt_cancel_amount` is null) and (`posted_at` is null) and (`debt_entry_id` is null) and (`refund_obligation_id` is null) and (`debt_signed_amount` is null) and (`effective_paid_amount` is null) and (`effective_credit_amount` is null) and (`account_balance_before` is null) and (`account_balance_after` is null) and (`account_version_before` is null) and (`account_version_after` is null) and (`account_sequence_before` is null) and (`account_sequence_after` is null) and (`effective_source_version` is null) and (`legacy_opening_amount` is null) and (`legacy_sale_unpaid_cap` is null) and (`legacy_prior_sale_debt_cancel` is null) and (`legacy_prior_opening_debt_cancel` is null) and (`opening_receivable_id` is null) and (`legacy_evidence_note` is null) and (`beneficiary_kind` is null) and (`beneficiary_key` is null) and (`recipient_reference` is null)) or ((`status` in (_ascii'POSTING',_ascii'APPROVED_PENDING_PAYOUT',_ascii'SETTLED')) and (`posting_shift_id` is not null) and (`posting_period_id` is not null) and (`posting_cash_session_id` is not null) and (`approved_by` is not null) and (`approve_request_result_id` is not null) and (`approved_at` is not null) and (`approval_manifest` is not null) and (`normalized_approval` is not null) and (`evidence_refs` is not null) and (`evidence_note` is not null) and (`confirmed_remaining_paid_amount` is not null) and (`confirmed_remaining_unpaid_amount` is not null) and (`confirmed_paid_amount` is not null) and (`confirmed_unpaid_amount` is not null) and (`refund_amount` is not null) and (`debt_cancel_amount` is not null) and (`effective_sale_total` is not null) and (`prior_refund_amount` is not null) and (`prior_debt_cancel_amount` is not null) and (json_type(`approval_manifest`) = _utf8mb4'OBJECT') and (json_type(`normalized_approval`) = _utf8mb4'OBJECT') and (json_type(`evidence_refs`) = _utf8mb4'ARRAY') and (char_length(trim(`evidence_note`)) > 0) and (((`status` = _ascii'POSTING') and (`version` = 1) and (`posted_at` is null)) or ((`version` = 2) and (`posted_at` is not null) and (((`refund_amount` > 0) and (`status` = _ascii'APPROVED_PENDING_PAYOUT') and (`refund_obligation_id` is not null)) or ((`refund_amount` = 0) and (`status` = _ascii'SETTLED') and (`refund_obligation_id` is null))) and (((`debt_cancel_amount` > 0) and (`debt_entry_id` is not null)) or ((`debt_cancel_amount` = 0) and (`debt_entry_id` is null))))))))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `return_financial_resolutions`
+--
+
+LOCK TABLES `return_financial_resolutions` WRITE;
+/*!40000 ALTER TABLE `return_financial_resolutions` DISABLE KEYS */;
+/*!40000 ALTER TABLE `return_financial_resolutions` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `role_permission`
 --
 
@@ -1653,7 +3202,7 @@ CREATE TABLE `role_permission` (
 
 LOCK TABLES `role_permission` WRITE;
 /*!40000 ALTER TABLE `role_permission` DISABLE KEYS */;
-INSERT INTO `role_permission` VALUES ('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d55f-7ed0-8d62-1f21d879bfb5'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d564-731e-8e85-ded7f5a2d819'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d565-70f1-b5c4-d10216c09f0b'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d567-7497-95c3-bd52015b6f58'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d568-7370-8b0a-635a7d627e61'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d568-7370-8b0a-635a7d627e61'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d568-7370-8b0a-635a7d627e61'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d568-7e3d-8b0a-635a7dd1c540'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d569-7887-814b-e6cb7a4a7131'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d569-7887-814b-e6cb7a4a7131'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d569-7887-814b-e6cb7a4a7131'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d56a-71c2-846b-99333b1b5ef4'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d56a-71c2-846b-99333b1b5ef4'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d56a-79b2-846b-99333bf713f5'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d56a-79b2-846b-99333bf713f5'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d56a-79b2-846b-99333bf713f5'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d56b-719d-97d9-f3661e16c6a6'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d56b-719d-97d9-f3661e16c6a6'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d56b-719d-97d9-f3661e16c6a6'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d56b-7f4f-97d9-f3661f0c740d'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d56c-78a7-b308-a1ef6322dd8c'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d56d-78b4-ad86-528f5bdf0c05'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d56d-78b4-ad86-528f5bdf0c05'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d56d-78b4-ad86-528f5bdf0c05'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d56e-7bef-8042-d7ffcac9fd96'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d56e-7bef-8042-d7ffcac9fd96'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d56e-7bef-8042-d7ffcac9fd96'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d56f-77ef-b4ea-14ee68318cca'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d56f-77ef-b4ea-14ee68318cca'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d570-7164-bfda-f53e2dd74105'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d570-7164-bfda-f53e2dd74105'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d570-7aa7-bfda-f53e2e9f4501'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d570-7aa7-bfda-f53e2e9f4501'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d570-7aa7-bfda-f53e2e9f4501'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d571-7297-bf9d-6df201f63c0f'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d571-7297-bf9d-6df201f63c0f'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d571-7297-bf9d-6df201f63c0f'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d571-7a72-bf9d-6df202f19188'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d571-7a72-bf9d-6df202f19188'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d571-7a72-bf9d-6df202f19188'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d572-727e-9c69-26b054c7ea45'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d572-727e-9c69-26b054c7ea45'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d572-727e-9c69-26b054c7ea45'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d572-7a87-9c69-26b05546b06a'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d573-72a3-90fe-3a2036f322f4'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d573-72a3-90fe-3a2036f322f4'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d573-72a3-90fe-3a2036f322f4'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d573-7ea3-90fe-3a2037376f0e'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d573-7ea3-90fe-3a2037376f0e'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d573-7ea3-90fe-3a2037376f0e'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d574-7e10-95c0-e470cf30a0a8'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d577-7d02-a91f-f57863205bad'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d577-7d02-a91f-f57863205bad'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d577-7d02-a91f-f57863205bad'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d57a-75a1-b3b1-265479929fc8'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d57a-75a1-b3b1-265479929fc8'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d57a-75a1-b3b1-265479929fc8'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d57b-7608-b55e-dafdc247d5b4'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d57b-7608-b55e-dafdc247d5b4'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d57b-7e20-b55e-dafdc2e10fd3'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d57b-7e20-b55e-dafdc2e10fd3'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d57b-7e20-b55e-dafdc2e10fd3'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d57c-76a3-828d-cb046da3902e'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d57c-7f68-828d-cb046e7654f0'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d57c-7f68-828d-cb046e7654f0'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d57c-7f68-828d-cb046e7654f0'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d57d-7be7-b723-de47a2c0e3ab'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d57f-7466-9573-cb06b1899132'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d57f-7466-9573-cb06b1899132'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d57f-7466-9573-cb06b1899132'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d57f-7f4f-9573-cb06b24b4421'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d580-7b3f-b3c6-fa711be08d6b'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d580-7b3f-b3c6-fa711be08d6b'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d580-7b3f-b3c6-fa711be08d6b'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d581-7439-96b5-466055730a00'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d581-7d3b-96b5-46605661e4e0'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d582-759d-a5a3-eaa93e11e2cb'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d582-759d-a5a3-eaa93e11e2cb'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d582-7f2f-a5a3-eaa93e2ef121'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d583-7916-9282-88bcb0394f37'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d584-7312-83e2-5324a932d571'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d584-7c41-83e2-5324a94bb2e2'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d585-74ed-92ee-3fa11c7bade6'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d585-7d58-92ee-3fa11d3c6f1a');
+INSERT INTO `role_permission` VALUES ('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d55f-7ed0-8d62-1f21d879bfb5'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d564-731e-8e85-ded7f5a2d819'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d565-70f1-b5c4-d10216c09f0b'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d567-7497-95c3-bd52015b6f58'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d568-7370-8b0a-635a7d627e61'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d568-7370-8b0a-635a7d627e61'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d568-7370-8b0a-635a7d627e61'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d568-7e3d-8b0a-635a7dd1c540'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d569-7887-814b-e6cb7a4a7131'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d569-7887-814b-e6cb7a4a7131'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d569-7887-814b-e6cb7a4a7131'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d56a-71c2-846b-99333b1b5ef4'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d56a-71c2-846b-99333b1b5ef4'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d56a-79b2-846b-99333bf713f5'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d56a-79b2-846b-99333bf713f5'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d56a-79b2-846b-99333bf713f5'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d56b-719d-97d9-f3661e16c6a6'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d56b-719d-97d9-f3661e16c6a6'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d56b-719d-97d9-f3661e16c6a6'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d56b-7f4f-97d9-f3661f0c740d'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d56c-78a7-b308-a1ef6322dd8c'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d56d-78b4-ad86-528f5bdf0c05'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d56d-78b4-ad86-528f5bdf0c05'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d56d-78b4-ad86-528f5bdf0c05'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d56e-7bef-8042-d7ffcac9fd96'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d56e-7bef-8042-d7ffcac9fd96'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d56e-7bef-8042-d7ffcac9fd96'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d56f-77ef-b4ea-14ee68318cca'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d56f-77ef-b4ea-14ee68318cca'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d570-7164-bfda-f53e2dd74105'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d570-7164-bfda-f53e2dd74105'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d570-7aa7-bfda-f53e2e9f4501'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d570-7aa7-bfda-f53e2e9f4501'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d570-7aa7-bfda-f53e2e9f4501'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d571-7297-bf9d-6df201f63c0f'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d571-7297-bf9d-6df201f63c0f'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d571-7297-bf9d-6df201f63c0f'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d571-7a72-bf9d-6df202f19188'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d571-7a72-bf9d-6df202f19188'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d571-7a72-bf9d-6df202f19188'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d572-727e-9c69-26b054c7ea45'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d572-727e-9c69-26b054c7ea45'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d572-727e-9c69-26b054c7ea45'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d572-7a87-9c69-26b05546b06a'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d573-72a3-90fe-3a2036f322f4'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d573-72a3-90fe-3a2036f322f4'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d573-72a3-90fe-3a2036f322f4'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d573-7ea3-90fe-3a2037376f0e'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d573-7ea3-90fe-3a2037376f0e'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d573-7ea3-90fe-3a2037376f0e'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d574-7e10-95c0-e470cf30a0a8'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d577-7d02-a91f-f57863205bad'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d577-7d02-a91f-f57863205bad'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d577-7d02-a91f-f57863205bad'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d57a-75a1-b3b1-265479929fc8'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d57a-75a1-b3b1-265479929fc8'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d57a-75a1-b3b1-265479929fc8'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d57b-7608-b55e-dafdc247d5b4'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d57b-7608-b55e-dafdc247d5b4'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d57b-7e20-b55e-dafdc2e10fd3'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d57b-7e20-b55e-dafdc2e10fd3'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d57b-7e20-b55e-dafdc2e10fd3'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d57c-76a3-828d-cb046da3902e'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d57c-7f68-828d-cb046e7654f0'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d57c-7f68-828d-cb046e7654f0'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d57c-7f68-828d-cb046e7654f0'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d57d-7be7-b723-de47a2c0e3ab'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d57f-7466-9573-cb06b1899132'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d57f-7466-9573-cb06b1899132'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d57f-7466-9573-cb06b1899132'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d57f-7f4f-9573-cb06b24b4421'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d580-7b3f-b3c6-fa711be08d6b'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d580-7b3f-b3c6-fa711be08d6b'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d580-7b3f-b3c6-fa711be08d6b'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d581-7439-96b5-466055730a00'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d581-7d3b-96b5-46605661e4e0'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d582-759d-a5a3-eaa93e11e2cb'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d582-759d-a5a3-eaa93e11e2cb'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d582-7f2f-a5a3-eaa93e2ef121'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d583-7916-9282-88bcb0394f37'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d584-7312-83e2-5324a932d571'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d584-7c41-83e2-5324a94bb2e2'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d585-74ed-92ee-3fa11c7bade6'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d585-7d58-92ee-3fa11d3c6f1a'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a23cd7-a890-78f1-822f-8a113619365c'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a23cd7-a897-746a-a509-b5a309a4e6c9'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a23cd7-a898-7bbe-b755-ba817a3eb90b'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a23cd7-a89a-708f-b0af-648352a19b70'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a23cd7-a89b-7400-9189-0731a0a23d06'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a23cd7-a89c-7506-96a3-5d7f2120f9d6'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a23cd7-a89d-74ac-af8e-880325209cf4'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a23cd7-a89e-74d9-b06c-6464327db928'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a23cd7-a89f-73b2-88c5-9b1f237c533e'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a23cd7-a8a0-73db-a753-1dd64deba0b6'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a23cd7-a8a1-76f5-b73b-1f0138c8da76');
 /*!40000 ALTER TABLE `role_permission` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -1813,6 +3362,7 @@ CREATE TABLE `sale_corrections` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `corrections_sale_type_unique` (`id`,`sale_id`,`type`),
   UNIQUE KEY `sale_corrections_code_unique` (`code`),
+  UNIQUE KEY `m10_u23` (`id`,`sale_id`,`site_id`,`shift_id`,`business_period_id`,`version`,`type`),
   UNIQUE KEY `corrections_one_void_per_sale_unique` (`void_sale_id`),
   KEY `corrections_sale_site_foreign` (`sale_id`,`site_id`),
   KEY `corrections_shift_scope_foreign` (`site_id`,`shift_id`,`business_period_id`),
@@ -1828,7 +3378,7 @@ CREATE TABLE `sale_corrections` (
   CONSTRAINT `sale_corrections_posted_by_foreign` FOREIGN KEY (`posted_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
   CONSTRAINT `corrections_status_check` CHECK (((`status` = _ascii'POSTED') and (`version` = 1))),
   CONSTRAINT `corrections_values_check` CHECK (((`affected_qty` > 0) and (((`type` = _ascii'PRICE') and (`approved_by` is not null) and (`approved_at` is not null) and (`confirmed_not_delivered` is null) and (`base_void_amount` is null) and (`effective_void_amount` is null) and (`linked_void_delta` is null)) or ((`type` = _ascii'VOID') and (`approved_by` is null) and (`approved_at` is null) and (`confirmed_not_delivered` = 1) and (`confirmed_not_delivered` is not null) and (`base_void_amount` is not null) and (`effective_void_amount` is not null) and (`linked_void_delta` is not null) and (`base_void_amount` >= 0) and (`effective_void_amount` >= 0) and (`linked_void_delta` = (`base_void_amount` - `effective_void_amount`)) and (`total_revenue_delta` = -(`effective_void_amount`)))))),
-  CONSTRAINT `sale_corrections_source_check` CHECK (((char_length(trim(`reason`)) > 0) and regexp_like(`source_fingerprint`,_utf8mb4'^[0-9a-f]{64}$')))
+  CONSTRAINT `sale_corrections_source_check` CHECK (((char_length(trim(`reason`)) > 0) and regexp_like(`source_fingerprint`,_ascii'^[0-9a-f]{64}$')))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -2019,6 +3569,7 @@ CREATE TABLE `sale_returns` (
   UNIQUE KEY `returns_parent_scope_unique` (`id`,`sale_id`,`site_id`),
   UNIQUE KEY `returns_waste_scope_unique` (`id`,`site_id`,`shift_id`,`business_period_id`,`version`),
   UNIQUE KEY `sale_returns_code_unique` (`code`),
+  UNIQUE KEY `m10_u22` (`id`,`sale_id`,`site_id`,`shift_id`,`business_period_id`,`version`),
   KEY `returns_sale_site_foreign` (`sale_id`,`site_id`),
   KEY `returns_shift_scope_foreign` (`site_id`,`shift_id`,`business_period_id`),
   KEY `sale_returns_created_by_foreign` (`created_by`),
@@ -2030,7 +3581,7 @@ CREATE TABLE `sale_returns` (
   CONSTRAINT `sale_returns_created_by_foreign` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
   CONSTRAINT `sale_returns_posted_by_foreign` FOREIGN KEY (`posted_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
   CONSTRAINT `returns_values_check` CHECK (((`status` in (_ascii'POSTING',_ascii'POSTED')) and (`version` = 1) and (`total_qty` > 0) and (`total_original_amount` >= 0) and (`total_effective_amount` >= 0) and (`price_reversal_delta` = (`total_original_amount` - `total_effective_amount`)) and (`financial_status` = _ascii'PENDING_REVIEW'))),
-  CONSTRAINT `sale_returns_source_check` CHECK (((char_length(trim(`reason`)) > 0) and regexp_like(`source_fingerprint`,_utf8mb4'^[0-9a-f]{64}$')))
+  CONSTRAINT `sale_returns_source_check` CHECK (((char_length(trim(`reason`)) > 0) and regexp_like(`source_fingerprint`,_ascii'^[0-9a-f]{64}$')))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -2041,6 +3592,88 @@ CREATE TABLE `sale_returns` (
 LOCK TABLES `sale_returns` WRITE;
 /*!40000 ALTER TABLE `sale_returns` DISABLE KEYS */;
 /*!40000 ALTER TABLE `sale_returns` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `sale_settlement_snapshots`
+--
+
+DROP TABLE IF EXISTS `sale_settlement_snapshots`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `sale_settlement_snapshots` (
+  `id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `sale_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `site_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `shift_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `business_period_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `cash_session_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `sale_kind` varchar(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `customer_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `account_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `receipt_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `credit_entry_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `receipt_kind` varchar(24) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'CHECKOUT',
+  `total_at_checkout` decimal(20,0) NOT NULL,
+  `amount_tendered` decimal(20,0) NOT NULL,
+  `change_amount` decimal(20,0) NOT NULL,
+  `retained_amount` decimal(20,0) NOT NULL,
+  `paid_at_checkout` decimal(20,0) NOT NULL,
+  `debt_added_at_checkout` decimal(20,0) NOT NULL,
+  `debt_collection_amount` decimal(20,0) NOT NULL,
+  `debt_before` decimal(20,0) NOT NULL,
+  `debt_after` decimal(20,0) NOT NULL,
+  `account_version_before` int unsigned DEFAULT NULL,
+  `account_version_after` int unsigned DEFAULT NULL,
+  `cash_session_version_before` int unsigned NOT NULL,
+  `cash_session_version_after` int unsigned NOT NULL,
+  `preview_fingerprint` varchar(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `actor_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `request_result_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `posted_at` datetime(6) NOT NULL,
+  `status` varchar(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'POSTING',
+  `version` int unsigned NOT NULL DEFAULT '1',
+  `created_at` timestamp(6) NULL DEFAULT NULL,
+  `updated_at` timestamp(6) NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `settlements_original_sale_unique` (`sale_id`),
+  UNIQUE KEY `settlements_request_unique` (`request_result_id`),
+  UNIQUE KEY `m10_u24` (`id`,`sale_id`,`site_id`),
+  UNIQUE KEY `settlements_receipt_unique` (`receipt_id`),
+  UNIQUE KEY `settlements_credit_entry_unique` (`credit_entry_id`),
+  UNIQUE KEY `settlements_account_unique` (`id`,`account_id`,`customer_id`,`site_id`,`shift_id`,`business_period_id`),
+  KEY `settlements_session_fk` (`cash_session_id`,`site_id`,`shift_id`,`business_period_id`),
+  KEY `actor_id_sale_settlement_snap_fk` (`actor_id`),
+  KEY `settlements_sale_scope_fk` (`sale_id`,`site_id`,`shift_id`,`business_period_id`,`sale_kind`),
+  KEY `settlements_sale_customer_fk` (`sale_id`,`customer_id`,`site_id`,`shift_id`,`business_period_id`),
+  KEY `settlements_account_fk` (`account_id`,`customer_id`,`site_id`),
+  KEY `settlements_customer_fk` (`customer_id`),
+  KEY `settlements_receipt_scope_fk` (`receipt_id`,`sale_id`,`site_id`,`shift_id`,`business_period_id`,`cash_session_id`,`receipt_kind`,`sale_kind`),
+  KEY `settlements_receipt_customer_fk` (`receipt_id`,`customer_id`,`site_id`,`shift_id`,`business_period_id`),
+  KEY `settlements_credit_entry_backref_fk` (`credit_entry_id`,`id`,`account_id`,`customer_id`,`site_id`,`shift_id`,`business_period_id`),
+  CONSTRAINT `actor_id_sale_settlement_snap_fk` FOREIGN KEY (`actor_id`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `sale_settlement_snapshot_request_fk` FOREIGN KEY (`request_result_id`) REFERENCES `request_results` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `settlements_account_fk` FOREIGN KEY (`account_id`, `customer_id`, `site_id`) REFERENCES `customer_site_accounts` (`id`, `customer_id`, `site_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `settlements_credit_entry_backref_fk` FOREIGN KEY (`credit_entry_id`, `id`, `account_id`, `customer_id`, `site_id`, `shift_id`, `business_period_id`) REFERENCES `receivable_entries` (`id`, `sale_settlement_snapshot_id`, `account_id`, `customer_id`, `site_id`, `shift_id`, `business_period_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `settlements_customer_fk` FOREIGN KEY (`customer_id`) REFERENCES `customers` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `settlements_receipt_customer_fk` FOREIGN KEY (`receipt_id`, `customer_id`, `site_id`, `shift_id`, `business_period_id`) REFERENCES `payment_receipts` (`id`, `customer_id`, `site_id`, `shift_id`, `business_period_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `settlements_receipt_scope_fk` FOREIGN KEY (`receipt_id`, `sale_id`, `site_id`, `shift_id`, `business_period_id`, `cash_session_id`, `receipt_kind`, `sale_kind`) REFERENCES `payment_receipts` (`id`, `sale_id`, `site_id`, `shift_id`, `business_period_id`, `cash_session_id`, `kind`, `sale_kind_context`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `settlements_sale_customer_fk` FOREIGN KEY (`sale_id`, `customer_id`, `site_id`, `shift_id`, `business_period_id`) REFERENCES `sales` (`id`, `customer_id`, `site_id`, `shift_id`, `business_period_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `settlements_sale_scope_fk` FOREIGN KEY (`sale_id`, `site_id`, `shift_id`, `business_period_id`, `sale_kind`) REFERENCES `sales` (`id`, `site_id`, `shift_id`, `business_period_id`, `sale_kind`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `settlements_session_fk` FOREIGN KEY (`cash_session_id`, `site_id`, `shift_id`, `business_period_id`) REFERENCES `cash_sessions` (`id`, `site_id`, `shift_id`, `business_period_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `settlements_amount_check` CHECK (((`total_at_checkout` >= 0) and (`amount_tendered` >= 0) and (`change_amount` >= 0) and (`retained_amount` >= 0) and (`paid_at_checkout` >= 0) and (`debt_added_at_checkout` >= 0) and (`debt_collection_amount` >= 0) and (`debt_before` >= 0) and (`debt_after` >= 0) and (`total_at_checkout` = (`paid_at_checkout` + `debt_added_at_checkout`)) and (`retained_amount` = (`paid_at_checkout` + `debt_collection_amount`)) and (`amount_tendered` = (`change_amount` + `retained_amount`)) and (`debt_after` = ((`debt_before` + `debt_added_at_checkout`) - `debt_collection_amount`)) and ((`debt_added_at_checkout` = 0) or (`debt_collection_amount` = 0)))),
+  CONSTRAINT `settlements_posting_check` CHECK (((`cash_session_version_before` >= 1) and (`cash_session_version_after` = (`cash_session_version_before` + (`retained_amount` > 0))) and (char_length(`preview_fingerprint`) = 64) and regexp_like(`preview_fingerprint`,_ascii'^[0-9a-f]{64}$') and (((`status` = _ascii'POSTING') and (`credit_entry_id` is null)) or ((`status` = _ascii'POSTED') and (((`debt_added_at_checkout` = 0) and (`credit_entry_id` is null)) or ((`debt_added_at_checkout` > 0) and (`credit_entry_id` is not null))))))),
+  CONSTRAINT `settlements_scope_check` CHECK (((`version` = 1) and (`receipt_kind` = _ascii'CHECKOUT') and (((`retained_amount` = 0) and (`receipt_id` is null)) or ((`retained_amount` > 0) and (`receipt_id` is not null))) and (((`sale_kind` = _ascii'RETAIL') and (`account_id` is null) and (`account_version_before` is null) and (`account_version_after` is null) and (`debt_before` = 0) and (`debt_after` = 0) and (`debt_added_at_checkout` = 0) and (`debt_collection_amount` = 0) and (`paid_at_checkout` = `total_at_checkout`)) or ((`sale_kind` = _ascii'WHOLESALE') and (`customer_id` is not null) and (`account_id` is not null) and (`account_version_before` is not null) and (`account_version_before` >= 1) and (`account_version_after` is not null) and (`account_version_after` = (`account_version_before` + ((`debt_added_at_checkout` > 0) or (`debt_collection_amount` > 0))))))))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `sale_settlement_snapshots`
+--
+
+LOCK TABLES `sale_settlement_snapshots` WRITE;
+/*!40000 ALTER TABLE `sale_settlement_snapshots` DISABLE KEYS */;
+/*!40000 ALTER TABLE `sale_settlement_snapshots` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -2071,6 +3704,8 @@ CREATE TABLE `sales` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `sales_id_site_unique` (`id`,`site_id`),
   UNIQUE KEY `sales_code_unique` (`code`),
+  UNIQUE KEY `sales_payment_scope_unique` (`id`,`site_id`,`shift_id`,`business_period_id`,`sale_kind`),
+  UNIQUE KEY `sales_payment_customer_unique` (`id`,`customer_id`,`site_id`,`shift_id`,`business_period_id`),
   KEY `sales_site_shift_period_foreign` (`site_id`,`shift_id`,`business_period_id`),
   KEY `sales_site_posted_index` (`site_id`,`posted_at`,`id`),
   KEY `sales_period_site_index` (`business_period_id`,`site_id`,`id`),
@@ -2079,9 +3714,9 @@ CREATE TABLE `sales` (
   CONSTRAINT `sales_customer_id_foreign` FOREIGN KEY (`customer_id`) REFERENCES `customers` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
   CONSTRAINT `sales_seller_id_foreign` FOREIGN KEY (`seller_id`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
   CONSTRAINT `sales_site_shift_period_foreign` FOREIGN KEY (`site_id`, `shift_id`, `business_period_id`) REFERENCES `shifts` (`site_id`, `id`, `business_period_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
-  CONSTRAINT `sales_kind_check` CHECK (((`sale_kind` in (_utf8mb4'RETAIL',_utf8mb4'WHOLESALE')) and ((`sale_kind` <> _utf8mb4'WHOLESALE') or (`customer_id` is not null)))),
-  CONSTRAINT `sales_preview_check` CHECK (((char_length(`preview_fingerprint`) = 64) and regexp_like(`preview_fingerprint`,_utf8mb4'^[0-9a-f]{64}$'))),
-  CONSTRAINT `sales_status_check` CHECK ((`status` = _utf8mb4'POSTED')),
+  CONSTRAINT `sales_kind_check` CHECK (((`sale_kind` in (_ascii'RETAIL',_ascii'WHOLESALE')) and ((`sale_kind` <> _ascii'WHOLESALE') or (`customer_id` is not null)))),
+  CONSTRAINT `sales_preview_check` CHECK (((char_length(`preview_fingerprint`) = 64) and regexp_like(`preview_fingerprint`,_ascii'^[0-9a-f]{64}$'))),
+  CONSTRAINT `sales_status_check` CHECK ((`status` = _ascii'POSTED')),
   CONSTRAINT `sales_values_check` CHECK (((`version` >= 1) and (`total_qty` > 0) and (`total_amount` >= 0)))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -2124,6 +3759,330 @@ LOCK TABLES `sessions` WRITE;
 /*!40000 ALTER TABLE `sessions` DISABLE KEYS */;
 INSERT INTO `sessions` VALUES ('0C4bAAbNJVl2tDIP9g0UYJQ6plKVDu3qHhslttWq',NULL,'::1','curl/8.7.1','ZXlKcGRpSTZJbmxTYW5GeFJVbFhSa2hGUW5SclJWcGpVVkEzVUhjOVBTSXNJblpoYkhWbElqb2lNRzFJTW5SeVdGZDVPUzl0TkdoTllsRnRlVlppU0dscWVEQkhhbkJqUWpWbGNqbGFWRU5xYVZWbk9XWkxialJZWWtKemIxZDNVVFZMWTAxRGRuSXhVVTFLVldWV01GbDNaVVZMSzNCalVFRkdSRm9yVFhRMVNUWkpjREZwZHpZME9XUnJkakJQVTJWdlpHVjZkVnBtWm10d05XSm1TVmxSZFdWVE4weGtTeXR0VEVKeWFXNWFkSEZ4YkVwWVZVOXdOa3hET1ZkRFNUa3ZaV2wzUVc0dlJFRkZUa1ZDT0hsdE9HY3ZOMFoyVG05b2J6QndSMjlyUkZKaFVWQjZlaTlTUVZWS1FqUlZVbk16ZFVaRVQxQk1NMGgwV1ZaWmRIRkRhakJuTVZobE1HWjVMelpyZERkVlREWjNkejBpTENKdFlXTWlPaUptTURSak9UVmpObVJsTmpZMFpETTFOREkwTldJNE9HVTRNR0ZpTXpWbE0ySm1ZVGt3Wm1Zek16RmhZMk0yWXpBelpqUm1OVGxpWkRGa01ESTRPVGMwSWl3aWRHRm5Jam9pSW4wPQ==',1796286185),('0jFsGv8MLYLx1oBplW5hk5b7Bxl30SWZK0UoGW1P',NULL,'::1','curl/8.7.1','ZXlKcGRpSTZJbmxvTWt4cVNGTXhORGQwY2pkS1RFdGtTM0pEUjNjOVBTSXNJblpoYkhWbElqb2llR1ozWVZkNmNIQXdTSFJPVUVVNE0yVlZTV0ZNTXpCNmNHcEVkSE5ZTDNOSWIzTnZTR1ZJVUd0NVVWZGpXRkoxZW5sSmJHMWhOek5KVTNkNVYzZElhWHBhUVdwRlYweEJhVU5DYUhsUldsazBPV1pPVHpSUmVHazFhaTlpWVdNNU1qZG5TbGM1SzJaeE4yOUNVM0JTTVRkRlZUVTFWVk5KUVdnMVVHeHRkRkpvT0U5dlRWZGpUSFJqWVZKSVdXNWxkMjh5WWtaalIxZEhOeXN2Y2xjMlNrSXZiRlIzUVRCWVZuSTFSWGxxZVROWWF6WTFWbTkyTWxkUU1rVkVjV3h3UVd0aGNIcE9PREIyTjFwWWVESnFlblV3VlZsbE5rSlVXREZ5TjJKclVUQktTRWN6YjBKWlJIcEZZbWM1TURCdVlsUnNOR0l2WkdGYVozTnBlVEpGZVhVemVsTnFkMHB4Wml0cGVVOUxaM05VTlZkMloxSk9TbFJJUzNZM1JXYzNlbEJDY1hWUmFURkVRWEpSVDJ0VU1DdFJlbUZLVnpOM2JubHhOblZCUzNFaUxDSnRZV01pT2lKa1lUWmlZMlkyWW1ReU9UZGpOMlkyWkRFeU5XRmhObU5qTURFeVltSTJORFUzWWpRd09EWTVZbUl4TURNME9UTmxaak5rTURZNE16YzJNREZrWkRnMUlpd2lkR0ZuSWpvaUluMD0=',1796286053),('1QL04czuHcaBSeUIZS3xfE2wSHDuOOhyMV5KQKzp',NULL,'127.0.0.1','curl/8.7.1','ZXlKcGRpSTZJbG94Tm5GWmJHZzBOalV6TlcxME1UWmhlV2hrUjJjOVBTSXNJblpoYkhWbElqb2lhM0ZLVUZaQ2QyWlZjMUJaVjFBNGVGVTJlbWRZVEc1cVdUZFlWVTR5TkRKaVpFdDFkWFo1TVV4MldtZG5WRUZwYXl0YU4zbzNVWGh5Y3psWU9UTkVWMWxyUlUwcmVXRk9NVEJHVVRKU01EZDFNeTlFY204d2RWWlFWVGhoUXpCcWJ6TldiV3hoY0VVeVVVeFBiMkY0ZDBFclVTOUhVREJ2U2tGc1FWZHpNMnN3WldwQmF6Wm5TSFV5UVdObVRVZFdWU3R5VjIwMFVrODFkak5rZGpkeVluVXJlbkEzWTNNNFptaFZWazlMWldkTVYxWktkVTlPUWt0aFdXVkNkazlVVkZwRlZuSlRUMUo0S3pOMmRWaHdiRWQ2ZERSdFFXRnViWGxzYm1zMFVWcDNhMUYzT1d3clF6VnVVVDBpTENKdFlXTWlPaUkyTmpReE16WXdPR1F3TnpVMlpUSTVaak5pTmpZNE5UY3lORGt3TUdKa09EVTFaVE13T1RZeE1qQTRaR0prWVRJeE9ERmpNVGc1WWpNMlltUmlNRFV5SWl3aWRHRm5Jam9pSW4wPQ==',1796286082),('1YqNKPjYFFfGA1BqrsVPiLS3RVbbKMJ4rnnLahko',NULL,'::1','curl/8.7.1','ZXlKcGRpSTZJa1ZvZUU5NFRrRnZWMU5sTkN0clkwcGFkak5aV1ZFOVBTSXNJblpoYkhWbElqb2liWEpaVG00ck5XbHNaRkl6VFRCdVdYVTFVekJ1ZFZkRUszWkJSa3BzVkdad1oybDZaMVJKZGxwc1pqaG9OMU5uTmpWNVZuQlRTRU5TZG1wU1QxTlpVWFkxUlRkV1NteDNkbVIzU0hBelozVnNUVkpuVTJOblEzUk5ja2RqVWxFNWRsRmlVbk5NWlM4eVpITmxXVmhUVUZkTk1GSjVUSFZWYUZaUlVHbG5SWEJNVmpSQ1MzRkNhelZYYUVKM1VXVkJhVVE1YjFNMVExUkNXVmxRU1d3M1ExcHJLMlZ5V0RaMWVFdFJTRUZJZWtSeFdqRnJiVGRSUzBSQ1RuSjFTMDlPWW5KV1YwbFJObWwxT0hScVYwTkVUVzFhT1hsUmVqbHJjelp4VTFkdVJteENhVms1UzFCQmNFcDZUVDBpTENKdFlXTWlPaUppTURsaU5qUXhPR1ZoT0dWaVpEZzJZek5qWXpsbE1USmlZMlJsWXpoalpHRXlZVEV4WVdVeFpXRTJNamRpWkRNMU5XSXdabVUxTURWbFpEYzBNV1UySWl3aWRHRm5Jam9pSW4wPQ==',1796286053),('3O8zFgNMZ0JVvxnpaGZt5dCalM2TP4gLNCDd39Tx',NULL,'::1','Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.52 Safari/537.36','ZXlKcGRpSTZJakZGYzFkeVVWSlpkU3RMVlZFeFpETkRTRU5JUldjOVBTSXNJblpoYkhWbElqb2lhVEowYVZReGRWb3hWRmhUTkZSMFQzTXZNbGR5V2tkMFltRmtZMWxrTWxwV05EbElZVFkxWjFKaVowNW9RMXBpTms1Q1FtaDVXa1Y0ZVVkd04zUlRXWE5rVUU5aVRrbzBka0pPVW14RFdHa3ZlSFJLY205VlMwOHdlaTgxUkVveVNtdFJaMWwyUXpWRUwya3dRM2hxZG5oYWRFMVdZbTVvYlZoSGRtbGxURUpvUWpaWE9UUkxMMGgwTlM5Q1RYTnFTVmN2Wnl0NmFXVlBWRTB2TDNoUVVGQjRTbTVWWTBnclMwNVVWa2hqU1dSbmF5dFhNa1pIWldwaFJWbDVhQ3RWZFdWaFNubHdiMGt3T1ZGWlJrWldVSFo2U21od1psTXdOamRTWW5OVVlrdG9jVU1yV1VsNlQyWnBRVDBpTENKdFlXTWlPaUl6WXpZNU16Y3habU01TkdFNE56RTFOakEyTW1VME1qYzNZVFJqWkRFMVpqQmhORGRsTldSaFltTmhOMlV3TURJM01tUXdNVEU1TXpjMlpUUXhaVFkxSWl3aWRHRm5Jam9pSW4wPQ==',1796286356),('4LHU6mpEtdmxCIYpbHFJga2N2nurxlhdtUMGAKoP',NULL,'::1','curl/8.7.1','ZXlKcGRpSTZJakZHUjB4U1RYTlZTR2gxYW05aFMxSkJWbFpxSzFFOVBTSXNJblpoYkhWbElqb2lPU3RVZVVjMFZubERWeXR0WVhwNVptbFBlamRTTW1ZMWJsaEthbGxPU0c5cFR5OVVSWHBRU0c5Q1dXczJPWGxGUmpCbFNYVkZabXBaYzFSMlluSjRRalk0VkdKQmJXOWlhMDAxTkdOaWVtWlBkbmR0U1M5VVFYTkJSVWQ1U1VGT1ZqUm9RV1J3YUZOR00wWmlVbmMzUkdSTmNUUm1NbVZPZUhGUmREZFVXREZsVVZwMk1WYzNXRFpwUW5oNU1pdDVSVWRRWkRScWEyUktTMGtyUjNGWFRrbFlRazExWjJvNU4wdEdVME5XWTBkU1JsTk9RazFUY1dOeWVWaHFSbU5ZVGpsTllrbE1NVnBzVFcxdFJrZGFhbXRPTTFScVRETlZNVEZKYW5SM2NIVkViWEJxYUZkbWVteE1PRDBpTENKdFlXTWlPaUpsT0dFMFlUUmhZVGMxTldOaFlXTmtabU0zWVdRM05UWm1NamMyT0RnMU5HUTNORGxoTnprMlpqZGhNamc0Tm1Wa09XRm1Zemt5WTJVMk9ETXdNamd5SWl3aWRHRm5Jam9pSW4wPQ==',1796286186),('7Jdp660TVTBfXlxsRGW4Bluu3XzOK9MwkyovRMTu',NULL,'::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36','ZXlKcGRpSTZJbWRKV0d0emRUTkxiV0ZtU2pWUWRqQk1jMEpFUW1jOVBTSXNJblpoYkhWbElqb2lNM3BsWW05T1NrbE1NV053UkhoRlpXSjZZVVJQTjNObGVYUnJjMjl6YkV0cWFraGxUMHR2VWxKUmFWTktVVmN3VlVsT2JWaDFSblJHY21ZellVMVNhbTV5TjNGb2JHZFpjRnBCVlVKbVYwSTNSV0pWZFVFME5TdHpNVzVVV0RVelQxWTVjVzU0TTFGbVRWZEZOalZ5TUhGcldsZHpkM2dySzNSRVltVk1ZWEUxVTA4MlVrNVlLemc0V25ObmMzQXlaWEJ6Tm5SaU9ERmtUMDVNWW1aNlYzVlJaMEYyWXk5UlZ6bFJTVTlHUWtaMU5YQktjRkZPZEhwT2RXODNWME5IZFhSR01HVkdWR2t4Wm5GeGRWVTNOMFZtZVNzdlozaDFUSFZuTkRaT1N6VTVTazF6ZURsU1VqRTNNVEl4UkV0SU1WQXpVbmhTT1ZaRE5ERnBNM2hXYVhSNFUwcFJaREZHVW1JMmNrNXpZbVZ6SzJoM016UlFUVWhQUTJ0WE1EUmtkWEJRYm1NeFRGUkRNRWRUUW1KRU5rOXVVWE5xWWtoNk1tRnRURVpUVG1VaUxDSnRZV01pT2lKaU9HWXlOemRrTVRKallqTTBOMkZqWTJNek9USTFZelZrWldZME5UQTBORGhsTURobE9HSTFOR00xTVRjM09USmhNREl5TldZNFltVXdaRFZsWldWbElpd2lkR0ZuSWpvaUluMD0=',1796315857),('9PA4jIKPjdVKKa3ZUFXRLV3l8IE0WOAow6Uiktuq',NULL,'::1','curl/8.7.1','ZXlKcGRpSTZJa2RSZERGUVVFZEdWVUpXWVhWVVJWUmtNMk5OTm1jOVBTSXNJblpoYkhWbElqb2lOekJMYzBkVGFGazFibk5FYVRBeVFUSjRVbXh4ZG1vNFFWWk9iVFkyTjBndmNuQTVNR1JTT1VGYVdqRkJSVGxGUzBaUmJIZHpZbmhNTVZVNFRYaElhMnc0VVZoa1QwWTFVRTlzWkhGWldWbFdOVFZtYldvMGJYQkZNMHhLWkRaSlMyTkJNbTV0VkhZMU9HcFJSVEZDTmpVd1QxVkZMelJKUVZBcmIwdEdWMk0xV0VFeWRqZERTek5JYVZsUFNFRndRMmxLTkZOTGIxRTJLelJtV1V0elNuSkdLMFZJTWtkVVJUUkRibTU0U0RVMFluQk9kRWN2YUVoWldGcHRUV1E0VTBGdU0zWllia1puTW5WaFF6UlJlWGxqZUc4NU5tbGhZMEZIVjI5MGFWaHJjVlEyTldsSWIwSjVZejBpTENKdFlXTWlPaUkyTldFNE16azFNR1V6TldObVpqQTVaalF4WmpGaFlXUTVNakE1T1RBME5HTXdZakZtTWpKak5URmpaV00wTURsaVpqSXdOR1kwT0dRM01UTmpOV1F6SWl3aWRHRm5Jam9pSW4wPQ==',1796286053),('c05VfzmtwLUQKrnFGDgyJLPG8aBd1JHehwthW154',NULL,'::1','curl/8.7.1','ZXlKcGRpSTZJbEp5ZHpFM1IzbGFPVU4yZEU0cldFSndjRGhLWjNjOVBTSXNJblpoYkhWbElqb2lkemhYYTNNeWFGTktOR0ZKYUdGbVkwZGFSRGxNVVZaeGJUUTVRalV4T1cxTU9YRkVSVU55V1RSTU5XSmlSRWhPUmsxRlowMTRVbkZUUVhKNmJWWldSMHBWU0M5QlVsWTJUVVZMZGpFMlEyUTVLemMzUldkQ1NpdDBiVFZhVlRsMGR6azNUQzgxZG5aTFRXNUlMMXBhTlRGb2FFSmxOaXRqVVRkM05XSkVaMGxJSzFGNWR6QldjelprYWpCblVXRXlWbEE1VTBFdlVESk1SbGxaUzA5dVdFZFdRVWh0U1hwME9WZHlURWxhVEhjNWVTdDFkbUZ5VFhKbVVGRkRNa0o1ZG1oQ2VWQlNRVTlaVW5CV1RrUjNRblowT0RKb01VUXlWRmx1V0ZwR01VZFZRMlJ4Y25kQ1RrMUthblJ0YnpadVlWVnRiRWwzUW5SVmRrRTRZM0U1YlRGbU5FUnBhemt6VUc1MWVGUlBPRFI1Vm1rNE9VNDFRV3RRZW1zdlRsZDRXV2xRVjI1RmIwcGlPVUphTkd3ekt6ZExXRmRDZFhSSU5reEllVWR5ZVVVaUxDSnRZV01pT2lJNE1HVmpZVFkxTldKaU5EZzNOemxsWm1Sa1ltVm1NRFUwTW1ObVpHTXlaVEpoTkRGalpESTBNREZqTXpOaFlqQmhOekpsTkRkaVpHRXhObU13WldObElpd2lkR0ZuSWpvaUluMD0=',1796286053),('dvf6Zz2By0uuEDaGanAwTlygATHcmitOdaX3Dqxs',NULL,'127.0.0.1','curl/8.7.1','ZXlKcGRpSTZJbkZNVUVGa1Z6aEdlRm8yWTJSMVZFOTBSWEpWU1ZFOVBTSXNJblpoYkhWbElqb2labVJCVW5oWlVuTnNja2RRUjJablRrdG1VMjlVVkhKTmR6ZGlielptUnpJNFIxQnlRVXhRZVdONGVrUnlVV1l5Y1hkQldHTnZWSFpaZDJOd2NWTm5la1JhYjBkRGNrMVpSMUJvZURKek5rVnliWHBUUzJJMFZDOVpSMHA0WjI5Q1kxWkRjbkJoUlVSdE1EbFhkM2RQVUhkNlNXSkVUVzFNUVhJdlJXRlBiSFF5UkdWRlltbDJSekF6SzJZdk4zWlRXV2t4T0ZWQ1dIWjVkRkU1YVVORVRrSmpVREYxVDFGdGJ5OVZSU3RRU2tWTFRWQnNWU3M1U0c1d2RURjJReXRuUzBkVFpGUTVjemhtV1VOeFFXMWFVMnhRU0VRcmNucFhUalJhTVdsWE5EaDVTMHRZVDJjd2RGSlZiejBpTENKdFlXTWlPaUl6WkRjMVpEazRaR0UxT0RVME1UTXlZVFExTWpGbE5EWmhZbUU1TmpReE9XWTNOR016WmpNd05UbGtZV0kyTnpJMllUZGhNbU0xTURoa01EQm1NbU0ySWl3aWRHRm5Jam9pSW4wPQ==',1796286105),('GjGSOoe1pp6PyPaNF61dyGSvAslA8tIHvENo6rdg',NULL,'::1','curl/8.7.1','ZXlKcGRpSTZJbFo2WWl0Q1VHTnBNamsxY3poRVJqVkVlRXAxYzFFOVBTSXNJblpoYkhWbElqb2lTSGhWVkZRdmFESm9XRXBUTlZJdlVGVmljbGRZV0ZKMk5HbzVURlJVV0dsM1dWWmtjeXMwUmpOUFJtTlJTbVpTVWtKRGNHZG5kblpXU0VsMVpYVTRZMGwwVFdWaFdUUmFSVUV6YkdkSmJsaENNRk5tU2xSblRXSktibnBHV0ZSTFYzZFhUbm94VTFoSmVtdG1hVU5NTWxrNU5TOHJhWFJDVGpOT2MwVk1VVXBKVlVKbmVGbG1OR1psYXpkcVJFaHRUMXB3ZWtwWVVsaDNkRVJNVW5GVlYwbFdkVzFGUVZadFVFSkhhRVpuTkZKNVEzSkVOVEZXWVRWc1lUbG9WbXhLZHpacFpEVm1aekl5VVd0UlIzbHpWbE5sZVhwTFYyMTZSVEV5UWxKVk1sWlNSSEI1ZUdkVU1uaFdORDBpTENKdFlXTWlPaUk1TmpVMU5HWTBZamhoTkRRd01UTXlNekEwT0RCaE1XUTJPV0ZpTUdVeE5XTXlZVEExTmprMU5URXlOamczTkdVNE9EUXlNRGM1WXpZek9ETTJZVFUwSWl3aWRHRm5Jam9pSW4wPQ==',1796286053),('gVlMbag1H2DTZOxbTobhyrvdVFfby82kXdRwSEhV',NULL,'::1','curl/8.7.1','ZXlKcGRpSTZJalJITURRd1ZqbHBRalpyVVVWUU4yOHpUVzl1WlVFOVBTSXNJblpoYkhWbElqb2liMlZQV0hORmRFNHZNMU5oZDB4aldYZG5UakJtTDNwd0szSmhWaXRJVW05bVJITnpVbUZwV25oRE0yWlhRVXh0UWl0cVJsSXZTMmhFTUVzdlVsbzRlVlJIUjIxa09FcHljREJOUkUxeVdGcDVXRWM0VjJwdlEyeHlkemRVWjFjclIzRjRTRkpvY1hSQkwydG9jV3AyTVU1S2RVWkdiamhTWjI0M05HSnpRblE1YVRsMVR6UjJlQzlNVjJWNWVXcEdkMGswVkZWWE9HMUZOV3BzVlhsRlRtOHhWMk5YT0dzdlowRlRNVUl6VFVscVNVNVFSV0ZRTVdaNUwzaGliSEZ0VjNkU0sxa3pSSEZTYWxwWFFtODVLM2hWZFVSbU9XNVdZVGhGVUdsRlNWTjVOVmRJYnpBMVVUUmxjejBpTENKdFlXTWlPaUk1WVRWalpUZzBNRE5pTkRjMU56Sm1OekEzTW1RNU1HSmpPVEl4TTJWbU5UZzVNVFJtT0RBNE5XRmlNakl3WkRGbVlURmlPREUzWkRnNE5EQTFOV0k1SWl3aWRHRm5Jam9pSW4wPQ==',1796286186),('hbHmJF9KxcZYiQr1jma0PMqFgSQ35fXGs6WSO0Lp',NULL,'::1','curl/8.7.1','ZXlKcGRpSTZJak5zU0Vvdk1VaDBSbUZNZVZFMFEzSTVZMVZvVVVFOVBTSXNJblpoYkhWbElqb2lRVGhhV0c5Uk5WazRNek16ZWpSdFFYbHNhMWNyUjJ4TVEwRTVabk5uV0hkc05WTkZUMlUwUzJZeVltNU1kRlJHYkRsVlduZE1NMVpIVkhSMFJUbEhUVEJpWTBoRlZ5dFNaRFJVTWxGa1lrTjZNR3BXTVhSSlJqbFhhRFl3VEhjd09HTTRPV05KVjA1Uk1Ib3ZaVloyT1M4Mk9WcHVUVXN4TDFaMU0wbExjMHh5UVhkQ1pXcHFUbFJOY1U5M2JIWkdkbVl6UmpaT1NqVm9SRWxKZWsxRldXeDNNRFIzYVdodUswSnNhVXBwVlhRNGRWbEVhblZhVldSVVNsUXdlakZDYlZSamIybHhOWEYwTm14cVoyOVJZVWh2VHk5VlprTmllUzh4YldOUU0wVlZZWGhFU0hVd2ExWndUVDBpTENKdFlXTWlPaUl6WldNMk9HTmlPVGRpWVdSaVl6QTFZbVV4TWpCbFl6WXdNMkptWVdNMk9URmlObUV4TnpVMU5UZGxOVFZpWmpaaE56WTBPREF3WWpRelltWTJNbUkwSWl3aWRHRm5Jam9pSW4wPQ==',1796286597),('HqQqaZbh7G6qu2KLg43QBkPmo6YHs9ArYAaoYyKJ',NULL,'::1','curl/8.7.1','ZXlKcGRpSTZJblZMWWtGa1ZrSTNRMnAwTmpsSWRWRTBZMU16TVZFOVBTSXNJblpoYkhWbElqb2lSemhZU1RoWVRubHdMelkyY1VaNWRHaFljRkZTVmtSaWNYbDJlRlZKT0ZWSVYwODNjVVpHVFhnM00zZHdVRkIwZVRkRVNWcFZlRGxNWTNGdlJ5OXpNRFpoT0RBNFNEUXlaR3MwUkU1aFdWSTJWMVJMVUhZME5pdE5PR0UxYzNwSFJuTkxSMUpQUnk5NFZVVlhTemxUVlZreFYzVnNORkJvTWxOU0wybDRha1pFTnpWbVRHNTBNWE4xY0hSTVpGaFRiRk5xVVhKMmVTdHdUakJuTm1SbU1XTmFVbTVxT0ZoRlQwMUROa1F3VldOTVJFVk1Xa2hLTlhGU1NIcENRbk0yVmtwa1ZsQkRWVFpQZVVkWk5XeG5ORVZUUkhGdlZIazRkM0I0Vm5CRmVWZEZaV0Z4U1c0eFVHZ3paejBpTENKdFlXTWlPaUl3WlRjMllUSmxOVFppWWpZM1pHWTBPVFZsTldReE5qTTBOR05qTVdJM01tWm1ZbVpsWVdJNVpqTm1PV0V6WldFNU9UTmlOR1UwWlRNMU9USTBOMkV3SWl3aWRHRm5Jam9pSW4wPQ==',1796286053),('JP6bAkwyD7SVrrwWNR583XWzT4gffhJGzdQBsSxK',NULL,'::1','curl/8.7.1','ZXlKcGRpSTZJbGhRVkRsSGQxaG9ka0k0TjB4bFdVcEVNelJDUTJjOVBTSXNJblpoYkhWbElqb2lhMmtyYTJJd2NqVnNXazU2WkRGblVtaEZjM3BOZFVWTlNsUXhlbWxzVGtWRVYxZzJjelp3TW5Wd1NIVjRTa0ZyVnl0WGR6QldZVGhGY0dKR2NHSllWMG8wV1hKelVHc3dRak5qUVc1a2VqUXlZVGR5U0c1TlVGYzViVFUxZWpSamNtOUllV28yYmtGUmEwOU1UVFJSUzB4SFRVVjJXbU5hUVRsaGNrNW5URnBMWkhoV1pWZzNTMWxEZEU1WWNEUTNjRGg0YVRGRGJURnhNVWxGYzA1blpFb3pOakJPWkhBcldWVnhSMDF4TDJ0U05HeElSbHBvUkZoR1ltTmhTVEJwYkRrNVlrTnFRbVIzV1VwT2VuTjNVRXhYV0c4dk5GUnliUzlKT0VkeGNHMHJhbGxxTUNzeVRIRllORDBpTENKdFlXTWlPaUk1Tm1KbVpETmxZVEF4TURkbFpqSXlPRE01TkdReFpHUXlaVFUzTTJRNU1tWXlNVFpsWm1FeE9EUXdaRGt5TldOa1ptWmpOalUwTnpRNVlUZzNZalF5SWl3aWRHRm5Jam9pSW4wPQ==',1796286064),('k7uz9toUJLmVjQopwsNYdMQQxikUhldvM9RSaGys',NULL,'::1','curl/8.7.1','ZXlKcGRpSTZJalZGYjFOYU0yeDFMMXBWZUVwNllsZENaVGRtT0djOVBTSXNJblpoYkhWbElqb2llalJqYm1kYVlYUnlXVVZGVVM5Mk1qTnJXVTRyZUc1cGVVRklRMGR3T0dKVFJVMWtUa295Ym5oTU5IVjBTUzh2TWt4T1RsQnJTMVZVTlRaWWRURkdTVFJWU0hWSWVFVnBkVVp0UkhsS2RVaEZPVkEzTVVod2RsRklSeTlOYW5wWVJreHhTREZDWnpsdGQwbE9XVmxxWXpKamVsbDZWbUZKV1VsRFRraGFWbkpEYTNoTFVVaHZPRzQwZDJSQ1pFd3JPVGRHTjBsTFYxUkpjVXBSZFZneVJtSkdXSHBPUm5oSVptUk9jRGhxVEdwblpGbHdVVXhzU1RJMFMyTjFXSGsyZG5jdmEzUm1Xa1I1UkRkV1JUVlBLekUyZUd0dlJYWlJibTF1WlhsbUx6aHpjMmt2Y1d4d09ITkNPWGx3VFZNMk5XWkNXVXRYYjFjNFpuRXZSMWxWTkdSdVNrWkRSbXcwTkZVMWVUSnZjV2xtTnpWR2JVUmhaek5aSzNCMmVrVXhhbkZ3VVhrNFRFTktVbEpFY0hGWldFOURjbEE0T1U1bk56WnRWVUZQYjFnaUxDSnRZV01pT2lJeVptTXlNR1V6TVRVME1XTTFOelkzWkRKaU0yWTBObVZpTURjMU56QXdORFl4WkRNM05XVTNNVFV6WmpZeU1UTmpaalEwWWpZeU9XUXdNRFl4WWpVeklpd2lkR0ZuSWpvaUluMD0=',1796286053),('Mrwb8qMJ855rpvtgC8NYopeukRc5axezEyMNi2xn',NULL,'::1','curl/8.7.1','ZXlKcGRpSTZJbWhYV1VWRlIyTk5halJ3VFc1blNITm1aMEZFWldjOVBTSXNJblpoYkhWbElqb2lRVWRyYkV0M1pWQmhRVWxGWTFKMVR5OVJMMjR5ZW1keGNrWjFWR2RzYjBGU2NtTXhSMmhNV1dwVFFrMW1XbWx5YlZBeGFUZ3JhWE12TW5sclJsRlFaaTlKTTFscVFtMXphV0ZOWlRkM2VEZDRUV1JIVEZwT2NXaFlRMHQzTVZoVmRHazNTVlEwTlhrelZ6SnVWbHBZYVhSdVdVZExTMjlDVDI1VVlWVjNSVkZIT0VOV1VscGxWMkpCTDBKTldFZDNZVXAxVGxoclIxcDNTMUZpVFdOSVFsVnBWbWxMUlVkeWExcExWVTQxTVdab2FHSnNRMGRqYWtsM09XbEpNVmxZY0ZaTGVUTXJaRmxaTlRkNkswZExTVkUzYVhKelIwSk5hMHRxVmtzMGNUUkVOakoxYlhaTmFuTk1kV0YyUkV0MWJWRTRiRkZ4UjNoR05tRktXSE5QWWtKeFNHTmhNVUV2WVUxdlZsaG5OV1JIZUdkMVZHUkthRFJzTDBGamQxRmFiVVIwYjFVelZVRkVZVlV3TlVKSWQwdzBLMjF6YlRGaFEzVTNWVmRPUVdjaUxDSnRZV01pT2lKaFpqQTFPV0ZrWWpNd01ETmtNbVl3TkRJek5tUmxNekF3WkRrM01XUXlNamhoWldSbE56Qm1Nek5sWm1Ka1l6WXlNV001T0dVMk56Y3lZekEwTXpjeklpd2lkR0ZuSWpvaUluMD0=',1796286053),('ndFZcBvLmbVhEfLjtj6hJuw0N7U7Y2MRajW83aHO',NULL,'::1','curl/8.7.1','ZXlKcGRpSTZJbGhZY21KQlJrUkRObEJDYjFCdWNGSjBUbGxWTTJjOVBTSXNJblpoYkhWbElqb2lWVFJhT0ROemFWQm5UVzFTVGxGTVJIaEtjRFJrUkRCcVdWUjJhVmRwTkRkd1REWXZNV2h0ZFVGbU9FOUJiblZTYUdnMllVTjBaSEJOU2t0SEsxUnhka3N6YTBKRmFpdG9OREpHY25aTFJXaHNVekpqZUVWYVJtc3ZTWEpCSzJSWWMwTjZiVGxxYldobVZuVTNlbVIyWTNKVWNsZDZiVzFDUlZwU1kyNUthSGx6U0ZGTVFtNWFZMnR2WjNkQ1JrZHJjRGxEZW5wRkwyOUdOamRNV1V4NFpVeHRkMlpGY0ZCTlRGUm5LMnRvUzJKd2FYaE5aRGxPZHpSTVptTlBjVXhGVUhRNFRsWmxRM1pSTVhCb1pTdENibkJ4TVZaQlpWcDNhRXhKTjNCSFFubGxaRFpvVm5sbllWbGpiejBpTENKdFlXTWlPaUk0TTJWaFlXTTJNMlkyTURNNE4ySXdZemd3T1RZeE5tWTNPREpsWkdNek1XVm1PVEV5Tm1VM05HRXpaV1ptTlRObE56QmxNR0l6TVRSa09HRmhaVEl3SWl3aWRHRm5Jam9pSW4wPQ==',1796286186),('O11VlP1C1Odq9fmKObqHQ0BVjS7PrmQM50szl2mH',NULL,'::1','curl/8.7.1','ZXlKcGRpSTZJa1J1VG5ORmFWSldUbVJyTlRWUlRrRkNPV1ZtZDJjOVBTSXNJblpoYkhWbElqb2lWek5HWkhKNFIwRTRhV1JuYmt0aVZVdGhXbmxET0UxWk1FOW1LMG8xY0hCQk1uazRPREJSUkcxRk5XTllXVWw0Tlc5TmRVaEJZbTUwU0UxTFowWnVlak52Um05eE5taEdVMEZKVjNGTlVHSnZZVzVIYzFkallrUkRia2xpTjNSVU5uVmxiRUZUVUdRMVduVlFUek5sYkdjelNsZE5NbkZDTUdWSldGRjJVRFJzTVhab1kxQkxaMXBEZW5VdkwxVnRjVUZ4ZWtaaGQzbG5hV05JYVZGa04wOW5ObEJQZG1SR1lVUXhaREJ0ZEhkU1JWbE1NR1ZoVW1GUmFYbFRNRXRaTXpWSE1GWk5NazVXVmtkS1RWQjZlbkYxUVZoRGVEWTFWRmxEVW10QmFYTk9XblJFUW14dUswUldZejBpTENKdFlXTWlPaUl3TVRZNE5HSXdabVk0WlRNM09HUTBOamc0Tm1Jek5EaGxZelZoTVRreE56RXhObUUyWTJKaFpESmxNRE15TTJNeE1UVXdORFl4TXpGa01HUm1aVFE1SWl3aWRHRm5Jam9pSW4wPQ==',1796287210),('oVRBS9tCu52mpfRcYZcxorzoWYgQjyF9zuSpUalw',NULL,'::1','curl/8.7.1','ZXlKcGRpSTZJbkZ0Ynpoc1RXOTFRaTl4VTJFelRucDFOV293VGxFOVBTSXNJblpoYkhWbElqb2lkVmR6U0hoWE4wNTRjM1J0Vm5WalpHSTVPVUp2Y21wUE16QlNlVzlHSzBsYVdVdEdaaXR4VWtoeWFXUklVVU5KWTBSTlpGTTRMemd5WTNWQlozVTVlbEZTWm1GS1VHVlljV1pCTVdnMkwxWkZlRzA0U25kWGVFTXhjMjVzTkVSaWRYSkRXV0puTm1aUldtNXJhM2RhVjFsSFltaEllbUZhYVdaT1QzcFNObUZuY2xWWFduWnpSbm8yZDA0elpVcFFaWGt5VmpGRFQweFdlV014UTJkSFMyMUxVVVpZVGtFclVrUmtjVVoyWWt4RE5YaHJTblpSZDBjd1ZXaDNVWEp6TVU1WFpESk5WVTFvUWpkRWRFcElUVXA0TkRCdU5rSmtWelphV1dsblUyc3JUVFJ5Y2psVVdHRklkejBpTENKdFlXTWlPaUkxTURsa04yWmtNalEyWlRNMVpUa3haV001TTJWak1tTTNNMlF3WmpobE56Z3pObVF5WkdaaFpqQmlNR1JtTnpKaE1HSTNPREk1WXpBd05XTTNNR1UxSWl3aWRHRm5Jam9pSW4wPQ==',1796286185),('sB09b5Il4VdBqsS6PHfunqNPINobIhjGHscu7XjJ',NULL,'::1','curl/8.7.1','ZXlKcGRpSTZJa050Y0VwNFdrSmtWMUJYT1RGWk1scGtOM1JqVVdjOVBTSXNJblpoYkhWbElqb2lUVUZNVjJSa1FXRlNSVkZhWlVRNVVIVjNVbnBZVW1OVlVXRjVSWEJWSzAxelMyeEhjV3BsYW1OUGRWbFBOMHB3WjBwbk1FaGtVeTlRTkhFd1JsVjNUMUZDTUdONlkyOWhhV05WYzNrNFUxcFBMM0pEYzB4SlJXNUtiWGt4SzNWNGVEZHpkR3RXVHpKU056aHhTVE0xY1RWc1NWQnNXV054ZVRVMU5tcG5VMnc0VFVoTU1YSXJia2xhYUhoelQwRkNRMmhaTUhWMEsyaEhlbTgxVTFGcU9VYzVVakJTYlROeFlVaDBaVVJTVm1vM2MwTkdhaTluTlhkc1ltbDRUQzlFWnpKQmNsSlphMVJLVURJeFMyeERVVUZOZDA5ME1EaG1NRWRTV0hGUmVHTkhaRFpOSzBkUmN5OVlhWFpXV1dWcWNtbDFMMFVyVms1cVRIWktXRWMyV2xSNlpsazBaM2RYVERCb2VISnRWWFpSTTJwUGJ6azFZbUpQYzJaV2VEWTFSMUZDZDJKelFrcFVlRTh3YVZaaFJHZGhjR3BVWW1sV1EwbFFlR1YxVlhVaUxDSnRZV01pT2lJNVpXSXdPVEpqWW1GaU9ESmpZV05pWWpZd1pXTmtOMlZpTVRrNU9USmxNbVpoTkdZM1pUTmxOVGs0TmpVNE5USTRPRGRrTmpVMU9XUTFZamhrTnpKa0lpd2lkR0ZuSWpvaUluMD0=',1796286053),('SbcFSa600Hme3aQXCmHnpv4T1ZjvC4E4bUxQ8c13',NULL,'::1','curl/8.7.1','ZXlKcGRpSTZJa2RJY2psR1dVeElhSE00WTNwMmFqaE5LMmMxV0ZFOVBTSXNJblpoYkhWbElqb2lURVpzUlhsclVFWlFhVWx4VGxad1RFSklkV3A1ZVVkd1RYcHdRbkk1Tm1kSGRUSXJaMnRHYjFBME5GQk1WMGRWZVRnM0wxUkRiV056ZHpGVlJuZDJTV1JyVFZKT2NsTk1RVmRXVkhKMWJIWlVWRTltYlZGVk9FWkhWbFp0YmxwUlRYUjVNR3QzWnl0bmVIRktaelJwYlVzMGJHaGlRMHQ2T0U1TGNrNXRPREpMYzBsalMxaFhTMlkwZWtGSk4xcFNZVTlHVUROYU5FRndhMmw0VTFoSmRqaE5XR3hrVUZWTFNISnRlbUZ6VG5VM2FtOWxiMlI2V1dkSE0zTlNhbnBRZEdkWlJrZFlSVXhSZEcwd1FrUkZNMDRyTjNnNGVIRk9aVlYzYlRGeVZUTjFNVFp6T0ZKMk5Vd3ljejBpTENKdFlXTWlPaUkwTmpjNE56STNZMlV6TVdKbE9XSXlOVEkzWVdWaE5tUmxZakUzT1dZelltSXdOR1kwTVRjeVlqSXhZamM1TVRkbFpUYzNZekV3TWpaa01HSTNNR1ZoSWl3aWRHRm5Jam9pSW4wPQ==',1796286053),('to2gmti2ycIHOyCkSyT1zyZOHfBFr9sG7G9EOSNL',NULL,'127.0.0.1','curl/8.7.1','ZXlKcGRpSTZJbkpvZVRWdFpIQlBjRWg0WTBGWlJVRkRhR1E0Y21jOVBTSXNJblpoYkhWbElqb2ljMmw1VUdGWWRVazNVVEpPY0d0c1IyY3lTbEY1TVVrdmExUjZNbEpWVkZSaWJVaFpXa2cyYWpKT0syVkpTRWh2ZUV0RlJsTTFhVXRHZFdKMlJucENiRlkyTldsTUwzbDBheXRsTkd3dlREVTFhM0pWTW5wclNIVXZTMGhVY1RKU2FIcFZlR2xVU25Gc2VEZFdXVTl6TTNVMk5HaFVNWFZoTjJ0dk1sUlpORkpGYVdwWmRIVjJVVXQyVW1jclVtUnZMMkU1UjJaeVFqVnhRbUkyYVc5SGNIWmFUVUZMTDNCbk4wdzVhWHBqV2tsMFFYTmhaamRhVkV4MFduQnlhV2cyUTA4M2F6RmxLMWRJUjJkb09USXJOM0p2UzFJdk1tWjZXazVpUW5welZFeFZVRzVvY2tkaE0wVnlPRDBpTENKdFlXTWlPaUpsT1RReU9HSXlNVGMwTVdZNE5ERmhaalZqTUdJek5EUTFOemhpTm1ReFpXSTFZbVUxTmpka09UWTVPRE01T0dFM1l6TmhNbVE0WldKallqTXpZbVkwSWl3aWRHRm5Jam9pSW4wPQ==',1796286082),('Vcxd1D6FLmbUK9p2skf33gLtE7yPnHw1Jx67eUI4',NULL,'127.0.0.1','curl/8.7.1','ZXlKcGRpSTZJamhVZGpCWlFXMTFLMUUxT1Vwb2NIRkZWV2R6UmtFOVBTSXNJblpoYkhWbElqb2lSMVpqVURBMFNsSXlkWEpwYnpKUlVHVnpZelJuWjJoTlF5ODFNR1JRTlc5Vk5qRjJiMEpaV1c5Qk5HNXNTMGhYS3paWmIwTnhOMUpHTjBkb09VY3dVVGxMUzBkWGVGcHdkbkJwVGtVMVJIbFFRa1pzY25nMWRVNDJlVVZZTW05SllXOXNhRloyYlU1dlpEUlNZMkoyV1hFdlVHazFXbVJ3VkhaMEszaFVhV0oxYzNrNUsyNHdWMmxxYTJwVWFuQm1RWFYzUmxWU1YxTlpjVEV5UkhodFVIaFJWMVpQYzNCeWMwVlBablZtVTBzelFXZ3JLMjlZUlZaalFuTjJTV2g2VTBwdGFYcDBRazVwUWt0WFRrbDJaVVJRYmt0R1JWRjJUV05XVVVoUVprWnNWM0ZMZGs1cmMwOHdNRDBpTENKdFlXTWlPaUpsT0RabE5ESTBNRFkyTUdRd05tWXlOV0l3T1dJNVpqWm1ZbUppWlRkbFltVXpaalkxTURRM01tSmxZVFEwT1RNeFl6aGpNalUzWXpjME1UZzBOMkU0SWl3aWRHRm5Jam9pSW4wPQ==',1796286082),('VlJGbEj3amb40Ws2ZrksxbOrXG3JtTrOsmpOGqBW',NULL,'::1','curl/8.7.1','ZXlKcGRpSTZJa2MyWTJsYVNVTkNUbkJ1UlhkTWFHUk1VVVZuZFdjOVBTSXNJblpoYkhWbElqb2lUVzlSUkRBM04xQlBiR1p2VjBwS1ZXdFFZM0JIV2tSMVVrVlhWamgwUkVaU2NHVXJVV1JxTVV0WVIyd3ZUR3RUU0cxeGJGSTNTSE5sT0dSR1dWTjJNbmRxT0cxeGNqbE9aMnh4WjJKVlkzSXhiMUk0WlhFMU4xaHVkaTkwWlhoSlZDOTBVMVI2UVdWd1ltRnZVelZoUjI1ck4ybEpNbk5zTVZsMk9TOTRUV3RGVEZWMlF6WkpSRlJyZDI1b1pHaFFVMUp5Y1U5dE4yRnhkV3RhTm1KTWRXVXlUazkzUjI0NVpqSndiVGxhYkdRNU1WUnJlamwyWWxKWWJ6RmtNMDF3T1V4dVdURlZiMmMxTVRoUlVHOU9VREEyVW5sVWJrZHhVVTAzUm1wM1duTkhXWFJUVkZaaVNGUjFNRDBpTENKdFlXTWlPaUk0Wm1ZNU9HSTBPV1JsTlRZNVltUTRNVGszT1RZM1pqbGhOVEprT0dZeVltVmpNMlE1T0RFME56azVPRFE0WXpaa01EZGxaREppTjJSaE5UUTFNakZrSWl3aWRHRm5Jam9pSW4wPQ==',1796286490),('xFns1LAXvnPEJq3GCKJhWiSHt3610iZ9xzLGDBzA',NULL,'::1','curl/8.7.1','ZXlKcGRpSTZJbmxxTUd4VFR6RkVkRmhTUzBoemVFcG9XbmxGUWtFOVBTSXNJblpoYkhWbElqb2lZVkYxVmpOSGQyVXpSR0l3VkVGTFEydGlRbHAwYzJ0NmNtZGlVRk5wYldkMFEwZEdjMVpPTDJKb1lWaHRaVGxHTmpkQlFqRnpiblpvYm04dlVtVm1hWEZoVEM5VlUydHhabFZ3V1hWMEsweE5TRmxaY3k5UlJ6VnpaV0pvZGpoNFoxbFdhVFZ3TldKbGIwMXVOMmhpWWpseFEzVmxWR1pVZUZsTFpUZGtObmwyYm1GcGRtSkVZMkZDYzI1Q2RFTlROelZQVWxGbmREWnpjbFJ4YW1sWk1WQmlRVFJGWlN0cmQyNHZXbkZCT0ROVmVDOHlaa3dyV25wdVZXVkRWbTVaYzI5eE9WRnNTMlJWTUdjdlVVbGhRa2RMY25nekt6RmpVazB4ZWs5S0wxaFhLMjlDU25sRlIyaE5ORDBpTENKdFlXTWlPaUk0WW1JMFpESm1NVFV6WldJMk1UZGpOREZqTVdNME56UmlNbVZtWVRNNFpUYzBPRFEzWm1aa09HRXpOelk0TkdVMVlUWXlZekU1WXpobU5ETTRPVGhoSWl3aWRHRm5Jam9pSW4wPQ==',1796286185);
 /*!40000 ALTER TABLE `sessions` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `settlement_correction_account_effects`
+--
+
+DROP TABLE IF EXISTS `settlement_correction_account_effects`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `settlement_correction_account_effects` (
+  `id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `correction_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `root_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `receipt_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `account_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `customer_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `site_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `posting_shift_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `posting_period_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `entry_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `line_no` int unsigned NOT NULL,
+  `kind` varchar(24) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `signed_amount` decimal(20,0) NOT NULL,
+  `balance_before` decimal(20,0) NOT NULL,
+  `balance_after` decimal(20,0) NOT NULL,
+  `version_before` int unsigned NOT NULL,
+  `version_after` int unsigned NOT NULL,
+  `sequence_before` bigint unsigned NOT NULL,
+  `sequence_after` bigint unsigned NOT NULL,
+  `created_at` timestamp(6) NULL DEFAULT NULL,
+  `updated_at` timestamp(6) NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `sceff_account_unique` (`correction_id`,`account_id`),
+  UNIQUE KEY `sceff_line_unique` (`correction_id`,`line_no`),
+  UNIQUE KEY `sceff_entry_scope_unique` (`id`,`correction_id`,`line_no`,`account_id`,`customer_id`,`site_id`,`posting_shift_id`,`posting_period_id`),
+  UNIQUE KEY `sceff_entry_unique` (`entry_id`),
+  KEY `sceff_header_fk` (`correction_id`,`root_id`,`receipt_id`,`site_id`,`posting_shift_id`,`posting_period_id`),
+  KEY `sceff_account_fk` (`account_id`,`customer_id`,`site_id`),
+  KEY `sceff_entry_backref_fk` (`entry_id`,`id`,`correction_id`,`line_no`,`account_id`,`customer_id`,`site_id`,`posting_shift_id`,`posting_period_id`),
+  CONSTRAINT `sceff_account_fk` FOREIGN KEY (`account_id`, `customer_id`, `site_id`) REFERENCES `customer_site_accounts` (`id`, `customer_id`, `site_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `sceff_entry_backref_fk` FOREIGN KEY (`entry_id`, `id`, `correction_id`, `line_no`, `account_id`, `customer_id`, `site_id`, `posting_shift_id`, `posting_period_id`) REFERENCES `receivable_entries` (`id`, `settlement_correction_effect_id`, `settlement_correction_id`, `correction_effect_no`, `account_id`, `customer_id`, `site_id`, `shift_id`, `business_period_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `sceff_header_fk` FOREIGN KEY (`correction_id`, `root_id`, `receipt_id`, `site_id`, `posting_shift_id`, `posting_period_id`) REFERENCES `settlement_corrections` (`id`, `root_id`, `receipt_id`, `site_id`, `posting_shift_id`, `posting_period_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `sceff_values_check` CHECK (((`line_no` >= 1) and (`signed_amount` <> 0) and (`balance_before` >= 0) and (`balance_after` >= 0) and (`balance_after` = (`balance_before` + `signed_amount`)) and (`version_before` >= 1) and (`version_before` < 4294967295) and (`version_after` = (`version_before` + 1)) and (`sequence_before` < 18446744073709551615) and (`sequence_after` > `sequence_before`) and ((`sequence_after` - `sequence_before`) = 1) and (((`kind` = _ascii'CUSTOMER_RESTORE') and (`signed_amount` > 0)) or ((`kind` = _ascii'CUSTOMER_APPLY') and (`signed_amount` < 0)) or (`kind` = _ascii'AMOUNT_NET'))))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `settlement_correction_account_effects`
+--
+
+LOCK TABLES `settlement_correction_account_effects` WRITE;
+/*!40000 ALTER TABLE `settlement_correction_account_effects` DISABLE KEYS */;
+/*!40000 ALTER TABLE `settlement_correction_account_effects` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `settlement_correction_postings`
+--
+
+DROP TABLE IF EXISTS `settlement_correction_postings`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `settlement_correction_postings` (
+  `id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `correction_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `root_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `receipt_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `site_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `source_version` int unsigned NOT NULL,
+  `result_source_version` int unsigned NOT NULL,
+  `correction_status` varchar(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'POSTED',
+  `posted_at` datetime(6) NOT NULL,
+  `created_at` timestamp(6) NULL DEFAULT NULL,
+  `updated_at` timestamp(6) NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `spost_correction_unique` (`correction_id`),
+  UNIQUE KEY `spost_successor_unique` (`root_id`,`source_version`),
+  UNIQUE KEY `spost_tip_unique` (`correction_id`,`root_id`,`result_source_version`,`correction_status`),
+  KEY `spost_header_fk` (`correction_id`,`root_id`,`receipt_id`,`site_id`,`source_version`,`result_source_version`,`correction_status`),
+  CONSTRAINT `spost_header_fk` FOREIGN KEY (`correction_id`, `root_id`, `receipt_id`, `site_id`, `source_version`, `result_source_version`, `correction_status`) REFERENCES `settlement_corrections` (`id`, `root_id`, `receipt_id`, `site_id`, `source_version`, `result_source_version`, `status`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `spost_values_check` CHECK (((`source_version` >= 1) and (`source_version` < 4294967295) and (`result_source_version` = (`source_version` + 1)) and (`correction_status` = _utf8mb4'POSTED')))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `settlement_correction_postings`
+--
+
+LOCK TABLES `settlement_correction_postings` WRITE;
+/*!40000 ALTER TABLE `settlement_correction_postings` DISABLE KEYS */;
+/*!40000 ALTER TABLE `settlement_correction_postings` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `settlement_correction_roots`
+--
+
+DROP TABLE IF EXISTS `settlement_correction_roots`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `settlement_correction_roots` (
+  `id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `receipt_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `site_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `source_version` int unsigned NOT NULL DEFAULT '1',
+  `latest_correction_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `tip_status` varchar(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'POSTED',
+  `manifest_fingerprint` varchar(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `created_at` timestamp(6) NULL DEFAULT NULL,
+  `updated_at` timestamp(6) NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `sroot_scope_unique` (`id`,`receipt_id`,`site_id`),
+  UNIQUE KEY `sroot_receipt_unique` (`receipt_id`),
+  KEY `sroot_receipt_fk` (`receipt_id`,`site_id`),
+  KEY `sroot_tip_fk` (`latest_correction_id`,`id`,`source_version`,`tip_status`),
+  CONSTRAINT `sroot_receipt_fk` FOREIGN KEY (`receipt_id`, `site_id`) REFERENCES `payment_receipts` (`id`, `site_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `sroot_tip_fk` FOREIGN KEY (`latest_correction_id`, `id`, `source_version`, `tip_status`) REFERENCES `settlement_correction_postings` (`correction_id`, `root_id`, `result_source_version`, `correction_status`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `sroot_values_check` CHECK (((`id` = `receipt_id`) and (`source_version` >= 1) and (`tip_status` = _ascii'POSTED') and (((`source_version` = 1) and (`latest_correction_id` is null)) or ((`source_version` > 1) and (`latest_correction_id` is not null))) and regexp_like(`manifest_fingerprint`,_ascii'^[0-9a-f]{64}$')))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `settlement_correction_roots`
+--
+
+LOCK TABLES `settlement_correction_roots` WRITE;
+/*!40000 ALTER TABLE `settlement_correction_roots` DISABLE KEYS */;
+/*!40000 ALTER TABLE `settlement_correction_roots` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `settlement_correction_segments`
+--
+
+DROP TABLE IF EXISTS `settlement_correction_segments`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `settlement_correction_segments` (
+  `id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `root_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `receipt_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `site_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `origin_segment_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `correction_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `parent_segment_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `receipt_component_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `customer_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `account_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `correction_refund_source_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `revision` int unsigned NOT NULL,
+  `line_no` int unsigned NOT NULL,
+  `parent_revision` int unsigned DEFAULT NULL,
+  `origin_revision` int unsigned NOT NULL DEFAULT '1',
+  `kind` varchar(24) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `status` varchar(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'POSTING',
+  `amount` decimal(20,0) NOT NULL,
+  `beneficiary_kind` varchar(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `beneficiary_key` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
+  `recipient_reference` varchar(191) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL,
+  `created_at` timestamp(6) NULL DEFAULT NULL,
+  `updated_at` timestamp(6) NULL DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `sseg_revision_line_unique` (`root_id`,`revision`,`line_no`),
+  UNIQUE KEY `sseg_origin_unique` (`id`,`root_id`,`receipt_id`,`site_id`,`revision`),
+  UNIQUE KEY `sseg_parent_unique` (`id`,`root_id`,`receipt_id`,`site_id`,`revision`,`origin_segment_id`),
+  UNIQUE KEY `sseg_refund_scope_unique` (`id`,`correction_id`,`root_id`,`receipt_id`,`site_id`,`beneficiary_kind`,`beneficiary_key`,`amount`,`kind`),
+  KEY `sseg_root_fk` (`root_id`,`receipt_id`,`site_id`),
+  KEY `sseg_header_fk` (`correction_id`,`root_id`,`receipt_id`,`site_id`,`revision`),
+  KEY `sseg_component_fk` (`receipt_component_id`,`receipt_id`,`kind`),
+  KEY `sseg_origin_fk` (`origin_segment_id`,`root_id`,`receipt_id`,`site_id`,`origin_revision`),
+  KEY `sseg_parent_fk` (`parent_segment_id`,`root_id`,`receipt_id`,`site_id`,`parent_revision`,`origin_segment_id`),
+  KEY `sseg_account_fk` (`account_id`,`customer_id`,`site_id`),
+  KEY `sseg_customer_fk` (`customer_id`),
+  KEY `sseg_refund_backref_fk` (`correction_refund_source_id`,`root_id`,`receipt_id`,`site_id`,`beneficiary_kind`,`beneficiary_key`,`amount`),
+  CONSTRAINT `sseg_account_fk` FOREIGN KEY (`account_id`, `customer_id`, `site_id`) REFERENCES `customer_site_accounts` (`id`, `customer_id`, `site_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `sseg_component_fk` FOREIGN KEY (`receipt_component_id`, `receipt_id`, `kind`) REFERENCES `receipt_components` (`id`, `receipt_id`, `kind`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `sseg_customer_fk` FOREIGN KEY (`customer_id`) REFERENCES `customers` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `sseg_header_fk` FOREIGN KEY (`correction_id`, `root_id`, `receipt_id`, `site_id`, `revision`) REFERENCES `settlement_corrections` (`id`, `root_id`, `receipt_id`, `site_id`, `result_source_version`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `sseg_origin_fk` FOREIGN KEY (`origin_segment_id`, `root_id`, `receipt_id`, `site_id`, `origin_revision`) REFERENCES `settlement_correction_segments` (`id`, `root_id`, `receipt_id`, `site_id`, `revision`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `sseg_parent_fk` FOREIGN KEY (`parent_segment_id`, `root_id`, `receipt_id`, `site_id`, `parent_revision`, `origin_segment_id`) REFERENCES `settlement_correction_segments` (`id`, `root_id`, `receipt_id`, `site_id`, `revision`, `origin_segment_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `sseg_refund_backref_fk` FOREIGN KEY (`correction_refund_source_id`, `root_id`, `receipt_id`, `site_id`, `beneficiary_kind`, `beneficiary_key`, `amount`) REFERENCES `correction_refund_sources` (`id`, `root_id`, `receipt_id`, `site_id`, `beneficiary_kind`, `beneficiary_key`, `amount`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `sseg_root_fk` FOREIGN KEY (`root_id`, `receipt_id`, `site_id`) REFERENCES `settlement_correction_roots` (`id`, `receipt_id`, `site_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `sseg_beneficiary_check` CHECK ((((`beneficiary_kind` = _ascii'CUSTOMER') and (`customer_id` is not null) and (`recipient_reference` is null) and (`beneficiary_key` = `customer_id`)) or ((`beneficiary_kind` = _ascii'REFERENCE') and (`customer_id` is null) and (`recipient_reference` is not null) and (char_length(trim(`recipient_reference`)) > 0) and (`beneficiary_key` = `recipient_reference`)) or ((`beneficiary_kind` = _ascii'ANONYMOUS') and (`kind` = _ascii'CURRENT_SALE') and (`customer_id` is null) and (`recipient_reference` is null) and (`beneficiary_key` = _utf8mb4'ANONYMOUS')))),
+  CONSTRAINT `sseg_kind_check` CHECK ((((`kind` = _ascii'DEBT_COLLECTION') and (`customer_id` is not null) and (`account_id` is not null) and (`beneficiary_kind` = _ascii'CUSTOMER') and (`correction_refund_source_id` is null)) or ((`kind` = _ascii'CURRENT_SALE') and (`account_id` is null) and (`correction_refund_source_id` is null)) or ((`kind` = _ascii'REFUND_PAYABLE') and (`revision` > 1) and (`account_id` is null) and (`beneficiary_kind` in (_ascii'CUSTOMER',_ascii'REFERENCE')) and ((`status` = _ascii'POSTING') or (`correction_refund_source_id` is not null))))),
+  CONSTRAINT `sseg_values_check` CHECK (((`amount` > 0) and (`revision` >= 1) and (`line_no` >= 1) and (`origin_revision` = 1) and (`status` in (_ascii'POSTING',_ascii'POSTED')) and (((`revision` = 1) and (`correction_id` is null) and (`receipt_component_id` is not null) and (`id` = `receipt_component_id`) and (`parent_segment_id` is null) and (`parent_revision` is null) and (`origin_segment_id` = `id`) and (`kind` in (_ascii'CURRENT_SALE',_ascii'DEBT_COLLECTION')) and (`status` = _ascii'POSTED')) or ((`revision` > 1) and (`correction_id` is not null) and (`receipt_component_id` is null) and (`parent_segment_id` is not null) and (`parent_revision` is not null) and (`parent_revision` >= 1) and (`parent_revision` < `revision`) and (`parent_segment_id` <> `id`)))))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `settlement_correction_segments`
+--
+
+LOCK TABLES `settlement_correction_segments` WRITE;
+/*!40000 ALTER TABLE `settlement_correction_segments` DISABLE KEYS */;
+/*!40000 ALTER TABLE `settlement_correction_segments` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `settlement_corrections`
+--
+
+DROP TABLE IF EXISTS `settlement_corrections`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `settlement_corrections` (
+  `id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `code` varchar(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `root_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `receipt_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `site_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `original_shift_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `origin_period_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `original_cash_session_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `expected_shift_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `requested_by` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `create_request_result_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `sale_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `previous_correction_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `posting_shift_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `posting_period_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `posting_cash_session_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `approved_by` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `rejected_by` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `approve_request_result_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `reject_request_result_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `cash_effect_session_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `kind` varchar(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `receipt_kind` varchar(24) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `status` varchar(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'PENDING_APPROVAL',
+  `source_version` int unsigned NOT NULL,
+  `result_source_version` int unsigned DEFAULT NULL,
+  `version` int unsigned NOT NULL DEFAULT '1',
+  `normalized_requested_changes` json NOT NULL,
+  `before_manifest` json NOT NULL,
+  `evidence_refs` json NOT NULL,
+  `posting_manifest` json DEFAULT NULL,
+  `after_manifest` json DEFAULT NULL,
+  `before_fingerprint` varchar(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `preview_fingerprint` varchar(64) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `requested_at` datetime(6) NOT NULL,
+  `approved_at` datetime(6) DEFAULT NULL,
+  `rejected_at` datetime(6) DEFAULT NULL,
+  `posted_at` datetime(6) DEFAULT NULL,
+  `request_reason` text NOT NULL,
+  `rejection_reason` text,
+  `amount_tendered_before` decimal(20,0) DEFAULT NULL,
+  `amount_tendered_after` decimal(20,0) DEFAULT NULL,
+  `change_before` decimal(20,0) DEFAULT NULL,
+  `change_after` decimal(20,0) DEFAULT NULL,
+  `retained_before` decimal(20,0) DEFAULT NULL,
+  `retained_after` decimal(20,0) DEFAULT NULL,
+  `current_sale_before` decimal(20,0) DEFAULT NULL,
+  `current_sale_after` decimal(20,0) DEFAULT NULL,
+  `debt_collection_before` decimal(20,0) DEFAULT NULL,
+  `debt_collection_after` decimal(20,0) DEFAULT NULL,
+  `refund_before` decimal(20,0) DEFAULT NULL,
+  `refund_after` decimal(20,0) DEFAULT NULL,
+  `paid_before` decimal(20,0) DEFAULT NULL,
+  `paid_after` decimal(20,0) DEFAULT NULL,
+  `credit_before` decimal(20,0) DEFAULT NULL,
+  `credit_after` decimal(20,0) DEFAULT NULL,
+  `retained_delta` decimal(20,0) DEFAULT NULL,
+  `current_sale_delta` decimal(20,0) DEFAULT NULL,
+  `debt_collection_delta` decimal(20,0) DEFAULT NULL,
+  `refund_delta` decimal(20,0) DEFAULT NULL,
+  `cash_delta` decimal(20,0) DEFAULT NULL,
+  `sale_total` decimal(20,0) DEFAULT NULL,
+  `projection_before` decimal(20,0) DEFAULT NULL,
+  `projection_after` decimal(20,0) DEFAULT NULL,
+  `cash_projection_applied` tinyint(1) NOT NULL DEFAULT '0',
+  `cash_version_before` int unsigned DEFAULT NULL,
+  `cash_version_after` int unsigned DEFAULT NULL,
+  `created_at` timestamp(6) NULL DEFAULT NULL,
+  `updated_at` timestamp(6) NULL DEFAULT NULL,
+  `previous_status` varchar(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'POSTED',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `scorr_create_claim_unique` (`create_request_result_id`),
+  UNIQUE KEY `scorr_scope_unique` (`id`,`root_id`,`receipt_id`,`site_id`),
+  UNIQUE KEY `scorr_kind_scope_unique` (`id`,`site_id`,`receipt_kind`),
+  UNIQUE KEY `scorr_code_unique` (`code`),
+  UNIQUE KEY `scorr_approve_claim_unique` (`approve_request_result_id`),
+  UNIQUE KEY `scorr_reject_claim_unique` (`reject_request_result_id`),
+  UNIQUE KEY `scorr_result_scope_unique` (`id`,`root_id`,`receipt_id`,`site_id`,`result_source_version`),
+  UNIQUE KEY `scorr_posting_scope_unique` (`id`,`root_id`,`receipt_id`,`site_id`,`posting_shift_id`,`posting_period_id`),
+  UNIQUE KEY `scorr_marker_scope_unique` (`id`,`root_id`,`receipt_id`,`site_id`,`source_version`,`result_source_version`,`status`),
+  UNIQUE KEY `scorr_sale_scope_unique` (`id`,`sale_id`,`site_id`),
+  UNIQUE KEY `scorr_approval_scope_unique` (`id`,`site_id`,`approved_by`,`approve_request_result_id`),
+  KEY `scorr_root_fk` (`root_id`,`receipt_id`,`site_id`),
+  KEY `scorr_receipt_scope_fk` (`receipt_id`,`site_id`,`original_shift_id`,`origin_period_id`,`original_cash_session_id`,`receipt_kind`),
+  KEY `scorr_sale_fk` (`sale_id`,`receipt_id`,`site_id`),
+  KEY `scorr_expected_shift_fk` (`site_id`,`expected_shift_id`),
+  KEY `scorr_posting_session_fk` (`posting_cash_session_id`,`site_id`,`posting_shift_id`,`posting_period_id`),
+  KEY `scorr_effect_session_fk` (`cash_effect_session_id`,`site_id`,`posting_shift_id`,`posting_period_id`),
+  KEY `scorr_requested_by_fk` (`requested_by`),
+  KEY `scorr_approved_by_fk` (`approved_by`),
+  KEY `scorr_rejected_by_fk` (`rejected_by`),
+  KEY `scorr_previous_fk` (`previous_correction_id`,`root_id`,`source_version`,`previous_status`),
+  CONSTRAINT `scorr_approved_by_fk` FOREIGN KEY (`approved_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `scorr_claim_0_fk` FOREIGN KEY (`create_request_result_id`) REFERENCES `request_results` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `scorr_claim_1_fk` FOREIGN KEY (`approve_request_result_id`) REFERENCES `request_results` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `scorr_claim_2_fk` FOREIGN KEY (`reject_request_result_id`) REFERENCES `request_results` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `scorr_effect_session_fk` FOREIGN KEY (`cash_effect_session_id`, `site_id`, `posting_shift_id`, `posting_period_id`) REFERENCES `cash_sessions` (`id`, `site_id`, `shift_id`, `business_period_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `scorr_expected_shift_fk` FOREIGN KEY (`site_id`, `expected_shift_id`) REFERENCES `shifts` (`site_id`, `id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `scorr_posting_session_fk` FOREIGN KEY (`posting_cash_session_id`, `site_id`, `posting_shift_id`, `posting_period_id`) REFERENCES `cash_sessions` (`id`, `site_id`, `shift_id`, `business_period_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `scorr_previous_fk` FOREIGN KEY (`previous_correction_id`, `root_id`, `source_version`, `previous_status`) REFERENCES `settlement_correction_postings` (`correction_id`, `root_id`, `result_source_version`, `correction_status`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `scorr_receipt_scope_fk` FOREIGN KEY (`receipt_id`, `site_id`, `original_shift_id`, `origin_period_id`, `original_cash_session_id`, `receipt_kind`) REFERENCES `payment_receipts` (`id`, `site_id`, `shift_id`, `business_period_id`, `cash_session_id`, `kind`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `scorr_rejected_by_fk` FOREIGN KEY (`rejected_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `scorr_requested_by_fk` FOREIGN KEY (`requested_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `scorr_root_fk` FOREIGN KEY (`root_id`, `receipt_id`, `site_id`) REFERENCES `settlement_correction_roots` (`id`, `receipt_id`, `site_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `scorr_sale_fk` FOREIGN KEY (`sale_id`, `receipt_id`, `site_id`) REFERENCES `payment_receipts` (`sale_id`, `id`, `site_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `scorr_cash_check` CHECK (((`status` not in (_ascii'POSTING',_ascii'POSTED')) or ((`cash_projection_applied` = 0) and (`cash_effect_session_id` is null) and (`cash_version_before` is null) and (`cash_version_after` is null) and (`projection_before` is null) and (`projection_after` is null)) or ((`cash_projection_applied` = 1) and (`cash_delta` <> 0) and (`cash_effect_session_id` is not null) and (`cash_effect_session_id` = `original_cash_session_id`) and (`cash_effect_session_id` = `posting_cash_session_id`) and (`original_shift_id` = `posting_shift_id`) and (`origin_period_id` = `posting_period_id`) and (`cash_version_before` is not null) and (`cash_version_before` >= 1) and (`cash_version_before` < 4294967295) and (`cash_version_after` is not null) and (`cash_version_after` = (`cash_version_before` + 1)) and (`projection_before` is not null) and (`projection_before` >= 0) and (`projection_after` is not null) and (`projection_after` >= 0) and (`projection_after` = (`projection_before` + `cash_delta`))))),
+  CONSTRAINT `scorr_identity_check` CHECK (((char_length(trim(`code`)) > 0) and (char_length(trim(`request_reason`)) > 0) and (`kind` in (_ascii'AMOUNT',_ascii'CUSTOMER')) and (`receipt_kind` in (_ascii'CHECKOUT',_ascii'DEBT_COLLECTION')) and ((`kind` <> _ascii'CUSTOMER') or (`receipt_kind` = _ascii'DEBT_COLLECTION')) and (((`receipt_kind` = _ascii'CHECKOUT') and (`sale_id` is not null)) or ((`receipt_kind` = _ascii'DEBT_COLLECTION') and (`sale_id` is null))) and (`source_version` >= 1) and (`version` >= 1) and (`previous_status` = _ascii'POSTED') and (((`source_version` = 1) and (`previous_correction_id` is null)) or ((`source_version` > 1) and (`previous_correction_id` is not null))) and regexp_like(`before_fingerprint`,_ascii'^[0-9a-f]{64}$') and (json_type(`normalized_requested_changes`) = _utf8mb4'OBJECT') and (json_type(`before_manifest`) = _utf8mb4'OBJECT') and (json_type(`evidence_refs`) = _utf8mb4'ARRAY'))),
+  CONSTRAINT `scorr_money_check` CHECK (((`status` not in (_ascii'POSTING',_ascii'POSTED')) or ((`amount_tendered_before` = (`change_before` + `retained_before`)) and (`amount_tendered_after` = (`change_after` + `retained_after`)) and (`retained_before` = ((`current_sale_before` + `debt_collection_before`) + `refund_before`)) and (`retained_after` = ((`current_sale_after` + `debt_collection_after`) + `refund_after`)) and (`retained_delta` = (`retained_after` - `retained_before`)) and (`current_sale_delta` = (`current_sale_after` - `current_sale_before`)) and (`debt_collection_delta` = (`debt_collection_after` - `debt_collection_before`)) and (`refund_delta` = (`refund_after` - `refund_before`)) and (`retained_delta` = ((`current_sale_delta` + `debt_collection_delta`) + `refund_delta`)) and (`cash_delta` = `retained_delta`) and (`paid_before` = `current_sale_before`) and (`paid_after` = `current_sale_after`) and (((`receipt_kind` = _ascii'CHECKOUT') and (`sale_total` is not null) and (`sale_total` >= 0) and (`sale_total` = (`paid_before` + `credit_before`)) and (`sale_total` = (`paid_after` + `credit_after`))) or ((`receipt_kind` = _ascii'DEBT_COLLECTION') and (`sale_total` is null) and (`current_sale_before` = 0) and (`current_sale_after` = 0) and (`credit_before` = 0) and (`credit_after` = 0))) and ((`kind` <> _ascii'CUSTOMER') or ((`retained_delta` = 0) and (`amount_tendered_before` = `amount_tendered_after`) and (`change_before` = `change_after`)))))),
+  CONSTRAINT `scorr_phase_check` CHECK ((((`status` = _ascii'PENDING_APPROVAL') and (`approved_by` is null) and (`approved_at` is null) and (`approve_request_result_id` is null) and (`result_source_version` is null) and (`posting_shift_id` is null) and (`posting_period_id` is null) and (`posting_cash_session_id` is null) and (`posting_manifest` is null) and (`after_manifest` is null) and (`preview_fingerprint` is null) and (`posted_at` is null) and (`amount_tendered_before` is null) and (`amount_tendered_after` is null) and (`change_before` is null) and (`change_after` is null) and (`retained_before` is null) and (`retained_after` is null) and (`current_sale_before` is null) and (`current_sale_after` is null) and (`debt_collection_before` is null) and (`debt_collection_after` is null) and (`refund_before` is null) and (`refund_after` is null) and (`paid_before` is null) and (`paid_after` is null) and (`credit_before` is null) and (`credit_after` is null) and (`retained_delta` is null) and (`current_sale_delta` is null) and (`debt_collection_delta` is null) and (`refund_delta` is null) and (`cash_delta` is null) and (`sale_total` is null) and (`cash_projection_applied` = 0) and (`cash_effect_session_id` is null) and (`cash_version_before` is null) and (`cash_version_after` is null) and (`projection_before` is null) and (`projection_after` is null) and (`rejected_by` is null) and (`rejected_at` is null) and (`reject_request_result_id` is null) and (`rejection_reason` is null)) or ((`status` = _ascii'REJECTED') and (`approved_by` is null) and (`approved_at` is null) and (`approve_request_result_id` is null) and (`result_source_version` is null) and (`posting_shift_id` is null) and (`posting_period_id` is null) and (`posting_cash_session_id` is null) and (`posting_manifest` is null) and (`after_manifest` is null) and (`preview_fingerprint` is null) and (`posted_at` is null) and (`amount_tendered_before` is null) and (`amount_tendered_after` is null) and (`change_before` is null) and (`change_after` is null) and (`retained_before` is null) and (`retained_after` is null) and (`current_sale_before` is null) and (`current_sale_after` is null) and (`debt_collection_before` is null) and (`debt_collection_after` is null) and (`refund_before` is null) and (`refund_after` is null) and (`paid_before` is null) and (`paid_after` is null) and (`credit_before` is null) and (`credit_after` is null) and (`retained_delta` is null) and (`current_sale_delta` is null) and (`debt_collection_delta` is null) and (`refund_delta` is null) and (`cash_delta` is null) and (`sale_total` is null) and (`cash_projection_applied` = 0) and (`cash_effect_session_id` is null) and (`cash_version_before` is null) and (`cash_version_after` is null) and (`projection_before` is null) and (`projection_after` is null) and (`rejected_by` is not null) and (`rejected_at` is not null) and (`reject_request_result_id` is not null) and (`rejection_reason` is not null) and (char_length(trim(`rejection_reason`)) > 0)) or ((`status` = _ascii'POSTING') and (`approved_by` is not null) and (`approved_at` is not null) and (`approve_request_result_id` is not null) and (`source_version` < 4294967295) and (`result_source_version` is not null) and (`result_source_version` = (`source_version` + 1)) and (`posting_shift_id` is not null) and (`posting_period_id` is not null) and (`posting_cash_session_id` is not null) and (`posting_manifest` is not null) and (`after_manifest` is not null) and (json_type(`posting_manifest`) = _utf8mb4'OBJECT') and (json_type(`after_manifest`) = _utf8mb4'OBJECT') and (`preview_fingerprint` is not null) and regexp_like(`preview_fingerprint`,_ascii'^[0-9a-f]{64}$') and (`amount_tendered_before` is not null) and (`amount_tendered_before` >= 0) and (`amount_tendered_after` is not null) and (`amount_tendered_after` >= 0) and (`change_before` is not null) and (`change_before` >= 0) and (`change_after` is not null) and (`change_after` >= 0) and (`retained_before` is not null) and (`retained_before` >= 0) and (`retained_after` is not null) and (`retained_after` >= 0) and (`current_sale_before` is not null) and (`current_sale_before` >= 0) and (`current_sale_after` is not null) and (`current_sale_after` >= 0) and (`debt_collection_before` is not null) and (`debt_collection_before` >= 0) and (`debt_collection_after` is not null) and (`debt_collection_after` >= 0) and (`refund_before` is not null) and (`refund_before` >= 0) and (`refund_after` is not null) and (`refund_after` >= 0) and (`paid_before` is not null) and (`paid_before` >= 0) and (`paid_after` is not null) and (`paid_after` >= 0) and (`credit_before` is not null) and (`credit_before` >= 0) and (`credit_after` is not null) and (`credit_after` >= 0) and (`retained_delta` is not null) and (`current_sale_delta` is not null) and (`debt_collection_delta` is not null) and (`refund_delta` is not null) and (`cash_delta` is not null) and (`rejected_by` is null) and (`rejected_at` is null) and (`reject_request_result_id` is null) and (`rejection_reason` is null) and (`posted_at` is null)) or ((`status` = _ascii'POSTED') and (`approved_by` is not null) and (`approved_at` is not null) and (`approve_request_result_id` is not null) and (`source_version` < 4294967295) and (`result_source_version` is not null) and (`result_source_version` = (`source_version` + 1)) and (`posting_shift_id` is not null) and (`posting_period_id` is not null) and (`posting_cash_session_id` is not null) and (`posting_manifest` is not null) and (`after_manifest` is not null) and (json_type(`posting_manifest`) = _utf8mb4'OBJECT') and (json_type(`after_manifest`) = _utf8mb4'OBJECT') and (`preview_fingerprint` is not null) and regexp_like(`preview_fingerprint`,_ascii'^[0-9a-f]{64}$') and (`amount_tendered_before` is not null) and (`amount_tendered_before` >= 0) and (`amount_tendered_after` is not null) and (`amount_tendered_after` >= 0) and (`change_before` is not null) and (`change_before` >= 0) and (`change_after` is not null) and (`change_after` >= 0) and (`retained_before` is not null) and (`retained_before` >= 0) and (`retained_after` is not null) and (`retained_after` >= 0) and (`current_sale_before` is not null) and (`current_sale_before` >= 0) and (`current_sale_after` is not null) and (`current_sale_after` >= 0) and (`debt_collection_before` is not null) and (`debt_collection_before` >= 0) and (`debt_collection_after` is not null) and (`debt_collection_after` >= 0) and (`refund_before` is not null) and (`refund_before` >= 0) and (`refund_after` is not null) and (`refund_after` >= 0) and (`paid_before` is not null) and (`paid_before` >= 0) and (`paid_after` is not null) and (`paid_after` >= 0) and (`credit_before` is not null) and (`credit_before` >= 0) and (`credit_after` is not null) and (`credit_after` >= 0) and (`retained_delta` is not null) and (`current_sale_delta` is not null) and (`debt_collection_delta` is not null) and (`refund_delta` is not null) and (`cash_delta` is not null) and (`rejected_by` is null) and (`rejected_at` is null) and (`reject_request_result_id` is null) and (`rejection_reason` is null) and (`posted_at` is not null))))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `settlement_corrections`
+--
+
+LOCK TABLES `settlement_corrections` WRITE;
+/*!40000 ALTER TABLE `settlement_corrections` DISABLE KEYS */;
+/*!40000 ALTER TABLE `settlement_corrections` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -2200,6 +4159,8 @@ CREATE TABLE `shift_close_snapshots` (
   UNIQUE KEY `close_snapshots_id_site_unique` (`id`,`site_id`),
   UNIQUE KEY `shift_close_snapshots_shift_id_unique` (`shift_id`),
   UNIQUE KEY `shift_close_snapshots_stock_count_id_unique` (`stock_count_id`),
+  UNIQUE KEY `close_snapshots_financial_scope_unique` (`id`,`site_id`,`shift_id`,`business_period_id`),
+  UNIQUE KEY `m11_u001` (`id`,`stock_count_id`,`site_id`,`shift_id`,`business_period_id`),
   KEY `close_snapshots_scope_foreign` (`site_id`,`shift_id`,`business_period_id`),
   KEY `shift_close_snapshots_closed_by_foreign` (`closed_by`),
   KEY `close_snapshots_count_scope_foreign` (`stock_count_id`,`site_id`,`shift_id`,`business_period_id`),
@@ -2246,6 +4207,7 @@ CREATE TABLE `shifts` (
   UNIQUE KEY `shifts_site_period_unique` (`site_id`,`business_period_id`),
   UNIQUE KEY `shifts_site_id_unique` (`site_id`,`id`),
   UNIQUE KEY `shifts_site_id_period_unique` (`site_id`,`id`,`business_period_id`),
+  UNIQUE KEY `shifts_cash_mode_scope_unique` (`site_id`,`id`,`business_period_id`,`operating_mode`),
   UNIQUE KEY `shifts_active_site_id_unique` (`active_site_id`),
   KEY `shifts_responsible_user_id_foreign` (`responsible_user_id`),
   KEY `shifts_opened_by_foreign` (`opened_by`),
@@ -2257,9 +4219,9 @@ CREATE TABLE `shifts` (
   CONSTRAINT `shifts_period_site_foreign` FOREIGN KEY (`business_period_id`, `site_id`) REFERENCES `business_period_sites` (`business_period_id`, `site_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
   CONSTRAINT `shifts_responsible_user_id_foreign` FOREIGN KEY (`responsible_user_id`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
   CONSTRAINT `shifts_site_id_foreign` FOREIGN KEY (`site_id`) REFERENCES `sites` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
-  CONSTRAINT `shifts_closed_check` CHECK ((((`status` = _utf8mb4'CLOSED') and (`closed_at` is not null) and (`closed_by` is not null) and (`closed_at` >= `opened_at`)) or ((`status` <> _utf8mb4'CLOSED') and (`closed_at` is null) and (`closed_by` is null)))),
-  CONSTRAINT `shifts_mode_check` CHECK ((`operating_mode` in (_utf8mb4'STOCK_ONLY',_utf8mb4'STOCK_AND_CASH'))),
-  CONSTRAINT `shifts_status_check` CHECK ((`status` in (_utf8mb4'OPEN',_utf8mb4'COUNTING',_utf8mb4'CLOSED'))),
+  CONSTRAINT `shifts_closed_check` CHECK ((((`status` = _ascii'CLOSED') and (`closed_at` is not null) and (`closed_by` is not null) and (`closed_at` >= `opened_at`)) or ((`status` <> _ascii'CLOSED') and (`closed_at` is null) and (`closed_by` is null)))),
+  CONSTRAINT `shifts_mode_check` CHECK ((`operating_mode` in (_ascii'STOCK_ONLY',_ascii'STOCK_AND_CASH'))),
+  CONSTRAINT `shifts_status_check` CHECK ((`status` in (_ascii'OPEN',_ascii'COUNTING',_ascii'CLOSED'))),
   CONSTRAINT `shifts_version_check` CHECK ((`version` >= 1))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -2271,6 +4233,43 @@ CREATE TABLE `shifts` (
 LOCK TABLES `shifts` WRITE;
 /*!40000 ALTER TABLE `shifts` DISABLE KEYS */;
 /*!40000 ALTER TABLE `shifts` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `site_payment_settings`
+--
+
+DROP TABLE IF EXISTS `site_payment_settings`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `site_payment_settings` (
+  `site_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `enabled` tinyint(1) NOT NULL DEFAULT '0',
+  `cutover_batch_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `activation_epoch_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `version` int unsigned NOT NULL DEFAULT '1',
+  `activated_by` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `activated_at` datetime(6) DEFAULT NULL,
+  `created_at` timestamp(6) NULL DEFAULT NULL,
+  `updated_at` timestamp(6) NULL DEFAULT NULL,
+  PRIMARY KEY (`site_id`),
+  KEY `site_payment_settings_activated_by_fk` (`activated_by`),
+  KEY `payment_settings_epoch_fk` (`cutover_batch_id`,`site_id`,`activation_epoch_id`),
+  CONSTRAINT `payment_settings_batch_fk` FOREIGN KEY (`cutover_batch_id`, `site_id`) REFERENCES `receivable_cutover_batches` (`id`, `site_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `payment_settings_epoch_fk` FOREIGN KEY (`cutover_batch_id`, `site_id`, `activation_epoch_id`) REFERENCES `receivable_cutover_batches` (`id`, `site_id`, `activation_epoch_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `site_payment_settings_activated_by_fk` FOREIGN KEY (`activated_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `site_payment_settings_site_id_fk` FOREIGN KEY (`site_id`) REFERENCES `sites` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `payment_settings_state_check` CHECK (((`version` >= 1) and (`enabled` in (0,1)) and (((`enabled` = 1) and (`cutover_batch_id` is not null) and (`activation_epoch_id` is not null) and (`activated_by` is not null) and (`activated_at` is not null)) or ((`enabled` = 0) and (`activation_epoch_id` is null) and (`activated_by` is null) and (`activated_at` is null)))))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `site_payment_settings`
+--
+
+LOCK TABLES `site_payment_settings` WRITE;
+/*!40000 ALTER TABLE `site_payment_settings` DISABLE KEYS */;
+/*!40000 ALTER TABLE `site_payment_settings` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -3861,4 +5860,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-03 23:39:46
+-- Dump completed on 2026-12-03 23:59:43

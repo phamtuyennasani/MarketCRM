@@ -4,6 +4,10 @@ Schema core hiện có 88 bảng/23 migration, gồm nền xác thực bằng us
 
 Hai migration200000/210000 là phần core B11, không phải số M09/M10 của nghiệp vụ payments. Ba bảng `lot_valuation_requests/runs/rows` giữ đúng lô/phiên giá bằng composite FK; `lots.current_valuation_run_id` chỉ trỏ kết quả của phiên hiện tại. `report_exports` giữ bộ lọc/mốc/vector giá/manifest/result/CSV trong cùng transaction, file private chỉ là cache. Không down khi có lịch sử. [Contract](costs-and-reports.md) mô tả lease/recovery, precision và ACL.
 
+## Triển khai hiện hành ngày04/12/2026
+
+Database đang dùng `marketcrm_dev` tại FlyEnv localhost:3306 đã nâng **full118bảng/29migration**, `CRM_PAYMENTS_ENABLED=true`, MySQL9.6.0/nativeFKON/FKchecks1.88bảng cũ giữ nguyên mọi dòng/cột; bổ sung6migration và11permission/11grant tài chính cho manager. Năm sổ và446FK/206CHECK đạt; backup full đã restore và so canonical khớp. [Biên bản và SQL hiện hành](evidence/DATABASE-full-upgrade-20261204.md). Các số liệu core/dev8.4 trong bằng chứng trước là trạng thái lịch sử của từng lượt.
+
 ## Môi trường và phạm vi quyền
 
 | Môi trường | Database mặc định | Connection |

@@ -34,6 +34,8 @@ Mỗi bước lưu bằng chứng vào `docs/evidence/Bxx-YYYYMMDD-HHMM.md`, g�
 
 **Rà soát 03/12/2026:** giữ210/278 theo nghiệm thu local, nhưng CI remote hiện KHONG_DAT và database đang dùng chỉ bật core; Flutter vẫn0/68. [Chi tiết CI, runtime và lượt test local bị chặn](docs/evidence/CRM-completion-audit-20261203.md). Không coi toàn bộ dự án hoặc điều kiện kiểm tra trên CI đã hoàn tất.
 
+**Triển khai database 04/12/2026:** database đang dùng đã chuyển full, bật thu chi/công nợ,118bảng/29migration; bảo toàn dữ liệu cũ, kiểm tra và backup restore đạt. [Biên bản nâng full](docs/evidence/DATABASE-full-upgrade-20261204.md). Tổng checklist giữ210/278; kết quả CI và app vẫn theo phạm vi riêng.
+
 ## 1. Công nghệ và môi trường
 
 **Checkpoint hiện tại 03/12/2026:** Checklist **210/278**, CRM **210/210**. B01–B19 hoàn tất local; **G-KHO và G-CRM DAT**. [Nghiệm thu B19](docs/evidence/B19-crm-acceptance-20261203.md): 139 phần CRM/API đạt, hồi quy core 2.006/full 2.772 ID, browser WEB01–WEB12 đủ 46/46, restore core/full, OpenAPI0.19.0, API handoff và runbook đã kiểm. [Source và lineage](docs/evidence/assets/B19-regression-source-lineage.json) xác định đúng các lượt/target; không cộng trùng ID. Điểm tiếp theo **B20.01**; Flutter **0/68**, G-APP chưa đạt. Tiền thực mặc định tắt; database dev không migrate/reset/seed. [Tiến độ](docs/implementation-progress.md).
@@ -1225,7 +1227,7 @@ npm run build
 ```
 
 - [x] **B19.K2** Chạy kiểm tra chung mục 8 cho phạm vi CRM/API, sửa lỗi rồi chạy lại tập liên quan. Kiểm tra trình duyệt/gateway fake có bằng chứng riêng, không yêu cầu native.
-- [x] **B19.D1** Cập nhật hợp đồng/tài liệu thay đổi, cột CRM/API trong docs/acceptance.md, bằng chứng docs/evidence và điểm tiếp tục trong docs/implementation-progress.md.
+- [x] **B19.D1** Cập nhật hợp đồng/tài liệu thay đổi, cột CRM/API trong docs/acceptance.md, bằng chứng docs/evidence và điểm tiếp tục trong docs/implementation-progress.md. [Triển khai database full đang dùng 04/12/2026](docs/evidence/DATABASE-full-upgrade-20261204.md): giữ dữ liệu cũ, đối soát, thử restore và lưu backup full.
 - [x] **B19.V1** Nghiệm thu các màn hình CRM bằng tài khoản theo vai trò và hai điểm trong môi trường thử, ghi nguồn dữ liệu/phiên bản/người đối chiếu. Việc đưa vào production không phải điều kiện để bắt đầu viết app.
 
 **Điều kiện hoàn tất:** Chỉ bắt đầu B20 khi G-CRM đã DAT. Lỗi hoặc cấu hình native, signing và APNs được xử lý trong đợt app, không được dùng để kết luận CRM chưa có chức năng.

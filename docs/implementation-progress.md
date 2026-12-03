@@ -2,6 +2,12 @@
 
 Căn cứ [plan nghiệp vụ1.9](../PLAN_CRM_FLUTTER.md) và [checklist kỹ thuật1.6](../PLAN_KY_THUAT_CRM_FLUTTER.md). Cập nhật 03/12/2026: **B01–B19 hoàn tất local; G-KHO và G-CRM DAT**. Flutter0/68 chưa bắt đầu; G-APP chưa đạt.
 
+## Database đang dùng đã nâng đầy đủ chức năng — 04/12/2026
+
+Đã chuyển `marketcrm_dev` trên FlyEnv3306/MySQL9.6.0 sang **full**, bật `CRM_PAYMENTS_ENABLED=true`: **118 bảng/304 dòng/29 migration**. Sáu forward migration và11permission/11grant bổ sung cho manager;88bảng cũ giữ nguyên từng dòng/từng cột, tài khoản/mật khẩu/quyền cũ và kho không đổi. Năm reconcile và446FK/206CHECK đạt; CRM đã mở lại, health200 và các route tiền hiện diện. Targeted79ID/973assertions đạt theo kết quả cuối sau khi chạy lại nhóm HTTP bị bảo trì chặn trong storage riêng. [Biên bản, giới hạn và inventory](evidence/DATABASE-full-upgrade-20261204.md).
+
+Backup full hiện hành `marketcrm_dev-20261203T165940Z.sql` cùng manifest đã restore riêng và so canonical khớp; nguồn hậu kiểm khớp backup. Chỉ giữ bộ mới nhất sau xác minh; core cũ tham chiếu commit178daa5. File cấu hình private, các file người dùng đang xóa và dữ liệu nghiệp vụ cũ được giữ nguyên. Checklist vẫn210/278, app0/68; trạng thái CI trước đó không được suy là đã đạt từ kiểm tra local này.
+
 ## Rà soát mức hoàn thành và CI — 03/12/2026
 
 Kiểm đếm thực tế vẫn **210/278**: CRM/API B01–B19 210/210 đã nghiệm thu local, Flutter B20–B25 0/68; bảng nghiệp vụ CRM/API 139 DAT/10 KAD. CRM đang chạy tại `marketcrm.local`, health200; database hiện tại là core, chưa bật payments. **CI remote KHONG_DAT**: lượt mới nhất `47078600806` có backend core/full lỗi kiểm PHP8.4.27 so với runtime8.4.28, browser full không có test được chạy; browser core đạt. Lượt rà UI local 273 ID bị guard chặn sau khi môi trường test bị xóa trong lúc người dùng chỉnh dự án; chưa có lượt mới PASS và không sửa thay đổi của người dùng. [Biên bản rà soát](evidence/CRM-completion-audit-20261203.md). Cần hoàn tất CI và cấu hình test trước khi khẳng định kiểm tra trên source hiện tại đã đạt; điểm app tiếp theo vẫn B20.01.

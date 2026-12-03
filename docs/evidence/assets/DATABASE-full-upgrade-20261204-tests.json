@@ -1,0 +1,425 @@
+{
+  "status": "PASS",
+  "unique_test_ids": 79,
+  "assertions_latest_per_id": 973,
+  "latest_statuses": {
+    "passed": 79
+  },
+  "runs": [
+    {
+      "path": "backend/storage/logs/full-database-upgrade-junit.xml",
+      "sha256": "e5e10f760e7c8eeacc854de86f8a2bbcd667e7e839c874aa7ff8343587d3df92",
+      "tests": 79,
+      "statuses": {
+        "failure": 14,
+        "passed": 65
+      }
+    },
+    {
+      "path": "backend/storage/logs/full-database-upgrade-auth-junit.xml",
+      "sha256": "576c4f27ae0458477223cf01e570dbf64459b52a7e6711f6edb6f7170d952a30",
+      "tests": 25,
+      "statuses": {
+        "passed": 25
+      }
+    }
+  ],
+  "scope": "Targeted full upgrade and financial UI coverage; latest exact test ID after rerunning authentication/identity with isolated storage. Not one clean 79-test run.",
+  "latest_per_id": [
+    {
+      "id": "Tests.Feature.Core.Bootstrap.AuthenticationTest::test_guests_are_redirected_to_login_and_login_page_loads",
+      "status": "passed",
+      "assertions": 6
+    },
+    {
+      "id": "Tests.Feature.Core.Bootstrap.AuthenticationTest::test_public_registration_is_unavailable_for_both_get_and_post",
+      "status": "passed",
+      "assertions": 4
+    },
+    {
+      "id": "Tests.Feature.Core.Bootstrap.AuthenticationTest::test_active_user_can_login_open_dashboard_and_logout",
+      "status": "passed",
+      "assertions": 13
+    },
+    {
+      "id": "Tests.Feature.Core.Bootstrap.AuthenticationTest::test_inactive_user_cannot_login",
+      "status": "passed",
+      "assertions": 3
+    },
+    {
+      "id": "Tests.Feature.Core.Bootstrap.AuthenticationTest::test_username_login_is_case_insensitive_and_trims_surrounding_spaces",
+      "status": "passed",
+      "assertions": 6
+    },
+    {
+      "id": "Tests.Feature.Core.Bootstrap.AuthenticationTest::test_legacy_email_login_remains_available_to_existing_callers",
+      "status": "passed",
+      "assertions": 6
+    },
+    {
+      "id": "Tests.Feature.Core.Bootstrap.AuthenticationTest::test_username_must_be_a_string",
+      "status": "passed",
+      "assertions": 3
+    },
+    {
+      "id": "Tests.Feature.Core.Bootstrap.AuthenticationTest::test_a_previously_authenticated_user_is_blocked_after_account_is_disabled",
+      "status": "passed",
+      "assertions": 2
+    },
+    {
+      "id": "Tests.Feature.Core.Bootstrap.AuthenticationTest::test_wrong_password_is_rejected_without_authenticating",
+      "status": "passed",
+      "assertions": 3
+    },
+    {
+      "id": "Tests.Feature.Core.Bootstrap.AuthenticationTest::test_login_rate_limit_blocks_repeated_failures",
+      "status": "passed",
+      "assertions": 12
+    },
+    {
+      "id": "Tests.Feature.Core.Bootstrap.AuthenticationTest::test_case_and_whitespace_variants_share_the_same_login_rate_limit",
+      "status": "passed",
+      "assertions": 12
+    },
+    {
+      "id": "Tests.Feature.Core.Bootstrap.AuthenticationTest::test_authenticated_user_can_change_password_through_livewire",
+      "status": "passed",
+      "assertions": 3
+    },
+    {
+      "id": "Tests.Feature.Core.Bootstrap.AuthenticationTest::test_password_change_requires_correct_current_password",
+      "status": "passed",
+      "assertions": 4
+    },
+    {
+      "id": "Tests.Feature.Core.Identity.IdentityUiTest::test_manager_creates_site_from_livewire_and_can_read_saved_row",
+      "status": "passed",
+      "assertions": 5
+    },
+    {
+      "id": "Tests.Feature.Core.Identity.IdentityUiTest::test_validation_keeps_form_values_and_does_not_write_partial_site",
+      "status": "passed",
+      "assertions": 6
+    },
+    {
+      "id": "Tests.Feature.Core.Identity.IdentityUiTest::test_user_creation_assigns_roles_and_sites_without_rendering_password_hashes",
+      "status": "passed",
+      "assertions": 12
+    },
+    {
+      "id": "Tests.Feature.Core.Identity.IdentityUiTest::test_user_creation_requires_a_valid_unique_username_and_preserves_unsaved_fields",
+      "status": "passed",
+      "assertions": 12
+    },
+    {
+      "id": "Tests.Feature.Core.Identity.IdentityUiTest::test_role_form_saves_explicit_permission_selection",
+      "status": "passed",
+      "assertions": 3
+    },
+    {
+      "id": "Tests.Feature.Core.Identity.IdentityUiTest::test_admin_search_accepts_vietnamese_names_and_treats_wildcards_literally",
+      "status": "passed",
+      "assertions": 4
+    },
+    {
+      "id": "Tests.Feature.Core.Identity.IdentityUiTest::test_stale_site_edit_keeps_input_and_does_not_overwrite_newer_version",
+      "status": "passed",
+      "assertions": 5
+    },
+    {
+      "id": "Tests.Feature.Core.Identity.IdentityUiTest::test_staff_cannot_open_admin_urls_or_invoke_admin_component_actions",
+      "status": "passed",
+      "assertions": 4
+    },
+    {
+      "id": "Tests.Feature.Core.Identity.IdentityUiTest::test_open_admin_form_rechecks_permissions_when_saving",
+      "status": "passed",
+      "assertions": 2
+    },
+    {
+      "id": "Tests.Feature.Core.Identity.IdentityUiTest::test_switcher_rejects_unassigned_site_even_when_client_changes_property",
+      "status": "passed",
+      "assertions": 6
+    },
+    {
+      "id": "Tests.Feature.Core.Identity.IdentityUiTest::test_switcher_discards_context_after_site_assignment_is_removed",
+      "status": "passed",
+      "assertions": 3
+    },
+    {
+      "id": "Tests.Feature.Core.Identity.IdentityUiTest::test_stale_web_session_cannot_continue_after_password_is_reset_elsewhere",
+      "status": "passed",
+      "assertions": 4
+    },
+    {
+      "id": "Tests.Feature.Payments.Upgrade.TwoSiteCutoverUpgradeTest::test_actual_core_two_site_history_upgrades_then_public_cutover_and_financial_commands_replay_without_synthetic_debt",
+      "status": "passed",
+      "assertions": 136
+    },
+    {
+      "id": "Tests.Feature.Payments.Opening.OpeningReceivablesTest::test_cn19_cn28_legacy_opening_including_zero_is_exactly_one_document_entry_and_ready_account with data set \"positive\"",
+      "status": "passed",
+      "assertions": 19
+    },
+    {
+      "id": "Tests.Feature.Payments.Opening.OpeningReceivablesTest::test_cn19_cn28_legacy_opening_including_zero_is_exactly_one_document_entry_and_ready_account with data set \"explicit zero\"",
+      "status": "passed",
+      "assertions": 18
+    },
+    {
+      "id": "Tests.Feature.Payments.Opening.OpeningReceivablesTest::test_missing_account_and_explicit_not_initialized_are_unknown_until_verified",
+      "status": "passed",
+      "assertions": 6
+    },
+    {
+      "id": "Tests.Feature.Payments.Opening.OpeningReceivablesTest::test_cn29_new_key_even_new_code_cannot_initialize_again_after_zero",
+      "status": "passed",
+      "assertions": 4
+    },
+    {
+      "id": "Tests.Feature.Payments.Opening.OpeningReceivablesTest::test_opening_rejects_unfrozen_state_and_stale_final_basis_without_materializing_account",
+      "status": "passed",
+      "assertions": 5
+    },
+    {
+      "id": "Tests.Feature.Payments.Opening.OpeningReceivablesTest::test_legacy_shift_reopened_after_freeze_blocks_opening_and_preserves_ledger",
+      "status": "passed",
+      "assertions": 4
+    },
+    {
+      "id": "Tests.Feature.Payments.Opening.OpeningReceivablesTest::test_replay_requires_current_read_scope_but_not_current_write_permission_or_legacy_shift_state",
+      "status": "passed",
+      "assertions": 2
+    },
+    {
+      "id": "Tests.Feature.Payments.Opening.OpeningReceivablesTest::test_cross_site_write_is_denied_without_account_or_request_history",
+      "status": "passed",
+      "assertions": 3
+    },
+    {
+      "id": "Tests.Feature.Payments.Opening.OpeningReceivablesTest::test_fault_after_entry_projection_and_audit_rolls_back_then_same_key_posts_once",
+      "status": "passed",
+      "assertions": 8
+    },
+    {
+      "id": "Tests.Feature.Payments.Opening.OpeningReceivablesTest::test_adjustments_are_signed_persisted_sources_cap_reductions_and_do_not_move_cash",
+      "status": "passed",
+      "assertions": 7
+    },
+    {
+      "id": "Tests.Feature.Payments.Opening.OpeningReceivablesTest::test_direct_writer_requires_transaction_and_rejects_posted_or_unregistered_source",
+      "status": "passed",
+      "assertions": 6
+    },
+    {
+      "id": "Tests.Feature.Payments.Opening.OpeningReceivablesTest::test_reconcile_detects_source_amount_mismatch_even_when_account_sum_still_matches",
+      "status": "passed",
+      "assertions": 3
+    },
+    {
+      "id": "Tests.Feature.Payments.Opening.OpeningReceivablesTest::test_reconcile_detects_both_a_missing_semantic_leg_and_an_entry_whose_source_was_removed",
+      "status": "passed",
+      "assertions": 4
+    },
+    {
+      "id": "Tests.Feature.Payments.Opening.OpeningReceivablesTest::test_opening_requires_exact_nonnegative_money_strings with data set #0",
+      "status": "passed",
+      "assertions": 1
+    },
+    {
+      "id": "Tests.Feature.Payments.Opening.OpeningReceivablesTest::test_opening_requires_exact_nonnegative_money_strings with data set #1",
+      "status": "passed",
+      "assertions": 1
+    },
+    {
+      "id": "Tests.Feature.Payments.Opening.OpeningReceivablesTest::test_opening_requires_exact_nonnegative_money_strings with data set #2",
+      "status": "passed",
+      "assertions": 1
+    },
+    {
+      "id": "Tests.Feature.Payments.Opening.OpeningReceivablesTest::test_opening_requires_exact_nonnegative_money_strings with data set #3",
+      "status": "passed",
+      "assertions": 1
+    },
+    {
+      "id": "Tests.Feature.Payments.Opening.OpeningReceivablesTest::test_opening_requires_exact_nonnegative_money_strings with data set #4",
+      "status": "passed",
+      "assertions": 1
+    },
+    {
+      "id": "Tests.Feature.Payments.Opening.OpeningReceivablesTest::test_opening_requires_exact_nonnegative_money_strings with data set #5",
+      "status": "passed",
+      "assertions": 1
+    },
+    {
+      "id": "Tests.Feature.Payments.Checkout.UiTest::test_review_posts_one_collection_and_links_immutable_receipt_pages_without_cash_aggregate",
+      "status": "passed",
+      "assertions": 50
+    },
+    {
+      "id": "Tests.Feature.Payments.Checkout.UiTest::test_zero_collection_preview_has_no_confirmation_key_or_source",
+      "status": "passed",
+      "assertions": 10
+    },
+    {
+      "id": "Tests.Feature.Payments.Checkout.UiTest::test_lookup_of_committed_collection_clears_old_amount_and_preview_without_a_second_receipt",
+      "status": "passed",
+      "assertions": 9
+    },
+    {
+      "id": "Tests.Feature.Payments.Checkout.UiTest::test_cash_history_names_customer_receipt_and_collection_review_identifies_customer",
+      "status": "passed",
+      "assertions": 6
+    },
+    {
+      "id": "Tests.Feature.Payments.Checkout.UiTest::test_lost_committed_response_survives_read_revocation_and_replays_with_write_revoked_once",
+      "status": "passed",
+      "assertions": 48
+    },
+    {
+      "id": "Tests.Feature.Payments.Checkout.UiTest::test_pending_work_site_switch_only_looks_up_old_key_and_keeps_404_input_without_writing",
+      "status": "passed",
+      "assertions": 12
+    },
+    {
+      "id": "Tests.Feature.Payments.Checkout.UiTest::test_new_write_revocation_keeps_confirmed_request_and_granted_retry_posts_same_key_once",
+      "status": "passed",
+      "assertions": 14
+    },
+    {
+      "id": "Tests.Feature.Payments.Checkout.UiTest::test_stale_collection_keeps_customer_money_and_requires_explicit_new_review",
+      "status": "passed",
+      "assertions": 15
+    },
+    {
+      "id": "Tests.Feature.Payments.Checkout.UiTest::test_wholesale_selection_and_stale_sale_keep_cart_money_until_explicit_repreview",
+      "status": "passed",
+      "assertions": 21
+    },
+    {
+      "id": "Tests.Feature.Payments.Checkout.UiTest::test_real_key_conflict_keeps_pending_key_and_payload_instead_of_creating_another_collection",
+      "status": "passed",
+      "assertions": 8
+    },
+    {
+      "id": "Tests.Feature.Payments.Corrections.UiTest::test_request_and_same_actor_approval_keep_original_and_effective_amounts_separate",
+      "status": "passed",
+      "assertions": 25
+    },
+    {
+      "id": "Tests.Feature.Payments.Corrections.UiTest::test_partial_customer_form_and_rejection_preserve_current_attribution_until_approval",
+      "status": "passed",
+      "assertions": 34
+    },
+    {
+      "id": "Tests.Feature.Payments.Corrections.UiTest::test_stale_confirmation_keeps_factual_inputs_but_discards_old_preview_until_explicit_review",
+      "status": "passed",
+      "assertions": 9
+    },
+    {
+      "id": "Tests.Feature.Payments.Corrections.UiTest::test_lookup_after_an_actual_committed_create_uses_original_key_even_after_write_revocation",
+      "status": "passed",
+      "assertions": 12
+    },
+    {
+      "id": "Tests.Feature.Payments.Corrections.UiTest::test_pending_site_switch_only_looks_up_old_scope_and_keeps_unresolved_input_without_a_write",
+      "status": "passed",
+      "assertions": 8
+    },
+    {
+      "id": "Tests.Feature.Payments.Refunds.UiTest::test_all_current_read_and_command_pages_render_without_materializing_or_repeating_financial_writes",
+      "status": "passed",
+      "assertions": 20
+    },
+    {
+      "id": "Tests.Feature.Payments.Refunds.UiTest::test_livewire_approval_then_persistent_intent_then_partial_confirmation_use_real_commands",
+      "status": "passed",
+      "assertions": 14
+    },
+    {
+      "id": "Tests.Feature.Payments.Refunds.UiTest::test_stale_approval_keeps_factual_inputs_and_requires_explicit_fresh_review",
+      "status": "passed",
+      "assertions": 8
+    },
+    {
+      "id": "Tests.Feature.Payments.Refunds.UiTest::test_lost_committed_intent_response_is_resolved_by_original_key_after_write_revocation",
+      "status": "passed",
+      "assertions": 10
+    },
+    {
+      "id": "Tests.Feature.Payments.Refunds.UiTest::test_uncertain_unsent_intent_cannot_be_dropped_or_resubmitted_after_changing_site",
+      "status": "passed",
+      "assertions": 7
+    },
+    {
+      "id": "Tests.Feature.Payments.CashClose.UiTest::test_count_pages_render_and_real_livewire_count_transitions_preserve_difference_without_posting_cash",
+      "status": "passed",
+      "assertions": 18
+    },
+    {
+      "id": "Tests.Feature.Payments.CashClose.UiTest::test_receiver_pages_and_livewire_partial_receipt_use_self_confirmation_without_full_wallet",
+      "status": "passed",
+      "assertions": 19
+    },
+    {
+      "id": "Tests.Feature.Payments.CashClose.UiTest::test_lost_committed_remittance_response_keeps_same_key_and_lookup_after_write_revocation",
+      "status": "passed",
+      "assertions": 11
+    },
+    {
+      "id": "Tests.Feature.Payments.CashClose.UiTest::test_full_handover_command_pages_render_current_proven_facts_without_writes",
+      "status": "passed",
+      "assertions": 15
+    },
+    {
+      "id": "Tests.Feature.Payments.CashClose.UiTest::test_remittance_detail_and_confirmation_pages_render_for_receiver_without_wallet_access",
+      "status": "passed",
+      "assertions": 31
+    },
+    {
+      "id": "Tests.Feature.Payments.CashClose.UiTest::test_responsibility_form_allows_current_resolver_to_select_assigned_staff_without_granting_them_cash_permissions",
+      "status": "passed",
+      "assertions": 8
+    },
+    {
+      "id": "Tests.Feature.Payments.CashClose.UiTest::test_recipient_without_cash_view_resolves_lost_real_confirmation_by_original_key_without_wallet_data",
+      "status": "passed",
+      "assertions": 17
+    },
+    {
+      "id": "Tests.Feature.Payments.Reporting.UiTest::test_six_crm_reports_render_human_money_and_links_without_writing_history",
+      "status": "passed",
+      "assertions": 64
+    },
+    {
+      "id": "Tests.Feature.Payments.Reporting.UiTest::test_livewire_export_keeps_the_displayed_filter_and_fingerprint_then_rejects_a_changed_source",
+      "status": "passed",
+      "assertions": 10
+    },
+    {
+      "id": "Tests.Feature.Payments.Reporting.UiTest::test_lost_committed_export_response_keeps_same_key_and_lookup_resolves_exact_artifact_without_a_second_write",
+      "status": "passed",
+      "assertions": 14
+    },
+    {
+      "id": "Tests.Feature.Payments.Reporting.UiTest::test_payment_only_livewire_reader_cannot_see_customer_names_or_gain_rights_by_switching_family",
+      "status": "passed",
+      "assertions": 10
+    },
+    {
+      "id": "Tests.Feature.Payments.Reporting.UiTest::test_incomplete_period_choices_do_not_silently_render_or_export_an_all_period_report",
+      "status": "passed",
+      "assertions": 13
+    },
+    {
+      "id": "Tests.Feature.Payments.Reporting.UiTest::test_definitive_export_limit_releases_preparation_so_the_user_can_narrow_and_confirm_again",
+      "status": "passed",
+      "assertions": 11
+    },
+    {
+      "id": "Tests.Feature.Payments.Reporting.UiTest::test_customer_profile_aggregates_current_authorized_sites_at_one_instant_and_marks_missing_opening_unknown",
+      "status": "passed",
+      "assertions": 18
+    }
+  ]
+}

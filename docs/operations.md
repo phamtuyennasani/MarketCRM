@@ -2,6 +2,10 @@
 
 Tài liệu vận hành CRM Laravel/MySQL cho kho, mua/bán, thu tiền/công nợ, sửa phiếu, hoàn tiền, kiểm đếm/bàn giao và báo cáo. B01–B18 đã đạt local; B19 đang chốt nghiệm thu toàn CRM, xem [tiến độ](implementation-progress.md). Đọc [đặc tả Laravel](CRM_LARAVEL_IMPLEMENTATION.md), [database](database.md), [OpenAPI](openapi.yaml) và [hợp đồng B19](b19-crm-acceptance-contract.md). Chỉ triển khai Flutter sau G-CRM. Nghiệm thu local không tự xác nhận đã triển khai production hoặc gửi FCM/APNs thật.
 
+## Database đang dùng: đầy đủ chức năng
+
+Từ đợt nâng đêm03–04/12/2026, `marketcrm_dev` tại FlyEnv localhost:3306 dùng `CRM_SCHEMA_PROFILE=full` và `CRM_PAYMENTS_ENABLED=true`,118bảng/29migration. Dữ liệu cũ được bảo toàn; các module tiền và quyền quản lý cần thiết đã bật. [Biên bản triển khai và backup](evidence/DATABASE-full-upgrade-20261204.md). Các bước nghiệp vụ dưới đây dùng để ghi số dư/chứng từ hợp lệ, giữ lịch sử sổ đang có.
+
 ## Chuyển sổ và bật phần tiền tại một điểm
 
 Quy trình dùng profile full trên môi trường đã nâng schema và có bản sao khôi phục kiểm chứng. Mỗi điểm chuyển riêng; ca STOCK_ONLY cũ giữ nguyên. `/crm/receivable-cutovers` cần `payments.cutover.manage` tại điểm. Không sửa SQL setting/epoch hoặc đổi mode ca để bỏ qua quy trình.
@@ -108,7 +112,7 @@ npm run build
 
 APP_KEY phải có giá trị trước khi chạy app; môi trường được sinh có khóa riêng cho local/test/browser. Khi dùng MySQL được quản trị bên ngoài thay cho script, tự tạo ba database/tài khoản biệt lập và cấu hình .env tương ứng theo database.md. Không dùng database có dữ liệu thật cho reset/migrate của test.
 
-Mặc định `CRM_SCHEMA_PROFILE=core`. Khi cần toàn CRM tiền, đặt `CRM_SCHEMA_PROFILE=full`, kiểm database đích bằng `crm:check-database`, sao lưu nếu có dữ liệu rồi chạy forward `artisan migrate` trên đúng môi trường. Đây là thao tác nâng schema; không tự tạo nợ đầu, nguồn tiền hoặc bật điểm. Chưa chạy quy trình chuyển sổ thì giữ `CRM_PAYMENTS_ENABLED=false`. Không dùng reset/seed phát triển để nâng dữ liệu đang vận hành.
+Database đang dùng đã được triển khai với `CRM_SCHEMA_PROFILE=full` và `CRM_PAYMENTS_ENABLED=true`. Khi dựng lại môi trường từ backup full, đặt đúng hai giá trị này, kiểm đích bằng `crm:check-database` và chạy forward `artisan migrate` sau khi có bản sao đã kiểm chứng. Các khoản nợ đầu, nguồn quỹ và ca giao dịch được ghi qua quy trình CRM có chứng từ. Giữ dữ liệu đang vận hành bằng forward migration; reset/seed phát triển chỉ dành cho database thử biệt lập.
 
 ## Dữ liệu phát triển B03
 
