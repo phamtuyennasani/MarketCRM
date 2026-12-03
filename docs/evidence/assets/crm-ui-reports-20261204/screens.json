@@ -1,0 +1,762 @@
+{
+    "light-dashboard-1440x900": {
+        "charts": 1,
+        "controls": 24,
+        "heading": "Tổng quan kinh doanh",
+        "height": 900,
+        "metrics": 53,
+        "scrollWidth": 1425,
+        "unknown": 3,
+        "width": 1440
+    },
+    "light-dashboard-1280x720": {
+        "charts": 1,
+        "controls": 24,
+        "heading": "Tổng quan kinh doanh",
+        "height": 720,
+        "metrics": 53,
+        "scrollWidth": 1265,
+        "unknown": 3,
+        "width": 1280
+    },
+    "light-dashboard-1024x768": {
+        "charts": 1,
+        "controls": 24,
+        "heading": "Tổng quan kinh doanh",
+        "height": 768,
+        "metrics": 53,
+        "scrollWidth": 1009,
+        "unknown": 3,
+        "width": 1024
+    },
+    "light-dashboard-768x1024": {
+        "charts": 1,
+        "controls": 24,
+        "heading": "Tổng quan kinh doanh",
+        "height": 1024,
+        "metrics": 53,
+        "scrollWidth": 753,
+        "unknown": 3,
+        "width": 768
+    },
+    "light-dashboard-390x844": {
+        "charts": 1,
+        "controls": 24,
+        "heading": "Tổng quan kinh doanh",
+        "height": 844,
+        "metrics": 53,
+        "scrollWidth": 375,
+        "unknown": 3,
+        "width": 390
+    },
+    "light-dashboard-320x640": {
+        "charts": 1,
+        "controls": 24,
+        "heading": "Tổng quan kinh doanh",
+        "height": 640,
+        "metrics": 53,
+        "scrollWidth": 305,
+        "unknown": 3,
+        "width": 320
+    },
+    "light-sales-1440x900": {
+        "charts": 0,
+        "controls": 22,
+        "heading": "Bán hàng theo kỳ ca",
+        "height": 900,
+        "metrics": 27,
+        "scrollWidth": 1425,
+        "unknown": 0,
+        "width": 1440
+    },
+    "light-sales-1280x720": {
+        "charts": 0,
+        "controls": 22,
+        "heading": "Bán hàng theo kỳ ca",
+        "height": 720,
+        "metrics": 27,
+        "scrollWidth": 1265,
+        "unknown": 0,
+        "width": 1280
+    },
+    "light-sales-1024x768": {
+        "charts": 0,
+        "controls": 22,
+        "heading": "Bán hàng theo kỳ ca",
+        "height": 768,
+        "metrics": 27,
+        "scrollWidth": 1009,
+        "unknown": 0,
+        "width": 1024
+    },
+    "light-sales-768x1024": {
+        "charts": 0,
+        "controls": 22,
+        "heading": "Bán hàng theo kỳ ca",
+        "height": 1024,
+        "metrics": 27,
+        "scrollWidth": 753,
+        "unknown": 0,
+        "width": 768
+    },
+    "light-sales-390x844": {
+        "charts": 0,
+        "controls": 22,
+        "heading": "Bán hàng theo kỳ ca",
+        "height": 844,
+        "metrics": 27,
+        "scrollWidth": 375,
+        "unknown": 0,
+        "width": 390
+    },
+    "light-sales-320x640": {
+        "charts": 0,
+        "controls": 22,
+        "heading": "Bán hàng theo kỳ ca",
+        "height": 640,
+        "metrics": 27,
+        "scrollWidth": 305,
+        "unknown": 0,
+        "width": 320
+    },
+    "light-stock-1440x900": {
+        "charts": 0,
+        "controls": 22,
+        "heading": "Nhập xuất tồn",
+        "height": 900,
+        "metrics": 37,
+        "scrollWidth": 1425,
+        "unknown": 0,
+        "width": 1440
+    },
+    "light-stock-1280x720": {
+        "charts": 0,
+        "controls": 22,
+        "heading": "Nhập xuất tồn",
+        "height": 720,
+        "metrics": 37,
+        "scrollWidth": 1265,
+        "unknown": 0,
+        "width": 1280
+    },
+    "light-stock-1024x768": {
+        "charts": 0,
+        "controls": 22,
+        "heading": "Nhập xuất tồn",
+        "height": 768,
+        "metrics": 37,
+        "scrollWidth": 1009,
+        "unknown": 0,
+        "width": 1024
+    },
+    "light-stock-768x1024": {
+        "charts": 0,
+        "controls": 22,
+        "heading": "Nhập xuất tồn",
+        "height": 1024,
+        "metrics": 37,
+        "scrollWidth": 753,
+        "unknown": 0,
+        "width": 768
+    },
+    "light-stock-390x844": {
+        "charts": 0,
+        "controls": 22,
+        "heading": "Nhập xuất tồn",
+        "height": 844,
+        "metrics": 37,
+        "scrollWidth": 375,
+        "unknown": 0,
+        "width": 390
+    },
+    "light-stock-320x640": {
+        "charts": 0,
+        "controls": 22,
+        "heading": "Nhập xuất tồn",
+        "height": 640,
+        "metrics": 37,
+        "scrollWidth": 305,
+        "unknown": 0,
+        "width": 320
+    },
+    "light-costs-1440x900": {
+        "charts": 0,
+        "controls": 27,
+        "heading": "Giá vốn và lãi gộp",
+        "height": 900,
+        "metrics": 53,
+        "scrollWidth": 1425,
+        "unknown": 0,
+        "width": 1440
+    },
+    "light-costs-1280x720": {
+        "charts": 0,
+        "controls": 27,
+        "heading": "Giá vốn và lãi gộp",
+        "height": 720,
+        "metrics": 53,
+        "scrollWidth": 1265,
+        "unknown": 0,
+        "width": 1280
+    },
+    "light-costs-1024x768": {
+        "charts": 0,
+        "controls": 27,
+        "heading": "Giá vốn và lãi gộp",
+        "height": 768,
+        "metrics": 53,
+        "scrollWidth": 1009,
+        "unknown": 0,
+        "width": 1024
+    },
+    "light-costs-768x1024": {
+        "charts": 0,
+        "controls": 27,
+        "heading": "Giá vốn và lãi gộp",
+        "height": 1024,
+        "metrics": 53,
+        "scrollWidth": 753,
+        "unknown": 0,
+        "width": 768
+    },
+    "light-costs-390x844": {
+        "charts": 0,
+        "controls": 27,
+        "heading": "Giá vốn và lãi gộp",
+        "height": 844,
+        "metrics": 53,
+        "scrollWidth": 375,
+        "unknown": 0,
+        "width": 390
+    },
+    "light-costs-320x640": {
+        "charts": 0,
+        "controls": 27,
+        "heading": "Giá vốn và lãi gộp",
+        "height": 640,
+        "metrics": 53,
+        "scrollWidth": 305,
+        "unknown": 0,
+        "width": 320
+    },
+    "light-waste-1440x900": {
+        "charts": 0,
+        "controls": 19,
+        "heading": "Hao hụt",
+        "height": 900,
+        "metrics": 37,
+        "scrollWidth": 1425,
+        "unknown": 0,
+        "width": 1440
+    },
+    "light-waste-1280x720": {
+        "charts": 0,
+        "controls": 19,
+        "heading": "Hao hụt",
+        "height": 720,
+        "metrics": 37,
+        "scrollWidth": 1265,
+        "unknown": 0,
+        "width": 1280
+    },
+    "light-waste-1024x768": {
+        "charts": 0,
+        "controls": 19,
+        "heading": "Hao hụt",
+        "height": 768,
+        "metrics": 37,
+        "scrollWidth": 1009,
+        "unknown": 0,
+        "width": 1024
+    },
+    "light-waste-768x1024": {
+        "charts": 0,
+        "controls": 19,
+        "heading": "Hao hụt",
+        "height": 1024,
+        "metrics": 37,
+        "scrollWidth": 753,
+        "unknown": 0,
+        "width": 768
+    },
+    "light-waste-390x844": {
+        "charts": 0,
+        "controls": 19,
+        "heading": "Hao hụt",
+        "height": 844,
+        "metrics": 37,
+        "scrollWidth": 375,
+        "unknown": 0,
+        "width": 390
+    },
+    "light-waste-320x640": {
+        "charts": 0,
+        "controls": 19,
+        "heading": "Hao hụt",
+        "height": 640,
+        "metrics": 37,
+        "scrollWidth": 305,
+        "unknown": 0,
+        "width": 320
+    },
+    "light-transfers-1440x900": {
+        "charts": 0,
+        "controls": 18,
+        "heading": "Điều chuyển",
+        "height": 900,
+        "metrics": 47,
+        "scrollWidth": 1425,
+        "unknown": 0,
+        "width": 1440
+    },
+    "light-transfers-1280x720": {
+        "charts": 0,
+        "controls": 18,
+        "heading": "Điều chuyển",
+        "height": 720,
+        "metrics": 47,
+        "scrollWidth": 1265,
+        "unknown": 0,
+        "width": 1280
+    },
+    "light-transfers-1024x768": {
+        "charts": 0,
+        "controls": 18,
+        "heading": "Điều chuyển",
+        "height": 768,
+        "metrics": 47,
+        "scrollWidth": 1009,
+        "unknown": 0,
+        "width": 1024
+    },
+    "light-transfers-768x1024": {
+        "charts": 0,
+        "controls": 18,
+        "heading": "Điều chuyển",
+        "height": 1024,
+        "metrics": 47,
+        "scrollWidth": 753,
+        "unknown": 0,
+        "width": 768
+    },
+    "light-transfers-390x844": {
+        "charts": 0,
+        "controls": 18,
+        "heading": "Điều chuyển",
+        "height": 844,
+        "metrics": 47,
+        "scrollWidth": 375,
+        "unknown": 0,
+        "width": 390
+    },
+    "light-transfers-320x640": {
+        "charts": 0,
+        "controls": 18,
+        "heading": "Điều chuyển",
+        "height": 640,
+        "metrics": 47,
+        "scrollWidth": 305,
+        "unknown": 0,
+        "width": 320
+    },
+    "light-dashboard-alias-1280x720": {
+        "charts": 1,
+        "controls": 24,
+        "heading": "Tổng quan kinh doanh",
+        "height": 720,
+        "metrics": 53,
+        "scrollWidth": 1265,
+        "unknown": 3,
+        "width": 1280
+    },
+    "dark-dashboard-1440x900": {
+        "charts": 1,
+        "controls": 24,
+        "heading": "Tổng quan kinh doanh",
+        "height": 900,
+        "metrics": 53,
+        "scrollWidth": 1425,
+        "unknown": 3,
+        "width": 1440
+    },
+    "dark-dashboard-1280x720": {
+        "charts": 1,
+        "controls": 24,
+        "heading": "Tổng quan kinh doanh",
+        "height": 720,
+        "metrics": 53,
+        "scrollWidth": 1265,
+        "unknown": 3,
+        "width": 1280
+    },
+    "dark-dashboard-1024x768": {
+        "charts": 1,
+        "controls": 24,
+        "heading": "Tổng quan kinh doanh",
+        "height": 768,
+        "metrics": 53,
+        "scrollWidth": 1009,
+        "unknown": 3,
+        "width": 1024
+    },
+    "dark-dashboard-768x1024": {
+        "charts": 1,
+        "controls": 24,
+        "heading": "Tổng quan kinh doanh",
+        "height": 1024,
+        "metrics": 53,
+        "scrollWidth": 753,
+        "unknown": 3,
+        "width": 768
+    },
+    "dark-dashboard-390x844": {
+        "charts": 1,
+        "controls": 24,
+        "heading": "Tổng quan kinh doanh",
+        "height": 844,
+        "metrics": 53,
+        "scrollWidth": 375,
+        "unknown": 3,
+        "width": 390
+    },
+    "dark-dashboard-320x640": {
+        "charts": 1,
+        "controls": 24,
+        "heading": "Tổng quan kinh doanh",
+        "height": 640,
+        "metrics": 53,
+        "scrollWidth": 305,
+        "unknown": 3,
+        "width": 320
+    },
+    "dark-sales-1440x900": {
+        "charts": 0,
+        "controls": 22,
+        "heading": "Bán hàng theo kỳ ca",
+        "height": 900,
+        "metrics": 27,
+        "scrollWidth": 1425,
+        "unknown": 0,
+        "width": 1440
+    },
+    "dark-sales-1280x720": {
+        "charts": 0,
+        "controls": 22,
+        "heading": "Bán hàng theo kỳ ca",
+        "height": 720,
+        "metrics": 27,
+        "scrollWidth": 1265,
+        "unknown": 0,
+        "width": 1280
+    },
+    "dark-sales-1024x768": {
+        "charts": 0,
+        "controls": 22,
+        "heading": "Bán hàng theo kỳ ca",
+        "height": 768,
+        "metrics": 27,
+        "scrollWidth": 1009,
+        "unknown": 0,
+        "width": 1024
+    },
+    "dark-sales-768x1024": {
+        "charts": 0,
+        "controls": 22,
+        "heading": "Bán hàng theo kỳ ca",
+        "height": 1024,
+        "metrics": 27,
+        "scrollWidth": 753,
+        "unknown": 0,
+        "width": 768
+    },
+    "dark-sales-390x844": {
+        "charts": 0,
+        "controls": 22,
+        "heading": "Bán hàng theo kỳ ca",
+        "height": 844,
+        "metrics": 27,
+        "scrollWidth": 375,
+        "unknown": 0,
+        "width": 390
+    },
+    "dark-sales-320x640": {
+        "charts": 0,
+        "controls": 22,
+        "heading": "Bán hàng theo kỳ ca",
+        "height": 640,
+        "metrics": 27,
+        "scrollWidth": 305,
+        "unknown": 0,
+        "width": 320
+    },
+    "dark-stock-1440x900": {
+        "charts": 0,
+        "controls": 22,
+        "heading": "Nhập xuất tồn",
+        "height": 900,
+        "metrics": 37,
+        "scrollWidth": 1425,
+        "unknown": 0,
+        "width": 1440
+    },
+    "dark-stock-1280x720": {
+        "charts": 0,
+        "controls": 22,
+        "heading": "Nhập xuất tồn",
+        "height": 720,
+        "metrics": 37,
+        "scrollWidth": 1265,
+        "unknown": 0,
+        "width": 1280
+    },
+    "dark-stock-1024x768": {
+        "charts": 0,
+        "controls": 22,
+        "heading": "Nhập xuất tồn",
+        "height": 768,
+        "metrics": 37,
+        "scrollWidth": 1009,
+        "unknown": 0,
+        "width": 1024
+    },
+    "dark-stock-768x1024": {
+        "charts": 0,
+        "controls": 22,
+        "heading": "Nhập xuất tồn",
+        "height": 1024,
+        "metrics": 37,
+        "scrollWidth": 753,
+        "unknown": 0,
+        "width": 768
+    },
+    "dark-stock-390x844": {
+        "charts": 0,
+        "controls": 22,
+        "heading": "Nhập xuất tồn",
+        "height": 844,
+        "metrics": 37,
+        "scrollWidth": 375,
+        "unknown": 0,
+        "width": 390
+    },
+    "dark-stock-320x640": {
+        "charts": 0,
+        "controls": 22,
+        "heading": "Nhập xuất tồn",
+        "height": 640,
+        "metrics": 37,
+        "scrollWidth": 305,
+        "unknown": 0,
+        "width": 320
+    },
+    "dark-costs-1440x900": {
+        "charts": 0,
+        "controls": 27,
+        "heading": "Giá vốn và lãi gộp",
+        "height": 900,
+        "metrics": 53,
+        "scrollWidth": 1425,
+        "unknown": 0,
+        "width": 1440
+    },
+    "dark-costs-1280x720": {
+        "charts": 0,
+        "controls": 27,
+        "heading": "Giá vốn và lãi gộp",
+        "height": 720,
+        "metrics": 53,
+        "scrollWidth": 1265,
+        "unknown": 0,
+        "width": 1280
+    },
+    "dark-costs-1024x768": {
+        "charts": 0,
+        "controls": 27,
+        "heading": "Giá vốn và lãi gộp",
+        "height": 768,
+        "metrics": 53,
+        "scrollWidth": 1009,
+        "unknown": 0,
+        "width": 1024
+    },
+    "dark-costs-768x1024": {
+        "charts": 0,
+        "controls": 27,
+        "heading": "Giá vốn và lãi gộp",
+        "height": 1024,
+        "metrics": 53,
+        "scrollWidth": 753,
+        "unknown": 0,
+        "width": 768
+    },
+    "dark-costs-390x844": {
+        "charts": 0,
+        "controls": 27,
+        "heading": "Giá vốn và lãi gộp",
+        "height": 844,
+        "metrics": 53,
+        "scrollWidth": 375,
+        "unknown": 0,
+        "width": 390
+    },
+    "dark-costs-320x640": {
+        "charts": 0,
+        "controls": 27,
+        "heading": "Giá vốn và lãi gộp",
+        "height": 640,
+        "metrics": 53,
+        "scrollWidth": 305,
+        "unknown": 0,
+        "width": 320
+    },
+    "dark-waste-1440x900": {
+        "charts": 0,
+        "controls": 19,
+        "heading": "Hao hụt",
+        "height": 900,
+        "metrics": 37,
+        "scrollWidth": 1425,
+        "unknown": 0,
+        "width": 1440
+    },
+    "dark-waste-1280x720": {
+        "charts": 0,
+        "controls": 19,
+        "heading": "Hao hụt",
+        "height": 720,
+        "metrics": 37,
+        "scrollWidth": 1265,
+        "unknown": 0,
+        "width": 1280
+    },
+    "dark-waste-1024x768": {
+        "charts": 0,
+        "controls": 19,
+        "heading": "Hao hụt",
+        "height": 768,
+        "metrics": 37,
+        "scrollWidth": 1009,
+        "unknown": 0,
+        "width": 1024
+    },
+    "dark-waste-768x1024": {
+        "charts": 0,
+        "controls": 19,
+        "heading": "Hao hụt",
+        "height": 1024,
+        "metrics": 37,
+        "scrollWidth": 753,
+        "unknown": 0,
+        "width": 768
+    },
+    "dark-waste-390x844": {
+        "charts": 0,
+        "controls": 19,
+        "heading": "Hao hụt",
+        "height": 844,
+        "metrics": 37,
+        "scrollWidth": 375,
+        "unknown": 0,
+        "width": 390
+    },
+    "dark-waste-320x640": {
+        "charts": 0,
+        "controls": 19,
+        "heading": "Hao hụt",
+        "height": 640,
+        "metrics": 37,
+        "scrollWidth": 305,
+        "unknown": 0,
+        "width": 320
+    },
+    "dark-transfers-1440x900": {
+        "charts": 0,
+        "controls": 18,
+        "heading": "Điều chuyển",
+        "height": 900,
+        "metrics": 47,
+        "scrollWidth": 1425,
+        "unknown": 0,
+        "width": 1440
+    },
+    "dark-transfers-1280x720": {
+        "charts": 0,
+        "controls": 18,
+        "heading": "Điều chuyển",
+        "height": 720,
+        "metrics": 47,
+        "scrollWidth": 1265,
+        "unknown": 0,
+        "width": 1280
+    },
+    "dark-transfers-1024x768": {
+        "charts": 0,
+        "controls": 18,
+        "heading": "Điều chuyển",
+        "height": 768,
+        "metrics": 47,
+        "scrollWidth": 1009,
+        "unknown": 0,
+        "width": 1024
+    },
+    "dark-transfers-768x1024": {
+        "charts": 0,
+        "controls": 18,
+        "heading": "Điều chuyển",
+        "height": 1024,
+        "metrics": 47,
+        "scrollWidth": 753,
+        "unknown": 0,
+        "width": 768
+    },
+    "dark-transfers-390x844": {
+        "charts": 0,
+        "controls": 18,
+        "heading": "Điều chuyển",
+        "height": 844,
+        "metrics": 47,
+        "scrollWidth": 375,
+        "unknown": 0,
+        "width": 390
+    },
+    "dark-transfers-320x640": {
+        "charts": 0,
+        "controls": 18,
+        "heading": "Điều chuyển",
+        "height": 640,
+        "metrics": 47,
+        "scrollWidth": 305,
+        "unknown": 0,
+        "width": 320
+    },
+    "dark-dashboard-alias-1280x720": {
+        "charts": 1,
+        "controls": 24,
+        "heading": "Tổng quan kinh doanh",
+        "height": 720,
+        "metrics": 53,
+        "scrollWidth": 1265,
+        "unknown": 3,
+        "width": 1280
+    },
+    "light-dashboard-charts-1440x900": {
+        "charts": 1,
+        "controls": 24,
+        "heading": "Tổng quan kinh doanh",
+        "height": 900,
+        "metrics": 53,
+        "scrollWidth": 1425,
+        "unknown": 3,
+        "width": 1440
+    },
+    "dark-dashboard-charts-1440x900": {
+        "charts": 1,
+        "controls": 24,
+        "heading": "Tổng quan kinh doanh",
+        "height": 900,
+        "metrics": 53,
+        "scrollWidth": 1425,
+        "unknown": 3,
+        "width": 1440
+    }
+}

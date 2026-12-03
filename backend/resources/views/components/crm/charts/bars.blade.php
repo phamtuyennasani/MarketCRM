@@ -11,9 +11,9 @@
         <div class="crm-site-bars">
             @forelse($chart['items'] as $bar)
                 <div class="crm-site-bar" wire:key="site-chart-{{ $bar['id'] }}">
-                    <div class="mb-2 flex items-start justify-between gap-4 text-sm">
+                    <div class="mb-2 flex flex-wrap items-start justify-between gap-4 text-sm">
                         <span class="min-w-0 font-medium">{{ $bar['label'] }}</span>
-                        <span class="shrink-0 tabular-nums {{ $bar['negative'] ? 'text-rose-700 dark:text-rose-400' : '' }}">{{ $bar['formatted'] }} đ</span>
+                        <span class="crm-site-value {{ $bar['negative'] ? 'crm-chart-negative' : '' }}">{{ $bar['formatted'] }} đ</span>
                     </div>
                     <div class="crm-site-track" aria-hidden="true">
                         @if(!$chart['empty'])

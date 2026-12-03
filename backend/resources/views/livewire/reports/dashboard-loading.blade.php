@@ -1,8 +1,5 @@
 <div class="min-w-0 w-full space-y-6" dusk="dashboard-report-loading">
-    <header>
-        <flux:heading size="xl" level="1">{{ __('Dashboard') }}</flux:heading>
-        <p role="status" class="mt-2 text-sm text-zinc-500 dark:text-zinc-400">Đang tải số liệu báo cáo…</p>
-    </header>
+    <x-crm.page-header :title="__('Dashboard')"><p role="status" class="crm-page-description">Đang tải số liệu báo cáo…</p></x-crm.page-header>
     <div class="crm-kpis" aria-hidden="true">
         @for ($card = 0; $card < 4; $card++)
             <div class="crm-kpi space-y-3">

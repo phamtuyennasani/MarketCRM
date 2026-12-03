@@ -10,11 +10,8 @@
         @elseif($hasStockReports)
             <livewire:reports.report-page kind="stock" defer />
         @else
-        <div class="mb-8 border-b border-zinc-200 pb-6 dark:border-zinc-800">
-            <flux:heading size="xl" level="1">{{ __('Dashboard') }}</flux:heading>
-            <flux:subheading class="mt-2">Theo dõi hoạt động bán hàng, tồn kho và kỳ ca tại điểm làm việc.</flux:subheading>
-        </div>
-        <section aria-labelledby="workspace-empty-heading" class="flex min-h-96 flex-col items-center justify-center rounded-xl border border-dashed border-zinc-300 px-6 py-12 text-center dark:border-zinc-700 sm:px-12">
+        <x-crm.page-header :title="__('Dashboard')" description="Theo dõi hoạt động bán hàng, tồn kho và kỳ ca tại điểm làm việc." class="mb-8" />
+        <section aria-labelledby="workspace-empty-heading" class="crm-section crm-empty min-h-96">
             <div class="mb-5 flex size-14 items-center justify-center rounded-full bg-zinc-100 dark:bg-zinc-800" aria-hidden="true">
                 <flux:icon.building-storefront class="size-6 text-zinc-500 dark:text-zinc-400" />
             </div>

@@ -1,0 +1,87 @@
+{
+  "screenshots": 76,
+  "horizontal_overflow": [],
+  "http": [
+    {
+      "path": "crm/dashboard",
+      "status": 200,
+      "samples": 28,
+      "query_min": 17,
+      "query_max": 17,
+      "response_ms_median": 529.08
+    },
+    {
+      "path": "crm/reports/costs",
+      "status": 200,
+      "samples": 12,
+      "query_min": 112,
+      "query_max": 112,
+      "response_ms_median": 714.87
+    },
+    {
+      "path": "crm/reports/dashboard",
+      "status": 200,
+      "samples": 2,
+      "query_min": 65,
+      "query_max": 65,
+      "response_ms_median": 835.11
+    },
+    {
+      "path": "crm/reports/sales",
+      "status": 200,
+      "samples": 12,
+      "query_min": 55,
+      "query_max": 55,
+      "response_ms_median": 640.52
+    },
+    {
+      "path": "crm/reports/stock",
+      "status": 200,
+      "samples": 12,
+      "query_min": 92,
+      "query_max": 92,
+      "response_ms_median": 694.59
+    },
+    {
+      "path": "crm/reports/transfers",
+      "status": 200,
+      "samples": 12,
+      "query_min": 55,
+      "query_max": 55,
+      "response_ms_median": 655.47
+    },
+    {
+      "path": "crm/reports/waste",
+      "status": 200,
+      "samples": 12,
+      "query_min": 50,
+      "query_max": 50,
+      "response_ms_median": 630.88
+    },
+    {
+      "path": "flux/flux.min.js",
+      "status": 200,
+      "samples": 3,
+      "query_min": 0,
+      "query_max": 0,
+      "response_ms_median": 383.3
+    },
+    {
+      "path": "livewire-67f1952d/livewire.min.js",
+      "status": 200,
+      "samples": 3,
+      "query_min": 0,
+      "query_max": 0,
+      "response_ms_median": 436.52
+    },
+    {
+      "path": "login",
+      "status": 200,
+      "samples": 3,
+      "query_min": 0,
+      "query_max": 0,
+      "response_ms_median": 453.21
+    }
+  ],
+  "scope": "owned sandbox, includes initial failed Blade render and later successful recaptures; no SQL/payload"
+}

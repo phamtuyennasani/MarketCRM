@@ -1,0 +1,48 @@
+{
+  "feature": {
+    "exit_code": 0,
+    "junit": "storage/logs/crm-ui-focused-reports-feature-20261204-junit.xml",
+    "selection": [
+      "tests/Feature/Core/Reporting/ReportUiFiltersTest.php",
+      "tests/Feature/Core/Reporting/DashboardPerformanceTest.php",
+      "tests/Feature/Core/Reporting/ReportPagePerformanceTest.php",
+      "tests/Feature/Core/Reporting/ReportExportsTest.php",
+      "tests/Feature/Core/Reporting/SourceDrilldownAccessTest.php",
+      "tests/Feature/Core/Reporting/CorrectedSalesReportTest.php",
+      "tests/Feature/Core/Reporting/PeriodClosureReportTest.php"
+    ],
+    "tests": 21,
+    "assertions": 196,
+    "errors": 0,
+    "failures": 0,
+    "skippeds": 0
+  },
+  "charts": {
+    "exit_code": 0,
+    "junit": "storage/logs/crm-ui-focused-reports-charts-20261204-junit.xml",
+    "selection": [
+      "tests/Unit/Core/Reporting/DashboardChartsTest.php"
+    ],
+    "tests": 4,
+    "assertions": 22,
+    "errors": 0,
+    "failures": 0,
+    "skippeds": 0
+  },
+  "browser": {
+    "exit_code": 0,
+    "junit": "storage/logs/crm-ui-targeted-reports-browser-20261204-junit.xml",
+    "selection": [
+      "--configuration=phpunit.dusk.xml",
+      "tests/Browser/Core/BootstrapTest.php",
+      "tests/Browser/Core/NavigationFeedbackTest.php",
+      "tests/Browser/Core/TwoSiteReadBrowsingTest.php",
+      "tests/Browser/Core/CostsReportsInboxTest.php"
+    ],
+    "tests": 4,
+    "assertions": 157,
+    "errors": 0,
+    "failures": 0,
+    "skippeds": 0
+  }
+}

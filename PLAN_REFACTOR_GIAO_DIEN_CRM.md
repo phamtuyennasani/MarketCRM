@@ -166,10 +166,12 @@ Luồng chính: **UI00→UI01→UI02→UI03**, sau đó lần lượt UI04–UI1
 
 ### UI04 — Dashboard và báo cáo hoạt động
 
-- [ ] **UI04.01** Đồng bộ `dashboard.blade.php`, `reports/dashboard-*`, `dashboard.css` và charts; giữ tải dữ liệu sau giao diện đầu, đủ/null/thiếu quyền và kỳ/mốc cập nhật.
-- [ ] **UI04.02** Refactor `/crm/reports/{kind}` đủ 6 loại: dashboard, sales, stock, costs, waste, transfers; giữ các bộ lọc được từng loại hỗ trợ, tổng theo filter, export và drill-down.
+- [x] **UI04.01** Đồng bộ `dashboard.blade.php`, `reports/dashboard-*`, `dashboard.css` và charts; giữ tải dữ liệu sau giao diện đầu, đủ/null/thiếu quyền và kỳ/mốc cập nhật.
+- [x] **UI04.02** Refactor `/crm/reports/{kind}` đủ 6 loại: dashboard, sales, stock, costs, waste, transfers; giữ các bộ lọc được từng loại hỗ trợ, tổng theo filter, export và drill-down.
 
 **Gate:** không biến chưa tải thành 0; doanh thu âm/giá chưa đủ/tồn đang chuyển đúng; số tổng và file tải ra khớp bộ lọc/quyền.
+
+**Đầu ra UI04:** [Dashboard và sáu báo cáo](docs/evidence/UI04-dashboard-reports-20261204.md),29 test/375 assertions và76 ảnh đạt local.
 
 ### UI05 — Danh mục và quản trị
 

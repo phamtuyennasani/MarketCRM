@@ -22,7 +22,7 @@
 
     @php($financialKinds = app(\App\Livewire\Reports\Payments\ReportOptions::class)->kinds(auth()->user()))
     @if($financialKinds !== [])
-        <section class="space-y-3 rounded-lg border p-4" dusk="dashboard-financial-reports"><h2 class="font-semibold">Báo cáo tiền và công nợ theo quyền</h2><div class="flex flex-wrap gap-4 text-sm">
+        <section class="crm-dashboard-links space-y-3" dusk="dashboard-financial-reports"><h2 class="font-semibold">Báo cáo tiền và công nợ theo quyền</h2><div class="flex flex-wrap gap-4 text-sm">
             @foreach($financialKinds as $financialKind => $financialLabel)
                 <a class="underline underline-offset-4" href="{{ route('crm.reports.payments.show', array_search($financialKind, \App\Modules\Reporting\Financial\Data\FinancialReportKinds::SLUGS, true)) }}" wire:navigate>{{ $financialLabel }}</a>
             @endforeach
