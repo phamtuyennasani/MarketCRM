@@ -88,6 +88,8 @@ G-KHO và G-CRM đã đạt local; không có blocker còn mở trong phạm vi 
 
 ## Nhật ký phiên và đổi mã
 
+Ngày 03/12/2026, bổ sung quy định làm việc tại `Agent.md`, cùng `AGENTS.md` và prompt dẫn tới quy định. Sau mỗi hạng mục lớn hoàn thành, AI tự cập nhật checklist, backup SQL, xác minh, commit và push. Snapshot lúc 16:24:08 giờ Việt Nam đạt khôi phục riêng và đối chiếu 88 bảng, 274 dòng, 238 khóa ngoại, 137 CHECK. [Backup và manifest](../backups/database/README.md).
+
 Ngày 03/12/2026, sao lưu database dev lúc 16:13:38 giờ Việt Nam. SQL gồm 88 bảng, 274 dòng và 22 migrations core trên MySQL 8.4.13. Khôi phục vào database riêng đạt đối chiếu schema và dữ liệu, 238 khóa ngoại, 137 CHECK và kiểm phạm vi SQL. [Bản SQL và manifest](../backups/database/README.md).
 
 Kiểm tra trước commit đạt PHPUnit Unit 1.037 ca và 3.919 assertions, PHPStan 0 lỗi, Pint và build frontend.

@@ -13,6 +13,7 @@ Yêu cầu bắt buộc: LÀM TOÀN BỘ CRM TRƯỚC, SAU ĐÓ MỚI LÀM APP.
 CRM bao gồm cả kho/bán/điều chuyển/giá và tiền/công nợ/thu chi/bàn giao/báo cáo.
 
 Đọc:
+0. Agent.md — quy định làm việc, tự backup database, commit và push sau mỗi hạng mục lớn hoàn thành.
 1. PLAN_CRM_FLUTTER.md — nghiệp vụ hiện hành.
 2. PLAN_KY_THUAT_CRM_FLUTTER.md — checklist 25 bước, mã Bxx.yy/K1/K2/D1/V1.
 3. docs/CRM_LARAVEL_IMPLEMENTATION.md — bắt buộc: lệnh bootstrap Laravel/MySQL, file phải viết, pattern action/API/Livewire, route/field/nút/quyền từng màn và cách test/CI.
@@ -44,7 +45,8 @@ Mỗi bước:
 4. Chạy K1/K2 của bước: PHPUnit/API/Livewire, MySQL/concurrency khi liên quan, build assets và Dusk của luồng đã có. WEB01–08 cần đạt G-KHO; WEB01–12 cần đạt G-CRM. Suite rỗng/chưa chạy không tính là đạt. Sửa lỗi và chạy lại phần bị ảnh hưởng.
 5. Chỉ tick checkbox có đầu ra và kiểm tra thực tế. Cập nhật đúng cột CRM/API hoặc Flutter ở docs/acceptance.md.
 6. Lưu bằng chứng docs/evidence, cập nhật tiến độ/cổng và checkbox tiếp theo.
-7. Tiếp tục việc có đủ phụ thuộc, không hỏi xác nhận cho từng file hoặc lựa chọn thông thường trong plan.
+7. Sau mỗi hạng mục lớn hoàn thành, thực hiện quy trình trong Agent.md để backup SQL, commit và push trước khi chuyển sang hạng mục lớn tiếp theo.
+8. Tiếp tục việc có đủ phụ thuộc, không hỏi xác nhận cho từng file hoặc lựa chọn thông thường trong plan.
 
 G-KHO/B12 xét 73 phần CRM/API áp dụng. G-CRM/B19 xét 139 phần CRM/API cùng điều kiện bàn giao. Không đòi app hoàn tất để đóng CRM. Chỉ bắt đầu B20 khi G-CRM đã DAT. G-APP/B25 mới đóng đủ 149 mã theo mọi phần áp dụng.
 
@@ -68,7 +70,7 @@ Phiên đầu phải có Laravel login/layout, kết nối MySQL, migration core
 ```text
 Tiếp tục triển khai MarketCRM trong repository của dự án đang mở, theo PROMPT_AI_CODING_CRM_FLUTTER.md.
 Tự xác định lại thư mục gốc bằng các file plan/prompt; không mặc định thư mục làm việc hiện tại là thư mục gốc. Các đường dẫn bên dưới đều tương đối từ gốc dự án đã xác định.
-Đọc tiến độ, git diff, checklist và bằng chứng hiện tại.
+Đọc Agent.md, tiến độ, git diff, checklist và bằng chứng hiện tại. Sau mỗi hạng mục lớn hoàn thành, tự backup database, commit và push theo Agent.md.
 Giữ thứ tự CRM trước, app sau; khi G-CRM chưa DAT chỉ thực hiện B01–B19.
 Cập nhật đúng cột nghiệm thu và mã việc tiếp theo.
 ```
