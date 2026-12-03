@@ -42,9 +42,6 @@ try {
     DB::purge('mysql');
     DB::purge('mysql_report');
     app(TestDatabaseGuard::class)->assertSafe();
-    if (config('crm.schema_profile') !== 'full') {
-        throw new RuntimeException('Public opening worker requires a full profile before bootstrap.');
-    }
     app()->instance(Clock::class, new FrozenClock(new DateTimeImmutable($configuration['clock_now'])));
     $parameters = $configuration['parameters'];
     $worker = new WorkerContext(dirname($argv[1]), $role, 'b19-public-opening', $parameters);

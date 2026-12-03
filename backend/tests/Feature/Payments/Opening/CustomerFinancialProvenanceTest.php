@@ -14,12 +14,8 @@ use App\Models\Site;
 use App\Models\SitePaymentSetting;
 use App\Modules\Catalog\CatalogKind;
 use App\Modules\Catalog\SaveCatalogEntry;
-use App\Modules\Payments\Contracts\CustomerFinancialInitialization;
-use App\Modules\Payments\FullPaymentInformation;
-use App\Modules\Payments\FullShiftModePolicy;
-use App\Modules\Payments\NullCustomerFinancialInitialization;
-use App\Modules\Payments\NullPaymentInformation;
-use App\Modules\Payments\StockOnlyShiftModePolicy;
+use App\Modules\Payments\PaymentInformationService;
+use App\Modules\Payments\SiteShiftModePolicy;
 use App\Modules\Receivables\Actions\PostOpeningReceivable;
 use App\Modules\Receivables\Queries\ReconcileReceivablesQuery;
 use App\Support\Clock\Clock;
@@ -28,6 +24,7 @@ use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
+use Tests\Support\Legacy\LegacyPaymentInformation;
 use Tests\Unit\Shared\FrozenClock;
 
 class CustomerFinancialProvenanceTest extends OpeningTestCase
@@ -46,8 +43,8 @@ class CustomerFinancialProvenanceTest extends OpeningTestCase
         $this->postSale($this->confirmed([...$this->input('1', '100'), 'sale_kind' => 'WHOLESALE', 'customer_id' => $new->id]), 'sale-after-proposed');
         $this->assertSame(2, Sale::count());
         foreach (Sale::query()->get() as $sale) {
-            $this->assertSame('UNKNOWN_PRE_CUTOVER', app(FullPaymentInformation::class)->saleStatus($sale));
-            $this->assertSame('UNKNOWN_PRE_CUTOVER', app(NullPaymentInformation::class)->saleStatus($sale));
+            $this->assertSame('UNKNOWN_PRE_CUTOVER', app(PaymentInformationService::class)->saleStatus($sale));
+            $this->assertSame('UNKNOWN_PRE_CUTOVER', app(LegacyPaymentInformation::class)->saleStatus($sale));
         }
         $this->assertSame(['NOT_INITIALIZED'], CustomerSiteAccount::query()->pluck('initialization_status')->unique()->values()->all());
         $this->assertSame(0, ReceivableEntry::count());
@@ -92,7 +89,7 @@ class CustomerFinancialProvenanceTest extends OpeningTestCase
             ['code' => $customer->code, 'name' => 'Tên mới', 'type' => 'WHOLESALE', 'version' => $customer->version], 'customer-update', $customer->id, $this->site->id);
         $account = CustomerSiteAccount::query()->sole();
         $this->assertSame('NOT_INITIALIZED', $account->initialization_status);
-        $this->assertNull(app(FullPaymentInformation::class)->account($this->actor, $customer->id, $this->site->id)['balance']);
+        $this->assertNull(app(PaymentInformationService::class)->account($this->actor, $customer->id, $this->site->id)['balance']);
         $this->assertSame($proof->getRawOriginal(), $proof->fresh()->getRawOriginal());
         $this->assertSame(0, ReceivableEntry::count());
     }
@@ -119,7 +116,7 @@ class CustomerFinancialProvenanceTest extends OpeningTestCase
         $native = $this->nativeCustomer('NATIVE-AT-A');
         $other = Site::factory()->create();
         $this->actor->sites()->attach($other);
-        $this->assertNull(app(FullPaymentInformation::class)->account($this->actor, $native->id, $other->id)['balance']);
+        $this->assertNull(app(PaymentInformationService::class)->account($this->actor, $native->id, $other->id)['balance']);
         $this->assertSame(1, CustomerSiteAccount::query()->where('customer_id', $native->id)->count());
         $this->assertSame(0, ReceivableEntry::count());
     }
@@ -135,7 +132,7 @@ class CustomerFinancialProvenanceTest extends OpeningTestCase
         $this->assertNull($proof->cutover_batch_id);
         $this->assertNull($proof->activation_epoch_id);
         $this->assertSame(0, ReceivableEntry::count());
-        $this->domain('PAYMENTS_NOT_ENABLED', fn () => DB::transaction(fn () => app(FullShiftModePolicy::class)->modeForLockedSite($this->site)));
+        $this->domain('PAYMENTS_NOT_ENABLED', fn () => DB::transaction(fn () => app(SiteShiftModePolicy::class)->modeForLockedSite($this->site)));
     }
 
     public function test_native_creation_fault_rolls_back_customer_proof_account_and_request_together(): void
@@ -188,44 +185,11 @@ class CustomerFinancialProvenanceTest extends OpeningTestCase
         }
     }
 
-    public function test_core_null_policies_make_no_financial_queries_during_customer_create_update_and_information(): void
-    {
-        config(['crm.schema_profile' => 'core']);
-        app()->bind(CustomerFinancialInitialization::class, NullCustomerFinancialInitialization::class);
-        $moneySql = [];
-        $watch = true;
-        DB::listen(function (QueryExecuted $query) use (&$moneySql, &$watch): void {
-            if ($watch && preg_match('/\b(customer_site_accounts|customer_financial_provenance|receivable_[a-z_]+|opening_receivables|site_payment_settings|cash_[a-z_]+)\b/i', $query->sql)) {
-                $moneySql[] = $query->sql;
-                throw new RuntimeException('Core queried financial storage');
-            }
-        });
-        try {
-            $customer = $this->nativeCustomer('CORE-CUSTOMER');
-            app(SaveCatalogEntry::class)->handle($this->actor, CatalogKind::Customers, ['code' => $customer->code, 'name' => 'Khách đổi tên', 'version' => $customer->version],
-                'core-update', $customer->id, $this->site->id);
-            $info = app(NullPaymentInformation::class)->account($this->actor, $customer->id, $this->site->id);
-            $this->assertNull($info['balance']);
-            $this->assertSame('UNKNOWN_PRE_CUTOVER', $info['payment_status']);
-            $sale = new Sale;
-            $sale->fill(['sale_kind' => 'RETAIL', 'total_amount' => '1000000']);
-            $this->assertSame('UNKNOWN_PRE_CUTOVER', app(NullPaymentInformation::class)->saleStatus($sale));
-            $this->assertSame('UNKNOWN_PRE_CUTOVER', app(FullPaymentInformation::class)->saleStatus($sale));
-            $this->assertSame('STOCK_ONLY', app(StockOnlyShiftModePolicy::class)->modeForLockedSite($this->site));
-            $this->artisan('crm:reconcile-receivables')->assertFailed();
-            $this->assertSame([], $moneySql);
-        } finally {
-            $watch = false;
-            // Restore profile before the committed-fixture teardown guard runs.
-            config(['crm.schema_profile' => 'full']);
-        }
-    }
-
     public function test_full_shift_mode_blocks_frozen_then_selects_cash_only_for_released_active_epoch(): void
     {
         $this->frozen();
-        $this->domain('PAYMENTS_LEGACY_FROZEN', fn () => DB::transaction(fn () => app(FullShiftModePolicy::class)->modeForLockedSite($this->site)));
+        $this->domain('PAYMENTS_LEGACY_FROZEN', fn () => DB::transaction(fn () => app(SiteShiftModePolicy::class)->modeForLockedSite($this->site)));
         $this->activateFixture();
-        $this->assertSame('STOCK_AND_CASH', DB::transaction(fn () => app(FullShiftModePolicy::class)->modeForLockedSite($this->site)));
+        $this->assertSame('STOCK_AND_CASH', DB::transaction(fn () => app(SiteShiftModePolicy::class)->modeForLockedSite($this->site)));
     }
 }

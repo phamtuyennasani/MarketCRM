@@ -45,7 +45,6 @@ final class PostEntry
 
     public function post(User $actor, string $sourceType, string $sourceId): ReceivableEntry
     {
-        $this->runtime->assertFull();
         if (DB::transactionLevel() < 1) {
             throw new LogicException('PostEntry requires the outer business transaction.');
         }

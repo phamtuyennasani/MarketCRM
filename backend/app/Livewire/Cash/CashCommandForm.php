@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Livewire\Cash;
 
 use App\Livewire\Payments\FinancialCommandForm;
-use App\Modules\Payments\PaymentRuntime;
 use App\Support\Errors\DomainError;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Str;
@@ -32,7 +31,6 @@ abstract class CashCommandForm extends FinancialCommandForm
 
     protected function assertReadAccess(): void
     {
-        app(PaymentRuntime::class)->assertFull();
         $this->readContext();
     }
 

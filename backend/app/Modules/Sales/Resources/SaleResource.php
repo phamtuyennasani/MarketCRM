@@ -35,19 +35,17 @@ final class SaleResource
         $stockReady = $ready && $sale->shift->operating_mode === 'STOCK_ONLY'
             && $currentShift->operating_mode === 'STOCK_ONLY';
         $cashReady = false;
-        if (config('crm.schema_profile') === 'full') {
-            $setting = SitePaymentSetting::on($sale->getConnectionName())->with('batch')->where('site_id', $sale->site_id)->first();
-            if (in_array($setting?->batch?->state, ['ACTIVE', 'LEGACY_FROZEN'], true)) {
-                $stockReady = false;
-            }
-            if ($ready && $currentShift->operating_mode === 'STOCK_AND_CASH' && config('payments.enabled') === true
-                && $this->access->allows($actor, 'payments.view', $sale->site_id) && $setting?->enabled
-                && $setting->batch?->state === 'ACTIVE' && $setting->activation_epoch_id !== null
-                && $setting->activation_epoch_id === $setting->batch->activation_epoch_id) {
-                $cashReady = CashSession::on($sale->getConnectionName())->where('site_id', $sale->site_id)
-                    ->where('shift_id', $currentShift->id)->where('business_period_id', $currentShift->business_period_id)
-                    ->where('expected_operating_mode', 'STOCK_AND_CASH')->where('state', 'OPEN')->exists();
-            }
+        $setting = SitePaymentSetting::on($sale->getConnectionName())->with('batch')->where('site_id', $sale->site_id)->first();
+        if (in_array($setting?->batch?->state, ['ACTIVE', 'LEGACY_FROZEN'], true)) {
+            $stockReady = false;
+        }
+        if ($ready && $currentShift->operating_mode === 'STOCK_AND_CASH' && config('payments.enabled') === true
+            && $this->access->allows($actor, 'payments.view', $sale->site_id) && $setting?->enabled
+            && $setting->batch?->state === 'ACTIVE' && $setting->activation_epoch_id !== null
+            && $setting->activation_epoch_id === $setting->batch->activation_epoch_id) {
+            $cashReady = CashSession::on($sale->getConnectionName())->where('site_id', $sale->site_id)
+                ->where('shift_id', $currentShift->id)->where('business_period_id', $currentShift->business_period_id)
+                ->where('expected_operating_mode', 'STOCK_AND_CASH')->where('state', 'OPEN')->exists();
         }
         $correctionReady = $stockReady || $cashReady;
         $remaining = Quantity::of($state['remaining_qty'])->isPositive();

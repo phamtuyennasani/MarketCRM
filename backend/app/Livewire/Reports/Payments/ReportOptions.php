@@ -27,10 +27,6 @@ final class ReportOptions
     /** @return array<string,string> */
     public function kinds(User $actor): array
     {
-        if (config('crm.schema_profile') !== 'full') {
-            return [];
-        }
-
         return $this->visibleKinds($this->access->siteAccess($actor, activeOnly: false));
     }
 
@@ -44,9 +40,6 @@ final class ReportOptions
     /** @return list<array{label:string,slug:string,site_ids:list<string>}> */
     public function customerLinks(User $actor): array
     {
-        if (config('crm.schema_profile') !== 'full') {
-            return [];
-        }
         $access = $this->access->siteAccess($actor, activeOnly: false);
         $links = [];
         foreach (['pay_receivables', 'pay_collections', 'pay_refunds'] as $kind) {

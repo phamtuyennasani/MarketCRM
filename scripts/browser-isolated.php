@@ -10,7 +10,7 @@ use Symfony\Component\Process\Process;
 $root = dirname(__DIR__);
 if (in_array('--help', $argv, true)) {
     echo "Usage: scripts/php.sh scripts/browser-isolated.php --env=PRIVATE_ENV --label=UNIQUE_LABEL [--group=crm-b19 | tests/Browser/ExampleTest.php] [--filter=method]\n";
-    echo "Requires an isolated MySQL test database, APP_KEY, APP_URL on loopback, CRM_SCHEMA_PROFILE, CRM_TEST_DATABASES/CRM_TEST_HOSTS, and executable CHROME_BINARY/DUSK_CHROMEDRIVER_PATH.\n";
+    echo "Requires an isolated MySQL test database, APP_KEY, APP_URL on loopback, CRM_TEST_DATABASES/CRM_TEST_HOSTS, and executable CHROME_BINARY/DUSK_CHROMEDRIVER_PATH.\n";
     echo "The environment file must be private (0600). Tests may recreate the allowlisted database. No driver download or development .env change is performed.\n";
     echo "Requires POSIX PHP with pcntl and posix (macOS/Linux); see scripts/browser-isolated.md.\n";
     exit(0);
@@ -67,13 +67,13 @@ if ($envBytes === false) {
     throw new RuntimeException('Cannot read the private browser environment file.');
 }
 $parsed = Dotenv::parse($envBytes);
-foreach (['APP_KEY', 'APP_URL', 'DB_HOST', 'DB_PORT', 'DB_DATABASE', 'DB_USERNAME', 'CRM_SCHEMA_PROFILE', 'CRM_TEST_DATABASES', 'CRM_TEST_HOSTS'] as $required) {
+foreach (['APP_KEY', 'APP_URL', 'DB_HOST', 'DB_PORT', 'DB_DATABASE', 'DB_USERNAME', 'CRM_TEST_DATABASES', 'CRM_TEST_HOSTS'] as $required) {
     if (! isset($parsed[$required]) || $parsed[$required] === '') {
         throw new InvalidArgumentException('Missing environment setting: '.$required);
     }
 }
-if (($parsed['DB_CONNECTION'] ?? 'mysql') !== 'mysql' || ($parsed['DB_URL'] ?? '') !== '' || ($parsed['DB_SOCKET'] ?? '') !== '' || ! in_array($parsed['CRM_SCHEMA_PROFILE'], ['core', 'full'], true)) {
-    throw new InvalidArgumentException('Explicit MySQL TCP configuration and a core/full profile are required.');
+if (($parsed['DB_CONNECTION'] ?? 'mysql') !== 'mysql' || ($parsed['DB_URL'] ?? '') !== '' || ($parsed['DB_SOCKET'] ?? '') !== '') {
+    throw new InvalidArgumentException('Explicit MySQL TCP configuration is required.');
 }
 $url = parse_url($parsed['APP_URL']);
 if (! is_array($url) || ($url['scheme'] ?? null) !== 'http' || ($url['host'] ?? null) !== '127.0.0.1' || ! isset($url['port']) || isset($url['user']) || isset($url['pass']) || isset($url['query']) || isset($url['fragment']) || ! in_array($url['path'] ?? '', ['', '/'], true) || $url['port'] < 1024 || $url['port'] === 9515) {
@@ -105,7 +105,7 @@ $environment = $parsed;
 // These values must override both .env.testing and .env.browser in every child.
 foreach ([
     'APP_ENV' => 'testing', 'DB_CONNECTION' => 'mysql', 'DB_URL' => '', 'DB_SOCKET' => '',
-    'DB_PASSWORD' => $parsed['DB_PASSWORD'] ?? '', 'CRM_PAYMENTS_ENABLED' => $parsed['CRM_PAYMENTS_ENABLED'] ?? 'false',
+    'DB_PASSWORD' => $parsed['DB_PASSWORD'] ?? '', 'CRM_PAYMENTS_ENABLED' => $parsed['CRM_PAYMENTS_ENABLED'] ?? 'true',
     'APP_URL' => rtrim($parsed['APP_URL'], '/'), 'APP_CONFIG_CACHE' => $storage.'/bootstrap/config.php',
     'LARAVEL_STORAGE_PATH' => $storage, 'VIEW_COMPILED_PATH' => $storage.'/framework/views',
     'SESSION_DRIVER' => 'database', 'CACHE_STORE' => 'database', 'QUEUE_CONNECTION' => 'database',

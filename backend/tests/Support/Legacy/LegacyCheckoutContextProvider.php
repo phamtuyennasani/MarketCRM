@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Payments;
+namespace Tests\Support\Legacy;
 
 use App\Models\Sale;
 use App\Models\User;
@@ -13,7 +13,7 @@ use App\Modules\Sales\SalesAccess;
 use App\Support\Errors\DomainError;
 use Illuminate\Validation\ValidationException;
 
-final class NullCheckoutContextProvider implements CheckoutContextProvider
+final class LegacyCheckoutContextProvider implements CheckoutContextProvider
 {
     public function __construct(private SalesAccess $reads) {}
 

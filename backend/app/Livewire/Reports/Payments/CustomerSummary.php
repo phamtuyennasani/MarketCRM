@@ -21,7 +21,7 @@ class CustomerSummary extends Component
 
     public function mount(string $customer): void
     {
-        abort_unless(config('crm.schema_profile') === 'full' && Str::isUuid($customer), 404);
+        abort_unless(Str::isUuid($customer), 404);
         $this->customerId = $customer;
     }
 

@@ -29,7 +29,6 @@ use App\Support\Commands\CommandContext;
 use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
-use Illuminate\Support\Str;
 use LogicException;
 use RuntimeException;
 
@@ -42,23 +41,21 @@ class NotificationsTest extends RefundsCommandTestCase
         app()->instance(PushGateway::class, new FakePushGateway);
     }
 
-    public function test_refund_types_register_only_in_full_and_core_resolution_causes_no_financial_sql(): void
+    public function test_financial_notification_sources_always_register_without_database_queries(): void
     {
-        foreach ([RefundNotifications::REQUESTED, RefundNotifications::APPROVED, RefundNotifications::AVAILABLE] as $type) {
-            $this->assertInstanceOf(RefundSourceResolver::class, app(SourceRegistry::class)->require($type));
-        }
-        config(['crm.schema_profile' => 'core', 'notifications.categories' => ['purchase', 'transfer', 'cost', 'stocktake', 'shift']]);
+        config(['notifications.categories' => ['purchase', 'transfer', 'cost', 'stocktake', 'shift']]);
         $registry = new SourceRegistry;
         app()->instance(SourceRegistry::class, $registry);
         $queries = [];
-        DB::listen(function (QueryExecuted $query) use (&$queries): void {
+        DB::listen(static function (QueryExecuted $query) use (&$queries): void {
             $queries[] = $query->sql;
         });
         (new PaymentsServiceProvider(app()))->boot();
-        $this->assertFalse($this->resolver(RefundNotifications::AVAILABLE)->isActionable(['id' => (string) Str::uuid(), 'version' => 1]));
         $this->assertSame([], $queries);
-        $this->assertNotContains('finance', config('notifications.categories'));
-        $this->assertNull($registry->find(RefundNotifications::AVAILABLE));
+        $this->assertContains('finance', config('notifications.categories'));
+        foreach ([RefundNotifications::REQUESTED, RefundNotifications::APPROVED, RefundNotifications::AVAILABLE] as $type) {
+            $this->assertInstanceOf(RefundSourceResolver::class, $registry->require($type));
+        }
     }
 
     public function test_auto_registered_request_notifies_current_site_approvers_without_financial_payload(): void

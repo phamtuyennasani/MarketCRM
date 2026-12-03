@@ -12,11 +12,10 @@ use App\Modules\Payments\Corrections\Services\CorrectionPreparation;
 use App\Modules\Payments\Corrections\Services\CorrectionPreviewPresentation;
 use App\Modules\Payments\Corrections\Services\CorrectionPreviewToken;
 use App\Modules\Payments\Corrections\Services\PrepareCorrectionDecision;
-use App\Modules\Payments\PaymentRuntime;
 
 final class PreviewCorrectionApproval
 {
-    public function __construct(private PaymentRuntime $runtime, private Access $access, private ReadSnapshot $snapshots,
+    public function __construct(private Access $access, private ReadSnapshot $snapshots,
         private PrepareCorrectionDecision $decisions, private CorrectionPreparation $preparation,
         private CorrectionPreviewToken $tokens, private CorrectionPreviewPresentation $presentation) {}
 
@@ -25,7 +24,6 @@ final class PreviewCorrectionApproval
      */
     public function handle(User $actor, array $input): array
     {
-        $this->runtime->assertFull();
         $approval = CorrectionApprovalData::from($input);
 
         return $this->snapshots->run(function () use ($actor, $approval): array {

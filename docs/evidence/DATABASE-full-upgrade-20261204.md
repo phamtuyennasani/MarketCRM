@@ -62,7 +62,7 @@ Lượt đầu chạy khi ứng dụng nguồn đang bảo trì nên 14 ca HTTP 
 
 ## Backup full và khôi phục kiểm chứng
 
-- [SQL mới](../../backups/database/marketcrm_dev-20261203T165940Z.sql) và [manifest](../../backups/database/marketcrm_dev-20261203T165940Z.manifest.json), profile full/runtime tiền bật.
+- [SQL mới](https://github.com/phamtuyennasani/MarketCRM/blob/d197ed42c9eb663642d8ca46176e4e09e385bc97/backups/database/marketcrm_dev-20261203T165940Z.sql) và [manifest](https://github.com/phamtuyennasani/MarketCRM/blob/d197ed42c9eb663642d8ca46176e4e09e385bc97/backups/database/marketcrm_dev-20261203T165940Z.manifest.json), profile full/runtime tiền bật.
 - Snapshot UTC `20261203T165940Z`, 486296bytes; SHA-256 `d49c51c82d1250ea42562f7adcd36a643a3c8757e560c5313749cc444bac1269`.
 - 118 bảng/304 dòng/29 migration, canonical `36c3797348ea81b4a229f2dbcdba939070fe873426ddd4005faa3315a8c5e424`.
 - Mysqldump 9.6 dùng `--single-transaction`, giữ đầy đủ schema/data; SQL scope 1104 statements PASS.

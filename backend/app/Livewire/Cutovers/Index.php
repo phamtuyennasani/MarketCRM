@@ -6,7 +6,6 @@ namespace App\Livewire\Cutovers;
 
 use App\Livewire\FiltersSites;
 use App\Modules\Payments\Cutover\Queries\CutoverQuery;
-use App\Modules\Payments\PaymentRuntime;
 use App\Support\Http\PageParameters;
 use Illuminate\Contracts\View\View;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -25,7 +24,6 @@ class Index extends Component
 
     public function render(): View
     {
-        app(PaymentRuntime::class)->assertFull();
         $sites = $this->sitesWith(['payments.cutover.manage']);
         $query = app(CutoverQuery::class);
         $rows = $query->listing(auth()->user(), $query->filters(['state' => $this->state ?: null], siteRequired: false),

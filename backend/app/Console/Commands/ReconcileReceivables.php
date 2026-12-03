@@ -13,11 +13,6 @@ final class ReconcileReceivables extends Command
 
     public function handle(ReconcileReceivablesQuery $reconcile): int
     {
-        if (config('crm.schema_profile') !== 'full') {
-            $this->error('Module công nợ không khả dụng trong profile core.');
-
-            return self::FAILURE;
-        }
         $issues = $reconcile->read();
         if ($issues === []) {
             $this->info('Công nợ khớp nguồn và số dư: không có sai lệch.');

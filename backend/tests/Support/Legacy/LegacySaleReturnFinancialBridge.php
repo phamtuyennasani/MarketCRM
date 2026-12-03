@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Payments;
+namespace Tests\Support\Legacy;
 
 use App\Models\Shift;
 use App\Models\User;
 use App\Modules\Payments\Contracts\SaleReturnFinancialBridge;
 use App\Support\Commands\CommandContext;
 
-final class NullSaleReturnFinancialBridge implements SaleReturnFinancialBridge
+final class LegacySaleReturnFinancialBridge implements SaleReturnFinancialBridge
 {
     public function prepare(User $actor, string $siteId, string $shiftId, string $saleId, string $kind,
         bool $lock = false, string $connection = 'mysql'): ?array

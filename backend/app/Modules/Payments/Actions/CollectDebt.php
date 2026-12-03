@@ -11,7 +11,6 @@ use App\Modules\Audit\AuditWriter;
 use App\Modules\Identity\Access;
 use App\Modules\Payments\Data\DebtCollectionData;
 use App\Modules\Payments\FinancialResultLookup;
-use App\Modules\Payments\PaymentRuntime;
 use App\Modules\Payments\Services\DebtCollectionToken;
 use App\Modules\Payments\Services\PaymentContexts;
 use App\Modules\Payments\Services\PrepareSettlement;
@@ -24,7 +23,7 @@ final class CollectDebt
 {
     public const string OPERATION = 'payments.debt-collections.post';
 
-    public function __construct(private PaymentRuntime $runtime, private Access $access, private CommandRunner $commands,
+    public function __construct(private Access $access, private CommandRunner $commands,
         private PaymentContexts $contexts, private PrepareSettlement $prepare, private DebtCollectionToken $tokens,
         private PostSettlement $posting, private AuditWriter $audit, private FinancialResultLookup $results) {}
 
@@ -33,7 +32,6 @@ final class CollectDebt
      */
     public function handle(User $actor, string $requestKey, array $input): array
     {
-        $this->runtime->assertFull();
         $data = DebtCollectionData::from($input, posting: true);
         // Only current read permission precedes Runner: a historical replay must not need today's write/readiness/token validity.
         $this->access->authorize($actor, 'payments.view', $data->siteId);

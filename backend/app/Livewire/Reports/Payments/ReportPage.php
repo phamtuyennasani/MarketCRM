@@ -78,7 +78,7 @@ class ReportPage extends Component
 
     public function mount(string $kind): void
     {
-        abort_unless(config('crm.schema_profile') === 'full' && isset(FinancialReportKinds::SLUGS[$kind]), 404);
+        abort_unless(isset(FinancialReportKinds::SLUGS[$kind]), 404);
         $this->kind = FinancialReportKinds::SLUGS[$kind];
         $sites = app(ReportOptions::class)->sites(auth()->user(), $this->kind);
         abort_if($sites->isEmpty(), 403);

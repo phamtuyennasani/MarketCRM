@@ -15,9 +15,6 @@ final class NativeRestoreLease
 
     public function __construct(private PDO $target, private BackupConfig $config, private RestoreGuard $guard)
     {
-        if (! in_array($config->values['profile'], ['core', 'full'], true)) {
-            throw new BackupFailure('BR01', 2, 'Native restore lease requires an explicit owned profile.');
-        }
         $identity = $guard->identity($target, $config, 'target');
         $this->name = 'crm-backup:'.substr(hash('sha256', $identity['server_uuid'].'|'.$identity['db']), 0, 48);
         $query = $target->prepare('SELECT GET_LOCK(?,0)');

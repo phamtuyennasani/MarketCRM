@@ -29,7 +29,6 @@ final class PostReceivableAdjustment
      */
     public function handle(User $actor, string $requestKey, array $input): array
     {
-        $this->runtime->assertFull();
         $data = ReceivableData::adjustment($input);
         $context = new CommandContext($actor->id, self::OPERATION, $requestKey, $data['site_id']);
 

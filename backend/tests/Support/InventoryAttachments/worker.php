@@ -14,25 +14,18 @@ require dirname(__DIR__, 3).'/vendor/autoload.php';
 try {
     $configuration = json_decode(file_get_contents($argv[1]), true, flags: JSON_THROW_ON_ERROR);
     $role = $argv[2];
-    $profile = $configuration['schema_profile'];
-    if (! in_array($role, ['a', 'b'], true) || ! in_array($profile, ['core', 'full'], true)) {
+    if (! in_array($role, ['a', 'b'], true)) {
         throw new RuntimeException('Invalid image claim worker configuration.');
     }
-    putenv('CRM_SCHEMA_PROFILE='.$profile);
-    $_ENV['CRM_SCHEMA_PROFILE'] = $profile;
-    $_SERVER['CRM_SCHEMA_PROFILE'] = $profile;
     $app = require dirname(__DIR__, 3).'/bootstrap/app.php';
     $app->loadEnvironmentFrom('.env.testing');
     $app->make(Kernel::class)->bootstrap();
-    if (config('crm.schema_profile') !== $profile) {
-        throw new RuntimeException('Image worker booted a different schema profile.');
-    }
     config(['database.default' => 'mysql', 'database.connections.mysql' => $configuration['connection'],
         'crm.test_databases' => $configuration['test_databases'], 'crm.test_hosts' => $configuration['test_hosts']]);
     DB::purge('mysql');
     app(TestDatabaseGuard::class)->assertSafe();
     $worker = new WorkerContext(dirname($argv[1]), $role, $configuration['run_id'], $configuration['parameters']);
-    $worker->record('worker_booted', ['schema_profile' => $profile, 'connection_id' => (int) DB::selectOne('SELECT CONNECTION_ID() AS id')->id]);
+    $worker->record('worker_booted', ['connection_id' => (int) DB::selectOne('SELECT CONNECTION_ID() AS id')->id]);
     $actor = User::query()->findOrFail($worker->parameters['actor_id']);
     $document = WasteDocument::query()->findOrFail($worker->parameters['document_'.$role]);
     if ($role === 'b') {

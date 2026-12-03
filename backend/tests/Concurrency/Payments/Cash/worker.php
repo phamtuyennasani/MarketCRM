@@ -25,7 +25,7 @@ try {
     $app->loadEnvironmentFrom('.env.testing');
     $app->make(Kernel::class)->bootstrap();
     config(['database.default' => 'mysql', 'database.connections.mysql' => $configuration['connection'],
-        'database.connections.mysql_report' => $configuration['connection'], 'crm.schema_profile' => 'full', 'payments.enabled' => true,
+        'database.connections.mysql_report' => $configuration['connection'], 'payments.enabled' => true,
         'crm.test_databases' => $configuration['test_databases'], 'crm.test_hosts' => $configuration['test_hosts']]);
     DB::purge('mysql');
     DB::purge('mysql_report');
@@ -137,7 +137,7 @@ try {
         'connection_id' => $connectionId, 'contention_observed' => $observed, 'snapshot_observed' => $snapshotObserved,
         'worker_sha256' => $loadedWorkerHash,
         'contention_kind' => $contentionKind,
-        'transaction_level' => DB::transactionLevel(), 'report_transaction_level' => DB::connection('mysql_report')->transactionLevel(), 'schema_profile' => config('crm.schema_profile')], JSON_THROW_ON_ERROR));
+        'transaction_level' => DB::transactionLevel(), 'report_transaction_level' => DB::connection('mysql_report')->transactionLevel()], JSON_THROW_ON_ERROR));
 } catch (Throwable $error) {
     if (isset($worker)) {
         file_put_contents($worker->directory.'/'.$role.'.private-error.log', $error::class.': '.$error->getMessage());

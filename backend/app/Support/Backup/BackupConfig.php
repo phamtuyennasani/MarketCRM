@@ -19,9 +19,15 @@ final readonly class BackupConfig
         $json = BackupPaths::read($file);
         BackupJsonSchema::validate($json, dirname(__DIR__, 4).'/scripts/backup/schema/config.schema.json', 'BR01', 2);
         $data = json_decode($json, true, 64, JSON_THROW_ON_ERROR);
-        self::keys($data, ['format_version', 'profile', 'runtime', 'source', 'target', 'paths', 'guards', 'services', 'proof']);
-        if ($data['format_version'] !== 1 || ! in_array($data['profile'], ['core', 'full'], true)) {
-            throw new BackupFailure('BR01', 2, 'Unsupported backup configuration version or profile.');
+        // v1 bundles retain the fixed "full" tag for format compatibility.
+        // It is no longer a configurable database variant.
+        if (isset($data['profile']) && $data['profile'] !== 'full') {
+            throw new BackupFailure('BR01', 2, 'Only the complete application schema is supported.');
+        }
+        unset($data['profile']);
+        self::keys($data, ['format_version', 'runtime', 'source', 'target', 'paths', 'guards', 'services', 'proof']);
+        if ($data['format_version'] !== 1) {
+            throw new BackupFailure('BR01', 2, 'Unsupported backup configuration version.');
         }
         self::keys($data['runtime'], ['php_binary', 'mysql_binary', 'mysqldump_binary', 'expected_mysql_version']);
         if ($data['runtime']['expected_mysql_version'] !== '9.6.0') {

@@ -16,7 +16,6 @@ use App\Modules\Payments\Corrections\Services\CorrectionResultLookup;
 use App\Modules\Payments\Corrections\Services\CorrectionResults;
 use App\Modules\Payments\Corrections\Services\EffectiveReceiptState;
 use App\Modules\Payments\Corrections\Sources\CorrectionSourceProof;
-use App\Modules\Payments\PaymentRuntime;
 use App\Support\Clock\Clock;
 use App\Support\Commands\CommandContext;
 use App\Support\Commands\CommandRunner;
@@ -27,7 +26,7 @@ final class RejectSettlementCorrection
 {
     public const string OPERATION = CorrectionSourceProof::REJECT;
 
-    public function __construct(private PaymentRuntime $runtime, private Access $access, private CommandRunner $commands,
+    public function __construct(private Access $access, private CommandRunner $commands,
         private EffectiveReceiptState $effective, private CorrectionResults $results, private CorrectionResultLookup $lookup,
         private AuditWriter $audit, private CorrectionNotifications $notifications, private Clock $clock) {}
 
@@ -36,7 +35,6 @@ final class RejectSettlementCorrection
      */
     public function handle(User $actor, string $requestKey, array $input): array
     {
-        $this->runtime->assertFull();
         $request = CorrectionRejectionData::from($input);
         $observed = SettlementCorrection::query()->findOrFail($request->values['correction_id']);
         $this->access->authorize($actor, 'payments.view', $observed->site_id);

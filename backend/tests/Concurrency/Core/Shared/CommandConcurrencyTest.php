@@ -31,7 +31,7 @@ class CommandConcurrencyTest extends TestCase
     {
         parent::setUp();
         app(TestDatabaseGuard::class)->assertSafe();
-        if (! in_array(config('crm.schema_profile'), ['core', 'full'], true) || DB::transactionLevel() !== 0) {
+        if (! in_array('full', ['core', 'full'], true) || DB::transactionLevel() !== 0) {
             throw new RuntimeException('Concurrency suite needs an isolated test database with a valid profile and no outer transaction.');
         }
         $this->sandboxIdentity = TestSandboxLease::acquire()['key'];
@@ -154,7 +154,7 @@ class CommandConcurrencyTest extends TestCase
         $workers = (new ProcessHarness)->run($scenario, $this->runId, ['actor_user_id' => $this->actor->id], $expectedExits);
         foreach ($workers as $worker) {
             $bootEvents = array_values(array_filter($worker['events'], fn (array $event) => $event['event'] === 'worker_booted'));
-            $this->assertSame([['event' => 'worker_booted', 'schema_profile' => config('crm.schema_profile')]], $bootEvents);
+            $this->assertSame([['event' => 'worker_booted']], $bootEvents);
         }
 
         return $workers;

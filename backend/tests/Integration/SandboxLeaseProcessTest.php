@@ -10,7 +10,7 @@ use Symfony\Component\Process\Process;
 /** Explicit opt-in real MySQL test, outside Core/Concurrency discovery and without any schema reset. */
 class SandboxLeaseProcessTest extends TestCase
 {
-    public function test_another_profile_and_host_alias_cannot_claim_the_same_schema_until_the_owner_process_exits(): void
+    public function test_another_host_alias_cannot_claim_the_same_schema_until_the_owner_process_exits(): void
     {
         $configFile = getenv('CRM_SANDBOX_LEASE_CONTEXT');
         if (! is_string($configFile) || $configFile === '') {
@@ -22,8 +22,8 @@ class SandboxLeaseProcessTest extends TestCase
         BackupPaths::mkdir($directory);
         $ownerFile = $directory.'/owner-context.json';
         $contenderFile = $directory.'/contender-context.json';
-        BackupPaths::writeJson($ownerFile, [...$configuration, 'operation' => 'hold', 'profile' => 'core', 'host' => '127.0.0.1']);
-        BackupPaths::writeJson($contenderFile, [...$configuration, 'operation' => 'try', 'profile' => 'full', 'host' => 'localhost']);
+        BackupPaths::writeJson($ownerFile, [...$configuration, 'operation' => 'hold', 'host' => '127.0.0.1']);
+        BackupPaths::writeJson($contenderFile, [...$configuration, 'operation' => 'try', 'host' => 'localhost']);
         $worker = dirname(__DIR__).'/Support/Workers/sandbox-lease-worker.php';
         $owner = new Process([PHP_BINARY, $worker, '--context', $ownerFile], dirname(__DIR__, 2));
         $owner->setTimeout(40);

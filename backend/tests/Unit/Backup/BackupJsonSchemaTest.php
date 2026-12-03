@@ -17,6 +17,16 @@ class BackupJsonSchemaTest extends TestCase
         $this->addToAssertionCount(1);
     }
 
+    public function test_legacy_complete_schema_tag_is_optional_format_compatibility(): void
+    {
+        $root = dirname(__DIR__, 4);
+        $config = json_decode(file_get_contents($root.'/scripts/backup/config.example.json'), true, flags: JSON_THROW_ON_ERROR);
+        $this->assertArrayNotHasKey('profile', $config);
+        $config['profile'] = 'full';
+        BackupJsonSchema::validate(json_encode($config, JSON_THROW_ON_ERROR), $root.'/scripts/backup/schema/config.schema.json', 'BR01', 2);
+        $this->addToAssertionCount(1);
+    }
+
     #[DataProvider('invalidConfigs')]
     public function test_strict_config_schema_rejects_unknown_fields_guard_bypasses_and_incomplete_proof(array $changes): void
     {
@@ -38,6 +48,7 @@ class BackupJsonSchemaTest extends TestCase
     public static function invalidConfigs(): array
     {
         return [
+            'partial schema is no longer supported' => [['profile' => 'core']],
             'unsupported profile' => [['profile' => 'production']],
             'unknown top-level credential' => [['password' => 'not-a-real-secret']],
             'unknown nested runtime flag' => [['runtime.force' => true]],
@@ -246,7 +257,7 @@ class BackupJsonSchemaTest extends TestCase
             'format_version' => 1, 'backup_id' => $uuid, 'status' => 'READY',
             'created_at' => $time, 'quiesced_at' => $time, 'snapshot_at' => $time, 'completed_at' => $time,
             'source' => ['schema' => 'marketcrm_b12_source_test', 'server_version' => '9.6.0', 'host_identity' => $uuid,
-                'engine' => 'InnoDB', 'schema_profile' => 'core', 'session_isolation' => 'REPEATABLE-READ', 'time_zone' => '+00:00',
+                'engine' => 'InnoDB', 'schema_profile' => 'full', 'session_isolation' => 'REPEATABLE-READ', 'time_zone' => '+00:00',
                 'sql_mode' => 'STRICT_TRANS_TABLES', 'charset' => 'utf8mb4', 'collation' => 'utf8mb4_0900_ai_ci', 'innodb_native_foreign_keys' => true],
             'application' => ['git_revision' => str_repeat('b', 40), 'dirty_diff_sha256' => null, 'source_bundle_sha256' => $hash,
                 'source_bundle_bytes' => 100, 'source_fingerprint_sha256' => $hash, 'composer_lock_sha256' => $hash,

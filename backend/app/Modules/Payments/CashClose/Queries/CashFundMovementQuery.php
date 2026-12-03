@@ -10,7 +10,6 @@ use App\Modules\Cash\Queries\CashQuery;
 use App\Modules\Identity\Access;
 use App\Modules\Inventory\Queries\ReadSnapshot;
 use App\Modules\Payments\CashClose\Services\CashFundMovementState;
-use App\Modules\Payments\PaymentRuntime;
 use App\Support\Http\PageParameters;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\Builder;
@@ -21,7 +20,7 @@ use Illuminate\Validation\ValidationException;
 /** Receivers get their own immutable remittance facts, never the source wallet aggregate. */
 final class CashFundMovementQuery
 {
-    public function __construct(private PaymentRuntime $runtime, private Access $access, private CashWorkflowReadAccess $reads,
+    public function __construct(private Access $access, private CashWorkflowReadAccess $reads,
         private ReadSnapshot $snapshots, private CashFundMovementState $state, private CashQuery $cash) {}
 
     /** @param array<string,mixed> $input
@@ -30,7 +29,6 @@ final class CashFundMovementQuery
      */
     public function index(User $actor, array $input, ?array $siteIds = null): array
     {
-        $this->runtime->assertFull();
         if (array_diff(array_keys($input), ['site_id', 'status', 'page', 'per_page']) !== []) {
             throw ValidationException::withMessages(['filters' => 'Bộ lọc nộp quỹ không được hỗ trợ.']);
         }
@@ -71,7 +69,6 @@ final class CashFundMovementQuery
     /** @return array<string,mixed> */
     public function show(User $actor, string $id): array
     {
-        $this->runtime->assertFull();
 
         return $this->snapshots->run(fn (): array => $this->inSnapshot($actor, $id));
     }

@@ -13,7 +13,7 @@ use App\Modules\Payments\Contracts\ShiftCashLifecycle;
 use App\Support\Commands\CommandContext;
 use App\Support\Errors\DomainError;
 
-final class NullShiftCashLifecycle implements ShiftCashLifecycle
+final class StockOnlyCashLifecycle implements ShiftCashLifecycle
 {
     public function lockShift(Site $site, string $shiftId, string $status): Shift
     {

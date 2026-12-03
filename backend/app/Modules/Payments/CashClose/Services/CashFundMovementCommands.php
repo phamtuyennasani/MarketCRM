@@ -13,21 +13,19 @@ use App\Modules\Payments\CashClose\Data\CancelCashFundMovementData;
 use App\Modules\Payments\CashClose\Data\CashFundMovementResult as Results;
 use App\Modules\Payments\CashClose\Data\ConfirmCashFundMovementData;
 use App\Modules\Payments\CashClose\Data\CreateCashFundMovementData;
-use App\Modules\Payments\PaymentRuntime;
 use App\Modules\Payments\Refunds\Support\RefundGuard as Guard;
 use App\Support\Commands\CommandContext;
 use App\Support\Commands\CommandRunner;
 
 final class CashFundMovementCommands
 {
-    public function __construct(private PaymentRuntime $runtime, private CashFundMovementContexts $contexts,
+    public function __construct(private CashFundMovementContexts $contexts,
         private CashFundMovementPlan $plans, private CashMovementPreviewToken $tokens, private CashFundMovementPosting $posting,
         private CashFundMovementResultLookup $lookup, private CommandRunner $commands, private ReadSnapshot $snapshots, private AuditWriter $audit) {}
 
     /** @return array<string,mixed> */
     public function preview(User $actor, CreateCashFundMovementData|ConfirmCashFundMovementData $input): array
     {
-        $this->runtime->assertFull();
 
         return $this->snapshots->run(function () use ($actor, $input): array {
             $context = $this->contexts->prepare($actor, $input);
@@ -60,7 +58,6 @@ final class CashFundMovementCommands
     public function run(User $actor, string $key, CreateCashFundMovementData|ConfirmCashFundMovementData|CancelCashFundMovementData $input,
         mixed $token = null): array
     {
-        $this->runtime->assertFull();
         if ($input instanceof CreateCashFundMovementData) {
             $source = null;
             $site = $input->values['site_id'];

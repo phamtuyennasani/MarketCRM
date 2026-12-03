@@ -11,11 +11,10 @@ use App\Modules\Payments\Corrections\Services\CorrectionContexts;
 use App\Modules\Payments\Corrections\Services\CorrectionPreparation;
 use App\Modules\Payments\Corrections\Services\CorrectionPreviewPresentation;
 use App\Modules\Payments\Corrections\Services\CorrectionPreviewToken;
-use App\Modules\Payments\PaymentRuntime;
 
 final class PreviewSettlementCorrection
 {
-    public function __construct(private PaymentRuntime $runtime, private ReadSnapshot $snapshots,
+    public function __construct(private ReadSnapshot $snapshots,
         private CorrectionContexts $contexts, private CorrectionPreparation $preparation,
         private CorrectionPreviewToken $tokens, private CorrectionPreviewPresentation $presentation) {}
 
@@ -24,7 +23,6 @@ final class PreviewSettlementCorrection
      */
     public function handle(User $actor, array $input): array
     {
-        $this->runtime->assertFull();
         $request = CorrectionRequestData::from($input);
 
         return $this->snapshots->run(function () use ($actor, $request): array {

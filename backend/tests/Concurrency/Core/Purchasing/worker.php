@@ -23,21 +23,14 @@ require dirname(__DIR__, 4).'/vendor/autoload.php';
 try {
     $configuration = json_decode(file_get_contents($argv[1]), true, flags: JSON_THROW_ON_ERROR);
     $role = $argv[2];
-    $profile = $configuration['schema_profile'];
     $scenario = $configuration['scenario'];
-    if (! in_array($role, ['a', 'b'], true) || ! in_array($profile, ['core', 'full'], true)
+    if (! in_array($role, ['a', 'b'], true)
         || ! in_array($scenario, ['same_key', 'different_keys', 'receive_then_close', 'close_then_receive', 'counting_then_receive'], true)) {
         throw new RuntimeException('Invalid purchasing worker role/profile/scenario.');
     }
-    putenv('CRM_SCHEMA_PROFILE='.$profile);
-    $_ENV['CRM_SCHEMA_PROFILE'] = $profile;
-    $_SERVER['CRM_SCHEMA_PROFILE'] = $profile;
     $app = require dirname(__DIR__, 4).'/bootstrap/app.php';
     $app->loadEnvironmentFrom('.env.testing');
     $app->make(Kernel::class)->bootstrap();
-    if (config('crm.schema_profile') !== $profile) {
-        throw new RuntimeException('Purchasing worker schema profile differs; clear configuration cache.');
-    }
     config(['database.default' => 'mysql', 'database.connections.mysql' => $configuration['connection'],
         'crm.test_databases' => $configuration['test_databases'], 'crm.test_hosts' => $configuration['test_hosts']]);
     DB::purge('mysql');
@@ -122,7 +115,7 @@ try {
         $outcome = ['error_code' => $exception->errorCode, 'status' => $exception->httpStatus, 'details' => $exception->details];
     }
     file_put_contents($worker->directory.'/'.$role.'.result.json', json_encode([...$outcome, 'connection_id' => $connectionId, 'contention' => $contention,
-        'initial' => $initial, 'site_read' => $siteRead, 'schema_profile' => $profile, 'transaction_level' => DB::transactionLevel(),
+        'initial' => $initial, 'site_read' => $siteRead, 'transaction_level' => DB::transactionLevel(),
         'clock_now' => app(Clock::class)->now()->format('Y-m-d\TH:i:s.uP'), 'isolation' => DB::selectOne('SELECT @@transaction_isolation AS value')->value,
         'receipts' => GoodsReceipt::count(), 'balances' => StockBalance::count(), 'outbox_events' => NotificationEvent::count()], JSON_THROW_ON_ERROR));
 } catch (Throwable $exception) {

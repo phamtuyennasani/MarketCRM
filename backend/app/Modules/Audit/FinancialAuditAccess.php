@@ -32,7 +32,7 @@ final class FinancialAuditAccess
             return true;
         }
         $siteId = $entry->getAttribute('site_id');
-        if (config('crm.schema_profile') !== 'full' || ! is_string($siteId)) {
+        if (! is_string($siteId)) {
             return false;
         }
 

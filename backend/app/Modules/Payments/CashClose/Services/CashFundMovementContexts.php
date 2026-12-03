@@ -16,7 +16,6 @@ use App\Modules\Inventory\Queries\ReadSnapshot;
 use App\Modules\Payments\CashClose\Data\CancelCashFundMovementData;
 use App\Modules\Payments\CashClose\Data\ConfirmCashFundMovementData;
 use App\Modules\Payments\CashClose\Data\CreateCashFundMovementData;
-use App\Modules\Payments\PaymentRuntime;
 use App\Modules\Payments\Refunds\Data\RefundLockIds;
 use App\Modules\Payments\Refunds\Services\CashReservationState;
 use App\Modules\Payments\Refunds\Services\RefundContexts;
@@ -26,13 +25,12 @@ use App\Support\Errors\DomainError;
 /** Site -> financial setting -> Shift/Cash -> sorted discovered accounts -> current source proof. */
 final class CashFundMovementContexts
 {
-    public function __construct(private PaymentRuntime $runtime, private Access $access, private ReadSnapshot $snapshots,
+    public function __construct(private Access $access, private ReadSnapshot $snapshots,
         private CashReservationState $cashStates, private CashFundMovementState $movements, private RefundContexts $accounts) {}
 
     public function prepare(User $actor, CreateCashFundMovementData|ConfirmCashFundMovementData|CancelCashFundMovementData $input,
         bool $lock = false, string $connection = 'mysql_report'): CashFundMovementContext
     {
-        $this->runtime->assertFull();
         if ($input instanceof CreateCashFundMovementData) {
             $observed = null;
             $siteId = $input->values['site_id'];

@@ -29,7 +29,7 @@ final class RefundNotificationSource
             RefundNotifications::APPROVED => 2,
             default => 0,
         };
-        if (config('crm.schema_profile') !== 'full' || $version === 0 || count($ref) !== 2
+        if ($version === 0 || count($ref) !== 2
             || ! is_string($ref['id'] ?? null) || ! Str::isUuid($ref['id']) || ($ref['version'] ?? null) !== $version) {
             return null;
         }

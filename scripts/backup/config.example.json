@@ -1,6 +1,5 @@
 {
   "format_version": 1,
-  "profile": "core",
   "runtime": {
     "php_binary": "W:/PhuocCho/.runtime/php84/php.exe",
     "mysql_binary": "C:/Users/Admin/AppData/Local/Programs/FlyEnv-Data/app/mysql-9.6.0/mysql-9.6.0-winx64/bin/mysql.exe",

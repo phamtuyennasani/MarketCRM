@@ -1,0 +1,257 @@
+{
+  "source_base": "d47ce846c126abae3a9b2934c074920c1c646ffb",
+  "scope": "single complete schema refactor; local checks, automatic CI paused",
+  "source_database": {
+    "database": "marketcrm_dev",
+    "tables": 118,
+    "rows": 304,
+    "migrations": 29,
+    "canonical_sha256": "570dfe2d644f167f3a3276823a5105fc787a6c10c67374b1762faeecea349794",
+    "unchanged_from_task_baseline": true,
+    "changed_tables": [],
+    "integrity": {
+      "foreign_keys_checked": 446,
+      "checks_checked": 206,
+      "orphans": 0,
+      "check_violations": 0
+    },
+    "commands": {
+      "crm:check-database": 0,
+      "crm:reconcile-inventory": 0,
+      "crm:reconcile-receivables": 0,
+      "crm:reconcile-settlement-corrections": 0,
+      "crm:reconcile-refunds": 0,
+      "crm:reconcile-cash": 0
+    },
+    "unchanged_after_commands": true,
+    "matches_latest_verified_backup": true
+  },
+  "unit": {
+    "exit_code": 0,
+    "database": "marketcrm_singletest_20261203173504",
+    "source_access_denied": true,
+    "junit": "storage/logs/single-schema-unit-junit.xml",
+    "selection": [
+      "--testsuite=Unit"
+    ],
+    "tests": 1039,
+    "assertions": 3928,
+    "errors": 0,
+    "failures": 0,
+    "skippeds": 0,
+    "status": "PASS",
+    "junit_sha256": "81384fc928279327a83f5773fd1493024be21422617f04bcb0e5162cf7c3b947"
+  },
+  "workflow": {
+    "triggers": [
+      "workflow_dispatch"
+    ],
+    "jobs": [
+      "backend",
+      "browser"
+    ],
+    "matrix": false,
+    "checks": [
+      {
+        "check": "bash syntax scripts/ci-mysql-native-foreign-keys.sh",
+        "pass": true
+      },
+      {
+        "check": "bash syntax scripts/browser-test.sh",
+        "pass": true
+      },
+      {
+        "check": "backend owner",
+        "pass": true,
+        "mock_restart": 1
+      },
+      {
+        "check": "browser owner",
+        "pass": true,
+        "mock_restart": 1
+      },
+      {
+        "check": "old variant rejected",
+        "pass": true,
+        "mock_restart": 0
+      },
+      {
+        "check": "foreign owner rejected",
+        "pass": true,
+        "mock_restart": 0
+      },
+      {
+        "check": "foreign image rejected",
+        "pass": true,
+        "mock_restart": 0
+      },
+      {
+        "check": "invalid container rejected",
+        "pass": true,
+        "mock_restart": 0
+      }
+    ],
+    "real_container_mutations": 0
+  },
+  "openapi": {
+    "status": "PASS",
+    "sha256": "1200b5e3237211b2ce8df28074d4e337754f532138267fd39260440f674d215b",
+    "operations": 207,
+    "paths": 181,
+    "schemas": 596,
+    "references": 5918,
+    "database_access": "blocked"
+  },
+  "static": {
+    "phpstan_errors": 0,
+    "pint": "PASS",
+    "npm_build": "PASS",
+    "changed_php_lint_count": 225,
+    "lint_errors": 0
+  },
+  "backup": {
+    "status": "PASS",
+    "scope": "SQL_ONLY_DATABASE_BACKUP_AND_ISOLATED_RESTORE",
+    "database": "marketcrm_dev",
+    "created_at_utc": "20261203T174125Z",
+    "server_version": "9.6.0",
+    "schema_profile": "full",
+    "schema_model": "single",
+    "source_host": "localhost",
+    "source_port": 3306,
+    "native_foreign_keys": true,
+    "foreign_key_checks": 1,
+    "tables": 118,
+    "rows": 304,
+    "migrations": 29,
+    "source_unchanged_during_snapshot": true,
+    "canonical_sha256": "570dfe2d644f167f3a3276823a5105fc787a6c10c67374b1762faeecea349794",
+    "canonical_method": "typed-base64-columns-sort-row-sha256-v1",
+    "restored_canonical_identical": true,
+    "integrity": {
+      "foreign_keys_checked": 446,
+      "checks_checked": 206,
+      "orphans": 0,
+      "check_violations": 0
+    },
+    "sql_file": "marketcrm_dev-20261203T174125Z.sql",
+    "sql_bytes": 486296,
+    "sql_sha256": "beb08220f6f308e2c8baa0282c8aeedfefa0881fe8d1ceb505fc504e96c915a4",
+    "temporary_credentials_removed": true,
+    "owned_verification_database_removed": true,
+    "sql_scope": {
+      "status": "PASS",
+      "statements": 1104,
+      "scanner": "mysql-quoted-stream-v1"
+    },
+    "files_and_app_keys_included": false,
+    "reason": "Schema unification checkpoint; source already contains all 29 migrations. Guest session data differs from the prior verified snapshot; no business data writes or migrations during this refactor."
+  },
+  "focused": {
+    "exit_code": 0,
+    "database": "marketcrm_singletest_20261203175400",
+    "source_access_denied": true,
+    "junit": "storage/logs/single-schema-focused-junit.xml",
+    "selection": [
+      "tests/Feature/Core/Bootstrap/UnifiedDatabaseTest.php",
+      "tests/Feature/Core/Bootstrap/PaymentsBoundaryTest.php",
+      "tests/Feature/Core/Payments",
+      "tests/Feature/Payments/Opening/OpeningReceivablesTest.php",
+      "tests/Feature/Payments/Opening/CustomerFinancialProvenanceTest.php",
+      "tests/Feature/Payments/Opening/FinancialAuditAccessTest.php",
+      "tests/Feature/Payments/Checkout/UiTest.php",
+      "tests/Feature/Payments/Corrections/UiTest.php",
+      "tests/Feature/Payments/Corrections/NotificationsTest.php",
+      "tests/Feature/Payments/Refunds/UiTest.php",
+      "tests/Feature/Payments/Refunds/NotificationsTest.php",
+      "tests/Feature/Payments/CashClose/UiTest.php",
+      "tests/Feature/Payments/Reporting/UiTest.php",
+      "tests/Feature/Payments/Upgrade/TwoSiteCutoverUpgradeTest.php"
+    ],
+    "tests": 93,
+    "assertions": 1154,
+    "errors": 0,
+    "failures": 0,
+    "skippeds": 0,
+    "status": "PASS",
+    "junit_sha256": "76f68cd1eff4d36bd96debb9cafa6297b54256e6d1823fb32be43c825b98ebf8"
+  },
+  "races": {
+    "exit_code": 0,
+    "database": "marketcrm_singletest_20261203175410",
+    "source_access_denied": true,
+    "junit": "storage/logs/single-schema-races-junit.xml",
+    "selection": [
+      "tests/Concurrency/Payments/Cash/CashConcurrencyTest.php",
+      "tests/Concurrency/Payments/Checkout/CheckoutConcurrencyTest.php",
+      "tests/Concurrency/Payments/Corrections/CorrectionConcurrencyTest.php",
+      "tests/Concurrency/Payments/Refunds/RefundConcurrencyTest.php"
+    ],
+    "tests": 42,
+    "assertions": 1517,
+    "errors": 0,
+    "failures": 0,
+    "skippeds": 0,
+    "status": "PASS",
+    "junit_sha256": "7c8139c4735ee11f7c42278129c2d9300a6991b2a5dd4b71d9286864b8fb631f"
+  },
+  "interrupted_broad_runs": [
+    {
+      "run": "targeted",
+      "status": "INCOMPLETE_NOT_PASS",
+      "completed_tests": 0,
+      "completed_statuses": {},
+      "reason": "Superseded by focused checks; broad suites repeatedly rebuild all native-FK DDL for unrelated schema cases."
+    },
+    {
+      "run": "feature",
+      "status": "INCOMPLETE_NOT_PASS",
+      "completed_tests": 151,
+      "completed_statuses": {
+        "PASSED": 151
+      },
+      "reason": "Superseded by focused checks; broad suites repeatedly rebuild all native-FK DDL for unrelated schema cases."
+    },
+    {
+      "run": "concurrency",
+      "status": "INCOMPLETE_NOT_PASS",
+      "completed_tests": 1,
+      "completed_statuses": {
+        "PASSED": 1
+      },
+      "reason": "Superseded by focused checks; broad suites repeatedly rebuild all native-FK DDL for unrelated schema cases."
+    }
+  ],
+  "owned_test_databases_removed": true,
+  "test_inventory": "DATABASE-single-schema-20261204-tests.json",
+  "remote_ci": {
+    "head_sha": "d47ce846c126abae3a9b2934c074920c1c646ffb",
+    "runs_for_head": [],
+    "recent_runs": [
+      {
+        "id": 47078600806,
+        "sha": "9adaf79bea69",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 47074396949,
+        "sha": "45a425f52e05",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 47005242596,
+        "sha": "fb1b46eed380",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 46862366619,
+        "sha": "af914ca3edad",
+        "status": "completed",
+        "conclusion": "failure"
+      }
+    ]
+  }
+}

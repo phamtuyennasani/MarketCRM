@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace Tests\Unit\Payments\Corrections;
 
 use App\Modules\Payments\Corrections\Data\CurrentCorrectionClaim;
-use App\Modules\Payments\Corrections\Queries\NullReceiptGraphReader;
 use App\Modules\Payments\Corrections\Sources\CorrectionSourceProof;
 use App\Support\Commands\CommandContext;
 use App\Support\Errors\DomainError;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Tests\Support\Legacy\LegacyReceiptGraphReader;
 
 require_once __DIR__.'/GraphFixture.php';
 
@@ -92,7 +92,7 @@ final class StagedCorrectionProofTest extends TestCase
     public function test_core_null_reader_rejects_before_any_database_dependency(): void
     {
         try {
-            (new NullReceiptGraphReader)->read(GraphFixture::id(1), 'not-a-database');
+            (new LegacyReceiptGraphReader)->read(GraphFixture::id(1), 'not-a-database');
             self::fail('Core must not query money.');
         } catch (DomainError $e) {
             self::assertSame('OPERATING_MODE_UNSUPPORTED', $e->errorCode);

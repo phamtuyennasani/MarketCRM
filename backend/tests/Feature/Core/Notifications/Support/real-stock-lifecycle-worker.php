@@ -17,9 +17,7 @@ try {
     // Connection credentials stay on stdin, never in argv or a temporary file.
     $configuration = json_decode(file_get_contents('php://stdin'), true, flags: JSON_THROW_ON_ERROR);
     putenv('APP_ENV=testing');
-    putenv('CRM_SCHEMA_PROFILE='.$configuration['profile']);
     $_ENV['APP_ENV'] = $_SERVER['APP_ENV'] = 'testing';
-    $_ENV['CRM_SCHEMA_PROFILE'] = $_SERVER['CRM_SCHEMA_PROFILE'] = $configuration['profile'];
     $app = require dirname(__DIR__, 5).'/bootstrap/app.php';
     $app->make(Kernel::class)->bootstrap();
     config(['database.default' => 'mysql', 'database.connections.mysql' => $configuration['connection'],

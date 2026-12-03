@@ -15,7 +15,7 @@ final class CashProcessHarness
     public function run(string $scenario, array $parameters): array
     {
         app(TestDatabaseGuard::class)->assertSafe();
-        if (config('crm.schema_profile') !== 'full' || DB::transactionLevel() !== 0) {
+        if (DB::transactionLevel() !== 0) {
             throw new RuntimeException('Cash races require a guarded full schema and committed fixtures.');
         }
         $directory = storage_path('framework/testing/cash-race-'.bin2hex(random_bytes(12)));
@@ -38,7 +38,7 @@ final class CashProcessHarness
                 'connection' => DB::connection()->getConfig(), 'test_databases' => config('crm.test_databases'), 'test_hosts' => config('crm.test_hosts')], JSON_THROW_ON_ERROR));
             chmod($path, 0600);
             foreach (['a', 'b'] as $role) {
-                $process = new Process([PHP_BINARY, __DIR__.'/worker.php', $path, $role], base_path(), ['APP_ENV' => 'testing', 'CRM_SCHEMA_PROFILE' => 'full'], timeout: 45);
+                $process = new Process([PHP_BINARY, __DIR__.'/worker.php', $path, $role], base_path(), ['APP_ENV' => 'testing'], timeout: 45);
                 $process->start();
                 $processes[$role] = $process;
             }

@@ -13,7 +13,6 @@ use App\Modules\Payments\CashClose\Data\CashCloseInput;
 use App\Modules\Payments\CashClose\Data\CashCountData;
 use App\Modules\Payments\CashClose\Math\CashCountCalculator;
 use App\Modules\Payments\CashClose\Support\CashCloseGuard as Guard;
-use App\Modules\Payments\PaymentRuntime;
 use App\Support\Clock\Clock;
 use App\Support\Commands\CommandContext;
 use App\Support\Commands\CommandRunner;
@@ -21,8 +20,8 @@ use App\Support\Errors\DomainError;
 
 final class CashCountCommands
 {
-    public function __construct(private CommandRunner $commands, private PaymentRuntime $runtime, private Access $access,
-        private FullShiftCashLifecycle $lifecycle, private CashCountState $states, private CashCloseClaims $claims,
+    public function __construct(private CommandRunner $commands, private Access $access,
+        private ShiftCashLifecycleService $lifecycle, private CashCountState $states, private CashCloseClaims $claims,
         private CashCountCalculator $math, private CashCloseRows $rows, private AuditWriter $audit, private Clock $clock) {}
 
     /** @param array<string,mixed> $input
@@ -30,7 +29,6 @@ final class CashCountCommands
      */
     public function handle(User $actor, string $key, array $input, string $verb): array
     {
-        $this->runtime->assertFull();
         $data = CashCloseInput::count($input, $verb);
         $scope = CashCount::query()->whereKey($data['cash_count_id'])->firstOrFail();
         $context = new CommandContext($actor->id, 'cash.counts.'.$verb, $key, $scope->site_id);

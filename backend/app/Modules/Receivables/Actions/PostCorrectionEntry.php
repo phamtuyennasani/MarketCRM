@@ -33,7 +33,6 @@ final class PostCorrectionEntry
 
     public function post(User $actor, string $effectId): ReceivableEntry
     {
-        $this->runtime->assertFull();
         $db = DB::connection();
         if ($db->transactionLevel() < 1) {
             throw new LogicException('Correction entry requires the owning outer business transaction.');

@@ -9,7 +9,6 @@ use App\Models\SaleReturn;
 use App\Models\User;
 use App\Modules\Audit\AuditWriter;
 use App\Modules\Identity\Access;
-use App\Modules\Payments\PaymentRuntime;
 use App\Modules\Payments\Refunds\Data\RefundCommandResult;
 use App\Modules\Payments\Refunds\Data\ReturnRegistrationData;
 use App\Modules\Payments\Refunds\Data\ReturnRegistrationFacts;
@@ -24,7 +23,7 @@ final class RegisterReturnResolution
 {
     public const string OPERATION = RefundCommandResult::REGISTER;
 
-    public function __construct(private PaymentRuntime $runtime, private Access $access, private CommandRunner $commands,
+    public function __construct(private Access $access, private CommandRunner $commands,
         private RefundContexts $contexts, private ReturnResolutionPosting $posting, private RefundResultLookup $lookup,
         private AuditWriter $audit, private RefundNotifications $notifications) {}
 
@@ -33,7 +32,6 @@ final class RegisterReturnResolution
      */
     public function handle(User $actor, string $requestKey, array $input): array
     {
-        $this->runtime->assertFull();
         $request = ReturnRegistrationData::from($input);
         $source = $request->values['source_kind'] === 'RETURN'
             ? SaleReturn::query()->select(['id', 'site_id'])->whereKey($request->values['source_id'])->firstOrFail()

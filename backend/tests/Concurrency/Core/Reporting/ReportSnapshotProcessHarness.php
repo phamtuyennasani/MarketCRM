@@ -26,14 +26,14 @@ final class ReportSnapshotProcessHarness
         $processes = [];
         try {
             $path = $directory.'/configuration.json';
-            file_put_contents($path, json_encode(['parameters' => $parameters, 'schema_profile' => config('crm.schema_profile'),
+            file_put_contents($path, json_encode(['parameters' => $parameters,
                 'connection' => DB::connection()->getConfig(), 'report_connection' => config('database.connections.mysql_report'),
                 'test_databases' => config('crm.test_databases'), 'test_hosts' => config('crm.test_hosts'),
                 'clock_now' => app(Clock::class)->now()->format('Y-m-d\TH:i:s.uP')], JSON_THROW_ON_ERROR));
             chmod($path, 0600);
             foreach (['reader', 'writer'] as $role) {
                 $process = new Process([PHP_BINARY, __DIR__.'/report-snapshot-worker.php', $path, $role], base_path(),
-                    ['APP_ENV' => 'testing', 'CRM_SCHEMA_PROFILE' => config('crm.schema_profile')], timeout: 120);
+                    ['APP_ENV' => 'testing'], timeout: 120);
                 $process->start();
                 $processes[$role] = $process;
             }
@@ -46,7 +46,7 @@ final class ReportSnapshotProcessHarness
                 $results[$role] = json_decode(file_get_contents($directory.'/'.$role.'.result.json'), true, flags: JSON_THROW_ON_ERROR);
             }
             file_put_contents(storage_path('logs/report-snapshot-concurrency.jsonl'), json_encode([
-                'scenario' => $parameters['scenario'], 'schema_profile' => config('crm.schema_profile'), 'workers' => $results,
+                'scenario' => $parameters['scenario'], 'workers' => $results,
             ], JSON_THROW_ON_ERROR).PHP_EOL, FILE_APPEND | LOCK_EX);
 
             return $results;

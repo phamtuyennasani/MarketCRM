@@ -95,7 +95,7 @@ class CashConcurrencyTest extends CashTestCase
         $this->assertContains($race['a']['contention_kind'], ['SITE_FOR_UPDATE', 'CALENDAR_FOR_UPDATE', 'SITE_FK_DURING_REQUEST_CLAIM']);
         $this->assertNotSame($race['a']['connection_id'], $race['b']['connection_id']);
         foreach ($race as $outcome) {
-            $this->assertSame('full', $outcome['schema_profile']);
+
             $this->assertSame(0, $outcome['transaction_level']);
             $this->assertSame(hash_file('sha256', __DIR__.'/worker.php'), $outcome['worker_sha256']);
         }

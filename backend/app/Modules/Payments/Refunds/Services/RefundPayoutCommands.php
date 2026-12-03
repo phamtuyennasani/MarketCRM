@@ -9,7 +9,6 @@ use App\Models\RefundPayoutIntent;
 use App\Models\User;
 use App\Modules\Audit\AuditWriter;
 use App\Modules\Identity\Access;
-use App\Modules\Payments\PaymentRuntime;
 use App\Modules\Payments\Refunds\Actions\RefundPayoutPosting;
 use App\Modules\Payments\Refunds\Data\PayoutCancellationData;
 use App\Modules\Payments\Refunds\Data\PayoutConfirmationData;
@@ -22,7 +21,7 @@ use App\Support\Errors\DomainError;
 /** One orchestration path for reservation and physical handoff, each its own command. */
 final class RefundPayoutCommands
 {
-    public function __construct(private PaymentRuntime $runtime, private Access $access, private CommandRunner $commands,
+    public function __construct(private Access $access, private CommandRunner $commands,
         private RefundContexts $contexts, private PrepareRefundPayout $preparation, private RefundPreviewToken $tokens,
         private RefundPayoutPosting $posting, private RefundResultLookup $lookup,
         private RefundTerminalReplay $terminal, private AuditWriter $audit) {}
@@ -30,7 +29,6 @@ final class RefundPayoutCommands
     /** @return array<string,mixed> */
     public function run(User $actor, string $requestKey, PayoutIntentData|PayoutConfirmationData|PayoutCancellationData $input, mixed $token = null): array
     {
-        $this->runtime->assertFull();
         $create = $input instanceof PayoutIntentData;
         $cancel = $input instanceof PayoutCancellationData;
         $operation = $create ? RefundCommandResult::CREATE_INTENT : ($cancel ? RefundCommandResult::CANCEL : RefundCommandResult::POST);

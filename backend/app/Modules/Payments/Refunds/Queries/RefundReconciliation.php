@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Modules\Payments\Refunds\Queries;
 
 use App\Modules\Inventory\Queries\ReadSnapshot;
-use App\Modules\Payments\PaymentRuntime;
 use App\Modules\Payments\Refunds\Data\RefundCommandResult as Results;
 use App\Modules\Payments\Refunds\Services\CashReservationState;
 use App\Modules\Payments\Refunds\Services\RefundObligationState;
@@ -18,13 +17,12 @@ use OverflowException;
 /** Complete source and reverse-link audit, including valid terminal command aliases. Never repairs data. */
 final class RefundReconciliation
 {
-    public function __construct(private PaymentRuntime $runtime, private ReadSnapshot $snapshots,
+    public function __construct(private ReadSnapshot $snapshots,
         private ReturnFinancialState $returns, private RefundObligationState $obligations, private CashReservationState $cash) {}
 
     /** @return array{ok:bool,counts:array<string,int>,mismatches:list<array{code:string,id:string}>} */
     public function reconcile(): array
     {
-        $this->runtime->assertFull();
 
         return $this->snapshots->run(function (Connection $db): array {
             $name = $db->getName();

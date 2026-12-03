@@ -123,7 +123,7 @@ final class RefundSourceResolver implements SourceResolver
      */
     private function mayReadReference(User $actor, array $ref, array $sites): bool
     {
-        if (config('crm.schema_profile') !== 'full' || ! is_string($ref['id'] ?? null) || ! Str::isUuid($ref['id'])) {
+        if (! is_string($ref['id'] ?? null) || ! Str::isUuid($ref['id'])) {
             return false;
         }
         $scope = $this->type === RefundNotifications::AVAILABLE

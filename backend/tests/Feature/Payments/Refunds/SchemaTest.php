@@ -20,7 +20,6 @@ final class SchemaTest extends RefundSchemaTestCase
 {
     public function test_native_fk_targets_regular_columns_and_return_graph_is_structurally_valid(): void
     {
-        $this->assertSame('full', config('crm.schema_profile'));
         foreach (['return_financial_resolutions', 'refund_payout_intents', 'refund_payouts'] as $table) {
             $this->assertTrue(Schema::hasTable($table));
         }

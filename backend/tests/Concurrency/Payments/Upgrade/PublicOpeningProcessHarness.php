@@ -18,7 +18,7 @@ final class PublicOpeningProcessHarness
     public function run(string $scenario, array $parameters): array
     {
         app(TestDatabaseGuard::class)->assertSafe();
-        if (config('crm.schema_profile') !== 'full' || DB::transactionLevel() !== 0) {
+        if (DB::transactionLevel() !== 0) {
             throw new RuntimeException('Public opening races need committed fixtures on the isolated full database.');
         }
         $directory = storage_path('framework/testing/b19-public-opening-'.bin2hex(random_bytes(12)));
@@ -42,7 +42,7 @@ final class PublicOpeningProcessHarness
         try {
             foreach (['a', 'b'] as $role) {
                 $process = new Process([PHP_BINARY, __DIR__.'/public-opening-worker.php', $configuration, $role], base_path(),
-                    ['APP_ENV' => 'testing', 'CRM_SCHEMA_PROFILE' => 'full'], timeout: 90);
+                    ['APP_ENV' => 'testing'], timeout: 90);
                 $process->start();
                 $processes[$role] = $process;
             }

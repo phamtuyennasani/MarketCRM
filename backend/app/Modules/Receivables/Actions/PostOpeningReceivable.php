@@ -11,7 +11,6 @@ use App\Models\User;
 use App\Modules\Audit\AuditWriter;
 use App\Modules\Identity\Access;
 use App\Modules\Payments\LegacyOpeningBasis;
-use App\Modules\Payments\PaymentRuntime;
 use App\Modules\Receivables\ReceivableData;
 use App\Support\Clock\Clock;
 use App\Support\Commands\CommandContext;
@@ -22,7 +21,7 @@ final class PostOpeningReceivable
 {
     public const string OPERATION = 'receivables.opening.post';
 
-    public function __construct(private CommandRunner $commands, private PaymentRuntime $runtime, private LegacyOpeningBasis $basis, private Access $access, private PostEntry $entries, private AuditWriter $audit, private Clock $clock) {}
+    public function __construct(private CommandRunner $commands, private LegacyOpeningBasis $basis, private Access $access, private PostEntry $entries, private AuditWriter $audit, private Clock $clock) {}
 
     /**
      * @param  array<string,mixed>  $input
@@ -30,7 +29,6 @@ final class PostOpeningReceivable
      */
     public function handle(User $actor, string $requestKey, array $input): array
     {
-        $this->runtime->assertFull();
         $data = ReceivableData::opening($input);
         $context = new CommandContext($actor->id, self::OPERATION, $requestKey, $data['site_id']);
 

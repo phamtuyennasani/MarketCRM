@@ -6,7 +6,6 @@ namespace App\Modules\Payments\Corrections\Queries;
 
 use App\Modules\Inventory\Queries\ReadSnapshot;
 use App\Modules\Payments\Corrections\Services\EffectiveReceiptState;
-use App\Modules\Payments\PaymentRuntime;
 use App\Support\Errors\DomainError;
 use Illuminate\Database\Connection;
 use InvalidArgumentException;
@@ -15,12 +14,11 @@ use OverflowException;
 /** Both directions of every correction source graph, including detached rows. Strictly read-only. */
 final class SettlementCorrectionReconciliation
 {
-    public function __construct(private PaymentRuntime $runtime, private ReadSnapshot $snapshots, private EffectiveReceiptState $effective) {}
+    public function __construct(private ReadSnapshot $snapshots, private EffectiveReceiptState $effective) {}
 
     /** @return array{ok:bool,counts:array<string,int>,mismatches:list<array{code:string,id:string}>} */
     public function reconcile(): array
     {
-        $this->runtime->assertFull();
 
         return $this->snapshots->run(function (Connection $db): array {
             $read = fn (string $table) => $db->table($table)->orderBy('id')->get()->keyBy('id');

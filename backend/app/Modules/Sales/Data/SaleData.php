@@ -24,7 +24,7 @@ final readonly class SaleData
     public static function from(array $input, bool $posting = false): self
     {
         self::allow($input, ['site_id', 'expected_shift_id', 'sale_kind', 'customer_id', 'code', 'notes', 'groups',
-            ...(config('crm.schema_profile') === 'full' ? ['amount_tendered'] : []), ...($posting ? ['preview_token'] : [])]);
+            'amount_tendered', ...($posting ? ['preview_token'] : [])]);
         $rules = [
             'site_id' => ['required', 'uuid', 'exists:sites,id'], 'expected_shift_id' => ['required', 'uuid'],
             'sale_kind' => ['required', Rule::in(['RETAIL', 'WHOLESALE'])],

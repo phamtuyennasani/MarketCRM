@@ -14,6 +14,16 @@ use App\Modules\Inventory\Actions\PostOpeningBalance;
 use App\Modules\Inventory\Actions\SaveOpeningBalance;
 use App\Modules\Inventory\Actions\SaveStockCount;
 use App\Modules\Inventory\Actions\SubmitStockCount;
+use App\Modules\Payments\Contracts\CheckoutContextProvider;
+use App\Modules\Payments\Contracts\CustomerFinancialInitialization;
+use App\Modules\Payments\Contracts\PaymentInformation;
+use App\Modules\Payments\Contracts\SaleReturnFinancialBridge;
+use App\Modules\Payments\Contracts\ShiftCashLifecycle;
+use App\Modules\Payments\Contracts\ShiftCashOpening;
+use App\Modules\Payments\Contracts\ShiftModePolicy;
+use App\Modules\Payments\Corrections\Contracts\ReceiptGraphReader;
+use App\Modules\Payments\StockOnlyCashLifecycle;
+use App\Modules\Payments\StockOnlyShiftOpening;
 use App\Modules\Sales\Actions\PostSale;
 use App\Modules\Sales\Actions\PreviewSale;
 use App\Modules\Shifts\Actions\ActivateBusinessPeriod;
@@ -28,6 +38,12 @@ use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
+use Tests\Support\Legacy\LegacyCheckoutContextProvider;
+use Tests\Support\Legacy\LegacyCustomerFinancialInitialization;
+use Tests\Support\Legacy\LegacyPaymentInformation;
+use Tests\Support\Legacy\LegacyReceiptGraphReader;
+use Tests\Support\Legacy\LegacySaleReturnFinancialBridge;
+use Tests\Support\Legacy\LegacyShiftModePolicy;
 use Tests\Unit\Shared\FrozenClock;
 
 require dirname(__DIR__, 3).'/vendor/autoload.php';
@@ -38,10 +54,20 @@ try {
     $app->loadEnvironmentFrom('.env.testing');
     $app->make(Kernel::class)->bootstrap();
     config(['database.default' => 'mysql', 'database.connections.mysql' => $configuration['connection'],
-        'database.connections.mysql_report' => $configuration['report_connection'], 'crm.schema_profile' => 'core', 'payments.enabled' => false,
+        'database.connections.mysql_report' => $configuration['report_connection'], 'payments.enabled' => false,
         'crm.test_databases' => $configuration['test_databases'], 'crm.test_hosts' => $configuration['test_hosts']]);
     DB::purge('mysql');
     DB::purge('mysql_report');
+    // Only this historical-upgrade fixture boots the old warehouse schema.
+    // The application itself always installs every module.
+    $app->bind(PaymentInformation::class, LegacyPaymentInformation::class);
+    $app->bind(CustomerFinancialInitialization::class, LegacyCustomerFinancialInitialization::class);
+    $app->bind(CheckoutContextProvider::class, LegacyCheckoutContextProvider::class);
+    $app->bind(SaleReturnFinancialBridge::class, LegacySaleReturnFinancialBridge::class);
+    $app->bind(ShiftModePolicy::class, LegacyShiftModePolicy::class);
+    $app->bind(ShiftCashOpening::class, StockOnlyShiftOpening::class);
+    $app->bind(ShiftCashLifecycle::class, StockOnlyCashLifecycle::class);
+    $app->bind(ReceiptGraphReader::class, LegacyReceiptGraphReader::class);
     app(TestDatabaseGuard::class)->assertSafe();
     if (Artisan::call('migrate:fresh', ['--path' => [database_path('migrations/core')], '--realpath' => true, '--force' => true]) !== 0) {
         throw new RuntimeException('Guarded core migration failed.');
@@ -91,7 +117,7 @@ try {
         sort($rows, SORT_STRING);
         $tables[$table] = ['columns' => $columns, 'count' => count($rows), 'hash' => hash('sha256', json_encode($rows, JSON_THROW_ON_ERROR))];
     }
-    $result = ['schema_profile' => config('crm.schema_profile'), 'migration_count' => DB::table('migrations')->count(),
+    $result = ['legacy_warehouse_schema' => true, 'migration_count' => DB::table('migrations')->count(),
         'financial_tables_absent' => ! Schema::hasTable('customer_site_accounts'), 'transaction_level' => DB::transactionLevel(),
         'foreign_key_checks' => (int) DB::selectOne('SELECT @@SESSION.foreign_key_checks AS value')->value,
         'actor_id' => $actor->id, 'customer_id' => $customer->id, 'unknown_customer_id' => $unknown->id, 'product_id' => $product->id,

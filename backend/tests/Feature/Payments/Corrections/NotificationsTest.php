@@ -49,25 +49,21 @@ final class NotificationsTest extends CheckoutCommandTestCase
         app()->instance(PushGateway::class, new FakePushGateway);
     }
 
-    public function test_finance_sources_register_only_for_full_and_core_resolves_without_financial_sql(): void
+    public function test_financial_notification_sources_always_register_without_database_queries(): void
     {
-        $this->assertContains('finance', config('notifications.categories'));
-        foreach ([CorrectionNotifications::REQUESTED, CorrectionNotifications::POSTED, CorrectionNotifications::REJECTED] as $type) {
-            $this->assertInstanceOf(CorrectionSourceResolver::class, app(SourceRegistry::class)->require($type));
-        }
-        config(['crm.schema_profile' => 'core', 'notifications.categories' => ['purchase', 'transfer', 'cost', 'stocktake', 'shift']]);
+        config(['notifications.categories' => ['purchase', 'transfer', 'cost', 'stocktake', 'shift']]);
         $registry = new SourceRegistry;
         app()->instance(SourceRegistry::class, $registry);
-        $sql = [];
-        DB::listen(function (QueryExecuted $query) use (&$sql): void {
-            $sql[] = $query->sql;
+        $queries = [];
+        DB::listen(static function (QueryExecuted $query) use (&$queries): void {
+            $queries[] = $query->sql;
         });
         (new PaymentsServiceProvider(app()))->boot();
-        $resolver = new CorrectionSourceResolver(CorrectionNotifications::REQUESTED, app(Access::class));
-        $this->assertFalse($resolver->isActionable(['id' => (string) Str::uuid(), 'version' => 1]));
-        $this->assertSame([], $sql);
-        $this->assertNotContains('finance', config('notifications.categories'));
-        $this->assertNull($registry->find(CorrectionNotifications::REQUESTED));
+        $this->assertSame([], $queries);
+        $this->assertContains('finance', config('notifications.categories'));
+        foreach ([CorrectionNotifications::REQUESTED, CorrectionNotifications::POSTED, CorrectionNotifications::REJECTED] as $type) {
+            $this->assertInstanceOf(CorrectionSourceResolver::class, $registry->require($type));
+        }
     }
 
     public function test_requested_snapshots_only_current_approvers_and_dedup_does_not_add_later_recipients(): void

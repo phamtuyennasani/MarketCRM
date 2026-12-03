@@ -356,12 +356,11 @@ class RealStockSourceLifecycleTest extends TransferTestCase
     {
         app(TestDatabaseGuard::class)->assertSafe();
         $this->assertSame(0, DB::transactionLevel());
-        $input = ['event_id' => $event->id, 'now' => $this->clock->now()->format('Y-m-d\TH:i:s.u\Z'),
-            'profile' => config('crm.schema_profile'), 'connection' => DB::connection()->getConfig(),
+        $input = ['event_id' => $event->id, 'now' => $this->clock->now()->format('Y-m-d\TH:i:s.u\Z'), 'connection' => DB::connection()->getConfig(),
             'report_connection' => DB::connection('mysql_report')->getConfig(),
             'test_databases' => config('crm.test_databases'), 'test_hosts' => config('crm.test_hosts')];
         $process = new Process([PHP_BINARY, __DIR__.'/Support/real-stock-lifecycle-worker.php'], base_path(),
-            ['APP_ENV' => 'testing', 'CRM_SCHEMA_PROFILE' => config('crm.schema_profile')], timeout: 120);
+            ['APP_ENV' => 'testing'], timeout: 120);
         $process->setInput(json_encode($input, JSON_THROW_ON_ERROR));
         try {
             $process->run();

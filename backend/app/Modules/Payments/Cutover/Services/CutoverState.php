@@ -6,7 +6,6 @@ namespace App\Modules\Payments\Cutover\Services;
 
 use App\Modules\Payments\CashClose\Services\CashCloseRows;
 use App\Modules\Payments\Cutover\Data\CutoverResults as Results;
-use App\Modules\Payments\PaymentRuntime;
 use App\Support\Commands\CanonicalPayload;
 use App\Support\Commands\CommandContext;
 use App\Support\Errors\DomainError;
@@ -14,8 +13,7 @@ use Illuminate\Support\Facades\DB;
 
 final class CutoverState
 {
-    public function __construct(private CashCloseRows $rows, private LegacySnapshotProof $legacy, private CanonicalPayload $canonical,
-        private PaymentRuntime $runtime) {}
+    public function __construct(private CashCloseRows $rows, private LegacySnapshotProof $legacy, private CanonicalPayload $canonical) {}
 
     /** @return array{batch:array<string,mixed>,setting:array<string,mixed>,legacy_basis:?array<string,mixed>,claims:list<array<string,mixed>>} */
     public function read(string $id, string $connection = 'mysql_report', bool $lock = false): array
@@ -35,7 +33,6 @@ final class CutoverState
     /** @return array{batch:array<string,mixed>,setting:array<string,mixed>,legacy_basis:?array<string,mixed>,claims:list<array<string,mixed>>} */
     private function verify(string $id, string $connection, bool $lock, ?CommandContext $current = null): array
     {
-        $this->runtime->assertFull();
         $batch = $this->rows->row('receivable_cutover_batches', $id, $connection, $lock);
         $settingRaw = DB::connection($connection)->table('site_payment_settings')->where('site_id', $batch['site_id'])->when($lock, fn ($q) => $q->lockForUpdate())->first();
         self::check($settingRaw !== null, 'CUTOVER_SETTING_PROOF');

@@ -27,7 +27,6 @@ final class PostRefundPayout
 
     public function post(User $actor, string $payoutId): CashEvent
     {
-        $this->runtime->assertFull();
         Guard::check(DB::transactionLevel() > 0, 'REFUND_POSTING_CONTEXT');
         $source = $this->registry->refundPayout($payoutId, true);
         $this->runtime->active($source->site_id);

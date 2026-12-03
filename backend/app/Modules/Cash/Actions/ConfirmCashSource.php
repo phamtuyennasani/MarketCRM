@@ -29,7 +29,6 @@ final class ConfirmCashSource
      */
     public function handle(User $actor, string $requestKey, array $input): array
     {
-        $this->access->assertFull();
         $data = CashData::source($input);
         $context = new CommandContext($actor->id, self::OPERATION, $requestKey, $data['site_id']);
 

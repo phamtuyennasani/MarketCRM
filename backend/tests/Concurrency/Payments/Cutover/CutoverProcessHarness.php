@@ -13,7 +13,7 @@ final class CutoverProcessHarness
     public function run(string $scenario, array $parameters): array
     {
         app(TestDatabaseGuard::class)->assertSafe();
-        if (DB::transactionLevel() !== 0 || config('crm.schema_profile') !== 'full') {
+        if (DB::transactionLevel() !== 0) {
             throw new RuntimeException('Committed guarded full fixtures required.');
         }
         $directory = storage_path('framework/testing/cutover-race-'.bin2hex(random_bytes(12)));
@@ -33,7 +33,7 @@ final class CutoverProcessHarness
             chmod($configuration, 0600);
             foreach (['a', 'b'] as $role) {
                 $process = new Process([PHP_BINARY, __DIR__.'/worker.php', $configuration, $role], base_path(),
-                    ['APP_ENV' => 'testing', 'CRM_SCHEMA_PROFILE' => 'full'], timeout: 60);
+                    ['APP_ENV' => 'testing'], timeout: 60);
                 $process->start();
                 $workers[$role] = $process;
             }

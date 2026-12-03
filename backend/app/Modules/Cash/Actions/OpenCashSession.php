@@ -31,7 +31,6 @@ final class OpenCashSession
      */
     public function open(User $actor, Shift $shift, array $input, string $requestResultId): CashSession
     {
-        $this->access->assertFull();
         $data = CashData::opening($input);
         $this->locks->transaction();
         $this->access->authorize($actor, 'cash.view', $shift->site_id);

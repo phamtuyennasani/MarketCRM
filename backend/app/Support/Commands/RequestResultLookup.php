@@ -107,7 +107,7 @@ final class RequestResultLookup
             'operation' => ['required', 'string', Rule::in([...self::PLAN_OPERATIONS, ...self::COUNT_OPERATIONS, ...array_keys(self::INVENTORY_IMAGE_OPERATIONS),
                 ...self::SALE_CORRECTION_OPERATIONS, ...self::TRANSFER_OPERATIONS,
                 'purchasing.goods-receipt.receive', StoreReceiptImage::OPERATION, PostSale::OPERATION, StoreSaleReturnImage::OPERATION, PostLotCostVersion::OPERATION, 'reports.export.create', 'shifts.open',
-                ...(config('crm.schema_profile') === 'full' ? [...FinancialResultLookup::OPERATIONS, ...CutoverResultLookup::OPERATIONS, FinancialReportExportService::OPERATION] : [])])],
+                ...FinancialResultLookup::OPERATIONS, ...CutoverResultLookup::OPERATIONS, FinancialReportExportService::OPERATION])],
             'request_key' => ['required', 'string', 'regex:/\A[\x21-\x7e]{1,128}\z/D'],
             'site_id' => ['required', 'uuid'],
         ])->validate();
@@ -122,7 +122,7 @@ final class RequestResultLookup
         if ($request->getAttribute('posted_at') === null || $request->getAttribute('result_payload') === null) {
             if ($values['operation'] === 'shifts.open') {
                 app(ShiftPolicy::class)->authorizeSiteView($actor, $values['site_id']);
-            } elseif (config('crm.schema_profile') === 'full' && in_array($values['operation'], CutoverResultLookup::OPERATIONS, true)) {
+            } elseif (in_array($values['operation'], CutoverResultLookup::OPERATIONS, true)) {
                 app(CutoverResultLookup::class)->authorize($actor, $values['operation'], $values['site_id']);
             } elseif (in_array($values['operation'], FinancialResultLookup::OPERATIONS, true)) {
                 app(FinancialResultLookup::class)->authorize($actor, $values['operation'], $values['site_id']);
@@ -170,9 +170,6 @@ final class RequestResultLookup
             }
             app(ShiftPolicy::class)->authorizeView($actor, $shift);
             if ($shift->operating_mode === 'STOCK_AND_CASH') {
-                if (config('crm.schema_profile') !== 'full') {
-                    throw $this->missing();
-                }
                 $safe = app(ShiftOpeningResultLookup::class)->read($actor, $shift, $request, $result);
             } else {
                 $safe = ['document_id' => $shift->id, 'business_period_id' => $shift->business_period_id, 'site_id' => $shift->site_id,
@@ -181,7 +178,7 @@ final class RequestResultLookup
                     throw $this->missing();
                 }
             }
-        } elseif (config('crm.schema_profile') === 'full' && in_array($values['operation'], CutoverResultLookup::OPERATIONS, true)) {
+        } elseif (in_array($values['operation'], CutoverResultLookup::OPERATIONS, true)) {
             $safe = app(CutoverResultLookup::class)->read($actor, $values['operation'], $values['site_id'], $request->id, $result);
         } elseif (in_array($values['operation'], FinancialResultLookup::OPERATIONS, true)) {
             $safe = app(FinancialResultLookup::class)->read($actor, $values['operation'], $values['site_id'], $request->id, $result);

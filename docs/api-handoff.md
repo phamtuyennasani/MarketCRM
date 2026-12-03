@@ -4,7 +4,7 @@ Ngày03/12/2026. API `/api/v1`, OpenAPI hiện hành **0.19.0**: [hợp đồng]
 
 ## Môi trường và dữ liệu thử đã quan sát
 
-Native B19 chạy tại **http://127.0.0.1:8014**, profile full, HTTP process `CRM_PAYMENTS_ENABLED=true`, PHP8.4.27/MySQL9.6 native FK ON. Đây là HTTP server và database test tạm do harness sở hữu, được dừng/dọn sau lượt chạy; không phải staging đang mở cho máy/thiết bị khác. Trên máy khác lấy URL từ cấu hình của môi trường được dựng, không hardcode loopback hoặc đường dẫn máy người viết vào app.
+Native B19 chạy tại **http://127.0.0.1:8014**, HTTP process `CRM_PAYMENTS_ENABLED=true`, PHP8.4.27/MySQL9.6 native FK ON. Đây là HTTP server và database test tạm do harness sở hữu, được dừng/dọn sau lượt chạy; không phải staging đang mở cho máy/thiết bị khác. Trên máy khác lấy URL từ cấu hình của môi trường được dựng, không hardcode loopback hoặc đường dẫn máy người viết vào app.
 
 [Metadata không chứa secret](evidence/assets/B19-native-environment.json) giữ nguồn/version/entrypoint và lượt native positive1/58 PASS. Hai điểm ở lượt đó:
 
@@ -17,15 +17,15 @@ Native B19 chạy tại **http://127.0.0.1:8014**, profile full, HTTP process `C
 
 UUID/email trên là dữ liệu tổng hợp của **một lần chạy**, không dùng làm seed cố định. Lượt tiếp sinh ID mới; client lấy sites/permissions và context từ API. Secret của lượt đã quan sát nằm tại file local bị gitignore `.runtime/b19-native-handoff/verified-select-exit-fixture.json`, mode0600, theo metadata. Chỉ người có quyền trên máy thử được lấy trực tiếp; không chép mật khẩu/token/APP_KEY/config DB vào tài liệu, Git hoặc URL. Tài khoản có thể đã bị teardown thay thế nên phải dựng lại fixture trước đăng nhập.
 
-Entry point có trong source: `Tests\Browser\Payments\CutoverAndCashOpeningTest::test_actual_prepare_freeze_zero_and_positive_opening_activate_and_public_cash_open`. Nó tạo hai điểm, khách nợ0/dương/chưa xác nhận và actor bằng fixture, rồi thao tác CRM thật. [Upgrade hai điểm](evidence/B19-cutover-source-and-concurrency-20261203.md) kiểm riêng core22→full28; [fixture backup full](../scripts/backup/full-fixture.php) tạo nguồn thử bền vững theo private config/owned empty schema và [runbook](backup-restore-cli.md), không reset dữ liệu phát triển.
+Entry point có trong source: `Tests\Browser\Payments\CutoverAndCashOpeningTest::test_actual_prepare_freeze_zero_and_positive_opening_activate_and_public_cash_open`. Nó tạo hai điểm, khách nợ0/dương/chưa xác nhận và actor bằng fixture, rồi thao tác CRM thật. [Upgrade hai điểm](evidence/B19-cutover-source-and-concurrency-20261203.md) kiểm riêng core22→full28; [fixture backup](../scripts/backup/fixture.php) tạo nguồn thử bền vững theo private config/owned empty schema và [runbook](backup-restore-cli.md), không reset dữ liệu phát triển.
 
-Chuẩn bị máy khác theo [operations](operations.md): lockfiles, database/account test biệt lập, native FK ON, build assets/PHP8.4 và browser/driver pinned qua private env. Runner isolated này chạy trên macOS/Linux với PHP có `pcntl` và `posix`; hướng dẫn browser Windows hiện có là entrypoint khác, chưa được gán kết quả của runner này. HTTP và CLI phải nhận **cùng** DB/profile/APP_KEY/APP_URL; không để test tự nạp `.env.testing` khác HTTP. [Runner portable](../scripts/browser-isolated.php) tạo private config snapshot và storage/artifacts riêng, guard database trước server, không phụ thuộc private wrapper local trong metadata:
+Chuẩn bị máy khác theo [operations](operations.md): lockfiles, database/account test biệt lập, native FK ON, build assets/PHP8.4 và browser/driver pinned qua private env. Runner isolated này chạy trên macOS/Linux với PHP có `pcntl` và `posix`; hướng dẫn browser Windows hiện có là entrypoint khác, chưa được gán kết quả của runner này. HTTP và CLI phải nhận **cùng** DB/APP_KEY/APP_URL; không để test tự nạp `.env.testing` khác HTTP. [Runner portable](../scripts/browser-isolated.php) tạo private config snapshot và storage/artifacts riêng, guard database trước server, không phụ thuộc private wrapper local trong metadata:
 
 ```sh
 scripts/php.sh scripts/browser-isolated.php --env="$CRM_BROWSER_ENV_FILE" --label=local-b19 --group=crm-b19
 ```
 
-`CRM_BROWSER_ENV_FILE` là đường dẫn tuyệt đối do người dựng máy cấp đến env riêng bên ngoài Git, có profile full/runtime true, isolated DB allowlist, APP_URL loopback đúng cổng trống và executable browser/driver của máy. Chạy `--help` để xem điều kiện; không dùng env dev hoặc credential của máy khác. Runner portable cuối đã chạy thật group crm-b19: **2/77 PASS**,33.484573s, matching Headless Shell/ChromeDriver153.0.8010.52, artifact `browser-b19-portable-final-shell153-junit.xml`;5 file công cụ/dependency không đổi trước/sau và hai cổng HTTP/driver đã đóng. HTTP và test dùng cùng private config snapshot. [Hướng dẫn runner](../scripts/browser-isolated.md) có điều kiện POSIX và kiểm cleanup;6 checks/12 assertions bằng child giả cũng PASS. Lượt2/77 trên CfT157 trước đó được giữ riêng, không cộng thành4test mới. Test tạo/teardown fixture không thay môi trường tích hợp giữ dữ liệu lâu dài.
+`CRM_BROWSER_ENV_FILE` là đường dẫn tuyệt đối do người dựng máy cấp đến env riêng bên ngoài Git, có runtime payments true, isolated DB allowlist, APP_URL loopback đúng cổng trống và executable browser/driver của máy. Chạy `--help` để xem điều kiện; không dùng env dev hoặc credential của máy khác. Runner portable cuối đã chạy thật group crm-b19: **2/77 PASS**,33.484573s, matching Headless Shell/ChromeDriver153.0.8010.52, artifact `browser-b19-portable-final-shell153-junit.xml`;5 file công cụ/dependency không đổi trước/sau và hai cổng HTTP/driver đã đóng. HTTP và test dùng cùng private config snapshot. [Hướng dẫn runner](../scripts/browser-isolated.md) có điều kiện POSIX và kiểm cleanup;6 checks/12 assertions bằng child giả cũng PASS. Lượt2/77 trên CfT157 trước đó được giữ riêng, không cộng thành4test mới. Test tạo/teardown fixture không thay môi trường tích hợp giữ dữ liệu lâu dài.
 
 ## Xác thực, quyền và hạn đọc
 
@@ -61,7 +61,7 @@ Lỗi chung có code/message/details/request_id; ghi `X-Request-ID` cùng operat
 
 ## Luồng tích hợp minh họa
 
-1. Đăng nhập, GET `/me`, chọn điểm từ sites được phép; tải ca hiện tại/kỳ và context. `CRM_SCHEMA_PROFILE` chọn module; mode của mỗi ca do server lưu, không lấy mode từ cấu hình app.
+1. Đăng nhập, GET `/me`, chọn điểm từ sites được phép; tải ca hiện tại/kỳ và context. Mọi module dùng schema chung; mode của mỗi ca do server lưu, không lấy mode từ cấu hình app.
 2. Kho cũ: mở STOCK_ONLY, nhận/bán/điều chuyển/kiểm kê/chốt. Core không có route tiền/SQL tiền. Full vẫn đọc lịch sử STOCK_ONLY.
 3. Chuyển sổ: POST `/receivable-cutovers` → freeze đúng ca/snapshot/version → POST `/opening-receivables` xác nhận0/dương → activate kỳ sau. Operations `payments.cutover.prepare|freeze|activate` có replay/lookup. Không tự suy nợ từ đơn legacy; UNKNOWN_PRE_CUTOVER giữ rõ nguồn chưa biết.
 4. GET `/shifts/opening-context?site_id=…`. BLOCKED hiển thị blocked_reason, không fallback STOCK_ONLY. CASH cần opening kể cả0; POST `/shifts/open` ghi ca/quỹ nguyên tử. Tập UUID nguồn là set canonical; đổi thứ tự không tạo lệnh khác. CASH result nested `cash_session`; version ngoài của ca, bên trong của quỹ. Lookup trả initial cash prefix, không thay bằng số dư sau cấp quỹ.

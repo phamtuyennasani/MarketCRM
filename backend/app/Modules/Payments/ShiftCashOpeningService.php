@@ -18,7 +18,7 @@ use App\Support\Commands\CommandContext;
 use App\Support\Errors\DomainError;
 use Illuminate\Validation\ValidationException;
 
-final class FullShiftCashOpening implements ShiftCashOpening
+final class ShiftCashOpeningService implements ShiftCashOpening
 {
     public function __construct(private OpenCashSession $opening, private CashAccess $access,
         private ShiftOpeningResultLookup $results, private CanonicalPayload $canonical) {}
@@ -77,7 +77,7 @@ final class FullShiftCashOpening implements ShiftCashOpening
     public function authorizeResult(User $actor, Shift $shift, array $result, CommandContext $context): void
     {
         if ($shift->operating_mode === 'STOCK_ONLY') {
-            app(NullShiftCashOpening::class)->authorizeResult($actor, $shift, $result, $context);
+            app(StockOnlyShiftOpening::class)->authorizeResult($actor, $shift, $result, $context);
 
             return;
         }

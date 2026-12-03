@@ -64,7 +64,7 @@
         @if($can('reports.view') && ($can('sales.view') || $can('stock.view')))
             <flux:sidebar.item icon="chart-bar" :href="route('crm.reports.show', $can('sales.view') ? 'dashboard' : 'stock')" :current="request()->routeIs('crm.reports.show','crm.reports.exports.download')" wire:navigate>Báo cáo hoạt động</flux:sidebar.item>
         @endif
-        @if(config('crm.schema_profile') === 'full' && $can('reports.view'))
+        @if($can('reports.view'))
             @php($financialKinds = app(\App\Livewire\Reports\Payments\ReportOptions::class)->kinds($actor))
             @if($financialKinds !== [])
                 <flux:sidebar.item icon="banknotes" :href="route('crm.reports.payments.show', array_search(array_key_first($financialKinds), \App\Modules\Reporting\Financial\Data\FinancialReportKinds::SLUGS, true))" :current="request()->routeIs('crm.reports.payments.*')" wire:navigate>Báo cáo tiền và công nợ</flux:sidebar.item>
@@ -72,7 +72,7 @@
         @endif
     </flux:sidebar.group>
 @endif
-@if(config('crm.schema_profile')==='full' && ($can('payments.view') || $can('cash.view') || $can('cash.handover') || $can('cash.remit')))
+@if($can('payments.view') || $can('cash.view') || $can('cash.handover') || $can('cash.remit'))
     <flux:sidebar.group heading="Công nợ và tiền mặt" class="mt-6 grid">
         @if($can('cash.view'))
         <flux:sidebar.item icon="scale" :href="route('crm.cash-counts.index')" :current="request()->routeIs('crm.cash-counts.*')" wire:navigate>Kiểm đếm quỹ</flux:sidebar.item>
@@ -100,6 +100,6 @@
         <flux:sidebar.item icon="document-magnifying-glass" :href="route('crm.audit.index')" :current="request()->routeIs('crm.audit.*')" wire:navigate>Nhật ký thao tác</flux:sidebar.item>
     </flux:sidebar.group>
 @endif
-@if(config('crm.schema_profile') === 'full' && $can('payments.cutover.manage'))
+@if($can('payments.cutover.manage'))
     <flux:sidebar.group heading="Chuyển sổ" class="mt-6 grid"><flux:sidebar.item icon="lock-closed" :href="route('crm.cutovers.index')" :current="request()->routeIs('crm.cutovers.*')" wire:navigate>Chuyển sổ tài chính</flux:sidebar.item></flux:sidebar.group>
 @endif

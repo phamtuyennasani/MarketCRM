@@ -256,7 +256,7 @@ class CutoverAndCashOpeningTest extends CutoverApiTestCase
             mkdir($directory, 0700, true);
         }
         $file = $directory.'/fixture.json';
-        file_put_contents($file, json_encode(['base_url' => config('app.url'), 'profile' => config('crm.schema_profile'), 'payments_enabled_http' => true,
+        file_put_contents($file, json_encode(['base_url' => config('app.url'), 'payments_enabled_http' => true,
             'site_ids' => [$this->site->id, $other->id], 'users' => [['role' => 'manager', 'id' => $this->actor->id, 'email' => $this->actor->email, 'password' => 'password'],
                 ['role' => 'physical_giver', 'id' => $giver->id, 'email' => $giver->email, 'password' => 'password']],
             'entrypoint' => self::class.'::test_actual_prepare_freeze_zero_and_positive_opening_activate_and_public_cash_open',

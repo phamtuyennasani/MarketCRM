@@ -9,7 +9,7 @@ use App\Models\Permission;
 use App\Models\ReceivableAdjustment;
 use App\Models\ReceivableEntry;
 use App\Models\RequestResult;
-use App\Modules\Payments\FullPaymentInformation;
+use App\Modules\Payments\PaymentInformationService;
 use App\Modules\Receivables\Actions\PostEntry;
 use App\Modules\Receivables\Actions\PostOpeningReceivable;
 use App\Modules\Receivables\Actions\PostReceivableAdjustment;
@@ -62,13 +62,13 @@ class OpeningReceivablesTest extends OpeningTestCase
 
     public function test_missing_account_and_explicit_not_initialized_are_unknown_until_verified(): void
     {
-        $info = app(FullPaymentInformation::class)->account($this->actor, $this->customer->id, $this->site->id);
+        $info = app(PaymentInformationService::class)->account($this->actor, $this->customer->id, $this->site->id);
         $this->assertNull($info['balance']);
         $this->assertSame(0, $info['version']);
         $this->assertSame(0, CustomerSiteAccount::count());
         $account = CustomerSiteAccount::query()->create(['customer_id' => $this->customer->id, 'site_id' => $this->site->id,
             'balance' => '0', 'last_sequence' => '0', 'version' => 1, 'initialization_status' => 'NOT_INITIALIZED']);
-        $this->assertNull(app(FullPaymentInformation::class)->account($this->actor, $this->customer->id, $this->site->id)['balance']);
+        $this->assertNull(app(PaymentInformationService::class)->account($this->actor, $this->customer->id, $this->site->id)['balance']);
         $this->assertSame('0', $account->balance);
         $this->assertSame([], app(ReconcileReceivablesQuery::class)->read());
     }

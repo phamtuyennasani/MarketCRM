@@ -22,7 +22,7 @@ try {
         throw new LogicException('Invalid explicit integration-worker mode.');
     }
     IsolatedApplication::boot($context['env_file'], $context['private_root'], $context['side']);
-    config(['crm.schema_profile' => $context['profile'], 'crm.test_hosts' => ['127.0.0.1', 'localhost']]);
+    config(['crm.test_hosts' => ['127.0.0.1', 'localhost']]);
     $connection = config('database.connections.mysql');
     $connection['host'] = $context['host'];
     config(['database.connections.lease_alias' => $connection]);

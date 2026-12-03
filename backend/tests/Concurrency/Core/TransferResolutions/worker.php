@@ -27,7 +27,6 @@ require dirname(__DIR__, 4).'/vendor/autoload.php';
 try {
     $configuration = json_decode(file_get_contents($argv[1]), true, flags: JSON_THROW_ON_ERROR);
     $role = $argv[2];
-    $profile = $configuration['schema_profile'];
     $scenario = $configuration['scenario'];
     $operations = [
         'create_then_normal' => ['CREATE_RETURN', 'NORMAL_RECEIPT'],
@@ -42,15 +41,9 @@ try {
     if (! in_array($profile, ['core', 'full'], true) || ! isset($operations[$scenario]) || ! in_array($role, ['a', 'b'], true)) {
         throw new RuntimeException('Invalid transfer worker profile/scenario/role.');
     }
-    putenv('CRM_SCHEMA_PROFILE='.$profile);
-    $_ENV['CRM_SCHEMA_PROFILE'] = $profile;
-    $_SERVER['CRM_SCHEMA_PROFILE'] = $profile;
     $app = require dirname(__DIR__, 4).'/bootstrap/app.php';
     $app->loadEnvironmentFrom('.env.testing');
     $app->make(Kernel::class)->bootstrap();
-    if (config('crm.schema_profile') !== $profile) {
-        throw new RuntimeException('Transfer worker schema profile differs; clear configuration cache.');
-    }
     config(['database.default' => 'mysql', 'database.connections.mysql' => $configuration['connection'],
         'database.connections.mysql_report' => $configuration['report_connection'],
         'crm.test_databases' => $configuration['test_databases'], 'crm.test_hosts' => $configuration['test_hosts']]);
@@ -145,7 +138,7 @@ try {
     $worker->record('command_finished', ['result' => isset($outcome['result']) ? 'committed' : 'rolled_back', 'monotonic_ns' => hrtime(true)]);
     file_put_contents($worker->directory.'/'.$role.'.result.json', json_encode([...$outcome, 'operation' => $operation,
         'connection_id' => $connectionId, 'process_id' => getmypid(), 'initial' => $initial, 'site_read' => $siteRead, 'contention' => $contention,
-        'request_claim_attempts' => $claims, 'schema_profile' => $profile, 'clock_now' => app(Clock::class)->now()->format('Y-m-d\\TH:i:s.uP'),
+        'request_claim_attempts' => $claims, 'clock_now' => app(Clock::class)->now()->format('Y-m-d\\TH:i:s.uP'),
         'transaction_level' => DB::transactionLevel(), 'isolation' => DB::selectOne('SELECT @@transaction_isolation AS value')->value], JSON_THROW_ON_ERROR));
 } catch (Throwable $error) {
     fwrite(STDERR, $error::class.': '.$error->getMessage().PHP_EOL);

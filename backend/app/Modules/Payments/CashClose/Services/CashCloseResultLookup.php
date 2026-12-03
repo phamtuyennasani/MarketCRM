@@ -14,7 +14,6 @@ use App\Models\User;
 use App\Modules\Identity\Access;
 use App\Modules\Inventory\Queries\ReadSnapshot;
 use App\Modules\Payments\CashClose\Support\CashCloseGuard as Guard;
-use App\Modules\Payments\PaymentRuntime;
 use App\Support\Commands\CanonicalPayload;
 use App\Support\Commands\CommandContext;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -26,13 +25,12 @@ final class CashCloseResultLookup
         'cash.handovers.create', 'cash.handovers.save', 'cash.handovers.send', 'cash.handovers.release',
         'cash.handovers.receive', 'cash.handovers.dispute', 'cash.handovers.resolve'];
 
-    public function __construct(private Access $access, private PaymentRuntime $runtime, private CashCountState $counts,
+    public function __construct(private Access $access, private CashCountState $counts,
         private CashHandoverState $handovers, private ReadSnapshot $snapshots, private CanonicalPayload $canonical) {}
 
     /** Before a reference is available, this checks only current site access; ownership is checked below. */
     public function authorize(User $actor, string $siteId, string $operation): void
     {
-        $this->runtime->assertFull();
         $permission = str_starts_with($operation, 'cash.counts.') ? 'cash.view'
             : ($operation === 'cash.handovers.resolve' ? 'cash.handover.resolve' : 'cash.handover');
         if (! $this->access->allows($actor, 'cash.view', $siteId) && ! $this->access->allows($actor, $permission, $siteId)) {

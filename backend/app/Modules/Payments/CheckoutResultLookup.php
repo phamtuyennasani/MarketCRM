@@ -15,7 +15,7 @@ use App\Support\Errors\DomainError;
 
 final class CheckoutResultLookup
 {
-    public function __construct(private PaymentRuntime $runtime, private CheckoutContextProvider $access, private PaymentSourceProof $proof) {}
+    public function __construct(private CheckoutContextProvider $access, private PaymentSourceProof $proof) {}
 
     /** Current read rights plus persisted typed source proof, never free-form result payload.
      * @param  array<string,mixed>  $result
@@ -24,7 +24,6 @@ final class CheckoutResultLookup
     public function read(User $actor, Sale $sale, RequestResult $request, array $result): array
     {
         $this->access->result($actor, $sale);
-        $this->runtime->assertFull();
         if ($request->actor_user_id !== $actor->id || $request->site_id !== $sale->site_id || $request->operation !== 'sales.post'
             || $request->result_reference !== $sale->id || $request->posted_at === null) {
             throw $this->missing();

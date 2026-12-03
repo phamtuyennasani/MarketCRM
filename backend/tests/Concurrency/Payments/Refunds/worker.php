@@ -40,7 +40,7 @@ try {
     $app->loadEnvironmentFrom('.env.testing');
     $app->make(Kernel::class)->bootstrap();
     config(['database.default' => 'mysql', 'database.connections.mysql' => $configuration['connection'],
-        'database.connections.mysql_report' => $configuration['report_connection'], 'crm.schema_profile' => 'full', 'payments.enabled' => true,
+        'database.connections.mysql_report' => $configuration['report_connection'], 'payments.enabled' => true,
         'crm.test_databases' => $configuration['test_databases'], 'crm.test_hosts' => $configuration['test_hosts']]);
     DB::purge('mysql');
     DB::purge('mysql_report');
@@ -196,7 +196,7 @@ try {
         'connection_id' => $connectionId, 'actor_id' => $actor->id, 'site_id' => $parameters['site_id'], 'action' => $specification['action'],
         'request_key' => $specification['key'] ?? null, 'initial' => $initial, 'after_site_lock' => $afterSite, 'final' => $state(),
         'contention' => $contention, 'snapshot_observed' => $snapshotObserved, 'claim_attempts' => $claimAttempts,
-        'mysql_failures' => $mysqlFailures, 'account_lock_orders' => $accountLockOrders, 'schema_profile' => config('crm.schema_profile'),
+        'mysql_failures' => $mysqlFailures, 'account_lock_orders' => $accountLockOrders,
         'clock_now' => app(Clock::class)->now()->format('Y-m-d\TH:i:s.uP'), 'worker_sha256' => hash_file('sha256', __FILE__),
         'isolation' => DB::selectOne('SELECT @@transaction_isolation AS value')->value,
         'transaction_level' => DB::transactionLevel(), 'report_transaction_level' => DB::connection('mysql_report')->transactionLevel(),

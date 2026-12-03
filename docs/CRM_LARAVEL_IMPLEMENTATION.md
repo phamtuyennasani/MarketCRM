@@ -92,27 +92,26 @@ CACHE_STORE=database
 QUEUE_CONNECTION=database
 FILESYSTEM_DISK=local
 MAIL_MAILER=log
-CRM_SCHEMA_PROFILE=core
 CRM_BUSINESS_TIMEZONE=Asia/Ho_Chi_Minh
 ```
 
 `config/app.php` dùng timezone UTC; biến business timezone chỉ phục vụ ngày nghiệp vụ và hiển thị. MySQL connection khai báo strict, InnoDB, utf8mb4, time_zone `+00:00`, isolation `READ COMMITTED`; connection báo cáo snapshot dùng `REPEATABLE READ` theo mục 3 của plan kỹ thuật. Kiểm tra các giá trị trên connection mới và worker dùng lại connection.
 
-`CRM_SCHEMA_PROFILE` có hai giá trị `core` và `full`. Nó chọn migration/module được nạp, **không thay thế** `operating_mode` lưu trên từng ca. Profile full vẫn phải đọc và xử lý lịch sử STOCK_ONLY. `.env.testing` dùng MySQL/database test và khóa ứng dụng riêng, mail/gateway fake; `phpunit.xml` không được ghi đè connection thành SQLite. Thêm `crm:assert-test-database` tại B01: so environment, host/database allowlist và `SELECT DATABASE()` của connection thực tế, fail trước lệnh reset schema nếu sai. Không log mật khẩu.
+Ứng dụng dùng một schema đầy đủ, không có `CRM_SCHEMA_PROFILE`. Provider luôn nạp migration nền/kho và tài chính; `operating_mode` là trạng thái nghiệp vụ lưu trên ca, lịch sử STOCK_ONLY vẫn giữ nguyên. `CRM_PAYMENTS_ENABLED` mặc định true, có thể tạm dừng lệnh ghi tiền bằng false. Database test/browser và khóa ứng dụng phải riêng; guard so environment, host/database allowlist và `SELECT DATABASE()` thực trước reset. Không dùng SQLite hoặc log credential.
 
 ### 1.3 Chuẩn hóa source trước migration đầu tiên
 
 | File/nhóm file | Việc phải code ở B01 |
 |---|---|
-| `database/migrations/core/` | Đưa migration nền users/cache/jobs/sessions/Sanctum vào core, không để bản trùng ở thư mục cha. Bổ sung identity/catalog theo B03; chưa tạo payments |
+| `database/migrations/core/` | Đưa migration nền users/cache/jobs/sessions/Sanctum vào core, không để bản trùng ở thư mục cha. Bổ sung identity/catalog theo B03; giữ lịch sử migration nền; payments nằm ở thư mục nghiệp vụ riêng |
 | `app/Models/User.php` và các migration liên quan | UUID CHAR(36)/ascii_bin cho khóa nghiệp vụ; sửa `sessions.user_id`, tokenable_id và mọi FK user cùng kiểu. Session ID vẫn là ID phiên chuỗi của Laravel; queue/cache giữ kiểu framework cần. Không đổi mù quáng mọi ID framework thành UUID |
-| `app/Providers/DomainServiceProvider.php`, `bootstrap/providers.php` | Đăng ký provider; `loadMigrationsFrom` core, thêm payments khi profile full. Đăng ký action/query/handler theo module; core không truy vấn bảng tiền chưa tồn tại |
+| `app/Providers/DomainServiceProvider.php`, `bootstrap/providers.php` | Đăng ký provider; `loadMigrationsFrom` luôn nạp cả core và payments. Đăng ký service/action/query/handler thật cho toàn ứng dụng |
 | `bootstrap/app.php` | Route web/API, middleware kiểm tra tài khoản hoạt động và scope, chuẩn hóa exception JSON, request ID. Prefix API cuối cùng đúng `/api/v1`, không lặp `/api/api/v1` |
 | `routes/web.php`, `routes/crm.php`, `routes/api.php` | Web auth qua session/CSRF; API token qua Sanctum. Nạp crm.php đúng một lần dưới web middleware; route và action đều có kiểm tra quyền |
 | `config/fortify.php` và view auth | Tắt tự đăng ký công khai, giữ đăng nhập/đăng xuất và đổi mật khẩu; account do admin tạo. Nếu giữ reset password thì phải cấu hình mail và test được; local dùng log |
 | `config/filesystems.php` | Disk private cho chứng từ; route xem/download qua Policy. Không đặt ảnh chứng từ trong public hoặc công khai bằng storage:link |
 | `config/queue.php`, `routes/console.php` | Database queue, job chỉ dispatch sau commit; scheduler chạy lệnh recovery/reminder khi module tương ứng đã có. Queue không phải nguồn duy nhất của outbox |
-| `tests/TestCase.php`, `tests/Support/`, `phpunit.xml` | Profile core/full, database guard, fixture và suite theo mục 5. Phân biệt test transaction thường với concurrency/browser |
+| `tests/TestCase.php`, `tests/Support/`, `phpunit.xml` | Schema chung, database guard, fixture và suite theo mục 5. Phân biệt test transaction thường với concurrency/browser |
 | `.github/workflows/backend.yml` tại gốc repo | Working directory backend, PHP/Node/MySQL đã khóa, build assets, test core và sau B13 thêm full, lưu log lỗi/screenshot test |
 
 Quan hệ UUID phải đồng bộ cả factory, auth action và model cast. FK/cột sinh/DECIMAL tuân theo plan kỹ thuật, không dựa vào mặc định `foreignId()` bigint. Các bảng framework không có khóa nghiệp vụ UUID được ghi ngoại lệ rõ trong docs/database.md.
@@ -121,8 +120,8 @@ Sau khi hoàn thành bảng trên và xác minh DB dev riêng, chạy:
 
 ```sh
 php artisan config:clear
-php artisan migrate --path=database/migrations/core
-php artisan migrate:status --path=database/migrations/core
+php artisan migrate
+php artisan migrate:status
 php artisan route:list
 php artisan test tests/Feature/Core/Bootstrap
 vendor/bin/pint --test
@@ -349,7 +348,7 @@ Job định giá đọc đúng cost version, recovery quét yêu cầu pending. 
 | `/crm/payments/collect-debt` / `Payments/CollectDebtForm` | Khách/điểm, dư nợ hiện tại, tiền đưa, phần thu nợ/tiền thừa/giữ lại, version; Preview/Xác nhận | PreviewDebtCollection/CollectDebt; không có dòng hàng/sale_id, không tạo doanh thu hay kho |
 | `/crm/payment-receipts`, `/{receipt}` / `Payments/Receipts/Index`, `Show` | Loại CHECKOUT/DEBT_COLLECTION, khách, người thu, ca, tiền đưa/thừa/giữ lại, cấu phần, nguồn đơn nếu có; link sửa | Phiếu gốc bất biến, các cấu phần cộng đúng tiền giữ lại. Thu tại mua và số dư hiện tại hiển thị riêng |
 
-Màn bán ở mục 4.4 được mở rộng tại B14. Schema payments chỉ bắt đầu sau G-KHO, đăng ký provider/routes/navigation theo profile full; chuyển mode chỉ áp dụng ca mới đủ điều kiện, không đổi ngược lịch sử.
+Màn bán ở mục 4.4 được mở rộng tại B14. Schema payments đã triển khai sau G-KHO; provider/routes/navigation luôn được đăng ký; chuyển mode chỉ áp dụng ca mới đủ điều kiện, không đổi ngược lịch sử.
 
 Fund/Open session trả số dư quỹ nên yêu cầu cash.view hiện tại; write còn phải có quyền tương ứng. Replay/lookup không cần giữ quyền write hoặc ca ACTIVE, nhưng vẫn cần quyền read/scope hiện tại. Xác nhận nguồn thực nhận chỉ trả biên nhận của chính lệnh nên cho cash.view hoặc quyền xác nhận nguồn còn hiệu lực. Audit tiền kiểm thêm quyền tài chính theo nguồn; quyền quản trị và quyền xem kho không tự mở before/after chứa tiền.
 
@@ -406,7 +405,7 @@ Chọn PHPUnit cho backend/Livewire và Laravel Dusk cho luồng browser. Dusk c
 | Browser | `tests/Browser/Core/`, `tests/Browser/Payments/` | Click/nhập/xác nhận/đọc lại trên CRM, selector ổn định `dusk`, JS/network lỗi và ảnh bằng chứng |
 | Upgrade/recovery | `tests/Feature/Core/Recovery/`, `tests/Feature/Payments/Upgrade/` | Clean migration, thêm payments vào dữ liệu core, backfill chạy lại, restore DB/ảnh và đối chiếu |
 
-`phpunit.xml` định nghĩa đúng 5 suite trong plan kỹ thuật, không lẫn `tests/Browser`; Dusk dùng cấu hình browser riêng. `CoreTestCase` và `PaymentsTestCase` chọn migration profile, xử lý RefreshDatabase theo cùng profile. Không giữ trạng thái đã migrate của profile core rồi tái dùng cho full trong cùng process. Core-only phải chạy thật trên schema không có bảng payments; test full cũng chạy lại Core để phát hiện phụ thuộc sai.
+`phpunit.xml` định nghĩa 5 suite, không lẫn `tests/Browser`; Dusk dùng cấu hình riêng. Mọi suite chạy trên cùng schema đầy đủ. Cache migration theo danh tính database vật lý và generation DDL, không có selector profile. Fixture lịch sử chỉ nạp schema kho cũ trong subprocess riêng để kiểm chứng nâng cấp giữ dữ liệu; đây không phải chế độ ứng dụng hiện hành.
 
 Guard kiểm tra database trước mọi reset, kể cả trong trait/hook setUp của browser và concurrency; không chỉ trước lệnh CLI. Mỗi CI job có database riêng. Concurrency dọn fixture sau khi các process kết thúc, không dùng transaction bao ngoài của RefreshDatabase khiến fixture bị ẩn. Không chạy song song các suite vào cùng database nếu chưa có cơ chế tách database cho từng worker.
 
@@ -453,10 +452,9 @@ WEB01–WEB08 và các AC/NT áp dụng là đầu vào G-KHO. WEB01–WEB12 cù
 K1/K2 trong plan kỹ thuật là lệnh theo từng bước. Bổ sung file test Livewire vào suite module để K1 chạy cả API/action/form. Khi lệnh `crm:assert-test-database` đã được viết ở B01, job core chạy trong backend với `.env.testing` và credential của DB test:
 
 ```sh
-export CRM_SCHEMA_PROFILE=core
-php artisan config:clear
+export php artisan config:clear
 php artisan crm:assert-test-database --env=testing
-php artisan migrate --path=database/migrations/core --env=testing
+php artisan migrate --env=testing
 php artisan test --testsuite=Unit
 php artisan test --testsuite=Core
 php artisan test --testsuite=CoreConcurrency
@@ -465,11 +463,11 @@ npm ci
 npm run build
 ```
 
-Từ B13, job full dùng database thử riêng, đặt `CRM_SCHEMA_PROFILE=full`, migrate core rồi payments và chạy lại Unit/Core/CoreConcurrency, sau đó Payments/PaymentsConcurrency. `.env.testing` và phpunit.xml phải cho profile từ job có hiệu lực; thêm smoke assertion profile/schema để không chạy nhầm. Không coi exit code 0 với 0 test là đạt.
+Workflow hiện chỉ chạy thủ công (`workflow_dispatch`), tạm bỏ trigger commit/push/PR theo yêu cầu ngày04/12/2026. Một job backend chạy Unit/Core/CoreConcurrency/Payments/PaymentsConcurrency trên schema chung; job browser dùng database riêng. Không tính exit0 với 0 test là đạt.
 
 B01 đã kiểm chứng Laravel 13 yêu cầu chạy Dusk qua PHPUnit trực tiếp; lệnh Artisan chuyển tiếp `--group` bị từ chối ở bộ thư viện đã khóa. Dùng `bash scripts/browser-test.sh crm-core` hoặc `crm-payments` để chuẩn bị đúng môi trường. Trên Windows dùng `scripts/browser-test.ps1 -Group crm-core` với PHP 8.4 qua `CRM_PHP_BINARY`; xem [hướng dẫn Windows](operations.md#chạy-kiểm-thử-trên-windows). Cả hai script giữ database browser riêng và không gọi vào server dev.
 
-Dusk chạy ở checkout/workdir kiểm thử riêng với `.env` chỉ trỏ `marketcrm_browser_test`, APP_ENV=testing, APP_URL `http://127.0.0.1:8001`, profile core hoặc full tương ứng job, mail/gateway fake và storage ảnh thử riêng. Nếu dùng `.env.dusk.local`, tách cả web server/process khỏi phiên dev vì Dusk có cơ chế thay file môi trường tạm thời. API và process chạy browser phải nhìn cùng database test; có assertion tên DB trước seed/reset. [Dusk environment](https://laravel.com/docs/13.x/dusk#environment-handling)
+Dusk chạy ở checkout/workdir kiểm thử riêng với `.env` chỉ trỏ `marketcrm_browser_test`, APP_ENV=testing, APP_URL `http://127.0.0.1:8001`, mail/gateway fake và storage ảnh thử riêng. Nếu dùng `.env.dusk.local`, tách cả web server/process khỏi phiên dev vì Dusk có cơ chế thay file môi trường tạm thời. API và process chạy browser phải nhìn cùng database test; có assertion tên DB trước seed/reset. [Dusk environment](https://laravel.com/docs/13.x/dusk#environment-handling)
 
 Trong checkout browser, build assets, xác minh database rồi khởi động HTTP server ở terminal A. Terminal B chạy Dusk. Gắn group `crm-core`/`crm-payments` bằng metadata PHPUnit cho test tương ứng; group không có test phải báo chưa triển khai.
 
@@ -493,7 +491,7 @@ php vendor/bin/phpunit --configuration=phpunit.dusk.xml --group=crm-core
 php vendor/bin/phpunit --configuration=phpunit.dusk.xml --group=crm-payments
 ```
 
-Chỉ chạy group payments ở profile full khi test đã có. Worker thật chỉ bật trong ca kiểm thử cần chứng minh queue/outbox; các ca dùng fake phải ghi rõ. Test lost-response có điểm gây lỗi nằm ngoài transaction sau commit hoặc proxy test; chỉ hoạt động ở môi trường test, không thêm endpoint gây lỗi công khai.
+Các test payments chạy cùng schema với test kho. Worker thật chỉ bật trong ca kiểm thử cần chứng minh queue/outbox; các ca dùng fake phải ghi rõ. Test lost-response có điểm gây lỗi nằm ngoài transaction sau commit hoặc proxy test; chỉ hoạt động ở môi trường test, không thêm endpoint gây lỗi công khai.
 
 | Job CI | Khi bắt đầu | Yêu cầu đạt |
 |---|---|---|
@@ -504,7 +502,7 @@ Chỉ chạy group payments ở profile full khi test đã có. Worker thật ch
 | Browser full | B14–B19 | WEB09–12 và hồi quy core bị ảnh hưởng; B19 chạy toàn bộ |
 | Restore/reconcile | B12/B19 | Restore bản sao/ảnh vào môi trường riêng, đối chiếu inventory/nợ/quỹ và mở chứng từ lại được |
 
-Mỗi lần nghiệm thu ghi revision, profile, phiên bản MySQL/PHP/browser, số test/assertion, exit code, nguồn fixture, lệnh đối chiếu và screenshot khi cần. Kiểm tra UI thủ công bằng vai trò admin/trưởng điểm/nhân viên, bàn phím/tab/focus, lỗi từng dòng, trình duyệt ở ba kích thước mục 3.1; kiểm tra bộ lọc/export không sai quyền. Có lỗi JS/HTTP 500, lệch sổ, lọt quyền hoặc luồng người dùng không hoàn thành thì chưa đạt.
+Mỗi lần nghiệm thu ghi revision, danh tính database, phiên bản MySQL/PHP/browser, số test/assertion, exit code, nguồn fixture, lệnh đối chiếu và screenshot khi cần. Kiểm tra UI thủ công bằng vai trò admin/trưởng điểm/nhân viên, bàn phím/tab/focus, lỗi từng dòng, trình duyệt ở ba kích thước mục 3.1; kiểm tra bộ lọc/export không sai quyền. Có lỗi JS/HTTP 500, lệch sổ, lọt quyền hoặc luồng người dùng không hoàn thành thì chưa đạt.
 
 ## 6. Tra cứu nhanh khi giao AI coding từng bước
 
@@ -522,7 +520,7 @@ Mỗi lần nghiệm thu ghi revision, profile, phiên bản MySQL/PHP/browser, 
 | B10 | Mục 4.7, WEB07 | Trả nguồn và đối soát hai đầu có version |
 | B11 | Mục 4.8, WEB08 | Giá vốn, báo cáo/CSV, reminder và audit |
 | B12 | Mục 5, G-KHO | 73 phần CRM/API, browser kho và restore |
-| B13 | Mục 4.9 | Nợ đầu/READY, nguồn quỹ, profile full; core vẫn chạy |
+| B13 | Mục 4.9 | Nợ đầu/READY, nguồn quỹ; toàn bộ module chạy trên schema chung |
 | B14 | Mục 4.4/4.9, WEB09 | Thu độc lập và checkout cùng PostSale |
 | B15 | Mục 4.10 | Preview/yêu cầu/duyệt sửa, kỳ gốc và kỳ xử lý |
 | B16 | Mục 4.11, WEB10 | Duyệt F/C, giữ tiền bằng intent, chi thực một lần |

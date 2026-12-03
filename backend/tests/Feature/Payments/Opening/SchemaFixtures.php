@@ -11,6 +11,7 @@ use App\Models\User;
 use Closure;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
 /** Raw rows intentionally exercise physical constraints, not action policies. */
@@ -26,7 +27,7 @@ trait SchemaFixtures
 
     protected function schemaFixture(): void
     {
-        $this->assertSame('full', config('crm.schema_profile'), 'M08 tests require an isolated full-profile database.');
+        $this->assertTrue(Schema::hasTable('customer_site_accounts'));
         $this->actor = User::factory()->create();
         $this->site = Site::factory()->create();
         $this->customer = Customer::factory()->create();

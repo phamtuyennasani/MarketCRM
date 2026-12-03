@@ -102,11 +102,11 @@ final class SaleQuery
     {
         return $this->snapshot->run(function () use ($actor, $id): array {
             $result = $this->resource->make($actor, Sale::on('mysql_report')->with(['site', 'shift', 'period', 'seller'])->findOrFail($id));
-            if (config('crm.schema_profile') === 'full' && ($result['receipt_id'] ?? null) !== null
+            if (($result['receipt_id'] ?? null) !== null
                 && $this->access->allows($actor, 'payments.view', $result['site_id'])) {
                 $result['settlement'] = app(SettlementCorrectionQuery::class)->receiptInSnapshot($actor, $result['receipt_id']);
             }
-            if (config('crm.schema_profile') === 'full' && $this->access->allows($actor, 'payments.view', $result['site_id'])) {
+            if ($this->access->allows($actor, 'payments.view', $result['site_id'])) {
                 $financial = [];
                 foreach (ReturnFinancialResolution::on('mysql_report')->where('sale_id', $id)->where('site_id', $result['site_id'])->orderBy('id')->get(['id']) as $resolution) {
                     $entry = app(RefundQuery::class)->resolutionInSnapshot($actor, $resolution->id);

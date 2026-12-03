@@ -13,7 +13,6 @@ use App\Modules\Payments\Cutover\Data\ActivateCutoverData;
 use App\Modules\Payments\Cutover\Data\FreezeLegacyData;
 use App\Modules\Payments\Cutover\Data\PrepareCutoverData;
 use App\Modules\Payments\Cutover\Queries\CutoverQuery;
-use App\Modules\Payments\PaymentRuntime;
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Validator;
@@ -54,7 +53,6 @@ class Form extends FinancialCommandForm
 
     protected function assertReadAccess(): void
     {
-        app(PaymentRuntime::class)->assertFull();
         app(Access::class)->authorize(auth()->user(), 'payments.cutover.manage', $this->siteId);
     }
 

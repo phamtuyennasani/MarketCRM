@@ -104,7 +104,7 @@ final class StockCountData
      */
     public static function close(array $input): array
     {
-        $cashFields = config('crm.schema_profile') === 'full' ? ['cash_count_id', 'cash_count_version'] : [];
+        $cashFields = ['cash_count_id', 'cash_count_version'];
         self::allow($input, ['stock_count_id', 'stock_count_version', 'version', ...$cashFields]);
         $data = Validator::make($input, ['stock_count_id' => ['required', 'uuid'],
             'stock_count_version' => ['required', 'integer', 'min:1'], 'version' => ['required', 'integer', 'min:1'],

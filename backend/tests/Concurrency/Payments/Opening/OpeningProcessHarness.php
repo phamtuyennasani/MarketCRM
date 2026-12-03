@@ -17,7 +17,7 @@ final class OpeningProcessHarness
     public function run(array $parameters): array
     {
         app(TestDatabaseGuard::class)->assertSafe();
-        if (config('crm.schema_profile') !== 'full' || DB::transactionLevel() !== 0) {
+        if (DB::transactionLevel() !== 0) {
             throw new RuntimeException('Financial races require full-profile committed fixtures.');
         }
         $directory = sys_get_temp_dir().'/marketcrm-opening-'.bin2hex(random_bytes(12));
@@ -34,7 +34,7 @@ final class OpeningProcessHarness
             chmod($configuration, 0600);
             foreach (['a', 'b'] as $role) {
                 $process = new Process([PHP_BINARY, __DIR__.'/worker.php', $configuration, $role], base_path(),
-                    ['APP_ENV' => 'testing', 'CRM_SCHEMA_PROFILE' => 'full'], timeout: 90);
+                    ['APP_ENV' => 'testing'], timeout: 90);
                 $process->start();
                 $processes[$role] = $process;
             }

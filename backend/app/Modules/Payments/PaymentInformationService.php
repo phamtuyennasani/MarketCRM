@@ -12,13 +12,13 @@ use App\Support\Decimal\Money;
 use App\Support\Errors\DomainError;
 use LogicException;
 
-final class FullPaymentInformation implements PaymentInformation
+final class PaymentInformationService implements PaymentInformation
 {
-    public function __construct(private PaymentRuntime $runtime, private Access $access) {}
+    public function __construct(private Access $access) {}
 
     public function saleStatus(Sale $sale, ?User $actor = null): string
     {
-        if (config('crm.schema_profile') !== 'full' || $sale->shift->operating_mode === 'STOCK_ONLY') {
+        if ($sale->shift->operating_mode === 'STOCK_ONLY') {
             return 'UNKNOWN_PRE_CUTOVER';
         }
         if ($actor === null) {
@@ -35,7 +35,6 @@ final class FullPaymentInformation implements PaymentInformation
             return ['payment_status' => 'UNKNOWN_PRE_CUTOVER', 'payment_status_at_checkout' => 'UNKNOWN_PRE_CUTOVER',
                 'paid_at_checkout' => null, 'debt_added_at_checkout' => null, 'snapshot_id' => null, 'receipt_id' => null];
         }
-        $this->runtime->assertFull();
         $this->access->authorize($actor, 'payments.view', $sale->site_id);
         $snapshot = SaleSettlementSnapshot::on($sale->getConnectionName())->where('sale_id', $sale->id)->first();
         if (! $snapshot || $snapshot->status !== 'POSTED' || $snapshot->site_id !== $sale->site_id
@@ -57,7 +56,6 @@ final class FullPaymentInformation implements PaymentInformation
 
     public function account(User $actor, string $customerId, string $siteId): array
     {
-        $this->runtime->assertFull();
         $this->access->authorize($actor, 'payments.view', $siteId);
         $account = CustomerSiteAccount::query()->where('customer_id', $customerId)->where('site_id', $siteId)->first();
 

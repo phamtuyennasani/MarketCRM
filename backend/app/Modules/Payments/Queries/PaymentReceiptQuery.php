@@ -13,7 +13,6 @@ use App\Models\User;
 use App\Modules\Identity\Access;
 use App\Modules\Inventory\Queries\ReadSnapshot;
 use App\Modules\Payments\Corrections\Queries\SettlementCorrectionQuery;
-use App\Modules\Payments\PaymentRuntime;
 use App\Support\Errors\DomainError;
 use App\Support\Http\PageParameters;
 use Illuminate\Database\Eloquent\Collection;
@@ -23,7 +22,7 @@ use Illuminate\Validation\ValidationException;
 
 final class PaymentReceiptQuery
 {
-    public function __construct(private PaymentRuntime $runtime, private Access $access, private ReadSnapshot $snapshots, private SettlementCorrectionQuery $corrections) {}
+    public function __construct(private Access $access, private ReadSnapshot $snapshots, private SettlementCorrectionQuery $corrections) {}
 
     /** @param array<string,mixed> $input
      * @param  list<string>|null  $siteIds
@@ -31,7 +30,6 @@ final class PaymentReceiptQuery
      */
     public function listing(User $actor, array $input, ?array $siteIds = null): array
     {
-        $this->runtime->assertFull();
         if (array_diff(array_keys($input), ['site_id', 'kind', 'page', 'per_page']) !== []) {
             throw ValidationException::withMessages(['filters' => 'Bộ lọc phiếu thu không được hỗ trợ.']);
         }
@@ -67,7 +65,6 @@ final class PaymentReceiptQuery
     /** @return array<string,mixed> */
     public function show(User $actor, string $receiptId): array
     {
-        $this->runtime->assertFull();
 
         return $this->snapshots->run(function () use ($actor, $receiptId): array {
             // Resolve only the immutable scope before permission checks; do not

@@ -15,7 +15,6 @@ use App\Models\User;
 use App\Modules\Identity\Access;
 use App\Modules\Inventory\Queries\ReadSnapshot;
 use App\Modules\Payments\Cutover\Services\CutoverState;
-use App\Modules\Payments\PaymentRuntime;
 use App\Support\Http\PageParameters;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
@@ -23,7 +22,7 @@ use Illuminate\Validation\ValidationException;
 
 final class CutoverQuery
 {
-    public function __construct(private Access $access, private PaymentRuntime $runtime, private ReadSnapshot $snapshots, private CutoverState $state) {}
+    public function __construct(private Access $access, private ReadSnapshot $snapshots, private CutoverState $state) {}
 
     /** @param array<string,mixed> $input
      * @return array<string,mixed>
@@ -44,7 +43,6 @@ final class CutoverQuery
      */
     public function listing(User $actor, array $filters, PageParameters $page, ?array $siteIds = null): array
     {
-        $this->runtime->assertFull();
         $siteIds ??= [$filters['site_id']];
         $this->access->authorizeSites($actor, 'payments.cutover.manage', $siteIds);
 
@@ -67,7 +65,6 @@ final class CutoverQuery
     /** @return array<string,mixed> */
     public function show(User $actor, string $id): array
     {
-        $this->runtime->assertFull();
 
         return $this->snapshots->run(function () use ($actor, $id): array {
             $batch = ReceivableCutoverBatch::on('mysql_report')->whereKey($id)->firstOrFail();
@@ -98,7 +95,6 @@ final class CutoverQuery
 
     private function authorize(User $actor, string $siteId): void
     {
-        $this->runtime->assertFull();
         $this->access->authorize($actor, 'payments.cutover.manage', $siteId);
     }
 

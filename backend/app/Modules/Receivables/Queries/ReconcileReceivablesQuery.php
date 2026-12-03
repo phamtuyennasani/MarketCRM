@@ -17,7 +17,6 @@ use App\Models\SettlementCorrection;
 use App\Models\Shift;
 use App\Modules\Inventory\Queries\ReadSnapshot;
 use App\Modules\Payments\Corrections\Services\EffectiveReceiptState;
-use App\Modules\Payments\PaymentRuntime;
 use App\Modules\Payments\Refunds\Services\ReturnFinancialState;
 use App\Modules\Payments\Sources\PaymentSourceProof;
 use App\Support\Commands\CanonicalPayload;
@@ -30,13 +29,12 @@ use OverflowException;
 
 final class ReconcileReceivablesQuery
 {
-    public function __construct(private PaymentRuntime $runtime, private ReadSnapshot $snapshots, private CanonicalPayload $payloads,
+    public function __construct(private ReadSnapshot $snapshots, private CanonicalPayload $payloads,
         private PaymentSourceProof $payments, private EffectiveReceiptState $corrections, private ReturnFinancialState $returns) {}
 
     /** @return list<array{document_id:string,reason:string}> */
     public function read(): array
     {
-        $this->runtime->assertFull();
 
         return $this->snapshots->run(fn (Connection $connection): array => $this->inSnapshot($connection));
     }
@@ -46,7 +44,6 @@ final class ReconcileReceivablesQuery
      */
     public function inSnapshot(Connection $connection, ?string $siteId = null): array
     {
-        $this->runtime->assertFull();
         if ($connection->transactionLevel() < 1) {
             throw new \LogicException('Receivable proof requires an existing transaction.');
         }

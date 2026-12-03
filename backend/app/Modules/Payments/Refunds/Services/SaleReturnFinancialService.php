@@ -29,7 +29,7 @@ use App\Support\Commands\CommandContext;
 use App\Support\Errors\DomainError;
 use Illuminate\Support\Facades\DB;
 
-final class FullSaleReturnFinancialBridge implements SaleReturnFinancialBridge
+final class SaleReturnFinancialService implements SaleReturnFinancialBridge
 {
     public function __construct(private Access $access, private RefundContexts $contexts, private ReadSnapshot $snapshots,
         private EffectiveReceiptState $receipts, private PaymentSourceProof $payments,

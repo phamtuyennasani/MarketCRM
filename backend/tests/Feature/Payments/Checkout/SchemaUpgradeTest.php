@@ -27,7 +27,6 @@ class SchemaUpgradeTest extends TestCase
     /** Physical B13 checkpoint, using full bootstrap metadata without pretending M09 is installed. */
     private function m08Checkpoint(): array
     {
-        $this->assertSame('full', config('crm.schema_profile'));
         app(TestDatabaseGuard::class)->assertSafe();
         TestSandboxLease::acquire();
         TestSchemaLifecycle::assertOutsideTransaction(DB::connection());

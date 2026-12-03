@@ -33,9 +33,6 @@ final class OwnedIsolatedApplication
         Storage::forgetDisk('local');
         app(TestDatabaseGuard::class)->assertSafe();
         (new RestoreGuard)->identity(DB::connection()->getPdo(), $config, $side);
-        if (config('crm.schema_profile') !== $config->values['profile']) {
-            throw new BackupFailure('BR01', 2, 'Owned restored application profile differs.');
-        }
 
         return $app;
     }
@@ -43,8 +40,8 @@ final class OwnedIsolatedApplication
     /** @return array<string,string> */
     public static function environment(BackupConfig $config, string $side): array
     {
-        if (! in_array($config->values['profile'], ['core', 'full'], true) || ! in_array($side, ['source', 'target'], true)) {
-            throw new BackupFailure('BR01', 2, 'Bootstrap requires an explicit owned schema profile.');
+        if (! in_array($side, ['source', 'target'], true)) {
+            throw new BackupFailure('BR01', 2, 'Bootstrap requires an owned source or target.');
         }
         $env = $config->environment($side);
         foreach (['APP_ENV' => 'testing', 'PUSH_GATEWAY' => 'disabled', 'SESSION_DRIVER' => 'array', 'CACHE_STORE' => 'array', 'MAIL_MAILER' => 'log',
@@ -63,7 +60,7 @@ final class OwnedIsolatedApplication
             }
         }
 
-        return [...$env, 'CRM_SCHEMA_PROFILE' => $config->values['profile'], 'CRM_TEST_DATABASES' => $config->values[$side]['database']['name'],
+        return [...$env, 'CRM_TEST_DATABASES' => $config->values[$side]['database']['name'],
             'CRM_TEST_HOSTS' => $config->values[$side]['database']['host'], 'DB_URL' => '', 'DB_SOCKET' => ''];
     }
 }

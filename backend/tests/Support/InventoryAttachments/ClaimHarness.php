@@ -16,9 +16,8 @@ final class ClaimHarness
     public function run(string $scenario, string $runId, array $parameters, array $expectedExitCodes = []): array
     {
         app(TestDatabaseGuard::class)->assertSafe();
-        $profile = config('crm.schema_profile');
-        if (DB::transactionLevel() !== 0 || ! in_array($profile, ['core', 'full'], true)) {
-            throw new RuntimeException('Concurrency tests require a valid schema profile and committed fixtures.');
+        if (DB::transactionLevel() !== 0) {
+            throw new RuntimeException('Concurrency tests require committed fixtures.');
         }
 
         $directory = sys_get_temp_dir().'/marketcrm-image-claims-'.bin2hex(random_bytes(12));
@@ -33,7 +32,6 @@ final class ClaimHarness
                 'scenario' => $scenario,
                 'run_id' => $runId,
                 'parameters' => $parameters,
-                'schema_profile' => $profile,
                 'connection' => DB::connection()->getConfig(),
                 'test_databases' => config('crm.test_databases'),
                 'test_hosts' => config('crm.test_hosts'),
@@ -44,7 +42,7 @@ final class ClaimHarness
                 $process = new Process(
                     [PHP_BINARY, __DIR__.'/worker.php', $configuration, $role],
                     base_path(),
-                    ['APP_ENV' => 'testing', 'CRM_SCHEMA_PROFILE' => $profile],
+                    ['APP_ENV' => 'testing'],
                     timeout: 25,
                 );
                 $process->start();

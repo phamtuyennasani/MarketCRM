@@ -144,7 +144,7 @@ final class CashHandoverSourceResolver implements SourceResolver
      */
     private function mayRead(User $actor, array $ref, array $sites): bool
     {
-        if (config('crm.schema_profile') !== 'full' || ! is_string($ref['id'] ?? null) || ! Str::isUuid($ref['id'])) {
+        if (! is_string($ref['id'] ?? null) || ! Str::isUuid($ref['id'])) {
             return false;
         }
         $source = match ($this->type) {

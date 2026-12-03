@@ -20,12 +20,9 @@ try {
     $role = $argv[2];
     $scenario = $config['scenario'];
     $parameters = $config['parameters'];
-    if (! in_array($role, ['a', 'b'], true) || ! in_array($scenario, ['price', 'same_request', 'old_version', 'expired_lease'], true) || ! in_array($config['schema_profile'], ['core', 'full'], true)) {
+    if (! in_array($role, ['a', 'b'], true) || ! in_array($scenario, ['price', 'same_request', 'old_version', 'expired_lease'], true)) {
         throw new RuntimeException('Invalid valuation worker intent.');
     }
-    putenv('CRM_SCHEMA_PROFILE='.$config['schema_profile']);
-    $_ENV['CRM_SCHEMA_PROFILE'] = $config['schema_profile'];
-    $_SERVER['CRM_SCHEMA_PROFILE'] = $config['schema_profile'];
     $app = require dirname(__DIR__, 4).'/bootstrap/app.php';
     $app->loadEnvironmentFrom('.env.testing');
     $app->make(Kernel::class)->bootstrap();
@@ -111,7 +108,7 @@ try {
     if ($role === 'b' && in_array($scenario, ['old_version', 'expired_lease'], true)) {
         $worker->signal('b_finished');
     }
-    file_put_contents($worker->directory.'/'.$role.'.result.json', json_encode([...$outcome, 'pid' => getmypid(), 'connection_id' => $connection, 'schema_profile' => config('crm.schema_profile'),
+    file_put_contents($worker->directory.'/'.$role.'.result.json', json_encode([...$outcome, 'pid' => getmypid(), 'connection_id' => $connection,
         'isolation' => DB::selectOne('SELECT @@transaction_isolation AS value')->value, 'transaction_level' => DB::transactionLevel(),
         'initial' => $initial, 'contention' => $contention], JSON_THROW_ON_ERROR));
 } catch (Throwable $error) {

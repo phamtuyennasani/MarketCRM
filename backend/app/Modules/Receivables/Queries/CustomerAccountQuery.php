@@ -14,7 +14,6 @@ use App\Models\User;
 use App\Modules\Identity\Access;
 use App\Modules\Inventory\Queries\ReadSnapshot;
 use App\Modules\Payments\Corrections\Queries\SettlementCorrectionQuery;
-use App\Modules\Payments\PaymentRuntime;
 use App\Support\Http\PageParameters;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
@@ -22,7 +21,7 @@ use Illuminate\Validation\ValidationException;
 
 final class CustomerAccountQuery
 {
-    public function __construct(private PaymentRuntime $runtime, private Access $access, private ReadSnapshot $snapshots) {}
+    public function __construct(private Access $access, private ReadSnapshot $snapshots) {}
 
     /** @param array<string,mixed> $input
      * @return array<string,mixed>
@@ -43,7 +42,6 @@ final class CustomerAccountQuery
      */
     public function listing(User $actor, array $filters, PageParameters $page, ?array $siteIds = null): array
     {
-        $this->runtime->assertFull();
         $siteIds ??= [$filters['site_id']];
         $this->access->authorizeSites($actor, 'payments.view', $siteIds);
 
@@ -78,7 +76,6 @@ final class CustomerAccountQuery
      */
     public function customer(User $actor, string $customerId, string $siteId): array
     {
-        $this->runtime->assertFull();
         $this->access->authorize($actor, 'payments.view', $siteId);
 
         return $this->snapshots->run(function () use ($actor, $customerId, $siteId): array {
@@ -115,7 +112,6 @@ final class CustomerAccountQuery
     /** @return array<string,mixed> */
     public function show(User $actor, string $accountId, PageParameters $page): array
     {
-        $this->runtime->assertFull();
         $account = CustomerSiteAccount::query()->findOrFail($accountId);
         $this->access->authorize($actor, 'payments.view', $account->site_id);
 

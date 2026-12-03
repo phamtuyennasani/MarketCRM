@@ -1,6 +1,6 @@
-# Công cụ backup/restore core và full
+# Công cụ backup/restore database chung
 
-CLI giữ hợp đồng BR01–BR13 của [B12](b12-backup-contract.md), bổ sung profile full theo [B19](b19-crm-acceptance-contract.md). Tài liệu hướng dẫn không thay thế evidence chạy thật và không tự xác nhận khả năng cutover production.
+CLI giữ hợp đồng BR01–BR13 của [B12](b12-backup-contract.md), bổ sung chứng minh tài chính theo [B19](b19-crm-acceptance-contract.md). Tài liệu hướng dẫn không thay thế evidence chạy thật và không tự xác nhận khả năng cutover production.
 
 ## Cách chạy
 
@@ -29,22 +29,21 @@ Env đích cần `APP_ENV=testing`, `APP_URL` loopback trùng config, `MAIL_MAIL
 
 Giữ nguyên `APP_KEY`, thứ tự và chuỗi `APP_PREVIOUS_KEYS` từ nguồn. Restore không sinh khóa, không ghi đè env nguồn hoặc tự chép toàn env nguồn. Khóa sai/thiếu phải thất bại ở giải mã/hash và negative wrong-key check. Key bundle nằm riêng khỏi SQL/bundle thường.
 
-## Profile và fixture biệt lập
+## Schema chung và fixture biệt lập
 
-`profile=core` dùng descriptor B12 nghiêm ngặt và bộ kiểm kho/ảnh/crypto/replay/CSV/recovery hiện hành. Entry point `IsolatedApplication::boot()`/`identity()` lịch sử giữ nguyên B12 identity/port mặc định. CLI dùng `bootOwned(BackupConfig, side)` để đối chiếu cấu hình đã kiểm, host/port/database/current account/grants/native mode thực và private env/cache/storage; không tự chọn schema hay nâng quyền.
+CLI luôn dùng schema đầy đủ. Config mới không có trường `profile`; giá trị `full` cũ được chấp nhận chỉ để đọc config v1, còn `core` bị từ chối. Manifest v1 giữ tag cố định `schema_profile: full`; tag này không chọn module. `OwnedIsolatedApplication` kiểm host/port/database/account/grants/native mode và env/cache/storage riêng trước bootstrap.
 
-`profile=full` dùng descriptor `B19_FULL_APPLICATION_FIXTURE`, chứa nguyên descriptor kho B12 trong `warehouse` và proof tài chính riêng trong `financial`. Bootstrap full từ chối profile core. Verifier bổ sung năm reconcile, public cutover claims, receipt/correction/return/refund/current reservations, cash-count/handover/remittance/source-use, literal balances/versions, tài khoản UNKNOWN, same-key HTTP replay/lookup và CSV ORIGINAL/EFFECTIVE. Mọi bảng tiền vẫn thuộc MutationGuard; không cho phép thay đổi tiền/nợ/version/claim/source-use khi đọc hoặc replay.
+Descriptor `B19_FULL_APPLICATION_FIXTURE` chứa proof kho B12 trong `warehouse` và proof tài chính trong `financial`. Descriptor kho B12 lịch sử vẫn có thể kiểm trên schema chung; verifier chọn bộ proof theo `kind`, không chọn phiên bản database. Mọi bảng vẫn thuộc canonical/MutationGuard. Bundle cũ dùng checkout khớp strict source hash.
 
-Recovery full cho phép tối đa mười lượt outbox thực để xử lý delivery vừa được dispatch tạo sau cutoff của lượt trước. Nó chỉ chấp nhận trạng thái nghỉ khi event/delivery đều bằng 0 và digest không đổi, rồi đòi thêm một lượt độc lập không đổi; không xóa hoặc bỏ qua pending. Nhánh core giữ nguyên phép kiểm hai lượt lịch sử.
+Proof tài chính gồm năm reconcile, public cutover claims, receipt/correction/return/refund/reservations, cash-count/handover/remittance/source-use, balances/versions, tài khoản UNKNOWN, HTTP replay/lookup và CSV ORIGINAL/EFFECTIVE. Recovery xử lý outbox thực đến trạng thái nghỉ rồi đòi lượt độc lập không đổi; không bỏ qua pending hoặc ghi thêm tiền.
 
-Chỉ để dựng **fixture sandbox mới, rỗng và do cấu hình sở hữu**, có thể dùng:
+Chỉ dựng **fixture sandbox mới, rỗng, do cấu hình sở hữu** bằng một entry point:
 
 ```text
-scripts/php.sh scripts/backup/core-fixture.php --config /absolute/private/core-config.json
-scripts/php.sh scripts/backup/full-fixture.php --config /absolute/private/full-config.json
+scripts/php.sh scripts/backup/fixture.php --config /absolute/private/config.json
 ```
 
-Các lệnh đòi `source.purpose=isolated_fixture`, đúng profile/native DB guard và schema trống; chạy migration hiện hành rồi business commands thực, không có cờ reset/seed/force database. Full fixture chạy public prepare→count/close kho→freeze→opening0/dương→activate→public `shifts.open`, không dựng ACTIVE hoặc chứng từ tiền thành công bằng SQL. Bị lỗi thì giữ dữ liệu/log private; không chạy lại trên nguồn đã có dữ liệu. Không dùng hai lệnh này cho DB dev hoặc dữ liệu thật.
+Lệnh đòi `source.purpose=isolated_fixture`, native DB guard và schema trống. Nó chạy toàn bộ migration và business commands thực, không có cờ reset/seed/force. Public prepare→count/close kho→freeze→opening0/dương→activate→`shifts.open` giữ nguyên kiểm soát chứng từ. Không dùng lệnh fixture cho database đang vận hành.
 
 Fixture manifest chứa token/input mã hóa và định danh thực của sandbox: giữ private cùng key, không đưa vào Git. Chỉ metadata/hash và số kiểm chứng đã loại credential được đưa vào evidence.
 
@@ -91,4 +90,4 @@ Restore đòi checkout byte-for-byte khớp source inventory trong bundle, gồm
 
 Một lần import còn thiếu application/recovery/verify chưa phải kết quả đạt. Nghiệm thu phải có exit0/check bắt buộc cho từng mode, canonical DB+FK/CHECK+file/key, replay/ACL, pending reservations và recovery không thêm tiền. Số đo local không thay RPO/RTO, lịch retention, offsite encryption hoặc service adapter production.
 
-Đợt local core/full đã hoàn thành trên backend checkpoint cuối được ghi tại [B19 backup/restore](evidence/B19-backup-restore-20261203.md), kèm fingerprint release và checksum artifact. Dùng đúng checkout của từng bundle; evidence sau snapshot không tự thuộc source.zip đã chụp.
+Bằng chứng lịch sử trước khi thống nhất schema đã hoàn thành trên backend checkpoint cuối được ghi tại [B19 backup/restore](evidence/B19-backup-restore-20261203.md), kèm fingerprint release và checksum artifact. Dùng đúng checkout của từng bundle; evidence sau snapshot không tự thuộc source.zip đã chụp.

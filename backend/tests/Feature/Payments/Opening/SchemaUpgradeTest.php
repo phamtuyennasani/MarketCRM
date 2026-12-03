@@ -26,7 +26,6 @@ class SchemaUpgradeTest extends TestCase
 
     private function coreBaseline(): array
     {
-        $this->assertSame('full', config('crm.schema_profile'));
         app(TestDatabaseGuard::class)->assertSafe();
         TestSandboxLease::acquire();
         TestSchemaLifecycle::invalidate();

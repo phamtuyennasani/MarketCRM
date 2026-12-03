@@ -14,22 +14,22 @@ Quy định áp dụng từ 03/12/2026. Thư mục hiện chỉ giữ bộ mới
 
 | File | Nội dung |
 |---|---|
-| [marketcrm_dev-20261203T165940Z.sql](marketcrm_dev-20261203T165940Z.sql) | **Mới nhất — full**, UTC03/12/2026 lúc16:59:40, MySQL9.6.0/native FK ON,118bảng/304dòng/29migration, 486296bytes |
-| [marketcrm_dev-20261203T165940Z.manifest.json](marketcrm_dev-20261203T165940Z.manifest.json) | SHA-256 SQL, fingerprint toàn bộ bảng, canonical, cấu hình full và kiểm chứng restore |
+| [marketcrm_dev-20261203T174125Z.sql](marketcrm_dev-20261203T174125Z.sql) | **Mới nhất — schema chung**, UTC03/12/2026 lúc17:41:25, MySQL9.6.0/native FK ON,118 bảng/304 dòng/29 migration, 486296 bytes |
+| [marketcrm_dev-20261203T174125Z.manifest.json](marketcrm_dev-20261203T174125Z.manifest.json) | SHA-256 SQL, fingerprint schema/dữ liệu, canonical và kiểm chứng restore |
 
-Database đang dùng đã nâng đầy đủ chức năng, `CRM_SCHEMA_PROFILE=full` và `CRM_PAYMENTS_ENABLED=true`.88bảng cũ giữ nguyên mọi dữ liệu trước nâng; chỉ bổ sung6migration,11permission và11grant cho manager. SHA-256 SQL `d49c51c82d1250ea42562f7adcd36a643a3c8757e560c5313749cc444bac1269`. Đã restore riêng, so toàn bộ canonical/schema/data/constraints/objects khớp;446FK/206CHECK đạt,0orphan/vi phạm, SQL scope1104statements PASS. [Biên bản nâng full, kiểm tra và hậu kiểm nguồn](../../docs/evidence/DATABASE-full-upgrade-20261204.md).
+Ứng dụng chỉ có một schema đầy đủ, không còn cấu hình core/full; `CRM_PAYMENTS_ENABLED=true`. SHA-256 SQL `beb08220f6f308e2c8baa0282c8aeedfefa0881fe8d1ceb505fc504e96c915a4`. Bản SQL đã khôi phục riêng: toàn bộ canonical/schema/data/constraints/objects khớp,446FK/206CHECK đạt,0orphan/vi phạm, scope1104statements PASS. [Biên bản schema chung](../../docs/evidence/DATABASE-single-schema-20261204.md).
 
-Sau xác minh thành công đã dọn bộ core trước đó; chỉ giữ bộ full mới nhất. Bộ core16:39:43UTC còn ở [commit178daa5](https://github.com/phamtuyennasani/MarketCRM/tree/178daa5fbbcdf0ae66d54234676635813f8d6d97/backups/database); các bộ cũ hơn còn ở lịch sử đã tham chiếu trong bằng chứng.
+Đợt sửa code không ghi database nguồn; fingerprint cuối khớp mốc đầu. Snapshot này cập nhật dữ liệu phiên khách đã thay đổi kể từ backup trước. Chỉ giữ bộ mới nhất sau xác minh. Bộ trước ở [commit d197ed4](https://github.com/phamtuyennasani/MarketCRM/tree/d197ed42c9eb663642d8ca46176e4e09e385bc97/backups/database); các bộ kho cũ còn trong lịch sử đã dẫn ở bằng chứng.
 
 ## Khôi phục
 
-Snapshot mới nhất được chụp từ cấu hình `backend/.env` đang chạy FlyEnv MySQL 9.6.0 tại cổng 3306, profile full, và đã được thử khôi phục trên cùng phiên bản với native FK ON/FK checks1. Cấu hình triển khai ứng dụng hiện hành dùng MySQL 9.6.0 với `innodb_native_foreign_keys=ON`, chi tiết trong [cấu hình database](../../docs/database.md).
+Snapshot mới nhất được chụp từ cấu hình `backend/.env` đang chạy FlyEnv MySQL 9.6.0 tại cổng 3306, schema chung, và đã được thử khôi phục trên cùng phiên bản với native FK ON/FK checks1. Cấu hình triển khai ứng dụng hiện hành dùng MySQL 9.6.0 với `innodb_native_foreign_keys=ON`, chi tiết trong [cấu hình database](../../docs/database.md).
 
 Tạo database đích trống riêng trước khi import; host/port và credential lấy từ cấu hình private của máy khôi phục. MySQL 9.6/native FK ON dùng adapter [NativeRestorePlan](../../backend/app/Support/Backup/NativeRestorePlan.php): tách cấu trúc/dữ liệu khỏi FK, nhập hai lượt với FOREIGN_KEY_CHECKS=1, rồi dựng lại nguyên CHECK và đối chiếu canonical như [biên bản kiểm chứng full](../../docs/evidence/DATABASE-full-upgrade-20261204.md). Các lệnh thêm FK cùng bảng có thể gom trong một ALTER, giữ nguyên mọi ràng buộc. Artifact SQL gốc giữ nguyên byte/checksum; không nhập thẳng dump có các toggle kiểm tra vào cấu hình native này.
 
 Bộ này là SQL/manifest riêng, không phải full bundle gồm source/ảnh/keys của CLI B12/B19. Dùng [runbook backup/restore](../../docs/backup-restore-cli.md) khi tạo và khôi phục full bundle; runner SQL-only phải thực hiện đủ bước kiểm chứng ở trên. File SQL checkout với LF qua `.gitattributes` để checksum giữ nguyên trên Windows. Dump không có `CREATE DATABASE` hoặc `USE` cố định; mỗi lượt nhập chọn đúng database đích bằng `--database`.
 
-Sau khi khôi phục và kiểm chứng thành công, cấu hình `backend/.env` trỏ tới database đã phục hồi, với `CRM_SCHEMA_PROFILE=full` và `CRM_PAYMENTS_ENABLED=true`, rồi chạy trong `backend/`:
+Sau khi khôi phục và kiểm chứng thành công, cấu hình `backend/.env` trỏ tới database đã phục hồi, với `CRM_PAYMENTS_ENABLED=true`, rồi chạy trong `backend/`:
 
 ```sh
 ../scripts/php.sh artisan config:clear
@@ -42,7 +42,7 @@ Sau khi khôi phục và kiểm chứng thành công, cấu hình `backend/.env`
 ../scripts/php.sh artisan crm:reconcile-cash
 ```
 
-Snapshot mới nhất đã có đủ29migration hiện hành:23core gồm username và6payments, với đầy đủ module tiền/công nợ. Dùng cấu hình full nêu trên để ứng dụng đăng ký đúng các chức năng sau restore. Các số dư và chứng từ nghiệp vụ giữ theo snapshot; dữ liệu phát sinh được ghi qua CRM.
+Snapshot mới nhất đã có đủ29migration hiện hành:23core gồm username và6payments, với đầy đủ module tiền/công nợ. Ứng dụng luôn đăng ký mọi module sau restore; không có cờ chọn schema. Các số dư và chứng từ nghiệp vụ giữ theo snapshot; dữ liệu phát sinh được ghi qua CRM.
 
 Snapshot cũ ngày 02/12 được tạo trên MySQL 8.4.13, giữ trạng thái dev **trước M07/B09**: 17 migrations đến `2026_12_02_160000_create_sale_return_tables`.
 

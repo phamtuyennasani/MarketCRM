@@ -19,7 +19,6 @@ use App\Models\SitePaymentSetting;
 use App\Models\User;
 use App\Modules\Identity\Access;
 use App\Modules\Inventory\Queries\ReadSnapshot;
-use App\Modules\Payments\PaymentRuntime;
 use App\Modules\Payments\Refunds\Data\PayoutIntentData;
 use App\Modules\Payments\Refunds\Data\RefundLockIds;
 use App\Modules\Payments\Refunds\Data\ReturnApprovalData;
@@ -30,7 +29,7 @@ use App\Support\Errors\DomainError;
 /** Site -> settings -> shift/cash -> sorted customers/accounts -> complete source graph. */
 final class RefundContexts
 {
-    public function __construct(private PaymentRuntime $runtime, private Access $access, private ReadSnapshot $snapshots,
+    public function __construct(private Access $access, private ReadSnapshot $snapshots,
         private ReturnFinancialState $returns, private RefundObligationState $obligations,
         private CashReservationState $reservations, private PrepareReturnResolutionFacts $approvalFacts) {}
 
@@ -50,7 +49,6 @@ final class RefundContexts
 
     public function approval(User $actor, ReturnApprovalData $approval, bool $lock = false, string $connection = 'mysql_report'): RefundContext
     {
-        $this->runtime->assertFull();
         $input = $approval->values;
         $observed = ReturnFinancialResolution::on($connection)->select(['id', 'site_id'])->whereKey($input['resolution_id'])->firstOrFail();
         [$site, $shift, $cash, $epoch] = $this->base($actor, $observed->site_id, $input['expected_shift_id'], 'refund.approve', $lock, $connection);
@@ -86,7 +84,6 @@ final class RefundContexts
 
     public function registration(User $actor, ReturnRegistrationData $registration, bool $lock = false, string $connection = 'mysql_report'): RefundContext
     {
-        $this->runtime->assertFull();
         $input = $registration->values;
         $observed = $input['source_kind'] === 'RETURN'
             ? SaleReturn::on($connection)->select(['id', 'site_id'])->whereKey($input['source_id'])->firstOrFail()
@@ -117,7 +114,6 @@ final class RefundContexts
 
     public function finalize(User $actor, string $intentId, bool $cancel, bool $lock = false, string $connection = 'mysql_report'): RefundContext
     {
-        $this->runtime->assertFull();
         $intent = RefundPayoutIntent::on($connection)->select(['id', 'site_id', 'cashier_id', 'shift_id', 'obligation_id', 'cash_session_id'])
             ->whereKey($intentId)->firstOrFail();
         if (! $cancel && $intent->cashier_id !== $actor->id) {
@@ -138,7 +134,6 @@ final class RefundContexts
 
     private function payout(User $actor, string $obligationId, string $shiftId, string $permission, bool $lock, string $connection): RefundContext
     {
-        $this->runtime->assertFull();
         $observed = RefundObligation::on($connection)->select(['id', 'site_id'])->whereKey($obligationId)->firstOrFail();
         [$site, $shift, $cash, $epoch] = $this->base($actor, $observed->site_id, $shiftId, $permission, $lock, $connection);
         $discover = function () use ($obligationId, $cash, $lock, $connection): array {
@@ -168,7 +163,6 @@ final class RefundContexts
     /** @return array{Site,Shift,CashSession,string} */
     private function base(User $actor, string $siteId, string $shiftId, string $permission, bool $lock, string $connection): array
     {
-        $this->runtime->assertFull();
         $this->authorize($actor, $siteId, $permission);
         $site = Site::on($connection)->whereKey($siteId)->when($lock, fn ($q) => $q->lockForUpdate())->firstOrFail();
         if (! $site->is_active || $site->opening_status !== 'READY_TO_OPERATE') {

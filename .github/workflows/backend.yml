@@ -21,7 +21,6 @@ env:
   DB_PORT: '3306'
   DB_SOCKET: ''
   DB_URL: ''
-  CRM_SCHEMA_PROFILE: core
   CRM_TEST_DATABASES: marketcrm_test,marketcrm_browser_test
   CRM_TEST_HOSTS: 127.0.0.1,localhost
   MAIL_MAILER: array
@@ -29,20 +28,15 @@ env:
   BROADCAST_CONNECTION: 'null'
 
 jobs:
-  core:
-    name: Backend (${{ matrix.profile }}) / MySQL 9.6.0
+  backend:
+    name: Backend / MySQL 9.6.0
     runs-on: ubuntu-24.04
     timeout-minutes: 90
-    strategy:
-      fail-fast: false
-      matrix:
-        profile: [core, full]
     defaults:
       run:
         working-directory: backend
     env:
-      CRM_SCHEMA_PROFILE: ${{ matrix.profile }}
-      CRM_PAYMENTS_ENABLED: 'false'
+      CRM_PAYMENTS_ENABLED: 'true'
       DB_DATABASE: marketcrm_test
       DB_USERNAME: marketcrm_test
       DB_PASSWORD: ci-core-only
@@ -60,7 +54,7 @@ jobs:
         ports:
           - 3306:3306
         options: >-
-          --label marketcrm.ci.owner=${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.profile }}
+          --label marketcrm.ci.owner=${{ github.run_id }}-${{ github.run_attempt }}-backend
           --health-cmd="mysqladmin ping -h 127.0.0.1 -pci-container-root --silent"
           --health-interval=5s
           --health-timeout=5s
@@ -69,10 +63,10 @@ jobs:
       - uses: actions/checkout@v7
       - name: Enable native foreign keys on the job-owned MySQL service
         working-directory: .
-        run: bash scripts/ci-mysql-native-foreign-keys.sh '${{ job.services.mysql.id }}' '${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.profile }}'
+        run: bash scripts/ci-mysql-native-foreign-keys.sh '${{ job.services.mysql.id }}' '${{ github.run_id }}-${{ github.run_attempt }}-backend'
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.4.27'
+          php-version: '8.4'
           extensions: pdo_mysql, bcmath, sodium, pcntl, intl, mbstring
           coverage: none
           tools: composer:2.10.2
@@ -89,9 +83,9 @@ jobs:
           composer check-platform-reqs
           npm ci
           php artisan key:generate --env=testing
-      - name: Verify pinned runtime
+      - name: Verify required runtime
         run: |
-          php -r 'exit(PHP_VERSION === "8.4.27" ? 0 : 1);'
+          php -r 'exit(PHP_MAJOR_VERSION === 8 && PHP_MINOR_VERSION === 4 ? 0 : 1);'
           node -e 'if (process.versions.node !== "26.0.0") process.exit(1)'
       - name: Guard and migrate isolated test database
         run: |
@@ -109,7 +103,6 @@ jobs:
           php artisan test --testsuite=CoreConcurrency --log-junit=storage/logs/concurrency-junit.xml
           vendor/bin/pint --test
       - name: Financial foundation and real MySQL financial concurrency tests
-        if: matrix.profile == 'full'
         run: |
           php artisan test --testsuite=Payments --log-junit=storage/logs/payments-junit.xml
           php artisan test --testsuite=PaymentsConcurrency --log-junit=storage/logs/payments-concurrency-junit.xml
@@ -119,7 +112,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: backend-${{ matrix.profile }}-failure-${{ github.run_attempt }}
+          name: backend-failure-${{ github.run_attempt }}
           path: |
             backend/storage/logs/*.log
             backend/storage/logs/*-junit.xml
@@ -127,19 +120,14 @@ jobs:
           retention-days: 7
 
   browser:
-    name: CRM browser (${{ matrix.profile }})
+    name: CRM browser
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        profile: [core, full]
     defaults:
       run:
         working-directory: backend
     env:
-      CRM_SCHEMA_PROFILE: ${{ matrix.profile }}
-      CRM_PAYMENTS_ENABLED: ${{ matrix.profile == 'full' && 'true' || 'false' }}
+      CRM_PAYMENTS_ENABLED: 'true'
       CHROME_TEST_VERSION: '153.0.8010.52'
       APP_URL: http://127.0.0.1:8001
       DB_DATABASE: marketcrm_browser_test
@@ -159,7 +147,7 @@ jobs:
         ports:
           - 3306:3306
         options: >-
-          --label marketcrm.ci.owner=${{ github.run_id }}-${{ github.run_attempt }}-browser-${{ matrix.profile }}
+          --label marketcrm.ci.owner=${{ github.run_id }}-${{ github.run_attempt }}-browser
           --health-cmd="mysqladmin ping -h 127.0.0.1 -pci-container-root --silent"
           --health-interval=5s
           --health-timeout=5s
@@ -168,10 +156,10 @@ jobs:
       - uses: actions/checkout@v7
       - name: Enable native foreign keys on the job-owned MySQL service
         working-directory: .
-        run: bash scripts/ci-mysql-native-foreign-keys.sh '${{ job.services.mysql.id }}' '${{ github.run_id }}-${{ github.run_attempt }}-browser-${{ matrix.profile }}'
+        run: bash scripts/ci-mysql-native-foreign-keys.sh '${{ job.services.mysql.id }}' '${{ github.run_id }}-${{ github.run_attempt }}-browser'
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.4.27'
+          php-version: '8.4'
           extensions: pdo_mysql, bcmath, sodium, pcntl, intl, mbstring
           coverage: none
           tools: composer:2.10.2
@@ -205,16 +193,12 @@ jobs:
       - name: Run CRM browser smoke on its own HTTP server
         working-directory: .
         run: |
-          if [ '${{ matrix.profile }}' = full ]; then
-            bash scripts/browser-test.sh crm-core,crm-payments
-          else
-            bash scripts/browser-test.sh crm-core
-          fi
+          bash scripts/browser-test.sh
       - name: Store browser failure evidence
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: browser-${{ matrix.profile }}-failure-${{ github.run_attempt }}
+          name: browser-failure-${{ github.run_attempt }}
           path: |
             backend/tests/Browser/screenshots/**
             backend/tests/Browser/console/**

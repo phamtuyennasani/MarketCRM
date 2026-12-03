@@ -18,7 +18,6 @@ final class SchemaUpgradeTest extends SchemaTestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->assertSame('full', config('crm.schema_profile'));
     }
 
     public function test_upgrade_and_down_keep_all_b11_bytes_columns_and_original_migration_rows(): void

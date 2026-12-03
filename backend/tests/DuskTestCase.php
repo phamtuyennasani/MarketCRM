@@ -33,7 +33,7 @@ abstract class DuskTestCase extends BaseTestCase
     protected function beforeTruncatingDatabase(): void
     {
         $identity = TestSandboxLease::acquire()['key'];
-        if (CommittedTestSchemaState::needsRebuild($identity, (string) config('crm.schema_profile'), RefreshDatabaseState::$migrated)) {
+        if (CommittedTestSchemaState::needsRebuild($identity, RefreshDatabaseState::$migrated)) {
             RefreshDatabaseState::$migrated = false;
             static::$allTables = [];
         }
@@ -50,7 +50,7 @@ abstract class DuskTestCase extends BaseTestCase
                 $this->app[Kernel::class]->setArtisan(null);
                 $connection = DB::connection();
                 TestSandboxLease::verifyOwned($connection);
-                CommittedTestSchemaState::markReady($identity, (string) config('crm.schema_profile'),
+                CommittedTestSchemaState::markReady($identity,
                     $connection->getSchemaBuilder()->getTableListing(schemaQualified: false), CommittedTestSchemaState::generation($identity));
                 RefreshDatabaseState::$migrated = true;
 

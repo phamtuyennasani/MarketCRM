@@ -155,7 +155,7 @@ final class BackupBundle
         $manifest = ['format_version' => 1, 'backup_id' => $id, 'status' => 'READY', 'created_at' => $createdAt,
             'quiesced_at' => $services['quiesced_at'], 'snapshot_at' => $snapshotAt, 'completed_at' => ServiceQuiescer::now(),
             'source' => ['schema' => $identity['db'], 'server_version' => $identity['server_version'], 'host_identity' => $identity['server_uuid'], 'engine' => 'InnoDB',
-                'schema_profile' => $this->config->values['profile'], 'innodb_native_foreign_keys' => $identity['innodb_native_foreign_keys'], 'session_isolation' => 'REPEATABLE-READ', 'time_zone' => $identity['time_zone'],
+                'schema_profile' => 'full', 'innodb_native_foreign_keys' => $identity['innodb_native_foreign_keys'], 'session_isolation' => 'REPEATABLE-READ', 'time_zone' => $identity['time_zone'],
                 'sql_mode' => $identity['sql_mode'], 'charset' => $identity['charset'], 'collation' => $identity['collation']],
             'application' => $application, 'sql' => ['relative_path' => 'database.sql', 'bytes' => BackupPaths::size($sql), 'sha256' => BackupPaths::sha($sql),
                 'client_version' => '9.6.0', 'server_version' => $identity['server_version'], 'options' => $options, 'scope_check' => $scope],
@@ -178,8 +178,8 @@ final class BackupBundle
     {
         $directory = BackupPaths::canonical(BackupPaths::child($this->config->values['paths']['bundle_parent'], $id));
         $manifest = BackupManifest::load($directory, $id);
-        if ($manifest['source']['schema_profile'] !== $this->config->values['profile']) {
-            throw new BackupFailure('BR01', 2, 'Bundle schema profile differs from selected restore profile.');
+        if ($manifest['source']['schema_profile'] !== 'full') {
+            throw new BackupFailure('BR01', 2, 'Bundle does not contain the complete application schema.');
         }
         BackupManifest::checksum($directory.'/database.sql', $manifest['sql']['bytes'], $manifest['sql']['sha256']);
         (new SqlScopeGuard)->check($directory.'/database.sql');
@@ -492,7 +492,7 @@ final class BackupBundle
     private function fixture(): array
     {
         $fixture = json_decode(BackupPaths::read($this->config->values['proof']['fixture_manifest']), true, 128, JSON_THROW_ON_ERROR);
-        if (($this->config->values['profile'] ?? 'core') === 'full') {
+        if (($fixture['kind'] ?? null) === 'B19_FULL_APPLICATION_FIXTURE') {
             $fixture = FullFixtureManifest::validate($fixture)['warehouse'];
         }
         if (($fixture['format_version'] ?? null) !== 1 || ($fixture['kind'] ?? null) !== 'B12_APPLICATION_FIXTURE'

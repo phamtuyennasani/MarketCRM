@@ -44,10 +44,7 @@
           "const": "InnoDB"
         },
         "schema_profile": {
-          "enum": [
-            "core",
-            "full"
-          ]
+          "const": "full"
         },
         "session_isolation": {
           "const": "REPEATABLE-READ"
@@ -393,7 +390,7 @@
             "$ref": "#/$defs/relativePath"
           },
           "attachment_id": {
-          "$ref": "#/$defs/applicationUuid"
+            "$ref": "#/$defs/applicationUuid"
           },
           "disk": {
             "const": "local"
@@ -414,12 +411,12 @@
             "$ref": "#/$defs/sha256"
           },
           "owner_user_id": {
-          "$ref": "#/$defs/applicationUuid"
+            "$ref": "#/$defs/applicationUuid"
           },
           "site_id": {
             "anyOf": [
               {
-              "$ref": "#/$defs/applicationUuid"
+                "$ref": "#/$defs/applicationUuid"
               },
               {
                 "type": "null"
@@ -440,7 +437,7 @@
           "bound_source_id": {
             "anyOf": [
               {
-              "$ref": "#/$defs/applicationUuid"
+                "$ref": "#/$defs/applicationUuid"
               },
               {
                 "type": "null"

@@ -15,11 +15,6 @@ final class ReconcileRefunds extends Command
 
     public function handle(RefundReconciliation $reconcile): int
     {
-        if (config('crm.schema_profile') !== 'full') {
-            $this->error('Nghiệp vụ hoàn tiền không khả dụng trong profile core.');
-
-            return self::FAILURE;
-        }
         $result = $reconcile->reconcile();
         if ($result['ok']) {
             $this->info('Nguồn trả, công nợ và tiến độ chi hoàn khớp: không có sai lệch.');

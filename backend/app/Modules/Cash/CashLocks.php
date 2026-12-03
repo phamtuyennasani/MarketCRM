@@ -22,7 +22,6 @@ final class CashLocks
     public function site(string $siteId, bool $activeMoney = true): Site
     {
         $this->transaction();
-        $this->runtime->assertFull();
         $site = Site::query()->whereKey($siteId)->lockForUpdate()->firstOrFail();
         if (! $site->is_active || ($activeMoney && $site->opening_status !== 'READY_TO_OPERATE')) {
             throw new DomainError('CASH_SITE_NOT_READY', 'Điểm bán chưa sẵn sàng vận hành.');

@@ -11,9 +11,8 @@ use PHPUnit\Framework\Attributes\DataProvider;
 
 final class SchemaTest extends SchemaTestCase
 {
-    public function test_native_allowlist_matches_core_or_full_without_widening_the_kind_column(): void
+    public function test_native_allowlist_contains_every_report_without_widening_the_kind_column(): void
     {
-        $full = config('crm.schema_profile') === 'full';
         $column = DB::selectOne("SELECT CHARACTER_MAXIMUM_LENGTH AS length, CHARACTER_SET_NAME AS charset_name, COLLATION_NAME AS collation_name FROM information_schema.columns WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='report_exports' AND COLUMN_NAME='kind'");
         $this->assertSame(16, (int) $column->length);
         $this->assertSame('ascii', $column->charset_name);
@@ -23,18 +22,14 @@ final class SchemaTest extends SchemaTestCase
         }
         foreach (self::FINANCIAL as $kind) {
             $this->assertLessThanOrEqual(16, strlen($kind));
-            if ($full) {
-                $this->assertSame($kind, $this->artifact($kind)->fresh()->kind);
-            } else {
-                $this->reject(fn () => $this->artifact($kind), 3819);
-            }
+            $this->assertSame($kind, $this->artifact($kind)->fresh()->kind);
         }
         $this->reject(fn () => $this->artifact('payments'), 3819);
         $this->reject(fn () => $this->artifact('pay_unknown'), 3819);
         $this->reject(fn () => $this->artifact('PAY_CASH'), 3819);
-        $this->assertSame($full ? 12 : 6, DB::table('report_exports')->count());
-        $this->assertSame($full ? 29 : 23, DB::table('migrations')->count());
-        $this->assertSame($full ? 1 : 0, DB::table('migrations')->where('migration', self::M12)->count());
+        $this->assertSame(12, DB::table('report_exports')->count());
+        $this->assertSame(29, DB::table('migrations')->count());
+        $this->assertSame(1, DB::table('migrations')->where('migration', self::M12)->count());
         $checks = DB::select("SELECT ENFORCED AS enforced FROM information_schema.table_constraints WHERE CONSTRAINT_SCHEMA=DATABASE() AND TABLE_NAME='report_exports' AND CONSTRAINT_TYPE='CHECK'");
         $this->assertCount(2, $checks);
         foreach ($checks as $check) {
@@ -64,7 +59,7 @@ final class SchemaTest extends SchemaTestCase
     #[DataProvider('invalidArtifacts')]
     public function test_every_existing_values_and_file_guard_remains_native(array $changes): void
     {
-        $this->reject(fn () => $this->artifact(config('crm.schema_profile') === 'full' ? 'pay_cash' : 'stock', $changes), 3819);
+        $this->reject(fn () => $this->artifact('pay_cash', $changes), 3819);
         $this->assertSame(0, DB::table('report_exports')->count());
     }
 

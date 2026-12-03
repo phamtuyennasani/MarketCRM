@@ -188,7 +188,7 @@ class StockCountConcurrencyTest extends StockCountTestCase
         $this->assertStringContainsString('sites', $outcomes['b']['site_read']['sql']);
         $this->assertStringContainsString('for update', $outcomes['b']['site_read']['sql']);
         foreach ($outcomes as $outcome) {
-            $this->assertSame(config('crm.schema_profile'), $outcome['schema_profile']);
+
             $this->assertSame(app(Clock::class)->now()->format('Y-m-d\TH:i:s.uP'), $outcome['clock_now']);
             $this->assertSame('READ-COMMITTED', $outcome['isolation']);
             $this->assertSame(0, $outcome['transaction_level']);

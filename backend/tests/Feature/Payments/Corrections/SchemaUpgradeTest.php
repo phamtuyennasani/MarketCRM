@@ -20,7 +20,6 @@ final class SchemaUpgradeTest extends CorrectionSchemaTestCase
     /** @return array{columns:array<string,list<string>>,migrations:list<array<string,mixed>>,source:array<string,string>,snapshot:string,legacy:string} */
     private function m09Checkpoint(): array
     {
-        $this->assertSame('full', config('crm.schema_profile'));
         $this->assertDdlOwner();
         TestSchemaLifecycle::invalidate();
         $this->artisan('migrate:fresh', ['--path' => [database_path('migrations/core'),

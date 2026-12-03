@@ -14,7 +14,6 @@ use App\Models\SaleReturn;
 use App\Models\User;
 use App\Modules\Identity\Access;
 use App\Modules\Inventory\Queries\ReadSnapshot;
-use App\Modules\Payments\PaymentRuntime;
 use App\Modules\Payments\Refunds\Data\RefundObligationSnapshot;
 use App\Modules\Payments\Refunds\Services\RefundObligationState;
 use App\Modules\Payments\Refunds\Services\RefundQuantityPresentation;
@@ -30,7 +29,7 @@ use Illuminate\Validation\ValidationException;
 /** Current money is composed from the proven live progression inside one report snapshot. */
 final class RefundQuery
 {
-    public function __construct(private PaymentRuntime $runtime, private Access $access,
+    public function __construct(private Access $access,
         private ReadSnapshot $snapshots, private ReturnFinancialState $returns, private RefundObligationState $refunds,
         private RefundQuantityPresentation $quantities) {}
 
@@ -40,7 +39,6 @@ final class RefundQuery
      */
     public function resolutions(User $actor, array $input, ?array $siteIds = null): array
     {
-        $this->runtime->assertFull();
         $filters = $this->filters($input, ['source_kind' => ['nullable', Rule::in(['RETURN', 'VOID'])],
             'status' => ['nullable', Rule::in(['PENDING_REVIEW', 'APPROVED_PENDING_PAYOUT', 'SETTLED'])]], $siteIds === null);
         $page = PageParameters::fromArray($input);
@@ -69,7 +67,6 @@ final class RefundQuery
     /** @return array<string,mixed> */
     public function resolution(User $actor, string $id): array
     {
-        $this->runtime->assertFull();
 
         return $this->snapshots->run(fn (): array => $this->resolutionInSnapshot($actor, $id));
     }
@@ -79,7 +76,6 @@ final class RefundQuery
      */
     public function registration(User $actor, string $kind, string $id): array
     {
-        $this->runtime->assertFull();
         abort_unless(in_array($kind, ['RETURN', 'VOID'], true), 404);
 
         return $this->snapshots->run(function () use ($actor, $kind, $id): array {
@@ -104,7 +100,6 @@ final class RefundQuery
      */
     public function obligations(User $actor, array $input, ?array $siteIds = null): array
     {
-        $this->runtime->assertFull();
         $filters = $this->filters($input, ['source_type' => ['nullable', Rule::in(['CORRECTION', 'RETURN'])],
             'status' => ['nullable', Rule::in(['APPROVED_PENDING_PAYOUT', 'PARTIALLY_PAID', 'SETTLED'])]], $siteIds === null);
         $page = PageParameters::fromArray($input);
@@ -134,7 +129,6 @@ final class RefundQuery
      */
     public function obligation(User $actor, string $id, array $input = []): array
     {
-        $this->runtime->assertFull();
         if (array_diff(array_keys($input), ['page', 'per_page']) !== []) {
             throw ValidationException::withMessages(['filters' => 'Bộ lọc lịch sử chi không được hỗ trợ.']);
         }
@@ -146,7 +140,6 @@ final class RefundQuery
     /** @return array<string,mixed> */
     public function intent(User $actor, string $obligationId, string $intentId): array
     {
-        $this->runtime->assertFull();
 
         return $this->snapshots->run(function () use ($actor, $obligationId, $intentId): array {
             $scope = RefundPayoutIntent::on('mysql_report')->whereKey($intentId)->where('obligation_id', $obligationId)->firstOrFail(['id', 'site_id']);
@@ -176,7 +169,6 @@ final class RefundQuery
      */
     public function intentForCrm(User $actor, string $intentId): array
     {
-        $this->runtime->assertFull();
         $scope = RefundPayoutIntent::on('mysql_report')->whereKey($intentId)->firstOrFail(['id', 'site_id', 'obligation_id']);
         $this->access->authorize($actor, 'payments.view', $scope->site_id);
 
@@ -188,7 +180,6 @@ final class RefundQuery
      */
     public function obligationInSnapshot(User $actor, string $id, ?PageParameters $page = null): array
     {
-        $this->runtime->assertFull();
         if (DB::connection('mysql_report')->transactionLevel() !== 1) {
             throw new \LogicException('Refund details require the caller report snapshot.');
         }
@@ -273,7 +264,6 @@ final class RefundQuery
     /** @return array<string,mixed> */
     public function resolutionInSnapshot(User $actor, string $id): array
     {
-        $this->runtime->assertFull();
         if (DB::connection('mysql_report')->transactionLevel() !== 1) {
             throw new \LogicException('Return financial details require the caller report snapshot.');
         }

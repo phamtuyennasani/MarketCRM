@@ -6,23 +6,20 @@ namespace App\Modules\Payments\CashClose\Queries;
 
 use App\Models\User;
 use App\Modules\Identity\Access;
-use App\Modules\Payments\PaymentRuntime;
 use Illuminate\Auth\Access\AuthorizationException;
 
 /** A related-document right never grants a wallet or site-wide debt view. */
 final class CashWorkflowReadAccess
 {
-    public function __construct(private PaymentRuntime $runtime, private Access $access) {}
+    public function __construct(private Access $access) {}
 
     public function full(User $actor, string $siteId): void
     {
-        $this->runtime->assertFull();
         $this->access->authorize($actor, 'cash.view', $siteId);
     }
 
     public function isFull(User $actor, string $siteId): bool
     {
-        $this->runtime->assertFull();
 
         return $this->access->allows($actor, 'cash.view', $siteId);
     }

@@ -1,12 +1,12 @@
 # Database MarketCRM
 
-Schema core hiện có 88 bảng/23 migration, gồm nền xác thực bằng username, danh mục, kho, mua/bán FIFO, kiểm kê, điều chuyển, giá vốn và báo cáo. Profile full có 118 bảng/29 migration, bổ sung chuyển sổ, công nợ, thanh toán, sửa phiếu thu, hoàn tiền, kiểm đếm/bàn giao quỹ và báo cáo tài chính. B01–B19 đã đạt local. Ngày03/12/2026 đã áp dụng riêng migration username cho database dev core trên MySQL8.4.13, sau backup và kiểm tra bảo toàn dữ liệu; sandbox kiểm thử vẫn MySQL9.6.0. Các số full là schema kiểm thử, chưa xác nhận nâng production. Xem [tiến độ](implementation-progress.md), [kiểm chứng username](evidence/USERNAME-login-20261203.md) và [plan kỹ thuật](../PLAN_KY_THUAT_CRM_FLUTTER.md).
+Ứng dụng dùng **một schema duy nhất: 118 bảng / 29 migration**, gồm kho, mua/bán FIFO, kiểm kê, điều chuyển, giá vốn, chuyển sổ, thu chi, công nợ, hoàn tiền, kiểm đếm/bàn giao và báo cáo tài chính. Không còn cấu hình chọn core/full. B01–B19 đã đạt local; xem [tiến độ](implementation-progress.md) và [plan kỹ thuật](../PLAN_KY_THUAT_CRM_FLUTTER.md).
 
 Hai migration200000/210000 là phần core B11, không phải số M09/M10 của nghiệp vụ payments. Ba bảng `lot_valuation_requests/runs/rows` giữ đúng lô/phiên giá bằng composite FK; `lots.current_valuation_run_id` chỉ trỏ kết quả của phiên hiện tại. `report_exports` giữ bộ lọc/mốc/vector giá/manifest/result/CSV trong cùng transaction, file private chỉ là cache. Không down khi có lịch sử. [Contract](costs-and-reports.md) mô tả lease/recovery, precision và ACL.
 
 ## Triển khai hiện hành ngày04/12/2026
 
-Database đang dùng `marketcrm_dev` tại FlyEnv localhost:3306 đã nâng **full118bảng/29migration**, `CRM_PAYMENTS_ENABLED=true`, MySQL9.6.0/nativeFKON/FKchecks1.88bảng cũ giữ nguyên mọi dòng/cột; bổ sung6migration và11permission/11grant tài chính cho manager. Năm sổ và446FK/206CHECK đạt; backup full đã restore và so canonical khớp. [Biên bản và SQL hiện hành](evidence/DATABASE-full-upgrade-20261204.md). Các số liệu core/dev8.4 trong bằng chứng trước là trạng thái lịch sử của từng lượt.
+Database đang dùng `marketcrm_dev` tại FlyEnv localhost:3306 đã nâng **118 bảng / 29 migration**, `CRM_PAYMENTS_ENABLED=true`, MySQL9.6.0/nativeFKON/FKchecks1.88bảng cũ giữ nguyên mọi dòng/cột; bổ sung6migration và11permission/11grant tài chính cho manager. Năm sổ và446FK/206CHECK đạt; backup đã restore và so canonical khớp. [Biên bản và SQL hiện hành](evidence/DATABASE-full-upgrade-20261204.md). Các số liệu core/dev8.4 trong bằng chứng trước là trạng thái lịch sử của từng lượt.
 
 ## Môi trường và phạm vi quyền
 
@@ -15,7 +15,7 @@ Database đang dùng `marketcrm_dev` tại FlyEnv localhost:3306 đã nâng **fu
 | Local phát triển | marketcrm_dev | MySQL riêng của dự án trên 127.0.0.1:13306 |
 | PHPUnit/transaction | marketcrm_test | MySQL riêng, credential chỉ có quyền trên database test |
 | Dusk browser | marketcrm_browser_test | Database và tài khoản khác dev/PHPUnit; HTTP test tại 127.0.0.1:8001 |
-| CI core | marketcrm_test | Container mysql:9.6.0 riêng cho job |
+| CI backend (thủ công) | marketcrm_test | Container mysql:9.6.0 riêng cho job |
 | CI browser | marketcrm_browser_test | Container mysql:9.6.0 riêng cho job |
 
 Khởi động local theo [hướng dẫn vận hành](operations.md). Script tạo MySQL riêng và sinh cấu hình local bị gitignore; không thay cấu hình dịch vụ MySQL khác trên máy. Credential thật không đưa vào tài liệu/git. CI dùng credential chỉ dành cho container tạm, tài khoản ứng dụng không dùng root và không có quyền sang database khác.
@@ -36,25 +36,22 @@ Ngày03/12/2026 đã áp dụng đúng một dòng cấu hình FlyEnv sau khi ng
 
 Kiểm tra bằng SELECT trên connection thực tế, không suy cấu hình server từ mysql client hoặc file .env. Bootstrap tests phải kiểm tra version server, timezone/isolation/sql_mode/engine, kiểu/collation của UUID và kết nối lại. Log bằng chứng chỉ ghi metadata không nhạy cảm.
 
-## Migration và profile
+## Migration của schema chung
 
-| Profile | Đường dẫn migration | Phạm vi |
-|---|---|---|
-| core | backend/database/migrations/core | Auth/framework nền và M01–M07 theo tiến độ B01–B11, gồm migration bổ sung username, tổng 23 migration |
-| full | core + backend/database/migrations/payments | Core + 6 migration payments B13–B18, tổng 29 migration |
+`DomainServiceProvider` luôn nạp cả `database/migrations/core` (23 migration nền/kho) và `database/migrations/payments` (6 migration tài chính). Hai thư mục chỉ tổ chức theo nghiệp vụ và giữ lịch sử migration; không phải hai phiên bản database. Dựng mới hoặc nâng dữ liệu hiện có bằng `artisan migrate`; không sửa tên/nội dung migration đã áp dụng.
 
-`CRM_SCHEMA_PROFILE` chọn module/schema nạp vào ứng dụng; `operating_mode` của mỗi ca chọn STOCK_ONLY hoặc STOCK_AND_CASH khi nghiệp vụ ca được triển khai. Profile full vẫn phải xử lý lịch sử STOCK_ONLY. Không chỉnh mode lịch sử chỉ vì chuyển profile.
+Các service, route API/CRM, menu và trường tài chính luôn có trong ứng dụng. `CRM_PAYMENTS_ENABLED=true` là mặc định; đặt false chỉ tạm dừng các lệnh ghi tiền yêu cầu vận hành, không thay schema hoặc gỡ route. `operating_mode` của ca và trạng thái chuyển sổ vẫn là dữ liệu nghiệp vụ. Lịch sử STOCK_ONLY giữ nguyên và không được tự suy thành số dư tiền/nợ.
 
-DomainServiceProvider đăng ký đường dẫn migration theo profile. Migration starter đã chuyển vào core, không để bản trùng ở thư mục cha. Mỗi migration được thử trên database sạch và nâng cấp từ bước trước; MySQL DDL không có rollback transaction toàn nhóm như dữ liệu DML. Việc phục hồi migration dữ liệu thực phải có hướng dẫn riêng và đối chiếu tổng.
+Schema v1 của bundle backup còn ghi tag cố định `schema_profile: full` để tương thích định dạng. Config mới không cần trường profile; không có lựa chọn core. Bundle lịch sử phải dùng đúng checkout được lưu trong bundle.
 
 ### M08: nợ đầu và nền quỹ
 
-Migration `payments/2026_12_03_000000_create_payments_foundation_tables.php` thêm 11 bảng khi profile=full. Migration không tạo số dư, tự suy nợ từ đơn cũ hoặc bật thu tiền. [Schema nền](evidence/B13-schema-foundation-20261203.md), [nghiệp vụ/CRM/API](evidence/B13-receivables-20261203.md), [hợp đồng chi tiết](b13-payments-foundation-contract.md). Những mở rộng sau dùng migration mới; giữ nguyên các migration đã áp dụng.
+Migration `payments/2026_12_03_000000_create_payments_foundation_tables.php` thêm 11 bảng tài chính. Migration không tạo số dư, tự suy nợ từ đơn cũ hoặc bật thu tiền. [Schema nền](evidence/B13-schema-foundation-20261203.md), [nghiệp vụ/CRM/API](evidence/B13-receivables-20261203.md), [hợp đồng chi tiết](b13-payments-foundation-contract.md). Những mở rộng sau dùng migration mới; giữ nguyên các migration đã áp dụng.
 
 | Bảng | Vai trò và ràng buộc |
 |---|---|
 | receivable_cutover_batches | Đợt chuyển sổ theo site; PREPARING → LEGACY_FROZEN → ACTIVE. Giữ final cutoff DATETIME(6), ca/snapshot kho cũ, fingerprint và activation epoch; lệnh công khai B19 kiểm nguồn và version dưới khóa |
-| site_payment_settings | Một setting/site, mặc định disabled; FK tới đúng batch/site, epoch kích hoạt. Cài schema full không tự chuyển ca sang thu tiền |
+| site_payment_settings | Một setting/site, mặc định disabled; FK tới đúng batch/site, epoch kích hoạt. Cài schema đầy đủ không tự chuyển ca sang thu tiền |
 | customer_financial_provenance | Chứng cứ bất biến từ lệnh tạo khách, site/state/epoch đã quan sát, origin và fingerprint lịch sử; không suy từ created_at |
 | customer_site_accounts | UNIQUE(customer_id,site_id), balance DECIMAL(20,0), version/last_sequence và initialization_status. READY cần một trong hai nguồn LEGACY_OPENING hoặc NEW_CUSTOMER_ZERO với đủ reference đúng epoch/origin |
 | opening_receivables | Một chứng từ/account, kể cả nợ0; cutoff/basis/source_note/actor/request_result. Không có ca hoặc cash movement giả cho nợ chuyển từ sổ ngoài |
@@ -71,9 +68,9 @@ Nguồn/ledger chỉ ghi qua action có proof nguồn và outer transaction. Req
 
 Khách cũ thiếu account vẫn được đọc như NOT_INITIALIZED/balance=null; GET không tự tạo account hoặc nợ0. Nhập nợ đầu đã đối chiếu kể cả0 tạo entry sequence1. Khách native mới trong ACTIVE đúng site/epoch và không có khoảng lịch sử chưa rõ có thể READY0 với proof, sequence0, không tạo OPENING giả. Các loại khách và đơn cũ không đủ settlement snapshot vẫn UNKNOWN_PRE_CUTOVER.
 
-Các CLI `crm:reconcile-inventory`, `crm:reconcile-receivables`, `crm:reconcile-settlement-corrections`, `crm:reconcile-refunds` và `crm:reconcile-cash` kiểm hai chiều nguồn/sổ, scope, sequence và projection; exit khác 0 nếu lệch. Bốn CLI tài chính từ chối core trước mọi payments SQL. Mỗi lần chạy dùng snapshot nhất quán; các CLI chạy riêng không tự tạo một snapshot chung xuyên năm lệnh.
+Các CLI `crm:reconcile-inventory`, `crm:reconcile-receivables`, `crm:reconcile-settlement-corrections`, `crm:reconcile-refunds` và `crm:reconcile-cash` kiểm hai chiều nguồn/sổ, scope, sequence và projection; exit khác 0 nếu lệch. Mỗi lần chạy dùng snapshot nhất quán; các CLI chạy riêng không tự tạo một snapshot chung xuyên năm lệnh.
 
-Public `shifts.open` dùng binding full/null. Core không truy vấn bảng tiền; full sau freeze không lùi về STOCK_ONLY. Ở ca tiền, cùng transaction phải tạo Shift, CashSession, nguồn opening0 hoặc các source use dương, OPENING event, projection, audit và kết quả lệnh. Client gửi số tiền chuỗi và tập UUID nguồn; mode/epoch do server xác định. Replay/lookup kiểm quyền đọc hiện tại và trả nguyên số dư/version lúc mở, kể cả sau cấp quỹ, kiểm đếm hoặc đóng ca. Nâng schema full không kích hoạt điểm; `CRM_PAYMENTS_ENABLED` là cấu hình độc lập với đợt chuyển sổ.
+Public `shifts.open` luôn dùng service nghiệp vụ. Sau freeze không lùi về STOCK_ONLY. Ở ca tiền, cùng transaction phải tạo Shift, CashSession, nguồn opening0 hoặc các source use dương, OPENING event, projection, audit và kết quả lệnh. Client gửi số tiền chuỗi và tập UUID nguồn; mode/epoch do server xác định. Replay/lookup kiểm quyền đọc hiện tại và trả nguyên số dư/version lúc mở, kể cả sau cấp quỹ, kiểm đếm hoặc đóng ca. Cài schema không tự tạo chứng từ mở sổ; `CRM_PAYMENTS_ENABLED` là công tắc vận hành.
 
 Down kiểm mọi bảng trước DDL và từ chối khi có lịch sử, kể cả balance0, READY0 hoặc nguồn CONFIRMED chưa dùng. Empty down tháo FK vòng trước parent/index. [Recovery M08 lịch sử](evidence/B13-m08-upgrade-recovery-20261203.md) giữ nguyên kết quả và giới hạn SQL-only; thao tác FK-off trong phiên phục hồi cũ không phải cấu hình vận hành. B19 kiểm full bundle/ảnh/khóa riêng theo [runbook backup](backup-restore-cli.md), với native FK bật, identity/lease đích riêng và đối chiếu canonical. Không dùng `migrate:fresh`, xóa ledger hay tắt FK để nâng dữ liệu vận hành.
 
@@ -102,8 +99,8 @@ Chạy trong backend với .env.testing đã cấu hình riêng:
 ```sh
 ../scripts/php.sh artisan config:clear
 ../scripts/php.sh artisan crm:assert-test-database --env=testing
-../scripts/php.sh artisan migrate --path=database/migrations/core --env=testing
-../scripts/php.sh artisan migrate:status --path=database/migrations/core --env=testing
+../scripts/php.sh artisan migrate --env=testing
+../scripts/php.sh artisan migrate:status --env=testing
 npm run build
 ../scripts/php.sh artisan test tests/Feature/Core/Bootstrap
 ```
@@ -182,7 +179,7 @@ Source và recipient/site scope là JSON tham chiếu module, không phải FK t
 
 ## Thứ tự nâng cấp B02 → B03
 
-Sao lưu database và private files trước nâng cấp dữ liệu dùng thật; không dùng `migrate:fresh` trên dev/production. Các migration B03 được nạp bởi provider đúng profile khi chạy `artisan migrate`. Nếu database B02 có site_id khác null, đối chiếu và chuẩn bị sites hợp lệ trước khi bổ sung FK; không tự bỏ scope lịch sử bằng cách đổi chúng thành null.
+Sao lưu database và private files trước nâng cấp dữ liệu dùng thật; không dùng `migrate:fresh` trên dev/production. Các migration B03 được nạp bởi provider chung khi chạy `artisan migrate`. Nếu database B02 có site_id khác null, đối chiếu và chuẩn bị sites hợp lệ trước khi bổ sung FK; không tự bỏ scope lịch sử bằng cách đổi chúng thành null.
 
 Sau migration kiểm tra bảng/khóa bằng `artisan migrate:status`, `SHOW CREATE TABLE` và test theo [hướng dẫn vận hành](operations.md). DDL nhiều bảng của MySQL không rollback nguyên nhóm: nếu migration lỗi giữa chừng, dừng ghi, xác định phần DDL đã áp dụng rồi phục hồi/tiếp tục có kiểm soát; không chạy lại mù hoặc sửa trực tiếp ledger. Mật khẩu/tài khoản mẫu chỉ được tạo bằng DevelopmentSeeder có guard, không nằm trong migration.
 

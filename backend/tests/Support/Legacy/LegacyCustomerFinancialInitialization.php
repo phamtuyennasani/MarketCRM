@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modules\Payments;
+namespace Tests\Support\Legacy;
 
 use App\Models\Customer;
 use App\Models\User;
@@ -8,7 +8,7 @@ use App\Modules\Payments\Contracts\CustomerFinancialInitialization;
 use App\Support\Commands\CommandContext;
 
 /** Core must not instantiate financial models or probe for financial tables. */
-final class NullCustomerFinancialInitialization implements CustomerFinancialInitialization
+final class LegacyCustomerFinancialInitialization implements CustomerFinancialInitialization
 {
     public function beforeCreate(User $actor, ?string $siteId, CommandContext $command): CustomerCreationFinancialContext
     {

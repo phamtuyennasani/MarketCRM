@@ -23,7 +23,6 @@ use App\Modules\Payments\CashClose\Services\CashFundMovementState;
 use App\Modules\Payments\CashClose\Services\CashHandoverSourceProof;
 use App\Modules\Payments\CashClose\Services\CashHandoverState;
 use App\Modules\Payments\Corrections\Services\EffectiveReceiptState;
-use App\Modules\Payments\PaymentRuntime;
 use App\Modules\Payments\Refunds\Services\CashReservationState;
 use App\Modules\Payments\Refunds\Services\RefundObligationState;
 use App\Modules\Payments\Services\ShiftOpeningClaim;
@@ -35,7 +34,7 @@ use OverflowException;
 /** Source -> use -> event and event -> source, plus the independent session projection. */
 final class CashReconciliation
 {
-    public function __construct(private ReadSnapshot $snapshots, private PaymentRuntime $runtime, private EffectiveReceiptState $corrections,
+    public function __construct(private ReadSnapshot $snapshots, private EffectiveReceiptState $corrections,
         private RefundObligationState $refunds, private CashFundMovementState $movements,
         private CashHandoverSourceProof $handovers, private CashReservationState $reservations,
         private CashCountState $counts, private CashHandoverState $handoverStates, private ShiftOpeningClaim $openings) {}
@@ -44,7 +43,6 @@ final class CashReconciliation
     public function reconcile(): array
     {
         // Do not probe Schema::hasTable or query a financial model on core.
-        $this->runtime->assertFull();
 
         return $this->snapshots->run(function (): array {
             $sources = CashSource::on('mysql_report')->orderBy('id')->get()->keyBy('id');

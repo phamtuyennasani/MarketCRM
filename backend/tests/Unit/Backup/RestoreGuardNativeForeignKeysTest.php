@@ -121,7 +121,7 @@ class RestoreGuardNativeForeignKeysTest extends TestCase
 
     private function config(): BackupConfig
     {
-        return new BackupConfig(['profile' => 'core', 'source' => ['database' => ['name' => 'marketcrm_source_test', 'account' => 'source@127.0.0.1', 'port' => 3306]],
+        return new BackupConfig(['profile' => 'full', 'source' => ['database' => ['name' => 'marketcrm_source_test', 'account' => 'source@127.0.0.1', 'port' => 3306]],
             'target' => ['database' => ['name' => 'marketcrm_restore_test', 'account' => 'restore@127.0.0.1', 'port' => 3306]],
             'guards' => ['denied_target_databases' => ['marketcrm_dev', 'mysql', 'information_schema'], 'allow_reset_owned_target' => true]], __FILE__, dirname(__DIR__, 4));
     }

@@ -75,7 +75,7 @@ class ShiftConcurrencyTest extends ShiftsTestCase
     {
         $this->assertTrue($outcomes['a']['contention_observed']);
         foreach ($outcomes as $outcome) {
-            $this->assertSame(config('crm.schema_profile'), $outcome['schema_profile']);
+
             $this->assertSame(0, $outcome['transaction_level']);
         }
         $this->assertSame(1, RequestResult::query()->where('request_key', 'race-'.$scenario.'-a')->count());

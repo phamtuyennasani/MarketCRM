@@ -10,7 +10,6 @@ use App\Models\User;
 use App\Modules\Identity\Access;
 use App\Modules\Inventory\Queries\ReadSnapshot;
 use App\Modules\Payments\CashClose\Data\CashFundMovementResult as Results;
-use App\Modules\Payments\PaymentRuntime;
 use App\Modules\Payments\Refunds\Support\RefundGuard as Guard;
 use App\Support\Commands\CommandContext;
 use App\Support\Errors\DomainError;
@@ -21,12 +20,11 @@ final class CashFundMovementResultLookup
 {
     public const array OPERATIONS = [Results::CREATE, Results::CONFIRM, Results::CANCEL];
 
-    public function __construct(private PaymentRuntime $runtime, private Access $access,
+    public function __construct(private Access $access,
         private CashFundMovementState $state, private ReadSnapshot $snapshots) {}
 
     public function authorize(User $actor, string $siteId, ?CashFundMovement $source = null): void
     {
-        $this->runtime->assertFull();
         if ($this->access->allows($actor, 'cash.view', $siteId)) {
             return;
         }

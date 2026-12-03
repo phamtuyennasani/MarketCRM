@@ -11,7 +11,7 @@ use App\Support\Commands\CommandContext;
 use App\Support\Errors\DomainError;
 use Illuminate\Validation\ValidationException;
 
-final class NullShiftCashOpening implements ShiftCashOpening
+final class StockOnlyShiftOpening implements ShiftCashOpening
 {
     public function canonicalInput(User $actor, array $input): array
     {

@@ -14,15 +14,15 @@ use App\Models\User;
 use App\Modules\Identity\Access;
 use App\Modules\Payments\CashClose\Support\CashCloseGuard as Guard;
 use App\Modules\Payments\Contracts\ShiftCashLifecycle;
-use App\Modules\Payments\NullShiftCashLifecycle;
 use App\Modules\Payments\PaymentRuntime;
+use App\Modules\Payments\StockOnlyCashLifecycle;
 use App\Support\Commands\CommandContext;
 use App\Support\Errors\DomainError;
 use Illuminate\Support\Str;
 
-final class FullShiftCashLifecycle implements ShiftCashLifecycle
+final class ShiftCashLifecycleService implements ShiftCashLifecycle
 {
-    public function __construct(private NullShiftCashLifecycle $stockOnly, private PaymentRuntime $runtime, private Access $access,
+    public function __construct(private StockOnlyCashLifecycle $stockOnly, private PaymentRuntime $runtime, private Access $access,
         private CashCloseCutoff $cutoffs, private CashCloseClaims $claims, private CashCountState $states) {}
 
     public function lockShift(Site $site, string $shiftId, string $status): Shift

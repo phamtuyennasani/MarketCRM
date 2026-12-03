@@ -23,14 +23,9 @@ try {
     if (! in_array($role, ['a', 'b'], true) || ! in_array($parameters['operation'], ['OPENING', 'ADJUSTMENT', 'NATIVE'], true)) {
         throw new RuntimeException('Invalid financial race role or operation.');
     }
-    putenv('CRM_SCHEMA_PROFILE=full');
-    $_ENV['CRM_SCHEMA_PROFILE'] = $_SERVER['CRM_SCHEMA_PROFILE'] = 'full';
     $app = require dirname(__DIR__, 4).'/bootstrap/app.php';
     $app->loadEnvironmentFrom('.env.testing');
     $app->make(Kernel::class)->bootstrap();
-    if (config('crm.schema_profile') !== 'full') {
-        throw new RuntimeException('Financial worker needs an uncached full profile.');
-    }
     config(['database.default' => 'mysql', 'database.connections.mysql' => $config['connection'],
         'database.connections.mysql_report' => $config['report_connection'], 'payments.enabled' => $config['payments_enabled'],
         'crm.test_databases' => $config['test_databases'], 'crm.test_hosts' => $config['test_hosts']]);

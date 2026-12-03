@@ -82,7 +82,7 @@ class LotValuationConcurrencyTest extends ValuationTestCase
         $this->assertNotSame($outcomes['a']['pid'], $outcomes['b']['pid']);
         $this->assertNotSame($outcomes['a']['connection_id'], $outcomes['b']['connection_id']);
         foreach ($outcomes as $outcome) {
-            $this->assertSame(config('crm.schema_profile'), $outcome['schema_profile']);
+
             $this->assertSame('READ-COMMITTED', $outcome['isolation']);
             $this->assertSame(0, $outcome['transaction_level']);
         }

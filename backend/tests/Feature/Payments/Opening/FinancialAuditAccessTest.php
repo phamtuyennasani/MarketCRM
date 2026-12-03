@@ -7,8 +7,6 @@ use App\Models\AuditLog;
 use App\Models\Permission;
 use App\Models\User;
 use App\Modules\Cash\Actions\ConfirmCashSource;
-use Illuminate\Database\Events\QueryExecuted;
-use Illuminate\Support\Facades\DB;
 use Livewire\Livewire;
 
 class FinancialAuditAccessTest extends OpeningTestCase
@@ -41,27 +39,6 @@ class FinancialAuditAccessTest extends OpeningTestCase
         $page = Livewire::test(AuditPage::class, ['audit' => $row->id])->assertSee('7654321');
         $this->revoke('cash.view');
         $page->call('$refresh')->assertSee('ngoài quyền xem')->assertDontSee('7654321');
-    }
-
-    public function test_core_profile_hides_financial_audit_payload_without_querying_financial_tables(): void
-    {
-        $this->frozen();
-        $this->opening('87654321');
-        $row = AuditLog::query()->where('operation', 'receivables.opening.post')->where('action', 'receivables.opening.posted')->sole();
-        config(['crm.schema_profile' => 'core']);
-        $queries = [];
-        DB::listen(static function (QueryExecuted $event) use (&$queries): void {
-            if (preg_match('/\b(customer_site_accounts|customer_financial_provenance|receivable\w*|opening_receivables|site_payment_settings|cash_sources|cash_source_uses|cash_sessions|cash_events)\b/i', $event->sql)) {
-                $queries[] = $event->sql;
-            }
-        });
-        try {
-            $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
-            Livewire::test(AuditPage::class, ['audit' => $row->id])->assertSee('ngoài quyền xem')->assertDontSee('87654321');
-            $this->assertSame([], $queries);
-        } finally {
-            config(['crm.schema_profile' => 'full']);
-        }
     }
 
     private function revoke(string $permission): void

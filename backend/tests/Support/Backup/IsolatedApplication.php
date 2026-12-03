@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Tests\Support\Backup;
 
-use App\Support\Backup\BackupConfig;
 use App\Support\Backup\BackupPaths;
 use App\Support\Database\TestDatabaseGuard;
 use Dotenv\Dotenv;
@@ -16,16 +15,6 @@ use RuntimeException;
 
 final class IsolatedApplication
 {
-    /** Explicit config-bound native sandbox path; boot()/identity() retain the strict B12 defaults. */
-    public static function bootOwned(BackupConfig $config, string $side): Application
-    {
-        if ($config->values['profile'] !== 'core') {
-            throw new RuntimeException('Owned core bootstrap requires the explicit core profile.');
-        }
-
-        return OwnedIsolatedApplication::boot($config, $side);
-    }
-
     public static function boot(string $envFile, string $privateRoot, string $side): Application
     {
         if (! in_array($side, ['source', 'target'], true) || ! is_file($envFile) || ! is_dir($privateRoot)) {
@@ -42,7 +31,7 @@ final class IsolatedApplication
                 throw new RuntimeException('B12 refuses shared application cache or storage paths.');
             }
         }
-        foreach ([...$env, 'APP_ENV' => 'testing', 'DB_CONNECTION' => 'mysql', 'DB_URL' => '', 'DB_SOCKET' => '', 'CRM_SCHEMA_PROFILE' => 'core', 'CRM_TEST_DATABASES' => $name,
+        foreach ([...$env, 'APP_ENV' => 'testing', 'DB_CONNECTION' => 'mysql', 'DB_URL' => '', 'DB_SOCKET' => '', 'CRM_TEST_DATABASES' => $name,
             'CRM_TEST_HOSTS' => '127.0.0.1', 'CACHE_STORE' => 'array', 'SESSION_DRIVER' => 'array', 'QUEUE_CONNECTION' => 'database', 'MAIL_MAILER' => 'log'] as $key => $value) {
             if (! is_string($value)) {
                 throw new RuntimeException('B12 environment value type invalid.');

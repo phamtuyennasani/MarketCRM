@@ -349,7 +349,7 @@ final class MovementConcurrencyTest extends CashMovementCommandTestCase
         $this->assertNotSame($race['a']['pid'], $race['b']['pid']);
         $this->assertNotSame($race['a']['connection_id'], $race['b']['connection_id']);
         foreach ($race as $outcome) {
-            $this->assertSame('full', $outcome['schema_profile']);
+
             $this->assertSame('READ-COMMITTED', $outcome['isolation']);
             $this->assertSame(1, $outcome['foreign_key_checks']);
             $this->assertSame(0, $outcome['transaction_level']);

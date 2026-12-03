@@ -47,7 +47,6 @@ class CheckoutTest extends SalesBrowserTestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->assertSame('full', config('crm.schema_profile'));
         $this->assertTrue(config('payments.enabled'));
         $this->customer = Customer::factory()->create(['code' => 'WEB-B14-CUSTOMER', 'name' => 'Khách thanh toán tại điểm']);
         $this->prepareCashCheckout();

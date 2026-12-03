@@ -2,15 +2,21 @@
 
 Căn cứ [plan nghiệp vụ1.9](../PLAN_CRM_FLUTTER.md) và [checklist kỹ thuật1.6](../PLAN_KY_THUAT_CRM_FLUTTER.md). Cập nhật 03/12/2026: **B01–B19 hoàn tất local; G-KHO và G-CRM DAT**. Flutter0/68 chưa bắt đầu; G-APP chưa đạt.
 
+## Thống nhất một schema database — 04/12/2026
+
+Đã bỏ lựa chọn core/full khỏi config, provider, service bindings, route/menu, worker kiểm thử và script vận hành. Mọi lần `artisan migrate` đều nạp 29 migration; schema gồm đủ 118 bảng kho và tài chính. Giữ nguyên nội dung migration đã áp dụng và dữ liệu `marketcrm_dev`; các bản ghi STOCK_ONLY cũ vẫn giữ ý nghĩa nghiệp vụ. `CRM_PAYMENTS_ENABLED` mặc định true, chỉ là công tắc tạm dừng lệnh ghi tiền.
+
+Unit1039/3928, focused93/1154 và races42/1517 đạt; PHPStan0/Pint/build/OpenAPI207 đạt. Backup schema chung đã restore riêng và khớp nguồn,446FK/206CHECK đạt. Workflow chỉ chạy thủ công, còn một job backend và một job browser, không còn matrix schema. [Biên bản và kết quả kiểm tra hiện hành](evidence/DATABASE-single-schema-20261204.md). Checklist 210/278, CRM 210/210 local và Flutter 0/68 giữ nguyên.
+
 ## Tạm dừng CI/CD tự động — 04/12/2026
 
-Theo yêu cầu người dùng, workflow CRM chỉ giữ workflow_dispatch, bỏ trigger push/pull_request. Commit Git và mở PR không tự chạy pipeline; có thể chạy thủ công khi cần. [Bằng chứng](evidence/CI-paused-20261204.md). Lỗi CI lịch sử không được đổi thành PASS. Việc thống nhất schema duy nhất đang thực hiện; checklist vẫn 210/278. Database không có thao tác ghi trong hạng mục này.
+Theo yêu cầu người dùng, workflow CRM chỉ giữ workflow_dispatch, bỏ trigger push/pull_request. Commit Git và mở PR không tự chạy pipeline; có thể chạy thủ công khi cần. [Bằng chứng](evidence/CI-paused-20261204.md). Lỗi CI lịch sử không được đổi thành PASS. Ứng dụng đã thống nhất schema duy nhất; xem biên bản bên trên. Checklist vẫn 210/278. Database không có thao tác ghi trong hạng mục này.
 
 ## Database đang dùng đã nâng đầy đủ chức năng — 04/12/2026
 
 Đã chuyển `marketcrm_dev` trên FlyEnv3306/MySQL9.6.0 sang **full**, bật `CRM_PAYMENTS_ENABLED=true`: **118 bảng/304 dòng/29 migration**. Sáu forward migration và11permission/11grant bổ sung cho manager;88bảng cũ giữ nguyên từng dòng/từng cột, tài khoản/mật khẩu/quyền cũ và kho không đổi. Năm reconcile và446FK/206CHECK đạt; CRM đã mở lại, health200 và các route tiền hiện diện. Targeted79ID/973assertions đạt theo kết quả cuối sau khi chạy lại nhóm HTTP bị bảo trì chặn trong storage riêng. [Biên bản, giới hạn và inventory](evidence/DATABASE-full-upgrade-20261204.md).
 
-Backup full hiện hành `marketcrm_dev-20261203T165940Z.sql` cùng manifest đã restore riêng và so canonical khớp; nguồn hậu kiểm khớp backup. Chỉ giữ bộ mới nhất sau xác minh; core cũ tham chiếu commit178daa5. File cấu hình private, các file người dùng đang xóa và dữ liệu nghiệp vụ cũ được giữ nguyên. Checklist vẫn210/278, app0/68; trạng thái CI trước đó không được suy là đã đạt từ kiểm tra local này.
+Tại mốc nâng, backup [marketcrm_dev-20261203T165940Z.sql](https://github.com/phamtuyennasani/MarketCRM/blob/d197ed42c9eb663642d8ca46176e4e09e385bc97/backups/database/marketcrm_dev-20261203T165940Z.sql) cùng manifest đã restore riêng và so canonical khớp; nguồn hậu kiểm khớp backup. Chỉ giữ bộ mới nhất sau xác minh; core cũ tham chiếu commit178daa5. File cấu hình private, các file người dùng đang xóa và dữ liệu nghiệp vụ cũ được giữ nguyên. Checklist vẫn210/278, app0/68; trạng thái CI trước đó không được suy là đã đạt từ kiểm tra local này.
 
 ## Rà soát mức hoàn thành và CI — 03/12/2026
 

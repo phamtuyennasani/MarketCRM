@@ -22,7 +22,7 @@ use Illuminate\Validation\ValidationException;
 
 final class PaymentContexts implements CheckoutContextProvider
 {
-    public function __construct(private Access $access, private PaymentRuntime $runtime) {}
+    public function __construct(private Access $access) {}
 
     public function prepare(User $actor, SaleData $data, bool $lock = false, string $connection = 'mysql'): ?PaymentContext
     {
@@ -60,7 +60,6 @@ final class PaymentContexts implements CheckoutContextProvider
     private function context(User $actor, string $siteId, string $shiftId, ?string $customerId, string $saleKind,
         bool $checkout, bool $lock, string $connection): ?PaymentContext
     {
-        $this->runtime->assertFull();
         $this->authorize($actor, $siteId, $checkout, false);
         $site = Site::on($connection)->whereKey($siteId)->when($lock, fn ($query) => $query->lockForUpdate())->firstOrFail();
         if (! $site->is_active || $site->opening_status !== 'READY_TO_OPERATE') {

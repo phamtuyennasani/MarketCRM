@@ -33,4 +33,6 @@ for attempt in {1..50}; do
   if ! kill -0 "$CRM_SERVER_PID" 2>/dev/null; then cat storage/logs/browser-server.log; exit 1; fi
   sleep 0.1
 done
-"$PROJECT_ROOT/scripts/php.sh" vendor/bin/phpunit --configuration=phpunit.dusk.xml --group="${1:-crm-core}"
+selection=()
+if [ "$#" -gt 0 ]; then selection+=(--group="$1"); fi
+"$PROJECT_ROOT/scripts/php.sh" vendor/bin/phpunit --configuration=phpunit.dusk.xml "${selection[@]}"

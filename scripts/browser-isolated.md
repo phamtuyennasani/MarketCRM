@@ -16,7 +16,6 @@ DB_DATABASE=marketcrm_browser_test
 DB_USERNAME=marketcrm_browser_test
 CRM_TEST_DATABASES=marketcrm_browser_test
 CRM_TEST_HOSTS=127.0.0.1
-CRM_SCHEMA_PROFILE=full
 CRM_PAYMENTS_ENABLED=true
 CHROME_BINARY=/absolute/path/to/chrome-headless-shell
 DUSK_CHROMEDRIVER_PATH=/absolute/path/to/chromedriver

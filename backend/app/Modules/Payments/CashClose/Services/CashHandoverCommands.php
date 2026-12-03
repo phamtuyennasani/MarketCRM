@@ -39,7 +39,6 @@ final class CashHandoverCommands
      */
     public function handle(User $actor, string $key, array $input, string $verb): array
     {
-        $this->runtime->assertFull();
         $headerCommand = in_array($verb, ['create', 'save', 'send'], true);
         $data = $headerCommand ? CashCloseInput::handover($input, $verb) : CashCloseInput::line($input, $verb);
         $scope = $verb === 'create' ? CashCount::query()->whereKey($data['cash_count_id'])->firstOrFail()

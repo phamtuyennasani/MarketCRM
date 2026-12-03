@@ -21,7 +21,7 @@ final class ShiftResource
             'responsible_user' => ['id' => $shift->responsible_user_id, 'name' => $shift->responsibleUser->name],
             'opened_by' => $shift->opened_by, 'opened_at' => $shift->opened_at->utc()->format('Y-m-d\TH:i:s.u\Z'),
             'closed_by' => $shift->closed_by, 'closed_at' => $shift->closed_at?->utc()->format('Y-m-d\TH:i:s.u\Z')];
-        if ($actor !== null && config('crm.schema_profile') === 'full' && $shift->operating_mode === 'STOCK_AND_CASH'
+        if ($actor !== null && $shift->operating_mode === 'STOCK_AND_CASH'
             && app(Access::class)->allows($actor, 'cash.view', $shift->site_id)) {
             $cash = CashSession::query()->where('shift_id', $shift->id)->where('site_id', $shift->site_id)->first();
             if ($cash !== null) {

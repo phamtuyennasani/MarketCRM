@@ -13,8 +13,7 @@ final class InventoryProcessHarness
     public function run(string $scenario, array $parameters): array
     {
         app(TestDatabaseGuard::class)->assertSafe();
-        $profile = config('crm.schema_profile');
-        if (DB::transactionLevel() !== 0 || ! in_array($profile, ['core', 'full'], true)) {
+        if (DB::transactionLevel() !== 0) {
             throw new RuntimeException('Inventory concurrency requires committed fixtures and an explicit schema profile.');
         }
         $directory = sys_get_temp_dir().'/marketcrm-inventory-'.bin2hex(random_bytes(12));
@@ -24,11 +23,11 @@ final class InventoryProcessHarness
         $processes = [];
         try {
             $configuration = $directory.'/configuration.json';
-            file_put_contents($configuration, json_encode(['scenario' => $scenario, 'parameters' => $parameters, 'schema_profile' => $profile,
+            file_put_contents($configuration, json_encode(['scenario' => $scenario, 'parameters' => $parameters,
                 'connection' => DB::connection()->getConfig(), 'test_databases' => config('crm.test_databases'), 'test_hosts' => config('crm.test_hosts')], JSON_THROW_ON_ERROR));
             chmod($configuration, 0600);
             foreach (['a', 'b'] as $role) {
-                $process = new Process([PHP_BINARY, __DIR__.'/worker.php', $configuration, $role], base_path(), ['APP_ENV' => 'testing', 'CRM_SCHEMA_PROFILE' => $profile], timeout: 30);
+                $process = new Process([PHP_BINARY, __DIR__.'/worker.php', $configuration, $role], base_path(), ['APP_ENV' => 'testing'], timeout: 30);
                 $process->start();
                 $processes[$role] = $process;
             }

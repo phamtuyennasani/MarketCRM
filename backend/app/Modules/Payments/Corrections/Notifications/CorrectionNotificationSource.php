@@ -19,7 +19,7 @@ final class CorrectionNotificationSource
      */
     public static function read(string $type, array $sourceRef, ?array $siteIds = null, bool $pendingClaim = false): ?SettlementCorrection
     {
-        if (config('crm.schema_profile') !== 'full' || count($sourceRef) !== 2
+        if (count($sourceRef) !== 2
             || ! is_string($sourceRef['id'] ?? null) || ! Str::isUuid($sourceRef['id'])
             || ($sourceRef['version'] ?? null) !== ($type === CorrectionNotifications::REQUESTED ? 1 : 2)) {
             return null;

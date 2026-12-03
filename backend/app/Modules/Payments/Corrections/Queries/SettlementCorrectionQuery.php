@@ -15,7 +15,6 @@ use App\Modules\Identity\Access;
 use App\Modules\Inventory\Queries\ReadSnapshot;
 use App\Modules\Payments\Corrections\Data\EffectiveReceiptSnapshot;
 use App\Modules\Payments\Corrections\Services\EffectiveReceiptState;
-use App\Modules\Payments\PaymentRuntime;
 use App\Support\Http\PageParameters;
 use Brick\Math\BigInteger;
 use Illuminate\Support\Facades\DB;
@@ -28,7 +27,7 @@ final class SettlementCorrectionQuery
 {
     private const array MONEY = ['amount_tendered', 'change', 'retained', 'current_sale', 'debt_collection', 'refund', 'paid', 'credit', 'sale_total'];
 
-    public function __construct(private PaymentRuntime $runtime, private Access $access,
+    public function __construct(private Access $access,
         private ReadSnapshot $snapshots, private EffectiveReceiptState $effective) {}
 
     /** @param array<string,mixed> $input
@@ -37,7 +36,6 @@ final class SettlementCorrectionQuery
      */
     public function listing(User $actor, array $input, ?array $siteIds = null): array
     {
-        $this->runtime->assertFull();
         if (array_diff(array_keys($input), ['site_id', 'receipt_id', 'status', 'kind', 'page', 'per_page']) !== []) {
             throw ValidationException::withMessages(['filters' => 'Bộ lọc yêu cầu sửa không được hỗ trợ.']);
         }
@@ -74,7 +72,6 @@ final class SettlementCorrectionQuery
     /** @return array<string,mixed> */
     public function show(User $actor, string $correctionId): array
     {
-        $this->runtime->assertFull();
 
         return $this->snapshots->run(function () use ($actor, $correctionId): array {
             $scope = SettlementCorrection::on('mysql_report')->whereKey($correctionId)->firstOrFail(['id', 'site_id']);
@@ -92,7 +89,6 @@ final class SettlementCorrectionQuery
      */
     public function receipt(User $actor, string $receiptId): array
     {
-        $this->runtime->assertFull();
 
         return $this->snapshots->run(fn (): array => $this->receiptInSnapshot($actor, $receiptId));
     }
@@ -102,7 +98,6 @@ final class SettlementCorrectionQuery
      */
     public function receiptInSnapshot(User $actor, string $receiptId): array
     {
-        $this->runtime->assertFull();
         if (DB::connection('mysql_report')->transactionLevel() !== 1) {
             throw new \LogicException('Settlement details require the caller report snapshot.');
         }
@@ -117,7 +112,6 @@ final class SettlementCorrectionQuery
      */
     public function accountHistoryInSnapshot(User $actor, CustomerSiteAccount $account, PageParameters $page): array
     {
-        $this->runtime->assertFull();
         if (DB::connection('mysql_report')->transactionLevel() !== 1) {
             throw new \LogicException('Account receipt history requires the caller report snapshot.');
         }

@@ -30,7 +30,7 @@ abstract class TestCase extends BaseTestCase
     {
         app(TestDatabaseGuard::class)->assertSafe();
         $identity = TestSandboxLease::acquire()['key'];
-        if (CommittedTestSchemaState::needsRebuild($identity, (string) config('crm.schema_profile'), RefreshDatabaseState::$migrated)) {
+        if (CommittedTestSchemaState::needsRebuild($identity, RefreshDatabaseState::$migrated)) {
             RefreshDatabaseState::$migrated = false;
         }
         try {
@@ -49,7 +49,7 @@ abstract class TestCase extends BaseTestCase
             $this->artisan('migrate:fresh', $this->migrateFreshUsing())->assertSuccessful();
             $connection = DB::connection();
             TestSandboxLease::verifyOwned($connection);
-            CommittedTestSchemaState::markReady($identity, (string) config('crm.schema_profile'),
+            CommittedTestSchemaState::markReady($identity,
                 $connection->getSchemaBuilder()->getTableListing(schemaQualified: false), CommittedTestSchemaState::generation($identity));
         } catch (Throwable $error) {
             TestSchemaLifecycle::invalidate($identity);

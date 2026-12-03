@@ -19,21 +19,14 @@ require dirname(__DIR__, 4).'/vendor/autoload.php';
 try {
     $configuration = json_decode(file_get_contents($argv[1]), true, flags: JSON_THROW_ON_ERROR);
     $role = $argv[2];
-    $profile = $configuration['schema_profile'];
     $scenario = $configuration['scenario'];
-    if (! in_array($role, ['a', 'b'], true) || ! in_array($profile, ['core', 'full'], true)
+    if (! in_array($role, ['a', 'b'], true)
         || ! in_array($scenario, ['two_drafts', 'post_then_open', 'open_then_post', 'same_key'], true)) {
         throw new RuntimeException('Invalid inventory worker role/profile/scenario.');
     }
-    putenv('CRM_SCHEMA_PROFILE='.$profile);
-    $_ENV['CRM_SCHEMA_PROFILE'] = $profile;
-    $_SERVER['CRM_SCHEMA_PROFILE'] = $profile;
     $app = require dirname(__DIR__, 4).'/bootstrap/app.php';
     $app->loadEnvironmentFrom('.env.testing');
     $app->make(Kernel::class)->bootstrap();
-    if (config('crm.schema_profile') !== $profile) {
-        throw new RuntimeException('Inventory worker schema profile differs; clear configuration cache.');
-    }
     config(['database.default' => 'mysql', 'database.connections.mysql' => $configuration['connection'],
         'crm.test_databases' => $configuration['test_databases'], 'crm.test_hosts' => $configuration['test_hosts']]);
     DB::purge('mysql');
@@ -105,7 +98,7 @@ try {
         $outcome = ['error_code' => $exception->errorCode, 'status' => $exception->httpStatus];
     }
     file_put_contents($worker->directory.'/'.$role.'.result.json', json_encode([...$outcome, 'contention' => $contention, 'initial' => $initial, 'site_read' => $siteRead,
-        'calendar_locked' => $calendarLocked, 'connection_id' => $connectionId, 'schema_profile' => $profile, 'transaction_level' => DB::transactionLevel(),
+        'calendar_locked' => $calendarLocked, 'connection_id' => $connectionId, 'transaction_level' => DB::transactionLevel(),
         'final_opening_status' => Site::query()->findOrFail($parameters['site_id'])->opening_status,
         'final_events' => StockEvent::count(), 'final_balances' => StockBalance::count()], JSON_THROW_ON_ERROR));
 } catch (Throwable $exception) {

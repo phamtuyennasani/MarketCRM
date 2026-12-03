@@ -3,7 +3,6 @@
 namespace Tests\Feature\Core\Bootstrap;
 
 use App\Models\User;
-use App\Providers\DomainServiceProvider;
 use App\Support\Database\TestDatabaseGuard;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\QueryException;
@@ -11,7 +10,6 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
-use InvalidArgumentException;
 use LogicException;
 use Tests\TestCase;
 
@@ -216,20 +214,7 @@ class DatabaseFoundationTest extends TestCase
         }
     }
 
-    public function test_unknown_schema_profile_fails_early(): void
-    {
-        $profile = config('crm.schema_profile');
-        config(['crm.schema_profile' => 'unknown']);
-        $this->expectException(InvalidArgumentException::class);
-
-        try {
-            (new DomainServiceProvider($this->app))->boot();
-        } finally {
-            config(['crm.schema_profile' => $profile]);
-        }
-    }
-
-    public function test_profile_loads_core_migrations_without_duplicate_paths(): void
+    public function test_application_loads_all_domain_migrations_without_duplicate_paths(): void
     {
         $paths = app('migrator')->paths();
         $this->assertContains(database_path('migrations/core'), $paths);

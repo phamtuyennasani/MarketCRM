@@ -11,12 +11,11 @@ use App\Support\Errors\DomainError;
 
 final class LegacyOpeningBasis
 {
-    public function __construct(private PaymentRuntime $runtime) {}
+    public function __construct() {}
 
     /** Caller has the site lock. This does not activate, freeze or change any state. */
     public function locked(string $siteId, string $batchId): ReceivableCutoverBatch
     {
-        $this->runtime->assertFull();
         $setting = SitePaymentSetting::query()->where('site_id', $siteId)->lockForUpdate()->first();
         $batch = ReceivableCutoverBatch::query()->whereKey($batchId)->where('site_id', $siteId)->lockForUpdate()->first();
         if (! $setting || $setting->cutover_batch_id !== $batchId || ! $batch

@@ -23,27 +23,26 @@ trait UsesCommittedTransferDatabase
         $this->beforeRefreshingDatabase();
         $connection = DB::connection();
         $identity = TestSandboxLease::acquire($connection)['key'];
-        $profile = (string) config('crm.schema_profile');
         try {
-            if (CommittedTestSchemaState::needsRebuild($identity, $profile, RefreshDatabaseState::$migrated)) {
+            if (CommittedTestSchemaState::needsRebuild($identity, RefreshDatabaseState::$migrated)) {
                 TestSchemaLifecycle::invalidate($identity);
                 $this->artisan('migrate:fresh', $this->migrateFreshUsing())->assertSuccessful();
                 $this->app[Kernel::class]->setArtisan(null);
                 $connection = DB::connection();
                 TestSandboxLease::verifyOwned($connection);
-                CommittedTestSchemaState::markReady($identity, $profile, $connection->getSchemaBuilder()->getTableListing(schemaQualified: false), CommittedTestSchemaState::generation($identity));
+                CommittedTestSchemaState::markReady($identity, $connection->getSchemaBuilder()->getTableListing(schemaQualified: false), CommittedTestSchemaState::generation($identity));
                 RefreshDatabaseState::$migrated = true;
             }
-            $this->clearCommittedTransferFixtures($identity, $profile);
+            $this->clearCommittedTransferFixtures($identity);
             $this->afterRefreshingDatabase();
         } catch (Throwable $error) {
             TestSchemaLifecycle::invalidate($identity);
             throw $error;
         }
 
-        $this->beforeApplicationDestroyed(function () use ($identity, $profile): void {
+        $this->beforeApplicationDestroyed(function () use ($identity): void {
             try {
-                $this->clearCommittedTransferFixtures($identity, $profile);
+                $this->clearCommittedTransferFixtures($identity);
             } catch (Throwable $error) {
                 TestSchemaLifecycle::invalidate($identity);
                 throw $error;
@@ -51,7 +50,7 @@ trait UsesCommittedTransferDatabase
         });
     }
 
-    private function clearCommittedTransferFixtures(string $identity, string $profile): void
+    private function clearCommittedTransferFixtures(string $identity): void
     {
         // Guard runs before each cleanup, and test code never runs inside
         // a wrapper transaction: CommandRunner owns the real transaction.
@@ -60,15 +59,15 @@ trait UsesCommittedTransferDatabase
         if (TestSandboxLease::acquire($connection)['key'] !== $identity) {
             throw new LogicException('Refusing fixture cleanup after the connected physical sandbox changed.');
         }
-        if ($profile !== config('crm.schema_profile') || CommittedTestSchemaState::needsRebuild($identity, $profile, RefreshDatabaseState::$migrated)) {
+        if (CommittedTestSchemaState::needsRebuild($identity, RefreshDatabaseState::$migrated)) {
             // A DDL/down test deliberately changed the schema. Do not execute a
             // stale table list; the next fixture performs a guarded fresh build.
             TestSchemaLifecycle::invalidate($identity);
 
             return;
         }
-        TestSchemaLifecycle::cleanFixtures($connection, function () use ($connection, $identity, $profile): void {
-            foreach (CommittedTestSchemaState::tables($identity, $profile) as $table) {
+        TestSchemaLifecycle::cleanFixtures($connection, function () use ($connection, $identity): void {
+            foreach (CommittedTestSchemaState::tables($identity) as $table) {
                 if (! in_array($table, ['migrations', 'calendar_locks'], true)) {
                     $connection->table($table)->delete();
                 }

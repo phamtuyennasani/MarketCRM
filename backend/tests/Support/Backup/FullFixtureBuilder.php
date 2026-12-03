@@ -106,7 +106,7 @@ final class FullFixtureBuilder
     public function build(BackupConfig $config): array
     {
         config(['payments.enabled' => false]);
-        $warehouse = (new FixtureBuilder)->buildOwnedFull($config);
+        $warehouse = (new FixtureBuilder)->buildOwnedWarehouse($config);
         $this->actor = User::query()->whereKey($warehouse['actors'][0]['id'])->firstOrFail();
         $this->recipient = User::factory()->create(['name' => 'Người nhận quỹ B19']);
         $this->recipient->roles()->attach(Role::query()->where('code', 'manager')->sole());

@@ -1,13 +1,13 @@
 <?php
 
-namespace App\Modules\Payments;
+namespace Tests\Support\Legacy;
 
 use App\Models\Sale;
 use App\Models\User;
 use App\Modules\Payments\Contracts\PaymentInformation;
 use App\Support\Errors\DomainError;
 
-final class NullPaymentInformation implements PaymentInformation
+final class LegacyPaymentInformation implements PaymentInformation
 {
     public function saleStatus(Sale $sale, ?User $actor = null): string
     {

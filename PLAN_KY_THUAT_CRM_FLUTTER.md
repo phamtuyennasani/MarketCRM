@@ -38,9 +38,11 @@ Mỗi bước lưu bằng chứng vào `docs/evidence/Bxx-YYYYMMDD-HHMM.md`, g�
 
 **CI/CD 04/12/2026:** tạm dừng chạy tự động khi push/PR theo yêu cầu; chỉ giữ chạy thủ công. [Bằng chứng](docs/evidence/CI-paused-20261204.md). Checklist không đổi.
 
+**Thống nhất database 04/12/2026:** code/config/công cụ chỉ còn một schema đầy đủ, bỏ lựa chọn core/full. Các module kho, thu chi/công nợ, hoàn tiền và báo cáo luôn được nạp; migration đã áp dụng và dữ liệu nguồn được giữ nguyên. [Bằng chứng kiểm tra và backup](docs/evidence/DATABASE-single-schema-20261204.md). Checklist vẫn 210/278.
+
 ## 1. Công nghệ và môi trường
 
-**Checkpoint hiện tại 03/12/2026:** Checklist **210/278**, CRM **210/210**. B01–B19 hoàn tất local; **G-KHO và G-CRM DAT**. [Nghiệm thu B19](docs/evidence/B19-crm-acceptance-20261203.md): 139 phần CRM/API đạt, hồi quy core 2.006/full 2.772 ID, browser WEB01–WEB12 đủ 46/46, restore core/full, OpenAPI0.19.0, API handoff và runbook đã kiểm. [Source và lineage](docs/evidence/assets/B19-regression-source-lineage.json) xác định đúng các lượt/target; không cộng trùng ID. Điểm tiếp theo **B20.01**; Flutter **0/68**, G-APP chưa đạt. Tiền thực mặc định tắt; database dev không migrate/reset/seed. [Tiến độ](docs/implementation-progress.md).
+**Checkpoint lịch sử 03/12/2026:** Checklist **210/278**, CRM **210/210**. B01–B19 hoàn tất local; **G-KHO và G-CRM DAT**. [Nghiệm thu B19](docs/evidence/B19-crm-acceptance-20261203.md): 139 phần CRM/API đạt, hồi quy core 2.006/full 2.772 ID, browser WEB01–WEB12 đủ 46/46, restore core/full, OpenAPI0.19.0, API handoff và runbook đã kiểm. [Source và lineage](docs/evidence/assets/B19-regression-source-lineage.json) xác định đúng các lượt/target; không cộng trùng ID. Điểm tiếp theo **B20.01**; Flutter **0/68**, G-APP chưa đạt. Tiền thực mặc định tắt; database dev không migrate/reset/seed. [Tiến độ](docs/implementation-progress.md).
 
 **Mốc B17 trước B18:** B01–B17 hoàn tất local, **G-KHO DAT**. Khi đó checklist188/278, CRM188/210. [B17](docs/evidence/B17-cash-close-20261203.md) đóng11/11: core1925/16281 sạch; [inventory full2539/26162](docs/evidence/B17-regression-inventory-20261203.json) đạt theoIDcuối từ broad2531/26021 cùng targets, không gọi union là một lượt frozen2539. Target103/951 và pending guidance2/52 chồngID đều đạt; native2/44 và affected1/25 đạt sau sửa riêng helper bàn phím, giữ lượt lỗi1/9. OpenAPI0.17/core141/full198, PHPStan0/Pint/build/Node11/11 và hai recovery M11 exactcanonical đạt. 26migration cũ giữ nguyên. [Map CN/NT](docs/evidence/B17-acceptance-map-20261203.md) đóng phần CRM/API chốt/bàn giao; các báo cáo tổng hợp triển khai tạiB18 theo [hợp đồng](docs/b18-financial-reports-contract.md).
 
@@ -89,7 +91,7 @@ B01 thực hiện lần lượt: kiểm tra môi trường → tải starter Lar
 
 Chọn PHPUnit cho test PHP/Livewire, Laravel Dusk cho browser; route web `/crm/*`, API `/api/v1/*`. Component CRM dùng class trong app/Livewire và Blade trong resources/views/livewire. CRM dùng session/CSRF, API dùng Sanctum theo thiết bị; tắt đăng ký tài khoản công khai. Chưa tạo bất kỳ source Flutter nào ở B01.
 
-`config/crm.php` đọc `CRM_SCHEMA_PROFILE=core` hoặc `full`; provider nạp đúng migration/module. Profile full dùng được ca STOCK_ONLY lẫn STOCK_AND_CASH, không thay mode đã lưu trên ca. Test có database guard `crm:assert-test-database`, database browser riêng và fixture concurrency đã commit. Session/queue/cache giữ kiểu ID framework cần; các FK và polymorphic key tham chiếu user UUID phải cùng kiểu/collation.
+Ứng dụng dùng một schema đầy đủ; `DomainServiceProvider` luôn nạp migrations/core và migrations/payments. Không còn `CRM_SCHEMA_PROFILE` hoặc binding service dự phòng theo phiên bản database. Hai thư mục migration giữ lịch sử và tổ chức nghiệp vụ. Mode STOCK_ONLY/STOCK_AND_CASH lưu trên ca, không thay lịch sử. Test có database guard, database/browser riêng và fixture concurrency đã commit; session/queue/cache và UUID/FK giữ kiểu framework cần.
 
 ## 2. Cấu trúc repository và trách nhiệm mã nguồn
 
@@ -394,7 +396,7 @@ B01–B19 hoàn thiện toàn bộ CRM/API trước khi bắt đầu app. Các l
 
 - [x] **B01.01** Kiểm tra PHP/pdo_mysql, Composer, Node và MySQL server/client. Khóa PHP/Laravel/Livewire, Node và MySQL 9.6.0 sau khi build starter thành công.
 - [x] **B01.02** Khởi tạo backend bằng starter chính thức theo lệnh ở đặc tả Laravel mục 1.1, dùng PHP 8.4/Laravel 13/Livewire 4/PHPUnit; kiểm tra scripts trước migrate. Cấu hình session login, tắt tự đăng ký, tạo layout/sidebar/header context theo mục 3 và route health. Giữ tài liệu/source đang có.
-- [x] **B01.03** Đưa migration starter vào migrations/core, đăng ký DomainServiceProvider và profile core/full. Đồng bộ UUID/PK/FK và tokenable_id tham chiếu user; giữ session ID/queue/cache theo framework như mục 1.3. Tạo DB dev/test/browser riêng, .env.example và config/crm.php theo đặc tả mục 1.2 trước lần migrate đầu tiên.
+- [x] **B01.03** Đưa migration starter vào migrations/core, đăng ký DomainServiceProvider luôn nạp cả migration nền/kho và payments, dùng một schema. (Điều chỉnh kiến trúc 04/12/2026.) Đồng bộ UUID/PK/FK và tokenable_id tham chiếu user; giữ session ID/queue/cache theo framework như mục 1.3. Tạo DB dev/test/browser riêng, .env.example và config/crm.php theo đặc tả mục 1.2 trước lần migrate đầu tiên.
 - [x] **B01.04** Cấu hình InnoDB, utf8mb4, collation đúng loại trường, strict SQL mode, UTC và READ COMMITTED cho connection ghi. Báo cáo dùng connection/snapshot theo mục 3.5. Ghi kiểm chứng vào docs/database.md.
 - [x] **B01.05** Cấu hình private disk, queue database, worker, scheduler, locale tiếng Việt, log có request ID và health không lộ secret.
 - [x] **B01.06** Tạo CI PHP/MySQL, npm ci/build, Pint và browser smoke Dusk với Chrome/DB biệt lập theo đặc tả mục 5.4. Cài dependency từ lockfile, khóa phiên bản; thêm job full khi B13 bắt đầu.
@@ -1578,47 +1580,30 @@ G-APP tại B25 đóng toàn bộ 149 mã sau khi từng phần áp dụng có b
 
 ### 7.4 Lệnh kiểm tra dự kiến khi đã có source
 
-Định nghĩa các suite Unit, Core, CoreConcurrency, Payments và PaymentsConcurrency trong phpunit.xml khi phát triển test tương ứng. Unit trỏ tests/Unit, Core trỏ tests/Feature/Core, CoreConcurrency trỏ tests/Concurrency/Core, Payments trỏ tests/Feature/Payments và PaymentsConcurrency trỏ tests/Concurrency/Payments. Unit dùng phép tính thuần. Các suite khác dùng database MySQL 9.6.0/InnoDB thử riêng. Core chứa phần test backend của NT01–NT03 và NT06–NT08 với gateway fake, Payments thêm NT09–NT10; phần thiết bị thật được theo dõi riêng. CI có một job chỉ core và một job core + payments, cùng bản vá MySQL đã khóa. Mỗi job kiểm tra kết nối và cấu hình B01 trước migration. Suite chưa có test ở bước sớm được ghi chưa có, không dùng kết quả rỗng để đóng bước. `CRM_SCHEMA_PROFILE` từ job không bị phpunit.xml ghi đè; TestCase/guard kiểm tra schema thực. Dusk chạy riêng theo đặc tả Laravel mục 5.4.
+Các suite Unit, Core, CoreConcurrency, Payments và PaymentsConcurrency đã có trong phpunit.xml. Tên Core nhóm nghiệp vụ nền/kho; tất cả dùng schema chung 118 bảng / 29 migration. PHPUnit, browser và các lượt song song có database/account/storage riêng, được guard bằng danh tính kết nối thực. Fixture nâng cấp lịch sử trong tests/Support/Legacy chỉ phục vụ kiểm bảo toàn dữ liệu, không tạo chế độ ứng dụng cũ.
 
-Chạy trong backend ở job chỉ core.
+CI/CD tự động tạm dừng ngày04/12/2026; workflow chỉ chạy `workflow_dispatch`, có một job backend và một job browser. Không tính suite rỗng hoặc kiểm tra chưa chạy là đạt. Chạy tuần tự trong backend với cấu hình test biệt lập:
 
 ```sh
 composer install
-export CRM_SCHEMA_PROFILE=core
 php artisan config:clear
 php artisan crm:assert-test-database --env=testing
-php artisan migrate --path=database/migrations/core --env=testing
-php artisan test --testsuite=Unit
-php artisan test --testsuite=Core
-php artisan test --testsuite=CoreConcurrency
-vendor/bin/pint --test
+php artisan migrate --env=testing
 npm ci
 npm run build
+php artisan test --testsuite=Unit,Core,Payments
+php artisan test --testsuite=CoreConcurrency,PaymentsConcurrency
+vendor/bin/pint --test
+vendor/bin/phpstan analyse --memory-limit=1G
 ```
 
-Job CI phần 2 khởi tạo database thử riêng, áp dụng core rồi payments và chạy cả Core để phát hiện hồi quy. Test đồng thời dùng connection thật, dữ liệu fixture được commit và dọn theo mã phiên thử.
+Browser dùng database/HTTP server/assets riêng. `bash scripts/browser-test.sh` mặc định chạy toàn bộ Dusk; có thể truyền một group để chọn nghiệp vụ. Khi gọi PHPUnit trực tiếp trên môi trường browser đã chuẩn bị:
 
 ```sh
-export CRM_SCHEMA_PROFILE=full
-php artisan config:clear
-php artisan crm:assert-test-database --env=testing
-php artisan migrate --path=database/migrations/core --env=testing
-php artisan migrate --path=database/migrations/payments --env=testing
-php artisan test --testsuite=Unit
-php artisan test --testsuite=Core
-php artisan test --testsuite=CoreConcurrency
-php artisan test --testsuite=Payments
-php artisan test --testsuite=PaymentsConcurrency
+php vendor/bin/phpunit --configuration=phpunit.dusk.xml
 ```
 
-Browser smoke có từ B01; WEB01–WEB08 phải đạt tại B12, WEB01–WEB12 phải đạt tại B19. Chạy trong checkout browser với database/profile/HTTP server/assets đã chuẩn bị theo đặc tả Laravel, không dùng database dev. Các group được gắn vào test bằng metadata PHPUnit:
-
-```sh
-php vendor/bin/phpunit --configuration=phpunit.dusk.xml --group=crm-core
-php vendor/bin/phpunit --configuration=phpunit.dusk.xml --group=crm-payments
-```
-
-Group payments chỉ chạy khi profile full và test đã được triển khai. Kết quả Dusk được ghi cùng K1/K2 của bước và bằng chứng cổng, ngoài kết quả API/action/Livewire.
+WEB01–WEB12 đã có; kết quả từng lượt phải được ghi cùng source revision và môi trường thực, không suy từ bằng chứng lịch sử.
 
 Các lệnh mobile chỉ bắt đầu từ B20 sau G-CRM và sau khi khóa SDK/dependencies.
 

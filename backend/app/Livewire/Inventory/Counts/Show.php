@@ -220,7 +220,7 @@ class Show extends Component
         $entry = app(StockCountQuery::class)->show(auth()->user(), $this->countId);
 
         return view('livewire.inventory.counts.show', ['entry' => $entry,
-            'cashCloseRequired' => config('crm.schema_profile') === 'full' && Shift::query()->whereKey($this->shiftId)->where('operating_mode', 'STOCK_AND_CASH')->exists(),
+            'cashCloseRequired' => Shift::query()->whereKey($this->shiftId)->where('operating_mode', 'STOCK_AND_CASH')->exists(),
             'reasons' => app(StockOperationCatalog::class)->reasons(auth()->user(), $this->siteId)])->layout('layouts::app');
     }
 

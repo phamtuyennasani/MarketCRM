@@ -6,7 +6,6 @@ namespace App\Modules\Payments\Refunds\Actions;
 
 use App\Models\User;
 use App\Modules\Inventory\Queries\ReadSnapshot;
-use App\Modules\Payments\PaymentRuntime;
 use App\Modules\Payments\Refunds\Data\ReturnApprovalData;
 use App\Modules\Payments\Refunds\Data\ReturnResolutionSnapshot;
 use App\Modules\Payments\Refunds\Services\PrepareReturnResolutionFacts;
@@ -18,7 +17,7 @@ use App\Modules\Payments\Refunds\Support\RefundGuard as Guard;
 
 final class PreviewReturnResolution
 {
-    public function __construct(private PaymentRuntime $runtime, private ReadSnapshot $snapshots,
+    public function __construct(private ReadSnapshot $snapshots,
         private RefundContexts $contexts, private PrepareReturnResolutionFacts $facts,
         private RefundCalculations $calculations, private RefundPreviewToken $tokens, private RefundPreviewPresentation $presentation) {}
 
@@ -27,7 +26,6 @@ final class PreviewReturnResolution
      */
     public function handle(User $actor, array $input): array
     {
-        $this->runtime->assertFull();
         $approval = ReturnApprovalData::from($input);
 
         return $this->snapshots->run(function () use ($actor, $approval): array {

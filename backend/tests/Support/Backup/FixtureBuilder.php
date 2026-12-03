@@ -87,23 +87,10 @@ final class FixtureBuilder
     }
 
     /** Explicit separate entry point; the B12 default identity remains fixed. */
-    public function buildOwnedFull(BackupConfig $config): array
+    public function buildOwnedWarehouse(BackupConfig $config): array
     {
-        if ($config->values['profile'] !== 'full' || $config->values['source']['purpose'] !== 'isolated_fixture'
-            || config('crm.schema_profile') !== 'full' || User::query()->exists()) {
+        if ($config->values['source']['purpose'] !== 'isolated_fixture' || User::query()->exists()) {
             throw new RuntimeException('Full warehouse fixture requires an empty owned full source.');
-        }
-        (new RestoreGuard)->identity(DB::connection()->getPdo(), $config, 'source');
-
-        return $this->buildRows();
-    }
-
-    /** Explicit owned core fixture; legacy build() remains fixed to its B12 source. */
-    public function buildOwnedCore(BackupConfig $config): array
-    {
-        if ($config->values['profile'] !== 'core' || $config->values['source']['purpose'] !== 'isolated_fixture'
-            || config('crm.schema_profile') !== 'core' || User::query()->exists()) {
-            throw new RuntimeException('Core warehouse fixture requires an empty owned core source.');
         }
         (new RestoreGuard)->identity(DB::connection()->getPdo(), $config, 'source');
 

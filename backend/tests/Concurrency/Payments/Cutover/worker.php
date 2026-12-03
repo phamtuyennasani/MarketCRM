@@ -31,7 +31,7 @@ try {
     $app->loadEnvironmentFrom('.env.testing');
     $app->make(Kernel::class)->bootstrap();
     config(['database.default' => 'mysql', 'database.connections.mysql' => $configuration['connection'],
-        'database.connections.mysql_report' => $configuration['report_connection'], 'crm.schema_profile' => 'full', 'payments.enabled' => true,
+        'database.connections.mysql_report' => $configuration['report_connection'], 'payments.enabled' => true,
         'crm.test_databases' => $configuration['test_databases'], 'crm.test_hosts' => $configuration['test_hosts']]);
     DB::purge('mysql');
     DB::purge('mysql_report');

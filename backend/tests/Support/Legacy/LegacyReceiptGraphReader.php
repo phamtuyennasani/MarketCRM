@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Modules\Payments\Corrections\Queries;
+namespace Tests\Support\Legacy;
 
 use App\Modules\Payments\Corrections\Contracts\ReceiptGraphReader;
 use App\Modules\Payments\Corrections\Data\CurrentCorrectionClaim;
@@ -10,8 +10,8 @@ use App\Modules\Payments\Corrections\Data\ReceiptGraph;
 use App\Support\Commands\CommandContext;
 use App\Support\Errors\DomainError;
 
-/** Core profile has no money tables; fail before resolving any financial database adapter. */
-final class NullReceiptGraphReader implements ReceiptGraphReader
+/** Historical pre-upgrade fixture has no money tables; fail before resolving any financial database adapter. */
+final class LegacyReceiptGraphReader implements ReceiptGraphReader
 {
     public function read(string $receiptId, string $connection, bool $lock = false): ReceiptGraph
     {

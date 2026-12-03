@@ -23,11 +23,10 @@ use LogicException;
 
 final class NativeCustomerFinancialInitialization implements CustomerFinancialInitialization
 {
-    public function __construct(private PaymentRuntime $runtime, private Clock $clock, private CanonicalPayload $payloads, private AuditWriter $audit) {}
+    public function __construct(private Clock $clock, private CanonicalPayload $payloads, private AuditWriter $audit) {}
 
     public function beforeCreate(User $actor, ?string $siteId, CommandContext $command): CustomerCreationFinancialContext
     {
-        $this->runtime->assertFull();
         if (DB::transactionLevel() < 1) {
             throw new LogicException('Native customer initialization requires the catalog transaction.');
         }
@@ -55,7 +54,6 @@ final class NativeCustomerFinancialInitialization implements CustomerFinancialIn
 
     public function afterCreate(User $actor, Customer $customer, CustomerCreationFinancialContext $observation, CommandContext $command): void
     {
-        $this->runtime->assertFull();
         if (DB::transactionLevel() < 1 || ! $customer->wasRecentlyCreated) {
             throw new LogicException('Only the original native create can initialize financial provenance.');
         }

@@ -15,11 +15,6 @@ final class ReconcileSettlementCorrections extends Command
 
     public function handle(SettlementCorrectionReconciliation $reconcile): int
     {
-        if (config('crm.schema_profile') !== 'full') {
-            $this->error('Sửa phiếu thu không khả dụng trong profile core.');
-
-            return self::FAILURE;
-        }
         $result = $reconcile->reconcile();
         if ($result['ok']) {
             $this->info('Chuỗi sửa phiếu và nghĩa vụ hoàn khớp nguồn: không có sai lệch.');

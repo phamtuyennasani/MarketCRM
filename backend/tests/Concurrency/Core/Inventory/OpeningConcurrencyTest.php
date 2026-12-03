@@ -166,7 +166,7 @@ class OpeningConcurrencyTest extends TestCase
             $this->assertStringContainsString('for update', $outcomes['b']['site_read']['sql']);
         }
         foreach ($outcomes as $outcome) {
-            $this->assertSame(config('crm.schema_profile'), $outcome['schema_profile']);
+
             $this->assertSame(0, $outcome['transaction_level']);
         }
 

@@ -23,7 +23,6 @@ final class CashQuery
      */
     public function sources(User $actor, array $filters, ?array $siteIds = null): array
     {
-        $this->access->assertFull();
         if (isset($filters['unused_only']) && in_array($filters['unused_only'], ['true', 'false'], true)) {
             $filters['unused_only'] = $filters['unused_only'] === 'true';
         }
@@ -54,8 +53,6 @@ final class CashQuery
     /** @return array<string,mixed> */
     public function source(User $actor, string $sourceId): array
     {
-        $this->access->assertFull();
-
         return $this->snapshots->run(function () use ($actor, $sourceId): array {
             $source = CashSource::on('mysql_report')->whereKey($sourceId)->firstOrFail();
             $this->access->authorize($actor, 'cash.view', $source->site_id);
@@ -71,7 +68,6 @@ final class CashQuery
      */
     public function sessions(User $actor, array $filters, ?array $siteIds = null): array
     {
-        $this->access->assertFull();
         $data = Validator::make($filters, ['site_id' => [$siteIds === null ? 'required' : 'nullable', 'uuid'], 'shift_id' => ['sometimes', 'uuid'],
             'page' => ['sometimes', 'integer', 'min:1', 'max:1000000'], 'per_page' => ['sometimes', 'integer', 'min:1', 'max:100']])->validate();
         $siteIds ??= [$data['site_id']];
@@ -96,8 +92,6 @@ final class CashQuery
     /** @return array<string,mixed> */
     public function session(User $actor, string $sessionId): array
     {
-        $this->access->assertFull();
-
         return $this->snapshots->run(function () use ($actor, $sessionId): array {
             $session = CashSession::on('mysql_report')->whereKey($sessionId)->firstOrFail();
             $this->access->authorize($actor, 'cash.view', $session->site_id);

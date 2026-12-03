@@ -19,13 +19,9 @@ try {
     $role = $argv[2];
     $parameters = $configuration['parameters'];
     if (! in_array($role, ['reader', 'writer'], true)
-        || ! in_array($parameters['scenario'], ['dispatch', 'receive'], true)
-        || ! in_array($configuration['schema_profile'], ['core', 'full'], true)) {
+        || ! in_array($parameters['scenario'], ['dispatch', 'receive'], true)) {
         throw new RuntimeException('Invalid report snapshot worker intent.');
     }
-    putenv('CRM_SCHEMA_PROFILE='.$configuration['schema_profile']);
-    $_ENV['CRM_SCHEMA_PROFILE'] = $configuration['schema_profile'];
-    $_SERVER['CRM_SCHEMA_PROFILE'] = $configuration['schema_profile'];
     $app = require dirname(__DIR__, 4).'/bootstrap/app.php';
     $app->loadEnvironmentFrom('.env.testing');
     $app->make(Kernel::class)->bootstrap();
@@ -75,7 +71,7 @@ try {
         $outcome = ['document_id' => $result['document_id']];
     }
     file_put_contents($worker->directory.'/'.$role.'.result.json', json_encode([...$outcome, 'pid' => getmypid(),
-        'connection_id' => $connectionId, 'schema_profile' => config('crm.schema_profile'),
+        'connection_id' => $connectionId,
         'write_isolation' => DB::selectOne('SELECT @@transaction_isolation AS value')->value,
         'transaction_level_after' => DB::transactionLevel()], JSON_THROW_ON_ERROR));
 } catch (Throwable $error) {

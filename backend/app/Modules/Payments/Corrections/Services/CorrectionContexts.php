@@ -17,7 +17,6 @@ use App\Modules\Identity\Access;
 use App\Modules\Inventory\Queries\ReadSnapshot;
 use App\Modules\Payments\Corrections\Data\CorrectionRequestData;
 use App\Modules\Payments\Corrections\Data\EffectiveReceiptSnapshot;
-use App\Modules\Payments\PaymentRuntime;
 use App\Modules\Payments\Refunds\Data\CashReservationSnapshot;
 use App\Modules\Payments\Refunds\Services\CashReservationState;
 use App\Modules\Payments\Refunds\Services\ReturnFinancialState;
@@ -28,14 +27,13 @@ use Illuminate\Support\Facades\DB;
 /** Internal context. Caller owns either ReadSnapshot or CommandRunner's outer transaction. */
 final class CorrectionContexts
 {
-    public function __construct(private PaymentRuntime $runtime, private Access $access,
+    public function __construct(private Access $access,
         private ReadSnapshot $snapshots, private EffectiveReceiptState $effective, private CashReservationState $reservations,
         private ReturnFinancialState $returns) {}
 
     public function prepare(User $actor, CorrectionRequestData $request, bool $lock = false,
         string $connection = 'mysql_report', ?string $expectedShiftId = null): CorrectionContext
     {
-        $this->runtime->assertFull();
         $input = $request->values;
         $receipt = PaymentReceipt::on($connection)->whereKey($input['receipt_id'])->firstOrFail();
         $this->authorize($actor, $receipt);

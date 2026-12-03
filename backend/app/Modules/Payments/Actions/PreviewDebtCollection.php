@@ -8,14 +8,13 @@ use App\Models\User;
 use App\Modules\Identity\Access;
 use App\Modules\Inventory\Queries\ReadSnapshot;
 use App\Modules\Payments\Data\DebtCollectionData;
-use App\Modules\Payments\PaymentRuntime;
 use App\Modules\Payments\Services\DebtCollectionToken;
 use App\Modules\Payments\Services\PaymentContexts;
 use App\Modules\Payments\Services\PrepareSettlement;
 
 final class PreviewDebtCollection
 {
-    public function __construct(private PaymentRuntime $runtime, private Access $access, private ReadSnapshot $snapshots,
+    public function __construct(private Access $access, private ReadSnapshot $snapshots,
         private PaymentContexts $contexts, private PrepareSettlement $prepare, private DebtCollectionToken $tokens) {}
 
     /** @param array<string,mixed> $input
@@ -23,7 +22,6 @@ final class PreviewDebtCollection
      */
     public function handle(User $actor, array $input): array
     {
-        $this->runtime->assertFull();
         $data = DebtCollectionData::from($input);
         $this->access->authorize($actor, 'payments.view', $data->siteId);
 

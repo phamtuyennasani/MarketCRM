@@ -17,19 +17,12 @@ require dirname(__DIR__, 4).'/vendor/autoload.php';
 try {
     $configuration = json_decode(file_get_contents($argv[1]), true, flags: JSON_THROW_ON_ERROR);
     $role = $argv[2];
-    $profile = $configuration['schema_profile'];
-    if (! in_array($role, ['a', 'b'], true) || ! in_array($profile, ['core', 'full'], true)) {
+    if (! in_array($role, ['a', 'b'], true)) {
         throw new RuntimeException('Invalid shifts worker role/profile.');
     }
-    putenv('CRM_SCHEMA_PROFILE='.$profile);
-    $_ENV['CRM_SCHEMA_PROFILE'] = $profile;
-    $_SERVER['CRM_SCHEMA_PROFILE'] = $profile;
     $app = require dirname(__DIR__, 4).'/bootstrap/app.php';
     $app->loadEnvironmentFrom('.env.testing');
     $app->make(Kernel::class)->bootstrap();
-    if (config('crm.schema_profile') !== $profile) {
-        throw new RuntimeException('Shifts worker schema profile differs; clear configuration cache.');
-    }
     config(['database.default' => 'mysql', 'database.connections.mysql' => $configuration['connection'], 'crm.test_databases' => $configuration['test_databases'], 'crm.test_hosts' => $configuration['test_hosts']]);
     DB::purge('mysql');
     app(TestDatabaseGuard::class)->assertSafe();
@@ -81,7 +74,7 @@ try {
     } catch (DomainError $exception) {
         $outcome = ['error_code' => $exception->errorCode, 'status' => $exception->httpStatus];
     }
-    file_put_contents($worker->directory.'/'.$role.'.result.json', json_encode([...$outcome, 'contention_observed' => $observed, 'schema_profile' => $profile, 'transaction_level' => DB::transactionLevel()], JSON_THROW_ON_ERROR));
+    file_put_contents($worker->directory.'/'.$role.'.result.json', json_encode([...$outcome, 'contention_observed' => $observed, 'transaction_level' => DB::transactionLevel()], JSON_THROW_ON_ERROR));
 } catch (Throwable $exception) {
     fwrite(STDERR, $exception::class.': '.$exception->getMessage().PHP_EOL);
     exit(1);

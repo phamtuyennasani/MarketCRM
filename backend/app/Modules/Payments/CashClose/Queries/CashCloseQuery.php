@@ -13,7 +13,6 @@ use App\Modules\Identity\Access;
 use App\Modules\Inventory\Queries\ReadSnapshot;
 use App\Modules\Payments\CashClose\Services\CashCountState;
 use App\Modules\Payments\CashClose\Services\CashHandoverState;
-use App\Modules\Payments\PaymentRuntime;
 use App\Support\Http\PageParameters;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\Builder;
@@ -24,7 +23,7 @@ use Illuminate\Validation\ValidationException;
 /** Frozen count facts and live handover facts have separate, permission-scoped DTOs. */
 final class CashCloseQuery
 {
-    public function __construct(private PaymentRuntime $runtime, private Access $access, private CashWorkflowReadAccess $reads,
+    public function __construct(private Access $access, private CashWorkflowReadAccess $reads,
         private ReadSnapshot $snapshots, private CashCountState $counts, private CashHandoverState $handovers) {}
 
     /** @param array<string,mixed> $input
@@ -33,7 +32,6 @@ final class CashCloseQuery
      */
     public function counts(User $actor, array $input, ?array $siteIds = null): array
     {
-        $this->runtime->assertFull();
         $filters = $this->filters($input, ['DRAFT', 'SUBMITTED', 'APPROVED', 'POSTED', 'CANCELLED'], $siteIds !== null);
         $selected = $this->selectedSites($filters, $siteIds);
         $this->listScope($actor, $selected);
@@ -58,7 +56,6 @@ final class CashCloseQuery
     /** @return array<string,mixed> */
     public function count(User $actor, string $id): array
     {
-        $this->runtime->assertFull();
 
         return $this->snapshots->run(function () use ($actor, $id): array {
             $count = CashCount::on('mysql_report')->whereKey($id)->firstOrFail();
@@ -73,7 +70,6 @@ final class CashCloseQuery
      */
     public function shift(User $actor, string $id): array
     {
-        $this->runtime->assertFull();
 
         return $this->snapshots->run(function () use ($actor, $id): array {
             $shift = Shift::on('mysql_report')->whereKey($id)->firstOrFail(['id', 'site_id', 'status', 'version', 'operating_mode']);
@@ -91,7 +87,6 @@ final class CashCloseQuery
      */
     public function handovers(User $actor, array $input, ?array $siteIds = null): array
     {
-        $this->runtime->assertFull();
         $filters = $this->filters($input, ['DRAFT', 'SENT'], $siteIds !== null);
         $selected = $this->selectedSites($filters, $siteIds);
         $this->listScope($actor, $selected, 'cash.handover');
@@ -123,7 +118,6 @@ final class CashCloseQuery
      */
     public function handover(User $actor, string $id, array $input = []): array
     {
-        $this->runtime->assertFull();
         if (array_diff(array_keys($input), ['page', 'per_page']) !== []) {
             throw ValidationException::withMessages(['filters' => 'Bộ lọc lịch sử bàn giao không được hỗ trợ.']);
         }
@@ -137,7 +131,6 @@ final class CashCloseQuery
      */
     public function line(User $actor, string $id): array
     {
-        $this->runtime->assertFull();
 
         return $this->snapshots->run(function () use ($actor, $id): array {
             $line = CashHandoverLine::on('mysql_report')->whereKey($id)->firstOrFail(['id', 'handover_id', 'site_id', 'giver_id', 'recipient_id', 'custody_holder_id']);

@@ -3,7 +3,6 @@
 namespace App\Livewire\Payments;
 
 use App\Modules\Identity\Access;
-use App\Modules\Payments\PaymentRuntime;
 use App\Support\Commands\RequestResultLookup;
 use App\Support\Errors\DomainError;
 use App\Support\Errors\RequestInProgress;
@@ -50,7 +49,6 @@ abstract class FinancialCommandForm extends Component
 
     protected function assertReadAccess(): void
     {
-        app(PaymentRuntime::class)->assertFull();
         app(Access::class)->authorize(auth()->user(), str_starts_with($this->operation(), 'cash.') ? 'cash.view' : 'payments.view', $this->siteId);
     }
 

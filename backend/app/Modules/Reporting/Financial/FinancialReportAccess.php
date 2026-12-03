@@ -8,20 +8,18 @@ use App\Models\ReportExport;
 use App\Models\Site;
 use App\Models\User;
 use App\Modules\Identity\Access;
-use App\Modules\Payments\PaymentRuntime;
 use App\Modules\Reporting\Financial\Data\FinancialReportKinds;
 use Illuminate\Auth\Access\AuthorizationException;
 
 final class FinancialReportAccess
 {
-    public function __construct(private Access $access, private PaymentRuntime $runtime) {}
+    public function __construct(private Access $access) {}
 
     /** @param array<string,mixed> $filters
      * @return array{site_ids:list<string>,mode:string,requirements:list<string>,customer_details:bool,sale_details:bool,cash_details:bool}
      */
     public function scope(User $actor, string $kind, array $filters): array
     {
-        $this->runtime->assertFull();
         $requirements = FinancialReportKinds::requirements($kind);
         if (isset($filters['customer_id'])) {
             $requirements[] = 'customers.view';
@@ -59,7 +57,6 @@ final class FinancialReportAccess
     /** @param array<string,mixed> $scope */
     public function assertCurrent(User $actor, array $scope): void
     {
-        $this->runtime->assertFull();
         foreach ($scope['site_ids'] as $site) {
             foreach ($scope['requirements'] as $permission) {
                 $this->access->authorize($actor, $permission, $site);
@@ -69,7 +66,6 @@ final class FinancialReportAccess
 
     public function export(User $actor, ReportExport $export): void
     {
-        $this->runtime->assertFull();
         if ($export->created_by !== $actor->id || ! isset(FinancialReportKinds::LABELS[$export->kind])) {
             throw new AuthorizationException('Bản xuất không thuộc tài khoản hoặc loại báo cáo tài chính này.');
         }

@@ -28,7 +28,6 @@ final class PostReturnDebtCancel
 
     public function post(User $actor, string $resolutionId): ReceivableEntry
     {
-        $this->runtime->assertFull();
         Guard::check(DB::transactionLevel() > 0, 'REFUND_POSTING_CONTEXT');
         $source = $this->registry->returnResolution($resolutionId, true);
         $this->runtime->active($source->site_id);

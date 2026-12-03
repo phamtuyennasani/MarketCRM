@@ -24,12 +24,11 @@ final class FinancialResultLookup
     public const array OPERATIONS = ['receivables.opening.post', 'receivables.adjustment.post', 'cash.sources.confirm', 'cash.sessions.fund',
         'payments.debt-collections.post', ...CorrectionResultLookup::OPERATIONS, ...RefundResultLookup::OPERATIONS, ...CashCloseResultLookup::OPERATIONS, ...CashFundMovementResultLookup::OPERATIONS];
 
-    public function __construct(private PaymentRuntime $runtime, private Access $access, private CashAccess $cash, private PaymentSourceProof $proof,
+    public function __construct(private Access $access, private CashAccess $cash, private PaymentSourceProof $proof,
         private CorrectionResultLookup $corrections, private RefundResultLookup $refunds, private CashCloseResultLookup $cashClose, private CashFundMovementResultLookup $movements) {}
 
     public function authorize(User $actor, string $operation, string $siteId): void
     {
-        $this->runtime->assertFull();
         if (in_array($operation, CashCloseResultLookup::OPERATIONS, true)) {
             $this->cashClose->authorize($actor, $siteId, $operation);
         } elseif (in_array($operation, CashFundMovementResultLookup::OPERATIONS, true)) {

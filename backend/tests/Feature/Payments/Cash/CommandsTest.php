@@ -216,25 +216,6 @@ class CommandsTest extends CashTestCase
         app(CashQuery::class)->source($this->actor, $source->id);
     }
 
-    public function test_core_profile_rejects_all_cash_paths_before_any_payment_table_query_or_request_claim(): void
-    {
-        $this->active();
-        $before = $this->cashCounts();
-        config(['crm.schema_profile' => 'core']);
-        $queries = [];
-        DB::listen(function ($query) use (&$queries): void {
-            $queries[] = $query->sql;
-        });
-        $this->domain('PAYMENTS_MODULE_UNAVAILABLE', fn () => app(ConfirmCashSource::class)->handle($this->actor, 'no-core-source', []));
-        $this->domain('PAYMENTS_MODULE_UNAVAILABLE', fn () => app(FundCashSession::class)->handle($this->actor, 'no-core-fund', []));
-        $this->domain('PAYMENTS_MODULE_UNAVAILABLE', fn () => app(CashQuery::class)->sources($this->actor, []));
-        $this->domain('PAYMENTS_MODULE_UNAVAILABLE', fn () => app(CashReconciliation::class)->reconcile());
-        $this->assertSame([], $queries);
-        config(['crm.schema_profile' => 'full']);
-        $this->assertSame($before, $this->cashCounts());
-        $this->assertSame(0, RequestResult::query()->where('request_key', 'like', 'no-core-%')->count());
-    }
-
     public function test_funding_overflow_rolls_back_source_use_event_and_request_without_rounding_a_large_balance(): void
     {
         $this->active();

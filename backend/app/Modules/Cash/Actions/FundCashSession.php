@@ -29,7 +29,6 @@ final class FundCashSession
      */
     public function handle(User $actor, string $requestKey, array $input): array
     {
-        $this->access->assertFull();
         $data = CashData::funding($input);
         $this->access->authorize($actor, 'cash.view', $data['site_id']);
         $context = new CommandContext($actor->id, self::OPERATION, $requestKey, $data['site_id']);

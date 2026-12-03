@@ -11,7 +11,6 @@ use App\Models\SaleReturn;
 use App\Models\StockEvent;
 use App\Modules\Inventory\Queries\ReadSnapshot;
 use App\Modules\Payments\Contracts\SaleReturnFinancialBridge;
-use App\Modules\Payments\NullSaleReturnFinancialBridge;
 use App\Modules\Payments\Refunds\Data\CurrentRefundClaim;
 use App\Modules\Payments\Refunds\Data\RefundCommandResult;
 use App\Modules\Payments\Refunds\Sources\ReturnStockSourceProof;
@@ -20,6 +19,7 @@ use App\Support\Commands\CommandContext;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Tests\Feature\Core\SaleReturns\SaleReturnTestCase;
+use Tests\Support\Legacy\LegacySaleReturnFinancialBridge;
 
 /** Real stock-only B08 commands prove origin, not public B16 approval acceptance. */
 final class ReturnStockSourceProofTest extends SaleReturnTestCase
@@ -30,7 +30,7 @@ final class ReturnStockSourceProofTest extends SaleReturnTestCase
         // Construct actual pre-cutover STOCK_ONLY B08 history. The production
         // null bridge is used only for these legacy fixture writes; the real
         // full-profile ReturnStockSourceProof remains the object under test.
-        $this->app->bind(SaleReturnFinancialBridge::class, NullSaleReturnFinancialBridge::class);
+        $this->app->bind(SaleReturnFinancialBridge::class, LegacySaleReturnFinancialBridge::class);
     }
 
     private function sold(string $qty = '5', string $price = '10'): Sale

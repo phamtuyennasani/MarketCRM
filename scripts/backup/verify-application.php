@@ -7,8 +7,7 @@ use App\Support\Backup\FullFixtureManifest;
 use Tests\Support\Backup\ApplicationVerifier;
 use Tests\Support\Backup\FixtureManifest;
 use Tests\Support\Backup\FullFinancialProof;
-use Tests\Support\Backup\FullIsolatedApplication;
-use Tests\Support\Backup\IsolatedApplication;
+use Tests\Support\Backup\OwnedIsolatedApplication;
 
 require dirname(__DIR__, 2).'/backend/vendor/autoload.php';
 
@@ -46,15 +45,14 @@ try {
     }
     $descriptor = ApplicationVerifier::json($context['fixture_manifest']);
     $financial = null;
-    if (($config['profile'] ?? null) === 'full') {
+    if (($descriptor['kind'] ?? null) === 'B19_FULL_APPLICATION_FIXTURE') {
         $descriptor = FullFixtureManifest::validate($descriptor);
         $fixture = FixtureManifest::validate($descriptor['warehouse']);
-        FullIsolatedApplication::boot(BackupConfig::load($context['config_file']), 'target');
         $financial = new FullFinancialProof($descriptor);
     } else {
         $fixture = FixtureManifest::validate($descriptor);
-        IsolatedApplication::bootOwned(BackupConfig::load($context['config_file']), 'target');
     }
+    OwnedIsolatedApplication::boot(BackupConfig::load($context['config_file']), 'target');
     $context['_context_file'] = $contextFile;
     $verifier = new ApplicationVerifier($context, $fixture, $financial);
     if (count($arguments) === 3) {

@@ -35,7 +35,7 @@ class ReportSnapshotConcurrencyTest extends TransferTestCase
         $this->assertSame(1, $outcomes['reader']['captured']['transaction_level']);
         $this->assertSame(0, $outcomes['reader']['report_transaction_level_after']);
         foreach ($outcomes as $outcome) {
-            $this->assertSame(config('crm.schema_profile'), $outcome['schema_profile']);
+
             $this->assertSame('READ-COMMITTED', $outcome['write_isolation']);
             $this->assertSame(0, $outcome['transaction_level_after']);
         }

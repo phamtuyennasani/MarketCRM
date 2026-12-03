@@ -14,22 +14,10 @@ try {
     if (! in_array($role, ['a', 'b'], true)) {
         throw new RuntimeException('Unknown concurrency worker role.');
     }
-    $profile = $configuration['schema_profile'];
-    if (! in_array($profile, ['core', 'full'], true)) {
-        throw new RuntimeException('Unknown concurrency worker schema profile.');
-    }
-
-    // Providers choose migration/module paths while the application boots.
-    putenv('CRM_SCHEMA_PROFILE='.$profile);
-    $_ENV['CRM_SCHEMA_PROFILE'] = $profile;
-    $_SERVER['CRM_SCHEMA_PROFILE'] = $profile;
 
     $app = require dirname(__DIR__, 3).'/bootstrap/app.php';
     $app->loadEnvironmentFrom('.env.testing');
     $app->make(Kernel::class)->bootstrap();
-    if (config('crm.schema_profile') !== $profile) {
-        throw new RuntimeException('Worker booted a different schema profile; clear cached configuration.');
-    }
     config([
         'database.default' => 'mysql',
         'database.connections.mysql' => $configuration['connection'],
@@ -40,7 +28,7 @@ try {
     app(TestDatabaseGuard::class)->assertSafe();
 
     $context = new WorkerContext(dirname($argv[1]), $role, $configuration['run_id'], $configuration['parameters']);
-    $context->record('worker_booted', ['schema_profile' => config('crm.schema_profile')]);
+    $context->record('worker_booted', []);
     $result = CommandScenarios::run($configuration['scenario'], $context);
     file_put_contents($context->directory.'/'.$role.'.result.json', json_encode($result, JSON_THROW_ON_ERROR));
 } catch (Throwable $exception) {

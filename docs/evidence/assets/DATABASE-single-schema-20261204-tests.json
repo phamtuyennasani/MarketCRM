@@ -1,0 +1,812 @@
+[
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Core.Bootstrap.UnifiedDatabaseTest::test_a_fresh_database_installs_every_module_in_one_migration_run",
+    "assertions": 14,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Core.Bootstrap.UnifiedDatabaseTest::test_financial_services_always_use_the_application_implementations",
+    "assertions": 3,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Core.Bootstrap.UnifiedDatabaseTest::test_an_operational_payment_stop_does_not_remove_schema_or_routes",
+    "assertions": 8,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Core.Bootstrap.PaymentsBoundaryTest::test_unified_services_keep_legacy_stock_sale_customer_and_close_money_unknown",
+    "assertions": 13,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Core.Payments.CashCloseSurfaceTest::test_stock_only_count_and_crm_cycle_closes_without_creating_cash_documents",
+    "assertions": 6,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Core.Payments.CutoverSurfaceTest::test_stock_only_public_opening_context_and_crm_review_keep_legacy_stock_only_mode",
+    "assertions": 11,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Opening.OpeningReceivablesTest::test_cn19_cn28_legacy_opening_including_zero_is_exactly_one_document_entry_and_ready_account with data set \"positive\"",
+    "assertions": 18,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Opening.OpeningReceivablesTest::test_cn19_cn28_legacy_opening_including_zero_is_exactly_one_document_entry_and_ready_account with data set \"explicit zero\"",
+    "assertions": 18,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Opening.OpeningReceivablesTest::test_missing_account_and_explicit_not_initialized_are_unknown_until_verified",
+    "assertions": 6,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Opening.OpeningReceivablesTest::test_cn29_new_key_even_new_code_cannot_initialize_again_after_zero",
+    "assertions": 4,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Opening.OpeningReceivablesTest::test_opening_rejects_unfrozen_state_and_stale_final_basis_without_materializing_account",
+    "assertions": 5,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Opening.OpeningReceivablesTest::test_legacy_shift_reopened_after_freeze_blocks_opening_and_preserves_ledger",
+    "assertions": 4,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Opening.OpeningReceivablesTest::test_replay_requires_current_read_scope_but_not_current_write_permission_or_legacy_shift_state",
+    "assertions": 2,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Opening.OpeningReceivablesTest::test_cross_site_write_is_denied_without_account_or_request_history",
+    "assertions": 3,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Opening.OpeningReceivablesTest::test_fault_after_entry_projection_and_audit_rolls_back_then_same_key_posts_once",
+    "assertions": 8,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Opening.OpeningReceivablesTest::test_adjustments_are_signed_persisted_sources_cap_reductions_and_do_not_move_cash",
+    "assertions": 7,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Opening.OpeningReceivablesTest::test_direct_writer_requires_transaction_and_rejects_posted_or_unregistered_source",
+    "assertions": 6,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Opening.OpeningReceivablesTest::test_reconcile_detects_source_amount_mismatch_even_when_account_sum_still_matches",
+    "assertions": 3,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Opening.OpeningReceivablesTest::test_reconcile_detects_both_a_missing_semantic_leg_and_an_entry_whose_source_was_removed",
+    "assertions": 4,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Opening.OpeningReceivablesTest::test_opening_requires_exact_nonnegative_money_strings with data set #0",
+    "assertions": 1,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Opening.OpeningReceivablesTest::test_opening_requires_exact_nonnegative_money_strings with data set #1",
+    "assertions": 1,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Opening.OpeningReceivablesTest::test_opening_requires_exact_nonnegative_money_strings with data set #2",
+    "assertions": 1,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Opening.OpeningReceivablesTest::test_opening_requires_exact_nonnegative_money_strings with data set #3",
+    "assertions": 1,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Opening.OpeningReceivablesTest::test_opening_requires_exact_nonnegative_money_strings with data set #4",
+    "assertions": 1,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Opening.OpeningReceivablesTest::test_opening_requires_exact_nonnegative_money_strings with data set #5",
+    "assertions": 1,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Opening.CustomerFinancialProvenanceTest::test_cn26_stock_only_sales_before_and_after_proposed_cutoff_stay_unknown_without_debt_backfill",
+    "assertions": 8,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Opening.CustomerFinancialProvenanceTest::test_active_native_create_observes_epoch_and_atomically_initializes_zero_without_opening_entry",
+    "assertions": 14,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Opening.CustomerFinancialProvenanceTest::test_preparing_create_does_not_become_ready_after_activation_or_customer_update",
+    "assertions": 6,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Opening.CustomerFinancialProvenanceTest::test_frozen_create_requires_explicit_opening_even_for_zero",
+    "assertions": 6,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Opening.CustomerFinancialProvenanceTest::test_global_create_and_unobserved_other_site_never_inherit_active_zero",
+    "assertions": 5,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Opening.CustomerFinancialProvenanceTest::test_active_metadata_with_unreleased_runtime_does_not_create_ready_zero",
+    "assertions": 6,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Opening.CustomerFinancialProvenanceTest::test_native_creation_fault_rolls_back_customer_proof_account_and_request_together",
+    "assertions": 10,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Opening.CustomerFinancialProvenanceTest::test_full_shift_mode_blocks_frozen_then_selects_cash_only_for_released_active_epoch",
+    "assertions": 2,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Opening.FinancialAuditAccessTest::test_receivable_audit_rechecks_read_permission_after_administrator_keeps_all_core_views",
+    "assertions": 7,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Opening.FinancialAuditAccessTest::test_cash_audit_needs_cash_view_independently_of_debt_view_or_source_write_permission",
+    "assertions": 3,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Checkout.UiTest::test_review_posts_one_collection_and_links_immutable_receipt_pages_without_cash_aggregate",
+    "assertions": 50,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Checkout.UiTest::test_zero_collection_preview_has_no_confirmation_key_or_source",
+    "assertions": 10,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Checkout.UiTest::test_lookup_of_committed_collection_clears_old_amount_and_preview_without_a_second_receipt",
+    "assertions": 9,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Checkout.UiTest::test_cash_history_names_customer_receipt_and_collection_review_identifies_customer",
+    "assertions": 6,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Checkout.UiTest::test_lost_committed_response_survives_read_revocation_and_replays_with_write_revoked_once",
+    "assertions": 48,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Checkout.UiTest::test_pending_work_site_switch_only_looks_up_old_key_and_keeps_404_input_without_writing",
+    "assertions": 12,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Checkout.UiTest::test_new_write_revocation_keeps_confirmed_request_and_granted_retry_posts_same_key_once",
+    "assertions": 14,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Checkout.UiTest::test_stale_collection_keeps_customer_money_and_requires_explicit_new_review",
+    "assertions": 15,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Checkout.UiTest::test_wholesale_selection_and_stale_sale_keep_cart_money_until_explicit_repreview",
+    "assertions": 21,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Checkout.UiTest::test_real_key_conflict_keeps_pending_key_and_payload_instead_of_creating_another_collection",
+    "assertions": 8,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Corrections.UiTest::test_request_and_same_actor_approval_keep_original_and_effective_amounts_separate",
+    "assertions": 25,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Corrections.UiTest::test_partial_customer_form_and_rejection_preserve_current_attribution_until_approval",
+    "assertions": 34,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Corrections.UiTest::test_stale_confirmation_keeps_factual_inputs_but_discards_old_preview_until_explicit_review",
+    "assertions": 9,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Corrections.UiTest::test_lookup_after_an_actual_committed_create_uses_original_key_even_after_write_revocation",
+    "assertions": 12,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Corrections.UiTest::test_pending_site_switch_only_looks_up_old_scope_and_keeps_unresolved_input_without_a_write",
+    "assertions": 8,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Corrections.NotificationsTest::test_financial_notification_sources_always_register_without_database_queries",
+    "assertions": 5,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Corrections.NotificationsTest::test_requested_snapshots_only_current_approvers_and_dedup_does_not_add_later_recipients",
+    "assertions": 20,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Corrections.NotificationsTest::test_results_notify_requester_and_approvers_but_require_current_read_scope with data set \"approved\"",
+    "assertions": 15,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Corrections.NotificationsTest::test_results_notify_requester_and_approvers_but_require_current_read_scope with data set \"rejected\"",
+    "assertions": 15,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Corrections.NotificationsTest::test_result_requires_the_exact_decision_claim_owner_operation_and_document with data set \"approved\"",
+    "assertions": 11,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Corrections.NotificationsTest::test_result_requires_the_exact_decision_claim_owner_operation_and_document with data set \"rejected\"",
+    "assertions": 11,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Corrections.NotificationsTest::test_completed_request_history_survives_later_source_revisions_while_stale_requests_stop_reminding",
+    "assertions": 14,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Corrections.NotificationsTest::test_source_claim_identity_and_exact_reference_are_required_after_commit with data set \"wrong actor\"",
+    "assertions": 7,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Corrections.NotificationsTest::test_source_claim_identity_and_exact_reference_are_required_after_commit with data set \"wrong operation\"",
+    "assertions": 7,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Corrections.NotificationsTest::test_source_claim_identity_and_exact_reference_are_required_after_commit with data set \"wrong site\"",
+    "assertions": 7,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Corrections.NotificationsTest::test_source_claim_identity_and_exact_reference_are_required_after_commit with data set \"wrong document\"",
+    "assertions": 7,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Corrections.NotificationsTest::test_source_claim_identity_and_exact_reference_are_required_after_commit with data set \"unfinalized claim\"",
+    "assertions": 7,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Corrections.NotificationsTest::test_wrong_site_extra_fields_and_noninteger_transition_versions_cannot_resolve",
+    "assertions": 9,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Corrections.NotificationsTest::test_real_outbox_insert_rolls_back_with_its_physical_workflow_and_retry_creates_one_event",
+    "assertions": 10,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Corrections.NotificationsTest::test_producer_refuses_execution_outside_a_transaction",
+    "assertions": 5,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Refunds.UiTest::test_all_current_read_and_command_pages_render_without_materializing_or_repeating_financial_writes",
+    "assertions": 20,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Refunds.UiTest::test_livewire_approval_then_persistent_intent_then_partial_confirmation_use_real_commands",
+    "assertions": 14,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Refunds.UiTest::test_stale_approval_keeps_factual_inputs_and_requires_explicit_fresh_review",
+    "assertions": 8,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Refunds.UiTest::test_lost_committed_intent_response_is_resolved_by_original_key_after_write_revocation",
+    "assertions": 10,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Refunds.UiTest::test_uncertain_unsent_intent_cannot_be_dropped_or_resubmitted_after_changing_site",
+    "assertions": 7,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Refunds.NotificationsTest::test_financial_notification_sources_always_register_without_database_queries",
+    "assertions": 5,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Refunds.NotificationsTest::test_auto_registered_request_notifies_current_site_approvers_without_financial_payload",
+    "assertions": 12,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Refunds.NotificationsTest::test_approval_remains_visible_to_creator_with_current_read_access_and_stops_the_request_reminder",
+    "assertions": 6,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Refunds.NotificationsTest::test_available_identity_remains_creation_version_after_reservation_and_replay_preserves_recipients",
+    "assertions": 11,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Refunds.NotificationsTest::test_b15_positive_obligation_produces_the_same_typed_available_event_without_rewriting_b15_history",
+    "assertions": 4,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Refunds.NotificationsTest::test_revoked_site_or_payment_right_blocks_dispatch_and_wrong_reference_never_resolves",
+    "assertions": 7,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Refunds.NotificationsTest::test_available_insert_fault_rolls_back_real_approval_money_history_and_outbox_then_same_key_can_retry",
+    "assertions": 7,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Refunds.NotificationsTest::test_producer_requires_its_owning_real_transaction",
+    "assertions": 1,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.CashClose.UiTest::test_count_pages_render_and_real_livewire_count_transitions_preserve_difference_without_posting_cash",
+    "assertions": 18,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.CashClose.UiTest::test_receiver_pages_and_livewire_partial_receipt_use_self_confirmation_without_full_wallet",
+    "assertions": 19,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.CashClose.UiTest::test_lost_committed_remittance_response_keeps_same_key_and_lookup_after_write_revocation",
+    "assertions": 11,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.CashClose.UiTest::test_full_handover_command_pages_render_current_proven_facts_without_writes",
+    "assertions": 15,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.CashClose.UiTest::test_remittance_detail_and_confirmation_pages_render_for_receiver_without_wallet_access",
+    "assertions": 31,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.CashClose.UiTest::test_responsibility_form_allows_current_resolver_to_select_assigned_staff_without_granting_them_cash_permissions",
+    "assertions": 8,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.CashClose.UiTest::test_recipient_without_cash_view_resolves_lost_real_confirmation_by_original_key_without_wallet_data",
+    "assertions": 17,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Reporting.UiTest::test_six_crm_reports_render_human_money_and_links_without_writing_history",
+    "assertions": 64,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Reporting.UiTest::test_livewire_export_keeps_the_displayed_filter_and_fingerprint_then_rejects_a_changed_source",
+    "assertions": 10,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Reporting.UiTest::test_lost_committed_export_response_keeps_same_key_and_lookup_resolves_exact_artifact_without_a_second_write",
+    "assertions": 14,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Reporting.UiTest::test_payment_only_livewire_reader_cannot_see_customer_names_or_gain_rights_by_switching_family",
+    "assertions": 10,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Reporting.UiTest::test_incomplete_period_choices_do_not_silently_render_or_export_an_all_period_report",
+    "assertions": 13,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Reporting.UiTest::test_definitive_export_limit_releases_preparation_so_the_user_can_narrow_and_confirm_again",
+    "assertions": 11,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Reporting.UiTest::test_customer_profile_aggregates_current_authorized_sites_at_one_instant_and_marks_missing_opening_unknown",
+    "assertions": 18,
+    "status": "PASS"
+  },
+  {
+    "run": "focused",
+    "test_id": "Tests.Feature.Payments.Upgrade.TwoSiteCutoverUpgradeTest::test_actual_core_two_site_history_upgrades_then_public_cutover_and_financial_commands_replay_without_synthetic_debt",
+    "assertions": 136,
+    "status": "PASS"
+  },
+  {
+    "run": "races",
+    "test_id": "Tests.Concurrency.Payments.Cash.CashConcurrencyTest::test_two_opens_use_one_confirmed_source_once_and_create_one_complete_session",
+    "assertions": 18,
+    "status": "PASS"
+  },
+  {
+    "run": "races",
+    "test_id": "Tests.Concurrency.Payments.Cash.CashConcurrencyTest::test_fund_waiting_for_opening_commit_cannot_reuse_the_opening_source",
+    "assertions": 16,
+    "status": "PASS"
+  },
+  {
+    "run": "races",
+    "test_id": "Tests.Concurrency.Payments.Cash.CashConcurrencyTest::test_funding_wins_before_a_new_open_and_the_active_old_shift_prevents_another_cash_session",
+    "assertions": 17,
+    "status": "PASS"
+  },
+  {
+    "run": "races",
+    "test_id": "Tests.Concurrency.Payments.Cash.CashConcurrencyTest::test_competing_funding_keys_do_not_duplicate_a_source_event_or_projection",
+    "assertions": 16,
+    "status": "PASS"
+  },
+  {
+    "run": "races",
+    "test_id": "Tests.Concurrency.Payments.Cash.CashConcurrencyTest::test_reconcile_keeps_sources_uses_events_and_projection_in_one_read_only_snapshot_during_funding",
+    "assertions": 13,
+    "status": "PASS"
+  },
+  {
+    "run": "races",
+    "test_id": "Tests.Concurrency.Payments.Checkout.CheckoutConcurrencyTest::test_two_collectors_wait_on_actual_database_lock_then_reject_the_old_account_and_cash_preview",
+    "assertions": 40,
+    "status": "PASS"
+  },
+  {
+    "run": "races",
+    "test_id": "Tests.Concurrency.Payments.Checkout.CheckoutConcurrencyTest::test_checkout_and_collection_cannot_silently_replace_confirmed_change with data set \"checkout first\"",
+    "assertions": 41,
+    "status": "PASS"
+  },
+  {
+    "run": "races",
+    "test_id": "Tests.Concurrency.Payments.Checkout.CheckoutConcurrencyTest::test_checkout_and_collection_cannot_silently_replace_confirmed_change with data set \"collection first\"",
+    "assertions": 41,
+    "status": "PASS"
+  },
+  {
+    "run": "races",
+    "test_id": "Tests.Concurrency.Payments.Checkout.CheckoutConcurrencyTest::test_same_collection_key_waits_and_replays_exactly_one_receipt_cash_event_and_entry",
+    "assertions": 33,
+    "status": "PASS"
+  },
+  {
+    "run": "races",
+    "test_id": "Tests.Concurrency.Payments.Checkout.CheckoutConcurrencyTest::test_real_site_fk_upgrade_deadlock_retries_the_entire_losing_command_then_rejects_its_stale_preview",
+    "assertions": 41,
+    "status": "PASS"
+  },
+  {
+    "run": "races",
+    "test_id": "Tests.Concurrency.Payments.Checkout.CheckoutConcurrencyTest::test_checkout_preview_keeps_account_session_stock_and_split_in_one_snapshot_across_collection_commit",
+    "assertions": 38,
+    "status": "PASS"
+  },
+  {
+    "run": "races",
+    "test_id": "Tests.Concurrency.Payments.Checkout.CheckoutConcurrencyTest::test_core_count_cannot_cross_the_money_mode_barrier_while_collection_uses_the_same_site_lock with data set \"money first\"",
+    "assertions": 40,
+    "status": "PASS"
+  },
+  {
+    "run": "races",
+    "test_id": "Tests.Concurrency.Payments.Checkout.CheckoutConcurrencyTest::test_core_count_cannot_cross_the_money_mode_barrier_while_collection_uses_the_same_site_lock with data set \"count first\"",
+    "assertions": 38,
+    "status": "PASS"
+  },
+  {
+    "run": "races",
+    "test_id": "Tests.Concurrency.Payments.Checkout.CheckoutConcurrencyTest::test_collection_waiting_for_site_lock_checks_cash_readiness_again_before_posting",
+    "assertions": 25,
+    "status": "PASS"
+  },
+  {
+    "run": "races",
+    "test_id": "Tests.Concurrency.Payments.Corrections.CorrectionConcurrencyTest::test_two_same_base_approvals_have_one_tip_and_the_loser_leaves_no_claim_audit_or_outbox",
+    "assertions": 43,
+    "status": "PASS"
+  },
+  {
+    "run": "races",
+    "test_id": "Tests.Concurrency.Payments.Corrections.CorrectionConcurrencyTest::test_same_approval_key_waits_then_replays_one_marker_effect_entry_and_notification",
+    "assertions": 39,
+    "status": "PASS"
+  },
+  {
+    "run": "races",
+    "test_id": "Tests.Concurrency.Payments.Corrections.CorrectionConcurrencyTest::test_approval_and_rejection_have_one_terminal_outcome with data set \"correction first\"",
+    "assertions": 41,
+    "status": "PASS"
+  },
+  {
+    "run": "races",
+    "test_id": "Tests.Concurrency.Payments.Corrections.CorrectionConcurrencyTest::test_approval_and_rejection_have_one_terminal_outcome with data set \"competitor first\"",
+    "assertions": 41,
+    "status": "PASS"
+  },
+  {
+    "run": "races",
+    "test_id": "Tests.Concurrency.Payments.Corrections.CorrectionConcurrencyTest::test_correction_and_collection_cannot_post_the_other_account_cash_preview with data set \"correction first\"",
+    "assertions": 41,
+    "status": "PASS"
+  },
+  {
+    "run": "races",
+    "test_id": "Tests.Concurrency.Payments.Corrections.CorrectionConcurrencyTest::test_correction_and_collection_cannot_post_the_other_account_cash_preview with data set \"competitor first\"",
+    "assertions": 41,
+    "status": "PASS"
+  },
+  {
+    "run": "races",
+    "test_id": "Tests.Concurrency.Payments.Corrections.CorrectionConcurrencyTest::test_inverse_customer_swaps_lock_the_same_account_order_and_reject_old_balances",
+    "assertions": 44,
+    "status": "PASS"
+  },
+  {
+    "run": "races",
+    "test_id": "Tests.Concurrency.Payments.Corrections.CorrectionConcurrencyTest::test_report_snapshot_keeps_prior_root_split_and_accounts_during_approval_commit",
+    "assertions": 41,
+    "status": "PASS"
+  },
+  {
+    "run": "races",
+    "test_id": "Tests.Concurrency.Payments.Corrections.CorrectionConcurrencyTest::test_core_count_and_correction_share_site_barrier_and_never_cross_cash_mode with data set \"correction first\"",
+    "assertions": 43,
+    "status": "PASS"
+  },
+  {
+    "run": "races",
+    "test_id": "Tests.Concurrency.Payments.Corrections.CorrectionConcurrencyTest::test_core_count_and_correction_share_site_barrier_and_never_cross_cash_mode with data set \"competitor first\"",
+    "assertions": 43,
+    "status": "PASS"
+  },
+  {
+    "run": "races",
+    "test_id": "Tests.Concurrency.Payments.Corrections.CorrectionConcurrencyTest::test_waiting_approval_rechecks_write_acl_and_site_runtime_after_actual_database_wait with data set \"write ACL revoked\"",
+    "assertions": 35,
+    "status": "PASS"
+  },
+  {
+    "run": "races",
+    "test_id": "Tests.Concurrency.Payments.Corrections.CorrectionConcurrencyTest::test_waiting_approval_rechecks_write_acl_and_site_runtime_after_actual_database_wait with data set \"payment runtime disabled\"",
+    "assertions": 35,
+    "status": "PASS"
+  },
+  {
+    "run": "races",
+    "test_id": "Tests.Concurrency.Payments.Corrections.CorrectionConcurrencyTest::test_observed_site_fk_upgrade_deadlock_retries_whole_approval_without_duplicate_money_or_obligation",
+    "assertions": 42,
+    "status": "PASS"
+  },
+  {
+    "run": "races",
+    "test_id": "Tests.Concurrency.Payments.Refunds.RefundConcurrencyTest::test_cn44_two_actual_payouts_compete_for_final_150000_and_lost_post_response_looks_up_one_immutable_result",
+    "assertions": 56,
+    "status": "PASS"
+  },
+  {
+    "run": "races",
+    "test_id": "Tests.Concurrency.Payments.Refunds.RefundConcurrencyTest::test_cn41_two_distinct_keys_approve_one_return_once_without_duplicate_debt_obligation_or_outbox",
+    "assertions": 47,
+    "status": "PASS"
+  },
+  {
+    "run": "races",
+    "test_id": "Tests.Concurrency.Payments.Refunds.RefundConcurrencyTest::test_two_reservations_from_one_base_cannot_overbook_the_obligation",
+    "assertions": 36,
+    "status": "PASS"
+  },
+  {
+    "run": "races",
+    "test_id": "Tests.Concurrency.Payments.Refunds.RefundConcurrencyTest::test_two_actual_posts_write_one_cash_event_and_return_one_immutable_result with data set \"same transport key\"",
+    "assertions": 36,
+    "status": "PASS"
+  },
+  {
+    "run": "races",
+    "test_id": "Tests.Concurrency.Payments.Refunds.RefundConcurrencyTest::test_two_actual_posts_write_one_cash_event_and_return_one_immutable_result with data set \"new transport key terminal alias\"",
+    "assertions": 39,
+    "status": "PASS"
+  },
+  {
+    "run": "races",
+    "test_id": "Tests.Concurrency.Payments.Refunds.RefundConcurrencyTest::test_post_and_cancel_have_one_physical_terminal_outcome with data set \"money action first\"",
+    "assertions": 38,
+    "status": "PASS"
+  },
+  {
+    "run": "races",
+    "test_id": "Tests.Concurrency.Payments.Refunds.RefundConcurrencyTest::test_post_and_cancel_have_one_physical_terminal_outcome with data set \"competing action first\"",
+    "assertions": 38,
+    "status": "PASS"
+  },
+  {
+    "run": "races",
+    "test_id": "Tests.Concurrency.Payments.Refunds.RefundConcurrencyTest::test_return_approval_and_collection_reject_the_other_stale_debt_and_cash_preview with data set \"money action first\"",
+    "assertions": 37,
+    "status": "PASS"
+  },
+  {
+    "run": "races",
+    "test_id": "Tests.Concurrency.Payments.Refunds.RefundConcurrencyTest::test_return_approval_and_collection_reject_the_other_stale_debt_and_cash_preview with data set \"competing action first\"",
+    "assertions": 37,
+    "status": "PASS"
+  },
+  {
+    "run": "races",
+    "test_id": "Tests.Concurrency.Payments.Refunds.RefundConcurrencyTest::test_payout_and_begin_count_share_the_site_barrier_without_crossing_cash_close_guard with data set \"money action first\"",
+    "assertions": 39,
+    "status": "PASS"
+  },
+  {
+    "run": "races",
+    "test_id": "Tests.Concurrency.Payments.Refunds.RefundConcurrencyTest::test_payout_and_begin_count_share_the_site_barrier_without_crossing_cash_close_guard with data set \"competing action first\"",
+    "assertions": 37,
+    "status": "PASS"
+  },
+  {
+    "run": "races",
+    "test_id": "Tests.Concurrency.Payments.Refunds.RefundConcurrencyTest::test_waiting_reservation_rechecks_current_permission_and_runtime_after_observed_site_wait with data set \"current write permission revoked\"",
+    "assertions": 32,
+    "status": "PASS"
+  },
+  {
+    "run": "races",
+    "test_id": "Tests.Concurrency.Payments.Refunds.RefundConcurrencyTest::test_waiting_reservation_rechecks_current_permission_and_runtime_after_observed_site_wait with data set \"site money disabled\"",
+    "assertions": 32,
+    "status": "PASS"
+  },
+  {
+    "run": "races",
+    "test_id": "Tests.Concurrency.Payments.Refunds.RefundConcurrencyTest::test_repeatable_read_obligation_snapshot_keeps_pre_handover_state_during_commit",
+    "assertions": 30,
+    "status": "PASS"
+  },
+  {
+    "run": "races",
+    "test_id": "Tests.Concurrency.Payments.Refunds.RefundConcurrencyTest::test_real_site_fk_upgrade_deadlock_retries_the_whole_reservation_without_double_hold",
+    "assertions": 37,
+    "status": "PASS"
+  }
+]

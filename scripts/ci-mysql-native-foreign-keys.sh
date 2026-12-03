@@ -3,8 +3,8 @@ set -euo pipefail
 
 # Only the GitHub Actions job-owned service may be configured and restarted.
 container_id="${1:?Pass job.services.mysql.id}"
-expected_owner="${2:?Pass run_id-run_attempt-core, full, browser-core or browser-full}"
-if [[ ! "$container_id" =~ ^[a-f0-9]{12,64}$ ]] || [[ ! "$expected_owner" =~ ^[0-9]+-[0-9]+-(core|full|browser|browser-core|browser-full)$ ]]; then
+expected_owner="${2:?Pass run_id-run_attempt-backend or run_id-run_attempt-browser}"
+if [[ ! "$container_id" =~ ^[a-f0-9]{12,64}$ ]] || [[ ! "$expected_owner" =~ ^[0-9]+-[0-9]+-(backend|browser)$ ]]; then
   echo 'Invalid CI MySQL service identity.' >&2
   exit 1
 fi

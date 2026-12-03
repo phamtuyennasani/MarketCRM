@@ -217,25 +217,6 @@ final class ExportTest extends CashCloseCommandTestCase
         $this->assertSame([], Storage::disk('local')->allFiles());
     }
 
-    public function test_full_artifact_metadata_download_and_replay_are_unavailable_under_core_runtime(): void
-    {
-        $input = $this->inputForExport();
-        $result = $this->service()->create($this->actor, 'pay_receivables', 'b18-profile', $input);
-        $before = $this->rowDigests();
-        config(['crm.schema_profile' => 'core']);
-        try {
-            foreach ([fn () => $this->service()->metadata($this->actor, $result['export_id']),
-                fn () => $this->service()->download($this->actor, $result['export_id']),
-                fn () => $this->service()->create($this->actor, 'pay_receivables', 'b18-profile', $input)] as $action) {
-                $this->domain('PAYMENTS_MODULE_UNAVAILABLE', $action);
-            }
-        } finally {
-            config(['crm.schema_profile' => 'full']);
-        }
-        $this->assertSame($before, $this->rowDigests());
-        $this->assertSame([], Storage::disk('local')->allFiles());
-    }
-
     /** @return array<string,mixed> */
     private function inputForExport(bool $explicitScope = true): array
     {

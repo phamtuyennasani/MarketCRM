@@ -8,17 +8,9 @@ use App\Support\Errors\DomainError;
 
 final class PaymentRuntime
 {
-    public function assertFull(): void
-    {
-        if (config('crm.schema_profile') !== 'full') {
-            throw new DomainError('PAYMENTS_MODULE_UNAVAILABLE', 'Chức năng tài chính chưa được cài đặt.', 409);
-        }
-    }
-
     /** Caller holds the site lock before acquiring these financial configuration locks. */
     public function active(string $siteId): SitePaymentSetting
     {
-        $this->assertFull();
         if (config('payments.enabled') !== true) {
             throw new DomainError('PAYMENTS_NOT_ENABLED', 'Nghiệp vụ tiền chưa được cho phép vận hành.', 409);
         }

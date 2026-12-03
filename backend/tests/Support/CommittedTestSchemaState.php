@@ -9,16 +9,14 @@ use LogicException;
 /** One cache per PHPUnit process, shared by every fixture class/trait consumer. */
 final class CommittedTestSchemaState
 {
-    /** @var array<string,array{profile:string,generation:int,ready:bool,tables:list<string>}> */
+    /** @var array<string,array{generation:int,ready:bool,tables:list<string>}> */
     private static array $schemas = [];
 
-    public static function needsRebuild(string $identity, string $profile, bool $laravelMigrated): bool
+    public static function needsRebuild(string $identity, bool $laravelMigrated): bool
     {
-        self::validate($identity, $profile);
+        self::validate($identity);
         if (! isset(self::$schemas[$identity])) {
-            self::$schemas[$identity] = ['profile' => $profile, 'generation' => 1, 'ready' => false, 'tables' => []];
-        } elseif (self::$schemas[$identity]['profile'] !== $profile) {
-            self::$schemas[$identity] = ['profile' => $profile, 'generation' => self::$schemas[$identity]['generation'] + 1, 'ready' => false, 'tables' => []];
+            self::$schemas[$identity] = ['generation' => 1, 'ready' => false, 'tables' => []];
         } elseif (! $laravelMigrated && self::$schemas[$identity]['ready']) {
             self::invalidate($identity);
         }
@@ -27,10 +25,10 @@ final class CommittedTestSchemaState
     }
 
     /** @param list<string> $tables */
-    public static function markReady(string $identity, string $profile, array $tables, ?int $expectedGeneration = null): void
+    public static function markReady(string $identity, array $tables, ?int $expectedGeneration = null): void
     {
-        self::validate($identity, $profile);
-        self::needsRebuild($identity, $profile, true);
+        self::validate($identity);
+        self::needsRebuild($identity, true);
         $generation = self::$schemas[$identity]['generation'];
         if ($expectedGeneration !== null && $generation !== $expectedGeneration) {
             throw new LogicException('Schema was invalidated during migration; refusing to publish stale table inventory.');
@@ -44,15 +42,15 @@ final class CommittedTestSchemaState
             }
         }
         sort($tables, SORT_STRING);
-        self::$schemas[$identity] = ['profile' => $profile, 'generation' => $generation, 'ready' => true, 'tables' => $tables];
+        self::$schemas[$identity] = ['generation' => $generation, 'ready' => true, 'tables' => $tables];
     }
 
     /** @return list<string> */
-    public static function tables(string $identity, string $profile): array
+    public static function tables(string $identity): array
     {
-        self::validate($identity, $profile);
-        if (! isset(self::$schemas[$identity]) || ! self::$schemas[$identity]['ready'] || self::$schemas[$identity]['profile'] !== $profile) {
-            throw new LogicException('No valid committed schema inventory exists for this physical database/profile.');
+        self::validate($identity);
+        if (! isset(self::$schemas[$identity]) || ! self::$schemas[$identity]['ready']) {
+            throw new LogicException('No valid committed schema inventory exists for this physical database.');
         }
 
         return self::$schemas[$identity]['tables'];
@@ -74,10 +72,10 @@ final class CommittedTestSchemaState
         }
     }
 
-    private static function validate(string $identity, string $profile): void
+    private static function validate(string $identity): void
     {
-        if (! preg_match('/\A[a-f0-9]{64}\z/D', $identity) || ! in_array($profile, ['core', 'full'], true)) {
-            throw new LogicException('Committed schema state requires the physical sandbox lease key and core/full profile.');
+        if (! preg_match('/\A[a-f0-9]{64}\z/D', $identity)) {
+            throw new LogicException('Committed schema state requires the physical sandbox lease key.');
         }
     }
 }

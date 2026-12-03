@@ -16,7 +16,7 @@ final class CheckoutProcessHarness
     public function run(string $scenario, array $parameters): array
     {
         app(TestDatabaseGuard::class)->assertSafe();
-        if (config('crm.schema_profile') !== 'full' || DB::transactionLevel() !== 0) {
+        if (DB::transactionLevel() !== 0) {
             throw new RuntimeException('Checkout races require a guarded full schema and committed fixtures.');
         }
         $directory = storage_path('framework/testing/checkout-race-'.bin2hex(random_bytes(12)));
@@ -37,7 +37,7 @@ final class CheckoutProcessHarness
             chmod($configuration, 0600);
             foreach (['a', 'b'] as $role) {
                 $process = new Process([PHP_BINARY, __DIR__.'/worker.php', $configuration, $role], base_path(),
-                    ['APP_ENV' => 'testing', 'CRM_SCHEMA_PROFILE' => 'full'], timeout: 60);
+                    ['APP_ENV' => 'testing'], timeout: 60);
                 $process->start();
                 $processes[$role] = $process;
             }

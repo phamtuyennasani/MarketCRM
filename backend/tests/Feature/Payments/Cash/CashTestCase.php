@@ -8,7 +8,6 @@ use App\Models\Role;
 use App\Models\User;
 use App\Modules\Cash\Actions\ConfirmCashSource;
 use Illuminate\Support\Facades\DB;
-use LogicException;
 use Tests\Feature\Payments\Opening\OpeningTestCase;
 use Tests\Support\CashOpeningCommand;
 
@@ -16,9 +15,6 @@ abstract class CashTestCase extends OpeningTestCase
 {
     protected function beforeRefreshingDatabase(): void
     {
-        if (config('crm.schema_profile') !== 'full') {
-            throw new LogicException('Cash integration requires its isolated full-profile database.');
-        }
         parent::beforeRefreshingDatabase();
     }
 

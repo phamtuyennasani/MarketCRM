@@ -20,12 +20,11 @@ final class NotificationProcessHarness
         $processes = [];
         try {
             $path = $directory.'/configuration.json';
-            file_put_contents($path, json_encode(['scenario' => $scenario, 'parameters' => $parameters,
-                'profile' => config('crm.schema_profile'), 'connection' => DB::connection()->getConfig(),
+            file_put_contents($path, json_encode(['scenario' => $scenario, 'parameters' => $parameters, 'connection' => DB::connection()->getConfig(),
                 'test_databases' => config('crm.test_databases'), 'test_hosts' => config('crm.test_hosts')], JSON_THROW_ON_ERROR));
             chmod($path, 0600);
             foreach (['a', 'b'] as $role) {
-                $process = new Process([PHP_BINARY, __DIR__.'/worker.php', $path, $role], base_path(), ['APP_ENV' => 'testing', 'CRM_SCHEMA_PROFILE' => config('crm.schema_profile')], timeout: 30);
+                $process = new Process([PHP_BINARY, __DIR__.'/worker.php', $path, $role], base_path(), ['APP_ENV' => 'testing'], timeout: 30);
                 $process->start();
                 $processes[$role] = $process;
             }

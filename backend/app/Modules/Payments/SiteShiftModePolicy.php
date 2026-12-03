@@ -8,13 +8,12 @@ use App\Models\SitePaymentSetting;
 use App\Modules\Payments\Contracts\ShiftModePolicy;
 use App\Support\Errors\DomainError;
 
-final class FullShiftModePolicy implements ShiftModePolicy
+final class SiteShiftModePolicy implements ShiftModePolicy
 {
     public function __construct(private PaymentRuntime $runtime) {}
 
     public function modeForLockedSite(Site $site): string
     {
-        $this->runtime->assertFull();
         $setting = SitePaymentSetting::query()->where('site_id', $site->id)->lockForUpdate()->first();
         $batch = $setting?->cutover_batch_id === null ? null : ReceivableCutoverBatch::query()->whereKey($setting->cutover_batch_id)->lockForUpdate()->first();
         if ($batch?->state === 'LEGACY_FROZEN') {

@@ -23,7 +23,7 @@ final class CashHandoverNotificationSource
      */
     public static function read(string $type, array $ref, ?array $sites = null, ?CommandContext $context = null): ?array
     {
-        if (config('crm.schema_profile') !== 'full' || count($ref) !== 2 || ! is_string($ref['id'] ?? null)
+        if (count($ref) !== 2 || ! is_string($ref['id'] ?? null)
             || ! Str::isUuid($ref['id']) || ! is_int($ref['version'] ?? null) || $ref['version'] < 1
             || ! in_array($type, CashHandoverNotifications::TYPES, true) || ($context !== null && DB::transactionLevel() < 1)) {
             return null;

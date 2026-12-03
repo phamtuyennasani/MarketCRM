@@ -17,7 +17,6 @@ use App\Modules\Payments\Corrections\Services\CorrectionResultLookup;
 use App\Modules\Payments\Corrections\Services\CorrectionResults;
 use App\Modules\Payments\Corrections\Services\PrepareCorrectionDecision;
 use App\Modules\Payments\Corrections\Sources\CorrectionSourceProof;
-use App\Modules\Payments\PaymentRuntime;
 use App\Support\Commands\CommandContext;
 use App\Support\Commands\CommandRunner;
 use App\Support\Errors\DomainError;
@@ -26,7 +25,7 @@ final class ApproveSettlementCorrection
 {
     public const string OPERATION = CorrectionSourceProof::APPROVE;
 
-    public function __construct(private PaymentRuntime $runtime, private Access $access, private CommandRunner $commands,
+    public function __construct(private Access $access, private CommandRunner $commands,
         private PrepareCorrectionDecision $decisions, private CorrectionPreparation $preparation, private CorrectionPreviewToken $tokens,
         private PostSettlementCorrection $posting, private CorrectionResults $results, private CorrectionResultLookup $lookup,
         private AuditWriter $audit, private CorrectionNotifications $notifications) {}
@@ -36,7 +35,6 @@ final class ApproveSettlementCorrection
      */
     public function handle(User $actor, string $requestKey, array $input): array
     {
-        $this->runtime->assertFull();
         $approval = CorrectionApprovalData::from($input);
         $observed = SettlementCorrection::query()->whereKey($approval->values['correction_id'])->firstOrFail();
         $this->access->authorize($actor, 'payments.view', $observed->site_id);

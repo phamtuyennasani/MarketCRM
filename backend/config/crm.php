@@ -7,7 +7,6 @@ if (! is_string($crmTestDatabaseNames) || ! is_string($crmTestHostNames)) {
 }
 
 return [
-    'schema_profile' => env('CRM_SCHEMA_PROFILE', 'core'),
     'business_timezone' => env('CRM_BUSINESS_TIMEZONE', 'Asia/Ho_Chi_Minh'),
     'supplier_cost_due_days' => (int) env('CRM_SUPPLIER_COST_DUE_DAYS', 2),
     'development_password' => env('CRM_DEVELOPMENT_PASSWORD'),

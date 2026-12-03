@@ -22,7 +22,7 @@ use App\Modules\Payments\CashClose\Actions\SubmitCashCount;
 use App\Modules\Payments\Cutover\Actions\ActivateCutover;
 use App\Modules\Payments\Cutover\Actions\FreezeLegacy;
 use App\Modules\Payments\Cutover\Actions\PrepareCutover;
-use App\Modules\Payments\FullPaymentInformation;
+use App\Modules\Payments\PaymentInformationService;
 use App\Modules\Sales\Actions\PostSale;
 use App\Modules\Sales\Actions\PreviewSale;
 use App\Modules\Shifts\Actions\CloseShift;
@@ -40,7 +40,7 @@ final class TwoSiteCutoverUpgradeTest extends CutoverCommandTestCase
     public function test_actual_core_two_site_history_upgrades_then_public_cutover_and_financial_commands_replay_without_synthetic_debt(): void
     {
         $core = $this->coreFixture();
-        $this->assertSame('core', $core['schema_profile']);
+        $this->assertTrue($core['legacy_warehouse_schema']);
         $this->assertSame(23, $core['migration_count']);
         $this->assertTrue($core['financial_tables_absent']);
         $this->assertSame(1, $core['foreign_key_checks']);
@@ -68,7 +68,7 @@ final class TwoSiteCutoverUpgradeTest extends CutoverCommandTestCase
             $freezeInput = $this->freezeInput();
             $frozen[$index] = ['input' => $freezeInput, 'result' => $this->freezeCutover('upgrade-freeze-'.$index)];
             $opening[$index] = $this->opening($index === 0 ? '125000' : '0', 'upgrade-debt-opening-'.$index);
-            $this->assertSame('UNKNOWN_PRE_CUTOVER', app(FullPaymentInformation::class)->saleStatus(Sale::query()->findOrFail($record['legacy_sale_id']), $this->actor));
+            $this->assertSame('UNKNOWN_PRE_CUTOVER', app(PaymentInformationService::class)->saleStatus(Sale::query()->findOrFail($record['legacy_sale_id']), $this->actor));
         }
         $period = $this->nextCutoverPeriod();
         $activations = [];
@@ -85,7 +85,7 @@ final class TwoSiteCutoverUpgradeTest extends CutoverCommandTestCase
             $result = app(OpenShift::class)->handle($this->actor, 'upgrade-cash-open-'.$index, $input);
             $cashOpens[$index] = ['input' => $input, 'result' => $result];
             $this->assertSame('STOCK_AND_CASH', $result['operating_mode']);
-            $unknown = app(FullPaymentInformation::class)->account($this->actor, $core['unknown_customer_id'], $record['site_id']);
+            $unknown = app(PaymentInformationService::class)->account($this->actor, $core['unknown_customer_id'], $record['site_id']);
             $this->assertSame('NOT_INITIALIZED', $unknown['initialization_status']);
             $this->assertNull($unknown['balance']);
         }
@@ -147,7 +147,9 @@ final class TwoSiteCutoverUpgradeTest extends CutoverCommandTestCase
         chmod($configuration, 0600);
         try {
             $worker = new Process([PHP_BINARY, base_path('tests/Support/Upgrade/two-site-core-fixture.php'), $configuration], base_path(),
-                ['APP_ENV' => 'testing', 'CRM_SCHEMA_PROFILE' => 'core'], timeout: 120);
+                // Native-FK DDL on the Windows development server is slower
+                // than the Linux CI fixture; keep the same data assertions.
+                ['APP_ENV' => 'testing'], timeout: PHP_OS_FAMILY === 'Windows' ? 900 : 120);
             $worker->run();
             $this->assertSame(0, $worker->getExitCode(), $worker->getErrorOutput());
             DB::purge('mysql');

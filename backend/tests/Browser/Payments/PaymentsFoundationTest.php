@@ -47,7 +47,6 @@ class PaymentsFoundationTest extends SalesBrowserTestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->assertSame('full', config('crm.schema_profile'));
         $this->customer = Customer::factory()->create(['code' => 'WEB-B13-CUSTOMER', 'name' => 'Khách đối chiếu sổ cũ']);
         $this->freezeFixture();
     }

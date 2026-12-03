@@ -49,7 +49,7 @@ class TestSchemaLifecycleTest extends TestCase
     public function test_a_failed_ddl_invalidates_shared_inventory_in_finally(): void
     {
         $identity = hash('sha256', random_bytes(32));
-        CommittedTestSchemaState::markReady($identity, 'core', ['migrations', 'calendar_locks']);
+        CommittedTestSchemaState::markReady($identity, ['migrations', 'calendar_locks']);
         RefreshDatabaseState::$migrated = true;
         $before = CommittedTestSchemaState::generation($identity);
         try {
@@ -62,7 +62,7 @@ class TestSchemaLifecycleTest extends TestCase
         }
         $this->assertFalse(RefreshDatabaseState::$migrated);
         $this->assertGreaterThan($before, CommittedTestSchemaState::generation($identity));
-        $this->assertTrue(CommittedTestSchemaState::needsRebuild($identity, 'core', true));
+        $this->assertTrue(CommittedTestSchemaState::needsRebuild($identity, true));
     }
 
     public function test_committed_fixtures_reject_both_transaction_traits_before_accessing_an_application(): void

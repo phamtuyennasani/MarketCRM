@@ -9,7 +9,6 @@ use App\Models\ReturnFinancialResolution;
 use App\Models\User;
 use App\Modules\Audit\AuditWriter;
 use App\Modules\Identity\Access;
-use App\Modules\Payments\PaymentRuntime;
 use App\Modules\Payments\Refunds\Data\RefundCommandResult;
 use App\Modules\Payments\Refunds\Data\ReturnApprovalData;
 use App\Modules\Payments\Refunds\Data\ReturnResolutionSnapshot;
@@ -28,7 +27,7 @@ final class ApproveReturnResolution
 {
     public const string OPERATION = RefundCommandResult::APPROVE;
 
-    public function __construct(private PaymentRuntime $runtime, private Access $access, private CommandRunner $commands,
+    public function __construct(private Access $access, private CommandRunner $commands,
         private RefundContexts $contexts, private PrepareReturnResolutionFacts $facts, private RefundCalculations $calculations,
         private RefundPreviewToken $tokens, private ReturnResolutionPosting $posting, private RefundResultLookup $lookup,
         private AuditWriter $audit, private RefundNotifications $notifications) {}
@@ -38,7 +37,6 @@ final class ApproveReturnResolution
      */
     public function handle(User $actor, string $requestKey, array $input): array
     {
-        $this->runtime->assertFull();
         $token = $input['preview_token'] ?? null;
         unset($input['preview_token']);
         $request = ReturnApprovalData::from($input);

@@ -8,10 +8,8 @@
       "const": 1
     },
     "profile": {
-      "enum": [
-        "core",
-        "full"
-      ]
+      "const": "full",
+      "description": "Optional legacy v1 compatibility tag; the application has one complete schema."
     },
     "runtime": {
       "type": "object",
@@ -262,7 +260,6 @@
   },
   "required": [
     "format_version",
-    "profile",
     "runtime",
     "source",
     "target",

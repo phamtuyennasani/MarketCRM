@@ -10,7 +10,6 @@ use App\Models\User;
 use App\Modules\Identity\Access;
 use App\Modules\Inventory\Queries\ReadSnapshot;
 use App\Modules\Payments\Corrections\Sources\CorrectionSourceProof;
-use App\Modules\Payments\PaymentRuntime;
 use App\Support\Commands\CommandContext;
 use App\Support\Errors\DomainError;
 use Illuminate\Support\Facades\DB;
@@ -19,13 +18,12 @@ final class CorrectionResultLookup
 {
     public const array OPERATIONS = [CorrectionSourceProof::CREATE, CorrectionSourceProof::APPROVE, CorrectionSourceProof::REJECT];
 
-    public function __construct(private PaymentRuntime $runtime, private Access $access, private ReadSnapshot $snapshots,
+    public function __construct(private Access $access, private ReadSnapshot $snapshots,
         private EffectiveReceiptState $effective, private CorrectionResults $results) {}
 
     /** @param array<string,mixed> $result */
     public function authorizeResult(User $actor, CommandContext $command, array $result): void
     {
-        $this->runtime->assertFull();
         $this->access->authorize($actor, 'payments.view', $command->siteId);
         $request = RequestResult::query()->where('operation', $command->operation)->where('request_key', $command->requestKey)
             ->where('actor_user_id', $actor->id)->where('site_id', $command->siteId)->first();
@@ -62,7 +60,6 @@ final class CorrectionResultLookup
      */
     public function read(User $actor, string $operation, string $siteId, string $requestId, array $result): array
     {
-        $this->runtime->assertFull();
         $this->access->authorize($actor, 'payments.view', $siteId);
         $request = RequestResult::query()->whereKey($requestId)->where('operation', $operation)->where('site_id', $siteId)
             ->where('actor_user_id', $actor->id)->whereNotNull('posted_at')->first();

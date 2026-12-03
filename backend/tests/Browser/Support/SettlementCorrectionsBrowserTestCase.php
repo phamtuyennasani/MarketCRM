@@ -50,7 +50,6 @@ abstract class SettlementCorrectionsBrowserTestCase extends SalesBrowserTestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->assertSame('full', config('crm.schema_profile'));
         $this->assertTrue(config('payments.enabled'));
         $this->wrongCustomer = Customer::factory()->create(['code' => 'WEB-B15-WRONG', 'name' => 'Khách đã thu nhầm']);
         $this->correctCustomer = Customer::factory()->create(['code' => 'WEB-B15-CORRECT', 'name' => 'Khách đúng cần phân bổ']);

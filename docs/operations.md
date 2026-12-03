@@ -1,14 +1,14 @@
 # Chạy và kiểm tra MarketCRM
 
-Tài liệu vận hành CRM Laravel/MySQL cho kho, mua/bán, thu tiền/công nợ, sửa phiếu, hoàn tiền, kiểm đếm/bàn giao và báo cáo. B01–B18 đã đạt local; B19 đang chốt nghiệm thu toàn CRM, xem [tiến độ](implementation-progress.md). Đọc [đặc tả Laravel](CRM_LARAVEL_IMPLEMENTATION.md), [database](database.md), [OpenAPI](openapi.yaml) và [hợp đồng B19](b19-crm-acceptance-contract.md). Chỉ triển khai Flutter sau G-CRM. Nghiệm thu local không tự xác nhận đã triển khai production hoặc gửi FCM/APNs thật.
+Tài liệu vận hành CRM Laravel/MySQL cho kho, mua/bán, thu tiền/công nợ, sửa phiếu, hoàn tiền, kiểm đếm/bàn giao và báo cáo. B01–B19 đã đạt local, xem [tiến độ](implementation-progress.md). Đọc [đặc tả Laravel](CRM_LARAVEL_IMPLEMENTATION.md), [database](database.md), [OpenAPI](openapi.yaml) và [hợp đồng B19](b19-crm-acceptance-contract.md). Chỉ triển khai Flutter sau G-CRM. Nghiệm thu local không tự xác nhận đã triển khai production hoặc gửi FCM/APNs thật.
 
 ## Database đang dùng: đầy đủ chức năng
 
-Từ đợt nâng đêm03–04/12/2026, `marketcrm_dev` tại FlyEnv localhost:3306 dùng `CRM_SCHEMA_PROFILE=full` và `CRM_PAYMENTS_ENABLED=true`,118bảng/29migration. Dữ liệu cũ được bảo toàn; các module tiền và quyền quản lý cần thiết đã bật. [Biên bản triển khai và backup](evidence/DATABASE-full-upgrade-20261204.md). Các bước nghiệp vụ dưới đây dùng để ghi số dư/chứng từ hợp lệ, giữ lịch sử sổ đang có.
+Từ đợt nâng đêm03–04/12/2026, `marketcrm_dev` tại FlyEnv localhost:3306 dùng schema chung 118 bảng / 29 migration và `CRM_PAYMENTS_ENABLED=true`; không còn cấu hình core/full. Dữ liệu cũ được bảo toàn; các module tiền và quyền quản lý cần thiết đã bật. [Biên bản triển khai và backup](evidence/DATABASE-full-upgrade-20261204.md). Các bước nghiệp vụ dưới đây dùng để ghi số dư/chứng từ hợp lệ, giữ lịch sử sổ đang có.
 
 ## Chuyển sổ và bật phần tiền tại một điểm
 
-Quy trình dùng profile full trên môi trường đã nâng schema và có bản sao khôi phục kiểm chứng. Mỗi điểm chuyển riêng; ca STOCK_ONLY cũ giữ nguyên. `/crm/receivable-cutovers` cần `payments.cutover.manage` tại điểm. Không sửa SQL setting/epoch hoặc đổi mode ca để bỏ qua quy trình.
+Quy trình dùng trên môi trường đã nâng schema chung và có bản sao khôi phục kiểm chứng. Mỗi điểm chuyển riêng; ca STOCK_ONLY cũ giữ nguyên. `/crm/receivable-cutovers` cần `payments.cutover.manage` tại điểm. Không sửa SQL setting/epoch hoặc đổi mode ca để bỏ qua quy trình.
 
 1. **Chuẩn bị:** chọn điểm, mã đợt và căn cứ. PREPARING chưa khóa kho; cutoff đề xuất chỉ tham khảo. Đối chiếu khách/nợ bên ngoài, lên lịch chốt ca kho cuối.
 2. **Chốt kho thật:** hoàn tất lệnh tại điểm, kiểm kê/duyệt/chốt STOCK_ONLY. Màn chuyển sổ chọn ca cuối theo kỳ, snapshot bất biến và fingerprint; không dùng snapshot điểm khác hoặc biên bản chưa chốt.
@@ -57,7 +57,7 @@ Chạy từ backend với đúng cấu hình môi trường:
 
 Đọc counters/exit từng lệnh, không bỏ lỗi nguồn dù balance khớp. Dừng ghi phần liên quan khi sai ledger/proof; giữ log/source IDs, sửa bằng chứng từ/forward fix đã review. Mỗi CLI có snapshot riêng; đối chiếu xuyên năm sổ cần dừng ghi/drain worker hoặc cùng bản sao nhất quán. Core chỉ chạy inventory, CLI tài chính từ chối trước payments SQL.
 
-Theo dõi request pending quá hạn, lock/retry bất thường, tiền dành cho payout/correction, bàn giao chưa giải quyết, outbox/configuration errors, valuation lease/FAILED và backup gần nhất đã thử restore. Scheduler/worker dùng đúng profile/config, restart sau đổi code. Gateway fake kiểm server; PROVIDER_ACCEPTED chưa chứng minh thiết bị đã nhận push.
+Theo dõi request pending quá hạn, lock/retry bất thường, tiền dành cho payout/correction, bàn giao chưa giải quyết, outbox/configuration errors, valuation lease/FAILED và backup gần nhất đã thử restore. Scheduler/worker dùng đúng cấu hình, restart sau đổi code. Gateway fake kiểm server; PROVIDER_ACCEPTED chưa chứng minh thiết bị đã nhận push.
 
 ## Backup, phát hành và rollback
 
@@ -83,7 +83,7 @@ MySQL9.6 phải khởi động với `innodb_native_foreign_keys=ON`. Trước m
 
 Starter được lấy từ nhánh dev-main chính thức tại commit `b5cff47d1430738194bf0ff4de154efae6a02262`: bản stable Packagist v1.0.1 còn Laravel 12 nên không đúng stack đã chốt. Source khởi tạo được giữ trong repository; các lần dựng lại dùng lockfile, không tải lại dev-main. Lockfile của nền hiện tại khóa Laravel 13.45 và Livewire 4.4.10.
 
-`scripts/php.sh` chọn PHP 8.4, thử `php84` khi `php` trên PATH khác major/minor. Có thể đặt `CRM_PHP_BINARY` thành PHP executable 8.4 của máy; wrapper từ chối phiên bản khác. CI setup PHP 8.4.27 nên dùng `php` trực tiếp. Các helper shell cần Bash trên macOS/Linux/WSL; đường dẫn repository được tính từ vị trí script, không phụ thuộc thư mục clone hoặc tên tài khoản.
+`scripts/php.sh` chọn PHP 8.4, thử `php84` khi `php` trên PATH khác major/minor. Có thể đặt `CRM_PHP_BINARY` thành PHP executable 8.4 của máy; wrapper từ chối phiên bản khác. Workflow thủ công setup PHP 8.4 nên dùng `php` trực tiếp. Các helper shell cần Bash trên macOS/Linux/WSL; đường dẫn repository được tính từ vị trí script, không phụ thuộc thư mục clone hoặc tên tài khoản.
 
 Từ thư mục gốc repository:
 
@@ -112,7 +112,7 @@ npm run build
 
 APP_KEY phải có giá trị trước khi chạy app; môi trường được sinh có khóa riêng cho local/test/browser. Khi dùng MySQL được quản trị bên ngoài thay cho script, tự tạo ba database/tài khoản biệt lập và cấu hình .env tương ứng theo database.md. Không dùng database có dữ liệu thật cho reset/migrate của test.
 
-Database đang dùng đã được triển khai với `CRM_SCHEMA_PROFILE=full` và `CRM_PAYMENTS_ENABLED=true`. Khi dựng lại môi trường từ backup full, đặt đúng hai giá trị này, kiểm đích bằng `crm:check-database` và chạy forward `artisan migrate` sau khi có bản sao đã kiểm chứng. Các khoản nợ đầu, nguồn quỹ và ca giao dịch được ghi qua quy trình CRM có chứng từ. Giữ dữ liệu đang vận hành bằng forward migration; reset/seed phát triển chỉ dành cho database thử biệt lập.
+Database đang dùng đã có schema đầy đủ và `CRM_PAYMENTS_ENABLED=true`. Khi dựng từ backup, kiểm đích bằng `crm:check-database` rồi chạy forward `artisan migrate` sau khi có bản sao đã kiểm chứng. Mọi module luôn được nạp; không đặt `CRM_SCHEMA_PROFILE`. Các khoản nợ đầu, nguồn quỹ và ca giao dịch được ghi qua quy trình CRM có chứng từ. Giữ dữ liệu đang vận hành bằng forward migration; reset/seed phát triển chỉ dành cho database thử biệt lập.
 
 ## Dữ liệu phát triển B03
 
@@ -174,7 +174,7 @@ Nếu dùng Herd, trỏ site vào backend/public, sửa APP_URL cho phù hợp v
 
 ## API và vòng đời thiết bị
 
-[OpenAPI](openapi.yaml) là hợp đồng hiện hành; phiên bản, tập route và SHA kiểm thực nằm trong bằng chứng OpenAPI theo bước. API bao gồm auth/thiết bị, danh mục/ảnh/thông báo, kho/mua/bán/điều chuyển, báo cáo và các route tiền khi profile full. Tạo/sửa user/site/role qua CRM và `IdentityAdministration`; không suy ra REST CRUD Identity từ màn quản trị. Core không đăng ký route payments. Route mở ca và opening-context thuộc core, nhưng nhánh quỹ chỉ hoạt động trên full đúng cấu hình/mode. Chỉ dùng endpoint có trong hợp đồng và route source.
+[OpenAPI](openapi.yaml) là hợp đồng hiện hành: 207 API luôn được đăng ký trên schema chung, gồm cả kho và tài chính. Quyền hiện tại, trạng thái chuyển sổ và mode ca quyết định thao tác được phép. Tạo/sửa user/site/role qua CRM và `IdentityAdministration`; không suy ra REST CRUD Identity từ màn quản trị. Chỉ dùng endpoint có trong hợp đồng và route source.
 
 Từ repository root, chạy `scripts/php.sh scripts/check-openapi.php` sau khi thay route hoặc hợp đồng. Script kiểm YAML, toàn bộ reference nội bộ, operation ID duy nhất và tập method/path khớp route Laravel thực; đầu ra JSON có SHA-256 của hợp đồng. Đây là kiểm cấu trúc và độ phủ route, cần dùng thêm specification validator khi kiểm toàn bộ chuẩn OpenAPI.
 
@@ -214,7 +214,7 @@ Trong backend, .env.testing phải trỏ marketcrm_test:
 ```sh
 ../scripts/php.sh artisan config:clear
 ../scripts/php.sh artisan crm:assert-test-database --env=testing
-../scripts/php.sh artisan migrate --path=database/migrations/core --env=testing
+../scripts/php.sh artisan migrate --env=testing
 npm run build
 ../scripts/php.sh artisan test --testsuite=Unit,Core
 ../scripts/php.sh artisan test --testsuite=CoreConcurrency
@@ -224,7 +224,7 @@ npm run build
 
 Build assets trước Core vì test login render view có Vite manifest. Không bỏ qua Vite trong test để che lỗi thiếu build.
 
-Năm suite cấu hình là Unit, Core, CoreConcurrency, Payments, PaymentsConcurrency; tất cả đã có test. Chạy Unit/Core/CoreConcurrency với core, rồi toàn bộ năm suite với full. Chạy tuần tự trên cùng database; chỉ song song khi có slot database/tài khoản/storage riêng. Không dùng suite rỗng hoặc kết quả từ profile khác để đánh dấu đạt. Nếu PHPStan worker lỗi môi trường, dùng `--debug --memory-limit=1G` để phân tích tuần tự và đọc lỗi thật; không giảm level hoặc suppress.
+Năm suite Unit, Core, CoreConcurrency, Payments và PaymentsConcurrency đều chạy trên cùng schema đầy đủ. Tên Core chỉ nhóm kiểm thử kho/nền. Chạy tuần tự trên một database; chỉ song song khi có database/tài khoản/storage riêng. Không tính suite rỗng là đạt. Nếu PHPStan worker lỗi môi trường, dùng `--debug --memory-limit=1G` để đọc lỗi thật; không giảm level hoặc suppress.
 
 ## Kiểm tra browser Dusk
 
@@ -275,7 +275,7 @@ Script Dusk Windows sử dụng cùng `.env.browser`, database guard, nhóm test
 
 [Workflow backend](../.github/workflows/backend.yml) có hai job độc lập trên ubuntu-24.04: core/MySQL và browser smoke. Mỗi job có container mysql:9.6.0 và tài khoản chỉ được cấp database của job. PHP/Node khóa theo phiên bản nêu trên; cài dependency bằng lockfile. Core chạy guard/migration/tests/Pint/build. Browser build assets, chuẩn bị ChromeDriver, dùng server port8001 và database browser riêng.
 
-Workflow được chạy khi source backend/scripts/workflow thay đổi hoặc qua workflow_dispatch. Có log/screenshot khi thất bại. Một workflow được viết chưa có nghĩa CI remote đã chạy; trạng thái và số test thực phải lấy từ output job hoặc bằng chứng local tương ứng. Chưa chạy các suite tiền rỗng ở B01. Cách cấu hình service/action theo [GitHub checkout](https://github.com/actions/checkout), [setup-node](https://github.com/actions/setup-node) và [setup-php](https://github.com/shivammathur/setup-php).
+**Từ 04/12/2026, CI/CD tự động tạm tắt theo yêu cầu người dùng.** Workflow chỉ nhận `workflow_dispatch`; commit, push và pull request không tự chạy pipeline. Khi chạy thủ công, có một job backend và một job browser, cùng dùng schema đầy đủ; không còn matrix core/full. Có log/screenshot khi thất bại. Kết quả local không thay kết quả CI remote. [Bằng chứng tạm dừng](evidence/CI-paused-20261204.md).
 
 ## Lưu trữ, worker và phát hành sau này
 
@@ -285,7 +285,7 @@ Chưa thực hiện production/cutover trong B01–B03. B12/B19 sẽ bổ sung b
 
 ## Kiểm tra nền lệnh B02
 
-[Hợp đồng lệnh](commands.md) mô tả trách nhiệm action và runner. Chạy tuần tự Unit/Core rồi CoreConcurrency, không chạy song song hai suite cùng reset database test. Full profile có thể kiểm tra bằng `CRM_SCHEMA_PROFILE=full`; trước B13 chưa có schema payments nên không dùng kết quả này để tuyên bố nghiệp vụ tiền đã đạt. Workflow hiện chạy Unit/Core, CoreConcurrency và browser trong các job biệt lập; job full có payments bổ sung khi B13 bắt đầu.
+[Hợp đồng lệnh](commands.md) mô tả trách nhiệm action và runner. Chạy tuần tự Unit/Core/Payments và các suite concurrency trên database thử được guard; mọi suite dùng schema chung. Workflow thủ công tách database backend và browser.
 
 ## Tồn đầu và kỳ ca B04
 
@@ -307,7 +307,7 @@ Chạy kiểm tra B04 trên DB test biệt lập, tuần tự:
 ```sh
 ../scripts/php.sh artisan test tests/Feature/Core/Shifts tests/Feature/Core/Inventory
 ../scripts/php.sh artisan test tests/Concurrency/Core/Shifts tests/Concurrency/Core/Inventory
-CRM_SCHEMA_PROFILE=full ../scripts/php.sh artisan test tests/Feature/Core/Shifts tests/Feature/Core/Inventory
+../scripts/php.sh artisan test tests/Feature/Core/Shifts tests/Feature/Core/Inventory
 ```
 
 Từ gốc repository, `bash scripts/browser-test.sh crm-b04` chạy WEB03; `bash scripts/browser-test.sh` chạy suite chung. Browser DB tách PHPUnit DB nên hai nhóm có thể chạy đồng thời. Một lượt xanh không đủ kết luận lỗi browser chập chờn đã hết; ghi cả failure và scope đạt vào bằng chứng. Lịch sử kho theo as_of cộng movements theo event.posted_at UTC, không theo mốc tồn đầu hay balance hiện tại. Tra toàn chợ chỉ cho product và lượng/mốc theo site; không dùng quyền đó để mở lô, NCC hoặc giá ngoài scope.
@@ -329,7 +329,7 @@ Gửi phiếu, nhận lệch và nhận đủ ghi outbox cùng transaction. Sche
 ```sh
 ../scripts/php.sh artisan test tests/Feature/Core/Purchasing
 ../scripts/php.sh artisan test tests/Concurrency/Core/Purchasing
-CRM_SCHEMA_PROFILE=full ../scripts/php.sh artisan test tests/Feature/Core/Purchasing
+../scripts/php.sh artisan test tests/Feature/Core/Purchasing
 ```
 
 Từ gốc repository, `bash scripts/browser-test.sh crm-b05` chạy luồng lập/gửi/nhận96+4 và quyền đọc trên desktop/tablet. Xem [B05](evidence/B05-20261202.md) để phân biệt kết quả riêng module với hồi quy browser chung.
@@ -351,10 +351,10 @@ Danh sách `/crm/sales` lọc mã/loại đơn/ngày giờ theo múi giờ nghi�
 Kiểm tra trên database thử biệt lập, chạy tuần tự trong backend:
 
 ```sh
-CRM_SCHEMA_PROFILE=core ../scripts/php.sh artisan test tests/Unit/Sales tests/Feature/Core/Sales
-CRM_SCHEMA_PROFILE=core ../scripts/php.sh artisan test tests/Concurrency/Core/Sales
-CRM_SCHEMA_PROFILE=full ../scripts/php.sh artisan test tests/Unit/Sales tests/Feature/Core/Sales
-CRM_SCHEMA_PROFILE=full ../scripts/php.sh artisan test tests/Concurrency/Core/Sales
+../scripts/php.sh artisan test tests/Unit/Sales tests/Feature/Core/Sales
+../scripts/php.sh artisan test tests/Concurrency/Core/Sales
+../scripts/php.sh artisan test tests/Unit/Sales tests/Feature/Core/Sales
+../scripts/php.sh artisan test tests/Concurrency/Core/Sales
 ../scripts/php.sh artisan crm:reconcile-inventory --env=testing
 ```
 
@@ -393,10 +393,10 @@ Nguồn thông báo thật: `stock-count.submitted`, `stock-count.approved`, `st
 Kiểm tra trên database test biệt lập, chạy tuần tự:
 
 ```sh
-CRM_SCHEMA_PROFILE=core ../scripts/php.sh artisan test tests/Feature/Core/StockCounts
-CRM_SCHEMA_PROFILE=core ../scripts/php.sh artisan test tests/Concurrency/Core/StockCounts
-CRM_SCHEMA_PROFILE=full ../scripts/php.sh artisan test tests/Feature/Core/StockCounts
-CRM_SCHEMA_PROFILE=full ../scripts/php.sh artisan test tests/Concurrency/Core/StockCounts
+../scripts/php.sh artisan test tests/Feature/Core/StockCounts
+../scripts/php.sh artisan test tests/Concurrency/Core/StockCounts
+../scripts/php.sh artisan test tests/Feature/Core/StockCounts
+../scripts/php.sh artisan test tests/Concurrency/Core/StockCounts
 ../scripts/php.sh artisan crm:reconcile-inventory --env=testing
 ```
 
@@ -427,10 +427,8 @@ Biên bản kiểm kê/chốt mới có snapshot doanh thu bán gốc, đảo, t
 Kiểm tra MySQL test biệt lập và chạy tuần tự theo cơ chế khóa DB của dự án:
 
 ```sh
-CRM_SCHEMA_PROFILE=core ../scripts/php.sh artisan test tests/Feature/Core/SaleReturns
-CRM_SCHEMA_PROFILE=full ../scripts/php.sh artisan test tests/Feature/Core/SaleReturns
-CRM_SCHEMA_PROFILE=core ../scripts/php.sh artisan test tests/Concurrency/Core/SaleReturns
-CRM_SCHEMA_PROFILE=full ../scripts/php.sh artisan test tests/Concurrency/Core/SaleReturns
+../scripts/php.sh artisan test tests/Feature/Core/SaleReturns
+../scripts/php.sh artisan test tests/Concurrency/Core/SaleReturns
 ```
 
 Các lệnh là hướng dẫn vận hành; kết quả Feature/concurrency/browser thực tế được ghi riêng trong bằng chứng nghiệm thu. Không suy trạng thái PASS từ OpenAPI hay nội dung hướng dẫn.
@@ -438,7 +436,7 @@ Các lệnh là hướng dẫn vận hành; kết quả Feature/concurrency/brow
 
 ## B09 — Điều chuyển giữa các điểm
 
-Chạy migration core M07 `2026_12_02_170000_create_transfer_tables.php` bằng `artisan migrate --path=database/migrations/core`. Migration bổ sung chứng từ điều chuyển, TRANSIT theo chuyến và phần vật lý kiểm kê; không dùng một Site giả để thay TRANSIT. `down` từ chối nếu có lịch sử nghiệp vụ cần giữ. Sao lưu trước thay đổi schema trên dữ liệu thật; không xóa chứng từ hoặc ledger để làm rollback đi qua.
+Chạy migration core M07 `2026_12_02_170000_create_transfer_tables.php` bằng `artisan migrate`. Migration bổ sung chứng từ điều chuyển, TRANSIT theo chuyến và phần vật lý kiểm kê; không dùng một Site giả để thay TRANSIT. `down` từ chối nếu có lịch sử nghiệp vụ cần giữ. Sao lưu trước thay đổi schema trên dữ liệu thật; không xóa chứng từ hoặc ledger để làm rollback đi qua.
 
 Mở `/crm/transfers` tại điểm đang làm việc. Bộ lọc hướng đi/đến và trạng thái chỉ trong điểm được phân công. Từ nguồn, lập nháp với điểm đích active khác nguồn, đúng lô SELLABLE và kg net dự kiến. Nháp không giữ hoặc trừ tồn, còn được sửa/hủy theo phiên bản. Kiểm tra rồi xác nhận xuất mới giảm SITE nguồn và tăng TRANSIT của chuyến; đích chưa tăng tồn. Lô và FIFO gốc giữ nguyên.
 
@@ -467,8 +465,7 @@ Thông báo thật `transfer.dispatched`, `transfer.received`, `transfer.discrep
 Kiểm tra trên database test biệt lập, mỗi database chỉ một process; chạy từ backend:
 
 ```sh
-CRM_SCHEMA_PROFILE=core ../scripts/php.sh artisan test tests/Feature/Core/Transfers
-CRM_SCHEMA_PROFILE=full ../scripts/php.sh artisan test tests/Feature/Core/Transfers
+../scripts/php.sh artisan test tests/Feature/Core/Transfers
 ```
 
 Dusk `crm-b09` có luồng native draft/xuất/nhận tách tình trạng, mất body sau commit và kiểm xong/hao hụt riêng. Dùng helper browser theo mục kiểm thử ở trên, trên database/account browser riêng sau khi PHPUnit đã dừng. Các lệnh là hướng dẫn, không phải bằng chứng đã PASS. Kết quả và giới hạn native input phải ghi riêng; API/Livewire không thay nghiệm thu browser hoặc iPad native. B10 (trả điều chuyển) và Flutter tiếp tục theo cổng trong plan.

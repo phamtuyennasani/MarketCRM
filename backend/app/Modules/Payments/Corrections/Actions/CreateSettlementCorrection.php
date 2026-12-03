@@ -20,7 +20,6 @@ use App\Modules\Payments\Corrections\Services\CorrectionResults;
 use App\Modules\Payments\Corrections\Services\EffectiveReceiptState;
 use App\Modules\Payments\Corrections\Services\MaterializeCorrectionRoot;
 use App\Modules\Payments\Corrections\Sources\CorrectionSourceProof;
-use App\Modules\Payments\PaymentRuntime;
 use App\Support\Clock\Clock;
 use App\Support\Commands\CommandContext;
 use App\Support\Commands\CommandRunner;
@@ -31,7 +30,7 @@ final class CreateSettlementCorrection
 {
     public const string OPERATION = CorrectionSourceProof::CREATE;
 
-    public function __construct(private PaymentRuntime $runtime, private Access $access, private CommandRunner $commands,
+    public function __construct(private Access $access, private CommandRunner $commands,
         private CorrectionContexts $contexts, private CorrectionPreparation $preparation, private CorrectionPreviewToken $tokens,
         private MaterializeCorrectionRoot $roots, private EffectiveReceiptState $effective, private CorrectionResults $results,
         private CorrectionResultLookup $lookup, private AuditWriter $audit, private CorrectionNotifications $notifications, private Clock $clock) {}
@@ -41,7 +40,6 @@ final class CreateSettlementCorrection
      */
     public function handle(User $actor, string $requestKey, array $input): array
     {
-        $this->runtime->assertFull();
         $token = $input['preview_token'] ?? null;
         unset($input['preview_token']);
         $request = CorrectionRequestData::from($input);

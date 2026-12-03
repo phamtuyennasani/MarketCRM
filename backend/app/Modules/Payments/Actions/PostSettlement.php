@@ -329,7 +329,6 @@ final class PostSettlement
 
     private function transaction(): void
     {
-        $this->runtime->assertFull();
         if (DB::transactionLevel() < 1) {
             throw new LogicException('PostSettlement joins the caller business transaction; it cannot commit or retry independently.');
         }

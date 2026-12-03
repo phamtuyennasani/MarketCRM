@@ -21,9 +21,7 @@ $configuration = json_decode(file_get_contents($argv[1]), true, flags: JSON_THRO
 $role = $argv[2];
 try {
     putenv('APP_ENV=testing');
-    putenv('CRM_SCHEMA_PROFILE='.$configuration['profile']);
     $_ENV['APP_ENV'] = $_SERVER['APP_ENV'] = 'testing';
-    $_ENV['CRM_SCHEMA_PROFILE'] = $_SERVER['CRM_SCHEMA_PROFILE'] = $configuration['profile'];
     $app = require dirname(__DIR__, 3).'/bootstrap/app.php';
     $app->make(Kernel::class)->bootstrap();
     config(['database.connections.mysql' => $configuration['connection'], 'database.default' => 'mysql',
@@ -38,7 +36,7 @@ try {
     $gateway = new FakePushGateway;
     $app->instance(PushGateway::class, $gateway);
     $context = new WorkerContext(dirname($argv[1]), $role, 'notifications', $configuration['parameters']);
-    $context->record('worker_booted', ['profile' => config('crm.schema_profile'), 'connection_id' => DB::selectOne('SELECT CONNECTION_ID() AS id')->id]);
+    $context->record('worker_booted', ['connection_id' => DB::selectOne('SELECT CONNECTION_ID() AS id')->id]);
     $gateway->beforeSend = function () use ($context): void {
         if (DB::transactionLevel() !== 0) {
             throw new RuntimeException('Provider I/O held a database transaction.');

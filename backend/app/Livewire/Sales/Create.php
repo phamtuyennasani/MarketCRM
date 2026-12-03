@@ -319,7 +319,7 @@ class Create extends Component
 
     private function moneyMode(): bool
     {
-        return config('crm.schema_profile') === 'full' && $this->operatingMode === 'STOCK_AND_CASH';
+        return $this->operatingMode === 'STOCK_AND_CASH';
     }
 
     private function authorizeCustomerCreate(): void

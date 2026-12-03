@@ -58,7 +58,7 @@ class NotificationConcurrencyTest extends NotificationTestCase
         foreach ($workers as $worker) {
             $this->assertSame(0, $worker['exit_code']);
             $this->assertContains('worker_booted', array_column($worker['events'], 'event'));
-            $this->assertSame(config('crm.schema_profile'), $worker['events'][0]['profile']);
+
             $this->assertSame(0, $worker['result']['transaction_level']);
         }
     }

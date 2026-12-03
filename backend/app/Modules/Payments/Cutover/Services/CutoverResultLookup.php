@@ -9,7 +9,6 @@ use App\Models\User;
 use App\Modules\Identity\Access;
 use App\Modules\Inventory\Queries\ReadSnapshot;
 use App\Modules\Payments\Cutover\Data\CutoverResults as Results;
-use App\Modules\Payments\PaymentRuntime;
 use App\Support\Commands\CanonicalPayload;
 use App\Support\Commands\CommandContext;
 use Illuminate\Support\Facades\DB;
@@ -18,12 +17,11 @@ final class CutoverResultLookup
 {
     public const array OPERATIONS = [Results::PREPARE, Results::FREEZE, Results::ACTIVATE];
 
-    public function __construct(private PaymentRuntime $runtime, private Access $access, private CutoverState $state,
+    public function __construct(private Access $access, private CutoverState $state,
         private ReadSnapshot $snapshots, private CanonicalPayload $canonical) {}
 
     public function authorize(User $actor, string $operation, string $siteId): void
     {
-        $this->runtime->assertFull();
         CutoverState::check(in_array($operation, self::OPERATIONS, true), 'CUTOVER_OPERATION_INVALID');
         $this->access->authorize($actor, 'payments.cutover.manage', $siteId);
     }

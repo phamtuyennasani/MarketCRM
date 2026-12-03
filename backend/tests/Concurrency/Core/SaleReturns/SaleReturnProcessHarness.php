@@ -14,8 +14,7 @@ final class SaleReturnProcessHarness
     public function run(string $scenario, array $parameters): array
     {
         app(TestDatabaseGuard::class)->assertSafe();
-        $profile = config('crm.schema_profile');
-        if (DB::transactionLevel() !== 0 || ! in_array($profile, ['core', 'full'], true)) {
+        if (DB::transactionLevel() !== 0) {
             throw new RuntimeException('Sale-return races require committed MySQL fixtures and a valid schema profile.');
         }
         $directory = sys_get_temp_dir().'/marketcrm-sale-returns-'.bin2hex(random_bytes(12));
@@ -25,13 +24,13 @@ final class SaleReturnProcessHarness
         $processes = [];
         try {
             $configuration = $directory.'/configuration.json';
-            file_put_contents($configuration, json_encode(['scenario' => $scenario, 'parameters' => $parameters, 'schema_profile' => $profile,
+            file_put_contents($configuration, json_encode(['scenario' => $scenario, 'parameters' => $parameters,
                 'clock_now' => app(Clock::class)->now()->format('Y-m-d\TH:i:s.uP'), 'connection' => DB::connection()->getConfig(), 'report_connection' => config('database.connections.mysql_report'),
                 'test_databases' => config('crm.test_databases'), 'test_hosts' => config('crm.test_hosts')], JSON_THROW_ON_ERROR));
             chmod($configuration, 0600);
             foreach (['a', 'b'] as $role) {
                 $process = new Process([PHP_BINARY, __DIR__.'/worker.php', $configuration, $role], base_path(),
-                    ['APP_ENV' => 'testing', 'CRM_SCHEMA_PROFILE' => $profile], timeout: 40);
+                    ['APP_ENV' => 'testing'], timeout: 40);
                 $process->start();
                 $processes[$role] = $process;
             }
@@ -55,8 +54,7 @@ final class SaleReturnProcessHarness
                 }
             }
             unset($outcome);
-            file_put_contents(storage_path('logs/sale-return-concurrency.jsonl'), json_encode(['run_id' => basename($directory),
-                'schema_profile' => $profile, 'scenario' => $scenario, 'workers' => $evidence], JSON_THROW_ON_ERROR).PHP_EOL, FILE_APPEND | LOCK_EX);
+            file_put_contents(storage_path('logs/sale-return-concurrency.jsonl'), json_encode(['run_id' => basename($directory), 'scenario' => $scenario, 'workers' => $evidence], JSON_THROW_ON_ERROR).PHP_EOL, FILE_APPEND | LOCK_EX);
             chmod(storage_path('logs/sale-return-concurrency.jsonl'), 0600);
 
             return $results;
