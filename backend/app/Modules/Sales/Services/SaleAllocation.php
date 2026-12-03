@@ -30,7 +30,7 @@ final class SaleAllocation
      *
      * @return array{shift: Shift, snapshot: array<string, mixed>, groups: list<array<string, mixed>>, total_qty: string, total_amount: string}
      */
-    public function prepare(User $actor, SaleData $data, bool $lock = false, string $connection = 'mysql'): array
+    public function prepare(User $actor, SaleData $data, bool $lock = false, string $connection = 'mysql', bool $cashPrepared = false): array
     {
         $this->access->authorize($actor, 'sales.create', $data->siteId);
         $this->reads->site($actor, $data->siteId);
@@ -45,7 +45,7 @@ final class SaleAllocation
             };
             throw new DomainError($code, 'Ca không còn mở để bán. Giữ nội dung và kiểm tra lại ca.');
         }
-        if ($shift->operating_mode !== 'STOCK_ONLY') {
+        if ($shift->operating_mode !== 'STOCK_ONLY' && ! ($cashPrepared && $shift->operating_mode === 'STOCK_AND_CASH')) {
             throw new DomainError('OPERATING_MODE_UNSUPPORTED', 'Ca có phần tiền cần luồng thanh toán đã được triển khai và nghiệm thu.');
         }
         $products = Product::on($connection)->whereIn('id', array_column($data->groups, 'product_id'))->orderBy('id')

@@ -58,8 +58,8 @@ final class TransferLocks
                 'COUNTING' => 'SHIFT_COUNTING', 'CLOSED' => 'SHIFT_CLOSED', default => 'SHIFT_NOT_OPEN',
             }, 'Ca của điểm thao tác phải đang mở. Hãy đọc lại ca trước khi xác nhận.');
         }
-        if ($shift->operating_mode !== 'STOCK_ONLY') {
-            throw new DomainError('OPERATING_MODE_UNSUPPORTED', 'Ca có phần tiền cần nghiệp vụ tài chính đã được nghiệm thu.');
+        if (! in_array($shift->operating_mode, ['STOCK_ONLY', 'STOCK_AND_CASH'], true)) {
+            throw new DomainError('OPERATING_MODE_UNSUPPORTED', 'Chế độ ca không hỗ trợ nghiệp vụ điều chuyển kho.');
         }
         $transfer = Transfer::on($connection)->whereKey($id)->when($lock, fn ($query) => $query->lockForUpdate())->firstOrFail();
         // A draft may have changed destination while we waited on its source

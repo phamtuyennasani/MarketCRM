@@ -42,6 +42,8 @@ use App\Modules\Sales\Services\SaleCorrectionState;
 use App\Modules\Shifts\Actions as Shifts;
 use App\Modules\Transfers\Actions as Transfers;
 use App\Modules\Transfers\Services\TransferCompensationFacts;
+use App\Support\Backup\BackupConfig;
+use App\Support\Backup\RestoreGuard;
 use App\Support\Clock\Clock;
 use App\Support\Commands\CanonicalPayload;
 use Database\Seeders\PermissionSeeder;
@@ -80,6 +82,36 @@ final class FixtureBuilder
         if (DB::selectOne('SELECT DATABASE() db')->db !== 'marketcrm_b12_source_test' || User::query()->exists()) {
             throw new RuntimeException('B12 fixture requires an empty isolated source schema.');
         }
+
+        return $this->buildRows();
+    }
+
+    /** Explicit separate entry point; the B12 default identity remains fixed. */
+    public function buildOwnedFull(BackupConfig $config): array
+    {
+        if ($config->values['profile'] !== 'full' || $config->values['source']['purpose'] !== 'isolated_fixture'
+            || config('crm.schema_profile') !== 'full' || User::query()->exists()) {
+            throw new RuntimeException('Full warehouse fixture requires an empty owned full source.');
+        }
+        (new RestoreGuard)->identity(DB::connection()->getPdo(), $config, 'source');
+
+        return $this->buildRows();
+    }
+
+    /** Explicit owned core fixture; legacy build() remains fixed to its B12 source. */
+    public function buildOwnedCore(BackupConfig $config): array
+    {
+        if ($config->values['profile'] !== 'core' || $config->values['source']['purpose'] !== 'isolated_fixture'
+            || config('crm.schema_profile') !== 'core' || User::query()->exists()) {
+            throw new RuntimeException('Core warehouse fixture requires an empty owned core source.');
+        }
+        (new RestoreGuard)->identity(DB::connection()->getPdo(), $config, 'source');
+
+        return $this->buildRows();
+    }
+
+    private function buildRows(): array
+    {
         (new PermissionSeeder)->run();
         $this->time('2026-11-27T10:00:00.123456Z');
         $this->source = Site::factory()->create(['code' => 'B12_A']);

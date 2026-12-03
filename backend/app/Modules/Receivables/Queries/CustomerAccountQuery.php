@@ -13,6 +13,7 @@ use App\Models\SitePaymentSetting;
 use App\Models\User;
 use App\Modules\Identity\Access;
 use App\Modules\Inventory\Queries\ReadSnapshot;
+use App\Modules\Payments\Corrections\Queries\SettlementCorrectionQuery;
 use App\Modules\Payments\PaymentRuntime;
 use App\Support\Http\PageParameters;
 use Illuminate\Support\Facades\Validator;
@@ -26,29 +27,30 @@ final class CustomerAccountQuery
     /** @param array<string,mixed> $input
      * @return array<string,mixed>
      */
-    public function filters(array $input): array
+    public function filters(array $input, bool $siteRequired = true): array
     {
         if (array_diff(array_keys($input), ['site_id', 'search', 'status', 'page', 'per_page']) !== []) {
             throw ValidationException::withMessages(['filters' => 'Bộ lọc không được hỗ trợ.']);
         }
 
-        return Validator::make($input, ['site_id' => ['required', 'uuid'], 'search' => ['nullable', 'string', 'max:100'],
+        return Validator::make($input, ['site_id' => [$siteRequired ? 'required' : 'nullable', 'uuid'], 'search' => ['nullable', 'string', 'max:100'],
             'status' => ['nullable', Rule::in(['READY', 'NOT_INITIALIZED'])]])->validate();
     }
 
     /** @param array<string,mixed> $filters
+     * @param  list<string>|null  $siteIds
      * @return array{data:list<array<string,mixed>>,total:int}
      */
-    public function listing(User $actor, array $filters, PageParameters $page): array
+    public function listing(User $actor, array $filters, PageParameters $page, ?array $siteIds = null): array
     {
         $this->runtime->assertFull();
-        $this->access->authorize($actor, 'payments.view', $filters['site_id']);
+        $siteIds ??= [$filters['site_id']];
+        $this->access->authorizeSites($actor, 'payments.view', $siteIds);
 
-        return $this->snapshots->run(function () use ($actor, $filters, $page): array {
-            $this->access->authorize($actor, 'payments.view', $filters['site_id']);
-            $query = Customer::on('mysql_report')->leftJoin('customer_site_accounts as a', function ($join) use ($filters): void {
-                $join->on('a.customer_id', '=', 'customers.id')->where('a.site_id', '=', $filters['site_id']);
-            });
+        return $this->snapshots->run(function () use ($actor, $filters, $page, $siteIds): array {
+            $this->access->authorizeSites($actor, 'payments.view', $siteIds);
+            $query = Customer::on('mysql_report')->crossJoin('sites')->whereIn('sites.id', $siteIds)
+                ->leftJoin('customer_site_accounts as a', fn ($join) => $join->on('a.customer_id', 'customers.id')->on('a.site_id', 'sites.id'));
             if (($filters['search'] ?? '') !== '') {
                 $search = '%'.addcslashes($filters['search'], '\\%_').'%';
                 $query->where(fn ($q) => $q->where('customers.name', 'like', $search)->orWhere('customers.code', 'like', $search));
@@ -59,11 +61,11 @@ final class CustomerAccountQuery
                 $query->where(fn ($q) => $q->whereNull('a.id')->orWhere('a.initialization_status', 'NOT_INITIALIZED'));
             }
             $total = (clone $query)->count();
-            $rows = $query->orderBy('customers.code')->orderBy('customers.id')->offset(($page->page - 1) * $page->perPage)->limit($page->perPage)
-                ->toBase()->get(['customers.id as customer_id', 'customers.code', 'customers.name', 'customers.is_active', 'a.id as account_id',
+            $rows = $query->orderBy('customers.code')->orderBy('customers.id')->orderBy('sites.code')->forPage($page->page, $page->perPage)
+                ->toBase()->get(['customers.id as customer_id', 'customers.code', 'customers.name', 'customers.is_active', 'a.id as account_id', 'sites.id as site_id',
                     'a.initialization_status', 'a.balance', 'a.version'])->map(fn ($row): array => [
                         'customer_id' => $row->customer_id, 'code' => $row->code, 'name' => $row->name, 'is_active' => (bool) $row->is_active,
-                        'account_id' => $row->account_id, 'site_id' => $filters['site_id'], 'initialization_status' => $row->initialization_status ?? 'NOT_INITIALIZED',
+                        'account_id' => $row->account_id, 'site_id' => $row->site_id, 'initialization_status' => $row->initialization_status ?? 'NOT_INITIALIZED',
                         'balance' => $row->initialization_status === 'READY' ? (string) $row->balance : null, 'version' => (int) ($row->version ?? 0),
                     ])->all();
 
@@ -122,13 +124,14 @@ final class CustomerAccountQuery
             $context = $this->readCustomer($account->customer_id, $account->site_id);
             $query = ReceivableEntry::on('mysql_report')->where('account_id', $account->id);
 
-            return [...$context, 'ledger' => ['total' => (clone $query)->count(), 'page' => $page->page, 'per_page' => $page->perPage,
-                'data' => $query->orderByDesc('sequence')->offset(($page->page - 1) * $page->perPage)->limit($page->perPage)->get()->map(fn (ReceivableEntry $entry): array => [
-                    'id' => $entry->id, 'sequence' => (string) $entry->sequence, 'entry_type' => $entry->entry_type,
-                    'source_type' => $entry->source_type, 'source_id' => $entry->source_id, 'source_leg' => $entry->source_leg,
-                    'signed_amount' => $entry->signed_amount, 'balance_before' => $entry->balance_before, 'balance_after' => $entry->balance_after,
-                    'posted_at' => $entry->posted_at->utc()->format('Y-m-d\TH:i:s.u\Z'),
-                ])->all()]];
+            return [...$context, 'receipt_history' => app(SettlementCorrectionQuery::class)->accountHistoryInSnapshot($actor, $account, $page),
+                'ledger' => ['total' => (clone $query)->count(), 'page' => $page->page, 'per_page' => $page->perPage,
+                    'data' => $query->orderByDesc('sequence')->offset(($page->page - 1) * $page->perPage)->limit($page->perPage)->get()->map(fn (ReceivableEntry $entry): array => [
+                        'id' => $entry->id, 'sequence' => (string) $entry->sequence, 'entry_type' => $entry->entry_type,
+                        'source_type' => $entry->source_type, 'source_id' => $entry->source_id, 'source_leg' => $entry->source_leg,
+                        'signed_amount' => $entry->signed_amount, 'balance_before' => $entry->balance_before, 'balance_after' => $entry->balance_after,
+                        'posted_at' => $entry->posted_at->utc()->format('Y-m-d\TH:i:s.u\Z'),
+                    ])->all()]];
         });
     }
 }

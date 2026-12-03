@@ -17,6 +17,7 @@ use App\Models\WasteDocumentLine;
 use App\Modules\Audit\AuditWriter;
 use App\Modules\Inventory\Actions\PostStockEvent;
 use App\Modules\Inventory\Services\StockMutationLocks;
+use App\Modules\Payments\Contracts\SaleReturnFinancialBridge;
 use App\Modules\Sales\Attachments\SaleReturnAttachments;
 use App\Modules\Sales\Data\SaleCorrectionData;
 use App\Modules\Sales\Services\SaleCorrectionPreparation;
@@ -35,7 +36,8 @@ final class SaleCorrectionCommands
 {
     public function __construct(private CommandRunner $commands, private SaleCorrectionPreparation $preparation,
         private SaleCorrectionToken $tokens, private SalesAccess $reads, private StockMutationLocks $locks,
-        private PostStockEvent $stock, private SaleReturnAttachments $attachments, private AuditWriter $audit, private Clock $clock) {}
+        private PostStockEvent $stock, private SaleReturnAttachments $attachments, private AuditWriter $audit, private Clock $clock,
+        private SaleReturnFinancialBridge $finances) {}
 
     /** @param array<string, mixed> $input
      * @return array<string, mixed>
@@ -67,13 +69,20 @@ final class SaleCorrectionCommands
             } catch (OverflowException) {
                 throw ValidationException::withMessages(['lines' => 'Tổng lượng hoặc tiền vượt giới hạn lưu. Không có phát sinh nào được ghi.']);
             }
+            if (in_array($kind, ['RETURN', 'VOID'], true)) {
+                $resolutionId = $this->finances->register($actor, $prepared['shift'], $kind, $result['document_id'], $data['reason'], $context);
+                if ($resolutionId !== null) {
+                    $result['financial_resolution_id'] = $resolutionId;
+                }
+            }
             $this->audit->record($context, $context->operation.'.posted', after: $result, documentId: $result['document_id']);
 
             return $result;
-        }, function (array $result) use ($actor, $kind): void {
+        }, function (array $result) use ($actor, $kind, $context): void {
             $document = $kind === 'RETURN' ? SaleReturn::query()->whereKey($result['document_id'])->firstOrFail()
                 : SaleCorrection::query()->whereKey($result['document_id'])->firstOrFail();
             $this->reads->site($actor, $document->site_id);
+            $this->finances->authorizeResult($actor, $result, $context);
         });
     }
 

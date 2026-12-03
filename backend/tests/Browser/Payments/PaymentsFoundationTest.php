@@ -25,6 +25,8 @@ use App\Modules\Shifts\Actions\ActivateBusinessPeriod;
 use App\Modules\Shifts\Actions\CloseShift;
 use App\Modules\Shifts\Actions\CreateBusinessPeriod;
 use App\Support\Clock\Clock;
+use App\Support\Display\MoneyFormatter;
+use Facebook\WebDriver\Chrome\ChromeDevToolsDriver;
 use Facebook\WebDriver\WebDriverBy;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
@@ -60,13 +62,13 @@ class PaymentsFoundationTest extends SalesBrowserTestCase
             $this->openAndReview($writer, '1000000', 'WEB-NO-DAU-ONE');
             $this->assertSame(0, OpeningReceivable::count());
             $this->assertSame(0, ReceivableEntry::count());
-            $writer->assertSee('Nợ đầu đã đối chiếu:')->assertSee('1000000 đ');
+            $writer->assertSee('Nợ đầu đã đối chiếu:')->assertSee('1.000.000 đ');
             $this->postReviewed($writer, 'opening-receivable-form');
-            $writer->assertSee('WEB-NO-DAU-ONE')->assertSee('1000000 đ')->refresh()->waitFor('@opening-receivable-form');
+            $writer->assertSee('WEB-NO-DAU-ONE')->assertSee('1.000.000 đ')->refresh()->waitFor('@opening-receivable-form');
             $writer->assertSee('WEB-NO-DAU-ONE')->assertMissing($this->field('opening-receivable-form', 'opening_amount'));
             $this->viewport($writer, 1440, 900, 'B13-opening-posted-1440x900');
             $account = CustomerSiteAccount::query()->sole();
-            $writer->visit('/crm/customer-accounts/'.$account->id)->waitFor('@customer-account-show')->assertSee('Còn nợ: 1000000 đ')->assertSee('Nợ đầu');
+            $writer->visit('/crm/customer-accounts/'.$account->id)->waitFor('@customer-account-show')->assertSee('Còn nợ: 1.000.000 đ')->assertSee('Nợ đầu');
             $this->viewport($writer, 768, 1024, 'B13-opening-ledger-768x1024');
             $this->loginAt($readOnly, $reader);
             $readOnly->visit($this->openingPath())->waitFor('@opening-receivable-form')->assertSee('WEB-NO-DAU-ONE')
@@ -119,7 +121,7 @@ class PaymentsFoundationTest extends SalesBrowserTestCase
             $browser->visit('/crm/cash-sources?site_id='.$this->site->id);
             $this->ready($browser, 'cash-sources');
             $browser->type($this->field('cash-sources', 'code'), 'WEB-RECEIPT-NATIVE')->assertInputValue($this->field('cash-sources', 'code'), 'WEB-RECEIPT-NATIVE')
-                ->type($this->field('cash-sources', 'confirmed_amount'), '25000')->assertInputValue($this->field('cash-sources', 'confirmed_amount'), '25000')
+                ->type($this->field('cash-sources', 'confirmed_amount'), '25000')->assertInputValue($this->field('cash-sources', 'confirmed_amount'), '25.000')
                 ->select($this->field('cash-sources', 'giver_id'), $giver->id)->assertSelected($this->field('cash-sources', 'giver_id'), $giver->id)
                 ->keys($this->field('cash-sources', 'giver_id'), '{escape}', '{tab}')
                 ->click($this->field('cash-sources', 'evidence_note'))->type($this->field('cash-sources', 'evidence_note'), 'Đã nhận đủ 25000 đ tiền mặt từ người giao.')
@@ -140,13 +142,13 @@ class PaymentsFoundationTest extends SalesBrowserTestCase
                 ->assertSelected($this->field('cash-session-show', 'cash_source_id'), $source->id)->keys($this->field('cash-session-show', 'cash_source_id'), '{escape}', '{tab}')
                 ->waitForLivewire(fn (Browser $page) => $page->click('[dusk="cash-session-show"] button[type="submit"]'))->waitForText('Kiểm tra trước khi ghi sổ');
             $this->postReviewed($browser, 'cash-session-show');
-            $browser->assertSee('25000 đ')->assertSee('Cấp thêm tiền')->refresh()->waitFor('@cash-session-show')->assertSee('25000 đ');
+            $browser->assertSee('25.000 đ')->assertSee('Cấp thêm tiền')->refresh()->waitFor('@cash-session-show')->assertSee('25.000 đ');
             $browser->select($this->field('cash-session-show', 'cash_source_id'), $cross['document_id'])
                 ->assertSelected($this->field('cash-session-show', 'cash_source_id'), $cross['document_id'])
                 ->keys($this->field('cash-session-show', 'cash_source_id'), '{escape}', '{tab}')
                 ->waitForLivewire(fn (Browser $page) => $page->click('[dusk="cash-session-show"] button[type="submit"]'))->waitForText('Kiểm tra trước khi ghi sổ');
             $this->postReviewed($browser, 'cash-session-show');
-            $browser->assertSee('28000 đ')->refresh()->waitFor('@cash-session-show')->assertSee('28000 đ');
+            $browser->assertSee('28.000 đ')->refresh()->waitFor('@cash-session-show')->assertSee('28.000 đ');
             $this->viewport($browser, 768, 1024, 'B13-cash-session-history-768x1024');
             $this->assertSame('28000', $session->fresh()->posted_balance);
             $this->assertSame(3, DB::table('cash_events')->where('cash_session_id', $session->id)->count());
@@ -234,15 +236,16 @@ class PaymentsFoundationTest extends SalesBrowserTestCase
 
     private function field(string $root, string $name): string
     {
-        return '[dusk="'.$root.'"] [wire\\:model="form.'.$name.'"]';
+        return '[dusk="'.$root.'"] [name="form.'.$name.'"]';
     }
 
     private function openAndReview(Browser $browser, string $amount, string $code): void
     {
         $browser->visit($this->openingPath());
         $this->ready($browser, 'opening-receivable-form');
+        $this->activateBrowser($browser);
         $browser->type($this->field('opening-receivable-form', 'code'), $code)->assertInputValue($this->field('opening-receivable-form', 'code'), $code)
-            ->type($this->field('opening-receivable-form', 'opening_amount'), $amount)->assertInputValue($this->field('opening-receivable-form', 'opening_amount'), $amount)
+            ->type($this->field('opening-receivable-form', 'opening_amount'), $amount)->assertInputValue($this->field('opening-receivable-form', 'opening_amount'), MoneyFormatter::format($amount))
             ->type($this->field('opening-receivable-form', 'source_note'), 'Đã đối chiếu sổ cũ và tất cả khoản ngoài CRM tới mốc khóa.')
             ->assertInputValue($this->field('opening-receivable-form', 'source_note'), 'Đã đối chiếu sổ cũ và tất cả khoản ngoài CRM tới mốc khóa.')
             ->waitForLivewire(fn (Browser $page) => $page->click('[dusk="opening-receivable-form"] button[type="submit"]'))
@@ -251,7 +254,7 @@ class PaymentsFoundationTest extends SalesBrowserTestCase
 
     private function postReviewed(Browser $browser, string $root): void
     {
-        $browser->waitForLivewire(fn (Browser $page) => $page->click('[dusk="'.$root.'"] button[wire\\:click="post"]'))
+        $browser->waitForLivewire(fn (Browser $page) => $page->click('[dusk="'.$root.'"] [dusk="financial-command-confirm"]'))
             ->waitForText('Đã ghi nhận thành công.');
     }
 
@@ -269,7 +272,10 @@ class PaymentsFoundationTest extends SalesBrowserTestCase
 
     private function viewport(Browser $browser, int $width, int $height, string $image): void
     {
-        $browser->resize($width, $height)->waitUntil('window.innerWidth === '.$width.' && window.innerHeight === '.$height);
+        (new ChromeDevToolsDriver($browser->driver))->execute('Emulation.setDeviceMetricsOverride', [
+            'width' => $width, 'height' => $height, 'deviceScaleFactor' => 1, 'mobile' => false,
+        ]);
+        $browser->waitUntil('window.innerWidth === '.$width.' && window.innerHeight === '.$height);
         $browser->driver->executeAsyncScript('const done = arguments[arguments.length - 1]; requestAnimationFrame(() => requestAnimationFrame(done));');
         $this->assertTrue($browser->script('return document.documentElement.scrollWidth <= window.innerWidth + 2;')[0]);
         $browser->screenshot($image);

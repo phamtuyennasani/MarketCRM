@@ -11,6 +11,7 @@ use App\Modules\Inventory\Queries\ReadSnapshot;
 use App\Modules\Transfers\Resources\TransferResource;
 use App\Modules\Transfers\TransfersAccess;
 use App\Support\Http\PageParameters;
+use Illuminate\Auth\Access\AuthorizationException;
 
 final class TransferQuery
 {
@@ -19,28 +20,39 @@ final class TransferQuery
     /** @param array<string, mixed> $input
      * @return array<string, mixed>
      */
-    public function filters(array $input, bool $discrepancies = false): array
+    public function filters(array $input, bool $discrepancies = false, bool $allowAllSites = false): array
     {
-        return $this->parser->parse($input, $discrepancies);
+        return $this->parser->parse($input, $discrepancies, $allowAllSites);
     }
 
     /** @param array<string, mixed> $filters
+     * @param  list<string>|null  $siteIds  Explicit current CRM read scope; null preserves the single-site API.
      * @return array{data:list<array<string,mixed>>,total:int}
      */
-    public function listing(User $actor, array $filters, PageParameters $page): array
+    public function listing(User $actor, array $filters, PageParameters $page, ?array $siteIds = null): array
     {
-        $this->reads->viewSite($actor, $filters['site_id']);
+        $siteIds ??= isset($filters['site_id']) ? [$filters['site_id']] : [];
+        $siteIds = array_values(array_unique($siteIds));
+        if (isset($filters['site_id'])) {
+            $siteIds = array_values(array_intersect($siteIds, [$filters['site_id']]));
+        }
+        if ($siteIds === []) {
+            throw new AuthorizationException;
+        }
+        foreach ($siteIds as $siteId) {
+            $this->reads->viewSite($actor, $siteId);
+        }
 
-        return $this->snapshot->run(function () use ($actor, $filters, $page): array {
+        return $this->snapshot->run(function () use ($actor, $filters, $page, $siteIds): array {
             $query = Transfer::on('mysql_report')->with(['sourceSite', 'destinationSite', 'creator', 'dispatcher', 'dispatchPeriod'])
-                ->where(function ($scope) use ($filters): void {
+                ->where(function ($scope) use ($filters, $siteIds): void {
                     $direction = $filters['direction'] ?? 'ALL';
                     if ($direction === 'OUTGOING') {
-                        $scope->where('source_site_id', $filters['site_id']);
+                        $scope->whereIn('source_site_id', $siteIds);
                     } elseif ($direction === 'INCOMING') {
-                        $scope->where('destination_site_id', $filters['site_id']);
+                        $scope->whereIn('destination_site_id', $siteIds);
                     } else {
-                        $scope->where('source_site_id', $filters['site_id'])->orWhere('destination_site_id', $filters['site_id']);
+                        $scope->whereIn('source_site_id', $siteIds)->orWhereIn('destination_site_id', $siteIds);
                     }
                 });
             foreach (['status', 'source_site_id', 'destination_site_id'] as $field) {
@@ -75,15 +87,26 @@ final class TransferQuery
     }
 
     /** @param array<string, mixed> $filters
+     * @param  list<string>|null  $siteIds  Explicit current CRM read scope; null preserves the single-site API.
      * @return array{data:list<array<string,mixed>>,total:int}
      */
-    public function discrepancies(User $actor, array $filters, PageParameters $page): array
+    public function discrepancies(User $actor, array $filters, PageParameters $page, ?array $siteIds = null): array
     {
-        $this->reads->viewSite($actor, $filters['site_id']);
+        $siteIds ??= isset($filters['site_id']) ? [$filters['site_id']] : [];
+        $siteIds = array_values(array_unique($siteIds));
+        if (isset($filters['site_id'])) {
+            $siteIds = array_values(array_intersect($siteIds, [$filters['site_id']]));
+        }
+        if ($siteIds === []) {
+            throw new AuthorizationException;
+        }
+        foreach ($siteIds as $siteId) {
+            $this->reads->viewSite($actor, $siteId);
+        }
 
-        return $this->snapshot->run(function () use ($actor, $filters, $page): array {
+        return $this->snapshot->run(function () use ($actor, $filters, $page, $siteIds): array {
             $query = TransferDiscrepancy::on('mysql_report')->with('transfer')->whereHas('transfer', fn ($transfer) => $transfer
-                ->where(fn ($scope) => $scope->where('source_site_id', $filters['site_id'])->orWhere('destination_site_id', $filters['site_id'])));
+                ->where(fn ($scope) => $scope->whereIn('source_site_id', $siteIds)->orWhereIn('destination_site_id', $siteIds)));
             foreach (['type', 'status', 'transfer_id', 'product_id', 'lot_id'] as $field) {
                 if (isset($filters[$field])) {
                     $query->where($field, $filters[$field]);

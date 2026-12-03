@@ -1,0 +1,83 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Models\User;
+use App\Modules\Inventory\Queries\ReadSnapshot;
+use App\Modules\Payments\Actions\CollectDebt;
+use App\Modules\Reporting\Financial\Services\ReceivableReportData;
+use App\Support\Clock\Clock;
+use App\Support\Database\TestDatabaseGuard;
+use Illuminate\Contracts\Console\Kernel;
+use Illuminate\Database\Connection;
+use Illuminate\Database\Events\QueryExecuted;
+use Illuminate\Support\Facades\DB;
+use Tests\Support\Concurrency\WorkerContext;
+use Tests\Unit\Shared\FrozenClock;
+
+require dirname(__DIR__, 4).'/vendor/autoload.php';
+
+try {
+    $configuration = json_decode(file_get_contents($argv[1]), true, flags: JSON_THROW_ON_ERROR);
+    $role = $argv[2];
+    if (! in_array($role, ['a', 'b'], true)) {
+        throw new RuntimeException('Invalid report worker role.');
+    }
+    $app = require dirname(__DIR__, 4).'/bootstrap/app.php';
+    $app->loadEnvironmentFrom('.env.testing');
+    $app->make(Kernel::class)->bootstrap();
+    config(['database.default' => 'mysql', 'database.connections.mysql' => $configuration['connection'],
+        'database.connections.mysql_report' => $configuration['report_connection'], 'crm.schema_profile' => 'full', 'payments.enabled' => true,
+        'crm.test_databases' => $configuration['test_databases'], 'crm.test_hosts' => $configuration['test_hosts']]);
+    DB::purge('mysql');
+    DB::purge('mysql_report');
+    app(TestDatabaseGuard::class)->assertSafe();
+    app()->instance(Clock::class, new FrozenClock(new DateTimeImmutable($configuration['clock_now'])));
+    $parameters = $configuration['parameters'];
+    $worker = new WorkerContext(dirname($argv[1]), $role, $configuration['scenario'], $parameters);
+    $readerObserved = false;
+    $reportConnections = [];
+    $filters = ['site_ids' => $parameters['site_ids'], 'customer_id' => $parameters['customer_id'], 'as_of' => '2099-12-31T23:59:59Z', 'mode' => 'EFFECTIVE'];
+    if ($role === 'a') {
+        $watch = true;
+        DB::listen(static function (QueryExecuted $query) use ($worker, &$watch, &$readerObserved, &$reportConnections): void {
+            if ($query->connectionName !== 'mysql_report') {
+                return;
+            }
+            if ($query->connection->transactionLevel() !== 1) {
+                throw new RuntimeException('Financial adapters opened a nested report transaction.');
+            }
+            if ($watch && str_contains($query->sql, '`customer_site_accounts`')) {
+                $watch = false;
+                $reportConnections[] = (int) $query->connection->selectOne('SELECT CONNECTION_ID() AS id')->id;
+                // This real SELECT already established the reader snapshot. The collection commits before the remaining site/account reads.
+                $worker->signal('snapshot_established');
+                $worker->waitFor('collection_committed', 30);
+                $readerObserved = true;
+            }
+        });
+        $capture = static fn (): array => app(ReadSnapshot::class)->run(static function (Connection $db) use ($filters): array {
+            $debt = app(ReceivableReportData::class)->capture($db, $filters, null);
+
+            return ['debt' => $debt['summary'], 'rows' => $debt['rows'], 'isolation' => $db->selectOne('SELECT @@transaction_isolation AS value')->value,
+                'report_connection_id' => (int) $db->selectOne('SELECT CONNECTION_ID() AS id')->id];
+        });
+        $before = $capture();
+        $after = $capture();
+        $result = ['before' => $before, 'after' => $after];
+    } else {
+        $worker->waitFor('snapshot_established', 30);
+        $actor = User::query()->findOrFail($parameters['actor_id']);
+        $posted = app(CollectDebt::class)->handle($actor, 'report-four-site-actual-collection', $parameters['collection']);
+        $worker->signal('collection_committed');
+        $result = ['status' => $posted['status'], 'document_id' => $posted['document_id'], 'retained_amount' => $posted['retained_amount']];
+    }
+    file_put_contents($worker->directory.'/'.$role.'.result.json', json_encode(['result' => $result, 'pid' => getmypid(),
+        'connection_id' => (int) DB::selectOne('SELECT CONNECTION_ID() AS id')->id, 'snapshot_observed' => $readerObserved,
+        'report_connections' => $reportConnections, 'transaction_level' => DB::transactionLevel(),
+        'report_transaction_level' => DB::connection('mysql_report')->transactionLevel(),
+        'foreign_key_checks' => (int) DB::selectOne('SELECT @@SESSION.foreign_key_checks AS value')->value], JSON_THROW_ON_ERROR));
+} catch (Throwable $error) {
+    fwrite(STDERR, 'Report worker failed: '.$error::class.' at '.basename($error->getFile()).':'.$error->getLine().PHP_EOL);
+    exit(1);
+}

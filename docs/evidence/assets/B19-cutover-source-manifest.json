@@ -1,0 +1,122 @@
+{
+  "status": "SOURCE_TEST_FREEZE",
+  "scope": "B19 cutover + opening claim compatibility + actual two-site upgrade",
+  "files": [
+    {
+      "path": "backend/app/Modules/Cash/Queries/CashReconciliation.php",
+      "sha256": "8cb12920814eb6158b4ba9aff01da454742d2aeeb78f9d08e144120785e88837"
+    },
+    {
+      "path": "backend/app/Modules/Payments/CashClose/Services/CashCountSources.php",
+      "sha256": "dc9f5e521f6edf31fb164d9a2831bb539c377b3a16606242873525ffeaca91d8"
+    },
+    {
+      "path": "backend/app/Modules/Payments/CashClose/Services/CashHandoverSourceProof.php",
+      "sha256": "0d517057f5d06e2cbc6fc444923c45e2ef12fd1923691b0afe3cdc4157bd7c42"
+    },
+    {
+      "path": "backend/app/Modules/Payments/Cutover/Actions/ActivateCutover.php",
+      "sha256": "03ce41e415dfad421bbe32419ca234d2975d16a4322edf82bba636541a873a15"
+    },
+    {
+      "path": "backend/app/Modules/Payments/Cutover/Actions/FreezeLegacy.php",
+      "sha256": "8c50a86113fdd6b2a2c5d28f346479c5dbe5155e98df2479721ebf663679fe85"
+    },
+    {
+      "path": "backend/app/Modules/Payments/Cutover/Actions/PrepareCutover.php",
+      "sha256": "9e20aba779cd5b191adebaf07a4fd97a4aed7b0f5f835699074e2e470abbf8fa"
+    },
+    {
+      "path": "backend/app/Modules/Payments/Cutover/Data/ActivateCutoverData.php",
+      "sha256": "83950300a8da2de3a5f4941c2687a6f5246160fe281c5d3b574984b358682dc1"
+    },
+    {
+      "path": "backend/app/Modules/Payments/Cutover/Data/CutoverInput.php",
+      "sha256": "a13389b3a21ad71b31d595ce8c46f6be33708b9362b24527b4f39302ed092fa8"
+    },
+    {
+      "path": "backend/app/Modules/Payments/Cutover/Data/CutoverResults.php",
+      "sha256": "792146c5038eb761ed00460e751e3a4bc971d25a905377e3c6f4e74c9ec97ed6"
+    },
+    {
+      "path": "backend/app/Modules/Payments/Cutover/Data/FreezeLegacyData.php",
+      "sha256": "240030c4903dd591f6e85809ce0fef94352a9ac250eecded73744276038a0c11"
+    },
+    {
+      "path": "backend/app/Modules/Payments/Cutover/Data/PrepareCutoverData.php",
+      "sha256": "b47fa70094f6ba97847b4f47e64f074711aa2da20373c5a14d5fe78ef832770c"
+    },
+    {
+      "path": "backend/app/Modules/Payments/Cutover/Services/CutoverCommands.php",
+      "sha256": "d63685fc45ec389e7a3beb0a67924e051cb2959000cb53ee76c0dab38ec79d51"
+    },
+    {
+      "path": "backend/app/Modules/Payments/Cutover/Services/CutoverResultLookup.php",
+      "sha256": "2c94689dac2c4d55ec96ae461e16eb64256949b74b0d8ed3fc647c5be4f9dc6e"
+    },
+    {
+      "path": "backend/app/Modules/Payments/Cutover/Services/CutoverState.php",
+      "sha256": "0cc8f2fa2b8170a1be9978dff1d2c2aa4e023bfd04bf95e4447faad78839e6fe"
+    },
+    {
+      "path": "backend/app/Modules/Payments/Cutover/Services/LegacySnapshotProof.php",
+      "sha256": "eebc0e407e4b557fc5ab5e62981259ae53b99e0f552662c0d834dd1db81a7c69"
+    },
+    {
+      "path": "backend/app/Modules/Payments/Refunds/Services/CashReservationState.php",
+      "sha256": "9488bf325494efe38f70555162f930db9f71642af7367c28053b8dccf88dedd4"
+    },
+    {
+      "path": "backend/app/Modules/Payments/Services/ShiftOpeningClaim.php",
+      "sha256": "b6bbb37a68ad05c653954f9bea75cd6ffd9a7a3d4ee71bb8ec93f20cf643824a"
+    },
+    {
+      "path": "backend/tests/Concurrency/Payments/Cutover/CutoverConcurrencyTest.php",
+      "sha256": "2344cf0843a80dde29e19a83c3ab03beb89a8ffb572aff6f5f5daccd52925cff"
+    },
+    {
+      "path": "backend/tests/Concurrency/Payments/Cutover/CutoverProcessHarness.php",
+      "sha256": "bf7b28448a6d857a124a6203105d474e73163542003de1e7f6f72f7d0ab95d2c"
+    },
+    {
+      "path": "backend/tests/Concurrency/Payments/Cutover/worker.php",
+      "sha256": "454e554661a38f2da5d036b7817880cadaa24c65ff8b5b9d3e3d26d2a7f94444"
+    },
+    {
+      "path": "backend/tests/Feature/Payments/Cutover/AtomicityTest.php",
+      "sha256": "86398d0fa1039c6cfc57b836151d8bc37a7cefa672374ee4acf00a94208ed7aa"
+    },
+    {
+      "path": "backend/tests/Feature/Payments/Cutover/CutoverCommandTestCase.php",
+      "sha256": "41194608ea9801c422fe031a4f41a28f78cfdacf731802bf803be0aadeaac35c"
+    },
+    {
+      "path": "backend/tests/Feature/Payments/Cutover/SourceIntegrityTest.php",
+      "sha256": "e70a39a34fa1775ca209c060a243fbb219b3ca6bb314de8c4b7595337f1c4dbe"
+    },
+    {
+      "path": "backend/tests/Feature/Payments/Cutover/WorkflowTest.php",
+      "sha256": "e1c439524b12550b23f5e1f16b1f2242ce1dd7238132557153aad53a819b593a"
+    },
+    {
+      "path": "backend/tests/Feature/Payments/Upgrade/TwoSiteCutoverUpgradeTest.php",
+      "sha256": "5e2c47f8efa48c235747b4e980f72633ce1ca3d9b06362a3bb6ef32b1def9e49"
+    },
+    {
+      "path": "backend/tests/Support/CashOpeningCommand.php",
+      "sha256": "a3a10db6a13e10374347b91f7e8df48e74bb0845f341da739706a05f01486c20"
+    },
+    {
+      "path": "backend/tests/Support/Upgrade/two-site-core-fixture.php",
+      "sha256": "43320ba13e702be74783366239d32d88d158376ab774b99cd5a3cf2275dda611"
+    },
+    {
+      "path": "backend/tests/Unit/Payments/Cutover/CutoverDataTest.php",
+      "sha256": "8536d399f3184390e3298895b0fd0c870c199597aa712a92998692c22932d400"
+    },
+    {
+      "path": "backend/tests/Unit/Payments/Cutover/ShiftOpeningClaimTest.php",
+      "sha256": "32acc75e8e5a549d012fec4f1a6ffcaa69a1b5295a115df4def49dda749e80c5"
+    }
+  ]
+}

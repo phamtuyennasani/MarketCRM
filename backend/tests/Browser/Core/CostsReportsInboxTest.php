@@ -16,6 +16,7 @@ use App\Modules\Notifications\Actions\DispatchNotificationEvent;
 use App\Modules\Sales\Actions\PostSale;
 use App\Modules\Sales\Actions\PreviewSale;
 use App\Support\Clock\Clock;
+use Facebook\WebDriver\Chrome\ChromeDevToolsDriver;
 use Illuminate\Support\Facades\Queue;
 use Laravel\Dusk\Browser;
 use PHPUnit\Framework\Attributes\Group;
@@ -59,6 +60,7 @@ class CostsReportsInboxTest extends SalesBrowserTestCase
             $browser->assertPresent('@cost-site-mismatch')->assertSeeIn('@cost-site-mismatch', $this->site->code)
                 ->assertQueryStringHas('site_id', $this->site->id)->screenshot('B11-cost-reminder-target-desktop');
             $this->selectWorkingSite($browser, $this->site);
+            $browser->visit('/crm/lot-costs?site_id='.$this->site->id);
             $this->ready($browser, 'lot-costs');
             $browser->waitUntilMissing('@cost-site-mismatch')->assertMissing('@cost-site-mismatch');
             $browser->waitForLivewire(fn (Browser $page) => $page->type('@cost-search', 'WEB-FIFO-A'))->waitForText('WEB-FIFO-A')
@@ -66,12 +68,12 @@ class CostsReportsInboxTest extends SalesBrowserTestCase
                 ->type('@cost-price-0', '10000')->type('@cost-reason-0', 'Giá nhập nhà cung cấp xác nhận sau hai ngày')
                 ->waitUntil("!document.querySelector('[dusk=cost-review]').disabled")
                 ->waitForLivewire(fn (Browser $page) => $page->press('@cost-review'))
-                ->waitFor('@cost-review-summary')->assertSee('10000.0000')->assertSee('toàn bộ lô');
+                ->waitFor('@cost-review-summary')->assertSee('10.000')->assertSee('toàn bộ lô');
             $this->assertSame(0, LotCostVersion::query()->count());
             $browser->waitForLivewire(fn (Browser $page) => $page->press('@cost-save'))->waitFor('@cost-outcomes')->assertSee('Đã lưu giá');
             $this->assertSame('10000.0000', LotCostVersion::query()->sole()->unit_cost);
             $browser->visit('/crm/lot-costs/'.$this->lots[0]->id.'?site_id='.$this->site->id)->waitFor('@lot-cost-history')
-                ->assertSee('10000.0000')->assertSee('Giá nhập nhà cung cấp xác nhận sau hai ngày')->screenshot('B11-cost-history-desktop');
+                ->assertSee('10.000')->assertSee('Giá nhập nhà cung cấp xác nhận sau hai ngày')->screenshot('B11-cost-history-desktop');
             $browser->visit('/crm/reports/stock');
             $this->ready($browser, 'report-page');
             $browser->select('@report-lot', $this->lots[1]->id)->assertSelected('@report-lot', $this->lots[1]->id)
@@ -88,7 +90,7 @@ class CostsReportsInboxTest extends SalesBrowserTestCase
             $browser->resize(768, 1024)->assertSeeIn('@report-result', '27.000')->screenshot('B11-stock-lot-sellable-tablet')->resize(1280, 900);
             $browser->visit('/crm/reports/sales');
             $this->ready($browser, 'report-page');
-            $browser->waitFor('@report-result')->assertSee('120000')->assertSee('80000')->assertSee('40000')->assertSeeIn('@report-orders', '1')
+            $browser->waitFor('@report-result')->assertSee('120.000')->assertSee('80.000')->assertSee('40.000')->assertSeeIn('@report-orders', '1')
                 ->waitForLivewire(fn (Browser $page) => $page->press('@report-export-prepare'))->waitFor('@report-export');
             $this->assertSame(0, ReportExport::query()->count());
             $browser->waitForLivewire(fn (Browser $page) => $page->press('@report-export'))->waitFor('@report-download')->assertSee('Đã lưu bản CSV')
@@ -106,7 +108,7 @@ class CostsReportsInboxTest extends SalesBrowserTestCase
             $browser->resize(768, 1024)->visit('/crm/reports/sales')->waitFor('@report-result');
             $this->actor->roles()->sole()->permissions()->detach(Permission::query()->where('code', 'costs.view')->sole()->id);
             $browser->refresh()->waitFor('@report-result')->assertSee('Cần quyền xem giá')->assertDontSee('Giá vốn bán ròng')
-                ->assertDontSee('Lãi gộp bán hàng')->assertSee('120000')->screenshot('B11-sales-report-revoked-tablet');
+                ->assertDontSee('Lãi gộp bán hàng')->assertSee('120.000')->screenshot('B11-sales-report-revoked-tablet');
         });
     }
 
@@ -119,8 +121,8 @@ class CostsReportsInboxTest extends SalesBrowserTestCase
                 ->assertVisible('@report-apply')->assertPresent('@report-download')
                 ->screenshot('B12-WEB08-sales-controls-'.$width.'x'.$height);
             $this->scrollVisible($browser, '[dusk="report-orders"]');
-            $browser->assertSeeIn('@report-orders', '1')->assertSeeIn('@report-result', '120000')
-                ->assertSeeIn('@report-result', '80000')->assertSeeIn('@report-result', '40000');
+            $browser->assertSeeIn('@report-orders', '1')->assertSeeIn('@report-result', '120.000')
+                ->assertSeeIn('@report-result', '80.000')->assertSeeIn('@report-result', '40.000');
         }
 
         $browser->visit('/crm/reports/dashboard');
@@ -142,7 +144,10 @@ class CostsReportsInboxTest extends SalesBrowserTestCase
 
     private function assertViewport(Browser $browser, int $width, int $height): void
     {
-        $browser->resize($width, $height)->waitUntil('window.innerWidth === '.$width.' && window.innerHeight === '.$height);
+        (new ChromeDevToolsDriver($browser->driver))->execute('Emulation.setDeviceMetricsOverride', [
+            'width' => $width, 'height' => $height, 'deviceScaleFactor' => 1, 'mobile' => false,
+        ]);
+        $browser->waitUntil('window.innerWidth === '.$width.' && window.innerHeight === '.$height);
         $this->assertSame([$width, $height], $browser->script('return [window.innerWidth, window.innerHeight];')[0]);
         $this->assertViewportWidth($browser);
     }

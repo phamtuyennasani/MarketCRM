@@ -1,0 +1,1126 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-03T06:34:19.914605+00:00",
+  "step": "B18",
+  "scope": "Owned HTTP/CRM adapters, presentation, native WEB12 and contract samples; not a global regression claim.",
+  "backend_freeze": {
+    "path": ".runtime/b18-api-ui-pre-window-source.sha256",
+    "bytes": 195202,
+    "sha256": "2c4792e54941b549ca6dd1230b5804e32fdd35211f8c7139be4806c83d07cc2d"
+  },
+  "backend_freeze_note": "Historical 1580-file checkpoint before the final cash-date UI and reader window corrections. Current source bytes are separately hashed below; root owns affected regression inventory.",
+  "backend_freeze_final": {
+    "path": ".runtime/b18-source-freeze.sha256",
+    "bytes": 195467,
+    "sha256": "accec65f7f58a6be78cce17f2d5aab394501c8f2f1caddb667db4bc9a6100fde"
+  },
+  "sources": [
+    {
+      "path": "backend/app/Http/Controllers/Api/V1/Reports/FinancialReportsController.php",
+      "bytes": 1873,
+      "sha256": "e399dc20ed8d34cb17a303ac56042181d5122a6150eb1b79d9bd04546db79d7e"
+    },
+    {
+      "path": "backend/app/Livewire/Reports/Payments/CustomerSummary.php",
+      "bytes": 1525,
+      "sha256": "0ebc6d9b04f84c92e254b2f4950688f845eda14292ac10074d502ba7508860a9"
+    },
+    {
+      "path": "backend/app/Livewire/Reports/Payments/ReportDisplay.php",
+      "bytes": 5507,
+      "sha256": "8d09ab4292fb8c7c114b262ebde2f51440774963954202db360d4bd93800281d"
+    },
+    {
+      "path": "backend/app/Livewire/Reports/Payments/ReportOptions.php",
+      "bytes": 4050,
+      "sha256": "ba2f674f3e7203b7edd0c5012f8d9a2c24189aea0b9063dd0819b056f652e14b"
+    },
+    {
+      "path": "backend/app/Livewire/Reports/Payments/ReportPage.php",
+      "bytes": 10561,
+      "sha256": "5f786cca9c0f6e12ca2e63bd7d173366b4f65288c8881270999a3beefcb298e2"
+    },
+    {
+      "path": "backend/app/Modules/Reporting/Financial/Data/FinancialReportFilters.php",
+      "bytes": 5414,
+      "sha256": "da211702e06b1176ec64b20488924e989820ac7ebc0da6136481e4f0ec486c28"
+    },
+    {
+      "path": "backend/app/Modules/Reporting/Financial/Data/FinancialReportKinds.php",
+      "bytes": 1233,
+      "sha256": "a595879b0a9e604b737be4af37747c5d6d1a83f90051f1886ae1421d7ae88c27"
+    },
+    {
+      "path": "backend/app/Modules/Reporting/Financial/FinancialReportAccess.php",
+      "bytes": 4213,
+      "sha256": "92352c8f2d285323036e32f3aa316dc9252095618b38bf4887c224ef0cfe5090"
+    },
+    {
+      "path": "backend/app/Modules/Reporting/Financial/Queries/FinancialReportQuery.php",
+      "bytes": 6639,
+      "sha256": "8edb6955535f931fdabb5e469c4a5298b0a472f6fd46a5b8a4e54cb7d25990e6"
+    },
+    {
+      "path": "backend/app/Modules/Reporting/Financial/Services/CashReportData.php",
+      "bytes": 10554,
+      "sha256": "3e8d15bfa8c633bfe3cb9925c6a1fae52dcac7e83864282a845a93daf408a58e"
+    },
+    {
+      "path": "backend/app/Modules/Reporting/Financial/Services/FinancialReportCsv.php",
+      "bytes": 5794,
+      "sha256": "d13fdb746af4bb8c6996a27325022a03e7a5788a620e81a6e696dfaadd039375"
+    },
+    {
+      "path": "backend/app/Modules/Reporting/Financial/Services/FinancialReportExportService.php",
+      "bytes": 11800,
+      "sha256": "9e5ea7350ed5c477c78260a9c4b3c965843df97d8e54c5cfc7049002de3fc5c5"
+    },
+    {
+      "path": "backend/app/Modules/Reporting/Financial/Services/FinancialReportPresenter.php",
+      "bytes": 14705,
+      "sha256": "5e6c74e3697642ef4b39b7a4230474783ce75dd291a9088cd7c85f424d88c0ae"
+    },
+    {
+      "path": "backend/app/Modules/Reporting/Financial/Services/FinancialReportWindow.php",
+      "bytes": 3967,
+      "sha256": "53122f9dc262d1944aede66a972b8380e3d2a23662be42993ad4d8304cb9b70b"
+    },
+    {
+      "path": "backend/app/Modules/Reporting/Financial/Services/HandoverReportData.php",
+      "bytes": 6249,
+      "sha256": "07ab6c2e3ba2031522bfa96a954e16bad638dcb6293944f2d52ddc294bc327b6"
+    },
+    {
+      "path": "backend/app/Modules/Reporting/Financial/Services/ReceiptReportData.php",
+      "bytes": 8140,
+      "sha256": "42d26071fcc187a2cd2ac0d379b1155840efdf45e45da5cb0c9da9da2766b181"
+    },
+    {
+      "path": "backend/app/Modules/Reporting/Financial/Services/ReceivableReportData.php",
+      "bytes": 11106,
+      "sha256": "6e8e9dd9af8407310f3944cddb51d0c4c0e4f98dbb0c5d86cda935e4b720066e"
+    },
+    {
+      "path": "backend/app/Modules/Reporting/Financial/Services/RefundReportData.php",
+      "bytes": 6216,
+      "sha256": "3cba29ece2a539ace5d51022de1baddbdaa400c469ac78cf3ba20bdecd316f24"
+    },
+    {
+      "path": "backend/app/Modules/Reporting/Financial/Services/ReportCashEventTime.php",
+      "bytes": 2012,
+      "sha256": "1b69c26bd9a2a42ed95e0a62e26ddd0629ccb4b6b1ef82081febf5026805ec49"
+    },
+    {
+      "path": "backend/app/Modules/Reporting/Financial/Services/ReportCommittedTime.php",
+      "bytes": 1385,
+      "sha256": "4f40ab9898d9a98f36c8323186f7616df810dd76efe28f4ee4d11029b2cc7d65"
+    },
+    {
+      "path": "backend/app/Modules/Reporting/Financial/Services/ReportHandoverHistory.php",
+      "bytes": 7212,
+      "sha256": "6c124c1790f98bd0f4f83fb9ae24fa84106cc22e982c4de62cf5955c6d785fa7"
+    },
+    {
+      "path": "backend/app/Modules/Reporting/Financial/Services/ReportReceiptHistory.php",
+      "bytes": 3479,
+      "sha256": "5194cc3c6d17fbcbec951b2bdca45499a3c52bd304ab56b7f614762c996ef6a2"
+    },
+    {
+      "path": "backend/app/Modules/Reporting/Financial/Services/ReportRefundHistory.php",
+      "bytes": 4867,
+      "sha256": "fb7cdedc92da39e9908d0625b5e721f420237b6b3c2518029cbda85c702e88ff"
+    },
+    {
+      "path": "backend/app/Modules/Reporting/Financial/Services/RevenueReportData.php",
+      "bytes": 1985,
+      "sha256": "f6aa5898ef9606d65da22ce27870a16b9aeb52a2a0d68bb80371d06785116415"
+    },
+    {
+      "path": "backend/app/Support/Commands/RequestResultLookup.php",
+      "bytes": 24641,
+      "sha256": "619ea6a3a55e3ac00b7cbae1a8dff536d30b4ab369c4f006931522853ac0905f"
+    },
+    {
+      "path": "backend/public/build/manifest.json",
+      "bytes": 1641,
+      "sha256": "079bde7ac473d2076fa6082a201ee9c877d93b1ca1a31e6e7e6ab90308feb3b8"
+    },
+    {
+      "path": "backend/resources/views/components/crm/navigation.blade.php",
+      "bytes": 11257,
+      "sha256": "3fb25809618a343b3433daec24757c4916fafa1c2b25fef68f46355a863eb398"
+    },
+    {
+      "path": "backend/resources/views/livewire/catalog/show.blade.php",
+      "bytes": 2681,
+      "sha256": "a19b4d49f76245b355cf05899526d76596b79c259e8ad8313258a8990e591a42"
+    },
+    {
+      "path": "backend/resources/views/livewire/opening-receivables/show.blade.php",
+      "bytes": 3606,
+      "sha256": "194655717e1e5711d16b9d5d1a16fb1b7233e7dc4b3b887f719ee1ed3a6b8ed4"
+    },
+    {
+      "path": "backend/resources/views/livewire/reports/dashboard-overview.blade.php",
+      "bytes": 8371,
+      "sha256": "fed9a1d80f3f17ef9ed947b70ae2e79cc73e208aa2bc171f45c58b928dcc11e2"
+    },
+    {
+      "path": "backend/resources/views/livewire/reports/payments/customer-links.blade.php",
+      "bytes": 349,
+      "sha256": "d5caf4b0cd7a84306ec8abf36406c7d0331a017f8fcc6021ea0d56d33062c8a2"
+    },
+    {
+      "path": "backend/resources/views/livewire/reports/payments/customer-summary.blade.php",
+      "bytes": 3293,
+      "sha256": "0422f3d11115302e8ce9b42e90609b493027781b8c733aac4df6c14e6641da44"
+    },
+    {
+      "path": "backend/resources/views/livewire/reports/payments/nested.blade.php",
+      "bytes": 4003,
+      "sha256": "569396e6ba57f153ebff9b984ac58170df4a4368e9863d9348d72c5783fb9589"
+    },
+    {
+      "path": "backend/resources/views/livewire/reports/payments/report-page.blade.php",
+      "bytes": 12092,
+      "sha256": "9361fab2bc3b36411aff2106c23a5bae7de4ba9dc09bb21e514d4eaf659af1f5"
+    },
+    {
+      "path": "backend/resources/views/livewire/reports/payments/row.blade.php",
+      "bytes": 3010,
+      "sha256": "76ed08bb29ab73e0f61aca0b0920dbdc862188ab7df2452802d823c617763e3f"
+    },
+    {
+      "path": "backend/routes/payments-api.php",
+      "bytes": 10818,
+      "sha256": "8194eefd144fc38f9366e5882fddac04307d794da05520807f1de774534adfc6"
+    },
+    {
+      "path": "backend/routes/payments-crm.php",
+      "bytes": 6482,
+      "sha256": "e6883f5a67dd6b5e11732e664d55fc10729577588072db20dc9faed49ffb92cc"
+    },
+    {
+      "path": "backend/tests/Browser/Payments/ReportsAndPermissionsTest.php",
+      "bytes": 13768,
+      "sha256": "709cad4e35f4048beadad79a7d3ec597a7eee8a4ab1088da199fb75ead47f9d7"
+    },
+    {
+      "path": "backend/tests/Feature/Payments/Reporting/ApiTest.php",
+      "bytes": 11681,
+      "sha256": "aa641b44ed6a7fdc05e4e8ee49c341f34f74e093f841d39a43fd17379ab57b66"
+    },
+    {
+      "path": "backend/tests/Feature/Payments/Reporting/FinancialReportApiTestCase.php",
+      "bytes": 1858,
+      "sha256": "3d76b6183c08f35933551a573324c411b649ad964fa94b30db28238132e7208e"
+    },
+    {
+      "path": "backend/tests/Feature/Payments/Reporting/GoldenReportTestCase.php",
+      "bytes": 14105,
+      "sha256": "36c17b3086f83488f70f3d9dd17a2892a45c800ef9847b2d2c22570472dc7a0a"
+    },
+    {
+      "path": "backend/tests/Feature/Payments/Reporting/GoldenUiTest.php",
+      "bytes": 3125,
+      "sha256": "95cc199ebf289dc0b47a6c6e36c25987b7463c12ad8dcd896af6409d1b41ad0e"
+    },
+    {
+      "path": "backend/tests/Feature/Payments/Reporting/UiTest.php",
+      "bytes": 11135,
+      "sha256": "a5103dcc97f0f3646be00bf055e5209d455fe208f64152787ad7f5972d90682a"
+    },
+    {
+      "path": "docs/openapi.yaml",
+      "bytes": 1114962,
+      "sha256": "dcf6a1a3a251723c0185bdb3c09ecd7e0044109cd15f31d1b67be16f0f30d48a"
+    }
+  ],
+  "assets": [
+    {
+      "path": "docs/evidence/assets/B18-native-final/B18-collector-golden.csv",
+      "bytes": 6211,
+      "sha256": "20033ca3fb70bf16f536235c6af7aee38bafce9bfbf88c75eb929558a66ddd05"
+    },
+    {
+      "path": "docs/evidence/assets/B18-native-final/B18-golden-collector-768x1024.png",
+      "bytes": 77826,
+      "sha256": "f379091a6777621814177cae6da01bbb9c6b7e29fd3b012c9778a1e9b48e24b4"
+    },
+    {
+      "path": "docs/evidence/assets/B18-native-final/B18-golden-effective-1440x900.png",
+      "bytes": 123036,
+      "sha256": "48526df5b3fe461ee0c84ee8c59b3cae3bf0f2f542b336468e68233727ec20ba"
+    },
+    {
+      "path": "docs/evidence/assets/B18-native-final/B18-golden-handover-768x1024.png",
+      "bytes": 73560,
+      "sha256": "4dc6683dbbcf0ca69f94edce6dd1b52ba0fa8a845ee5f37d79265af535337bfb"
+    },
+    {
+      "path": "docs/evidence/assets/B18-native-final/B18-golden-original-1440x900.png",
+      "bytes": 123280,
+      "sha256": "2b970d3543daac921aaff32f704f6b2f7cf45f2727889570d5c310747f791979"
+    },
+    {
+      "path": "docs/evidence/assets/B18-native-initial-failure/B18-initial-lookup-session-hash-failure.png",
+      "bytes": 79755,
+      "sha256": "f82a1c4a69a9245d6dd74eacf365989f287de4f8eb128eca8563fddbc7112d07"
+    }
+  ],
+  "logs": [
+    {
+      "path": "backend/storage/logs/b18-openapi-validation-initial.json",
+      "bytes": 8490,
+      "sha256": "7553af73f0a0338dc999421d47102ee7cb4091a010efba66306944040619f293"
+    },
+    {
+      "path": "backend/storage/logs/b18-openapi-validation-states-initial.json",
+      "bytes": 7676,
+      "sha256": "012965a7822cb80b513db8ec69f4d06c0d1db47c0b5182d030e4dfb30ce77515"
+    },
+    {
+      "path": "backend/storage/logs/b18-openapi-validation.json",
+      "bytes": 6982,
+      "sha256": "841a1721789341e85d0bc34fb9bcd373861fdfc992bbb863feee59963f8382a0"
+    },
+    {
+      "path": "backend/storage/logs/b18-openapi-negative-validation.json",
+      "bytes": 2687,
+      "sha256": "135bc495ceaf7773f937c33a0c7a9afca2c9d1bda7a6cd967e005f810d3bd986"
+    },
+    {
+      "path": "backend/storage/logs/b18-openapi-structural-validation.json",
+      "bytes": 874,
+      "sha256": "d397541f85baf2bdfcdc5740df705513b08fd70be0cc9067f4ad0482f644a993"
+    },
+    {
+      "path": "backend/storage/logs/b18-openapi-formal-validation.json",
+      "bytes": 198,
+      "sha256": "2f6243d5e0259bd89b209a20a1e65fcb00ea1ca8dc34c7c6ffbe45d88ca78de6"
+    },
+    {
+      "path": "backend/storage/logs/b18-openapi-actual-samples.json",
+      "bytes": 301507,
+      "sha256": "e5e9f98c0e395082503c285147f1e59ef5db010254fda3799c4f805af847920c"
+    },
+    {
+      "path": "backend/storage/logs/b18-openapi-golden-36-samples.json",
+      "bytes": 212113,
+      "sha256": "e8cf7dc679f6005e06a55e6a5aa1161ef31b27bbc17c6e494192a513c26fde1e"
+    },
+    {
+      "path": "backend/storage/logs/b18-api-ui-pint-final.json",
+      "bytes": 33,
+      "sha256": "cd1a94fc2cf6a965b86e1a4809d6c7fb9148b1ee374e1010ed2ac96ff4876ec2"
+    },
+    {
+      "path": ".runtime/b18-api-ui-static-postprivacy.json",
+      "bytes": 48,
+      "sha256": "c10f74fb840de989bba7e9c2dfee7f8419b5d2ac0cc0daf18a4a187f6530aa43"
+    },
+    {
+      "path": "backend/storage/logs/b14-b18-native-initial-command.log",
+      "bytes": 1075,
+      "sha256": "9600df8250154a3969fbd66df433f1bb8b4e856c38915a88fb4ef2ab504a794a"
+    },
+    {
+      "path": "backend/storage/logs/b14-b18-native-initial-output.log",
+      "bytes": 1075,
+      "sha256": "9600df8250154a3969fbd66df433f1bb8b4e856c38915a88fb4ef2ab504a794a"
+    },
+    {
+      "path": "backend/storage/logs/b14-b18-native-initial-server.log",
+      "bytes": 6821,
+      "sha256": "ab48bd49e16cb071fe6e566a9f0cec341b72a8fa6b257a904271df4336d8ae7e"
+    },
+    {
+      "path": "backend/storage/logs/b14-b18-native-business-hash-fixed-command.log",
+      "bytes": 94,
+      "sha256": "73bf596f7ca3b66f0c383edbbc80dce6b221c4b4cf84275b33f3a7021ac64416"
+    },
+    {
+      "path": "backend/storage/logs/b14-b18-native-business-hash-fixed-output.log",
+      "bytes": 94,
+      "sha256": "73bf596f7ca3b66f0c383edbbc80dce6b221c4b4cf84275b33f3a7021ac64416"
+    },
+    {
+      "path": "backend/storage/logs/b14-b18-native-business-hash-fixed-server.log",
+      "bytes": 19298,
+      "sha256": "54b4e54228ffa34e8b062d49d0b063c1985626eae4dc80c5e8c957189a8f4312"
+    }
+  ],
+  "private_helpers": [
+    {
+      "path": ".runtime/b18-browser.php",
+      "bytes": 4346,
+      "sha256": "2f370ac9dd7db92896e1d7994a20f52dd1ab0d971aafdde8a077c986031d2b91"
+    },
+    {
+      "path": ".runtime/b18-browser-router.php",
+      "bytes": 1145,
+      "sha256": "42660a96de6287bf8341146cc491a783a36dbff6e3e6738a96c6d31e77b7d797"
+    },
+    {
+      "path": ".runtime/B18OpenApiProbeTest.php",
+      "bytes": 5308,
+      "sha256": "dc1187dc0579c2745afdda47f6c92e1fa2b64922f634979ab70b4da67cba467c"
+    },
+    {
+      "path": ".runtime/verify-b18-openapi-probe.php",
+      "bytes": 2375,
+      "sha256": "0e44ec534986fa41f3f33f0c1ead6e5c0b66eca13bc6ec8ddae99175ce437315"
+    },
+    {
+      "path": ".runtime/validate-b18-openapi.py",
+      "bytes": 1877,
+      "sha256": "b5b0ff808ee1392d8cc1b8cbee4868728f234a9a29e07f96ad1ff94ecdff649c"
+    },
+    {
+      "path": ".runtime/b18-openapi-negative-checks.py",
+      "bytes": 3164,
+      "sha256": "c8f40419c2d4b3c9b7a9e3d99a19c0571c8895af1dbf170313bec1d7832ae951"
+    }
+  ],
+  "runs": [
+    {
+      "label": "b18-api-initial",
+      "path": "backend/storage/logs/b14-b18-api-initial-junit.xml",
+      "bytes": 4792,
+      "sha256": "a53f1aedc458138ca7ebf09a2e79fec2845b8ee552731c7cde0bc3e623af5652",
+      "tests": 11,
+      "assertions": 1034,
+      "passed": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 19.446814,
+      "note": "API đầu: đạt.",
+      "cases": [
+        {
+          "id": "Tests.Feature.Payments.Reporting.ApiTest::test_six_http_families_read_actual_collection_debt_and_cash_without_writing_business_history",
+          "assertions": 595,
+          "seconds": 14.220998,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.ApiTest::test_http_rejects_unknown_or_wrong_family_and_incomplete_filters_without_any_write with data set \"collector on revenue\"",
+          "assertions": 3,
+          "seconds": 0.596855,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.ApiTest::test_http_rejects_unknown_or_wrong_family_and_incomplete_filters_without_any_write with data set \"customer on cash\"",
+          "assertions": 3,
+          "seconds": 0.372362,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.ApiTest::test_http_rejects_unknown_or_wrong_family_and_incomplete_filters_without_any_write with data set \"wrong mode\"",
+          "assertions": 3,
+          "seconds": 0.376234,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.ApiTest::test_http_rejects_unknown_or_wrong_family_and_incomplete_filters_without_any_write with data set \"incomplete date range\"",
+          "assertions": 3,
+          "seconds": 0.398343,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.ApiTest::test_http_rejects_unknown_or_wrong_family_and_incomplete_filters_without_any_write with data set \"mixed period and dates\"",
+          "assertions": 3,
+          "seconds": 0.401085,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.ApiTest::test_http_rejects_unknown_or_wrong_family_and_incomplete_filters_without_any_write with data set \"private field\"",
+          "assertions": 3,
+          "seconds": 0.376101,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.ApiTest::test_payment_reporter_without_profile_sales_or_cash_rights_gets_only_safe_money_and_cannot_expand_scope",
+          "assertions": 143,
+          "seconds": 0.437107,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.ApiTest::test_http_handover_report_keeps_actual_acceptance_distinct_from_sent_and_unresolved",
+          "assertions": 252,
+          "seconds": 0.875423,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.ApiTest::test_http_export_and_lookup_replay_original_artifact_after_new_source_but_recheck_owner_and_current_rights",
+          "assertions": 18,
+          "seconds": 0.772716,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.ApiTest::test_http_stale_export_returns_409_without_claim_artifact_or_file_and_unknown_slug_is_404",
+          "assertions": 8,
+          "seconds": 0.61959,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "label": "b18-ui-initial",
+      "path": "backend/storage/logs/b14-b18-ui-initial-junit.xml",
+      "bytes": 252130,
+      "sha256": "86b13d12c9f23072dbc7cbe8611bb0aeaa5faee2cf93b75a73f6fcf675260c15",
+      "tests": 5,
+      "assertions": 56,
+      "passed": 3,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 16.824901,
+      "note": "Hai assertion dùng ký hiệu ₫ thay cho đ của MoneyFormatter; không phải lỗi render.",
+      "cases": [
+        {
+          "id": "Tests.Feature.Payments.Reporting.UiTest::test_six_crm_reports_render_human_money_and_links_without_writing_history",
+          "assertions": 17,
+          "seconds": 14.45917,
+          "status": "failure"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.UiTest::test_livewire_export_keeps_the_displayed_filter_and_fingerprint_then_rejects_a_changed_source",
+          "assertions": 10,
+          "seconds": 0.735666,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.UiTest::test_lost_committed_export_response_keeps_same_key_and_lookup_resolves_exact_artifact_without_a_second_write",
+          "assertions": 14,
+          "seconds": 0.630182,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.UiTest::test_payment_only_livewire_reader_cannot_see_customer_names_or_gain_rights_by_switching_family",
+          "assertions": 2,
+          "seconds": 0.398689,
+          "status": "failure"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.UiTest::test_incomplete_period_choices_do_not_silently_render_or_export_an_all_period_report",
+          "assertions": 13,
+          "seconds": 0.601194,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "label": "b18-ui-second",
+      "path": "backend/storage/logs/b14-b18-ui-second-junit.xml",
+      "bytes": 2117,
+      "sha256": "13b8376c6e6105a4da49cacfad60fe95a65b7f0486e31b73faf7c46a3b5e5264",
+      "tests": 5,
+      "assertions": 103,
+      "passed": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 27.36494,
+      "note": "Sửa đúng kỳ vọng ký hiệu tiền; đạt 5/5.",
+      "cases": [
+        {
+          "id": "Tests.Feature.Payments.Reporting.UiTest::test_six_crm_reports_render_human_money_and_links_without_writing_history",
+          "assertions": 56,
+          "seconds": 24.629002,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.UiTest::test_livewire_export_keeps_the_displayed_filter_and_fingerprint_then_rejects_a_changed_source",
+          "assertions": 10,
+          "seconds": 0.822182,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.UiTest::test_lost_committed_export_response_keeps_same_key_and_lookup_resolves_exact_artifact_without_a_second_write",
+          "assertions": 14,
+          "seconds": 0.759786,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.UiTest::test_payment_only_livewire_reader_cannot_see_customer_names_or_gain_rights_by_switching_family",
+          "assertions": 10,
+          "seconds": 0.489718,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.UiTest::test_incomplete_period_choices_do_not_silently_render_or_export_an_all_period_report",
+          "assertions": 13,
+          "seconds": 0.664252,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "label": "b18-ui-limit",
+      "path": "backend/storage/logs/b14-b18-ui-limit-junit.xml",
+      "bytes": 683,
+      "sha256": "7e05c0ccc354f0a0ca2893fc7499fe41b16e95f9a13087c7ef5f2dabdbab79e8",
+      "tests": 1,
+      "assertions": 12,
+      "passed": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 16.582744,
+      "note": "Lỗi giới hạn xác định cho phép xác nhận lại; sau đó xuất thật thành công.",
+      "cases": [
+        {
+          "id": "Tests.Feature.Payments.Reporting.UiTest::test_definitive_export_limit_releases_preparation_so_the_user_can_narrow_and_confirm_again",
+          "assertions": 12,
+          "seconds": 16.582744,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "label": "b18-golden-ui-initial",
+      "path": "backend/storage/logs/b14-b18-golden-ui-initial-junit.xml",
+      "bytes": 717,
+      "sha256": "821f3ae75c5e50a24b2182e02774127a6480ccd1681b61b7ae5b9eb96d8c1d2c",
+      "tests": 1,
+      "assertions": 64,
+      "passed": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 44.168504,
+      "note": "Golden Livewire: cùng dữ liệu hai ca và các oracle tiền độc lập.",
+      "cases": [
+        {
+          "id": "Tests.Feature.Payments.Reporting.GoldenUiTest::test_six_livewire_reports_show_independent_two_shift_oracles_and_original_effective_differences",
+          "assertions": 64,
+          "seconds": 44.168504,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "label": "b18-profile-ui-initial",
+      "path": "backend/storage/logs/b14-b18-profile-ui-initial-junit.xml",
+      "bytes": 6195,
+      "sha256": "143c492698778ec1a965ac37c19324adba52919e28e505255bc0ea53df152bb6",
+      "tests": 1,
+      "assertions": 8,
+      "passed": 0,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 17.257567,
+      "note": "Assertion sai chữ hoa Không/không; sửa test, không sửa nội dung sản phẩm.",
+      "cases": [
+        {
+          "id": "Tests.Feature.Payments.Reporting.UiTest::test_customer_profile_aggregates_current_authorized_sites_at_one_instant_and_marks_missing_opening_unknown",
+          "assertions": 8,
+          "seconds": 17.257567,
+          "status": "failure"
+        }
+      ]
+    },
+    {
+      "label": "b18-ui-profile-limit-final",
+      "path": "backend/storage/logs/b14-b18-ui-profile-limit-final-junit.xml",
+      "bytes": 2852,
+      "sha256": "ed19cd05cfa846500cac31d5747031c28078f87fe271e0ad18c16ca1d4fb6902",
+      "tests": 7,
+      "assertions": 132,
+      "passed": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 27.711684,
+      "note": "Bảy ca giao diện sau bổ sung hồ sơ khách và giới hạn.",
+      "cases": [
+        {
+          "id": "Tests.Feature.Payments.Reporting.UiTest::test_six_crm_reports_render_human_money_and_links_without_writing_history",
+          "assertions": 56,
+          "seconds": 21.916609,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.UiTest::test_livewire_export_keeps_the_displayed_filter_and_fingerprint_then_rejects_a_changed_source",
+          "assertions": 10,
+          "seconds": 1.122927,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.UiTest::test_lost_committed_export_response_keeps_same_key_and_lookup_resolves_exact_artifact_without_a_second_write",
+          "assertions": 14,
+          "seconds": 1.526534,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.UiTest::test_payment_only_livewire_reader_cannot_see_customer_names_or_gain_rights_by_switching_family",
+          "assertions": 10,
+          "seconds": 0.571303,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.UiTest::test_incomplete_period_choices_do_not_silently_render_or_export_an_all_period_report",
+          "assertions": 13,
+          "seconds": 0.60827,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.UiTest::test_definitive_export_limit_releases_preparation_so_the_user_can_narrow_and_confirm_again",
+          "assertions": 11,
+          "seconds": 0.996615,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.UiTest::test_customer_profile_aggregates_current_authorized_sites_at_one_instant_and_marks_missing_opening_unknown",
+          "assertions": 18,
+          "seconds": 0.969426,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "label": "b18-native-initial",
+      "path": "backend/storage/logs/b14-b18-native-initial-junit.xml",
+      "bytes": 1752,
+      "sha256": "daf3fff6c58132ab11419d1e101bf0adce972e049065b430321a2fc779bfa1fc",
+      "tests": 1,
+      "assertions": 34,
+      "passed": 0,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 85.661079,
+      "note": "Dừng sau 34 assertions vì so cả cập nhật HTTP sessions. Lệnh xuất và tra cùng key đã chạy thật. Giữ ảnh lỗi.",
+      "cases": [
+        {
+          "id": "Tests.Browser.Payments.ReportsAndPermissionsTest::test_web12_two_shift_golden_filters_original_effective_source_links_and_same_key_export_after_response_loss",
+          "assertions": 34,
+          "seconds": 85.661079,
+          "status": "failure"
+        }
+      ]
+    },
+    {
+      "label": "b18-native-business-hash-fixed",
+      "path": "backend/storage/logs/b14-b18-native-business-hash-fixed-junit.xml",
+      "bytes": 744,
+      "sha256": "94ef8b69b4f04bd8278f10c91f066e258da69fa78aa01d72b7daefe71ed25d23",
+      "tests": 1,
+      "assertions": 54,
+      "passed": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 87.168633,
+      "note": "Loại riêng sessions khỏi digest; vẫn so toàn bộ bảng nghiệp vụ/claim. Native đạt 1/54.",
+      "cases": [
+        {
+          "id": "Tests.Browser.Payments.ReportsAndPermissionsTest::test_web12_two_shift_golden_filters_original_effective_source_links_and_same_key_export_after_response_loss",
+          "assertions": 54,
+          "seconds": 87.168633,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "label": "b18-openapi-actual",
+      "path": "backend/storage/logs/b14-b18-openapi-actual-junit.xml",
+      "bytes": 633,
+      "sha256": "4f221e2a40a45d65f453a5239076a4c47b04b84d997a53164949165c60c2d3ca",
+      "tests": 1,
+      "assertions": 28,
+      "passed": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 58.143561,
+      "note": "Probe private: 36 mẫu HTTP từ Golden, không tính vào discovery test repo.",
+      "cases": [
+        {
+          "id": "Tests.Feature.Payments.Reporting.B18OpenApiProbeTest::test_actual_golden_http_contract_samples",
+          "assertions": 28,
+          "seconds": 58.143561,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "label": "b18-api-ui-final",
+      "path": "backend/storage/logs/b14-b18-api-ui-final-junit.xml",
+      "bytes": 13232,
+      "sha256": "7813cd2c776e4c6f3d0e6a3d3affa8beca999a80240ed654583fd93820ebe409",
+      "tests": 20,
+      "assertions": 1231,
+      "passed": 19,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 95.956515,
+      "note": "19/20 đạt; ca mới giả định pending intent có delivery_reference. Adapter chỉ trả trường này trên payout đã POSTED.",
+      "cases": [
+        {
+          "id": "Tests.Feature.Payments.Reporting.ApiTest::test_six_http_families_read_actual_collection_debt_and_cash_without_writing_business_history",
+          "assertions": 595,
+          "seconds": 23.621069,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.ApiTest::test_http_rejects_unknown_or_wrong_family_and_incomplete_filters_without_any_write with data set \"collector on revenue\"",
+          "assertions": 3,
+          "seconds": 0.8913,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.ApiTest::test_http_rejects_unknown_or_wrong_family_and_incomplete_filters_without_any_write with data set \"customer on cash\"",
+          "assertions": 3,
+          "seconds": 0.629187,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.ApiTest::test_http_rejects_unknown_or_wrong_family_and_incomplete_filters_without_any_write with data set \"wrong mode\"",
+          "assertions": 3,
+          "seconds": 0.66221,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.ApiTest::test_http_rejects_unknown_or_wrong_family_and_incomplete_filters_without_any_write with data set \"incomplete date range\"",
+          "assertions": 3,
+          "seconds": 0.886644,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.ApiTest::test_http_rejects_unknown_or_wrong_family_and_incomplete_filters_without_any_write with data set \"mixed period and dates\"",
+          "assertions": 3,
+          "seconds": 0.616959,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.ApiTest::test_http_rejects_unknown_or_wrong_family_and_incomplete_filters_without_any_write with data set \"private field\"",
+          "assertions": 3,
+          "seconds": 0.552924,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.ApiTest::test_payment_reporter_without_profile_sales_or_cash_rights_gets_only_safe_money_and_cannot_expand_scope",
+          "assertions": 143,
+          "seconds": 0.668967,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.ApiTest::test_http_handover_report_keeps_actual_acceptance_distinct_from_sent_and_unresolved",
+          "assertions": 252,
+          "seconds": 1.166253,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.ApiTest::test_http_export_and_lookup_replay_original_artifact_after_new_source_but_recheck_owner_and_current_rights",
+          "assertions": 18,
+          "seconds": 0.813193,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.ApiTest::test_http_stale_export_returns_409_without_claim_artifact_or_file_and_unknown_slug_is_404",
+          "assertions": 8,
+          "seconds": 0.883573,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.ApiTest::test_refund_report_redacts_the_actual_delivery_reference_without_profile_rights_but_preserves_reserved_money",
+          "assertions": 3,
+          "seconds": 5.710547,
+          "status": "failure"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.UiTest::test_six_crm_reports_render_human_money_and_links_without_writing_history",
+          "assertions": 55,
+          "seconds": 5.839637,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.UiTest::test_livewire_export_keeps_the_displayed_filter_and_fingerprint_then_rejects_a_changed_source",
+          "assertions": 10,
+          "seconds": 1.832369,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.UiTest::test_lost_committed_export_response_keeps_same_key_and_lookup_resolves_exact_artifact_without_a_second_write",
+          "assertions": 14,
+          "seconds": 0.98353,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.UiTest::test_payment_only_livewire_reader_cannot_see_customer_names_or_gain_rights_by_switching_family",
+          "assertions": 10,
+          "seconds": 1.31422,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.UiTest::test_incomplete_period_choices_do_not_silently_render_or_export_an_all_period_report",
+          "assertions": 13,
+          "seconds": 0.995574,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.UiTest::test_definitive_export_limit_releases_preparation_so_the_user_can_narrow_and_confirm_again",
+          "assertions": 11,
+          "seconds": 1.650745,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.UiTest::test_customer_profile_aggregates_current_authorized_sites_at_one_instant_and_marks_missing_opening_unknown",
+          "assertions": 18,
+          "seconds": 1.200915,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.GoldenUiTest::test_six_livewire_reports_show_independent_two_shift_oracles_and_original_effective_differences",
+          "assertions": 63,
+          "seconds": 45.036699,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "label": "b18-api-delivery-final",
+      "path": "backend/storage/logs/b14-b18-api-delivery-final-junit.xml",
+      "bytes": 708,
+      "sha256": "7dae5d95db1457b28274305b8acde333992af4e1cf98b866ee180f5fed4da006",
+      "tests": 1,
+      "assertions": 158,
+      "passed": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 24.180407,
+      "note": "Fixture chạy chi thật 100000 và giữ tiếp 50000; kiểm đủ/thiếu quyền nhận dạng, đạt.",
+      "cases": [
+        {
+          "id": "Tests.Feature.Payments.Reporting.ApiTest::test_refund_report_redacts_the_actual_delivery_reference_without_profile_rights_but_preserves_reserved_money",
+          "assertions": 158,
+          "seconds": 24.180407,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "label": "b18-api-ui-coherent-final",
+      "path": "backend/storage/logs/b14-b18-api-ui-coherent-final-junit.xml",
+      "bytes": 8796,
+      "sha256": "7c05a9df08e87db26c97f16593b34288d0ce658d497fa811f418ddf6ded7bda6",
+      "tests": 20,
+      "assertions": 1385,
+      "passed": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 77.265168,
+      "note": "Một batch API/UI sạch: 20/20 đạt trước hai sửa ngữ nghĩa khoảng ngày ở reader.",
+      "cases": [
+        {
+          "id": "Tests.Feature.Payments.Reporting.ApiTest::test_six_http_families_read_actual_collection_debt_and_cash_without_writing_business_history",
+          "assertions": 595,
+          "seconds": 19.176339,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.ApiTest::test_http_rejects_unknown_or_wrong_family_and_incomplete_filters_without_any_write with data set \"collector on revenue\"",
+          "assertions": 3,
+          "seconds": 0.660928,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.ApiTest::test_http_rejects_unknown_or_wrong_family_and_incomplete_filters_without_any_write with data set \"customer on cash\"",
+          "assertions": 3,
+          "seconds": 0.526657,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.ApiTest::test_http_rejects_unknown_or_wrong_family_and_incomplete_filters_without_any_write with data set \"wrong mode\"",
+          "assertions": 3,
+          "seconds": 0.542218,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.ApiTest::test_http_rejects_unknown_or_wrong_family_and_incomplete_filters_without_any_write with data set \"incomplete date range\"",
+          "assertions": 3,
+          "seconds": 0.519977,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.ApiTest::test_http_rejects_unknown_or_wrong_family_and_incomplete_filters_without_any_write with data set \"mixed period and dates\"",
+          "assertions": 3,
+          "seconds": 0.541127,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.ApiTest::test_http_rejects_unknown_or_wrong_family_and_incomplete_filters_without_any_write with data set \"private field\"",
+          "assertions": 3,
+          "seconds": 0.517827,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.ApiTest::test_payment_reporter_without_profile_sales_or_cash_rights_gets_only_safe_money_and_cannot_expand_scope",
+          "assertions": 143,
+          "seconds": 0.577402,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.ApiTest::test_http_handover_report_keeps_actual_acceptance_distinct_from_sent_and_unresolved",
+          "assertions": 252,
+          "seconds": 1.034984,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.ApiTest::test_http_export_and_lookup_replay_original_artifact_after_new_source_but_recheck_owner_and_current_rights",
+          "assertions": 18,
+          "seconds": 0.859785,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.ApiTest::test_http_stale_export_returns_409_without_claim_artifact_or_file_and_unknown_slug_is_404",
+          "assertions": 8,
+          "seconds": 1.116553,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.ApiTest::test_refund_report_redacts_the_actual_delivery_reference_without_profile_rights_but_preserves_reserved_money",
+          "assertions": 157,
+          "seconds": 6.203844,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.UiTest::test_six_crm_reports_render_human_money_and_links_without_writing_history",
+          "assertions": 55,
+          "seconds": 1.72889,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.UiTest::test_livewire_export_keeps_the_displayed_filter_and_fingerprint_then_rejects_a_changed_source",
+          "assertions": 10,
+          "seconds": 1.134304,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.UiTest::test_lost_committed_export_response_keeps_same_key_and_lookup_resolves_exact_artifact_without_a_second_write",
+          "assertions": 14,
+          "seconds": 0.747703,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.UiTest::test_payment_only_livewire_reader_cannot_see_customer_names_or_gain_rights_by_switching_family",
+          "assertions": 10,
+          "seconds": 0.467062,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.UiTest::test_incomplete_period_choices_do_not_silently_render_or_export_an_all_period_report",
+          "assertions": 13,
+          "seconds": 0.647478,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.UiTest::test_definitive_export_limit_releases_preparation_so_the_user_can_narrow_and_confirm_again",
+          "assertions": 11,
+          "seconds": 1.148712,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.UiTest::test_customer_profile_aggregates_current_authorized_sites_at_one_instant_and_marks_missing_opening_unknown",
+          "assertions": 18,
+          "seconds": 1.017584,
+          "status": "passed"
+        },
+        {
+          "id": "Tests.Feature.Payments.Reporting.GoldenUiTest::test_six_livewire_reports_show_independent_two_shift_oracles_and_original_effective_differences",
+          "assertions": 63,
+          "seconds": 38.095794,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "label": "b18-openapi-state-samples",
+      "path": "backend/storage/logs/b14-b18-openapi-state-samples-junit.xml",
+      "bytes": 641,
+      "sha256": "ac412f4ab352539a04b764023c49a8779a6dff94f5e38582d508078fab179ab6",
+      "tests": 1,
+      "assertions": 7,
+      "passed": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 19.321748,
+      "note": "Probe private thêm PENDING_RETURN, quỹ OPEN và tài khoản UNKNOWN; không thêm test ID của repo.",
+      "cases": [
+        {
+          "id": "Tests.Feature.Payments.Reporting.B18OpenApiProbeTest::test_actual_pending_unknown_and_open_state_samples",
+          "assertions": 7,
+          "seconds": 19.321748,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "label": "b18-cash-date-ui-final",
+      "path": "backend/storage/logs/b14-b18-cash-date-ui-final-junit.xml",
+      "bytes": 665,
+      "sha256": "9e6dc2d2dc90c895d4d22c03033e0a2975619601f81244961d1605c72ad49795",
+      "tests": 1,
+      "assertions": 65,
+      "passed": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 17.194223,
+      "note": "Sau sửa ngữ nghĩa DATES: kiểm chú thích riêng báo cáo quỹ, sáu trang render và không ghi lịch sử.",
+      "cases": [
+        {
+          "id": "Tests.Feature.Payments.Reporting.UiTest::test_six_crm_reports_render_human_money_and_links_without_writing_history",
+          "assertions": 65,
+          "seconds": 17.194223,
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "final": {
+    "api_ui": {
+      "tests": 20,
+      "assertions": 1385,
+      "passed": 20,
+      "seconds": 77.265168,
+      "path": "backend/storage/logs/b14-b18-api-ui-coherent-final-junit.xml"
+    },
+    "native": {
+      "tests": 1,
+      "assertions": 54,
+      "passed": 1,
+      "seconds": 87.168633,
+      "path": "backend/storage/logs/b14-b18-native-business-hash-fixed-junit.xml"
+    },
+    "late_cash_date_ui": {
+      "tests": 1,
+      "assertions": 65,
+      "passed": 1,
+      "seconds": 17.194223,
+      "path": "backend/storage/logs/b14-b18-cash-date-ui-final-junit.xml"
+    },
+    "openapi": {
+      "api_version": "0.18.0",
+      "samples": 39,
+      "unique_schemas": 20,
+      "valid": 39,
+      "failed": 0,
+      "document_sha256": "dcf6a1a3a251723c0185bdb3c09ecd7e0044109cd15f31d1b67be16f0f30d48a",
+      "samples_sha256": "e5e9f98c0e395082503c285147f1e59ef5db010254fda3799c4f805af847920c"
+    },
+    "negative_schemas": {
+      "tests": 12,
+      "rejected": 12,
+      "failed": 0
+    }
+  }
+}

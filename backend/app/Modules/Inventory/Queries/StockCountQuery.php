@@ -27,10 +27,23 @@ final class StockCountQuery
      */
     public function listing(User $actor, array $filters, PageParameters $page): array
     {
-        $this->reads->site($actor, $filters['site_id']);
+        return $this->listingForSites($actor, [$filters['site_id']], $filters, $page);
+    }
 
-        return $this->snapshot->run(function () use ($actor, $filters, $page): array {
-            $query = StockCount::on('mysql_report')->with(['site', 'shift', 'period', 'creator'])->where('site_id', $filters['site_id']);
+    /**
+     * @param  list<string>  $siteIds
+     * @param  array<string, mixed>  $filters
+     * @return array{data: list<array<string, mixed>>, total: int}
+     */
+    public function listingForSites(User $actor, array $siteIds, array $filters, PageParameters $page): array
+    {
+        abort_if($siteIds === [], 403);
+        foreach ($siteIds as $siteId) {
+            $this->reads->site($actor, $siteId);
+        }
+
+        return $this->snapshot->run(function () use ($actor, $siteIds, $filters, $page): array {
+            $query = StockCount::on('mysql_report')->with(['site', 'shift', 'period', 'creator'])->whereIn('site_id', $siteIds);
             foreach (['shift_id', 'business_period_id', 'status'] as $field) {
                 if (isset($filters[$field])) {
                     $query->where($field, $filters[$field]);

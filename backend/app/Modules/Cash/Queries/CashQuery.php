@@ -18,21 +18,23 @@ final class CashQuery
     public function __construct(private CashAccess $access, private ReadSnapshot $snapshots) {}
 
     /** @param array<string,mixed> $filters
+     * @param  list<string>|null  $siteIds
      * @return array{data:list<array<string,mixed>>,meta:array{current_page:int,per_page:int,total:int,last_page:int}}
      */
-    public function sources(User $actor, array $filters): array
+    public function sources(User $actor, array $filters, ?array $siteIds = null): array
     {
         $this->access->assertFull();
         if (isset($filters['unused_only']) && in_array($filters['unused_only'], ['true', 'false'], true)) {
             $filters['unused_only'] = $filters['unused_only'] === 'true';
         }
-        $data = Validator::make($filters, ['site_id' => ['required', 'uuid'], 'unused_only' => ['sometimes', 'boolean'],
+        $data = Validator::make($filters, ['site_id' => [$siteIds === null ? 'required' : 'nullable', 'uuid'], 'unused_only' => ['sometimes', 'boolean'],
             'page' => ['sometimes', 'integer', 'min:1', 'max:1000000'], 'per_page' => ['sometimes', 'integer', 'min:1', 'max:100']])->validate();
-        $this->access->authorize($actor, 'cash.view', $data['site_id']);
+        $siteIds ??= [$data['site_id']];
+        $this->access->authorizeSites($actor, 'cash.view', $siteIds);
 
-        return $this->snapshots->run(function () use ($actor, $data): array {
-            $this->access->authorize($actor, 'cash.view', $data['site_id']);
-            $query = CashSource::on('mysql_report')->where('site_id', $data['site_id']);
+        return $this->snapshots->run(function () use ($actor, $data, $siteIds): array {
+            $this->access->authorizeSites($actor, 'cash.view', $siteIds);
+            $query = CashSource::on('mysql_report')->whereIn('site_id', $siteIds);
             if ($data['unused_only'] ?? false) {
                 $query->whereNotIn('id', CashSourceUse::on('mysql_report')->select('cash_source_id'));
             }
@@ -64,18 +66,20 @@ final class CashQuery
     }
 
     /** @param array<string,mixed> $filters
+     * @param  list<string>|null  $siteIds
      * @return array{data:list<array<string,mixed>>,meta:array{current_page:int,per_page:int,total:int,last_page:int}}
      */
-    public function sessions(User $actor, array $filters): array
+    public function sessions(User $actor, array $filters, ?array $siteIds = null): array
     {
         $this->access->assertFull();
-        $data = Validator::make($filters, ['site_id' => ['required', 'uuid'], 'shift_id' => ['sometimes', 'uuid'],
+        $data = Validator::make($filters, ['site_id' => [$siteIds === null ? 'required' : 'nullable', 'uuid'], 'shift_id' => ['sometimes', 'uuid'],
             'page' => ['sometimes', 'integer', 'min:1', 'max:1000000'], 'per_page' => ['sometimes', 'integer', 'min:1', 'max:100']])->validate();
-        $this->access->authorize($actor, 'cash.view', $data['site_id']);
+        $siteIds ??= [$data['site_id']];
+        $this->access->authorizeSites($actor, 'cash.view', $siteIds);
 
-        return $this->snapshots->run(function () use ($actor, $data): array {
-            $this->access->authorize($actor, 'cash.view', $data['site_id']);
-            $query = CashSession::on('mysql_report')->where('site_id', $data['site_id']);
+        return $this->snapshots->run(function () use ($actor, $data, $siteIds): array {
+            $this->access->authorizeSites($actor, 'cash.view', $siteIds);
+            $query = CashSession::on('mysql_report')->whereIn('site_id', $siteIds);
             if (isset($data['shift_id'])) {
                 $query->where('shift_id', $data['shift_id']);
             }

@@ -122,10 +122,10 @@ class LotCostsUiApiTest extends ValuationTestCase
         $this->postCost('12000', 'crm-price-v2');
         app()->instance(Clock::class, new FrozenClock(new DateTimeImmutable('2026-12-02T10:02:00Z')));
         $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
-        $component = Livewire::test(ReportPage::class, ['kind' => 'sales'])->assertSee('24000')->assertSee('30000');
-        $component->set('costAsOf', '2026-12-02T16:59')->call('applyFilters')->assertHasNoErrors()->assertSee('Chưa đủ giá nhập')->assertSee('30000');
-        $component->set('costAsOf', '2026-12-02T17:00:30')->call('applyFilters')->assertHasNoErrors()->assertSee('20000')->assertSee('30000');
-        $component->set('costAsOf', '2026-12-02T17:01:00')->call('applyFilters')->assertHasNoErrors()->assertSee('24000')->assertSee('30000');
+        $component = Livewire::test(ReportPage::class, ['kind' => 'sales'])->assertSee('24.000')->assertSee('30.000');
+        $component->set('costAsOf', '2026-12-02T16:59')->call('applyFilters')->assertHasNoErrors()->assertSee('Chưa đủ giá nhập')->assertSee('30.000');
+        $component->set('costAsOf', '2026-12-02T17:00:30')->call('applyFilters')->assertHasNoErrors()->assertSee('20.000')->assertSee('30.000');
+        $component->set('costAsOf', '2026-12-02T17:01:00')->call('applyFilters')->assertHasNoErrors()->assertSee('24.000')->assertSee('30.000');
     }
 
     public function test_cost_list_metrics_and_supplier_filters_cannot_bypass_stock_or_supplier_rights(): void
@@ -153,6 +153,10 @@ class LotCostsUiApiTest extends ValuationTestCase
         app(PostOpeningBalance::class)->handle($this->actor, 'cost-deep-post', ['opening_balance_id' => $draft['document_id'], 'version' => 1]);
         $lot = Lot::query()->where('opening_balance_id', $draft['document_id'])->sole();
         $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        Livewire::test(LotCosts::class)->assertSee($this->lots[0]->lot_code)->assertSee('COST-DEEP-LOT')
+            ->assertSeeHtml(route('crm.lot-costs.show', ['lot' => $lot->id, 'site_id' => $other->id]));
+        $this->get(route('crm.lot-costs.show', $lot))->assertOk()->assertSee('COST-DEEP-LOT');
+
         Livewire::withQueryParams(['site_id' => $other->id])->test(LotCosts::class)
             ->assertSee('Điểm cần nhập giá B')->assertSee('dusk="cost-site-mismatch"', false)->assertSee('COST-DEEP-LOT')
             ->set('prices.'.$lot->id.'.unit_cost', '10000')->set('prices.'.$lot->id.'.reason', 'Giá xác nhận')

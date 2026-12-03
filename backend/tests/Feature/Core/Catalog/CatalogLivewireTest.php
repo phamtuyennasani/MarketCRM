@@ -59,7 +59,7 @@ class CatalogLivewireTest extends CatalogTestCase
         $this->assertSame(3, $record->fresh()->version);
     }
 
-    public function test_staff_cannot_open_edit_route_or_invoke_form_action_and_wrong_site_cannot_read_catalog(): void
+    public function test_staff_cannot_open_edit_route_or_invoke_form_action_and_explicit_wrong_site_cannot_read_catalog(): void
     {
         $site = Site::factory()->create();
         $other = Site::factory()->create();
@@ -70,18 +70,19 @@ class CatalogLivewireTest extends CatalogTestCase
         $this->get('/crm/products/'.$record->id.'/edit')->assertForbidden();
         Livewire::test(ProductForm::class, ['id' => $record->id])->assertForbidden();
         $this->get('/crm/suppliers/'.$supplier->id)->assertForbidden();
-        $this->withSession(['crm.site_id' => $other->id])->get('/crm/products/'.$record->id)->assertForbidden();
+        $this->withSession(['crm.site_id' => $other->id])->get('/crm/products/'.$record->id.'?site_id='.$other->id)->assertForbidden();
+        $this->get('/crm/products/'.$record->id)->assertOk()->assertSee($record->name);
     }
 
-    public function test_missing_selected_site_shows_prompt_and_does_not_render_catalog_data(): void
+    public function test_missing_selected_site_reads_shared_catalog_through_current_assigned_permissions(): void
     {
         $site = Site::factory()->create();
         $other = Site::factory()->create();
         $actor = $this->actorWith(['catalog.view'], [$site, $other]);
         $record = Product::factory()->create(['name' => 'PRIVATE CATALOG CONTENT']);
         $this->actingAs($actor);
-        $this->get('/crm/products')->assertOk()->assertSee('Chọn điểm làm việc')->assertDontSee($record->name);
-        $this->get('/crm/products/'.$record->id)->assertOk()->assertSee('Chọn điểm làm việc')->assertDontSee($record->name);
+        $this->get('/crm/products')->assertOk()->assertSee('dusk="catalog-index"', false)->assertSee($record->name);
+        $this->get('/crm/products/'.$record->id)->assertOk()->assertSee('dusk="catalog-show"', false)->assertSee($record->name);
     }
 
     public function test_public_save_action_rechecks_permission_after_the_form_was_already_opened(): void

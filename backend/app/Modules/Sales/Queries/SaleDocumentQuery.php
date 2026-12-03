@@ -11,6 +11,7 @@ use App\Modules\Inventory\Queries\ReadSnapshot;
 use App\Modules\Sales\Resources\SaleDocumentResource;
 use App\Modules\Sales\SalesAccess;
 use App\Support\Http\PageParameters;
+use Illuminate\Auth\Access\AuthorizationException;
 
 final class SaleDocumentQuery
 {
@@ -19,21 +20,32 @@ final class SaleDocumentQuery
     /** @param array<string, mixed> $input
      * @return array<string, mixed>
      */
-    public function filters(array $input, bool $corrections = false): array
+    public function filters(array $input, bool $corrections = false, bool $allowAllSites = false): array
     {
-        return $this->parser->parse($input, $corrections);
+        return $this->parser->parse($input, $corrections, $allowAllSites);
     }
 
     /** @param array<string, mixed> $filters
+     * @param  list<string>|null  $siteIds  Explicit current CRM read scope; null preserves the single-site API.
      * @return array{data: list<array<string, mixed>>, total: int}
      */
-    public function listing(User $actor, string $kind, array $filters, PageParameters $page): array
+    public function listing(User $actor, string $kind, array $filters, PageParameters $page, ?array $siteIds = null): array
     {
-        $this->reads->site($actor, $filters['site_id']);
+        $siteIds ??= isset($filters['site_id']) ? [$filters['site_id']] : [];
+        $siteIds = array_values(array_unique($siteIds));
+        if (isset($filters['site_id'])) {
+            $siteIds = array_values(array_intersect($siteIds, [$filters['site_id']]));
+        }
+        if ($siteIds === []) {
+            throw new AuthorizationException;
+        }
+        foreach ($siteIds as $siteId) {
+            $this->reads->site($actor, $siteId);
+        }
 
-        return $this->snapshot->run(function () use ($actor, $kind, $filters, $page): array {
+        return $this->snapshot->run(function () use ($actor, $kind, $filters, $page, $siteIds): array {
             $query = $kind === 'return' ? SaleReturn::on('mysql_report') : SaleCorrection::on('mysql_report');
-            $query->with(['site', 'period', 'sale.period', 'creator', 'poster'])->where('site_id', $filters['site_id'])->where('status', 'POSTED');
+            $query->with(['site', 'period', 'sale.period', 'creator', 'poster'])->whereIn('site_id', $siteIds)->where('status', 'POSTED');
             foreach (['sale_id', 'shift_id', 'business_period_id', ...($kind === 'correction' ? ['type'] : [])] as $field) {
                 if (isset($filters[$field])) {
                     $query->where($field, $filters[$field]);

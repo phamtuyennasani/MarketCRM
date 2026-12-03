@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "status": "DRAFT_NOT_APPLIED",
+  "namespace": "DraftB17",
+  "main_integration": false,
+  "database_writes": 0,
+  "laravel_boot": false,
+  "verified_on": "2026-12-03",
+  "source_files": [
+    {
+      "path": "README.md",
+      "sha256": "db3e1854790859d30ab87f1355f946e4ef304d402a7dd9c5458ca7108d43531b"
+    },
+    {
+      "path": "math/bootstrap.php",
+      "sha256": "55c2afa7b387ac709825800c9112b86c256d36043119df476e6c6816198211d5"
+    },
+    {
+      "path": "math/fixtures.php",
+      "sha256": "b8449f60827a3164578414d38964a978263aaa61c69f4ce821c82ee1196dcd8e"
+    },
+    {
+      "path": "math/src/CalculationError.php",
+      "sha256": "7a66815f7c3e1ffa1665b3402e859b5cab661ee47a6c123408fa763e85c7a9d4"
+    },
+    {
+      "path": "math/src/CashCountCalculator.php",
+      "sha256": "e0e9ea56ce0be21855cd53564bf4507914f4f9449329df832fa7e870f0345698"
+    },
+    {
+      "path": "math/src/CashCountData.php",
+      "sha256": "789c35560b36d0aa58ee11da53cb70ad0aafac0654ec78cbb3e4b74f501d4cfb"
+    },
+    {
+      "path": "math/src/ExactMoney.php",
+      "sha256": "2dadb7a2511797162b098beb5ea6f00d1065f81d9015eda76f8ec293e20a5344"
+    },
+    {
+      "path": "math/src/HandoverCalculator.php",
+      "sha256": "1cc1cc7332a71eec8625865ecd756f013c778ce99165139a698410a96e17951e"
+    },
+    {
+      "path": "math/src/HandoverProgressData.php",
+      "sha256": "63d7e7b5934e5ccb5c39f8cf30feac5c93ae4f859af54376d6f37632bf856864"
+    },
+    {
+      "path": "math/tests/CalculatorTest.php",
+      "sha256": "7061fdf269d8dbb5fd7e790257a8bfbe250582cb7a3ac7396081acc0e30263eb"
+    },
+    {
+      "path": "phpstan.neon",
+      "sha256": "247e4b4ee13a339aa2278ab1730023a040f477801846e352ad9a3203c19ca731"
+    },
+    {
+      "path": "phpunit.xml",
+      "sha256": "ad383683ab7d31ab0c7378ec65358e1ac26eaaf4af7590fce73c656a5edb8c10"
+    }
+  ],
+  "proofs": {
+    "unit": {
+      "tests": 56,
+      "assertions": 144,
+      "path": "math/junit.xml",
+      "sha256": "a7fbdcb67404b84340d89285c7d1e88166af90bda14791d6a439bab50a6c9194"
+    },
+    "phpstan": {
+      "level": 8,
+      "errors": 0,
+      "path": "math/phpstan-final.json",
+      "sha256": "c10f74fb840de989bba7e9c2dfee7f8419b5d2ac0cc0daf18a4a187f6530aa43"
+    }
+  }
+}

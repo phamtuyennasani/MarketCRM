@@ -34,7 +34,7 @@ final class SalesReportData
      * @param  list<string>|null  $periods
      * @return array{summary:array<string, int|string>,rows:list<array<string,mixed>>,cogs:array<string,string>,manifest:list<array<string,mixed>>}
      */
-    public function capture(User $actor, Connection $db, array $filters, ?array $periods): array
+    public function capture(User $actor, Connection $db, array $filters, ?array $periods, ?string $fromAt = null, ?string $committedAsOf = null): array
     {
         $rows = [];
         $orders = [];
@@ -46,6 +46,12 @@ final class SalesReportData
         $sales = $db->table('sale_items as i')->join('sales as s', 's.id', '=', 'i.sale_id');
         $sales = $this->dimensions($sales, $filters)->where('s.posted_at', '<=', self::sql($filters['as_of']))
             ->when($periods !== null, fn ($q) => $q->whereIn('s.business_period_id', $periods));
+        if ($fromAt !== null) {
+            $sales->where('s.posted_at', '>=', self::sql($fromAt));
+        }
+        if ($committedAsOf !== null) {
+            $this->committed($sales, 's', ['sales.post'], $committedAsOf);
+        }
         foreach ($sales->orderBy('i.id')->get(['i.*', 's.site_id', 's.business_period_id', 's.posted_at', 's.version as source_version']) as $entry) {
             $row = $this->row($rows, $db, $entry->site_id, $entry->business_period_id, $entry->product_id);
             $key = $row['key'];
@@ -64,6 +70,12 @@ final class SalesReportData
         $corrections = $db->table('sale_correction_lines as i')->join('sale_corrections as d', 'd.id', '=', 'i.sale_correction_id')->join('sales as s', 's.id', '=', 'i.sale_id');
         $corrections = $this->dimensions($corrections, $filters)->where('d.status', 'POSTED')->where('d.posted_at', '<=', self::sql($filters['as_of']))
             ->when($periods !== null, fn ($q) => $q->whereIn('d.business_period_id', $periods));
+        if ($fromAt !== null) {
+            $corrections->where('d.posted_at', '>=', self::sql($fromAt));
+        }
+        if ($committedAsOf !== null) {
+            $this->committed($corrections, 'd', ['sales.void', 'sales.price-correction.post'], $committedAsOf);
+        }
         foreach ($corrections->orderBy('i.id')->get(['i.*', 'd.site_id', 'd.business_period_id', 'd.posted_at', 'd.version as source_version']) as $entry) {
             $row = $this->row($rows, $db, $entry->site_id, $entry->business_period_id, $entry->product_id);
             if ($entry->correction_type === 'PRICE') {
@@ -88,6 +100,12 @@ final class SalesReportData
         $returns = $db->table('sale_return_lines as i')->join('sale_returns as d', 'd.id', '=', 'i.sale_return_id')->join('sales as s', 's.id', '=', 'i.sale_id');
         $returns = $this->dimensions($returns, $filters)->where('d.status', 'POSTED')->where('d.posted_at', '<=', self::sql($filters['as_of']))
             ->when($periods !== null, fn ($q) => $q->whereIn('d.business_period_id', $periods));
+        if ($fromAt !== null) {
+            $returns->where('d.posted_at', '>=', self::sql($fromAt));
+        }
+        if ($committedAsOf !== null) {
+            $this->committed($returns, 'd', ['sales.return.receive'], $committedAsOf);
+        }
         foreach ($returns->orderBy('i.id')->get(['i.*', 'd.business_period_id', 'd.posted_at', 'd.version as source_version']) as $entry) {
             $row = $this->row($rows, $db, $entry->site_id, $entry->business_period_id, $entry->product_id);
             $row['returned_qty'] = ReportMath::add($row['returned_qty'], $entry->qty);
@@ -172,5 +190,15 @@ final class SalesReportData
     private static function iso(string $time): string
     {
         return CarbonImmutable::parse($time, 'UTC')->format('Y-m-d\TH:i:s.u\Z');
+    }
+
+    /** B18 logical transaction visibility; existing B11 callers retain their contract.
+     * @param  list<string>  $operations
+     */
+    private function committed(Builder $query, string $alias, array $operations, string $asOf): void
+    {
+        $query->whereExists(fn (Builder $claims): Builder => $claims->selectRaw('1')->from('request_results as report_claim')
+            ->whereColumn('report_claim.result_reference', $alias.'.id')->whereColumn('report_claim.site_id', $alias.'.site_id')
+            ->whereIn('report_claim.operation', $operations)->whereNotNull('report_claim.result_payload')->where('report_claim.posted_at', '<=', self::sql($asOf)));
     }
 }

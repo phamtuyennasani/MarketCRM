@@ -6,30 +6,44 @@ use App\Models\Permission;
 use App\Models\Site;
 use App\Models\User;
 use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 
 final class Access
 {
     public function allows(User $user, string $permission, ?string $siteId = null): bool
     {
-        // Never trust loaded relations or an actor retained by a long-lived worker.
-        if (! User::query()->whereKey($user->id)->where('is_active', true)->exists()) {
-            return false;
-        }
-        $definition = Permission::query()->where('code', $permission)->first();
-        if (! $definition || ! $user->roles()->whereHas('permissions', fn ($query) => $query->whereKey($definition->id))->exists()) {
-            return false;
-        }
-
-        // Assignment permits authorized history reads after a site stops operating.
-        // Write actions and notification dispatch validate operational active state.
-        return ! $definition->is_site_scoped || ($siteId !== null && $user->sites()->whereKey($siteId)->exists());
+        // Read current account, role and assignment in the same statement.
+        // Assignment permits history reads after a site stops operating.
+        return Permission::query()->where('code', $permission)->whereHas('roles.users',
+            fn (Builder $users) => $users->whereKey($user->id)->where('users.is_active', true)
+                ->where(function (Builder $scope) use ($siteId): void {
+                    $scope->where('permissions.is_site_scoped', false);
+                    if ($siteId !== null) {
+                        $scope->orWhereHas('sites', fn (Builder $sites) => $sites->whereKey($siteId));
+                    }
+                }))->exists();
     }
 
     public function authorize(User $user, string $permission, ?string $siteId = null): void
     {
         if (! $this->allows($user, $permission, $siteId)) {
             throw new AuthorizationException('Bạn không có quyền thực hiện thao tác tại điểm này.');
+        }
+    }
+
+    /** @param list<string> $siteIds */
+    public function authorizeSites(User $user, string $permission, array $siteIds): void
+    {
+        if (count($siteIds) === 1) {
+            $this->authorize($user, $permission, $siteIds[0]);
+
+            return;
+        }
+
+        $scope = $this->siteAccess($user, activeOnly: false);
+        if ($siteIds === [] || array_diff($siteIds, $scope->sitesWith([$permission])->modelKeys()) !== []) {
+            throw new AuthorizationException('Bạn không có quyền xem một hoặc nhiều sạp đã chọn.');
         }
     }
 
@@ -46,23 +60,24 @@ final class Access
     /** @return array{global: list<string>, sites: array<string, list<string>>} */
     public function permissions(User $user): array
     {
-        if (! User::query()->whereKey($user->id)->where('is_active', true)->exists()) {
-            return ['global' => [], 'sites' => []];
-        }
-        $permissions = Permission::query()->whereHas('roles.users', fn ($query) => $query->whereKey($user->id))->orderBy('code')->get();
+        return $this->siteAccess($user)->permissions();
+    }
+
+    /** Read once for UI choices. Commands still call authorize at their decision point. */
+    public function siteAccess(User $user, bool $activeOnly = true): SiteAccess
+    {
+        $permissions = Permission::query()->whereHas('roles.users', fn (Builder $users) => $users->whereKey($user->id)->where('users.is_active', true))
+            ->orderBy('code')->get(['code', 'is_site_scoped']);
         $global = [];
-        $sitePermissions = [];
+        $scoped = [];
         foreach ($permissions as $permission) {
             if ($permission->is_site_scoped) {
-                $sitePermissions[] = $permission->code;
+                $scoped[] = $permission->code;
             } else {
                 $global[] = $permission->code;
             }
         }
 
-        return [
-            'global' => $global,
-            'sites' => $this->sites($user)->mapWithKeys(fn ($site) => [$site->id => $sitePermissions])->all(),
-        ];
+        return new SiteAccess($this->sites($user, $activeOnly), $global, $scoped);
     }
 }

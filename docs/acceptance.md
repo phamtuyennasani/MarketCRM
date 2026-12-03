@@ -1,6 +1,6 @@
 # Theo dõi nghiệm thu CRM/API và Flutter
 
-Căn cứ [plan nghiệp vụ1.9](../PLAN_CRM_FLUTTER.md) và [checklist kỹ thuật1.6](../PLAN_KY_THUAT_CRM_FLUTTER.md). Giữ nguyên149mã vàtách CRM/API–Flutter. Cập nhật03/12/2026: **B01–B13 hoàn tất local,G-KHO DAT,73/73phầnCRM/API core đạt**. [Nghiệm thuB12](evidence/B12-warehouse-acceptance-20261203.md) cóCore881/10247,Concurrency72/2191,browser/viewport/V1 vàrestore. [Nền tiền B13](evidence/B13-payments-foundation-20261203.md) đạt87/623, browser3/75, recoveryM08 và hồi quy core954/12442/full954/12453; CN19/CN29 DAT, CN26/CN28 còn phạm vi checkout/activation cần kiểm tiếp. G-CRM/G-APP cònCHUA_DAT; B14–B19 vàFlutter chưa hoàn tất. Giữ bằng chứng8.4/lượt lỗi riêng, không suy CIremote/thiết bị/pilot đã đạt.
+Căn cứ [plan nghiệp vụ1.9](../PLAN_CRM_FLUTTER.md) và [checklist kỹ thuật1.6](../PLAN_KY_THUAT_CRM_FLUTTER.md). Giữ149mã và cộtCRM/API–Flutter. Cập nhật 03/12/2026: **B01–B19 hoàn tất local; G-KHO và G-CRM DAT, G-APP CHUA_DAT**. CRM/API có **139 DAT,10 KAD**; [map139](evidence/B19-acceptance-map-20261203.md) và [nghiệm thu B19](evidence/B19-crm-acceptance-20261203.md) nối bằng chứng cuối: core2006/full2772 ID, browser46/46, upgrade/cutover, restore core/full, OpenAPI/handoff/runbook. Flutter chưa triển khai; cột tổng vẫn theo mọi phần áp dụng, không suy CI remote/physical devices/pilot đã đạt.
 
 ## Cách đánh giá
 
@@ -85,7 +85,7 @@ G-KHO tại B12 chỉ kiểm core kho/bán/giá/báo cáo/thông báo hiện hà
 | AC58 | B11 | B21 | DAT | CHUA_LAM | CHO_XAC_MINH | [B11](evidence/B11-costs-reports-20261202.md): ca giữ kỳ cũ qua00:00/đóng muộn, snapshot và báo cáo truy lại đúng kỳ; ReportQueries/PeriodClosure1/23 và [full Dusk27/773](evidence/B12-browser-20261203.md) đạt. |
 | AC59 | B05/B06/B09 | B21 | DAT | CHUA_LAM | CHO_XAC_MINH | [B05](evidence/B05-20261202.md), [B06](evidence/B06-20261202.md), [B09 MySQL9.6](evidence/B09-mysql96-20261202.md): nhận/bán kg tịnh và chuyển thực12.350kg, giữ đúng ba số lẻ vào receipt/balance/TRANSIT, không trừ bì; vế chuyển core/full PASS |
 | AC60 | B08 | B21 | DAT | CHUA_LAM | CHO_XAC_MINH | [B08](evidence/B08-20261202.md) và [B11](evidence/B11-costs-reports-20261202.md): CorrectedSalesReport2/18, golden và dashboard loại đơn đảo đã PASS; [full Dusk27/773](evidence/B12-browser-20261203.md) kiểm đảo/replay không nhân kho. |
-| AC61 | B07 | B21 | DAT | CHUA_LAM | CHO_XAC_MINH | [B07](evidence/B07-20261202.md): core-only book27/actual26, chặn bán COUNTING, cancel không ledger, Begin mới/duyệt/chốt lặp → một adjustment−1/snapshot, tồn26/mở ca tiếp; SQL listener không query payments |
+| AC61 | B07 | B21 | DAT | CHUA_LAM | CHO_XAC_MINH | [B17 map](evidence/B17-acceptance-map-20261203.md): Core2/18 và full branch STOCK_ONLY: actual begin/render/close không SQL tiền; paired money close được kiểm riêng trong B17. |
 | AC62 | B11 | B21 | DAT | CHUA_LAM | CHO_XAC_MINH | [B11](evidence/B11-costs-reports-20261202.md): snapshot thiếu giá cố định; cost_as_of thiếu/v1/v2 cho2kg và quyền drilldown đúng. [restore/verify B12](evidence/B12-backup-restore-20261203.md) kiểm snapshot/cost markers không đổi. |
 | AC63 | B10 | B21 | DAT | CHUA_LAM | CHO_XAC_MINH | [B10](evidence/B10-20261202.md) và [B11](evidence/B11-costs-reports-20261202.md): xuất20/nhận19/trả1, reportSITE+TRANSIT/golden không cộng trùng; [full Dusk27/773](evidence/B12-browser-20261203.md) trả nguồn và [restore/verify B12](evidence/B12-backup-restore-20261203.md) giữ chuỗi chứng từ. |
 | AC64 | B10 | B21 | DAT | CHUA_LAM | CHO_XAC_MINH | Cân0,4+0,6kg, replay mỗi lần cân và đóng dư0,6giữTRANSIT đạt;8race/248assertions mỗi profile core/full qua6+2cases, gồm lập trả↔nhận thường/hao hụt cả2thứtự, tranh kg cuối và nhận trả↔đóng dư. [B10](evidence/B10-20261202.md), [race](evidence/B10-schema-concurrency-20261202.md) |
@@ -99,70 +99,70 @@ G-KHO tại B12 chỉ kiểm core kho/bán/giá/báo cáo/thông báo hiện hà
 
 | Mã | Bước CRM/API | Bước app | CRM/API | Flutter | Tổng | Test và bằng chứng |
 |---|---|---|---|---|---|---|
-| CN01 | B14 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN02 | B14 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN03 | B14 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN04 | B14 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN05 | B14 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN06 | B14 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN07 | B14 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN08 | B14 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN09 | B14 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN10 | B14 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN11 | B14 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN12 | B14 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN13 | B14 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN14 | B14 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN15 | B14 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN16 | B14 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN17 | B14 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN18 | B14 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
+| CN01 | B14 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B14](evidence/B14-acceptance-map-20261203.md): Nguồn, phép tính, hành vi và test-ID cụ thể xem bản đối chiếu B14; phạm vi CRM/API local. |
+| CN02 | B14 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B14](evidence/B14-acceptance-map-20261203.md): Nguồn, phép tính, hành vi và test-ID cụ thể xem bản đối chiếu B14; phạm vi CRM/API local. |
+| CN03 | B14 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B14](evidence/B14-acceptance-map-20261203.md): Nguồn, phép tính, hành vi và test-ID cụ thể xem bản đối chiếu B14; phạm vi CRM/API local. |
+| CN04 | B14 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B14](evidence/B14-acceptance-map-20261203.md): Nguồn, phép tính, hành vi và test-ID cụ thể xem bản đối chiếu B14; phạm vi CRM/API local. |
+| CN05 | B14 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B14](evidence/B14-acceptance-map-20261203.md): Nguồn, phép tính, hành vi và test-ID cụ thể xem bản đối chiếu B14; phạm vi CRM/API local. |
+| CN06 | B14 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B14](evidence/B14-acceptance-map-20261203.md): Nguồn, phép tính, hành vi và test-ID cụ thể xem bản đối chiếu B14; phạm vi CRM/API local. |
+| CN07 | B14 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B14](evidence/B14-acceptance-map-20261203.md): Nguồn, phép tính, hành vi và test-ID cụ thể xem bản đối chiếu B14; phạm vi CRM/API local. |
+| CN08 | B14 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B14](evidence/B14-acceptance-map-20261203.md): Nguồn, phép tính, hành vi và test-ID cụ thể xem bản đối chiếu B14; phạm vi CRM/API local. |
+| CN09 | B14 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B14](evidence/B14-acceptance-map-20261203.md): Nguồn, phép tính, hành vi và test-ID cụ thể xem bản đối chiếu B14; phạm vi CRM/API local. |
+| CN10 | B14 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B14](evidence/B14-acceptance-map-20261203.md): Nguồn, phép tính, hành vi và test-ID cụ thể xem bản đối chiếu B14; phạm vi CRM/API local. |
+| CN11 | B14 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B18 map](evidence/B18-acceptance-map-20261203.md), [inventory](evidence/B18-regression-inventory-20261203.json): Bốn điểm1000000+2000000+0+500000=3500000,1khách/4READY; writer thật thu200000 tại điểm4: RR cũ3500000, mới3300000; profile/drilldown/currentACL đạt. |
+| CN12 | B14 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B14](evidence/B14-acceptance-map-20261203.md): Nguồn, phép tính, hành vi và test-ID cụ thể xem bản đối chiếu B14; phạm vi CRM/API local. |
+| CN13 | B14 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B14](evidence/B14-acceptance-map-20261203.md): Nguồn, phép tính, hành vi và test-ID cụ thể xem bản đối chiếu B14; phạm vi CRM/API local. [B18](evidence/B18-acceptance-map-20261203.md): actual receipt700000=400000sale+300000debt; không đếm header/segments trùng. |
+| CN14 | B14 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B18 map](evidence/B18-acceptance-map-20261203.md), [inventory](evidence/B18-regression-inventory-20261203.json): Golden hai ca: bán10000000/thu9000000/credit3000000; seller-linked7000000 và collector2000000; ORIGINAL/EFFECTIVE, UI/native/CSV đạt. |
+| CN15 | B14 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B14](evidence/B14-acceptance-map-20261203.md): Nguồn, phép tính, hành vi và test-ID cụ thể xem bản đối chiếu B14; phạm vi CRM/API local. |
+| CN16 | B14 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B14](evidence/B14-acceptance-map-20261203.md): Nguồn, phép tính, hành vi và test-ID cụ thể xem bản đối chiếu B14; phạm vi CRM/API local. |
+| CN17 | B14 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B17 map](evidence/B17-acceptance-map-20261203.md): Paired close thật rồi replay sale+collection sau expiry/runtime-off; canonical results và toàn DB digest giữ nguyên. |
+| CN18 | B14 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B14](evidence/B14-acceptance-map-20261203.md): Nguồn, phép tính, hành vi và test-ID cụ thể xem bản đối chiếu B14; phạm vi CRM/API local. |
 | CN19 | B13 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B13 hoàn tất](evidence/B13-payments-foundation-20261203.md): nợ đầu không tăng doanh thu/đơn/kg/thu tiền,87/623/browser3/75/hồi quy954mỗi profile đạt |
-| CN20 | B14 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN21 | B14 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN22 | B17 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN23 | B14 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN24 | B15 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN25 | B18 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN26 | B13 | B22 | CHO_XAC_MINH | CHUA_LAM | CHO_XAC_MINH | [B13 upgrade/provenance/UNKNOWN](evidence/B13-receivables-20261203.md); activation thật/checkout kiểm tiếp B14–B19 |
-| CN27 | B14 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN28 | B13 | B22 | CHO_XAC_MINH | CHUA_LAM | CHO_XAC_MINH | [B13 null≠READY0](evidence/B13-receivables-20261203.md); luồng checkout kiểm tiếp B14 |
+| CN20 | B14 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B14](evidence/B14-acceptance-map-20261203.md): Nguồn, phép tính, hành vi và test-ID cụ thể xem bản đối chiếu B14; phạm vi CRM/API local. |
+| CN21 | B14 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B14](evidence/B14-acceptance-map-20261203.md): Nguồn, phép tính, hành vi và test-ID cụ thể xem bản đối chiếu B14; phạm vi CRM/API local. |
+| CN22 | B17 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B17 map](evidence/B17-acceptance-map-20261203.md): Hai process thu nợ↔Begin hai thứ tự, cutoff nhất quán và không tiền/nợ ghi sau COUNTING. |
+| CN23 | B14 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B14](evidence/B14-acceptance-map-20261203.md): Nguồn, phép tính, hành vi và test-ID cụ thể xem bản đối chiếu B14; phạm vi CRM/API local. |
+| CN24 | B15 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B15](evidence/B15-acceptance-map-20261203.md): Sửa amount bằng revision liên kết, immutable nguồn, một next-tip; atomicity và concurrent approve đạt local. |
+| CN25 | B18 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B18 map](evidence/B18-acceptance-map-20261203.md), [inventory](evidence/B18-regression-inventory-20261203.json): Ledger lịch sử T0=1000000, T1thu200000→800000; không dùng currentbalance. Late opening không back-project vào kỳ cũ; boundary UTC6/timezone đạt. |
+| CN26 | B13 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B19 actual core22→full28 hai điểm](evidence/B19-cutover-source-and-concurrency-20261203.md): 1/137, giữ hash mọi dữ liệu core, legacy UNKNOWN, explicit nợ125000/0 và replay không tự tạo/cộng trùng nợ |
+| CN27 | B14 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B14](evidence/B14-acceptance-map-20261203.md): Nguồn, phép tính, hành vi và test-ID cụ thể xem bản đối chiếu B14; phạm vi CRM/API local. |
+| CN28 | B13 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B19 source/upgrade](evidence/B19-cutover-source-and-concurrency-20261203.md): NOT_INITIALIZED/balance=null khác explicit READY0; activate không tự khởi tạo mọi account, checkout giữ admission/provenance |
 | CN29 | B13 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B13 hoàn tất](evidence/B13-payments-foundation-20261203.md): hai process/key khác chỉ nhập nợ đầu một lần, replay/current ACL vàbrowser đạt; core/full954mỗi profile đạt |
-| CN30 | B18 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN31 | B15 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN32 | B15 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN33 | B15 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN34 | B16 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN35 | B16 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN36 | B16 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN37 | B16 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN38 | B16 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN39 | B16 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN40 | B16 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN41 | B16 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN42 | B16 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN43 | B16 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN44 | B16 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN45 | B16 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN46 | B16 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN47 | B17 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN48 | B17 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN49 | B17 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN50 | B17 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN51 | B17 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN52 | B18 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN53 | B16 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN54 | B18 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN55 | B16 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN56 | B16 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN57 | B14 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN58 | B16 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN59 | B14 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN60 | B18 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN61 | B18 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN62 | B16 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN63 | B17 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| CN64 | B16 | B22 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
+| CN30 | B18 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B18 map](evidence/B18-acceptance-map-20261203.md), [inventory](evidence/B18-regression-inventory-20261203.json): Count Aexpected1000000/count800000/diff−200000 bất biến; ORIGINAL1000000/EFFECTIVE800000, activityB−200000/quỹB0, source drilldown đạt. |
+| CN31 | B15 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B15](evidence/B15-acceptance-map-20261203.md): Chuyển khoản thu300k, khách đúng1m→700k/khách sai700k→1m, quỹ không thu thêm; hai account nguyên tử. |
+| CN32 | B15 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B15](evidence/B15-acceptance-map-20261203.md): Giảm nợ đúng100k, nguồn phải hoàn200k/paid0, phục hồi khách sai và không tạo payout. |
+| CN33 | B15 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B15](evidence/B15-acceptance-map-20261203.md): Customer correction CHECKOUT bị409 cả preview/POST, mọi bảng giữ nguyên. |
+| CN34 | B16 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B16 map](evidence/B16-acceptance-map-20261203.md), [API/CRM](evidence/B16-api-ui-20261203.md): C400000/F0, không payout; kho/doanh thu một lần |
+| CN35 | B16 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B16 map](evidence/B16-acceptance-map-20261203.md), [API/CRM](evidence/B16-api-ui-20261203.md): F400000/C0, nợ khác300000 giữ nguyên |
+| CN36 | B16 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B16 map](evidence/B16-acceptance-map-20261203.md), [API/CRM](evidence/B16-api-ui-20261203.md): F250000/C150000, đúng từng chân |
+| CN37 | B16 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B16 map](evidence/B16-acceptance-map-20261203.md), [API/CRM](evidence/B16-api-ui-20261203.md): thu nợ thực, admin chọn receipt/revision và xác nhận, không phân bổ ngầm |
+| CN38 | B16 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B16 map](evidence/B16-acceptance-map-20261203.md), [API/CRM](evidence/B16-api-ui-20261203.md): PENDING_REVIEW cùng kho/doanh thu; chưa có entry/obligation trước duyệt |
+| CN39 | B16 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B16 map](evidence/B16-acceptance-map-20261203.md), [API/CRM](evidence/B16-api-ui-20261203.md): dư nợ100000 không cho C150000; stale buộc xem lại |
+| CN40 | B16 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B16 map](evidence/B16-acceptance-map-20261203.md), [API/CRM](evidence/B16-api-ui-20261203.md): R100000/F60000/C40000; lũy kế/làm tròn |
+| CN41 | B16 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B16 map](evidence/B16-acceptance-map-20261203.md), [API/CRM](evidence/B16-api-ui-20261203.md): hai key/two PID duyệt cùngv1: một quyết định, một entry/O; B08 không nhận hàng hai lần |
+| CN42 | B16 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B16 map](evidence/B16-acceptance-map-20261203.md), [API/CRM](evidence/B16-api-ui-20261203.md): SELLABLE3kg, HOLD2kg→WASTE2kg; F/C theo giá bán, cost NULL/PENDING_COST |
+| CN43 | B16 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B18 map](evidence/B18-acceptance-map-20261203.md), [inventory](evidence/B18-regression-inventory-20261203.json): Nghĩa vụ200000/paid0/reserved100000 không giảm quỹ; actual payout100000 hai lần→remaining0; tách tiền sử250000/chiA và duyệt200000/chiB. |
+| CN44 | B16 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B16 map](evidence/B16-acceptance-map-20261203.md), [API/CRM](evidence/B16-api-ui-20261203.md): actual100000+150000, tranh phần cuối, mất phản hồi POST→lookup/replay một phiếu |
+| CN45 | B16 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B17 map](evidence/B17-acceptance-map-20261203.md): Unknown outgoing chặn begin; verified non-delivery/cancel rồi actual COUNTING/CLOSED chặn chi mới; nghĩa vụ chờ giữ nguyên. |
+| CN46 | B16 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B16 map](evidence/B16-acceptance-map-20261203.md), [API/CRM](evidence/B16-api-ui-20261203.md): checkout700000 gồm sale400000 + thu nợ cũ300000; chỉ F400000 |
+| CN47 | B17 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B17 map](evidence/B17-acceptance-map-20261203.md): Actual500000+9000000−250000−8000000=1250000, đếm1240000/thiếu10000 có lý do+duyệt, không event bù. |
+| CN48 | B17 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B17](evidence/B17-acceptance-map-20261203.md), [B18](evidence/B18-acceptance-map-20261203.md): tender750000/change250000/retained500000; actual return/refund250000→cash/count250000, originalreceipt500000 và nợ không giảm lần hai. |
+| CN49 | B17 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B17 map](evidence/B17-acceptance-map-20261203.md): Actual allocation500000+740000=1240000, mỗi receiver tự nhận; không cash event cho final allocation. |
+| CN50 | B17 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B17 map](evidence/B17-acceptance-map-20261203.md): Source CLOSED, partial receipt chỉ tạo nguồn thực nhận, outstanding/tranh chấp tách riêng; không mở lại ca cũ. |
+| CN51 | B17 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B17 map](evidence/B17-acceptance-map-20261203.md): Receive replay và native source-use UNIQUE chung OPENING/FUNDING; hai process cùng nguồn chỉ một lần dùng. |
+| CN52 | B18 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B18 map](evidence/B18-acceptance-map-20261203.md), [inventory](evidence/B18-regression-inventory-20261203.json): Frozen cash_counts/shift_close_snapshots không đổi sau sửa; report quỹ mở biên bản gốc, activity mở quyết định sửa; không cash-out giả. |
+| CN53 | B16 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B16 map](evidence/B16-acceptance-map-20261203.md), [API/CRM](evidence/B16-api-ui-20261203.md): entry ở ca duyệtA, chi thực ởB, doanh thu không ghi lại; CLOSED/openB là readiness fixture |
+| CN54 | B18 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B18 map](evidence/B18-acceptance-map-20261203.md), [inventory](evidence/B18-regression-inventory-20261203.json): Adjustment+50000 tạiT2→850000 không cash event; T0vẫn1000000/T1vẫn800000 và fingerprint lịch sử giữ nguyên. |
+| CN55 | B16 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B16 map](evidence/B16-acceptance-map-20261203.md), [API/CRM](evidence/B16-api-ui-20261203.md): current ACL/sai điểm/nhân viên nhận hàng/owner intent và CASH-only |
+| CN56 | B16 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B16 map](evidence/B16-acceptance-map-20261203.md), [API/CRM](evidence/B16-api-ui-20261203.md): nguồn đã C/reserved/paid bị chặn sửa đơn giản; giữ lịch sử, đối soát liên kết |
+| CN57 | B14 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B14](evidence/B14-acceptance-map-20261203.md): API18/448 gồm6case bổ sung: HTTP422/409 và hash toàn bộ bảng không đổi. |
+| CN58 | B16 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B16 map](evidence/B16-acceptance-map-20261203.md), [API/CRM](evidence/B16-api-ui-20261203.md): 50/50 bị422; đúng60/40 mới duyệt một lần |
+| CN59 | B14 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B14](evidence/B14-acceptance-map-20261203.md) giữ partial/legacy UNKNOWN; [B15](evidence/B15-acceptance-map-20261203.md) CN59 literal1/30: gốc250k/effective200k/pending190k, sourcev2 và account0 sau thu cộng dồn; đọc không mutation. |
+| CN60 | B18 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B18 map](evidence/B18-acceptance-map-20261203.md), [inventory](evidence/B18-regression-inventory-20261203.json): Receipt300000→CUSTOMER correction DEBT100000+REFUND200000; actual payout100000 hai lần giữ historicalretained300000, remaining0/cash giảm200000 một lần. |
+| CN61 | B18 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B18 map](evidence/B18-acceptance-map-20261203.md), [inventory](evidence/B18-regression-inventory-20261203.json): Same-origin correction1000000→800000/replay không delta; closeexpected800000/count800000/ORIGINALrevision2; source/prefix/same-clock và query đạt. |
+| CN62 | B16 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B16 map](evidence/B16-acceptance-map-20261203.md), [API/CRM](evidence/B16-api-ui-20261203.md): trước duyệt bị chặn; full250000 một payout; F0 không payout; không hủy lịch sử đã chi |
+| CN63 | B17 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B17 map](evidence/B17-acceptance-map-20261203.md): Actual400000 receipt→opening400000→late100000 receipt→funding100000, replay không delta, count/snapshot gốc nguyên. |
+| CN64 | B16 | B22 | DAT | CHUA_LAM | CHO_XAC_MINH | [B16 map](evidence/B16-acceptance-map-20261203.md), [API/CRM](evidence/B16-api-ui-20261203.md): nguồn cũ đăng ký explicit; typed opening đúng khách/điểm/cap, thiếu căn cứ bị chặn |
 
 ## Thiết bị và giao diện · 6 MB
 
@@ -187,8 +187,8 @@ G-KHO tại B12 chỉ kiểm core kho/bán/giá/báo cáo/thông báo hiện hà
 | NT06 | B03 | B24 | DAT | CHUA_LAM | CHO_XAC_MINH | [B12/G-KHO](evidence/B12-warehouse-acceptance-20261203.md): full Core881/10247 và CoreConcurrency72/2191 PASS,0missing/skip; fullDusk27/773 +viewport1/110, real-stock lifecycle, haiđiểmV1 và restore/verify đã đạt. Phạm vi CRM/API core; phần tiền được mở rộng B13–B19, Flutter/native còn chờ. |
 | NT07 | B03 | B24 | DAT | CHUA_LAM | CHO_XAC_MINH | [B12/G-KHO](evidence/B12-warehouse-acceptance-20261203.md): full Core881/10247 và CoreConcurrency72/2191 PASS,0missing/skip; fullDusk27/773 +viewport1/110, real-stock lifecycle, haiđiểmV1 và restore/verify đã đạt. Phạm vi CRM/API core; phần tiền được mở rộng B13–B19, Flutter/native còn chờ. |
 | NT08 | B11 | B24 | DAT | CHUA_LAM | CHO_XAC_MINH | [B11](evidence/B11-costs-reports-20261202.md): UTC+7 daily dedupe, soldout/null/0, giá vừa nhập và quyền hiện tại;23reminder tests có lượt PASS; scheduler thật sau [restore/verify B12](evidence/B12-backup-restore-20261203.md) không nhân nghiệp vụ. Flutter/native chưa làm. |
-| NT09 | B16 | B24 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
-| NT10 | B17 | B24 | CHUA_LAM | CHUA_LAM | CHUA_LAM | — |
+| NT09 | B16 | B24 | DAT | CHUA_LAM | CHO_XAC_MINH | [B16 map](evidence/B16-acceptance-map-20261203.md), [API/CRM](evidence/B16-api-ui-20261203.md): lệnh thật/outbox8/57, current ACL/dedup/rollback; creationv1 AVAILABLE cảB15; core không handler tiền; app/push thật còn đợt sau |
+| NT10 | B17 | B24 | DAT | CHUA_LAM | CHO_XAC_MINH | [B17 map](evidence/B17-acceptance-map-20261203.md): Bốn typed NT10, immutable recipients+current ACL, positive inbox/dispatch và rollback outbox; không auto-receive/consume. Chưa push thiết bị. |
 
 ## Cổng nghiệm thu theo đợt
 

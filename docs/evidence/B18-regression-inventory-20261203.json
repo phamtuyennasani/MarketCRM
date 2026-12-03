@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "verified_on": "2026-12-03",
+  "discovery": {
+    "path": ".runtime/b18-current-discovery.xml",
+    "sha256": "0b191284243e4cb07878754ed406cd4f948f14cd109b78fd78be61409e2e0614",
+    "ids": 2667,
+    "duplicate_ids": []
+  },
+  "helper": {
+    "path": ".runtime/b16-regression-inventory.py",
+    "sha256": "d8534546ac9766cfeaf18e6928dc7dda683a0aa68c490e6372682c051c75833d"
+  },
+  "ok": true,
+  "full_report": {
+    "path": "backend/storage/logs/b18-regression-inventory-full.json",
+    "sha256": "15ea7935af1b2780d87f1570fe8f339f9f811fc1b8eda4bad17f412282b0c5fb",
+    "bytes": 1782995,
+    "latest_id_counts": {
+      "core": 1955,
+      "full": 2667
+    }
+  },
+  "core": {
+    "discovered": 1955,
+    "broad": {
+      "path": "backend/storage/logs/b14-b18-core-regression-junit.xml",
+      "sha256": "2800a2dca6e6c63b894b6a5fae453949fbea8a02cfb7d55b907f91b4c527b36a",
+      "tests": 1955,
+      "unique_ids": 1955,
+      "assertions": 16331,
+      "statuses": {
+        "passed": 1955
+      },
+      "declared": {
+        "tests": 1955,
+        "assertions": 16331,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "duplicate_ids": [],
+      "declaration_mismatches": [],
+      "profile": "core"
+    },
+    "targets_in_override_order": [],
+    "unique_covered": 1955,
+    "passed_latest": 1955,
+    "assertions_latest_per_id": 16331,
+    "baseline_nonpassing_retained": [],
+    "missing": [],
+    "remaining_failed": [],
+    "unexpected_broad_ids": [],
+    "unexpected_target_ids": [],
+    "invalid_artifacts": [],
+    "note": "Unique test ID union of a completed broad run and only explicitly selected targets from the same profile. Assertions are counted once using the last selected artifact for each ID; this is not a single enlarged broad run. A full-profile test ID is never used to override a core-profile result.",
+    "ok": true,
+    "overridden_id_count": 0,
+    "baseline_nonpassing_target_overrides": []
+  },
+  "full": {
+    "discovered": 2667,
+    "broad": {
+      "path": "backend/storage/logs/b14-b18-full-regression-junit.xml",
+      "sha256": "0fe6bbe18effbcb74fb0ecf96c5f8091483816f0dd9ec99c229abda5bbaee3ad",
+      "tests": 2653,
+      "unique_ids": 2653,
+      "assertions": 28066,
+      "statuses": {
+        "failure": 1,
+        "passed": 2652
+      },
+      "declared": {
+        "tests": 2653,
+        "assertions": 28066,
+        "errors": 0,
+        "failures": 1,
+        "skipped": 0
+      },
+      "duplicate_ids": [],
+      "declaration_mismatches": [],
+      "profile": "full",
+      "execution_snapshot_note": "Broad began before payout privacy and date-window fixes and compiled the old optional cash ACL fixture. Preserve its one failure; all B18 Reporting IDs are superseded only by the explicit post-window final target. This is a per-ID union, not one frozen broad pass."
+    },
+    "targets_in_override_order": [
+      {
+        "path": "backend/storage/logs/b14-b18-reporting-post-window-final-junit.xml",
+        "sha256": "2f84d955b9dfb52d2f4a6064e192e13efaf5b40cd1dbdcbbb4d583a031b3a580",
+        "tests": 109,
+        "unique_ids": 109,
+        "assertions": 2203,
+        "statuses": {
+          "passed": 109
+        },
+        "declared": {
+          "tests": 109,
+          "assertions": 2203,
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0
+        },
+        "duplicate_ids": [],
+        "declaration_mismatches": [],
+        "profile": "full",
+        "applicable_ids": 109,
+        "out_of_profile_ids": []
+      }
+    ],
+    "unique_covered": 2667,
+    "passed_latest": 2667,
+    "assertions_latest_per_id": 28383,
+    "baseline_nonpassing_retained": [
+      {
+        "id": "Tests\\Feature\\Payments\\Reporting\\ExportTest::test_metadata_download_and_replay_require_owner_and_current_saved_optional_cash_scope",
+        "status": "failure",
+        "assertions": 1,
+        "artifact": "backend/storage/logs/b14-b18-full-regression-junit.xml"
+      }
+    ],
+    "missing": [],
+    "remaining_failed": [],
+    "unexpected_broad_ids": [],
+    "unexpected_target_ids": [],
+    "invalid_artifacts": [],
+    "note": "Unique test ID union of a completed broad run and only explicitly selected targets from the same profile. Assertions are counted once using the last selected artifact for each ID; this is not a single enlarged broad run. A full-profile test ID is never used to override a core-profile result.",
+    "ok": true,
+    "overridden_id_count": 95,
+    "baseline_nonpassing_target_overrides": [
+      {
+        "id": "Tests\\Feature\\Payments\\Reporting\\ExportTest::test_metadata_download_and_replay_require_owner_and_current_saved_optional_cash_scope",
+        "before": {
+          "status": "failure",
+          "assertions": 1,
+          "artifact": "backend/storage/logs/b14-b18-full-regression-junit.xml"
+        },
+        "after": {
+          "status": "passed",
+          "assertions": 9,
+          "artifact": "backend/storage/logs/b14-b18-reporting-post-window-final-junit.xml"
+        }
+      }
+    ]
+  }
+}

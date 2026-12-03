@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "verified_on": "2026-12-03",
+  "discovery": {
+    "path": ".runtime/b17-current-discovery.xml",
+    "sha256": "625ecb8ed2259605f17e8b6629b1758db5b732ddbbe71c7fe86f04af84ac5a6c",
+    "ids": 2539,
+    "duplicate_ids": []
+  },
+  "helper": {
+    "path": ".runtime/b16-regression-inventory.py",
+    "sha256": "d8534546ac9766cfeaf18e6928dc7dda683a0aa68c490e6372682c051c75833d"
+  },
+  "ok": true,
+  "full_report": {
+    "path": "backend/storage/logs/b17-regression-inventory-full.json",
+    "sha256": "79d2148f2f090b31b5e4b52f53c15f6825affd781f7936e7279e0fbc2dfa6447",
+    "bytes": 1781824,
+    "latest_id_counts": {
+      "core": 1925,
+      "full": 2539
+    }
+  },
+  "core": {
+    "discovered": 1925,
+    "broad": {
+      "path": "backend/storage/logs/b14-b17-core-regression-junit.xml",
+      "sha256": "d73ad68c67f51fdd729b7c343096ba45c9beee9e29c0b519ae692f4d411d997d",
+      "tests": 1925,
+      "unique_ids": 1925,
+      "assertions": 16281,
+      "statuses": {
+        "passed": 1925
+      },
+      "declared": {
+        "tests": 1925,
+        "assertions": 16281,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "duplicate_ids": [],
+      "declaration_mismatches": [],
+      "profile": "core"
+    },
+    "targets_in_override_order": [],
+    "unique_covered": 1925,
+    "passed_latest": 1925,
+    "assertions_latest_per_id": 16281,
+    "baseline_nonpassing_retained": [],
+    "missing": [],
+    "remaining_failed": [],
+    "unexpected_broad_ids": [],
+    "unexpected_target_ids": [],
+    "invalid_artifacts": [],
+    "note": "Unique test ID union of a completed broad run and only explicitly selected targets from the same profile. Assertions are counted once using the last selected artifact for each ID; this is not a single enlarged broad run. A full-profile test ID is never used to override a core-profile result.",
+    "ok": true,
+    "overridden_id_count": 0,
+    "baseline_nonpassing_target_overrides": []
+  },
+  "full": {
+    "discovered": 2539,
+    "broad": {
+      "path": "backend/storage/logs/b14-b17-full-regression-instrumented-junit.xml",
+      "sha256": "82ad4b011cf89db1890d288cd9d10f9833f9c88a86be720e18fef24861c570e3",
+      "tests": 2531,
+      "unique_ids": 2531,
+      "assertions": 26021,
+      "statuses": {
+        "passed": 2531
+      },
+      "declared": {
+        "tests": 2531,
+        "assertions": 26021,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "duplicate_ids": [],
+      "declaration_mismatches": [],
+      "profile": "full",
+      "execution_snapshot_note": "Full broad discovered 2531 IDs before final source/test amendments. Latest full-profile targets below cover affected current IDs and 8 new IDs; this inventory is an explicit latest-per-ID union, not a single frozen clean full run. Final pending-guidance message target overrides its two affected IDs."
+    },
+    "targets_in_override_order": [
+      {
+        "path": "backend/storage/logs/b14-b17-legacy-down-final-junit.xml",
+        "sha256": "49fb6f862104dd9287f986913c0d0cad42c0ef746020fffb9b1a8f52a1d820cc",
+        "tests": 45,
+        "unique_ids": 45,
+        "assertions": 371,
+        "statuses": {
+          "passed": 45
+        },
+        "declared": {
+          "tests": 45,
+          "assertions": 371,
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0
+        },
+        "duplicate_ids": [],
+        "declaration_mismatches": [],
+        "profile": "full",
+        "applicable_ids": 45,
+        "out_of_profile_ids": []
+      },
+      {
+        "path": "backend/storage/logs/b14-b17-legacy-repository-final-junit.xml",
+        "sha256": "bceee356234b11dbfe0f7a1671f1b42f4edd740cabe555dc859f72dd1c22b454",
+        "tests": 3,
+        "unique_ids": 3,
+        "assertions": 35,
+        "statuses": {
+          "passed": 3
+        },
+        "declared": {
+          "tests": 3,
+          "assertions": 35,
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0
+        },
+        "duplicate_ids": [],
+        "declaration_mismatches": [],
+        "profile": "full",
+        "applicable_ids": 3,
+        "out_of_profile_ids": []
+      },
+      {
+        "path": "backend/storage/logs/b14-b17-cash-close-final-junit.xml",
+        "sha256": "206a9ba0e46db7d4faa97978ac30c9df605b2e6c98fbede92e64cbfcd4a4e816",
+        "tests": 103,
+        "unique_ids": 103,
+        "assertions": 951,
+        "statuses": {
+          "passed": 103
+        },
+        "declared": {
+          "tests": 103,
+          "assertions": 951,
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0
+        },
+        "duplicate_ids": [],
+        "declaration_mismatches": [],
+        "profile": "full",
+        "applicable_ids": 103,
+        "out_of_profile_ids": []
+      },
+      {
+        "path": "backend/storage/logs/b14-b17-pending-guidance-final-junit.xml",
+        "sha256": "67c5d83070233ad6a4182ca1ea83a815e66459c8ec548d868f5c1e9d3627f74b",
+        "tests": 2,
+        "unique_ids": 2,
+        "assertions": 52,
+        "statuses": {
+          "passed": 2
+        },
+        "declared": {
+          "tests": 2,
+          "assertions": 52,
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0
+        },
+        "duplicate_ids": [],
+        "declaration_mismatches": [],
+        "profile": "full",
+        "applicable_ids": 2,
+        "out_of_profile_ids": []
+      }
+    ],
+    "unique_covered": 2539,
+    "passed_latest": 2539,
+    "assertions_latest_per_id": 26162,
+    "baseline_nonpassing_retained": [],
+    "missing": [],
+    "remaining_failed": [],
+    "unexpected_broad_ids": [],
+    "unexpected_target_ids": [],
+    "invalid_artifacts": [],
+    "note": "Unique test ID union of a completed broad run and only explicitly selected targets from the same profile. Assertions are counted once using the last selected artifact for each ID; this is not a single enlarged broad run. A full-profile test ID is never used to override a core-profile result.",
+    "ok": true,
+    "overridden_id_count": 140,
+    "baseline_nonpassing_target_overrides": []
+  }
+}

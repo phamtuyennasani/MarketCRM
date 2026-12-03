@@ -12,7 +12,10 @@ class BackupDiagnosticsTest extends TestCase
 {
     public function test_private_diagnostics_preserve_failure_context_while_public_metadata_has_no_secret_or_arguments(): void
     {
-        $directory = sys_get_temp_dir().'/marketcrm-diagnostic-'.bin2hex(random_bytes(8));
+        // macOS may expose the OS temp directory through the /var symlink.
+        $temporaryRoot = realpath(sys_get_temp_dir());
+        $this->assertNotFalse($temporaryRoot);
+        $directory = $temporaryRoot.'/marketcrm-diagnostic-'.bin2hex(random_bytes(8));
         BackupPaths::mkdir($directory);
         $name = null;
         $previousSetting = ini_get('zend.exception_ignore_args');

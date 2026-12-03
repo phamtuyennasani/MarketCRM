@@ -1,0 +1,42 @@
+{
+  "status": "SOURCE_TEST_FREEZE",
+  "scope": "B19 warehouse transfer admission in STOCK_ONLY and STOCK_AND_CASH",
+  "files": [
+    {
+      "path": "backend/app/Modules/Transfers/Queries/TransferReturnQuery.php",
+      "sha256": "f6915a740c55c2357944bf90096ed20bc7fd42e7d19b7ad189e7e473d36ab8b2"
+    },
+    {
+      "path": "backend/app/Modules/Transfers/Resources/TransferResource.php",
+      "sha256": "307eb16348ee867b1fdb46e292cd91f5c2b591f839bc168c734b970cb25e4b6a"
+    },
+    {
+      "path": "backend/app/Modules/Transfers/Services/TransferCompensationFacts.php",
+      "sha256": "28b0d6566b78ddbef5a8a6525a7c4aeff2f2095106bfbdb1369ea788ef3747ed"
+    },
+    {
+      "path": "backend/app/Modules/Transfers/Services/TransferCompensationProof.php",
+      "sha256": "ff0026cb5545ef3435563c1a8c57ac93299378577459d5a7989607ae9653efa4"
+    },
+    {
+      "path": "backend/app/Modules/Transfers/Services/TransferLocks.php",
+      "sha256": "0ce8bdd7c9804b2f3a98dc54f894b5168113404256136c5dc1ad99134ef5cdcf"
+    },
+    {
+      "path": "backend/app/Modules/Transfers/Services/TransferReturnPreparation.php",
+      "sha256": "faa8bfc30d2d7b9198ef96f25eca48bff783f8d4badce6a83156da20f10bd012"
+    },
+    {
+      "path": "backend/app/Modules/Transfers/Services/TransferStockProof.php",
+      "sha256": "230e836cf6e4d1c67083bfc16a37c0fc703ed56a92f518b3fc06866be95012ef"
+    },
+    {
+      "path": "backend/tests/Feature/Payments/Transfers/CashTransferTest.php",
+      "sha256": "ef66ad25cfeae3f905bb273eaa11476761d7b96d1c955943a3936d09499e65cb"
+    },
+    {
+      "path": "backend/tests/Feature/Payments/Transfers/CashTransferTestCase.php",
+      "sha256": "5519930ed0bcc2c024feeac5d17c505042d8681c9c8d0ec6d4dcb5eb5cb8085c"
+    }
+  ]
+}

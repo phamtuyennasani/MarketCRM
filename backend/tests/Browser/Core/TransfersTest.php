@@ -173,13 +173,17 @@ class TransfersTest extends SalesBrowserTestCase
     private function chooseSite(Browser $browser, Site $site): void
     {
         $this->ready($browser, 'site-switcher');
-        $browser->select('@site-select', $site->id)->assertSelected('@site-select', $site->id)->keys('@site-select', '{escape}', '{tab}');
+        $browser->select('@site-select', $site->id)->assertSelected('@site-select', $site->id);
+        $this->exitNativeSelect($browser);
         $expected = json_encode($site->id, JSON_THROW_ON_ERROR);
         $browser->waitUntil(<<<JS
             window.Livewire.find(document.querySelector('[dusk="site-switcher"]').getAttribute('wire:id')).siteId === {$expected}
             JS);
         $this->ready($browser, 'site-switcher');
-        $browser->waitForLivewire(fn (Browser $page) => $page->click('@site-confirm')->waitForDialog()->acceptDialog());
+        $browser->waitForLivewire(function (Browser $page): void {
+            $this->nativeClick($page, '@site-confirm');
+            $page->waitForDialog()->acceptDialog();
+        });
         $browser->waitFor('@site-switcher')->assertSelected('@site-select', $site->id);
     }
 

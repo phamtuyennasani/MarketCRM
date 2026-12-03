@@ -4,6 +4,7 @@ namespace App\Livewire\Inventory\Counts;
 
 use App\Livewire\Inventory\Concerns\HandlesStockCommand;
 use App\Livewire\Inventory\Concerns\UploadsStockImages;
+use App\Models\Shift;
 use App\Modules\Inventory\Actions\ApproveStockCount;
 use App\Modules\Inventory\Actions\CancelStockCount;
 use App\Modules\Inventory\Actions\ReturnStockCount;
@@ -219,6 +220,7 @@ class Show extends Component
         $entry = app(StockCountQuery::class)->show(auth()->user(), $this->countId);
 
         return view('livewire.inventory.counts.show', ['entry' => $entry,
+            'cashCloseRequired' => config('crm.schema_profile') === 'full' && Shift::query()->whereKey($this->shiftId)->where('operating_mode', 'STOCK_AND_CASH')->exists(),
             'reasons' => app(StockOperationCatalog::class)->reasons(auth()->user(), $this->siteId)])->layout('layouts::app');
     }
 

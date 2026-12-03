@@ -9,6 +9,8 @@ use Livewire\Attributes\Locked;
 
 abstract class CatalogShow extends CatalogComponent
 {
+    use ReadsCatalogSites;
+
     #[Locked]
     public string $id;
 
@@ -20,15 +22,12 @@ abstract class CatalogShow extends CatalogComponent
     public function render(CatalogAccess $access): View
     {
         $kind = $this->kind();
-        if ($this->waitingForSite()) {
-            return view('livewire.catalog.select-site', ['kind' => $kind])->layout('layouts::app', ['title' => $kind->label()]);
-        }
-        $siteId = $this->siteId();
-        $access->authorizeView($this->actor(), $kind, $siteId);
+        $context = $this->catalogReadContext($access);
+        $siteId = $context['site_id'];
         $record = $kind->model()::query()->findOrFail($this->id);
 
         return view('livewire.catalog.show', ['kind' => $kind, 'entry' => CatalogResource::entry($kind, $record, $siteId),
-            'canManage' => $access->canManage($this->actor(), $kind)])
+            'sites' => $context['sites'], 'readSiteId' => $siteId, 'canManage' => $context['can_manage']])
             ->layout('layouts::app', ['title' => $record->name]);
     }
 }

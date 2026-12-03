@@ -3,6 +3,7 @@
 namespace Tests\Browser\Core;
 
 use App\Models\User;
+use Facebook\WebDriver\Chrome\ChromeDevToolsDriver;
 use Laravel\Dusk\Browser;
 use PHPUnit\Framework\Attributes\Group;
 use Tests\DuskTestCase;
@@ -15,20 +16,30 @@ class BootstrapTest extends DuskTestCase
         $user = User::factory()->create(['name' => 'Nhân viên thử', 'email' => 'browser@example.test']);
 
         $this->browse(function (Browser $browser) use ($user): void {
-            $browser->resize(1280, 800)
-                ->visit('/login')->waitFor('input[name="email"]')->waitForLivewireToLoad()
+            $this->viewport($browser, 1280, 800);
+            $browser->visit('/login')->waitFor('input[name="email"]')->waitForLivewireToLoad()
                 ->type('email', $user->email)->type('password', 'password')
                 ->press('@login-button')->waitForLocation('/crm/dashboard')->waitFor('@dashboard-shell')->waitForLivewireToLoad()
                 ->assertPresent('@dashboard-shell')->assertSee('MarketCRM')
-                ->assertSee('Chưa có dữ liệu')->screenshot('B01-desktop')
-                ->resize(768, 1024)->assertPresent('@dashboard-shell')
-                ->screenshot('B01-tablet');
+                ->assertSee('Chưa có dữ liệu')->screenshot('B01-desktop');
+            $this->viewport($browser, 768, 1024);
+            $browser->assertPresent('@dashboard-shell')->screenshot('B01-tablet');
 
-            $browser->resize(1280, 800);
+            $this->viewport($browser, 1280, 800);
             $this->waitForAccountMenuAfterResize($browser);
-            $browser->click('@account-menu')->waitFor('@logout-button')->press('@logout-button')
+            $this->nativeClick($browser, '@account-menu');
+            $browser->waitFor('@logout-button')->press('@logout-button')
                 ->waitForLocation('/login')->visit('/crm/dashboard')->assertPathIs('/login');
         });
+    }
+
+    private function viewport(Browser $browser, int $width, int $height): void
+    {
+        (new ChromeDevToolsDriver($browser->driver))->execute('Emulation.setDeviceMetricsOverride', [
+            'width' => $width, 'height' => $height, 'deviceScaleFactor' => 1, 'mobile' => false,
+        ]);
+        $browser->waitUntil('window.innerWidth === '.$width.' && window.innerHeight === '.$height);
+        $this->assertSame([$width, $height], $browser->script('return [window.innerWidth, window.innerHeight];')[0]);
     }
 
     private function waitForAccountMenuAfterResize(Browser $browser): void

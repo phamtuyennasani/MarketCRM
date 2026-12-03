@@ -24,6 +24,13 @@ final class CashAccess
         $this->access->authorize($actor, $permission, $siteId);
     }
 
+    /** @param list<string> $siteIds */
+    public function authorizeSites(User $actor, string $permission, array $siteIds): void
+    {
+        $this->runtime->assertFull();
+        $this->access->authorizeSites($actor, $permission, $siteIds);
+    }
+
     public function result(User $actor, string $siteId, string $writePermission): void
     {
         $this->runtime->assertFull();

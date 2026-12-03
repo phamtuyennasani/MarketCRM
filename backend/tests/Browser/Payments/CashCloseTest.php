@@ -1,0 +1,208 @@
+<?php
+
+namespace Tests\Browser\Payments;
+
+use App\Models\CashCount;
+use App\Models\CashFundMovement;
+use App\Models\CashHandoverLine;
+use App\Models\CashSource;
+use App\Models\Shift;
+use App\Models\StockCount;
+use App\Models\User;
+use App\Modules\Inventory\StockCountCommands;
+use App\Modules\Payments\CashClose\Actions\CreateCashFundMovement;
+use App\Modules\Payments\CashClose\Actions\CreateCashHandover;
+use App\Modules\Payments\CashClose\Actions\PreviewCashFundMovement;
+use App\Modules\Payments\CashClose\Actions\SendCashHandover;
+use Facebook\WebDriver\Chrome\ChromeDevToolsDriver;
+use Facebook\WebDriver\Remote\DriverCommand;
+use Facebook\WebDriver\WebDriverKeys;
+use Laravel\Dusk\Browser;
+use PHPUnit\Framework\Attributes\Group;
+use Tests\Browser\Support\SettlementCorrectionsBrowserTestCase;
+
+/** Real commands; the inherited B19 activation fixture is test-only admission, never a public activation claim. */
+#[Group('crm-b17')]
+class CashCloseTest extends SettlementCorrectionsBrowserTestCase
+{
+    public function test_native_paired_count_difference_close_and_same_keeper_partial_handover(): void
+    {
+        $shift = Shift::query()->whereKey($this->shiftId)->firstOrFail();
+        $begun = app(StockCountCommands::class)->begin($this->actor, 'web-b17-begin', [
+            'site_id' => $this->site->id, 'expected_shift_id' => $shift->id, 'version' => $shift->version]);
+        $count = CashCount::query()->whereKey($begun['cash_count_id'])->firstOrFail();
+        $stock = StockCount::query()->whereKey($count->stock_count_id)->firstOrFail();
+        $lines = $stock->lines()->orderBy('line_no')->get()->map(fn ($line) => ['id' => $line->id, 'actual_qty' => $line->book_qty, 'new_waste_qty' => '0'])->all();
+        app(StockCountCommands::class)->change($this->actor, $stock->id, 'web-b17-stock-save', ['version' => $stock->version, 'lines' => $lines], 'save');
+        app(StockCountCommands::class)->change($this->actor, $stock->id, 'web-b17-stock-submit', ['version' => $stock->fresh()->version], 'submit');
+        app(StockCountCommands::class)->change($this->actor, $stock->id, 'web-b17-stock-approve', ['version' => $stock->fresh()->version], 'approve');
+        $this->browse(function (Browser $browser) use ($count): void {
+            $this->loginAt($browser, $this->actor);
+            $browser->visit('/crm/cash-counts/'.$count->id.'/save');
+            $this->ready($browser, 'cash-count-form');
+            $this->nativeInput($browser, '@cash-count-counted', '290000');
+            $this->nativeInput($browser, '@cash-count-reason', 'Đã đếm thực tế290000, thiếu10000 so với quỹ sổ300000.');
+            $this->reviewAndPost($browser, '@cash-count-review');
+            foreach (['submit', 'approve'] as $verb) {
+                $browser->visit('/crm/cash-counts/'.$count->id.'/'.$verb);
+                $this->ready($browser, 'cash-count-form');
+                $this->reviewAndPost($browser, '@cash-count-review');
+            }
+            $browser->visit('/crm/cash-counts/'.$count->id)->waitFor('@cash-count-show')
+                ->assertSeeIn('@cash-count-expected', '300000')->assertSeeIn('@cash-count-actual', '290000')
+                ->assertSeeIn('@cash-count-difference', '-10000');
+            $this->viewport($browser, 1440, 900, 'B17-count-approved-difference-1440x900');
+            $browser->visit('/crm/cash-counts/'.$count->id.'/close');
+            $this->ready($browser, 'cash-count-form');
+            $this->reviewAndPost($browser, '@cash-count-review');
+            $this->assertSame('POSTED', $count->fresh()->status);
+            $this->assertSame('300000', $this->cash->fresh()->posted_balance);
+            $created = app(CreateCashHandover::class)->handle($this->actor, 'web-b17-handover-create', [
+                'cash_count_id' => $count->id, 'expected_version' => $count->fresh()->version]);
+            app(SendCashHandover::class)->handle($this->actor, 'web-b17-handover-send', ['handover_id' => $created['document_id'], 'expected_version' => 1,
+                'lines' => [['destination_type' => 'NEXT_SHIFT', 'recipient_id' => $this->actor->id, 'amount' => '290000']]]);
+            $line = CashHandoverLine::query()->where('handover_id', $created['document_id'])->sole();
+            $browser->visit('/crm/cash-handover-lines/'.$line->id.'/receive');
+            $this->ready($browser, 'cash-handover-line-form');
+            $this->nativeInput($browser, '@cash-handover-line-amount', '200000');
+            $browser->waitForLivewire(fn (Browser $page) => $page->check('@cash-handover-same-keeper'));
+            $this->nativeInput($browser, '@cash-handover-evidence', 'Cùng người giữ đã đếm lại và xác nhận chuyển200000 sang trách nhiệm ca sau.');
+            $this->reviewAndPost($browser, '@cash-handover-line-review');
+            $this->assertSame(['200000', '90000'], [$line->fresh()->accepted_amount, $line->fresh()->outstanding_amount]);
+            $this->assertSame('200000', CashSource::query()->where('source_kind', 'HANDOVER_RECEIPT')->sole()->confirmed_amount);
+            $browser->visit('/crm/cash-handovers/'.$created['document_id'])->waitFor('@cash-handover-show')->assertSee('Chưa sử dụng');
+            $this->viewport($browser, 768, 1024, 'B17-partial-handover-768x1024');
+        });
+    }
+
+    public function test_native_recipient_partial_remittance_lost_response_same_key_lookup_and_verified_non_delivery_cancel(): void
+    {
+        $receiver = $this->salesActor('Quản lý thực nhận quỹ');
+        $movement = $this->createMovement($receiver, '200000', 'web-b17-remittance');
+        $this->browse(function (Browser $browser) use ($receiver, $movement): void {
+            $this->loginAt($browser, $receiver);
+            $browser->visit('/crm/cash-fund-movements/'.$movement->id.'/confirm');
+            $this->ready($browser, 'cash-remittance-decision');
+            $browser->assertSeeIn('@cash-remittance-decision-giver', $this->actor->name)
+                ->assertSeeIn('@cash-remittance-decision-recipient', $receiver->name);
+            $this->nativeInput($browser, '@cash-remittance-actual', '150000');
+            $browser->waitForLivewire(fn (Browser $page) => $page->check('@cash-remittance-remainder'));
+            $this->nativeInput($browser, '@cash-remittance-decision-reason', 'Tôi đã thực nhận150000, đã xác minh50000 còn lại chưa giao.');
+            $browser->waitForLivewire(fn (Browser $page) => $page->click('@cash-remittance-decision-review'))->waitFor('@cash-command-confirm');
+            $before = $this->commandState($browser);
+            $browser->script(<<<'JS'
+                const originalFetch = window.fetch.bind(window);
+                window.__cashCloseLostResponse = null;
+                window.fetch = async (input, options) => {
+                    let request;
+                    try { request = JSON.parse(options?.body ?? '{}'); } catch {}
+                    if (!request?.components?.some(c => c.calls?.some(call => call.method === 'post'))) return originalFetch(input, options);
+                    window.fetch = originalFetch;
+                    const response = await originalFetch(input, options);
+                    const body = await response.clone().text();
+                    window.__cashCloseLostResponse = {status: response.status, bodyReceived: body.length > 0};
+                    throw new TypeError('Injected loss after actual remittance confirmation.');
+                };
+                JS);
+            $browser->click('@cash-command-confirm')->waitUntil('window.__cashCloseLostResponse?.status === 200 && window.__cashCloseLostResponse.bodyReceived')
+                ->waitFor('@financial-command-lookup')->waitUntil('document.querySelector(\'[dusk="financial-command-content"]\').inert');
+            $this->assertSame($before, $this->commandState($browser));
+            $this->assertSame('150000', $movement->fresh()->actual_amount);
+            $this->assertSame('150000', $this->cash->fresh()->posted_balance);
+            $this->viewport($browser, 1440, 900, 'B17-remittance-response-loss-1440x900');
+            $browser->waitForLivewire(fn (Browser $page) => $page->click('@financial-command-lookup'))->waitFor('@cash-command-result');
+            $this->assertSame($before['requestKey'], $this->commandState($browser)['requestKey']);
+            $browser->visit('/crm/cash-fund-movements/'.$movement->id)->waitFor('@cash-remittance-show')->assertSee('150000');
+            $this->viewport($browser, 768, 1024, 'B17-remittance-actual-768x1024');
+            $cancel = $this->createMovement($receiver, '50000', 'web-b17-cancel');
+            $browser->visit('/crm/cash-fund-movements/'.$cancel->id.'/cancel');
+            $this->ready($browser, 'cash-remittance-decision');
+            $browser->assertSeeIn('@cash-remittance-decision-giver', $this->actor->name)
+                ->assertSeeIn('@cash-remittance-decision-recipient', $receiver->name);
+            $browser->waitForLivewire(fn (Browser $page) => $page->check('@cash-remittance-undelivered'));
+            $this->nativeInput($browser, '@cash-remittance-decision-reason', 'Đã đối chiếu người giao và nhận, xác nhận toàn bộ50000 chưa giao.');
+            $this->reviewAndPost($browser, '@cash-remittance-decision-review');
+            $this->assertSame('CANCELLED', $cancel->fresh()->status);
+            $this->assertSame('150000', $this->cash->fresh()->posted_balance);
+        });
+    }
+
+    private function createMovement(User $receiver, string $amount, string $key): CashFundMovement
+    {
+        $input = ['schema' => 1, 'site_id' => $this->site->id, 'cash_session_id' => $this->cash->id,
+            'expected_shift_id' => $this->shiftId, 'expected_cash_version' => $this->cash->fresh()->version,
+            'recipient_id' => $receiver->id, 'amount' => $amount, 'reason' => 'Nộp tiền mặt thực tế đã đối chiếu cho quản lý.'];
+        $token = app(PreviewCashFundMovement::class)->handle($this->actor, $input)['preview_token'];
+        $result = app(CreateCashFundMovement::class)->handle($this->actor, $key, [...$input, 'preview_token' => $token]);
+
+        return CashFundMovement::query()->whereKey($result['document_id'])->firstOrFail();
+    }
+
+    private function loginAt(Browser $browser, User $actor): void
+    {
+        $this->activateBrowser($browser);
+        $browser->resize(1440, 900)->visit('/login');
+        $this->ready($browser, 'login-button');
+        $browser->type('email', $actor->email)->assertInputValue('email', $actor->email)
+            ->type('password', 'password')->assertInputValue('password', 'password')->click('@login-button')->waitForLocation('/crm/dashboard');
+        $this->ready($browser, 'site-switcher');
+        $browser->assertSelected('@site-select', $this->site->id);
+    }
+
+    private function nativeInput(Browser $browser, string $selector, string $value): void
+    {
+        $this->nativeClick($browser, $selector);
+        $css = json_encode('[dusk="'.substr($selector, 1).'"]', JSON_THROW_ON_ERROR);
+        $browser->waitUntil('document.activeElement === document.querySelector('.$css.')');
+        $platform = strtolower((string) $browser->driver->getCapabilities()->getCapability('platformName'));
+        // Element SendKeys can return without any keyboard event in pinned CfT
+        // despite the correct focused, enabled node. Use the W3C keyboard input
+        // source throughout; every key is released, with no DOM value mutation.
+        $modifier = str_contains($platform, 'mac') ? WebDriverKeys::META : WebDriverKeys::CONTROL;
+        $keys = [
+            ['type' => 'keyDown', 'value' => $modifier],
+            ['type' => 'keyDown', 'value' => 'a'],
+            ['type' => 'keyUp', 'value' => 'a'],
+            ['type' => 'keyUp', 'value' => $modifier],
+            ['type' => 'keyDown', 'value' => WebDriverKeys::BACKSPACE],
+            ['type' => 'keyUp', 'value' => WebDriverKeys::BACKSPACE],
+        ];
+        foreach (mb_str_split($value) as $character) {
+            $keys[] = ['type' => 'keyDown', 'value' => $character];
+            $keys[] = ['type' => 'keyUp', 'value' => $character];
+        }
+        $browser->driver->execute(DriverCommand::ACTIONS, ['actions' => [
+            ['type' => 'key', 'id' => 'b17-native-keyboard', 'actions' => $keys],
+        ]]);
+        $browser->assertInputValue($selector, $value);
+        if (getenv('DUSK_INPUT_DIAGNOSTICS')) {
+            $target = json_encode(substr($selector, 1), JSON_THROW_ON_ERROR);
+            $this->assertTrue($browser->script('return window.__crmInputDiagnostics().events.some(e => e.kind === "event" && e.type === "input" && e.trusted && e.target?.dusk === '.$target.');')[0]);
+        }
+    }
+
+    private function reviewAndPost(Browser $browser, string $button): void
+    {
+        $browser->waitForLivewire(fn (Browser $page) => $page->click($button))->waitFor('@cash-command-confirm')
+            ->waitForLivewire(fn (Browser $page) => $page->click('@cash-command-confirm'))->waitFor('@cash-command-result');
+    }
+
+    /** @return array<string,mixed> */
+    private function commandState(Browser $browser): array
+    {
+        return $browser->script(<<<'JS'
+            const root = document.querySelector('[dusk="cash-remittance-decision"]');
+            const component = window.Livewire.find(root.getAttribute('wire:id'));
+            return {requestKey: component.requestKey, confirmedInput: component.confirmedInput, form: component.form, preview: component.preview};
+            JS)[0];
+    }
+
+    private function viewport(Browser $browser, int $width, int $height, string $image): void
+    {
+        (new ChromeDevToolsDriver($browser->driver))->execute('Emulation.setDeviceMetricsOverride', ['width' => $width, 'height' => $height, 'deviceScaleFactor' => 1, 'mobile' => false]);
+        $browser->waitUntil('window.innerWidth === '.$width.' && window.innerHeight === '.$height);
+        $browser->driver->executeAsyncScript('const done = arguments[arguments.length - 1]; requestAnimationFrame(() => requestAnimationFrame(done));');
+        $this->assertTrue($browser->script('return document.documentElement.scrollWidth <= window.innerWidth + 2;')[0]);
+        $browser->screenshot($image);
+    }
+}

@@ -4,6 +4,7 @@
             <div><h1 class="text-3xl font-semibold tracking-tight">Tổng quan kinh doanh</h1><p class="mt-2 text-sm text-zinc-500">Nắm nhanh doanh thu, lượng hàng và tình hình tồn kho.</p></div>
             @if($report)<p class="pt-1 text-sm text-zinc-500">Dữ liệu đến <time class="font-medium text-zinc-700 dark:text-zinc-300">{{ \Carbon\CarbonImmutable::parse($report['as_of'])->setTimezone(config('crm.business_timezone'))->format('H:i · d/m/Y') }}</time></p>@endif
         </header>
+        <x-crm.report-site-filter :sites="$sites" :selected-sites="$siteIds" :show-multiple="false" />
         @php($extraFilterCount = count(array_filter([$productId, $lotId, $condition, $supplierId, $customerId, $sellerId, $fromAt, $asOf, $costAsOf, !$includeCosts])))
         <details class="crm-dashboard-filters">
             <summary><span class="flex items-center gap-2 font-medium"><flux:icon.adjustments-horizontal class="size-4" />Bộ lọc báo cáo</span><span class="text-zinc-500">{{ count($siteIds) }} điểm bán · {{ $periodId ? ($periods->firstWhere('id', $periodId)?->label ?? 'Kỳ đã chọn') : (($fromPeriodId || $toPeriodId) ? 'Khoảng kỳ đã chọn' : 'Tất cả kỳ') }}
@@ -20,11 +21,7 @@
     </nav>
     @endif
     <form wire:submit="applyFilters" class="space-y-4 rounded-lg border border-zinc-200 p-4 dark:border-zinc-800">
-        <fieldset><legend class="mb-2 text-sm font-medium">Điểm bán</legend><div class="flex flex-wrap gap-4">
-            @foreach($sites as $site)
-                <label class="flex items-center gap-2 text-sm"><input type="checkbox" wire:model="siteIds" value="{{ $site->id }}" />{{ $site->code }} · {{ $site->name }}</label>
-            @endforeach
-        </div></fieldset>
+        <x-crm.report-site-filter :sites="$sites" :selected-sites="$siteIds" :show-quick="$kind !== 'dashboard'" />
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             @if(in_array($kind, ['dashboard','sales','costs'], true))
                 <label class="text-sm">Kỳ ca<select wire:model="periodId" dusk="report-period" class="mt-1 block w-full rounded-md border border-zinc-300 bg-transparent px-3 py-2 dark:border-zinc-700"><option value="">Tất cả / khoảng kỳ</option>@foreach($periods as $period)<option value="{{ $period->id }}">{{ $period->label }}</option>@endforeach</select></label>

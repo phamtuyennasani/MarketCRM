@@ -14,6 +14,7 @@ use App\Models\User;
 use App\Modules\Cash\Actions\ConfirmCashSource;
 use App\Modules\Shifts\ShiftCommands;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 use Livewire\Livewire;
 use Tests\Support\AuthenticatesApiDevice;
 use Tests\Support\CashOpeningCommand;
@@ -125,13 +126,18 @@ class FinanceSurfacesTest extends OpeningTestCase
         $this->get('/crm/customer-accounts')->assertForbidden();
     }
 
-    public function test_full_public_shift_open_respects_freeze_and_does_not_expose_cash_activation_early(): void
+    public function test_full_public_shift_open_respects_freeze_and_requires_explicit_cash_opening_after_activation(): void
     {
         $this->frozen();
         $this->domain('PAYMENTS_LEGACY_FROZEN', fn () => app(ShiftCommands::class)->open($this->actor, 'frozen-public', ['site_id' => $this->site->id, 'business_period_id' => $this->batch->legacy_business_period_id]));
         $this->activateFixture();
         $before = DB::table('shifts')->count();
-        $this->domain('PAYMENTS_ACTIVATION_PENDING', fn () => app(ShiftCommands::class)->open($this->actor, 'active-public', ['site_id' => $this->site->id, 'business_period_id' => $this->batch->effective_business_period_id]));
+        try {
+            app(ShiftCommands::class)->open($this->actor, 'active-public', ['site_id' => $this->site->id, 'business_period_id' => $this->batch->effective_business_period_id]);
+            $this->fail('Ca có quỹ cần thông tin mở quỹ tường minh.');
+        } catch (ValidationException $error) {
+            $this->assertArrayHasKey('opening', $error->errors());
+        }
         $this->assertSame($before, DB::table('shifts')->count());
         $this->assertSame(0, CashSession::count());
     }

@@ -1,0 +1,198 @@
+{
+  "status": "PASS",
+  "environment": {
+    "mysql_version": "9.6.0",
+    "native_foreign_keys": 1,
+    "foreign_key_checks": 1,
+    "database_name": "crm96_b14_ui_test",
+    "profile": "full",
+    "payments_enabled": "test_process_only",
+    "php_version": "8.4.27",
+    "browser": "Chrome for Testing 157.0.8103.78",
+    "driver": "ChromeDriver 157.0.8103.78"
+  },
+  "api_query_livewire": {
+    "tests": 25,
+    "assertions": 603,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": "22.919371",
+    "junit": "backend/storage/logs/b14-ui-final-junit.xml",
+    "sha256": "e683fb93051731b1d3530f61d7f48262645572031aa34b2247ec7ac0ad7dec13",
+    "exit_code": 0
+  },
+  "native_browser": {
+    "tests": 4,
+    "assertions": 138,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": "35.085856",
+    "junit": "backend/storage/logs/b14-native-junit.xml",
+    "sha256": "e41a7e80368a147406e02ef7bbda102009b0b0ff69f5fc754b442e02b27ecb97",
+    "exit_code": 0
+  },
+  "sources": [
+    {
+      "file": "backend/app/Http/Controllers/Api/V1/Payments/DebtCollectionsController.php",
+      "sha256": "7bf188c6a1ca581deb4f9e5cb4c9235949a0fb7bb99bdefc372cf003beaa2edd"
+    },
+    {
+      "file": "backend/app/Http/Controllers/Api/V1/Payments/PaymentReceiptsController.php",
+      "sha256": "1ae0ac1b17461e4ba363007a36a1da6fbabb0cdf74c397b1faacecbed0f9cde6"
+    },
+    {
+      "file": "backend/app/Livewire/DebtCollections/Form.php",
+      "sha256": "b8a88a189e12889645882193681167a6c1df911189be19be8051b1c39f5df31b"
+    },
+    {
+      "file": "backend/app/Livewire/PaymentReceipts/Index.php",
+      "sha256": "19a28658bf25751b9d157c06f49a04433cda3d10030d82873ad13bdb70d44df4"
+    },
+    {
+      "file": "backend/app/Livewire/PaymentReceipts/Show.php",
+      "sha256": "6c2811f2d013550d6320f595fb840f08e27331d57d0fba63b1ee79b320d0ee0a"
+    },
+    {
+      "file": "backend/app/Livewire/Payments/FinancialCommandForm.php",
+      "sha256": "dcf905a81447b3cd774c886f493b942273b9bf6d32f53f775e8ff4e6b0726eb7"
+    },
+    {
+      "file": "backend/app/Livewire/Sales/Create.php",
+      "sha256": "68a27976b449c764b5158ed8ca0b5bd7ae0d3f6ea161bb63c1266e7002dc23e0"
+    },
+    {
+      "file": "backend/app/Modules/Payments/Queries/PaymentReceiptQuery.php",
+      "sha256": "b0436f71aafd29ac47acc2cb3e68d01954bdb64fda28e46247fcb7f00981af04"
+    },
+    {
+      "file": "backend/app/Modules/Sales/Resources/SaleResource.php",
+      "sha256": "e96c91d785bb82754541a88395e4f529d90f5206e11564208b6cedeeaaee5bd0"
+    },
+    {
+      "file": "backend/resources/views/components/crm/financial-command.blade.php",
+      "sha256": "9541fa154c63be879905b06d64a1e633674b1ec89e207c7ce7311fcd32a5af59"
+    },
+    {
+      "file": "backend/resources/views/components/crm/navigation.blade.php",
+      "sha256": "fb284c16c7e0078acc806d22f57591d930f7977c224d19d3d1e5a10a9bfa2e31"
+    },
+    {
+      "file": "backend/resources/views/livewire/cash-sessions/show.blade.php",
+      "sha256": "33a3953719fb8ac2eaf9aa8cd20c357d73b59b1147b8d3dfaffd8e98b611d40f"
+    },
+    {
+      "file": "backend/resources/views/livewire/cash-sessions/sources.blade.php",
+      "sha256": "7002ec4307ede8ecdd36c3c6cb40ebe65748e3a958ff90f900b7cd73a3050ece"
+    },
+    {
+      "file": "backend/resources/views/livewire/debt-collections/form.blade.php",
+      "sha256": "8ab38e4e6fac8785fca1a1380a2e8dbb798a28fdec87e6114eb8e1804dbfe769"
+    },
+    {
+      "file": "backend/resources/views/livewire/opening-receivables/form.blade.php",
+      "sha256": "aa110f769350849086b7aef23da4e26e7fb3a891a62e51cec8c84fa01c8b6880"
+    },
+    {
+      "file": "backend/resources/views/livewire/payment-receipts/index.blade.php",
+      "sha256": "fc83d05ab5d3f2df5df10fec7909224a5c014bbe46fc6290e920aae099c1aed9"
+    },
+    {
+      "file": "backend/resources/views/livewire/payment-receipts/show.blade.php",
+      "sha256": "5eff732faf3711bf6aff57ee44576138c65abd9a4301094f7b2af200752438aa"
+    },
+    {
+      "file": "backend/resources/views/livewire/payments/confirmation.blade.php",
+      "sha256": "10c0edb07bb7e2fde82dc4570a539eb42efa3665d8565e8f84f194b0d9c82794"
+    },
+    {
+      "file": "backend/resources/views/livewire/sales/create.blade.php",
+      "sha256": "ffaa9b21ff84760106ba1cfdb7e11058df66887b43025012fb3bbd4444a4ef7f"
+    },
+    {
+      "file": "backend/resources/views/livewire/sales/show.blade.php",
+      "sha256": "bda0c5ce17170024f20e2e0e0f3522f4845b6e86db91e53df0dc40e597a1ca9c"
+    },
+    {
+      "file": "backend/routes/payments-api.php",
+      "sha256": "bcf38567dfb1d135e237b8e960b26a0d0f22f1aaff627aded8e6f99fb962d91f"
+    },
+    {
+      "file": "backend/routes/payments-crm.php",
+      "sha256": "00a50d422361a5ef9369fe5f06c614118e2286113a84b7c73c94c0d4bc75cee7"
+    },
+    {
+      "file": "backend/tests/Feature/Payments/Checkout/ApiTest.php",
+      "sha256": "c985ee11c44b49fad0ff96a291b0214c3f84cbae6578a7b8403052932bac06f9"
+    },
+    {
+      "file": "backend/tests/Feature/Payments/Checkout/CheckoutApiTestCase.php",
+      "sha256": "15eb3c41e0a1532dc28621aa805cdc35c07b0cacbf6d35021f6e3858c0d97ca0"
+    },
+    {
+      "file": "backend/tests/Feature/Payments/Checkout/QueryTest.php",
+      "sha256": "cda23f42a3ac7d62a3b6a3c48a73314e279d365b4d5eea25d7d850ed9c4ef09d"
+    },
+    {
+      "file": "backend/tests/Feature/Payments/Checkout/UiTest.php",
+      "sha256": "bcd25aaa333e6ff484763bfde2d08e92c08c164e74aab995dde758bb25061e5c"
+    },
+    {
+      "file": "backend/tests/Browser/Payments/CheckoutTest.php",
+      "sha256": "e73b4a409c9b03904f40bd2edff2c855ac893f25fa4a5c7ddaf197c3fdb4baef"
+    }
+  ],
+  "images": [
+    {
+      "file": "assets/B14-20261203-mysql96-cft157-checkout-partial-review-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "d295a1f7c0650aafb983a72937f6e7aede3db55da16f665bb35b2e0097fe9921"
+    },
+    {
+      "file": "assets/B14-20261203-mysql96-cft157-collection-lost-response-1280x800.png",
+      "width": 1280,
+      "height": 800,
+      "sha256": "2efbc850e5b9f54a4ec35d34e28f21442d4eaea1a8d1f841ae070ec286ff3687"
+    },
+    {
+      "file": "assets/B14-20261203-mysql96-cft157-collection-receipt-768x1024.png",
+      "width": 768,
+      "height": 1024,
+      "sha256": "b07f0e1986f97f67858ae6bb6b4c492f9d2be2fc2ee6e3da263580a4aed177e6"
+    },
+    {
+      "file": "assets/B14-20261203-mysql96-cft157-collection-stale-new-review-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "6f087511a50ee8a7bffc4e7894f1effbda42d5dd4412d92f75e2594a8c685d1e"
+    },
+    {
+      "file": "assets/B14-20261203-mysql96-cft157-retail-paid-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "f69db37c9e47fbd1ad7fa518815c4f1760bd85a6f23714d58002ae4e429a6a81"
+    },
+    {
+      "file": "assets/B14-20261203-mysql96-cft157-sale-snapshot-after-collection-768x1024.png",
+      "width": 768,
+      "height": 1024,
+      "sha256": "5cb14e34591256bd0c6c68ec88cda7ebc89c3f7869e86d671c956a147114de79"
+    },
+    {
+      "file": "assets/B14-20261203-mysql96-cft157-zero-collection-no-confirm-768x1024.png",
+      "width": 768,
+      "height": 1024,
+      "sha256": "f6a55e5a91bb20b75e1e676256934f84676e6bf030ea76d41244d25c47eb753a"
+    }
+  ],
+  "screenshots_visual_qa": "ALL_7_VIEWED",
+  "ports_released": [
+    8014,
+    9515
+  ],
+  "input": "NATIVE_WEBDRIVER",
+  "viewport": "CDP_CSS_METRICS_1440x900_1280x800_768x1024",
+  "initial_failures_retained": true
+}

@@ -48,6 +48,12 @@
     }
 }
 
+[data-crm-navigation] [data-crm-navigation-pending] {
+    color: var(--color-accent-content);
+    background-color: color-mix(in srgb, var(--color-accent-content) 9%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-accent-content) 55%, transparent);
+}
+
 [data-flux-field]:not(ui-radio, ui-checkbox) {
     @apply grid gap-2;
 }

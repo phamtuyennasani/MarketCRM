@@ -1,11 +1,44 @@
 <?php
 
+use App\Http\Controllers\Api\V1\Payments\CashCloseController;
 use App\Http\Controllers\Api\V1\Payments\CashController;
 use App\Http\Controllers\Api\V1\Payments\CustomerAccountsController;
+use App\Http\Controllers\Api\V1\Payments\CutoversController;
+use App\Http\Controllers\Api\V1\Payments\DebtCollectionsController;
+use App\Http\Controllers\Api\V1\Payments\PaymentReceiptsController;
+use App\Http\Controllers\Api\V1\Payments\RefundsController;
+use App\Http\Controllers\Api\V1\Payments\SettlementCorrectionsController;
+use App\Http\Controllers\Api\V1\Reports\FinancialReportsController;
+use App\Modules\Reporting\Financial\Data\FinancialReportKinds;
 use Illuminate\Support\Facades\Route;
 
 if (config('crm.schema_profile') === 'full') {
     Route::middleware(['auth:sanctum', 'active', 'auth.device'])->group(function (): void {
+        Route::get('/receivable-cutovers', [CutoversController::class, 'index'])->name('payments.cutovers.index');
+        Route::post('/receivable-cutovers', [CutoversController::class, 'prepare'])->name('payments.cutovers.prepare');
+        Route::get('/receivable-cutovers/{batch}', [CutoversController::class, 'show'])->whereUuid('batch')->name('payments.cutovers.show');
+        Route::post('/receivable-cutovers/{batch}/freeze', [CutoversController::class, 'freeze'])->whereUuid('batch')->name('payments.cutovers.freeze');
+        Route::post('/receivable-cutovers/{batch}/activate', [CutoversController::class, 'activate'])->whereUuid('batch')->name('payments.cutovers.activate');
+        Route::get('/reports/payments/exports/{export}', [FinancialReportsController::class, 'download'])->whereUuid('export')->name('reports.payments.exports.download');
+        Route::get('/reports/payments/{kind}', [FinancialReportsController::class, 'show'])->whereIn('kind', array_keys(FinancialReportKinds::SLUGS))->name('reports.payments.show');
+        Route::post('/reports/payments/{kind}/exports', [FinancialReportsController::class, 'export'])->whereIn('kind', array_keys(FinancialReportKinds::SLUGS))->name('reports.payments.exports.store');
+        Route::get('/cash-counts', [CashCloseController::class, 'counts'])->name('payments.cash-counts.index');
+        Route::get('/cash-counts/{count}', [CashCloseController::class, 'count'])->whereUuid('count')->name('payments.cash-counts.show');
+        Route::get('/shifts/{shift}/cash-count', [CashCloseController::class, 'shiftCount'])->whereUuid('shift')->name('payments.cash-counts.shift');
+        Route::post('/cash-counts/{count}/{verb}', [CashCloseController::class, 'countTransition'])->whereUuid('count')->whereIn('verb', ['save', 'submit', 'return', 'approve'])->name('payments.cash-counts.transition');
+        Route::get('/cash-handovers', [CashCloseController::class, 'handovers'])->name('payments.cash-handovers.index');
+        Route::get('/cash-handovers/{handover}', [CashCloseController::class, 'handover'])->whereUuid('handover')->name('payments.cash-handovers.show');
+        Route::get('/cash-handover-lines/{line}', [CashCloseController::class, 'handoverLine'])->whereUuid('line')->name('payments.cash-handovers.line');
+        Route::post('/cash-counts/{count}/handover', [CashCloseController::class, 'createHandover'])->whereUuid('count')->name('payments.cash-handovers.create');
+        Route::post('/cash-handovers/{handover}/{verb}', [CashCloseController::class, 'handoverTransition'])->whereUuid('handover')->whereIn('verb', ['save', 'send'])->name('payments.cash-handovers.transition');
+        Route::post('/cash-handover-lines/{line}/{verb}', [CashCloseController::class, 'lineTransition'])->whereUuid('line')->whereIn('verb', ['release', 'receive', 'dispute', 'resolve'])->name('payments.cash-handovers.line-transition');
+        Route::get('/cash-fund-movements', [CashCloseController::class, 'movements'])->name('payments.cash-fund-movements.index');
+        Route::get('/cash-fund-movements/{movement}', [CashCloseController::class, 'movement'])->whereUuid('movement')->name('payments.cash-fund-movements.show');
+        Route::post('/cash-sessions/{session}/fund-movements/preview', [CashCloseController::class, 'previewMovement'])->whereUuid('session')->name('payments.cash-fund-movements.preview');
+        Route::post('/cash-sessions/{session}/fund-movements', [CashCloseController::class, 'createMovement'])->whereUuid('session')->name('payments.cash-fund-movements.create');
+        Route::post('/cash-fund-movements/{movement}/confirm-preview', [CashCloseController::class, 'previewMovementConfirmation'])->whereUuid('movement')->name('payments.cash-fund-movements.confirm-preview');
+        Route::post('/cash-fund-movements/{movement}/confirm', [CashCloseController::class, 'confirmMovement'])->whereUuid('movement')->name('payments.cash-fund-movements.confirm');
+        Route::post('/cash-fund-movements/{movement}/cancel', [CashCloseController::class, 'cancelMovement'])->whereUuid('movement')->name('payments.cash-fund-movements.cancel');
         Route::get('/customer-accounts', [CustomerAccountsController::class, 'index'])->name('payments.accounts.index');
         Route::get('/customer-accounts/{account}', [CustomerAccountsController::class, 'show'])->whereUuid('account')->name('payments.accounts.show');
         Route::get('/customers/{customer}/opening-receivable', [CustomerAccountsController::class, 'openingContext'])->whereUuid('customer')->name('payments.opening.context');
@@ -17,5 +50,34 @@ if (config('crm.schema_profile') === 'full') {
         Route::get('/cash-sessions', [CashController::class, 'sessions'])->name('payments.cash-sessions.index');
         Route::get('/cash-sessions/{session}', [CashController::class, 'session'])->whereUuid('session')->name('payments.cash-sessions.show');
         Route::post('/cash-sessions/fund', [CashController::class, 'fund'])->name('payments.cash-sessions.fund');
+        Route::post('/debt-collections/preview', [DebtCollectionsController::class, 'preview'])->name('payments.debt-collections.preview');
+        Route::post('/debt-collections', [DebtCollectionsController::class, 'store'])->name('payments.debt-collections.post');
+        Route::get('/payment-receipts', [PaymentReceiptsController::class, 'index'])->name('payments.receipts.index');
+        Route::get('/payment-receipts/{receipt}', [PaymentReceiptsController::class, 'show'])->whereUuid('receipt')->name('payments.receipts.show');
+        Route::get('/payment-receipts/{receipt}/settlement-state', [SettlementCorrectionsController::class, 'receipt'])->whereUuid('receipt')->name('payments.receipts.settlement');
+        Route::post('/payment-receipts/{receipt}/corrections/preview', [SettlementCorrectionsController::class, 'previewAmount'])->whereUuid('receipt')->name('payments.corrections.preview');
+        Route::post('/payment-receipts/{receipt}/corrections', [SettlementCorrectionsController::class, 'storeAmount'])->whereUuid('receipt')->name('payments.corrections.create');
+        Route::post('/payment-receipts/{receipt}/customer-corrections/preview', [SettlementCorrectionsController::class, 'previewCustomer'])->whereUuid('receipt')->name('payments.customer-corrections.preview');
+        Route::post('/payment-receipts/{receipt}/customer-corrections', [SettlementCorrectionsController::class, 'storeCustomer'])->whereUuid('receipt')->name('payments.customer-corrections.create');
+        Route::get('/settlement-corrections', [SettlementCorrectionsController::class, 'index'])->name('payments.corrections.index');
+        Route::get('/settlement-corrections/{correction}', [SettlementCorrectionsController::class, 'show'])->whereUuid('correction')->name('payments.corrections.show');
+        Route::post('/settlement-corrections/{correction}/approval-preview', [SettlementCorrectionsController::class, 'previewApproval'])->whereUuid('correction')->name('payments.corrections.approval-preview');
+        Route::post('/settlement-corrections/{correction}/approve', [SettlementCorrectionsController::class, 'approve'])->whereUuid('correction')->name('payments.corrections.approve');
+        Route::post('/settlement-corrections/{correction}/reject', [SettlementCorrectionsController::class, 'reject'])->whereUuid('correction')->name('payments.corrections.reject');
+        Route::get('/sale-returns/{return}/financial-resolution', [RefundsController::class, 'returnContext'])->whereUuid('return')->name('payments.return-resolutions.return-context');
+        Route::post('/sale-returns/{return}/financial-resolution', [RefundsController::class, 'registerReturn'])->whereUuid('return')->name('payments.return-resolutions.return-register');
+        Route::get('/sale-corrections/{correction}/financial-resolution', [RefundsController::class, 'voidContext'])->whereUuid('correction')->name('payments.return-resolutions.void-context');
+        Route::post('/sale-corrections/{correction}/financial-resolution', [RefundsController::class, 'registerVoid'])->whereUuid('correction')->name('payments.return-resolutions.void-register');
+        Route::get('/return-financial-resolutions', [RefundsController::class, 'resolutions'])->name('payments.return-resolutions.index');
+        Route::get('/return-financial-resolutions/{resolution}', [RefundsController::class, 'resolution'])->whereUuid('resolution')->name('payments.return-resolutions.show');
+        Route::post('/return-financial-resolutions/{resolution}/approval-preview', [RefundsController::class, 'previewApproval'])->whereUuid('resolution')->name('payments.return-resolutions.approval-preview');
+        Route::post('/return-financial-resolutions/{resolution}/approve', [RefundsController::class, 'approve'])->whereUuid('resolution')->name('payments.return-resolutions.approve');
+        Route::get('/refund-obligations', [RefundsController::class, 'obligations'])->name('payments.refund-obligations.index');
+        Route::get('/refund-obligations/{obligation}', [RefundsController::class, 'obligation'])->whereUuid('obligation')->name('payments.refund-obligations.show');
+        Route::post('/refund-obligations/{obligation}/payout-intents/preview', [RefundsController::class, 'previewIntent'])->whereUuid('obligation')->name('payments.refund-payout-intents.preview');
+        Route::post('/refund-obligations/{obligation}/payout-intents', [RefundsController::class, 'createIntent'])->whereUuid('obligation')->name('payments.refund-payout-intents.create');
+        Route::get('/refund-obligations/{obligation}/payout-intents/{intent}', [RefundsController::class, 'intent'])->whereUuid(['obligation', 'intent'])->name('payments.refund-payout-intents.show');
+        Route::post('/refund-obligations/{obligation}/payout-intents/{intent}/confirm', [RefundsController::class, 'confirm'])->whereUuid(['obligation', 'intent'])->name('payments.refund-payouts.post');
+        Route::post('/refund-obligations/{obligation}/payout-intents/{intent}/cancel', [RefundsController::class, 'cancel'])->whereUuid(['obligation', 'intent'])->name('payments.refund-payout-intents.cancel');
     });
 }

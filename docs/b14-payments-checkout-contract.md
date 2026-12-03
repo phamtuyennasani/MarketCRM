@@ -1,6 +1,6 @@
 # B14 — hợp đồng checkout và thu nợ tiền mặt
 
-Trạng thái: **STAGING_ONLY / CHUA_GHEP_CODE / CHUA_MIGRATE**, ngày 03/12/2026. **B13 đã DAT local; source CRM chưa triển khai B14.** Mã nháp chuẩn bị trong `.runtime/b14-draft` được tách riêng để lưu tại [archive B14](../drafts/b14/), ngoài autoload của backend. Tiếp tục review/ghép và kiểm B14 sau checkpoint sao lưu/commit; tài liệu này không chứng nhận migration, endpoint, kiểm thử tích hợp hoặc gate B14 đã đạt. Cờ vận hành tiền tiếp tục mặc định tắt đến B19.
+Trạng thái: **DAT_LOCAL**, ngày 03/12/2026. **B01–B14 đã đạt phạm vi kỹ thuật local; G-CRM còn mở.** Đã kiểm hash gốc/nháp, review và ghép schema, domain, API/CRM cùng các test vào backend; [archive B14](../drafts/b14/) giữ nguyên byte lịch sử, ngoài autoload. Kết quả và giới hạn lấy tại [bằng chứng tích hợp](evidence/B14-checkout-20261203.md), gồm native browser, hồi quy và phục hồi M09. Chỉ dùng MySQL9.6/native FK riêng cho kiểm thử, không migrate hoặc seed database dev. Cờ vận hành tiền tiếp tục mặc định tắt đến B19.
 
 [Checkpoint chuẩn bị biệt lập](evidence/B14-isolated-draft-preparation-20261203.md): unit phép tính/context50/416 và token71/226 đã chạy riêng; schema và các luồng ghi sổ mới là draft, chưa kiểm trên database. Không tick checklist từ kết quả chuẩn bị này.
 

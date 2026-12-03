@@ -45,7 +45,8 @@ final class FundCashSession
                 throw new DomainError('CASH_SESSION_VERSION_CONFLICT', 'Phiên quỹ đã thay đổi. Hãy đọc lại trước khi cấp tiền.');
             }
             $source = $this->locks->sources($session->site_id, [$data['cash_source_id']])->firstOrFail();
-            if ($source->source_kind !== 'MANAGER_FUNDING_RECEIPT') {
+            if (! in_array($source->source_kind, ['MANAGER_FUNDING_RECEIPT', 'HANDOVER_RECEIPT'], true)
+                || ($source->source_kind === 'HANDOVER_RECEIPT' && $source->receiver_id !== $actor->id)) {
                 throw new DomainError('CASH_FUNDING_SOURCE_INVALID', 'Cấp giữa ca yêu cầu nguồn tiền dương đã xác nhận.');
             }
             if (CashSourceUse::query()->where('cash_source_id', $source->id)->exists()) {

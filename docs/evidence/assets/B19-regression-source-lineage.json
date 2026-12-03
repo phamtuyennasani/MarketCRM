@@ -1,0 +1,114 @@
+{
+  "start_manifest": "docs/evidence/B19-source-before-restore-verifier-20261203.sha256",
+  "start_sha256": "83dc00bdf6ad513cfa8ce8eba8b8869a82350e31667d570ecfd5738a94c8d740",
+  "final_manifest": "docs/evidence/B19-source-20261203.sha256",
+  "final_sha256": "43750467c201a3750dcf998745b7cfbae5b541f342732ca3efadc9a29aec7805",
+  "files": 1634,
+  "delta": [
+    {
+      "path": "backend/tests/Browser/Core/B03Test.php",
+      "before": "48ff0800a9364efed7a5e077314279212cc9e7b329a77a6815e6466e8e79f042",
+      "after": "72bde8fea3260d1a3f7c6757139197a0aa938d6eb08173bff6fdc466cb5d537a"
+    },
+    {
+      "path": "backend/tests/Browser/Core/BootstrapTest.php",
+      "before": "f6196974ce7bfe9514a5831365dc1e00a3552d0b00d308b6d542e387ba9e3819",
+      "after": "9cff1834e8b1e65026a6c17c5c62c91bbc61d0d14edb1a5743e467207455277e"
+    },
+    {
+      "path": "backend/tests/Browser/Core/CostsReportsInboxTest.php",
+      "before": "9d8e8b8b8737eb99b177b2fc0ffc6222c22812c2caa209eb2a0e56e04afe1735",
+      "after": "7dda72277da71032e518b8b879ec43582c29ce237443be35329991369209fd50"
+    },
+    {
+      "path": "backend/tests/Browser/Core/CountAndReturnTest.php",
+      "before": "5e9fa88f9840ee708e963c9209f974d8cb0a43bc6a50b10ecf788cb18d784ee7",
+      "after": "600b24afacf9fec3d6de8676b538becccda4916dbda2cdfc9067566270177b2d"
+    },
+    {
+      "path": "backend/tests/Browser/Core/SaleReturnsTest.php",
+      "before": "4bdcf81ca537526cf752ef3a0d339ef196bd7d3687b11a66ec747a8c06732d34",
+      "after": "bba059fec056b29a348436cfea689bf1e982546327bab0a3f7a5fcca80f93108"
+    },
+    {
+      "path": "backend/tests/Browser/Core/TransferCompensationsTest.php",
+      "before": "700c71ecb0f4d6a20f5099681c7227c83e7bf5ad7c427e13f0c2f4b9c5b99868",
+      "after": "647d6c8f38175ec515a9995b38677dbfb5d1e95a599ae7e8a10335fc2372f22b"
+    },
+    {
+      "path": "backend/tests/Browser/Core/TransfersTest.php",
+      "before": "892132e62b77be14fa3845afacde8b0164a3bf84b37e7632c2e9184295b96d5e",
+      "after": "229c5fe3ab8e9b9db2f9de0c2c437758989ac206456acb86db5dfa5db928e8eb"
+    },
+    {
+      "path": "backend/tests/Browser/Payments/CashCloseTest.php",
+      "before": "58c0053c5b0958fcdc7fb45c34e60b8b9191f53a385b77ba2d0333ffc48f2eca",
+      "after": "a66e890d5e6afaf68f020c0dbd3af3ac978247aba6ff4d37ceeb4f292a9de08f"
+    },
+    {
+      "path": "backend/tests/Browser/Payments/SettlementCorrectionsTest.php",
+      "before": "e797b14db8a1bc5dbda95cadcec51059e37b9fc54cc7fa4eac54bf7f2f0a743d",
+      "after": "66cb13c105a2db03ad8c631de1c166816bff0594110335c704945d4c7ff23513"
+    },
+    {
+      "path": "backend/tests/DuskTestCase.php",
+      "before": "b4fec13f29f6193652971e1c7f7aedf2e2d6c8a06ef8d46725c21a4f8385ded0",
+      "after": "a7613fcf63e503ae410f5e11e290826a3250f781a89014fd03abe671db521615"
+    },
+    {
+      "path": "backend/tests/Feature/Core/Payments/CutoverSurfaceTest.php",
+      "before": "b3f29e1a30058c77d35d5a169e528ce32c741a6578f885ea61e12f166511b5b6",
+      "after": "6a14a9671267fe3ce42812813fba7a028d26a04c85b2341fd1e07bd5fd92a1ee"
+    },
+    {
+      "path": "backend/tests/Support/Backup/ApplicationVerifier.php",
+      "before": "8e689ac5a99bf0fc1452201c770342c5b3f688a5c77545132abbcfa8bb7fa464",
+      "after": "a7f4cb6607370d811bd939c43d53079c5f091e12015ba723690fa29fe68485b3"
+    }
+  ],
+  "scope": "No product application/config/schema changes after broad launch. Delta consists of one Pint whitespace-only Feature test, one bounded full-only Backup test-support notification drain (legacy core branch unchanged), and native browser test/support fixes for formatted money, actual inner viewport, activation/compositor readiness and W3C input. Each affected caller must have explicit terminal rerun; all original failures remain retained. Actual backup CLI is bound to the immutable earlier checkpoint, with identical product code.",
+  "status": "VERIFIED_FINAL_TARGETS",
+  "backup_checkpoint": {
+    "path": "docs/evidence/B19-source-backup-checkpoint-20261203.sha256",
+    "sha256": "7d3fb91bb1875f1a8ed8aa8400f2d4d14b4982c7e683be9f79f23f1fb25b10a5",
+    "evidence": "docs/evidence/B19-backup-restore-20261203.md",
+    "product_identical": true
+  },
+  "post_support_targets": [
+    "backend/storage/logs/b14-b19-post-verifier-core-junit.xml",
+    "backend/storage/logs/b14-b19-post-verifier-full-junit.xml"
+  ],
+  "native_callers_checkpoint": {
+    "path": "docs/evidence/B19-source-native-callers-checkpoint-20261203.sha256",
+    "sha256": "148ea309f08ac2194af096589d000b0095ed44dd70968f0e9296308e4abd768a",
+    "artifact": "backend/storage/logs/b14-b19-native-shell153-callers-junit.xml",
+    "tests": 19,
+    "passed": 17,
+    "errors": 2,
+    "note": "Two actual SPA-navigation stale-element errors require a one-file test-only barrier fix and all three affected caller IDs to be rerun; this checkpoint is immutable."
+  },
+  "native_verification": {
+    "artifact_order": [
+      "backend/storage/logs/b14-b19-web01-web12-drained-junit.xml",
+      "backend/storage/logs/browser-b19-portable-entrypoint-junit.xml",
+      "backend/storage/logs/b14-b19-web12-final-junit.xml",
+      "backend/storage/logs/b14-b19-corrections-format-viewport-final-junit.xml",
+      "backend/storage/logs/b14-b19-native-focus-targeted-junit.xml",
+      "backend/storage/logs/b14-b19-native-bootstrap-viewport-junit.xml",
+      "backend/storage/logs/b14-b19-native-shell153-callers-junit.xml",
+      "backend/storage/logs/b14-b19-native-shell153-navigation-final-junit.xml",
+      "backend/storage/logs/browser-b19-portable-final-shell153-junit.xml"
+    ],
+    "scope": "All nineteen callers of the bounded native helper changes rechecked on matching Shell/driver153; final one-file SPA navigation barrier then rechecked in all three affected callers. Remaining formatted-money/actual-viewport cases rerun separately; unaffected native IDs retain exact source. No product changes. Latest per-ID inventory follows explicit order and preserves initial failures."
+  },
+  "portable_runner_final": {
+    "artifact": "backend/storage/logs/browser-b19-portable-final-shell153-junit.xml",
+    "sha256": "0cdfcd488aee85178ab175f3fd58ed8cbfd1686b63052e9cff5386a3df7ba361",
+    "tests": 2,
+    "assertions": 77,
+    "junit_seconds": 33.484573,
+    "runtime": "Headless Shell/ChromeDriver153.0.8010.52",
+    "source_before_after_mismatches": 0,
+    "owned_http_and_driver_ports_closed": true
+  }
+}

@@ -59,7 +59,7 @@ final class TransferCompensationProof
                 || ! is_array($sideFacts) || ! $this->same($sideFacts['intent'] ?? [], $caseIntent)
                 || ! hash_equals($confirmation->basis_fingerprint, $this->payloads->hash($sideFacts))
                 || $confirmation->basis_fingerprint !== ($snapshot[$side.'_fingerprint'] ?? null)
-                || ! $shift || $shift->site_id !== $siteId || $shift->status !== 'OPEN' || $shift->operating_mode !== 'STOCK_ONLY'
+                || ! $shift || $shift->site_id !== $siteId || $shift->status !== 'OPEN' || ! in_array($shift->operating_mode, ['STOCK_ONLY', 'STOCK_AND_CASH'], true)
                 || ! $this->same($shift->only(['id', 'site_id', 'business_period_id', 'status', 'version', 'operating_mode']), $shiftInfo)) {
                 throw $this->invalid();
             }

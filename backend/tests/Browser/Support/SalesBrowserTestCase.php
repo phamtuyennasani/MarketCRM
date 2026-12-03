@@ -111,7 +111,7 @@ abstract class SalesBrowserTestCase extends DuskTestCase
             ->keys('@sale-product-0', '{escape}', '{tab}')
             ->click('@sale-qty-0')->waitUntil('document.activeElement === document.querySelector(\'[dusk="sale-qty-0"]\')')
             ->type('@sale-qty-0', $qty)->assertInputValue('@sale-qty-0', $qty)
-            ->type('@sale-price-0', '15000')->assertInputValue('@sale-price-0', '15000')
+            ->type('@sale-price-0', '15000')->assertInputValue('@sale-price-0', '15.000')
             ->waitForLivewire(fn (Browser $page) => $page->press('@sale-preview'))->waitFor('@sale-confirm');
     }
 

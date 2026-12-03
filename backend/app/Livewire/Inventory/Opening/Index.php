@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Inventory\Opening;
 
+use App\Livewire\Inventory\Concerns\FiltersReadSites;
 use App\Modules\Identity\Access;
 use App\Modules\Inventory\Queries\InventoryFilters;
 use App\Modules\Inventory\Queries\OpeningQuery;
@@ -13,6 +14,7 @@ use Livewire\WithPagination;
 
 class Index extends Component
 {
+    use FiltersReadSites;
     use WithPagination;
 
     public string $status = '';
@@ -32,16 +34,19 @@ class Index extends Component
     public function render(): View
     {
         $actor = auth()->user();
-        $access = app(Access::class);
+        $access = app(Access::class)->siteAccess($actor, false);
+        $sites = $access->sites->filter(fn ($site) => $access->allows('opening-balances.manage', $site->id) || $access->allows('stock.view', $site->id));
+        abort_if($sites->isEmpty(), 403);
+        $this->filteredReadSites($sites);
         $values = ['status' => $this->status ?: null, 'search' => $this->search];
-        if (session('crm.site_id')) {
-            $values['site_id'] = session('crm.site_id');
+        if ($this->siteFilter !== '') {
+            $values['site_id'] = strtolower($this->siteFilter);
         }
         $filters = app(InventoryFilters::class)->openings($values);
         $page = PageParameters::fromArray(['page' => $this->getPage(), 'per_page' => 20]);
         $result = app(OpeningQuery::class)->listing($actor, $filters, $page);
         $records = new LengthAwarePaginator($result['data'], $result['total'], $page->perPage, $page->page, ['path' => request()->url()]);
 
-        return view('livewire.inventory.opening.index', ['records' => $records, 'canCreate' => $access->sites($actor)->contains(fn ($site) => $access->allows($actor, 'opening-balances.manage', $site->id) && $site->opening_status !== 'READY_TO_OPERATE')])->layout('layouts::app');
+        return view('livewire.inventory.opening.index', ['records' => $records, 'sites' => $sites, 'canCreate' => $sites->contains(fn ($site) => $site->is_active && $access->allows('opening-balances.manage', $site->id) && $site->opening_status !== 'READY_TO_OPERATE')])->layout('layouts::app');
     }
 }

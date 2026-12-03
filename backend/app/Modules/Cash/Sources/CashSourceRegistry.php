@@ -7,8 +7,12 @@ namespace App\Modules\Cash\Sources;
 use App\Models\CashSession;
 use App\Models\CashSource;
 use App\Models\CashSourceUse;
+use App\Models\PaymentReceipt;
+use App\Models\RefundPayout;
 use App\Models\RequestResult;
 use App\Models\User;
+use App\Modules\Payments\CashClose\Services\CashHandoverSourceProof;
+use App\Modules\Payments\Sources\PaymentSourceProof;
 use App\Support\Decimal\Money;
 use App\Support\Errors\DomainError;
 use Illuminate\Database\Eloquent\Collection;
@@ -16,9 +20,27 @@ use Illuminate\Database\Eloquent\Collection;
 /** Typed M08 source proof; callers cannot register arbitrary cash deltas. */
 final class CashSourceRegistry
 {
-    /** @return array{amount:string,uses:Collection<int,CashSourceUse>} */
+    public function __construct(private PaymentSourceProof $payments, private CashHandoverSourceProof $handovers) {}
+
+    public function refundPayout(string $id, bool $lock = false, ?string $connection = null): RefundPayout
+    {
+        return RefundPayout::on($connection)->whereKey($id)->when($lock, fn ($query) => $query->lockForUpdate())->firstOrFail();
+    }
+
+    /** @return array{amount:string,uses:Collection<int,CashSourceUse>,payment_receipt_id?:string} */
     public function prove(User $actor, CashSession $session, string $eventType, string $sourceType, string $sourceId): array
     {
+        if ($eventType === 'CUSTOMER_RECEIPT' && $sourceType === 'PAYMENT_RECEIPT') {
+            $receipt = PaymentReceipt::query()->whereKey($sourceId)->lockForUpdate()->firstOrFail();
+            $proof = $this->payments->receipt($receipt, 'POSTING', $actor);
+            if ($receipt->cash_session_id !== $session->id || $receipt->site_id !== $session->site_id
+                || $receipt->shift_id !== $session->shift_id || $receipt->business_period_id !== $session->business_period_id
+                || $session->state !== 'OPEN' || $session->opening_event_id === null || ! Money::of($proof['amount'])->isPositive()) {
+                $this->invalid();
+            }
+
+            return ['amount' => $proof['amount'], 'uses' => new Collection, 'payment_receipt_id' => $receipt->id];
+        }
         if ($eventType === 'OPENING' && $sourceType === 'CASH_SESSION' && $sourceId === $session->id) {
             if ($session->state !== 'POSTING' || $session->opened_by !== $actor->id || $session->opening_event_id !== null || $session->last_sequence !== '0') {
                 $this->invalid();
@@ -37,7 +59,7 @@ final class CashSourceRegistry
                         || $source->intended_business_period_id !== $session->business_period_id || $source->receiver_id !== $actor->id || $source->giver_id !== null) {
                         $this->invalid();
                     }
-                } elseif ($source->source_kind !== 'MANAGER_FUNDING_RECEIPT' || ! Money::of($source->confirmed_amount)->isPositive()) {
+                } elseif (! in_array($source->source_kind, ['MANAGER_FUNDING_RECEIPT', 'HANDOVER_RECEIPT'], true) || ! Money::of($source->confirmed_amount)->isPositive()) {
                     $this->invalid();
                 }
                 $total = $total->plus(Money::of($use->amount));
@@ -59,7 +81,7 @@ final class CashSourceRegistry
             }
             $source = CashSource::query()->whereKey($use->cash_source_id)->lockForUpdate()->firstOrFail();
             $this->source($session, $use, $source);
-            if ($source->source_kind !== 'MANAGER_FUNDING_RECEIPT') {
+            if (! in_array($source->source_kind, ['MANAGER_FUNDING_RECEIPT', 'HANDOVER_RECEIPT'], true)) {
                 $this->invalid();
             }
 
@@ -86,6 +108,25 @@ final class CashSourceRegistry
             $this->invalid();
         }
         if ($source->source_kind === 'MANAGER_FUNDING_RECEIPT' && ($source->giver_id === null || $source->intended_shift_id !== null || $source->intended_business_period_id !== null)) {
+            $this->invalid();
+        }
+        if ($source->source_kind === 'HANDOVER_RECEIPT') {
+            if ($source->handover_receipt_id === null || $source->handover_destination_type !== 'NEXT_SHIFT' || $source->receiver_id !== $use->actor_id
+                || $source->intended_shift_id !== null || $source->intended_business_period_id !== null) {
+                $this->invalid();
+            }
+            $receipt = $this->handovers->fundingReceipt($source->handover_receipt_id, $session->site_id, $session->id,
+                $session->getConnectionName() ?? 'mysql', true, [$session->id]);
+            if ($receipt['cash_source_id'] !== $source->id || $receipt['accepted_amount'] !== $source->confirmed_amount
+                || $receipt['giver_id'] !== $source->giver_id || $receipt['receiver_id'] !== $source->receiver_id
+                || $receipt['confirmed_by'] !== $source->confirmed_by || $receipt['confirmed_at'] !== $source->confirmed_at->format('Y-m-d H:i:s.u')
+                || $receipt['request_result_id'] !== $source->request_result_id) {
+                $this->invalid();
+            }
+
+            return;
+        }
+        if ($source->handover_receipt_id !== null || $source->handover_destination_type !== null) {
             $this->invalid();
         }
         $request = RequestResult::query()->whereKey($source->request_result_id)->first();

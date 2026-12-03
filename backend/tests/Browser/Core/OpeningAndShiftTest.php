@@ -142,7 +142,8 @@ class OpeningAndShiftTest extends DuskTestCase
             $this->ready($browser, 'shifts-index');
             $browser->waitForLivewire(fn (Browser $page) => $page->click('@shift-open'));
             $this->ready($browser, 'shift-form');
-            $browser->waitForLivewire(fn (Browser $page) => $page->click('@shift-save'))->assertSee('Đã mở ca');
+            $browser->waitForLivewire(fn (Browser $page) => $page->click('@shift-save'));
+            $browser->waitForLivewire(fn (Browser $page) => $page->click('@financial-command-confirm'))->assertSee('Đã mở ca');
             $this->assertDatabaseCount('shifts', 1);
             // A full navigation reads the server-selected site and persisted shift.
             $browser->visit('/crm/dashboard')->waitFor('@operating-context')

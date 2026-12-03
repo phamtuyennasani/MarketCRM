@@ -25,10 +25,9 @@ class CountAndReturnTest extends StockCountBrowserTestCase
             $this->login($browser);
             $browser->visit('/crm/stock/condition-changes/create');
             $this->ready($browser, 'condition-change-form');
-            $browser->assertSelected('@condition-direction', 'SELLABLE')
-                ->type('textarea[wire\\:model="form.reason"]', 'Tạm giữ để kiểm tra chất lượng')
-                ->assertInputValue('textarea[wire\\:model="form.reason"]', 'Tạm giữ để kiểm tra chất lượng')
-                ->select('@stock-document-lot-0', $this->lot->id)->assertSelected('@stock-document-lot-0', $this->lot->id)
+            $browser->assertSelected('@condition-direction', 'SELLABLE');
+            $this->nativeReplaceText($browser, 'textarea[wire\\:model="form.reason"]', 'Tạm giữ để kiểm tra chất lượng');
+            $browser->select('@stock-document-lot-0', $this->lot->id)->assertSelected('@stock-document-lot-0', $this->lot->id)
                 ->keys('@stock-document-lot-0', '{escape}', '{tab}')
                 ->type('@stock-document-qty-0', '3')->assertInputValue('@stock-document-qty-0', '3')
                 ->waitForLivewire(fn (Browser $page) => $page->click('@stock-document-review'))->waitFor('@stock-document-confirmation');

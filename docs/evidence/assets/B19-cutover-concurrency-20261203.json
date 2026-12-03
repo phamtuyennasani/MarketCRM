@@ -1,0 +1,495 @@
+{
+  "status": "PASS",
+  "source": "b14-b19-cutover-owned-second-junit.xml",
+  "scenarios": [
+    {
+      "scenario": "freeze_open",
+      "worker_sha256": "454e554661a38f2da5d036b7817880cadaa24c65ff8b5b9d3e3d26d2a7f94444",
+      "outcomes": {
+        "a": {
+          "pid": 77768,
+          "connection_id": 38420,
+          "actor_id": "01a23aba-44b3-7bca-98d3-8443f73f5956",
+          "site_id": "01a23aba-44b4-7f33-88a4-154f17c5bdbf",
+          "action": "FREEZE",
+          "request_key": "cutover-race-a",
+          "initial": {
+            "batch_state": "PREPARING",
+            "batch_version": 1
+          },
+          "after_site_lock": {
+            "batch_state": "PREPARING",
+            "batch_version": 1
+          },
+          "final": {
+            "batch_state": "LEGACY_FROZEN",
+            "batch_version": 2
+          },
+          "contention": {
+            "connection_id": 38421,
+            "kind": "REQUEST_CLAIM_WAIT",
+            "mysql_state": "update"
+          },
+          "claim_attempts": 1,
+          "mysql_failures": [],
+          "worker_sha256": "454e554661a38f2da5d036b7817880cadaa24c65ff8b5b9d3e3d26d2a7f94444",
+          "isolation": "READ-COMMITTED",
+          "transaction_level": 0,
+          "report_transaction_level": 0,
+          "foreign_key_checks": 1
+        },
+        "b": {
+          "error_code": "PAYMENTS_LEGACY_FROZEN",
+          "status": 409,
+          "pid": 77769,
+          "connection_id": 38421,
+          "actor_id": "01a23aba-44b3-7bca-98d3-8443f73f5956",
+          "site_id": "01a23aba-44b4-7f33-88a4-154f17c5bdbf",
+          "action": "OPEN",
+          "request_key": "cutover-race-b",
+          "initial": {
+            "batch_state": "PREPARING",
+            "batch_version": 1
+          },
+          "after_site_lock": {
+            "batch_state": "LEGACY_FROZEN",
+            "batch_version": 2
+          },
+          "final": {
+            "batch_state": "LEGACY_FROZEN",
+            "batch_version": 2
+          },
+          "contention": null,
+          "claim_attempts": 1,
+          "mysql_failures": [],
+          "worker_sha256": "454e554661a38f2da5d036b7817880cadaa24c65ff8b5b9d3e3d26d2a7f94444",
+          "isolation": "READ-COMMITTED",
+          "transaction_level": 0,
+          "report_transaction_level": 0,
+          "foreign_key_checks": 1
+        }
+      }
+    },
+    {
+      "scenario": "freeze_open",
+      "worker_sha256": "454e554661a38f2da5d036b7817880cadaa24c65ff8b5b9d3e3d26d2a7f94444",
+      "outcomes": {
+        "a": {
+          "pid": 77772,
+          "connection_id": 38428,
+          "actor_id": "01a23aba-4704-73c6-b5be-5aa95befe3c2",
+          "site_id": "01a23aba-4705-77db-bfd0-e7e9f991b8d1",
+          "action": "OPEN",
+          "request_key": "cutover-race-a",
+          "initial": {
+            "batch_state": "PREPARING",
+            "batch_version": 1
+          },
+          "after_site_lock": {
+            "batch_state": "PREPARING",
+            "batch_version": 1
+          },
+          "final": {
+            "batch_state": "PREPARING",
+            "batch_version": 1
+          },
+          "contention": {
+            "connection_id": 38427,
+            "kind": "REQUEST_CLAIM_WAIT",
+            "mysql_state": "update"
+          },
+          "claim_attempts": 1,
+          "mysql_failures": [],
+          "worker_sha256": "454e554661a38f2da5d036b7817880cadaa24c65ff8b5b9d3e3d26d2a7f94444",
+          "isolation": "READ-COMMITTED",
+          "transaction_level": 0,
+          "report_transaction_level": 0,
+          "foreign_key_checks": 1
+        },
+        "b": {
+          "error_code": "CUTOVER_LEGACY_SHIFT_OPEN",
+          "status": 409,
+          "pid": 77773,
+          "connection_id": 38427,
+          "actor_id": "01a23aba-4704-73c6-b5be-5aa95befe3c2",
+          "site_id": "01a23aba-4705-77db-bfd0-e7e9f991b8d1",
+          "action": "FREEZE",
+          "request_key": "cutover-race-b",
+          "initial": {
+            "batch_state": "PREPARING",
+            "batch_version": 1
+          },
+          "after_site_lock": {
+            "batch_state": "PREPARING",
+            "batch_version": 1
+          },
+          "final": {
+            "batch_state": "PREPARING",
+            "batch_version": 1
+          },
+          "contention": null,
+          "claim_attempts": 1,
+          "mysql_failures": [
+            {
+              "errno": 1213,
+              "sql_shape": "statement [bindings redacted]"
+            }
+          ],
+          "worker_sha256": "454e554661a38f2da5d036b7817880cadaa24c65ff8b5b9d3e3d26d2a7f94444",
+          "isolation": "READ-COMMITTED",
+          "transaction_level": 0,
+          "report_transaction_level": 0,
+          "foreign_key_checks": 1
+        }
+      }
+    },
+    {
+      "scenario": "activate_open",
+      "worker_sha256": "454e554661a38f2da5d036b7817880cadaa24c65ff8b5b9d3e3d26d2a7f94444",
+      "outcomes": {
+        "a": {
+          "pid": 77775,
+          "connection_id": 38432,
+          "actor_id": "01a23aba-4999-7cc4-ac31-d8d74fb0930a",
+          "site_id": "01a23aba-499a-7dd2-af90-492820e4474b",
+          "action": "ACTIVATE",
+          "request_key": "activation-race-a",
+          "initial": {
+            "batch_state": "LEGACY_FROZEN",
+            "batch_version": 2
+          },
+          "after_site_lock": {
+            "batch_state": "LEGACY_FROZEN",
+            "batch_version": 2
+          },
+          "final": {
+            "batch_state": "ACTIVE",
+            "batch_version": 3
+          },
+          "contention": {
+            "connection_id": 38433,
+            "kind": "REQUEST_CLAIM_WAIT",
+            "mysql_state": "update"
+          },
+          "claim_attempts": 1,
+          "mysql_failures": [],
+          "worker_sha256": "454e554661a38f2da5d036b7817880cadaa24c65ff8b5b9d3e3d26d2a7f94444",
+          "isolation": "READ-COMMITTED",
+          "transaction_level": 0,
+          "report_transaction_level": 0,
+          "foreign_key_checks": 1
+        },
+        "b": {
+          "pid": 77776,
+          "connection_id": 38433,
+          "actor_id": "01a23aba-4999-7cc4-ac31-d8d74fb0930a",
+          "site_id": "01a23aba-499a-7dd2-af90-492820e4474b",
+          "action": "OPEN",
+          "request_key": "activation-race-b",
+          "initial": {
+            "batch_state": "LEGACY_FROZEN",
+            "batch_version": 2
+          },
+          "after_site_lock": {
+            "batch_state": "ACTIVE",
+            "batch_version": 3
+          },
+          "final": {
+            "batch_state": "ACTIVE",
+            "batch_version": 3
+          },
+          "contention": null,
+          "claim_attempts": 1,
+          "mysql_failures": [],
+          "worker_sha256": "454e554661a38f2da5d036b7817880cadaa24c65ff8b5b9d3e3d26d2a7f94444",
+          "isolation": "READ-COMMITTED",
+          "transaction_level": 0,
+          "report_transaction_level": 0,
+          "foreign_key_checks": 1
+        }
+      }
+    },
+    {
+      "scenario": "activate_open",
+      "worker_sha256": "454e554661a38f2da5d036b7817880cadaa24c65ff8b5b9d3e3d26d2a7f94444",
+      "outcomes": {
+        "a": {
+          "error_code": "PAYMENTS_LEGACY_FROZEN",
+          "status": 409,
+          "pid": 77777,
+          "connection_id": 38438,
+          "actor_id": "01a23aba-4c54-7f74-9809-e1c122127c5d",
+          "site_id": "01a23aba-4c56-74c8-97a1-6757f79f9df6",
+          "action": "OPEN",
+          "request_key": "activation-race-a",
+          "initial": {
+            "batch_state": "LEGACY_FROZEN",
+            "batch_version": 2
+          },
+          "after_site_lock": {
+            "batch_state": "LEGACY_FROZEN",
+            "batch_version": 2
+          },
+          "final": {
+            "batch_state": "LEGACY_FROZEN",
+            "batch_version": 2
+          },
+          "contention": {
+            "connection_id": 38437,
+            "kind": "REQUEST_CLAIM_WAIT",
+            "mysql_state": "update"
+          },
+          "claim_attempts": 1,
+          "mysql_failures": [],
+          "worker_sha256": "454e554661a38f2da5d036b7817880cadaa24c65ff8b5b9d3e3d26d2a7f94444",
+          "isolation": "READ-COMMITTED",
+          "transaction_level": 0,
+          "report_transaction_level": 0,
+          "foreign_key_checks": 1
+        },
+        "b": {
+          "pid": 77778,
+          "connection_id": 38437,
+          "actor_id": "01a23aba-4c54-7f74-9809-e1c122127c5d",
+          "site_id": "01a23aba-4c56-74c8-97a1-6757f79f9df6",
+          "action": "ACTIVATE",
+          "request_key": "activation-race-b",
+          "initial": {
+            "batch_state": "LEGACY_FROZEN",
+            "batch_version": 2
+          },
+          "after_site_lock": {
+            "batch_state": "LEGACY_FROZEN",
+            "batch_version": 2
+          },
+          "final": {
+            "batch_state": "ACTIVE",
+            "batch_version": 3
+          },
+          "contention": null,
+          "claim_attempts": 1,
+          "mysql_failures": [],
+          "worker_sha256": "454e554661a38f2da5d036b7817880cadaa24c65ff8b5b9d3e3d26d2a7f94444",
+          "isolation": "READ-COMMITTED",
+          "transaction_level": 0,
+          "report_transaction_level": 0,
+          "foreign_key_checks": 1
+        }
+      }
+    },
+    {
+      "scenario": "activation_cap",
+      "worker_sha256": "454e554661a38f2da5d036b7817880cadaa24c65ff8b5b9d3e3d26d2a7f94444",
+      "outcomes": {
+        "a": {
+          "pid": 77780,
+          "connection_id": 38443,
+          "actor_id": "01a23aba-4ecf-7bd7-84ed-0e96e15f7d76",
+          "site_id": "01a23aba-4ed0-7f0a-ab4a-e959319817da",
+          "action": "ACTIVATE",
+          "request_key": "activate-a",
+          "initial": {
+            "batch_state": "LEGACY_FROZEN",
+            "batch_version": 2
+          },
+          "after_site_lock": {
+            "batch_state": "LEGACY_FROZEN",
+            "batch_version": 2
+          },
+          "final": {
+            "batch_state": "ACTIVE",
+            "batch_version": 3
+          },
+          "contention": {
+            "connection_id": 38442,
+            "kind": "REQUEST_CLAIM_WAIT",
+            "mysql_state": "update"
+          },
+          "claim_attempts": 1,
+          "mysql_failures": [],
+          "worker_sha256": "454e554661a38f2da5d036b7817880cadaa24c65ff8b5b9d3e3d26d2a7f94444",
+          "isolation": "READ-COMMITTED",
+          "transaction_level": 0,
+          "report_transaction_level": 0,
+          "foreign_key_checks": 1
+        },
+        "b": {
+          "error_code": "CUTOVER_VERSION_CONFLICT",
+          "status": 409,
+          "pid": 77781,
+          "connection_id": 38442,
+          "actor_id": "01a23aba-4ecf-7bd7-84ed-0e96e15f7d76",
+          "site_id": "01a23aba-4ed0-7f0a-ab4a-e959319817da",
+          "action": "ACTIVATE",
+          "request_key": "activate-b",
+          "initial": {
+            "batch_state": "LEGACY_FROZEN",
+            "batch_version": 2
+          },
+          "after_site_lock": {
+            "batch_state": "ACTIVE",
+            "batch_version": 3
+          },
+          "final": {
+            "batch_state": "ACTIVE",
+            "batch_version": 3
+          },
+          "contention": null,
+          "claim_attempts": 1,
+          "mysql_failures": [
+            {
+              "errno": 1213,
+              "sql_shape": "statement [bindings redacted]"
+            }
+          ],
+          "worker_sha256": "454e554661a38f2da5d036b7817880cadaa24c65ff8b5b9d3e3d26d2a7f94444",
+          "isolation": "READ-COMMITTED",
+          "transaction_level": 0,
+          "report_transaction_level": 0,
+          "foreign_key_checks": 1
+        }
+      }
+    },
+    {
+      "scenario": "upgrade_retry",
+      "worker_sha256": "454e554661a38f2da5d036b7817880cadaa24c65ff8b5b9d3e3d26d2a7f94444",
+      "outcomes": {
+        "a": {
+          "error_code": "CUTOVER_VERSION_CONFLICT",
+          "status": 409,
+          "pid": 77782,
+          "connection_id": 38447,
+          "actor_id": "01a23aba-5168-7493-b1bc-6f369844a135",
+          "site_id": "01a23aba-5169-7d43-8d4f-652fb1f66f2e",
+          "action": "ACTIVATE",
+          "request_key": "activation-upgrade-a",
+          "initial": {
+            "batch_state": "LEGACY_FROZEN",
+            "batch_version": 2
+          },
+          "after_site_lock": {
+            "batch_state": "ACTIVE",
+            "batch_version": 3
+          },
+          "final": {
+            "batch_state": "ACTIVE",
+            "batch_version": 3
+          },
+          "contention": null,
+          "claim_attempts": 2,
+          "mysql_failures": [
+            {
+              "errno": 1213,
+              "sql_shape": "statement [bindings redacted]"
+            },
+            {
+              "errno": 1213,
+              "sql_shape": "statement [bindings redacted]"
+            }
+          ],
+          "worker_sha256": "454e554661a38f2da5d036b7817880cadaa24c65ff8b5b9d3e3d26d2a7f94444",
+          "isolation": "READ-COMMITTED",
+          "transaction_level": 0,
+          "report_transaction_level": 0,
+          "foreign_key_checks": 1
+        },
+        "b": {
+          "pid": 77783,
+          "connection_id": 38448,
+          "actor_id": "01a23aba-5168-7493-b1bc-6f369844a135",
+          "site_id": "01a23aba-5169-7d43-8d4f-652fb1f66f2e",
+          "action": "ACTIVATE",
+          "request_key": "activation-upgrade-b",
+          "initial": {
+            "batch_state": "LEGACY_FROZEN",
+            "batch_version": 2
+          },
+          "after_site_lock": {
+            "batch_state": "LEGACY_FROZEN",
+            "batch_version": 2
+          },
+          "final": {
+            "batch_state": "ACTIVE",
+            "batch_version": 3
+          },
+          "contention": null,
+          "claim_attempts": 1,
+          "mysql_failures": [],
+          "worker_sha256": "454e554661a38f2da5d036b7817880cadaa24c65ff8b5b9d3e3d26d2a7f94444",
+          "isolation": "READ-COMMITTED",
+          "transaction_level": 0,
+          "report_transaction_level": 0,
+          "foreign_key_checks": 1
+        }
+      }
+    },
+    {
+      "scenario": "revoke_wait",
+      "worker_sha256": "454e554661a38f2da5d036b7817880cadaa24c65ff8b5b9d3e3d26d2a7f94444",
+      "outcomes": {
+        "a": {
+          "pid": 77785,
+          "connection_id": 38452,
+          "actor_id": "01a23aba-53ea-7168-9037-6b33a67af9ed",
+          "site_id": "01a23aba-53eb-7a0c-b3a7-0a2145d42ab4",
+          "action": "REVOKE",
+          "request_key": "revoke-cutover",
+          "initial": {
+            "batch_state": "LEGACY_FROZEN",
+            "batch_version": 2
+          },
+          "after_site_lock": {
+            "batch_state": "LEGACY_FROZEN",
+            "batch_version": 2
+          },
+          "final": {
+            "batch_state": "LEGACY_FROZEN",
+            "batch_version": 2
+          },
+          "contention": {
+            "connection_id": 38453,
+            "kind": "SITE_FOR_UPDATE_WAIT",
+            "mysql_state": "statistics"
+          },
+          "claim_attempts": 0,
+          "mysql_failures": [],
+          "worker_sha256": "454e554661a38f2da5d036b7817880cadaa24c65ff8b5b9d3e3d26d2a7f94444",
+          "isolation": "READ-COMMITTED",
+          "transaction_level": 0,
+          "report_transaction_level": 0,
+          "foreign_key_checks": 1
+        },
+        "b": {
+          "error_code": "FORBIDDEN",
+          "status": 403,
+          "pid": 77786,
+          "connection_id": 38453,
+          "actor_id": "01a23aba-5640-77ef-aac2-4aec8708bb89",
+          "site_id": "01a23aba-53eb-7a0c-b3a7-0a2145d42ab4",
+          "action": "ACTIVATE",
+          "request_key": "activation-revoked",
+          "initial": {
+            "batch_state": "LEGACY_FROZEN",
+            "batch_version": 2
+          },
+          "after_site_lock": {
+            "batch_state": "LEGACY_FROZEN",
+            "batch_version": 2
+          },
+          "final": {
+            "batch_state": "LEGACY_FROZEN",
+            "batch_version": 2
+          },
+          "contention": null,
+          "claim_attempts": 1,
+          "mysql_failures": [],
+          "worker_sha256": "454e554661a38f2da5d036b7817880cadaa24c65ff8b5b9d3e3d26d2a7f94444",
+          "isolation": "READ-COMMITTED",
+          "transaction_level": 0,
+          "report_transaction_level": 0,
+          "foreign_key_checks": 1
+        }
+      }
+    }
+  ]
+}

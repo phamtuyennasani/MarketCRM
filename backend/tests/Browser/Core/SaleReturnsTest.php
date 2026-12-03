@@ -53,7 +53,7 @@ class SaleReturnsTest extends SalesBrowserTestCase
                 ->type('@return-reason', 'Khách trả một phần sau ca cũ, có hàng chờ xử lý')->assertInputValue('@return-reason', 'Khách trả một phần sau ca cũ, có hàng chờ xử lý')
                 ->waitForLivewire(fn (Browser $page) => $page->click('@return-preview'))->waitFor('@return-confirm');
             $this->ready($browser, 'return-preview-panel');
-            $browser->assertSeeIn('@return-preview-total', '45000 đ')->scrollTo('@return-confirm')->screenshot('B08-return-closed-sale-preview-desktop')
+            $browser->assertSeeIn('@return-preview-total', '45.000 đ')->scrollTo('@return-confirm')->screenshot('B08-return-closed-sale-preview-desktop')
                 ->click('@return-confirm')->waitFor('@return-show')->assertSeeIn('@return-financial-status', 'Chờ xử lý tài chính')
                 ->assertSee('Bán được')->assertSee('Chờ xử lý')->assertSee($this->lots[0]->lot_code);
             $return = SaleReturn::query()->sole();
@@ -139,12 +139,12 @@ class SaleReturnsTest extends SalesBrowserTestCase
             $browser->type('@price-correction-price-0', '0')->assertInputValue('@price-correction-price-0', '0')
                 ->type('@price-correction-reason', 'Đã xác nhận điều chỉnh giá còn lại về không')->assertInputValue('@price-correction-reason', 'Đã xác nhận điều chỉnh giá còn lại về không')
                 ->waitForLivewire(fn (Browser $page) => $page->click('@price-correction-preview'))->waitFor('@price-correction-confirm')
-                ->assertSeeIn('@price-correction-preview-total', '-180000 đ')->assertDisabled('@price-correction-confirm')
+                ->assertSeeIn('@price-correction-preview-total', '-180.000 đ')->assertDisabled('@price-correction-confirm')
                 ->check('@price-correction-confirmed')->assertChecked('@price-correction-confirmed')
                 ->waitUntil("!document.querySelector('[dusk=\"price-correction-confirm\"]').disabled")
                 ->screenshot('B08-price-zero-explicit-confirmation-desktop')->click('@price-correction-confirm')->waitFor('@sale-correction-show')
-                ->assertSee('Đã ghi điều chỉnh giá')->assertSee('0.0000 đ/kg')->resize(768, 1024)->screenshot('B08-price-zero-detail-tablet');
-            $browser->visit('/crm/sales/'.$sale->id)->waitFor('@sale-show')->assertSeeIn('@sale-total', '180000 đ')->assertSee('0 đ');
+                ->assertSee('Đã ghi điều chỉnh giá')->assertSee('0 đ/kg')->resize(768, 1024)->screenshot('B08-price-zero-detail-tablet');
+            $browser->visit('/crm/sales/'.$sale->id)->waitFor('@sale-show')->assertSeeIn('@sale-total', '180.000 đ')->assertSee('0 đ');
         });
         $this->assertSame('180000', $sale->fresh()->total_amount);
         $this->assertSame($before, $snapshot->fresh()->getAttributes());
@@ -192,7 +192,9 @@ class SaleReturnsTest extends SalesBrowserTestCase
             ->press('@login-button')->waitForLocation('/crm/dashboard');
         $browser->visit('/crm/sales/'.$sale->id);
         $this->ready($browser, 'sale-show');
-        $browser->assertMissing('@sale-void')->click('@sale-return')->waitFor('@return-form');
+        $browser->assertMissing('@sale-void');
+        $this->nativeClick($browser, '@sale-return');
+        $browser->waitFor('@return-form');
         $this->ready($browser, 'return-form');
     }
 

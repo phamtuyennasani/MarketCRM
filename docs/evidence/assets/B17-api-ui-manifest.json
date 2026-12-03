@@ -1,0 +1,1808 @@
+{
+  "schema": 1,
+  "captured_at_utc": "2026-12-03T05:43:39.766558+00:00",
+  "scope": "B17 API/CRM/query/NT10 and native evidence; domain/recovery/concurrency acceptance owned by root evidence.",
+  "environment": {
+    "mysql": "9.6 private sandbox 127.0.0.1:13316, native FK ON",
+    "slot": "ui",
+    "schema_profile": "full",
+    "browser": "Chrome for Testing 157.0.8103.78 pinned native",
+    "viewport_only": [
+      "1440x900",
+      "768x1024"
+    ],
+    "dev_env_modified": false,
+    "external_push_sent": false
+  },
+  "sources": [
+    {
+      "path": "backend/app/Http/Controllers/Api/V1/Payments/CashCloseController.php",
+      "sha256": "9362019024fc3445a632ab0d9f55d6398ec8a737b10958048fab41abf1b8dc47",
+      "bytes": 8070
+    },
+    {
+      "path": "backend/app/Livewire/Cash/ActorLabels.php",
+      "sha256": "d700667523ca927d04f2601ce4c2de42af526a4090b867add67f84b0a1265974",
+      "bytes": 1202
+    },
+    {
+      "path": "backend/app/Livewire/Cash/CashCommandForm.php",
+      "sha256": "d09316e06d053aea135d8895000b9b5ada850153ca3c48691f748f2068cd2bf4",
+      "bytes": 2907
+    },
+    {
+      "path": "backend/app/Livewire/Cash/CashWorkflowIndex.php",
+      "sha256": "67621ec9a9b4e0687aae967d934a0675bf1615d2bbe1687af1cabb1423a28295",
+      "bytes": 1645
+    },
+    {
+      "path": "backend/app/Livewire/CashCounts/Form.php",
+      "sha256": "b9b560b6224d9c2460fcfa0b0591207368938097b22d32accdcd955d5d890b93",
+      "bytes": 4998
+    },
+    {
+      "path": "backend/app/Livewire/CashCounts/Index.php",
+      "sha256": "a7a38a2a9595767acd26ddff9a1e9bc770c7d38aa3f2f90f915d0d3bef0a1c10",
+      "bytes": 521
+    },
+    {
+      "path": "backend/app/Livewire/CashCounts/Shift.php",
+      "sha256": "bd8353bcc61d95a32344123ccfd61970c653137e6d125b42d0b7a4fe7725bb72",
+      "bytes": 839
+    },
+    {
+      "path": "backend/app/Livewire/CashCounts/Show.php",
+      "sha256": "36d7bc062e586fdf7c6efb19b8c7c6d2ac65360123aa9e219551affff2de341c",
+      "bytes": 1122
+    },
+    {
+      "path": "backend/app/Livewire/CashFundMovements/CreateForm.php",
+      "sha256": "58bc4f54c4d721885e11ba55d904926ea41e20a632557cbcaac30ac0a690202f",
+      "bytes": 2573
+    },
+    {
+      "path": "backend/app/Livewire/CashFundMovements/DecisionForm.php",
+      "sha256": "72a30d4b1ef0d6c718f61ea774c6ce2cd13a8e8457d9480d71bf3bb434d3c540",
+      "bytes": 3722
+    },
+    {
+      "path": "backend/app/Livewire/CashFundMovements/Index.php",
+      "sha256": "a26cb34e9d76661f71b0cef4563c13485a7807cfb48fa8df13780b61760c54b4",
+      "bytes": 548
+    },
+    {
+      "path": "backend/app/Livewire/CashFundMovements/Show.php",
+      "sha256": "2ae55df7ddc8950c237e592ef0017e68adc91dc33ffbeffc16b58ef2e89d6a7e",
+      "bytes": 916
+    },
+    {
+      "path": "backend/app/Livewire/CashHandovers/Form.php",
+      "sha256": "27827c662346be55b0efc8bffa06bb9703ad9f66978d28554d930506eb8902d6",
+      "bytes": 4442
+    },
+    {
+      "path": "backend/app/Livewire/CashHandovers/Index.php",
+      "sha256": "9f6256aecf70c8d5e1bb4e4c422690b62c4bfa896ce0c4c2cc790957bb5c0781",
+      "bytes": 526
+    },
+    {
+      "path": "backend/app/Livewire/CashHandovers/LineForm.php",
+      "sha256": "76fb9111fd2e33014662cbef6911a5025f5eca9b37e7e6744cc761d218966c55",
+      "bytes": 4632
+    },
+    {
+      "path": "backend/app/Livewire/CashHandovers/Show.php",
+      "sha256": "3f0df5213403d8c7a63366b219f27979edf7c04de1cbf70cad2934bb7053118e",
+      "bytes": 1531
+    },
+    {
+      "path": "backend/app/Livewire/Inventory/Counts/Show.php",
+      "sha256": "ab9ed98bff4d6825b13355c9cfb74b5c21ba986107192af71599812a71579808",
+      "bytes": 9818
+    },
+    {
+      "path": "backend/app/Modules/Payments/CashClose/Http/CashCloseHttpInput.php",
+      "sha256": "105b32ce0af56458c01640a2429413a48dda1c62d037f7f17f3b590378d7ac4d",
+      "bytes": 3895
+    },
+    {
+      "path": "backend/app/Modules/Payments/CashClose/Notifications/CashHandoverNotificationSource.php",
+      "sha256": "ce8a6ff132733883ba62dd882aebd4ada20abd9fe8fc5ab6186b0a4b9dd8ae91",
+      "bytes": 4349
+    },
+    {
+      "path": "backend/app/Modules/Payments/CashClose/Notifications/CashHandoverNotifications.php",
+      "sha256": "a5a88894a2a01ee5067fd1afec9584b8f4d44f4ac19aef5b306fe64d55253060",
+      "bytes": 3404
+    },
+    {
+      "path": "backend/app/Modules/Payments/CashClose/Notifications/CashHandoverSourceResolver.php",
+      "sha256": "be4176caef1f945dc041f358147b56d22c3754cd05de4ae3825af2d1c7b3b537",
+      "bytes": 6840
+    },
+    {
+      "path": "backend/app/Modules/Payments/CashClose/Queries/CashCloseQuery.php",
+      "sha256": "aab1849c0f34107760c60cfa064c822b017e0ef688d36565671b7bfc9738780e",
+      "bytes": 15248
+    },
+    {
+      "path": "backend/app/Modules/Payments/CashClose/Queries/CashCloseResource.php",
+      "sha256": "a3b638ffaba6419e4347bb0a5c0a99b1dbb57ec5d4921bdee4c7b7949011a8e1",
+      "bytes": 1067
+    },
+    {
+      "path": "backend/app/Modules/Payments/CashClose/Queries/CashFundMovementQuery.php",
+      "sha256": "ad39512b9f5d4ccaf1d622dfbc73460a0b085842a9a8e26c0f94ef98aec9df89",
+      "bytes": 4825
+    },
+    {
+      "path": "backend/app/Modules/Payments/CashClose/Queries/CashWorkflowParties.php",
+      "sha256": "2ac07973ac575b484223f65e8196d9bcad6eb2e50ed803651ac839bf7b56cbcd",
+      "bytes": 1712
+    },
+    {
+      "path": "backend/app/Modules/Payments/CashClose/Queries/CashWorkflowReadAccess.php",
+      "sha256": "782033dba32ec045b56d66efdc56bccf806f3243041836d414c8a81b244a3a95",
+      "bytes": 1510
+    },
+    {
+      "path": "backend/resources/views/components/crm/navigation.blade.php",
+      "sha256": "4af47da8ae949dea36913869aad43e119a026d3d7250a0b2e16d1ace5ac5cfee",
+      "bytes": 10626
+    },
+    {
+      "path": "backend/resources/views/livewire/cash-counts/form.blade.php",
+      "sha256": "84c26ea6cbeec2969acd2ffc37a339a0054cff8bc84aa6d026f2431f501d402e",
+      "bytes": 3530
+    },
+    {
+      "path": "backend/resources/views/livewire/cash-counts/shift.blade.php",
+      "sha256": "e8c7fe47d432890eccbe2aa1bacd64cfe4a9eb6015850fe6b0c27c6557634876",
+      "bytes": 659
+    },
+    {
+      "path": "backend/resources/views/livewire/cash-counts/show.blade.php",
+      "sha256": "217743e2b33e8fb41f94cf80d164d50ee4fbbfd760e24de49033fcb3f2be0035",
+      "bytes": 3093
+    },
+    {
+      "path": "backend/resources/views/livewire/cash-fund-movements/create-form.blade.php",
+      "sha256": "badda974e8206dede94beaba4adb4fbc7c08ee173943a1fbadc82a7bbe2575ce",
+      "bytes": 2067
+    },
+    {
+      "path": "backend/resources/views/livewire/cash-fund-movements/decision-form.blade.php",
+      "sha256": "e250397ce8b10d438069486da5b4b6390b545b3cc2f078b10db84b303dc8953c",
+      "bytes": 2660
+    },
+    {
+      "path": "backend/resources/views/livewire/cash-fund-movements/show.blade.php",
+      "sha256": "7bebae9d773b91bc2c8c11f18d0b517f107eb47b2e2d16fdb7ced03bb0315ba6",
+      "bytes": 1800
+    },
+    {
+      "path": "backend/resources/views/livewire/cash-handovers/form.blade.php",
+      "sha256": "40a92fb9f3282d8acfd3c35f295e9768c3181c1789ab1e33f97494efe13d8764",
+      "bytes": 2912
+    },
+    {
+      "path": "backend/resources/views/livewire/cash-handovers/line-form.blade.php",
+      "sha256": "5f55ae93a379363e0d1633cab2deb813dabf8525e8ebb6235ca4adb51c4122f9",
+      "bytes": 3662
+    },
+    {
+      "path": "backend/resources/views/livewire/cash-handovers/show.blade.php",
+      "sha256": "1c28fc54056d9d07eddc417aaa3cc7ad0c7d90ad172a2d90cb2eca91b09d6a47",
+      "bytes": 4912
+    },
+    {
+      "path": "backend/resources/views/livewire/cash-sessions/show.blade.php",
+      "sha256": "12eb2f1fc7912ef6b8476eb421c0a93468985b15b6d79c8c9e93d06576ec9c3a",
+      "bytes": 3425
+    },
+    {
+      "path": "backend/resources/views/livewire/cash/actor.blade.php",
+      "sha256": "76c0c9ac3c5f0b765350c77ea6ac6935276688e551e87e24354fe093984a242c",
+      "bytes": 184
+    },
+    {
+      "path": "backend/resources/views/livewire/cash/command-confirmation.blade.php",
+      "sha256": "ee15c424ae622c7d897462fd40ed21aaac494674dc5cc65949f137b80b7502e8",
+      "bytes": 1327
+    },
+    {
+      "path": "backend/resources/views/livewire/cash/index.blade.php",
+      "sha256": "fb941de85c186dbbfcedda648d955569d2d0737bd37eb9036233be335a406a83",
+      "bytes": 2006
+    },
+    {
+      "path": "backend/resources/views/livewire/inventory/counts/show.blade.php",
+      "sha256": "49b4086a9cdef58c8ebc7dc6f33813f228b5513c488d5b4c6c6e7c5ef1433a89",
+      "bytes": 14868
+    },
+    {
+      "path": "backend/resources/views/livewire/shifts/show.blade.php",
+      "sha256": "30d7ea02eb35edaa426c14f3efcb81006e417222e361088ffb69c55f3f359190",
+      "bytes": 2361
+    },
+    {
+      "path": "backend/routes/payments-api.php",
+      "sha256": "d441c8a77beedf3158a410076ad0d5d30d7d6aaaec7fb2abdc49aaabbfd44d05",
+      "bytes": 10132
+    },
+    {
+      "path": "backend/routes/payments-crm.php",
+      "sha256": "9ba5638c72b34c3b9de7659873e99e7e81185532f44a895d18fa9eab146efc5b",
+      "bytes": 5946
+    },
+    {
+      "path": "backend/tests/Browser/Payments/CashCloseTest.php",
+      "sha256": "58c0053c5b0958fcdc7fb45c34e60b8b9191f53a385b77ba2d0333ffc48f2eca",
+      "bytes": 14393
+    },
+    {
+      "path": "backend/tests/Feature/Core/Payments/CashCloseSurfaceTest.php",
+      "sha256": "15794dbd21425191d373f32dbd637fb0505f832f32bfce3345185ec76cfd2084",
+      "bytes": 3388
+    },
+    {
+      "path": "backend/tests/Feature/Payments/CashClose/ApiTest.php",
+      "sha256": "cd16a4473f9ec26b87f1034ce3ed03a4fad026b262504cbf3c2cea1de9f6baac",
+      "bytes": 8969
+    },
+    {
+      "path": "backend/tests/Feature/Payments/CashClose/CashCloseApiTestCase.php",
+      "sha256": "aac85646a39b2719151b011bc95e8f4a544e3e751d5030d1fda98f94759c9f91",
+      "bytes": 3361
+    },
+    {
+      "path": "backend/tests/Feature/Payments/CashClose/NotificationsTest.php",
+      "sha256": "955f86b1dc58e47da372a3ebe4d182eb539ea2b503afd4a2a2745a9720606930",
+      "bytes": 7483
+    },
+    {
+      "path": "backend/tests/Feature/Payments/CashClose/QueryTest.php",
+      "sha256": "a7b8bdade20540e8f77c9dd39e98880009c982adc942156bcf5d8ac829c7f847",
+      "bytes": 2810
+    },
+    {
+      "path": "backend/tests/Feature/Payments/CashClose/UiTest.php",
+      "sha256": "611a9aa84b65ecf09d4a01eb235122b4496587fbc78a1be397a22291455f9a9e",
+      "bytes": 14249
+    },
+    {
+      "path": "backend/tests/Support/Payments/CoreCashCloseSurfaceFixture.php",
+      "sha256": "32a3a83857c82be09aae46028094709f18748ee21bafa1ca2973f111f14d1c9a",
+      "bytes": 2188
+    }
+  ],
+  "runs": [
+    {
+      "path": "backend/storage/logs/b14-b17-api-ui-initial-junit.xml",
+      "sha256": "db905ee7ac629caec7fba8b9d3136d09232870fb60d4fd5c7525c2f67744485b",
+      "bytes": 21661,
+      "summary": {
+        "tests": "13",
+        "assertions": "113",
+        "failures": "2",
+        "errors": "0",
+        "skipped": "0",
+        "time": "23.420839"
+      },
+      "cases": [
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_receiver_only_http_partial_receipt_preserves_wallet_and_immutable_replay_and_hides_other_allocations",
+          "status": "passed",
+          "assertions": 20
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"path identity\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"forged cutoff\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"numeric money\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"string version\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"denomination mismatch\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_actual_http_count_save_submit_return_and_stale_approval_keep_cutoff_frozen",
+          "status": "passed",
+          "assertions": 13
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_no_count_is_materialized_by_get_and_unrelated_receiver_cannot_read_line_or_count",
+          "status": "failed",
+          "assertions": 6
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_recipient_only_remittance_partial_confirmation_uses_private_cash_token_and_no_cash_aggregate",
+          "status": "passed",
+          "assertions": 18
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.UiTest::test_count_pages_render_and_real_livewire_count_transitions_preserve_difference_without_posting_cash",
+          "status": "failed",
+          "assertions": 8
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.UiTest::test_receiver_pages_and_livewire_partial_receipt_use_self_confirmation_without_full_wallet",
+          "status": "passed",
+          "assertions": 19
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.UiTest::test_lost_committed_remittance_response_keeps_same_key_and_lookup_after_write_revocation",
+          "status": "passed",
+          "assertions": 11
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.NotificationsTest::test_real_sent_and_received_outbox_events_have_immutable_identity_and_current_scoped_access",
+          "status": "passed",
+          "assertions": 8
+        }
+      ]
+    },
+    {
+      "path": "backend/storage/logs/b14-b17-api-ui-after-route-fix-junit.xml",
+      "sha256": "376465b326ae7768120f29abe744b562fc061016ad1c10bab193d01cb21d6ba1",
+      "bytes": 6214,
+      "summary": {
+        "tests": "13",
+        "assertions": "127",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "21.779657"
+      },
+      "cases": [
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_receiver_only_http_partial_receipt_preserves_wallet_and_immutable_replay_and_hides_other_allocations",
+          "status": "passed",
+          "assertions": 20
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"path identity\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"forged cutoff\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"numeric money\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"string version\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"denomination mismatch\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_actual_http_count_save_submit_return_and_stale_approval_keep_cutoff_frozen",
+          "status": "passed",
+          "assertions": 13
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_no_count_is_materialized_by_get_and_unrelated_receiver_cannot_read_line_or_count",
+          "status": "passed",
+          "assertions": 10
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_recipient_only_remittance_partial_confirmation_uses_private_cash_token_and_no_cash_aggregate",
+          "status": "passed",
+          "assertions": 18
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.UiTest::test_count_pages_render_and_real_livewire_count_transitions_preserve_difference_without_posting_cash",
+          "status": "passed",
+          "assertions": 18
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.UiTest::test_receiver_pages_and_livewire_partial_receipt_use_self_confirmation_without_full_wallet",
+          "status": "passed",
+          "assertions": 19
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.UiTest::test_lost_committed_remittance_response_keeps_same_key_and_lookup_after_write_revocation",
+          "status": "passed",
+          "assertions": 11
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.NotificationsTest::test_real_sent_and_received_outbox_events_have_immutable_identity_and_current_scoped_access",
+          "status": "passed",
+          "assertions": 8
+        }
+      ]
+    },
+    {
+      "path": "backend/storage/logs/b14-b17-api-ui-expanded-junit.xml",
+      "sha256": "b809ebd7577c21fe7d41f1b92eb80f518ceed82011e08740f953c07520b41b15",
+      "bytes": 8374,
+      "summary": {
+        "tests": "18",
+        "assertions": "193",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "32.794095"
+      },
+      "cases": [
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_receiver_only_http_partial_receipt_preserves_wallet_and_immutable_replay_and_hides_other_allocations",
+          "status": "passed",
+          "assertions": 20
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"path identity\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"forged cutoff\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"numeric money\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"string version\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"denomination mismatch\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_actual_http_count_save_submit_return_and_stale_approval_keep_cutoff_frozen",
+          "status": "passed",
+          "assertions": 13
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_no_count_is_materialized_by_get_and_unrelated_receiver_cannot_read_line_or_count",
+          "status": "passed",
+          "assertions": 10
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_recipient_only_remittance_partial_confirmation_uses_private_cash_token_and_no_cash_aggregate",
+          "status": "passed",
+          "assertions": 18
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.QueryTest::test_mixed_receipt_and_responsibility_history_pages_are_bounded_complete_and_keep_real_money_separate",
+          "status": "passed",
+          "assertions": 22
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.UiTest::test_count_pages_render_and_real_livewire_count_transitions_preserve_difference_without_posting_cash",
+          "status": "passed",
+          "assertions": 18
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.UiTest::test_receiver_pages_and_livewire_partial_receipt_use_self_confirmation_without_full_wallet",
+          "status": "passed",
+          "assertions": 19
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.UiTest::test_lost_committed_remittance_response_keeps_same_key_and_lookup_after_write_revocation",
+          "status": "passed",
+          "assertions": 11
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.UiTest::test_full_handover_command_pages_render_current_proven_facts_without_writes",
+          "status": "passed",
+          "assertions": 15
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.UiTest::test_remittance_detail_and_confirmation_pages_render_for_receiver_without_wallet_access",
+          "status": "passed",
+          "assertions": 13
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.NotificationsTest::test_real_sent_and_received_outbox_events_have_immutable_identity_and_current_scoped_access",
+          "status": "passed",
+          "assertions": 8
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.NotificationsTest::test_dispute_and_resolved_events_prove_typed_immutable_documents_and_emit_generic_no_money_messages",
+          "status": "passed",
+          "assertions": 10
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.NotificationsTest::test_failure_after_real_outbox_insert_rolls_back_receipt_source_claim_projection_and_notification_together",
+          "status": "passed",
+          "assertions": 6
+        }
+      ]
+    },
+    {
+      "path": "backend/storage/logs/b14-b17-api-ui-final-junit.xml",
+      "sha256": "ed01615af36796a78363ff24cf141bd08420f68441405489c877b82552dbb633",
+      "bytes": 8756,
+      "summary": {
+        "tests": "19",
+        "assertions": "201",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "41.602813"
+      },
+      "cases": [
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_receiver_only_http_partial_receipt_preserves_wallet_and_immutable_replay_and_hides_other_allocations",
+          "status": "passed",
+          "assertions": 20
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"path identity\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"forged cutoff\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"numeric money\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"string version\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"denomination mismatch\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_actual_http_count_save_submit_return_and_stale_approval_keep_cutoff_frozen",
+          "status": "passed",
+          "assertions": 13
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_no_count_is_materialized_by_get_and_unrelated_receiver_cannot_read_line_or_count",
+          "status": "passed",
+          "assertions": 10
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_recipient_only_remittance_partial_confirmation_uses_private_cash_token_and_no_cash_aggregate",
+          "status": "passed",
+          "assertions": 18
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.QueryTest::test_mixed_receipt_and_responsibility_history_pages_are_bounded_complete_and_keep_real_money_separate",
+          "status": "passed",
+          "assertions": 22
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.UiTest::test_count_pages_render_and_real_livewire_count_transitions_preserve_difference_without_posting_cash",
+          "status": "passed",
+          "assertions": 18
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.UiTest::test_receiver_pages_and_livewire_partial_receipt_use_self_confirmation_without_full_wallet",
+          "status": "passed",
+          "assertions": 19
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.UiTest::test_lost_committed_remittance_response_keeps_same_key_and_lookup_after_write_revocation",
+          "status": "passed",
+          "assertions": 11
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.UiTest::test_full_handover_command_pages_render_current_proven_facts_without_writes",
+          "status": "passed",
+          "assertions": 15
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.UiTest::test_remittance_detail_and_confirmation_pages_render_for_receiver_without_wallet_access",
+          "status": "passed",
+          "assertions": 13
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.UiTest::test_responsibility_form_allows_current_resolver_to_select_assigned_staff_without_granting_them_cash_permissions",
+          "status": "passed",
+          "assertions": 8
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.NotificationsTest::test_real_sent_and_received_outbox_events_have_immutable_identity_and_current_scoped_access",
+          "status": "passed",
+          "assertions": 8
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.NotificationsTest::test_dispute_and_resolved_events_prove_typed_immutable_documents_and_emit_generic_no_money_messages",
+          "status": "passed",
+          "assertions": 10
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.NotificationsTest::test_failure_after_real_outbox_insert_rolls_back_receipt_source_claim_projection_and_notification_together",
+          "status": "passed",
+          "assertions": 6
+        }
+      ]
+    },
+    {
+      "path": "backend/storage/logs/b14-b17-api-ui-final-nt10-junit.xml",
+      "sha256": "a0c0a718f21e3f34555cff33710bfed1a0c5b3af4754c0b0ab955494a58d68cf",
+      "bytes": 9147,
+      "summary": {
+        "tests": "20",
+        "assertions": "207",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "39.865123"
+      },
+      "cases": [
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_receiver_only_http_partial_receipt_preserves_wallet_and_immutable_replay_and_hides_other_allocations",
+          "status": "passed",
+          "assertions": 20
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"path identity\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"forged cutoff\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"numeric money\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"string version\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"denomination mismatch\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_actual_http_count_save_submit_return_and_stale_approval_keep_cutoff_frozen",
+          "status": "passed",
+          "assertions": 13
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_no_count_is_materialized_by_get_and_unrelated_receiver_cannot_read_line_or_count",
+          "status": "passed",
+          "assertions": 10
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_recipient_only_remittance_partial_confirmation_uses_private_cash_token_and_no_cash_aggregate",
+          "status": "passed",
+          "assertions": 18
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.QueryTest::test_mixed_receipt_and_responsibility_history_pages_are_bounded_complete_and_keep_real_money_separate",
+          "status": "passed",
+          "assertions": 22
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.UiTest::test_count_pages_render_and_real_livewire_count_transitions_preserve_difference_without_posting_cash",
+          "status": "passed",
+          "assertions": 18
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.UiTest::test_receiver_pages_and_livewire_partial_receipt_use_self_confirmation_without_full_wallet",
+          "status": "passed",
+          "assertions": 19
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.UiTest::test_lost_committed_remittance_response_keeps_same_key_and_lookup_after_write_revocation",
+          "status": "passed",
+          "assertions": 11
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.UiTest::test_full_handover_command_pages_render_current_proven_facts_without_writes",
+          "status": "passed",
+          "assertions": 15
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.UiTest::test_remittance_detail_and_confirmation_pages_render_for_receiver_without_wallet_access",
+          "status": "passed",
+          "assertions": 13
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.UiTest::test_responsibility_form_allows_current_resolver_to_select_assigned_staff_without_granting_them_cash_permissions",
+          "status": "passed",
+          "assertions": 8
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.NotificationsTest::test_real_sent_and_received_outbox_events_have_immutable_identity_and_current_scoped_access",
+          "status": "passed",
+          "assertions": 8
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.NotificationsTest::test_dispute_and_resolved_events_prove_typed_immutable_documents_and_emit_generic_no_money_messages",
+          "status": "passed",
+          "assertions": 10
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.NotificationsTest::test_failure_after_real_outbox_insert_rolls_back_receipt_source_claim_projection_and_notification_together",
+          "status": "passed",
+          "assertions": 6
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.NotificationsTest::test_dispatch_rechecks_current_rights_and_does_not_expand_immutable_transition_recipients",
+          "status": "passed",
+          "assertions": 6
+        }
+      ]
+    },
+    {
+      "path": "backend/storage/logs/b14-b17-api-ui-post-freeze-junit.xml",
+      "sha256": "fe482f8124e53104dd8bc8d5f2e9931fa89c881b8722df015a0a29869cafd09d",
+      "bytes": 9147,
+      "summary": {
+        "tests": "20",
+        "assertions": "207",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "31.730042"
+      },
+      "cases": [
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_receiver_only_http_partial_receipt_preserves_wallet_and_immutable_replay_and_hides_other_allocations",
+          "status": "passed",
+          "assertions": 20
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"path identity\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"forged cutoff\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"numeric money\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"string version\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"denomination mismatch\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_actual_http_count_save_submit_return_and_stale_approval_keep_cutoff_frozen",
+          "status": "passed",
+          "assertions": 13
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_no_count_is_materialized_by_get_and_unrelated_receiver_cannot_read_line_or_count",
+          "status": "passed",
+          "assertions": 10
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_recipient_only_remittance_partial_confirmation_uses_private_cash_token_and_no_cash_aggregate",
+          "status": "passed",
+          "assertions": 18
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.QueryTest::test_mixed_receipt_and_responsibility_history_pages_are_bounded_complete_and_keep_real_money_separate",
+          "status": "passed",
+          "assertions": 22
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.UiTest::test_count_pages_render_and_real_livewire_count_transitions_preserve_difference_without_posting_cash",
+          "status": "passed",
+          "assertions": 18
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.UiTest::test_receiver_pages_and_livewire_partial_receipt_use_self_confirmation_without_full_wallet",
+          "status": "passed",
+          "assertions": 19
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.UiTest::test_lost_committed_remittance_response_keeps_same_key_and_lookup_after_write_revocation",
+          "status": "passed",
+          "assertions": 11
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.UiTest::test_full_handover_command_pages_render_current_proven_facts_without_writes",
+          "status": "passed",
+          "assertions": 15
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.UiTest::test_remittance_detail_and_confirmation_pages_render_for_receiver_without_wallet_access",
+          "status": "passed",
+          "assertions": 13
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.UiTest::test_responsibility_form_allows_current_resolver_to_select_assigned_staff_without_granting_them_cash_permissions",
+          "status": "passed",
+          "assertions": 8
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.NotificationsTest::test_real_sent_and_received_outbox_events_have_immutable_identity_and_current_scoped_access",
+          "status": "passed",
+          "assertions": 8
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.NotificationsTest::test_dispute_and_resolved_events_prove_typed_immutable_documents_and_emit_generic_no_money_messages",
+          "status": "passed",
+          "assertions": 10
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.NotificationsTest::test_failure_after_real_outbox_insert_rolls_back_receipt_source_claim_projection_and_notification_together",
+          "status": "passed",
+          "assertions": 6
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.NotificationsTest::test_dispatch_rechecks_current_rights_and_does_not_expand_immutable_transition_recipients",
+          "status": "passed",
+          "assertions": 6
+        }
+      ]
+    },
+    {
+      "path": "backend/storage/logs/b14-b17-native-initial-junit.xml",
+      "sha256": "738151c151413b18d568b3184f4825f086574f69fe912aa8f8f31ae27e80568a",
+      "bytes": 1013,
+      "summary": {
+        "tests": "2",
+        "assertions": "44",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "44.310464"
+      },
+      "cases": [
+        {
+          "id": "Tests.Browser.Payments.CashCloseTest::test_native_paired_count_difference_close_and_same_keeper_partial_handover",
+          "status": "passed",
+          "assertions": 24
+        },
+        {
+          "id": "Tests.Browser.Payments.CashCloseTest::test_native_recipient_partial_remittance_lost_response_same_key_lookup_and_verified_non_delivery_cancel",
+          "status": "passed",
+          "assertions": 20
+        }
+      ]
+    },
+    {
+      "path": "backend/storage/logs/b14-b17-cash-close-final-junit.xml",
+      "sha256": "206a9ba0e46db7d4faa97978ac30c9df605b2e6c98fbede92e64cbfcd4a4e816",
+      "bytes": 48950,
+      "summary": {
+        "tests": "103",
+        "assertions": "951",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "209.453433"
+      },
+      "cases": [
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_receiver_only_http_partial_receipt_preserves_wallet_and_immutable_replay_and_hides_other_allocations",
+          "status": "passed",
+          "assertions": 20
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"path identity\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"forged cutoff\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"numeric money\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"string version\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"denomination mismatch\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_actual_http_count_save_submit_return_and_stale_approval_keep_cutoff_frozen",
+          "status": "passed",
+          "assertions": 13
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_no_count_is_materialized_by_get_and_unrelated_receiver_cannot_read_line_or_count",
+          "status": "passed",
+          "assertions": 10
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ApiTest::test_recipient_only_remittance_partial_confirmation_uses_private_cash_token_and_no_cash_aggregate",
+          "status": "passed",
+          "assertions": 18
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.BoundaryCountWorkflowTest::test_real_repeated_funding_and_remittance_allow_cumulative_totals_above_storage_bound",
+          "status": "passed",
+          "assertions": 12
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.BusinessAcceptanceTest::test_cn17_sale_and_collection_replay_after_actual_paired_close_and_token_expiry_without_second_money_or_debt",
+          "status": "passed",
+          "assertions": 14
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.BusinessAcceptanceTest::test_cn47_cn48_cn49_literal_cash_count_and_handover_do_not_subtract_change_or_allocation_twice",
+          "status": "passed",
+          "assertions": 17
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.BusinessAcceptanceTest::test_cn45_verified_nondelivery_then_real_counting_and_closed_guards_preserve_unpaid_obligation",
+          "status": "passed",
+          "assertions": 17
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.BusinessAcceptanceTest::test_cn63_partial_receipt_opens_only_actual_then_late_receipt_funds_once_and_preserves_original_count",
+          "status": "passed",
+          "assertions": 21
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.CountSafetyTest::test_unknown_refund_blocks_begin_before_cutoff_with_total_rollback",
+          "status": "passed",
+          "assertions": 3
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.CountSafetyTest::test_approved_unpaid_obligation_without_physical_intent_does_not_reduce_expected_or_block_counting",
+          "status": "passed",
+          "assertions": 4
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.CountSafetyTest::test_prepared_collection_cannot_post_after_counting_or_change_any_cutoff_rows",
+          "status": "passed",
+          "assertions": 3
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.CountSafetyTest::test_nonzero_difference_cannot_submit_without_reason_and_later_correction_requires_return_to_draft",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.CountSafetyTest::test_cutoff_claim_and_approval_mutations_fail_strict_reader_without_writes with data set \"expected and arithmetic difference together\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.CountSafetyTest::test_cutoff_claim_and_approval_mutations_fail_strict_reader_without_writes with data set \"cutoff fingerprint\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.CountSafetyTest::test_cutoff_claim_and_approval_mutations_fail_strict_reader_without_writes with data set \"approval fingerprint\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.CountSafetyTest::test_cutoff_claim_and_approval_mutations_fail_strict_reader_without_writes with data set \"original command payload hash\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.CountWorkflowTest::test_paired_count_and_close_preserve_financial_counters_and_expected_separate_from_actual",
+          "status": "passed",
+          "assertions": 19
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.CountWorkflowTest::test_real_variance_is_recorded_without_balancing_event_or_rewriting_expected",
+          "status": "passed",
+          "assertions": 15
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.CountWorkflowTest::test_cancel_returns_both_to_open_without_cash_counter_bump_and_new_begin_has_new_cutoff",
+          "status": "passed",
+          "assertions": 7
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.CountingAccountMembershipTest::test_native_customer_cannot_add_an_account_while_site_cutoff_is_frozen with data set \"runtime enabled\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.CountingAccountMembershipTest::test_native_customer_cannot_add_an_account_while_site_cutoff_is_frozen with data set \"runtime subsequently disabled\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.HandoverAtomicityTest::test_actual_receipt_source_line_and_outbox_roll_back_together_then_same_key_retries_once with data set \"after insert receipt\"",
+          "status": "passed",
+          "assertions": 10
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.HandoverAtomicityTest::test_actual_receipt_source_line_and_outbox_roll_back_together_then_same_key_retries_once with data set \"after insert actual source\"",
+          "status": "passed",
+          "assertions": 10
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.HandoverAtomicityTest::test_actual_receipt_source_line_and_outbox_roll_back_together_then_same_key_retries_once with data set \"after line progression\"",
+          "status": "passed",
+          "assertions": 10
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.HandoverAtomicityTest::test_actual_receipt_source_line_and_outbox_roll_back_together_then_same_key_retries_once with data set \"after actual outbox insert\"",
+          "status": "passed",
+          "assertions": 10
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.HandoverSourceProofTest::test_unused_actual_receipt_proves_immutable_origin_and_reads_without_mutation",
+          "status": "passed",
+          "assertions": 6
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.HandoverSourceProofTest::test_manager_receipt_never_becomes_a_site_funding_source",
+          "status": "passed",
+          "assertions": 5
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.HandoverSourceProofTest::test_opening_use_has_full_original_claim_proof_and_source_is_consumed_once",
+          "status": "passed",
+          "assertions": 5
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.HandoverSourceProofTest::test_funding_use_keeps_its_historical_result_after_a_later_cash_event",
+          "status": "passed",
+          "assertions": 3
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.HandoverSourceProofTest::test_funding_historical_version_accounts_for_a_prior_applied_cash_correction",
+          "status": "passed",
+          "assertions": 4
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.HandoverSourceProofTest::test_privileged_corruption_of_use_or_original_claim_is_detected_without_writes with data set \"fund payload hash\"",
+          "status": "passed",
+          "assertions": 3
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.HandoverSourceProofTest::test_privileged_corruption_of_use_or_original_claim_is_detected_without_writes with data set \"fund original result\"",
+          "status": "passed",
+          "assertions": 3
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.HandoverSourceProofTest::test_privileged_corruption_of_use_or_original_claim_is_detected_without_writes with data set \"fund wrong actor\"",
+          "status": "passed",
+          "assertions": 3
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.HandoverSourceProofTest::test_privileged_corruption_of_use_or_original_claim_is_detected_without_writes with data set \"fund wrong quantity\"",
+          "status": "passed",
+          "assertions": 3
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.HandoverSourceProofTest::test_privileged_corruption_of_use_or_original_claim_is_detected_without_writes with data set \"opening payload hash\"",
+          "status": "passed",
+          "assertions": 3
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.HandoverSourceProofTest::test_privileged_corruption_of_use_or_original_claim_is_detected_without_writes with data set \"opening original result\"",
+          "status": "passed",
+          "assertions": 3
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.HandoverSourceProofTest::test_target_scope_and_ancestor_self_cycle_are_rejected_before_funding",
+          "status": "passed",
+          "assertions": 5
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.HandoverSourceProofTest::test_corrupt_original_receipt_claim_cannot_prove_an_unused_cash_source",
+          "status": "passed",
+          "assertions": 3
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.HandoverSourceProofTest::test_corrupt_ancestor_cycle_is_rejected_before_recursive_origin_proof",
+          "status": "passed",
+          "assertions": 3
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.HandoverWorkflowTest::test_actual_partial_next_shift_receipts_only_create_actual_sources_and_replay_once",
+          "status": "passed",
+          "assertions": 9
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.HandoverWorkflowTest::test_retained_release_reserves_parent_and_rolls_up_actual_receipt_once",
+          "status": "passed",
+          "assertions": 6
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.MovementAtomicityTest::test_failure_after_a_real_write_rolls_back_all_money_and_retries_the_same_key_once with data set \"negative cash event\"",
+          "status": "passed",
+          "assertions": 21
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.MovementAtomicityTest::test_failure_after_a_real_write_rolls_back_all_money_and_retries_the_same_key_once with data set \"cash projection\"",
+          "status": "passed",
+          "assertions": 21
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.MovementAtomicityTest::test_failure_after_a_real_write_rolls_back_all_money_and_retries_the_same_key_once with data set \"final source backlink\"",
+          "status": "passed",
+          "assertions": 21
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.MovementAtomicityTest::test_failure_after_a_real_write_rolls_back_all_money_and_retries_the_same_key_once with data set \"audit after proof\"",
+          "status": "passed",
+          "assertions": 21
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.MovementAtomicityTest::test_failure_after_a_real_write_rolls_back_all_money_and_retries_the_same_key_once with data set \"outer result finalize\"",
+          "status": "passed",
+          "assertions": 21
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.MovementWorkflowTest::test_partial_receiver_confirmation_preserves_cash_until_actual_and_blocks_counting_while_uncertain",
+          "status": "passed",
+          "assertions": 48
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.MovementWorkflowTest::test_verified_cancellation_by_giver_releases_without_cash_event_and_creator_result_remains_historical",
+          "status": "passed",
+          "assertions": 17
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.MovementWorkflowTest::test_refund_reservation_prevents_new_remittance_from_spending_the_same_money",
+          "status": "passed",
+          "assertions": 14
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.MovementWorkflowTest::test_remittance_reservation_prevents_refund_from_spending_the_same_money",
+          "status": "passed",
+          "assertions": 25
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.MovementWorkflowTest::test_only_exact_current_receiver_can_confirm_and_delegated_cancellation_uses_capability",
+          "status": "passed",
+          "assertions": 14
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.MovementWorkflowTest::test_committed_reader_does_not_accept_historical_claim_tampering_or_arbitrary_pending_exemption",
+          "status": "passed",
+          "assertions": 13
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.NotificationsTest::test_real_sent_and_received_outbox_events_have_immutable_identity_and_current_scoped_access",
+          "status": "passed",
+          "assertions": 8
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.NotificationsTest::test_dispute_and_resolved_events_prove_typed_immutable_documents_and_emit_generic_no_money_messages",
+          "status": "passed",
+          "assertions": 10
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.NotificationsTest::test_failure_after_real_outbox_insert_rolls_back_receipt_source_claim_projection_and_notification_together",
+          "status": "passed",
+          "assertions": 6
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.NotificationsTest::test_dispatch_rechecks_current_rights_and_does_not_expand_immutable_transition_recipients",
+          "status": "passed",
+          "assertions": 10
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.PairedCloseAtomicityTest::test_real_stock_cash_snapshot_and_outbox_writes_roll_back_together with data set \"after persisted stock snapshot\"",
+          "status": "passed",
+          "assertions": 9
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.PairedCloseAtomicityTest::test_real_stock_cash_snapshot_and_outbox_writes_roll_back_together with data set \"after persisted posted cash count\"",
+          "status": "passed",
+          "assertions": 9
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.PairedCloseAtomicityTest::test_real_stock_cash_snapshot_and_outbox_writes_roll_back_together with data set \"after persisted outbox\"",
+          "status": "passed",
+          "assertions": 9
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.QueryTest::test_mixed_receipt_and_responsibility_history_pages_are_bounded_complete_and_keep_real_money_separate",
+          "status": "passed",
+          "assertions": 22
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ReconciliationTest::test_count_and_custody_without_an_eligible_source_are_reconciled_read_only with data set \"count cutoff with retained allocation and no cash source\"",
+          "status": "passed",
+          "assertions": 8
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ReconciliationTest::test_count_and_custody_without_an_eligible_source_are_reconciled_read_only with data set \"retained allocation has no receipt or eligible cash source\"",
+          "status": "passed",
+          "assertions": 8
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.ReconciliationTest::test_count_and_custody_without_an_eligible_source_are_reconciled_read_only with data set \"actual manager custody does not create an eligible cash source\"",
+          "status": "passed",
+          "assertions": 8
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.SchemaTest::test_clean_native_schema_accepts_a_paired_count_without_generated_fk_targets",
+          "status": "passed",
+          "assertions": 11
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.SchemaTest::test_count_inputs_and_variance_approval_cannot_be_null_bypassed",
+          "status": "passed",
+          "assertions": 16
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.SchemaTest::test_one_live_cash_count_per_session_allows_a_new_count_only_after_cancellation",
+          "status": "passed",
+          "assertions": 4
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.SchemaTest::test_count_and_handover_require_the_exact_stock_cash_site_scope",
+          "status": "passed",
+          "assertions": 4
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.SchemaTest::test_posted_count_requires_approved_facts_close_claim_and_the_matching_stock_snapshot",
+          "status": "passed",
+          "assertions": 4
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.SchemaTest::test_retained_child_parent_must_be_root_retained_in_the_same_handover",
+          "status": "passed",
+          "assertions": 7
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.SchemaTest::test_handover_projection_equation_and_status_cannot_forge_full_acceptance",
+          "status": "passed",
+          "assertions": 7
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.SchemaTest::test_only_actual_next_shift_receipt_can_form_a_typed_source_with_exact_money_parties_and_claim",
+          "status": "passed",
+          "assertions": 10
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.SchemaTest::test_manager_receipt_is_actual_custody_without_an_eligible_site_source",
+          "status": "passed",
+          "assertions": 4
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.SchemaTest::test_same_keeper_requires_explicit_recount_and_no_zero_receipt_or_receiver_impersonation",
+          "status": "passed",
+          "assertions": 4
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.SchemaTest::test_movement_pending_cannot_contain_actual_cash_or_null_bypass_partial_confirmation",
+          "status": "passed",
+          "assertions": 12
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.SchemaTest::test_actual_remittance_event_requires_exact_typed_source_amount_and_recipient_actor",
+          "status": "passed",
+          "assertions": 7
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.SchemaTest::test_cancellation_requires_explicit_nondelivery_and_has_no_cash_event",
+          "status": "passed",
+          "assertions": 5
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.SchemaTest::test_count_cutoff_and_posted_count_cannot_be_rewritten_through_models",
+          "status": "passed",
+          "assertions": 3
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.SchemaTest::test_sent_handover_identity_and_line_amount_are_immutable",
+          "status": "passed",
+          "assertions": 4
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.SchemaTest::test_receipt_and_responsibility_documents_and_terminal_movement_are_immutable",
+          "status": "passed",
+          "assertions": 5
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.SchemaTest::test_downgrade_refuses_draft_history_before_any_ddl",
+          "status": "passed",
+          "assertions": 4
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.SchemaUpgradeTest::test_populated_m10_upgrade_preserves_all_old_columns_and_never_backfills_cash_decisions",
+          "status": "passed",
+          "assertions": 12
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.SchemaUpgradeTest::test_empty_m11_down_restores_old_checks_and_preserves_existing_money_history",
+          "status": "passed",
+          "assertions": 8
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.SchemaUpgradeTest::test_legacy_closed_cash_session_is_not_given_a_fabricated_count_or_receipt_on_upgrade",
+          "status": "passed",
+          "assertions": 6
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.SchemaUpgradeTest::test_partial_first_create_failure_is_visible_and_is_not_mislabelled_as_backup_restore",
+          "status": "passed",
+          "assertions": 8
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.UiTest::test_count_pages_render_and_real_livewire_count_transitions_preserve_difference_without_posting_cash",
+          "status": "passed",
+          "assertions": 19
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.UiTest::test_receiver_pages_and_livewire_partial_receipt_use_self_confirmation_without_full_wallet",
+          "status": "passed",
+          "assertions": 19
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.UiTest::test_lost_committed_remittance_response_keeps_same_key_and_lookup_after_write_revocation",
+          "status": "passed",
+          "assertions": 11
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.UiTest::test_full_handover_command_pages_render_current_proven_facts_without_writes",
+          "status": "passed",
+          "assertions": 15
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.UiTest::test_remittance_detail_and_confirmation_pages_render_for_receiver_without_wallet_access",
+          "status": "passed",
+          "assertions": 31
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.UiTest::test_responsibility_form_allows_current_resolver_to_select_assigned_staff_without_granting_them_cash_permissions",
+          "status": "passed",
+          "assertions": 8
+        },
+        {
+          "id": "Tests.Feature.Payments.CashClose.UiTest::test_recipient_without_cash_view_resolves_lost_real_confirmation_by_original_key_without_wallet_data",
+          "status": "passed",
+          "assertions": 17
+        },
+        {
+          "id": "Tests.Feature.Payments.Cash.ReconciliationTest::test_cash_cli_reads_one_snapshot_and_reports_no_changes_with_confirmed_unused_source",
+          "status": "passed",
+          "assertions": 5
+        },
+        {
+          "id": "Tests.Feature.Payments.Cash.ReconciliationTest::test_committed_posting_use_is_an_error_even_when_current_projection_matches_existing_events",
+          "status": "passed",
+          "assertions": 4
+        },
+        {
+          "id": "Tests.Feature.Payments.Cash.ReconciliationTest::test_equal_and_opposite_use_corruption_is_detected_despite_identical_event_and_projection_totals",
+          "status": "passed",
+          "assertions": 4
+        },
+        {
+          "id": "Tests.Feature.Payments.Cash.ReconciliationTest::test_cross_table_invariants_are_checked_independently_of_a_valid_fk with data set \"projection\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.Cash.ReconciliationTest::test_cross_table_invariants_are_checked_independently_of_a_valid_fk with data set \"actor\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.Cash.ReconciliationTest::test_cross_table_invariants_are_checked_independently_of_a_valid_fk with data set \"missing opening link\"",
+          "status": "passed",
+          "assertions": 2
+        }
+      ]
+    },
+    {
+      "path": "backend/storage/logs/b14-b17-native-identity-final-junit.xml",
+      "sha256": "71a5959e3fca2c8421abc92162b9a2949aa84329a783de59c9690030696f6455",
+      "bytes": 1603,
+      "summary": {
+        "tests": "1",
+        "assertions": "9",
+        "failures": "1",
+        "errors": "0",
+        "skipped": "0",
+        "time": "21.360437"
+      },
+      "cases": [
+        {
+          "id": "Tests.Browser.Payments.CashCloseTest::test_native_recipient_partial_remittance_lost_response_same_key_lookup_and_verified_non_delivery_cancel",
+          "status": "failed",
+          "assertions": 9
+        }
+      ]
+    },
+    {
+      "path": "backend/storage/logs/b14-b17-native-w3c-keyboard-final-junit.xml",
+      "sha256": "2be71a3f73b03fde355cb52751edf5e52bda44b4895f5bf20dd43a61dea408e7",
+      "bytes": 680,
+      "summary": {
+        "tests": "1",
+        "assertions": "25",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "24.396871"
+      },
+      "cases": [
+        {
+          "id": "Tests.Browser.Payments.CashCloseTest::test_native_recipient_partial_remittance_lost_response_same_key_lookup_and_verified_non_delivery_cancel",
+          "status": "passed",
+          "assertions": 25
+        }
+      ]
+    }
+  ],
+  "latest_repo_testcases": [
+    {
+      "id": "Tests.Feature.Payments.CashClose.ApiTest::test_receiver_only_http_partial_receipt_preserves_wallet_and_immutable_replay_and_hides_other_allocations",
+      "status": "passed",
+      "assertions": 20
+    },
+    {
+      "id": "Tests.Feature.Payments.CashClose.ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"path identity\"",
+      "status": "passed",
+      "assertions": 2
+    },
+    {
+      "id": "Tests.Feature.Payments.CashClose.ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"forged cutoff\"",
+      "status": "passed",
+      "assertions": 2
+    },
+    {
+      "id": "Tests.Feature.Payments.CashClose.ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"numeric money\"",
+      "status": "passed",
+      "assertions": 2
+    },
+    {
+      "id": "Tests.Feature.Payments.CashClose.ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"string version\"",
+      "status": "passed",
+      "assertions": 2
+    },
+    {
+      "id": "Tests.Feature.Payments.CashClose.ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"denomination mismatch\"",
+      "status": "passed",
+      "assertions": 2
+    },
+    {
+      "id": "Tests.Feature.Payments.CashClose.ApiTest::test_actual_http_count_save_submit_return_and_stale_approval_keep_cutoff_frozen",
+      "status": "passed",
+      "assertions": 13
+    },
+    {
+      "id": "Tests.Feature.Payments.CashClose.ApiTest::test_no_count_is_materialized_by_get_and_unrelated_receiver_cannot_read_line_or_count",
+      "status": "passed",
+      "assertions": 10
+    },
+    {
+      "id": "Tests.Feature.Payments.CashClose.ApiTest::test_recipient_only_remittance_partial_confirmation_uses_private_cash_token_and_no_cash_aggregate",
+      "status": "passed",
+      "assertions": 18
+    },
+    {
+      "id": "Tests.Feature.Payments.CashClose.UiTest::test_count_pages_render_and_real_livewire_count_transitions_preserve_difference_without_posting_cash",
+      "status": "passed",
+      "assertions": 19
+    },
+    {
+      "id": "Tests.Feature.Payments.CashClose.UiTest::test_receiver_pages_and_livewire_partial_receipt_use_self_confirmation_without_full_wallet",
+      "status": "passed",
+      "assertions": 19
+    },
+    {
+      "id": "Tests.Feature.Payments.CashClose.UiTest::test_lost_committed_remittance_response_keeps_same_key_and_lookup_after_write_revocation",
+      "status": "passed",
+      "assertions": 11
+    },
+    {
+      "id": "Tests.Feature.Payments.CashClose.NotificationsTest::test_real_sent_and_received_outbox_events_have_immutable_identity_and_current_scoped_access",
+      "status": "passed",
+      "assertions": 8
+    },
+    {
+      "id": "Tests.Feature.Payments.CashClose.QueryTest::test_mixed_receipt_and_responsibility_history_pages_are_bounded_complete_and_keep_real_money_separate",
+      "status": "passed",
+      "assertions": 22
+    },
+    {
+      "id": "Tests.Feature.Payments.CashClose.UiTest::test_full_handover_command_pages_render_current_proven_facts_without_writes",
+      "status": "passed",
+      "assertions": 15
+    },
+    {
+      "id": "Tests.Feature.Payments.CashClose.UiTest::test_remittance_detail_and_confirmation_pages_render_for_receiver_without_wallet_access",
+      "status": "passed",
+      "assertions": 31
+    },
+    {
+      "id": "Tests.Feature.Payments.CashClose.NotificationsTest::test_dispute_and_resolved_events_prove_typed_immutable_documents_and_emit_generic_no_money_messages",
+      "status": "passed",
+      "assertions": 10
+    },
+    {
+      "id": "Tests.Feature.Payments.CashClose.NotificationsTest::test_failure_after_real_outbox_insert_rolls_back_receipt_source_claim_projection_and_notification_together",
+      "status": "passed",
+      "assertions": 6
+    },
+    {
+      "id": "Tests.Feature.Payments.CashClose.UiTest::test_responsibility_form_allows_current_resolver_to_select_assigned_staff_without_granting_them_cash_permissions",
+      "status": "passed",
+      "assertions": 8
+    },
+    {
+      "id": "Tests.Feature.Payments.CashClose.NotificationsTest::test_dispatch_rechecks_current_rights_and_does_not_expand_immutable_transition_recipients",
+      "status": "passed",
+      "assertions": 10
+    },
+    {
+      "id": "Tests.Feature.Payments.CashClose.UiTest::test_recipient_without_cash_view_resolves_lost_real_confirmation_by_original_key_without_wallet_data",
+      "status": "passed",
+      "assertions": 17
+    }
+  ],
+  "latest_native_testcases": [
+    {
+      "id": "Tests.Browser.Payments.CashCloseTest::test_native_paired_count_difference_close_and_same_keeper_partial_handover",
+      "status": "passed",
+      "assertions": 24
+    },
+    {
+      "id": "Tests.Browser.Payments.CashCloseTest::test_native_recipient_partial_remittance_lost_response_same_key_lookup_and_verified_non_delivery_cancel",
+      "status": "passed",
+      "assertions": 25
+    }
+  ],
+  "static": [
+    {
+      "path": "backend/storage/logs/b17-api-ui-pint.json",
+      "sha256": "cd1a94fc2cf6a965b86e1a4809d6c7fb9148b1ee374e1010ed2ac96ff4876ec2",
+      "bytes": 33
+    },
+    {
+      "path": "backend/storage/logs/b17-api-ui-phpstan.json",
+      "sha256": "42e0b2d8f020cb5e6d24aba6ef2441af1e50f33c95f81c4fa5ce43baa94b0cd9",
+      "bytes": 216
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "docs/evidence/assets/B17-native-initial/B17-count-approved-difference-1440x900.png",
+      "sha256": "514c97dd44228fdf91df9bf4f06c21035de1c1626db6cd053cf8d7abbed0c3e9",
+      "bytes": 131003
+    },
+    {
+      "path": "docs/evidence/assets/B17-native-initial/B17-partial-handover-768x1024.png",
+      "sha256": "ecec1a4e2613d6781726bdd30d7317bc4721cb7c576384ab435a59156cf8990e",
+      "bytes": 107685
+    },
+    {
+      "path": "docs/evidence/assets/B17-native-initial/B17-remittance-actual-768x1024.png",
+      "sha256": "cbf892ef08308fa4299092a1da0da32e0caf6d52ffc0cd17412a2b13ea98c542",
+      "bytes": 72165
+    },
+    {
+      "path": "docs/evidence/assets/B17-native-initial/B17-remittance-response-loss-1440x900.png",
+      "sha256": "1f3d6b40560c49b3ca1fb411df0d29b382246f8eb12a8d72ab65db8d4e11a443",
+      "bytes": 135996
+    },
+    {
+      "path": "docs/evidence/assets/B17-native-identity-failure/failure-Tests_Browser_Payments_CashCloseTest_test_native_recipient_partial_remittance_lost_response_same_key_lookup_and_verified_non_delivery_cancel-0.png",
+      "sha256": "e87823bf43a34260262038d5a43c5265d032c56de67a1def1a0c3dce61357075",
+      "bytes": 76824
+    },
+    {
+      "path": "docs/evidence/assets/B17-native-w3c-keyboard-final/B17-remittance-response-loss-1440x900.png",
+      "sha256": "4fd850368737447bcbec24e754e708db61a4c0545fe65a3b3efdea0eb3b3c9f6",
+      "bytes": 139820
+    },
+    {
+      "path": "docs/evidence/assets/B17-native-w3c-keyboard-final/B17-remittance-actual-768x1024.png",
+      "sha256": "7a1e41c49662e59661d8e30d313c5c6a3d678f65907a5c6c41c5d0901f1fa1ce",
+      "bytes": 72127
+    }
+  ],
+  "diagnostics": [
+    {
+      "path": "docs/evidence/assets/B17-native-identity-failure/Tests_Browser_Payments_CashCloseTest_test_native_recipient_partial_remittance_lost_response_same_key_lookup_and_verified_non_delivery_cancel-0-failure.json",
+      "sha256": "1f00a7f8f4b8732c63f2ea7bb06656dfe156ea217c92f75f1ca41d853b06008c",
+      "bytes": 29581
+    },
+    {
+      "path": "docs/evidence/assets/B17-native-identity-failure/Tests_Browser_Payments_CashCloseTest_test_native_recipient_partial_remittance_lost_response_same_key_lookup_and_verified_non_delivery_cancel-0-final.json",
+      "sha256": "28e659fc4416fb052973b3d666b017dbf1d73783f92815c8fdba5b9eae44207b",
+      "bytes": 29582
+    }
+  ],
+  "native_logs": [
+    {
+      "path": "backend/storage/logs/b14-b17-native-initial-output.log",
+      "sha256": "962d80de81b23bf0f08e6e3a2b3609a1428de2476b01ba7ac1cdcd217033dd02",
+      "bytes": 94
+    },
+    {
+      "path": "backend/storage/logs/b14-b17-native-initial-server.log",
+      "sha256": "fb2ae231f6a61efe41e99f753b82e220e6d76dba05c6d5f7a5b5a10cff9faf50",
+      "bytes": 13695
+    },
+    {
+      "path": "backend/storage/logs/b14-b17-native-identity-final-output.log",
+      "sha256": "5b577e165d670c5a9cce25fae1163be1f29545183f7bf468c734aba72bc6e7c3",
+      "bytes": 1004
+    },
+    {
+      "path": "backend/storage/logs/b14-b17-native-identity-final-server.log",
+      "sha256": "2d4040ac9cc2acc81321b7589e2dcfb2de99ddab4a92aa07e272df2671f2e621",
+      "bytes": 2938
+    },
+    {
+      "path": "backend/storage/logs/b14-b17-native-w3c-keyboard-final-output.log",
+      "sha256": "4471c54107253a097dfc0f62c53b78c0efab581c3e0d0d3900a4be1a8e2c2524",
+      "bytes": 94
+    },
+    {
+      "path": "backend/storage/logs/b14-b17-native-w3c-keyboard-final-server.log",
+      "sha256": "b9a80b8ea621ca2ddb60d76b74310382ba4e4cc1b60738ae27a4c9f48158f559",
+      "bytes": 5119
+    }
+  ],
+  "build_assets": [
+    {
+      "path": "backend/public/build/assets/app-C9P6pY5y.js",
+      "sha256": "761fdf3f521be0a8baaccf12598a6e63e18aac822f424bbe86bcf0193fe7453c",
+      "bytes": 1990
+    },
+    {
+      "path": "backend/public/build/assets/app-Ckgkxil3.css",
+      "sha256": "b9b426035d40f1da8971d795742746b11b969c7f616f9177f38edd0dd1deef6f",
+      "bytes": 445583
+    },
+    {
+      "path": "backend/public/build/assets/fonts-C9MNnjVw.css",
+      "sha256": "3846a9bb60bfad92960eadcccaf0b4e129d74b11d48791506c8d1a827a385cc8",
+      "bytes": 2352
+    },
+    {
+      "path": "backend/public/build/assets/instrument-sans-400-normal-D1W7dsQl.woff",
+      "sha256": "797bd3eaa70edbd4757650ab44dad75fbfbfdf18bacedb4b71022c04621d30ad",
+      "bytes": 21240
+    },
+    {
+      "path": "backend/public/build/assets/instrument-sans-400-normal-DRC__1Mx.woff2",
+      "sha256": "9a91efaa3599a6ef01b2f49e9ec670e3a2f39baeef09c73198f1052cf3bb0850",
+      "bytes": 16860
+    },
+    {
+      "path": "backend/public/build/assets/instrument-sans-500-normal-Dk9ku72i.woff2",
+      "sha256": "9d3547da16d950d12a677c772a3ff9b69846e60e7dcd1b5efd540993f7286532",
+      "bytes": 17232
+    },
+    {
+      "path": "backend/public/build/assets/instrument-sans-500-normal-Z6ESRlEs.woff",
+      "sha256": "bd6a8dc8b0dc0cced0c32d3eda93f0e0e82c58ddefea8b53b3307b0c48da3089",
+      "bytes": 21652
+    },
+    {
+      "path": "backend/public/build/assets/instrument-sans-600-normal-B7fBEWYG.woff2",
+      "sha256": "efb770916eda95a0e31d80cccde9651d4e8617010b21220e9f227c4820d675da",
+      "bytes": 17408
+    },
+    {
+      "path": "backend/public/build/assets/instrument-sans-600-normal-B9e8oLYv.woff",
+      "sha256": "9b4ce1f2b26be7cb087fd87d6f99a202136292ec820af75bd38ab9e53895cf28",
+      "bytes": 21676
+    },
+    {
+      "path": "backend/public/build/assets/passkeys-CsxEE3hN.js",
+      "sha256": "ad776e742af479bdb7ac39623fb121e0046c181de471cdda0a1c57c7f7f57e72",
+      "bytes": 12075
+    },
+    {
+      "path": "backend/public/build/fonts-manifest.json",
+      "sha256": "66edf17c93351fe01158be7414a441a762f106417c74351881876b405b8b10ca",
+      "bytes": 5742
+    },
+    {
+      "path": "backend/public/build/manifest.json",
+      "sha256": "f76a53719c4a79b83a868386aa13d0de7eb78c64be704ac8c5ae283a70fd1a7e",
+      "bytes": 1641
+    }
+  ],
+  "core_surface": {
+    "path": "backend/storage/logs/b14-b17-core-surface-final-junit.xml",
+    "sha256": "f6d5b891aca4f836a71799e32cc97d3418ee87a0295658346f356ee1098b1eee",
+    "bytes": 1115
+  },
+  "core_regression": {
+    "path": "backend/storage/logs/b14-b17-core-regression-junit.xml",
+    "sha256": "d73ad68c67f51fdd729b7c343096ba45c9beee9e29c0b519ae692f4d411d997d",
+    "bytes": 802954
+  },
+  "root_pending_guidance_target": {
+    "path": "backend/storage/logs/b14-b17-pending-guidance-final-junit.xml",
+    "sha256": "67c5d83070233ad6a4182ca1ea83a815e66459c8ec548d868f5c1e9d3627f74b",
+    "bytes": 1534
+  },
+  "regression_inventory": [
+    {
+      "path": "backend/storage/logs/b17-regression-inventory-full.json",
+      "sha256": "79d2148f2f090b31b5e4b52f53c15f6825affd781f7936e7279e0fbc2dfa6447",
+      "bytes": 1781824
+    }
+  ],
+  "instrumentation_abort": {
+    "path": "backend/storage/logs/b14-b17-full-regression-junit.xml",
+    "status": "ABORTED_NOT_A_TEST_RESULT",
+    "reason": "Stopped after29 seconds to enable payload-free progress before the long full regression; preserved zero-byte JUnit."
+  },
+  "full_regression": {
+    "status": "TERMINAL",
+    "junit": "backend/storage/logs/b14-b17-full-regression-instrumented-junit.xml",
+    "progress": "backend/storage/logs/b17-full-regression-progress.jsonl",
+    "path": "backend/storage/logs/b14-b17-full-regression-instrumented-junit.xml",
+    "sha256": "82ad4b011cf89db1890d288cd9d10f9833f9c88a86be720e18fef24861c570e3",
+    "bytes": 1080450,
+    "summary": {
+      "tests": "2531",
+      "assertions": "26021",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "1976.356501"
+    }
+  },
+  "limitations": [
+    "B19 activation admission in isolated fixtures is explicitly test-only; public activation is still gated.",
+    "Same-key pending recovery is in-page; no hard-refresh/offline browser journal is claimed.",
+    "768x1024 is a browser viewport, not real iPad/Flutter evidence.",
+    "No APNs/FCM network delivery or physical-device notification proof is claimed.",
+    "Initial native2 passed before final bounded identity-label refinements. Final identity target first failed because Element SendKeys produced no keyboard events on a focused enabled input. Failure/diagnostics are preserved; any W3C-keyboard affected result is separate, not a clean combined rerun of both native cases.",
+    "CashReconciliation gained full-only count/header scans during the broad run; final103/951 CashClose/Reconciliation target supersedes affected IDs. A later pending-outgoing guidance/error-code refinement has its own final2/52 target. No one-shot source-frozen full-suite claim is made.",
+    "Final whole-CashClose103/951 includes latest21 owned API/Query/Livewire/NT10 cases, positive dispatch controls, receiver-only lost-response lookup and role-specific identity assertions.",
+    "A scoped attempt including Browser tests reported6 existing Dusk waitForLivewire macro method.notFound diagnostics; repository PHPStan scope excludes Browser. No ignores or false annotations were added; native tests passed."
+  ]
+}

@@ -135,7 +135,7 @@ class UiTest extends SaleReturnTestCase
         $this->assertDatabaseCount('sale_corrections', 0);
         $component->call('viewPreview')->set('confirmedPriceChange', true)->call('post')->assertRedirect();
         $correction = SaleCorrection::query()->sole();
-        Livewire::test(\App\Livewire\Sales\Corrections\Show::class, ['correction' => $correction->id])->assertSee('Đã ghi điều chỉnh giá')->assertSee('0.0000 đ/kg');
+        Livewire::test(\App\Livewire\Sales\Corrections\Show::class, ['correction' => $correction->id])->assertSee('Đã ghi điều chỉnh giá')->assertSee('0 đ/kg');
         $this->assertSame('100', $sale->fresh()->total_amount);
         $this->assertSame('10.0000', $sale->groups()->sole()->unit_price);
     }

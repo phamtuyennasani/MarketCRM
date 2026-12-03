@@ -1,0 +1,267 @@
+{
+  "schema": 1,
+  "verified_on": "2026-12-03",
+  "discovery": {
+    "path": ".runtime/b16-current-discovery.xml",
+    "sha256": "8df330419eddc5475f27fc76ba9c95d0fd08ed348fb2d48d9a1ae920a1d71da6",
+    "ids": 2341,
+    "duplicate_ids": []
+  },
+  "helper": {
+    "path": ".runtime/b16-regression-inventory.py",
+    "sha256": "d8534546ac9766cfeaf18e6928dc7dda683a0aa68c490e6372682c051c75833d"
+  },
+  "ok": true,
+  "full_report": {
+    "path": "backend/storage/logs/b16-regression-inventory-full.json",
+    "sha256": "d3739c361bed7b5a11b3ccdb55bd675c14683482c5f2e01763efde1696fa2291",
+    "bytes": 1595955,
+    "latest_id_counts": {
+      "core": 1843,
+      "full": 2341
+    }
+  },
+  "core": {
+    "discovered": 1843,
+    "broad": {
+      "path": "backend/storage/logs/b14-b16-core-regression-junit.xml",
+      "sha256": "9a5177f53d3d2be96aafb866532e015d1db6e21d9027ea36cf2691bdc8eb772c",
+      "tests": 1843,
+      "unique_ids": 1843,
+      "assertions": 16068,
+      "statuses": {
+        "passed": 1843
+      },
+      "declared": {
+        "tests": 1843,
+        "assertions": 16068,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "duplicate_ids": [],
+      "declaration_mismatches": [],
+      "profile": "core"
+    },
+    "targets_in_override_order": [],
+    "unique_covered": 1843,
+    "passed_latest": 1843,
+    "assertions_latest_per_id": 16068,
+    "baseline_nonpassing_retained": [],
+    "missing": [],
+    "remaining_failed": [],
+    "unexpected_broad_ids": [],
+    "unexpected_target_ids": [],
+    "invalid_artifacts": [],
+    "note": "Unique test ID union of a completed broad run and only explicitly selected targets from the same profile. Assertions are counted once using the last selected artifact for each ID; this is not a single enlarged broad run. A full-profile test ID is never used to override a core-profile result.",
+    "ok": true,
+    "overridden_id_count": 0,
+    "baseline_nonpassing_target_overrides": []
+  },
+  "full": {
+    "discovered": 2341,
+    "broad": {
+      "path": "backend/storage/logs/b14-b16-full-regression-junit.xml",
+      "sha256": "da7c12c3503b578016e627a79ffb8d5820fae7272739233eff961f073f7715a6",
+      "tests": 2333,
+      "unique_ids": 2333,
+      "assertions": 23930,
+      "statuses": {
+        "error": 4,
+        "passed": 2329
+      },
+      "declared": {
+        "tests": 2333,
+        "assertions": 23930,
+        "errors": 4,
+        "failures": 0,
+        "skipped": 0
+      },
+      "duplicate_ids": [],
+      "declaration_mismatches": [],
+      "profile": "full",
+      "execution_snapshot_note": "Original full-profile broad execution began before the final quantity/presentation fixture snapshot correction and narrow B15 pending-context reader fix. Its four original errors remain preserved and are replaced only by exact matching completed target IDs below."
+    },
+    "targets_in_override_order": [
+      {
+        "path": "backend/storage/logs/b14-b16-cn41-distinct-approval-junit.xml",
+        "sha256": "4e34f2b792229424f7201f6be480084f3acf1154e17c95f9697609423a5f20a4",
+        "tests": 1,
+        "unique_ids": 1,
+        "assertions": 50,
+        "statuses": {
+          "passed": 1
+        },
+        "declared": {
+          "tests": 1,
+          "assertions": 50,
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0
+        },
+        "duplicate_ids": [],
+        "declaration_mismatches": [],
+        "profile": "full",
+        "applicable_ids": 1,
+        "out_of_profile_ids": []
+      },
+      {
+        "path": "backend/storage/logs/b14-b16-cn44-cn62-closure-target-junit.xml",
+        "sha256": "5369668530c82463473c66c57fcf6d389c45861c58a2d2753da3e63e873d9e81",
+        "tests": 4,
+        "unique_ids": 4,
+        "assertions": 153,
+        "statuses": {
+          "passed": 4
+        },
+        "declared": {
+          "tests": 4,
+          "assertions": 153,
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0
+        },
+        "duplicate_ids": [],
+        "declaration_mismatches": [],
+        "profile": "full",
+        "applicable_ids": 4,
+        "out_of_profile_ids": []
+      },
+      {
+        "path": "backend/storage/logs/b14-b16-b15-b16-source-integrity-post-origin-fix-junit.xml",
+        "sha256": "254a4aadc70ece87ac35c2dc5daaf7bb4cd1a6a9fd56ab49bae111d8469b27b3",
+        "tests": 22,
+        "unique_ids": 22,
+        "assertions": 251,
+        "statuses": {
+          "passed": 22
+        },
+        "declared": {
+          "tests": 22,
+          "assertions": 251,
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0
+        },
+        "duplicate_ids": [],
+        "declaration_mismatches": [],
+        "profile": "full",
+        "applicable_ids": 22,
+        "out_of_profile_ids": []
+      },
+      {
+        "path": "backend/storage/logs/b14-b16-api-ui-after-correction-context-fix-junit.xml",
+        "sha256": "493ae126446e8aa16f140228c535b7e2b402b8795f7f611c78ba2ab0a56ba175",
+        "tests": 27,
+        "unique_ids": 27,
+        "assertions": 321,
+        "statuses": {
+          "passed": 27
+        },
+        "declared": {
+          "tests": 27,
+          "assertions": 321,
+          "errors": 0,
+          "failures": 0,
+          "skipped": 0
+        },
+        "duplicate_ids": [],
+        "declaration_mismatches": [],
+        "profile": "full",
+        "applicable_ids": 27,
+        "out_of_profile_ids": []
+      }
+    ],
+    "unique_covered": 2341,
+    "passed_latest": 2341,
+    "assertions_latest_per_id": 24286,
+    "baseline_nonpassing_retained": [
+      {
+        "id": "Tests\\Feature\\Core\\SaleReturns\\DownMigrationTest::test_downgrade_removes_only_b08_waste_and_unbinds_images_without_deleting_earlier_waste_or_files",
+        "status": "error",
+        "assertions": 2,
+        "artifact": "backend/storage/logs/b14-b16-full-regression-junit.xml"
+      },
+      {
+        "id": "Tests\\Feature\\Payments\\Corrections\\SourceIntegrityTest::test_partial_customer_then_amount_keeps_other_attribution_and_historical_refund_source",
+        "status": "error",
+        "assertions": 2,
+        "artifact": "backend/storage/logs/b14-b16-full-regression-junit.xml"
+      },
+      {
+        "id": "Tests\\Feature\\Payments\\Refunds\\PreviewPresentationTest::test_anonymous_reference_without_an_account_is_still_sensitive_after_profile_read_revocation",
+        "status": "error",
+        "assertions": 0,
+        "artifact": "backend/storage/logs/b14-b16-full-regression-junit.xml"
+      },
+      {
+        "id": "Tests\\Feature\\Payments\\Refunds\\PreviewPresentationTest::test_resolution_uses_explicit_fields_and_rechecks_customer_and_sale_permissions_on_the_same_actor",
+        "status": "error",
+        "assertions": 0,
+        "artifact": "backend/storage/logs/b14-b16-full-regression-junit.xml"
+      }
+    ],
+    "missing": [],
+    "remaining_failed": [],
+    "unexpected_broad_ids": [],
+    "unexpected_target_ids": [],
+    "invalid_artifacts": [],
+    "note": "Unique test ID union of a completed broad run and only explicitly selected targets from the same profile. Assertions are counted once using the last selected artifact for each ID; this is not a single enlarged broad run. A full-profile test ID is never used to override a core-profile result.",
+    "ok": true,
+    "overridden_id_count": 46,
+    "baseline_nonpassing_target_overrides": [
+      {
+        "id": "Tests\\Feature\\Core\\SaleReturns\\DownMigrationTest::test_downgrade_removes_only_b08_waste_and_unbinds_images_without_deleting_earlier_waste_or_files",
+        "before": {
+          "status": "error",
+          "assertions": 2,
+          "artifact": "backend/storage/logs/b14-b16-full-regression-junit.xml"
+        },
+        "after": {
+          "status": "passed",
+          "assertions": 24,
+          "artifact": "backend/storage/logs/b14-b16-cn44-cn62-closure-target-junit.xml"
+        }
+      },
+      {
+        "id": "Tests\\Feature\\Payments\\Corrections\\SourceIntegrityTest::test_partial_customer_then_amount_keeps_other_attribution_and_historical_refund_source",
+        "before": {
+          "status": "error",
+          "assertions": 2,
+          "artifact": "backend/storage/logs/b14-b16-full-regression-junit.xml"
+        },
+        "after": {
+          "status": "passed",
+          "assertions": 18,
+          "artifact": "backend/storage/logs/b14-b16-b15-b16-source-integrity-post-origin-fix-junit.xml"
+        }
+      },
+      {
+        "id": "Tests\\Feature\\Payments\\Refunds\\PreviewPresentationTest::test_resolution_uses_explicit_fields_and_rechecks_customer_and_sale_permissions_on_the_same_actor",
+        "before": {
+          "status": "error",
+          "assertions": 0,
+          "artifact": "backend/storage/logs/b14-b16-full-regression-junit.xml"
+        },
+        "after": {
+          "status": "passed",
+          "assertions": 17,
+          "artifact": "backend/storage/logs/b14-b16-api-ui-after-correction-context-fix-junit.xml"
+        }
+      },
+      {
+        "id": "Tests\\Feature\\Payments\\Refunds\\PreviewPresentationTest::test_anonymous_reference_without_an_account_is_still_sensitive_after_profile_read_revocation",
+        "before": {
+          "status": "error",
+          "assertions": 0,
+          "artifact": "backend/storage/logs/b14-b16-full-regression-junit.xml"
+        },
+        "after": {
+          "status": "passed",
+          "assertions": 4,
+          "artifact": "backend/storage/logs/b14-b16-api-ui-after-correction-context-fix-junit.xml"
+        }
+      }
+    ]
+  }
+}

@@ -94,7 +94,7 @@ final class TransferReturnPreparation
             $sourceSite = $prepared['sites'][$transfer->source_site_id];
             if (! $confirmation || ! $sourceShift || ! $confirmer || ! $sourceSite->is_active || $sourceSite->opening_status !== 'READY_TO_OPERATE'
                 || $sourceShift->site_id !== $transfer->source_site_id || $sourceShift->business_period_id !== $confirmation->business_period_id
-                || $sourceShift->status !== 'OPEN' || $sourceShift->operating_mode !== 'STOCK_ONLY' || $sourceShift->version !== $confirmation->shift_version
+                || $sourceShift->status !== 'OPEN' || ! in_array($sourceShift->operating_mode, ['STOCK_ONLY', 'STOCK_AND_CASH'], true) || $sourceShift->version !== $confirmation->shift_version
                 || $confirmation->resolution_version !== $resolution->version || $confirmation->received_qty !== $resolution->received_qty
                 || $confirmation->reserved_qty !== $resolution->reserved_qty || ! hash_equals($state['source_fingerprint'], $confirmation->source_fingerprint)
                 || ! $this->access->allows($confirmer, 'transfers.reconcile', $transfer->source_site_id)

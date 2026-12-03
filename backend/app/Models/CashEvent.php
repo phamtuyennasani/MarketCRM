@@ -7,6 +7,8 @@ use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
+ * @property string|null $refund_payout_id
+ * @property string|null $cash_fund_movement_id
  * @property string $id
  * @property string $cash_session_id
  * @property string $site_id
@@ -18,6 +20,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $source_type
  * @property string $source_id
  * @property string|null $cash_source_use_id
+ * @property string|null $payment_receipt_id
  * @property string $actor_id
  * @property CarbonImmutable $event_at
  * @property CarbonImmutable $posted_at
@@ -57,6 +60,18 @@ class CashEvent extends FinancialRecord
         return $this->belongsTo(CashSourceUse::class, 'cash_source_use_id');
     }
 
+    /** @return BelongsTo<PaymentReceipt, $this> */
+    public function paymentReceipt(): BelongsTo
+    {
+        return $this->belongsTo(PaymentReceipt::class, 'payment_receipt_id');
+    }
+
+    /** @return BelongsTo<CashFundMovement, $this> */
+    public function cashFundMovement(): BelongsTo
+    {
+        return $this->belongsTo(CashFundMovement::class, 'cash_fund_movement_id');
+    }
+
     /** @return BelongsTo<Site, $this> */
     public function site(): BelongsTo
     {
@@ -73,5 +88,11 @@ class CashEvent extends FinancialRecord
     public function period(): BelongsTo
     {
         return $this->belongsTo(BusinessPeriod::class, 'business_period_id');
+    }
+
+    /** @return BelongsTo<RefundPayout, $this> */
+    public function refundPayout(): BelongsTo
+    {
+        return $this->belongsTo(RefundPayout::class, 'refund_payout_id');
     }
 }

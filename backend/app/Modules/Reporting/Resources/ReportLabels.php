@@ -4,10 +4,20 @@ declare(strict_types=1);
 
 namespace App\Modules\Reporting\Resources;
 
+use App\Support\Display\MoneyFormatter;
+
 final class ReportLabels
 {
     public const array KINDS = ['dashboard' => 'Tổng quan bán hàng', 'sales' => 'Bán hàng theo kỳ ca',
         'stock' => 'Nhập xuất tồn', 'costs' => 'Giá vốn và lãi gộp', 'waste' => 'Hao hụt', 'transfers' => 'Điều chuyển'];
+
+    public const array MONEY_FIELDS = [
+        'raw_sales_amount', 'sales_amount', 'void_amount', 'return_amount', 'void_effective_amount',
+        'price_adjustment_amount', 'net_sales_amount', 'net_cogs_amount', 'waste_cost_amount',
+        'inventory_value_amount', 'gross_profit_amount', 'known_net_cogs_exact7',
+        'known_waste_cost_exact7', 'known_inventory_value_exact7', 'inventory_value_exact7',
+        'waste_cost_exact7', 'unit_cost',
+    ];
 
     public const array FIELDS = [
         'orders_count' => 'Số đơn', 'sold_qty' => 'Đã bán sau đảo (kg)', 'gross_sold_qty' => 'Bán gốc (kg)',
@@ -63,7 +73,10 @@ final class ReportLabels
                 if ($kind === 'transfers' && $field === 'returned_qty') {
                     $label = 'Đã nhận trả nguồn (kg)';
                 }
-                $result[$label] = $values[$field];
+                $value = $values[$field];
+                $result[$label] = $value !== null && in_array($field, self::MONEY_FIELDS, true)
+                    ? MoneyFormatter::format((string) $value)
+                    : $value;
             }
         }
 

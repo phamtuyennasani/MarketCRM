@@ -1,0 +1,298 @@
+{
+  "schema": 1,
+  "verified_on": "2026-12-03",
+  "discovery": {
+    "path": ".runtime/b19-browser-discovery.xml",
+    "sha256": "cb29b04089714f0ad3ae79184356ec5731b7c930d47c46ba0ebe7b6cc0796fa7",
+    "ids": 46,
+    "duplicates": []
+  },
+  "source_manifest": {
+    "path": "docs/evidence/B19-source-20261203.sha256",
+    "sha256": "43750467c201a3750dcf998745b7cfbae5b541f342732ca3efadc9a29aec7805",
+    "files": 1634,
+    "current_mismatches": []
+  },
+  "helper": {
+    "path": ".runtime/b19-browser-inventory.py",
+    "sha256": "6bf74a981c78b152ea6aeaf037b286482c4c0132b97df687d0af0f51112e519e"
+  },
+  "runs_in_override_order": [
+    {
+      "path": "backend/storage/logs/b14-b19-web01-web12-drained-junit.xml",
+      "sha256": "808e246df48ab76fac53793f833ecc1b75de3380591ce2b19af8002a2479fb04",
+      "tests": 45,
+      "unique_ids": 45,
+      "assertions": 983,
+      "statuses": {
+        "error": 8,
+        "failure": 6,
+        "passed": 31
+      },
+      "declared": {
+        "tests": 45,
+        "assertions": 983,
+        "errors": 8,
+        "failures": 6,
+        "skipped": 0
+      },
+      "duplicate_ids": [],
+      "declaration_mismatches": []
+    },
+    {
+      "path": "backend/storage/logs/browser-b19-portable-entrypoint-junit.xml",
+      "sha256": "6ddfc9f0144bf1354c5158341e211b68ec94ceca054ccf792b65aa0bfe63916a",
+      "tests": 2,
+      "unique_ids": 2,
+      "assertions": 77,
+      "statuses": {
+        "passed": 2
+      },
+      "declared": {
+        "tests": 2,
+        "assertions": 77,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "duplicate_ids": [],
+      "declaration_mismatches": []
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-web12-final-junit.xml",
+      "sha256": "f99d0de554d8bbdefd4c1ee099eb60409b4824a0c59afe5b59f5ce4cc8133535",
+      "tests": 1,
+      "unique_ids": 1,
+      "assertions": 54,
+      "statuses": {
+        "passed": 1
+      },
+      "declared": {
+        "tests": 1,
+        "assertions": 54,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "duplicate_ids": [],
+      "declaration_mismatches": []
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-corrections-format-viewport-final-junit.xml",
+      "sha256": "0f7892118afe9041c0cb8573f28680d227b2ffe10494713364c77b1654bbfc4e",
+      "tests": 6,
+      "unique_ids": 6,
+      "assertions": 249,
+      "statuses": {
+        "passed": 6
+      },
+      "declared": {
+        "tests": 6,
+        "assertions": 249,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "duplicate_ids": [],
+      "declaration_mismatches": []
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-native-focus-targeted-junit.xml",
+      "sha256": "dd9739d92f2a6f5e0562120fd099e15a0d79520e58ee7c78676565385c0d3036",
+      "tests": 8,
+      "unique_ids": 8,
+      "assertions": 199,
+      "statuses": {
+        "error": 4,
+        "passed": 4
+      },
+      "declared": {
+        "tests": 8,
+        "assertions": 199,
+        "errors": 4,
+        "failures": 0,
+        "skipped": 0
+      },
+      "duplicate_ids": [],
+      "declaration_mismatches": []
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-native-bootstrap-viewport-junit.xml",
+      "sha256": "6cbb1e1492d9ccddd9554e888b1594703bd13dbf2160835553eff07bc539f536",
+      "tests": 1,
+      "unique_ids": 1,
+      "assertions": 8,
+      "statuses": {
+        "error": 1
+      },
+      "declared": {
+        "tests": 1,
+        "assertions": 8,
+        "errors": 1,
+        "failures": 0,
+        "skipped": 0
+      },
+      "duplicate_ids": [],
+      "declaration_mismatches": []
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-native-shell153-callers-junit.xml",
+      "sha256": "e5c07b2b92162afca4137b60e1340efbc4fb67281ea3ffa0a2a78788f1598cd4",
+      "tests": 19,
+      "unique_ids": 19,
+      "assertions": 489,
+      "statuses": {
+        "error": 2,
+        "passed": 17
+      },
+      "declared": {
+        "tests": 19,
+        "assertions": 489,
+        "errors": 2,
+        "failures": 0,
+        "skipped": 0
+      },
+      "duplicate_ids": [],
+      "declaration_mismatches": []
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-native-shell153-navigation-final-junit.xml",
+      "sha256": "44a03a43b9ec4dc21e7dc60bb724e4899a9606080e5368850a41c96661958b10",
+      "tests": 3,
+      "unique_ids": 3,
+      "assertions": 82,
+      "statuses": {
+        "passed": 3
+      },
+      "declared": {
+        "tests": 3,
+        "assertions": 82,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "duplicate_ids": [],
+      "declaration_mismatches": []
+    },
+    {
+      "path": "backend/storage/logs/browser-b19-portable-final-shell153-junit.xml",
+      "sha256": "0cdfcd488aee85178ab175f3fd58ed8cbfd1686b63052e9cff5386a3df7ba361",
+      "tests": 2,
+      "unique_ids": 2,
+      "assertions": 77,
+      "statuses": {
+        "passed": 2
+      },
+      "declared": {
+        "tests": 2,
+        "assertions": 77,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0
+      },
+      "duplicate_ids": [],
+      "declaration_mismatches": []
+    }
+  ],
+  "unique_covered": 46,
+  "passed_latest": 46,
+  "assertions_latest_per_id": 1455,
+  "missing": [],
+  "nonpassing_latest": [],
+  "unexpected": [],
+  "invalid_artifacts": [],
+  "groups": {
+    "crm-b03": {
+      "discovered": 5,
+      "passed_latest": 5
+    },
+    "crm-b03-notifications": {
+      "discovered": 1,
+      "passed_latest": 1
+    },
+    "crm-b03-scope": {
+      "discovered": 1,
+      "passed_latest": 1
+    },
+    "crm-b04": {
+      "discovered": 2,
+      "passed_latest": 2
+    },
+    "crm-b05": {
+      "discovered": 2,
+      "passed_latest": 2
+    },
+    "crm-b06": {
+      "discovered": 3,
+      "passed_latest": 3
+    },
+    "crm-b07": {
+      "discovered": 2,
+      "passed_latest": 2
+    },
+    "crm-b08": {
+      "discovered": 3,
+      "passed_latest": 3
+    },
+    "crm-b09": {
+      "discovered": 3,
+      "passed_latest": 3
+    },
+    "crm-b10": {
+      "discovered": 5,
+      "passed_latest": 5
+    },
+    "crm-b10-compensation": {
+      "discovered": 3,
+      "passed_latest": 3
+    },
+    "crm-b11": {
+      "discovered": 1,
+      "passed_latest": 1
+    },
+    "crm-b13": {
+      "discovered": 3,
+      "passed_latest": 3
+    },
+    "crm-b14": {
+      "discovered": 4,
+      "passed_latest": 4
+    },
+    "crm-b15": {
+      "discovered": 5,
+      "passed_latest": 5
+    },
+    "crm-b16": {
+      "discovered": 2,
+      "passed_latest": 2
+    },
+    "crm-b17": {
+      "discovered": 2,
+      "passed_latest": 2
+    },
+    "crm-b18": {
+      "discovered": 1,
+      "passed_latest": 1
+    },
+    "crm-b19": {
+      "discovered": 2,
+      "passed_latest": 2
+    },
+    "crm-core": {
+      "discovered": 27,
+      "passed_latest": 27
+    },
+    "crm-payments": {
+      "discovered": 7,
+      "passed_latest": 7
+    }
+  },
+  "override_count": 41,
+  "note": "Completed browser executions plus explicitly selected later targets, counted once per exact latest ID. Original failure/error artifacts retained. This is not one clean broad process. Local Chromium viewport evidence is not physical-device testing.",
+  "ok": true,
+  "full_report": {
+    "path": "backend/storage/logs/b19-browser-inventory-full.json",
+    "sha256": "92adf55aeed08d36b0f848612367256464b2f549de5de38999ac556fa104a92b",
+    "bytes": 43835
+  }
+}

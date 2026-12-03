@@ -1,0 +1,835 @@
+{
+  "status": "PASS",
+  "scope": "23 existing real-two-process regressions in full profile after B19 mode allowlist change",
+  "native_error_number_recorded": false,
+  "runs": [
+    {
+      "module": "transfer-concurrency",
+      "scenario": "sale_then_dispatch",
+      "workers": {
+        "a": {
+          "process_id": 81464,
+          "connection_id": 39184,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "COMMITTED",
+          "observed_wait_kind": "site-foreign-key",
+          "events": [
+            "worker_started",
+            "site_lock_acquired",
+            "mysql_contention_observed",
+            "command_finished"
+          ]
+        },
+        "b": {
+          "process_id": 81465,
+          "connection_id": 39185,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "TRANSFER_STOCK_INSUFFICIENT",
+          "observed_wait_kind": null,
+          "events": [
+            "worker_started",
+            "command_finished"
+          ]
+        }
+      }
+    },
+    {
+      "module": "transfer-concurrency",
+      "scenario": "dispatch_then_sale",
+      "workers": {
+        "a": {
+          "process_id": 81469,
+          "connection_id": 39193,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "COMMITTED",
+          "observed_wait_kind": "site-foreign-key",
+          "events": [
+            "worker_started",
+            "site_lock_acquired",
+            "mysql_contention_observed",
+            "command_finished"
+          ]
+        },
+        "b": {
+          "process_id": 81470,
+          "connection_id": 39192,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "STOCK_CHANGED",
+          "observed_wait_kind": null,
+          "events": [
+            "worker_started",
+            "command_finished"
+          ]
+        }
+      }
+    },
+    {
+      "module": "transfer-concurrency",
+      "scenario": "two_receipts",
+      "workers": {
+        "a": {
+          "process_id": 81487,
+          "connection_id": 39201,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "COMMITTED",
+          "observed_wait_kind": "site-foreign-key",
+          "events": [
+            "worker_started",
+            "site_lock_acquired",
+            "mysql_contention_observed",
+            "command_finished"
+          ]
+        },
+        "b": {
+          "process_id": 81488,
+          "connection_id": 39202,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "TRANSFER_VERSION_CONFLICT",
+          "observed_wait_kind": null,
+          "events": [
+            "worker_started",
+            "command_finished"
+          ]
+        }
+      }
+    },
+    {
+      "module": "transfer-concurrency",
+      "scenario": "receipt_then_waste",
+      "workers": {
+        "a": {
+          "process_id": 81503,
+          "connection_id": 39208,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "COMMITTED",
+          "observed_wait_kind": "site-foreign-key",
+          "events": [
+            "worker_started",
+            "site_lock_acquired",
+            "mysql_contention_observed",
+            "command_finished"
+          ]
+        },
+        "b": {
+          "process_id": 81504,
+          "connection_id": 39207,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "TRANSFER_VERSION_CONFLICT",
+          "observed_wait_kind": null,
+          "events": [
+            "worker_started",
+            "command_finished"
+          ]
+        }
+      }
+    },
+    {
+      "module": "transfer-concurrency",
+      "scenario": "waste_then_receipt",
+      "workers": {
+        "a": {
+          "process_id": 81505,
+          "connection_id": 39215,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "COMMITTED",
+          "observed_wait_kind": "site-foreign-key",
+          "events": [
+            "worker_started",
+            "site_lock_acquired",
+            "mysql_contention_observed",
+            "command_finished"
+          ]
+        },
+        "b": {
+          "process_id": 81506,
+          "connection_id": 39216,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "TRANSFER_VERSION_CONFLICT",
+          "observed_wait_kind": null,
+          "events": [
+            "worker_started",
+            "command_finished"
+          ]
+        }
+      }
+    },
+    {
+      "module": "transfer-concurrency",
+      "scenario": "receipt_then_begin",
+      "workers": {
+        "a": {
+          "process_id": 81507,
+          "connection_id": 39220,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "COMMITTED",
+          "observed_wait_kind": "site-foreign-key",
+          "events": [
+            "worker_started",
+            "site_lock_acquired",
+            "mysql_contention_observed",
+            "command_finished"
+          ]
+        },
+        "b": {
+          "process_id": 81508,
+          "connection_id": 39221,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "COMMITTED",
+          "observed_wait_kind": null,
+          "events": [
+            "worker_started",
+            "command_finished"
+          ]
+        }
+      }
+    },
+    {
+      "module": "transfer-concurrency",
+      "scenario": "begin_then_receipt",
+      "workers": {
+        "a": {
+          "process_id": 81510,
+          "connection_id": 39225,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "COMMITTED",
+          "observed_wait_kind": "site-foreign-key",
+          "events": [
+            "worker_started",
+            "site_lock_acquired",
+            "mysql_contention_observed",
+            "command_finished"
+          ]
+        },
+        "b": {
+          "process_id": 81511,
+          "connection_id": 39226,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "SHIFT_COUNTING",
+          "observed_wait_kind": null,
+          "events": [
+            "worker_started",
+            "command_finished"
+          ]
+        }
+      }
+    },
+    {
+      "module": "transfer-concurrency",
+      "scenario": "opposite_claims",
+      "workers": {
+        "a": {
+          "process_id": 81513,
+          "connection_id": 39230,
+          "request_claim_attempts": 2,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "TRANSFER_VERSION_CONFLICT",
+          "observed_wait_kind": null,
+          "events": [
+            "worker_started",
+            "opposite_site_claim_acquired",
+            "command_finished"
+          ]
+        },
+        "b": {
+          "process_id": 81514,
+          "connection_id": 39231,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "COMMITTED",
+          "observed_wait_kind": null,
+          "events": [
+            "worker_started",
+            "opposite_site_claim_acquired",
+            "command_finished"
+          ]
+        }
+      }
+    },
+    {
+      "module": "transfer-return-concurrency",
+      "scenario": "create_then_normal",
+      "workers": {
+        "a": {
+          "process_id": 81516,
+          "connection_id": 39235,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "COMMITTED",
+          "observed_wait_kind": "site-foreign-key",
+          "events": [
+            "worker_started",
+            "site_lock_acquired",
+            "mysql_contention_observed",
+            "command_finished"
+          ]
+        },
+        "b": {
+          "process_id": 81517,
+          "connection_id": 39236,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "TRANSFER_VERSION_CONFLICT",
+          "observed_wait_kind": null,
+          "events": [
+            "worker_started",
+            "command_finished"
+          ]
+        }
+      }
+    },
+    {
+      "module": "transfer-return-concurrency",
+      "scenario": "normal_then_create",
+      "workers": {
+        "a": {
+          "process_id": 81518,
+          "connection_id": 39241,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "COMMITTED",
+          "observed_wait_kind": "site-foreign-key",
+          "events": [
+            "worker_started",
+            "site_lock_acquired",
+            "mysql_contention_observed",
+            "command_finished"
+          ]
+        },
+        "b": {
+          "process_id": 81519,
+          "connection_id": 39240,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "TRANSFER_VERSION_CONFLICT",
+          "observed_wait_kind": null,
+          "events": [
+            "worker_started",
+            "command_finished"
+          ]
+        }
+      }
+    },
+    {
+      "module": "transfer-return-concurrency",
+      "scenario": "two_creates",
+      "workers": {
+        "a": {
+          "process_id": 81520,
+          "connection_id": 39246,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "COMMITTED",
+          "observed_wait_kind": "site-foreign-key",
+          "events": [
+            "worker_started",
+            "site_lock_acquired",
+            "mysql_contention_observed",
+            "command_finished"
+          ]
+        },
+        "b": {
+          "process_id": 81521,
+          "connection_id": 39245,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "TRANSFER_VERSION_CONFLICT",
+          "observed_wait_kind": null,
+          "events": [
+            "worker_started",
+            "command_finished"
+          ]
+        }
+      }
+    },
+    {
+      "module": "transfer-return-concurrency",
+      "scenario": "create_then_waste",
+      "workers": {
+        "a": {
+          "process_id": 81522,
+          "connection_id": 39251,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "COMMITTED",
+          "observed_wait_kind": "site-foreign-key",
+          "events": [
+            "worker_started",
+            "site_lock_acquired",
+            "mysql_contention_observed",
+            "command_finished"
+          ]
+        },
+        "b": {
+          "process_id": 81523,
+          "connection_id": 39250,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "TRANSFER_VERSION_CONFLICT",
+          "observed_wait_kind": null,
+          "events": [
+            "worker_started",
+            "command_finished"
+          ]
+        }
+      }
+    },
+    {
+      "module": "transfer-return-concurrency",
+      "scenario": "waste_then_create",
+      "workers": {
+        "a": {
+          "process_id": 81525,
+          "connection_id": 39256,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "COMMITTED",
+          "observed_wait_kind": "site-foreign-key",
+          "events": [
+            "worker_started",
+            "site_lock_acquired",
+            "mysql_contention_observed",
+            "command_finished"
+          ]
+        },
+        "b": {
+          "process_id": 81526,
+          "connection_id": 39257,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "TRANSFER_VERSION_CONFLICT",
+          "observed_wait_kind": null,
+          "events": [
+            "worker_started",
+            "command_finished"
+          ]
+        }
+      }
+    },
+    {
+      "module": "transfer-return-concurrency",
+      "scenario": "two_return_receipts",
+      "workers": {
+        "a": {
+          "process_id": 81541,
+          "connection_id": 39265,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "COMMITTED",
+          "observed_wait_kind": "site-foreign-key",
+          "events": [
+            "worker_started",
+            "site_lock_acquired",
+            "mysql_contention_observed",
+            "command_finished"
+          ]
+        },
+        "b": {
+          "process_id": 81542,
+          "connection_id": 39264,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "TRANSFER_VERSION_CONFLICT",
+          "observed_wait_kind": null,
+          "events": [
+            "worker_started",
+            "command_finished"
+          ]
+        }
+      }
+    },
+    {
+      "module": "transfer-return-concurrency",
+      "scenario": "return_then_close",
+      "workers": {
+        "a": {
+          "process_id": 81543,
+          "connection_id": 39270,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "COMMITTED",
+          "observed_wait_kind": "site-foreign-key",
+          "events": [
+            "worker_started",
+            "site_lock_acquired",
+            "mysql_contention_observed",
+            "command_finished"
+          ]
+        },
+        "b": {
+          "process_id": 81544,
+          "connection_id": 39269,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "TRANSFER_VERSION_CONFLICT",
+          "observed_wait_kind": null,
+          "events": [
+            "worker_started",
+            "command_finished"
+          ]
+        }
+      }
+    },
+    {
+      "module": "transfer-return-concurrency",
+      "scenario": "close_then_return",
+      "workers": {
+        "a": {
+          "process_id": 81545,
+          "connection_id": 39274,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "COMMITTED",
+          "observed_wait_kind": "site-foreign-key",
+          "events": [
+            "worker_started",
+            "site_lock_acquired",
+            "mysql_contention_observed",
+            "command_finished"
+          ]
+        },
+        "b": {
+          "process_id": 81546,
+          "connection_id": 39275,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "TRANSFER_VERSION_CONFLICT",
+          "observed_wait_kind": null,
+          "events": [
+            "worker_started",
+            "command_finished"
+          ]
+        }
+      }
+    },
+    {
+      "module": "transfer-compensation-concurrency",
+      "scenario": "same_case",
+      "workers": {
+        "a": {
+          "process_id": 81549,
+          "connection_id": 39279,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "COMMITTED",
+          "observed_wait_kind": "site-foreign-key",
+          "events": [
+            "worker_started",
+            "site_lock_acquired",
+            "mysql_contention_observed",
+            "command_finished"
+          ]
+        },
+        "b": {
+          "process_id": 81550,
+          "connection_id": 39280,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "TRANSFER_COMPENSATION_VERSION_CONFLICT",
+          "observed_wait_kind": null,
+          "events": [
+            "worker_started",
+            "command_finished"
+          ]
+        }
+      }
+    },
+    {
+      "module": "transfer-compensation-concurrency",
+      "scenario": "same_excess",
+      "workers": {
+        "a": {
+          "process_id": 81567,
+          "connection_id": 39290,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "COMMITTED",
+          "observed_wait_kind": "site-foreign-key",
+          "events": [
+            "worker_started",
+            "site_lock_acquired",
+            "mysql_contention_observed",
+            "command_finished"
+          ]
+        },
+        "b": {
+          "process_id": 81568,
+          "connection_id": 39291,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "COMMITTED",
+          "observed_wait_kind": null,
+          "events": [
+            "worker_started",
+            "command_finished"
+          ]
+        }
+      }
+    },
+    {
+      "module": "transfer-compensation-concurrency",
+      "scenario": "shared_origin",
+      "workers": {
+        "a": {
+          "process_id": 81573,
+          "connection_id": 39296,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "COMMITTED",
+          "observed_wait_kind": "site-foreign-key",
+          "events": [
+            "worker_started",
+            "site_lock_acquired",
+            "mysql_contention_observed",
+            "command_finished"
+          ]
+        },
+        "b": {
+          "process_id": 81574,
+          "connection_id": 39297,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "COMMITTED",
+          "observed_wait_kind": null,
+          "events": [
+            "worker_started",
+            "command_finished"
+          ]
+        }
+      }
+    },
+    {
+      "module": "transfer-compensation-concurrency",
+      "scenario": "source_resolve_then_count",
+      "workers": {
+        "a": {
+          "process_id": 81590,
+          "connection_id": 39309,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "COMMITTED",
+          "observed_wait_kind": "site-foreign-key",
+          "events": [
+            "worker_started",
+            "site_lock_acquired",
+            "mysql_contention_observed",
+            "command_finished"
+          ]
+        },
+        "b": {
+          "process_id": 81591,
+          "connection_id": 39307,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "COMMITTED",
+          "observed_wait_kind": null,
+          "events": [
+            "worker_started",
+            "command_finished"
+          ]
+        }
+      }
+    },
+    {
+      "module": "transfer-compensation-concurrency",
+      "scenario": "source_count_then_resolve",
+      "workers": {
+        "a": {
+          "process_id": 81606,
+          "connection_id": 39319,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "COMMITTED",
+          "observed_wait_kind": "site-select",
+          "events": [
+            "worker_started",
+            "site_lock_acquired",
+            "mysql_contention_observed",
+            "command_finished"
+          ]
+        },
+        "b": {
+          "process_id": 81607,
+          "connection_id": 39318,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "COMMITTED",
+          "observed_wait_kind": null,
+          "events": [
+            "worker_started",
+            "command_finished"
+          ]
+        }
+      }
+    },
+    {
+      "module": "transfer-compensation-concurrency",
+      "scenario": "destination_resolve_then_count",
+      "workers": {
+        "a": {
+          "process_id": 81608,
+          "connection_id": 39332,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "COMMITTED",
+          "observed_wait_kind": "site-foreign-key",
+          "events": [
+            "worker_started",
+            "site_lock_acquired",
+            "mysql_contention_observed",
+            "command_finished"
+          ]
+        },
+        "b": {
+          "process_id": 81609,
+          "connection_id": 39333,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "COMMITTED",
+          "observed_wait_kind": null,
+          "events": [
+            "worker_started",
+            "command_finished"
+          ]
+        }
+      }
+    },
+    {
+      "module": "transfer-compensation-concurrency",
+      "scenario": "destination_count_then_resolve",
+      "workers": {
+        "a": {
+          "process_id": 81620,
+          "connection_id": 39357,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "COMMITTED",
+          "observed_wait_kind": "site-foreign-key",
+          "events": [
+            "worker_started",
+            "site_lock_acquired",
+            "mysql_contention_observed",
+            "command_finished"
+          ]
+        },
+        "b": {
+          "process_id": 81621,
+          "connection_id": 39356,
+          "request_claim_attempts": 1,
+          "schema_profile": "full",
+          "transaction_level": 0,
+          "isolation": "READ-COMMITTED",
+          "outcome": "COMMITTED",
+          "observed_wait_kind": null,
+          "events": [
+            "worker_started",
+            "command_finished"
+          ]
+        }
+      }
+    }
+  ]
+}

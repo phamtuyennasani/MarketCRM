@@ -20,6 +20,8 @@ final class BackupBundle
 
     private string $runDirectory;
 
+    private ?NativeRestoreLease $restoreLease = null;
+
     /** @var list<array<string,mixed>> */
     private array $checks = [];
 
@@ -58,6 +60,9 @@ final class BackupBundle
                 'started_at' => $startedAt, 'completed_at' => ServiceQuiescer::now(), 'elapsed_ms' => intdiv(hrtime(true) - $started, 1000000),
                 ...BackupDiagnostics::failureMetadata($error, $this->runDirectory),
                 'checks' => [...$this->checks, ['id' => $error instanceof BackupFailure ? $error->checkId : 'BR13', 'status' => 'FAIL']]];
+        } finally {
+            $this->restoreLease?->release();
+            $this->restoreLease = null;
         }
         $evidence = $id.'-'.$mode.'-'.bin2hex(random_bytes(4)).'.json';
         BackupPaths::writeJson(BackupPaths::child($this->config->values['paths']['evidence_parent'], $evidence), $result);
@@ -199,6 +204,7 @@ final class BackupBundle
             throw new BackupFailure('BR05', 5, 'Restore environment must retain the exact source key strings and order.');
         }
         $target = $this->guard->connect($this->config, 'target');
+        $this->restoreLease = new NativeRestoreLease($target, $this->config, $this->guard);
         $source = $this->guard->connect($this->config, 'source');
         $this->guard->distinct($source, $target, $this->config);
         $marker = $this->config->values['target']['private_storage_root'].'/.b12-restore-marker.json';
@@ -208,15 +214,17 @@ final class BackupBundle
             }
             $this->guard->emptyTarget($target, $this->config);
             BackupPaths::writeJson($marker, ['backup_id' => $id, 'database' => $this->guard->identity($target, $this->config, 'target'), 'status' => 'RESTORING', 'run_directory' => $this->runDirectory]);
-            $input = fopen($directory.'/database.sql', 'rb');
-            if ($input === false) {
-                throw new BackupFailure('BR13', 4, 'Cannot open verified SQL as binary input.');
-            }
-            try {
-                $this->client($this->config->values['runtime']['mysql_binary'], 'target', ['--database='.$this->config->values['target']['database']['name'], '--binary-mode'], 'import', 4, $input);
-            } finally {
-                fclose($input);
-            }
+            (new NativeRestore)->restore($target, $directory.'/database.sql', $this->runDirectory, $manifest, $this->restoreLease, function (string $path, string $label): void {
+                $input = fopen($path, 'rb');
+                if ($input === false) {
+                    throw new BackupFailure('BR13', 4, 'Cannot open native import stream.');
+                }
+                try {
+                    $this->client($this->config->values['runtime']['mysql_binary'], 'target', ['--database='.$this->config->values['target']['database']['name'], '--binary-mode', '--init-command=SET SESSION FOREIGN_KEY_CHECKS=1'], $label, 4, $input);
+                } finally {
+                    fclose($input);
+                }
+            });
             foreach ($manifest['files'] as $file) {
                 $destination = BackupPaths::child($this->config->values['target']['private_storage_root'], $file['relative_path']);
                 BackupPaths::mkdir(dirname($destination));
@@ -484,6 +492,9 @@ final class BackupBundle
     private function fixture(): array
     {
         $fixture = json_decode(BackupPaths::read($this->config->values['proof']['fixture_manifest']), true, 128, JSON_THROW_ON_ERROR);
+        if (($this->config->values['profile'] ?? 'core') === 'full') {
+            $fixture = FullFixtureManifest::validate($fixture)['warehouse'];
+        }
         if (($fixture['format_version'] ?? null) !== 1 || ($fixture['kind'] ?? null) !== 'B12_APPLICATION_FIXTURE'
             || count(array_unique(array_values($fixture['site_ids'] ?? []))) < 2 || count($fixture['actors'] ?? []) < 2 || ! isset($fixture['crypto']['installation_id'], $fixture['crypto']['fid_hash'])) {
             throw new BackupFailure('BR04', 7, 'The required two-site/two-actor/encrypted fixture manifest is incomplete.');
@@ -639,20 +650,10 @@ final class BackupBundle
             throw new BackupFailure('BR01', 2, 'Owned-target retry cleanup is not enabled in private config.');
         }
         $this->ownedMarker($marker, $id, $target);
-        $target->exec('SET SESSION FOREIGN_KEY_CHECKS=0');
-        try {
-            $tables = DatabaseSnapshot::query($target, 'SELECT TABLE_NAME,TABLE_TYPE FROM information_schema.tables WHERE table_schema=DATABASE() ORDER BY TABLE_NAME')->fetchAll(PDO::FETCH_ASSOC);
-            foreach ($tables as $table) {
-                $this->guard->identity($target, $this->config, 'target', allowScopedForeignKeyChecksDisabled: true);
-                $target->exec(($table['TABLE_TYPE'] === 'VIEW' ? 'DROP VIEW ' : 'DROP TABLE ').RestoreGuard::identifier($table['TABLE_NAME']));
-            }
-        } finally {
-            $target->exec('SET SESSION FOREIGN_KEY_CHECKS=1');
-            if ((int) DatabaseSnapshot::query($target, 'SELECT @@FOREIGN_KEY_CHECKS')->fetchColumn() !== 1) {
-                throw new BackupFailure('BR01', 2, 'Foreign key checking was not restored.');
-            }
-            $this->guard->identity($target, $this->config, 'target');
+        if ($this->restoreLease === null) {
+            throw new BackupFailure('BR01', 2, 'Owned-target cleanup requires its native restore lease.');
         }
+        (new NativeRestore)->cleanup($target, $this->restoreLease);
         $root = $this->config->values['target']['private_storage_root'];
         $iterator = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS), \RecursiveIteratorIterator::CHILD_FIRST);
         foreach ($iterator as $entry) {

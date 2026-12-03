@@ -16,6 +16,7 @@ use Illuminate\Foundation\Testing\TestCase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
+use Tests\Support\CashCloseSchemaCheckpoint;
 use Tests\Support\InvalidatesTestSchema;
 use Tests\Support\UsesGuardedDatabaseMigrations;
 
@@ -59,8 +60,27 @@ class DownMigrationTest extends TestCase
         $normalBefore = $normal->getRawOriginal();
         $countBefore = $countLine->getRawOriginal();
         $migration = require database_path('migrations/core/2026_12_02_160000_create_sale_return_tables.php');
+        $refundMigration = Schema::hasTable('return_financial_resolutions')
+            ? require database_path('migrations/payments/2026_12_03_030000_create_return_refund_tables.php') : null;
+        if ($refundMigration !== null && (! is_object($refundMigration)
+            || ! method_exists($refundMigration, 'up') || ! method_exists($refundMigration, 'down'))) {
+            throw new \LogicException('The dependent refund migration must support up and down.');
+        }
+        $refundDowngraded = false;
+        $cashCloseRecords = CashCloseSchemaCheckpoint::removeEmpty();
         app(TestDatabaseGuard::class)->assertSafe();
         try {
+            // M10 has native typed FKs to B08 even with no refund history.
+            // Exercise the B08 checkpoint only after the empty dependent schema
+            // has passed its own production downgrade guards.
+            if ($refundMigration !== null) {
+                foreach (['return_financial_resolutions', 'refund_payout_intents', 'refund_payouts'] as $table) {
+                    $this->assertSame(0, DB::table($table)->count());
+                }
+                $refundMigration->down();
+                $refundDowngraded = true;
+                $this->assertFalse(Schema::hasTable('return_financial_resolutions'));
+            }
             $migration->down();
             $this->assertFalse(Schema::hasTable('sale_returns'));
             $this->assertFalse(Schema::hasTable('sale_corrections'));
@@ -83,10 +103,20 @@ class DownMigrationTest extends TestCase
             $this->assertSame($normal->waste_document_id, $existingImage->fresh()->bound_source_id);
             $this->assertNotEmpty(DB::select("SHOW INDEX FROM waste_document_lines WHERE Key_name = 'waste_lines_lot_condition_unique'"));
         } finally {
-            // Restore the expected migration stack for DatabaseMigrations teardown.
+            // Restore parents before their typed M10 dependants, retaining the
+            // complete expected stack for DatabaseMigrations teardown.
             if (! Schema::hasTable('sale_returns')) {
                 $migration->up();
             }
+            if ($refundDowngraded && $refundMigration !== null) {
+                $refundMigration->up();
+            }
+            CashCloseSchemaCheckpoint::restore($cashCloseRecords);
+        }
+        if ($refundMigration !== null) {
+            $this->assertTrue(Schema::hasTable('return_financial_resolutions'));
+            $foreign = DB::select("SELECT CONSTRAINT_NAME FROM information_schema.REFERENTIAL_CONSTRAINTS WHERE CONSTRAINT_SCHEMA = DATABASE() AND TABLE_NAME = 'return_financial_resolutions' AND REFERENCED_TABLE_NAME = 'sale_returns' AND CONSTRAINT_NAME = 'm10_fk01'");
+            $this->assertCount(1, $foreign);
         }
     }
 }

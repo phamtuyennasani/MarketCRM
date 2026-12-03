@@ -1,0 +1,922 @@
+{
+  "status": "B15_OWN_API_UI_NATIVE_VERIFIED_LOCAL",
+  "date": "2026-12-03",
+  "notes": [
+    "35/1554 API/query/Livewire batch and native5/131 preceded the narrow effect-label fix; labels then passed Livewire5/89 and targeted native CN31/29 plus partial/32. No clean final native5 rerun is claimed.",
+    "Private labels from proven account_effect IDs plus current customers.view; public API/schema unchanged. App class/views identical across label-target and later screenshot attempts.",
+    "Native SELECT focus remains intermittent: initial label attempt and later screenshot-only partial attempt each error before preview (1/8/1E). Explicit pointer click produced successful2target but is not a proven fix. All failures preserved.",
+    "Final browser helper restored to exact behavior used by successful CN31-pointer and partial-pointer targets. Later global-keyboard experiment2/60 passed but its helper change was rolled back, no stable-input claim.",
+    "B19 activation and B17 CLOSED are readiness metadata fixtures only; no staging/realdevice/Flutter or broad-suite claim."
+  ],
+  "attempts": [
+    {
+      "label": "b15-api-ui-initial",
+      "artifact": "backend/storage/logs/b14-b15-api-ui-initial-junit.xml",
+      "sha256": "127d80c709d62404f6b22742a6e00bc0cd380be5ca4a0dcdd3bd40887fb6afd5",
+      "tests": 21,
+      "assertions": 1258,
+      "failures": 2,
+      "errors": 5,
+      "skipped": 0,
+      "case_ids": [
+        "Tests.Feature.Payments.Corrections.ApiTest::test_amount_preview_create_approval_and_original_create_replay_use_separate_immutable_results",
+        "Tests.Feature.Payments.Corrections.ApiTest::test_cn32_customer_correction_creates_unpaid_obligation_without_a_payout",
+        "Tests.Feature.Payments.Corrections.ApiTest::test_strict_route_adapter_and_evidence_policy_reject_invalid_payload_without_any_write with data set \"route receipt\"",
+        "Tests.Feature.Payments.Corrections.ApiTest::test_strict_route_adapter_and_evidence_policy_reject_invalid_payload_without_any_write with data set \"route kind\"",
+        "Tests.Feature.Payments.Corrections.ApiTest::test_strict_route_adapter_and_evidence_policy_reject_invalid_payload_without_any_write with data set \"number money\"",
+        "Tests.Feature.Payments.Corrections.ApiTest::test_strict_route_adapter_and_evidence_policy_reject_invalid_payload_without_any_write with data set \"string schema\"",
+        "Tests.Feature.Payments.Corrections.ApiTest::test_strict_route_adapter_and_evidence_policy_reject_invalid_payload_without_any_write with data set \"unknown\"",
+        "Tests.Feature.Payments.Corrections.ApiTest::test_strict_route_adapter_and_evidence_policy_reject_invalid_payload_without_any_write with data set \"evidence\"",
+        "Tests.Feature.Payments.Corrections.ApiTest::test_cn33_checkout_cannot_change_customer_in_preview_or_write",
+        "Tests.Feature.Payments.Corrections.ApiTest::test_reject_is_idempotent_without_changing_effective_receipt_or_ledger",
+        "Tests.Feature.Payments.Corrections.QueryTest::test_reading_an_uncorrected_receipt_is_pure_and_does_not_materialize_a_root",
+        "Tests.Feature.Payments.Corrections.QueryTest::test_partial_attribution_is_multiple_and_all_nested_customer_sale_cash_references_are_redacted",
+        "Tests.Feature.Payments.Corrections.QueryTest::test_foreign_scope_checks_only_identity_before_reading_correction_or_receipt_money",
+        "Tests.Feature.Payments.Corrections.QueryTest::test_history_and_original_receipt_composition_survive_runtime_off_inactive_site_and_current_acl_revocation",
+        "Tests.Feature.Payments.Corrections.QueryTest::test_query_rejects_corrupt_persisted_source_instead_of_displaying_unverified_money",
+        "Tests.Feature.Payments.Corrections.QueryTest::test_listing_is_bounded_strict_and_never_filters_by_an_unproven_customer_header",
+        "Tests.Feature.Payments.Corrections.UiTest::test_request_and_same_actor_approval_keep_original_and_effective_amounts_separate",
+        "Tests.Feature.Payments.Corrections.UiTest::test_partial_customer_form_and_rejection_preserve_current_attribution_until_approval",
+        "Tests.Feature.Payments.Corrections.UiTest::test_stale_confirmation_keeps_factual_inputs_but_discards_old_preview_until_explicit_review",
+        "Tests.Feature.Payments.Corrections.UiTest::test_lookup_after_an_actual_committed_create_uses_original_key_even_after_write_revocation",
+        "Tests.Feature.Payments.Corrections.UiTest::test_pending_site_switch_only_looks_up_old_scope_and_keeps_unresolved_input_without_a_write"
+      ]
+    },
+    {
+      "label": "b15-api-ui-blade-fixed",
+      "artifact": "backend/storage/logs/b14-b15-api-ui-blade-fixed-junit.xml",
+      "sha256": "3e9cca54e05e4bd7c7a5ea15fd72f8da4da870d45891a06c2f63e517fdfde09b",
+      "tests": 21,
+      "assertions": 1312,
+      "failures": 0,
+      "errors": 2,
+      "skipped": 0,
+      "case_ids": [
+        "Tests.Feature.Payments.Corrections.ApiTest::test_amount_preview_create_approval_and_original_create_replay_use_separate_immutable_results",
+        "Tests.Feature.Payments.Corrections.ApiTest::test_cn32_customer_correction_creates_unpaid_obligation_without_a_payout",
+        "Tests.Feature.Payments.Corrections.ApiTest::test_strict_route_adapter_and_evidence_policy_reject_invalid_payload_without_any_write with data set \"route receipt\"",
+        "Tests.Feature.Payments.Corrections.ApiTest::test_strict_route_adapter_and_evidence_policy_reject_invalid_payload_without_any_write with data set \"route kind\"",
+        "Tests.Feature.Payments.Corrections.ApiTest::test_strict_route_adapter_and_evidence_policy_reject_invalid_payload_without_any_write with data set \"number money\"",
+        "Tests.Feature.Payments.Corrections.ApiTest::test_strict_route_adapter_and_evidence_policy_reject_invalid_payload_without_any_write with data set \"string schema\"",
+        "Tests.Feature.Payments.Corrections.ApiTest::test_strict_route_adapter_and_evidence_policy_reject_invalid_payload_without_any_write with data set \"unknown\"",
+        "Tests.Feature.Payments.Corrections.ApiTest::test_strict_route_adapter_and_evidence_policy_reject_invalid_payload_without_any_write with data set \"evidence\"",
+        "Tests.Feature.Payments.Corrections.ApiTest::test_cn33_checkout_cannot_change_customer_in_preview_or_write",
+        "Tests.Feature.Payments.Corrections.ApiTest::test_reject_is_idempotent_without_changing_effective_receipt_or_ledger",
+        "Tests.Feature.Payments.Corrections.QueryTest::test_reading_an_uncorrected_receipt_is_pure_and_does_not_materialize_a_root",
+        "Tests.Feature.Payments.Corrections.QueryTest::test_partial_attribution_is_multiple_and_all_nested_customer_sale_cash_references_are_redacted",
+        "Tests.Feature.Payments.Corrections.QueryTest::test_foreign_scope_checks_only_identity_before_reading_correction_or_receipt_money",
+        "Tests.Feature.Payments.Corrections.QueryTest::test_history_and_original_receipt_composition_survive_runtime_off_inactive_site_and_current_acl_revocation",
+        "Tests.Feature.Payments.Corrections.QueryTest::test_query_rejects_corrupt_persisted_source_instead_of_displaying_unverified_money",
+        "Tests.Feature.Payments.Corrections.QueryTest::test_listing_is_bounded_strict_and_never_filters_by_an_unproven_customer_header",
+        "Tests.Feature.Payments.Corrections.UiTest::test_request_and_same_actor_approval_keep_original_and_effective_amounts_separate",
+        "Tests.Feature.Payments.Corrections.UiTest::test_partial_customer_form_and_rejection_preserve_current_attribution_until_approval",
+        "Tests.Feature.Payments.Corrections.UiTest::test_stale_confirmation_keeps_factual_inputs_but_discards_old_preview_until_explicit_review",
+        "Tests.Feature.Payments.Corrections.UiTest::test_lookup_after_an_actual_committed_create_uses_original_key_even_after_write_revocation",
+        "Tests.Feature.Payments.Corrections.UiTest::test_pending_site_switch_only_looks_up_old_scope_and_keeps_unresolved_input_without_a_write"
+      ]
+    },
+    {
+      "label": "b15-api-ui-pending-fixed",
+      "artifact": "backend/storage/logs/b14-b15-api-ui-pending-fixed-junit.xml",
+      "sha256": "9700e952f6d4eef9e81b0b1fc71ab695c1458482682b902e31a73f25f5b74be9",
+      "tests": 21,
+      "assertions": 1329,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "case_ids": [
+        "Tests.Feature.Payments.Corrections.ApiTest::test_amount_preview_create_approval_and_original_create_replay_use_separate_immutable_results",
+        "Tests.Feature.Payments.Corrections.ApiTest::test_cn32_customer_correction_creates_unpaid_obligation_without_a_payout",
+        "Tests.Feature.Payments.Corrections.ApiTest::test_strict_route_adapter_and_evidence_policy_reject_invalid_payload_without_any_write with data set \"route receipt\"",
+        "Tests.Feature.Payments.Corrections.ApiTest::test_strict_route_adapter_and_evidence_policy_reject_invalid_payload_without_any_write with data set \"route kind\"",
+        "Tests.Feature.Payments.Corrections.ApiTest::test_strict_route_adapter_and_evidence_policy_reject_invalid_payload_without_any_write with data set \"number money\"",
+        "Tests.Feature.Payments.Corrections.ApiTest::test_strict_route_adapter_and_evidence_policy_reject_invalid_payload_without_any_write with data set \"string schema\"",
+        "Tests.Feature.Payments.Corrections.ApiTest::test_strict_route_adapter_and_evidence_policy_reject_invalid_payload_without_any_write with data set \"unknown\"",
+        "Tests.Feature.Payments.Corrections.ApiTest::test_strict_route_adapter_and_evidence_policy_reject_invalid_payload_without_any_write with data set \"evidence\"",
+        "Tests.Feature.Payments.Corrections.ApiTest::test_cn33_checkout_cannot_change_customer_in_preview_or_write",
+        "Tests.Feature.Payments.Corrections.ApiTest::test_reject_is_idempotent_without_changing_effective_receipt_or_ledger",
+        "Tests.Feature.Payments.Corrections.QueryTest::test_reading_an_uncorrected_receipt_is_pure_and_does_not_materialize_a_root",
+        "Tests.Feature.Payments.Corrections.QueryTest::test_partial_attribution_is_multiple_and_all_nested_customer_sale_cash_references_are_redacted",
+        "Tests.Feature.Payments.Corrections.QueryTest::test_foreign_scope_checks_only_identity_before_reading_correction_or_receipt_money",
+        "Tests.Feature.Payments.Corrections.QueryTest::test_history_and_original_receipt_composition_survive_runtime_off_inactive_site_and_current_acl_revocation",
+        "Tests.Feature.Payments.Corrections.QueryTest::test_query_rejects_corrupt_persisted_source_instead_of_displaying_unverified_money",
+        "Tests.Feature.Payments.Corrections.QueryTest::test_listing_is_bounded_strict_and_never_filters_by_an_unproven_customer_header",
+        "Tests.Feature.Payments.Corrections.UiTest::test_request_and_same_actor_approval_keep_original_and_effective_amounts_separate",
+        "Tests.Feature.Payments.Corrections.UiTest::test_partial_customer_form_and_rejection_preserve_current_attribution_until_approval",
+        "Tests.Feature.Payments.Corrections.UiTest::test_stale_confirmation_keeps_factual_inputs_but_discards_old_preview_until_explicit_review",
+        "Tests.Feature.Payments.Corrections.UiTest::test_lookup_after_an_actual_committed_create_uses_original_key_even_after_write_revocation",
+        "Tests.Feature.Payments.Corrections.UiTest::test_pending_site_switch_only_looks_up_old_scope_and_keeps_unresolved_input_without_a_write"
+      ]
+    },
+    {
+      "label": "b15-api-ui-account-final",
+      "artifact": "backend/storage/logs/b14-b15-api-ui-account-final-junit.xml",
+      "sha256": "a77efbd054141e63dec4173fad59b23345e7a023d82d998b93e7c5b2bb253f68",
+      "tests": 35,
+      "assertions": 1554,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "case_ids": [
+        "Tests.Feature.Payments.Corrections.ApiTest::test_amount_preview_create_approval_and_original_create_replay_use_separate_immutable_results",
+        "Tests.Feature.Payments.Corrections.ApiTest::test_cn32_customer_correction_creates_unpaid_obligation_without_a_payout",
+        "Tests.Feature.Payments.Corrections.ApiTest::test_strict_route_adapter_and_evidence_policy_reject_invalid_payload_without_any_write with data set \"route receipt\"",
+        "Tests.Feature.Payments.Corrections.ApiTest::test_strict_route_adapter_and_evidence_policy_reject_invalid_payload_without_any_write with data set \"route kind\"",
+        "Tests.Feature.Payments.Corrections.ApiTest::test_strict_route_adapter_and_evidence_policy_reject_invalid_payload_without_any_write with data set \"number money\"",
+        "Tests.Feature.Payments.Corrections.ApiTest::test_strict_route_adapter_and_evidence_policy_reject_invalid_payload_without_any_write with data set \"string schema\"",
+        "Tests.Feature.Payments.Corrections.ApiTest::test_strict_route_adapter_and_evidence_policy_reject_invalid_payload_without_any_write with data set \"unknown\"",
+        "Tests.Feature.Payments.Corrections.ApiTest::test_strict_route_adapter_and_evidence_policy_reject_invalid_payload_without_any_write with data set \"evidence\"",
+        "Tests.Feature.Payments.Corrections.ApiTest::test_cn33_checkout_cannot_change_customer_in_preview_or_write",
+        "Tests.Feature.Payments.Corrections.ApiTest::test_reject_is_idempotent_without_changing_effective_receipt_or_ledger",
+        "Tests.Feature.Payments.Corrections.QueryTest::test_reading_an_uncorrected_receipt_is_pure_and_does_not_materialize_a_root",
+        "Tests.Feature.Payments.Corrections.QueryTest::test_partial_attribution_is_multiple_and_all_nested_customer_sale_cash_references_are_redacted",
+        "Tests.Feature.Payments.Corrections.QueryTest::test_customer_account_receipt_history_filters_current_segments_instead_of_assigning_full_receipt_to_the_header",
+        "Tests.Feature.Payments.Corrections.QueryTest::test_foreign_scope_checks_only_identity_before_reading_correction_or_receipt_money",
+        "Tests.Feature.Payments.Corrections.QueryTest::test_history_and_original_receipt_composition_survive_runtime_off_inactive_site_and_current_acl_revocation",
+        "Tests.Feature.Payments.Corrections.QueryTest::test_query_rejects_corrupt_persisted_source_instead_of_displaying_unverified_money",
+        "Tests.Feature.Payments.Corrections.QueryTest::test_listing_is_bounded_strict_and_never_filters_by_an_unproven_customer_header",
+        "Tests.Feature.Payments.Corrections.UiTest::test_request_and_same_actor_approval_keep_original_and_effective_amounts_separate",
+        "Tests.Feature.Payments.Corrections.UiTest::test_partial_customer_form_and_rejection_preserve_current_attribution_until_approval",
+        "Tests.Feature.Payments.Corrections.UiTest::test_stale_confirmation_keeps_factual_inputs_but_discards_old_preview_until_explicit_review",
+        "Tests.Feature.Payments.Corrections.UiTest::test_lookup_after_an_actual_committed_create_uses_original_key_even_after_write_revocation",
+        "Tests.Feature.Payments.Corrections.UiTest::test_pending_site_switch_only_looks_up_old_scope_and_keeps_unresolved_input_without_a_write",
+        "Tests.Feature.Payments.Checkout.QueryTest::test_direct_receipt_reads_are_pure_and_do_not_initialize_any_missing_customer_account",
+        "Tests.Feature.Payments.Checkout.QueryTest::test_foreign_receipt_scope_is_authorized_before_fetching_money_components_or_snapshot",
+        "Tests.Feature.Payments.Checkout.QueryTest::test_history_read_does_not_require_current_operational_enable_or_active_site",
+        "Tests.Feature.Payments.Checkout.UiTest::test_review_posts_one_collection_and_links_immutable_receipt_pages_without_cash_aggregate",
+        "Tests.Feature.Payments.Checkout.UiTest::test_zero_collection_preview_has_no_confirmation_key_or_source",
+        "Tests.Feature.Payments.Checkout.UiTest::test_lookup_of_committed_collection_clears_old_amount_and_preview_without_a_second_receipt",
+        "Tests.Feature.Payments.Checkout.UiTest::test_cash_history_names_customer_receipt_and_collection_review_identifies_customer",
+        "Tests.Feature.Payments.Checkout.UiTest::test_lost_committed_response_survives_read_revocation_and_replays_with_write_revoked_once",
+        "Tests.Feature.Payments.Checkout.UiTest::test_pending_work_site_switch_only_looks_up_old_key_and_keeps_404_input_without_writing",
+        "Tests.Feature.Payments.Checkout.UiTest::test_new_write_revocation_keeps_confirmed_request_and_granted_retry_posts_same_key_once",
+        "Tests.Feature.Payments.Checkout.UiTest::test_stale_collection_keeps_customer_money_and_requires_explicit_new_review",
+        "Tests.Feature.Payments.Checkout.UiTest::test_wholesale_selection_and_stale_sale_keep_cart_money_until_explicit_repreview",
+        "Tests.Feature.Payments.Checkout.UiTest::test_real_key_conflict_keeps_pending_key_and_payload_instead_of_creating_another_collection"
+      ]
+    },
+    {
+      "label": "b15-native-initial",
+      "artifact": "backend/storage/logs/b14-b15-native-initial-junit.xml",
+      "sha256": "2d092d4a8e72c2f5e28eaface70bdd297530eadd2272a2cec455b14429ee5c88",
+      "tests": 4,
+      "assertions": 72,
+      "failures": 1,
+      "errors": 1,
+      "skipped": 0,
+      "case_ids": [
+        "Tests.Browser.Payments.SettlementCorrectionsTest::test_native_partial_customer_approval_shows_multiple_attributions_on_desktop_and_tablet",
+        "Tests.Browser.Payments.SettlementCorrectionsTest::test_native_cn32_approval_creates_an_unpaid_obligation_without_a_payout_button",
+        "Tests.Browser.Payments.SettlementCorrectionsTest::test_native_lost_create_response_keeps_exact_request_and_stale_preview_preserves_factual_inputs",
+        "Tests.Browser.Payments.SettlementCorrectionsTest::test_native_closed_source_reconciliation_rejection_and_checkout_customer_lock_are_explicit"
+      ]
+    },
+    {
+      "label": "b15-native-page-activation",
+      "artifact": "backend/storage/logs/b14-b15-native-page-activation-junit.xml",
+      "sha256": "708a15cebb32498f098e94e3964ac82611d202973d707f84dfee0f6bce4a4d04",
+      "tests": 4,
+      "assertions": 95,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "case_ids": [
+        "Tests.Browser.Payments.SettlementCorrectionsTest::test_native_partial_customer_approval_shows_multiple_attributions_on_desktop_and_tablet",
+        "Tests.Browser.Payments.SettlementCorrectionsTest::test_native_cn32_approval_creates_an_unpaid_obligation_without_a_payout_button",
+        "Tests.Browser.Payments.SettlementCorrectionsTest::test_native_lost_create_response_keeps_exact_request_and_stale_preview_preserves_factual_inputs",
+        "Tests.Browser.Payments.SettlementCorrectionsTest::test_native_closed_source_reconciliation_rejection_and_checkout_customer_lock_are_explicit"
+      ]
+    },
+    {
+      "label": "b15-native-final",
+      "artifact": "backend/storage/logs/b14-b15-native-final-junit.xml",
+      "sha256": "ca17faeeed0fe3b1f10937be29f18694f796e8729a7c6563f69bc8b8aff47ce0",
+      "tests": 5,
+      "assertions": 84,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "case_ids": [
+        "Tests.Browser.Payments.SettlementCorrectionsTest::test_native_cn31_full_customer_approval_restores_wrong_debt_and_applies_all_three_hundred_thousand",
+        "Tests.Browser.Payments.SettlementCorrectionsTest::test_native_partial_customer_approval_shows_multiple_attributions_on_desktop_and_tablet",
+        "Tests.Browser.Payments.SettlementCorrectionsTest::test_native_cn32_approval_creates_an_unpaid_obligation_without_a_payout_button",
+        "Tests.Browser.Payments.SettlementCorrectionsTest::test_native_lost_create_response_keeps_exact_request_and_stale_preview_preserves_factual_inputs",
+        "Tests.Browser.Payments.SettlementCorrectionsTest::test_native_closed_source_reconciliation_rejection_and_checkout_customer_lock_are_explicit"
+      ]
+    },
+    {
+      "label": "b15-native-keyboard-replacement",
+      "artifact": "backend/storage/logs/b14-b15-native-keyboard-replacement-junit.xml",
+      "sha256": "2103df62ebf80763cd21d3c2195243700768b3a18821536c08b4e45246e7c483",
+      "tests": 5,
+      "assertions": 131,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "case_ids": [
+        "Tests.Browser.Payments.SettlementCorrectionsTest::test_native_cn31_full_customer_approval_restores_wrong_debt_and_applies_all_three_hundred_thousand",
+        "Tests.Browser.Payments.SettlementCorrectionsTest::test_native_partial_customer_approval_shows_multiple_attributions_on_desktop_and_tablet",
+        "Tests.Browser.Payments.SettlementCorrectionsTest::test_native_cn32_approval_creates_an_unpaid_obligation_without_a_payout_button",
+        "Tests.Browser.Payments.SettlementCorrectionsTest::test_native_lost_create_response_keeps_exact_request_and_stale_preview_preserves_factual_inputs",
+        "Tests.Browser.Payments.SettlementCorrectionsTest::test_native_closed_source_reconciliation_rejection_and_checkout_customer_lock_are_explicit"
+      ]
+    },
+    {
+      "label": "b15-effect-label-ui",
+      "artifact": "backend/storage/logs/b14-b15-effect-label-ui-junit.xml",
+      "sha256": "3683b1e9b296fe3be087edd916d004f4db77bffec0f524e09b72caa2b37a1ad6",
+      "tests": 5,
+      "assertions": 89,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "case_ids": [
+        "Tests.Feature.Payments.Corrections.UiTest::test_request_and_same_actor_approval_keep_original_and_effective_amounts_separate",
+        "Tests.Feature.Payments.Corrections.UiTest::test_partial_customer_form_and_rejection_preserve_current_attribution_until_approval",
+        "Tests.Feature.Payments.Corrections.UiTest::test_stale_confirmation_keeps_factual_inputs_but_discards_old_preview_until_explicit_review",
+        "Tests.Feature.Payments.Corrections.UiTest::test_lookup_after_an_actual_committed_create_uses_original_key_even_after_write_revocation",
+        "Tests.Feature.Payments.Corrections.UiTest::test_pending_site_switch_only_looks_up_old_scope_and_keeps_unresolved_input_without_a_write"
+      ]
+    },
+    {
+      "label": "b15-effect-label-cn31",
+      "artifact": "backend/storage/logs/b14-b15-effect-label-cn31-junit.xml",
+      "sha256": "440daee47b380bc17d760d07343398f8da14af835c08fdcc01b350722f752bd7",
+      "tests": 1,
+      "assertions": 8,
+      "failures": 0,
+      "errors": 1,
+      "skipped": 0,
+      "case_ids": [
+        "Tests.Browser.Payments.SettlementCorrectionsTest::test_native_cn31_full_customer_approval_restores_wrong_debt_and_applies_all_three_hundred_thousand"
+      ]
+    },
+    {
+      "label": "b15-effect-label-cn31-pointer",
+      "artifact": "backend/storage/logs/b14-b15-effect-label-cn31-pointer-junit.xml",
+      "sha256": "71331831c8f98cfd3742c8715354a30e9bc2599a3803694ca72b1c7ded9f4e01",
+      "tests": 1,
+      "assertions": 29,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "case_ids": [
+        "Tests.Browser.Payments.SettlementCorrectionsTest::test_native_cn31_full_customer_approval_restores_wrong_debt_and_applies_all_three_hundred_thousand"
+      ]
+    },
+    {
+      "label": "b15-effect-label-partial-pointer",
+      "artifact": "backend/storage/logs/b14-b15-effect-label-partial-pointer-junit.xml",
+      "sha256": "f4a2df5506b06ea0a73e1d1bc31a1bfd9929c003a1916d97e1a545fabc1bcd8f",
+      "tests": 1,
+      "assertions": 32,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "case_ids": [
+        "Tests.Browser.Payments.SettlementCorrectionsTest::test_native_partial_customer_approval_shows_multiple_attributions_on_desktop_and_tablet"
+      ]
+    },
+    {
+      "label": "b15-effect-label-preview-capture",
+      "artifact": "backend/storage/logs/b14-b15-effect-label-preview-capture-junit.xml",
+      "sha256": "6edbda40d3e09c263b2face30c98b00af593c3930966b36405bb4d713542641f",
+      "tests": 1,
+      "assertions": 29,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "case_ids": [
+        "Tests.Browser.Payments.SettlementCorrectionsTest::test_native_cn31_full_customer_approval_restores_wrong_debt_and_applies_all_three_hundred_thousand"
+      ],
+      "note": "Screenshot-framing-only attempt after labels already passed; later partial failure preserved as unsolved native focus limitation."
+    },
+    {
+      "label": "b15-effect-label-partial-capture",
+      "artifact": "backend/storage/logs/b14-b15-effect-label-partial-capture-junit.xml",
+      "sha256": "77fc1948a1b56ea34332064b444f507f1f6fa81ee28da0bc348908555f3d0cfb",
+      "tests": 1,
+      "assertions": 8,
+      "failures": 0,
+      "errors": 1,
+      "skipped": 0,
+      "case_ids": [
+        "Tests.Browser.Payments.SettlementCorrectionsTest::test_native_partial_customer_approval_shows_multiple_attributions_on_desktop_and_tablet"
+      ],
+      "note": "Screenshot-framing-only attempt after labels already passed; later partial failure preserved as unsolved native focus limitation."
+    },
+    {
+      "label": "b15-effect-label-native-select-close",
+      "artifact": "backend/storage/logs/b14-b15-effect-label-native-select-close-junit.xml",
+      "sha256": "860908adb45cabb00e4bdcf43244b67cc0e8cebb0228cc6c1fe2c05d2bb7b275",
+      "tests": 2,
+      "assertions": 60,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "case_ids": [
+        "Tests.Browser.Payments.SettlementCorrectionsTest::test_native_cn31_full_customer_approval_restores_wrong_debt_and_applies_all_three_hundred_thousand",
+        "Tests.Browser.Payments.SettlementCorrectionsTest::test_native_partial_customer_approval_shows_multiple_attributions_on_desktop_and_tablet"
+      ],
+      "note": "Exploratory global-keyboard helper passed; helper reverted per parent freeze, not final stable-input proof."
+    }
+  ],
+  "final_source": [
+    {
+      "path": "backend/app/Http/Controllers/Api/V1/Payments/SettlementCorrectionsController.php",
+      "bytes": 4644,
+      "sha256": "e19db8ae4d75ac9ca3d4500741a4cfad3a20ae276617d6cebe9d2cf36f902142"
+    },
+    {
+      "path": "backend/app/Livewire/SettlementCorrections/CommandForm.php",
+      "bytes": 3358,
+      "sha256": "21807b5e50d49ad9fbac4612947b402c2c9cdea6f4022eb1cdeb26271b549111"
+    },
+    {
+      "path": "backend/app/Livewire/SettlementCorrections/DecisionForm.php",
+      "bytes": 4001,
+      "sha256": "1201751652c6891f991a5dcbb1c70dac4f6811a222640f6dac8e5412c624913c"
+    },
+    {
+      "path": "backend/app/Livewire/SettlementCorrections/Form.php",
+      "bytes": 5650,
+      "sha256": "3fa8dc5ce04ea93e02b970848875473f55ab33b688f642eb47b91ebbafb5a2d6"
+    },
+    {
+      "path": "backend/app/Livewire/SettlementCorrections/Index.php",
+      "bytes": 1541,
+      "sha256": "db6a9df91f9148a4569d3d8a2f825071730563e778194e97037d4c09515e0880"
+    },
+    {
+      "path": "backend/app/Livewire/SettlementCorrections/Show.php",
+      "bytes": 1446,
+      "sha256": "4403264b647bca04aaf525b0039b06e3bfb9d68fb60e45499e9356fd386dc7ce"
+    },
+    {
+      "path": "backend/app/Modules/Payments/Corrections/Http/CorrectionHttpInput.php",
+      "bytes": 2914,
+      "sha256": "1cd300e74976fff27ae8a80a1ee326ecc601b4669eeb75217ecee263fd19a672"
+    },
+    {
+      "path": "backend/app/Modules/Payments/Corrections/Queries/SettlementCorrectionQuery.php",
+      "bytes": 17148,
+      "sha256": "dfb6f2653bd7df6b7d99ad81986261fa0d89e67a5660556848cf0437d3574a41"
+    },
+    {
+      "path": "backend/app/Modules/Payments/Queries/PaymentReceiptQuery.php",
+      "bytes": 8429,
+      "sha256": "72b8eeddddc7ec0781806ac685274e037b81454fceb6e8806209d0cf266895e5"
+    },
+    {
+      "path": "backend/app/Modules/Receivables/Queries/CustomerAccountQuery.php",
+      "bytes": 8000,
+      "sha256": "2a198f3c479103a9ce363ab98f7706574f06f828457246099ee08fbedab9a831"
+    },
+    {
+      "path": "backend/app/Modules/Sales/Queries/SaleQuery.php",
+      "bytes": 4816,
+      "sha256": "2986bbf330e5aec8c85304d4ff40f966c7be2d9e16e16d46f22ca60e4b02957f"
+    },
+    {
+      "path": "backend/resources/views/components/crm/navigation.blade.php",
+      "bytes": 9295,
+      "sha256": "89bdcbae0641a9ce58b17116e5371cd3803471de2d5cb3fe26fdcc8bec696f01"
+    },
+    {
+      "path": "backend/resources/views/livewire/opening-receivables/show.blade.php",
+      "bytes": 3231,
+      "sha256": "f69dc4c51b530af065ff448921b104f85075b54ed769265cd6935a0b637ff6b0"
+    },
+    {
+      "path": "backend/resources/views/livewire/payment-receipts/show.blade.php",
+      "bytes": 3156,
+      "sha256": "6ad86c0622f50d89f06f7c651f9e53c342b798e500803e71c27785258fb6e622"
+    },
+    {
+      "path": "backend/resources/views/livewire/sales/show.blade.php",
+      "bytes": 8166,
+      "sha256": "23093afe715a5cecb860b276b005f463a66fe2d9e7bed9e183aba7aee022001b"
+    },
+    {
+      "path": "backend/resources/views/livewire/settlement-corrections/decision-form.blade.php",
+      "bytes": 1625,
+      "sha256": "131becec8d73e822f406a10172bd7e22b3e4ca74c30eb725a236669f9f1a1732"
+    },
+    {
+      "path": "backend/resources/views/livewire/settlement-corrections/form.blade.php",
+      "bytes": 3620,
+      "sha256": "9cdc2c1342bcd7b804a7423e8a0b25bfe2acd0112fd882ad23d9a6e57011d843"
+    },
+    {
+      "path": "backend/resources/views/livewire/settlement-corrections/index.blade.php",
+      "bytes": 1811,
+      "sha256": "b55f28010c69873861eae84b5bd4312bd3434103688ad8c1eba93f3334f408c2"
+    },
+    {
+      "path": "backend/resources/views/livewire/settlement-corrections/preview.blade.php",
+      "bytes": 2130,
+      "sha256": "ceba18861ed2ea30c1381b96efa0fd3ab91c58b6bff789b236ed386646a2ed83"
+    },
+    {
+      "path": "backend/resources/views/livewire/settlement-corrections/show.blade.php",
+      "bytes": 3624,
+      "sha256": "86a8f504d8679f2af06c5e661c50586922336a76d4ad7794b7be3629f7156ce4"
+    },
+    {
+      "path": "backend/resources/views/livewire/settlement-corrections/state.blade.php",
+      "bytes": 2778,
+      "sha256": "fcf6753f55873f1a479afabeec76426e9d4acc786f905c75fb25fd3f0d0a250b"
+    },
+    {
+      "path": "backend/routes/payments-api.php",
+      "bytes": 4354,
+      "sha256": "ba4db073d595c54dd886d85b1528bba9e80baed8a38f6865e15549eccdfa1a56"
+    },
+    {
+      "path": "backend/routes/payments-crm.php",
+      "bytes": 2099,
+      "sha256": "af0075d93745459b12027ea110ff4ccf59624e432e257f586d1e341a5885cc60"
+    },
+    {
+      "path": "backend/tests/Browser/Payments/SettlementCorrectionsTest.php",
+      "bytes": 19808,
+      "sha256": "3cbc6e930978b26488d4b66204a2026eae4a226ba6d53313086a62558e5d7c0d"
+    },
+    {
+      "path": "backend/tests/Browser/Support/SettlementCorrectionsBrowserTestCase.php",
+      "bytes": 7441,
+      "sha256": "53604a00aca0eb4cdfc42d3d75398afb1377df8ba897a49a0997db5f39a73969"
+    },
+    {
+      "path": "backend/tests/Feature/Payments/Corrections/ApiTest.php",
+      "bytes": 8121,
+      "sha256": "ba54681b236692b8919c10a2497da9ea313a6cf3b9ca2e74d01bde18844d3b70"
+    },
+    {
+      "path": "backend/tests/Feature/Payments/Corrections/CorrectionsApiTestCase.php",
+      "bytes": 3531,
+      "sha256": "c75490545dad8c136c9b6d7ef29e2a20e06c040cd80e24b653b3adfe56b04fe9"
+    },
+    {
+      "path": "backend/tests/Feature/Payments/Corrections/QueryTest.php",
+      "bytes": 8199,
+      "sha256": "a4ae0d7d628600cd8702d78de7a809b961337add0add88f34121821581113ee4"
+    },
+    {
+      "path": "backend/tests/Feature/Payments/Corrections/UiTest.php",
+      "bytes": 10427,
+      "sha256": "ee0f79a4c7fc30d3d85c02fbaf2cc6f7833dea00614e94fa60c45ad5df9fa728"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "docs/evidence/assets/B15-native-effect-labels/B15-CN31-full-customer-approved-1440x900.png",
+      "bytes": 155729,
+      "sha256": "7c39abc64012821ab907b22121d40a3ad597166282bb662fd17786c404f66a9c"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-effect-labels/B15-CN31-full-customer-review-1440x900.png",
+      "bytes": 131341,
+      "sha256": "9527b50824f8693afebc74fd3d3e5786c81e06ae8d9d9089b68f1825fc9114a3"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-effect-labels/B15-customer-attribution-768x1024.png",
+      "bytes": 72802,
+      "sha256": "c1b651dd017c141c9ebcf6c9b9b3854c8c80418bf8ee2a3755ec184b02fa7e57"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-effect-labels/B15-partial-customer-approved-768x1024.png",
+      "bytes": 117515,
+      "sha256": "d8707295c38bcfbc171587c797574c6cb8a138e3ddefbcd4040747e4cc409715"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-effect-labels/B15-partial-customer-review-1440x900.png",
+      "bytes": 105487,
+      "sha256": "fd54cb7727180a406b9c04d0a001245756885e946e6e07cca2c5cd4ff0ec9307"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-effect-labels-capture-failure/failure-Tests_Browser_Payments_SettlementCorrectionsTest_test_native_partial_customer_approval_shows_multiple_attributions_on_desktop_and_tablet-0.png",
+      "bytes": 107032,
+      "sha256": "ed2f4c696b6cc042442b2c51f40589fe0bcc7c838bcf3069598f53d3d8397f1f"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-effect-labels-initial/failure-rowser_Payments_SettlementCorrectionsTest_test_native_cn31_full_customer_approval_restores_wrong_debt_and_applies_all_three_hundred_thousand-0.png",
+      "bytes": 107032,
+      "sha256": "ed2f4c696b6cc042442b2c51f40589fe0bcc7c838bcf3069598f53d3d8397f1f"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-effect-labels-keyboard-experiment/B15-CN31-full-customer-approved-1440x900.png",
+      "bytes": 156402,
+      "sha256": "b9d3e03911b49268c8bb6597877945e84019bbe6cfe3a96b5fcf2ce5334bcbdd"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-effect-labels-keyboard-experiment/B15-CN31-full-customer-review-1440x900.png",
+      "bytes": 131341,
+      "sha256": "9527b50824f8693afebc74fd3d3e5786c81e06ae8d9d9089b68f1825fc9114a3"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-effect-labels-keyboard-experiment/B15-customer-attribution-768x1024.png",
+      "bytes": 72747,
+      "sha256": "ddb8ee784b4e29ebbf5fdfab20727335f98968aec8bdee827395ba00b90a5a93"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-effect-labels-keyboard-experiment/B15-partial-customer-approved-768x1024.png",
+      "bytes": 118486,
+      "sha256": "49bd1a4076efc97e64b8ef48bd6231209c2ae6118ce09e4d27657a8c95c76ede"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-effect-labels-keyboard-experiment/B15-partial-customer-review-1440x900.png",
+      "bytes": 133352,
+      "sha256": "d1428351d4b386f0d90dba03cbd336827bb6102db7d11eff4f928d637e807746"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-effect-labels-pre-scroll/B15-CN31-full-customer-approved-1440x900.png",
+      "bytes": 156925,
+      "sha256": "4a20f3766b988df534452a16d38c8902ff3857d5d7d1310e071ca4a5d39ba0fb"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-effect-labels-pre-scroll/B15-CN31-full-customer-review-1440x900.png",
+      "bytes": 105968,
+      "sha256": "0cdba27cc9d0f5703dc5a02a6f43cd51434939731f94f99837c0957810bb6e78"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-effect-labels-pre-scroll/B15-customer-attribution-768x1024.png",
+      "bytes": 72802,
+      "sha256": "c1b651dd017c141c9ebcf6c9b9b3854c8c80418bf8ee2a3755ec184b02fa7e57"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-effect-labels-pre-scroll/B15-partial-customer-approved-768x1024.png",
+      "bytes": 117515,
+      "sha256": "d8707295c38bcfbc171587c797574c6cb8a138e3ddefbcd4040747e4cc409715"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-effect-labels-pre-scroll/B15-partial-customer-review-1440x900.png",
+      "bytes": 105487,
+      "sha256": "fd54cb7727180a406b9c04d0a001245756885e946e6e07cca2c5cd4ff0ec9307"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-final-attempt/B15-CN31-full-customer-approved-1440x900.png",
+      "bytes": 145455,
+      "sha256": "e63e321589a29e35c8eb224d1bab49b8a349a1f343ba27c2d3ad6bfb250994cc"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-final-attempt/B15-CN32-obligation-unpaid-1440x900.png",
+      "bytes": 150454,
+      "sha256": "90e0ad58a7a644c60ae2d281fc23fed2b929acc0b2cd4d3521cd4f56c63e3fca"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-final-attempt/B15-CN33-checkout-customer-locked-768x1024.png",
+      "bytes": 81332,
+      "sha256": "8713a13d03f9bfa0f216c8ea721de988166eb4afdff731463d33ead0b3382af2"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-final-attempt/B15-closed-source-1440x900.png",
+      "bytes": 140777,
+      "sha256": "0b4d30b0d7456d6ca574ec38efcb0407d1e377d7b940c259264e82d74d862dff"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-final-attempt/B15-create-response-loss-768x1024.png",
+      "bytes": 72583,
+      "sha256": "d909f68ed7587cd15f65092b8393f6b7f330b925ee98e985097246fe4a3f997e"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-final-attempt/B15-customer-attribution-768x1024.png",
+      "bytes": 72321,
+      "sha256": "822e8437760dd88f4ab98fa5a964ae06eb9215f1c13cc9f6618a8d54378b9970"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-final-attempt/B15-partial-customer-approved-768x1024.png",
+      "bytes": 106410,
+      "sha256": "718dc3c690a41c9de30c3dc2fbd6f7a0e12ca0d3ad75ce3f86a89f8cae1824fe"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-final-attempt/B15-partial-customer-review-1440x900.png",
+      "bytes": 105467,
+      "sha256": "d27fa5cd80f61b1fa386df19142897d4663f8f67f2789ecca6642e76b03d6f35"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-final-attempt/B15-rejected-request-768x1024.png",
+      "bytes": 80561,
+      "sha256": "6bb85f5ccbd573c8bccb3f33bf19ce1c952adcb1ee44ebde590c9ee89607d933"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-final-attempt/B15-stale-kept-input-1440x900.png",
+      "bytes": 117289,
+      "sha256": "3a2a8529dff660d291cfbf1e8eaf36420ee861c0190bc7166e34694adfafd900"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-final-attempt/failure-Tests_Browser_Payments_SettlementCorrectionsTest_test_native_closed_source_reconciliation_rejection_and_checkout_customer_lock_are_explicit-0.png",
+      "bytes": 81404,
+      "sha256": "48b20a2469165245ed1c59b86eaa89a173ef8de3dd9dfe3e73cbfb40a9ce7128"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-final-attempt/failure-Tests_Browser_Payments_SettlementCorrectionsTest_test_native_cn32_approval_creates_an_unpaid_obligation_without_a_payout_button-0.png",
+      "bytes": 107034,
+      "sha256": "0f23c4bd4c713c2100373a8b13decd1e555e5686e0aa4657d1535e7920d5b118"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-final-attempt/failure-s_Browser_Payments_SettlementCorrectionsTest_test_native_lost_create_response_keeps_exact_request_and_stale_preview_preserves_factual_inputs-0.png",
+      "bytes": 125550,
+      "sha256": "2deb594ba9fe5c17ce33f65751324580a876d67d7ebf8f603c5de0b099b75cff"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-initial/B15-CN32-obligation-unpaid-1440x900.png",
+      "bytes": 150629,
+      "sha256": "5fcdb49062a37c2a9dbe45d2fe53719a524fe46cd829a97f6c9d9b4beb1b34ae"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-initial/B15-closed-source-1440x900.png",
+      "bytes": 139887,
+      "sha256": "f0cb333480b9ae874e3c9ca251a02bf5058af4305d194fa48256e97490fa54cd"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-initial/B15-customer-attribution-768x1024.png",
+      "bytes": 73856,
+      "sha256": "e43d70aa177df052fff55a7b3f83926e3e3ba2154c50dc7aa9f2776bfd0f51c1"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-initial/B15-partial-customer-approved-768x1024.png",
+      "bytes": 106581,
+      "sha256": "23de3dd4ff7d53cdd7cf842cb45bd9a0c8c76b088727b426c6a94e41b000fbc8"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-initial/B15-partial-customer-review-1440x900.png",
+      "bytes": 105074,
+      "sha256": "1c2b322c2a8ccebe29fd18407b07a3b3726077a4cd928cd0c9702690e5193ef5"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-initial/B15-rejected-request-768x1024.png",
+      "bytes": 81404,
+      "sha256": "48b20a2469165245ed1c59b86eaa89a173ef8de3dd9dfe3e73cbfb40a9ce7128"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-initial/failure-Tests_Browser_Payments_SettlementCorrectionsTest_test_native_closed_source_reconciliation_rejection_and_checkout_customer_lock_are_explicit-0.png",
+      "bytes": 81404,
+      "sha256": "48b20a2469165245ed1c59b86eaa89a173ef8de3dd9dfe3e73cbfb40a9ce7128"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-initial/failure-s_Browser_Payments_SettlementCorrectionsTest_test_native_lost_create_response_keeps_exact_request_and_stale_preview_preserves_factual_inputs-0.png",
+      "bytes": 125831,
+      "sha256": "3a007b595c0af490334394d6fa6ab1d3acdc3dbf6646e8813c5d66ab4f4a517b"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-page-activation/B15-CN32-obligation-unpaid-1440x900.png",
+      "bytes": 150454,
+      "sha256": "90e0ad58a7a644c60ae2d281fc23fed2b929acc0b2cd4d3521cd4f56c63e3fca"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-page-activation/B15-CN33-checkout-customer-locked-768x1024.png",
+      "bytes": 80942,
+      "sha256": "87e7aac3d6a88736216a2f13027224ff955c6fec0ee0b01373ca33bcb9208970"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-page-activation/B15-closed-source-1440x900.png",
+      "bytes": 140473,
+      "sha256": "9e01dc7fba15e5a7f3f61089df42c69dd4582d330dee282fb1c59520c899c9d6"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-page-activation/B15-create-response-loss-768x1024.png",
+      "bytes": 72583,
+      "sha256": "d909f68ed7587cd15f65092b8393f6b7f330b925ee98e985097246fe4a3f997e"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-page-activation/B15-customer-attribution-768x1024.png",
+      "bytes": 72857,
+      "sha256": "8a5e8d204a6d90e61277ce76ff804f05eb2c301706f3ae81a9719a44e4e2ed56"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-page-activation/B15-partial-customer-approved-768x1024.png",
+      "bytes": 108361,
+      "sha256": "02a47b231ecd29a3c9102c2784e85f1bf7dc6af217c8c5f5b8cb0ef359a90c81"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-page-activation/B15-partial-customer-review-1440x900.png",
+      "bytes": 105480,
+      "sha256": "0991ac3b59395a7bc8748f551f62987730d3640dd2252fd49f413921fe504a4c"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-page-activation/B15-rejected-request-768x1024.png",
+      "bytes": 82521,
+      "sha256": "e78adf8f4969c5f7f156cac9582958b2804e8b0a9dba972a767ccda52aa0e943"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-page-activation/B15-stale-kept-input-1440x900.png",
+      "bytes": 117289,
+      "sha256": "3a2a8529dff660d291cfbf1e8eaf36420ee861c0190bc7166e34694adfafd900"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-verified/B15-CN31-full-customer-approved-1440x900.png",
+      "bytes": 146743,
+      "sha256": "d653c5eec795f71d3b54144370833a535fd4e70a42548b1796fc8484269d47e2"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-verified/B15-CN32-obligation-unpaid-1440x900.png",
+      "bytes": 150106,
+      "sha256": "5ab5f000fb875bcf95fc01778064db7da555b163f7f8d4abe2d511406bd94aa3"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-verified/B15-CN33-checkout-customer-locked-768x1024.png",
+      "bytes": 82373,
+      "sha256": "62a771731dc85c86a463ebb4e0ed47cbdba4edf065ec0075652c54a92b351bcb"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-verified/B15-closed-source-1440x900.png",
+      "bytes": 138758,
+      "sha256": "1239deb072f7fec048ab6037896eaae5c8989339a491b5648fd3eaf636b4485f"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-verified/B15-create-response-loss-768x1024.png",
+      "bytes": 74147,
+      "sha256": "f994bf423ca639b7d5b20f560974fc4b8df61a092ba7f08e5e9daa133073cffa"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-verified/B15-customer-attribution-768x1024.png",
+      "bytes": 73157,
+      "sha256": "b8fe73d43eb6a789e80aedd5eb47de9b09c5b0898f77ab1f037dfeb23c5dda59"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-verified/B15-partial-customer-approved-768x1024.png",
+      "bytes": 106521,
+      "sha256": "dbcea5b962e94183cfb0f8e3f8a68f0ffa2b812d4a879806acc8d3e30077dc24"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-verified/B15-partial-customer-review-1440x900.png",
+      "bytes": 105572,
+      "sha256": "52ae0e451cfee03af5e3d5c3d8dc2635efd5c3ccf4b605807b19ec0eb273ce70"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-verified/B15-rejected-request-768x1024.png",
+      "bytes": 82203,
+      "sha256": "494d78001c82b3c918b1b5068027bb1748637d109d560d22c9c9136ec48c0432"
+    },
+    {
+      "path": "docs/evidence/assets/B15-native-verified/B15-stale-kept-input-1440x900.png",
+      "bytes": 118539,
+      "sha256": "c650db925c38641ef04c66369f1ba5269734c9028b5e1cdc8059268a55d0b926"
+    }
+  ],
+  "diagnostics": [
+    {
+      "path": ".runtime/b14-ui-storage/logs/browser-input-diagnostics/b14-b15-effect-label-cn31/rowser_Payments_SettlementCorrectionsTest_test_native_cn31_full_customer_approval_restores_wrong_debt_and_applies_all_three_hundred_thousand-0-failure.json",
+      "bytes": 65474,
+      "sha256": "fe0b709237f3ba423ffe52e00df51a828cd6158724c4763a9ad461d73ee3158b"
+    },
+    {
+      "path": ".runtime/b14-ui-storage/logs/browser-input-diagnostics/b14-b15-effect-label-cn31/rowser_Payments_SettlementCorrectionsTest_test_native_cn31_full_customer_approval_restores_wrong_debt_and_applies_all_three_hundred_thousand-0-final.json",
+      "bytes": 65475,
+      "sha256": "0bf49d21a1cf9d1193a12e4fa0c011ac7b5f53c911ec50ab95f3546c7246632a"
+    },
+    {
+      "path": ".runtime/b14-ui-storage/logs/browser-input-diagnostics/b14-b15-effect-label-cn31-pointer/rowser_Payments_SettlementCorrectionsTest_test_native_cn31_full_customer_approval_restores_wrong_debt_and_applies_all_three_hundred_thousand-0-final.json",
+      "bytes": 7263,
+      "sha256": "1d177f404a0a21febc3eb7ce632ba7b655fe5f5bbe63a4ff96b9c4eb5e0c9221"
+    },
+    {
+      "path": ".runtime/b14-ui-storage/logs/browser-input-diagnostics/b14-b15-effect-label-native-select-close/Tests_Browser_Payments_SettlementCorrectionsTest_test_native_partial_customer_approval_shows_multiple_attributions_on_desktop_and_tablet-0-final.json",
+      "bytes": 7244,
+      "sha256": "3760d0fff3cc6f28c5bcad2587b3324c95176a202a9df275ba9c2aa34bdc40dc"
+    },
+    {
+      "path": ".runtime/b14-ui-storage/logs/browser-input-diagnostics/b14-b15-effect-label-native-select-close/rowser_Payments_SettlementCorrectionsTest_test_native_cn31_full_customer_approval_restores_wrong_debt_and_applies_all_three_hundred_thousand-0-final.json",
+      "bytes": 7281,
+      "sha256": "75fd83ee35ca8586557aa63abdf91af3cb9956f658aa216de5f42d9323433d86"
+    },
+    {
+      "path": ".runtime/b14-ui-storage/logs/browser-input-diagnostics/b14-b15-effect-label-partial-capture/Tests_Browser_Payments_SettlementCorrectionsTest_test_native_partial_customer_approval_shows_multiple_attributions_on_desktop_and_tablet-0-failure.json",
+      "bytes": 65428,
+      "sha256": "9dbc6b4b5fad4d701b7c0119206f702ea7c3d4349ebd4d0d50f66861895158ca"
+    },
+    {
+      "path": ".runtime/b14-ui-storage/logs/browser-input-diagnostics/b14-b15-effect-label-partial-capture/Tests_Browser_Payments_SettlementCorrectionsTest_test_native_partial_customer_approval_shows_multiple_attributions_on_desktop_and_tablet-0-final.json",
+      "bytes": 65429,
+      "sha256": "041dadc5cdd857571b0190e47e2842150516b2e1119c23c3fb7b570c169597e5"
+    },
+    {
+      "path": ".runtime/b14-ui-storage/logs/browser-input-diagnostics/b14-b15-effect-label-partial-pointer/Tests_Browser_Payments_SettlementCorrectionsTest_test_native_partial_customer_approval_shows_multiple_attributions_on_desktop_and_tablet-0-final.json",
+      "bytes": 7225,
+      "sha256": "c806c794075859bfdccfbdd8234d572b1beb9e217375a27fdd13186d9fe2e8da"
+    },
+    {
+      "path": ".runtime/b14-ui-storage/logs/browser-input-diagnostics/b14-b15-effect-label-preview-capture/rowser_Payments_SettlementCorrectionsTest_test_native_cn31_full_customer_approval_restores_wrong_debt_and_applies_all_three_hundred_thousand-0-final.json",
+      "bytes": 7271,
+      "sha256": "8b8b2cdc31323da80bde5f41c5cdd2cb244cafa9afa5fc2925fbb458f11684f7"
+    },
+    {
+      "path": ".runtime/b14-ui-storage/logs/browser-input-diagnostics/b14-b15-native-final/Tests_Browser_Payments_SettlementCorrectionsTest_test_native_closed_source_reconciliation_rejection_and_checkout_customer_lock_are_explicit-0-final.json",
+      "bytes": 37714,
+      "sha256": "2afdaf81e2b8ece5dc0d3e190c8b24a8e8353998704f162f10320dc18e8f2fb8"
+    },
+    {
+      "path": ".runtime/b14-ui-storage/logs/browser-input-diagnostics/b14-b15-native-final/Tests_Browser_Payments_SettlementCorrectionsTest_test_native_cn32_approval_creates_an_unpaid_obligation_without_a_payout_button-0-failure.json",
+      "bytes": 69086,
+      "sha256": "fe88313719082a3d7ace6e41c87f3b63762f9a00efcc8b7a2fe2e11b145e5623"
+    },
+    {
+      "path": ".runtime/b14-ui-storage/logs/browser-input-diagnostics/b14-b15-native-final/Tests_Browser_Payments_SettlementCorrectionsTest_test_native_cn32_approval_creates_an_unpaid_obligation_without_a_payout_button-0-final.json",
+      "bytes": 69087,
+      "sha256": "7e09dd116a1d70f61496607a8822ba1ea9d950a730ca194429670ec274ee0e69"
+    },
+    {
+      "path": ".runtime/b14-ui-storage/logs/browser-input-diagnostics/b14-b15-native-final/Tests_Browser_Payments_SettlementCorrectionsTest_test_native_partial_customer_approval_shows_multiple_attributions_on_desktop_and_tablet-0-final.json",
+      "bytes": 7196,
+      "sha256": "009d8374ed863b9ee6b699311129982c9e28361b03a1ff157e87501f8f74b9f2"
+    },
+    {
+      "path": ".runtime/b14-ui-storage/logs/browser-input-diagnostics/b14-b15-native-final/rowser_Payments_SettlementCorrectionsTest_test_native_cn31_full_customer_approval_restores_wrong_debt_and_applies_all_three_hundred_thousand-0-final.json",
+      "bytes": 7289,
+      "sha256": "00ce93b78e0c24865683c8a7657e6540d5c8832cf5470771c8b5bb17ba34c704"
+    },
+    {
+      "path": ".runtime/b14-ui-storage/logs/browser-input-diagnostics/b14-b15-native-final/s_Browser_Payments_SettlementCorrectionsTest_test_native_lost_create_response_keeps_exact_request_and_stale_preview_preserves_factual_inputs-0-failure.json",
+      "bytes": 54229,
+      "sha256": "26a7d9a96f991ee18761ace4b313fd17d383c532312198c96fefcc3c1a2ff600"
+    },
+    {
+      "path": ".runtime/b14-ui-storage/logs/browser-input-diagnostics/b14-b15-native-final/s_Browser_Payments_SettlementCorrectionsTest_test_native_lost_create_response_keeps_exact_request_and_stale_preview_preserves_factual_inputs-0-final.json",
+      "bytes": 54227,
+      "sha256": "89771188478bdb35ff5f2502c5a27f1109b508975fcfbf71e1160466a87b4270"
+    },
+    {
+      "path": ".runtime/b14-ui-storage/logs/browser-input-diagnostics/b14-b15-native-initial/Tests_Browser_Payments_SettlementCorrectionsTest_test_native_closed_source_reconciliation_rejection_and_checkout_customer_lock_are_explicit-0-failure.json",
+      "bytes": 372511,
+      "sha256": "4bf8fad756abf1ea46badd304f78dd3aa70e5df1c52555f16b71f785bd7299de"
+    },
+    {
+      "path": ".runtime/b14-ui-storage/logs/browser-input-diagnostics/b14-b15-native-initial/Tests_Browser_Payments_SettlementCorrectionsTest_test_native_closed_source_reconciliation_rejection_and_checkout_customer_lock_are_explicit-0-final.json",
+      "bytes": 372511,
+      "sha256": "4bf8fad756abf1ea46badd304f78dd3aa70e5df1c52555f16b71f785bd7299de"
+    },
+    {
+      "path": ".runtime/b14-ui-storage/logs/browser-input-diagnostics/b14-b15-native-initial/Tests_Browser_Payments_SettlementCorrectionsTest_test_native_cn32_approval_creates_an_unpaid_obligation_without_a_payout_button-0-final.json",
+      "bytes": 7264,
+      "sha256": "b09565c21292f0191f865024bc967f6876cfa4f690f69f87dcc34d646ea7a8b8"
+    },
+    {
+      "path": ".runtime/b14-ui-storage/logs/browser-input-diagnostics/b14-b15-native-initial/Tests_Browser_Payments_SettlementCorrectionsTest_test_native_partial_customer_approval_shows_multiple_attributions_on_desktop_and_tablet-0-final.json",
+      "bytes": 7189,
+      "sha256": "3d4299f33a40711c7fca3db4c5a3502168a22b7a54ba5c20655a53b3a63f5552"
+    },
+    {
+      "path": ".runtime/b14-ui-storage/logs/browser-input-diagnostics/b14-b15-native-initial/s_Browser_Payments_SettlementCorrectionsTest_test_native_lost_create_response_keeps_exact_request_and_stale_preview_preserves_factual_inputs-0-failure.json",
+      "bytes": 54245,
+      "sha256": "9cf6ffb46f2c22d70fb6a684d544bbcab1b5f082f54b17c9fd9e56cf2441de82"
+    },
+    {
+      "path": ".runtime/b14-ui-storage/logs/browser-input-diagnostics/b14-b15-native-initial/s_Browser_Payments_SettlementCorrectionsTest_test_native_lost_create_response_keeps_exact_request_and_stale_preview_preserves_factual_inputs-0-final.json",
+      "bytes": 54243,
+      "sha256": "55d00bc8d4c875ccb70e4f86361fcd27f83a33fc87d208572d5e3d910a2264cc"
+    },
+    {
+      "path": ".runtime/b14-ui-storage/logs/browser-input-diagnostics/b14-b15-native-keyboard-replacement/Tests_Browser_Payments_SettlementCorrectionsTest_test_native_closed_source_reconciliation_rejection_and_checkout_customer_lock_are_explicit-0-final.json",
+      "bytes": 37822,
+      "sha256": "dae368c1533c392ca3b644866860072e133219db6d0909eddc2dfeba72303cbd"
+    },
+    {
+      "path": ".runtime/b14-ui-storage/logs/browser-input-diagnostics/b14-b15-native-keyboard-replacement/Tests_Browser_Payments_SettlementCorrectionsTest_test_native_cn32_approval_creates_an_unpaid_obligation_without_a_payout_button-0-final.json",
+      "bytes": 7290,
+      "sha256": "2fb8ed0cac33a15a1d9ff1d773fafacceec7aad437782270bfd644b4c9d9a876"
+    },
+    {
+      "path": ".runtime/b14-ui-storage/logs/browser-input-diagnostics/b14-b15-native-keyboard-replacement/Tests_Browser_Payments_SettlementCorrectionsTest_test_native_partial_customer_approval_shows_multiple_attributions_on_desktop_and_tablet-0-final.json",
+      "bytes": 7238,
+      "sha256": "aea574edb22c4cc096241669294c9d9a1fed1a946a64be2c5928bc800900ad56"
+    },
+    {
+      "path": ".runtime/b14-ui-storage/logs/browser-input-diagnostics/b14-b15-native-keyboard-replacement/rowser_Payments_SettlementCorrectionsTest_test_native_cn31_full_customer_approval_restores_wrong_debt_and_applies_all_three_hundred_thousand-0-final.json",
+      "bytes": 7280,
+      "sha256": "237dd160ccc93fa145665f54ea2a25a5b0715307ad3997f33f64e316012e36f9"
+    },
+    {
+      "path": ".runtime/b14-ui-storage/logs/browser-input-diagnostics/b14-b15-native-keyboard-replacement/s_Browser_Payments_SettlementCorrectionsTest_test_native_lost_create_response_keeps_exact_request_and_stale_preview_preserves_factual_inputs-0-final.json",
+      "bytes": 606583,
+      "sha256": "83af70b9a01dca074ccd10e938b37fa01c5053d6cca1a1ff8dd51bfe19a19f2b"
+    },
+    {
+      "path": ".runtime/b14-ui-storage/logs/browser-input-diagnostics/b14-b15-native-page-activation/Tests_Browser_Payments_SettlementCorrectionsTest_test_native_closed_source_reconciliation_rejection_and_checkout_customer_lock_are_explicit-0-final.json",
+      "bytes": 37684,
+      "sha256": "d53bcd5ef4e1d42123d459ae33f47d7e3f5cbaa7584cbf9a47666e1f7a7c013a"
+    },
+    {
+      "path": ".runtime/b14-ui-storage/logs/browser-input-diagnostics/b14-b15-native-page-activation/Tests_Browser_Payments_SettlementCorrectionsTest_test_native_cn32_approval_creates_an_unpaid_obligation_without_a_payout_button-0-final.json",
+      "bytes": 7270,
+      "sha256": "4ed6a0303a8037d121d6e6b6a58d1fbc271f38fe98610f43d39ad33150510b85"
+    },
+    {
+      "path": ".runtime/b14-ui-storage/logs/browser-input-diagnostics/b14-b15-native-page-activation/Tests_Browser_Payments_SettlementCorrectionsTest_test_native_partial_customer_approval_shows_multiple_attributions_on_desktop_and_tablet-0-final.json",
+      "bytes": 7241,
+      "sha256": "f4d715402ddc1102c477ccb73246714d7a60c801b673b55b91896ae54970a882"
+    },
+    {
+      "path": ".runtime/b14-ui-storage/logs/browser-input-diagnostics/b14-b15-native-page-activation/s_Browser_Payments_SettlementCorrectionsTest_test_native_lost_create_response_keeps_exact_request_and_stale_preview_preserves_factual_inputs-0-final.json",
+      "bytes": 577956,
+      "sha256": "795441f24d92f286d88fa77fc73cda0f6d7c7f07cb51bf55d156648cd8ae74a7"
+    }
+  ],
+  "historical_manifests": [
+    {
+      "path": "docs/evidence/assets/B15-api-ui-manifest-before-effect-labels.json",
+      "bytes": 43688,
+      "sha256": "9fc86287c45b8f7f9a38e3b694a5bbcabb1490abe49bee7efaf36a71afed81ee"
+    }
+  ]
+}

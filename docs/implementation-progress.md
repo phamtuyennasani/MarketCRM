@@ -1,19 +1,19 @@
 # Tiến độ triển khai CRM trước, app sau
 
-Căn cứ [plan kỹ thuật1.6](../PLAN_KY_THUAT_CRM_FLUTTER.md) và [plan nghiệp vụ1.9](../PLAN_CRM_FLUTTER.md). Cập nhật03/12/2026: **B01–B13 hoàn tất local, G-KHO DAT**. B13 đạt87/623, browser3/75, recoveryM08, hồi quy core954/12442/full954/12453 và các đối chiếu cuối. CRM còn phần tiền/công nợ B14–B19; G-CRM/G-APP chưa đạt.
+Căn cứ [plan nghiệp vụ1.9](../PLAN_CRM_FLUTTER.md) và [checklist kỹ thuật1.6](../PLAN_KY_THUAT_CRM_FLUTTER.md). Cập nhật 03/12/2026: **B01–B19 hoàn tất local; G-KHO và G-CRM DAT**. Flutter0/68 chưa bắt đầu; G-APP chưa đạt.
 
 ## Điểm tiếp tục
 
-- Checkpoint hiện tại: **B01–B13 CRM/backend/API hoàn tất local**. [B13](evidence/B13-payments-foundation-20261203.md) đã đóng.01–.08/K1/K2/D1 với87/623, browser3/75, recoveryM08 và core954/12442/full954/12453 đủIDs/0skip; native preflight và reconcile cuối đạt. **B14 mới là staging-only**, để tiếp tục sau checkpoint sao lưu/commit. Không bật tiền thực trướcB19.
+- **Điểm tiếp tục: B20.01.** CRM B01–B19 đã hoàn tất **210/210 mục**, tổng **210/278**. [Nghiệm thu B19/G-CRM](evidence/B19-crm-acceptance-20261203.md) đạt local:139 phần CRM/API, [backend inventory](evidence/B19-regression-inventory-20261203.json) core2006/16464 và full2772/29662 latest assertions, [browser inventory](evidence/B19-browser-inventory-20261203.json)46/46/1455. Mỗi ID chỉ tính một lần đúng profile; các broad/targets và lỗi ban đầu được giữ riêng. Upgrade hai điểm, restore core/full, OpenAPI0.19.0, API handoff, runbook và công cụ bàn giao cuối đều PASS. Flutter0/68 chưa triển khai trong đợt CRM; tiền thực mặc định tắt.
 - [Nghiệm thu B12/G-KHO](evidence/B12-warehouse-acceptance-20261203.md): **73/73 phần CRM/API kho/thông báo áp dụng DAT**.149 mã nghiệp vụ và278checkbox giữ nguyên; chưa suy Flutter đã đạt từ backend.
 - Hồi quy tại mốc B12 **881/10247 PASS**,0error/failure/skip,881unique IDs đúngdiscovery,12fixture hashes không đổi; [full72concurrency](evidence/B12-core-concurrency-20261203.md), Unit306/823, Pint/PHPStan0/build/OpenAPI141/141 đạt. [Affected174/1181 và fixture isolation](evidence/B12-committed-fixtures-20261203.md); lượt Core trước sửa fixture SUPERSEDED_STOPPED giữ riêng114case partial, không dùng như fullPASS. B13 đã chạy lại954ca mỗi profile và đạt.
 - [Browser](evidence/B12-browser-20261203.md): full27/773 gốc +WEB08target1/110 đúng1440×900/1280×800/768×1024. [V1 hai điểm](evidence/B12-two-sites-20261203.md): native1/39 +collector/privacy/reconcile0, actualsynthetic IDs, manifest/ảnh; người kiểm tra Codex, chưa phải chữ ký pilot của quản lý.
 - [Backup→restore→verify](evidence/B12-backup-restore-20261203.md) cùngUUIDf5a:7ảnh/6purpose,6chứng từ+ACL,crypto/CSV,238FK/137CHECK không lỗi,39valuationrows/3requests/3runs,worker/scheduler/outbox; verify cuối0mutation. [Đo190API GET](evidence/B12-api-performance-20261203.md) chỉ4authusageupdates, không đổi nghiệp vụ.759runtime files khớp archive, CLIfullsourcefingerprint không được nới.
 - [B11](evidence/B11-costs-reports-20261202.md):113Reporting/CostReminders đã có PASS trong cùng fullCore881 hiện tại. Giữ lịch sử4run và99/100FKbug trước nativeON; sau [restart được người dùng cho phép](evidence/MYSQL96-native-fk-20261203.md), wrongpointer bị1452, schema7 và toàn bộ881 đạt. Data dev giữ hash qua restart; không fresh/seed dev.
-- MySQL**9.6.0 FlyEnv3306/native FK ON**, PHP8.4.27, Node26.13.1/npm11. CIremote chưa chạy; localtechnical gate không là cam kếtRPO/RTO/pilot/SLA hoặc nghiệm thu push/native devices.
+- Kiểm thử hiện tại: **MySQL9.6.0/native FK ON sandbox13316**, PHP8.4.27, Node26.13.1/npm11; database dev không migrate/reset/seed. Các mốc FlyEnv3306 bên dưới là lịch sử môi trường của từng lượt. CIremote chưa chạy; kết quả local không thay pilot hoặc nghiệm thu push/native devices.
 - Có câu hỏi tùy chọn đang chờ về sửa **giá bán của đơn đã chốt sau khi bật tiền**; không chặn M08. Core hiện chỉ hỗ trợpricecorrection ởSTOCK_ONLY. Phương án chưa cần giữ giá đơn đã giao; trả/hủy chỉ theo hàng thực tế. Không tự mở thêm luồng tài chính khi chưa chốt phạm vi.
-- AppB20–B25 **CHUA_BAT_DAU**; chỉ sau **G-CRM tạiB19 DAT** mới tạo Flutter/CI mobile.
-- [B14 được chuẩn bị biệt lập](evidence/B14-isolated-draft-preparation-20261203.md), lưu tách backend tại [drafts/b14](../drafts/b14/): tree staging76file, gồm34 bản sửa và42file mới, **chưa áp dụng vào source CRM/chưa migrate/chưa kiểm tích hợp**. Checkpoint43file và unit phép tính/context50/416, token71/226 là bằng chứng lịch sử của các lượt riêng, không phải chứng nhận toàn bộ tree hiện tại. Checklist143/278 sau khi đóng B13; B14 vẫn0/11 checkbox.
+- AppB20–B25 **CHUA_BAT_DAU**,0/68. Điều kiện **G-CRM tạiB19 DAT local** đã đạt; checklist kế tiếp là **B20.01**. Native Android/iPhone/iPad, offline client và push FCM/APNs thật sẽ kiểm ở đợt app.
+- [Archive B14](../drafts/b14/)76file và24migration tại checkpoint B14 giữ nguyên byte. [B15](evidence/B15-corrections-20261203.md) đạt core1552/14935 và full1870/20888 trong hai lượt sạch; inventory full1871/1871 còn gồm CN59 mới1/30 và UI5/89 targeted, không phải một lượt1871. Native5/131 +effect-label targets2/61 đạt; lỗi focus automation thỉnh thoảng vẫn còn và mọi attempt được giữ. PHPStan0/Pint/build/OpenAPIcore141/full166, phục hồi356FK/175CHECK đạt. SandboxMySQL9.6.0/nativeFKON port13316; database dev8.4 không migrate/reset/seed. B15 giữ checkpoint165/278 lịch sử. B16 đóng12/12: checklist177/278, CRM177/210; core1843/16068, inventory full2341/24286 và affected27/321 sau reader-fix đạt. Archive76file và25migration checkpointB15 không đổi byte.
 ## Quy tắc trạng thái
 
 Checklist chi tiết duy nhất ở PLAN_KY_THUAT_CRM_FLUTTER.md. Bảng này ghi trạng thái để tiếp tục qua nhiều phiên.
@@ -29,7 +29,7 @@ B01–B19 nghiệm thu phần CRM/API. Các cột Flutter chưa làm không cả
 
 ## Checklist tại checkpoint 03/12/2026
 
-Đã đánh dấu **143/278 hạng mục**, gồm cả code, kiểm tra và tài liệu; không phải143 tính năng đã nghiệm thu. Riêng CRM B01–B19 là **143/210**, còn67 mục; app có68 mục và chưa bắt đầu. B13 đã đóng.01–.08/K1/K2/D1. B11/B12 đã đóng theo [nghiệm thu G-KHO](evidence/B12-warehouse-acceptance-20261203.md). FullDusk27/773 được bổ sung targetWEB08 riêng1/110 xác minh1440×900/1280×800/768×1024, giữ artifact gốc. Checklist duy nhất ở plan kỹ thuật; G-KHO DAT local, G-CRM/G-APP còn mở.
+Đã đánh dấu **210/278 hạng mục**, gồm code, kiểm tra và tài liệu; không phải210tính năng riêng. CRM B01–B19 **210/210**, B19 **12/12**; app **0/68**. G-KHO và G-CRM DAT local, G-APP chưa đạt. Checklist duy nhất ở plan kỹ thuật; tiếp **B20.01**.
 
 | Phạm vi | Đã đánh dấu | Còn lại |
 |---|---|---|
@@ -39,14 +39,14 @@ B01–B19 nghiệm thu phần CRM/API. Các cột Flutter chưa làm không cả
 | B10 | 10/10 | Hoàn tất local trả nguồn/đối soát21/20kg, WAITING, confirmations, typed chain, UI/API/outbox và kiểm tra phù hợp |
 | B11 | 11/11 | Hoàn tất local giá vốn/báo cáo/CSV/audit/nhắc giá; hồi quy đầy đủ đã đạt ở B12 |
 | B12 | 11/11 | Hoàn tất local: fullCore881/10247,concurrency72/2191,browser/viewport/V1,restore và73CRM/API đạt |
-| B13–B25 | 11/146 | B13 hoàn tất local; tiếp B14, Flutter chỉ làm sau G-CRM |
+| B13–B25 | 78/146 | B13–B19 hoàn tất local; G-CRM DAT. Flutter0/68; điểm tiếp tục B20.01 |
 
 ## Các cổng chuyển giai đoạn
 
 | Cổng | Bước | Điều kiện | Trạng thái | Bằng chứng |
 |---|---|---|---|---|
 | G-KHO | B12 | 73 phần CRM/API của kho và thông báo áp dụng, luồng trình duyệt, đối chiếu/restore đạt | DAT | [Nghiệm thu local](evidence/B12-warehouse-acceptance-20261203.md) |
-| G-CRM | B19 | 139 phần CRM/API áp dụng, đầy đủ kho/tiền/báo cáo, API bàn giao và restore đạt | CHUA_DAT | — |
+| G-CRM | B19 | 139 phần CRM/API áp dụng, đầy đủ kho/tiền/báo cáo, API bàn giao và restore đạt | DAT (local) | [Nghiệm thu B19](evidence/B19-crm-acceptance-20261203.md) |
 | G-APP | B25 | Mọi phần áp dụng của 149 mã đạt, bản ký/thiết bị/push và tích hợp CRM–app đã thử | CHUA_DAT | — |
 
 ## Theo dõi 25 bước
@@ -66,12 +66,12 @@ B01–B19 nghiệm thu phần CRM/API. Các cột Flutter chưa làm không cả
 | B11 | CRM | Giá vốn và báo cáo phần 1 | B10 | DA_CODE | DAT (local) | DAT | [Contract](costs-and-reports.md), [kết quả local](evidence/B11-costs-reports-20261202.md);113testcase có PASS qua nhiều lượt, fullDusk27/773 và mixed34/533 sau nativeON |
 | B12 | CRM | Nghiệm thu CRM kho và phục hồi dữ liệu | B11 | DA_CODE | DAT (local) | DAT | [G-KHO73/73](evidence/B12-warehouse-acceptance-20261203.md),Core881/10247,Concurrency72/2191,browser/restore/đốichiếu đạt |
 | B13 | CRM | Schema tiền, chuyển nợ đầu và nền quỹ | B12 / G-KHO | DA_CODE | DAT (local) | DAT | [87/623, browser3/75, recovery và hai lượt954](evidence/B13-payments-foundation-20261203.md) |
-| B14 | CRM | Thu nợ và bán kèm thu | B13 | DANG_LAM | CHUA_CHAY | CHUA_DAT | **STAGING_ONLY**: [archive](../drafts/b14/), [chuẩn bị biệt lập](evidence/B14-isolated-draft-preparation-20261203.md); chưa ghép source/chưa migrate, kiểm tích hợp khi tiếp tục |
-| B15 | CRM | Sửa phiếu thu và sửa nhầm khách | B14 | CHUA_LAM | CHUA_CHAY | CHUA_DAT | — |
-| B16 | CRM | Duyệt hàng trả và chi hoàn | B15 | CHUA_LAM | CHUA_CHAY | CHUA_DAT | — |
-| B17 | CRM | Chốt quỹ, bàn giao và ca tiếp theo | B16 | CHUA_LAM | CHUA_CHAY | CHUA_DAT | — |
-| B18 | CRM | Báo cáo tiền, nợ và phiên bản sau sửa | B17 | CHUA_LAM | CHUA_CHAY | CHUA_DAT | — |
-| B19 | CRM | Nghiệm thu toàn bộ CRM và chốt API cho app | B18 | CHUA_LAM | CHUA_CHAY | CHUA_DAT | — |
+| B14 | CRM | Thu nợ và bán kèm thu | B13 | DA_CODE | DAT (local) | DAT | [B14](evidence/B14-checkout-20261203.md), [acceptance](evidence/B14-acceptance-map-20261203.md); giới hạnB15/B17/B18 ghi riêng; archive giữ nguyên |
+| B15 | CRM | Sửa phiếu thu và sửa nhầm khách | B14 | DA_CODE | DAT (local) | DAT | [Bằng chứng](evidence/B15-corrections-20261203.md); 11/11checkbox, CN24/CN31–CN33/CN59 đạt, giới hạn B16–B18/browser harness ghi riêng |
+| B16 | CRM | Duyệt hàng trả và chi hoàn | B15 | DA_CODE | DAT (local) | DAT | [Bằng chứng](evidence/B16-refunds-20261203.md), [map](evidence/B16-acceptance-map-20261203.md), [inventory](evidence/B16-regression-inventory-20261203.json);12/12, CN43/CN45 còn phần B18/B17 đã ghi rõ |
+| B17 | CRM | Chốt quỹ, bàn giao và ca tiếp theo | B16 | DA_CODE | DAT (local) | DAT | [Bằng chứng](evidence/B17-cash-close-20261203.md), [inventory](evidence/B17-regression-inventory-20261203.json), [map](evidence/B17-acceptance-map-20261203.md);11/11, native và hai recovery đã đạt |
+| B18 | CRM | Báo cáo tiền, nợ và phiên bản sau sửa | B17 | DA_CODE | DAT (local) | DAT | [Bằng chứng](evidence/B18-financial-reports-20261203.md), [inventory](evidence/B18-regression-inventory-20261203.json), [map](evidence/B18-acceptance-map-20261203.md);10/10,137CRM/API DAT, cònCN26/CN28 ởB19 |
+| B19 | CRM | Nghiệm thu toàn bộ CRM và chốt API cho app | B18 | DA_CODE | DAT (local) | DAT | 12/12; [nghiệm thu](evidence/B19-crm-acceptance-20261203.md), [core2006/full2772](evidence/B19-regression-inventory-20261203.json), [browser46/46](evidence/B19-browser-inventory-20261203.json), restore/OpenAPI/handoff/runbook và công cụ chạy thử PASS |
 | B20 | APP | Khởi tạo Flutter sau nghiệm thu CRM | B19 / G-CRM | CHUA_LAM | CHUA_CHAY | CHUA_DAT | — |
 | B21 | APP | Ứng dụng Flutter cho kho, bán hàng và báo cáo | B20 | CHUA_LAM | CHUA_CHAY | CHUA_DAT | — |
 | B22 | APP | Ứng dụng Flutter cho tiền, công nợ và bàn giao | B21 | CHUA_LAM | CHUA_CHAY | CHUA_DAT | — |
@@ -81,12 +81,26 @@ B01–B19 nghiệm thu phần CRM/API. Các cột Flutter chưa làm không cả
 
 ## Việc đang bị chặn
 
-G-KHO đã đạt; không có đầu vào nghiệp vụ đang thiếu cho M08/B13. Câu hỏi tùy chọn về sửa giá bán sau chốt thuộc phần mở rộng về sau, không chặn nền tài khoản/nợ đầu/quỹ. CIremote và pilot thật chưa chạy.
+G-KHO và G-CRM đã đạt local; không có blocker còn mở trong phạm vi CRM B01–B19. Câu hỏi tùy chọn về sửa giá bán sau chốt thuộc phần mở rộng về sau, không chặn nền tài khoản/nợ đầu/quỹ. CIremote và pilot thật chưa chạy.
 
 | Checkbox | Đợt | Vấn đề đã xác minh | Đầu vào cần có | Việc có thể tiếp tục | Cập nhật |
 |---|---|---|---|---|---|
 
 ## Nhật ký phiên và đổi mã
+
+Ngày 03/12/2026, sao lưu database dev lúc 16:13:38 giờ Việt Nam. SQL gồm 88 bảng, 274 dòng và 22 migrations core trên MySQL 8.4.13. Khôi phục vào database riêng đạt đối chiếu schema và dữ liệu, 238 khóa ngoại, 137 CHECK và kiểm phạm vi SQL. [Bản SQL và manifest](../backups/database/README.md).
+
+Kiểm tra trước commit đạt PHPUnit Unit 1.037 ca và 3.919 assertions, PHPStan 0 lỗi, Pint và build frontend.
+
+Ngày 03/12/2026, tách phạm vi xem CRM khỏi sạp thao tác. Dashboard, báo cáo và danh sách kho, nhập, bán, điều chuyển, ca và tài chính mặc định lấy tất cả sạp trong quyền xem. Bộ lọc **Sạp** thu hẹp kết quả tại màn hình. Thử nghiệm trình duyệt xác nhận hai sạp được phân công có tổng tồn 45 kg, chọn riêng sạp thứ hai còn 7 kg và chọn **Tất cả sạp** trở lại 45 kg. Bộ kiểm thử xác nhận quyền xem, lọc trái quyền, lịch sử và giữ đúng sạp cho lệnh ghi trên MySQL core và full. [Đặc tả giao diện CRM](CRM_LARAVEL_IMPLEMENTATION.md#31-layout-menu-và-thành-phần-dùng-chung).
+
+Hồi quy trên MySQL đạt 66 ca kho và danh mục, 114 ca danh sách chứng từ ở mỗi profile. Profile full đạt các lượt 48 ca tài chính và báo cáo, 18 ca quỹ, 9 ca bộ lọc tài chính và 7 ca nhật ký. Trình duyệt đạt 8 ca core và 1 ca báo cáo tài chính. PHPStan, Pint và build frontend đạt.
+
+Ngày 03/12/2026, bổ sung phản hồi ngay khi bấm menu và tải số liệu dashboard sau giao diện đầu tiên. Trung vị GET đầu trên cấu hình kho giảm từ 52 xuống 15 ms. [Đo chuyển màn và hồi quy](evidence/CRM-performance-20261203.md#phản-hồi-khi-chuyển-màn).
+
+Ngày 03/12/2026, tối ưu hiệu suất sau G-CRM. Gom truy vấn quyền và đối chiếu hàng thừa, tải bộ lọc theo màn hình. Trong cấu hình kho, trung vị dashboard giảm từ 139 xuống 52 ms và báo cáo tồn kho từ 117 xuống 49 ms. [Số đo và kiểm thử](evidence/CRM-performance-20261203.md).
+
+Ngày 03/12/2026, chốt B19/G-CRM local:12/12 mục, checklist210/278, CRM210/210. Core broad2006/16463 và ba full shards2772/29661 PASS; latest-ID inventories sau targets đúng profile là2006/16464 và2772/29662. Browser46/46/1455 sau các scoped reruns, giữ mọi lỗi cũ và source lineage12test-only/0product. Restore core/full,139 map/roles, OpenAPI0.19.0, runbook/API handoff đạt; runner portable cuối2/77 cùng process cleanup6checks/12assertions PASS. Điểm tiếp theo B20.01; Flutter0/68, G-APP chưa đạt; không migrate/reset/seed dev hoặc suy CI remote/production/thiết bị thật đã kiểm. [Hồ sơ](evidence/B19-crm-acceptance-20261203.md).
 
 Ngày03/12/2026, chốt G-KHO (kết quả cuối): fullCore881/10247 exit0,0error/failure/skip,881IDs đúngdiscovery/source12file không đổi; Concurrency72/2191,Unit306/823,browser27/773+viewport1/110,V1native1/39+collector,restoref5a BR01–13 vàfinalreadonlychecks đạt. B12.01–.07/K1/K2/D1/V1 hoàn tất,132/278,CRM132/210;73/73phầnCRM/API coreDAT,G-KHODATlocal. TiếpB13.01; G-CRM/G-APP chưa đạt.
 

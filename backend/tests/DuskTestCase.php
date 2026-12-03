@@ -5,7 +5,9 @@ namespace Tests;
 use Facebook\WebDriver\Chrome\ChromeDevToolsDriver;
 use Facebook\WebDriver\Chrome\ChromeOptions;
 use Facebook\WebDriver\Remote\DesiredCapabilities;
+use Facebook\WebDriver\Remote\DriverCommand;
 use Facebook\WebDriver\Remote\RemoteWebDriver;
+use Facebook\WebDriver\WebDriverKeys;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Foundation\Testing\DatabaseTruncation;
 use Illuminate\Foundation\Testing\RefreshDatabaseState;
@@ -175,6 +177,57 @@ abstract class DuskTestCase extends BaseTestCase
         $browser->driver->switchTo()->window($browser->driver->getWindowHandle());
         (new ChromeDevToolsDriver($browser->driver))->execute('Page.bringToFront');
         $browser->waitUntil('document.hasFocus() && document.visibilityState === "visible"');
+    }
+
+    /** Readiness after page activation, before one native action; no input mutation or retry. */
+    protected function nativeActionReady(Browser $browser): void
+    {
+        $this->activateBrowser($browser);
+        $browser->driver->executeAsyncScript('const done = arguments[arguments.length - 1]; requestAnimationFrame(() => requestAnimationFrame(done));');
+        $browser->driver->takeScreenshot();
+    }
+
+    protected function nativeClick(Browser $browser, string $selector): void
+    {
+        $this->nativeActionReady($browser);
+        $browser->driver->action()->click($browser->element($selector))->perform();
+    }
+
+    protected function exitNativeSelect(Browser $browser): void
+    {
+        $this->nativeActionReady($browser);
+        $browser->driver->execute(DriverCommand::ACTIONS, ['actions' => [
+            ['type' => 'key', 'id' => 'crm-native-select-exit', 'actions' => [
+                ['type' => 'keyDown', 'value' => WebDriverKeys::ESCAPE],
+                ['type' => 'keyUp', 'value' => WebDriverKeys::ESCAPE],
+                ['type' => 'keyDown', 'value' => WebDriverKeys::TAB],
+                ['type' => 'keyUp', 'value' => WebDriverKeys::TAB],
+            ]],
+        ]]);
+        $browser->waitUntil('document.activeElement?.tagName !== "SELECT"');
+    }
+
+    protected function nativeReplaceText(Browser $browser, string $selector, string $value): void
+    {
+        $this->nativeClick($browser, $selector);
+        $element = $browser->element($selector);
+        $browser->waitUsing(5, 100, fn (): bool => $browser->driver->executeScript('return document.activeElement === arguments[0];', [$element]));
+        $platform = strtolower((string) $browser->driver->getCapabilities()->getCapability('platformName'));
+        $modifier = str_contains($platform, 'mac') ? WebDriverKeys::META : WebDriverKeys::CONTROL;
+        $keys = [
+            ['type' => 'keyDown', 'value' => $modifier],
+            ['type' => 'keyDown', 'value' => 'a'], ['type' => 'keyUp', 'value' => 'a'],
+            ['type' => 'keyUp', 'value' => $modifier],
+            ['type' => 'keyDown', 'value' => WebDriverKeys::BACKSPACE], ['type' => 'keyUp', 'value' => WebDriverKeys::BACKSPACE],
+        ];
+        foreach (mb_str_split($value) as $character) {
+            $keys[] = ['type' => 'keyDown', 'value' => $character];
+            $keys[] = ['type' => 'keyUp', 'value' => $character];
+        }
+        $browser->driver->execute(DriverCommand::ACTIONS, ['actions' => [
+            ['type' => 'key', 'id' => 'crm-native-text', 'actions' => $keys],
+        ]]);
+        $browser->assertInputValue($selector, $value);
     }
 
     protected function storeConsoleLogsFor($browsers)

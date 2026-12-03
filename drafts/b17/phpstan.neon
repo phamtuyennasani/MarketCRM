@@ -1,0 +1,7 @@
+parameters:
+    level: 8
+    tmpDir: ../../.runtime/phpstan-b17-math-draft-cache
+    bootstrapFiles:
+        - math/bootstrap.php
+    paths:
+        - math/src

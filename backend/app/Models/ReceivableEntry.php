@@ -7,6 +7,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
+ * @property string|null $return_financial_resolution_id
  * @property string $id
  * @property string $account_id
  * @property string $customer_id
@@ -21,6 +22,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $source_leg
  * @property string|null $opening_receivable_id
  * @property string|null $receivable_adjustment_id
+ * @property string|null $sale_settlement_snapshot_id
+ * @property string|null $payment_receipt_id
+ * @property string|null $settlement_correction_id
+ * @property string|null $settlement_correction_effect_id
+ * @property int|null $correction_effect_no
  * @property string $actor_id
  * @property string|null $shift_id
  * @property string|null $business_period_id
@@ -37,6 +43,7 @@ class ReceivableEntry extends FinancialRecord
     {
         return [
             'sequence' => 'string',
+            'correction_effect_no' => 'integer',
             'signed_amount' => 'decimal:0',
             'balance_before' => 'decimal:0',
             'balance_after' => 'decimal:0',
@@ -81,6 +88,30 @@ class ReceivableEntry extends FinancialRecord
         return $this->belongsTo(ReceivableAdjustment::class, 'receivable_adjustment_id');
     }
 
+    /** @return BelongsTo<SaleSettlementSnapshot, $this> */
+    public function settlementSnapshot(): BelongsTo
+    {
+        return $this->belongsTo(SaleSettlementSnapshot::class, 'sale_settlement_snapshot_id');
+    }
+
+    /** @return BelongsTo<PaymentReceipt, $this> */
+    public function paymentReceipt(): BelongsTo
+    {
+        return $this->belongsTo(PaymentReceipt::class, 'payment_receipt_id');
+    }
+
+    /** @return BelongsTo<SettlementCorrection, $this> */
+    public function settlementCorrection(): BelongsTo
+    {
+        return $this->belongsTo(SettlementCorrection::class, 'settlement_correction_id');
+    }
+
+    /** @return BelongsTo<SettlementCorrectionAccountEffect, $this> */
+    public function correctionEffect(): BelongsTo
+    {
+        return $this->belongsTo(SettlementCorrectionAccountEffect::class, 'settlement_correction_effect_id');
+    }
+
     /** @return BelongsTo<ReceivableEntry, $this> */
     public function reversalOf(): BelongsTo
     {
@@ -97,5 +128,11 @@ class ReceivableEntry extends FinancialRecord
     public function period(): BelongsTo
     {
         return $this->belongsTo(BusinessPeriod::class, 'business_period_id');
+    }
+
+    /** @return BelongsTo<ReturnFinancialResolution, $this> */
+    public function returnResolution(): BelongsTo
+    {
+        return $this->belongsTo(ReturnFinancialResolution::class, 'return_financial_resolution_id');
     }
 }

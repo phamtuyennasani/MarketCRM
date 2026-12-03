@@ -210,9 +210,9 @@ Form ở bước 6 gửi key trước lệnh đầu, không tạo key mới mỗ
 CRM ưu tiên thao tác trên laptop/desktop, dùng được trên trình duyệt tablet. Mốc kiểm tra web: 1440×900, 1280×800 và 768×1024. Đây là kiểm tra CRM responsive; nghiệm thu ứng dụng native iPad nằm ở đợt app.
 
 ```text
-┌ Menu bên trái ┬ Tên điểm / chọn điểm · Kỳ ngày → ngày · Ca/mode · Hộp thư · Tài khoản ┐
+┌ Menu bên trái ┬ Sạp thao tác · Kỳ ngày → ngày · Ca/mode · Hộp thư · Tài khoản         ┐
 │ Tổng quan     ├ Tiêu đề màn hình / đường dẫn quay lại                   Nút chính     │
-│ Nhập hàng    │ Bộ lọc: kỳ, trạng thái, tìm kiếm; chỉ hiện bộ lọc có ý nghĩa             │
+│ Nhập hàng    │ Bộ lọc: sạp, kỳ, trạng thái, tìm kiếm; tùy theo màn hình                │
 │ Kho / Bán    ├ Danh sách hoặc form                 Chi tiết/preview/tổng đã xác nhận │
 │ Điều chuyển  │ Lỗi gắn từng trường; cảnh báo có nguyên nhân và cách xử lý              │
 │ Tiền / Nợ    ├ Tổng phù hợp với bộ lọc · phân trang · thời điểm cập nhật               │
@@ -220,13 +220,15 @@ CRM ưu tiên thao tác trên laptop/desktop, dùng được trên trình duyệ
 └ Danh mục ────┴───────────────────────────────────────────────────────────────────────┘
 ```
 
-Menu theo quyền và module đã sẵn sàng. Core chỉ có kho/bán/ca; khi full bật phần tiền thì hiển thị thu/nợ/quỹ/hoàn và loại mode trên ca. Đổi điểm phải cảnh báo form đang nhập, xóa preview cũ và kiểm tra lại quyền/ca; không tự chuyển chứng từ đang xử lý sang điểm mới. Nút chốt luôn hiển thị điểm, ca và tổng kg/tiền người dùng sắp xác nhận.
+Menu hiển thị theo quyền và module đã cài đặt. Profile core có nghiệp vụ kho, bán và ca. Profile full bổ sung thu, nợ, quỹ, hoàn và chế độ ca tương ứng. Dashboard, báo cáo và các danh sách mặc định hiển thị dữ liệu của tất cả sạp được cấp quyền. Bộ lọc **Sạp** trên mỗi màn thu hẹp kết quả của riêng màn đó. Chứng từ có mã sạp để nhận diện và tra cứu.
+
+**Sạp thao tác** trên header xác định điểm cho các lệnh ghi. Khi đổi sạp thao tác, cảnh báo form đang nhập, xóa preview cũ và kiểm tra lại quyền và ca. Chứng từ đang xử lý giữ sạp gốc. Nút chốt hiển thị sạp, ca và tổng kg hoặc số tiền người dùng sắp xác nhận.
 
 | Thành phần tái sử dụng | File/đầu ra |
 |---|---|
 | Layout và sidebar | Layout starter + `resources/views/components/crm/navigation.blade.php`; menu theo Policy/module |
 | Site/shift context | `app/Livewire/Context/SiteSwitcher.php`, banner NOT_READY/OPEN/COUNTING/CLOSED và mode |
-| Bảng và filter | Blade table/filter-bar/pagination; search debounced, sort allowlist; kg/tiền căn phải, đơn vị rõ, trạng thái có chữ |
+| Bảng và filter | Blade table/filter-bar/pagination, tùy chọn mặc định **Tất cả sạp**, tìm kiếm debounced, sắp xếp theo trường được hỗ trợ. Cột kg và tiền căn phải, có đơn vị và trạng thái bằng chữ. |
 | Form | `decimal-input`, `money-input`, `field-error`, `attachment-input`; label cố định, required rõ, giữ input khi validation fail |
 | Xác nhận lệnh | `command-confirmation`, `pending-command`, `error-summary`; nút gửi có loading/disabled, key vẫn phải được server kiểm soát |
 | Chứng từ | `document-header`, `status-badge`, `source-links`, `audit-timeline`; chứng từ POSTED chỉ đọc, nút sửa/trả mở chứng từ mới |

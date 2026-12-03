@@ -1,0 +1,128 @@
+{
+  "base_url": "http://127.0.0.1:8014",
+  "profile": "full",
+  "payments_enabled_http": true,
+  "site_ids": [
+    "01a23ac6-bf4f-7a87-9342-5d681888cd1c",
+    "01a23ac6-c164-737c-908a-625936928993"
+  ],
+  "users": [
+    {
+      "role": "manager",
+      "id": "01a23ac6-bf4b-7c39-997a-dedcbc4d0e4a",
+      "email": "khuyen10@example.com"
+    },
+    {
+      "role": "physical_giver",
+      "id": "01a23ac6-c162-7595-8b5e-a1538aa2935d",
+      "email": "thoi.trinh@example.org"
+    }
+  ],
+  "entrypoint": "Tests\\Browser\\Payments\\CutoverAndCashOpeningTest::test_actual_prepare_freeze_zero_and_positive_opening_activate_and_public_cash_open",
+  "ephemeral": true,
+  "source_sha256": {
+    "backend/tests/Browser/Payments/CutoverAndCashOpeningTest.php": "96f364fd551caa632b105bb6a6509321113f6a4cbe7de6f7ed5aa5a8d64331d9",
+    "backend/app/Livewire/Shifts/Index.php": "691409e1d4cecb44757e0926df79e193ae4e2fa0d71b990e580124ff398c4dfc",
+    "backend/app/Modules/Payments/Cutover/Queries/CutoverQuery.php": "06282fe222ecde72cacf67850ae8d0146c133bd6591b49dc32ecffec86576b5b"
+  },
+  "reproduce_command": "scripts/php.sh scripts/browser-isolated.php --env=\"$CRM_BROWSER_ENV_FILE\" --label=local-b19-unique --group=crm-b19",
+  "availability": "ephemeral isolated UI database; not persistent staging; test teardown/next suite may replace rows",
+  "credentials_retrieval": ".runtime/b19-native-handoff/verified-select-exit-fixture.json (local ignored private file, mode0600)",
+  "credential_scope": "Synthetic test accounts only; password/token omitted from tracked artifact.",
+  "result": {
+    "artifact": "backend/storage/logs/b14-b19-native-select-exit-junit.xml",
+    "tests": 1,
+    "assertions": 58,
+    "failed": 0,
+    "errored": 0
+  },
+  "http_server_lifetime": "Started/stopped by private harness; unavailable after run. Database rows reset by test teardown/subsequent isolated suites.",
+  "viewport_note": "Desktop1440x900 and browser viewport768x1024; not physical iPad or Flutter.",
+  "portable_runner": {
+    "entrypoint": "scripts/browser-isolated.php",
+    "router": "scripts/browser-router.php",
+    "process_helper": "scripts/browser-process.php",
+    "runbook": "scripts/browser-isolated.md",
+    "platform_requirement": "PHP8.4 macOS/Linux with pcntl and posix; Windows entrypoint not claimed",
+    "reproduce_command": "scripts/php.sh scripts/browser-isolated.php --env=\"$CRM_BROWSER_ENV_FILE\" --label=local-b19-unique --group=crm-b19",
+    "runtime": "Chrome for Testing Headless Shell153.0.8010.52 + matched ChromeDriver153.0.8010.52",
+    "validated_artifact": "backend/storage/logs/browser-b19-portable-final-shell153-junit.xml",
+    "tests": 2,
+    "assertions": 77,
+    "failures": 0,
+    "errors": 0,
+    "suite_seconds": "33.484573",
+    "same_private_config_http_and_cli": true,
+    "native_fk_guard": true,
+    "source_sha256": {
+      "scripts/browser-isolated.php": "5983b862d4b21988f5990009dadc36f9c01fa6f9736098f83fb543f39b4d89a4",
+      "scripts/browser-process.php": "a33b6007f9d1d36545493e2a6530a6a210869462e6d4efa22e252ad2cf4c4675",
+      "scripts/tests/browser-process.php": "63674e3fa81edb40d0c780ef83feb51beed9aaecf785fda391dd8c9569e04247",
+      "scripts/browser-isolated.md": "1cd25cd03212f0db0c1f9e0e7c8b605d6ec209dec940e493613fd5be3b72ba23",
+      "scripts/browser-router.php": "8499bd73b65f79aa8c5750824dcacd47ad76a7bc088a929a451c17757fbe4af6"
+    },
+    "source_after_run_mismatches": 0,
+    "owned_ports_closed_after_run": [
+      8014,
+      9515
+    ],
+    "process_regression": {
+      "entrypoint": "scripts/tests/browser-process.php",
+      "checks": 6,
+      "assertions": 12,
+      "database_or_browser_used": false
+    }
+  },
+  "prior_portable_runner": {
+    "entrypoint": "scripts/browser-isolated.php",
+    "router": "scripts/browser-router.php",
+    "reproduce_command": "scripts/php.sh scripts/browser-isolated.php --env=\"$CRM_BROWSER_ENV_FILE\" --label=local-b19 --group=crm-b19",
+    "validated_artifact": "backend/storage/logs/browser-b19-portable-entrypoint-junit.xml",
+    "tests": 2,
+    "assertions": 77,
+    "failures": 0,
+    "errors": 0,
+    "same_private_config_http_and_cli": true,
+    "native_fk_guard": true,
+    "source_sha256": {
+      "scripts/browser-isolated.php": "8a289923f76e3ab9818c3d3d5500529827826f66002f567faca01b9cecd02045",
+      "scripts/browser-router.php": "8499bd73b65f79aa8c5750824dcacd47ad76a7bc088a929a451c17757fbe4af6"
+    }
+  },
+  "latest_portable_fixture": {
+    "base_url": "http://127.0.0.1:8014",
+    "profile": "full",
+    "payments_enabled_http": true,
+    "site_ids": [
+      "01a23af8-886c-7e4d-af41-26a88f56ffaf",
+      "01a23af8-8982-7c76-937b-35923fd99850"
+    ],
+    "users": [
+      {
+        "role": "manager",
+        "id": "01a23af8-886a-7d74-8d71-a8f8c41ecc22",
+        "email": "pnham@example.org"
+      },
+      {
+        "role": "physical_giver",
+        "id": "01a23af8-8982-70e5-937b-35923f0e789c",
+        "email": "wle@example.org"
+      }
+    ],
+    "entrypoint": "Tests\\Browser\\Payments\\CutoverAndCashOpeningTest::test_actual_prepare_freeze_zero_and_positive_opening_activate_and_public_cash_open",
+    "ephemeral": true,
+    "credentials_retrieval": ".runtime/b19-native-handoff/verified-portable-final-shell153-fixture.json (local ignored private file, mode0600)",
+    "observed_in": "backend/storage/logs/browser-b19-portable-final-shell153-junit.xml"
+  },
+  "backend_source_checkpoint": {
+    "files": 1634,
+    "sha256": "43750467c201a3750dcf998745b7cfbae5b541f342732ca3efadc9a29aec7805"
+  },
+  "gate": {
+    "status": "DAT_LOCAL",
+    "scope": "CRM local acceptance only",
+    "artifact": "docs/evidence/B19-crm-acceptance-20261203.md",
+    "crm_checklist": "210/210",
+    "flutter_or_physical_device_acceptance": false
+  }
+}

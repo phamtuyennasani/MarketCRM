@@ -20,6 +20,7 @@ class PermissionSeeder extends Seeder
             'payments.view', 'payments.receive', 'payments.correct', 'refund.approve', 'refund.pay', 'cash.handover',
             'payments.cutover.manage', 'receivables.initialize', 'receivables.adjust',
             'cash.view', 'cash.sources.confirm', 'cash.sessions.open', 'cash.sessions.fund',
+            'cash.count', 'cash.count.approve', 'cash.remit', 'cash.handover.resolve',
         ];
         $names = [
             'catalog.view' => 'Xem danh mục', 'catalog.manage' => 'Quản lý danh mục',
@@ -42,6 +43,8 @@ class PermissionSeeder extends Seeder
             'payments.cutover.manage' => 'Chuẩn bị chuyển sổ tiền và công nợ',
             'receivables.initialize' => 'Đối chiếu và nhập công nợ đầu',
             'receivables.adjust' => 'Điều chỉnh công nợ có chứng từ',
+            'cash.count' => 'Nhập và trình kiểm đếm quỹ', 'cash.count.approve' => 'Duyệt kiểm đếm và chênh lệch quỹ',
+            'cash.remit' => 'Giao nhận nộp tiền giữa ca', 'cash.handover.resolve' => 'Xử lý trách nhiệm bàn giao thiếu',
             'cash.view' => 'Xem quỹ tiền mặt', 'cash.sources.confirm' => 'Xác nhận thực nhận nguồn quỹ',
             'cash.sessions.open' => 'Xác nhận tiền đầu ca', 'cash.sessions.fund' => 'Nhận cấp thêm quỹ trong ca',
         ];

@@ -30,7 +30,10 @@ class SchemaUpgradeTest extends TestCase
         app(TestDatabaseGuard::class)->assertSafe();
         TestSandboxLease::acquire();
         TestSchemaLifecycle::invalidate();
-        $this->artisan('migrate:rollback', ['--step' => 1, '--force' => true])->assertSuccessful();
+        // Explicit source checkpoint: full bootstrap, physically core22 only.
+        // Future M09+ files do not change what the M08 upgrade test exercises.
+        $this->artisan('migrate:fresh', ['--path' => [database_path('migrations/core')], '--realpath' => true, '--force' => true])->assertSuccessful();
+        $this->assertSame(22, DB::table('migrations')->count());
         $this->assertFalse(Schema::hasTable('customer_site_accounts'));
         $this->assertFalse(DB::table('migrations')->where('migration', self::MIGRATION)->exists());
         $customer = Customer::factory()->create();
@@ -40,6 +43,15 @@ class SchemaUpgradeTest extends TestCase
 
         return ['tables' => array_values(array_diff($tables, ['migrations'])), 'migrations' => DB::table('migrations')->orderBy('id')->get()->map(fn ($row) => (array) $row)->all(),
             'customer' => $customer->id, 'sale' => $sale->id];
+    }
+
+    private function migrateM08Checkpoint(): void
+    {
+        $this->artisan('migrate', [
+            '--path' => [database_path('migrations/payments/'.self::MIGRATION.'.php')],
+            '--realpath' => true, '--force' => true,
+        ])->assertSuccessful();
+        $this->assertSame(23, DB::table('migrations')->count());
     }
 
     private function hashes(array $tables): array
@@ -59,7 +71,7 @@ class SchemaUpgradeTest extends TestCase
     {
         $baseline = $this->coreBaseline();
         $before = $this->hashes($baseline['tables']);
-        $this->artisan('migrate', ['--force' => true])->assertSuccessful();
+        $this->migrateM08Checkpoint();
         $this->assertSame($before, $this->hashes($baseline['tables']));
         $this->assertSame($baseline['migrations'], DB::table('migrations')->where('migration', '<>', self::MIGRATION)->orderBy('id')->get()->map(fn ($row) => (array) $row)->all());
         $this->assertTrue(Schema::hasTable('cash_events'));
@@ -68,7 +80,7 @@ class SchemaUpgradeTest extends TestCase
         }
         $this->assertFalse(Schema::hasTable('sale_settlement_snapshots'));
         $this->assertSame('STOCK_ONLY', Sale::query()->findOrFail($baseline['sale'])->shift->operating_mode);
-        $this->artisan('migrate', ['--force' => true])->assertSuccessful();
+        $this->migrateM08Checkpoint();
         $this->assertSame(1, DB::table('migrations')->where('migration', self::MIGRATION)->count());
         $this->assertSame($before, $this->hashes($baseline['tables']));
     }

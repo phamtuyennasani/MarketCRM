@@ -19,6 +19,16 @@
     $stockOffset = 0;
 @endphp
 <div class="crm-dashboard space-y-6" dusk="dashboard-charts">
+    @if(config('crm.schema_profile') === 'full')
+        @php($financialKinds = app(\App\Livewire\Reports\Payments\ReportOptions::class)->kinds(auth()->user()))
+        @if($financialKinds !== [])
+            <section class="space-y-3 rounded-lg border p-4" dusk="dashboard-financial-reports"><h2 class="font-semibold">Báo cáo tiền và công nợ theo quyền</h2><div class="flex flex-wrap gap-4 text-sm">
+                @foreach($financialKinds as $financialKind => $financialLabel)
+                    <a class="underline underline-offset-4" href="{{ route('crm.reports.payments.show', array_search($financialKind, \App\Modules\Reporting\Financial\Data\FinancialReportKinds::SLUGS, true)) }}" wire:navigate>{{ $financialLabel }}</a>
+                @endforeach
+            </div></section>
+        @endif
+    @endif
     <dl class="crm-kpis">
         <div class="crm-kpi"><dt>Doanh thu ròng</dt><dd>{{ $format($summary['net_sales_amount']) }} <span>đ</span></dd><p>Sau đảo, trả và điều chỉnh giá</p></div>
         <div class="crm-kpi"><dt>Số đơn bán</dt><dd dusk="dashboard-orders">{{ $format($summary['orders_count']) }}</dd><p>Trong kỳ ca đã chọn</p></div>

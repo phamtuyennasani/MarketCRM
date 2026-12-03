@@ -20,8 +20,8 @@ class LotCostHistory extends Component
     public function mount(string $lot): void
     {
         $this->lotId = $lot;
-        $this->siteId = request()->validate(['site_id' => ['nullable', 'uuid']])['site_id'] ?? session('crm.site_id') ?? '';
-        abort_if($this->siteId === '', 422, 'Chọn điểm để xem giá nhập.');
+        $this->siteId = request()->validate(['site_id' => ['nullable', 'uuid']])['site_id']
+            ?? app(LotCostQuery::class)->relatedSite(auth()->user(), $lot);
     }
 
     public function render(): View

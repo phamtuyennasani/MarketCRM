@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../backend/vendor/phpunit/phpunit/phpunit.xsd" bootstrap="math/bootstrap.php" cacheDirectory="../../.runtime/b17-math-phpunit-cache" failOnEmptyTestSuite="true">
+    <testsuites><testsuite name="DRAFT_NOT_APPLIED_B17"><directory>math/tests</directory></testsuite></testsuites>
+</phpunit>

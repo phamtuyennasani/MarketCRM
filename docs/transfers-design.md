@@ -133,13 +133,15 @@ Không gọi StockMutationLocks::scope cho một Site rồi lấy Site còn lạ
 | Action | Quyền và đầu ca |
 |---|---|
 | Create/Update/Cancel | transfers.view + transfers.create tại nguồn; chưa cần ca cho nháp; sửa/hủy cần version |
-| Dispatch | transfers.view + transfers.create + stock.view tại nguồn, expected_shift_id nguồn OPEN/STOCK_ONLY; source READY; đích active, không bắt đích OPEN |
-| Receive/Inspection | transfers.view + transfers.receive tại đích, expected_shift_id đích OPEN/STOCK_ONLY; nguồn có thể CLOSED/COUNTING |
-| Transit waste | transfers.view + transfers.reconcile + wastage.create tại responsibility_site là một trong hai đầu, expected_shift_id tại đó OPEN/STOCK_ONLY; SHORT cùng dòng, reason/căn cứ |
+| Dispatch | transfers.view + transfers.create + stock.view tại nguồn, expected_shift_id nguồn OPEN, mode STOCK_ONLY hoặc STOCK_AND_CASH; source READY; đích active, không bắt đích OPEN |
+| Receive/Inspection | transfers.view + transfers.receive tại đích, expected_shift_id đích OPEN, mode STOCK_ONLY hoặc STOCK_AND_CASH; nguồn có thể CLOSED/COUNTING |
+| Transit waste | transfers.view + transfers.reconcile + wastage.create tại responsibility_site là một trong hai đầu, expected_shift_id tại đó OPEN, mode STOCK_ONLY hoặc STOCK_AND_CASH; SHORT cùng dòng, reason/căn cứ |
 
 Không role bypass. Manager vẫn cần assignment ở đầu thao tác. Actor chỉ có quyền nhận tại nguồn không được xác nhận đích. Đọc lịch sử cho actor có transfers.view tại ít nhất một đầu được phân công; không yêu cầu cả hai. Resource không mở stock/customer/supplier/cost đầu kia; giá vốn mặc định không trả. Điểm inactive vẫn cho đọc lịch sử theo current ACL; ghi mới kiểm trạng thái theo đầu cần thao tác.
 
 Destination catalog riêng theo quyền create tại nguồn: allowlist id/code/name của Site active khác nguồn, không đòi actor được assigned đích. Không dùng Access::sites chỉ trả Site đã assigned khiến tài khoản nguồn không chọn được đích; không trả stock/ca/giá vốn từ catalog này.
+
+B19 mở rộng admission đúng hai chế độ ca: `STOCK_ONLY` và `STOCK_AND_CASH`. Hai đầu được khác chế độ; chỉ đầu thao tác phải OPEN như bảng trên. Đây là nghiệp vụ số lượng kho, không tạo cash event, receipt thanh toán hoặc receivable entry; core không thêm phụ thuộc hoặc query bảng tiền. COUNTING/CLOSED, ACL sau wait, version, cap và typed source proof giữ nguyên. Xem [bằng chứng B19](evidence/B19-transfer-modes-20261203.md).
 
 ### 4.3 Stock source contracts
 

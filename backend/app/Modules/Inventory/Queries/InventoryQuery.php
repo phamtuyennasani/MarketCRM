@@ -3,6 +3,7 @@
 namespace App\Modules\Inventory\Queries;
 
 use App\Models\Lot;
+use App\Models\Site;
 use App\Models\User;
 use App\Modules\Identity\Access;
 use App\Modules\Inventory\Resources\LotResource;
@@ -11,6 +12,7 @@ use Brick\Math\BigDecimal;
 use Carbon\CarbonImmutable;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Connection;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Query\Builder;
 use stdClass;
 
@@ -24,14 +26,24 @@ final class InventoryQuery
      */
     public function balances(User $actor, array $filters, PageParameters $page): array
     {
-        $this->access->authorize($actor, 'stock.view', $filters['site_id']);
+        return $this->balancesForSites($actor, [$filters['site_id']], $filters, $page);
+    }
 
-        return $this->snapshot->run(function (Connection $db) use ($actor, $filters, $page): array {
-            $rows = $this->balanceBuilder($db, $filters)->orderBy('lot_id')->orderBy('condition')->paginate($page->perPage, ['*'], 'page', $page->page);
+    /**
+     * @param  list<string>  $siteIds
+     * @param  array<string, mixed>  $filters
+     * @return array<string, mixed>
+     */
+    public function balancesForSites(User $actor, array $siteIds, array $filters, PageParameters $page): array
+    {
+        $this->authorizeSites($actor, $siteIds);
+
+        return $this->snapshot->run(function (Connection $db) use ($actor, $siteIds, $filters, $page): array {
+            $rows = $this->balanceBuilder($db, $filters, $siteIds)->orderBy('lot_id')->orderBy('condition')->orderBy('site_id')->paginate($page->perPage, ['*'], 'page', $page->page);
             $data = [];
             foreach ($rows as $row) {
                 $lot = Lot::on('mysql_report')->with('product')->whereKey($row->lot_id)->firstOrFail();
-                $data[] = ['site_id' => $filters['site_id'], 'location_id' => $row->location_id, 'lot' => $this->lots->make($actor, $lot, $filters['site_id'], $filters['cost_as_of'] ?? null), 'condition' => $row->condition, 'qty' => self::quantity($row->qty), 'updated_at' => self::timestamp($row->updated_at)];
+                $data[] = ['site_id' => $row->site_id, 'location_id' => $row->location_id, 'lot' => $this->lots->make($actor, $lot, $row->site_id, $filters['cost_as_of'] ?? null), 'condition' => $row->condition, 'qty' => self::quantity($row->qty), 'updated_at' => self::timestamp($row->updated_at)];
             }
 
             return ['data' => $data, 'total' => $rows->total()];
@@ -62,10 +74,20 @@ final class InventoryQuery
      */
     public function movements(User $actor, array $filters, PageParameters $page): array
     {
-        $this->access->authorize($actor, 'stock.view', $filters['site_id']);
+        return $this->movementsForSites($actor, [$filters['site_id']], $filters, $page);
+    }
 
-        return $this->snapshot->run(function (Connection $db) use ($actor, $filters, $page): array {
-            $query = $this->ledgerBuilder($db, $filters)->select(['movements.id', 'movements.event_id', 'movements.lot_id', 'movements.condition', 'movements.qty_delta', 'movements.shift_id', 'movements.business_period_id', 'events.type', 'events.source_document_type', 'events.source_document_id', 'events.posted_at']);
+    /**
+     * @param  list<string>  $siteIds
+     * @param  array<string, mixed>  $filters
+     * @return array<string, mixed>
+     */
+    public function movementsForSites(User $actor, array $siteIds, array $filters, PageParameters $page): array
+    {
+        $this->authorizeSites($actor, $siteIds);
+
+        return $this->snapshot->run(function (Connection $db) use ($actor, $siteIds, $filters, $page): array {
+            $query = $this->ledgerBuilder($db, $filters, $siteIds)->select(['movements.id', 'movements.site_id', 'movements.event_id', 'movements.lot_id', 'movements.condition', 'movements.qty_delta', 'movements.shift_id', 'movements.business_period_id', 'events.type', 'events.source_document_type', 'events.source_document_id', 'events.posted_at']);
             if (isset($filters['from_at'])) {
                 $query->where('events.posted_at', '>=', self::sqlTime($filters['from_at']));
             }
@@ -76,7 +98,7 @@ final class InventoryQuery
             $data = [];
             foreach ($rows as $row) {
                 $lot = Lot::on('mysql_report')->with('product')->whereKey($row->lot_id)->firstOrFail();
-                $data[] = ['id' => $row->id, 'event_id' => $row->event_id, 'event_type' => $row->type, 'posted_at' => self::timestamp($row->posted_at), 'site_id' => $filters['site_id'], 'lot' => $this->lots->make($actor, $lot, $filters['site_id'], $filters['cost_as_of'] ?? null), 'condition' => $row->condition, 'qty_delta' => self::quantity($row->qty_delta), 'shift_id' => $row->shift_id, 'business_period_id' => $row->business_period_id, 'source' => ['type' => $row->source_document_type, 'id' => $row->source_document_id]];
+                $data[] = ['id' => $row->id, 'event_id' => $row->event_id, 'event_type' => $row->type, 'posted_at' => self::timestamp($row->posted_at), 'site_id' => $row->site_id, 'lot' => $this->lots->make($actor, $lot, $row->site_id, $filters['cost_as_of'] ?? null), 'condition' => $row->condition, 'qty_delta' => self::quantity($row->qty_delta), 'shift_id' => $row->shift_id, 'business_period_id' => $row->business_period_id, 'source' => ['type' => $row->source_document_type, 'id' => $row->source_document_id]];
             }
 
             return ['data' => $data, 'total' => $rows->total()];
@@ -124,6 +146,27 @@ final class InventoryQuery
         });
     }
 
+    /** @return Collection<int, Site> */
+    public function relatedSites(User $actor, string $lotId): Collection
+    {
+        $sites = $this->access->siteAccess($actor, false)->sitesWith(['stock.view']);
+        if ($sites->isEmpty()) {
+            throw new AuthorizationException;
+        }
+
+        return $this->snapshot->run(function (Connection $db) use ($sites, $lotId): Collection {
+            $history = $db->table('stock_movements')->where('location_type', 'SITE')->where('lot_id', $lotId)->whereIn('site_id', $sites->modelKeys())->distinct()->pluck('site_id');
+            $balances = $db->table('stock_balances as b')->join('stock_locations as l', 'l.id', '=', 'b.location_id')
+                ->where('l.type', 'SITE')->where('b.lot_id', $lotId)->whereIn('l.site_id', $sites->modelKeys())->distinct()->pluck('l.site_id');
+            $related = $sites->whereIn('id', $history->merge($balances));
+            if ($related->isEmpty()) {
+                throw new AuthorizationException('Lô không có lịch sử tại điểm trong quyền xem.');
+            }
+
+            return $related;
+        });
+    }
+
     /** @return array<string, mixed> */
     public function lot(User $actor, string $id, string $siteId): array
     {
@@ -140,25 +183,43 @@ final class InventoryQuery
         });
     }
 
-    /** @param array<string, mixed> $filters */
-    private function balanceBuilder(Connection $db, array $filters): Builder
+    /** @param array<string, mixed> $filters
+     * @param  list<string>|null  $siteIds
+     */
+    private function balanceBuilder(Connection $db, array $filters, ?array $siteIds = null): Builder
     {
+        $siteIds ??= [$filters['site_id']];
         if (isset($filters['as_of'])) {
-            return $this->ledgerBuilder($db, $filters)->select(['movements.location_id', 'movements.lot_id', 'movements.condition'])->selectRaw('SUM(movements.qty_delta) AS qty, MAX(events.posted_at) AS updated_at')
-                ->groupBy('movements.location_id', 'movements.lot_id', 'movements.condition')->havingRaw('SUM(movements.qty_delta) <> 0');
+            return $this->ledgerBuilder($db, $filters, $siteIds)->select(['movements.site_id', 'movements.location_id', 'movements.lot_id', 'movements.condition'])->selectRaw('SUM(movements.qty_delta) AS qty, MAX(events.posted_at) AS updated_at')
+                ->groupBy('movements.site_id', 'movements.location_id', 'movements.lot_id', 'movements.condition')->havingRaw('SUM(movements.qty_delta) <> 0');
         }
 
-        return $db->table('stock_balances as balances')->join('stock_locations as locations', 'locations.id', '=', 'balances.location_id')->join('lots', 'lots.id', '=', 'balances.lot_id')->where('locations.type', 'SITE')->where('locations.site_id', $filters['site_id'])
+        return $db->table('stock_balances as balances')->join('stock_locations as locations', 'locations.id', '=', 'balances.location_id')->join('lots', 'lots.id', '=', 'balances.lot_id')->where('locations.type', 'SITE')->whereIn('locations.site_id', $siteIds)
             ->when($filters['product_id'] ?? null, fn ($query, $id) => $query->where('lots.product_id', $id))->when($filters['lot_id'] ?? null, fn ($query, $id) => $query->where('balances.lot_id', $id))->when($filters['condition'] ?? null, fn ($query, $condition) => $query->where('balances.condition', $condition))
-            ->select(['balances.location_id', 'balances.lot_id', 'balances.condition', 'balances.qty', 'balances.updated_at']);
+            ->select(['locations.site_id', 'balances.location_id', 'balances.lot_id', 'balances.condition', 'balances.qty', 'balances.updated_at']);
     }
 
-    /** @param array<string, mixed> $filters */
-    private function ledgerBuilder(Connection $db, array $filters): Builder
+    /** @param array<string, mixed> $filters
+     * @param  list<string>|null  $siteIds
+     */
+    private function ledgerBuilder(Connection $db, array $filters, ?array $siteIds = null): Builder
     {
-        return $db->table('stock_movements as movements')->join('stock_events as events', 'events.id', '=', 'movements.event_id')->join('lots', 'lots.id', '=', 'movements.lot_id')->where('movements.location_type', 'SITE')->where('movements.site_id', $filters['site_id'])
+        $siteIds ??= [$filters['site_id']];
+
+        return $db->table('stock_movements as movements')->join('stock_events as events', 'events.id', '=', 'movements.event_id')->join('lots', 'lots.id', '=', 'movements.lot_id')->where('movements.location_type', 'SITE')->whereIn('movements.site_id', $siteIds)
             ->when($filters['product_id'] ?? null, fn ($query, $id) => $query->where('lots.product_id', $id))->when($filters['lot_id'] ?? null, fn ($query, $id) => $query->where('movements.lot_id', $id))->when($filters['condition'] ?? null, fn ($query, $condition) => $query->where('movements.condition', $condition))
             ->when($filters['as_of'] ?? null, fn ($query, $time) => $query->where('events.posted_at', '<=', self::sqlTime($time)));
+    }
+
+    /** @param list<string> $siteIds */
+    private function authorizeSites(User $actor, array $siteIds): void
+    {
+        if ($siteIds === []) {
+            throw new AuthorizationException;
+        }
+        foreach ($siteIds as $siteId) {
+            $this->access->authorize($actor, 'stock.view', $siteId);
+        }
     }
 
     private static function quantity(string $value): string

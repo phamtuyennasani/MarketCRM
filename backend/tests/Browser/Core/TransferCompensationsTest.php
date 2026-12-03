@@ -326,11 +326,16 @@ class TransferCompensationsTest extends DuskTestCase
         $browser->type('email', $actor->email)->assertInputValue('email', $actor->email)->type('password', 'password')
             ->assertInputValue('password', 'password')->click('@login-button')->waitForLocation('/crm/dashboard');
         $this->ready($browser, 'site-switcher');
-        $browser->select('@site-select', $site->id)->keys('@site-select', '{escape}', '{tab}');
+        $browser->select('@site-select', $site->id);
+        $this->exitNativeSelect($browser);
         $id = json_encode($site->id, JSON_THROW_ON_ERROR);
         $browser->waitUntil('window.Livewire.find(document.querySelector(\'[dusk="site-switcher"]\').getAttribute(\'wire:id\')).siteId === '.$id);
-        $browser->waitForLivewire(fn (Browser $page) => $page->click('@site-confirm')->waitForDialog()->acceptDialog());
-        $browser->waitFor('@site-switcher')->assertSelected('@site-select', $site->id);
+        $browser->waitForNavigate(function (Browser $page): void {
+            $this->nativeClick($page, '@site-confirm');
+            $page->waitForDialog()->acceptDialog();
+        });
+        $this->ready($browser, 'site-switcher');
+        $browser->assertSelected('@site-select', $site->id);
     }
 
     private function ready(Browser $browser, string $dusk): void

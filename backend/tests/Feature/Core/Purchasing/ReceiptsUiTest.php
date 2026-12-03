@@ -68,7 +68,7 @@ class ReceiptsUiTest extends TestCase
     {
         $this->actingAs($this->actor(), 'web');
         $component = Livewire::test(ReceiveForm::class, ['plan' => $this->plan->id])
-            ->assertSee('Cà chua cân tại điểm')->assertSee('Điểm nhận buổi chiều')->assertDontSee('Nhà cung cấp riêng tư')->assertDontSee('12345.6789')
+            ->assertSee('Cà chua cân tại điểm')->assertSee('Điểm nhận buổi chiều')->assertDontSee('Nhà cung cấp riêng tư')->assertDontSee('12345.6789')->assertDontSee('12.345,6789')
             ->call('fillRemaining')->assertSet('form.lines.0.accepted_qty', '100.000')->assertSet('form.lines.0.selected', true);
         $this->assertDatabaseCount('goods_receipts', 0);
         $this->assertDatabaseCount('stock_movements', 0);
@@ -80,7 +80,7 @@ class ReceiptsUiTest extends TestCase
         $this->assertSame('96.125', $this->line->fresh()->received_qty);
         $this->assertSame('PARTIAL', $this->plan->fresh()->status);
         Livewire::test(ReceiptShow::class, ['receipt' => GoodsReceipt::query()->sole()->id])->assertSee('96.125')->assertSee('Cà chua cân tại điểm')
-            ->assertDontSee('Nhà cung cấp riêng tư')->assertDontSee('12345.6789')->assertDontSee('Giá vốn/kg');
+            ->assertDontSee('Nhà cung cấp riêng tư')->assertDontSee('12345.6789')->assertDontSee('12.345,6789')->assertDontSee('Giá vốn/kg');
         $this->assertSame('PENDING', Lot::query()->sole()->cost_status);
     }
 

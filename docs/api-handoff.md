@@ -1,0 +1,79 @@
+# Bàn giao API CRM cho ứng dụng
+
+Ngày03/12/2026. API `/api/v1`, OpenAPI hiện hành **0.19.0**: [hợp đồng](openapi.yaml). [B19/G-CRM đã DAT local](evidence/B19-crm-acceptance-20261203.md); [tiến độ](implementation-progress.md) chuyển điểm tiếp tục sang B20.01. Tài liệu này mô tả backend đã có; cache/push/native Android/iPhone/iPad thuộc B20–B25.
+
+## Môi trường và dữ liệu thử đã quan sát
+
+Native B19 chạy tại **http://127.0.0.1:8014**, profile full, HTTP process `CRM_PAYMENTS_ENABLED=true`, PHP8.4.27/MySQL9.6 native FK ON. Đây là HTTP server và database test tạm do harness sở hữu, được dừng/dọn sau lượt chạy; không phải staging đang mở cho máy/thiết bị khác. Trên máy khác lấy URL từ cấu hình của môi trường được dựng, không hardcode loopback hoặc đường dẫn máy người viết vào app.
+
+[Metadata không chứa secret](evidence/assets/B19-native-environment.json) giữ nguồn/version/entrypoint và lượt native positive1/58 PASS. Hai điểm ở lượt đó:
+
+| Điểm/actor | Định danh thực của fixture |
+|---|---|
+| Điểm chuyển sổ | `01a23ac6-bf4f-7a87-9342-5d681888cd1c` |
+| Điểm khác chưa chuyển | `01a23ac6-c164-737c-908a-625936928993` |
+| Quản lý được phân công | `khuyen10@example.com`, user `01a23ac6-bf4b-7c39-997a-dedcbc4d0e4a` |
+| Người giao tiền vật lý | `thoi.trinh@example.org`, user `01a23ac6-c162-7595-8b5e-a1538aa2935d`; assignment không tự cấp quyền vận hành |
+
+UUID/email trên là dữ liệu tổng hợp của **một lần chạy**, không dùng làm seed cố định. Lượt tiếp sinh ID mới; client lấy sites/permissions và context từ API. Secret của lượt đã quan sát nằm tại file local bị gitignore `.runtime/b19-native-handoff/verified-select-exit-fixture.json`, mode0600, theo metadata. Chỉ người có quyền trên máy thử được lấy trực tiếp; không chép mật khẩu/token/APP_KEY/config DB vào tài liệu, Git hoặc URL. Tài khoản có thể đã bị teardown thay thế nên phải dựng lại fixture trước đăng nhập.
+
+Entry point có trong source: `Tests\Browser\Payments\CutoverAndCashOpeningTest::test_actual_prepare_freeze_zero_and_positive_opening_activate_and_public_cash_open`. Nó tạo hai điểm, khách nợ0/dương/chưa xác nhận và actor bằng fixture, rồi thao tác CRM thật. [Upgrade hai điểm](evidence/B19-cutover-source-and-concurrency-20261203.md) kiểm riêng core22→full28; [fixture backup full](../scripts/backup/full-fixture.php) tạo nguồn thử bền vững theo private config/owned empty schema và [runbook](backup-restore-cli.md), không reset dữ liệu phát triển.
+
+Chuẩn bị máy khác theo [operations](operations.md): lockfiles, database/account test biệt lập, native FK ON, build assets/PHP8.4 và browser/driver pinned qua private env. Runner isolated này chạy trên macOS/Linux với PHP có `pcntl` và `posix`; hướng dẫn browser Windows hiện có là entrypoint khác, chưa được gán kết quả của runner này. HTTP và CLI phải nhận **cùng** DB/profile/APP_KEY/APP_URL; không để test tự nạp `.env.testing` khác HTTP. [Runner portable](../scripts/browser-isolated.php) tạo private config snapshot và storage/artifacts riêng, guard database trước server, không phụ thuộc private wrapper local trong metadata:
+
+```sh
+scripts/php.sh scripts/browser-isolated.php --env="$CRM_BROWSER_ENV_FILE" --label=local-b19 --group=crm-b19
+```
+
+`CRM_BROWSER_ENV_FILE` là đường dẫn tuyệt đối do người dựng máy cấp đến env riêng bên ngoài Git, có profile full/runtime true, isolated DB allowlist, APP_URL loopback đúng cổng trống và executable browser/driver của máy. Chạy `--help` để xem điều kiện; không dùng env dev hoặc credential của máy khác. Runner portable cuối đã chạy thật group crm-b19: **2/77 PASS**,33.484573s, matching Headless Shell/ChromeDriver153.0.8010.52, artifact `browser-b19-portable-final-shell153-junit.xml`;5 file công cụ/dependency không đổi trước/sau và hai cổng HTTP/driver đã đóng. HTTP và test dùng cùng private config snapshot. [Hướng dẫn runner](../scripts/browser-isolated.md) có điều kiện POSIX và kiểm cleanup;6 checks/12 assertions bằng child giả cũng PASS. Lượt2/77 trên CfT157 trước đó được giữ riêng, không cộng thành4test mới. Test tạo/teardown fixture không thay môi trường tích hợp giữ dữ liệu lâu dài.
+
+## Xác thực, quyền và hạn đọc
+
+`POST /auth/login`: email/password/device_name/platform, platform `android|ios|ipados`. Thành công201 cấp opaque Bearer token, UUID thiết bị từ server, user/sites/permissions và `server_time`/`offline_read_until`. Không coi token là JWT hoặc nhận actor/quyền từ client. Web Fortify session và PAT/AuthDevice là hai luồng riêng; API từ chối cookie/transient token. Tài khoản bật2FA không dùng API password login hiện hành.
+
+Gửi `Authorization: Bearer …`, `Accept: application/json`; JSON ghi dùng Content-Type phù hợp. Nếu gửi `X-Device-ID` phải khớp thiết bị token. GET `/me` trả `data` user cùng device/sites/permissions hiện tại và cấp lại hạn đọc sau xác thực. GET `/sites`, `/me/permissions` đọc phạm vi riêng. Tên role không tạo quyền ngầm; assignment điểm và quyền nguồn được kiểm lại khi đọc/ghi/replay/tải ảnh/CSV.
+
+`offline_read_until=min(server_time+TTL, persisted PAT expiry, device expiry)`, UTC6. TTL `CRM_OFFLINE_READ_TTL_MINUTES` mặc định480,0–1440;0 khóa đọc cache ngay. Chỉ login/GET `/me` online thành công cấp lại hạn; response private/no-store. Cache phải tách theo user/device/site, giữ đúng các trường được phép đọc, mã hóa dữ liệu/nháp và khóa ngoài SQLite. Client dùng thời gian trôi đơn điệu, không tự tăng hạn bằng đồng hồ máy; hết hạn/reboot/đổi đồng hồ không chứng minh được thì khóa đọc. Nối mạng kiểm phiên/quyền trước đọc lại hoặc gửi nháp. [Kiểm backend lease](evidence/B19-offline-read-lease-20261203.md); chưa kiểm cách app thực hiện.
+
+Logout chỉ thu hồi thiết bị hiện tại; DELETE `/auth/devices/{id}` chỉ chính chủ. Khóa tài khoản/đổi mật khẩu/giảm quyền hoặc phân công qua quản trị thu hồi phiên theo hợp đồng. App dọn cache/khóa nháp đúng chủ khi đổi tài khoản; không chuyển lệnh chờ của A sang B.
+
+## Kiểu dữ liệu và xử lý lệnh
+
+Tiền đồng, giá/kg, kg và sequence dùng **chuỗi decimal/integer theo từng schema**, không JSON float. Không ép null thành0: giá chưa biết, nợ NOT_INITIALIZED và available cash không khả dụng là trạng thái khác số0. Timestamp UTC có6microseconds ở DTO mới; kỳ kinh doanh độc lập ngày lịch, múi giờ hiển thị Asia/Ho_Chi_Minh. Bộ lọc thời gian theo cận đã quy định trong schema, không tự đổi end-exclusive thành ngày bao gồm.
+
+Phân trang theo schema từng endpoint: các danh sách nghiệp vụ dùng `page/per_page` (thường mặc định1/25, tối đa100), có `data/pagination/filters/as_of` theo hợp đồng riêng. Inbox `/notifications` dùng `cursor/next_cursor`, `through_sequence` và watermark; `per_page` chỉ giới hạn số dòng, không dùng `page`. `/sites` và `/me/permissions` trả `data`, không bọc paginator chung. Không trộn các trang của hai `as_of` hoặc watermark thành một snapshot đã đối chiếu. Chỉ gửi field allowlist; lấy version/fingerprint/token preview từ lần đọc/xem lại hiện tại.
+
+Lệnh ghi gửi `Idempotency-Key` hoặc body `request_key`; có cả hai phải khớp chính xác. Giữ operation/key/payload/token và chủ sở hữu từ lúc người dùng xem lại. Không đổi key khi timeout/mất body. GET `/request-results` dùng operation/request_key/site_id cùng owner:
+
+| Kết quả | Cách xử lý |
+|---|---|
+|200 đã commit|Dùng kết quả gốc; đọc GET chứng từ/quỹ riêng để lấy trạng thái hiện tại|
+|202 `REQUEST_IN_PROGRESS`|Giữ key/input, theo Retry-After rồi tra lại; không ghi lệnh mới|
+|404 chưa tìm thấy/không xác định được kết quả hợp lệ|Không kết luận chắc chưa ghi; giữ key/input để tra hoặc retry đúng yêu cầu khi có quyền|
+|409 payload/key conflict|Không sửa payload rồi gửi cùng key; đối chiếu lệnh gốc trước|
+|409 stale version/fingerprint/token hết hạn đã rollback rõ|Giữ nháp, người dùng chủ động đọc/xem lại/xác nhận mới|
+|401/403|Kiểm phiên/quyền hiện tại, khóa dữ liệu tương ứng; không đổi owner của pending command|
+|422|Hiển thị `details.errors`, giữ nội dung để sửa và xem lại|
+
+Lỗi chung có code/message/details/request_id; ghi `X-Request-ID` cùng operation/key/site vào log client đã loại secret. Không log token, payload push nhạy cảm, dữ liệu khách/quỹ hoặc manifest nội bộ. Các mã cụ thể ở OpenAPI/source; không suy mọi lỗi409 đều cho phép tự preview/retry.
+
+## Luồng tích hợp minh họa
+
+1. Đăng nhập, GET `/me`, chọn điểm từ sites được phép; tải ca hiện tại/kỳ và context. `CRM_SCHEMA_PROFILE` chọn module; mode của mỗi ca do server lưu, không lấy mode từ cấu hình app.
+2. Kho cũ: mở STOCK_ONLY, nhận/bán/điều chuyển/kiểm kê/chốt. Core không có route tiền/SQL tiền. Full vẫn đọc lịch sử STOCK_ONLY.
+3. Chuyển sổ: POST `/receivable-cutovers` → freeze đúng ca/snapshot/version → POST `/opening-receivables` xác nhận0/dương → activate kỳ sau. Operations `payments.cutover.prepare|freeze|activate` có replay/lookup. Không tự suy nợ từ đơn legacy; UNKNOWN_PRE_CUTOVER giữ rõ nguồn chưa biết.
+4. GET `/shifts/opening-context?site_id=…`. BLOCKED hiển thị blocked_reason, không fallback STOCK_ONLY. CASH cần opening kể cả0; POST `/shifts/open` ghi ca/quỹ nguyên tử. Tập UUID nguồn là set canonical; đổi thứ tự không tạo lệnh khác. CASH result nested `cash_session`; version ngoài của ca, bên trong của quỹ. Lookup trả initial cash prefix, không thay bằng số dư sau cấp quỹ.
+5. Bán preview→review→POST. Khách lẻ trả đủ; khách sỉ account READY. NOT_INITIALIZED khác READY0. Thu độc lập tạo phiếu/phân bổ riêng; đọc snapshot lúc mua và settlement hiện tại riêng, không viết lại đơn gốc.
+6. Sửa phiếu/nhầm khách bằng correction có review/duyệt và nguồn; nhận trả/đảo không tự hoàn tiền. Duyệt tài chính tạo nghĩa vụ; payout intent dành quỹ, actual confirmation mới chi, hủy giải phóng phần dành. Đọc remaining/reserved/available riêng, không trừ lặp.
+7. COUNTING khóa cả kho/tiền tại cùng mốc. Duyệt/chốt giữ ORIGINAL; EFFECTIVE có overlay được chứng minh. Bàn giao NEXT_SHIFT thực nhận mới cấp nguồn; giấy bàn giao/giao quản lý/tranh chấp chưa giải quyết không tự cấp quỹ. Điều chuyển/trả/bù hàng hỗ trợ CASH/STOCK_ONLY và mixed endpoints, không ghi tiền/nợ.
+8. Sáu báo cáo `/reports/payments/{kind}` và CSV dùng cùng filter/as_of/quyền nguồn; report_exports là artifact bất biến, private disk chỉ cache. Tải CSV có owner/current ACL; thiếu quyền quỹ không lộ chi tiết quỹ qua báo cáo/biên bản.
+
+Các payload cụ thể dùng OpenAPI, không sao chép ID/token/preview giữa fixture hoặc tài khoản. [Operations](operations.md) có route CRM/quyền và thứ tự chuyển sổ; [B19 contract](b19-crm-acceptance-contract.md) có DTO/lock/proof chi tiết.
+
+## Thông báo và liên kết an toàn
+
+GET `/notifications`, unread-count/detail và PUT read/read-all quản lý inbox; không coi push là xác nhận ghi sổ. GET/PUT `/me/notification-preferences`; PUT/DELETE `/me/push-installations/{installationId}` gắn cài đặt vào đúng AuthDevice/owner với binding_version, không đồng nhất installation/FID với token đăng nhập.
+
+NT09 mở GET hồ sơ `/return-financial-resolutions/{id}` hoặc `/refund-obligations/{id}` theo current ACL. NT10 mở GET chứng từ bàn giao/biên nhận/xử lý trách nhiệm qua source resolver; route nhận từ DTO nguồn được allowlist. Link chỉ điều hướng tới màn đọc, không tự duyệt, chi, nhận tiền hoặc xử lý thiếu. Nguồn đã đổi/không còn quyền hiển thị trạng thái thích hợp; không dùng push payload làm số dư hay quyền ghi.
+
+Gateway fake/outbox được kiểm tại backend; FCM/APNs delivery thật, quyền OS, foreground/background/terminated và iPad native sẽ kiểm ở B24–B25. Payload push không chứa thông tin khách, số tiền/số dư/giá vốn. Cài lại/đổi tài khoản phải xử lý binding và inbox đúng chủ; PROVIDER_ACCEPTED không đồng nghĩa đã nhận/đọc.

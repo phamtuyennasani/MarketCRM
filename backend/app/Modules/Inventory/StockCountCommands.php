@@ -20,6 +20,7 @@ use App\Modules\Inventory\Services\CloseStockCount;
 use App\Modules\Inventory\Services\CountMath;
 use App\Modules\Inventory\Services\StockCountBook;
 use App\Modules\Inventory\Services\StockCountObservations;
+use App\Modules\Payments\Contracts\ShiftCashLifecycle;
 use App\Support\Clock\Clock;
 use App\Support\Commands\CommandContext;
 use App\Support\Commands\CommandRunner;
@@ -36,7 +37,7 @@ final class StockCountCommands
 {
     public function __construct(private CommandRunner $commands, private Access $access, private StockCountAccess $reads,
         private StockCountBook $book, private CountMath $math, private CloseStockCount $posting, private StockCountObservations $observations,
-        private InventoryAttachments $attachments, private StockCountNotifications $notifications, private AuditWriter $audit, private Clock $clock) {}
+        private InventoryAttachments $attachments, private StockCountNotifications $notifications, private AuditWriter $audit, private Clock $clock, private ShiftCashLifecycle $cashLifecycle) {}
 
     /** @param array<string, mixed> $input
      * @return array<string, mixed>
@@ -51,6 +52,7 @@ final class StockCountCommands
             $this->access->authorize($actor, 'inventory.count', $data['site_id']);
             $shift = $this->lockShift($data['site_id'], $data['expected_shift_id'], 'OPEN');
             $this->version($shift->version, $data['version'], 'SHIFT_VERSION_CONFLICT');
+            $cashCutoff = $this->cashLifecycle->prepareBegin($actor, $shift);
             $shift->fill(['status' => 'COUNTING', 'version' => $shift->version + 1])->save();
             try {
                 $capture = $this->book->capture($shift);
@@ -69,7 +71,7 @@ final class StockCountCommands
             }
             $this->observations->initialize($count);
             $this->attachments->claim($actor, $shift->site_id, InventoryAttachments::STOCK_COUNT_IMAGE, $data['attachment_ids'], 'STOCK_COUNT', $count->id);
-            $result = $this->result($count, $shift);
+            $result = $this->cashLifecycle->begin($actor, $shift, $count, $cashCutoff, $context, $data, $this->result($count, $shift));
             $this->audit->record($context, 'inventory.stock-count.begun', after: $result, documentId: $count->id);
 
             return $result;
@@ -98,6 +100,7 @@ final class StockCountCommands
             $this->access->authorize($actor, $permissions[$verb], $scope->site_id);
             $shift = $this->lockShift($scope->site_id, $scope->shift_id, 'COUNTING');
             $count = StockCount::query()->whereKey($id)->where('shift_id', $shift->id)->where('site_id', $shift->site_id)->lockForUpdate()->firstOrFail();
+            $this->cashLifecycle->assertChange($actor, $shift, $count, $verb);
             $this->version($count->version, $data['version'], 'STOCK_COUNT_VERSION_CONFLICT');
             $before = ['status' => $count->status, 'version' => $count->version];
             $allowedState = in_array($verb, ['save', 'submit', 'cancel'], true) ? 'DRAFT' : 'SUBMITTED';
@@ -148,6 +151,9 @@ final class StockCountCommands
                 'return' => $this->notifications->returned($count), default => null,
             };
             $result = $this->result($count, $shift);
+            if ($verb === 'cancel') {
+                $this->cashLifecycle->cancelled($actor, $shift, $count, $context, ['stock_count_id' => $id, 'data' => $data], $result);
+            }
             $this->audit->record($context, 'inventory.stock-count.'.$verb, $before, $result, $count->id);
 
             return $result;
@@ -174,6 +180,7 @@ final class StockCountCommands
             if ($count->status !== 'APPROVED' || $count->approved_version !== $count->version) {
                 throw new DomainError('STOCK_COUNT_NOT_APPROVED', 'Chỉ chốt ca bằng đúng phiên kiểm kê và phiên bản đã duyệt.');
             }
+            $cashClose = $this->cashLifecycle->prepareClose($actor, $shift, $count, $data, $context);
             $lines = $count->lines()->orderBy('line_no')->lockForUpdate()->get();
             $this->validateLines($lines, true, false);
             $this->observations->validate($count, $lines, true);
@@ -193,6 +200,7 @@ final class StockCountCommands
             $result = ['document_id' => $snapshot->id, 'status' => 'CLOSED', 'version' => $snapshot->version, 'site_id' => $shift->site_id,
                 'shift_id' => $shift->id, 'business_period_id' => $shift->business_period_id, 'shift_version' => $shift->version,
                 'stock_count_id' => $count->id, 'count_version' => $count->version, 'closed_at' => $now->format('Y-m-d\TH:i:s.u\Z')];
+            $result = $this->cashLifecycle->closed($actor, $shift, $count, $snapshot, $cashClose, $context, ['shift_id' => $shiftId, 'data' => $data], $result);
             $this->audit->record($context, 'shifts.closed', ['status' => 'COUNTING', 'version' => $data['version']], $result, $snapshot->id);
 
             return $result;
@@ -205,15 +213,8 @@ final class StockCountCommands
         if (! $site->is_active || $site->opening_status !== 'READY_TO_OPERATE') {
             throw new DomainError('STOCK_SITE_NOT_READY', 'Điểm chưa sẵn sàng vận hành.');
         }
-        $shift = Shift::query()->whereKey($shiftId)->where('site_id', $siteId)->lockForUpdate()->first();
-        if (! $shift || $shift->status !== $status) {
-            throw new DomainError('SHIFT_CHANGED', 'Ca đã thay đổi hoặc không ở trạng thái phù hợp.');
-        }
-        if ($shift->operating_mode !== 'STOCK_ONLY') {
-            throw new DomainError('SHIFT_CASH_CLOSE_REQUIRED', 'Ca có quỹ cần quy trình kiểm đếm và chốt quỹ.');
-        }
 
-        return $shift;
+        return $this->cashLifecycle->lockShift($site, $shiftId, $status);
     }
 
     /** @param Collection<int, StockCountLine> $lines */

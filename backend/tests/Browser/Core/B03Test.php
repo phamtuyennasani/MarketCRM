@@ -86,9 +86,9 @@ class B03Test extends DuskTestCase
     {
         $this->ready($browser, 'site-switcher');
         $expectedSite = json_encode($site->id, JSON_THROW_ON_ERROR);
-        $browser->select('@site-select', $site->id)->assertSelected('@site-select', $site->id)
-            ->keys('@site-select', '{escape}', '{tab}')
-            ->waitUntil(<<<JS
+        $browser->select('@site-select', $site->id)->assertSelected('@site-select', $site->id);
+        $this->exitNativeSelect($browser);
+        $browser->waitUntil(<<<JS
                 window.Livewire.find(document.querySelector('[dusk="site-switcher"]').getAttribute('wire:id')).siteId === {$expectedSite}
                 JS);
         $this->painted($browser);
@@ -101,7 +101,8 @@ class B03Test extends DuskTestCase
             })()
             JS)
             ->waitForLivewire(function (Browser $browser): void {
-                $browser->click('@site-confirm')->waitForDialog()->acceptDialog();
+                $this->nativeClick($browser, '@site-confirm');
+                $browser->waitForDialog()->acceptDialog();
             })->waitFor('@site-switcher')->assertSelected('@site-select', $site->id);
     }
 
@@ -119,7 +120,7 @@ class B03Test extends DuskTestCase
             $browser->assertPresent('a[href$="/crm/products"]')->assertPresent('a[href$="/crm/customers"]')
                 ->assertMissing('a[href$="/crm/suppliers"]')->assertMissing('a[href$="/crm/users"]')
                 ->assertMissing('option[value="'.$unassigned->id.'"]')
-                ->visit('/crm/products')->waitFor('@catalog-select-site')->assertDontSee($product->name);
+                ->visit('/crm/products')->waitFor('@catalog-index')->assertSee($product->name);
             $this->switchSite($browser, $siteA);
             $browser->waitFor('@catalog-index')->assertSee($product->name)->assertDontSee('Tạo mới')
                 ->assertMissing('@catalog-edit');

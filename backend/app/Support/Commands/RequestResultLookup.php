@@ -13,6 +13,7 @@ use App\Models\RequestResult;
 use App\Models\Sale;
 use App\Models\SaleCorrection;
 use App\Models\SaleReturn;
+use App\Models\Shift;
 use App\Models\ShiftCloseSnapshot;
 use App\Models\StockConditionChange;
 use App\Models\StockCount;
@@ -33,15 +34,23 @@ use App\Modules\Inventory\Actions\PostLotCostVersion;
 use App\Modules\Inventory\Attachments\InventoryAttachments;
 use App\Modules\Inventory\Services\LotCostAccess;
 use App\Modules\Inventory\StockCountAccess;
+use App\Modules\Payments\CheckoutResultLookup;
+use App\Modules\Payments\Contracts\CheckoutContextProvider;
+use App\Modules\Payments\Contracts\SaleReturnFinancialBridge;
+use App\Modules\Payments\Cutover\Services\CutoverResultLookup;
 use App\Modules\Payments\FinancialResultLookup;
+use App\Modules\Payments\ShiftOpeningResultLookup;
 use App\Modules\Purchasing\Actions\StoreReceiptImage;
 use App\Modules\Purchasing\PurchasingAccess;
 use App\Modules\Purchasing\ReceiptAttachmentPolicy;
+use App\Modules\Reporting\Financial\Data\FinancialReportKinds;
+use App\Modules\Reporting\Financial\Services\FinancialReportExportService;
 use App\Modules\Reporting\Services\ReportExportService;
 use App\Modules\Sales\Actions\PostSale;
 use App\Modules\Sales\Attachments\SaleReturnAttachments;
 use App\Modules\Sales\Attachments\StoreSaleReturnImage;
 use App\Modules\Sales\SalesAccess;
+use App\Modules\Shifts\ShiftPolicy;
 use App\Modules\Transfers\TransfersAccess;
 use App\Support\Errors\DomainError;
 use App\Support\Errors\RequestInProgress;
@@ -97,8 +106,8 @@ final class RequestResultLookup
         $values = Validator::make($filters, [
             'operation' => ['required', 'string', Rule::in([...self::PLAN_OPERATIONS, ...self::COUNT_OPERATIONS, ...array_keys(self::INVENTORY_IMAGE_OPERATIONS),
                 ...self::SALE_CORRECTION_OPERATIONS, ...self::TRANSFER_OPERATIONS,
-                'purchasing.goods-receipt.receive', StoreReceiptImage::OPERATION, PostSale::OPERATION, StoreSaleReturnImage::OPERATION, PostLotCostVersion::OPERATION, 'reports.export.create',
-                ...(config('crm.schema_profile') === 'full' ? FinancialResultLookup::OPERATIONS : [])])],
+                'purchasing.goods-receipt.receive', StoreReceiptImage::OPERATION, PostSale::OPERATION, StoreSaleReturnImage::OPERATION, PostLotCostVersion::OPERATION, 'reports.export.create', 'shifts.open',
+                ...(config('crm.schema_profile') === 'full' ? [...FinancialResultLookup::OPERATIONS, ...CutoverResultLookup::OPERATIONS, FinancialReportExportService::OPERATION] : [])])],
             'request_key' => ['required', 'string', 'regex:/\A[\x21-\x7e]{1,128}\z/D'],
             'site_id' => ['required', 'uuid'],
         ])->validate();
@@ -111,8 +120,14 @@ final class RequestResultLookup
             throw $this->missing();
         }
         if ($request->getAttribute('posted_at') === null || $request->getAttribute('result_payload') === null) {
-            if (in_array($values['operation'], FinancialResultLookup::OPERATIONS, true)) {
+            if ($values['operation'] === 'shifts.open') {
+                app(ShiftPolicy::class)->authorizeSiteView($actor, $values['site_id']);
+            } elseif (config('crm.schema_profile') === 'full' && in_array($values['operation'], CutoverResultLookup::OPERATIONS, true)) {
+                app(CutoverResultLookup::class)->authorize($actor, $values['operation'], $values['site_id']);
+            } elseif (in_array($values['operation'], FinancialResultLookup::OPERATIONS, true)) {
                 app(FinancialResultLookup::class)->authorize($actor, $values['operation'], $values['site_id']);
+            } elseif ($values['operation'] === 'financial-reports.export.create') {
+                $this->authorizePendingFinancialExport($actor, $values['site_id']);
             } elseif (in_array($values['operation'], self::PLAN_OPERATIONS, true)) {
                 $this->reads->planSite($actor, $values['site_id']);
             } elseif ($values['operation'] === 'purchasing.goods-receipt.receive') {
@@ -148,7 +163,27 @@ final class RequestResultLookup
             throw $this->missing();
         }
 
-        if (in_array($values['operation'], FinancialResultLookup::OPERATIONS, true)) {
+        if ($values['operation'] === 'shifts.open') {
+            $shift = Shift::query()->whereKey($reference)->where('site_id', $values['site_id'])->where('opened_by', $actor->id)->first();
+            if ($shift === null) {
+                throw $this->missing();
+            }
+            app(ShiftPolicy::class)->authorizeView($actor, $shift);
+            if ($shift->operating_mode === 'STOCK_AND_CASH') {
+                if (config('crm.schema_profile') !== 'full') {
+                    throw $this->missing();
+                }
+                $safe = app(ShiftOpeningResultLookup::class)->read($actor, $shift, $request, $result);
+            } else {
+                $safe = ['document_id' => $shift->id, 'business_period_id' => $shift->business_period_id, 'site_id' => $shift->site_id,
+                    'status' => 'OPEN', 'operating_mode' => 'STOCK_ONLY', 'version' => 1];
+                if (app(CanonicalPayload::class)->hash($safe) !== app(CanonicalPayload::class)->hash($result)) {
+                    throw $this->missing();
+                }
+            }
+        } elseif (config('crm.schema_profile') === 'full' && in_array($values['operation'], CutoverResultLookup::OPERATIONS, true)) {
+            $safe = app(CutoverResultLookup::class)->read($actor, $values['operation'], $values['site_id'], $request->id, $result);
+        } elseif (in_array($values['operation'], FinancialResultLookup::OPERATIONS, true)) {
             $safe = app(FinancialResultLookup::class)->read($actor, $values['operation'], $values['site_id'], $request->id, $result);
         } elseif (in_array($values['operation'], self::PLAN_OPERATIONS, true)) {
             $plan = PurchasePlan::query()->whereKey($reference)->where('site_id', $values['site_id'])->first();
@@ -170,9 +205,11 @@ final class RequestResultLookup
             if ($sale === null) {
                 throw $this->missing();
             }
-            $this->sales->sale($actor, $sale);
-            $safe = array_intersect_key($result, array_flip(['document_id', 'status', 'version', 'total_qty', 'total_amount', 'stock_event_id',
-                'shift_id', 'business_period_id', 'posted_at']));
+            app(CheckoutContextProvider::class)->result($actor, $sale);
+            $safe = $sale->shift->operating_mode === 'STOCK_AND_CASH'
+                ? app(CheckoutResultLookup::class)->read($actor, $sale, $request, $result)
+                : array_intersect_key($result, array_flip(['document_id', 'status', 'version', 'total_qty', 'total_amount', 'stock_event_id',
+                    'shift_id', 'business_period_id', 'posted_at']));
         } elseif (in_array($values['operation'], self::SALE_CORRECTION_OPERATIONS, true)) {
             $document = $values['operation'] === 'sales.return.receive'
                 ? SaleReturn::query()->whereKey($reference)->where('site_id', $values['site_id'])->where('status', 'POSTED')->first()
@@ -182,9 +219,16 @@ final class RequestResultLookup
                 throw $this->missing();
             }
             $this->sales->site($actor, $document->site_id);
+            app(SaleReturnFinancialBridge::class)->authorizeResult($actor, $result,
+                new CommandContext($actor->id, $values['operation'], $values['request_key'], $values['site_id']));
             $safe = array_intersect_key($result, array_flip(['document_id', 'type', 'status', 'version', 'sale_id', 'site_id', 'shift_id',
                 'business_period_id', 'posted_at', 'affected_qty', 'total_revenue_delta', 'base_void_amount', 'effective_void_amount', 'linked_void_delta',
-                'total_qty', 'total_original_amount', 'total_effective_amount', 'price_reversal_delta', 'financial_status', 'stock_event_id', 'waste_document_id', 'waste_event_id']));
+                'total_qty', 'total_original_amount', 'total_effective_amount', 'price_reversal_delta', 'financial_status', 'stock_event_id', 'waste_document_id', 'waste_event_id', 'financial_resolution_id']));
+        } elseif ($values['operation'] === 'financial-reports.export.create') {
+            $safe = app(FinancialReportExportService::class)->result($actor, $request, $result);
+            if (($safe['site_id'] ?? null) !== $values['site_id']) {
+                throw $this->missing();
+            }
         } elseif ($values['operation'] === 'reports.export.create') {
             $safe = app(ReportExportService::class)->metadata($actor, $reference);
             if (($safe['site_id'] ?? null) !== $values['site_id']) {
@@ -249,6 +293,21 @@ final class RequestResultLookup
         }
 
         return [...$safe, 'operation' => $values['operation'], 'request_key' => $values['request_key'], 'site_id' => $values['site_id']];
+    }
+
+    private function authorizePendingFinancialExport(User $actor, string $siteId): void
+    {
+        $this->access->authorize($actor, 'reports.view', $siteId);
+        // No artifact or payload is available while the claim is pending. Only
+        // the owner may learn that their key remains indeterminate, and they
+        // must still be admitted to a financial family at the original site.
+        foreach (array_keys(FinancialReportKinds::LABELS) as $kind) {
+            if (collect(FinancialReportKinds::requirements($kind))->every(fn (string $permission): bool => $this->access->allows($actor, $permission, $siteId))) {
+                return;
+            }
+        }
+
+        throw new AuthorizationException('Bạn không còn quyền xem báo cáo tài chính tại điểm của yêu cầu này.');
     }
 
     private function missing(): DomainError

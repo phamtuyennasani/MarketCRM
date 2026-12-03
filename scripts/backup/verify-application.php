@@ -2,15 +2,19 @@
 
 declare(strict_types=1);
 
+use App\Support\Backup\BackupConfig;
+use App\Support\Backup\FullFixtureManifest;
 use Tests\Support\Backup\ApplicationVerifier;
 use Tests\Support\Backup\FixtureManifest;
+use Tests\Support\Backup\FullFinancialProof;
+use Tests\Support\Backup\FullIsolatedApplication;
 use Tests\Support\Backup\IsolatedApplication;
 
 require dirname(__DIR__, 2).'/backend/vendor/autoload.php';
 
 try {
     $arguments = array_slice($argv, 1);
-    if (count($arguments) < 2 || $arguments[0] !== '--context' || ! is_string($arguments[1])
+    if (count($arguments) < 2 || $arguments[0] !== '--context'
         || (count($arguments) > 2 && ! in_array($arguments[2], ['--worker-once', '--scheduler-once'], true)) || count($arguments) > 3) {
         throw new RuntimeException('Invalid B12 verifier arguments.');
     }
@@ -40,10 +44,19 @@ try {
     if (($manifest['backup_id'] ?? null) !== $context['backup_id'] || ($keys['backup_id'] ?? null) !== $context['backup_id']) {
         throw new RuntimeException('B12 verifier bundle identity differs.');
     }
-    $fixture = FixtureManifest::validate(ApplicationVerifier::json($context['fixture_manifest']));
-    IsolatedApplication::boot($context['target_env_file'], $context['target_private_storage_root'], 'target');
+    $descriptor = ApplicationVerifier::json($context['fixture_manifest']);
+    $financial = null;
+    if (($config['profile'] ?? null) === 'full') {
+        $descriptor = FullFixtureManifest::validate($descriptor);
+        $fixture = FixtureManifest::validate($descriptor['warehouse']);
+        FullIsolatedApplication::boot(BackupConfig::load($context['config_file']), 'target');
+        $financial = new FullFinancialProof($descriptor);
+    } else {
+        $fixture = FixtureManifest::validate($descriptor);
+        IsolatedApplication::bootOwned(BackupConfig::load($context['config_file']), 'target');
+    }
     $context['_context_file'] = $contextFile;
-    $verifier = new ApplicationVerifier($context, $fixture);
+    $verifier = new ApplicationVerifier($context, $fixture, $financial);
     if (count($arguments) === 3) {
         $verifier->authorizeChildRecovery();
     }

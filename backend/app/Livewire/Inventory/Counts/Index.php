@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Inventory\Counts;
 
+use App\Livewire\Inventory\Concerns\FiltersReadSites;
 use App\Livewire\Inventory\Concerns\HandlesStockCommand;
 use App\Models\Shift;
 use App\Modules\Identity\Access;
@@ -18,6 +19,7 @@ use Livewire\WithPagination;
 
 class Index extends Component
 {
+    use FiltersReadSites;
     use HandlesStockCommand { resolveStockCommand as private resolveStockState; }
     use WithPagination;
 
@@ -89,23 +91,18 @@ class Index extends Component
     public function render(): View
     {
         $actor = auth()->user();
-        $access = app(Access::class);
-        $sites = $access->sites($actor, false)->filter(fn ($site) => $access->allows($actor, 'stock.view', $site->id) && $access->allows($actor, 'shifts.view', $site->id));
+        $access = app(Access::class)->siteAccess($actor, false);
+        $sites = $access->sitesWith(['stock.view', 'shifts.view']);
         abort_if($sites->isEmpty(), 403);
+        $readSites = $this->filteredReadSites($sites);
         $selected = session('crm.site_id');
-        $site = is_string($selected) ? $sites->firstWhere('id', $selected) : null;
-        if (is_string($selected) && $site === null) {
-            app(StockCountAccess::class)->site($actor, $selected);
-        }
+        $operatingSite = is_string($selected) ? $sites->firstWhere('id', $selected) : null;
         $page = PageParameters::fromArray(['page' => $this->getPage(), 'per_page' => 20]);
-        $result = ['data' => [], 'total' => 0];
-        if ($site) {
-            $query = app(StockCountQuery::class);
-            $result = $query->listing($actor, $query->filters(['site_id' => $site->id, 'search' => $this->search, 'status' => $this->status ?: null]), $page);
-        }
+        $query = app(StockCountQuery::class);
+        $result = $query->listingForSites($actor, array_values($readSites->modelKeys()), $query->filters(['site_id' => $readSites->first()->id, 'search' => $this->search, 'status' => $this->status ?: null]), $page);
 
-        return view('livewire.inventory.counts.index', ['selectedSite' => $site,
+        return view('livewire.inventory.counts.index', ['sites' => $sites, 'operatingSite' => $operatingSite,
             'records' => new LengthAwarePaginator($result['data'], $result['total'], $page->perPage, $page->page, ['path' => request()->url()]),
-            'canBegin' => $site && $site->is_active && $access->allows($actor, 'inventory.count', $site->id) && Shift::query()->where('site_id', $site->id)->where('status', 'OPEN')->exists()])->layout('layouts::app');
+            'canBegin' => $operatingSite && $operatingSite->is_active && $access->allows('inventory.count', $operatingSite->id) && Shift::query()->where('site_id', $operatingSite->id)->where('status', 'OPEN')->exists()])->layout('layouts::app');
     }
 }

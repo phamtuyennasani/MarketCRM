@@ -1,8 +1,9 @@
 <div class="min-w-0 w-full space-y-6" dusk="{{ $discrepancies ? 'transfer-discrepancies' : 'transfers' }}-index">
     <header class="flex flex-wrap items-start justify-between gap-4 border-b border-zinc-200 pb-6 dark:border-zinc-800">
-        <div><h1 class="text-2xl font-semibold">{{ $discrepancies ? 'Thiếu và thừa cần đối chiếu' : 'Điều chuyển giữa các điểm' }}</h1><p class="mt-2 text-sm text-zinc-500">{{ $selectedSite?->name ?? 'Chọn điểm làm việc để tra cứu.' }} · Hàng đang chuyển và hàng quan sát được theo dõi riêng với tồn tại điểm.</p></div>
+        <div><h1 class="text-2xl font-semibold">{{ $discrepancies ? 'Thiếu và thừa cần đối chiếu' : 'Điều chuyển giữa các điểm' }}</h1><p class="mt-2 text-sm text-zinc-500">{{ $selectedSite?->name ?? 'Tất cả sạp được cấp quyền' }} · Hàng đang chuyển và hàng quan sát được theo dõi riêng với tồn tại điểm.</p></div>
         @if(!$discrepancies && $canCreate)<flux:button :href="route('crm.transfers.create')" variant="primary" wire:navigate dusk="transfer-create">Lập phiếu chuyển</flux:button>@endif
     </header>
+    <x-crm.site-filter :sites="$sites" wire:model.live="filterSiteId" dusk="transfer-site-filter" class="max-w-sm" />
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <flux:input wire:model.live.debounce.300ms="search" label="Mã phiếu chuyển" dusk="transfer-search"/>
         @if($discrepancies)
@@ -18,7 +19,6 @@
     </div>
     @if($filterError)<p role="alert" class="rounded-lg border border-amber-300 p-4 text-sm">{{ $filterError }}</p>@endif
     <div wire:loading.delay role="status" class="text-sm text-zinc-500">Đang đọc chứng từ trong phạm vi điểm…</div>
-    @if($selectedSite)
         <div class="overflow-x-auto rounded-lg border border-zinc-200 dark:border-zinc-800"><table class="w-full text-left text-sm"><thead class="bg-zinc-50 text-zinc-500 dark:bg-zinc-950"><tr><th class="p-3">Phiếu / hai đầu</th><th class="p-3">Trạng thái</th><th class="p-3 text-right">{{ $discrepancies ? 'Kg đã khai' : 'Kg xuất' }}</th><th class="p-3 text-right">{{ $discrepancies ? 'Kg còn xử lý' : 'Kg đã nhận' }}</th><th class="p-3 text-right">{{ $discrepancies ? 'Loại' : 'TRANSIT / quan sát' }}</th></tr></thead><tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
             @forelse($records as $entry)
                 @php($transfer = $discrepancies ? $entry['transfer'] : $entry)
@@ -29,5 +29,4 @@
                 </tr>
             @empty<tr><td colspan="5" class="p-10 text-center text-zinc-500">Chưa có chứng từ phù hợp bộ lọc tại điểm này.</td></tr>@endforelse
         </tbody></table></div>{{ $records->links() }}
-    @endif
 </div>

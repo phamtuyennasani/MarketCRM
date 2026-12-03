@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "verified_on": "2026-12-03",
+  "status": "PASS",
+  "source_manifest": {
+    "path": "docs/evidence/B19-source-20261203.sha256",
+    "sha256": "43750467c201a3750dcf998745b7cfbae5b541f342732ca3efadc9a29aec7805",
+    "files": 1634
+  },
+  "checks": [
+    {
+      "name": "PHPStan level 7",
+      "cwd": "backend",
+      "command": "../scripts/php.sh vendor/bin/phpstan analyse --no-progress --error-format=json --memory-limit=1G",
+      "result": "PASS",
+      "errors": 0,
+      "artifact": ".runtime/b19-global-static-final.json",
+      "sha256": "c10f74fb840de989bba7e9c2dfee7f8419b5d2ac0cc0daf18a4a187f6530aa43",
+      "scope": "Final configured PHPStan paths checked on frozen backend source; tests are not part of configured paths."
+    },
+    {
+      "name": "Pint final browser source",
+      "cwd": "backend",
+      "command": "../scripts/php.sh vendor/bin/pint --test --format=json",
+      "result": "PASS",
+      "artifact": ".runtime/b19-global-pint-final-browser.json",
+      "sha256": "cd1a94fc2cf6a965b86e1a4809d6c7fb9148b1ee374e1010ed2ac96ff4876ec2"
+    },
+    {
+      "name": "Vite production build",
+      "cwd": "backend",
+      "command": "npm run build",
+      "result": "PASS",
+      "duration_ms": 719,
+      "artifact": ".runtime/b19-global-build-first.log",
+      "sha256": "5e6e4f14951be74d024b8356bb9f23fe5c9e5d13382526a86ab4d0da93973889",
+      "scope": "JS/CSS/views/config/lockfiles unchanged after this run and broad launch."
+    },
+    {
+      "name": "Node amount-input tests",
+      "cwd": "backend",
+      "command": "node --test tests/Frontend/money-input.test.js",
+      "result": "PASS",
+      "tests": 11,
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "artifact": ".runtime/b19-global-node-final.log",
+      "sha256": "bb2e359ad9d116ee86c625dcd8b399baba738682f20e68c261b75e65ad6f0af2",
+      "scope": "Exact command rerun on frozen final source; amount-input code and tests unchanged."
+    }
+  ],
+  "migration_integrity": {
+    "previous_files": 27,
+    "mismatches": [],
+    "current_core": 22,
+    "current_payments": 6,
+    "current_total": 28,
+    "new_b18_m12_separate": true
+  },
+  "environment": {
+    "php": "8.4.27",
+    "mysql": "9.6.0",
+    "mysql_native_fk": true,
+    "mysql_foreign_key_checks": 1,
+    "node": "26.13.1"
+  },
+  "note": "Local checks. No remote CI, physical-device, Flutter or production result is inferred. Browser runner scripts live outside backend manifest and have separate lint/process-control/integration evidence.",
+  "browser_runner": {
+    "status": "PASS",
+    "platform": "POSIX macOS/Linux PHP8.4 with pcntl/posix",
+    "standalone_command": "scripts/php.sh scripts/tests/browser-process.php",
+    "checks": 6,
+    "assertions": 12,
+    "database_connections": 0,
+    "browser_processes": 0,
+    "artifact": ".runtime/b19-browser-process-check-final.json",
+    "sha256": "c655862b60109241bb9c3ee7da6290b1d43fa9cc555e8df50683bea8d2946912",
+    "scoped_static_errors": 0,
+    "scoped_static_artifact": ".runtime/b19-browser-process-stan-final.json",
+    "scoped_static_sha256": "c10f74fb840de989bba7e9c2dfee7f8419b5d2ac0cc0daf18a4a187f6530aa43",
+    "lint_pint_help": "PASS",
+    "actual_browser_group": {
+      "command": "scripts/php.sh scripts/browser-isolated.php --env=\"$CRM_BROWSER_ENV_FILE\" --label=b19-portable-final-shell153 --group=crm-b19",
+      "artifact": "backend/storage/logs/browser-b19-portable-final-shell153-junit.xml",
+      "sha256": "0cdfcd488aee85178ab175f3fd58ed8cbfd1686b63052e9cff5386a3df7ba361",
+      "tests": 2,
+      "assertions": 77,
+      "junit_seconds": 33.484573,
+      "matching_browser_driver": "153.0.8010.52",
+      "source_before_after_mismatches": 0,
+      "owned_ports_closed": true
+    },
+    "source": {
+      "scripts/browser-isolated.php": "5983b862d4b21988f5990009dadc36f9c01fa6f9736098f83fb543f39b4d89a4",
+      "scripts/browser-process.php": "a33b6007f9d1d36545493e2a6530a6a210869462e6d4efa22e252ad2cf4c4675",
+      "scripts/browser-router.php": "8499bd73b65f79aa8c5750824dcacd47ad76a7bc088a929a451c17757fbe4af6",
+      "scripts/tests/browser-process.php": "63674e3fa81edb40d0c780ef83feb51beed9aaecf785fda391dd8c9569e04247",
+      "scripts/browser-isolated.md": "1cd25cd03212f0db0c1f9e0e7c8b605d6ec209dec940e493613fd5be3b72ba23"
+    }
+  }
+}

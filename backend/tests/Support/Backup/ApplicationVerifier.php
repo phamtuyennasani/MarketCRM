@@ -42,7 +42,7 @@ final class ApplicationVerifier
 {
     private array $checks = [];
 
-    public function __construct(private array $context, private array $fixture)
+    public function __construct(private array $context, private array $fixture, private ?FullFinancialProof $financial = null)
     {
         $this->expect(app(PushGateway::class) instanceof DisabledPushGateway);
     }
@@ -60,18 +60,18 @@ final class ApplicationVerifier
             $this->check('BR12', fn (): array => $this->restart());
         } elseif ($phase === 'application') {
             $this->check('BR04', fn (): array => $this->attachments(true));
-            $this->check('BR06', fn (): array => [...$this->inventory(), ...$this->frozen()]);
+            $this->check('BR06', fn (): array => [...$this->inventory(), ...$this->frozen(), ...($this->financial?->read() ?? [])]);
             $this->check('BR07', fn (): array => $this->costs());
-            $this->check('BR08', fn (): array => $this->replay(true));
-            $this->check('BR09', fn (): array => $this->csv(true));
+            $this->check('BR08', fn (): array => [...$this->replay(true), ...($this->financial?->replay(true) ?? [])]);
+            $this->check('BR09', fn (): array => [...$this->csv(true), ...($this->financial?->csv(true) ?? [])]);
         } elseif ($phase === 'verify') {
             $prior = $this->context['prior_run_directory'] ?? $this->context['run_directory'];
             $this->requireApplicationProof($prior);
             $this->check('BR04', fn (): array => $this->attachments(false));
-            $this->check('BR06', fn (): array => [...$this->inventory(), ...$this->frozen()]);
+            $this->check('BR06', fn (): array => [...$this->inventory(), ...$this->frozen(), ...($this->financial?->read() ?? [])]);
             $this->check('BR07', fn (): array => $this->costs());
-            $this->check('BR08', fn (): array => $this->replay(false));
-            $this->check('BR09', fn (): array => $this->csv(false));
+            $this->check('BR08', fn (): array => [...$this->replay(false), ...($this->financial?->replay(false) ?? [])]);
+            $this->check('BR09', fn (): array => [...$this->csv(false), ...($this->financial?->csv(false) ?? [])]);
             $this->check('BR10', fn (): array => $this->stableNotifications());
             $this->check('BR11', fn (): array => $this->stableValuations());
             $this->check('BR12', function () use ($prior): array {
@@ -187,7 +187,7 @@ final class ApplicationVerifier
         foreach ($map as $qty) {
             $this->expect($qty === '0.000');
         }
-        $this->expect((string) $total->toScale(3) === '58.350');
+        $this->expect((string) $total->toScale(3) === ($this->financial?->inventoryTotal() ?? '58.350'));
 
         return ['reconcile_mismatches' => 0, 'expected_buckets' => count($this->fixture['expected_inventory']), 'actual_buckets' => count($actual)];
     }
@@ -281,11 +281,35 @@ final class ApplicationVerifier
     {
         $first = app(RecoverNotificationOutbox::class)->run();
         $this->expect($first['errors'] === 0);
+        $drain = [];
+        if ($this->financial !== null) {
+            // Dispatch timestamps a new delivery after the recovery query's
+            // cutoff. Let the next real pass process it before proving rest.
+            $settled = false;
+            $drainedEvents = 0;
+            $drainedDeliveries = 0;
+            for ($pass = 1; $pass <= 10; $pass++) {
+                $before = $this->recoveryDigest();
+                $result = app(RecoverNotificationOutbox::class)->run();
+                $this->expect($result['errors'] === 0);
+                $drainedEvents += $result['events'];
+                $drainedDeliveries += $result['deliveries'];
+                if ($result['events'] === 0 && $result['deliveries'] === 0 && $this->recoveryDigest() === $before) {
+                    $settled = true;
+                    break;
+                }
+            }
+            $this->expect($settled);
+            $drain = ['drain_passes' => $pass, 'drained_events' => $drainedEvents, 'drained_deliveries' => $drainedDeliveries];
+        }
         $before = $this->recoveryDigest();
         $again = app(RecoverNotificationOutbox::class)->run();
         $this->expect($again['errors'] === 0 && $again['events'] === 0 && $this->recoveryDigest() === $before);
+        if ($this->financial !== null) {
+            $this->expect($again['deliveries'] === 0);
+        }
 
-        return [...$this->stableNotifications(), 'first_events' => $first['events'], 'second_events' => $again['events'], 'duplicates_added' => 0];
+        return [...$this->stableNotifications(), 'first_events' => $first['events'], 'second_events' => $again['events'], 'duplicates_added' => 0, ...$drain];
     }
 
     private function restart(): array

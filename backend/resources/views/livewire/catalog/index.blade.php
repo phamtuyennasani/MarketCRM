@@ -11,6 +11,7 @@
     @if (session('catalog_message'))
         <p role="status" class="rounded-lg bg-green-50 p-4 text-sm text-green-800 dark:bg-green-950 dark:text-green-200">{{ session('catalog_message') }}</p>
     @endif
+    @include('livewire.catalog.site-filter')
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <flux:input wire:model.live.debounce.300ms="search" label="Tìm kiếm" placeholder="Mã, tên hoặc điện thoại" icon="magnifying-glass" />
         <flux:select wire:model.live="active" label="Trạng thái">
@@ -42,7 +43,7 @@
                 @forelse ($rows as $entry)
                     <tr wire:key="{{ $entry['id'] }}">
                         <td class="whitespace-nowrap px-4 py-4 font-mono">{{ $entry['code'] }}</td>
-                        <td class="px-4 py-4"><a class="font-medium underline underline-offset-4" href="{{ route('crm.'.$kind->value.'.show', ['id' => $entry['id']]) }}" wire:navigate>{{ $entry['name'] }}</a></td>
+                        <td class="px-4 py-4"><a class="font-medium underline underline-offset-4" href="{{ route('crm.'.$kind->value.'.show', array_filter(['id' => $entry['id'], 'site_id' => $siteFilter])) }}" wire:navigate>{{ $entry['name'] }}</a></td>
                         <td class="px-4 py-4">@if (in_array($kind->value, ['suppliers', 'customers'])){{ $entry['phone'] ?: '—' }}@elseif ($kind->value === 'products'){{ $entry['category'] ?: 'Chưa phân nhóm' }} / kg tịnh @else{{ $entry['type'] === 'WASTE' ? 'Hao hụt' : 'Điều chỉnh' }}@endif</td>
                         <td class="whitespace-nowrap px-4 py-4"><flux:badge :color="$entry['is_active'] ? 'green' : 'zinc'" size="sm">{{ $entry['is_active'] ? 'Đang sử dụng' : 'Ngừng sử dụng' }}</flux:badge></td>
                         <td class="px-4 py-4 text-right">@if ($canManage)<flux:button :href="route('crm.'.$kind->value.'.edit', ['id' => $entry['id']])" dusk="catalog-edit" size="sm" variant="ghost" wire:navigate>Sửa / ngừng dùng</flux:button>@endif</td>

@@ -10,6 +10,7 @@ use App\Models\Shift;
 use App\Models\Site;
 use App\Models\User;
 use App\Modules\Identity\Access;
+use App\Modules\Payments\Contracts\SaleReturnFinancialBridge;
 use App\Modules\Sales\SalesAccess;
 use App\Support\Decimal\Money;
 use App\Support\Decimal\Quantity;
@@ -21,7 +22,7 @@ use OverflowException;
 final class SaleCorrectionPreparation
 {
     public function __construct(private Access $access, private SalesAccess $reads, private SaleCorrectionState $history,
-        private AllocateReturnAmount $returns, private AllocatePriceCorrection $prices) {}
+        private AllocateReturnAmount $returns, private AllocatePriceCorrection $prices, private SaleReturnFinancialBridge $finances) {}
 
     /** Caller owns a repeatable report snapshot or CommandRunner transaction.
      * @param  array<string, mixed>  $data
@@ -39,16 +40,20 @@ final class SaleCorrectionPreparation
         if (! $site->is_active || $site->opening_status !== 'READY_TO_OPERATE') {
             throw new DomainError('STOCK_SITE_NOT_READY', 'Điểm chưa sẵn sàng vận hành.');
         }
+        $financial = $this->finances->prepare($actor, $site->id, $data['expected_shift_id'], $saleId, $kind, $lock, $connection);
         $shift = Shift::on($connection)->whereKey($data['expected_shift_id'])->where('site_id', $site->id)->when($lock, fn ($query) => $query->lockForUpdate())->first();
         if (! $shift || $shift->status !== 'OPEN') {
             throw new DomainError(match ($shift?->status) {
                 'COUNTING' => 'SHIFT_COUNTING', 'CLOSED' => 'SHIFT_CLOSED', default => 'SHIFT_NOT_OPEN',
             }, 'Ca hiện tại không còn mở. Giữ nội dung và kiểm tra lại ca.');
         }
-        if ($shift->operating_mode !== 'STOCK_ONLY') {
+        if ($shift->operating_mode !== 'STOCK_ONLY' && $financial === null) {
             throw new DomainError('OPERATING_MODE_UNSUPPORTED', 'Ca có phần tiền cần quy trình thanh toán và xử lý tài chính đã nghiệm thu.');
         }
         $sale = Sale::on($connection)->whereKey($saleId)->where('site_id', $site->id)->when($lock, fn ($query) => $query->lockForUpdate())->firstOrFail();
+        if ($sale->shift->operating_mode !== 'STOCK_ONLY' && $financial === null) {
+            throw new DomainError('OPERATING_MODE_UNSUPPORTED', 'Đơn ca tiền cần luồng trả, hủy hoặc sửa tài chính tương ứng.');
+        }
         $state = $this->history->read($sale, $lock);
         if ($state['is_voided']) {
             throw new DomainError('SALE_ALREADY_REVERSED', 'Đơn đã được đảo. Hãy mở chứng từ đảo để kiểm tra.');
@@ -133,6 +138,9 @@ final class SaleCorrectionPreparation
         }
         $snapshot = ['source_fingerprint' => $state['source_fingerprint'], 'shift_id' => $shift->id, 'shift_version' => $shift->version,
             'business_period_id' => $shift->business_period_id, 'allocation' => $allocation];
+        if ($financial !== null) {
+            $snapshot['financial_context'] = $financial;
+        }
 
         return ['sale' => $sale, 'shift' => $shift, 'state' => $state, 'allocation' => $allocation, 'snapshot' => $snapshot];
     }

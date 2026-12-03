@@ -1,6 +1,67 @@
 # Chạy và kiểm tra MarketCRM
 
-Tài liệu cho source Laravel/CRM B01–B11: Identity, Catalog/ảnh, hộp thư/outbox, kỳ/ca/tồn đầu, mua/bán FIFO, HOLD/hao hụt, kiểm kê/chốt kho, đảo/trả/sửa giá, điều chuyển/trả nguồn/bù sai số STOCK_ONLY và giá vốn/báo cáo. Đọc [đặc tả Laravel](CRM_LARAVEL_IMPLEMENTATION.md), [database](database.md) và [OpenAPI hiện hành](openapi.yaml). Chỉ triển khai app Flutter sau G-CRM; chưa có quy trình phát hành mobile hoặc gateway native thật.
+Tài liệu vận hành CRM Laravel/MySQL cho kho, mua/bán, thu tiền/công nợ, sửa phiếu, hoàn tiền, kiểm đếm/bàn giao và báo cáo. B01–B18 đã đạt local; B19 đang chốt nghiệm thu toàn CRM, xem [tiến độ](implementation-progress.md). Đọc [đặc tả Laravel](CRM_LARAVEL_IMPLEMENTATION.md), [database](database.md), [OpenAPI](openapi.yaml) và [hợp đồng B19](b19-crm-acceptance-contract.md). Chỉ triển khai Flutter sau G-CRM. Nghiệm thu local không tự xác nhận đã triển khai production hoặc gửi FCM/APNs thật.
+
+## Chuyển sổ và bật phần tiền tại một điểm
+
+Quy trình dùng profile full trên môi trường đã nâng schema và có bản sao khôi phục kiểm chứng. Mỗi điểm chuyển riêng; ca STOCK_ONLY cũ giữ nguyên. `/crm/receivable-cutovers` cần `payments.cutover.manage` tại điểm. Không sửa SQL setting/epoch hoặc đổi mode ca để bỏ qua quy trình.
+
+1. **Chuẩn bị:** chọn điểm, mã đợt và căn cứ. PREPARING chưa khóa kho; cutoff đề xuất chỉ tham khảo. Đối chiếu khách/nợ bên ngoài, lên lịch chốt ca kho cuối.
+2. **Chốt kho thật:** hoàn tất lệnh tại điểm, kiểm kê/duyệt/chốt STOCK_ONLY. Màn chuyển sổ chọn ca cuối theo kỳ, snapshot bất biến và fingerprint; không dùng snapshot điểm khác hoặc biên bản chưa chốt.
+3. **Khóa sổ cũ:** xem lại rồi Freeze đúng version. Server kiểm không còn OPEN/COUNTING, lấy cutoff UTC6 lúc thành công. LEGACY_FROZEN chặn mở thêm ca kho. Không có unfreeze công khai.
+4. **Nhập nợ đầu:** `/crm/opening-receivables`, quyền `receivables.initialize` và quyền đọc liên quan. Xác nhận từng khách có căn cứ, kể cả **0**. Chưa xác nhận giữ NOT_INITIALIZED/balance=null; không nhập 0 hàng loạt để qua bước.
+5. **Chuẩn bị kỳ tiếp:** kỳ ACTIVE sau kỳ legacy, điểm chưa có ca trong kỳ, participant không SKIPPED. Kiểm phân công, quyền và nguồn tiền thực nhận.
+6. **Kích hoạt:** xác nhận đúng version/basis. Server tạo epoch và ACTIVE nguyên tử. Operator bật `CRM_PAYMENTS_ENABLED` riêng cho môi trường đã sẵn sàng; request không bật cấu hình. Không cần mọi khách READY, nhưng account chưa READY tiếp tục bị chặn giao dịch yêu cầu tài khoản.
+7. **Mở ca:** `/crm/shifts` lấy opening-context từ server. CASH cần `shifts.open`, `shifts.view`, `cash.view`, `cash.sessions.open` đúng điểm. Tiền đầu ca là chuỗi đồng; tiền dương bằng tổng toàn bộ nguồn chọn. Tiền 0 phải xác nhận rõ, server tạo ZERO_OPENING_COUNT. Client không gửi mode/epoch.
+
+Mở ca/quỹ cùng transaction; lỗi tạo ca, dùng nguồn hoặc ghi OPENING rollback cả hai. Một nguồn chỉ dùng một lần chung OPENING/FUNDING. Bàn giao NEXT_SHIFT chỉ thành nguồn sau thực nhận; giấy bàn giao, giao quản lý hoặc khoản tranh chấp không tự cấp quỹ. Khi form báo BLOCKED, xử lý nguyên nhân rồi tải lại ngữ cảnh trước xem lại/xác nhận.
+
+## Thao tác tiền và quyền
+
+| Màn hình | Thao tác/quyền chính |
+|---|---|
+| `/crm/sales/create` | CASH checkout: `sales.create`, quyền thu tương ứng, account READY khi cần; xem tiền đơn, trả nợ cũ, thực giữ, tiền thừa, nợ sau; khách lẻ trả đủ |
+| `/crm/debt-collections/create`, `/crm/payment-receipts` | `payments.receive`/`payments.view`; thu sau không viết lại snapshot checkout gốc |
+| `/crm/customer-accounts` | `payments.view` và `customers.view`; không lộ hồ sơ khách qua tài chính khi thiếu quyền |
+| `/crm/settlement-corrections` | `payments.correct` và quyền nguồn; sửa số tiền/nhầm khách bằng chứng từ liên kết, không sửa/xóa phiếu cũ |
+| `/crm/return-financial-resolutions` | Đăng ký/duyệt xử lý trả/đảo, `refund.approve` cho quyết định duyệt; nhận hàng chưa chứng minh đã hoàn tiền |
+| `/crm/refund-obligations`, `/crm/refund-payouts` | `refund.pay`: lập ý định dành quỹ, xác nhận thực chi từng phần hoặc hủy để giải phóng phần dành; nghĩa vụ còn lại giữ qua ca sau |
+| `/crm/cash-sources`, `/crm/cash-sessions` | `cash.sources.confirm` xác nhận thực nhận, `cash.sessions.fund` dùng nguồn chưa tiêu thụ, `cash.view` đọc quỹ |
+| `/crm/cash-fund-movements` | `cash.remit`: lập/giao nhận nộp giữa ca; chưa xác nhận không tự trừ như đã giao |
+| `/crm/cash-counts` | `cash.count` nhập/trình; `cash.count.approve` duyệt, cùng mốc khóa kho |
+| `/crm/cash-handovers` | `cash.handover` lập/gửi/thực nhận; `cash.handover.resolve` xử lý trách nhiệm chênh lệch; phần nhận/chưa nhận/tranh chấp theo dõi riêng |
+| `/crm/reports/payments/{kind}` | `revenue`, `collections`, `receivables`, `refunds`, `cash`, `handovers`; `reports.view` cùng quyền nguồn, chi tiết quỹ còn cần `cash.view` |
+
+Vai trò không thay quyền; kiểm assignment/ACL nguồn khi đọc, preview, ghi, tải ảnh/CSV. COUNTING dừng giao dịch mới; replay đã commit kiểm quyền đọc hiện tại. Chốt CASH cần cả kiểm kê kho và kiểm đếm quỹ đúng mốc/version. ORIGINAL giữ snapshot đóng, EFFECTIVE hiển thị điều chỉnh tới mốc đọc; available cash không phải tổng tiền đã thu.
+
+## Mất phản hồi, log và đối chiếu
+
+Giữ nguyên operation, request key và payload đã xem lại khi timeout/mất body. Tra kết quả hoặc gửi lại đúng nội dung. HTTP202 là còn xử lý; HTTP404 lookup chưa đủ kết luận chưa ghi. Không đổi key/tự lấy preview mới khi chưa rõ kết quả. Lỗi xác định rollback/version/token giữ form và yêu cầu người dùng xem lại chủ động.
+
+Kết quả mở ca có version ca ở ngoài, version quỹ trong `cash_session`. Lookup sau cấp quỹ/kiểm đếm trả tiền lúc mở; lấy số dư hiện tại qua GET ca/quỹ riêng. Mất quyền ghi/tắt runtime không tự chặn lịch sử; vẫn cần quyền đọc hiện tại. Log operation/key/actor/site/source, UTC6 và mã lỗi trong vùng hạn chế truy cập; không log PAT/password/FID giải mã.
+
+Chạy từ backend với đúng cấu hình môi trường:
+
+```sh
+../scripts/php.sh artisan crm:check-database
+../scripts/php.sh artisan crm:reconcile-inventory
+../scripts/php.sh artisan crm:reconcile-receivables
+../scripts/php.sh artisan crm:reconcile-settlement-corrections
+../scripts/php.sh artisan crm:reconcile-refunds
+../scripts/php.sh artisan crm:reconcile-cash
+```
+
+Đọc counters/exit từng lệnh, không bỏ lỗi nguồn dù balance khớp. Dừng ghi phần liên quan khi sai ledger/proof; giữ log/source IDs, sửa bằng chứng từ/forward fix đã review. Mỗi CLI có snapshot riêng; đối chiếu xuyên năm sổ cần dừng ghi/drain worker hoặc cùng bản sao nhất quán. Core chỉ chạy inventory, CLI tài chính từ chối trước payments SQL.
+
+Theo dõi request pending quá hạn, lock/retry bất thường, tiền dành cho payout/correction, bàn giao chưa giải quyết, outbox/configuration errors, valuation lease/FAILED và backup gần nhất đã thử restore. Scheduler/worker dùng đúng profile/config, restart sau đổi code. Gateway fake kiểm server; PROVIDER_ACCEPTED chưa chứng minh thiết bị đã nhận push.
+
+## Backup, phát hành và rollback
+
+Dùng [CLI backup/restore](backup-restore-cli.md), giữ DB/ảnh/khóa/manifest trong nơi riêng. Release checkout phải khớp source/schema binding của bundle. Giữ DDL ổn định khi logical backup; restore vào đích rỗng do runner sở hữu, kiểm native FK/CHECK/grants, canonical, năm sổ, ảnh/khóa, replay và CSV. Đổi source/lock rồi không coi bundle cũ là cùng release.
+
+G-CRM là nghiệm thu môi trường thử. Đưa dữ liệu thật/production vào chạy là đợt riêng, cần cửa sổ chuyển đổi, người đối chiếu nợ/quỹ, quyền, bản sao đã thử restore và xử lý mất kết nối.
+
+Rollback ứng dụng: dừng ghi, drain worker/lệnh, giữ log và backup trước đổi release. Chỉ quay về bản tương thích schema/claim/source hiện có; không down schema có ledger hoặc đổi CASH về STOCK_ONLY. Nếu cần phục hồi dữ liệu, dùng bundle/release khớp vào đích riêng, kiểm canonical/ảnh/khóa/năm sổ và đọc/replay trước mở ghi. Tránh hai bản ứng dụng cùng tiêu thụ nguồn/outbox lúc đổi đích.
 
 ## Vận hành B11
 
@@ -47,6 +108,8 @@ npm run build
 
 APP_KEY phải có giá trị trước khi chạy app; môi trường được sinh có khóa riêng cho local/test/browser. Khi dùng MySQL được quản trị bên ngoài thay cho script, tự tạo ba database/tài khoản biệt lập và cấu hình .env tương ứng theo database.md. Không dùng database có dữ liệu thật cho reset/migrate của test.
 
+Mặc định `CRM_SCHEMA_PROFILE=core`. Khi cần toàn CRM tiền, đặt `CRM_SCHEMA_PROFILE=full`, kiểm database đích bằng `crm:check-database`, sao lưu nếu có dữ liệu rồi chạy forward `artisan migrate` trên đúng môi trường. Đây là thao tác nâng schema; không tự tạo nợ đầu, nguồn tiền hoặc bật điểm. Chưa chạy quy trình chuyển sổ thì giữ `CRM_PAYMENTS_ENABLED=false`. Không dùng reset/seed phát triển để nâng dữ liệu đang vận hành.
+
 ## Dữ liệu phát triển B03
 
 Trong `backend/.env` local, đặt `CRM_DEVELOPMENT_PASSWORD` thành mật khẩu riêng tối thiểu12 ký tự, hoặc cấp qua environment của process. Không có mật khẩu dự phòng trong source. `config/crm.php` đọc biến này; sau khi sửa cấu hình phải `config:clear` ở local hoặc dựng lại config cache của đúng môi trường. Không chia sẻ/commit `.env` và không dùng tài khoản mẫu trên production.
@@ -85,7 +148,7 @@ Mỗi terminal chạy một tiến trình trong backend:
 | Database queue, khi có job nền | `../scripts/php.sh artisan queue:work --tries=3` |
 | Scheduler local | `../scripts/php.sh artisan schedule:work` |
 
-Mở http://127.0.0.1:8000/login. API health tại /api/v1/health; response không chứa credential hoặc đường dẫn máy. Không có tự đăng ký tài khoản công khai. Dùng tài khoản đã seed trên local hoặc tài khoản do người có identity.manage tạo. Dashboard vẫn là trạng thái chưa có số liệu nghiệp vụ kho/tiền, không dùng KPI mẫu làm báo cáo.
+Mở http://127.0.0.1:8000/login. API health tại /api/v1/health; response không chứa credential hoặc đường dẫn máy. Không có tự đăng ký tài khoản công khai. Dùng tài khoản đã seed trên local hoặc tài khoản do người có identity.manage tạo. Dashboard/báo cáo lấy dữ liệu thật theo bộ lọc và quyền; môi trường rỗng hiển thị trạng thái rỗng.
 
 | Trang CRM | Hành vi/quyền hiện có |
 |---|---|
@@ -105,13 +168,15 @@ Nếu dùng Herd, trỏ site vào backend/public, sửa APP_URL cho phù hợp v
 
 ## API và vòng đời thiết bị
 
-[OpenAPI](openapi.yaml) phiên bản 0.10.1 đối chiếu 134 thao tác thực trong source, gồm Identity/Catalog/Attachments/Notifications, kỳ/ca/tồn đầu/tra kho, Purchasing, Sales, HOLD/hao hụt/kiểm kê/chốt ca đảo/trả/sửa giá/ảnh nghiệp vụ, điều chuyển, trả nguồn và đối soát nguyên tử B10. Bốn thao tác bán gốc là POST `/sales/preview`, POST `/sales`, GET `/sales` và GET `/sales/{sale}`, dưới `/api/v1`. Tạo/sửa user/site/role hiện chỉ qua CRM và `IdentityAdministration`; chưa có REST CRUD Identity hoặc API tiền. Không thêm đường dẫn dự kiến vào client như thể endpoint đã sẵn.
+[OpenAPI](openapi.yaml) là hợp đồng hiện hành; phiên bản, tập route và SHA kiểm thực nằm trong bằng chứng OpenAPI theo bước. API bao gồm auth/thiết bị, danh mục/ảnh/thông báo, kho/mua/bán/điều chuyển, báo cáo và các route tiền khi profile full. Tạo/sửa user/site/role qua CRM và `IdentityAdministration`; không suy ra REST CRUD Identity từ màn quản trị. Core không đăng ký route payments. Route mở ca và opening-context thuộc core, nhưng nhánh quỹ chỉ hoạt động trên full đúng cấu hình/mode. Chỉ dùng endpoint có trong hợp đồng và route source.
 
 Từ repository root, chạy `scripts/php.sh scripts/check-openapi.php` sau khi thay route hoặc hợp đồng. Script kiểm YAML, toàn bộ reference nội bộ, operation ID duy nhất và tập method/path khớp route Laravel thực; đầu ra JSON có SHA-256 của hợp đồng. Đây là kiểm cấu trúc và độ phủ route, cần dùng thêm specification validator khi kiểm toàn bộ chuẩn OpenAPI.
 
 `POST /api/v1/auth/login` nhận email/password/device_name/platform (android, ios hoặc ipados); trả201 với access_token, token_type=Bearer, device UUID do server cấp, user, sites và quyền. Login có giới hạn5 lần/phút theo email/IP. API hiện không hỗ trợ nhập mã2FA; tài khoản có2FA được từ chối để không bỏ qua bảo vệ. Fortify web vẫn là luồng đăng nhập riêng.
 
 Gửi `Authorization: Bearer <access_token>` cho API được bảo vệ. Middleware `auth:sanctum`, `active`, `auth.device` kiểm PAT thật, tài khoản active, thiết bị đúng chủ/token, chưa thu hồi và chưa hết hạn; cookie web hoặc Sanctum transient token không đủ. `X-Device-ID` không bắt buộc, nhưng nếu gửi phải khớp thiết bị của token. `CRM_AUTH_TOKEN_TTL_DAYS` mặc định30 ngày; cấu hình thời hạn ở backend trước khi cấp phiên, không nhận thời hạn/actor/quyền từ body login.
+
+Login và GET `/me` đã xác thực trả `server_time`, `offline_read_until` theo UTC6; `/me` còn trả device/sites/permissions hiện tại bên cạnh `data` user. `CRM_OFFLINE_READ_TTL_MINUTES` mặc định480, phạm vi0–1440;0 khóa đọc offline ngay nhưng giữ truy cập online. Hạn đọc bằng min(now+TTL, expiry thiết bị, expiry PAT đã lưu); response private/no-store. Chỉ lần login/`/me` online thành công cấp lại hạn, không gia hạn từ cache hoặc đồng hồ client. Đây là hợp đồng backend cho B23; app sẽ ràng buộc cache theo user/device/site, dùng thời gian trôi đơn điệu, khóa khi reboot/đổi đồng hồ không chứng minh được và tải lại quyền khi nối mạng. Chưa có nghiệm thu cache/thiết bị Flutter.
 
 `POST /auth/logout` chỉ thu hồi thiết bị hiện hành. `DELETE /auth/devices/{id}` chỉ nhận thiết bị thuộc chính user; khóa user, đổi mật khẩu hoặc giảm quyền/phân công thu hồi toàn bộ phiên/token/thiết bị và push binding liên quan trong transaction. Middleware vẫn kiểm trạng thái tài khoản mỗi request. Không xóa bản ghi thiết bị lịch sử; đặt token_id=null trước khi xóa PAT để giữ FK. Khi bảo trì token hết hạn phải đi qua luồng thu hồi thiết bị, không xóa PAT đang được FK tham chiếu bằng SQL hoặc prune trực tiếp.
 
@@ -153,7 +218,7 @@ npm run build
 
 Build assets trước Core vì test login render view có Vite manifest. Không bỏ qua Vite trong test để che lỗi thiếu build.
 
-Năm suite cấu hình là Unit, Core, CoreConcurrency, Payments, PaymentsConcurrency. B03 Core gồm Bootstrap, Shared, Identity, Catalog và Notifications; CoreConcurrency gồm Shared và Notifications. Chạy từng command tuần tự trên cùng database test. Các suite payments chưa có test phải ghi chưa triển khai; không dùng exit code0 của suite rỗng để đánh dấu đạt. B13–B19 thêm full/payments và hồi quy core. Nếu PHPstan worker local crash native khi chạy song song, dùng `--debug --memory-limit=1G` để phân tích tuần tự và đọc lỗi thật; không giảm level hoặc suppress.
+Năm suite cấu hình là Unit, Core, CoreConcurrency, Payments, PaymentsConcurrency; tất cả đã có test. Chạy Unit/Core/CoreConcurrency với core, rồi toàn bộ năm suite với full. Chạy tuần tự trên cùng database; chỉ song song khi có slot database/tài khoản/storage riêng. Không dùng suite rỗng hoặc kết quả từ profile khác để đánh dấu đạt. Nếu PHPStan worker lỗi môi trường, dùng `--debug --memory-limit=1G` để phân tích tuần tự và đọc lỗi thật; không giảm level hoặc suppress.
 
 ## Kiểm tra browser Dusk
 
@@ -220,7 +285,7 @@ Chưa thực hiện production/cutover trong B01–B03. B12/B19 sẽ bổ sung b
 
 Sau migration B04, nhập tồn đầu trong `/crm/opening-balances`: chọn điểm chưa READY, khai từng lô/SELLABLE hoặc HOLD/kg, nguồn và ngày gốc nếu biết. Ngày giờ form theo múi giờ nghiệp vụ; không rõ ngày gốc cần lý do FIFO ước tính. Lưu nháp, đọc lại, đối chiếu số cân rồi xác nhận ghi sổ. Tồn0 nhập tổng0 và xác nhận riêng, không tạo dòng0kg. Chỉ một OPENING đã ghi/site; sau chốt dùng chứng từ điều chỉnh của B07, không sửa ledger.
 
-Quản lý tạo/kích hoạt kỳ tại `/crm/periods`, sau đó mở ca tại `/crm/shifts` cho điểm đã READY. Core cấp STOCK_ONLY từ server. Khi kích hoạt kỳ mới, kỳ cũ chuyển CLOSING và các ca cũ giữ kỳ gốc; chưa có đường đóng ca kho B07 trong B04. Quyền lịch toàn chợ không tự cấp quyền xem ca chi tiết của điểm ngoài phân công.
+Quản lý tạo/kích hoạt kỳ tại `/crm/periods`, sau đó mở ca tại `/crm/shifts` cho điểm đã READY. Server cấp STOCK_ONLY hoặc STOCK_AND_CASH theo cấu hình/chuyển sổ, client không chọn mode. Khi kích hoạt kỳ mới, kỳ cũ chuyển CLOSING và các ca cũ giữ kỳ gốc; đóng ca theo quy trình kiểm kê B07 và kiểm đếm quỹ B17 nếu là ca tiền. Quyền lịch toàn chợ không tự cấp quyền xem ca chi tiết của điểm ngoài phân công.
 
 Dữ liệu tồn DEMO được nạp tùy chọn sau DevelopmentSeeder, trong backend:
 
@@ -334,7 +399,7 @@ Các lệnh trên là hướng dẫn chạy, không phải kết quả nghiệm 
 
 ## B08 — Đảo đơn, nhận trả và điều chỉnh giá
 
-Chạy migration M05 mở rộng `2026_12_02_160000_create_sale_return_tables.php` trước khi dùng chức năng sau bán. Mở đơn tại `/crm/sales/{sale}` rồi chọn hành động đúng quyền; lịch sử nhận trả tại `/crm/returns`, lịch sử đảo/chỉnh giá tại `/crm/sale-corrections`. Chỉ chế độ STOCK_ONLY đã được nối. Giao diện giữ số kg, giá và tiền gốc; phần đã trả, lượng/giá trị còn lại và các chứng từ sau bán được hiển thị riêng.
+Chạy migration core `2026_12_02_160000_create_sale_return_tables.php` trước khi dùng chức năng sau bán. Mở đơn tại `/crm/sales/{sale}` rồi chọn hành động đúng quyền; lịch sử nhận trả tại `/crm/returns`, lịch sử đảo/chỉnh giá tại `/crm/sale-corrections`. STOCK_ONLY giữ xử lý kho; full/CASH nối xử lý tài chính B15–B16 theo snapshot nguồn. Giao diện giữ số kg, giá và tiền gốc; phần đã trả, lượng/giá trị còn lại và các chứng từ sau bán hiển thị riêng.
 
 | Thao tác | Quyền tại điểm bán gốc | Điều kiện và kết quả |
 |---|---|---|
@@ -371,11 +436,13 @@ Chạy migration core M07 `2026_12_02_170000_create_transfer_tables.php` bằng 
 
 Mở `/crm/transfers` tại điểm đang làm việc. Bộ lọc hướng đi/đến và trạng thái chỉ trong điểm được phân công. Từ nguồn, lập nháp với điểm đích active khác nguồn, đúng lô SELLABLE và kg net dự kiến. Nháp không giữ hoặc trừ tồn, còn được sửa/hủy theo phiên bản. Kiểm tra rồi xác nhận xuất mới giảm SITE nguồn và tăng TRANSIT của chuyến; đích chưa tăng tồn. Lô và FIFO gốc giữ nguyên.
 
+B19 đã nối điều chuyển/trả nguồn/bù sai số cho cả hai mode, kể cả hai đầu khác mode. Đây vẫn là chứng từ kho: không tự thu tiền, tạo nợ hoặc sửa quỹ. COUNTING/CLOSED tiếp tục chặn ghi mới; scope/version/fingerprint và source proof giữ nguyên. [Bằng chứng ca CASH/mixed](evidence/B19-transfer-modes-20261203.md).
+
 | Thao tác | Quyền hiện tại tại đầu thao tác | Điều kiện ghi mới |
 |---|---|---|
 | Lập/sửa/hủy nháp | transfers.view + transfers.create; chọn lô cần stock.view | Nguồn được phân công, nháp đúng version; tạo/sửa chọn đích active khác nguồn |
-| Xuất chuyển | transfers.view + transfers.create + stock.view ở nguồn | Nguồn READY, ca OPEN/STOCK_ONLY, token và version đúng; đích active, không buộc đích cùng kỳ/OPEN |
-| Nhận một đợt | transfers.view + transfers.receive ở đích | Đích READY, ca OPEN/STOCK_ONLY; đúng phiếu/version, mã lần cân và token |
+| Xuất chuyển | transfers.view + transfers.create + stock.view ở nguồn | Nguồn READY, ca OPEN thuộc STOCK_ONLY hoặc STOCK_AND_CASH, token/version đúng; đích active, không buộc cùng kỳ/OPEN |
+| Nhận một đợt | transfers.view + transfers.receive ở đích | Đích READY, ca OPEN thuộc STOCK_ONLY hoặc STOCK_AND_CASH; đúng phiếu/version, mã lần cân/token |
 | Báo kiểm xong | transfers.view + transfers.receive ở đích | Kiểm toàn bộ chuyến, lý do bắt buộc, đúng version/ca; tạo biên bản và SHORT, không movement |
 | Hao hụt vận chuyển | transfers.view + transfers.reconcile + wastage.create ở đầu chịu trách nhiệm | Đầu nguồn hoặc đích đang chọn có ca OPEN; SHORT đang mở đúng dòng, kg không vượt phần thiếu/TRANSIT tự do, lý do WASTE active |
 

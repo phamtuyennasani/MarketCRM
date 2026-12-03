@@ -1,0 +1,1908 @@
+{
+  "schema": 1,
+  "captured_at_utc": "2026-12-03T04:21:15.679039+00:00",
+  "scope": "B16 owned API/CRM/quantity/evidence/notifications preparation; root broad inventory remains separate",
+  "environment": {
+    "mysql": "9.6.0",
+    "port": 13316,
+    "slot": "ui",
+    "native_foreign_keys": true,
+    "development_database_used": false,
+    "browser": "Chrome for Testing 157.0.8103.78",
+    "viewports": [
+      "1440x900",
+      "768x1024"
+    ],
+    "actual_ipad_or_flutter": false
+  },
+  "sources": [
+    {
+      "path": "backend/app/Livewire/RefundObligations/Index.php",
+      "sha256": "3617a6ddd2bdd8eac4f098baf10f64ed191e01b09432b243f129f505d5121bd1",
+      "bytes": 1537
+    },
+    {
+      "path": "backend/app/Livewire/RefundObligations/Show.php",
+      "sha256": "6339f130ce2594e319f4716bb90aecc4ef722a03a5909f4f0e91cb697e25129b",
+      "bytes": 1415
+    },
+    {
+      "path": "backend/app/Livewire/RefundPayouts/ActorLabels.php",
+      "sha256": "242e612cf5321b97e8203ad73a3ea3900ddc743acdfe0e9fbf9aacb169257aac",
+      "bytes": 1190
+    },
+    {
+      "path": "backend/app/Livewire/RefundPayouts/ConfirmationForm.php",
+      "sha256": "b1f63321bd0cb485ea9365761c8e594ae46e71f40739ee302bf3bb469d31fb26",
+      "bytes": 5392
+    },
+    {
+      "path": "backend/app/Livewire/RefundPayouts/IntentForm.php",
+      "sha256": "525596c7d412310882534dc8be2e1d45d904aad3960ca78ad58ee721db51b2ee",
+      "bytes": 3429
+    },
+    {
+      "path": "backend/app/Livewire/RefundPayouts/RefundCommandForm.php",
+      "sha256": "6dbf8c7e82ebe15a5f0761dd331b64858550b97335f3fd257cb2b27b0f1d7ce3",
+      "bytes": 3483
+    },
+    {
+      "path": "backend/app/Livewire/RefundPayouts/Show.php",
+      "sha256": "c2af8bc567b91c51b9d71d137a1ab55141ba9230fe814add7cbb6fd001f08eda",
+      "bytes": 809
+    },
+    {
+      "path": "backend/app/Livewire/ReturnFinancialResolutions/Index.php",
+      "sha256": "655e3d30032d404b4a4bb3ec0259c75af0781d24528a84c9892897a6bf7ba089",
+      "bytes": 1559
+    },
+    {
+      "path": "backend/app/Livewire/ReturnFinancialResolutions/RegistrationForm.php",
+      "sha256": "67d468cca283f4cd64a2ab4489d627e46b91d1eb5d5b3bed62e54d9e0e3ced5f",
+      "bytes": 4145
+    },
+    {
+      "path": "backend/app/Livewire/ReturnFinancialResolutions/ReviewForm.php",
+      "sha256": "df0dbec955082ba378f79b9f4622d82901e799d93552779746e95d9767db5f17",
+      "bytes": 6593
+    },
+    {
+      "path": "backend/app/Livewire/ReturnFinancialResolutions/Show.php",
+      "sha256": "84f13bd16fdee8bf8b3d6ecebb780556373cd0a4a92a9d6190552acab7124602",
+      "bytes": 795
+    },
+    {
+      "path": "backend/app/Modules/Payments/Refunds/Http/RefundHttpInput.php",
+      "sha256": "bd60354d84f59c63fb1a2f3644c3b2396568814003208ca485b6726aa7a61ea0",
+      "bytes": 3719
+    },
+    {
+      "path": "backend/app/Modules/Payments/Refunds/Notifications/RefundNotificationSource.php",
+      "sha256": "e67e205082a392ae3566bb1e40b6f07669f0d03ae254488dd5a1dbfd4fd38e85",
+      "bytes": 4053
+    },
+    {
+      "path": "backend/app/Modules/Payments/Refunds/Notifications/RefundNotifications.php",
+      "sha256": "be50e4ece29c2ab4830603117c5249b0b0e156a0b166d8161200fe39ce059575",
+      "bytes": 2896
+    },
+    {
+      "path": "backend/app/Modules/Payments/Refunds/Notifications/RefundSourceResolver.php",
+      "sha256": "4a1d3fb6811d5dfd2410e67b6fd1a0a888c00901d799a8705df3061ccbf83ac8",
+      "bytes": 5850
+    },
+    {
+      "path": "backend/app/Modules/Payments/Refunds/Queries/RefundQuery.php",
+      "sha256": "2523a40d9c243c10bcc46cfd369f8a6b6a4569e4e1c9d9bc1842e069ec8c4ae7",
+      "bytes": 20275
+    },
+    {
+      "path": "backend/app/Modules/Payments/Refunds/Queries/RefundReconciliation.php",
+      "sha256": "39a07ab0b8de9468941898c4102da0f6580f94da3e9835f79f565455040227cd",
+      "bytes": 6445
+    },
+    {
+      "path": "backend/app/Modules/Payments/Refunds/Queries/RefundRows.php",
+      "sha256": "b8bc661fce538ac0defc4c4590c16824c00195a3438a1a4e6964053271dac44d",
+      "bytes": 4272
+    },
+    {
+      "path": "backend/resources/views/livewire/refund-obligations/index.blade.php",
+      "sha256": "290d87913ae95764ac113cfc5b72711c39f92d11478484386ac5bbe0a70d3560",
+      "bytes": 2180
+    },
+    {
+      "path": "backend/resources/views/livewire/refund-obligations/show.blade.php",
+      "sha256": "0a641fccb73438dfecb0df695c9e671bd7dc0d779681f77a12f95406c2b043c7",
+      "bytes": 5816
+    },
+    {
+      "path": "backend/resources/views/livewire/refund-payouts/command-confirmation.blade.php",
+      "sha256": "661c993b5c0a6a36778a5c4fe91114eb02e3dd61b4db8df6a961c5ff7af88d1c",
+      "bytes": 1021
+    },
+    {
+      "path": "backend/resources/views/livewire/refund-payouts/confirmation-form.blade.php",
+      "sha256": "0c6e3e57b5935ccca300cfa8d2e97424ff4cd281abeac06a6fad90760b39c449",
+      "bytes": 3876
+    },
+    {
+      "path": "backend/resources/views/livewire/refund-payouts/intent-form.blade.php",
+      "sha256": "97844219bbe55ca42a1858cf129d8011e37e841f5e261dd12a51d799198ee23e",
+      "bytes": 3283
+    },
+    {
+      "path": "backend/resources/views/livewire/refund-payouts/recipient.blade.php",
+      "sha256": "7418aa2da0533f50914156a90c61f820b81ec43d872ecf576830e81e083372de",
+      "bytes": 609
+    },
+    {
+      "path": "backend/resources/views/livewire/refund-payouts/show.blade.php",
+      "sha256": "b04340b84ce4cb1e54275c7a053f860eb2c8a39f8437bc39249b7455fed4db21",
+      "bytes": 4132
+    },
+    {
+      "path": "backend/resources/views/livewire/return-financial-resolutions/index.blade.php",
+      "sha256": "f29dcd5ff00c5f155802f842c582660885a088b87f54b91d91a20f4ccaea605d",
+      "bytes": 2345
+    },
+    {
+      "path": "backend/resources/views/livewire/return-financial-resolutions/registration-form.blade.php",
+      "sha256": "323f06008adf738fe603eb4e7c8c70888d3dc70f3802d2a6d435c00817e367e9",
+      "bytes": 1979
+    },
+    {
+      "path": "backend/resources/views/livewire/return-financial-resolutions/review-form.blade.php",
+      "sha256": "18d11ca78b113baf5f7988dfd42a17bebeec507aed9a995ce6a97f8b16428ed3",
+      "bytes": 7881
+    },
+    {
+      "path": "backend/resources/views/livewire/return-financial-resolutions/sale-link.blade.php",
+      "sha256": "251d4799863b59d7b06764778293684030a861855b472567980352ce92b4fc8f",
+      "bytes": 896
+    },
+    {
+      "path": "backend/resources/views/livewire/return-financial-resolutions/show.blade.php",
+      "sha256": "8c310d2fec6f47da75a48ec060677ff569fce4385e81cede0202989e4d9e0d5a",
+      "bytes": 6390
+    },
+    {
+      "path": "backend/app/Http/Controllers/Api/V1/Payments/RefundsController.php",
+      "sha256": "8fd6f8831db12db5675bd026b235e62c4048cc2569b27816e159e3849b64e835",
+      "bytes": 6306
+    },
+    {
+      "path": "backend/app/Modules/Payments/Corrections/Actions/PostSettlementCorrection.php",
+      "sha256": "72f868f9c94cf6f81b361f2df8418624fb642f68fd336502cc39a1052c14dd54",
+      "bytes": 9148
+    },
+    {
+      "path": "backend/app/Modules/Payments/Corrections/Queries/SettlementCorrectionQuery.php",
+      "sha256": "34a960efbb8118ccf6075f26a238bb772b151305380ac0e8e2872c1b71e1dec8",
+      "bytes": 17591
+    },
+    {
+      "path": "backend/app/Modules/Payments/Corrections/Services/EffectiveReceiptState.php",
+      "sha256": "e409a9f20345d945fa7d40f317f688ba3a33324e3c370bb35e74139b09990658",
+      "bytes": 3124
+    },
+    {
+      "path": "backend/app/Modules/Payments/Corrections/Services/ReceiptCreationState.php",
+      "sha256": "02e61f165b794d60bda92d6d8dc76af05abe63fd48c46ad2a9496e85b844982a",
+      "bytes": 2771
+    },
+    {
+      "path": "backend/app/Modules/Payments/Refunds/Data/CurrentRefundClaim.php",
+      "sha256": "48f79d52761822f27a5da123b60dd4b0943812da7f931192c8b72bc3ca712f01",
+      "bytes": 2273
+    },
+    {
+      "path": "backend/app/Modules/Payments/Refunds/Services/CashProjectionHistory.php",
+      "sha256": "aee49e1b6baa75f1fdaa23285da4a755f00e01fed44a0487a16b43bf8d3869d4",
+      "bytes": 5634
+    },
+    {
+      "path": "backend/app/Modules/Payments/Refunds/Services/LegacyReturnOpening.php",
+      "sha256": "8f7a49d7c9b8b9723a85bf36118b4f07e85a08ed01f35611059237a4f61c3854",
+      "bytes": 18748
+    },
+    {
+      "path": "backend/app/Modules/Payments/Refunds/Services/PrepareReturnResolutionFacts.php",
+      "sha256": "f9993e9829efec97049b7c886e572841307f8de88172daad08fd71f8984d7b22",
+      "bytes": 6700
+    },
+    {
+      "path": "backend/app/Modules/Payments/Refunds/Services/RefundObligationState.php",
+      "sha256": "31fd3e438c48010e536a56ef33deeef890054fae80529ab7e0ed1411b282b775",
+      "bytes": 9875
+    },
+    {
+      "path": "backend/app/Modules/Payments/Refunds/Services/RefundPreviewPresentation.php",
+      "sha256": "5645e0d43fab05b0ccf698d3f2245e54053f518e137693aa4da089061fb2983e",
+      "bytes": 6172
+    },
+    {
+      "path": "backend/app/Modules/Payments/Refunds/Services/RefundQuantityPresentation.php",
+      "sha256": "b3dac0b3d7bf69eac190ef324a7458f3a203f747972711bb8f118c249154b580",
+      "bytes": 2341
+    },
+    {
+      "path": "backend/app/Modules/Payments/Refunds/Services/ReturnApprovalEvidence.php",
+      "sha256": "d8c78207cb340b20544925475d698da3623b24a738407868998009d6c6cb25e1",
+      "bytes": 3796
+    },
+    {
+      "path": "backend/app/Modules/Sales/Queries/SaleQuery.php",
+      "sha256": "d1d0ef5133511bf48e566a2cc9e9294b19cf08176ecd6a86df8b886e07d48ae4",
+      "bytes": 5824
+    },
+    {
+      "path": "backend/app/Modules/Sales/Resources/SaleResource.php",
+      "sha256": "82106345797dccea00b08b49fcaf936e3d609c24fe4c11c44aabde78b819e28a",
+      "bytes": 7224
+    },
+    {
+      "path": "backend/app/Providers/PaymentsServiceProvider.php",
+      "sha256": "bb1e76378dd36b0ed3d8a658fa95d7d8e008bc9cef6aba8c946cc97a3ef73240",
+      "bytes": 3494
+    },
+    {
+      "path": "backend/resources/views/components/crm/navigation.blade.php",
+      "sha256": "263725b338f0f42c36921b3a89b657da21d1243e078f226af400313e5f66ba4f",
+      "bytes": 9802
+    },
+    {
+      "path": "backend/resources/views/livewire/sales/show.blade.php",
+      "sha256": "16609ae3ca51ba9003df879674beb9599b2ff6b0e7c59dd544dc783869a304c2",
+      "bytes": 9121
+    },
+    {
+      "path": "backend/resources/views/livewire/settlement-corrections/state.blade.php",
+      "sha256": "f4eb3f31ce7ef571d3b3280663cba9240f5efc736f84f6561898145e64b65b4a",
+      "bytes": 3538
+    },
+    {
+      "path": "backend/routes/payments-api.php",
+      "sha256": "4f6b92ff6f51fb87bc0a538e93117f9200aabf0e9438cbc1ce7e4ef40f67ea73",
+      "bytes": 7177
+    },
+    {
+      "path": "backend/routes/payments-crm.php",
+      "sha256": "23141a6f919d150b786df5dceec43bee1394aac4ab4d0394cf955027906c3c5c",
+      "bytes": 3919
+    },
+    {
+      "path": "backend/tests/Browser/Payments/RefundsTest.php",
+      "sha256": "f8ee41b93cc0c38cfead7d738d3cf91ede3f3b106f06ee1959c562f0a5f128a5",
+      "bytes": 15534
+    },
+    {
+      "path": "backend/tests/Feature/Payments/Refunds/ApiTest.php",
+      "sha256": "8121333cb9173ba176a12397328b1516106ee91ae7c12fefc44a7ff3315c4a6f",
+      "bytes": 13091
+    },
+    {
+      "path": "backend/tests/Feature/Payments/Refunds/ApprovalEvidenceTest.php",
+      "sha256": "7da0ea3231622491791aa6e0dd0e22c4683bae34a9bb76f18086cb829fb2cf2a",
+      "bytes": 7152
+    },
+    {
+      "path": "backend/tests/Feature/Payments/Refunds/NotificationsTest.php",
+      "sha256": "3e47ff6be0aeaaa8c4974e12c772dcba0fb7f260fdd283102e4635693eebb8f7",
+      "bytes": 13677
+    },
+    {
+      "path": "backend/tests/Feature/Payments/Refunds/PreparationTest.php",
+      "sha256": "9a7279b90a2e4ffccb353151ec533c3c43fee61809b3ef228da6e2cf0bfa2609",
+      "bytes": 8608
+    },
+    {
+      "path": "backend/tests/Feature/Payments/Refunds/PreviewPresentationTest.php",
+      "sha256": "d56b51bca03e376cbf3ed6864dd5b80847515d94690484987ac20753191d2714",
+      "bytes": 10881
+    },
+    {
+      "path": "backend/tests/Feature/Payments/Refunds/QuantityPresentationTest.php",
+      "sha256": "9cd08ac134abfb5aa4c3c25149bdd65ef3374dda3c26109f41aff5d98c05eae2",
+      "bytes": 9839
+    },
+    {
+      "path": "backend/tests/Feature/Payments/Refunds/QueryTest.php",
+      "sha256": "545a91822caa330ff013424b5f8388a185c2636120dfe358f6a5db12d6b151cd",
+      "bytes": 7668
+    },
+    {
+      "path": "backend/tests/Feature/Payments/Refunds/RefundsApiTestCase.php",
+      "sha256": "92d5d5fc3f51dd391afbba2dcea4f95b9fb5b844bddb89d82e68b19008077468",
+      "bytes": 2289
+    },
+    {
+      "path": "backend/tests/Feature/Payments/Refunds/UiTest.php",
+      "sha256": "9cbb68525d483a87729d5ca5fe3fc110e07df17f3d61dbe1ebdc66e80fec6d29",
+      "bytes": 9999
+    },
+    {
+      "path": "backend/tests/Support/Payments/CoreRefundSurfaceFixture.php",
+      "sha256": "882d98f744e56575e9b73aab4d2dbdda2a7ebb342326935e0df81ee0b46c25be",
+      "bytes": 2197
+    },
+    {
+      "path": "backend/tests/Unit/Payments/Refunds/CoreSurfaceIsolationTest.php",
+      "sha256": "a66f99d557006751c8e5180525a736068aa75be3453db99d2c92f92a4d9512a1",
+      "bytes": 1281
+    }
+  ],
+  "runs": [
+    {
+      "path": "backend/storage/logs/b14-b16-preparation-junit.xml",
+      "sha256": "516d83036166ac5690583578bad4ad17d0a8f53846931c9fa9dd4bd2e22f8658",
+      "bytes": 8137,
+      "summary": {
+        "tests": "7",
+        "assertions": "5",
+        "failures": "2",
+        "errors": "3",
+        "skipped": "0",
+        "time": "13.533925"
+      },
+      "cases": [
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreparationTest::test_known_payment_uses_verified_source_and_observed_account_without_allocating_old_debt_collections",
+          "status": "error",
+          "assertions": 1
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreparationTest::test_expected_payment_version_is_not_taken_from_confirmation_or_silently_refreshed",
+          "status": "passed",
+          "assertions": 1
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreparationTest::test_expected_account_version_must_match_current_observation",
+          "status": "passed",
+          "assertions": 1
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreparationTest::test_legacy_paid_only_evidence_does_not_invent_an_opening_allocation",
+          "status": "error",
+          "assertions": 0
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreparationTest::test_legacy_debt_cancellation_proves_opening_command_and_freezes_evidence_identity",
+          "status": "error",
+          "assertions": 0
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreparationTest::test_legacy_cancellation_requires_typed_opening_instead_of_using_current_debt_as_evidence",
+          "status": "failed",
+          "assertions": 1
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreparationTest::test_persisted_opening_result_corruption_is_rejected_without_writes",
+          "status": "failed",
+          "assertions": 1
+        }
+      ],
+      "label": "preparation"
+    },
+    {
+      "path": "backend/storage/logs/b14-b16-preparation-normalized-junit.xml",
+      "sha256": "c2fa71c234959528d2b284906812a0a45104337a49215d6da226cd2b9a4d9b78",
+      "bytes": 2902,
+      "summary": {
+        "tests": "7",
+        "assertions": "22",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "13.843378"
+      },
+      "cases": [
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreparationTest::test_known_payment_uses_verified_source_and_observed_account_without_allocating_old_debt_collections",
+          "status": "passed",
+          "assertions": 5
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreparationTest::test_expected_payment_version_is_not_taken_from_confirmation_or_silently_refreshed",
+          "status": "passed",
+          "assertions": 1
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreparationTest::test_expected_account_version_must_match_current_observation",
+          "status": "passed",
+          "assertions": 1
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreparationTest::test_legacy_paid_only_evidence_does_not_invent_an_opening_allocation",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreparationTest::test_legacy_debt_cancellation_proves_opening_command_and_freezes_evidence_identity",
+          "status": "passed",
+          "assertions": 9
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreparationTest::test_legacy_cancellation_requires_typed_opening_instead_of_using_current_debt_as_evidence",
+          "status": "passed",
+          "assertions": 1
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreparationTest::test_persisted_opening_result_corruption_is_rejected_without_writes",
+          "status": "passed",
+          "assertions": 3
+        }
+      ],
+      "label": "preparation-normalized"
+    },
+    {
+      "path": "backend/storage/logs/b14-b16-approval-evidence-junit.xml",
+      "sha256": "b6d673d24ad80137f74dc26b066f16e869feb4afd633ab02ad2b532d22acf159",
+      "bytes": 1492,
+      "summary": {
+        "tests": "3",
+        "assertions": "14",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "14.714200"
+      },
+      "cases": [
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApprovalEvidenceTest::test_receipt_evidence_proves_current_revision_and_discovers_all_historical_accounts",
+          "status": "passed",
+          "assertions": 8
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApprovalEvidenceTest::test_evidence_from_another_customer_is_rejected_even_with_a_real_posted_receipt",
+          "status": "passed",
+          "assertions": 3
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApprovalEvidenceTest::test_corrupted_posted_correction_claim_cannot_be_used_as_receipt_evidence",
+          "status": "passed",
+          "assertions": 3
+        }
+      ],
+      "label": "approval-evidence"
+    },
+    {
+      "path": "backend/storage/logs/b14-b16-approval-evidence-scoped-junit.xml",
+      "sha256": "9835e4272aa67747f4a72789f27b07a9c58bbf568ead4dbb530e7792eb051deb",
+      "bytes": 1879,
+      "summary": {
+        "tests": "4",
+        "assertions": "17",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "14.036960"
+      },
+      "cases": [
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApprovalEvidenceTest::test_receipt_evidence_proves_current_revision_and_discovers_all_historical_accounts",
+          "status": "passed",
+          "assertions": 8
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApprovalEvidenceTest::test_evidence_from_another_customer_is_rejected_even_with_a_real_posted_receipt",
+          "status": "passed",
+          "assertions": 3
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApprovalEvidenceTest::test_corrupted_posted_correction_claim_cannot_be_used_as_receipt_evidence",
+          "status": "passed",
+          "assertions": 3
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApprovalEvidenceTest::test_evidence_receipt_at_another_site_is_rejected_before_loading_its_financial_graph",
+          "status": "passed",
+          "assertions": 3
+        }
+      ],
+      "label": "approval-evidence-scoped"
+    },
+    {
+      "path": "backend/storage/logs/b14-b16-adapter-captured-evidence-junit.xml",
+      "sha256": "0395fcd39c55054d317ae4f78f3dad7bb8b1511b5b55d89f2a44a0f1f9b33f44",
+      "bytes": 52886,
+      "summary": {
+        "tests": "12",
+        "assertions": "1",
+        "failures": "0",
+        "errors": "12",
+        "skipped": "0",
+        "time": "22.020065"
+      },
+      "cases": [
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreparationTest::test_known_payment_uses_verified_source_and_observed_account_without_allocating_old_debt_collections",
+          "status": "error",
+          "assertions": 1
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreparationTest::test_expected_payment_version_is_not_taken_from_confirmation_or_silently_refreshed",
+          "status": "error",
+          "assertions": 0
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreparationTest::test_expected_account_version_must_match_current_observation",
+          "status": "error",
+          "assertions": 0
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreparationTest::test_legacy_paid_only_evidence_does_not_invent_an_opening_allocation",
+          "status": "error",
+          "assertions": 0
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreparationTest::test_legacy_debt_cancellation_proves_opening_command_and_freezes_evidence_identity",
+          "status": "error",
+          "assertions": 0
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreparationTest::test_legacy_cancellation_requires_typed_opening_instead_of_using_current_debt_as_evidence",
+          "status": "error",
+          "assertions": 0
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreparationTest::test_persisted_opening_result_corruption_is_rejected_without_writes",
+          "status": "error",
+          "assertions": 0
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApprovalEvidenceTest::test_receipt_evidence_proves_current_revision_and_discovers_all_historical_accounts",
+          "status": "error",
+          "assertions": 0
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApprovalEvidenceTest::test_evidence_from_another_customer_is_rejected_even_with_a_real_posted_receipt",
+          "status": "error",
+          "assertions": 0
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApprovalEvidenceTest::test_captured_evidence_reproves_its_original_revision_after_a_later_approved_correction",
+          "status": "error",
+          "assertions": 0
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApprovalEvidenceTest::test_corrupted_posted_correction_claim_cannot_be_used_as_receipt_evidence",
+          "status": "error",
+          "assertions": 0
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApprovalEvidenceTest::test_evidence_receipt_at_another_site_is_rejected_before_loading_its_financial_graph",
+          "status": "error",
+          "assertions": 0
+        }
+      ],
+      "label": "adapter-captured-evidence"
+    },
+    {
+      "path": "backend/storage/logs/b14-b16-adapter-sourceproof-integrated-junit.xml",
+      "sha256": "e2dbed45295f4d5b85487ddf6a8ca5ff3ac006e45f691330e634c3b92d89e8c0",
+      "bytes": 5265,
+      "summary": {
+        "tests": "12",
+        "assertions": "44",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "23.806018"
+      },
+      "cases": [
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreparationTest::test_known_payment_uses_verified_source_and_observed_account_without_allocating_old_debt_collections",
+          "status": "passed",
+          "assertions": 5
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreparationTest::test_expected_payment_version_is_not_taken_from_confirmation_or_silently_refreshed",
+          "status": "passed",
+          "assertions": 1
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreparationTest::test_expected_account_version_must_match_current_observation",
+          "status": "passed",
+          "assertions": 1
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreparationTest::test_legacy_paid_only_evidence_does_not_invent_an_opening_allocation",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreparationTest::test_legacy_debt_cancellation_proves_opening_command_and_freezes_evidence_identity",
+          "status": "passed",
+          "assertions": 9
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreparationTest::test_legacy_cancellation_requires_typed_opening_instead_of_using_current_debt_as_evidence",
+          "status": "passed",
+          "assertions": 1
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreparationTest::test_persisted_opening_result_corruption_is_rejected_without_writes",
+          "status": "passed",
+          "assertions": 3
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApprovalEvidenceTest::test_receipt_evidence_proves_current_revision_and_discovers_all_historical_accounts",
+          "status": "passed",
+          "assertions": 7
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApprovalEvidenceTest::test_evidence_from_another_customer_is_rejected_even_with_a_real_posted_receipt",
+          "status": "passed",
+          "assertions": 3
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApprovalEvidenceTest::test_captured_evidence_reproves_its_original_revision_after_a_later_approved_correction",
+          "status": "passed",
+          "assertions": 6
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApprovalEvidenceTest::test_corrupted_posted_correction_claim_cannot_be_used_as_receipt_evidence",
+          "status": "passed",
+          "assertions": 3
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApprovalEvidenceTest::test_evidence_receipt_at_another_site_is_rejected_before_loading_its_financial_graph",
+          "status": "passed",
+          "assertions": 3
+        }
+      ],
+      "label": "adapter-sourceproof-integrated"
+    },
+    {
+      "path": "backend/storage/logs/b14-b16-preview-privacy-junit.xml",
+      "sha256": "63afd89c6624404b14a826abc11d956fb4c24c956954ff9a3d19894dd04f144f",
+      "bytes": 1585,
+      "summary": {
+        "tests": "3",
+        "assertions": "29",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "14.688833"
+      },
+      "cases": [
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreviewPresentationTest::test_resolution_uses_explicit_fields_and_rechecks_customer_and_sale_permissions_on_the_same_actor",
+          "status": "passed",
+          "assertions": 16
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreviewPresentationTest::test_anonymous_reference_without_an_account_is_still_sensitive_after_profile_read_revocation",
+          "status": "passed",
+          "assertions": 4
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreviewPresentationTest::test_intent_never_exposes_private_cash_or_plan_fields_even_with_cash_read_and_redacts_recipient_on_revoke",
+          "status": "passed",
+          "assertions": 9
+        }
+      ],
+      "label": "preview-privacy"
+    },
+    {
+      "path": "backend/storage/logs/b14-b16-notifications-real-junit.xml",
+      "sha256": "018653ea76c422466042caa061d1025e0c79b610f990684688682a3ceada4102",
+      "bytes": 3399,
+      "summary": {
+        "tests": "8",
+        "assertions": "57",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "47.554320"
+      },
+      "cases": [
+        {
+          "id": "Tests.Feature.Payments.Refunds.NotificationsTest::test_refund_types_register_only_in_full_and_core_resolution_causes_no_financial_sql",
+          "status": "passed",
+          "assertions": 8
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.NotificationsTest::test_auto_registered_request_notifies_current_site_approvers_without_financial_payload",
+          "status": "passed",
+          "assertions": 13
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.NotificationsTest::test_approval_remains_visible_to_creator_with_current_read_access_and_stops_the_request_reminder",
+          "status": "passed",
+          "assertions": 6
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.NotificationsTest::test_available_identity_remains_creation_version_after_reservation_and_replay_preserves_recipients",
+          "status": "passed",
+          "assertions": 11
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.NotificationsTest::test_b15_positive_obligation_produces_the_same_typed_available_event_without_rewriting_b15_history",
+          "status": "passed",
+          "assertions": 4
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.NotificationsTest::test_revoked_site_or_payment_right_blocks_dispatch_and_wrong_reference_never_resolves",
+          "status": "passed",
+          "assertions": 7
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.NotificationsTest::test_available_insert_fault_rolls_back_real_approval_money_history_and_outbox_then_same_key_can_retry",
+          "status": "passed",
+          "assertions": 7
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.NotificationsTest::test_producer_requires_its_owning_real_transaction",
+          "status": "passed",
+          "assertions": 1
+        }
+      ],
+      "label": "notifications-real"
+    },
+    {
+      "path": "backend/storage/logs/b14-b16-api-initial-junit.xml",
+      "sha256": "33b27da4bfd96d8e199fd399db94d04457a08f5fa3f67640364ee456cad8d34e",
+      "bytes": 3709,
+      "summary": {
+        "tests": "8",
+        "assertions": "58",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "29.073435"
+      },
+      "cases": [
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApiTest::test_actual_return_approval_reservation_and_partial_cash_confirmation_have_current_resources_and_immutable_replay",
+          "status": "passed",
+          "assertions": 35
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApiTest::test_strict_http_approval_adapter_rejects_path_claims_and_untrusted_facts_without_writes with data set \"matching path identity\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApiTest::test_strict_http_approval_adapter_rejects_path_claims_and_untrusted_facts_without_writes with data set \"forged balance\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApiTest::test_strict_http_approval_adapter_rejects_path_claims_and_untrusted_facts_without_writes with data set \"number money\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApiTest::test_strict_http_approval_adapter_rejects_path_claims_and_untrusted_facts_without_writes with data set \"string version\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApiTest::test_strict_http_approval_adapter_rejects_path_claims_and_untrusted_facts_without_writes with data set \"string schema\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApiTest::test_strict_http_approval_adapter_rejects_path_claims_and_untrusted_facts_without_writes with data set \"preview token on preview\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApiTest::test_payments_read_does_not_grant_customer_account_or_cash_details_and_same_customer_at_another_site_cannot_read",
+          "status": "passed",
+          "assertions": 11
+        }
+      ],
+      "label": "api-initial"
+    },
+    {
+      "path": "backend/storage/logs/b14-b16-ui-initial-junit.xml",
+      "sha256": "fdf0906573b92a3089324842d8505db6712b70bb3e32022e5be8f2d9ddfa546d",
+      "bytes": 42706,
+      "summary": {
+        "tests": "5",
+        "assertions": "41",
+        "failures": "1",
+        "errors": "0",
+        "skipped": "0",
+        "time": "68.350661"
+      },
+      "cases": [
+        {
+          "id": "Tests.Feature.Payments.Refunds.UiTest::test_all_current_read_and_command_pages_render_without_materializing_or_repeating_financial_writes",
+          "status": "failed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.UiTest::test_livewire_approval_then_persistent_intent_then_partial_confirmation_use_real_commands",
+          "status": "passed",
+          "assertions": 14
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.UiTest::test_stale_approval_keeps_factual_inputs_and_requires_explicit_fresh_review",
+          "status": "passed",
+          "assertions": 8
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.UiTest::test_lost_committed_intent_response_is_resolved_by_original_key_after_write_revocation",
+          "status": "passed",
+          "assertions": 10
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.UiTest::test_uncertain_unsent_intent_cannot_be_dropped_or_resubmitted_after_changing_site",
+          "status": "passed",
+          "assertions": 7
+        }
+      ],
+      "label": "ui-initial"
+    },
+    {
+      "path": "backend/storage/logs/b14-b16-ui-readviews-fixed-junit.xml",
+      "sha256": "b34270990935016456c68f2734a305a8717e4188a59209d7375848704ced2f3e",
+      "bytes": 680,
+      "summary": {
+        "tests": "1",
+        "assertions": "21",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "18.205907"
+      },
+      "cases": [
+        {
+          "id": "Tests.Feature.Payments.Refunds.UiTest::test_all_current_read_and_command_pages_render_without_materializing_or_repeating_financial_writes",
+          "status": "passed",
+          "assertions": 21
+        }
+      ],
+      "label": "ui-readviews-fixed"
+    },
+    {
+      "path": "backend/storage/logs/b14-b16-api-ui-integrated-junit.xml",
+      "sha256": "29fc85294541e6a24808ca86689e829b65df1e1f67064fa2edebffe25418cea1",
+      "bytes": 7661,
+      "summary": {
+        "tests": "17",
+        "assertions": "160",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "93.118350"
+      },
+      "cases": [
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApiTest::test_actual_return_approval_reservation_and_partial_cash_confirmation_have_current_resources_and_immutable_replay",
+          "status": "passed",
+          "assertions": 35
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApiTest::test_strict_http_approval_adapter_rejects_path_claims_and_untrusted_facts_without_writes with data set \"matching path identity\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApiTest::test_strict_http_approval_adapter_rejects_path_claims_and_untrusted_facts_without_writes with data set \"forged balance\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApiTest::test_strict_http_approval_adapter_rejects_path_claims_and_untrusted_facts_without_writes with data set \"number money\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApiTest::test_strict_http_approval_adapter_rejects_path_claims_and_untrusted_facts_without_writes with data set \"string version\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApiTest::test_strict_http_approval_adapter_rejects_path_claims_and_untrusted_facts_without_writes with data set \"string schema\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApiTest::test_strict_http_approval_adapter_rejects_path_claims_and_untrusted_facts_without_writes with data set \"preview token on preview\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApiTest::test_payments_read_does_not_grant_customer_account_or_cash_details_and_same_customer_at_another_site_cannot_read",
+          "status": "passed",
+          "assertions": 11
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApiTest::test_cancel_requires_physical_non_delivery_releases_reservation_once_and_blocks_later_confirmation",
+          "status": "passed",
+          "assertions": 14
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApiTest::test_intervening_real_collection_makes_approval_preview_stale_without_persisting_a_claim_or_decision",
+          "status": "passed",
+          "assertions": 8
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApiTest::test_b15_receipt_and_sale_show_current_partial_payout_without_mutating_original_creation_proof",
+          "status": "passed",
+          "assertions": 13
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.UiTest::test_all_current_read_and_command_pages_render_without_materializing_or_repeating_financial_writes",
+          "status": "passed",
+          "assertions": 20
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.UiTest::test_livewire_approval_then_persistent_intent_then_partial_confirmation_use_real_commands",
+          "status": "passed",
+          "assertions": 14
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.UiTest::test_stale_approval_keeps_factual_inputs_and_requires_explicit_fresh_review",
+          "status": "passed",
+          "assertions": 8
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.UiTest::test_lost_committed_intent_response_is_resolved_by_original_key_after_write_revocation",
+          "status": "passed",
+          "assertions": 10
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.UiTest::test_uncertain_unsent_intent_cannot_be_dropped_or_resubmitted_after_changing_site",
+          "status": "passed",
+          "assertions": 7
+        },
+        {
+          "id": "Tests.Unit.Payments.Refunds.CoreSurfaceIsolationTest::test_real_core_boot_has_no_refund_routes_notifications_or_financial_queries_even_on_direct_query_calls",
+          "status": "passed",
+          "assertions": 8
+        }
+      ],
+      "label": "api-ui-integrated"
+    },
+    {
+      "path": "backend/storage/logs/b14-b16-sale-query-current-junit.xml",
+      "sha256": "44c07fdbc642ad3f733dd844ffc4d1babd9366de63287fdff4898f9898462dde",
+      "bytes": 1821,
+      "summary": {
+        "tests": "4",
+        "assertions": "32",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "38.782945"
+      },
+      "cases": [
+        {
+          "id": "Tests.Feature.Payments.Refunds.QueryTest::test_sale_readiness_exposes_cash_return_and_void_but_price_stays_stock_only_and_runtime_disable_blocks_new_writes",
+          "status": "passed",
+          "assertions": 8
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.QueryTest::test_sale_return_history_uses_current_financial_status_and_keeps_original_checkout_snapshot",
+          "status": "passed",
+          "assertions": 11
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.QueryTest::test_cash_void_registration_context_and_original_sale_link_are_read_only_and_use_fixed_void_source",
+          "status": "passed",
+          "assertions": 5
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.QueryTest::test_foreign_scope_is_rejected_before_private_source_proof_and_bounded_history_does_not_hide_exact_intent_payout",
+          "status": "passed",
+          "assertions": 8
+        }
+      ],
+      "label": "sale-query-current"
+    },
+    {
+      "path": "backend/storage/logs/b14-b16-quantity-evidence-actors-junit.xml",
+      "sha256": "656c8b8cd94386d2064fd45490125e84df6fbcfd2487859fa7a88d1f831b0c71",
+      "bytes": 19446,
+      "summary": {
+        "tests": "6",
+        "assertions": "54",
+        "failures": "1",
+        "errors": "1",
+        "skipped": "0",
+        "time": "53.626630"
+      },
+      "cases": [
+        {
+          "id": "Tests.Feature.Payments.Refunds.QuantityPresentationTest::test_fractional_source_quantity_is_exact_in_safe_http_preview_and_livewire_review_without_writes",
+          "status": "passed",
+          "assertions": 15
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.QuantityPresentationTest::test_later_real_return_changes_pending_preview_but_does_not_rewrite_approved_quantity_prefix",
+          "status": "failed",
+          "assertions": 9
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.QuantityPresentationTest::test_selected_evidence_and_exact_creator_approver_cashier_are_traceable_and_current_permissions_redact_whole_sensitive_lists",
+          "status": "error",
+          "assertions": 0
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreviewPresentationTest::test_resolution_uses_explicit_fields_and_rechecks_customer_and_sale_permissions_on_the_same_actor",
+          "status": "passed",
+          "assertions": 17
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreviewPresentationTest::test_anonymous_reference_without_an_account_is_still_sensitive_after_profile_read_revocation",
+          "status": "passed",
+          "assertions": 4
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreviewPresentationTest::test_intent_never_exposes_private_cash_or_plan_fields_even_with_cash_read_and_redacts_recipient_on_revoke",
+          "status": "passed",
+          "assertions": 9
+        }
+      ],
+      "label": "quantity-evidence-actors"
+    },
+    {
+      "path": "backend/storage/logs/b14-b16-quantity-evidence-actors-dom-junit.xml",
+      "sha256": "242cd265d15bc3d9d15ea6d789053fe2cfaacfca489385de83d4b378a6fe57e2",
+      "bytes": 3284,
+      "summary": {
+        "tests": "6",
+        "assertions": "128",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "41.204248"
+      },
+      "cases": [
+        {
+          "id": "Tests.Feature.Payments.Refunds.QuantityPresentationTest::test_fractional_source_quantity_is_exact_in_safe_http_preview_and_livewire_review_without_writes",
+          "status": "passed",
+          "assertions": 15
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.QuantityPresentationTest::test_later_real_return_changes_pending_preview_but_does_not_rewrite_approved_quantity_prefix",
+          "status": "passed",
+          "assertions": 17
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.QuantityPresentationTest::test_selected_evidence_and_exact_creator_approver_cashier_are_traceable_and_current_permissions_redact_whole_sensitive_lists",
+          "status": "passed",
+          "assertions": 66
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreviewPresentationTest::test_resolution_uses_explicit_fields_and_rechecks_customer_and_sale_permissions_on_the_same_actor",
+          "status": "passed",
+          "assertions": 17
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreviewPresentationTest::test_anonymous_reference_without_an_account_is_still_sensitive_after_profile_read_revocation",
+          "status": "passed",
+          "assertions": 4
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreviewPresentationTest::test_intent_never_exposes_private_cash_or_plan_fields_even_with_cash_read_and_redacts_recipient_on_revoke",
+          "status": "passed",
+          "assertions": 9
+        }
+      ],
+      "label": "quantity-evidence-actors-dom"
+    },
+    {
+      "path": "backend/storage/logs/b14-b16-api-ui-final-quantity-actors-junit.xml",
+      "sha256": "06563ffe4c5a086b9891541c5bc21dfab1520304752039ecd85a67be24e7d729",
+      "bytes": 12516,
+      "summary": {
+        "tests": "27",
+        "assertions": "321",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "136.044585"
+      },
+      "cases": [
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApiTest::test_actual_return_approval_reservation_and_partial_cash_confirmation_have_current_resources_and_immutable_replay",
+          "status": "passed",
+          "assertions": 35
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApiTest::test_strict_http_approval_adapter_rejects_path_claims_and_untrusted_facts_without_writes with data set \"matching path identity\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApiTest::test_strict_http_approval_adapter_rejects_path_claims_and_untrusted_facts_without_writes with data set \"forged balance\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApiTest::test_strict_http_approval_adapter_rejects_path_claims_and_untrusted_facts_without_writes with data set \"number money\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApiTest::test_strict_http_approval_adapter_rejects_path_claims_and_untrusted_facts_without_writes with data set \"string version\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApiTest::test_strict_http_approval_adapter_rejects_path_claims_and_untrusted_facts_without_writes with data set \"string schema\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApiTest::test_strict_http_approval_adapter_rejects_path_claims_and_untrusted_facts_without_writes with data set \"preview token on preview\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApiTest::test_payments_read_does_not_grant_customer_account_or_cash_details_and_same_customer_at_another_site_cannot_read",
+          "status": "passed",
+          "assertions": 13
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApiTest::test_cancel_requires_physical_non_delivery_releases_reservation_once_and_blocks_later_confirmation",
+          "status": "passed",
+          "assertions": 14
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApiTest::test_intervening_real_collection_makes_approval_preview_stale_without_persisting_a_claim_or_decision",
+          "status": "passed",
+          "assertions": 8
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApiTest::test_b15_receipt_and_sale_show_current_partial_payout_without_mutating_original_creation_proof",
+          "status": "passed",
+          "assertions": 13
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.UiTest::test_all_current_read_and_command_pages_render_without_materializing_or_repeating_financial_writes",
+          "status": "passed",
+          "assertions": 20
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.UiTest::test_livewire_approval_then_persistent_intent_then_partial_confirmation_use_real_commands",
+          "status": "passed",
+          "assertions": 14
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.UiTest::test_stale_approval_keeps_factual_inputs_and_requires_explicit_fresh_review",
+          "status": "passed",
+          "assertions": 8
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.UiTest::test_lost_committed_intent_response_is_resolved_by_original_key_after_write_revocation",
+          "status": "passed",
+          "assertions": 10
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.UiTest::test_uncertain_unsent_intent_cannot_be_dropped_or_resubmitted_after_changing_site",
+          "status": "passed",
+          "assertions": 7
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.QueryTest::test_sale_readiness_exposes_cash_return_and_void_but_price_stays_stock_only_and_runtime_disable_blocks_new_writes",
+          "status": "passed",
+          "assertions": 7
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.QueryTest::test_sale_return_history_uses_current_financial_status_and_keeps_original_checkout_snapshot",
+          "status": "passed",
+          "assertions": 11
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.QueryTest::test_cash_void_registration_context_and_original_sale_link_are_read_only_and_use_fixed_void_source",
+          "status": "passed",
+          "assertions": 6
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.QueryTest::test_foreign_scope_is_rejected_before_private_source_proof_and_bounded_history_does_not_hide_exact_intent_payout",
+          "status": "passed",
+          "assertions": 8
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.QuantityPresentationTest::test_fractional_source_quantity_is_exact_in_safe_http_preview_and_livewire_review_without_writes",
+          "status": "passed",
+          "assertions": 14
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.QuantityPresentationTest::test_later_real_return_changes_pending_preview_but_does_not_rewrite_approved_quantity_prefix",
+          "status": "passed",
+          "assertions": 17
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.QuantityPresentationTest::test_selected_evidence_and_exact_creator_approver_cashier_are_traceable_and_current_permissions_redact_whole_sensitive_lists",
+          "status": "passed",
+          "assertions": 66
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreviewPresentationTest::test_resolution_uses_explicit_fields_and_rechecks_customer_and_sale_permissions_on_the_same_actor",
+          "status": "passed",
+          "assertions": 17
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreviewPresentationTest::test_anonymous_reference_without_an_account_is_still_sensitive_after_profile_read_revocation",
+          "status": "passed",
+          "assertions": 4
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreviewPresentationTest::test_intent_never_exposes_private_cash_or_plan_fields_even_with_cash_read_and_redacts_recipient_on_revoke",
+          "status": "passed",
+          "assertions": 9
+        },
+        {
+          "id": "Tests.Unit.Payments.Refunds.CoreSurfaceIsolationTest::test_real_core_boot_has_no_refund_routes_notifications_or_financial_queries_even_on_direct_query_calls",
+          "status": "passed",
+          "assertions": 8
+        }
+      ],
+      "label": "api-ui-final-quantity-actors"
+    },
+    {
+      "path": "backend/storage/logs/b14-b16-native-targeted-junit.xml",
+      "sha256": "c12d32512079dcb83457a6c74ab5c10f173b109d1a61ceb02892e16ec011c050",
+      "bytes": 2165,
+      "summary": {
+        "tests": "2",
+        "assertions": "68",
+        "failures": "1",
+        "errors": "0",
+        "skipped": "0",
+        "time": "54.741152"
+      },
+      "cases": [
+        {
+          "id": "Tests.Browser.Payments.RefundsTest::test_native_return_approval_saved_intent_and_partial_handover_show_actual_cash_on_desktop_and_768_by_1024",
+          "status": "passed",
+          "assertions": 49
+        },
+        {
+          "id": "Tests.Browser.Payments.RefundsTest::test_native_lost_intent_response_keeps_original_request_and_read_only_lookup_then_cancellation_records_no_cash",
+          "status": "failed",
+          "assertions": 19
+        }
+      ],
+      "label": "native-targeted",
+      "test_source_at_run": {
+        "path": "backend/tests/Browser/Payments/RefundsTest.php",
+        "sha256": "64016aaee0684cd944d2936aa09fd8373d9c85148480454d7bd6f19f1567c953"
+      }
+    },
+    {
+      "path": "backend/storage/logs/b14-b16-native-loss-cancel-fresh-baseline-junit.xml",
+      "sha256": "94dd7eb13eea4eb6276e61d1222f12d221e9581986ed479cf1a99a63dd1a7da1",
+      "bytes": 677,
+      "summary": {
+        "tests": "1",
+        "assertions": "29",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "32.860836"
+      },
+      "cases": [
+        {
+          "id": "Tests.Browser.Payments.RefundsTest::test_native_lost_intent_response_keeps_original_request_and_read_only_lookup_then_cancellation_records_no_cash",
+          "status": "passed",
+          "assertions": 29
+        }
+      ],
+      "label": "native-loss-cancel-fresh-baseline",
+      "test_source_at_run": {
+        "path": "backend/tests/Browser/Payments/RefundsTest.php",
+        "sha256": "64b6306624ace91132610ec00c1bbdf5b2575f0b334bfd289f57898819f0a4ec"
+      }
+    },
+    {
+      "path": "backend/storage/logs/b14-b16-native-quantity-actors-final-junit.xml",
+      "sha256": "05c304d40603d2beb910776071957195fe50374848df5ef8eb1e043de642f2b0",
+      "bytes": 672,
+      "summary": {
+        "tests": "1",
+        "assertions": "56",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "47.002863"
+      },
+      "cases": [
+        {
+          "id": "Tests.Browser.Payments.RefundsTest::test_native_return_approval_saved_intent_and_partial_handover_show_actual_cash_on_desktop_and_768_by_1024",
+          "status": "passed",
+          "assertions": 56
+        }
+      ],
+      "label": "native-quantity-actors-final",
+      "test_source_at_run": {
+        "path": "backend/tests/Browser/Payments/RefundsTest.php",
+        "sha256": "f8ee41b93cc0c38cfead7d738d3cf91ede3f3b106f06ee1959c562f0a5f128a5"
+      }
+    },
+    {
+      "path": "backend/storage/logs/b14-b16-api-ui-after-correction-context-fix-junit.xml",
+      "sha256": "493ae126446e8aa16f140228c535b7e2b402b8795f7f611c78ba2ab0a56ba175",
+      "bytes": 12514,
+      "summary": {
+        "tests": "27",
+        "assertions": "321",
+        "failures": "0",
+        "errors": "0",
+        "skipped": "0",
+        "time": "145.913336"
+      },
+      "cases": [
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApiTest::test_actual_return_approval_reservation_and_partial_cash_confirmation_have_current_resources_and_immutable_replay",
+          "status": "passed",
+          "assertions": 35
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApiTest::test_strict_http_approval_adapter_rejects_path_claims_and_untrusted_facts_without_writes with data set \"matching path identity\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApiTest::test_strict_http_approval_adapter_rejects_path_claims_and_untrusted_facts_without_writes with data set \"forged balance\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApiTest::test_strict_http_approval_adapter_rejects_path_claims_and_untrusted_facts_without_writes with data set \"number money\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApiTest::test_strict_http_approval_adapter_rejects_path_claims_and_untrusted_facts_without_writes with data set \"string version\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApiTest::test_strict_http_approval_adapter_rejects_path_claims_and_untrusted_facts_without_writes with data set \"string schema\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApiTest::test_strict_http_approval_adapter_rejects_path_claims_and_untrusted_facts_without_writes with data set \"preview token on preview\"",
+          "status": "passed",
+          "assertions": 2
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApiTest::test_payments_read_does_not_grant_customer_account_or_cash_details_and_same_customer_at_another_site_cannot_read",
+          "status": "passed",
+          "assertions": 13
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApiTest::test_cancel_requires_physical_non_delivery_releases_reservation_once_and_blocks_later_confirmation",
+          "status": "passed",
+          "assertions": 14
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApiTest::test_intervening_real_collection_makes_approval_preview_stale_without_persisting_a_claim_or_decision",
+          "status": "passed",
+          "assertions": 8
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.ApiTest::test_b15_receipt_and_sale_show_current_partial_payout_without_mutating_original_creation_proof",
+          "status": "passed",
+          "assertions": 13
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.UiTest::test_all_current_read_and_command_pages_render_without_materializing_or_repeating_financial_writes",
+          "status": "passed",
+          "assertions": 20
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.UiTest::test_livewire_approval_then_persistent_intent_then_partial_confirmation_use_real_commands",
+          "status": "passed",
+          "assertions": 14
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.UiTest::test_stale_approval_keeps_factual_inputs_and_requires_explicit_fresh_review",
+          "status": "passed",
+          "assertions": 8
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.UiTest::test_lost_committed_intent_response_is_resolved_by_original_key_after_write_revocation",
+          "status": "passed",
+          "assertions": 10
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.UiTest::test_uncertain_unsent_intent_cannot_be_dropped_or_resubmitted_after_changing_site",
+          "status": "passed",
+          "assertions": 7
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.QueryTest::test_sale_readiness_exposes_cash_return_and_void_but_price_stays_stock_only_and_runtime_disable_blocks_new_writes",
+          "status": "passed",
+          "assertions": 7
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.QueryTest::test_sale_return_history_uses_current_financial_status_and_keeps_original_checkout_snapshot",
+          "status": "passed",
+          "assertions": 11
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.QueryTest::test_cash_void_registration_context_and_original_sale_link_are_read_only_and_use_fixed_void_source",
+          "status": "passed",
+          "assertions": 6
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.QueryTest::test_foreign_scope_is_rejected_before_private_source_proof_and_bounded_history_does_not_hide_exact_intent_payout",
+          "status": "passed",
+          "assertions": 8
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.QuantityPresentationTest::test_fractional_source_quantity_is_exact_in_safe_http_preview_and_livewire_review_without_writes",
+          "status": "passed",
+          "assertions": 14
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.QuantityPresentationTest::test_later_real_return_changes_pending_preview_but_does_not_rewrite_approved_quantity_prefix",
+          "status": "passed",
+          "assertions": 17
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.QuantityPresentationTest::test_selected_evidence_and_exact_creator_approver_cashier_are_traceable_and_current_permissions_redact_whole_sensitive_lists",
+          "status": "passed",
+          "assertions": 66
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreviewPresentationTest::test_resolution_uses_explicit_fields_and_rechecks_customer_and_sale_permissions_on_the_same_actor",
+          "status": "passed",
+          "assertions": 17
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreviewPresentationTest::test_anonymous_reference_without_an_account_is_still_sensitive_after_profile_read_revocation",
+          "status": "passed",
+          "assertions": 4
+        },
+        {
+          "id": "Tests.Feature.Payments.Refunds.PreviewPresentationTest::test_intent_never_exposes_private_cash_or_plan_fields_even_with_cash_read_and_redacts_recipient_on_revoke",
+          "status": "passed",
+          "assertions": 9
+        },
+        {
+          "id": "Tests.Unit.Payments.Refunds.CoreSurfaceIsolationTest::test_real_core_boot_has_no_refund_routes_notifications_or_financial_queries_even_on_direct_query_calls",
+          "status": "passed",
+          "assertions": 8
+        }
+      ],
+      "label": "api-ui-after-correction-context-fix"
+    }
+  ],
+  "latest_repo_testcases": {
+    "selection_labels": [
+      "adapter-sourceproof-integrated",
+      "notifications-real",
+      "api-ui-final-quantity-actors",
+      "api-ui-after-correction-context-fix"
+    ],
+    "tests": 47,
+    "passed": 47,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "assertions_from_testcases": 422,
+    "cases": [
+      {
+        "id": "Tests.Feature.Payments.Refunds.PreparationTest::test_known_payment_uses_verified_source_and_observed_account_without_allocating_old_debt_collections",
+        "status": "passed",
+        "assertions": 5,
+        "run": "adapter-sourceproof-integrated"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.PreparationTest::test_expected_payment_version_is_not_taken_from_confirmation_or_silently_refreshed",
+        "status": "passed",
+        "assertions": 1,
+        "run": "adapter-sourceproof-integrated"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.PreparationTest::test_expected_account_version_must_match_current_observation",
+        "status": "passed",
+        "assertions": 1,
+        "run": "adapter-sourceproof-integrated"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.PreparationTest::test_legacy_paid_only_evidence_does_not_invent_an_opening_allocation",
+        "status": "passed",
+        "assertions": 2,
+        "run": "adapter-sourceproof-integrated"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.PreparationTest::test_legacy_debt_cancellation_proves_opening_command_and_freezes_evidence_identity",
+        "status": "passed",
+        "assertions": 9,
+        "run": "adapter-sourceproof-integrated"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.PreparationTest::test_legacy_cancellation_requires_typed_opening_instead_of_using_current_debt_as_evidence",
+        "status": "passed",
+        "assertions": 1,
+        "run": "adapter-sourceproof-integrated"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.PreparationTest::test_persisted_opening_result_corruption_is_rejected_without_writes",
+        "status": "passed",
+        "assertions": 3,
+        "run": "adapter-sourceproof-integrated"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.ApprovalEvidenceTest::test_receipt_evidence_proves_current_revision_and_discovers_all_historical_accounts",
+        "status": "passed",
+        "assertions": 7,
+        "run": "adapter-sourceproof-integrated"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.ApprovalEvidenceTest::test_evidence_from_another_customer_is_rejected_even_with_a_real_posted_receipt",
+        "status": "passed",
+        "assertions": 3,
+        "run": "adapter-sourceproof-integrated"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.ApprovalEvidenceTest::test_captured_evidence_reproves_its_original_revision_after_a_later_approved_correction",
+        "status": "passed",
+        "assertions": 6,
+        "run": "adapter-sourceproof-integrated"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.ApprovalEvidenceTest::test_corrupted_posted_correction_claim_cannot_be_used_as_receipt_evidence",
+        "status": "passed",
+        "assertions": 3,
+        "run": "adapter-sourceproof-integrated"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.ApprovalEvidenceTest::test_evidence_receipt_at_another_site_is_rejected_before_loading_its_financial_graph",
+        "status": "passed",
+        "assertions": 3,
+        "run": "adapter-sourceproof-integrated"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.NotificationsTest::test_refund_types_register_only_in_full_and_core_resolution_causes_no_financial_sql",
+        "status": "passed",
+        "assertions": 8,
+        "run": "notifications-real"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.NotificationsTest::test_auto_registered_request_notifies_current_site_approvers_without_financial_payload",
+        "status": "passed",
+        "assertions": 13,
+        "run": "notifications-real"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.NotificationsTest::test_approval_remains_visible_to_creator_with_current_read_access_and_stops_the_request_reminder",
+        "status": "passed",
+        "assertions": 6,
+        "run": "notifications-real"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.NotificationsTest::test_available_identity_remains_creation_version_after_reservation_and_replay_preserves_recipients",
+        "status": "passed",
+        "assertions": 11,
+        "run": "notifications-real"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.NotificationsTest::test_b15_positive_obligation_produces_the_same_typed_available_event_without_rewriting_b15_history",
+        "status": "passed",
+        "assertions": 4,
+        "run": "notifications-real"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.NotificationsTest::test_revoked_site_or_payment_right_blocks_dispatch_and_wrong_reference_never_resolves",
+        "status": "passed",
+        "assertions": 7,
+        "run": "notifications-real"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.NotificationsTest::test_available_insert_fault_rolls_back_real_approval_money_history_and_outbox_then_same_key_can_retry",
+        "status": "passed",
+        "assertions": 7,
+        "run": "notifications-real"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.NotificationsTest::test_producer_requires_its_owning_real_transaction",
+        "status": "passed",
+        "assertions": 1,
+        "run": "notifications-real"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.ApiTest::test_actual_return_approval_reservation_and_partial_cash_confirmation_have_current_resources_and_immutable_replay",
+        "status": "passed",
+        "assertions": 35,
+        "run": "api-ui-after-correction-context-fix"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.ApiTest::test_strict_http_approval_adapter_rejects_path_claims_and_untrusted_facts_without_writes with data set \"matching path identity\"",
+        "status": "passed",
+        "assertions": 2,
+        "run": "api-ui-after-correction-context-fix"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.ApiTest::test_strict_http_approval_adapter_rejects_path_claims_and_untrusted_facts_without_writes with data set \"forged balance\"",
+        "status": "passed",
+        "assertions": 2,
+        "run": "api-ui-after-correction-context-fix"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.ApiTest::test_strict_http_approval_adapter_rejects_path_claims_and_untrusted_facts_without_writes with data set \"number money\"",
+        "status": "passed",
+        "assertions": 2,
+        "run": "api-ui-after-correction-context-fix"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.ApiTest::test_strict_http_approval_adapter_rejects_path_claims_and_untrusted_facts_without_writes with data set \"string version\"",
+        "status": "passed",
+        "assertions": 2,
+        "run": "api-ui-after-correction-context-fix"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.ApiTest::test_strict_http_approval_adapter_rejects_path_claims_and_untrusted_facts_without_writes with data set \"string schema\"",
+        "status": "passed",
+        "assertions": 2,
+        "run": "api-ui-after-correction-context-fix"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.ApiTest::test_strict_http_approval_adapter_rejects_path_claims_and_untrusted_facts_without_writes with data set \"preview token on preview\"",
+        "status": "passed",
+        "assertions": 2,
+        "run": "api-ui-after-correction-context-fix"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.ApiTest::test_payments_read_does_not_grant_customer_account_or_cash_details_and_same_customer_at_another_site_cannot_read",
+        "status": "passed",
+        "assertions": 13,
+        "run": "api-ui-after-correction-context-fix"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.ApiTest::test_cancel_requires_physical_non_delivery_releases_reservation_once_and_blocks_later_confirmation",
+        "status": "passed",
+        "assertions": 14,
+        "run": "api-ui-after-correction-context-fix"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.ApiTest::test_intervening_real_collection_makes_approval_preview_stale_without_persisting_a_claim_or_decision",
+        "status": "passed",
+        "assertions": 8,
+        "run": "api-ui-after-correction-context-fix"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.ApiTest::test_b15_receipt_and_sale_show_current_partial_payout_without_mutating_original_creation_proof",
+        "status": "passed",
+        "assertions": 13,
+        "run": "api-ui-after-correction-context-fix"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.UiTest::test_all_current_read_and_command_pages_render_without_materializing_or_repeating_financial_writes",
+        "status": "passed",
+        "assertions": 20,
+        "run": "api-ui-after-correction-context-fix"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.UiTest::test_livewire_approval_then_persistent_intent_then_partial_confirmation_use_real_commands",
+        "status": "passed",
+        "assertions": 14,
+        "run": "api-ui-after-correction-context-fix"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.UiTest::test_stale_approval_keeps_factual_inputs_and_requires_explicit_fresh_review",
+        "status": "passed",
+        "assertions": 8,
+        "run": "api-ui-after-correction-context-fix"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.UiTest::test_lost_committed_intent_response_is_resolved_by_original_key_after_write_revocation",
+        "status": "passed",
+        "assertions": 10,
+        "run": "api-ui-after-correction-context-fix"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.UiTest::test_uncertain_unsent_intent_cannot_be_dropped_or_resubmitted_after_changing_site",
+        "status": "passed",
+        "assertions": 7,
+        "run": "api-ui-after-correction-context-fix"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.QueryTest::test_sale_readiness_exposes_cash_return_and_void_but_price_stays_stock_only_and_runtime_disable_blocks_new_writes",
+        "status": "passed",
+        "assertions": 7,
+        "run": "api-ui-after-correction-context-fix"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.QueryTest::test_sale_return_history_uses_current_financial_status_and_keeps_original_checkout_snapshot",
+        "status": "passed",
+        "assertions": 11,
+        "run": "api-ui-after-correction-context-fix"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.QueryTest::test_cash_void_registration_context_and_original_sale_link_are_read_only_and_use_fixed_void_source",
+        "status": "passed",
+        "assertions": 6,
+        "run": "api-ui-after-correction-context-fix"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.QueryTest::test_foreign_scope_is_rejected_before_private_source_proof_and_bounded_history_does_not_hide_exact_intent_payout",
+        "status": "passed",
+        "assertions": 8,
+        "run": "api-ui-after-correction-context-fix"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.QuantityPresentationTest::test_fractional_source_quantity_is_exact_in_safe_http_preview_and_livewire_review_without_writes",
+        "status": "passed",
+        "assertions": 14,
+        "run": "api-ui-after-correction-context-fix"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.QuantityPresentationTest::test_later_real_return_changes_pending_preview_but_does_not_rewrite_approved_quantity_prefix",
+        "status": "passed",
+        "assertions": 17,
+        "run": "api-ui-after-correction-context-fix"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.QuantityPresentationTest::test_selected_evidence_and_exact_creator_approver_cashier_are_traceable_and_current_permissions_redact_whole_sensitive_lists",
+        "status": "passed",
+        "assertions": 66,
+        "run": "api-ui-after-correction-context-fix"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.PreviewPresentationTest::test_resolution_uses_explicit_fields_and_rechecks_customer_and_sale_permissions_on_the_same_actor",
+        "status": "passed",
+        "assertions": 17,
+        "run": "api-ui-after-correction-context-fix"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.PreviewPresentationTest::test_anonymous_reference_without_an_account_is_still_sensitive_after_profile_read_revocation",
+        "status": "passed",
+        "assertions": 4,
+        "run": "api-ui-after-correction-context-fix"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.PreviewPresentationTest::test_intent_never_exposes_private_cash_or_plan_fields_even_with_cash_read_and_redacts_recipient_on_revoke",
+        "status": "passed",
+        "assertions": 9,
+        "run": "api-ui-after-correction-context-fix"
+      },
+      {
+        "id": "Tests.Unit.Payments.Refunds.CoreSurfaceIsolationTest::test_real_core_boot_has_no_refund_routes_notifications_or_financial_queries_even_on_direct_query_calls",
+        "status": "passed",
+        "assertions": 8,
+        "run": "api-ui-after-correction-context-fix"
+      }
+    ]
+  },
+  "latest_native_testcases": {
+    "selection_labels": [
+      "native-targeted",
+      "native-loss-cancel-fresh-baseline",
+      "native-quantity-actors-final"
+    ],
+    "tests": 2,
+    "passed": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "assertions_from_testcases": 85,
+    "cases": [
+      {
+        "id": "Tests.Browser.Payments.RefundsTest::test_native_return_approval_saved_intent_and_partial_handover_show_actual_cash_on_desktop_and_768_by_1024",
+        "status": "passed",
+        "assertions": 56,
+        "run": "native-quantity-actors-final"
+      },
+      {
+        "id": "Tests.Browser.Payments.RefundsTest::test_native_lost_intent_response_keeps_original_request_and_read_only_lookup_then_cancellation_records_no_cash",
+        "status": "passed",
+        "assertions": 29,
+        "run": "native-loss-cancel-fresh-baseline"
+      }
+    ]
+  },
+  "static": [
+    {
+      "path": "backend/storage/logs/b16-api-ui-phpstan-final.json",
+      "sha256": "c10f74fb840de989bba7e9c2dfee7f8419b5d2ac0cc0daf18a4a187f6530aa43",
+      "bytes": 48,
+      "result": {
+        "tool": "phpstan",
+        "result": "passed",
+        "errors": 0
+      }
+    },
+    {
+      "path": "backend/storage/logs/b16-api-ui-pint-final.json",
+      "sha256": "cd1a94fc2cf6a965b86e1a4809d6c7fb9148b1ee374e1010ed2ac96ff4876ec2",
+      "bytes": 33,
+      "result": {
+        "tool": "pint",
+        "result": "passed"
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "docs/evidence/assets/B16-native-initial/B16-intent-cancelled-no-cash-1440x900.png",
+      "sha256": "581b602db5681fdccd88a5836893449e1a71366451b03472b749ca074de9abf2",
+      "bytes": 114644,
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/assets/B16-native-initial/B16-intent-response-loss-768x1024.png",
+      "sha256": "cd09deae24238f15542044d4ab2ad8b67b2d0c9e96b502a9289545cf1b391050",
+      "bytes": 90690,
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "path": "docs/evidence/assets/B16-native-initial/B16-intent-saved-before-handover-1440x900.png",
+      "sha256": "e89bd765981ece6fc75bd9dcc9ac3f492af9469eb0b8096489f234e6f993d456",
+      "bytes": 116107,
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/assets/B16-native-initial/B16-partial-payout-actual-768x1024.png",
+      "sha256": "b2e1e84b7d2be7588cdfa6bf4a766b79573d6e4b7b2280e3790c7be552342137",
+      "bytes": 77905,
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "path": "docs/evidence/assets/B16-native-initial/B16-return-approval-review-1440x900.png",
+      "sha256": "2129cbd1eda96d020c45d84682adac649a045ceea3c6464a5da53b9fade331cc",
+      "bytes": 140678,
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/assets/B16-native-loss-cancel-verified/B16-intent-cancelled-no-cash-1440x900.png",
+      "sha256": "dd814e54992562b2c83415ac571553e7efc0c049a84a489a6fc933ccf26d7826",
+      "bytes": 114827,
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/assets/B16-native-loss-cancel-verified/B16-intent-response-loss-768x1024.png",
+      "sha256": "cf3ff510fa3d68cff71dee9852298417a99c76c10e73d5a554694cf50a01f022",
+      "bytes": 90679,
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "path": "docs/evidence/assets/B16-native-quantity-actors-final/B16-intent-saved-before-handover-1440x900.png",
+      "sha256": "c0f38f7bd0a4534190dc8c26a41b47089b1699f19b9cfaaaf127d0bffadfcb66",
+      "bytes": 117094,
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/assets/B16-native-quantity-actors-final/B16-partial-payout-actual-768x1024.png",
+      "sha256": "fb299b9794b3b03459abaad7586c5c3f6f49a030f694b48203806320b709957a",
+      "bytes": 103964,
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "path": "docs/evidence/assets/B16-native-quantity-actors-final/B16-return-approval-review-1440x900.png",
+      "sha256": "062e4c037b3a7b6f05ca28030aa6bedfb56164db45873bd6df501b50930ee213",
+      "bytes": 143009,
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "path": "docs/evidence/assets/B16-native-quantity-actors-final/B16-return-approved-actors-quantity-1440x900.png",
+      "sha256": "effb912c8fa10ad950416e31c676bbd4281835e4d30bca334d905dadc8d11f29",
+      "bytes": 158336,
+      "width": 1440,
+      "height": 900
+    }
+  ],
+  "limitations": [
+    "Native results span targeted runs, not one clean combined two-test final run.",
+    "Native targets predate the correction-context reader fix; coherent API/UI27 rerun verifies that nonvisual change separately.",
+    "In-page pending preserves request key/payload; no hard-refresh/offline browser payload journal. Server intent itself is durable.",
+    "Initial native first flow predates quantity/actor additions; final quantity/actor first-flow target supersedes it when present.",
+    "Dusk runtime Livewire macros are not covered by project PHPStan paths; explicit Browser-only invocation reported method.notFound, with no suppression added.",
+    "B15 SELECT focus limitation remains; B16 target used no SELECT changes or JS input fallback.",
+    "B19 activation metadata in browser/feature fixtures is test-only readiness, not public activation acceptance."
+  ]
+}

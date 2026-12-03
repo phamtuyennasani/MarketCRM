@@ -6,6 +6,7 @@ use App\Models\BusinessPeriod;
 use App\Models\Shift;
 use App\Models\User;
 use App\Modules\Audit\AuditWriter;
+use App\Modules\Payments\Contracts\ShiftCashOpening;
 use App\Modules\Payments\Contracts\ShiftModePolicy;
 use App\Support\Clock\Clock;
 use App\Support\Commands\CommandContext;
@@ -19,7 +20,7 @@ use Illuminate\Validation\ValidationException;
 
 final class ShiftCommands
 {
-    public function __construct(private CommandRunner $runner, private CalendarLocks $locks, private PeriodPolicy $periodPolicy, private ShiftPolicy $shiftPolicy, private AuditWriter $audit, private Clock $clock, private ShiftModePolicy $modes) {}
+    public function __construct(private CommandRunner $runner, private CalendarLocks $locks, private PeriodPolicy $periodPolicy, private ShiftPolicy $shiftPolicy, private AuditWriter $audit, private Clock $clock, private ShiftModePolicy $modes, private ShiftCashOpening $cashOpening) {}
 
     /**
      * @param  array<string, mixed>  $data
@@ -167,19 +168,17 @@ final class ShiftCommands
      */
     public function open(User $actor, string $key, array $data): array
     {
-        $values = $this->validate($data, ['business_period_id' => ['required', 'uuid'], 'site_id' => ['required', 'uuid', 'exists:sites,id'], 'responsible_user_id' => ['nullable', 'uuid']]);
+        $this->validate($data, ['business_period_id' => ['required', 'uuid'], 'site_id' => ['required', 'uuid'], 'responsible_user_id' => ['nullable', 'uuid'], 'opening' => ['sometimes', 'array']]);
+        $values = $this->cashOpening->canonicalInput($actor, $data);
+        Validator::make($values, ['site_id' => ['exists:sites,id']])->validate();
         $context = new CommandContext($actor->id, 'shifts.open', $key, $values['site_id']);
 
-        return $this->runner->run($context, $data, function () use ($actor, $values, $context): array {
+        return $this->runner->run($context, $values, function () use ($actor, $values, $context): array {
             $this->shiftPolicy->authorizeOpen($actor, $values['site_id']);
             $site = $this->locks->acquire([$values['site_id']])->firstOrFail();
+            $this->shiftPolicy->authorizeOpen($actor, $site->id);
             $mode = $this->modes->modeForLockedSite($site);
-            // Public cash operation is admitted at B19 only, together with atomic
-            // cash opening, checkout, cash count and handover. Never fall back to
-            // STOCK_ONLY after a site's legacy books have been frozen or activated.
-            if ($mode !== 'STOCK_ONLY') {
-                throw new DomainError('PAYMENTS_ACTIVATION_PENDING', 'Điểm bán đã chuyển sổ; luồng mở ca thu tiền chưa được nghiệm thu để vận hành.', 409);
-            }
+            $this->cashOpening->assertForMode($mode, $values);
             $period = BusinessPeriod::query()->lockForUpdate()->whereKey($values['business_period_id'])->firstOrFail();
             $this->requireStatus($period, ['ACTIVE']);
             if (! $site->is_active || $site->opening_status !== 'READY_TO_OPERATE') {
@@ -204,12 +203,21 @@ final class ShiftCommands
             } elseif ($participant->participation_status === 'NOT_OPERATING') {
                 $participant->fill(['participation_status' => 'PARTICIPATING'])->save();
             }
+            $this->shiftPolicy->authorizeOpen($actor, $site->id);
             $shift = Shift::query()->create(['site_id' => $site->id, 'business_period_id' => $period->id, 'operating_mode' => $mode, 'status' => 'OPEN', 'responsible_user_id' => $responsibleId, 'opened_by' => $actor->id, 'opened_at' => $this->clock->now(), 'version' => 1]);
             $result = ['document_id' => $shift->id, 'business_period_id' => $period->id, 'site_id' => $site->id, 'status' => $shift->status, 'operating_mode' => $shift->operating_mode, 'version' => $shift->version];
+            $cash = $this->cashOpening->opened($actor, $shift, $values, $context);
+            if ($cash !== null) {
+                $result['cash_session'] = $cash;
+            }
             $this->audit->record($context, 'shifts.opened', after: [...$result, 'responsible_user_id' => $responsibleId], documentId: $shift->id);
 
             return $result;
-        }, fn (array $result) => $this->shiftPolicy->authorizeView($actor, Shift::query()->whereKey($result['document_id'])->firstOrFail()));
+        }, function (array $result) use ($actor, $context): void {
+            $shift = Shift::query()->whereKey($result['document_id'])->firstOrFail();
+            $this->shiftPolicy->authorizeView($actor, $shift);
+            $this->cashOpening->authorizeResult($actor, $shift, $result, $context);
+        });
     }
 
     /**

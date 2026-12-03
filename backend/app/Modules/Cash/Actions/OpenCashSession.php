@@ -59,7 +59,8 @@ final class OpenCashSession
         $total = Money::of('0');
         try {
             foreach ($sources as $source) {
-                if ($source->source_kind !== 'MANAGER_FUNDING_RECEIPT' || ! Money::of($source->confirmed_amount)->isPositive()) {
+                if (! in_array($source->source_kind, ['MANAGER_FUNDING_RECEIPT', 'HANDOVER_RECEIPT'], true) || ! Money::of($source->confirmed_amount)->isPositive()
+                    || ($source->source_kind === 'HANDOVER_RECEIPT' && $source->receiver_id !== $actor->id)) {
                     throw new DomainError('CASH_OPENING_SOURCE_INVALID', 'Quỹ dương chỉ nhận nguồn tiền thực nhận đã xác nhận.');
                 }
                 if (CashSourceUse::query()->where('cash_source_id', $source->id)->exists()) {

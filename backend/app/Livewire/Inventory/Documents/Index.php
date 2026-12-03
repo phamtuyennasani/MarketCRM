@@ -2,10 +2,10 @@
 
 namespace App\Livewire\Inventory\Documents;
 
+use App\Livewire\Inventory\Concerns\FiltersReadSites;
 use App\Models\Shift;
 use App\Modules\Identity\Access;
 use App\Modules\Inventory\Queries\StockDocumentQuery;
-use App\Modules\Inventory\StockCountAccess;
 use App\Support\Http\PageParameters;
 use Illuminate\Contracts\View\View;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -14,6 +14,7 @@ use Livewire\WithPagination;
 
 abstract class Index extends Component
 {
+    use FiltersReadSites;
     use WithPagination;
 
     protected string $kind = 'waste';
@@ -28,25 +29,20 @@ abstract class Index extends Component
     public function render(): View
     {
         $actor = auth()->user();
-        $access = app(Access::class);
-        $sites = $access->sites($actor, false)->filter(fn ($site) => $access->allows($actor, 'stock.view', $site->id) && $access->allows($actor, 'shifts.view', $site->id));
+        $access = app(Access::class)->siteAccess($actor, false);
+        $sites = $access->sitesWith(['stock.view', 'shifts.view']);
         abort_if($sites->isEmpty(), 403);
+        $readSites = $this->filteredReadSites($sites);
         $selected = session('crm.site_id');
-        $site = is_string($selected) ? $sites->firstWhere('id', $selected) : null;
-        if (is_string($selected) && $site === null) {
-            app(StockCountAccess::class)->site($actor, $selected);
-        }
+        $operatingSite = is_string($selected) ? $sites->firstWhere('id', $selected) : null;
         $page = PageParameters::fromArray(['page' => $this->getPage(), 'per_page' => 20]);
-        $result = ['data' => [], 'total' => 0];
-        if ($site) {
-            $query = app(StockDocumentQuery::class);
-            $result = $query->listing($actor, $this->kind, $query->filters(['site_id' => $site->id, 'search' => $this->search]), $page);
-        }
-        $write = $site && ($this->kind === 'waste' ? $access->allows($actor, 'wastage.create', $site->id)
-            : ($access->allows($actor, 'hold.create', $site->id) || $access->allows($actor, 'hold.release', $site->id)));
+        $query = app(StockDocumentQuery::class);
+        $result = $query->listingForSites($actor, $this->kind, array_values($readSites->modelKeys()), $query->filters(['site_id' => $readSites->first()->id, 'search' => $this->search]), $page);
+        $write = $operatingSite && ($this->kind === 'waste' ? $access->allows('wastage.create', $operatingSite->id)
+            : ($access->allows('hold.create', $operatingSite->id) || $access->allows('hold.release', $operatingSite->id)));
 
-        return view('livewire.inventory.documents.index', ['kind' => $this->kind, 'selectedSite' => $site,
+        return view('livewire.inventory.documents.index', ['kind' => $this->kind, 'sites' => $sites, 'operatingSite' => $operatingSite,
             'records' => new LengthAwarePaginator($result['data'], $result['total'], $page->perPage, $page->page, ['path' => request()->url()]),
-            'canCreate' => $write && $site->is_active && Shift::query()->where('site_id', $site->id)->where('status', 'OPEN')->exists()])->layout('layouts::app');
+            'canCreate' => $write && $operatingSite->is_active && Shift::query()->where('site_id', $operatingSite->id)->where('status', 'OPEN')->exists()])->layout('layouts::app');
     }
 }

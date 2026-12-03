@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Sales;
 
+use App\Models\Site;
 use App\Modules\Identity\Access;
 use App\Modules\Sales\Queries\SaleQuery;
 use App\Support\Http\PageParameters;
@@ -10,12 +11,16 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
+use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithPagination;
 
 class Index extends Component
 {
     use WithPagination;
+
+    #[Url(as: 'site_id', except: '')]
+    public string $filterSiteId = '';
 
     public string $search = '';
 
@@ -27,7 +32,7 @@ class Index extends Component
 
     public function updated(string $property): void
     {
-        if (in_array($property, ['search', 'saleKind', 'fromAt', 'toAt'], true)) {
+        if (in_array($property, ['filterSiteId', 'search', 'saleKind', 'fromAt', 'toAt'], true)) {
             $this->resetPage();
         }
     }
@@ -36,32 +41,34 @@ class Index extends Component
     {
         $actor = auth()->user();
         $access = app(Access::class);
-        $sites = $access->sites($actor, false);
-        abort_unless($sites->contains(fn ($site) => $access->allows($actor, 'sales.view', $site->id)), 403);
-        $selected = session('crm.site_id');
-        $site = is_string($selected) ? $sites->firstWhere('id', $selected) : null;
+        $sites = $access->siteAccess($actor, activeOnly: false)->sitesWith(['sales.view']);
+        abort_if($sites->isEmpty(), 403);
+        $site = $this->filterSiteId !== '' ? $sites->firstWhere('id', $this->filterSiteId) : null;
+        abort_if($this->filterSiteId !== '' && $site === null, 403);
+        $commandSite = $sites->firstWhere('id', session('crm.site_id'));
         $page = PageParameters::fromArray(['page' => $this->getPage(), 'per_page' => 20]);
         $result = ['data' => [], 'total' => 0];
         $filterError = '';
-        if ($site) {
-            $access->authorize($actor, 'sales.view', $site->id);
-            try {
-                $input = ['site_id' => $site->id, 'search' => $this->search, 'sale_kind' => $this->saleKind ?: null];
-                foreach (['fromAt' => 'from_at', 'toAt' => 'to_at'] as $property => $field) {
-                    if ($this->{$property} !== '') {
-                        Validator::make([$field => $this->{$property}], [$field => ['date_format:Y-m-d\TH:i,Y-m-d\TH:i:s']], [$field.'.date_format' => 'Ngày giờ tra cứu không hợp lệ.'])->validate();
-                        $input[$field] = CarbonImmutable::parse($this->{$property}, config('crm.business_timezone'))->utc()->format('Y-m-d\TH:i:s.u\Z');
-                    }
-                }
-                $query = app(SaleQuery::class);
-                $result = $query->listing($actor, $query->filters($input), $page);
-            } catch (ValidationException $exception) {
-                $filterError = $exception->validator->errors()->first();
+        try {
+            $input = ['search' => $this->search, 'sale_kind' => $this->saleKind ?: null];
+            if ($site !== null) {
+                $input['site_id'] = $site->id;
             }
+            foreach (['fromAt' => 'from_at', 'toAt' => 'to_at'] as $property => $field) {
+                if ($this->{$property} !== '') {
+                    Validator::make([$field => $this->{$property}], [$field => ['date_format:Y-m-d\TH:i,Y-m-d\TH:i:s']], [$field.'.date_format' => 'Ngày giờ tra cứu không hợp lệ.'])->validate();
+                    $input[$field] = CarbonImmutable::parse($this->{$property}, config('crm.business_timezone'))->utc()->format('Y-m-d\TH:i:s.u\Z');
+                }
+            }
+            $query = app(SaleQuery::class);
+            $result = $query->listing($actor, $query->filters($input, allowAllSites: true), $page, array_values($sites->map(fn (Site $site): string => $site->id)->all()));
+        } catch (ValidationException $exception) {
+            $filterError = $exception->validator->errors()->first();
         }
+
         $records = new LengthAwarePaginator($result['data'], $result['total'], $page->perPage, $page->page, ['path' => request()->url()]);
 
-        return view('livewire.sales.index', ['records' => $records, 'selectedSite' => $site, 'filterError' => $filterError,
-            'canCreate' => $site && $site->is_active && $access->allows($actor, 'sales.create', $site->id)])->layout('layouts::app');
+        return view('livewire.sales.index', ['records' => $records, 'selectedSite' => $site, 'sites' => $sites, 'filterError' => $filterError,
+            'canCreate' => $commandSite && $commandSite->is_active && $access->allows($actor, 'sales.create', $commandSite->id)])->layout('layouts::app');
     }
 }

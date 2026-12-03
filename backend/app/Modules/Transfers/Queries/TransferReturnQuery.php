@@ -65,9 +65,9 @@ final class TransferReturnQuery
             'closed_at' => $closure->closed_at->utc()->format('Y-m-d\TH:i:s.u\Z')];
         $pending = in_array($resolution->status, ['PENDING_RECEIPT', 'PARTIALLY_RECEIVED'], true);
         $sourceOpen = ($entry['source_context']['shift']['status'] ?? null) === 'OPEN'
-            && ($entry['source_context']['shift']['operating_mode'] ?? null) === 'STOCK_ONLY' && ($entry['source_context']['ready'] ?? false);
+            && in_array($entry['source_context']['shift']['operating_mode'] ?? null, ['STOCK_ONLY', 'STOCK_AND_CASH'], true) && ($entry['source_context']['ready'] ?? false);
         $destinationOpen = ($entry['destination_context']['shift']['status'] ?? null) === 'OPEN'
-            && ($entry['destination_context']['shift']['operating_mode'] ?? null) === 'STOCK_ONLY' && ($entry['destination_context']['ready'] ?? false);
+            && in_array($entry['destination_context']['shift']['operating_mode'] ?? null, ['STOCK_ONLY', 'STOCK_AND_CASH'], true) && ($entry['destination_context']['ready'] ?? false);
         $result['permissions'] = [
             'receive' => $pending && $sourceOpen && $this->reads->allowsAt($actor, $transfer, 'transfers.receive', $transfer->source_site_id),
             'confirm' => $pending && $sourceOpen && $this->reads->allowsAt($actor, $transfer, 'transfers.reconcile', $transfer->source_site_id),
@@ -85,7 +85,7 @@ final class TransferReturnQuery
         return $confirmation->resolution_version === $resolution->version
             && hash_equals($entry['source_fingerprint'], $confirmation->source_fingerprint)
             && Shift::on('mysql_report')->whereKey($confirmation->shift_id)->where('version', $confirmation->shift_version)
-                ->where('status', 'OPEN')->where('operating_mode', 'STOCK_ONLY')->exists()
+                ->where('status', 'OPEN')->whereIn('operating_mode', ['STOCK_ONLY', 'STOCK_AND_CASH'])->exists()
             && Site::on('mysql_report')->whereKey($resolution->source_site_id)->where('is_active', true)->where('opening_status', 'READY_TO_OPERATE')->exists()
             && $confirmer !== null && $this->access->allows($confirmer, 'transfers.view', $resolution->source_site_id)
             && $this->access->allows($confirmer, 'transfers.reconcile', $resolution->source_site_id);

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\Support\Backup;
 
+use App\Support\Backup\BackupConfig;
+use App\Support\Backup\BackupPaths;
 use App\Support\Database\TestDatabaseGuard;
 use Dotenv\Dotenv;
 use Illuminate\Contracts\Console\Kernel;
@@ -14,12 +16,22 @@ use RuntimeException;
 
 final class IsolatedApplication
 {
+    /** Explicit config-bound native sandbox path; boot()/identity() retain the strict B12 defaults. */
+    public static function bootOwned(BackupConfig $config, string $side): Application
+    {
+        if ($config->values['profile'] !== 'core') {
+            throw new RuntimeException('Owned core bootstrap requires the explicit core profile.');
+        }
+
+        return OwnedIsolatedApplication::boot($config, $side);
+    }
+
     public static function boot(string $envFile, string $privateRoot, string $side): Application
     {
         if (! in_array($side, ['source', 'target'], true) || ! is_file($envFile) || ! is_dir($privateRoot)) {
             throw new RuntimeException('B12 isolated application paths invalid.');
         }
-        $env = Dotenv::parse(file_get_contents($envFile));
+        $env = Dotenv::parse(BackupPaths::read($envFile));
         ['database' => $name, 'user' => $user] = self::identity($env, $side);
         $privateDirectory = realpath(dirname($envFile));
         foreach (['APP_CONFIG_CACHE', 'APP_SERVICES_CACHE', 'APP_PACKAGES_CACHE', 'APP_EVENTS_CACHE', 'APP_ROUTES_CACHE', 'LARAVEL_STORAGE_PATH'] as $key) {

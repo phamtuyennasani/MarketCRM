@@ -97,8 +97,8 @@ final class TransferResource
             ])->all();
         $result['source_context'] = $this->context($actor, $transfer->sourceSite, $transfer->getConnectionName());
         $result['destination_context'] = $this->context($actor, $transfer->destinationSite, $transfer->getConnectionName());
-        $sourceOpen = ($result['source_context']['shift']['status'] ?? null) === 'OPEN' && ($result['source_context']['shift']['operating_mode'] ?? null) === 'STOCK_ONLY' && ($result['source_context']['ready'] ?? false);
-        $destinationOpen = ($result['destination_context']['shift']['status'] ?? null) === 'OPEN' && ($result['destination_context']['shift']['operating_mode'] ?? null) === 'STOCK_ONLY' && ($result['destination_context']['ready'] ?? false);
+        $sourceOpen = ($result['source_context']['shift']['status'] ?? null) === 'OPEN' && in_array($result['source_context']['shift']['operating_mode'] ?? null, ['STOCK_ONLY', 'STOCK_AND_CASH'], true) && ($result['source_context']['ready'] ?? false);
+        $destinationOpen = ($result['destination_context']['shift']['status'] ?? null) === 'OPEN' && in_array($result['destination_context']['shift']['operating_mode'] ?? null, ['STOCK_ONLY', 'STOCK_AND_CASH'], true) && ($result['destination_context']['ready'] ?? false);
         $draft = $result['status'] === 'DRAFT';
         $posted = ! in_array($result['status'], ['DRAFT', 'CANCELLED', 'COMPLETED'], true);
         $result['permissions'] = [

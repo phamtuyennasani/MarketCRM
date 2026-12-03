@@ -100,16 +100,20 @@ final class StockCountData
     }
 
     /** @param array<string, mixed> $input
-     * @return array{stock_count_id: string, stock_count_version: int, version: int}
+     * @return array{stock_count_id: string, stock_count_version: int, version: int,cash_count_id?:string,cash_count_version?:int}
      */
     public static function close(array $input): array
     {
-        self::allow($input, ['stock_count_id', 'stock_count_version', 'version']);
+        $cashFields = config('crm.schema_profile') === 'full' ? ['cash_count_id', 'cash_count_version'] : [];
+        self::allow($input, ['stock_count_id', 'stock_count_version', 'version', ...$cashFields]);
         $data = Validator::make($input, ['stock_count_id' => ['required', 'uuid'],
             'stock_count_version' => ['required', 'integer', 'min:1'], 'version' => ['required', 'integer', 'min:1'],
+            'cash_count_id' => ['sometimes', 'required', 'uuid', 'required_with:cash_count_version'],
+            'cash_count_version' => ['sometimes', 'required', 'integer', 'min:1', 'max:4294967294', 'required_with:cash_count_id'],
         ])->validate();
 
-        return ['stock_count_id' => $data['stock_count_id'], 'stock_count_version' => (int) $data['stock_count_version'], 'version' => (int) $data['version']];
+        return ['stock_count_id' => $data['stock_count_id'], 'stock_count_version' => (int) $data['stock_count_version'], 'version' => (int) $data['version'],
+            ...(isset($data['cash_count_id']) ? ['cash_count_id' => $data['cash_count_id'], 'cash_count_version' => (int) $data['cash_count_version']] : [])];
     }
 
     /** @return array<string, list<string>> */

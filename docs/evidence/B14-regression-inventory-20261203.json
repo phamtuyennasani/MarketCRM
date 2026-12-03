@@ -1,0 +1,29 @@
+{
+  "core": {
+    "discovered": 1382,
+    "unique_covered": 1382,
+    "passed_after_targeted": 1382,
+    "missing": [],
+    "remaining_failed": [],
+    "original_failed": [
+      "Tests\\Unit\\Backup\\BackupDiagnosticsTest::test_private_diagnostics_preserve_failure_context_while_public_metadata_has_no_secret_or_arguments",
+      "Tests\\Unit\\Backup\\RestoreGuardNativeForeignKeysTest::test_owned_reset_keeps_native_guard_active_during_temporary_fk_disable_and_restores_session_after_drop_failure"
+    ],
+    "assertions_latest_per_id": 13916,
+    "note": "Union of completed broad run and explicit targeted regressions; not a single clean broad execution."
+  },
+  "full": {
+    "discovered": 1579,
+    "unique_covered": 1579,
+    "passed_after_targeted": 1579,
+    "missing": [],
+    "remaining_failed": [],
+    "original_failed": [
+      "Tests\\Unit\\Backup\\BackupDiagnosticsTest::test_private_diagnostics_preserve_failure_context_while_public_metadata_has_no_secret_or_arguments",
+      "Tests\\Unit\\Backup\\RestoreGuardNativeForeignKeysTest::test_owned_reset_keeps_native_guard_active_during_temporary_fk_disable_and_restores_session_after_drop_failure",
+      "Tests\\Feature\\Payments\\Opening\\CustomerFinancialProvenanceTest::test_core_null_policies_make_no_financial_queries_during_customer_create_update_and_information"
+    ],
+    "assertions_latest_per_id": 16521,
+    "note": "Union of completed broad run and explicit targeted regressions; not a single clean broad execution."
+  }
+}

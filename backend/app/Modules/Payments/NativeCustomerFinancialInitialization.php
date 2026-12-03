@@ -8,6 +8,7 @@ use App\Models\CustomerSiteAccount;
 use App\Models\ReceivableCutoverBatch;
 use App\Models\RequestResult;
 use App\Models\Sale;
+use App\Models\Shift;
 use App\Models\Site;
 use App\Models\SitePaymentSetting;
 use App\Models\User;
@@ -42,6 +43,9 @@ final class NativeCustomerFinancialInitialization implements CustomerFinancialIn
         // An inconsistent ACTIVE configuration is never a native-zero proof.
         if ($state === 'ACTIVE' && ! $active) {
             $state = 'NONE';
+        }
+        if (Shift::query()->where('site_id', $siteId)->where('operating_mode', 'STOCK_AND_CASH')->where('status', 'COUNTING')->lockForUpdate()->first() !== null) {
+            throw new DomainError('SHIFT_COUNTING', 'Điểm đang kiểm đếm; chưa thể thay đổi tập tài khoản khách tại mốc chốt.');
         }
         $request = RequestResult::query()->where('operation', $command->operation)->where('request_key', $command->requestKey)
             ->where('actor_user_id', $actor->id)->where('site_id', $siteId)->firstOrFail();

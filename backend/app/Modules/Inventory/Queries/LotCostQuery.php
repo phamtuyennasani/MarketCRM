@@ -27,7 +27,7 @@ final readonly class LotCostQuery
      * @param  array<string, mixed>  $input
      * @return array<string, mixed>
      */
-    public function filters(array $input): array
+    public function filters(array $input, bool $siteRequired = true): array
     {
         foreach (array_keys($input) as $field) {
             if (! in_array($field, ['site_id', 'status', 'search', 'product_id', 'supplier_id', 'from_date', 'to_date', 'overdue', 'page', 'per_page'], true)) {
@@ -36,7 +36,7 @@ final readonly class LotCostQuery
         }
 
         $values = Validator::make($input, [
-            'site_id' => ['required', 'uuid'], 'status' => ['sometimes', Rule::in(['PENDING', 'KNOWN', 'ALL'])],
+            'site_id' => [$siteRequired ? 'required' : 'nullable', 'uuid'], 'status' => ['sometimes', Rule::in(['PENDING', 'KNOWN', 'ALL'])],
             'search' => ['nullable', 'string', 'max:100'], 'product_id' => ['nullable', 'uuid'],
             'supplier_id' => ['nullable', 'uuid'], 'from_date' => ['nullable', 'date_format:Y-m-d'], 'to_date' => ['nullable', 'date_format:Y-m-d'],
             'overdue' => ['sometimes', 'boolean'],
@@ -50,19 +50,24 @@ final readonly class LotCostQuery
 
     /**
      * @param  array<string, mixed>  $filters
+     * @param  list<string>|null  $siteIds
      * @return array{data: list<array<string, mixed>>, total: int}
      */
-    public function listing(User $actor, array $filters, PageParameters $page): array
+    public function listing(User $actor, array $filters, PageParameters $page, ?array $siteIds = null): array
     {
-        $site = $filters['site_id'];
-        $this->authorize($actor, $site);
+        $siteIds ??= [strtolower($filters['site_id'])];
+        $scope = $this->access->siteAccess($actor, activeOnly: false);
+        if ($siteIds === [] || collect($siteIds)->contains(fn (string $id): bool => ! $scope->allows('costs.view', $id) && ! $scope->allows('costs.manage', $id))) {
+            throw new AuthorizationException('Bạn không có quyền giá nhập tại điểm này.');
+        }
         if (isset($filters['supplier_id'])) {
-            $this->access->authorize($actor, 'suppliers.view', $site);
+            $this->access->authorizeSites($actor, 'suppliers.view', $siteIds);
         }
 
-        return $this->snapshot->run(function (Connection $db) use ($actor, $site, $filters, $page): array {
+        return $this->snapshot->run(function (Connection $db) use ($scope, $siteIds, $filters, $page): array {
+            $all = fn (string $permission): bool => collect($siteIds)->every(fn (string $id): bool => $scope->allows($permission, $id));
             $query = $db->table('lots')->join('products', 'products.id', '=', 'lots.product_id')
-                ->where(fn (Builder $scope) => $this->related($scope, $site))
+                ->where(fn (Builder $scope) => $this->related($scope, $siteIds))
                 ->when($filters['status'] !== 'ALL', fn (Builder $q) => $q->where('lots.cost_status', $filters['status']))
                 ->when($filters['search'] ?? null, fn (Builder $q, string $s) => $q->where(fn (Builder $w) => $w->where('lots.lot_code', 'like', '%'.$s.'%')->orWhere('products.name', 'like', '%'.$s.'%')))
                 ->when($filters['product_id'] ?? null, fn (Builder $q, string $id) => $q->where('lots.product_id', $id))
@@ -76,28 +81,35 @@ final readonly class LotCostQuery
                 $ids = (clone $query)->get()->filter(fn ($lot) => $this->due->isPastDue($lot->cost_due_date, $lot->cost_due_timezone))->pluck('id');
                 $query->whereIn('lots.id', $ids);
             }
+            $singleSiteId = count($siteIds) === 1 ? $siteIds[0] : null;
+            if ($singleSiteId === null) {
+                $query->selectSub($this->relatedSiteQuery($db, $siteIds), 'related_site_id');
+            }
             $rows = $query->orderBy('lots.cost_due_date')->orderBy('lots.lot_code')->orderBy('lots.id')->paginate($page->perPage, ['*'], 'page', $page->page);
             $ids = $rows->getCollection()->pluck('id')->all();
-            $stockAllowed = $this->access->allows($actor, 'stock.view', $site);
+            $stockAllowed = $all('stock.view');
             $stats = $stockAllowed ? $db->table('stock_movements as m')->join('stock_locations as p', 'p.id', '=', 'm.location_id')
-                ->whereIn('m.lot_id', $ids)->where('p.type', 'SITE')->where('p.site_id', $site)->groupBy('m.lot_id')
+                ->whereIn('m.lot_id', $ids)->where('p.type', 'SITE')->whereIn('p.site_id', $siteIds)->groupBy('m.lot_id')
                 ->select('m.lot_id')->selectRaw("SUM(CASE WHEN m.event_type IN ('OPENING','SUPPLIER_RECEIPT') THEN m.qty_delta ELSE 0 END) AS received_qty, -SUM(CASE WHEN m.event_type IN ('SALE','SALE_VOID') THEN m.qty_delta ELSE 0 END) AS sold_qty, SUM(CASE WHEN m.event_type='SALE_RETURN' THEN m.qty_delta ELSE 0 END) AS returned_qty, -SUM(CASE WHEN m.event_type='WASTE' THEN m.qty_delta ELSE 0 END) AS waste_qty, SUM(m.qty_delta) AS stock_qty")->get()->keyBy('lot_id') : collect();
-            $transitAllowed = $stockAllowed && $this->access->allows($actor, 'transfers.view', $site);
+            $transitAllowed = $stockAllowed && $all('transfers.view');
             $transit = $transitAllowed ? $db->table('stock_movements as m')->join('stock_locations as p', 'p.id', '=', 'm.location_id')->join('transfers as t', 't.id', '=', 'p.transfer_id')
-                ->whereIn('m.lot_id', $ids)->where('p.type', 'TRANSIT')->where(fn ($q) => $q->where('t.source_site_id', $site)->orWhere('t.destination_site_id', $site))
+                ->whereIn('m.lot_id', $ids)->where('p.type', 'TRANSIT')->where(fn ($q) => $q->whereIn('t.source_site_id', $siteIds)->orWhereIn('t.destination_site_id', $siteIds))
                 ->groupBy('m.lot_id')->select('m.lot_id')->selectRaw('SUM(m.qty_delta) AS qty')->pluck('qty', 'lot_id') : collect();
             $data = [];
+            $canViewCost = $all('costs.view');
+            $canViewSupplier = $all('suppliers.view');
+            $canManage = count($siteIds) === 1 && $all('costs.manage');
             foreach ($rows as $lot) {
-                $cost = $this->access->allows($actor, 'costs.view', $site) && $lot->current_cost_version_id
+                $cost = $canViewCost && $lot->current_cost_version_id
                     ? $db->table('lot_cost_versions')->where('id', $lot->current_cost_version_id)->first() : null;
-                $entry = ['id' => $lot->id, 'lot_code' => $lot->lot_code, 'site_id' => $site,
+                $entry = ['id' => $lot->id, 'lot_code' => $lot->lot_code, 'site_id' => $singleSiteId ?? $lot->related_site_id,
                     'product' => ['id' => $lot->product_id, 'code' => $lot->product_code, 'name' => $lot->product_name],
                     'version' => (int) $lot->version, 'cost_status' => $lot->cost_status, 'cost_due_date' => $lot->cost_due_date,
                     'overdue' => $lot->cost_status === 'PENDING' && $this->due->isPastDue($lot->cost_due_date, $lot->cost_due_timezone),
-                    'can_manage' => $this->access->allows($actor, 'costs.manage', $site),
+                    'can_manage' => $canManage,
                     'unit_cost' => $cost?->unit_cost, 'cost_version' => $cost ? (int) $cost->version : null];
                 $entry['received_local_date'] = $lot->received_local_date;
-                if ($this->access->allows($actor, 'suppliers.view', $site)) {
+                if ($canViewSupplier) {
                     $supplier = $lot->supplier_id ? $db->table('suppliers')->where('id', $lot->supplier_id)->first(['id', 'code', 'name']) : null;
                     $entry['supplier'] = $supplier ? (array) $supplier : null;
                 }
@@ -115,6 +127,19 @@ final readonly class LotCostQuery
 
             return ['data' => $data, 'total' => $rows->total()];
         });
+    }
+
+    public function relatedSite(User $actor, string $lotId): string
+    {
+        $scope = $this->access->siteAccess($actor, activeOnly: false);
+        $siteIds = array_values($scope->sites->filter(fn ($site): bool => $scope->allows('costs.view', $site->id) || $scope->allows('costs.manage', $site->id))->modelKeys());
+        abort_if($siteIds === [], 403);
+
+        $siteId = $this->snapshot->run(fn (Connection $db) => $db->table('lots')->where('lots.id', $lotId)
+            ->selectSub($this->relatedSiteQuery($db, $siteIds), 'site_id')->first()?->site_id);
+        abort_unless(is_string($siteId), 404);
+
+        return $siteId;
     }
 
     /** @return array<string, mixed> */
@@ -150,10 +175,19 @@ final readonly class LotCostQuery
         }
     }
 
-    private function related(Builder $query, string $site): void
+    /** @param list<string> $siteIds */
+    private function relatedSiteQuery(Connection $db, array $siteIds): Builder
     {
-        $query->whereExists(fn (Builder $q) => $q->selectRaw('1')->from('opening_balances')->whereColumn('opening_balances.id', 'lots.opening_balance_id')->where('opening_balances.site_id', $site)->where('opening_balances.status', 'POSTED'))
-            ->orWhereExists(fn (Builder $q) => $q->selectRaw('1')->from('goods_receipt_lines as rl')->join('goods_receipts as r', 'r.id', '=', 'rl.goods_receipt_id')->whereColumn('rl.id', 'lots.origin_receipt_line_id')->where('r.site_id', $site)->where('r.status', 'POSTED'))
-            ->orWhereExists(fn (Builder $q) => $q->selectRaw('1')->from('stock_movements as m')->whereColumn('m.lot_id', 'lots.id')->where('m.site_id', $site));
+        return $db->table('sites')->whereIn('sites.id', $siteIds)
+            ->where(fn (Builder $q) => $this->related($q, null))->select('sites.id')->orderBy('sites.code')->limit(1);
+    }
+
+    /** @param list<string>|null $siteIds */
+    private function related(Builder $query, ?array $siteIds): void
+    {
+        $match = fn (Builder $q, string $column): Builder => $siteIds === null ? $q->whereColumn($column, 'sites.id') : $q->whereIn($column, $siteIds);
+        $query->whereExists(fn (Builder $q) => $match($q->selectRaw('1')->from('opening_balances')->whereColumn('opening_balances.id', 'lots.opening_balance_id')->where('opening_balances.status', 'POSTED'), 'opening_balances.site_id'))
+            ->orWhereExists(fn (Builder $q) => $match($q->selectRaw('1')->from('goods_receipt_lines as rl')->join('goods_receipts as r', 'r.id', '=', 'rl.goods_receipt_id')->whereColumn('rl.id', 'lots.origin_receipt_line_id')->where('r.status', 'POSTED'), 'r.site_id'))
+            ->orWhereExists(fn (Builder $q) => $match($q->selectRaw('1')->from('stock_movements as m')->whereColumn('m.lot_id', 'lots.id'), 'm.site_id'));
     }
 }

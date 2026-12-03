@@ -1,0 +1,57 @@
+{
+  "platform": "Darwin",
+  "architecture": "arm64",
+  "reason": "Explicit comparison after CfT157 acknowledged native pointer/keyboard commands without DOM events on enabled, visible, bound nodes; not a production behavior change",
+  "runtimes": [
+    {
+      "version": "157.0.8103.78",
+      "kind": "Chrome for Testing full headless",
+      "files": [
+        {
+          "path": ".runtime/browsers/157.0.8103.78/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+          "sha256": "0dc5fa1ed2364c0e4b80da73cb61a1230c57f052e18199807f0110fefce6de2d",
+          "bytes": 52112
+        },
+        {
+          "path": ".runtime/browsers/157.0.8103.78/chromedriver-mac-arm64/chromedriver",
+          "sha256": "c22976dfd22c20ff79a2bbabee35b139336ea35abcb29de7b6d34c78ecd70655",
+          "bytes": 17686192
+        }
+      ]
+    },
+    {
+      "version": "153.0.8010.52",
+      "kind": "Chrome for Testing Headless Shell",
+      "files": [
+        {
+          "path": ".runtime/browsers/153.0.8010.52/chrome-headless-shell-mac-arm64/chrome-headless-shell",
+          "sha256": "60055eabc6bbe3847853c548ec1605a64a867a942dedf38c47c6e5847f3aaba3",
+          "bytes": 169203712
+        },
+        {
+          "path": ".runtime/browsers/153.0.8010.52/chromedriver-mac-arm64/chromedriver",
+          "sha256": "10f37a3b37c457171feda34eba5e336a46ebdeeae6d174cec51afa8cd431e675",
+          "bytes": 17484544
+        }
+      ]
+    }
+  ],
+  "matched_153_downloads": {
+    "version": "153.0.8010.52",
+    "platform": "mac-arm64",
+    "source": "https://storage.googleapis.com/chrome-for-testing-public/153.0.8010.52/mac-arm64/",
+    "archives": [
+      {
+        "file": ".runtime/browsers/153.0.8010.52/chrome-headless-shell-mac-arm64.zip",
+        "sha256": "47fe02eae3a1b6e9ba298c7a8aea4ca1be87741ef8fa2da55b8a6f76d636e894",
+        "bytes": 98786919
+      },
+      {
+        "file": ".runtime/browsers/153.0.8010.52/chromedriver-mac-arm64.zip",
+        "sha256": "23dc682b73c6473562b4b0d6ddd5b8a0823dbeeccd32a901d085df5f8d87b5cd",
+        "bytes": 9277002
+      }
+    ]
+  },
+  "source_policy": "All product app bytes unchanged between runtime attempts; test source freeze captured in b19-native-shell153-source-before.json. Browser binaries and ignored logs are not distributed with Git."
+}

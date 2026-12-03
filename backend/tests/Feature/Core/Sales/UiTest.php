@@ -37,7 +37,7 @@ class UiTest extends SalesTestCase
         $this->assertSame('180000', $sale->total_amount);
         $this->assertSame('26.000', StockBalance::query()->sum('qty'));
         $this->assertDatabaseCount('sale_items', 2);
-        Livewire::test(Show::class, ['sale' => $sale->id])->assertSee('180000 đ')->assertSee('SALE-LOT-1')->assertSee('SALE-LOT-2')->assertSee('Giải thích làm tròn')
+        Livewire::test(Show::class, ['sale' => $sale->id])->assertSee('180.000 đ')->assertSee('SALE-LOT-1')->assertSee('SALE-LOT-2')->assertSee('Giải thích làm tròn')
             ->assertDontSee('Xác nhận xuất bán')->assertDontSee('Giá vốn');
     }
 
@@ -73,7 +73,7 @@ class UiTest extends SalesTestCase
         $sale = Sale::query()->sole();
         $this->assertSame('37875', $sale->groups()->sum('confirmed_amount'));
         $this->assertSame('37875', $sale->items()->sum('line_amount'));
-        Livewire::test(Show::class, ['sale' => $sale->id])->assertSee('37875 đ')->assertSee('12688 đ')->assertSee('25187 đ');
+        Livewire::test(Show::class, ['sale' => $sale->id])->assertSee('37.875 đ')->assertSee('12.688 đ')->assertSee('25.187 đ');
     }
 
     public function test_stock_changed_keeps_cart_and_key_then_requires_explicit_new_preview_before_posting(): void
@@ -174,7 +174,7 @@ class UiTest extends SalesTestCase
         $reader->roles()->attach($role);
         $reader->sites()->attach($this->site);
         $this->actingAs($reader, 'web')->withSession(['crm.site_id' => $this->site->id]);
-        $this->get(route('crm.sales.show', $sale['document_id']))->assertOk()->assertDontSee($customer->id)->assertDontSee($customer->name)->assertSee('180000 đ');
+        $this->get(route('crm.sales.show', $sale['document_id']))->assertOk()->assertDontSee($customer->id)->assertDontSee($customer->name)->assertSee('180.000 đ');
         $foreign = Sale::factory()->create();
         $this->get(route('crm.sales.show', $foreign->id))->assertForbidden();
     }

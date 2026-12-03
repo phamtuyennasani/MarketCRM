@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 use PHPUnit\Framework\Attributes\DataProvider;
 use RuntimeException;
+use Tests\Support\FinancialReportSchemaCheckpoint;
 use Tests\Support\TestSandboxLease;
 use Tests\Support\TestSchemaLifecycle;
 
@@ -72,13 +73,20 @@ class ExportSchemaTest extends ValuationTestCase
     public function test_empty_down_and_forward_restore_the_export_schema(): void
     {
         $migration = require database_path('migrations/core/2026_12_02_210000_create_report_exports_table.php');
-        TestSchemaLifecycle::runDdl(TestSandboxLease::acquire()['key'], static function () use ($migration): void {
-            $migration->down();
-        });
-        $this->assertFalse(Schema::hasTable('report_exports'));
-        TestSchemaLifecycle::runDdl(TestSandboxLease::acquire()['key'], static function () use ($migration): void {
-            $migration->up();
-        });
+        $financialRecords = FinancialReportSchemaCheckpoint::remove();
+        try {
+            TestSchemaLifecycle::runDdl(TestSandboxLease::acquire()['key'], static function () use ($migration): void {
+                $migration->down();
+            });
+            $this->assertFalse(Schema::hasTable('report_exports'));
+        } finally {
+            if (! Schema::hasTable('report_exports')) {
+                TestSchemaLifecycle::runDdl(TestSandboxLease::acquire()['key'], static function () use ($migration): void {
+                    $migration->up();
+                });
+            }
+            FinancialReportSchemaCheckpoint::restore($financialRecords);
+        }
         $this->assertTrue(Schema::hasColumns('report_exports', ['csv_content', 'source_manifest', 'result_snapshot']));
         $this->assertSame('abc', ReportExport::query()->create($this->valid())->csv_content);
     }

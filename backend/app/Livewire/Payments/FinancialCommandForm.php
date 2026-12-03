@@ -75,6 +75,7 @@ abstract class FinancialCommandForm extends Component
         abort_if($this->pending, 409, 'Yêu cầu trước chưa có kết quả xác định.');
         $this->resetValidation();
         $this->failure = '';
+        $this->result = [];
         $this->confirmedInput = $this->input();
         $this->requestKey = (string) Str::uuid();
     }
@@ -111,17 +112,39 @@ abstract class FinancialCommandForm extends Component
             $this->confirmedInput = [];
         } catch (DomainError $e) {
             $this->failure = $e->getMessage();
-            if ($e->httpStatus < 500 && ! $e instanceof RequestInProgress && $e->errorCode !== 'REQUEST_RESULT_NOT_FOUND') {
+            if ($e->httpStatus < 500 && ! $e instanceof RequestInProgress
+                && ! in_array($e->errorCode, ['REQUEST_RESULT_NOT_FOUND', 'REQUEST_KEY_CONFLICT'], true)) {
                 $this->pending = false;
                 $this->confirmedInput = [];
             }
         } catch (AuthorizationException $e) {
             $this->failure = $e->getMessage();
-            $this->pending = false;
-            $this->confirmedInput = [];
+            // Rights may change while a committed response is being lost. Keep
+            // the exact request until current-authorized lookup/replay resolves it.
+            $this->pending = true;
         } catch (Throwable $e) {
             report($e);
             $this->failure = 'Chưa rõ kết quả. Thử lại đúng yêu cầu đã giữ; không tạo yêu cầu mới.';
+        }
+    }
+
+    /** Always read-only, including after a work-site change or lost response. */
+    public function lookupResult(): void
+    {
+        $this->assertReadAccess();
+        abort_if($this->confirmedInput === [] || $this->requestKey === '', 422, 'Chưa có yêu cầu để tra kết quả.');
+        $this->pending = true;
+        $this->failure = '';
+        try {
+            $this->result = app(RequestResultLookup::class)->handle(auth()->user(), ['operation' => $this->operation(),
+                'request_key' => $this->requestKey, 'site_id' => $this->siteId]);
+            $this->pending = false;
+            $this->confirmedInput = [];
+        } catch (DomainError|AuthorizationException $error) {
+            $this->failure = $error->getMessage();
+        } catch (Throwable $error) {
+            report($error);
+            $this->failure = 'Chưa tra được kết quả. Nội dung và mã yêu cầu vẫn được giữ.';
         }
     }
 }

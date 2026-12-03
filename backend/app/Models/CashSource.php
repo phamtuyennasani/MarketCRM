@@ -23,6 +23,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string|null $intended_shift_id
  * @property string|null $intended_business_period_id
  * @property string|null $request_result_id
+ * @property string|null $handover_receipt_id
+ * @property string|null $handover_destination_type
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  */
@@ -62,6 +64,12 @@ class CashSource extends FinancialRecord
     public function giver(): BelongsTo
     {
         return $this->belongsTo(User::class, 'giver_id');
+    }
+
+    /** @return BelongsTo<CashHandoverReceipt, $this> */
+    public function handoverReceipt(): BelongsTo
+    {
+        return $this->belongsTo(CashHandoverReceipt::class, 'handover_receipt_id');
     }
 
     /** @return BelongsTo<Shift, $this> */

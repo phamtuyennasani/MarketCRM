@@ -16,7 +16,7 @@ final class TransferFilters
     /** @param array<string, mixed> $input
      * @return array<string, mixed>
      */
-    public function parse(array $input, bool $discrepancies = false): array
+    public function parse(array $input, bool $discrepancies = false, bool $allowAllSites = false): array
     {
         $extra = $discrepancies ? ['type', 'transfer_id'] : ['direction', 'source_site_id', 'destination_site_id'];
         foreach (array_keys($input) as $field) {
@@ -24,7 +24,7 @@ final class TransferFilters
                 throw ValidationException::withMessages([$field => 'Bộ lọc điều chuyển không được hỗ trợ.']);
             }
         }
-        $rules = ['site_id' => ['required', 'uuid'], 'product_id' => ['nullable', 'uuid'], 'lot_id' => ['nullable', 'uuid'],
+        $rules = ['site_id' => [$allowAllSites ? 'nullable' : 'required', 'uuid'], 'product_id' => ['nullable', 'uuid'], 'lot_id' => ['nullable', 'uuid'],
             'search' => ['nullable', 'string', 'max:100'], 'from_at' => ['nullable', 'string'], 'to_at' => ['nullable', 'string']];
         $rules += $discrepancies
             ? ['status' => ['nullable', Rule::in(['OPEN', 'RESOLVED'])], 'type' => ['nullable', Rule::in(['SHORT', 'EXCESS'])], 'transfer_id' => ['nullable', 'uuid']]

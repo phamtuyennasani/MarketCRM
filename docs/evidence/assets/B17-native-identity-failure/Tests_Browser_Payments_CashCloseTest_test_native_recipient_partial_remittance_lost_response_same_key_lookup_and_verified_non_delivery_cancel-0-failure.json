@@ -1,0 +1,984 @@
+{
+    "active": {
+        "alpineBound": true,
+        "binding": "form.actual_amount",
+        "checked": null,
+        "connected": true,
+        "disabled": false,
+        "dusk": "cash-remittance-actual",
+        "inert": false,
+        "model": {
+            "length": 0
+        },
+        "name": "form.actual_amount",
+        "node": 2,
+        "onTop": true,
+        "rect": {
+            "height": 40,
+            "width": 672,
+            "x": 288,
+            "y": 355.5
+        },
+        "tag": "INPUT",
+        "type": "text",
+        "value": {
+            "length": 0
+        },
+        "wireId": "IqdSOxFHUYVaIm1eKypW"
+    },
+    "events": [
+        {
+            "at": 113.60000000149012,
+            "kind": "dom-added",
+            "target": {
+                "alpineBound": false,
+                "binding": "siteId",
+                "checked": null,
+                "connected": true,
+                "disabled": false,
+                "dusk": "site-select",
+                "inert": false,
+                "model": null,
+                "name": null,
+                "node": 1,
+                "onTop": true,
+                "rect": {
+                    "height": 30,
+                    "width": 208,
+                    "x": 357.71875,
+                    "y": 12.5
+                },
+                "tag": "SELECT",
+                "type": null,
+                "value": {
+                    "length": 0
+                },
+                "wireId": "nq8xCH6gJSv7zHbVUH0Z"
+            }
+        },
+        {
+            "at": 113.60000000149012,
+            "kind": "dom-added",
+            "target": {
+                "alpineBound": false,
+                "binding": "form.actual_amount",
+                "checked": null,
+                "connected": true,
+                "disabled": false,
+                "dusk": "cash-remittance-actual",
+                "inert": false,
+                "model": null,
+                "name": "form.actual_amount",
+                "node": 2,
+                "onTop": true,
+                "rect": {
+                    "height": 40,
+                    "width": 672,
+                    "x": 288,
+                    "y": 355.5
+                },
+                "tag": "INPUT",
+                "type": "text",
+                "value": {
+                    "length": 0
+                },
+                "wireId": "IqdSOxFHUYVaIm1eKypW"
+            }
+        },
+        {
+            "at": 113.69999999925494,
+            "kind": "dom-added",
+            "target": {
+                "alpineBound": false,
+                "binding": "form.reason",
+                "checked": null,
+                "connected": true,
+                "disabled": false,
+                "dusk": "cash-remittance-decision-reason",
+                "inert": false,
+                "model": null,
+                "name": "form.reason",
+                "node": 3,
+                "onTop": true,
+                "rect": {
+                    "height": 106,
+                    "width": 672,
+                    "x": 288,
+                    "y": 472
+                },
+                "tag": "TEXTAREA",
+                "type": null,
+                "value": {
+                    "length": 0
+                },
+                "wireId": "IqdSOxFHUYVaIm1eKypW"
+            }
+        },
+        {
+            "at": 114.80000000074506,
+            "kind": "dom-added",
+            "target": {
+                "alpineBound": false,
+                "binding": "siteId",
+                "checked": null,
+                "connected": true,
+                "disabled": false,
+                "dusk": "site-select",
+                "inert": false,
+                "model": null,
+                "name": null,
+                "node": 1,
+                "onTop": true,
+                "rect": {
+                    "height": 30,
+                    "width": 208,
+                    "x": 357.71875,
+                    "y": 12.5
+                },
+                "tag": "SELECT",
+                "type": null,
+                "value": {
+                    "length": 0
+                },
+                "wireId": "nq8xCH6gJSv7zHbVUH0Z"
+            }
+        },
+        {
+            "at": 114.90000000223517,
+            "kind": "dom-added",
+            "target": {
+                "alpineBound": false,
+                "binding": "siteId",
+                "checked": null,
+                "connected": true,
+                "disabled": false,
+                "dusk": "site-select",
+                "inert": false,
+                "model": null,
+                "name": null,
+                "node": 1,
+                "onTop": true,
+                "rect": {
+                    "height": 30,
+                    "width": 208,
+                    "x": 357.71875,
+                    "y": 12.5
+                },
+                "tag": "SELECT",
+                "type": null,
+                "value": {
+                    "length": 0
+                },
+                "wireId": "nq8xCH6gJSv7zHbVUH0Z"
+            }
+        },
+        {
+            "at": 114.90000000223517,
+            "kind": "dom-added",
+            "target": {
+                "alpineBound": false,
+                "binding": "siteId",
+                "checked": null,
+                "connected": true,
+                "disabled": false,
+                "dusk": "site-select",
+                "inert": false,
+                "model": null,
+                "name": null,
+                "node": 1,
+                "onTop": true,
+                "rect": {
+                    "height": 30,
+                    "width": 208,
+                    "x": 357.71875,
+                    "y": 12.5
+                },
+                "tag": "SELECT",
+                "type": null,
+                "value": {
+                    "length": 0
+                },
+                "wireId": "nq8xCH6gJSv7zHbVUH0Z"
+            }
+        },
+        {
+            "at": 114.90000000223517,
+            "kind": "dom-added",
+            "target": {
+                "alpineBound": false,
+                "binding": "siteId",
+                "checked": null,
+                "connected": true,
+                "disabled": false,
+                "dusk": "site-select",
+                "inert": false,
+                "model": null,
+                "name": null,
+                "node": 1,
+                "onTop": true,
+                "rect": {
+                    "height": 30,
+                    "width": 208,
+                    "x": 357.71875,
+                    "y": 12.5
+                },
+                "tag": "SELECT",
+                "type": null,
+                "value": {
+                    "length": 0
+                },
+                "wireId": "nq8xCH6gJSv7zHbVUH0Z"
+            }
+        },
+        {
+            "at": 114.90000000223517,
+            "kind": "dom-added",
+            "target": {
+                "alpineBound": false,
+                "binding": "form.actual_amount",
+                "checked": null,
+                "connected": true,
+                "disabled": false,
+                "dusk": "cash-remittance-actual",
+                "inert": false,
+                "model": null,
+                "name": "form.actual_amount",
+                "node": 2,
+                "onTop": true,
+                "rect": {
+                    "height": 40,
+                    "width": 672,
+                    "x": 288,
+                    "y": 355.5
+                },
+                "tag": "INPUT",
+                "type": "text",
+                "value": {
+                    "length": 0
+                },
+                "wireId": "IqdSOxFHUYVaIm1eKypW"
+            }
+        },
+        {
+            "at": 114.90000000223517,
+            "kind": "dom-added",
+            "target": {
+                "alpineBound": false,
+                "binding": "form.reason",
+                "checked": null,
+                "connected": true,
+                "disabled": false,
+                "dusk": "cash-remittance-decision-reason",
+                "inert": false,
+                "model": null,
+                "name": "form.reason",
+                "node": 3,
+                "onTop": true,
+                "rect": {
+                    "height": 106,
+                    "width": 672,
+                    "x": 288,
+                    "y": 472
+                },
+                "tag": "TEXTAREA",
+                "type": null,
+                "value": {
+                    "length": 0
+                },
+                "wireId": "IqdSOxFHUYVaIm1eKypW"
+            }
+        },
+        {
+            "at": 114.90000000223517,
+            "kind": "dom-added",
+            "target": {
+                "alpineBound": false,
+                "binding": "form.actual_amount",
+                "checked": null,
+                "connected": true,
+                "disabled": false,
+                "dusk": "cash-remittance-actual",
+                "inert": false,
+                "model": null,
+                "name": "form.actual_amount",
+                "node": 2,
+                "onTop": true,
+                "rect": {
+                    "height": 40,
+                    "width": 672,
+                    "x": 288,
+                    "y": 355.5
+                },
+                "tag": "INPUT",
+                "type": "text",
+                "value": {
+                    "length": 0
+                },
+                "wireId": "IqdSOxFHUYVaIm1eKypW"
+            }
+        },
+        {
+            "at": 114.90000000223517,
+            "kind": "dom-added",
+            "target": {
+                "alpineBound": false,
+                "binding": "form.reason",
+                "checked": null,
+                "connected": true,
+                "disabled": false,
+                "dusk": "cash-remittance-decision-reason",
+                "inert": false,
+                "model": null,
+                "name": "form.reason",
+                "node": 3,
+                "onTop": true,
+                "rect": {
+                    "height": 106,
+                    "width": 672,
+                    "x": 288,
+                    "y": 472
+                },
+                "tag": "TEXTAREA",
+                "type": null,
+                "value": {
+                    "length": 0
+                },
+                "wireId": "IqdSOxFHUYVaIm1eKypW"
+            }
+        },
+        {
+            "at": 115,
+            "kind": "dom-added",
+            "target": {
+                "alpineBound": false,
+                "binding": "form.actual_amount",
+                "checked": null,
+                "connected": true,
+                "disabled": false,
+                "dusk": "cash-remittance-actual",
+                "inert": false,
+                "model": null,
+                "name": "form.actual_amount",
+                "node": 2,
+                "onTop": true,
+                "rect": {
+                    "height": 40,
+                    "width": 672,
+                    "x": 288,
+                    "y": 355.5
+                },
+                "tag": "INPUT",
+                "type": "text",
+                "value": {
+                    "length": 0
+                },
+                "wireId": "IqdSOxFHUYVaIm1eKypW"
+            }
+        },
+        {
+            "at": 115,
+            "kind": "dom-added",
+            "target": {
+                "alpineBound": false,
+                "binding": "form.reason",
+                "checked": null,
+                "connected": true,
+                "disabled": false,
+                "dusk": "cash-remittance-decision-reason",
+                "inert": false,
+                "model": null,
+                "name": "form.reason",
+                "node": 3,
+                "onTop": true,
+                "rect": {
+                    "height": 106,
+                    "width": 672,
+                    "x": 288,
+                    "y": 472
+                },
+                "tag": "TEXTAREA",
+                "type": null,
+                "value": {
+                    "length": 0
+                },
+                "wireId": "IqdSOxFHUYVaIm1eKypW"
+            }
+        },
+        {
+            "at": 115.10000000149012,
+            "kind": "dom-added",
+            "target": {
+                "alpineBound": false,
+                "binding": "form.actual_amount",
+                "checked": null,
+                "connected": true,
+                "disabled": false,
+                "dusk": "cash-remittance-actual",
+                "inert": false,
+                "model": null,
+                "name": "form.actual_amount",
+                "node": 2,
+                "onTop": true,
+                "rect": {
+                    "height": 40,
+                    "width": 672,
+                    "x": 288,
+                    "y": 355.5
+                },
+                "tag": "INPUT",
+                "type": "text",
+                "value": {
+                    "length": 0
+                },
+                "wireId": "IqdSOxFHUYVaIm1eKypW"
+            }
+        },
+        {
+            "at": 115.10000000149012,
+            "kind": "dom-added",
+            "target": {
+                "alpineBound": false,
+                "binding": "form.reason",
+                "checked": null,
+                "connected": true,
+                "disabled": false,
+                "dusk": "cash-remittance-decision-reason",
+                "inert": false,
+                "model": null,
+                "name": "form.reason",
+                "node": 3,
+                "onTop": true,
+                "rect": {
+                    "height": 106,
+                    "width": 672,
+                    "x": 288,
+                    "y": 472
+                },
+                "tag": "TEXTAREA",
+                "type": null,
+                "value": {
+                    "length": 0
+                },
+                "wireId": "IqdSOxFHUYVaIm1eKypW"
+            }
+        },
+        {
+            "at": 115.10000000149012,
+            "kind": "dom-added",
+            "target": {
+                "alpineBound": false,
+                "binding": "form.actual_amount",
+                "checked": null,
+                "connected": true,
+                "disabled": false,
+                "dusk": "cash-remittance-actual",
+                "inert": false,
+                "model": null,
+                "name": "form.actual_amount",
+                "node": 2,
+                "onTop": true,
+                "rect": {
+                    "height": 40,
+                    "width": 672,
+                    "x": 288,
+                    "y": 355.5
+                },
+                "tag": "INPUT",
+                "type": "text",
+                "value": {
+                    "length": 0
+                },
+                "wireId": "IqdSOxFHUYVaIm1eKypW"
+            }
+        },
+        {
+            "at": 115.10000000149012,
+            "kind": "dom-added",
+            "target": {
+                "alpineBound": false,
+                "binding": "form.actual_amount",
+                "checked": null,
+                "connected": true,
+                "disabled": false,
+                "dusk": "cash-remittance-actual",
+                "inert": false,
+                "model": null,
+                "name": "form.actual_amount",
+                "node": 2,
+                "onTop": true,
+                "rect": {
+                    "height": 40,
+                    "width": 672,
+                    "x": 288,
+                    "y": 355.5
+                },
+                "tag": "INPUT",
+                "type": "text",
+                "value": {
+                    "length": 0
+                },
+                "wireId": "IqdSOxFHUYVaIm1eKypW"
+            }
+        },
+        {
+            "at": 115.10000000149012,
+            "kind": "dom-added",
+            "target": {
+                "alpineBound": false,
+                "binding": "form.actual_amount",
+                "checked": null,
+                "connected": true,
+                "disabled": false,
+                "dusk": "cash-remittance-actual",
+                "inert": false,
+                "model": null,
+                "name": "form.actual_amount",
+                "node": 2,
+                "onTop": true,
+                "rect": {
+                    "height": 40,
+                    "width": 672,
+                    "x": 288,
+                    "y": 355.5
+                },
+                "tag": "INPUT",
+                "type": "text",
+                "value": {
+                    "length": 0
+                },
+                "wireId": "IqdSOxFHUYVaIm1eKypW"
+            }
+        },
+        {
+            "at": 115.10000000149012,
+            "kind": "dom-added",
+            "target": {
+                "alpineBound": false,
+                "binding": "form.reason",
+                "checked": null,
+                "connected": true,
+                "disabled": false,
+                "dusk": "cash-remittance-decision-reason",
+                "inert": false,
+                "model": null,
+                "name": "form.reason",
+                "node": 3,
+                "onTop": true,
+                "rect": {
+                    "height": 106,
+                    "width": 672,
+                    "x": 288,
+                    "y": 472
+                },
+                "tag": "TEXTAREA",
+                "type": null,
+                "value": {
+                    "length": 0
+                },
+                "wireId": "IqdSOxFHUYVaIm1eKypW"
+            }
+        },
+        {
+            "at": 115.10000000149012,
+            "kind": "dom-added",
+            "target": {
+                "alpineBound": false,
+                "binding": "form.reason",
+                "checked": null,
+                "connected": true,
+                "disabled": false,
+                "dusk": "cash-remittance-decision-reason",
+                "inert": false,
+                "model": null,
+                "name": "form.reason",
+                "node": 3,
+                "onTop": true,
+                "rect": {
+                    "height": 106,
+                    "width": 672,
+                    "x": 288,
+                    "y": 472
+                },
+                "tag": "TEXTAREA",
+                "type": null,
+                "value": {
+                    "length": 0
+                },
+                "wireId": "IqdSOxFHUYVaIm1eKypW"
+            }
+        },
+        {
+            "at": 136.69999999925494,
+            "kind": "lifecycle",
+            "type": "livewire:init",
+            "url": "http:\/\/127.0.0.1:8014\/crm\/cash-fund-movements\/01a23a6a-6134-7810-91a9-841b3fbd6483\/confirm"
+        },
+        {
+            "at": 146.5,
+            "kind": "lifecycle",
+            "type": "livewire:initialized",
+            "url": "http:\/\/127.0.0.1:8014\/crm\/cash-fund-movements\/01a23a6a-6134-7810-91a9-841b3fbd6483\/confirm"
+        },
+        {
+            "at": 148.10000000149012,
+            "kind": "lifecycle",
+            "type": "livewire:navigated",
+            "url": "http:\/\/127.0.0.1:8014\/crm\/cash-fund-movements\/01a23a6a-6134-7810-91a9-841b3fbd6483\/confirm"
+        },
+        {
+            "active": {
+                "alpineBound": false,
+                "binding": null,
+                "checked": null,
+                "connected": true,
+                "disabled": false,
+                "dusk": null,
+                "inert": false,
+                "model": null,
+                "name": null,
+                "node": 4,
+                "onTop": false,
+                "rect": {
+                    "height": 702,
+                    "width": 1425,
+                    "x": 0,
+                    "y": 0
+                },
+                "tag": "BODY",
+                "type": null,
+                "value": null,
+                "wireId": null
+            },
+            "at": 969.9000000022352,
+            "key": null,
+            "kind": "event",
+            "target": {
+                "alpineBound": true,
+                "binding": "form.actual_amount",
+                "checked": null,
+                "connected": true,
+                "disabled": false,
+                "dusk": "cash-remittance-actual",
+                "inert": false,
+                "model": {
+                    "length": 0
+                },
+                "name": "form.actual_amount",
+                "node": 2,
+                "onTop": true,
+                "rect": {
+                    "height": 40,
+                    "width": 672,
+                    "x": 288,
+                    "y": 355.5
+                },
+                "tag": "INPUT",
+                "type": "text",
+                "value": {
+                    "length": 0
+                },
+                "wireId": "IqdSOxFHUYVaIm1eKypW"
+            },
+            "trusted": true,
+            "type": "pointerdown"
+        },
+        {
+            "active": {
+                "alpineBound": false,
+                "binding": null,
+                "checked": null,
+                "connected": true,
+                "disabled": false,
+                "dusk": null,
+                "inert": false,
+                "model": null,
+                "name": null,
+                "node": 4,
+                "onTop": false,
+                "rect": {
+                    "height": 702,
+                    "width": 1425,
+                    "x": 0,
+                    "y": 0
+                },
+                "tag": "BODY",
+                "type": null,
+                "value": null,
+                "wireId": null
+            },
+            "at": 970.1000000014901,
+            "key": null,
+            "kind": "event",
+            "target": {
+                "alpineBound": true,
+                "binding": "form.actual_amount",
+                "checked": null,
+                "connected": true,
+                "disabled": false,
+                "dusk": "cash-remittance-actual",
+                "inert": false,
+                "model": {
+                    "length": 0
+                },
+                "name": "form.actual_amount",
+                "node": 2,
+                "onTop": true,
+                "rect": {
+                    "height": 40,
+                    "width": 672,
+                    "x": 288,
+                    "y": 355.5
+                },
+                "tag": "INPUT",
+                "type": "text",
+                "value": {
+                    "length": 0
+                },
+                "wireId": "IqdSOxFHUYVaIm1eKypW"
+            },
+            "trusted": true,
+            "type": "mousedown"
+        },
+        {
+            "active": {
+                "alpineBound": true,
+                "binding": "form.actual_amount",
+                "checked": null,
+                "connected": true,
+                "disabled": false,
+                "dusk": "cash-remittance-actual",
+                "inert": false,
+                "model": {
+                    "length": 0
+                },
+                "name": "form.actual_amount",
+                "node": 2,
+                "onTop": true,
+                "rect": {
+                    "height": 40,
+                    "width": 672,
+                    "x": 288,
+                    "y": 355.5
+                },
+                "tag": "INPUT",
+                "type": "text",
+                "value": {
+                    "length": 0
+                },
+                "wireId": "IqdSOxFHUYVaIm1eKypW"
+            },
+            "at": 970.9000000022352,
+            "key": null,
+            "kind": "event",
+            "target": {
+                "alpineBound": true,
+                "binding": "form.actual_amount",
+                "checked": null,
+                "connected": true,
+                "disabled": false,
+                "dusk": "cash-remittance-actual",
+                "inert": false,
+                "model": {
+                    "length": 0
+                },
+                "name": "form.actual_amount",
+                "node": 2,
+                "onTop": true,
+                "rect": {
+                    "height": 40,
+                    "width": 672,
+                    "x": 288,
+                    "y": 355.5
+                },
+                "tag": "INPUT",
+                "type": "text",
+                "value": {
+                    "length": 0
+                },
+                "wireId": "IqdSOxFHUYVaIm1eKypW"
+            },
+            "trusted": true,
+            "type": "focusin"
+        },
+        {
+            "active": {
+                "alpineBound": true,
+                "binding": "form.actual_amount",
+                "checked": null,
+                "connected": true,
+                "disabled": false,
+                "dusk": "cash-remittance-actual",
+                "inert": false,
+                "model": {
+                    "length": 0
+                },
+                "name": "form.actual_amount",
+                "node": 2,
+                "onTop": true,
+                "rect": {
+                    "height": 40,
+                    "width": 672,
+                    "x": 288,
+                    "y": 355.5
+                },
+                "tag": "INPUT",
+                "type": "text",
+                "value": {
+                    "length": 0
+                },
+                "wireId": "IqdSOxFHUYVaIm1eKypW"
+            },
+            "at": 973.1999999992549,
+            "key": null,
+            "kind": "event",
+            "target": {
+                "alpineBound": true,
+                "binding": "form.actual_amount",
+                "checked": null,
+                "connected": true,
+                "disabled": false,
+                "dusk": "cash-remittance-actual",
+                "inert": false,
+                "model": {
+                    "length": 0
+                },
+                "name": "form.actual_amount",
+                "node": 2,
+                "onTop": true,
+                "rect": {
+                    "height": 40,
+                    "width": 672,
+                    "x": 288,
+                    "y": 355.5
+                },
+                "tag": "INPUT",
+                "type": "text",
+                "value": {
+                    "length": 0
+                },
+                "wireId": "IqdSOxFHUYVaIm1eKypW"
+            },
+            "trusted": true,
+            "type": "click"
+        }
+    ],
+    "fields": [
+        {
+            "alpineBound": false,
+            "binding": null,
+            "checked": null,
+            "connected": true,
+            "disabled": false,
+            "dusk": null,
+            "inert": false,
+            "model": null,
+            "name": "_token",
+            "node": 5,
+            "onTop": false,
+            "rect": {
+                "height": 0,
+                "width": 0,
+                "x": 0,
+                "y": 0
+            },
+            "tag": "INPUT",
+            "type": "hidden",
+            "value": {
+                "length": 40
+            },
+            "wireId": null
+        },
+        {
+            "alpineBound": true,
+            "binding": "siteId",
+            "checked": null,
+            "connected": true,
+            "disabled": false,
+            "dusk": "site-select",
+            "inert": false,
+            "model": {
+                "length": 36
+            },
+            "name": null,
+            "node": 1,
+            "onTop": true,
+            "rect": {
+                "height": 30,
+                "width": 208,
+                "x": 357.71875,
+                "y": 12.5
+            },
+            "tag": "SELECT",
+            "type": null,
+            "value": {
+                "length": 36
+            },
+            "wireId": "nq8xCH6gJSv7zHbVUH0Z"
+        },
+        {
+            "alpineBound": true,
+            "binding": "form.actual_amount",
+            "checked": null,
+            "connected": true,
+            "disabled": false,
+            "dusk": "cash-remittance-actual",
+            "inert": false,
+            "model": {
+                "length": 0
+            },
+            "name": "form.actual_amount",
+            "node": 2,
+            "onTop": true,
+            "rect": {
+                "height": 40,
+                "width": 672,
+                "x": 288,
+                "y": 355.5
+            },
+            "tag": "INPUT",
+            "type": "text",
+            "value": {
+                "length": 0
+            },
+            "wireId": "IqdSOxFHUYVaIm1eKypW"
+        },
+        {
+            "alpineBound": true,
+            "binding": "form.reason",
+            "checked": null,
+            "connected": true,
+            "disabled": false,
+            "dusk": "cash-remittance-decision-reason",
+            "inert": false,
+            "model": {
+                "length": 0
+            },
+            "name": "form.reason",
+            "node": 3,
+            "onTop": true,
+            "rect": {
+                "height": 106,
+                "width": 672,
+                "x": 288,
+                "y": 472
+            },
+            "tag": "TEXTAREA",
+            "type": null,
+            "value": {
+                "length": 0
+            },
+            "wireId": "IqdSOxFHUYVaIm1eKypW"
+        }
+    ],
+    "focus": true,
+    "readyState": "complete",
+    "url": "http:\/\/127.0.0.1:8014\/crm\/cash-fund-movements\/01a23a6a-6134-7810-91a9-841b3fbd6483\/confirm",
+    "viewport": {
+        "dpr": 1,
+        "height": 700,
+        "width": 1440
+    },
+    "visibility": "visible",
+    "headless": true,
+    "browser_version": "157.0.8103.78"
+}

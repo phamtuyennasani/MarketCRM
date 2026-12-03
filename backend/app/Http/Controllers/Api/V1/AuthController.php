@@ -7,6 +7,7 @@ use App\Models\AuthDevice;
 use App\Models\User;
 use App\Modules\Identity\Access;
 use App\Modules\Identity\AccountAccessRevoker;
+use App\Modules\Identity\OfflineReadGrant;
 use App\Support\Clock\Clock;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -17,7 +18,7 @@ use Illuminate\Validation\ValidationException;
 
 final class AuthController extends Controller
 {
-    public function login(Request $request, Clock $clock, Access $access): JsonResponse
+    public function login(Request $request, Clock $clock, Access $access, OfflineReadGrant $offline): JsonResponse
     {
         $data = $request->validate([
             'email' => ['required', 'string', 'email', 'max:255'],
@@ -26,7 +27,7 @@ final class AuthController extends Controller
             'platform' => ['required', Rule::in(['android', 'ios', 'ipados'])],
         ]);
 
-        return DB::transaction(function () use ($data, $clock, $access): JsonResponse {
+        return DB::transaction(function () use ($data, $clock, $access, $offline): JsonResponse {
             // Account lock serializes token issuance against disable/password changes.
             $user = User::query()->where('email', mb_strtolower($data['email']))->lockForUpdate()->first();
             if (! $user || ! $user->is_active || ! Hash::check($data['password'], $user->password) || $user->hasEnabledTwoFactorAuthentication()) {
@@ -41,6 +42,9 @@ final class AuthController extends Controller
                 'last_seen_at' => $clock->now(),
                 'expires_at' => $expiresAt,
             ]);
+            // PAT expiry has second precision; cap against persisted values.
+            $device->refresh();
+            $token->accessToken->refresh();
 
             return response()->json([
                 'token_type' => 'Bearer',
@@ -49,7 +53,8 @@ final class AuthController extends Controller
                 'user' => $this->userData($user),
                 'sites' => $this->siteData($user, $access),
                 'permissions' => $access->permissions($user),
-            ], 201);
+                ...$offline->issue($device->expires_at, $token->accessToken->expires_at),
+            ], 201)->header('Cache-Control', 'private, no-store');
         });
     }
 
@@ -60,9 +65,19 @@ final class AuthController extends Controller
         return response()->json(['logged_out' => true]);
     }
 
-    public function me(Request $request): JsonResponse
+    public function me(Request $request, Access $access, OfflineReadGrant $offline): JsonResponse
     {
-        return response()->json(['data' => $this->userData($request->user())]);
+        $device = $request->attributes->get('auth_device');
+        $token = $request->user()->currentAccessToken();
+        // auth.device has already rejected cookie/transient authentication.
+        abort_unless($device instanceof AuthDevice, 401);
+
+        return response()->json(['data' => $this->userData($request->user()),
+            'device' => $this->deviceData($device),
+            'sites' => $this->siteData($request->user(), $access),
+            'permissions' => $access->permissions($request->user()),
+            ...$offline->issue($device->expires_at, $token->expires_at),
+        ])->header('Cache-Control', 'private, no-store');
     }
 
     public function sites(Request $request, Access $access): JsonResponse

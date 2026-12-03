@@ -4,24 +4,30 @@ Snapshot đầy đủ schema và dữ liệu của **marketcrm_dev**, lưu dư�
 
 | File | Nội dung |
 |---|---|
-| [marketcrm_dev-20261203T002852Z.sql](marketcrm_dev-20261203T002852Z.sql) | **Mới nhất:** snapshot 03/12/2026 lúc 00:28:52 UTC (07:28:52 giờ Việt Nam), MySQL 9.6.0, 88 bảng / 251 dòng / 22 migrations / 266.508 bytes |
-| [marketcrm_dev-20261203T002852Z.manifest.json](marketcrm_dev-20261203T002852Z.manifest.json) | SHA-256, tổng số bảng/dòng, hash chuẩn hóa schema/dữ liệu và kết quả restore riêng của snapshot mới nhất |
+| [marketcrm_dev-20261203T091338Z.sql](marketcrm_dev-20261203T091338Z.sql) | **Mới nhất**, ngày 03/12/2026 lúc 09:13:38 UTC (16:13:38 giờ Việt Nam). MySQL 8.4.13, 88 bảng, 274 dòng, 22 migrations, 287.576 bytes |
+| [marketcrm_dev-20261203T091338Z.manifest.json](marketcrm_dev-20261203T091338Z.manifest.json) | SHA-256 SQL, hash schema và dữ liệu từng bảng, kết quả khôi phục và kiểm tra tính toàn vẹn |
+| [marketcrm_dev-20261203T002852Z.sql](marketcrm_dev-20261203T002852Z.sql) | Snapshot 03/12/2026 lúc 00:28:52 UTC (07:28:52 giờ Việt Nam), MySQL 9.6.0, 88 bảng / 251 dòng / 22 migrations / 266.508 bytes |
+| [marketcrm_dev-20261203T002852Z.manifest.json](marketcrm_dev-20261203T002852Z.manifest.json) | Metadata và kết quả khôi phục của snapshot 00:28:52 UTC |
 | [marketcrm_dev-20261202T104008Z.sql](marketcrm_dev-20261202T104008Z.sql) | Snapshot ngày02/12/2026 lúc10:40:08UTC (17:40:08 giờ Việt Nam), 66 bảng / 242 dòng / 177.357bytes |
 | [marketcrm_dev-20261202T104008Z.manifest.json](marketcrm_dev-20261202T104008Z.manifest.json) | SHA-256, phiên bản nguồn/MySQL, danh sách migrations, số dòng và hash dữ liệu/schema từng bảng, kết quả khôi phục |
 
-Snapshot mới nhất chứa nguyên schema và dữ liệu database dev, được đưa vào Git theo yêu cầu. SHA-256 của SQL là `2f6c544e12f69900e135decf212b52e0c2b4af37eca67aa64fdc90d5dd7c7cfb`. Đã import vào database trống riêng và đối chiếu schema/dữ liệu chuẩn hóa khớp hoàn toàn; kiểm 238 khóa ngoại và 137 CHECK constraints, không có dòng mồ côi hoặc vi phạm. Database nguồn giữ nguyên trong thời gian chụp; database/tài khoản restore tạm đã được dọn sau khi kiểm tra đạt. Xem [checkpoint](../../docs/evidence/CHECKPOINT-20261203.md).
+Snapshot mới nhất chứa nguyên schema và dữ liệu database dev, được đưa vào Git theo yêu cầu. SHA-256 của SQL là `70efcc005360adff9b8df014062d1cd2dcda35ace0b3b09d327081d38e4c12fd`. Đã import vào database trống riêng trên MySQL 8.4.13 và đối chiếu schema, dữ liệu chuẩn hóa khớp hoàn toàn. Kiểm tra 238 khóa ngoại và 137 CHECK constraints đạt, với 0 dòng mồ côi và 0 vi phạm. Bộ kiểm phạm vi SQL đạt với 834 statements. Database xác minh và file cấu hình client tạm đã được dọn sau kiểm tra. Manifest ghi phiên bản máy chủ thực tế tại thời điểm chụp.
+
+Snapshot 00:28:52 UTC có SHA-256 `2f6c544e12f69900e135decf212b52e0c2b4af37eca67aa64fdc90d5dd7c7cfb`. Kết quả khôi phục trên MySQL 9.6.0 được lưu trong [checkpoint trước](../../docs/evidence/CHECKPOINT-20261203.md).
 
 Snapshot cũ ngày 02/12 đã được import riêng, đối chiếu toàn bộ schema/số dòng/hash dữ liệu, kiểm 147 khóa ngoại và 100 CHECK constraints; chạy `crm:reconcile-inventory` không có sai lệch. File cũ được giữ để tra lịch sử.
 
 ## Khôi phục
 
-Snapshot mới nhất được tạo trên MySQL 9.6.0 theo FlyEnv, với `innodb_native_foreign_keys=ON`. Chuẩn bị máy đích theo [cấu hình database](../../docs/database.md), tạo một database trống rồi import; thay `TEN_TAI_KHOAN_MYSQL`, host và port bằng cấu hình máy đích. Ví dụ dưới dùng cổng FlyEnv 3306 và Bash (có thể dùng Git Bash trên Windows). `--password` yêu cầu nhập mật khẩu, không ghi mật khẩu vào lệnh hoặc Git. File SQL được checkout với LF qua `.gitattributes` để checksum giữ nguyên trên Windows.
+Snapshot mới nhất được chụp từ cấu hình `backend/.env` đang chạy MySQL 8.4.13 tại cổng 3306 và đã được thử khôi phục trên cùng phiên bản. Cấu hình triển khai ứng dụng hiện hành dùng MySQL 9.6.0 với `innodb_native_foreign_keys=ON`, chi tiết trong [cấu hình database](../../docs/database.md).
+
+Tạo database đích trống trước khi import. Thay `TEN_TAI_KHOAN_MYSQL`, host và port bằng cấu hình máy đích. Ví dụ dưới dùng cổng 3306 và Bash, dùng được trong Git Bash trên Windows. `--password` yêu cầu nhập mật khẩu. File SQL được checkout với LF qua `.gitattributes` để checksum giữ nguyên trên Windows.
 
 ```sh
 mysql --host=127.0.0.1 --port=3306 --user=TEN_TAI_KHOAN_MYSQL --password \
   --execute="CREATE DATABASE marketcrm_restore CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;"
 mysql --host=127.0.0.1 --port=3306 --user=TEN_TAI_KHOAN_MYSQL --password \
-  --database=marketcrm_restore < backups/database/marketcrm_dev-20261203T002852Z.sql
+  --database=marketcrm_restore < backups/database/marketcrm_dev-20261203T091338Z.sql
 ```
 
 Host/port và tài khoản dùng cấu hình của máy khôi phục. Dump không có `CREATE DATABASE` hoặc `USE` cố định, nên database đích được chọn bằng `--database`. Cấu hình `backend/.env` trỏ tới database đã phục hồi, rồi chạy trong `backend/`:

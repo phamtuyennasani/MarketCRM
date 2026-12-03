@@ -26,7 +26,7 @@ Không đưa confirmation của đầu kia, trạng thái workflow, toàn bộ T
 
 Lập hồ sơ và xác nhận căn cứ được phép khi một đầu chưa có ca hoặc đang kiểm kê, vì chưa ghi kho. Query tính `wait_reasons` hiện hành gồm endpoint/site/code/message; không tự chạy chuỗi khi vừa đủ điều kiện.
 
-Preview cho biết các bước sắp ghi, ca hiện tại và mọi lý do đang chờ. Signed token300giây gắn actor/hồ sơ/nội dung và snapshot. Resolve kiểm lại dưới khóa; chưa sẵn sàng hoặc xác nhận hết hiệu lực thì lưu WAITING, không có stage/event kho. Khi được ghi kho, phải có hai ca OPEN STOCK_ONLY hiện tại, đúng snapshot và các xác nhận hợp lệ. Ca không cần chung kỳ kinh doanh; mỗi stage lưu ca/kỳ thật của đầu chịu trách nhiệm.
+Preview cho biết các bước sắp ghi, ca hiện tại và mọi lý do đang chờ. Signed token300giây gắn actor/hồ sơ/nội dung và snapshot. Resolve kiểm lại dưới khóa; chưa sẵn sàng hoặc xác nhận hết hiệu lực thì lưu WAITING, không có stage/event kho. Khi được ghi kho, phải có hai ca OPEN hiện tại, mỗi ca thuộc đúng `STOCK_ONLY` hoặc `STOCK_AND_CASH` (hai đầu được khác chế độ), đúng snapshot và các xác nhận hợp lệ. Ca không cần chung kỳ kinh doanh; mỗi stage lưu ca/kỳ thật của đầu chịu trách nhiệm.
 
 Kết quả WAITING đã commit vẫn là snapshot của yêu cầu đó. Retry cùng key không tự chuyển thành ghi kho khi ca mở sau này. Người vận hành đọc lại, preview và gửi yêu cầu tiếp tục mới. Hồ sơ chưa POSTED có thể hủy bằng lý do/người/thời gian riêng, không ghi đè lý do gốc. Hồ sơ đã POSTED không hủy bằng cách xóa chuỗi.
 
@@ -76,3 +76,5 @@ API dưới `/api/v1`, auth/device và Idempotency-Key theo nền hiện có. In
 Các lệnh sau lập dùng version của hồ sơ. Registry lookup thêm `transfers.compensation.create`, `.confirm`, `.resolve`, `.cancel`. Replay/lookup chỉ cần quyền đọc hiện tại tại ít nhất một đầu, không đòi ca cũ hoặc quyền ghi còn hiệu lực. Response WAITING/POSTED của lệnh gốc không bị viết lại khi hồ sơ được tiếp tục sau đó.
 
 Migration mới190000 mở rộng core sau180000; M07 và migration trả nguồn đã áp dụng không bị sửa. Down từ chối lịch sử compensation/event/link trước DDL. Kiểm thử schema/down chỉ chạy database được guard, không rollback/reset dev.
+
+B19 giữ nguyên chuỗi bù kho trong ca tiền: chỉ thay allowlist mode, không ghi quỹ hoặc nợ. Snapshot token vẫn lưu exact mode/version của từng ca và source proof kiểm lại nguyên vẹn. [Kiểm thử B19](evidence/B19-transfer-modes-20261203.md) gồm CASH↔STOCK_ONLY, CASH↔CASH và hồi quy hai tiến trình hiện có.

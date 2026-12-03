@@ -14,6 +14,7 @@ Route::middleware(['auth:sanctum', 'active', 'auth.device'])->group(function ():
     Route::post('/business-periods/{period}/sites/{siteId}/skip', [BusinessPeriodsController::class, 'skip'])->whereUuid(['period', 'siteId'])->name('periods.skip');
     Route::get('/shifts', [ShiftsController::class, 'index'])->name('shifts.index');
     Route::get('/shifts/current', [ShiftsController::class, 'current'])->name('shifts.current');
+    Route::get('/shifts/opening-context', [ShiftsController::class, 'openingContext'])->name('shifts.opening-context');
     Route::post('/shifts/open', [ShiftsController::class, 'open'])->name('shifts.open');
     Route::get('/shifts/{shift}', [ShiftsController::class, 'show'])->whereUuid('shift')->name('shifts.show');
 });

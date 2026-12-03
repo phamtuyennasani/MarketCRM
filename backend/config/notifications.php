@@ -7,5 +7,6 @@ return [
     'push_ttl_seconds' => 86400,
     'lease_seconds' => 120,
     'max_attempts' => 10,
+    // PaymentsServiceProvider registers correction/refund types and finance only for the full schema profile.
     'categories' => ['purchase', 'transfer', 'cost', 'stocktake', 'shift'],
 ];

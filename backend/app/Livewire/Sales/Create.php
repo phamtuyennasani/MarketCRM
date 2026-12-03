@@ -35,6 +35,9 @@ class Create extends Component
     public ?string $expectedShiftId = null;
 
     #[Locked]
+    public string $operatingMode = 'STOCK_ONLY';
+
+    #[Locked]
     public string $requestKey;
 
     /** @var array<string, mixed> */
@@ -93,6 +96,14 @@ class Create extends Component
     public function updated(string $property): void
     {
         $this->guardEditing();
+        if ($this->moneyMode() && in_array($property, ['form.customer_id', 'form.sale_kind'], true)
+            && is_string($this->form['customer_id'] ?? null) && $this->form['customer_id'] !== '') {
+            app(Access::class)->authorize(auth()->user(), 'customers.view', $this->siteId);
+            $kind = Customer::query()->whereKey($this->form['customer_id'])->value('type');
+            if (in_array($kind, ['RETAIL', 'WHOLESALE'], true)) {
+                $this->form['sale_kind'] = $kind;
+            }
+        }
         if (str_starts_with($property, 'form.')) {
             $this->clearPreview();
         }
@@ -130,7 +141,11 @@ class Create extends Component
         $this->guardEditing();
         $this->clearPreview();
         $this->submitCommand(function (): void {
-            $input = array_intersect_key($this->form, array_flip(['sale_kind', 'customer_id', 'code', 'notes', 'groups']));
+            if (session('crm.site_id') !== $this->siteId) {
+                throw new DomainError('WORK_SITE_CHANGED', 'Điểm làm việc đã đổi. Chọn lại đúng điểm trước khi xem và xác nhận đơn đang giữ.');
+            }
+            $input = array_intersect_key($this->form, array_flip(['sale_kind', 'customer_id', 'code', 'notes', 'groups',
+                ...($this->moneyMode() ? ['amount_tendered'] : [])]));
             foreach (['customer_id', 'code'] as $field) {
                 if (($input[$field] ?? '') === '') {
                     $input[$field] = null;
@@ -150,11 +165,17 @@ class Create extends Component
     {
         abort_unless($this->preview !== [] && $this->confirmedInput !== [], 422, 'Cần xem phân bổ trước khi xác nhận bán.');
         abort_if($this->needsReview, 409, 'Cần xem lại phân bổ mới trước khi xác nhận.');
+        $wasPending = $this->pending;
         $this->pending = true;
         $this->failure = '';
         $this->resetValidation();
         try {
-            $result = app(PostSale::class)->handle(auth()->user(), $this->requestKey, $this->confirmedInput);
+            if (session('crm.site_id') !== $this->siteId && ! $wasPending) {
+                throw new DomainError('WORK_SITE_CHANGED', 'Điểm làm việc đã đổi. Nội dung vẫn được giữ; chọn lại đúng điểm trước khi xác nhận.');
+            }
+            $result = session('crm.site_id') === $this->siteId
+                ? app(PostSale::class)->handle(auth()->user(), $this->requestKey, $this->confirmedInput)
+                : app(RequestResultLookup::class)->handle(auth()->user(), ['operation' => 'sales.post', 'request_key' => $this->requestKey, 'site_id' => $this->siteId]);
             $this->redirectRoute('crm.sales.show', ['sale' => $result['document_id']], navigate: true);
         } catch (ValidationException $exception) {
             $this->resolvePending();
@@ -164,7 +185,8 @@ class Create extends Component
                 }
             }
         } catch (DomainError $exception) {
-            $this->pending = $exception instanceof RequestInProgress || $exception->errorCode === 'REQUEST_KEY_CONFLICT';
+            $this->pending = $exception instanceof RequestInProgress
+                || in_array($exception->errorCode, ['REQUEST_KEY_CONFLICT', 'REQUEST_RESULT_NOT_FOUND'], true);
             if (! $this->pending) {
                 $this->resolvePending();
                 $this->needsReview = true;
@@ -231,6 +253,9 @@ class Create extends Component
             $this->customerPending = false;
             $this->dispatch('crm-customer-resolved', source: $this->getId());
             $this->form['customer_id'] = $result['document_id'];
+            if ($this->moneyMode() && in_array($this->customerInput['type'] ?? null, ['RETAIL', 'WHOLESALE'], true)) {
+                $this->form['sale_kind'] = $this->customerInput['type'];
+            }
             $this->customerFormOpen = false;
             $this->clearPreview();
             $this->notice = 'Đã tạo và chọn khách hàng. Nội dung sản phẩm vẫn được giữ.';
@@ -283,7 +308,18 @@ class Create extends Component
 
     private function openShiftId(): ?string
     {
-        return Shift::query()->where('site_id', $this->siteId)->where('status', 'OPEN')->value('id');
+        $shift = Shift::query()->where('site_id', $this->siteId)->where('status', 'OPEN')->first(['id', 'operating_mode']);
+        $this->operatingMode = $shift->operating_mode ?? 'STOCK_ONLY';
+        if ($this->moneyMode() && ! array_key_exists('amount_tendered', $this->form)) {
+            $this->form['amount_tendered'] = '';
+        }
+
+        return $shift?->id;
+    }
+
+    private function moneyMode(): bool
+    {
+        return config('crm.schema_profile') === 'full' && $this->operatingMode === 'STOCK_AND_CASH';
     }
 
     private function authorizeCustomerCreate(): void
@@ -298,6 +334,9 @@ class Create extends Component
         $access = app(Access::class);
         $site = $this->siteId !== '' ? Site::query()->whereKey($this->siteId)->firstOrFail() : null;
         if ($site) {
+            if ($this->moneyMode()) {
+                $access->authorize($actor, 'payments.view', $site->id);
+            }
             if ($this->pending) {
                 app(SalesAccess::class)->site($actor, $site->id);
             } else {
@@ -315,6 +354,6 @@ class Create extends Component
         $shift = $site ? Shift::query()->with('period')->where('site_id', $site->id)->whereIn('status', ['OPEN', 'COUNTING'])->first() : null;
 
         return view('livewire.sales.create', ['selectedSite' => $site, 'currentShift' => $shift, 'customers' => $customers, 'products' => $products,
-            'canViewCustomers' => $canViewCustomers, 'canCreateCustomers' => $canCreateCustomers])->layout('layouts::app');
+            'canViewCustomers' => $canViewCustomers, 'canCreateCustomers' => $canCreateCustomers, 'moneyMode' => $this->moneyMode()])->layout('layouts::app');
     }
 }

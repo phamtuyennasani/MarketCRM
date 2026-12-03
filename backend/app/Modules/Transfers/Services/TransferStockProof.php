@@ -35,7 +35,7 @@ final class TransferStockProof
             throw $this->invalid();
         }
         $shift = Shift::query()->whereKey($transfer->dispatch_shift_id)->where('site_id', $transfer->source_site_id)
-            ->where('business_period_id', $transfer->dispatch_business_period_id)->where('status', 'OPEN')->where('operating_mode', 'STOCK_ONLY')->firstOrFail();
+            ->where('business_period_id', $transfer->dispatch_business_period_id)->where('status', 'OPEN')->whereIn('operating_mode', ['STOCK_ONLY', 'STOCK_AND_CASH'])->firstOrFail();
         $source = $this->siteLocation($transfer->source_site_id);
         $transit = $this->transit($transfer->id);
         $items = [];

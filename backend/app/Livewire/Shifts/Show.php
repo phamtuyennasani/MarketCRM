@@ -26,6 +26,6 @@ class Show extends Component
         $record = Shift::query()->with(['site', 'period', 'responsibleUser'])->findOrFail($this->shiftId);
         app(ShiftPolicy::class)->authorizeView(auth()->user(), $record);
 
-        return view('livewire.shifts.show', ['entry' => ShiftResource::make($record)])->layout('layouts::app');
+        return view('livewire.shifts.show', ['entry' => ShiftResource::make($record, auth()->user())])->layout('layouts::app');
     }
 }

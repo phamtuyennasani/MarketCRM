@@ -87,7 +87,7 @@ final class TransferCompensationFacts
                 $wait[] = $this->reason($endpoint.'_SITE_NOT_READY', $endpoint, $site->id, 'Điểm chưa sẵn sàng vận hành.');
             } elseif ($shift === null || $shift->status !== 'OPEN') {
                 $wait[] = $this->reason($endpoint.($shift?->status === 'COUNTING' ? '_SHIFT_COUNTING' : '_SHIFT_NOT_OPEN'), $endpoint, $site->id, 'Chờ điểm này có ca đang mở.');
-            } elseif ($shift->operating_mode !== 'STOCK_ONLY') {
+            } elseif (! in_array($shift->operating_mode, ['STOCK_ONLY', 'STOCK_AND_CASH'], true)) {
                 $wait[] = $this->reason($endpoint.'_MODE_UNSUPPORTED', $endpoint, $site->id, 'Ca chưa hỗ trợ nghiệp vụ bù sai số kho.');
             }
         }

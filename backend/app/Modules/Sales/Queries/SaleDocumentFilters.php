@@ -16,14 +16,14 @@ final class SaleDocumentFilters
     /** @param array<string, mixed> $input
      * @return array<string, mixed>
      */
-    public function parse(array $input, bool $corrections = false): array
+    public function parse(array $input, bool $corrections = false, bool $allowAllSites = false): array
     {
         foreach (array_keys($input) as $field) {
             if (! in_array($field, ['site_id', 'sale_id', 'shift_id', 'business_period_id', 'search', 'from_at', 'to_at', 'page', 'per_page', ...($corrections ? ['type'] : [])], true)) {
                 throw ValidationException::withMessages([$field => 'Bộ lọc chứng từ bán không được hỗ trợ.']);
             }
         }
-        $values = Validator::make($input, ['site_id' => ['required', 'uuid'], 'sale_id' => ['nullable', 'uuid'], 'shift_id' => ['nullable', 'uuid'],
+        $values = Validator::make($input, ['site_id' => [$allowAllSites ? 'nullable' : 'required', 'uuid'], 'sale_id' => ['nullable', 'uuid'], 'shift_id' => ['nullable', 'uuid'],
             'business_period_id' => ['nullable', 'uuid'], 'search' => ['nullable', 'string', 'max:100'],
             'from_at' => ['nullable', 'string'], 'to_at' => ['nullable', 'string'], ...($corrections ? ['type' => ['nullable', Rule::in(['VOID', 'PRICE'])]] : []),
         ])->validate();

@@ -41,7 +41,7 @@ class StaleAndPendingSaleTest extends SalesBrowserTestCase
             $this->assertNotSame($oldKey, $current['requestKey']);
             $this->assertSame(['7.000', '5.000'], array_column($current['preview']['groups'][0]['items'], 'qty'));
             $this->assertDatabaseCount('sales', 1);
-            $first->click('@sale-confirm')->waitFor('@sale-show')->assertSeeIn('@sale-total', '180000 đ')
+            $first->click('@sale-confirm')->waitFor('@sale-show')->assertSeeIn('@sale-total', '180.000 đ')
                 ->assertSee('7.000')->assertSee('5.000');
             $this->assertDatabaseCount('sales', 2);
             $this->assertRemaining('0.000', '25.000');
@@ -73,7 +73,7 @@ class StaleAndPendingSaleTest extends SalesBrowserTestCase
                 JS);
             $browser->click('@sale-confirm')->waitUntil('window.__crmLostSaleResponse?.status === 200 && window.__crmLostSaleResponse.bodyReceived')
                 ->assertSee('Đang xác định kết quả bán')->assertDisabled('@sale-qty-0')->assertDisabled('@sale-preview')
-                ->assertInputValue('@sale-qty-0', '12')->assertInputValue('@sale-price-0', '15000')
+                ->assertInputValue('@sale-qty-0', '12')->assertInputValue('@sale-price-0', '15.000')
                 ->scrollTo('@sale-lookup')
                 ->screenshot('B06-pending-after-commit-desktop');
             $after = $this->cartState($browser);
@@ -87,7 +87,7 @@ class StaleAndPendingSaleTest extends SalesBrowserTestCase
             Shift::query()->whereKey($this->shiftId)->update(['status' => 'CLOSED', 'version' => 2, 'closed_by' => $this->actor->id,
                 'closed_at' => app(Clock::class)->now()->format('Y-m-d H:i:s.u')]);
             $browser->click('@sale-retry')->waitFor('@sale-show')->assertPathIs('/crm/sales/'.$sale->id)
-                ->assertSeeIn('@sale-total', '180000 đ')->resize(768, 1024)->screenshot('B06-retry-committed-sale-tablet');
+                ->assertSeeIn('@sale-total', '180.000 đ')->resize(768, 1024)->screenshot('B06-retry-committed-sale-tablet');
             $this->assertDatabaseCount('sales', 1);
             $this->assertDatabaseCount('sale_items', 2);
             $this->assertSame(1, RequestResult::query()->where('operation', 'sales.post')->where('request_key', $before['requestKey'])->count());

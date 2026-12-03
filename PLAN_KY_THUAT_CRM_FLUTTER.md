@@ -1,6 +1,6 @@
 # Kế hoạch kỹ thuật triển khai CRM và Flutter
 
-Phiên bản 1.6, ngày 02/12/2026; checkpoint triển khai cập nhật03/12/2026. Căn cứ nghiệp vụ là PLAN_CRM_FLUTTER.md phiên bản 1.9, gồm69AC,64CN,6MB và10NT, tổng149 kịch bản. CRM dùng PHP8.4, Laravel13, Livewire4, Blade/Tailwind và MySQL9.6.0/InnoDB; Flutter hỗ trợ Android, iPhone và iPad, hộp thư và push. Thứ tự bắt buộc là CRM/backend/API B01–B19, đạt G-CRM rồi mới triển khai app B20–B25. B01–B13 hoàn tất local, G-KHO đã đạt; trạng thái thực tế lấy từ checkbox, bằng chứng và bảng tiến độ. [Kế hoạch nghiệp vụ](PLAN_CRM_FLUTTER.md)
+Phiên bản 1.6, ngày 02/12/2026; checkpoint triển khai cập nhật03/12/2026. Căn cứ nghiệp vụ là PLAN_CRM_FLUTTER.md phiên bản 1.9, gồm69AC,64CN,6MB và10NT, tổng149 kịch bản. CRM dùng PHP8.4, Laravel13, Livewire4, Blade/Tailwind và MySQL9.6.0/InnoDB; Flutter hỗ trợ Android, iPhone và iPad, hộp thư và push. Thứ tự bắt buộc là CRM/backend/API B01–B19, đạt G-CRM rồi mới triển khai app B20–B25. B01–B19 hoàn tất local, G-KHO và G-CRM đã đạt; trạng thái thực tế lấy từ checkbox, bằng chứng và bảng tiến độ. [Kế hoạch nghiệp vụ](PLAN_CRM_FLUTTER.md)
 
 Đợt đầu hoàn thiện CRM và backend cho kho, bán, điều chuyển, giá, thu chi, công nợ, chốt/bàn giao và báo cáo. Mốc G-KHO kiểm chứng nền kho, G-CRM kiểm chứng toàn bộ CRM/API. Sau G-CRM mới tạo dự án Flutter và tích hợp điện thoại Android, iPhone, iPad, offline và push.
 
@@ -34,7 +34,9 @@ Mỗi bước lưu bằng chứng vào `docs/evidence/Bxx-YYYYMMDD-HHMM.md`, g�
 
 ## 1. Công nghệ và môi trường
 
-**Checkpoint03/12/2026:** B01–B13 hoàn tất local, **G-KHO DAT** với73/73phầnCRM/API kho/thông báo. Checklist **143/278**,riêngCRM **143/210**. B13 đạt87/623, browser3/75, recoveryM08 và hai lượt hồi quy: core954/12442, full954/12453; cả hai đủIDs/0skip, các reconcile và native preflight cuối đạt. [B13](docs/evidence/B13-payments-foundation-20261203.md), [tiến độ](docs/implementation-progress.md). Tiếp B14 thu tiền/checkout; không kích hoạt tiền thực trướcB19, chưa tạoFlutter. MySQL9.6.0 FlyEnv/nativeFKON,PHP8.4.27;CIremote/pilot/nativeapp chưa nghiệm thu.
+**Checkpoint hiện tại 03/12/2026:** Checklist **210/278**, CRM **210/210**. B01–B19 hoàn tất local; **G-KHO và G-CRM DAT**. [Nghiệm thu B19](docs/evidence/B19-crm-acceptance-20261203.md): 139 phần CRM/API đạt, hồi quy core 2.006/full 2.772 ID, browser WEB01–WEB12 đủ 46/46, restore core/full, OpenAPI0.19.0, API handoff và runbook đã kiểm. [Source và lineage](docs/evidence/assets/B19-regression-source-lineage.json) xác định đúng các lượt/target; không cộng trùng ID. Điểm tiếp theo **B20.01**; Flutter **0/68**, G-APP chưa đạt. Tiền thực mặc định tắt; database dev không migrate/reset/seed. [Tiến độ](docs/implementation-progress.md).
+
+**Mốc B17 trước B18:** B01–B17 hoàn tất local, **G-KHO DAT**. Khi đó checklist188/278, CRM188/210. [B17](docs/evidence/B17-cash-close-20261203.md) đóng11/11: core1925/16281 sạch; [inventory full2539/26162](docs/evidence/B17-regression-inventory-20261203.json) đạt theoIDcuối từ broad2531/26021 cùng targets, không gọi union là một lượt frozen2539. Target103/951 và pending guidance2/52 chồngID đều đạt; native2/44 và affected1/25 đạt sau sửa riêng helper bàn phím, giữ lượt lỗi1/9. OpenAPI0.17/core141/full198, PHPStan0/Pint/build/Node11/11 và hai recovery M11 exactcanonical đạt. 26migration cũ giữ nguyên. [Map CN/NT](docs/evidence/B17-acceptance-map-20261203.md) đóng phần CRM/API chốt/bàn giao; các báo cáo tổng hợp triển khai tạiB18 theo [hợp đồng](docs/b18-financial-reports-contract.md).
 
 **Checkpoint B09 trước đó 02/12/2026:** B03.K2–B09.K2 đã đóng trong phạm vi triển khai hiện hành sau khi Unit/Pint/PHPStan/build, kiểm tra backend B09/hồi quy liên quan và toàn bộ Dusk crm-core21/21 (577 assertions) đạt trên MySQL9.6.0 + Headless Shell153.0.8010.52. Khi đó100/278 mục. Các đoạn ghi số liệu8.4 hoặc lỗi browser cũ bên dưới là lịch sử; xem [kiểm chứng9.6](docs/evidence/B09-mysql96-20261202.md) và [browser cuối](docs/evidence/B09-browser-windows-20261202.md). Không suy toàn bộ suite backend9.6, CI remote, G-KHO/G-CRM hoặc Flutter đã đạt.
 
@@ -476,7 +478,7 @@ Bằng chứng B02: [kết quả MySQL và hồi quy](docs/evidence/B02-20261202
 - [x] **B03.02** Đăng nhập web, đăng xuất, API login/logout/me, danh sách điểm và quyền. Tài khoản bị khóa được thu hồi phiên/token, mỗi API vẫn kiểm tra active.
 - [x] **B03.03** Tạo Policies theo hành động và site. Quyền xem tồn toàn chợ chỉ trả sản phẩm, số tồn và mốc cập nhật trong phạm vi đã chốt.
 - [x] **B03.04** CRUD danh mục trên CRM, ngừng dùng danh mục đã có giao dịch, cảnh báo khách trùng số điện thoại.
-- [x] **B03.05** CRM có chọn điểm, header tên điểm, menu theo quyền và trạng thái người dùng. Session web và token API được thử thu hồi bằng API client/test.
+- [x] **B03.05** CRM có menu theo quyền và trạng thái người dùng. Màn hình tra cứu mặc định hiển thị tất cả sạp được cấp quyền và có bộ lọc tại màn hình. Header hiển thị sạp thao tác cho lệnh ghi. Đã thử thu hồi session web và token API bằng API client/test.
 - [x] **B03.06** Xác định Resource allowlist cho dữ liệu trả về, tạo test quyền qua URL, API và action gọi từ Livewire.
 - [x] **B03.07** Tạo các bảng thông báo thuộc M01 và PushGateway có bản fake cho test. Viết RegisterPushInstallation, RevokePushInstallation, RecordNotificationEvent, DispatchNotificationEvent, SendPushDelivery và RecoverNotificationOutbox theo mục 3.7. Gateway fake phục vụ test; cấu hình gửi push thật và SDK native thực hiện tại B24.
 - [x] **B03.08** Viết recipient resolver, API hộp thư/cursor/số chưa đọc/đánh dấu đọc, tùy chọn theo nhóm và trang hộp thư CRM. API đăng ký/thu hồi installation được thử bằng client HTTP giả lập, chưa triển khai client Flutter.
@@ -958,20 +960,22 @@ php artisan crm:reconcile-cash --env=testing
 
 **Checklist code**
 
-- [ ] **B14.01** Tạo M09 cho phiếu thu, cấu phần và snapshot thanh toán. Viết CalculateSettlement nhận D, S, P và trả toàn bộ cấu phần theo công thức gốc.
-- [ ] **B14.02** PreviewDebtCollection và CollectDebt khóa ca/quỹ rồi tài khoản. Ghi receipt, cấu phần DEBT_COLLECTION, cash event và receivable entry trong một transaction.
-- [ ] **B14.03** Mở rộng PreviewSale/PostSale đang có. Với ca STOCK_AND_CASH, đọc tài khoản, so account_version và preview, rồi ghi đơn, kho, receipt nếu có, quỹ, nợ và snapshot cùng transaction.
-- [ ] **B14.04** Checkout khách lẻ bắt buộc đủ tiền. Khách sỉ bắt buộc account READY kể cả thu đủ. Khoản thiếu tạo SALE_CREDIT. Lượt P bằng 0 chỉ ghi tăng nợ và snapshot.
-- [ ] **B14.05** Enforce loại phiếu và liên kết. CHECKOUT cùng đơn/khách/điểm/ca, DEBT_COLLECTION độc lập có khách và sale_id trống.
-- [ ] **B14.06** CRM có màn hình thu nợ riêng, bán kèm tiền đưa, tiền thừa và nợ sau. Hiển thị Thu tại lúc mua tách trạng thái tài khoản hiện tại.
-- [ ] **B14.07** Test giao dịch cạnh tranh làm đổi tiền thừa và bản xem trước. Replay lệnh thành công qua ca đã đóng trả chứng từ cũ.
-- [ ] **B14.08** Test lỗi giữa kho/receipt/cash/receivable và request_results. Đơn phần 2 dùng cùng PostSale có dispatch theo operating_mode, không nhân bản thuật toán FIFO hoặc tạo đường chốt riêng.
+- [x] **B14.01** Tạo M09 cho phiếu thu, cấu phần và snapshot thanh toán. Viết CalculateSettlement nhận D, S, P và trả toàn bộ cấu phần theo công thức gốc.
+
+B14 đạt kỹ thuật local: [bằng chứng](docs/evidence/B14-checkout-20261203.md), [bản đồ nghiệm thu](docs/evidence/B14-acceptance-map-20261203.md). Schema/upgrade/down20/154, Unit121/642, commands28/594, concurrency9/348, business6/69, integrity17/131, API/UI26/651 cùng API18/448 bổ sung6case, native4/138 và phục hồi M09 đạt. Hồi quy core1382/full1579 đủ IDs qua broad+targeted. Giữ mở CN11/tổng hợp và phần báo cáo CN14 ởB18, phần correction CN59 ởB15; CN17 phải kiểm lại workflow B17. Archive và database dev giữ nguyên.
+- [x] **B14.02** PreviewDebtCollection và CollectDebt khóa ca/quỹ rồi tài khoản. Ghi receipt, cấu phần DEBT_COLLECTION, cash event và receivable entry trong một transaction.
+- [x] **B14.03** Mở rộng PreviewSale/PostSale đang có. Với ca STOCK_AND_CASH, đọc tài khoản, so account_version và preview, rồi ghi đơn, kho, receipt nếu có, quỹ, nợ và snapshot cùng transaction.
+- [x] **B14.04** Checkout khách lẻ bắt buộc đủ tiền. Khách sỉ bắt buộc account READY kể cả thu đủ. Khoản thiếu tạo SALE_CREDIT. Lượt P bằng 0 chỉ ghi tăng nợ và snapshot.
+- [x] **B14.05** Enforce loại phiếu và liên kết. CHECKOUT cùng đơn/khách/điểm/ca, DEBT_COLLECTION độc lập có khách và sale_id trống.
+- [x] **B14.06** CRM có màn hình thu nợ riêng, bán kèm tiền đưa, tiền thừa và nợ sau. Hiển thị Thu tại lúc mua tách trạng thái tài khoản hiện tại.
+- [x] **B14.07** Test giao dịch cạnh tranh làm đổi tiền thừa và bản xem trước. Replay lệnh thành công qua ca đã đóng trả chứng từ cũ.
+- [x] **B14.08** Test lỗi giữa kho/receipt/cash/receivable và request_results. Đơn phần 2 dùng cùng PostSale có dispatch theo operating_mode, không nhân bản thuật toán FIFO hoặc tạo đường chốt riêng.
 
 Đầu ra CRM/API là tiền thật giữ lại khớp hai cấu phần và công nợ khớp ledger. Chạy CN01–CN18, CN20, CN21, CN23, CN27, CN57 và CN59. Kiểm thử lại CN17 sau khi chốt tiền hoàn chỉnh ở B17.
 
 **Kiểm tra và cập nhật tiến độ**
 
-- [ ] **B14.K1** Viết và chạy test của bước, gắn các mã CRM/API được phân công ở mục 7.1. Ghi số ca, kết quả và lỗi còn lại, không tính suite rỗng hoặc chưa chạy là đạt.
+- [x] **B14.K1** Viết và chạy test của bước, gắn các mã CRM/API được phân công ở mục 7.1. Ghi số ca, kết quả và lỗi còn lại, không tính suite rỗng hoặc chưa chạy là đạt.
 
 Chạy trong `backend/`.
 
@@ -983,8 +987,8 @@ php artisan crm:reconcile-receivables --env=testing
 php artisan crm:reconcile-cash --env=testing
 ```
 
-- [ ] **B14.K2** Chạy kiểm tra chung mục 8 cho phạm vi CRM/API, sửa lỗi rồi chạy lại tập liên quan. Kiểm tra trình duyệt/gateway fake có bằng chứng riêng, không yêu cầu native.
-- [ ] **B14.D1** Cập nhật hợp đồng/tài liệu thay đổi, cột CRM/API trong docs/acceptance.md, bằng chứng docs/evidence và điểm tiếp tục trong docs/implementation-progress.md.
+- [x] **B14.K2** Chạy kiểm tra chung mục 8 cho phạm vi CRM/API, sửa lỗi rồi chạy lại tập liên quan. Kiểm tra trình duyệt/gateway fake có bằng chứng riêng, không yêu cầu native.
+- [x] **B14.D1** Cập nhật hợp đồng/tài liệu thay đổi, cột CRM/API trong docs/acceptance.md, bằng chứng docs/evidence và điểm tiếp tục trong docs/implementation-progress.md.
 
 **Điều kiện hoàn tất:** D/S/P và tiền thừa đúng tất cả trường hợp, thu độc lập không tăng doanh thu/kho. Cạnh tranh làm đổi nợ phải trả stale preview; replay qua ca đóng vẫn ra một bộ chứng từ.
 
@@ -1002,20 +1006,22 @@ php artisan crm:reconcile-cash --env=testing
 
 **Checklist code**
 
-- [ ] **B15.01** Tạo workflow PENDING_APPROVAL, POSTED và REJECTED cho settlement_corrections. Lưu source_version, previous_correction_id và chênh lệch từng cấu phần.
-- [ ] **B15.02** Duyệt dưới khóa nguồn và tài khoản. Chỉ một bản sửa có hiệu lực kế tiếp cho một phiên bản. Sửa tiếp phải dựa trên phiên bản đã duyệt gần nhất.
-- [ ] **B15.03** Nếu sửa thu tiền của chính ca đang mở, tính quỹ từ cash event gốc cộng chênh lệch tiền giữ lại đúng một lần. Nếu nguồn thuộc ca đóng, chỉ ghi đối soát cho nguồn cũ và phát sinh nợ ở ca xử lý theo quy tắc.
-- [ ] **B15.04** Sửa khách của phiếu thu nợ độc lập bằng cặp entry phục hồi nợ khách sai và giảm nợ khách đúng. Khóa hai tài khoản theo ID tăng dần.
-- [ ] **B15.05** Phần vượt nợ khách đúng tạo correction_refund_sources và refund_obligation. Tiền nhận lịch sử gồm phần thu hợp lệ và nguồn phải hoàn.
-- [ ] **B15.06** Với nguồn đã có chứng từ sửa, khóa và đối soát cả chuỗi. B16 bổ sung kiểm tra các quyết định trả, giảm nợ, chi hoàn và intent đang dành tiền ngay khi các nghiệp vụ đó được thêm.
-- [ ] **B15.07** CRM có form yêu cầu sửa, preview và duyệt. Màn hình gốc, báo cáo và hồ sơ khách cho biết phiên bản đang có hiệu lực.
-- [ ] **B15.08** Gắn thông báo yêu cầu/kết quả duyệt đúng quyền. Có fixture nguồn gốc đã CLOSED và nguồn còn OPEN; kiểm tra phần sửa tiền thực giữ và phần chỉ đổi phân loại có tác động quỹ khác nhau.
+- [x] **B15.01** Tạo workflow PENDING_APPROVAL, POSTED và REJECTED cho settlement_corrections. Lưu source_version, previous_correction_id và chênh lệch từng cấu phần.
+- [x] **B15.02** Duyệt dưới khóa nguồn và tài khoản. Chỉ một bản sửa có hiệu lực kế tiếp cho một phiên bản. Sửa tiếp phải dựa trên phiên bản đã duyệt gần nhất.
+- [x] **B15.03** Nếu sửa thu tiền của chính ca đang mở, tính quỹ từ cash event gốc cộng chênh lệch tiền giữ lại đúng một lần. Nếu nguồn thuộc ca đóng, chỉ ghi đối soát cho nguồn cũ và phát sinh nợ ở ca xử lý theo quy tắc.
+- [x] **B15.04** Sửa khách của phiếu thu nợ độc lập bằng cặp entry phục hồi nợ khách sai và giảm nợ khách đúng. Khóa hai tài khoản theo ID tăng dần.
+- [x] **B15.05** Phần vượt nợ khách đúng tạo correction_refund_sources và refund_obligation. Tiền nhận lịch sử gồm phần thu hợp lệ và nguồn phải hoàn.
+- [x] **B15.06** Với nguồn đã có chứng từ sửa, khóa và đối soát cả chuỗi. B16 bổ sung kiểm tra các quyết định trả, giảm nợ, chi hoàn và intent đang dành tiền ngay khi các nghiệp vụ đó được thêm.
+- [x] **B15.07** CRM có form yêu cầu sửa, preview và duyệt. Màn hình gốc, báo cáo và hồ sơ khách cho biết phiên bản đang có hiệu lực.
+- [x] **B15.08** Gắn thông báo yêu cầu/kết quả duyệt đúng quyền. Có fixture nguồn gốc đã CLOSED và nguồn còn OPEN; kiểm tra phần sửa tiền thực giữ và phần chỉ đổi phân loại có tác động quỹ khác nhau.
+
+Tiến độ B15:11/11checkbox đạt local; [bằng chứng](docs/evidence/B15-corrections-20261203.md), [map CN24/CN31–CN33/CN59](docs/evidence/B15-acceptance-map-20261203.md) và [inventory](docs/evidence/B15-regression-inventory-20261203.json). Workflow5/80, Decisions6/64, atomicity22/489, integrity11/187, notifications15/155, concurrency13/550, review8/176, API/UI35/1554 và native5/131 +targets2/61 đã đạt riêng; core1552/full1870 sạch, CN59 mới1/30 và UI5/89 bổ sung sau visual review. Lỗi input focus của harness chưa được tuyên bố ổn định; giữ mọi attempt. Fixture CLOSED chưa thay nghiệm thu workflow B17; báo cáo tổng B18 giữ mở. Tiếp B16.01.
 
 Đầu ra CRM/API là dữ liệu sửa có đúng kỳ gốc, kỳ xử lý và phiên bản. Chạy CN24 và CN31–CN33. CN30, CN52 và CN61 được hoàn thiện với kiểm đếm và báo cáo thật ở B17–B18. Các test nguồn đã chi hoàn chạy cùng B16.
 
 **Kiểm tra và cập nhật tiến độ**
 
-- [ ] **B15.K1** Viết và chạy test của bước, gắn các mã CRM/API được phân công ở mục 7.1. Ghi số ca, kết quả và lỗi còn lại, không tính suite rỗng hoặc chưa chạy là đạt.
+- [x] **B15.K1** Viết và chạy test của bước, gắn các mã CRM/API được phân công ở mục 7.1. Ghi số ca, kết quả và lỗi còn lại, không tính suite rỗng hoặc chưa chạy là đạt.
 
 Chạy trong `backend/`.
 
@@ -1026,8 +1032,8 @@ php artisan crm:reconcile-receivables --env=testing
 php artisan crm:reconcile-cash --env=testing
 ```
 
-- [ ] **B15.K2** Chạy kiểm tra chung mục 8 cho phạm vi CRM/API, sửa lỗi rồi chạy lại tập liên quan. Kiểm tra trình duyệt/gateway fake có bằng chứng riêng, không yêu cầu native.
-- [ ] **B15.D1** Cập nhật hợp đồng/tài liệu thay đổi, cột CRM/API trong docs/acceptance.md, bằng chứng docs/evidence và điểm tiếp tục trong docs/implementation-progress.md.
+- [x] **B15.K2** Chạy kiểm tra chung mục 8 cho phạm vi CRM/API, sửa lỗi rồi chạy lại tập liên quan. Kiểm tra trình duyệt/gateway fake có bằng chứng riêng, không yêu cầu native.
+- [x] **B15.D1** Cập nhật hợp đồng/tài liệu thay đổi, cột CRM/API trong docs/acceptance.md, bằng chứng docs/evidence và điểm tiếp tục trong docs/implementation-progress.md.
 
 **Điều kiện hoàn tất:** Nguồn gốc bất biến, mỗi phiên bản có tối đa một bản sửa kế tiếp. Sửa nhầm khách khóa đúng hai tài khoản, phần vượt thành nghĩa vụ hoàn, không ghi sai một khoản chi tiền ở ca xử lý.
 
@@ -1045,21 +1051,23 @@ php artisan crm:reconcile-cash --env=testing
 
 **Checklist code**
 
-- [ ] **B16.01** Tạo M10. Mở rộng luồng trả/đảo hiện có để tạo PENDING_REVIEW cùng chứng từ kho và giảm doanh thu trong ca STOCK_AND_CASH.
-- [ ] **B16.02** PreviewReturnResolution hiển thị lượng/giá trị trả còn lại, số thu lúc mua, số ghi nợ, các lần xử lý, số dư hiện tại và chứng cứ admin dẫn.
-- [ ] **B16.03** ApproveReturnResolution kiểm tra F/C, các cặp trường bằng nhau, căn cứ và giới hạn lũy kế dưới khóa. Với đơn cũ, kiểm tra căn cứ khoản chưa trả đã nằm trong nợ đầu của đúng điểm.
-- [ ] **B16.04** Ghi RETURN_DEBT_CANCEL nếu C dương, lập nghĩa vụ nếu F dương và quyết định có hiệu lực trong một transaction. Quyết định chỉ giảm nợ kết thúc ngay sau ghi sổ.
-- [ ] **B16.05** CreatePayoutIntent dành tiền cả ở nghĩa vụ và quỹ, lưu payout_intent_id trước khi giao. Hai intent cùng cạnh tranh phần cuối phải kiểm tra tổng đang dành. Bổ sung guard cho sửa phiếu và nộp quỹ để số tiền còn khả dụng đủ cho các intent đang xác nhận. Phần được dành được tính từ intent PENDING_CONFIRMATION dưới cùng khóa phiên quỹ.
-- [ ] **B16.06** PostRefundPayout dùng đúng intent, người nhận và số thực chi, ghi payout, cash event và số đã trả nguyên tử. Nhận lại cùng intent trả kết quả đã ghi.
-- [ ] **B16.07** Intent chưa rõ đã giao tiền hay chưa giữ trạng thái chờ xác minh. Chỉ hủy khi xác nhận chưa giao. Trước kiểm kê phải xử lý các lần giao tiền đang chờ.
-- [ ] **B16.08** CRM duyệt tài chính, tạo intent chi, xác nhận chi theo nghĩa vụ đã duyệt và xem số còn phải trả/đã chi. Danh sách admin truy được bằng chứng, người duyệt và người thực chi.
-- [ ] **B16.09** Bổ sung test sửa nguồn sau khi đã giảm nợ/chi hoàn hoặc đang có intent dành tiền. Gắn outbox yêu cầu/kết quả duyệt và nghĩa vụ có thể chi, chạy NT09 và kiểm tra schema chỉ core không đăng ký handler tiền.
+- [x] **B16.01** Tạo M10. Mở rộng luồng trả/đảo hiện có để tạo PENDING_REVIEW cùng chứng từ kho và giảm doanh thu trong ca STOCK_AND_CASH.
+- [x] **B16.02** PreviewReturnResolution hiển thị lượng/giá trị trả còn lại, số thu lúc mua, số ghi nợ, các lần xử lý, số dư hiện tại và chứng cứ admin dẫn.
+- [x] **B16.03** ApproveReturnResolution kiểm tra F/C, các cặp trường bằng nhau, căn cứ và giới hạn lũy kế dưới khóa. Với đơn cũ, kiểm tra căn cứ khoản chưa trả đã nằm trong nợ đầu của đúng điểm.
+- [x] **B16.04** Ghi RETURN_DEBT_CANCEL nếu C dương, lập nghĩa vụ nếu F dương và quyết định có hiệu lực trong một transaction. Quyết định chỉ giảm nợ kết thúc ngay sau ghi sổ.
+- [x] **B16.05** CreatePayoutIntent dành tiền cả ở nghĩa vụ và quỹ, lưu payout_intent_id trước khi giao. Hai intent cùng cạnh tranh phần cuối phải kiểm tra tổng đang dành. Bổ sung guard cho sửa phiếu và nộp quỹ để số tiền còn khả dụng đủ cho các intent đang xác nhận. Phần được dành được tính từ intent PENDING_CONFIRMATION dưới cùng khóa phiên quỹ.
+- [x] **B16.06** PostRefundPayout dùng đúng intent, người nhận và số thực chi, ghi payout, cash event và số đã trả nguyên tử. Nhận lại cùng intent trả kết quả đã ghi.
+- [x] **B16.07** Intent chưa rõ đã giao tiền hay chưa giữ trạng thái chờ xác minh. Chỉ hủy khi xác nhận chưa giao. Trước kiểm kê phải xử lý các lần giao tiền đang chờ.
+- [x] **B16.08** CRM duyệt tài chính, tạo intent chi, xác nhận chi theo nghĩa vụ đã duyệt và xem số còn phải trả/đã chi. Danh sách admin truy được bằng chứng, người duyệt và người thực chi.
+- [x] **B16.09** Bổ sung test sửa nguồn sau khi đã giảm nợ/chi hoàn hoặc đang có intent dành tiền. Gắn outbox yêu cầu/kết quả duyệt và nghĩa vụ có thể chi, chạy NT09 và kiểm tra schema chỉ core không đăng ký handler tiền.
+
+Tiến độ B16: **DA_CODE / DAT / DAT**,12/12checkbox đạt local; [hợp đồng](docs/b16-return-refunds-contract.md), [bằng chứng](docs/evidence/B16-refunds-20261203.md), [map CN/NT](docs/evidence/B16-acceptance-map-20261203.md). M10/typed source, RETURN/VOID pending, duyệt F/C, intent/actual payout, API/Livewire và NT09 đã được kiểm bằng lệnh thực. Source-change guards, atomicity và hai process đạt. Core1843/16068 sạch; inventory full2341/24286 đạt theoIDcuối sau bốn target đúngprofile. Lỗi B15 tạo/từ chối sửa tiếp khi đã có nghĩa vụ được sửa bằng proof từngoperation, không mở rộng pending exemption của refund; affected22/251 và API/CRM27/321 sau sửa đạt. Checklist177/278. B16.07 đóng phần pending/non-delivery và barrier hiện hành; COUNTING/close/cutoff thật cùng cash-out mới nối tạiB17, CN45 vẫnCHO_XAC_MINH. CN43 giữ phần báo cáo tổng hợp chờB18. Không suy report tổng/push/Flutter đã đạt từ query server.
 
 Đầu ra CRM/API là kho, giảm doanh thu, quyết định nợ và chi tiền có mốc ghi đúng, thông báo tới đúng người xử lý. Chạy CN34–CN46, CN53, CN55, CN56, CN58, CN62, CN64 và NT09.
 
 **Kiểm tra và cập nhật tiến độ**
 
-- [ ] **B16.K1** Viết và chạy test của bước, gắn các mã CRM/API được phân công ở mục 7.1. Ghi số ca, kết quả và lỗi còn lại, không tính suite rỗng hoặc chưa chạy là đạt.
+- [x] **B16.K1** Viết và chạy test của bước, gắn các mã CRM/API được phân công ở mục 7.1. Ghi số ca, kết quả và lỗi còn lại, không tính suite rỗng hoặc chưa chạy là đạt.
 
 Chạy trong `backend/`.
 
@@ -1072,14 +1080,16 @@ php artisan crm:reconcile-receivables --env=testing
 php artisan crm:reconcile-cash --env=testing
 ```
 
-- [ ] **B16.K2** Chạy kiểm tra chung mục 8 cho phạm vi CRM/API, sửa lỗi rồi chạy lại tập liên quan. Kiểm tra trình duyệt/gateway fake có bằng chứng riêng, không yêu cầu native.
-- [ ] **B16.D1** Cập nhật hợp đồng/tài liệu thay đổi, cột CRM/API trong docs/acceptance.md, bằng chứng docs/evidence và điểm tiếp tục trong docs/implementation-progress.md.
+- [x] **B16.K2** Chạy kiểm tra chung mục 8 cho phạm vi CRM/API, sửa lỗi rồi chạy lại tập liên quan. Kiểm tra trình duyệt/gateway fake có bằng chứng riêng, không yêu cầu native.
+- [x] **B16.D1** Cập nhật hợp đồng/tài liệu thay đổi, cột CRM/API trong docs/acceptance.md, bằng chứng docs/evidence và điểm tiếp tục trong docs/implementation-progress.md.
 
 **Điều kiện hoàn tất:** F/C có căn cứ và đúng hạn mức, giảm nợ và nghĩa vụ ghi một lần. Hai intent không giữ vượt quỹ/nghĩa vụ; không được hủy trạng thái chưa rõ đã giao tiền. Thông báo không tự chi hoặc duyệt.
 
 ### B17 · Chốt quỹ, bàn giao và ca tiếp theo
 
 **Hướng dẫn code và UI:** [Đặc tả Laravel](docs/CRM_LARAVEL_IMPLEMENTATION.md), mục 4.12 (đếm/chốt/bàn giao), WEB11.
+
+Tiến độ B17 hiện hành: **DA_CODE / DAT / DAT**,11/11 mục local; [hợp đồng](docs/b17-cash-close-contract.md), [bằng chứng](docs/evidence/B17-cash-close-20261203.md) và inventory cuối ở cuối bước. M11, transaction, concurrency, native và recovery đã kiểm. Archive `drafts/b17/math/` giữ nguyên; ghi chú triển khai từng phần trong evidence là lịch sử.
 
 **Đầu vào:** B16 có intent/payout và các guard tiền, B07 có chốt STOCK_ONLY. Đọc plan gốc 24.11 và quy tắc COUNTING.
 
@@ -1091,20 +1101,20 @@ php artisan crm:reconcile-cash --env=testing
 
 **Checklist code**
 
-- [ ] **B17.01** Tạo M11 và mở rộng BeginStockCount để kiểm tra intent tiền chưa giải quyết trước khi lấy mốc.
-- [ ] **B17.02** Chuyển kho/quỹ sang COUNTING dưới cùng khóa, chụp ledger, phiên bản điều chỉnh và nợ tại mốc. Lệnh tiền hoặc nợ mới bị chặn trong trạng thái này.
-- [ ] **B17.03** Nhập thực đếm, tính difference, yêu cầu lý do và đúng quyền duyệt. CloseShift ghi chênh kho đã duyệt, snapshot kho/quỹ và trạng thái CLOSED cùng transaction.
-- [ ] **B17.04** Tạo cash_handovers từ số thực đếm. Tổng để lại, nộp quản lý và còn giữ bằng counted_amount.
-- [ ] **B17.05** Người nhận tự xác nhận đủ/thiếu/tranh chấp. Từng phần đã thực nhận có nguồn riêng, unique lần sử dụng áp dụng chung cho mở quỹ và cấp giữa ca.
-- [ ] **B17.06** Xử lý phần thiếu bằng receipt/chứng từ con dưới khóa dòng bàn giao. Số nhận thêm khi ca sau đã mở trở thành nguồn cấp thực nhận của ca đó.
-- [ ] **B17.07** Test nhận bàn giao sau đóng ca, nhận một phần, dùng nguồn hai lần, cùng người giữ qua hai ca và cạnh tranh thu/chi với kiểm kê.
-- [ ] **B17.08** Hoàn thành UI kiểm đếm và bàn giao trên CRM, nối người nhận xác nhận vào đúng source dùng một lần. Gắn outbox NT10, chạy lại CN17/CN45 và AC61 trên schema phù hợp.
+- [x] **B17.01** Tạo M11 và mở rộng BeginStockCount để kiểm tra intent tiền chưa giải quyết trước khi lấy mốc.
+- [x] **B17.02** Chuyển kho/quỹ sang COUNTING dưới cùng khóa, chụp ledger, phiên bản điều chỉnh và nợ tại mốc. Lệnh tiền hoặc nợ mới bị chặn trong trạng thái này.
+- [x] **B17.03** Nhập thực đếm, tính difference, yêu cầu lý do và đúng quyền duyệt. CloseShift ghi chênh kho đã duyệt, snapshot kho/quỹ và trạng thái CLOSED cùng transaction.
+- [x] **B17.04** Tạo cash_handovers từ số thực đếm. Tổng để lại, nộp quản lý và còn giữ bằng counted_amount.
+- [x] **B17.05** Người nhận tự xác nhận đủ/thiếu/tranh chấp. Từng phần đã thực nhận có nguồn riêng, unique lần sử dụng áp dụng chung cho mở quỹ và cấp giữa ca.
+- [x] **B17.06** Xử lý phần thiếu bằng receipt/chứng từ con dưới khóa dòng bàn giao. Số nhận thêm khi ca sau đã mở trở thành nguồn cấp thực nhận của ca đó.
+- [x] **B17.07** Test nhận bàn giao sau đóng ca, nhận một phần, dùng nguồn hai lần, cùng người giữ qua hai ca và cạnh tranh thu/chi với kiểm kê.
+- [x] **B17.08** Hoàn thành UI kiểm đếm và bàn giao trên CRM, nối người nhận xác nhận vào đúng source dùng một lần. Gắn outbox NT10, chạy lại CN17/CN45 và AC61 trên schema phù hợp.
 
 Đầu ra CRM/API là ca CLOSED và trạng thái bàn giao riêng, nguồn tiền qua ca truy vết đủ, thông báo đúng các bên. Chạy CN22, CN47–CN51, CN63 và NT10, chạy lại CN17 và CN45.
 
 **Kiểm tra và cập nhật tiến độ**
 
-- [ ] **B17.K1** Viết và chạy test của bước, gắn các mã CRM/API được phân công ở mục 7.1. Ghi số ca, kết quả và lỗi còn lại, không tính suite rỗng hoặc chưa chạy là đạt.
+- [x] **B17.K1** Viết và chạy test của bước, gắn các mã CRM/API được phân công ở mục 7.1. Ghi số ca, kết quả và lỗi còn lại, không tính suite rỗng hoặc chưa chạy là đạt.
 
 Chạy trong `backend/`.
 
@@ -1115,10 +1125,12 @@ php artisan test --testsuite=Core
 php artisan crm:reconcile-cash --env=testing
 ```
 
-- [ ] **B17.K2** Chạy kiểm tra chung mục 8 cho phạm vi CRM/API, sửa lỗi rồi chạy lại tập liên quan. Kiểm tra trình duyệt/gateway fake có bằng chứng riêng, không yêu cầu native.
-- [ ] **B17.D1** Cập nhật hợp đồng/tài liệu thay đổi, cột CRM/API trong docs/acceptance.md, bằng chứng docs/evidence và điểm tiếp tục trong docs/implementation-progress.md.
+- [x] **B17.K2** Chạy kiểm tra chung mục 8 cho phạm vi CRM/API, sửa lỗi rồi chạy lại tập liên quan. Kiểm tra trình duyệt/gateway fake có bằng chứng riêng, không yêu cầu native.
+- [x] **B17.D1** Cập nhật hợp đồng/tài liệu thay đổi, cột CRM/API trong docs/acceptance.md, bằng chứng docs/evidence và điểm tiếp tục trong docs/implementation-progress.md.
 
 **Điều kiện hoàn tất:** Chốt kho/quỹ nguyên tử, tiền đang chờ xác minh được chặn trước kiểm kê. Tổng phân chia bằng thực đếm, phần đã nhận tạo đúng nguồn tiền một lần, nhận thiếu không tự chuyển cả tiền sang ca sau.
+
+Tiến độ B17: **DA_CODE / DAT / DAT**,11/11checkbox đạt local; [bằng chứng](docs/evidence/B17-cash-close-20261203.md), [inventory](docs/evidence/B17-regression-inventory-20261203.json) và [map](docs/evidence/B17-acceptance-map-20261203.md). Checklist188/278; tiếpB18.01.
 
 ### B18 · Báo cáo tiền, nợ và phiên bản sau sửa
 
@@ -1134,19 +1146,19 @@ php artisan crm:reconcile-cash --env=testing
 
 **Checklist code**
 
-- [ ] **B18.01** Viết truy vấn doanh thu, CURRENT_SALE hiệu lực, DEBT_COLLECTION hiệu lực, tiền nhận phải hoàn, nghĩa vụ còn chờ và chi thật theo kỳ tương ứng.
-- [ ] **B18.02** Công nợ lấy sổ posted_at/sequence theo account, ghi sửa sai ở ca xử lý. Nợ tại một mốc chung bốn điểm dùng cùng as_of.
-- [ ] **B18.03** Quỹ dự kiến trong ca mở lấy cash event và chênh hiệu lực của nguồn, quỹ đã chốt đọc cash_counts. Bàn giao đọc người đang giữ và số đã nhận.
-- [ ] **B18.04** Hồ sơ khách tổng hợp từng điểm rồi tổng toàn chợ trong quyền, có đường mở từng chứng từ và các quyết định F/C.
-- [ ] **B18.05** CSV có cùng bộ lọc, snapshot đọc và phiên bản như báo cáo. Chọn người bán hoặc người thu đúng chỉ số.
-- [ ] **B18.06** Chạy trường hợp nhận 300.000đ, sau sửa có 100.000đ thu nợ và 200.000đ phải hoàn, sau đó chi đủ. Kiểm tra nguồn nhận lịch sử, số còn chờ và quỹ ca chi.
-- [ ] **B18.07** Dựng bộ dữ liệu golden cho hai ca, một phiếu sửa, một lần chi hoàn và một bàn giao thiếu. Mỗi chỉ số có truy vấn nguồn và tổng mong đợi độc lập; CSV đối chiếu cùng snapshot với màn hình.
+- [x] **B18.01** Viết truy vấn doanh thu, CURRENT_SALE hiệu lực, DEBT_COLLECTION hiệu lực, tiền nhận phải hoàn, nghĩa vụ còn chờ và chi thật theo kỳ tương ứng.
+- [x] **B18.02** Công nợ lấy sổ posted_at/sequence theo account, ghi sửa sai ở ca xử lý. Nợ tại một mốc chung bốn điểm dùng cùng as_of.
+- [x] **B18.03** Quỹ dự kiến trong ca mở lấy cash event và chênh hiệu lực của nguồn, quỹ đã chốt đọc cash_counts. Bàn giao đọc người đang giữ và số đã nhận.
+- [x] **B18.04** Hồ sơ khách tổng hợp từng điểm rồi tổng toàn chợ trong quyền, có đường mở từng chứng từ và các quyết định F/C.
+- [x] **B18.05** CSV có cùng bộ lọc, snapshot đọc và phiên bản như báo cáo. Chọn người bán hoặc người thu đúng chỉ số.
+- [x] **B18.06** Chạy trường hợp nhận 300.000đ, sau sửa có 100.000đ thu nợ và 200.000đ phải hoàn, sau đó chi đủ. Kiểm tra nguồn nhận lịch sử, số còn chờ và quỹ ca chi.
+- [x] **B18.07** Dựng bộ dữ liệu golden cho hai ca, một phiếu sửa, một lần chi hoàn và một bàn giao thiếu. Mỗi chỉ số có truy vấn nguồn và tổng mong đợi độc lập; CSV đối chiếu cùng snapshot với màn hình.
 
 Đầu ra CRM/API là đầu kỳ + phát sinh = cuối kỳ theo từng ledger, cả trước và sau sửa. Chạy CN25, CN30, CN52, CN54, CN60 và CN61, đối chiếu lại CN13, CN14 và CN48.
 
 **Kiểm tra và cập nhật tiến độ**
 
-- [ ] **B18.K1** Viết và chạy test của bước, gắn các mã CRM/API được phân công ở mục 7.1. Ghi số ca, kết quả và lỗi còn lại, không tính suite rỗng hoặc chưa chạy là đạt.
+- [x] **B18.K1** Viết và chạy test của bước, gắn các mã CRM/API được phân công ở mục 7.1. Ghi số ca, kết quả và lỗi còn lại, không tính suite rỗng hoặc chưa chạy là đạt.
 
 Chạy trong `backend/`.
 
@@ -1157,14 +1169,18 @@ php artisan crm:reconcile-receivables --env=testing
 php artisan crm:reconcile-cash --env=testing
 ```
 
-- [ ] **B18.K2** Chạy kiểm tra chung mục 8 cho phạm vi CRM/API, sửa lỗi rồi chạy lại tập liên quan. Kiểm tra trình duyệt/gateway fake có bằng chứng riêng, không yêu cầu native.
-- [ ] **B18.D1** Cập nhật hợp đồng/tài liệu thay đổi, cột CRM/API trong docs/acceptance.md, bằng chứng docs/evidence và điểm tiếp tục trong docs/implementation-progress.md.
+- [x] **B18.K2** Chạy kiểm tra chung mục 8 cho phạm vi CRM/API, sửa lỗi rồi chạy lại tập liên quan. Kiểm tra trình duyệt/gateway fake có bằng chứng riêng, không yêu cầu native.
+- [x] **B18.D1** Cập nhật hợp đồng/tài liệu thay đổi, cột CRM/API trong docs/acceptance.md, bằng chứng docs/evidence và điểm tiếp tục trong docs/implementation-progress.md.
 
 **Điều kiện hoàn tất:** Doanh thu, thu đã phân loại, tiền nhận phải hoàn và tiền thực chi không cộng trùng. Số nợ khớp ledger, quỹ/biên bản gốc phân biệt sau đối soát, lọc người bán/người thu đúng ý nghĩa.
+
+Checkpoint lịch sử khi chốt B18: **10/10checkbox DAT local**. Khi đó checklist **198/278**, CRM198/210; [bằng chứng](docs/evidence/B18-financial-reports-20261203.md), [inventory](docs/evidence/B18-regression-inventory-20261203.json) và [map](docs/evidence/B18-acceptance-map-20261203.md) đã chốt. B19 còn12mục; G-CRM chưa đạt.
 
 ### B19 · Nghiệm thu toàn bộ CRM và chốt API cho app
 
 **Hướng dẫn code và UI:** [Đặc tả Laravel](docs/CRM_LARAVEL_IMPLEMENTATION.md), mục 5 (test/CI), WEB01–WEB12 và G-CRM.
+
+**Phân rã từ source hiện tại:** [Chuyển sổ công khai, mở ca tiền nguyên tử, upgrade/concurrency, full restore và API handoff](docs/b19-crm-acceptance-contract.md). Đây là chuẩn bị kỹ thuật; chỉ thực thi và đánh dấu B19 sau khi B18 đạt. Không bỏ riêng blocker mở ca mà thiếu cash/source proof trong cùng transaction.
 
 **Đầu vào:** B01–B18 đã có CRM/API cho kho, tiền, công nợ và báo cáo. G-KHO đã đạt; hoàn thành mốc G-CRM trước khi tạo dự án Flutter.
 
@@ -1176,20 +1192,20 @@ php artisan crm:reconcile-cash --env=testing
 
 **Checklist code**
 
-- [ ] **B19.01** Chạy Unit/Core/CoreConcurrency trên schema chỉ core và toàn bộ suite trên core + payments. Nghiệm thu 139 phần CRM/API áp dụng trong bảng nghiệm thu, không chờ 10 mã chỉ dành cho app.
-- [ ] **B19.02** Chạy Dusk WEB01–WEB12 và trình diễn toàn luồng bán/thu độc lập/sửa phiếu/trả/duyệt/chi hoàn/chốt/bàn giao/báo cáo bằng dữ liệu thử. Đối chiếu từng màn mục 4 đặc tả Laravel: field, nút, quyền và trạng thái lỗi phải hoạt động. CRM đủ thao tác vận hành cả kho và tiền trước app.
-- [ ] **B19.03** Dry run nâng từ dữ liệu phần kho sang phần tiền: cutoff, nợ đầu kể cả 0, READY, nguồn quỹ, UNKNOWN_PRE_CUTOVER và chuyển ca STOCK_ONLY → STOCK_AND_CASH. Có kiểm tra nâng cấp chạy lại an toàn.
-- [ ] **B19.04** Đối chiếu inventory, receivables và cash cho tình huống sửa nhầm khách, hoàn từng phần, quỹ đang dành tiền và bàn giao thiếu. Khôi phục bản sao có cả nợ/tiền/ảnh, đọc lại lịch sử.
-- [ ] **B19.05** Chốt docs/openapi.yaml cho auth/quyền, ca/mode, toàn bộ nghiệp vụ, mã yêu cầu, decimal string, pagination, offline_read_until, notifications và installation. Bổ sung test hợp đồng request/response/error; không dùng app làm điều kiện để kiểm tra API.
-- [ ] **B19.06** Tạo docs/api-handoff.md gồm URL môi trường thử, cách lấy tài khoản/secret ngoài repo, fixture hai điểm, luồng minh họa, mã lỗi, phiên bản API và các route theo quyền để app tích hợp.
-- [ ] **B19.07** Hoàn thành runbook vận hành/cutover/rollback ứng dụng tương thích schema, log và giám sát. Ghi rõ dữ liệu thật/chạy production là đợt vận hành riêng; G-CRM dùng môi trường thử đã đối chiếu.
-- [ ] **B19.08** Ghi bằng chứng G-CRM: luồng CRM đầy đủ, 139 phần CRM/API đạt, không còn lỗi làm sai sổ/quyền/hợp đồng API, restore đã kiểm tra. Khi đạt, chuyển điểm tiếp tục sang B20.01.
+- [x] **B19.01** Chạy Unit/Core/CoreConcurrency trên schema chỉ core và toàn bộ suite trên core + payments. Nghiệm thu 139 phần CRM/API áp dụng trong bảng nghiệm thu, không chờ 10 mã chỉ dành cho app.
+- [x] **B19.02** Chạy Dusk WEB01–WEB12 và trình diễn toàn luồng bán/thu độc lập/sửa phiếu/trả/duyệt/chi hoàn/chốt/bàn giao/báo cáo bằng dữ liệu thử. Đối chiếu từng màn mục 4 đặc tả Laravel: field, nút, quyền và trạng thái lỗi phải hoạt động. CRM đủ thao tác vận hành cả kho và tiền trước app.
+- [x] **B19.03** Dry run nâng từ dữ liệu phần kho sang phần tiền: cutoff, nợ đầu kể cả 0, READY, nguồn quỹ, UNKNOWN_PRE_CUTOVER và chuyển ca STOCK_ONLY → STOCK_AND_CASH. Có kiểm tra nâng cấp chạy lại an toàn.
+- [x] **B19.04** Đối chiếu inventory, receivables và cash cho tình huống sửa nhầm khách, hoàn từng phần, quỹ đang dành tiền và bàn giao thiếu. Khôi phục bản sao có cả nợ/tiền/ảnh, đọc lại lịch sử.
+- [x] **B19.05** Chốt docs/openapi.yaml cho auth/quyền, ca/mode, toàn bộ nghiệp vụ, mã yêu cầu, decimal string, pagination, offline_read_until, notifications và installation. Bổ sung test hợp đồng request/response/error; không dùng app làm điều kiện để kiểm tra API.
+- [x] **B19.06** Tạo docs/api-handoff.md gồm URL môi trường thử, cách lấy tài khoản/secret ngoài repo, fixture hai điểm, luồng minh họa, mã lỗi, phiên bản API và các route theo quyền để app tích hợp.
+- [x] **B19.07** Hoàn thành runbook vận hành/cutover/rollback ứng dụng tương thích schema, log và giám sát. Ghi rõ dữ liệu thật/chạy production là đợt vận hành riêng; G-CRM dùng môi trường thử đã đối chiếu.
+- [x] **B19.08** Ghi bằng chứng G-CRM: luồng CRM đầy đủ, 139 phần CRM/API đạt, không còn lỗi làm sai sổ/quyền/hợp đồng API, restore đã kiểm tra. Khi đạt, chuyển điểm tiếp tục sang B20.01.
 
 Đầu ra CRM/API là CRM/API hoàn chỉnh cho cả kho và tiền, có hợp đồng để app sử dụng. G-CRM là điều kiện bắt đầu B20; các cột Flutter/MB/native vẫn để chưa kiểm tra.
 
 **Kiểm tra và cập nhật tiến độ**
 
-- [ ] **B19.K1** Viết và chạy test của bước, gắn các mã CRM/API được phân công ở mục 7.1. Ghi số ca, kết quả và lỗi còn lại, không tính suite rỗng hoặc chưa chạy là đạt.
+- [x] **B19.K1** Viết và chạy test của bước, gắn các mã CRM/API được phân công ở mục 7.1. Ghi số ca, kết quả và lỗi còn lại, không tính suite rỗng hoặc chưa chạy là đạt.
 
 Chạy trong `backend/`.
 
@@ -1206,11 +1222,13 @@ vendor/bin/pint --test
 npm run build
 ```
 
-- [ ] **B19.K2** Chạy kiểm tra chung mục 8 cho phạm vi CRM/API, sửa lỗi rồi chạy lại tập liên quan. Kiểm tra trình duyệt/gateway fake có bằng chứng riêng, không yêu cầu native.
-- [ ] **B19.D1** Cập nhật hợp đồng/tài liệu thay đổi, cột CRM/API trong docs/acceptance.md, bằng chứng docs/evidence và điểm tiếp tục trong docs/implementation-progress.md.
-- [ ] **B19.V1** Nghiệm thu các màn hình CRM bằng tài khoản theo vai trò và hai điểm trong môi trường thử, ghi nguồn dữ liệu/phiên bản/người đối chiếu. Việc đưa vào production không phải điều kiện để bắt đầu viết app.
+- [x] **B19.K2** Chạy kiểm tra chung mục 8 cho phạm vi CRM/API, sửa lỗi rồi chạy lại tập liên quan. Kiểm tra trình duyệt/gateway fake có bằng chứng riêng, không yêu cầu native.
+- [x] **B19.D1** Cập nhật hợp đồng/tài liệu thay đổi, cột CRM/API trong docs/acceptance.md, bằng chứng docs/evidence và điểm tiếp tục trong docs/implementation-progress.md.
+- [x] **B19.V1** Nghiệm thu các màn hình CRM bằng tài khoản theo vai trò và hai điểm trong môi trường thử, ghi nguồn dữ liệu/phiên bản/người đối chiếu. Việc đưa vào production không phải điều kiện để bắt đầu viết app.
 
 **Điều kiện hoàn tất:** Chỉ bắt đầu B20 khi G-CRM đã DAT. Lỗi hoặc cấu hình native, signing và APNs được xử lý trong đợt app, không được dùng để kết luận CRM chưa có chức năng.
+
+Checkpoint B19 ngày 03/12/2026: **12/12 checkbox DAT local**, tổng **210/278**, CRM **210/210**, **G-CRM DAT**. [Hồ sơ nghiệm thu](docs/evidence/B19-crm-acceptance-20261203.md) nối map139, exact-ID inventories, browser/vai trò/hai điểm, upgrade, backup/restore, hợp đồng API và runbook. Công cụ bàn giao cuối đạt2/77, cleanup6checks/12assertions; các lượt lỗi và source checkpoints giữ nguyên. **Điểm tiếp tục B20.01**; app chưa bắt đầu,0/68.
 
 ## 6. Checklist app sau nghiệm thu CRM
 

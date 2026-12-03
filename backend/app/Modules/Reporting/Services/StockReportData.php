@@ -93,11 +93,13 @@ final class StockReportData
             ->when($filters['product_id'] ?? null, fn ($q, $id) => $q->where('d.product_id', $id))->when($filters['lot_id'] ?? null, fn ($q, $id) => $q->where('d.lot_id', $id))
             ->when($filters['supplier_id'] ?? null, fn ($q, $id) => $q->where('lot.supplier_id', $id))
             ->get(['d.id', 'd.declared_qty']);
+        $resolvedByDiscrepancy = $excesses->isEmpty() ? collect() : $db->table('transfer_discrepancy_links as x')->join('transfer_compensation_postings as p', 'p.id', '=', 'x.source_document_id')
+            ->join('stock_events as e', fn ($join) => $join->on('e.source_document_id', '=', 'p.id')->where('e.source_document_type', 'TRANSFER_COMPENSATION_POSTING'))
+            ->whereIn('x.transfer_discrepancy_id', $excesses->pluck('id'))->where('x.type', 'COMPENSATION_RECEIPT')->where('e.posted_at', '<=', self::sql($filters['as_of']))
+            ->groupBy('x.transfer_discrepancy_id')->selectRaw('x.transfer_discrepancy_id, SUM(x.qty) AS resolved_qty')->pluck('resolved_qty', 'transfer_discrepancy_id');
         foreach ($excesses as $excess) {
-            $resolved = $db->table('transfer_discrepancy_links as x')->join('transfer_compensation_postings as p', 'p.id', '=', 'x.source_document_id')
-                ->join('stock_events as e', fn ($join) => $join->on('e.source_document_id', '=', 'p.id')->where('e.source_document_type', 'TRANSFER_COMPENSATION_POSTING'))
-                ->where('x.transfer_discrepancy_id', $excess->id)->where('x.type', 'COMPENSATION_RECEIPT')->where('e.posted_at', '<=', self::sql($filters['as_of']))->sum('x.qty');
-            $stock['unverified_excess_qty'] = ReportMath::add($stock['unverified_excess_qty'], ReportMath::add($excess->declared_qty, ReportMath::negate((string) $resolved)));
+            $resolved = (string) $resolvedByDiscrepancy->get($excess->id, '0');
+            $stock['unverified_excess_qty'] = ReportMath::add($stock['unverified_excess_qty'], ReportMath::add($excess->declared_qty, ReportMath::negate($resolved)));
         }
 
         return ['summary' => ['stock' => $stock, 'flows' => $flows], 'rows' => array_values($rows), 'inventory' => $inventory, 'waste' => $waste];

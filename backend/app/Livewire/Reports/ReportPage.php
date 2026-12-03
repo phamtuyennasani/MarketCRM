@@ -12,6 +12,7 @@ use App\Models\Site;
 use App\Models\Supplier;
 use App\Models\User;
 use App\Modules\Identity\Access;
+use App\Modules\Identity\SiteAccess;
 use App\Modules\Reporting\Queries\ReportQuery;
 use App\Modules\Reporting\Resources\ReportLabels;
 use App\Modules\Reporting\Services\ReportExportService;
@@ -78,16 +79,22 @@ class ReportPage extends Component
 
     public string $notice = '';
 
+    public function placeholder(): View
+    {
+        return view('livewire.reports.dashboard-loading');
+    }
+
     public function mount(string $kind = 'dashboard'): void
     {
         abort_unless(isset(ReportLabels::KINDS[$kind]), 404);
         $this->kind = $kind;
-        $sites = $this->allowedSites();
+        $sites = app(Access::class)->siteAccess(auth()->user(), false)->sitesWith($this->requirements($kind));
         abort_if($sites->isEmpty(), 403);
-        $context = session('crm.site_id');
-        $this->siteIds = is_string($context) && $sites->contains('id', $context) ? [$context] : array_values($sites->map(fn (Site $site): string => $site->id)->all());
+        $site = strtolower(request()->validate(['site_id' => ['nullable', 'uuid']])['site_id'] ?? '');
+        abort_if($site !== '' && ! $sites->contains('id', $site), 403);
+        $this->siteIds = $site === '' ? array_values($sites->map(fn (Site $item): string => $item->id)->all()) : [$site];
         if (in_array($kind, ['dashboard', 'sales', 'costs'], true)) {
-            $this->periodId = $this->periods()->first()->id ?? '';
+            $this->periodId = $this->periods($sites, true)->first()->id ?? '';
         }
     }
 
@@ -99,6 +106,14 @@ class ReportPage extends Component
         if ($this->exportInput === []) {
             $this->exportKey = '';
         }
+    }
+
+    public function selectReportSite(string $siteId): void
+    {
+        $sites = app(Access::class)->siteAccess(auth()->user(), false)->sitesWith($this->requirements($this->kind));
+        abort_if($siteId !== '' && ! $sites->contains('id', $siteId), 403);
+        $this->siteIds = $siteId === '' ? array_values($sites->map(fn (Site $site): string => $site->id)->all()) : [$siteId];
+        $this->applyFilters();
     }
 
     public function prepareExport(): void
@@ -157,14 +172,6 @@ class ReportPage extends Component
         return $input;
     }
 
-    /** @return Collection<int, Site> */
-    private function allowedSites(): Collection
-    {
-        $access = app(Access::class);
-
-        return $access->sites(auth()->user(), false)->filter(fn ($site) => collect($this->requirements($this->kind))->every(fn (string $permission) => $access->allows(auth()->user(), $permission, $site->id)));
-    }
-
     /** @return list<string> */
     private function requirements(string $kind): array
     {
@@ -177,22 +184,25 @@ class ReportPage extends Component
         };
     }
 
-    /** @return Collection<int, BusinessPeriod> */
-    private function periods(): Collection
+    /**
+     * @param  Collection<int, Site>  $sites
+     * @return Collection<int, BusinessPeriod>
+     */
+    private function periods(Collection $sites, bool $firstOnly = false): Collection
     {
-        return BusinessPeriod::query()->whereHas('participants', fn ($q) => $q->whereIn('site_id', $this->allowedSites()->pluck('id')))->orderByDesc('start_date')->orderBy('id')->get();
+        return BusinessPeriod::query()->whereHas('participants', fn ($q) => $q->whereIn('site_id', $sites->pluck('id')))
+            ->orderByDesc('start_date')->orderBy('id')->when($firstOnly, fn (Builder $query) => $query->limit(1))->get();
     }
 
     /**
      * @param  Collection<int, Site>  $sites
      * @return Collection<int, Lot>
      */
-    private function availableLots(Collection $sites): Collection
+    private function availableLots(Collection $sites, SiteAccess $access): Collection
     {
-        $access = app(Access::class);
         $selected = $sites->whereIn('id', $this->siteIds);
-        $stockSites = $selected->filter(fn (Site $site): bool => $access->allows(auth()->user(), 'stock.view', $site->id))->modelKeys();
-        $salesSites = $selected->filter(fn (Site $site): bool => $access->allows(auth()->user(), 'sales.view', $site->id))->modelKeys();
+        $stockSites = $selected->filter(fn (Site $site): bool => $access->allows('stock.view', $site->id))->modelKeys();
+        $salesSites = $selected->filter(fn (Site $site): bool => $access->allows('sales.view', $site->id))->modelKeys();
 
         return Lot::query()->with('product:id,name')
             ->where(fn (Builder $query) => $query
@@ -206,11 +216,11 @@ class ReportPage extends Component
 
     public function render(): View
     {
-        $sites = $this->allowedSites();
+        $access = app(Access::class)->siteAccess(auth()->user(), false);
+        $sites = $access->sitesWith($this->requirements($this->kind));
         abort_if($sites->isEmpty(), 403);
-        $access = app(Access::class);
-        $all = fn (string $permission): bool => $this->siteIds !== [] && collect($this->siteIds)->every(fn (string $id) => $access->allows(auth()->user(), $permission, $id));
-        $lots = $this->availableLots($sites);
+        $all = fn (string $permission): bool => $this->siteIds !== [] && collect($this->siteIds)->every(fn (string $id) => $access->allows($permission, $id));
+        $lots = $this->availableLots($sites, $access);
         if ($this->lotId !== '' && ! $lots->contains('id', $this->lotId)) {
             $this->lotId = '';
         }
@@ -218,7 +228,8 @@ class ReportPage extends Component
         if (! $showCondition) {
             $this->condition = '';
         }
-        $availableKinds = array_filter(ReportLabels::KINDS, fn (string $kind): bool => $access->sites(auth()->user(), false)->contains(fn ($site) => collect($this->requirements($kind))->every(fn (string $permission) => $access->allows(auth()->user(), $permission, $site->id))), ARRAY_FILTER_USE_KEY);
+        $availableKinds = array_filter(ReportLabels::KINDS, fn (string $kind): bool => $access->sitesWith($this->requirements($kind))->isNotEmpty(), ARRAY_FILTER_USE_KEY);
+        $showSalesFilters = in_array($this->kind, ['dashboard', 'sales', 'costs'], true);
         $report = null;
         try {
             $report = app(ReportQuery::class)->read(auth()->user(), $this->kind, $this->input());
@@ -229,11 +240,11 @@ class ReportPage extends Component
 
         return view('livewire.reports.report-page', [
             'report' => $report, 'rows' => $rows, 'title' => ReportLabels::KINDS[$this->kind], 'kinds' => $availableKinds,
-            'sites' => $sites, 'periods' => $this->periods(), 'products' => Product::query()->orderBy('name')->get(['id', 'name']),
+            'sites' => $sites, 'periods' => $showSalesFilters ? $this->periods($sites) : collect(), 'products' => Product::query()->orderBy('name')->get(['id', 'name']),
             'lots' => $lots, 'showCondition' => $showCondition,
             'suppliers' => $all('suppliers.view') ? Supplier::query()->orderBy('name')->get(['id', 'name']) : collect(),
-            'customers' => $all('customers.view') ? Customer::query()->orderBy('name')->get(['id', 'name']) : collect(),
-            'sellers' => User::query()->whereHas('sites', fn ($q) => $q->whereIn('sites.id', $sites->pluck('id')))->orderBy('name')->get(['id', 'name']),
+            'customers' => $showSalesFilters && $all('customers.view') ? Customer::query()->orderBy('name')->get(['id', 'name']) : collect(),
+            'sellers' => $showSalesFilters ? User::query()->whereHas('sites', fn ($q) => $q->whereIn('sites.id', $sites->pluck('id')))->orderBy('name')->get(['id', 'name']) : collect(),
         ])->layout('layouts::app');
     }
 }

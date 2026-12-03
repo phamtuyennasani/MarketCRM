@@ -2,6 +2,8 @@
 
 Đây là phần mở rộng B09 bằng migration `2026_12_02_180000_create_transfer_return_tables.php`. Migration M07 đã áp dụng được giữ nguyên. B10.04–.07 đã bổ sung [đối soát21/20kg](transfer-compensations.md) bằng migration190000; [bằng chứng hoàn tất local B10](evidence/B10-compensation-20261202.md) ghi kết quả và giới hạn. Cả180000/190000 là phần mở rộng nhóm core điều chuyển, không phải schema tiền M08 của plan.
 
+B19: ca thao tác nhận đúng hai chế độ `STOCK_ONLY|STOCK_AND_CASH`; hai đầu được khác chế độ. Trả nguồn và đóng phần chưa nhận chỉ thay đổi lượng/reservation kho, không phát sinh chi hoàn, cash event hoặc nợ. Điều kiện OPEN/version/căn cứ/quyền sau wait giữ nguyên. [Bằng chứng ca tiền](evidence/B19-transfer-modes-20261203.md).
+
 ## Số lượng và chứng từ
 
 Một `transfer_resolutions` loại `RETURN_TO_SOURCE` gắn một dòng điều chuyển và một khai báo thiếu SHORT. Chỉ điểm đích có quyền đối soát lập trả trong ca mở. Mã phiếu ổn định, người giao, lý do, ca và kỳ được lưu. Mã phiếu duy nhất trên dòng gốc, kể cả yêu cầu có idempotency key khác.

@@ -1,14 +1,14 @@
 <x-layouts::app :title="__('Dashboard')">
     <div class="min-w-0 w-full" dusk="dashboard-shell">
         @php
-            $access = app(\App\Modules\Identity\Access::class);
-            $hasReports = $access->sites(auth()->user(), false)->contains(fn ($site) => $access->allows(auth()->user(), 'reports.view', $site->id) && $access->allows(auth()->user(), 'sales.view', $site->id));
-            $hasStockReports = $access->sites(auth()->user(), false)->contains(fn ($site) => $access->allows(auth()->user(), 'reports.view', $site->id) && $access->allows(auth()->user(), 'stock.view', $site->id));
+            $access = app(\App\Modules\Identity\Access::class)->siteAccess(auth()->user(), activeOnly: false);
+            $hasReports = $access->sitesWith(['reports.view', 'sales.view'])->isNotEmpty();
+            $hasStockReports = $access->sitesWith(['reports.view', 'stock.view'])->isNotEmpty();
         @endphp
         @if($hasReports)
-            <livewire:reports.report-page kind="dashboard" />
+            <livewire:reports.report-page kind="dashboard" defer />
         @elseif($hasStockReports)
-            <livewire:reports.report-page kind="stock" />
+            <livewire:reports.report-page kind="stock" defer />
         @else
         <div class="mb-8 border-b border-zinc-200 pb-6 dark:border-zinc-800">
             <flux:heading size="xl" level="1">{{ __('Dashboard') }}</flux:heading>

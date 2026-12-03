@@ -1,6 +1,6 @@
-# Diễn tập backup/restore B12
+# Diễn tập backup/restore core/full
 
-Công cụ này sao lưu SQL, ảnh private được DB tham chiếu, source đang chạy và khóa mã hóa; phục hồi vào schema/tài khoản/thư mục biệt lập. Kết quả B12 và G-KHO chỉ được đánh dấu sau khi diễn tập thực tế đạt. File cấu hình mẫu và JSON schemas không phải bằng chứng đã phục hồi thành công.
+Công cụ này sao lưu SQL, ảnh private được DB tham chiếu, source đang chạy và khóa mã hóa; phục hồi vào schema/tài khoản/thư mục biệt lập. Kết quả nghiệm thu chỉ được đánh dấu sau khi diễn tập thực tế đạt. File cấu hình mẫu và JSON schemas không phải bằng chứng đã phục hồi thành công.
 
 ## Cấu hình private
 
@@ -47,3 +47,11 @@ Stdout là JSON đã loại credential/payload; các file evidence chi tiết �
 Schema v1 dùng JSON Schema Draft2020-12: [config](schema/config.schema.json), [manifest](schema/manifest.schema.json), [secrets](schema/secrets.schema.json). PHP thực thi tập keyword được công bố của các schema này và các guard runtime bổ sung; đây không phải validator JSON Schema tổng quát. Schema cần thay đổi đồng bộ với parser và bằng chứng khi format thay đổi.
 
 Xem [hợp đồng B12](../../docs/b12-backup-contract.md) cho ma trận BR01–BR13, giới hạn adapter và yêu cầu chứng minh. Chưa dùng công cụ này làm cam kết backup/PITR production trước nghiệm thu và runbook vận hành.
+
+## Full và native restore hiện hành
+
+Hướng dẫn đầy đủ: [backup-restore-cli](../../docs/backup-restore-cli.md). Profile core giữ descriptor/kiểm chứng B12; full đòi descriptor B19 riêng bao gồm warehouse B12 và financial proof. Private fixture mới có entry points `scripts/backup/core-fixture.php` và `full-fixture.php --config ABSOLUTE_PRIVATE_CONFIG`; cả hai từ chối schema đã có dữ liệu và không có thao tác reset dev.
+
+Cả hai profile dùng native two-pass restore, giữ raw dump bất biến và FK checks bật xuyên suốt, thêm lại FK native rồi exact CHECK metadata. Restore/verify serialize bằng lease server/schema. Retry có marker cùng run mới được dọn đích bằng DROP các FK thuộc schema rồi DROP bảng; không tắt FK hoặc sửa lịch sử tài chính. Strict source hash vẫn bắt buộc, kể cả docs/tests: dùng matching release checkout cho bundle đã chụp.
+
+Bằng chứng local đã chạy cả core/full trên backend checkpoint cuối: [B19 backup/restore](../../docs/evidence/B19-backup-restore-20261203.md). Evidence ghi rõ release fingerprint, native constraints, replay/ACL/crypto/CSV, pending reservations và worker/scheduler thực; không suy thời gian local thành RTO production.

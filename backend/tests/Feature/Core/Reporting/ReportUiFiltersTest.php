@@ -42,7 +42,7 @@ class ReportUiFiltersTest extends ValuationTestCase
         $otherLot = $this->otherSiteLot($other);
         $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
         $component = Livewire::test(ReportPage::class, ['kind' => 'stock'])->assertSee($this->lots[0]->lot_code)
-            ->assertDontSee($otherLot->lot_code)->set('siteIds', [$other->id])->call('applyFilters')->assertHasNoErrors()
+            ->assertSee($otherLot->lot_code)->set('siteIds', [$other->id])->call('applyFilters')->assertHasNoErrors()
             ->assertSee($otherLot->lot_code)->assertDontSee($this->lots[0]->lot_code)
             ->set('lotId', $otherLot->id)->call('applyFilters')->assertSet('lotId', $otherLot->id);
         $component->set('siteIds', [$this->site->id])->call('applyFilters')->assertSet('lotId', '')

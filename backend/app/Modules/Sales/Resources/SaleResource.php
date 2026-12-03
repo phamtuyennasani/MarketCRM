@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace App\Modules\Sales\Resources;
 
+use App\Models\CashSession;
 use App\Models\Sale;
 use App\Models\SaleGroup;
 use App\Models\SaleItem;
 use App\Models\Shift;
+use App\Models\SitePaymentSetting;
 use App\Models\User;
 use App\Modules\Identity\Access;
 use App\Modules\Payments\Contracts\PaymentInformation;
@@ -25,26 +27,46 @@ final class SaleResource
     public function summary(User $actor, Sale $sale, ?array $state = null): array
     {
         $this->reads->sale($actor, $sale);
+        $paymentInfo = $this->payments->saleSummary($actor, $sale);
         $state ??= $this->states->read($sale);
         $currentShift = Shift::on($sale->getConnectionName())->with('period')->where('site_id', $sale->site_id)->whereIn('status', ['OPEN', 'COUNTING'])->first();
-        $ready = $sale->site->is_active && $sale->site->opening_status === 'READY_TO_OPERATE' && $currentShift?->status === 'OPEN' && $currentShift->operating_mode === 'STOCK_ONLY';
+        $ready = $sale->site->is_active && $sale->site->opening_status === 'READY_TO_OPERATE'
+            && $currentShift?->status === 'OPEN';
+        $stockReady = $ready && $sale->shift->operating_mode === 'STOCK_ONLY'
+            && $currentShift->operating_mode === 'STOCK_ONLY';
+        $cashReady = false;
+        if (config('crm.schema_profile') === 'full') {
+            $setting = SitePaymentSetting::on($sale->getConnectionName())->with('batch')->where('site_id', $sale->site_id)->first();
+            if (in_array($setting?->batch?->state, ['ACTIVE', 'LEGACY_FROZEN'], true)) {
+                $stockReady = false;
+            }
+            if ($ready && $currentShift->operating_mode === 'STOCK_AND_CASH' && config('payments.enabled') === true
+                && $this->access->allows($actor, 'payments.view', $sale->site_id) && $setting?->enabled
+                && $setting->batch?->state === 'ACTIVE' && $setting->activation_epoch_id !== null
+                && $setting->activation_epoch_id === $setting->batch->activation_epoch_id) {
+                $cashReady = CashSession::on($sale->getConnectionName())->where('site_id', $sale->site_id)
+                    ->where('shift_id', $currentShift->id)->where('business_period_id', $currentShift->business_period_id)
+                    ->where('expected_operating_mode', 'STOCK_AND_CASH')->where('state', 'OPEN')->exists();
+            }
+        }
+        $correctionReady = $stockReady || $cashReady;
         $remaining = Quantity::of($state['remaining_qty'])->isPositive();
         $customers = $this->access->allows($actor, 'customers.view', $sale->site_id);
         $result = ['id' => $sale->id, 'code' => $sale->code, 'status' => $sale->status, 'version' => $sale->version,
             'site_id' => $sale->site_id, 'site' => $sale->site->only(['id', 'code', 'name']),
             'shift_id' => $sale->shift_id, 'business_period_id' => $sale->business_period_id,
             'period' => ['id' => $sale->period->id, 'code' => $sale->period->code, 'label' => $sale->period->label],
-            'operating_mode' => $sale->shift->operating_mode, 'sale_kind' => $sale->sale_kind, 'payment_status' => $this->payments->saleStatus($sale),
+            'operating_mode' => $sale->shift->operating_mode, 'sale_kind' => $sale->sale_kind, ...$paymentInfo,
             'seller' => $sale->seller->only(['id', 'name']), 'posted_at' => $sale->posted_at->utc()->format('Y-m-d\TH:i:s.u\Z'),
             'total_qty' => $sale->total_qty, 'total_amount' => $sale->total_amount, 'notes' => $sale->notes,
             'display_status' => $state['is_voided'] ? 'VOIDED' : ($state['returned_qty'] === '0.000' ? 'POSTED' : ($remaining ? 'PARTIALLY_RETURNED' : 'FULLY_RETURNED')),
             'returned_qty' => $state['returned_qty'], 'remaining_qty' => $state['remaining_qty'], 'remaining_amount' => $state['remaining_amount'],
             'current_shift' => $currentShift ? ['id' => $currentShift->id, 'version' => $currentShift->version, 'status' => $currentShift->status, 'operating_mode' => $currentShift->operating_mode, 'period' => $currentShift->period->only(['id', 'code', 'label'])] : null,
             'permissions' => ['customers_view' => $customers, 'stock_view' => $this->access->allows($actor, 'stock.view', $sale->site_id),
-                'void' => $ready && ! $state['is_voided'] && $state['returned_qty'] === '0.000' && $currentShift->id === $sale->shift_id
+                'void' => $correctionReady && ! $state['is_voided'] && $state['returned_qty'] === '0.000' && $currentShift->id === $sale->shift_id
                     && $this->access->allows($actor, 'sales.reverse', $sale->site_id),
-                'return' => $ready && ! $state['is_voided'] && $remaining && $this->access->allows($actor, 'sales.return', $sale->site_id),
-                'prices_correct' => $ready && ! $state['is_voided'] && $remaining && $this->access->allows($actor, 'sales.prices.correct', $sale->site_id),
+                'return' => $correctionReady && ! $state['is_voided'] && $remaining && $this->access->allows($actor, 'sales.return', $sale->site_id),
+                'prices_correct' => $stockReady && ! $state['is_voided'] && $remaining && $this->access->allows($actor, 'sales.prices.correct', $sale->site_id),
                 'wastage_create' => $this->access->allows($actor, 'wastage.create', $sale->site_id)]];
         if ($customers) {
             $result['customer_id'] = $sale->customer_id;

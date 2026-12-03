@@ -23,10 +23,10 @@ class ReceiveAndSellTest extends SalesBrowserTestCase
             $this->assertSame(['8.000', '4.000'], array_column($state['preview']['groups'][0]['items'], 'qty'));
             $browser->assertSeeIn('@sale-preview-panel', 'WEB-FIFO-A')->assertSeeIn('@sale-preview-panel', 'WEB-FIFO-B')
                 ->assertSeeIn('@sale-preview-panel', '8.000')->assertSeeIn('@sale-preview-panel', '4.000')
-                ->assertSeeIn('@sale-preview-total', '180000 đ');
+                ->assertSeeIn('@sale-preview-total', '180.000 đ');
             $this->assertDatabaseCount('sales', 0);
             $this->assertRemaining('8.000', '30.000');
-            $browser->click('@sale-confirm')->waitFor('@sale-show')->assertSeeIn('@sale-total', '180000 đ')
+            $browser->click('@sale-confirm')->waitFor('@sale-show')->assertSeeIn('@sale-total', '180.000 đ')
                 ->assertSee('8.000')->assertSee('4.000')->assertMissing('@sale-confirm')->screenshot('B06-sale-desktop')
                 ->resize(768, 1024)->screenshot('B06-sale-tablet');
             $browser->assertScript('document.documentElement.scrollWidth <= window.innerWidth', true);

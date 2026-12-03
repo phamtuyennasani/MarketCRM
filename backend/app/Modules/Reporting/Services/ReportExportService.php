@@ -9,6 +9,7 @@ use App\Models\RequestResult;
 use App\Models\User;
 use App\Modules\Audit\AuditWriter;
 use App\Modules\Reporting\Data\ReportFilters;
+use App\Modules\Reporting\Financial\FinancialReportAccess;
 use App\Modules\Reporting\Queries\ReportQuery;
 use App\Modules\Reporting\ReportingAccess;
 use App\Modules\Reporting\Resources\ReportLabels;
@@ -71,6 +72,11 @@ final readonly class ReportExportService
 
     public function authorize(User $actor, ReportExport $export): void
     {
+        if (str_starts_with($export->kind, 'pay_')) {
+            app(FinancialReportAccess::class)->export($actor, $export);
+
+            return;
+        }
         $this->access->export($actor, $export);
     }
 

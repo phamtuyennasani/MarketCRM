@@ -1,0 +1,1872 @@
+{
+  "generated_at_utc": "2026-12-03T08:16:44.594300+00:00",
+  "scope": "B19 API/UI/OpenAPI/native local evidence; no credential/sample payload included",
+  "artifact_policy": "Ignored local logs are hashed, not assumed distributed with Git. Partial/failing attempts preserved; latest targets do not make earlier batch one-shot clean.",
+  "batches": [
+    {
+      "label": "b19-ui-api-initial",
+      "artifact": "backend/storage/logs/b14-b19-ui-api-initial-junit.xml",
+      "status": "TERMINAL",
+      "tests": 4,
+      "assertions": 110,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "suite_seconds": "21.531092",
+      "cases": [
+        {
+          "id": "Tests.Feature.Payments.Cutover.ApiTest::test_public_http_prepare_freeze_opening_zero_and_positive_activate_then_cash_open_consumes_actual_source_once",
+          "assertions": 20,
+          "seconds": "20.111695",
+          "status": "FAILED"
+        },
+        {
+          "id": "Tests.Feature.Payments.Cutover.ApiTest::test_route_owned_batch_strict_fields_and_stale_snapshot_or_versions_fail_without_writes",
+          "assertions": 15,
+          "seconds": "0.511861",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Feature.Payments.Cutover.ApiTest::test_cutover_read_permissions_site_isolation_and_profile_revocation_never_expose_private_account_facts",
+          "assertions": 55,
+          "seconds": "0.413293",
+          "status": "FAILED"
+        },
+        {
+          "id": "Tests.Feature.Payments.Cutover.ApiTest::test_public_zero_opening_has_new_zero_evidence_and_cash_sidecar_requires_current_cash_view",
+          "assertions": 20,
+          "seconds": "0.494243",
+          "status": "PASSED"
+        }
+      ]
+    },
+    {
+      "label": "b19-ui-api-ui-second",
+      "artifact": "backend/storage/logs/b14-b19-ui-api-ui-second-junit.xml",
+      "status": "TERMINAL",
+      "tests": 9,
+      "assertions": 265,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suite_seconds": "20.146989",
+      "cases": [
+        {
+          "id": "Tests.Feature.Payments.Cutover.ApiTest::test_public_http_prepare_freeze_opening_zero_and_positive_activate_then_cash_open_consumes_actual_source_once",
+          "assertions": 107,
+          "seconds": "14.977106",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Feature.Payments.Cutover.ApiTest::test_route_owned_batch_strict_fields_and_stale_snapshot_or_versions_fail_without_writes",
+          "assertions": 15,
+          "seconds": "0.575167",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Feature.Payments.Cutover.ApiTest::test_cutover_read_permissions_site_isolation_and_profile_revocation_never_expose_private_account_facts",
+          "assertions": 59,
+          "seconds": "0.395063",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Feature.Payments.Cutover.ApiTest::test_public_zero_opening_has_new_zero_evidence_and_cash_sidecar_requires_current_cash_view",
+          "assertions": 20,
+          "seconds": "0.518448",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Feature.Payments.Cutover.UiTest::test_crm_actual_prepare_freeze_opening_zero_activate_and_positive_public_cash_open",
+          "assertions": 29,
+          "seconds": "1.642054",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Feature.Payments.Cutover.UiTest::test_committed_prepare_response_loss_keeps_frozen_key_input_and_lookup_does_not_prepare_again",
+          "assertions": 9,
+          "seconds": "0.381530",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Feature.Payments.Cutover.UiTest::test_committed_cash_open_response_loss_preserves_nested_opening_and_lookup_without_reconsuming_zero_source",
+          "assertions": 12,
+          "seconds": "0.676164",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Feature.Payments.Cutover.UiTest::test_freeze_review_does_not_silently_refresh_versions_after_another_command_and_can_be_reviewed_again",
+          "assertions": 5,
+          "seconds": "0.401172",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Feature.Payments.Cutover.UiTest::test_current_profile_and_cash_permissions_are_rechecked_on_existing_crm_pages",
+          "assertions": 9,
+          "seconds": "0.580284",
+          "status": "PASSED"
+        }
+      ]
+    },
+    {
+      "label": "b19-ui-core-affected",
+      "artifact": "backend/storage/logs/b14-b19-ui-core-affected-junit.xml",
+      "status": "TERMINAL",
+      "tests": 14,
+      "assertions": 132,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suite_seconds": "7.567553",
+      "cases": [
+        {
+          "id": "Tests.Feature.Core.Payments.CutoverSurfaceTest::test_real_core_boot_omits_cutover_routes_and_direct_reads_stop_before_sql",
+          "assertions": 7,
+          "seconds": "6.037249",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Feature.Core.Payments.CutoverSurfaceTest::test_stock_only_public_opening_context_and_crm_review_keep_core_isolated_from_financial_tables",
+          "assertions": 12,
+          "seconds": "0.421960",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Feature.Core.Shifts.ShiftsUiTest::test_manager_can_create_activate_and_skip_through_crm_components",
+          "assertions": 7,
+          "seconds": "0.163949",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Feature.Core.Shifts.ShiftsUiTest::test_open_form_keeps_payload_and_request_key_on_not_ready_then_opens_after_readiness",
+          "assertions": 9,
+          "seconds": "0.121269",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Feature.Core.Shifts.ShiftsUiTest::test_staff_crm_sees_only_assigned_site_and_cannot_call_admin_actions",
+          "assertions": 6,
+          "seconds": "0.133228",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Feature.Core.Shifts.ShiftsApiTest::test_business_period_and_open_endpoints_support_header_body_replay_and_real_device_auth",
+          "assertions": 17,
+          "seconds": "0.089761",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Feature.Core.Shifts.ShiftsApiTest::test_staff_list_detail_and_current_hide_other_sites_and_personal_data",
+          "assertions": 15,
+          "seconds": "0.108041",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Feature.Core.Shifts.ShiftsApiTest::test_header_validation_route_override_and_server_owned_fields_fail_422",
+          "assertions": 8,
+          "seconds": "0.069282",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Feature.Core.Shifts.ShiftsApiTest::test_catalog_style_transient_sanctum_and_revoked_device_cannot_access_shifts",
+          "assertions": 3,
+          "seconds": "0.060970",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Feature.Core.Shifts.ShiftsApiTest::test_open_with_unknown_site_uuid_returns_validation_before_claim_audit_or_shift_writes",
+          "assertions": 9,
+          "seconds": "0.061639",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Feature.Core.Shifts.ShiftsApiTest::test_skip_with_unknown_site_uuid_returns_validation_before_claim_audit_or_participation_writes",
+          "assertions": 9,
+          "seconds": "0.063436",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Feature.Core.Shifts.ShiftsApiTest::test_api_replay_checks_current_acl_and_actor_before_revealing_results",
+          "assertions": 4,
+          "seconds": "0.073735",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Feature.Core.Shifts.ShiftsApiTest::test_shift_current_returns_null_and_pagination_filters_are_validated",
+          "assertions": 7,
+          "seconds": "0.048439",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Feature.Core.Shifts.ShiftsApiTest::test_global_calendar_management_does_not_grant_site_shift_documents_or_actor_details",
+          "assertions": 19,
+          "seconds": "0.114593",
+          "status": "PASSED"
+        }
+      ]
+    },
+    {
+      "label": "b19-ui-api-ui-blocked-candidate",
+      "artifact": "backend/storage/logs/b14-b19-ui-api-ui-blocked-candidate-junit.xml",
+      "status": "TERMINAL",
+      "tests": 10,
+      "assertions": 283,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suite_seconds": "24.739488",
+      "cases": [
+        {
+          "id": "Tests.Feature.Payments.Cutover.ApiTest::test_public_http_prepare_freeze_opening_zero_and_positive_activate_then_cash_open_consumes_actual_source_once",
+          "assertions": 107,
+          "seconds": "18.009655",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Feature.Payments.Cutover.ApiTest::test_route_owned_batch_strict_fields_and_stale_snapshot_or_versions_fail_without_writes",
+          "assertions": 15,
+          "seconds": "0.705974",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Feature.Payments.Cutover.ApiTest::test_cutover_read_permissions_site_isolation_and_profile_revocation_never_expose_private_account_facts",
+          "assertions": 59,
+          "seconds": "0.619405",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Feature.Payments.Cutover.ApiTest::test_public_zero_opening_has_new_zero_evidence_and_cash_sidecar_requires_current_cash_view",
+          "assertions": 20,
+          "seconds": "0.867812",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Feature.Payments.Cutover.UiTest::test_blocked_opening_context_cannot_be_reviewed_or_silently_fall_back_to_stock_only",
+          "assertions": 18,
+          "seconds": "0.973942",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Feature.Payments.Cutover.UiTest::test_crm_actual_prepare_freeze_opening_zero_activate_and_positive_public_cash_open",
+          "assertions": 29,
+          "seconds": "1.313145",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Feature.Payments.Cutover.UiTest::test_committed_prepare_response_loss_keeps_frozen_key_input_and_lookup_does_not_prepare_again",
+          "assertions": 9,
+          "seconds": "0.300303",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Feature.Payments.Cutover.UiTest::test_committed_cash_open_response_loss_preserves_nested_opening_and_lookup_without_reconsuming_zero_source",
+          "assertions": 12,
+          "seconds": "0.687838",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Feature.Payments.Cutover.UiTest::test_freeze_review_does_not_silently_refresh_versions_after_another_command_and_can_be_reviewed_again",
+          "assertions": 5,
+          "seconds": "0.477921",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Feature.Payments.Cutover.UiTest::test_current_profile_and_cash_permissions_are_rechecked_on_existing_crm_pages",
+          "assertions": 9,
+          "seconds": "0.783493",
+          "status": "PASSED"
+        }
+      ]
+    },
+    {
+      "label": "b19-ui-api-candidate-final",
+      "artifact": "backend/storage/logs/b14-b19-ui-api-candidate-final-junit.xml",
+      "status": "TERMINAL",
+      "tests": 1,
+      "assertions": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suite_seconds": "16.504462",
+      "cases": [
+        {
+          "id": "Tests.Feature.Payments.Cutover.ApiTest::test_freeze_candidate_uses_latest_business_period_when_close_timestamps_tie",
+          "assertions": 8,
+          "seconds": "16.504462",
+          "status": "PASSED"
+        }
+      ]
+    },
+    {
+      "label": "b19-native-initial",
+      "artifact": "backend/storage/logs/b14-b19-native-initial-junit.xml",
+      "status": "TERMINAL",
+      "tests": 2,
+      "assertions": 9,
+      "failures": 0,
+      "errors": 2,
+      "skipped": 0,
+      "suite_seconds": "44.263170",
+      "cases": [
+        {
+          "id": "Tests.Browser.Payments.CutoverAndCashOpeningTest::test_actual_prepare_freeze_zero_and_positive_opening_activate_and_public_cash_open",
+          "assertions": 5,
+          "seconds": "34.310153",
+          "status": "ERRORED"
+        },
+        {
+          "id": "Tests.Browser.Payments.CutoverAndCashOpeningTest::test_public_zero_cash_open_lost_response_keeps_exact_key_and_payload_for_read_only_lookup",
+          "assertions": 4,
+          "seconds": "9.953017",
+          "status": "ERRORED"
+        }
+      ]
+    },
+    {
+      "label": "b19-native-context-ready",
+      "artifact": "backend/storage/logs/b14-b19-native-context-ready-junit.xml",
+      "status": "TERMINAL",
+      "tests": 2,
+      "assertions": 16,
+      "failures": 1,
+      "errors": 1,
+      "skipped": 0,
+      "suite_seconds": "28.694744",
+      "cases": [
+        {
+          "id": "Tests.Browser.Payments.CutoverAndCashOpeningTest::test_actual_prepare_freeze_zero_and_positive_opening_activate_and_public_cash_open",
+          "assertions": 5,
+          "seconds": "23.079970",
+          "status": "ERRORED"
+        },
+        {
+          "id": "Tests.Browser.Payments.CutoverAndCashOpeningTest::test_public_zero_cash_open_lost_response_keeps_exact_key_and_payload_for_read_only_lookup",
+          "assertions": 11,
+          "seconds": "5.614774",
+          "status": "FAILED"
+        }
+      ]
+    },
+    {
+      "label": "b19-native-w3c-select",
+      "artifact": "backend/storage/logs/b14-b19-native-w3c-select-junit.xml",
+      "status": "TERMINAL",
+      "tests": 2,
+      "assertions": 25,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "suite_seconds": "53.475138",
+      "cases": [
+        {
+          "id": "Tests.Browser.Payments.CutoverAndCashOpeningTest::test_actual_prepare_freeze_zero_and_positive_opening_activate_and_public_cash_open",
+          "assertions": 6,
+          "seconds": "45.877710",
+          "status": "FAILED"
+        },
+        {
+          "id": "Tests.Browser.Payments.CutoverAndCashOpeningTest::test_public_zero_cash_open_lost_response_keeps_exact_key_and_payload_for_read_only_lookup",
+          "assertions": 19,
+          "seconds": "7.597428",
+          "status": "PASSED"
+        }
+      ]
+    },
+    {
+      "label": "b19-native-select-exit",
+      "artifact": "backend/storage/logs/b14-b19-native-select-exit-junit.xml",
+      "status": "TERMINAL",
+      "tests": 1,
+      "assertions": 58,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suite_seconds": "50.557270",
+      "cases": [
+        {
+          "id": "Tests.Browser.Payments.CutoverAndCashOpeningTest::test_actual_prepare_freeze_zero_and_positive_opening_activate_and_public_cash_open",
+          "assertions": 58,
+          "seconds": "50.557270",
+          "status": "PASSED"
+        }
+      ]
+    },
+    {
+      "label": "b19-web01-web12-main",
+      "artifact": "backend/storage/logs/b14-b19-web01-web12-main-junit.xml",
+      "status": "NO_TERMINAL_JUNIT"
+    },
+    {
+      "label": "b19-web01-web12-drained",
+      "artifact": "backend/storage/logs/b14-b19-web01-web12-drained-junit.xml",
+      "status": "TERMINAL",
+      "tests": 45,
+      "assertions": 983,
+      "failures": 6,
+      "errors": 8,
+      "skipped": 0,
+      "suite_seconds": "589.680086",
+      "cases": [
+        {
+          "id": "Tests.Browser.Core.B03Test::test_web01_staff_selects_only_assigned_sites_and_menu_and_direct_urls_enforce_permissions",
+          "assertions": 10,
+          "seconds": "37.460597",
+          "status": "ERRORED"
+        },
+        {
+          "id": "Tests.Browser.Core.B03Test::test_web01_locked_account_cannot_continue_an_existing_browser_session",
+          "assertions": 5,
+          "seconds": "3.962682",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Core.B03Test::test_web02_manager_creates_edits_deactivates_and_rereads_product_on_desktop_and_tablet",
+          "assertions": 17,
+          "seconds": "5.277279",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Core.B03Test::test_web02_staff_confirms_duplicate_phone_and_creates_a_separate_customer_without_merging",
+          "assertions": 13,
+          "seconds": "3.750964",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Core.B03Test::test_notifications_empty_inbox_and_preferences_save_and_reload_in_real_browser_database",
+          "assertions": 14,
+          "seconds": "5.354218",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Core.BootstrapTest::test_user_can_login_view_crm_and_logout_on_desktop_and_tablet",
+          "assertions": 4,
+          "seconds": "7.868636",
+          "status": "ERRORED"
+        },
+        {
+          "id": "Tests.Browser.Core.CostsReportsInboxTest::test_exhausted_pending_lot_receives_price_and_reports_and_csv_obey_current_rights_on_desktop_and_tablet",
+          "assertions": 38,
+          "seconds": "35.793978",
+          "status": "ERRORED"
+        },
+        {
+          "id": "Tests.Browser.Core.CountAndReturnTest::test_partial_web06_native_hold_cancel_and_new_approved_count_close_from_27_to_26",
+          "assertions": 4,
+          "seconds": "6.896671",
+          "status": "FAILED"
+        },
+        {
+          "id": "Tests.Browser.Core.CountAndReturnTest::test_partial_web06_close_response_loss_retries_same_key_after_real_commit_without_duplicate_posting",
+          "assertions": 61,
+          "seconds": "15.592847",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Core.OpeningAndShiftTest::test_web03_zero_opening_gates_shift_and_cancelled_site_change_keeps_draft",
+          "assertions": 25,
+          "seconds": "17.261053",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Core.OpeningAndShiftTest::test_web03_nonzero_opening_is_read_back_as_stock_and_ledger_in_the_browser",
+          "assertions": 17,
+          "seconds": "8.664617",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Core.ReceiveAndSellTest::test_web04_native_sale_of_twelve_kg_uses_eight_and_four_and_read_back_total_is_180000",
+          "assertions": 31,
+          "seconds": "6.833466",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Core.ReceivingTest::test_native_plan_create_validate_send_receive_96_then_4_creates_two_lots_and_exact_stock",
+          "assertions": 35,
+          "seconds": "13.881892",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Core.ReceivingTest::test_native_receipt_reader_sees_own_lot_without_supplier_or_cost_fields",
+          "assertions": 10,
+          "seconds": "4.992873",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Core.SaleReturnsTest::test_web06_native_mixed_return_of_closed_shift_sale_preserves_original_snapshot_and_fifo",
+          "assertions": 36,
+          "seconds": "11.508903",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Core.SaleReturnsTest::test_native_lost_return_response_retries_same_frozen_request_once_with_linked_destroy_waste",
+          "assertions": 3,
+          "seconds": "10.778257",
+          "status": "ERRORED"
+        },
+        {
+          "id": "Tests.Browser.Core.SaleReturnsTest::test_native_price_confirmation_changes_only_remaining_value_and_never_original_sale_or_stock",
+          "assertions": 18,
+          "seconds": "13.146001",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Core.StaleAndPendingSaleTest::test_web05_two_browser_sessions_require_an_explicit_new_preview_after_stock_changed",
+          "assertions": 31,
+          "seconds": "16.378504",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Core.StaleAndPendingSaleTest::test_web05_lost_response_after_real_commit_keeps_cart_and_retries_same_key_after_shift_closed",
+          "assertions": 22,
+          "seconds": "9.820754",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Core.TransferCompensationsTest::test_web07_two_native_actors_post_the_count_chain_and_follow_child_documents_and_the_unchanged_close_report",
+          "assertions": 28,
+          "seconds": "32.530597",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Core.TransferCompensationsTest::test_web07_counting_waits_without_a_half_chain_and_continues_after_count_cancel_without_reconfirming_unchanged_facts",
+          "assertions": 2,
+          "seconds": "20.701448",
+          "status": "ERRORED"
+        },
+        {
+          "id": "Tests.Browser.Core.TransferCompensationsTest::test_web07_revoked_source_confirmation_waits_until_a_current_source_actor_confirms_again",
+          "assertions": 2,
+          "seconds": "20.203910",
+          "status": "ERRORED"
+        },
+        {
+          "id": "Tests.Browser.Core.TransferReturnsTest::test_two_endpoint_operators_reserve_one_kg_and_source_weighs_point_four_then_point_six_without_duplication",
+          "assertions": 38,
+          "seconds": "15.664949",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Core.TransferReturnsTest::test_source_confirms_unreceived_remainder_and_destination_closes_it_without_erasing_transit",
+          "assertions": 33,
+          "seconds": "18.292608",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Core.TransfersTest::test_web07_native_draft_dispatch_mixed_receipt_keeps_unverified_excess_outside_stock",
+          "assertions": 29,
+          "seconds": "12.552091",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Core.TransfersTest::test_native_receipt_response_loss_retries_same_receipt_reference_and_key_once",
+          "assertions": 19,
+          "seconds": "8.010668",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Core.TransfersTest::test_native_check_complete_is_zero_movement_and_waste_has_separate_evidence",
+          "assertions": 3,
+          "seconds": "9.261225",
+          "status": "ERRORED"
+        },
+        {
+          "id": "Tests.Browser.Payments.CashCloseTest::test_native_paired_count_difference_close_and_same_keeper_partial_handover",
+          "assertions": 5,
+          "seconds": "10.382472",
+          "status": "ERRORED"
+        },
+        {
+          "id": "Tests.Browser.Payments.CashCloseTest::test_native_recipient_partial_remittance_lost_response_same_key_lookup_and_verified_non_delivery_cancel",
+          "assertions": 24,
+          "seconds": "11.233330",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Payments.CheckoutTest::test_native_partial_checkout_then_collection_response_loss_preserves_snapshot_and_writes_once",
+          "assertions": 54,
+          "seconds": "10.661763",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Payments.CheckoutTest::test_native_stale_collection_keeps_input_and_requires_a_new_review",
+          "assertions": 25,
+          "seconds": "6.517373",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Payments.CheckoutTest::test_native_zero_checkout_creates_credit_without_zero_receipt_and_zero_collection_cannot_post",
+          "assertions": 34,
+          "seconds": "6.843508",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Payments.CheckoutTest::test_native_retail_requires_full_payment_and_never_changes_wholesale_account",
+          "assertions": 24,
+          "seconds": "5.841643",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Payments.CutoverAndCashOpeningTest::test_actual_prepare_freeze_zero_and_positive_opening_activate_and_public_cash_open",
+          "assertions": 57,
+          "seconds": "21.691698",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Payments.CutoverAndCashOpeningTest::test_public_zero_cash_open_lost_response_keeps_exact_key_and_payload_for_read_only_lookup",
+          "assertions": 19,
+          "seconds": "10.585532",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Payments.PaymentsFoundationTest::test_native_opening_review_post_reload_and_current_read_only_site_scope",
+          "assertions": 31,
+          "seconds": "12.996479",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Payments.PaymentsFoundationTest::test_native_explicit_zero_opening_remains_a_document_and_entry_after_reload",
+          "assertions": 16,
+          "seconds": "7.179922",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Payments.PaymentsFoundationTest::test_native_cash_receipt_pagination_funding_and_session_history_preserve_one_use",
+          "assertions": 27,
+          "seconds": "13.241898",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Payments.RefundsTest::test_native_return_approval_saved_intent_and_partial_handover_show_actual_cash_on_desktop_and_768_by_1024",
+          "assertions": 55,
+          "seconds": "38.531960",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Payments.RefundsTest::test_native_lost_intent_response_keeps_original_request_and_read_only_lookup_then_cancellation_records_no_cash",
+          "assertions": 28,
+          "seconds": "27.066967",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Payments.SettlementCorrectionsTest::test_native_cn31_full_customer_approval_restores_wrong_debt_and_applies_all_three_hundred_thousand",
+          "assertions": 8,
+          "seconds": "9.096596",
+          "status": "FAILED"
+        },
+        {
+          "id": "Tests.Browser.Payments.SettlementCorrectionsTest::test_native_partial_customer_approval_shows_multiple_attributions_on_desktop_and_tablet",
+          "assertions": 8,
+          "seconds": "6.911186",
+          "status": "FAILED"
+        },
+        {
+          "id": "Tests.Browser.Payments.SettlementCorrectionsTest::test_native_cn32_approval_creates_an_unpaid_obligation_without_a_payout_button",
+          "assertions": 8,
+          "seconds": "6.659360",
+          "status": "FAILED"
+        },
+        {
+          "id": "Tests.Browser.Payments.SettlementCorrectionsTest::test_native_lost_create_response_keeps_exact_request_and_stale_preview_preserves_factual_inputs",
+          "assertions": 6,
+          "seconds": "5.763381",
+          "status": "FAILED"
+        },
+        {
+          "id": "Tests.Browser.Payments.SettlementCorrectionsTest::test_native_closed_source_reconciliation_rejection_and_checkout_customer_lock_are_explicit",
+          "assertions": 6,
+          "seconds": "6.033329",
+          "status": "FAILED"
+        }
+      ]
+    },
+    {
+      "label": "b19-web12-final",
+      "artifact": "backend/storage/logs/b14-b19-web12-final-junit.xml",
+      "status": "TERMINAL",
+      "tests": 1,
+      "assertions": 54,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suite_seconds": "68.487487",
+      "cases": [
+        {
+          "id": "Tests.Browser.Payments.ReportsAndPermissionsTest::test_web12_two_shift_golden_filters_original_effective_source_links_and_same_key_export_after_response_loss",
+          "assertions": 54,
+          "seconds": "68.487487",
+          "status": "PASSED"
+        }
+      ]
+    },
+    {
+      "label": "b19-corrections-format-viewport-final",
+      "artifact": "backend/storage/logs/b14-b19-corrections-format-viewport-final-junit.xml",
+      "status": "TERMINAL",
+      "tests": 6,
+      "assertions": 249,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suite_seconds": "102.452744",
+      "cases": [
+        {
+          "id": "Tests.Browser.Core.CostsReportsInboxTest::test_exhausted_pending_lot_receives_price_and_reports_and_csv_obey_current_rights_on_desktop_and_tablet",
+          "assertions": 110,
+          "seconds": "38.899557",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Payments.SettlementCorrectionsTest::test_native_cn31_full_customer_approval_restores_wrong_debt_and_applies_all_three_hundred_thousand",
+          "assertions": 28,
+          "seconds": "11.709614",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Payments.SettlementCorrectionsTest::test_native_partial_customer_approval_shows_multiple_attributions_on_desktop_and_tablet",
+          "assertions": 31,
+          "seconds": "12.724956",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Payments.SettlementCorrectionsTest::test_native_cn32_approval_creates_an_unpaid_obligation_without_a_payout_button",
+          "assertions": 25,
+          "seconds": "11.859237",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Payments.SettlementCorrectionsTest::test_native_lost_create_response_keeps_exact_request_and_stale_preview_preserves_factual_inputs",
+          "assertions": 27,
+          "seconds": "10.475700",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Payments.SettlementCorrectionsTest::test_native_closed_source_reconciliation_rejection_and_checkout_customer_lock_are_explicit",
+          "assertions": 28,
+          "seconds": "16.783680",
+          "status": "PASSED"
+        }
+      ]
+    },
+    {
+      "label": "b19-native-focus-targeted",
+      "artifact": "backend/storage/logs/b14-b19-native-focus-targeted-junit.xml",
+      "status": "TERMINAL",
+      "tests": 8,
+      "assertions": 199,
+      "failures": 0,
+      "errors": 4,
+      "skipped": 0,
+      "suite_seconds": "121.882235",
+      "cases": [
+        {
+          "id": "Tests.Browser.Core.B03Test::test_web01_staff_selects_only_assigned_sites_and_menu_and_direct_urls_enforce_permissions",
+          "assertions": 26,
+          "seconds": "25.574074",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Core.BootstrapTest::test_user_can_login_view_crm_and_logout_on_desktop_and_tablet",
+          "assertions": 4,
+          "seconds": "7.677811",
+          "status": "ERRORED"
+        },
+        {
+          "id": "Tests.Browser.Core.CountAndReturnTest::test_partial_web06_native_hold_cancel_and_new_approved_count_close_from_27_to_26",
+          "assertions": 110,
+          "seconds": "17.622125",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Core.SaleReturnsTest::test_native_lost_return_response_retries_same_frozen_request_once_with_linked_destroy_waste",
+          "assertions": 3,
+          "seconds": "8.987021",
+          "status": "ERRORED"
+        },
+        {
+          "id": "Tests.Browser.Core.TransferCompensationsTest::test_web07_counting_waits_without_a_half_chain_and_continues_after_count_cancel_without_reconfirming_unchanged_facts",
+          "assertions": 2,
+          "seconds": "20.359848",
+          "status": "ERRORED"
+        },
+        {
+          "id": "Tests.Browser.Core.TransferCompensationsTest::test_web07_revoked_source_confirmation_waits_until_a_current_source_actor_confirms_again",
+          "assertions": 11,
+          "seconds": "17.700660",
+          "status": "ERRORED"
+        },
+        {
+          "id": "Tests.Browser.Core.TransfersTest::test_native_check_complete_is_zero_movement_and_waste_has_separate_evidence",
+          "assertions": 20,
+          "seconds": "8.652800",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Payments.CashCloseTest::test_native_paired_count_difference_close_and_same_keeper_partial_handover",
+          "assertions": 23,
+          "seconds": "15.307896",
+          "status": "PASSED"
+        }
+      ]
+    },
+    {
+      "label": "b19-native-bootstrap-viewport",
+      "artifact": "backend/storage/logs/b14-b19-native-bootstrap-viewport-junit.xml",
+      "status": "TERMINAL",
+      "tests": 1,
+      "assertions": 8,
+      "failures": 0,
+      "errors": 1,
+      "skipped": 0,
+      "suite_seconds": "23.739632",
+      "cases": [
+        {
+          "id": "Tests.Browser.Core.BootstrapTest::test_user_can_login_view_crm_and_logout_on_desktop_and_tablet",
+          "assertions": 8,
+          "seconds": "23.739632",
+          "status": "ERRORED"
+        }
+      ]
+    },
+    {
+      "label": "b19-native-shell153-callers",
+      "artifact": "backend/storage/logs/b14-b19-native-shell153-callers-junit.xml",
+      "status": "TERMINAL",
+      "tests": 19,
+      "assertions": 489,
+      "failures": 0,
+      "errors": 2,
+      "skipped": 0,
+      "suite_seconds": "165.069392",
+      "cases": [
+        {
+          "id": "Tests.Browser.Core.B03Test::test_web01_staff_selects_only_assigned_sites_and_menu_and_direct_urls_enforce_permissions",
+          "assertions": 26,
+          "seconds": "23.446489",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Core.B03Test::test_web01_locked_account_cannot_continue_an_existing_browser_session",
+          "assertions": 5,
+          "seconds": "1.748417",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Core.B03Test::test_web02_manager_creates_edits_deactivates_and_rereads_product_on_desktop_and_tablet",
+          "assertions": 17,
+          "seconds": "3.400342",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Core.B03Test::test_web02_staff_confirms_duplicate_phone_and_creates_a_separate_customer_without_merging",
+          "assertions": 13,
+          "seconds": "2.313988",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Core.B03Test::test_notifications_empty_inbox_and_preferences_save_and_reload_in_real_browser_database",
+          "assertions": 14,
+          "seconds": "3.026095",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Core.BootstrapTest::test_user_can_login_view_crm_and_logout_on_desktop_and_tablet",
+          "assertions": 8,
+          "seconds": "2.300152",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Core.CountAndReturnTest::test_partial_web06_native_hold_cancel_and_new_approved_count_close_from_27_to_26",
+          "assertions": 110,
+          "seconds": "14.641804",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Core.CountAndReturnTest::test_partial_web06_close_response_loss_retries_same_key_after_real_commit_without_duplicate_posting",
+          "assertions": 61,
+          "seconds": "8.276303",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Core.SaleReturnsTest::test_web06_native_mixed_return_of_closed_shift_sale_preserves_original_snapshot_and_fifo",
+          "assertions": 36,
+          "seconds": "6.461237",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Core.SaleReturnsTest::test_native_lost_return_response_retries_same_frozen_request_once_with_linked_destroy_waste",
+          "assertions": 34,
+          "seconds": "5.862725",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Core.SaleReturnsTest::test_native_price_confirmation_changes_only_remaining_value_and_never_original_sale_or_stock",
+          "assertions": 18,
+          "seconds": "6.079399",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Core.TransferCompensationsTest::test_web07_two_native_actors_post_the_count_chain_and_follow_child_documents_and_the_unchanged_close_report",
+          "assertions": 2,
+          "seconds": "4.287030",
+          "status": "ERRORED"
+        },
+        {
+          "id": "Tests.Browser.Core.TransferCompensationsTest::test_web07_counting_waits_without_a_half_chain_and_continues_after_count_cancel_without_reconfirming_unchanged_facts",
+          "assertions": 2,
+          "seconds": "4.212474",
+          "status": "ERRORED"
+        },
+        {
+          "id": "Tests.Browser.Core.TransferCompensationsTest::test_web07_revoked_source_confirmation_waits_until_a_current_source_actor_confirms_again",
+          "assertions": 28,
+          "seconds": "32.601835",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Core.TransfersTest::test_web07_native_draft_dispatch_mixed_receipt_keeps_unverified_excess_outside_stock",
+          "assertions": 29,
+          "seconds": "11.220630",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Core.TransfersTest::test_native_receipt_response_loss_retries_same_receipt_reference_and_key_once",
+          "assertions": 19,
+          "seconds": "6.075540",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Core.TransfersTest::test_native_check_complete_is_zero_movement_and_waste_has_separate_evidence",
+          "assertions": 20,
+          "seconds": "6.902452",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Payments.CashCloseTest::test_native_paired_count_difference_close_and_same_keeper_partial_handover",
+          "assertions": 23,
+          "seconds": "13.151323",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Payments.CashCloseTest::test_native_recipient_partial_remittance_lost_response_same_key_lookup_and_verified_non_delivery_cancel",
+          "assertions": 24,
+          "seconds": "9.061158",
+          "status": "PASSED"
+        }
+      ]
+    },
+    {
+      "label": "b19-native-shell153-navigation-final",
+      "artifact": "backend/storage/logs/b14-b19-native-shell153-navigation-final-junit.xml",
+      "status": "TERMINAL",
+      "tests": 3,
+      "assertions": 82,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suite_seconds": "105.121501",
+      "cases": [
+        {
+          "id": "Tests.Browser.Core.TransferCompensationsTest::test_web07_two_native_actors_post_the_count_chain_and_follow_child_documents_and_the_unchanged_close_report",
+          "assertions": 29,
+          "seconds": "40.533662",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Core.TransferCompensationsTest::test_web07_counting_waits_without_a_half_chain_and_continues_after_count_cancel_without_reconfirming_unchanged_facts",
+          "assertions": 25,
+          "seconds": "28.658334",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Core.TransferCompensationsTest::test_web07_revoked_source_confirmation_waits_until_a_current_source_actor_confirms_again",
+          "assertions": 28,
+          "seconds": "35.929505",
+          "status": "PASSED"
+        }
+      ]
+    },
+    {
+      "label": "browser-b19-portable-entrypoint",
+      "artifact": "backend/storage/logs/browser-b19-portable-entrypoint-junit.xml",
+      "status": "TERMINAL",
+      "tests": 2,
+      "assertions": 77,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suite_seconds": "43.390749",
+      "cases": [
+        {
+          "id": "Tests.Browser.Payments.CutoverAndCashOpeningTest::test_actual_prepare_freeze_zero_and_positive_opening_activate_and_public_cash_open",
+          "assertions": 58,
+          "seconds": "36.981561",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Payments.CutoverAndCashOpeningTest::test_public_zero_cash_open_lost_response_keeps_exact_key_and_payload_for_read_only_lookup",
+          "assertions": 19,
+          "seconds": "6.409189",
+          "status": "PASSED"
+        }
+      ]
+    },
+    {
+      "label": "browser-b19-portable-final-shell153",
+      "artifact": "backend/storage/logs/browser-b19-portable-final-shell153-junit.xml",
+      "status": "TERMINAL",
+      "tests": 2,
+      "assertions": 77,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suite_seconds": "33.484573",
+      "cases": [
+        {
+          "id": "Tests.Browser.Payments.CutoverAndCashOpeningTest::test_actual_prepare_freeze_zero_and_positive_opening_activate_and_public_cash_open",
+          "assertions": 58,
+          "seconds": "28.080246",
+          "status": "PASSED"
+        },
+        {
+          "id": "Tests.Browser.Payments.CutoverAndCashOpeningTest::test_public_zero_cash_open_lost_response_keeps_exact_key_and_payload_for_read_only_lookup",
+          "assertions": 19,
+          "seconds": "5.404327",
+          "status": "PASSED"
+        }
+      ]
+    }
+  ],
+  "source_files": [
+    {
+      "path": "backend/app/Http/Controllers/Api/V1/Payments/CutoversController.php",
+      "sha256": "44f2239a07c4c41a0585ca4d3cd49a5af958ed1c7d1529c40866d80d6ed08b06",
+      "bytes": 2855
+    },
+    {
+      "path": "backend/app/Http/Controllers/Api/V1/Shifts/ShiftsController.php",
+      "sha256": "0cf1561ff7eb9a3f916b757c8554b106091ee4ce34ac12d5089cc228a34034a0",
+      "bytes": 2634
+    },
+    {
+      "path": "backend/app/Livewire/Cutovers/Form.php",
+      "sha256": "ddc82337112116ea8698f335c743f51cc34cd28294a74f97992c911b60121b73",
+      "bytes": 4658
+    },
+    {
+      "path": "backend/app/Livewire/Cutovers/Index.php",
+      "sha256": "9abeac088669c2fe7b1b3cb6ea3eec55f6fab21b9e2ff0c256b4da303710c23c",
+      "bytes": 1832
+    },
+    {
+      "path": "backend/app/Livewire/Cutovers/Show.php",
+      "sha256": "2fc3d2aa918545f98d6a746ea28924a35e3ad43d914bbb642e9364a4c8b1b1d3",
+      "bytes": 840
+    },
+    {
+      "path": "backend/app/Livewire/Shifts/Index.php",
+      "sha256": "691409e1d4cecb44757e0926df79e193ae4e2fa0d71b990e580124ff398c4dfc",
+      "bytes": 7197
+    },
+    {
+      "path": "backend/app/Livewire/Shifts/Show.php",
+      "sha256": "d413e9a404d9ac0cb064d0b9e5d6fa7d18fe695e07fc5ef66b73e527ea673cd2",
+      "bytes": 885
+    },
+    {
+      "path": "backend/app/Modules/Payments/Cutover/Queries/CutoverQuery.php",
+      "sha256": "06282fe222ecde72cacf67850ae8d0146c133bd6591b49dc32ecffec86576b5b",
+      "bytes": 7975
+    },
+    {
+      "path": "backend/app/Modules/Shifts/PeriodResource.php",
+      "sha256": "b8104e4e6ed9a64b9e6e7fd8714d6dd6f5cb42178e8d03f05c5ff94d369ec67d",
+      "bytes": 2100
+    },
+    {
+      "path": "backend/app/Modules/Shifts/ShiftOpeningQuery.php",
+      "sha256": "bff086b175a2902b2c78b25a813272a13032b2ea5167ebb552509c66fe8500d6",
+      "bytes": 4692
+    },
+    {
+      "path": "backend/app/Modules/Shifts/ShiftResource.php",
+      "sha256": "80c1d0293b3fe546f4d432b052278cf6e40c3b61d73ec0949d7e3cbb0ffb20a9",
+      "bytes": 1799
+    },
+    {
+      "path": "backend/resources/views/components/crm/navigation.blade.php",
+      "sha256": "9686877cd0604472d17963654665aae69c87d471b32c7310b60106cf8dbe8e32",
+      "bytes": 11613
+    },
+    {
+      "path": "backend/resources/views/livewire/cutovers/form.blade.php",
+      "sha256": "01696e83df0d9ea7d35903a87dba7290e4eda8de4bab79aa7f852ea3c24a7c86",
+      "bytes": 3815
+    },
+    {
+      "path": "backend/resources/views/livewire/cutovers/index.blade.php",
+      "sha256": "897bcf052fb3f772e73fd9ba79c3f08199b2737bdbf8eb7ef96f669aca9d7473",
+      "bytes": 2354
+    },
+    {
+      "path": "backend/resources/views/livewire/cutovers/show.blade.php",
+      "sha256": "1f7e9954242de050b781d4d824c822e1e4a33d788fd7a36d5ac2786c7d604427",
+      "bytes": 4854
+    },
+    {
+      "path": "backend/resources/views/livewire/shifts/index.blade.php",
+      "sha256": "de67d896c354023ad871ec9be62684ec50a350c1bc24716367757a57fbe96c7a",
+      "bytes": 8423
+    },
+    {
+      "path": "backend/resources/views/livewire/shifts/show.blade.php",
+      "sha256": "08810c0bc6658ae97bb831681119dff942359919c5c1baa9aa0c8741846e4316",
+      "bytes": 3055
+    },
+    {
+      "path": "backend/routes/payments-api.php",
+      "sha256": "0c1338b51d30585b7caac5f295a7977dc30f07cedb4bd10db6c5f058999e0fcc",
+      "bytes": 11567
+    },
+    {
+      "path": "backend/routes/payments-crm.php",
+      "sha256": "327c3f01c1b46fac7b3c5a4527d1da691acabc1c10360928c76b07fdf015cba5",
+      "bytes": 7023
+    },
+    {
+      "path": "backend/routes/shifts-api.php",
+      "sha256": "ce1a43091908307316b8c1e7c7dba9637e131caf6a484114750306e71afcc55a",
+      "bytes": 1502
+    },
+    {
+      "path": "backend/tests/Browser/Core/B03Test.php",
+      "sha256": "72bde8fea3260d1a3f7c6757139197a0aa938d6eb08173bff6fdc466cb5d537a",
+      "bytes": 13596
+    },
+    {
+      "path": "backend/tests/Browser/Core/BootstrapTest.php",
+      "sha256": "9cff1834e8b1e65026a6c17c5c62c91bbc61d0d14edb1a5743e467207455277e",
+      "bytes": 3394
+    },
+    {
+      "path": "backend/tests/Browser/Core/CostsReportsInboxTest.php",
+      "sha256": "7dda72277da71032e518b8b879ec43582c29ce237443be35329991369209fd50",
+      "bytes": 14372
+    },
+    {
+      "path": "backend/tests/Browser/Core/CountAndReturnTest.php",
+      "sha256": "600b24afacf9fec3d6de8676b538becccda4916dbda2cdfc9067566270177b2d",
+      "bytes": 9847
+    },
+    {
+      "path": "backend/tests/Browser/Core/OpeningAndShiftTest.php",
+      "sha256": "e19227f89f589854172571ec08ea1646b8691e8fde4922bf171ffa16dfba831f",
+      "bytes": 10575
+    },
+    {
+      "path": "backend/tests/Browser/Core/SaleReturnsTest.php",
+      "sha256": "bba059fec056b29a348436cfea689bf1e982546327bab0a3f7a5fcca80f93108",
+      "bytes": 16020
+    },
+    {
+      "path": "backend/tests/Browser/Core/TransferCompensationsTest.php",
+      "sha256": "647d6c8f38175ec515a9995b38677dbfb5d1e95a599ae7e8a10335fc2372f22b",
+      "bytes": 23035
+    },
+    {
+      "path": "backend/tests/Browser/Core/TransfersTest.php",
+      "sha256": "229c5fe3ab8e9b9db2f9de0c2c437758989ac206456acb86db5dfa5db928e8eb",
+      "bytes": 15081
+    },
+    {
+      "path": "backend/tests/Browser/Payments/CashCloseTest.php",
+      "sha256": "a66e890d5e6afaf68f020c0dbd3af3ac978247aba6ff4d37ceeb4f292a9de08f",
+      "bytes": 14316
+    },
+    {
+      "path": "backend/tests/Browser/Payments/CutoverAndCashOpeningTest.php",
+      "sha256": "96f364fd551caa632b105bb6a6509321113f6a4cbe7de6f7ed5aa5a8d64331d9",
+      "bytes": 19650
+    },
+    {
+      "path": "backend/tests/Browser/Payments/SettlementCorrectionsTest.php",
+      "sha256": "66cb13c105a2db03ad8c631de1c166816bff0594110335c704945d4c7ff23513",
+      "bytes": 19971
+    },
+    {
+      "path": "backend/tests/DuskTestCase.php",
+      "sha256": "a7613fcf63e503ae410f5e11e290826a3250f781a89014fd03abe671db521615",
+      "bytes": 11240
+    },
+    {
+      "path": "backend/tests/Feature/Core/Payments/CutoverSurfaceTest.php",
+      "sha256": "6a14a9671267fe3ce42812813fba7a028d26a04c85b2341fd1e07bd5fd92a1ee",
+      "bytes": 3781
+    },
+    {
+      "path": "backend/tests/Feature/Payments/Cutover/ApiTest.php",
+      "sha256": "a7a0f0e53b4e209cdbef0061192bea693eac8cf1641cd9b2d7cfd34b15ce3fc3",
+      "bytes": 12546
+    },
+    {
+      "path": "backend/tests/Feature/Payments/Cutover/CutoverApiTestCase.php",
+      "sha256": "f6ca026dc2cc44f9746557da7a38bdf97003ff504c83b3ea539158a774698ebc",
+      "bytes": 2777
+    },
+    {
+      "path": "backend/tests/Feature/Payments/Cutover/UiTest.php",
+      "sha256": "74a143afd1345249b169ff1f77cb5f27616d4bed543a5e9d1063f685e00afcfd",
+      "bytes": 10955
+    },
+    {
+      "path": "backend/tests/Support/Payments/CoreCutoverSurfaceFixture.php",
+      "sha256": "211722c536805749426ea24726fc54560bfc285b7ea12c6d1db2a51406251379",
+      "bytes": 1478
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "backend/storage/logs/b14-b19-corrections-format-viewport-final-junit.xml",
+      "sha256": "0f7892118afe9041c0cb8573f28680d227b2ffe10494713364c77b1654bbfc4e",
+      "bytes": 3059
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-corrections-format-viewport-final-output.log",
+      "sha256": "9048c6b9029f02df394aaa9396167dbbda358976e1c4640cca9ad7750de135dc",
+      "bytes": 96
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-corrections-format-viewport-final-progress.jsonl",
+      "sha256": "d5b5477aebcfebc44d9c296cc1275fc746c49e3844d23a8ed8379bff91dac8b0",
+      "bytes": 3238
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-corrections-format-viewport-final-server.log",
+      "sha256": "492ac57829ae300c7ac4857b64dbb1c01ce8f4958df19d565d764613ddc614be",
+      "bytes": 82384
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-native-bootstrap-viewport-junit.xml",
+      "sha256": "6cbb1e1492d9ccddd9554e888b1594703bd13dbf2160835553eff07bc539f536",
+      "bytes": 1510
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-native-bootstrap-viewport-output.log",
+      "sha256": "3192a6d7a592cb1a0c4b148721764cd54a1b02b5101b2e7787ca7c31d50aa9e5",
+      "bytes": 704
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-native-bootstrap-viewport-progress.jsonl",
+      "sha256": "62562d59e8f7b59715410c9a5a186b14e79241f9a505ec0bdb737c65007507c6",
+      "bytes": 633
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-native-bootstrap-viewport-server.log",
+      "sha256": "64d300ad689bd5e3d092643fc1efe06cabbebbf62fffbfbdf8b056b57b71746e",
+      "bytes": 4238
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-native-context-ready-junit.xml",
+      "sha256": "e7893809f1bb0b99199303e3497f9bd461b0c5fbf4a77ffef00153cc86128517",
+      "bytes": 3188
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-native-context-ready-output.log",
+      "sha256": "a9ec0c273ee7f08130a00645186c08250ef2654689fd51a3c9e2f99702d0d994",
+      "bytes": 1671
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-native-context-ready-server.log",
+      "sha256": "3115260e4f8546175df150009e6c7d97e1deba057e50f548843e0e51fb76ec87",
+      "bytes": 12174
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-native-context-ready-test_actual_prepare_freeze_zero_and_positive_opening_activate_and_public_cash_open-0-diagnostics.json",
+      "sha256": "47d7053e860516e0cbe1405587b2930042f17024de68a2d02090f8eb18b48b70",
+      "bytes": 65578
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-native-context-ready-test_public_zero_cash_open_lost_response_keeps_exact_key_and_payload_for_read_only_lookup-0-diagnostics.json",
+      "sha256": "053fd749b5d7d57c40c1f912c959fb22498c9038ec2d6af287cc3bc4f24e3ea6",
+      "bytes": 75812
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-native-focus-targeted-junit.xml",
+      "sha256": "dd9739d92f2a6f5e0562120fd099e15a0d79520e58ee7c78676565385c0d3036",
+      "bytes": 9030
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-native-focus-targeted-output.log",
+      "sha256": "d7c3409d5ac819bf3d6253e142e5d8fd2fe32debd7639b0a6d853f20b7ae9ff9",
+      "bytes": 3108
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-native-focus-targeted-progress.jsonl",
+      "sha256": "50371e49ee7bc7089edc5035c51ffd082f67aaf6b96ea3e751456ca0bfd67e15",
+      "bytes": 3950
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-native-focus-targeted-server.log",
+      "sha256": "5357df6d44c0af70bead046f46d997f8d66e98077fe444136b611a1c9d957c74",
+      "bytes": 90299
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-native-initial-junit.xml",
+      "sha256": "68d57812c42b0b9a42f7799adf249b6b4271a4d447716c25f407973a6da16ce2",
+      "bytes": 3372
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-native-initial-output.log",
+      "sha256": "9d8a4b8add52cbc7a38a71c4b38394f637426a763ed3aba93bfd2ebba069f4ac",
+      "bytes": 1566
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-native-initial-server.log",
+      "sha256": "adaf2e6c00e5efae67c31d2ca310b2a16da2d2b27822ed1b0cd836ed82b8d9ca",
+      "bytes": 10868
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-native-select-exit-junit.xml",
+      "sha256": "dea66d668d227dc66ad9ccdd9d825c7fd1b579048b476149501a9f4a52ad7bb6",
+      "bytes": 719
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-native-select-exit-output.log",
+      "sha256": "edf9632e4c3f765d449f4a47766e9078ce309df36a3d364d26bb6304d3f0e3f0",
+      "bytes": 94
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-native-select-exit-server.log",
+      "sha256": "074b8db51a1f5d0e584e883d1baa03b949913e49cab19b31adfdb1225354c049",
+      "bytes": 27984
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-native-select-exit-test_actual_prepare_freeze_zero_and_positive_opening_activate_and_public_cash_open-0-diagnostics.json",
+      "sha256": "08452ea2f238a19157ad1371a75a4f60c25bc50f1fdd4b7b6ad52e81fb048f32",
+      "bytes": 7163
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-native-shell153-callers-junit.xml",
+      "sha256": "e5c07b2b92162afca4137b60e1340efbc4fb67281ea3ffa0a2a78788f1598cd4",
+      "bytes": 12487
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-native-shell153-callers-output.log",
+      "sha256": "3f6238787ada431bff1f745470e584b8d1d311fab6a05e239de0d2c1c192c3fd",
+      "bytes": 2104
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-native-shell153-callers-progress.jsonl",
+      "sha256": "e728ba5a1fa0fe0abb33ceaf248efc5902a96ba552d66d96184a7c35b7ae63e7",
+      "bytes": 9102
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-native-shell153-callers-server.log",
+      "sha256": "c4e6f663f3eb9bc821976c672f11581d6f35973a566b3c98d0a5f8c851297e34",
+      "bytes": 206925
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-native-shell153-navigation-final-junit.xml",
+      "sha256": "44a03a43b9ec4dc21e7dc60bb724e4899a9606080e5368850a41c96661958b10",
+      "bytes": 1500
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-native-shell153-navigation-final-output.log",
+      "sha256": "f939a07e9fca538d9a5614e7d800df4f8e14282d416aa66cd46bff6092693862",
+      "bytes": 95
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-native-shell153-navigation-final-progress.jsonl",
+      "sha256": "2818707a1d30da338e830c672fb20cc0fda60f89d7ce267e1b90daca9d748058",
+      "bytes": 1784
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-native-shell153-navigation-final-server.log",
+      "sha256": "c10085bc1ec2208ab739a62e2b144037de338b05dd5e22f9eb8033594c652e79",
+      "bytes": 83856
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-native-w3c-select-junit.xml",
+      "sha256": "d1a9801356b4926c41bf7f3f9a7f7d0a3f31e3cecf18514f480b21ede22a1e5e",
+      "bytes": 2117
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-native-w3c-select-output.log",
+      "sha256": "783c7403abfc342abc84010b6d052be9e796ab07a7d48cb8000bedf816c868de",
+      "bytes": 1103
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-native-w3c-select-server.log",
+      "sha256": "7ce4470d5a3ca24d287c72e5dbe933005063aaa3f408c8110cc8d3e2a9dfb1bc",
+      "bytes": 13556
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-native-w3c-select-test_actual_prepare_freeze_zero_and_positive_opening_activate_and_public_cash_open-0-diagnostics.json",
+      "sha256": "11eebdf1fedb47bbe29be0f51c68a4a17d116d1a0c0772aaea7f375116edde4a",
+      "bytes": 90573
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-native-w3c-select-test_public_zero_cash_open_lost_response_keeps_exact_key_and_payload_for_read_only_lookup-0-diagnostics.json",
+      "sha256": "ea84176586fe5fa5aa3776abbd4bcd6abcf5ae4a7775c2a321c5fe3ece1fda38",
+      "bytes": 7090
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-ui-api-candidate-final-junit.xml",
+      "sha256": "d82f082d0f0f0df9c3c3cd08f63a031f1145d615e42d24b65fd53921dc172e8b",
+      "bytes": 660
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-ui-api-initial-junit.xml",
+      "sha256": "9184295e98ec1a8cfd7da165c80a4aac184470d9ae55f3cd250da96c9b556396",
+      "bytes": 3035
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-ui-api-ui-blocked-candidate-junit.xml",
+      "sha256": "c8c82bdd0d8bce8240d38fb470b4de326e1404088dbec1448249e6dc2ba4648e",
+      "bytes": 4299
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-ui-api-ui-second-junit.xml",
+      "sha256": "913aba79dd8ec5583cb536283e83f800ed6782b5bfe6fcf0c9edac2d60408649",
+      "bytes": 3950
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-ui-core-affected-junit.xml",
+      "sha256": "ed099daef3159eec35482fe6449c65feb63c406fe0da925782ec43640c6d2f25",
+      "bytes": 5881
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-web01-web12-drained-junit.xml",
+      "sha256": "808e246df48ab76fac53793f833ecc1b75de3380591ce2b19af8002a2479fb04",
+      "bytes": 36871
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-web01-web12-drained-output.log",
+      "sha256": "db43e5703ebe3958daef888d5a13fe00aeab3b8f58da14ed669f7884fe588452",
+      "bytes": 12416
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-web01-web12-drained-progress.jsonl",
+      "sha256": "5445de9b3a2b2bd22fa6e6ed6a749cab05be706137f3d0c00ed2c6336c914240",
+      "bytes": 21606
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-web01-web12-drained-server.log",
+      "sha256": "8eee417505e7ef594402487c7783be632638b1b0618b68bcedd77f30c39ed339",
+      "bytes": 452193
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-web01-web12-drained-test_actual_prepare_freeze_zero_and_positive_opening_activate_and_public_cash_open-0-diagnostics.json",
+      "sha256": "4f90465a5c7fd9507a5e4542bff8378bc8a189f07c02fa5271236fe6109a5f9e",
+      "bytes": 7163
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-web01-web12-drained-test_public_zero_cash_open_lost_response_keeps_exact_key_and_payload_for_read_only_lookup-0-diagnostics.json",
+      "sha256": "e7c725a71f3b6fd8c67522d7b09062b529f5bcc0e718915072087f4976898e5f",
+      "bytes": 7058
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-web01-web12-main-junit.xml",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-web01-web12-main-output.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-web01-web12-main-server.log",
+      "sha256": "45d890bc00e25600ea8bd4c89381d3ed2d1ce23006452a28de49356f70e9ce5f",
+      "bytes": 65807
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-web12-final-junit.xml",
+      "sha256": "f99d0de554d8bbdefd4c1ee099eb60409b4824a0c59afe5b59f5ce4cc8133535",
+      "bytes": 744
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-web12-final-output.log",
+      "sha256": "412c9cb2e12bca960189520e01be4b0f6b658adba4dcff22a58dcfff62ec7cd4",
+      "bytes": 94
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-web12-final-progress.jsonl",
+      "sha256": "32282fc42e9bb42080135845bffdbfdf73ff30fca51cff1bff418777388c2ac5",
+      "bytes": 756
+    },
+    {
+      "path": "backend/storage/logs/b14-b19-web12-final-server.log",
+      "sha256": "d2fea947845fb40d7c68daf8b55f3c39c308b87a4794002181ea31a26cc6c8bc",
+      "bytes": 19535
+    },
+    {
+      "path": "backend/storage/logs/b19-native-bootstrap-viewport-source-delta.json",
+      "sha256": "606be17a376092165de5f4e0d019fb0e19a303018d232cb855cd3f3877718703",
+      "bytes": 473
+    },
+    {
+      "path": "backend/storage/logs/b19-native-compensation-navigation-source-delta.json",
+      "sha256": "b514906f0959ec3bb6521674ea3f1906c46cd01f24b8bb326454184ea45da5a0",
+      "bytes": 497
+    },
+    {
+      "path": "backend/storage/logs/b19-native-correction-format-source-delta.json",
+      "sha256": "fb4e7529b8ee46394cfc7953e848c21fb8eb0ab5f4a8332cee48ecc53bc627c3",
+      "bytes": 459
+    },
+    {
+      "path": "backend/storage/logs/b19-native-drained-summary.json",
+      "sha256": "1a5d5560b51ab346448197468ff1e8b6049d31d60331bfad3ca46f5fae13ca7d",
+      "bytes": 26742
+    },
+    {
+      "path": "backend/storage/logs/b19-native-focus-source-delta.json",
+      "sha256": "bcbeb71bb2ab4e7b36187900469f21d8d9b084b18699240e655e7198ec91ef63",
+      "bytes": 2172
+    },
+    {
+      "path": "backend/storage/logs/b19-native-report-viewport-source-delta.json",
+      "sha256": "9de47d047cc944b7813c7aaf1081fc29c418e95fa0db1efa9a23d915fd96d7fe",
+      "bytes": 462
+    },
+    {
+      "path": "backend/storage/logs/b19-native-shell153-source-before.json",
+      "sha256": "93406918e94c5844a60c8c0343fd542163a4a28f396422663d4c2e214cfcd0e8",
+      "bytes": 1210
+    },
+    {
+      "path": "backend/storage/logs/b19-openapi-formal-validation.json",
+      "sha256": "c3507a0516f40b0d9a659756d39d2a1545ee76d21325ed62514a805226271787",
+      "bytes": 296
+    },
+    {
+      "path": "backend/storage/logs/b19-openapi-negative-validation.json",
+      "sha256": "d84ac99641693ce0f33d19fb5a0603372f0dc87d667c839dfe748c1f498c54e4",
+      "bytes": 2785
+    },
+    {
+      "path": "backend/storage/logs/b19-openapi-structural-validation.json",
+      "sha256": "62e5711ddb511f351b2c9ede68efb9c7b04be914042be390ff5624728b49ae2b",
+      "bytes": 874
+    },
+    {
+      "path": "backend/storage/logs/b19-openapi-validation.json",
+      "sha256": "f49c71283633a138ec87a9df8f77d39bc68ce126104fd10865154d5ca4f05c7a",
+      "bytes": 6048
+    },
+    {
+      "path": "backend/storage/logs/b19-portable-final-source-before.json",
+      "sha256": "09f87d12e7dfdf71b3b4e7a4a11d1b672e13d3dd8e1eb875cd8ee0fc562398d7",
+      "bytes": 514
+    },
+    {
+      "path": "backend/storage/logs/b19-web-main-incomplete.json",
+      "sha256": "e6783e79891169890bf850d29d10aff582a7b17ac7339902cc806c4041f66af0",
+      "bytes": 925
+    },
+    {
+      "path": "backend/storage/logs/browser-b19-portable-entrypoint-junit.xml",
+      "sha256": "6ddfc9f0144bf1354c5158341e211b68ec94ceca054ccf792b65aa0bfe63916a",
+      "bytes": 1430
+    },
+    {
+      "path": "backend/storage/logs/browser-b19-portable-entrypoint-output.log",
+      "sha256": "3718d77d01d70825c692650c466cc697ce820fd09bdef7b384a2d25fb344c2c3",
+      "bytes": 94
+    },
+    {
+      "path": "backend/storage/logs/browser-b19-portable-entrypoint-progress.jsonl",
+      "sha256": "bd226e50cfbe6f4deb87f9390b96b0c55fb45db4a96b62296d75f2d3c7c11e3f",
+      "bytes": 1206
+    },
+    {
+      "path": "backend/storage/logs/browser-b19-portable-entrypoint-server.log",
+      "sha256": "a4415924a0d9c9b6086376c2030398725434271ee337bebfba29882e03a82260",
+      "bytes": 37090
+    },
+    {
+      "path": "backend/storage/logs/browser-b19-portable-entrypoint-test_actual_prepare_freeze_zero_and_positive_opening_activate_and_public_cash_open-0-diagnostics.json",
+      "sha256": "7c07abf503d46748b140d32f3bf4e4453dae0ccae1266f31ac561aef6c225333",
+      "bytes": 7143
+    },
+    {
+      "path": "backend/storage/logs/browser-b19-portable-entrypoint-test_public_zero_cash_open_lost_response_keeps_exact_key_and_payload_for_read_only_lookup-0-diagnostics.json",
+      "sha256": "72f17f89eb15c38485cbf70ba4efed55c05275b643274d4fe77c184fb20e2d05",
+      "bytes": 7119
+    },
+    {
+      "path": "backend/storage/logs/browser-b19-portable-final-shell153-junit.xml",
+      "sha256": "0cdfcd488aee85178ab175f3fd58ed8cbfd1686b63052e9cff5386a3df7ba361",
+      "bytes": 1430
+    },
+    {
+      "path": "backend/storage/logs/browser-b19-portable-final-shell153-output.log",
+      "sha256": "3fbab8bd77e2877b3664164b70992fc18f4fa79661f7480490fb5352b52fc2b2",
+      "bytes": 94
+    },
+    {
+      "path": "backend/storage/logs/browser-b19-portable-final-shell153-progress.jsonl",
+      "sha256": "0a4bac2bda6090555c5cd0f055b8163ef0d1a69ba5a38902b42a8b541165c747",
+      "bytes": 1206
+    },
+    {
+      "path": "backend/storage/logs/browser-b19-portable-final-shell153-server.log",
+      "sha256": "f60d42bd6d34c2d1b10fc1694ba2364627ba1ee210f3b92157e3a633ea37475b",
+      "bytes": 35153
+    },
+    {
+      "path": "backend/storage/logs/browser-b19-portable-final-shell153-test_actual_prepare_freeze_zero_and_positive_opening_activate_and_public_cash_open-0-diagnostics.json",
+      "sha256": "f27e8305ac9c0661f7dd2c4c831e9a9e3c39d11ed0241c690df3b8684968a5b6",
+      "bytes": 7158
+    },
+    {
+      "path": "backend/storage/logs/browser-b19-portable-final-shell153-test_public_zero_cash_open_lost_response_keeps_exact_key_and_payload_for_read_only_lookup-0-diagnostics.json",
+      "sha256": "f5c076707ce8c339174e8fa3a46f70b5607f484e8689ecc4a46fbdd614517087",
+      "bytes": 7129
+    },
+    {
+      "path": "docs/evidence/B19-api-ui-20261203.md",
+      "sha256": "bf5200199f9d749899290d910723142b6f080ba2d3d91ef56a12e25647ae9b36",
+      "bytes": 11467
+    },
+    {
+      "path": "docs/evidence/B19-openapi-20261203.md",
+      "sha256": "36e491151c1e0bcbfeb91c8a816424efce0ec5ab6950187d14ae57f28c8cc099",
+      "bytes": 3537
+    },
+    {
+      "path": "docs/evidence/assets/B19-bootstrap-viewport-failure/failure-Tests_Browser_Core_BootstrapTest_test_user_can_login_view_crm_and_logout_on_desktop_and_tablet-0.png",
+      "sha256": "92658a7cec2330f2dc4237a83a17402bc702a2a5dc391d7c7419717fad60da42",
+      "bytes": 52992
+    },
+    {
+      "path": "docs/evidence/assets/B19-native-context-ready-failure/failure-Tests_Browser_Payments_CutoverAndCashOpeningTest_test_actual_prepare_freeze_zero_and_positive_opening_activate_and_public_cash_open-0.png",
+      "sha256": "72855903d81f4f5d6268c0e649f0edcfa612bb5cb91b9630a4ee8a6f51ffb02e",
+      "bytes": 198839
+    },
+    {
+      "path": "docs/evidence/assets/B19-native-context-ready-failure/failure-Tests_Browser_Payments_CutoverAndCashOpeningTest_test_public_zero_cash_open_lost_response_keeps_exact_key_and_payload_for_read_only_lookup-0.png",
+      "sha256": "90c89fd2c2d1f64b68580f4a0a7fa39aa6442e35cebbcc92e401d8f33bddf854",
+      "bytes": 99558
+    },
+    {
+      "path": "docs/evidence/assets/B19-native-environment.json",
+      "sha256": "b6cfbc31b6b1a346d12705e104c2ffc9b286e6bd8be344008b3f3a1af08a177f",
+      "bytes": 5751
+    },
+    {
+      "path": "docs/evidence/assets/B19-native-focus-failures/failure-Tests_Browser_Core_BootstrapTest_test_user_can_login_view_crm_and_logout_on_desktop_and_tablet-0.png",
+      "sha256": "655ab30abad0e04ca56cce52188c1179d8e7adc5fffa717046a429dee53d29c4",
+      "bytes": 41954
+    },
+    {
+      "path": "docs/evidence/assets/B19-native-focus-failures/failure-Tests_Browser_Core_SaleReturnsTest_test_native_lost_return_response_retries_same_frozen_request_once_with_linked_destroy_waste-0.png",
+      "sha256": "63932cfd58748d0427f2871e62deba982569f27b080aac877d9510a7876023ea",
+      "bytes": 111842
+    },
+    {
+      "path": "docs/evidence/assets/B19-native-focus-failures/failure-Tests_Browser_Core_TransferCompensationsTest_test_web07_revoked_source_confirmation_waits_until_a_current_source_actor_confirms_again-0.png",
+      "sha256": "200f7d6d93b8a66ef7b694c12b65f8a93dec551909d0815259e74fe1186a62de",
+      "bytes": 171009
+    },
+    {
+      "path": "docs/evidence/assets/B19-native-focus-failures/failure-Tests_Browser_Core_TransferCompensationsTest_test_web07_revoked_source_confirmation_waits_until_a_current_source_actor_confirms_again-1.png",
+      "sha256": "15f847f5eb4eda5367d04d8acb1457c66da081828a39ecfc532a54ce4d8af31b",
+      "bytes": 156595
+    },
+    {
+      "path": "docs/evidence/assets/B19-native-focus-failures/failure-ansferCompensationsTest_test_web07_counting_waits_without_a_half_chain_and_continues_after_count_cancel_without_reconfirming_unchanged_facts-0.png",
+      "sha256": "b5d1abfb37a71709c1b4bf2a186a82180ac3aa927c067d8d9f8e78a401dbc485",
+      "bytes": 174109
+    },
+    {
+      "path": "docs/evidence/assets/B19-native-focus-failures/failure-ansferCompensationsTest_test_web07_counting_waits_without_a_half_chain_and_continues_after_count_cancel_without_reconfirming_unchanged_facts-1.png",
+      "sha256": "2c5f1ad7cc97a03bd8ac62ce137ed83f2368d050a63e3bd68129f5929a261cca",
+      "bytes": 6935
+    },
+    {
+      "path": "docs/evidence/assets/B19-native-initial-failure/failure-Tests_Browser_Payments_CutoverAndCashOpeningTest_test_actual_prepare_freeze_zero_and_positive_opening_activate_and_public_cash_open-0.png",
+      "sha256": "bdcddfa755d7cae388e8e5077f103cbd54ef54f0bedf30e701c7961a7a9e2943",
+      "bytes": 10787
+    },
+    {
+      "path": "docs/evidence/assets/B19-native-initial-failure/failure-Tests_Browser_Payments_CutoverAndCashOpeningTest_test_public_zero_cash_open_lost_response_keeps_exact_key_and_payload_for_read_only_lookup-0.png",
+      "sha256": "acd6dfd53415a2c4c02f033e5003694964e0acad7130f9ca6ee1d335a9acb60d",
+      "bytes": 66368
+    },
+    {
+      "path": "docs/evidence/assets/B19-native-runtime-comparison.json",
+      "sha256": "e42f11256a052b33b9e1f357e853946f45c90dcf8760ab5e1967dc3b22a25ef2",
+      "bytes": 2323
+    },
+    {
+      "path": "docs/evidence/assets/B19-native-verified/B19-actual-frozen-1440x900.png",
+      "sha256": "ab216838b394f7c1b69498b802037c20b047a850b23248ab6b8aebdea0285c72",
+      "bytes": 143355
+    },
+    {
+      "path": "docs/evidence/assets/B19-native-verified/B19-public-cash-opened-1440x900.png",
+      "sha256": "6f5d4b359191ab1839bcc98fb43847000d48ebf009253bb902045ab9f298dd7c",
+      "bytes": 106559
+    },
+    {
+      "path": "docs/evidence/assets/B19-native-verified/B19-public-cash-review-768x1024.png",
+      "sha256": "5caa0b043af1e2c384b8168065e9bf7229ddf888368733a1448da385d69bd726",
+      "bytes": 74161
+    },
+    {
+      "path": "docs/evidence/assets/B19-native-verified/B19-zero-open-response-lost-768x1024.png",
+      "sha256": "375cd5e0bc2be40b88f27a22264ee2b172240f0faedcc0d651a69efedd66ee5e",
+      "bytes": 85103
+    },
+    {
+      "path": "docs/evidence/assets/B19-native-w3c-select-failure/failure-Tests_Browser_Payments_CutoverAndCashOpeningTest_test_actual_prepare_freeze_zero_and_positive_opening_activate_and_public_cash_open-0.png",
+      "sha256": "53f54e428ff9641805c3aca4ef75975098e200c93496e5ce6b172145621908bf",
+      "bytes": 199376
+    },
+    {
+      "path": "docs/evidence/assets/B19-native-w3c-select-failure/failure-Tests_Browser_Payments_CutoverAndCashOpeningTest_test_public_zero_cash_open_lost_response_keeps_exact_key_and_payload_for_read_only_lookup-0.png",
+      "sha256": "90c89fd2c2d1f64b68580f4a0a7fa39aa6442e35cebbcc92e401d8f33bddf854",
+      "bytes": 99558
+    },
+    {
+      "path": "docs/evidence/assets/B19-shell153-navigation-failures/failure-ansferCompensationsTest_test_web07_counting_waits_without_a_half_chain_and_continues_after_count_cancel_without_reconfirming_unchanged_facts-0.png",
+      "sha256": "d80cdebc18a58ccc63998c2ff53441a63505436388d3134a83abd7d6f897cea0",
+      "bytes": 196330
+    },
+    {
+      "path": "docs/evidence/assets/B19-shell153-navigation-failures/failure-ansferCompensationsTest_test_web07_counting_waits_without_a_half_chain_and_continues_after_count_cancel_without_reconfirming_unchanged_facts-1.png",
+      "sha256": "f263a7283a56b0f5d6cbb4842916bad1e2accd5d94eb24691f8efea2fe1ea2a0",
+      "bytes": 164
+    },
+    {
+      "path": "docs/evidence/assets/B19-shell153-navigation-failures/failure-r_Core_TransferCompensationsTest_test_web07_two_native_actors_post_the_count_chain_and_follow_child_documents_and_the_unchanged_close_report-0.png",
+      "sha256": "520c93e5c3410167e1afc6c565e141f4fcf568019a93ba61c88e08041b2c6124",
+      "bytes": 196275
+    },
+    {
+      "path": "docs/evidence/assets/B19-shell153-navigation-failures/failure-r_Core_TransferCompensationsTest_test_web07_two_native_actors_post_the_count_chain_and_follow_child_documents_and_the_unchanged_close_report-1.png",
+      "sha256": "f263a7283a56b0f5d6cbb4842916bad1e2accd5d94eb24691f8efea2fe1ea2a0",
+      "bytes": 164
+    },
+    {
+      "path": "docs/evidence/assets/B19-web-drained-failures/failure-Tests_Browser_Core_B03Test_test_web01_staff_selects_only_assigned_sites_and_menu_and_direct_urls_enforce_permissions-0.png",
+      "sha256": "cd4d099a2ad0d873f8127ec703d21c63287b4ac6e7f1b3b9021b80ae726cd452",
+      "bytes": 46827
+    },
+    {
+      "path": "docs/evidence/assets/B19-web-drained-failures/failure-Tests_Browser_Core_BootstrapTest_test_user_can_login_view_crm_and_logout_on_desktop_and_tablet-0.png",
+      "sha256": "655ab30abad0e04ca56cce52188c1179d8e7adc5fffa717046a429dee53d29c4",
+      "bytes": 41954
+    },
+    {
+      "path": "docs/evidence/assets/B19-web-drained-failures/failure-Tests_Browser_Core_CountAndReturnTest_test_partial_web06_native_hold_cancel_and_new_approved_count_close_from_27_to_26-0.png",
+      "sha256": "21ce3bc6be8d24cba463013ca53739dba20fd3c2036de2bac64c2a0cbd308874",
+      "bytes": 118704
+    },
+    {
+      "path": "docs/evidence/assets/B19-web-drained-failures/failure-Tests_Browser_Core_SaleReturnsTest_test_native_lost_return_response_retries_same_frozen_request_once_with_linked_destroy_waste-0.png",
+      "sha256": "5ac4cd455c59c5d440ce1fbeabdcc231180ae693c1d6c24d782d02a1203d04d6",
+      "bytes": 112082
+    },
+    {
+      "path": "docs/evidence/assets/B19-web-drained-failures/failure-Tests_Browser_Core_TransferCompensationsTest_test_web07_revoked_source_confirmation_waits_until_a_current_source_actor_confirms_again-0.png",
+      "sha256": "23747adce9aef4d0da663f79dece7a1266aadbb636a102168ef9afd0717789d8",
+      "bytes": 174256
+    },
+    {
+      "path": "docs/evidence/assets/B19-web-drained-failures/failure-Tests_Browser_Core_TransferCompensationsTest_test_web07_revoked_source_confirmation_waits_until_a_current_source_actor_confirms_again-1.png",
+      "sha256": "2c5f1ad7cc97a03bd8ac62ce137ed83f2368d050a63e3bd68129f5929a261cca",
+      "bytes": 6935
+    },
+    {
+      "path": "docs/evidence/assets/B19-web-drained-failures/failure-Tests_Browser_Core_TransfersTest_test_native_check_complete_is_zero_movement_and_waste_has_separate_evidence-0.png",
+      "sha256": "b2b2e37c07b173404a090c2210745169533e51f19311189c963e6edb51f5a08b",
+      "bytes": 165596
+    },
+    {
+      "path": "docs/evidence/assets/B19-web-drained-failures/failure-Tests_Browser_Payments_CashCloseTest_test_native_paired_count_difference_close_and_same_keeper_partial_handover-0.png",
+      "sha256": "7b8fd9de7d97996a4aaa0eb79c5228b0cf9c4dc74bf6d77e97bdcbd0bae4080e",
+      "bytes": 69200
+    },
+    {
+      "path": "docs/evidence/assets/B19-web-drained-failures/failure-Tests_Browser_Payments_SettlementCorrectionsTest_test_native_closed_source_reconciliation_rejection_and_checkout_customer_lock_are_explicit-0.png",
+      "sha256": "a0eec7297c50e3e571d0b8c68d9c8fba7a7508ddd232726945d3d4ba108a5242",
+      "bytes": 127102
+    },
+    {
+      "path": "docs/evidence/assets/B19-web-drained-failures/failure-Tests_Browser_Payments_SettlementCorrectionsTest_test_native_cn32_approval_creates_an_unpaid_obligation_without_a_payout_button-0.png",
+      "sha256": "7a306e9d69beb537ae251c2c71569feb8c690fb9fb5c23f61138a72b9198edd8",
+      "bytes": 108623
+    },
+    {
+      "path": "docs/evidence/assets/B19-web-drained-failures/failure-Tests_Browser_Payments_SettlementCorrectionsTest_test_native_partial_customer_approval_shows_multiple_attributions_on_desktop_and_tablet-0.png",
+      "sha256": "560250ee4d245853709d84e00d76418870b9a1f5622ac978a7262378eb82bc5a",
+      "bytes": 108477
+    },
+    {
+      "path": "docs/evidence/assets/B19-web-drained-failures/failure-ansferCompensationsTest_test_web07_counting_waits_without_a_half_chain_and_continues_after_count_cancel_without_reconfirming_unchanged_facts-0.png",
+      "sha256": "23747adce9aef4d0da663f79dece7a1266aadbb636a102168ef9afd0717789d8",
+      "bytes": 174256
+    },
+    {
+      "path": "docs/evidence/assets/B19-web-drained-failures/failure-ansferCompensationsTest_test_web07_counting_waits_without_a_half_chain_and_continues_after_count_cancel_without_reconfirming_unchanged_facts-1.png",
+      "sha256": "2c5f1ad7cc97a03bd8ac62ce137ed83f2368d050a63e3bd68129f5929a261cca",
+      "bytes": 6935
+    },
+    {
+      "path": "docs/evidence/assets/B19-web-drained-failures/failure-rowser_Payments_SettlementCorrectionsTest_test_native_cn31_full_customer_approval_restores_wrong_debt_and_applies_all_three_hundred_thousand-0.png",
+      "sha256": "7a306e9d69beb537ae251c2c71569feb8c690fb9fb5c23f61138a72b9198edd8",
+      "bytes": 108623
+    },
+    {
+      "path": "docs/evidence/assets/B19-web-drained-failures/failure-s_Browser_Core_CostsReportsInboxTest_test_exhausted_pending_lot_receives_price_and_reports_and_csv_obey_current_rights_on_desktop_and_tablet-0.png",
+      "sha256": "3c4d9861754d81f1f9fc2786299ea6526cf34f9671b2d41aceb229e171022964",
+      "bytes": 280217
+    },
+    {
+      "path": "docs/evidence/assets/B19-web-drained-failures/failure-s_Browser_Payments_SettlementCorrectionsTest_test_native_lost_create_response_keeps_exact_request_and_stale_preview_preserves_factual_inputs-0.png",
+      "sha256": "4a9808a14bcef274e3755736ab2867c243b65a088190fe23051944a3b57ab455",
+      "bytes": 126831
+    },
+    {
+      "path": "docs/evidence/assets/B19-web-main-incomplete/failure-Tests_Browser_Core_B03Test_test_notifications_empty_inbox_and_preferences_save_and_reload_in_real_browser_database-0.png",
+      "sha256": "cbc589de7fa22ef6e9b7c2b3bcd683845cdd955e803969aa87c90c46c275e1ea",
+      "bytes": 65658
+    },
+    {
+      "path": "docs/evidence/assets/B19-web-main-incomplete/failure-Tests_Browser_Core_BootstrapTest_test_user_can_login_view_crm_and_logout_on_desktop_and_tablet-0.png",
+      "sha256": "655ab30abad0e04ca56cce52188c1179d8e7adc5fffa717046a429dee53d29c4",
+      "bytes": 41954
+    },
+    {
+      "path": "docs/openapi.yaml",
+      "sha256": "4eca47751f8936b0aec793469232285f6c7dea4808065d6190df389b306b7c52",
+      "bytes": 1151206
+    },
+    {
+      "path": "scripts/browser-isolated.md",
+      "sha256": "1cd25cd03212f0db0c1f9e0e7c8b605d6ec209dec940e493613fd5be3b72ba23",
+      "bytes": 3469
+    },
+    {
+      "path": "scripts/browser-isolated.php",
+      "sha256": "5983b862d4b21988f5990009dadc36f9c01fa6f9736098f83fb543f39b4d89a4",
+      "bytes": 9487
+    },
+    {
+      "path": "scripts/browser-process.php",
+      "sha256": "a33b6007f9d1d36545493e2a6530a6a210869462e6d4efa22e252ad2cf4c4675",
+      "bytes": 11394
+    },
+    {
+      "path": "scripts/browser-router.php",
+      "sha256": "8499bd73b65f79aa8c5750824dcacd47ad76a7bc088a929a451c17757fbe4af6",
+      "bytes": 600
+    },
+    {
+      "path": "scripts/tests/browser-process.php",
+      "sha256": "63674e3fa81edb40d0c780ef83feb51beed9aaecf785fda391dd8c9569e04247",
+      "bytes": 7352
+    }
+  ]
+}

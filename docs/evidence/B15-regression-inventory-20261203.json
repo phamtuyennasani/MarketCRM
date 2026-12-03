@@ -1,0 +1,45 @@
+{
+  "core": {
+    "discovered": 1552,
+    "broad_tests": 1552,
+    "broad_passed": 1552,
+    "broad_assertions": 14935,
+    "broad_sha256": "8c29c4b4d7d6ebd93f00c024782caa85821299bea1cc5a74646d5646414c0a3a",
+    "targeted": [],
+    "unique_covered": 1552,
+    "passed_latest": 1552,
+    "assertions_latest_per_id": 14935,
+    "missing": [],
+    "remaining_failed": [],
+    "note": "Clean broad run, plus explicit new CN59 test and stronger UI assertions after visual review where listed; unique inventory is a union, not a single enlarged broad run."
+  },
+  "full": {
+    "discovered": 1871,
+    "broad_tests": 1870,
+    "broad_passed": 1870,
+    "broad_assertions": 20888,
+    "broad_sha256": "7c96907b549a76656ec15b185672ec710ff70ded633a9eb7a16efa6e1dd2f8ad",
+    "targeted": [
+      {
+        "label": "b15-cn59-acceptance-final",
+        "tests": 1,
+        "passed": 1,
+        "assertions": 30,
+        "sha256": "52b3bdcc56a30a016e2d21d048c2159927f22e11101b84699249c57b3747701c"
+      },
+      {
+        "label": "b15-effect-label-ui",
+        "tests": 5,
+        "passed": 5,
+        "assertions": 89,
+        "sha256": "3683b1e9b296fe3be087edd916d004f4db77bffec0f524e09b72caa2b37a1ad6"
+      }
+    ],
+    "unique_covered": 1871,
+    "passed_latest": 1871,
+    "assertions_latest_per_id": 20945,
+    "missing": [],
+    "remaining_failed": [],
+    "note": "Clean broad run, plus explicit new CN59 test and stronger UI assertions after visual review where listed; unique inventory is a union, not a single enlarged broad run."
+  }
+}

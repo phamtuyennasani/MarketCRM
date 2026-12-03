@@ -73,7 +73,7 @@ class PlansUiTest extends TestCase
         $this->assertDatabaseCount('lots', 0);
     }
 
-    public function test_list_uses_selected_site_and_retains_date_filter_errors_without_other_site_data(): void
+    public function test_list_retains_date_filter_errors_without_unassigned_site_data(): void
     {
         $actor = $this->actor();
         $this->draft($actor);
@@ -85,13 +85,13 @@ class PlansUiTest extends TestCase
         $this->get(route('crm.purchase-plans.show', $otherPlan->id))->assertForbidden();
     }
 
-    public function test_no_selected_site_prompts_for_selection_and_site_switch_keeps_confirmation_guard(): void
+    public function test_no_command_site_still_lists_authorized_points_but_creation_requires_selection(): void
     {
         $actor = $this->actor();
         $second = Site::factory()->create();
         $actor->sites()->attach($second);
         $this->actingAs($actor, 'web');
-        Livewire::test(Index::class)->assertSee('Chọn điểm làm việc');
+        Livewire::test(Index::class)->assertSee('Tất cả sạp')->assertViewHas('canCreate', false);
         Livewire::test(Form::class)->assertSee('Chọn điểm làm việc')->assertDontSee('Lưu nháp và xem lại');
         $this->withSession(['crm.site_id' => $this->site->id]);
         Livewire::test(SiteSwitcher::class)->assertSee('wire:confirm=', false);
@@ -119,7 +119,7 @@ class PlansUiTest extends TestCase
         app(PurchasePlanCommands::class)->send($manager, $plan->id, 'send-staff', ['site_id' => $this->site->id, 'version' => 1]);
         $staff = $this->actor(['goods-receipts.view', 'goods-receipts.create']);
         $this->actingAs($staff, 'web')->withSession(['crm.site_id' => $this->site->id]);
-        $this->get(route('crm.purchase-plans.show', $plan->id))->assertOk()->assertSee($this->product->name)->assertDontSee($this->supplier->name)->assertDontSee('12345.6789')->assertDontSee('Giá nhập dự kiến/kg');
+        $this->get(route('crm.purchase-plans.show', $plan->id))->assertOk()->assertSee($this->product->name)->assertDontSee($this->supplier->name)->assertDontSee('12345.6789')->assertDontSee('12.345,6789')->assertDontSee('Giá nhập dự kiến/kg');
         Livewire::test(Show::class, ['plan' => $plan->id])->assertDontSee('Sửa nháp')->call('prepare', 'cancel')->assertForbidden();
     }
 
@@ -177,7 +177,7 @@ class PlansUiTest extends TestCase
         $plan = $this->draft($manager, ['optional_expected_cost' => '12345.6789']);
         $editor = $this->actor(['purchase-plans.view', 'purchase-plans.manage', 'suppliers.view', 'costs.view']);
         $this->actingAs($editor, 'web');
-        Livewire::test(Form::class, ['plan' => $plan->id])->assertSee('12345.6789')->set('form.notes', 'Giữ nguyên giá dự kiến')->call('save')->assertHasNoErrors()->assertRedirect();
+        Livewire::test(Form::class, ['plan' => $plan->id])->assertSee('12.345,6789')->set('form.notes', 'Giữ nguyên giá dự kiến')->call('save')->assertHasNoErrors()->assertRedirect();
         $this->assertSame('12345.6789', $plan->lines()->sole()->optional_expected_cost);
         $this->assertSame('Giữ nguyên giá dự kiến', $plan->fresh()->notes);
         $blind = $this->actor(['purchase-plans.view', 'purchase-plans.manage', 'suppliers.view']);
@@ -228,7 +228,7 @@ class PlansUiTest extends TestCase
         $plan = $this->draft($manager, ['optional_expected_cost' => '12345.6789']);
         $editor = $this->actor(['purchase-plans.view', 'purchase-plans.manage', 'suppliers.view', 'costs.view']);
         $this->actingAs($editor, 'web');
-        $component = Livewire::test(Form::class, ['plan' => $plan->id])->assertSee('12345.6789');
+        $component = Livewire::test(Form::class, ['plan' => $plan->id])->assertSee('12.345,6789');
         $editor->roles()->sole()->permissions()->detach(Permission::query()->where('code', 'costs.view')->sole());
         $component->call('$refresh')->assertForbidden();
         $this->assertSame(1, $plan->fresh()->version);

@@ -8,6 +8,7 @@ use App\Models\Shift;
 use App\Models\User;
 use App\Modules\Cash\Actions\OpenCashSession;
 use App\Modules\Cash\CashAccess;
+use App\Modules\Cash\Data\CashData;
 use App\Modules\Cash\Queries\CashQuery;
 use App\Modules\Shifts\CalendarLocks;
 use App\Support\Clock\Clock;
@@ -23,6 +24,7 @@ final class CashOpeningCommand
      */
     public function handle(User $actor, string $key, string $siteId, string $periodId, array $input): array
     {
+        $input = CashData::opening($input);
         $context = new CommandContext($actor->id, 'shifts.open', $key, $siteId);
 
         return app(CommandRunner::class)->run($context, ['period_id' => $periodId, 'opening' => $input], function () use ($actor, $context, $siteId, $periodId, $input): array {

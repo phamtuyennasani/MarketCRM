@@ -28,11 +28,24 @@ final class StockDocumentQuery
      */
     public function listing(User $actor, string $kind, array $filters, PageParameters $page): array
     {
-        $this->reads->site($actor, $filters['site_id']);
+        return $this->listingForSites($actor, $kind, [$filters['site_id']], $filters, $page);
+    }
 
-        return $this->snapshot->run(function () use ($actor, $kind, $filters, $page): array {
+    /**
+     * @param  list<string>  $siteIds
+     * @param  array<string, mixed>  $filters
+     * @return array{data: list<array<string, mixed>>, total: int}
+     */
+    public function listingForSites(User $actor, string $kind, array $siteIds, array $filters, PageParameters $page): array
+    {
+        abort_if($siteIds === [], 403);
+        foreach ($siteIds as $siteId) {
+            $this->reads->site($actor, $siteId);
+        }
+
+        return $this->snapshot->run(function () use ($actor, $kind, $siteIds, $filters, $page): array {
             $query = $kind === 'waste' ? WasteDocument::on('mysql_report') : StockConditionChange::on('mysql_report');
-            $query->with(['site', 'period'])->where('site_id', $filters['site_id']);
+            $query->with(['site', 'period'])->whereIn('site_id', $siteIds);
             foreach (['shift_id', 'business_period_id'] as $field) {
                 if (isset($filters[$field])) {
                     $query->where($field, $filters[$field]);

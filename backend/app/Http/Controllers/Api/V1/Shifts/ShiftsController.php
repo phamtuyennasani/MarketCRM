@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1\Shifts;
 use App\Http\Controllers\Controller;
 use App\Models\Shift;
 use App\Modules\Shifts\Actions\OpenShift;
+use App\Modules\Shifts\ShiftOpeningQuery;
 use App\Modules\Shifts\ShiftPolicy;
 use App\Modules\Shifts\ShiftQuery;
 use App\Modules\Shifts\ShiftResource;
@@ -23,7 +24,7 @@ final class ShiftsController extends Controller
         $page = PageParameters::fromRequest($request);
         $rows = $query->builder($request->user(), $filters)->paginate($page->perPage, ['*'], 'page', $page->page);
 
-        return ApiResponse::paginated($rows->getCollection()->map(fn ($shift) => ShiftResource::make($shift))->all(), $rows->total(), $page, $filters);
+        return ApiResponse::paginated($rows->getCollection()->map(fn ($shift) => ShiftResource::make($shift, $request->user()))->all(), $rows->total(), $page, $filters);
     }
 
     public function show(Request $request, string $shift, ShiftPolicy $policy): JsonResponse
@@ -31,7 +32,7 @@ final class ShiftsController extends Controller
         $record = Shift::query()->with(['site', 'period', 'responsibleUser'])->findOrFail($shift);
         $policy->authorizeView($request->user(), $record);
 
-        return response()->json(['data' => ShiftResource::make($record)]);
+        return response()->json(['data' => ShiftResource::make($record, $request->user())]);
     }
 
     public function current(Request $request, ShiftPolicy $policy): JsonResponse
@@ -40,7 +41,12 @@ final class ShiftsController extends Controller
         $policy->authorizeSiteView($request->user(), $siteId);
         $shift = Shift::query()->with(['site', 'period', 'responsibleUser'])->where('site_id', $siteId)->whereIn('status', ['OPEN', 'COUNTING'])->first();
 
-        return response()->json(['data' => $shift ? ShiftResource::make($shift) : null]);
+        return response()->json(['data' => $shift ? ShiftResource::make($shift, $request->user()) : null]);
+    }
+
+    public function openingContext(Request $request, ShiftOpeningQuery $query): JsonResponse
+    {
+        return response()->json(['data' => $query->read($request->user(), $request->query())])->header('Cache-Control', 'private, no-store');
     }
 
     public function open(Request $request, OpenShift $action): JsonResponse

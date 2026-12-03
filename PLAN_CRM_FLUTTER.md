@@ -384,6 +384,8 @@ Với tồn lịch sử toàn hệ thống, phải dùng cùng một mốc thờ
 
 CRM phải phân biệt rõ lượng dự kiến và thực nhận; tồn tại điểm và đang chuyển; giá trống và giá 0; ca mở và ca đã chốt. Không để một chỉ số tổng che các nhóm có trạng thái khác nhau.
 
+Dashboard, báo cáo và danh sách CRM mặc định hiển thị toàn bộ sạp thuộc quyền xem của tài khoản. Bộ lọc **Sạp** áp dụng cho màn hình đang mở. **Sạp thao tác** trên header xác định sạp cho các lệnh ghi nghiệp vụ.
+
 ### 12.1 Cách triển khai CRM Laravel để giao lập trình
 
 [Plan kỹ thuật 1.6](PLAN_KY_THUAT_CRM_FLUTTER.md) chứa 25 bước/278 checkbox. [Đặc tả CRM Laravel](docs/CRM_LARAVEL_IMPLEMENTATION.md) là phần triển khai bắt buộc: lệnh tạo dự án trong backend, cấu hình MySQL/local/test, migration UUID trước lần chạy đầu, cấu trúc action/Policy/API/Livewire, route web, trường nhập, nút thao tác và trạng thái từng màn hình. Mục 4.9–4.13 của đặc tả bao gồm toàn bộ màn tiền/công nợ/bàn giao ở phần 24, không để các luồng đó chỉ thực hiện qua API.

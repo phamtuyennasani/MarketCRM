@@ -1,0 +1,239 @@
+{
+  "status": "PASS_FOR_SIX_DISJOINT_CASES_ACROSS_RECORDED_RUNS",
+  "environment_ref": "B14-ui-browser-postintegrity-20261203.manifest.json",
+  "attempts": [
+    {
+      "junit": "backend/storage/logs/b14-legacy-postintegrity-junit.xml",
+      "sha256": "1b7da7372012f12c0e67326f484481d70bf30fb85e8364d0ce8b29d899310e58",
+      "tests": 6,
+      "assertions": 110,
+      "errors": 3,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": "42.809495",
+      "cases": [
+        {
+          "class": "Tests\\Browser\\Core\\ReceiveAndSellTest",
+          "name": "test_web04_native_sale_of_twelve_kg_uses_eight_and_four_and_read_back_total_is_180000",
+          "assertions": 32,
+          "status": "PASS"
+        },
+        {
+          "class": "Tests\\Browser\\Core\\StaleAndPendingSaleTest",
+          "name": "test_web05_two_browser_sessions_require_an_explicit_new_preview_after_stock_changed",
+          "assertions": 31,
+          "status": "PASS"
+        },
+        {
+          "class": "Tests\\Browser\\Core\\StaleAndPendingSaleTest",
+          "name": "test_web05_lost_response_after_real_commit_keeps_cart_and_retries_same_key_after_shift_closed",
+          "assertions": 22,
+          "status": "PASS"
+        },
+        {
+          "class": "Tests\\Browser\\Payments\\PaymentsFoundationTest",
+          "name": "test_native_opening_review_post_reload_and_current_read_only_site_scope",
+          "assertions": 10,
+          "status": "ERROR"
+        },
+        {
+          "class": "Tests\\Browser\\Payments\\PaymentsFoundationTest",
+          "name": "test_native_explicit_zero_opening_remains_a_document_and_entry_after_reload",
+          "assertions": 7,
+          "status": "ERROR"
+        },
+        {
+          "class": "Tests\\Browser\\Payments\\PaymentsFoundationTest",
+          "name": "test_native_cash_receipt_pagination_funding_and_session_history_preserve_one_use",
+          "assertions": 8,
+          "status": "ERROR"
+        }
+      ]
+    },
+    {
+      "junit": "backend/storage/logs/b14-legacy-foundation-final-junit.xml",
+      "sha256": "78b10b5394d52e884565d4bc29535d9f92688263b991f90cb1bd0d7ad876d6e5",
+      "tests": 3,
+      "assertions": 48,
+      "errors": 0,
+      "failures": 1,
+      "skipped": 0,
+      "seconds": "30.317392",
+      "cases": [
+        {
+          "class": "Tests\\Browser\\Payments\\PaymentsFoundationTest",
+          "name": "test_native_opening_review_post_reload_and_current_read_only_site_scope",
+          "assertions": 5,
+          "status": "FAIL"
+        },
+        {
+          "class": "Tests\\Browser\\Payments\\PaymentsFoundationTest",
+          "name": "test_native_explicit_zero_opening_remains_a_document_and_entry_after_reload",
+          "assertions": 16,
+          "status": "PASS"
+        },
+        {
+          "class": "Tests\\Browser\\Payments\\PaymentsFoundationTest",
+          "name": "test_native_cash_receipt_pagination_funding_and_session_history_preserve_one_use",
+          "assertions": 27,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "junit": "backend/storage/logs/b14-legacy-two-window-targeted-junit.xml",
+      "sha256": "cc40c64a83b766c65dcbbc60481f4ce2faf82f52bffb96d1d22a287837e5ab9c",
+      "tests": 1,
+      "assertions": 32,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": "20.450938",
+      "cases": [
+        {
+          "class": "Tests\\Browser\\Payments\\PaymentsFoundationTest",
+          "name": "test_native_opening_review_post_reload_and_current_read_only_site_scope",
+          "assertions": 32,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "junit": "backend/storage/logs/b14-legacy-foundation-reacquired-junit.xml",
+      "sha256": "8d8fda4a2b6d3f14679c291eb1012982cb2b99a52adaf99fc27fc918b7c680e5",
+      "tests": 3,
+      "assertions": 75,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": "33.233525",
+      "cases": [
+        {
+          "class": "Tests\\Browser\\Payments\\PaymentsFoundationTest",
+          "name": "test_native_opening_review_post_reload_and_current_read_only_site_scope",
+          "assertions": 32,
+          "status": "PASS"
+        },
+        {
+          "class": "Tests\\Browser\\Payments\\PaymentsFoundationTest",
+          "name": "test_native_explicit_zero_opening_remains_a_document_and_entry_after_reload",
+          "assertions": 16,
+          "status": "PASS"
+        },
+        {
+          "class": "Tests\\Browser\\Payments\\PaymentsFoundationTest",
+          "name": "test_native_cash_receipt_pagination_funding_and_session_history_preserve_one_use",
+          "assertions": 27,
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "file": "backend/tests/Browser/Core/ReceiveAndSellTest.php",
+      "sha256": "1d111ecfeefc136a785e3cc863b670da667889dd6f39ca645f54211100ebc99a"
+    },
+    {
+      "file": "backend/tests/Browser/Core/StaleAndPendingSaleTest.php",
+      "sha256": "41db397f22e6e6fe8ce45bc42623865ca8ec21221f541e16d4968ac520665593"
+    },
+    {
+      "file": "backend/tests/Browser/Payments/PaymentsFoundationTest.php",
+      "sha256": "8175f6d3385f71d99703f52444ead5c1745d2dc366c82929245682e090f8f674"
+    },
+    {
+      "file": "backend/tests/Browser/Support/SalesBrowserTestCase.php",
+      "sha256": "f6ff3ce73b77fe2b0db12afc0c5605bacb606f4c719696b6e9ccdd2f3a552a7d"
+    },
+    {
+      "file": "backend/tests/DuskTestCase.php",
+      "sha256": "b4fec13f29f6193652971e1c7f7aedf2e2d6c8a06ef8d46725c21a4f8385ded0"
+    }
+  ],
+  "images": [
+    {
+      "file": "assets/B14-20261203-legacy-postintegrity-B06-pending-after-commit-desktop.png",
+      "width": 1280,
+      "height": 700,
+      "sha256": "9f4f0bfaafeff8665b4f175363c88dc2086f093161aacb9eb40cd7a8590ecf45"
+    },
+    {
+      "file": "assets/B14-20261203-legacy-postintegrity-B06-retry-committed-sale-tablet.png",
+      "width": 768,
+      "height": 824,
+      "sha256": "fed5b064cc4e7617e011b658ab96c3001ad21e3054670cd991c657b6cd450bd1"
+    },
+    {
+      "file": "assets/B14-20261203-legacy-postintegrity-B06-sale-desktop.png",
+      "width": 1280,
+      "height": 700,
+      "sha256": "8f5390b0057f0c73d39e277eccc837dc10bd1c2eadd6761a53c5c13b5833e98f"
+    },
+    {
+      "file": "assets/B14-20261203-legacy-postintegrity-B06-sale-tablet.png",
+      "width": 768,
+      "height": 824,
+      "sha256": "9682d0dfea421fe540ade102a5c0033b8a9728529444f77b995058cd576b1790"
+    },
+    {
+      "file": "assets/B14-20261203-legacy-postintegrity-B06-stale-preview-desktop.png",
+      "width": 1280,
+      "height": 700,
+      "sha256": "a20fdd3da79a69283cf19e66fc202615a1d229888761ad00b9d2695b6c7e3ad6"
+    },
+    {
+      "file": "assets/B14-20261203-legacy-postintegrity-B06-stock-after-sale-tablet.png",
+      "width": 768,
+      "height": 824,
+      "sha256": "d6f6271a8caea92dc224fcdecdd37bb1ae6ae323f4bc9bceb9cdd5603a61c794"
+    },
+    {
+      "file": "assets/B14-20261203-legacy-postintegrity-B13-cash-session-history-768x1024.png",
+      "width": 768,
+      "height": 1024,
+      "sha256": "352047bffd5b5010dec47a227d64cb96a385151ecc0c96e0fe59ab62da148f64"
+    },
+    {
+      "file": "assets/B14-20261203-legacy-postintegrity-B13-cash-sources-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "775bdcea253dfbf9a217f423a01116caea30313f423544c8de8bb9f385213f15"
+    },
+    {
+      "file": "assets/B14-20261203-legacy-postintegrity-B13-cash-sources-page2-768x1024.png",
+      "width": 768,
+      "height": 1024,
+      "sha256": "890b231e6a607ce45a6539ec4cb4f6a6ecd35efbddf532ac4f3c2320af8539e7"
+    },
+    {
+      "file": "assets/B14-20261203-legacy-postintegrity-B13-opening-ledger-768x1024.png",
+      "width": 768,
+      "height": 1024,
+      "sha256": "14e3ad883b829a5b7f029b2c334b7d04ff91edd2e90415a192940055ec9ac64f"
+    },
+    {
+      "file": "assets/B14-20261203-legacy-postintegrity-B13-opening-posted-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "sha256": "172690166c1d9ac1346519938fe2fe8f6499b56aa52068d3160b01e2872866e2"
+    },
+    {
+      "file": "assets/B14-20261203-legacy-postintegrity-B13-opening-reader-1280x800.png",
+      "width": 1280,
+      "height": 800,
+      "sha256": "71e073cb11288167c41de77d62cb26870a0fbcfa017bbf55bc6d583d3def4e62"
+    },
+    {
+      "file": "assets/B14-20261203-legacy-postintegrity-B13-opening-zero-1280x800.png",
+      "width": 1280,
+      "height": 800,
+      "sha256": "b88547811ac0371450b75015ccf011c3860404b95ccdd0ff18f6b13a76e42c06"
+    }
+  ],
+  "visual_qa": "ALL_13_VIEWED",
+  "ports_released": [
+    8014,
+    9515
+  ]
+}

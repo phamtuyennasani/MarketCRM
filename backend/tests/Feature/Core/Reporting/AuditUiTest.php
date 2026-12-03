@@ -11,6 +11,23 @@ use Livewire\Livewire;
 
 class AuditUiTest extends ValuationTestCase
 {
+    public function test_audit_list_defaults_to_authorized_sites_and_global_items_with_an_independent_site_filter(): void
+    {
+        $other = Site::factory()->create();
+        $outside = Site::factory()->create();
+        $this->actor->sites()->attach($other);
+        $this->entry($this->site->id, 'audit-local');
+        $this->entry($other->id, 'audit-second');
+        $this->entry($outside->id, 'audit-outside');
+        $this->entry(null, 'audit-global');
+        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+
+        Livewire::test(AuditPage::class)->assertSee('audit-local')->assertSee('audit-second')->assertSee('audit-global')->assertDontSee('audit-outside')
+            ->set('siteId', $other->id)->call('applyFilters')->assertSee('audit-second')->assertDontSee('audit-local')->assertDontSee('audit-global')
+            ->set('siteId', $outside->id)->assertForbidden();
+        $this->assertSame($this->site->id, session('crm.site_id'));
+    }
+
     public function test_admin_reads_scoped_source_actor_before_after_and_redacts_legacy_secrets(): void
     {
         $row = $this->entry($this->site->id);
@@ -40,10 +57,10 @@ class AuditUiTest extends ValuationTestCase
         Livewire::test(AuditPage::class)->assertForbidden();
     }
 
-    private function entry(?string $site): AuditLog
+    private function entry(?string $site, string $requestKey = 'audit-request'): AuditLog
     {
         return AuditLog::query()->create(['actor_user_id' => $this->actor->id, 'site_id' => $site, 'operation' => 'inventory.lot-cost.post',
-            'request_key' => 'audit-request', 'action' => 'inventory.lot-cost.post', 'document_id' => fake()->uuid(),
+            'request_key' => $requestKey, 'action' => 'inventory.lot-cost.post', 'document_id' => fake()->uuid(),
             'before_data' => ['unit_cost' => 'safe-value', 'password' => 'legacy-password-secret'],
             'after_data' => ['unit_cost' => 'safe-value', 'access_token' => 'legacy-access-token-secret'], 'recorded_at' => app(Clock::class)->now()]);
     }
