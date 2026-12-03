@@ -220,10 +220,12 @@ Luồng chính: **UI00→UI01→UI02→UI03**, sau đó lần lượt UI04–UI1
 
 ### UI10 — Kỳ và ca
 
-- [ ] **UI10.01** Periods và shifts index/show, các vùng mở/kiểm kê/đóng liên quan. Hiển thị mode và điều kiện ghi trước hành động.
-- [ ] **UI10.02** Tích hợp summary quỹ/tồn và liên kết close-report/cash-count sang UI13; tránh trùng hoặc trái thông báo giữa header và nội dung.
+- [x] **UI10.01** Periods và shifts index/show, các vùng mở/kiểm kê/đóng liên quan. Hiển thị mode và điều kiện ghi trước hành động.
+- [x] **UI10.02** Tích hợp summary quỹ/tồn và liên kết close-report/cash-count sang UI13; tránh trùng hoặc trái thông báo giữa header và nội dung.
 
 **Gate:** phân biệt kỳ toàn chợ và ca tại sạp; mở/đổi/đóng ca không bị biến thành thao tác điều hướng thông thường.
+
+**Đầu ra UI10:** [Kỳ và ca](docs/evidence/UI10-periods-shifts-20261204.md),27 ca cuối/399 assertions và39 ảnh đạt local.
 
 ### UI11 — Công nợ và thu tiền
 

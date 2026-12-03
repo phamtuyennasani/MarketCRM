@@ -7,11 +7,36 @@ use App\Livewire\Shifts\Periods\Index as PeriodsIndex;
 use App\Livewire\Shifts\Periods\Show as PeriodShow;
 use App\Models\BusinessPeriod;
 use App\Models\Shift;
+use App\Models\ShiftCloseSnapshot;
 use App\Models\Site;
+use App\Models\StockCount;
 use Livewire\Livewire;
 
 class ShiftsUiTest extends ShiftsTestCase
 {
+    public function test_closed_shift_links_to_existing_report_only_with_report_read_permission(): void
+    {
+        $site = $this->readySite();
+        $manager = $this->actor(['periods.manage', 'shifts.view', 'stock.view'], [$site]);
+        $period = $this->period($manager);
+        $closed = Shift::factory()->closed()->create(['site_id' => $site->id, 'business_period_id' => $period->id]);
+        $this->actingAs($manager)->get(route('crm.shifts.show', $closed->id))
+            ->assertOk()->assertDontSee('shift-close-report-link');
+
+        $count = StockCount::factory()->posted()->create(['shift_id' => $closed->id, 'site_id' => $site->id, 'business_period_id' => $period->id]);
+        ShiftCloseSnapshot::factory()->create(['stock_count_id' => $count->id]);
+        $this->get(route('crm.shifts.show', $closed->id))
+            ->assertOk()->assertSee('shift-close-report-link')->assertSee(route('crm.shifts.close-report', $closed->id));
+
+        $viewer = $this->actor(['shifts.view'], [$site]);
+        $this->actingAs($viewer)->get(route('crm.shifts.show', $closed->id))
+            ->assertOk()->assertDontSee('shift-close-report-link');
+        $this->get(route('crm.shifts.close-report', $closed->id))->assertForbidden();
+
+        $outside = $this->actor(['shifts.view', 'stock.view']);
+        $this->actingAs($outside)->get(route('crm.shifts.show', $closed->id))->assertForbidden();
+    }
+
     public function test_manager_can_create_activate_and_skip_through_crm_components(): void
     {
         $site = $this->readySite();

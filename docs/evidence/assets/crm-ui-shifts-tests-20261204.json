@@ -1,0 +1,234 @@
+{
+  "feature": {
+    "scope": "Latest result per exact test ID; all attempts listed",
+    "tests": 22,
+    "assertions": 174,
+    "failures": [],
+    "skipped": [],
+    "attempts": [
+      {
+        "junit": "backend/storage/logs/crm-ui-focused-shifts-feature-20261204-junit.xml",
+        "classname_prefix": "",
+        "tests": 21,
+        "failures": [],
+        "skipped": []
+      },
+      {
+        "junit": "backend/storage/logs/crm-ui-focused-shifts-link-20261204-junit.xml",
+        "classname_prefix": "",
+        "tests": 4,
+        "failures": [
+          "Tests.Feature.Core.Shifts.ShiftsUiTest::test_closed_shift_links_to_existing_report_only_with_report_read_permission"
+        ],
+        "skipped": []
+      },
+      {
+        "junit": "backend/storage/logs/crm-ui-focused-shifts-link-fixed-20261204-junit.xml",
+        "classname_prefix": "",
+        "tests": 4,
+        "failures": [
+          "Tests.Feature.Core.Shifts.ShiftsUiTest::test_closed_shift_links_to_existing_report_only_with_report_read_permission"
+        ],
+        "skipped": []
+      },
+      {
+        "junit": "backend/storage/logs/crm-ui-focused-shifts-link-final-20261204-junit.xml",
+        "classname_prefix": "",
+        "tests": 1,
+        "failures": [],
+        "skipped": []
+      }
+    ],
+    "cases": [
+      {
+        "id": "Tests.Feature.Core.Shifts.ShiftsUiTest::test_manager_can_create_activate_and_skip_through_crm_components",
+        "status": "PASSED",
+        "assertions": 7,
+        "verified_in": "backend/storage/logs/crm-ui-focused-shifts-link-fixed-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Shifts.ShiftsUiTest::test_open_form_keeps_payload_and_request_key_on_not_ready_then_opens_after_readiness",
+        "status": "PASSED",
+        "assertions": 9,
+        "verified_in": "backend/storage/logs/crm-ui-focused-shifts-link-fixed-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Shifts.ShiftsUiTest::test_staff_crm_sees_only_assigned_site_and_cannot_call_admin_actions",
+        "status": "PASSED",
+        "assertions": 6,
+        "verified_in": "backend/storage/logs/crm-ui-focused-shifts-link-fixed-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Shifts.OpeningResultLookupTest::test_stock_only_open_result_can_be_recovered_after_write_permission_is_lost_without_money_queries",
+        "status": "PASSED",
+        "assertions": 7,
+        "verified_in": "backend/storage/logs/crm-ui-focused-shifts-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Shifts.OpeningResultLookupTest::test_missing_and_pending_open_results_remain_indeterminate_and_private_to_the_owner",
+        "status": "PASSED",
+        "assertions": 6,
+        "verified_in": "backend/storage/logs/crm-ui-focused-shifts-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Shifts.OpeningResultLookupTest::test_stock_open_rejects_financial_input_and_tampered_result_without_exposing_a_cash_sidecar",
+        "status": "PASSED",
+        "assertions": 4,
+        "verified_in": "backend/storage/logs/crm-ui-focused-shifts-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Upgrade.PublicShiftOpeningTest::test_zero_public_open_creates_one_complete_cash_origin_and_replay_keeps_original_result",
+        "status": "PASSED",
+        "assertions": 14,
+        "verified_in": "backend/storage/logs/crm-ui-focused-shifts-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Upgrade.PublicShiftOpeningTest::test_public_multiple_source_set_and_uuid_case_are_canonical_before_claiming_the_key",
+        "status": "PASSED",
+        "assertions": 6,
+        "verified_in": "backend/storage/logs/crm-ui-focused-shifts-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Upgrade.PublicShiftOpeningTest::test_cash_requires_explicit_opening_and_does_not_create_a_shift_or_claim_when_missing",
+        "status": "PASSED",
+        "assertions": 2,
+        "verified_in": "backend/storage/logs/crm-ui-focused-shifts-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Upgrade.PublicShiftOpeningTest::test_stock_only_full_site_rejects_cash_input_without_creating_financial_rows",
+        "status": "PASSED",
+        "assertions": 2,
+        "verified_in": "backend/storage/logs/crm-ui-focused-shifts-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Upgrade.PublicShiftOpeningTest::test_fault_after_each_opening_boundary_rolls_back_shift_source_use_event_and_claim with data set \"shift\"",
+        "status": "PASSED",
+        "assertions": 4,
+        "verified_in": "backend/storage/logs/crm-ui-focused-shifts-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Upgrade.PublicShiftOpeningTest::test_fault_after_each_opening_boundary_rolls_back_shift_source_use_event_and_claim with data set \"source-use\"",
+        "status": "PASSED",
+        "assertions": 4,
+        "verified_in": "backend/storage/logs/crm-ui-focused-shifts-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Upgrade.PublicShiftOpeningTest::test_fault_after_each_opening_boundary_rolls_back_shift_source_use_event_and_claim with data set \"cash-event\"",
+        "status": "PASSED",
+        "assertions": 4,
+        "verified_in": "backend/storage/logs/crm-ui-focused-shifts-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Upgrade.PublicShiftOpeningTest::test_disabled_runtime_blocks_new_write_without_stock_fallback_but_preserves_authorized_replay",
+        "status": "PASSED",
+        "assertions": 3,
+        "verified_in": "backend/storage/logs/crm-ui-focused-shifts-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Upgrade.PublicShiftOpeningTest::test_replay_and_lookup_require_cash_read_but_do_not_require_the_old_write_permission",
+        "status": "PASSED",
+        "assertions": 4,
+        "verified_in": "backend/storage/logs/crm-ui-focused-shifts-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Cutover.UiTest::test_blocked_opening_context_cannot_be_reviewed_or_silently_fall_back_to_stock_only",
+        "status": "PASSED",
+        "assertions": 18,
+        "verified_in": "backend/storage/logs/crm-ui-focused-shifts-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Cutover.UiTest::test_crm_actual_prepare_freeze_opening_zero_activate_and_positive_public_cash_open",
+        "status": "PASSED",
+        "assertions": 29,
+        "verified_in": "backend/storage/logs/crm-ui-focused-shifts-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Cutover.UiTest::test_committed_prepare_response_loss_keeps_frozen_key_input_and_lookup_does_not_prepare_again",
+        "status": "PASSED",
+        "assertions": 9,
+        "verified_in": "backend/storage/logs/crm-ui-focused-shifts-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Cutover.UiTest::test_committed_cash_open_response_loss_preserves_nested_opening_and_lookup_without_reconsuming_zero_source",
+        "status": "PASSED",
+        "assertions": 12,
+        "verified_in": "backend/storage/logs/crm-ui-focused-shifts-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Cutover.UiTest::test_freeze_review_does_not_silently_refresh_versions_after_another_command_and_can_be_reviewed_again",
+        "status": "PASSED",
+        "assertions": 5,
+        "verified_in": "backend/storage/logs/crm-ui-focused-shifts-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Cutover.UiTest::test_current_profile_and_cash_permissions_are_rechecked_on_existing_crm_pages",
+        "status": "PASSED",
+        "assertions": 9,
+        "verified_in": "backend/storage/logs/crm-ui-focused-shifts-feature-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Shifts.ShiftsUiTest::test_closed_shift_links_to_existing_report_only_with_report_read_permission",
+        "status": "PASSED",
+        "assertions": 10,
+        "verified_in": "backend/storage/logs/crm-ui-focused-shifts-link-final-20261204-junit.xml"
+      }
+    ]
+  },
+  "browser": {
+    "scope": "Latest result per exact test ID; all attempts listed",
+    "tests": 5,
+    "assertions": 225,
+    "failures": [],
+    "skipped": [],
+    "attempts": [
+      {
+        "junit": "backend/storage/logs/crm-ui-targeted-shifts-20261204-junit.xml",
+        "classname_prefix": "",
+        "tests": 5,
+        "failures": [
+          "Tests.Browser.Payments.CutoverAndCashOpeningTest::test_actual_prepare_freeze_zero_and_positive_opening_activate_and_public_cash_open"
+        ],
+        "skipped": []
+      },
+      {
+        "junit": "backend/storage/logs/crm-ui-targeted-shifts-recheck-20261204-junit.xml",
+        "classname_prefix": "",
+        "tests": 1,
+        "failures": [],
+        "skipped": []
+      }
+    ],
+    "cases": [
+      {
+        "id": "Tests.Browser.Core.OpeningAndShiftTest::test_web03_zero_opening_gates_shift_and_cancelled_site_change_keeps_draft",
+        "status": "PASSED",
+        "assertions": 26,
+        "verified_in": "backend/storage/logs/crm-ui-targeted-shifts-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Browser.Core.OpeningAndShiftTest::test_web03_nonzero_opening_is_read_back_as_stock_and_ledger_in_the_browser",
+        "status": "PASSED",
+        "assertions": 17,
+        "verified_in": "backend/storage/logs/crm-ui-targeted-shifts-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Browser.Payments.CutoverAndCashOpeningTest::test_actual_prepare_freeze_zero_and_positive_opening_activate_and_public_cash_open",
+        "status": "PASSED",
+        "assertions": 58,
+        "verified_in": "backend/storage/logs/crm-ui-targeted-shifts-recheck-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Browser.Payments.CutoverAndCashOpeningTest::test_public_zero_cash_open_lost_response_keeps_exact_key_and_payload_for_read_only_lookup",
+        "status": "PASSED",
+        "assertions": 19,
+        "verified_in": "backend/storage/logs/crm-ui-targeted-shifts-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Browser.Design.ShiftUiCaptureTest::test_period_shift_variants_and_authorized_close_report_navigation",
+        "status": "PASSED",
+        "assertions": 105,
+        "verified_in": "backend/storage/logs/crm-ui-targeted-shifts-20261204-junit.xml"
+      }
+    ]
+  }
+}
