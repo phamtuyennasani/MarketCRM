@@ -1,0 +1,32 @@
+{
+  "feature": {
+    "exit_code": 0,
+    "junit": "storage/logs/crm-ui-focused-catalog-feature-20261204-junit.xml",
+    "selection": [
+      "tests/Feature/Core/Catalog/CatalogLivewireTest.php",
+      "tests/Feature/Core/Catalog/CatalogReadSitesTest.php",
+      "tests/Feature/Core/Catalog/CatalogImageTest.php",
+      "tests/Feature/Core/Identity/IdentityUiTest.php",
+      "tests/Feature/Core/Identity/AuthenticationTest.php"
+    ],
+    "tests": 46,
+    "assertions": 289,
+    "errors": 0,
+    "failures": 0,
+    "skippeds": 0
+  },
+  "browser": {
+    "exit_code": 0,
+    "junit": "storage/logs/crm-ui-targeted-catalog-browser-db-20261204-junit.xml",
+    "selection": [
+      "--configuration=phpunit.dusk.xml",
+      "tests/Browser/Core/B03Test.php"
+    ],
+    "tests": 5,
+    "assertions": 75,
+    "errors": 0,
+    "failures": 0,
+    "skippeds": 0,
+    "session_driver": "database"
+  }
+}

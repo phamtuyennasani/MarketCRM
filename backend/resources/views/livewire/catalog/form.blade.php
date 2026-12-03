@@ -1,24 +1,21 @@
 <section class="min-w-0 w-full space-y-6" dusk="catalog-form">
-    <header class="border-b border-zinc-200 pb-6 dark:border-zinc-800">
-        <flux:heading size="xl" level="1">{{ $id ? 'Sửa' : 'Tạo' }} {{ $kind->label() }}</flux:heading>
-        <flux:text class="mt-2">Mã là duy nhất. Danh mục ngừng sử dụng vẫn giữ nguyên lịch sử.</flux:text>
-    </header>
-    @if (session('catalog_message'))<p role="status" class="text-green-700">{{ session('catalog_message') }}</p>@endif
-    @error('form')<p role="alert" class="rounded-lg bg-red-50 p-4 text-sm text-red-800 dark:bg-red-950 dark:text-red-200">{{ $message }}</p>@enderror
+    <x-crm.page-header :title="($id ? 'Sửa' : 'Tạo').' '.$kind->label()" description="Mã là duy nhất. Danh mục ngừng sử dụng vẫn giữ nguyên lịch sử." />
+    @if (session('catalog_message'))<x-crm.notice tone="success">{{ session('catalog_message') }}</x-crm.notice>@endif
+    @error('form')<x-crm.notice tone="danger">{{ $message }}</x-crm.notice>@enderror
     @if ($conflict)
-        <div class="space-y-3 rounded-lg border border-amber-300 p-4">
+        <x-crm.notice tone="warning" class="space-y-3">
             <p>Dữ liệu hiện tại: {{ $conflict['code'] }} — {{ $conflict['name'] }}, phiên bản {{ $conflict['version'] }}.</p>
             <flux:button wire:click="reloadEntry" variant="outline">Đọc lại dữ liệu hiện tại</flux:button>
-        </div>
+        </x-crm.notice>
     @endif
     @if ($duplicateWarning)
-        <div class="space-y-3 rounded-lg border border-amber-300 p-4" role="alert">
+        <x-crm.notice tone="warning" class="space-y-3" role="alert">
             <p>Số điện thoại đã được dùng. Kiểm tra các hồ sơ trước khi tạo hồ sơ riêng.</p>
             @foreach ($duplicates as $duplicate)<p class="text-sm">{{ $duplicate['code'] }} — {{ $duplicate['name'] }} · {{ $duplicate['phone'] }}{{ $duplicate['is_active'] ? '' : ' (ngừng sử dụng)' }}</p>@endforeach
             <flux:button wire:click="confirmDuplicateAndSave" dusk="catalog-confirm-duplicate" wire:loading.attr="disabled" variant="outline">Xác nhận lưu hồ sơ riêng</flux:button>
-        </div>
+        </x-crm.notice>
     @endif
-    <form wire:submit="save" class="space-y-5">
+    <form wire:submit="save" class="crm-section crm-form-width space-y-5">
         <fieldset @disabled($pending) class="space-y-5">
             <div class="grid gap-5 sm:grid-cols-2">
                 <div><flux:input wire:model="data.code" dusk="catalog-code" label="Mã" required maxlength="40" />@error('code')<p class="mt-1 text-sm text-red-600">{{ $message }}</p>@enderror</div>
@@ -48,10 +45,10 @@
             @error('is_active')<p class="text-sm text-red-600">{{ $message }}</p>@enderror
             @error('version')<p class="text-sm text-red-600">{{ $message }}</p>@enderror
         </fieldset>
-        <div class="flex flex-wrap gap-3 border-t border-zinc-200 pt-5 dark:border-zinc-800">
+        <x-crm.form-actions>
             <flux:button type="submit" dusk="catalog-save" variant="primary" wire:loading.attr="disabled" wire:target="save,confirmDuplicateAndSave,photo">{{ $pending ? 'Tra lại cùng yêu cầu' : 'Lưu danh mục' }}</flux:button>
             <flux:button :href="route('crm.'.$kind->value.'.index')" variant="ghost" wire:navigate>Về danh sách</flux:button>
             <span wire:loading wire:target="save,confirmDuplicateAndSave" role="status" class="self-center text-sm text-zinc-500">Đang lưu…</span>
-        </div>
+        </x-crm.form-actions>
     </form>
 </section>

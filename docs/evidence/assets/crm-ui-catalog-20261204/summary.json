@@ -1,0 +1,199 @@
+{
+  "screenshots": 66,
+  "horizontal_overflow": [],
+  "http": [
+    {
+      "path": "crm/attachments/dc6d202b-c2da-4730-aff3-91c5641a13a2",
+      "status": 200,
+      "samples": 18,
+      "query_min": 4,
+      "query_max": 4,
+      "response_ms_median": 453.84
+    },
+    {
+      "path": "crm/customers",
+      "status": 200,
+      "samples": 6,
+      "query_min": 24,
+      "query_max": 24,
+      "response_ms_median": 569.72
+    },
+    {
+      "path": "crm/customers/01a23d74-9de9-774b-a1d2-6929826b8ce6",
+      "status": 200,
+      "samples": 6,
+      "query_min": 96,
+      "query_max": 96,
+      "response_ms_median": 707.26
+    },
+    {
+      "path": "crm/customers/01a23d74-9de9-774b-a1d2-6929826b8ce6/edit",
+      "status": 200,
+      "samples": 6,
+      "query_min": 18,
+      "query_max": 18,
+      "response_ms_median": 548.26
+    },
+    {
+      "path": "crm/customers/create",
+      "status": 200,
+      "samples": 6,
+      "query_min": 17,
+      "query_max": 17,
+      "response_ms_median": 547.52
+    },
+    {
+      "path": "crm/dashboard",
+      "status": 200,
+      "samples": 10,
+      "query_min": 17,
+      "query_max": 17,
+      "response_ms_median": 579.96
+    },
+    {
+      "path": "crm/products",
+      "status": 200,
+      "samples": 25,
+      "query_min": 23,
+      "query_max": 24,
+      "response_ms_median": 548.5
+    },
+    {
+      "path": "crm/products/01a23d74-9d0c-709b-b43f-78b3bc610391",
+      "status": 200,
+      "samples": 12,
+      "query_min": 21,
+      "query_max": 21,
+      "response_ms_median": 549.49
+    },
+    {
+      "path": "crm/products/01a23d74-9d0c-709b-b43f-78b3bc610391/edit",
+      "status": 200,
+      "samples": 6,
+      "query_min": 18,
+      "query_max": 18,
+      "response_ms_median": 539.19
+    },
+    {
+      "path": "crm/products/create",
+      "status": 200,
+      "samples": 15,
+      "query_min": 17,
+      "query_max": 17,
+      "response_ms_median": 535.08
+    },
+    {
+      "path": "crm/reasons",
+      "status": 200,
+      "samples": 6,
+      "query_min": 24,
+      "query_max": 24,
+      "response_ms_median": 555.21
+    },
+    {
+      "path": "crm/reasons/01a23d74-9e08-79f3-ad41-39f43dae3038",
+      "status": 200,
+      "samples": 6,
+      "query_min": 21,
+      "query_max": 21,
+      "response_ms_median": 563.11
+    },
+    {
+      "path": "crm/reasons/01a23d74-9e08-79f3-ad41-39f43dae3038/edit",
+      "status": 200,
+      "samples": 6,
+      "query_min": 18,
+      "query_max": 18,
+      "response_ms_median": 548.36
+    },
+    {
+      "path": "crm/reasons/create",
+      "status": 200,
+      "samples": 6,
+      "query_min": 17,
+      "query_max": 17,
+      "response_ms_median": 541.11
+    },
+    {
+      "path": "crm/roles",
+      "status": 200,
+      "samples": 24,
+      "query_min": 20,
+      "query_max": 20,
+      "response_ms_median": 535.19
+    },
+    {
+      "path": "crm/sites",
+      "status": 200,
+      "samples": 25,
+      "query_min": 19,
+      "query_max": 19,
+      "response_ms_median": 538.19
+    },
+    {
+      "path": "crm/suppliers",
+      "status": 200,
+      "samples": 6,
+      "query_min": 24,
+      "query_max": 24,
+      "response_ms_median": 568.87
+    },
+    {
+      "path": "crm/suppliers/01a23d74-9dc9-7cb8-ad69-ca16b6bde931",
+      "status": 200,
+      "samples": 6,
+      "query_min": 21,
+      "query_max": 21,
+      "response_ms_median": 548.96
+    },
+    {
+      "path": "crm/suppliers/01a23d74-9dc9-7cb8-ad69-ca16b6bde931/edit",
+      "status": 200,
+      "samples": 6,
+      "query_min": 18,
+      "query_max": 18,
+      "response_ms_median": 551.35
+    },
+    {
+      "path": "crm/suppliers/create",
+      "status": 200,
+      "samples": 6,
+      "query_min": 17,
+      "query_max": 17,
+      "response_ms_median": 534.92
+    },
+    {
+      "path": "crm/users",
+      "status": 200,
+      "samples": 36,
+      "query_min": 21,
+      "query_max": 21,
+      "response_ms_median": 534.96
+    },
+    {
+      "path": "flux/flux.min.js",
+      "status": 200,
+      "samples": 10,
+      "query_min": 0,
+      "query_max": 0,
+      "response_ms_median": 369.95
+    },
+    {
+      "path": "livewire-67f1952d/livewire.min.js",
+      "status": 200,
+      "samples": 10,
+      "query_min": 0,
+      "query_max": 0,
+      "response_ms_median": 410.93
+    },
+    {
+      "path": "login",
+      "status": 200,
+      "samples": 10,
+      "query_min": 0,
+      "query_max": 0,
+      "response_ms_median": 438.24
+    }
+  ],
+  "scope": "owned sandbox; repeated fixture/capture attempts included; no SQL/request payload"
+}

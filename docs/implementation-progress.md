@@ -8,7 +8,7 @@ Căn cứ [plan nghiệp vụ1.9](../PLAN_CRM_FLUTTER.md) và [checklist kỹ th
 
 ## Thực hiện refactor giao diện CRM, 04/12/2026
 
-Hoàn thành UI00–UI03: baseline155 view/147 route, hệ token sáng/tối, shell/sidebar/ngữ cảnh và ba mẫu tồn kho, bán hàng, phiếu thu.77 test/1013 assertions,129 ảnh sau refactor và22 cặp màu đạt local; sửa mã đối soát dài tràn320px. Query min/max không tăng so baseline. [Bằng chứng UI00](evidence/UI00-baseline-20261204.md), [UI01–UI03](evidence/UI01-03-foundation-20261204.md). UI04 dashboard/sáu báo cáo cũng đã đạt29 test/375 assertions và76 ảnh ([bằng chứng](evidence/UI04-dashboard-reports-20261204.md)). Tiếp theo UI05 danh mục/quản trị; UI05–UI16 chưa nghiệm thu. Checklist nghiệp vụ giữ210/278. Database ứng dụng không thay đổi, không backup SQL.
+Hoàn thành UI00–UI03: baseline155 view/147 route, hệ token sáng/tối, shell/sidebar/ngữ cảnh và ba mẫu tồn kho, bán hàng, phiếu thu.77 test/1013 assertions,129 ảnh sau refactor và22 cặp màu đạt local; sửa mã đối soát dài tràn320px. Query min/max không tăng so baseline. [Bằng chứng UI00](evidence/UI00-baseline-20261204.md), [UI01–UI03](evidence/UI01-03-foundation-20261204.md). UI04 dashboard/sáu báo cáo cũng đã đạt29 test/375 assertions và76 ảnh ([bằng chứng](evidence/UI04-dashboard-reports-20261204.md)). UI05 danh mục/quản trị đạt51 test/364 assertions và66 ảnh ([bằng chứng](evidence/UI05-catalog-identity-20261204.md)); có kiểm session database đúng cấu hình CRM. Tiếp theo UI06 kho/kiểm kê; UI06–UI16 chưa nghiệm thu. Checklist nghiệp vụ giữ210/278. Database ứng dụng không thay đổi, không backup SQL.
 
 ## Kế hoạch refactor toàn bộ giao diện CRM, 04/12/2026
 

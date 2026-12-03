@@ -1,0 +1,596 @@
+{
+    "light-products-index-1440x900": {
+        "editor": false,
+        "heading": "Sản phẩm",
+        "height": 900,
+        "photos": 0,
+        "rows": 24,
+        "scrollWidth": 1425,
+        "width": 1440
+    },
+    "dark-products-index-390x844": {
+        "editor": false,
+        "heading": "Sản phẩm",
+        "height": 844,
+        "photos": 0,
+        "rows": 24,
+        "scrollWidth": 375,
+        "width": 390
+    },
+    "light-products-create-1440x900": {
+        "editor": false,
+        "heading": "Tạo Sản phẩm",
+        "height": 900,
+        "photos": 0,
+        "rows": 0,
+        "scrollWidth": 1440,
+        "width": 1440
+    },
+    "dark-products-create-390x844": {
+        "editor": false,
+        "heading": "Tạo Sản phẩm",
+        "height": 844,
+        "photos": 0,
+        "rows": 0,
+        "scrollWidth": 375,
+        "width": 390
+    },
+    "light-products-edit-1440x900": {
+        "editor": false,
+        "heading": "Sửa Sản phẩm",
+        "height": 900,
+        "photos": 1,
+        "rows": 0,
+        "scrollWidth": 1440,
+        "width": 1440
+    },
+    "dark-products-edit-390x844": {
+        "editor": false,
+        "heading": "Sửa Sản phẩm",
+        "height": 844,
+        "photos": 1,
+        "rows": 0,
+        "scrollWidth": 375,
+        "width": 390
+    },
+    "light-products-show-1440x900": {
+        "editor": false,
+        "heading": "Rau cải xanh thu hoạch sáng sớm từ nhà vườn Nguyễn Thị Ngọc Phương 1",
+        "height": 900,
+        "photos": 1,
+        "rows": 0,
+        "scrollWidth": 1425,
+        "width": 1440
+    },
+    "dark-products-show-390x844": {
+        "editor": false,
+        "heading": "Rau cải xanh thu hoạch sáng sớm từ nhà vườn Nguyễn Thị Ngọc Phương 1",
+        "height": 844,
+        "photos": 1,
+        "rows": 0,
+        "scrollWidth": 375,
+        "width": 390
+    },
+    "light-suppliers-index-1440x900": {
+        "editor": false,
+        "heading": "Nhà cung cấp",
+        "height": 900,
+        "photos": 0,
+        "rows": 3,
+        "scrollWidth": 1440,
+        "width": 1440
+    },
+    "dark-suppliers-index-390x844": {
+        "editor": false,
+        "heading": "Nhà cung cấp",
+        "height": 844,
+        "photos": 0,
+        "rows": 3,
+        "scrollWidth": 375,
+        "width": 390
+    },
+    "light-suppliers-create-1440x900": {
+        "editor": false,
+        "heading": "Tạo Nhà cung cấp",
+        "height": 900,
+        "photos": 0,
+        "rows": 0,
+        "scrollWidth": 1440,
+        "width": 1440
+    },
+    "dark-suppliers-create-390x844": {
+        "editor": false,
+        "heading": "Tạo Nhà cung cấp",
+        "height": 844,
+        "photos": 0,
+        "rows": 0,
+        "scrollWidth": 375,
+        "width": 390
+    },
+    "light-suppliers-edit-1440x900": {
+        "editor": false,
+        "heading": "Sửa Nhà cung cấp",
+        "height": 900,
+        "photos": 0,
+        "rows": 0,
+        "scrollWidth": 1440,
+        "width": 1440
+    },
+    "dark-suppliers-edit-390x844": {
+        "editor": false,
+        "heading": "Sửa Nhà cung cấp",
+        "height": 844,
+        "photos": 0,
+        "rows": 0,
+        "scrollWidth": 375,
+        "width": 390
+    },
+    "light-suppliers-show-1440x900": {
+        "editor": false,
+        "heading": "Nhà vườn Nguyễn Thị Ngọc Phương 1",
+        "height": 900,
+        "photos": 0,
+        "rows": 0,
+        "scrollWidth": 1440,
+        "width": 1440
+    },
+    "dark-suppliers-show-390x844": {
+        "editor": false,
+        "heading": "Nhà vườn Nguyễn Thị Ngọc Phương 1",
+        "height": 844,
+        "photos": 0,
+        "rows": 0,
+        "scrollWidth": 375,
+        "width": 390
+    },
+    "light-customers-index-1440x900": {
+        "editor": false,
+        "heading": "Khách hàng",
+        "height": 900,
+        "photos": 0,
+        "rows": 3,
+        "scrollWidth": 1440,
+        "width": 1440
+    },
+    "dark-customers-index-390x844": {
+        "editor": false,
+        "heading": "Khách hàng",
+        "height": 844,
+        "photos": 0,
+        "rows": 3,
+        "scrollWidth": 375,
+        "width": 390
+    },
+    "light-customers-create-1440x900": {
+        "editor": false,
+        "heading": "Tạo Khách hàng",
+        "height": 900,
+        "photos": 0,
+        "rows": 0,
+        "scrollWidth": 1425,
+        "width": 1440
+    },
+    "dark-customers-create-390x844": {
+        "editor": false,
+        "heading": "Tạo Khách hàng",
+        "height": 844,
+        "photos": 0,
+        "rows": 0,
+        "scrollWidth": 375,
+        "width": 390
+    },
+    "light-customers-edit-1440x900": {
+        "editor": false,
+        "heading": "Sửa Khách hàng",
+        "height": 900,
+        "photos": 0,
+        "rows": 0,
+        "scrollWidth": 1425,
+        "width": 1440
+    },
+    "dark-customers-edit-390x844": {
+        "editor": false,
+        "heading": "Sửa Khách hàng",
+        "height": 844,
+        "photos": 0,
+        "rows": 0,
+        "scrollWidth": 375,
+        "width": 390
+    },
+    "light-customers-show-1440x900": {
+        "editor": false,
+        "heading": "Khách mua Nguyễn Thị Ngọc Phương 1",
+        "height": 900,
+        "photos": 0,
+        "rows": 0,
+        "scrollWidth": 1425,
+        "width": 1440
+    },
+    "dark-customers-show-390x844": {
+        "editor": false,
+        "heading": "Khách mua Nguyễn Thị Ngọc Phương 1",
+        "height": 844,
+        "photos": 0,
+        "rows": 0,
+        "scrollWidth": 375,
+        "width": 390
+    },
+    "light-reasons-index-1440x900": {
+        "editor": false,
+        "heading": "Lý do hao hụt và điều chỉnh",
+        "height": 900,
+        "photos": 0,
+        "rows": 3,
+        "scrollWidth": 1440,
+        "width": 1440
+    },
+    "dark-reasons-index-390x844": {
+        "editor": false,
+        "heading": "Lý do hao hụt và điều chỉnh",
+        "height": 844,
+        "photos": 0,
+        "rows": 3,
+        "scrollWidth": 375,
+        "width": 390
+    },
+    "light-reasons-create-1440x900": {
+        "editor": false,
+        "heading": "Tạo Lý do hao hụt và điều chỉnh",
+        "height": 900,
+        "photos": 0,
+        "rows": 0,
+        "scrollWidth": 1440,
+        "width": 1440
+    },
+    "dark-reasons-create-390x844": {
+        "editor": false,
+        "heading": "Tạo Lý do hao hụt và điều chỉnh",
+        "height": 844,
+        "photos": 0,
+        "rows": 0,
+        "scrollWidth": 375,
+        "width": 390
+    },
+    "light-reasons-edit-1440x900": {
+        "editor": false,
+        "heading": "Sửa Lý do hao hụt và điều chỉnh",
+        "height": 900,
+        "photos": 0,
+        "rows": 0,
+        "scrollWidth": 1440,
+        "width": 1440
+    },
+    "dark-reasons-edit-390x844": {
+        "editor": false,
+        "heading": "Sửa Lý do hao hụt và điều chỉnh",
+        "height": 844,
+        "photos": 0,
+        "rows": 0,
+        "scrollWidth": 375,
+        "width": 390
+    },
+    "light-reasons-show-1440x900": {
+        "editor": false,
+        "heading": "Kiểm tra chất lượng hàng tại sạp 1",
+        "height": 900,
+        "photos": 0,
+        "rows": 0,
+        "scrollWidth": 1440,
+        "width": 1440
+    },
+    "dark-reasons-show-390x844": {
+        "editor": false,
+        "heading": "Kiểm tra chất lượng hàng tại sạp 1",
+        "height": 844,
+        "photos": 0,
+        "rows": 0,
+        "scrollWidth": 375,
+        "width": 390
+    },
+    "light-identity-sites-index-1440x900": {
+        "editor": false,
+        "heading": "Điểm bán",
+        "height": 900,
+        "photos": 0,
+        "rows": 4,
+        "scrollWidth": 1440,
+        "width": 1440
+    },
+    "dark-identity-sites-index-390x844": {
+        "editor": false,
+        "heading": "Điểm bán",
+        "height": 844,
+        "photos": 0,
+        "rows": 4,
+        "scrollWidth": 375,
+        "width": 390
+    },
+    "light-identity-sites-create-1440x900": {
+        "editor": true,
+        "heading": "Điểm bán",
+        "height": 900,
+        "photos": 0,
+        "rows": 4,
+        "scrollWidth": 1440,
+        "width": 1440
+    },
+    "dark-identity-sites-create-390x844": {
+        "editor": true,
+        "heading": "Điểm bán",
+        "height": 844,
+        "photos": 0,
+        "rows": 4,
+        "scrollWidth": 375,
+        "width": 390
+    },
+    "light-identity-sites-edit-1440x900": {
+        "editor": true,
+        "heading": "Điểm bán",
+        "height": 900,
+        "photos": 0,
+        "rows": 4,
+        "scrollWidth": 1440,
+        "width": 1440
+    },
+    "dark-identity-sites-edit-390x844": {
+        "editor": true,
+        "heading": "Điểm bán",
+        "height": 844,
+        "photos": 0,
+        "rows": 4,
+        "scrollWidth": 375,
+        "width": 390
+    },
+    "light-identity-users-index-1440x900": {
+        "editor": false,
+        "heading": "Người dùng",
+        "height": 900,
+        "photos": 0,
+        "rows": 3,
+        "scrollWidth": 1440,
+        "width": 1440
+    },
+    "dark-identity-users-index-390x844": {
+        "editor": false,
+        "heading": "Người dùng",
+        "height": 844,
+        "photos": 0,
+        "rows": 3,
+        "scrollWidth": 375,
+        "width": 390
+    },
+    "light-identity-users-create-1440x900": {
+        "editor": true,
+        "heading": "Người dùng",
+        "height": 900,
+        "photos": 0,
+        "rows": 3,
+        "scrollWidth": 1425,
+        "width": 1440
+    },
+    "dark-identity-users-create-390x844": {
+        "editor": true,
+        "heading": "Người dùng",
+        "height": 844,
+        "photos": 0,
+        "rows": 3,
+        "scrollWidth": 375,
+        "width": 390
+    },
+    "light-identity-users-edit-1440x900": {
+        "editor": true,
+        "heading": "Người dùng",
+        "height": 900,
+        "photos": 0,
+        "rows": 3,
+        "scrollWidth": 1425,
+        "width": 1440
+    },
+    "dark-identity-users-edit-390x844": {
+        "editor": true,
+        "heading": "Người dùng",
+        "height": 844,
+        "photos": 0,
+        "rows": 3,
+        "scrollWidth": 375,
+        "width": 390
+    },
+    "light-identity-roles-index-1440x900": {
+        "editor": false,
+        "heading": "Vai trò và quyền",
+        "height": 900,
+        "photos": 0,
+        "rows": 4,
+        "scrollWidth": 1440,
+        "width": 1440
+    },
+    "dark-identity-roles-index-390x844": {
+        "editor": false,
+        "heading": "Vai trò và quyền",
+        "height": 844,
+        "photos": 0,
+        "rows": 4,
+        "scrollWidth": 375,
+        "width": 390
+    },
+    "light-identity-roles-create-1440x900": {
+        "editor": true,
+        "heading": "Vai trò và quyền",
+        "height": 900,
+        "photos": 0,
+        "rows": 4,
+        "scrollWidth": 1425,
+        "width": 1440
+    },
+    "dark-identity-roles-create-390x844": {
+        "editor": true,
+        "heading": "Vai trò và quyền",
+        "height": 844,
+        "photos": 0,
+        "rows": 4,
+        "scrollWidth": 375,
+        "width": 390
+    },
+    "light-identity-roles-edit-1440x900": {
+        "editor": true,
+        "heading": "Vai trò và quyền",
+        "height": 900,
+        "photos": 0,
+        "rows": 4,
+        "scrollWidth": 1425,
+        "width": 1440
+    },
+    "dark-identity-roles-edit-390x844": {
+        "editor": true,
+        "heading": "Vai trò và quyền",
+        "height": 844,
+        "photos": 0,
+        "rows": 4,
+        "scrollWidth": 375,
+        "width": 390
+    },
+    "light-products-form-768x1024": {
+        "editor": false,
+        "heading": "Tạo Sản phẩm",
+        "height": 1024,
+        "photos": 0,
+        "rows": 0,
+        "scrollWidth": 768,
+        "width": 768
+    },
+    "dark-products-form-1280x720": {
+        "editor": false,
+        "heading": "Tạo Sản phẩm",
+        "height": 720,
+        "photos": 0,
+        "rows": 0,
+        "scrollWidth": 1265,
+        "width": 1280
+    },
+    "light-products-form-1024x768": {
+        "editor": false,
+        "heading": "Tạo Sản phẩm",
+        "height": 768,
+        "photos": 0,
+        "rows": 0,
+        "scrollWidth": 1009,
+        "width": 1024
+    },
+    "light-users-form-768x1024": {
+        "editor": true,
+        "heading": "Người dùng",
+        "height": 1024,
+        "photos": 0,
+        "rows": 3,
+        "scrollWidth": 753,
+        "width": 768
+    },
+    "dark-users-form-1280x720": {
+        "editor": true,
+        "heading": "Người dùng",
+        "height": 720,
+        "photos": 0,
+        "rows": 3,
+        "scrollWidth": 1265,
+        "width": 1280
+    },
+    "light-users-form-1024x768": {
+        "editor": true,
+        "heading": "Người dùng",
+        "height": 768,
+        "photos": 0,
+        "rows": 3,
+        "scrollWidth": 1009,
+        "width": 1024
+    },
+    "light-products-edge-320x640": {
+        "editor": false,
+        "heading": "Rau cải xanh thu hoạch sáng sớm từ nhà vườn Nguyễn Thị Ngọc Phương 1",
+        "height": 640,
+        "photos": 1,
+        "rows": 0,
+        "scrollWidth": 305,
+        "width": 320
+    },
+    "light-users-edge-320x640": {
+        "editor": true,
+        "heading": "Người dùng",
+        "height": 640,
+        "photos": 0,
+        "rows": 3,
+        "scrollWidth": 305,
+        "width": 320
+    },
+    "light-roles-edge-320x640": {
+        "editor": true,
+        "heading": "Vai trò và quyền",
+        "height": 640,
+        "photos": 0,
+        "rows": 4,
+        "scrollWidth": 305,
+        "width": 320
+    },
+    "dark-products-edge-320x640": {
+        "editor": false,
+        "heading": "Rau cải xanh thu hoạch sáng sớm từ nhà vườn Nguyễn Thị Ngọc Phương 1",
+        "height": 640,
+        "photos": 1,
+        "rows": 0,
+        "scrollWidth": 305,
+        "width": 320
+    },
+    "dark-users-edge-320x640": {
+        "editor": true,
+        "heading": "Người dùng",
+        "height": 640,
+        "photos": 0,
+        "rows": 3,
+        "scrollWidth": 305,
+        "width": 320
+    },
+    "dark-roles-edge-320x640": {
+        "editor": true,
+        "heading": "Vai trò và quyền",
+        "height": 640,
+        "photos": 0,
+        "rows": 4,
+        "scrollWidth": 305,
+        "width": 320
+    },
+    "light-products-wide-2560x1440": {
+        "editor": false,
+        "heading": "Sản phẩm",
+        "height": 1440,
+        "photos": 0,
+        "rows": 24,
+        "scrollWidth": 2545,
+        "width": 2560
+    },
+    "light-users-wide-2560x1440": {
+        "editor": false,
+        "heading": "Người dùng",
+        "height": 1440,
+        "photos": 0,
+        "rows": 3,
+        "scrollWidth": 2560,
+        "width": 2560
+    },
+    "identity-duplicate-code-validation": {
+        "editor": true,
+        "heading": "Điểm bán",
+        "height": 844,
+        "photos": 0,
+        "rows": 4,
+        "scrollWidth": 375,
+        "width": 390
+    },
+    "identity-native-save-success": {
+        "editor": false,
+        "heading": "Điểm bán",
+        "height": 844,
+        "photos": 0,
+        "rows": 5,
+        "scrollWidth": 375,
+        "width": 390
+    }
+}

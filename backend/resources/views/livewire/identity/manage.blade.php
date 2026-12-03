@@ -1,55 +1,16 @@
 @php($labels = ['sites' => 'Điểm bán', 'users' => 'Người dùng', 'roles' => 'Vai trò và quyền'])
 <div class="min-w-0 w-full space-y-6" dusk="identity-{{ $kind }}">
-    <header class="flex flex-wrap items-start justify-between gap-4 border-b border-zinc-200 pb-6 dark:border-zinc-800">
-        <div>
-            <p class="mb-2 text-sm text-zinc-500">Cấu hình hệ thống</p>
-            <h1 class="text-2xl font-semibold">{{ $labels[$kind] }}</h1>
-            <p class="mt-2 text-sm text-zinc-500">{{ $kind === 'users' ? 'Mỗi nhân viên dùng tài khoản riêng và chỉ làm việc tại điểm được phân công.' : ($kind === 'roles' ? 'Cấp quyền theo từng hành động. Quyền thao tác tại điểm vẫn cần được phân công.' : 'Quản lý điểm bán và trạng thái hoạt động; tồn đầu và kỳ ca được quản lý riêng.') }}</p>
-        </div>
-        <flux:button variant="primary" wire:click="create" dusk="identity-create">Tạo mới</flux:button>
-    </header>
-    @if($notice)<div role="status" class="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-100">{{ $notice }}</div>@endif
-    @if($failure)<div role="alert" class="rounded-lg border border-red-300 p-3 text-sm text-red-600">{{ $failure }} Nội dung nhập vẫn được giữ để kiểm tra lại.</div>@endif
-    <div class="grid items-start gap-6 {{ $formOpen ? 'xl:grid-cols-[minmax(0,1fr)_26rem]' : '' }}">
-        <section class="min-w-0 space-y-4">
-            <div class="flex flex-wrap gap-3">
-                <label class="min-w-52 flex-1 text-sm">Tìm tên hoặc mã
-                    <input type="search" wire:model.live.debounce.300ms="search" dusk="identity-search" class="mt-1 w-full rounded-md border border-zinc-300 bg-transparent px-3 py-2 dark:border-zinc-700" placeholder="Nhập để tìm...">
-                </label>
-                @if($kind !== 'roles')
-                    <label class="text-sm">Trạng thái
-                        <select wire:model.live="activeFilter" class="mt-1 block rounded-md border border-zinc-300 bg-transparent px-3 py-2 dark:border-zinc-700"><option value="">Tất cả</option><option value="1">Hoạt động</option><option value="0">Ngừng dùng</option></select>
-                    </label>
-                @endif
-            </div>
-            <div class="overflow-x-auto rounded-lg border border-zinc-200 dark:border-zinc-800">
-                <table class="w-full text-left text-sm">
-                    <thead class="bg-zinc-50 text-zinc-500 dark:bg-zinc-950"><tr><th class="p-3">{{ $kind === 'users' ? 'Tài khoản' : 'Mã / tên' }}</th><th class="p-3">{{ $kind === 'users' ? 'Vai trò / điểm bán' : ($kind === 'roles' ? 'Quyền được cấp' : 'Trạng thái') }}</th><th class="p-3"><span class="sr-only">Thao tác</span></th></tr></thead>
-                    <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
-                    @forelse($records as $record)
-                        <tr wire:key="identity-{{ $record->id }}"><td class="p-3"><strong class="font-medium">{{ $record->name }}</strong><div class="mt-1 text-xs text-zinc-500">{{ $kind === 'users' ? $record->username : $record->code }}</div>@if($kind === 'users')<div class="mt-1 text-xs text-zinc-500">{{ $record->email }}</div>@endif</td>
-                            <td class="p-3">
-                                @if($kind === 'users')
-                                    <div>{{ $record->roles->pluck('name')->join(', ') ?: 'Chưa có vai trò' }}</div><div class="mt-1 text-xs text-zinc-500">{{ $record->sites->pluck('code')->join(', ') ?: 'Chưa phân công điểm' }} · {{ $record->is_active ? 'Hoạt động' : 'Đã khóa' }}</div>
-                                @elseif($kind === 'roles')
-                                    {{ $record->permissions->count() }} quyền
-                                @else
-                                    {{ $record->is_active ? 'Hoạt động' : 'Ngừng dùng' }}<div class="mt-1 text-xs text-zinc-500">{{ $record->opening_status === 'READY_TO_OPERATE' ? 'Sẵn sàng vận hành' : 'Chưa hoàn tất tồn đầu' }}</div>
-                                @endif
-                            </td><td class="p-3 text-right"><button type="button" wire:click="edit('{{ $record->id }}')" dusk="identity-edit-{{ $record->id }}" class="font-medium underline underline-offset-4">Chỉnh sửa</button></td>
-                        </tr>
-                    @empty
-                        <tr><td colspan="3" class="p-10 text-center text-zinc-500">Chưa có dữ liệu phù hợp. Thay bộ lọc hoặc tạo mới.</td></tr>
-                    @endforelse
-                    </tbody>
-                </table>
-            </div>
-            {{ $records->links() }}
-        </section>
+    <x-crm.page-header :title="$labels[$kind]" :description="$kind === 'users' ? 'Quản lý tài khoản được cấp quyền truy cập, vai trò và trạng thái hoạt động.' : ($kind === 'roles' ? 'Cấp quyền theo từng hành động. Quyền thao tác tại điểm vẫn cần được phân công.' : 'Quản lý điểm bán và trạng thái hoạt động; tồn đầu và kỳ ca được quản lý riêng.')">
+        <x-slot:context>Cấu hình hệ thống</x-slot:context>
+        <x-slot:actions><flux:button variant="primary" wire:click="create" dusk="identity-create">Tạo mới</flux:button></x-slot:actions>
+    </x-crm.page-header>
+    @if($notice)<x-crm.notice tone="success">{{ $notice }}</x-crm.notice>@endif
+    @if($failure)<x-crm.notice tone="danger">{{ $failure }} Nội dung nhập vẫn được giữ để kiểm tra lại.</x-crm.notice>@endif
+    <div class="crm-identity-workspace {{ $formOpen ? 'has-editor' : '' }}">
         @if($formOpen)
-            <form wire:submit="save" class="space-y-4 rounded-lg border border-zinc-200 p-5 dark:border-zinc-800" dusk="identity-form">
+            <form wire:submit="save" class="crm-section crm-identity-editor space-y-4" dusk="identity-form">
                 <h2 class="text-lg font-semibold">{{ $editingId ? 'Chỉnh sửa' : 'Tạo mới' }} {{ mb_strtolower($labels[$kind]) }}</h2>
-                @if($errors->any())<div role="alert" tabindex="-1" class="text-sm text-red-600">Dữ liệu chưa được lưu. Kiểm tra các trường được đánh dấu.</div>@endif
+                @if($errors->any())<x-crm.notice tone="danger" tabindex="-1">Dữ liệu chưa được lưu. Kiểm tra các trường được đánh dấu.</x-crm.notice>@endif
                 @if($kind !== 'users')<flux:input wire:model="form.code" label="Mã duy nhất" required dusk="identity-code"/>@endif
                 <flux:input wire:model="form.name" label="Tên" required dusk="identity-name"/>
                 @if($kind === 'users')
@@ -75,9 +36,42 @@
                 @endif
                 @if($kind !== 'roles')<label class="flex items-center gap-2 text-sm"><input type="checkbox" wire:model="form.is_active">{{ $kind === 'users' ? 'Cho phép đăng nhập' : 'Đang hoạt động' }}</label>@endif
                 @if($editingId)<p class="text-xs text-zinc-500">Phiên bản đang sửa: {{ $form['version'] ?? '' }}. Quyền bị thu hồi có hiệu lực trên máy chủ.</p>@endif
-                <div class="flex gap-3 border-t border-zinc-200 pt-4 dark:border-zinc-800"><flux:button type="submit" variant="primary" wire:loading.attr="disabled" wire:target="save" dusk="identity-save">Lưu thay đổi</flux:button><flux:button type="button" wire:click="cancel" wire:loading.attr="disabled">Đóng</flux:button></div>
+                <x-crm.form-actions><flux:button type="submit" variant="primary" wire:loading.attr="disabled" wire:target="save" dusk="identity-save">Lưu thay đổi</flux:button><flux:button type="button" wire:click="cancel" wire:loading.attr="disabled">Đóng</flux:button></x-crm.form-actions>
                 <p wire:loading wire:target="save" role="status" class="text-sm text-zinc-500">Đang lưu, vui lòng chờ kết quả...</p>
             </form>
         @endif
+        <section class="crm-identity-list min-w-0 space-y-4">
+            <div class="crm-filter-bar">
+                <label class="min-w-52 flex-1 text-sm">Tìm tên hoặc mã
+                    <input type="search" wire:model.live.debounce.300ms="search" dusk="identity-search" class="mt-1 w-full rounded-md border border-zinc-300 bg-transparent px-3 py-2 dark:border-zinc-700" placeholder="Nhập để tìm...">
+                </label>
+                @if($kind !== 'roles')
+                    <label class="text-sm">Trạng thái
+                        <select wire:model.live="activeFilter" class="mt-1 block w-full rounded-md border border-zinc-300 bg-transparent px-3 py-2 dark:border-zinc-700"><option value="">Tất cả</option><option value="1">Hoạt động</option><option value="0">Ngừng dùng</option></select>
+                    </label>
+                @endif
+            </div>
+            <x-crm.table :label="'Danh sách '.mb_strtolower($labels[$kind])">
+                    <thead><tr><th>{{ $kind === 'users' ? 'Tài khoản' : 'Mã / tên' }}</th><th>{{ $kind === 'users' ? 'Vai trò / điểm bán' : ($kind === 'roles' ? 'Quyền được cấp' : 'Trạng thái') }}</th><th><span class="sr-only">Thao tác</span></th></tr></thead>
+                    <tbody>
+                    @forelse($records as $record)
+                        <tr wire:key="identity-{{ $record->id }}"><td><strong class="font-medium">{{ $record->name }}</strong><div class="mt-1 text-xs text-zinc-500">{{ $kind === 'users' ? $record->username : $record->code }}</div>@if($kind === 'users')<div class="mt-1 text-xs text-zinc-500">{{ $record->email }}</div>@endif</td>
+                            <td>
+                                @if($kind === 'users')
+                                    <div>{{ $record->roles->pluck('name')->join(', ') ?: 'Chưa có vai trò' }}</div><div class="mt-1 text-xs text-zinc-500">{{ $record->sites->pluck('code')->join(', ') ?: 'Chưa phân công điểm' }}</div><div class="mt-2"><x-crm.status-badge :tone="$record->is_active ? 'success' : 'neutral'">{{ $record->is_active ? 'Hoạt động' : 'Đã khóa' }}</x-crm.status-badge></div>
+                                @elseif($kind === 'roles')
+                                    {{ $record->permissions->count() }} quyền
+                                @else
+                                    <x-crm.status-badge :tone="$record->is_active ? 'success' : 'neutral'">{{ $record->is_active ? 'Hoạt động' : 'Ngừng dùng' }}</x-crm.status-badge><div class="mt-1 text-xs text-zinc-500">{{ $record->opening_status === 'READY_TO_OPERATE' ? 'Sẵn sàng vận hành' : 'Chưa hoàn tất tồn đầu' }}</div>
+                                @endif
+                            </td><td class="text-right"><button type="button" wire:click="edit('{{ $record->id }}')" dusk="identity-edit-{{ $record->id }}" class="font-medium underline underline-offset-4">Chỉnh sửa</button></td>
+                        </tr>
+                    @empty
+                        <tr><td colspan="3"><x-crm.empty-state title="Chưa có dữ liệu phù hợp." description="Thay bộ lọc hoặc tạo mới." /></td></tr>
+                    @endforelse
+                    </tbody>
+            </x-crm.table>
+            {{ $records->links() }}
+        </section>
     </div>
 </div>

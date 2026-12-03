@@ -175,10 +175,12 @@ Luồng chính: **UI00→UI01→UI02→UI03**, sau đó lần lượt UI04–UI1
 
 ### UI05 — Danh mục và quản trị
 
-- [ ] **UI05.01** Chung pattern index/form/show cho products, suppliers, customers, reasons; kiểm create/edit, ngừng dùng, trùng mã/điện thoại, ảnh và danh sách liên quan.
-- [ ] **UI05.02** Refactor sites/users/roles trong `identity/manage.blade.php` và các vùng phụ; username, email liên hệ, role, scope và active dễ phân biệt.
+- [x] **UI05.01** Chung pattern index/form/show cho products, suppliers, customers, reasons; kiểm create/edit, ngừng dùng, trùng mã/điện thoại, ảnh và danh sách liên quan.
+- [x] **UI05.02** Refactor sites/users/roles trong `identity/manage.blade.php` và các vùng phụ; username, email liên hệ, role, scope và active dễ phân biệt.
 
 **Gate:** giữ validation và quyền quản trị; không hiển thị giá/ảnh/thông tin liên quan ngoài quyền; tài khoản bị khóa vẫn chặn truy cập như trước.
+
+**Đầu ra UI05:** [Danh mục và quản trị](docs/evidence/UI05-catalog-identity-20261204.md),51 test/364 assertions và66 ảnh đạt local.
 
 ### UI06 — Kho và kiểm kê
 

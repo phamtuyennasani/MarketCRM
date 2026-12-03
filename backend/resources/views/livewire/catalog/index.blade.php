@@ -1,18 +1,16 @@
 <section class="min-w-0 w-full space-y-6" dusk="catalog-index">
-    <header class="flex flex-wrap items-start justify-between gap-4 border-b border-zinc-200 pb-6 dark:border-zinc-800">
-        <div>
-            <flux:heading size="xl" level="1">{{ $kind->label() }}</flux:heading>
-            <flux:text class="mt-2">Danh mục chung toàn hệ thống. Ngừng sử dụng để giữ nguyên lịch sử.</flux:text>
-        </div>
-        @if ($canCreate)
-            <flux:button :href="route('crm.'.$kind->value.'.create')" variant="primary" icon="plus" wire:navigate>Tạo mới</flux:button>
-        @endif
-    </header>
+    <x-crm.page-header :title="$kind->label()" description="Danh mục chung toàn hệ thống. Ngừng sử dụng để giữ nguyên lịch sử.">
+        <x-slot:actions>
+            @if ($canCreate)
+                <flux:button :href="route('crm.'.$kind->value.'.create')" variant="primary" icon="plus" wire:navigate>Tạo mới</flux:button>
+            @endif
+        </x-slot:actions>
+    </x-crm.page-header>
     @if (session('catalog_message'))
-        <p role="status" class="rounded-lg bg-green-50 p-4 text-sm text-green-800 dark:bg-green-950 dark:text-green-200">{{ session('catalog_message') }}</p>
+        <x-crm.notice tone="success">{{ session('catalog_message') }}</x-crm.notice>
     @endif
     @include('livewire.catalog.site-filter')
-    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="crm-filter-bar">
         <flux:input wire:model.live.debounce.300ms="search" label="Tìm kiếm" placeholder="Mã, tên hoặc điện thoại" icon="magnifying-glass" />
         <flux:select wire:model.live="active" label="Trạng thái">
             <option value="all">Tất cả</option><option value="1">Đang sử dụng</option><option value="0">Ngừng sử dụng</option>
@@ -32,27 +30,25 @@
         @endif
     </div>
     <p wire:loading.delay role="status" class="text-sm text-zinc-500">Đang tải danh mục…</p>
-    <div class="overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-800">
-        <table class="w-full text-left text-sm">
-            <thead class="bg-zinc-50 text-zinc-600 dark:bg-zinc-900 dark:text-zinc-300"><tr>
-                <th class="px-4 py-3 font-medium">Mã</th><th class="px-4 py-3 font-medium">Tên</th>
-                <th class="px-4 py-3 font-medium">{{ in_array($kind->value, ['suppliers', 'customers']) ? 'Điện thoại' : ($kind->value === 'products' ? 'Nhóm / đơn vị' : 'Loại') }}</th>
-                <th class="px-4 py-3 font-medium">Trạng thái</th><th class="px-4 py-3"><span class="sr-only">Thao tác</span></th>
+    <x-crm.table label="Danh sách danh mục">
+            <thead><tr>
+                <th>Mã</th><th>Tên</th>
+                <th>{{ in_array($kind->value, ['suppliers', 'customers']) ? 'Điện thoại' : ($kind->value === 'products' ? 'Nhóm / đơn vị' : 'Loại') }}</th>
+                <th>Trạng thái</th><th><span class="sr-only">Thao tác</span></th>
             </tr></thead>
-            <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+            <tbody>
                 @forelse ($rows as $entry)
                     <tr wire:key="{{ $entry['id'] }}">
-                        <td class="whitespace-nowrap px-4 py-4 font-mono">{{ $entry['code'] }}</td>
-                        <td class="px-4 py-4"><a class="font-medium underline underline-offset-4" href="{{ route('crm.'.$kind->value.'.show', array_filter(['id' => $entry['id'], 'site_id' => $siteFilter])) }}" wire:navigate>{{ $entry['name'] }}</a></td>
-                        <td class="px-4 py-4">@if (in_array($kind->value, ['suppliers', 'customers'])){{ $entry['phone'] ?: '—' }}@elseif ($kind->value === 'products'){{ $entry['category'] ?: 'Chưa phân nhóm' }} / kg tịnh @else{{ $entry['type'] === 'WASTE' ? 'Hao hụt' : 'Điều chỉnh' }}@endif</td>
-                        <td class="whitespace-nowrap px-4 py-4"><flux:badge :color="$entry['is_active'] ? 'green' : 'zinc'" size="sm">{{ $entry['is_active'] ? 'Đang sử dụng' : 'Ngừng sử dụng' }}</flux:badge></td>
-                        <td class="px-4 py-4 text-right">@if ($canManage)<flux:button :href="route('crm.'.$kind->value.'.edit', ['id' => $entry['id']])" dusk="catalog-edit" size="sm" variant="ghost" wire:navigate>Sửa / ngừng dùng</flux:button>@endif</td>
+                        <td class="whitespace-nowrap font-mono">{{ $entry['code'] }}</td>
+                        <td><a class="font-medium underline underline-offset-4" href="{{ route('crm.'.$kind->value.'.show', array_filter(['id' => $entry['id'], 'site_id' => $siteFilter])) }}" wire:navigate>{{ $entry['name'] }}</a></td>
+                        <td>@if (in_array($kind->value, ['suppliers', 'customers'])){{ $entry['phone'] ?: '—' }}@elseif ($kind->value === 'products'){{ $entry['category'] ?: 'Chưa phân nhóm' }} / kg tịnh @else{{ $entry['type'] === 'WASTE' ? 'Hao hụt' : 'Điều chỉnh' }}@endif</td>
+                        <td class="whitespace-nowrap"><x-crm.status-badge :tone="$entry['is_active'] ? 'success' : 'neutral'">{{ $entry['is_active'] ? 'Đang sử dụng' : 'Ngừng sử dụng' }}</x-crm.status-badge></td>
+                        <td class="text-right">@if ($canManage)<flux:button :href="route('crm.'.$kind->value.'.edit', ['id' => $entry['id']])" dusk="catalog-edit" size="sm" variant="ghost" wire:navigate>Sửa / ngừng dùng</flux:button>@endif</td>
                     </tr>
                 @empty
-                    <tr><td colspan="5" class="px-6 py-14 text-center text-zinc-500">Không có danh mục phù hợp. Hãy đổi bộ lọc{{ $canCreate ? ' hoặc tạo mới' : '' }}.</td></tr>
+                    <tr><td colspan="5"><x-crm.empty-state title="Không có danh mục phù hợp." :description="'Hãy đổi bộ lọc'.($canCreate ? ' hoặc tạo mới' : '').'.'" icon="squares-2x2" /></td></tr>
                 @endforelse
             </tbody>
-        </table>
-    </div>
+    </x-crm.table>
     {{ $rows->links() }}
 </section>
