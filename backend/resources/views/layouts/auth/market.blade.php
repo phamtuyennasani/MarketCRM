@@ -18,15 +18,9 @@
                 </div>
 
                 <div class="market-auth-illustration">
-                    <img src="{{ asset('images/auth/market-stall.webp') }}" width="1536" height="1024"
+                    <img src="{{ asset('images/auth/market-stall.webp') }}" width="1200" height="800"
                         alt="Quầy hàng ở chợ với mái hiên xanh, rau củ và sổ ghi chép" fetchpriority="high">
                 </div>
-
-                <ul class="market-auth-features" aria-label="Công việc tại sạp">
-                    <li><flux:icon.archive-box variant="outline" aria-hidden="true" /><span>Theo dõi hàng hóa</span></li>
-                    <li><flux:icon.users variant="outline" aria-hidden="true" /><span>Ghi nhớ công nợ</span></li>
-                    <li><flux:icon.banknotes variant="outline" aria-hidden="true" /><span>Nắm rõ thu chi</span></li>
-                </ul>
             </section>
 
             <section class="market-auth-access" aria-label="Đăng nhập tài khoản">

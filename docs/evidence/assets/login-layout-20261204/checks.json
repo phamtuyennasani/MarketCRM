@@ -1,0 +1,148 @@
+{
+    "ultrawide": {
+        "brandVisible": true,
+        "buttonBottom": 895.40625,
+        "buttonHeight": 52,
+        "height": 1440,
+        "illustrationVisible": true,
+        "imageLoaded": true,
+        "labels": [
+            "Tên đăng nhập",
+            "Mật khẩu",
+            "Ghi nhớ đăng nhập"
+        ],
+        "scrollHeight": 1440,
+        "scrollWidth": 2560,
+        "title": "Đăng nhập - MarketCRM",
+        "width": 2560,
+        "formWidth": 420,
+        "artWidth": 1191.21875,
+        "storyWidth": 1311.21875
+    },
+    "desktop": {
+        "brandVisible": true,
+        "buttonBottom": 625.40625,
+        "buttonHeight": 52,
+        "height": 900,
+        "illustrationVisible": true,
+        "imageLoaded": true,
+        "labels": [
+            "Tên đăng nhập",
+            "Mật khẩu",
+            "Ghi nhớ đăng nhập"
+        ],
+        "scrollHeight": 900,
+        "scrollWidth": 1440,
+        "title": "Đăng nhập - MarketCRM",
+        "width": 1440,
+        "formWidth": 420,
+        "artWidth": 633.546875,
+        "storyWidth": 737.546875
+    },
+    "laptop": {
+        "brandVisible": true,
+        "buttonBottom": 514.953125,
+        "buttonHeight": 52,
+        "height": 720,
+        "illustrationVisible": true,
+        "imageLoaded": true,
+        "labels": [
+            "Tên đăng nhập",
+            "Mật khẩu",
+            "Ghi nhớ đăng nhập"
+        ],
+        "scrollHeight": 720,
+        "scrollWidth": 1280,
+        "title": "Đăng nhập - MarketCRM",
+        "width": 1280,
+        "formWidth": 420,
+        "artWidth": 529.359375,
+        "storyWidth": 655.609375
+    },
+    "tablet-landscape": {
+        "brandVisible": true,
+        "buttonBottom": 535.65625,
+        "buttonHeight": 52,
+        "height": 768,
+        "illustrationVisible": true,
+        "imageLoaded": true,
+        "labels": [
+            "Tên đăng nhập",
+            "Mật khẩu",
+            "Ghi nhớ đăng nhập"
+        ],
+        "scrollHeight": 768,
+        "scrollWidth": 1024,
+        "title": "Đăng nhập - MarketCRM",
+        "width": 1024,
+        "formWidth": 420,
+        "artWidth": 492.484375,
+        "storyWidth": 524.484375
+    },
+    "tablet": {
+        "brandVisible": true,
+        "buttonBottom": 693.65625,
+        "buttonHeight": 52,
+        "height": 1024,
+        "illustrationVisible": false,
+        "imageLoaded": true,
+        "labels": [
+            "Tên đăng nhập",
+            "Mật khẩu",
+            "Ghi nhớ đăng nhập"
+        ],
+        "scrollHeight": 1024,
+        "scrollWidth": 768,
+        "title": "Đăng nhập - MarketCRM",
+        "width": 768,
+        "formWidth": 420
+    },
+    "mobile": {
+        "brandVisible": true,
+        "buttonBottom": 603.65625,
+        "buttonHeight": 52,
+        "height": 844,
+        "illustrationVisible": false,
+        "imageLoaded": true,
+        "labels": [
+            "Tên đăng nhập",
+            "Mật khẩu",
+            "Ghi nhớ đăng nhập"
+        ],
+        "scrollHeight": 844,
+        "scrollWidth": 390,
+        "title": "Đăng nhập - MarketCRM",
+        "width": 390,
+        "formWidth": 342
+    },
+    "small-mobile": {
+        "brandVisible": true,
+        "buttonBottom": 555,
+        "buttonHeight": 52,
+        "height": 640,
+        "illustrationVisible": false,
+        "imageLoaded": true,
+        "labels": [
+            "Tên đăng nhập",
+            "Mật khẩu",
+            "Ghi nhớ đăng nhập"
+        ],
+        "scrollHeight": 766,
+        "scrollWidth": 305,
+        "title": "Đăng nhập - MarketCRM",
+        "width": 320,
+        "formWidth": 265
+    },
+    "light_button_contrast": 7.357170701520237,
+    "dark": {
+        "background": "rgb(21, 35, 29)",
+        "foreground": "rgb(237, 244, 237)"
+    },
+    "dark_button_contrast": 9.765926019801721,
+    "interactions": {
+        "keyboard_order": true,
+        "password_reveal_hide": true,
+        "remember_toggle": true,
+        "password_reset_navigation": true
+    }
+}

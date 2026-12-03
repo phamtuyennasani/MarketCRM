@@ -77,15 +77,12 @@
 .market-auth-intro h2 { margin: 0; font-size: clamp(40px, 3.8vw, 60px); line-height: 1.14; letter-spacing: -2px; font-weight: 650; }
 .market-auth-intro > p:last-child { margin: 22px 0 0; font-size: 17px; line-height: 1.7; color: var(--auth-muted); }
 
-.market-auth-illustration { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 160px; margin: 12px -20px 4px; }
-.market-auth-illustration img { display: block; width: 100%; height: auto; max-height: 320px; object-fit: contain; mix-blend-mode: multiply; }
+.market-auth-illustration { position: relative; flex: 1; min-height: 220px; margin: 20px -20px 0; }
+.market-auth-illustration img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
 .dark .market-auth-illustration img { mix-blend-mode: normal; opacity: 0.88; }
-.market-auth-features { display: flex; justify-content: space-between; gap: 16px; padding: 24px 0 0; margin: 0; list-style: none; border-top: 1px solid var(--auth-line); }
-.market-auth-features li { display: flex; flex-direction: column; align-items: flex-start; gap: 9px; font-size: 12px; font-weight: 500; color: var(--auth-muted); }
-.market-auth-features svg { width: 21px; height: 21px; color: var(--auth-accent); }
 
 .market-auth-access { display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 72px 48px 32px; position: relative; }
-.market-auth-form-wrap { width: 100%; margin-block: auto; padding-block: 42px; }
+.market-auth-form-wrap { width: min(100%, 420px); margin-block: auto; padding-block: 42px; }
 .market-login-heading { margin-bottom: 36px; }
 .market-login-heading h1 { margin: 0; font-size: clamp(28px, 2.6vw, 34px); line-height: 1.25; letter-spacing: -1px; font-weight: 650; }
 .market-login-heading p { margin-top: 12px; color: var(--auth-muted); font-size: 15px; line-height: 1.6; }
@@ -111,7 +108,7 @@
 .market-login-help { display: flex; align-items: flex-start; gap: 10px; margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--auth-line); color: var(--auth-muted); }
 .market-login-help svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px; }
 .market-login-help p { margin: 0; font-size: 13px; line-height: 1.75; }
-.market-auth-privacy { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; font-size: 12px; line-height: 1.6; color: var(--auth-muted); }
+.market-auth-privacy { display: flex; align-items: center; justify-content: center; gap: 8px; width: min(100%, 420px); font-size: 12px; line-height: 1.6; color: var(--auth-muted); }
 .market-auth-privacy svg { width: 15px; height: 15px; flex-shrink: 0; }
 .market-auth :is(a, button, ui-checkbox):focus-visible { outline: 2px solid var(--auth-accent); outline-offset: 4px; }
 
@@ -119,14 +116,14 @@
     .market-auth-story { padding-block: 28px 24px; }
     .market-auth-intro { margin-top: 32px; }
     .market-auth-intro h2 { font-size: 44px; }
-    .market-auth-illustration img { max-height: 210px; }
-    .market-auth-features { padding-top: 18px; }
+    .market-auth-illustration { min-height: 180px; margin-top: 16px; }
+    .market-auth-access { padding-top: 32px; }
+    .market-auth-form-wrap { padding-block: 32px; }
 }
 
 @media (max-width: 1100px) and (min-width: 901px) {
     .market-auth-story { padding-inline: 36px; }
     .market-auth-access { padding-inline: 32px; }
-    .market-auth-features { gap: 8px; }
 }
 
 @media (max-width: 900px) {
@@ -135,7 +132,7 @@
     .market-auth-brand { width: 100%; align-self: center; }
     .market-auth-brand-mark { width: 44px; height: 44px; }
     .market-auth-brand-name { font-size: 21px; }
-    .market-auth-intro, .market-auth-illustration, .market-auth-features { display: none; }
+    .market-auth-intro, .market-auth-illustration { display: none; }
     .market-auth-access { padding: 0 24px 24px; }
     .market-auth-form-wrap { padding-block: 36px 48px; }
     .market-login-heading { margin-bottom: 32px; }

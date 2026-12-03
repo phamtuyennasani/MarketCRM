@@ -24,3 +24,17 @@ Môi trường kiểm tra dùng database và tài khoản MySQL thử riêng, c�
 ## Tài nguyên minh họa
 
 Ảnh tạo bằng công cụ `image_gen` tích hợp, lưu bản dùng trong project tại `backend/public/images/auth/market-stall.webp`. Prompt gốc: minh họa gouache quầy chợ Việt Nam gọn gàng, mái hiên sọc xanh/trắng, giỏ rau củ, cân và sổ ghi chép; xanh lá/sage, nền sáng, không người, không chữ/logo/watermark. Bản chỉnh sửa yêu cầu xóa nền giấy, giữ nguyên quầy hàng và các chi tiết, tạo alpha trong suốt cả khoảng trống dưới mái hiên. Ảnh WebP giữ alpha; dùng `mix-blend-mode: multiply` ở theme sáng, alpha compositing ở theme tối để không lộ khung nền chữ nhật.
+
+## Điều chỉnh kích thước theo ảnh phản hồi, 04/12/2026
+
+Sau commit `6e2a438`, người dùng yêu cầu form nhỏ lại, minh họa lớn tương xứng và bỏ ba mục bên dưới ảnh. Trang vẫn dùng hết chiều rộng; riêng form và dòng quyền truy cập dùng `width: min(100%, 420px)` để vừa gọn trên desktop, vừa co theo điện thoại. Xóa toàn bộ markup/CSS của ba mục tính năng. Ảnh giữ asset trong suốt hiện hành, bỏ giới hạn chiều cao210/320px; `object-fit: contain` trong phần trống còn lại giúp ảnh tăng theo màn hình và không đè tiêu đề. Kích thước nội tại sửa đúng1200×800.
+
+Kiểm tra sau điều chỉnh:
+
+- Build và Pint cho layout Blade: PASS.
+- WebDriver7 viewport từ320×640 tới2560×1440: PASS. Form desktop/tablet420px; điện thoại không tràn ngang. Desktop/laptop từ1024×768 và1280×720 trở lên nằm trọn viewport.
+- Minh họa chiếm ít nhất65% chiều rộng phần giới thiệu trên desktop, giữ tỷ lệ; không còn `.market-auth-features` trong DOM.
+- Tab username→password, hiện/ẩn mật khẩu, checkbox ghi nhớ và điều hướng khôi phục: PASS. Nút đăng nhập vẫn cao52px, không xuống dòng, hiển thị ngay trong viewport đầu.
+- Theme sáng/tối và ảnh desktop/laptop/mobile đã xem trực tiếp. [Kết quả đo](assets/login-layout-20261204/checks.json), [desktop](assets/login-layout-20261204/desktop.png), [màn hình lớn](assets/login-layout-20261204/ultrawide.png), [laptop](assets/login-layout-20261204/laptop.png), [điện thoại](assets/login-layout-20261204/mobile.png), [theme tối](assets/login-layout-20261204/desktop-dark.png).
+
+Runner giao diện dùng SQLite `:memory:`, session/cache file riêng và không gửi POST đăng nhập; không kết nối database MySQL ứng dụng. Không chạy lại các test xác thực13/3 ca ở phần trước vì lần này chỉ đổi CSS và bỏ nội dung trình bày. Database ứng dụng không thay đổi, không backup SQL.
