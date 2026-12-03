@@ -184,10 +184,12 @@ Luồng chính: **UI00→UI01→UI02→UI03**, sau đó lần lượt UI04–UI1
 
 ### UI06 — Kho và kiểm kê
 
-- [ ] **UI06.01** Tồn đầu create/edit/show, tồn trong quyền xem, tồn toàn chợ, chi tiết lô và lịch sử nhập/xuất.
-- [ ] **UI06.02** HOLD/giải tỏa, hao hụt, kiểm kê và chứng từ liên quan; giữ ảnh, số kg, chênh lệch và yêu cầu lý do.
+- [x] **UI06.01** Tồn đầu create/edit/show, tồn trong quyền xem, tồn toàn chợ, chi tiết lô và lịch sử nhập/xuất.
+- [x] **UI06.02** HOLD/giải tỏa, hao hụt, kiểm kê và chứng từ liên quan; giữ ảnh, số kg, chênh lệch và yêu cầu lý do.
 
 **Gate:** phân biệt bán được/tạm giữ/đang chuyển; chuyển tab/mốc lọc không làm mất ngữ cảnh; chốt/kiểm kê giữ các chặn ca và dữ liệu đã xác nhận.
+
+**Đầu ra UI06:** [Kho và kiểm kê](docs/evidence/UI06-inventory-20261204.md),52 test/792 assertions,41 ảnh ma trận và6 ảnh luồng native đạt local.
 
 ### UI07 — Nhập hàng và giá nhập
 

@@ -1,0 +1,243 @@
+{
+  "feature": {
+    "junit": "backend/storage/logs/crm-ui-focused-inventory-feature-20261204-junit.xml",
+    "classname_prefix": "",
+    "tests": 46,
+    "assertions": 479,
+    "failures": [],
+    "skipped": 0,
+    "passed": 46,
+    "cases": [
+      {
+        "id": "Tests.Feature.Core.Inventory.UiTest::test_zero_opening_saves_draft_then_requires_explicit_separate_post_confirmation",
+        "assertions": 10
+      },
+      {
+        "id": "Tests.Feature.Core.Inventory.UiTest::test_draft_edit_uses_product_labels_and_derives_fifo_flag_without_sending_server_fields",
+        "assertions": 8
+      },
+      {
+        "id": "Tests.Feature.Core.Inventory.UiTest::test_stale_version_keeps_form_and_request_key_for_review_without_auto_posting",
+        "assertions": 4
+      },
+      {
+        "id": "Tests.Feature.Core.Inventory.UiTest::test_shared_lot_picker_uses_codes_and_products_from_all_authorized_origins_without_prices",
+        "assertions": 10
+      },
+      {
+        "id": "Tests.Feature.Core.Inventory.UiTest::test_hidden_price_or_due_date_draft_cannot_be_opened_for_edit_and_no_price_is_in_html",
+        "assertions": 4
+      },
+      {
+        "id": "Tests.Feature.Core.Inventory.UiTest::test_stock_ui_local_time_validation_retains_invalid_and_future_filter_values",
+        "assertions": 6
+      },
+      {
+        "id": "Tests.Feature.Core.Inventory.UiTest::test_market_only_account_reads_the_limited_crm_projection_and_revocation_applies_on_refresh",
+        "assertions": 11
+      },
+      {
+        "id": "Tests.Feature.Core.Inventory.AuthorizedReadSitesTest::test_inventory_lists_ignore_operating_context_and_filter_authorized_history_without_writes",
+        "assertions": 42
+      },
+      {
+        "id": "Tests.Feature.Core.Inventory.AuthorizedReadSitesTest::test_each_explicit_unassigned_inventory_filter_is_forbidden_and_grants_are_rechecked",
+        "assertions": 7
+      },
+      {
+        "id": "Tests.Feature.Core.Inventory.AuthorizedReadSitesTest::test_stock_pagination_spans_the_authorized_union_and_resets_when_filter_changes",
+        "assertions": 3
+      },
+      {
+        "id": "Tests.Feature.Core.Inventory.AuthorizedReadSitesTest::test_count_read_filter_never_retargets_the_prepared_write",
+        "assertions": 7
+      },
+      {
+        "id": "Tests.Feature.Core.Inventory.LotReadSitesTest::test_direct_lot_detail_resolves_only_authorized_related_site_ignoring_operating_context_and_redacts_prices",
+        "assertions": 12
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.UiTest::test_begin_is_separately_confirmed_and_pauses_the_shift_without_changing_stock",
+        "assertions": 12
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.UiTest::test_save_submit_and_approve_do_not_post_until_explicit_close_creates_one_report",
+        "assertions": 24
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.UiTest::test_stale_begin_clears_confirmation_before_the_operator_explicitly_reads_the_shift_again",
+        "assertions": 14
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.UiTest::test_null_actual_is_preserved_while_zero_is_a_completed_count_and_known_validation_unlocks",
+        "assertions": 11
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.UiTest::test_stale_save_preserves_entered_values_and_requires_explicit_reload_before_using_new_version",
+        "assertions": 9
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.UiTest::test_dirty_count_cannot_be_submitted_and_submitted_reason_labels_are_visible_for_review",
+        "assertions": 5
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.UiTest::test_unknown_close_outcome_preserves_exact_payload_and_key_until_lookup_or_retry_resolves",
+        "assertions": 15
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.UiTest::test_lost_committed_close_response_is_lookupable_after_write_permission_is_removed",
+        "assertions": 4
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.UiTest::test_pending_count_cannot_rotate_key_or_reload_input_before_outcome_is_known",
+        "assertions": 7
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.UiTest::test_readback_failure_after_save_commit_preserves_key_and_payload_until_lookup_recovers",
+        "assertions": 13
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.UiTest::test_waste_form_uses_lot_and_reason_names_and_unlocks_after_known_quantity_validation",
+        "assertions": 19
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.UiTest::test_condition_form_has_separate_review_and_preserves_total_quantity",
+        "assertions": 7
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.UiTest::test_stock_reader_cannot_gain_count_approval_or_sales_amounts_from_the_ui",
+        "assertions": 7
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.InventoryImagesTest::test_private_upload_replays_once_and_each_api_and_web_route_enforces_its_own_purpose with data set #0",
+        "assertions": 28
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.InventoryImagesTest::test_private_upload_replays_once_and_each_api_and_web_route_enforces_its_own_purpose with data set #1",
+        "assertions": 28
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.InventoryImagesTest::test_private_upload_replays_once_and_each_api_and_web_route_enforces_its_own_purpose with data set #2",
+        "assertions": 28
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.InventoryImagesTest::test_linked_images_use_current_document_read_acl_instead_of_upload_ownership with data set #0",
+        "assertions": 5
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.InventoryImagesTest::test_linked_images_use_current_document_read_acl_instead_of_upload_ownership with data set #1",
+        "assertions": 5
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.InventoryImagesTest::test_linked_images_use_current_document_read_acl_instead_of_upload_ownership with data set #2",
+        "assertions": 5
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.InventoryImagesTest::test_unlinked_image_requires_current_owner_create_permission_and_active_site",
+        "assertions": 4
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.InventoryImagesTest::test_claim_is_transactional_and_same_source_can_be_retained_by_another_authorized_editor",
+        "assertions": 7
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.InventoryImagesTest::test_an_image_cannot_be_claimed_by_another_owner_site_purpose_or_second_document",
+        "assertions": 4
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.InventoryImagesTest::test_upload_replay_after_binding_checks_read_permission_without_requiring_write_again",
+        "assertions": 3
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.InventoryImagesTest::test_invalid_bytes_dimensions_client_storage_metadata_and_key_conflicts_leave_no_file_or_claim",
+        "assertions": 15
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.InventoryImagesTest::test_corrupt_binding_manifest_and_storage_paths_do_not_open_a_private_file",
+        "assertions": 3
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.InventoryImagesTest::test_failed_persistence_rolls_back_claim_audit_and_file",
+        "assertions": 5
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.HistoricalLotsTest::test_exhausted_previous_shift_lot_is_excluded_from_the_next_count_and_cost_snapshot_but_unexpected_positive_stock_is_rejected",
+        "assertions": 15
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.TransferObservationsTest::test_physical_21_with_known_20_and_observed_1_closes_at_20_without_phantom_adjustment_and_freezes_the_observation",
+        "assertions": 16
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.TransferObservationsTest::test_actual_only_legacy_input_and_a_phantom_positive_adjustment_are_rejected_atomically",
+        "assertions": 9
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.TransferObservationsTest::test_draft_can_keep_incomplete_physical_count_but_submit_requires_raw_quantity_and_separation_confirmation",
+        "assertions": 4
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.TransferObservationsTest::test_observation_only_lot_is_in_the_count_at_book_zero_and_is_fully_excluded_from_recorded_stock",
+        "assertions": 6
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.TransferObservationsTest::test_changed_observation_source_or_frozen_exclusion_requires_a_new_count_instead_of_silent_recalculation",
+        "assertions": 3
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.TransferObservationsTest::test_approval_fingerprint_covers_physical_inputs_and_the_close_rechecks_them",
+        "assertions": 4
+      },
+      {
+        "id": "Tests.Feature.Core.StockCounts.TransferObservationsTest::test_api_and_livewire_show_physical_exclusion_but_hide_transfer_source_ids_without_current_permission",
+        "assertions": 11
+      }
+    ]
+  },
+  "browser": {
+    "junit": "backend/storage/logs/crm-ui-targeted-inventory-browser-20261204-junit.xml",
+    "classname_prefix": "Tests.Browser.Core",
+    "tests": 5,
+    "assertions": 222,
+    "failures": [],
+    "skipped": 0,
+    "passed": 5,
+    "cases": [
+      {
+        "id": "Tests.Browser.Core.OpeningAndShiftTest::test_web03_zero_opening_gates_shift_and_cancelled_site_change_keeps_draft",
+        "assertions": 26
+      },
+      {
+        "id": "Tests.Browser.Core.OpeningAndShiftTest::test_web03_nonzero_opening_is_read_back_as_stock_and_ledger_in_the_browser",
+        "assertions": 17
+      },
+      {
+        "id": "Tests.Browser.Core.CountAndReturnTest::test_partial_web06_native_hold_cancel_and_new_approved_count_close_from_27_to_26",
+        "assertions": 110
+      },
+      {
+        "id": "Tests.Browser.Core.CountAndReturnTest::test_partial_web06_close_response_loss_retries_same_key_after_real_commit_without_duplicate_posting",
+        "assertions": 61
+      },
+      {
+        "id": "Tests.Browser.Core.BootstrapTest::test_user_can_login_view_crm_and_logout_on_desktop_and_tablet",
+        "assertions": 8
+      }
+    ]
+  },
+  "visual": {
+    "junit": "backend/storage/logs/crm-ui-targeted-inventory-visual-20261204-junit.xml",
+    "classname_prefix": "",
+    "tests": 1,
+    "assertions": 91,
+    "failures": [],
+    "skipped": 0,
+    "passed": 1,
+    "cases": [
+      {
+        "id": "Tests.Browser.Design.InventoryUiCaptureTest::test_inventory_screens_in_both_themes_and_small_viewports",
+        "assertions": 91
+      }
+    ]
+  }
+}

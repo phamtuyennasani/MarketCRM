@@ -1,0 +1,289 @@
+{
+    "light-stock-1440x900": {
+        "heading": "Tồn kho trong quyền xem",
+        "height": 900,
+        "rows": 2,
+        "scrollWidth": 1440,
+        "width": 1440
+    },
+    "dark-stock-390x844": {
+        "heading": "Tồn kho trong quyền xem",
+        "height": 844,
+        "rows": 2,
+        "scrollWidth": 375,
+        "width": 390
+    },
+    "light-market-1440x900": {
+        "heading": "Tra cứu kho toàn chợ",
+        "height": 900,
+        "rows": 0,
+        "scrollWidth": 1440,
+        "width": 1440
+    },
+    "dark-market-390x844": {
+        "heading": "Tra cứu kho toàn chợ",
+        "height": 844,
+        "rows": 0,
+        "scrollWidth": 390,
+        "width": 390
+    },
+    "light-lot-1440x900": {
+        "heading": "Lô WEB-COUNT-LOT",
+        "height": 900,
+        "rows": 4,
+        "scrollWidth": 1425,
+        "width": 1440
+    },
+    "dark-lot-390x844": {
+        "heading": "Lô WEB-COUNT-LOT",
+        "height": 844,
+        "rows": 4,
+        "scrollWidth": 375,
+        "width": 390
+    },
+    "light-opening-index-1440x900": {
+        "heading": "Tồn đầu",
+        "height": 900,
+        "rows": 2,
+        "scrollWidth": 1440,
+        "width": 1440
+    },
+    "dark-opening-index-390x844": {
+        "heading": "Tồn đầu",
+        "height": 844,
+        "rows": 2,
+        "scrollWidth": 375,
+        "width": 390
+    },
+    "light-opening-create-1440x900": {
+        "heading": "Nhập tồn đầu",
+        "height": 900,
+        "rows": 0,
+        "scrollWidth": 1425,
+        "width": 1440
+    },
+    "dark-opening-create-390x844": {
+        "heading": "Nhập tồn đầu",
+        "height": 844,
+        "rows": 0,
+        "scrollWidth": 375,
+        "width": 390
+    },
+    "light-opening-edit-1440x900": {
+        "heading": "Sửa nháp tồn đầu",
+        "height": 900,
+        "rows": 0,
+        "scrollWidth": 1425,
+        "width": 1440
+    },
+    "dark-opening-edit-390x844": {
+        "heading": "Sửa nháp tồn đầu",
+        "height": 844,
+        "rows": 0,
+        "scrollWidth": 375,
+        "width": 390
+    },
+    "light-opening-posted-1440x900": {
+        "heading": "WEB-COUNT-OPENING",
+        "height": 900,
+        "rows": 1,
+        "scrollWidth": 1440,
+        "width": 1440
+    },
+    "dark-opening-posted-390x844": {
+        "heading": "WEB-COUNT-OPENING",
+        "height": 844,
+        "rows": 1,
+        "scrollWidth": 375,
+        "width": 390
+    },
+    "light-opening-draft-1440x900": {
+        "heading": "UI06-DRAFT",
+        "height": 900,
+        "rows": 1,
+        "scrollWidth": 1440,
+        "width": 1440
+    },
+    "dark-opening-draft-390x844": {
+        "heading": "UI06-DRAFT",
+        "height": 844,
+        "rows": 1,
+        "scrollWidth": 375,
+        "width": 390
+    },
+    "light-condition-index-1440x900": {
+        "heading": "Tạm giữ và giải tỏa",
+        "height": 900,
+        "rows": 1,
+        "scrollWidth": 1440,
+        "width": 1440
+    },
+    "dark-condition-index-390x844": {
+        "heading": "Tạm giữ và giải tỏa",
+        "height": 844,
+        "rows": 1,
+        "scrollWidth": 375,
+        "width": 390
+    },
+    "light-condition-create-1440x900": {
+        "heading": "Tạm giữ hoặc giải tỏa hàng",
+        "height": 900,
+        "rows": 0,
+        "scrollWidth": 1425,
+        "width": 1440
+    },
+    "dark-condition-create-390x844": {
+        "heading": "Tạm giữ hoặc giải tỏa hàng",
+        "height": 844,
+        "rows": 0,
+        "scrollWidth": 375,
+        "width": 390
+    },
+    "light-condition-show-1440x900": {
+        "heading": "UI06-HOLD",
+        "height": 900,
+        "rows": 1,
+        "scrollWidth": 1440,
+        "width": 1440
+    },
+    "dark-condition-show-390x844": {
+        "heading": "UI06-HOLD",
+        "height": 844,
+        "rows": 1,
+        "scrollWidth": 375,
+        "width": 390
+    },
+    "light-waste-index-1440x900": {
+        "heading": "Hao hụt tại điểm",
+        "height": 900,
+        "rows": 1,
+        "scrollWidth": 1440,
+        "width": 1440
+    },
+    "dark-waste-index-390x844": {
+        "heading": "Hao hụt tại điểm",
+        "height": 844,
+        "rows": 1,
+        "scrollWidth": 375,
+        "width": 390
+    },
+    "light-waste-create-1440x900": {
+        "heading": "Ghi hao hụt tại điểm",
+        "height": 900,
+        "rows": 0,
+        "scrollWidth": 1425,
+        "width": 1440
+    },
+    "dark-waste-create-390x844": {
+        "heading": "Ghi hao hụt tại điểm",
+        "height": 844,
+        "rows": 0,
+        "scrollWidth": 375,
+        "width": 390
+    },
+    "light-waste-show-1440x900": {
+        "heading": "UI06-WASTE",
+        "height": 900,
+        "rows": 1,
+        "scrollWidth": 1440,
+        "width": 1440
+    },
+    "dark-waste-show-390x844": {
+        "heading": "UI06-WASTE",
+        "height": 844,
+        "rows": 1,
+        "scrollWidth": 390,
+        "width": 390
+    },
+    "light-counts-index-1440x900": {
+        "heading": "Kiểm kê và chốt kho",
+        "height": 900,
+        "rows": 1,
+        "scrollWidth": 1440,
+        "width": 1440
+    },
+    "dark-counts-index-390x844": {
+        "heading": "Kiểm kê và chốt kho",
+        "height": 844,
+        "rows": 1,
+        "scrollWidth": 375,
+        "width": 390
+    },
+    "light-count-begin-320x640": {
+        "heading": "Kiểm kê và chốt kho",
+        "height": 640,
+        "rows": 1,
+        "scrollWidth": 305,
+        "width": 320
+    },
+    "dark-count-begin-390x844": {
+        "heading": "Kiểm kê và chốt kho",
+        "height": 844,
+        "rows": 1,
+        "scrollWidth": 375,
+        "width": 390
+    },
+    "light-count-draft-1440x900": {
+        "heading": "KK-20261204-7410FB824A61",
+        "height": 900,
+        "rows": 0,
+        "scrollWidth": 1425,
+        "width": 1440
+    },
+    "dark-count-draft-390x844": {
+        "heading": "KK-20261204-7410FB824A61",
+        "height": 844,
+        "rows": 0,
+        "scrollWidth": 375,
+        "width": 390
+    },
+    "light-count-draft-768x1024": {
+        "heading": "KK-20261204-7410FB824A61",
+        "height": 1024,
+        "rows": 0,
+        "scrollWidth": 753,
+        "width": 768
+    },
+    "dark-count-draft-320x640": {
+        "heading": "KK-20261204-7410FB824A61",
+        "height": 640,
+        "rows": 0,
+        "scrollWidth": 305,
+        "width": 320
+    },
+    "light-count-draft-2560x1440": {
+        "heading": "KK-20261204-7410FB824A61",
+        "height": 1440,
+        "rows": 0,
+        "scrollWidth": 2545,
+        "width": 2560
+    },
+    "light-opening-edit-edge-320x640": {
+        "heading": "Sửa nháp tồn đầu",
+        "height": 640,
+        "rows": 0,
+        "scrollWidth": 312,
+        "width": 320
+    },
+    "dark-opening-edit-edge-768x1024": {
+        "heading": "Sửa nháp tồn đầu",
+        "height": 1024,
+        "rows": 0,
+        "scrollWidth": 753,
+        "width": 768
+    },
+    "light-lot-edge-320x640": {
+        "heading": "Lô WEB-COUNT-LOT",
+        "height": 640,
+        "rows": 4,
+        "scrollWidth": 305,
+        "width": 320
+    },
+    "dark-lot-edge-768x1024": {
+        "heading": "Lô WEB-COUNT-LOT",
+        "height": 1024,
+        "rows": 4,
+        "scrollWidth": 753,
+        "width": 768
+    }
+}

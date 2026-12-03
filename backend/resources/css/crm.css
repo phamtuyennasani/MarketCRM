@@ -4,7 +4,7 @@
 .crm-app .crm-skip-link { position: fixed; z-index: 50; top: 12px; left: 12px; padding: 12px 20px; border-radius: 10px; background: var(--crm-accent); color: var(--crm-on-accent); transform: translateY(-160%); text-decoration: none; font-weight: 600; }
 .crm-app .crm-skip-link:focus { transform: translateY(0); }
 .crm-app .crm-sidebar { width: 260px; padding: 24px 16px 16px; background: var(--crm-sage); border-right: 1px solid var(--crm-line); gap: 16px; scrollbar-width: thin; }
-.crm-brand { display: inline-flex; align-items: center; gap: 11px; color: var(--crm-ink); text-decoration: none; }
+.crm-brand { display: inline-flex; align-items: center; gap: 11px; min-height: 44px; color: var(--crm-ink); text-decoration: none; }
 .crm-brand-mark { display: grid; place-items: center; width: 42px; height: 42px; flex-shrink: 0; background: var(--crm-accent); color: var(--crm-on-accent); border-radius: 12px; }
 .crm-brand-mark svg { width: 25px; height: 25px; }
 .crm-brand-name { font-size: 21px; line-height: 1.2; font-weight: 650; letter-spacing: -0.65px; }
@@ -42,7 +42,9 @@
 .crm-app [data-flux-error] { color: var(--crm-danger); font-size: 13px; }
 .crm-app :is(.text-red-500,.text-red-600,.text-red-700,.text-red-800) { color: var(--crm-danger); }
 .crm-app :is(.text-amber-600,.text-amber-700,.text-amber-800) { color: var(--crm-warning); }
-.crm-app [data-flux-button] { min-height: 44px; border-radius: var(--crm-control-radius); font-weight: 600; box-shadow: none; }
+.crm-app [data-flux-button] { min-height: 44px; min-width: 44px; border-radius: var(--crm-control-radius); font-weight: 600; box-shadow: none; }
+.crm-app :is(input,select,textarea) { min-width: 0; max-width: 100%; }
+.crm-app .crm-wrap-button,.crm-form-actions [data-flux-button],.crm-notice [data-flux-button] { max-width: 100%; height: auto; padding-block: 10px; white-space: normal; overflow-wrap: anywhere; }
 .crm-app [data-flux-button]:active { transform: translateY(1px); }
 .crm-app [data-flux-button]:disabled { transform: none; }
 .crm-app .crm-table-scroll { position: relative; min-width: 0; overflow-x: auto; border: 1px solid var(--crm-line); border-radius: var(--crm-panel-radius); background: var(--crm-surface); }
@@ -113,6 +115,8 @@
 
 /* Catalog details and inline administration editors. */
 .crm-record-details dd { overflow-wrap: anywhere; }
+.crm-data-summary { background: var(--crm-soft); }
+.crm-data-summary dt { color: var(--crm-muted); }
 .crm-app input[type='file'] { width: 100%; min-width: 0; min-height: 44px; padding: 10px 12px; border: 1px solid var(--crm-control-line); border-radius: var(--crm-control-radius); background: var(--crm-soft); color: var(--crm-ink); }
 .crm-identity-workspace { display: grid; gap: 24px; align-items: start; min-width: 0; }
 .crm-identity-editor { min-width: 0; }
