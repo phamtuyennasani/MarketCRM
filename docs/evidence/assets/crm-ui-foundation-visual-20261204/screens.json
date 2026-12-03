@@ -1,0 +1,492 @@
+{
+    "light-stock-1440x900": {
+        "active": "",
+        "dark": false,
+        "height": 900,
+        "rows": 20,
+        "scrollWidth": 1425,
+        "tableViewport": 1091,
+        "tableWidth": 1091,
+        "width": 1440
+    },
+    "light-stock-1280x720": {
+        "active": "",
+        "dark": false,
+        "height": 720,
+        "rows": 20,
+        "scrollWidth": 1265,
+        "tableViewport": 939,
+        "tableWidth": 939,
+        "width": 1280
+    },
+    "light-stock-1024x768": {
+        "active": "",
+        "dark": false,
+        "height": 768,
+        "rows": 20,
+        "scrollWidth": 1009,
+        "tableViewport": 696,
+        "tableWidth": 696,
+        "width": 1024
+    },
+    "light-stock-768x1024": {
+        "active": "",
+        "dark": false,
+        "height": 1024,
+        "rows": 20,
+        "scrollWidth": 753,
+        "tableViewport": 711,
+        "tableWidth": 711,
+        "width": 768
+    },
+    "light-stock-390x844": {
+        "active": "",
+        "dark": false,
+        "height": 844,
+        "rows": 20,
+        "scrollWidth": 375,
+        "tableViewport": 341,
+        "tableWidth": 529,
+        "width": 390
+    },
+    "light-stock-320x640": {
+        "active": "",
+        "dark": false,
+        "height": 640,
+        "rows": 20,
+        "scrollWidth": 311,
+        "tableViewport": 271,
+        "tableWidth": 529,
+        "width": 320
+    },
+    "light-stock-2560x1440": {
+        "active": "",
+        "dark": false,
+        "height": 1440,
+        "rows": 20,
+        "scrollWidth": 2545,
+        "tableViewport": 2203,
+        "tableWidth": 2203,
+        "width": 2560
+    },
+    "light-sale-1440x900": {
+        "active": "",
+        "dark": false,
+        "height": 900,
+        "rows": 0,
+        "scrollWidth": 1425,
+        "tableViewport": null,
+        "tableWidth": null,
+        "width": 1440
+    },
+    "light-sale-1280x720": {
+        "active": "",
+        "dark": false,
+        "height": 720,
+        "rows": 0,
+        "scrollWidth": 1265,
+        "tableViewport": null,
+        "tableWidth": null,
+        "width": 1280
+    },
+    "light-sale-1024x768": {
+        "active": "",
+        "dark": false,
+        "height": 768,
+        "rows": 0,
+        "scrollWidth": 1009,
+        "tableViewport": null,
+        "tableWidth": null,
+        "width": 1024
+    },
+    "light-sale-768x1024": {
+        "active": "",
+        "dark": false,
+        "height": 1024,
+        "rows": 0,
+        "scrollWidth": 753,
+        "tableViewport": null,
+        "tableWidth": null,
+        "width": 768
+    },
+    "light-sale-390x844": {
+        "active": "",
+        "dark": false,
+        "height": 844,
+        "rows": 0,
+        "scrollWidth": 375,
+        "tableViewport": null,
+        "tableWidth": null,
+        "width": 390
+    },
+    "light-sale-320x640": {
+        "active": "",
+        "dark": false,
+        "height": 640,
+        "rows": 0,
+        "scrollWidth": 305,
+        "tableViewport": null,
+        "tableWidth": null,
+        "width": 320
+    },
+    "light-sale-2560x1440": {
+        "active": "",
+        "dark": false,
+        "height": 1440,
+        "rows": 0,
+        "scrollWidth": 2545,
+        "tableViewport": null,
+        "tableWidth": null,
+        "width": 2560
+    },
+    "light-receipt-1440x900": {
+        "active": "",
+        "dark": false,
+        "height": 900,
+        "rows": 0,
+        "scrollWidth": 1425,
+        "tableViewport": null,
+        "tableWidth": null,
+        "width": 1440
+    },
+    "light-receipt-1280x720": {
+        "active": "",
+        "dark": false,
+        "height": 720,
+        "rows": 0,
+        "scrollWidth": 1265,
+        "tableViewport": null,
+        "tableWidth": null,
+        "width": 1280
+    },
+    "light-receipt-1024x768": {
+        "active": "",
+        "dark": false,
+        "height": 768,
+        "rows": 0,
+        "scrollWidth": 1009,
+        "tableViewport": null,
+        "tableWidth": null,
+        "width": 1024
+    },
+    "light-receipt-768x1024": {
+        "active": "",
+        "dark": false,
+        "height": 1024,
+        "rows": 0,
+        "scrollWidth": 753,
+        "tableViewport": null,
+        "tableWidth": null,
+        "width": 768
+    },
+    "light-receipt-390x844": {
+        "active": "",
+        "dark": false,
+        "height": 844,
+        "rows": 0,
+        "scrollWidth": 375,
+        "tableViewport": null,
+        "tableWidth": null,
+        "width": 390
+    },
+    "light-receipt-320x640": {
+        "active": "",
+        "dark": false,
+        "height": 640,
+        "rows": 0,
+        "scrollWidth": 305,
+        "tableViewport": null,
+        "tableWidth": null,
+        "width": 320
+    },
+    "light-receipt-2560x1440": {
+        "active": "",
+        "dark": false,
+        "height": 1440,
+        "rows": 0,
+        "scrollWidth": 2560,
+        "tableViewport": null,
+        "tableWidth": null,
+        "width": 2560
+    },
+    "dark-stock-1440x900": {
+        "active": "",
+        "dark": true,
+        "height": 900,
+        "rows": 20,
+        "scrollWidth": 1425,
+        "tableViewport": 1091,
+        "tableWidth": 1091,
+        "width": 1440
+    },
+    "dark-stock-1280x720": {
+        "active": "",
+        "dark": true,
+        "height": 720,
+        "rows": 20,
+        "scrollWidth": 1265,
+        "tableViewport": 939,
+        "tableWidth": 939,
+        "width": 1280
+    },
+    "dark-stock-1024x768": {
+        "active": "",
+        "dark": true,
+        "height": 768,
+        "rows": 20,
+        "scrollWidth": 1009,
+        "tableViewport": 696,
+        "tableWidth": 696,
+        "width": 1024
+    },
+    "dark-stock-768x1024": {
+        "active": "",
+        "dark": true,
+        "height": 1024,
+        "rows": 20,
+        "scrollWidth": 753,
+        "tableViewport": 711,
+        "tableWidth": 711,
+        "width": 768
+    },
+    "dark-stock-390x844": {
+        "active": "",
+        "dark": true,
+        "height": 844,
+        "rows": 20,
+        "scrollWidth": 375,
+        "tableViewport": 341,
+        "tableWidth": 529,
+        "width": 390
+    },
+    "dark-stock-320x640": {
+        "active": "",
+        "dark": true,
+        "height": 640,
+        "rows": 20,
+        "scrollWidth": 311,
+        "tableViewport": 271,
+        "tableWidth": 529,
+        "width": 320
+    },
+    "dark-stock-2560x1440": {
+        "active": "",
+        "dark": true,
+        "height": 1440,
+        "rows": 20,
+        "scrollWidth": 2545,
+        "tableViewport": 2203,
+        "tableWidth": 2203,
+        "width": 2560
+    },
+    "dark-sale-1440x900": {
+        "active": "",
+        "dark": true,
+        "height": 900,
+        "rows": 0,
+        "scrollWidth": 1425,
+        "tableViewport": null,
+        "tableWidth": null,
+        "width": 1440
+    },
+    "dark-sale-1280x720": {
+        "active": "",
+        "dark": true,
+        "height": 720,
+        "rows": 0,
+        "scrollWidth": 1265,
+        "tableViewport": null,
+        "tableWidth": null,
+        "width": 1280
+    },
+    "dark-sale-1024x768": {
+        "active": "",
+        "dark": true,
+        "height": 768,
+        "rows": 0,
+        "scrollWidth": 1009,
+        "tableViewport": null,
+        "tableWidth": null,
+        "width": 1024
+    },
+    "dark-sale-768x1024": {
+        "active": "",
+        "dark": true,
+        "height": 1024,
+        "rows": 0,
+        "scrollWidth": 753,
+        "tableViewport": null,
+        "tableWidth": null,
+        "width": 768
+    },
+    "dark-sale-390x844": {
+        "active": "",
+        "dark": true,
+        "height": 844,
+        "rows": 0,
+        "scrollWidth": 375,
+        "tableViewport": null,
+        "tableWidth": null,
+        "width": 390
+    },
+    "dark-sale-320x640": {
+        "active": "",
+        "dark": true,
+        "height": 640,
+        "rows": 0,
+        "scrollWidth": 305,
+        "tableViewport": null,
+        "tableWidth": null,
+        "width": 320
+    },
+    "dark-sale-2560x1440": {
+        "active": "",
+        "dark": true,
+        "height": 1440,
+        "rows": 0,
+        "scrollWidth": 2545,
+        "tableViewport": null,
+        "tableWidth": null,
+        "width": 2560
+    },
+    "dark-receipt-1440x900": {
+        "active": "",
+        "dark": true,
+        "height": 900,
+        "rows": 0,
+        "scrollWidth": 1425,
+        "tableViewport": null,
+        "tableWidth": null,
+        "width": 1440
+    },
+    "dark-receipt-1280x720": {
+        "active": "",
+        "dark": true,
+        "height": 720,
+        "rows": 0,
+        "scrollWidth": 1265,
+        "tableViewport": null,
+        "tableWidth": null,
+        "width": 1280
+    },
+    "dark-receipt-1024x768": {
+        "active": "",
+        "dark": true,
+        "height": 768,
+        "rows": 0,
+        "scrollWidth": 1009,
+        "tableViewport": null,
+        "tableWidth": null,
+        "width": 1024
+    },
+    "dark-receipt-768x1024": {
+        "active": "",
+        "dark": true,
+        "height": 1024,
+        "rows": 0,
+        "scrollWidth": 753,
+        "tableViewport": null,
+        "tableWidth": null,
+        "width": 768
+    },
+    "dark-receipt-390x844": {
+        "active": "",
+        "dark": true,
+        "height": 844,
+        "rows": 0,
+        "scrollWidth": 375,
+        "tableViewport": null,
+        "tableWidth": null,
+        "width": 390
+    },
+    "dark-receipt-320x640": {
+        "active": "",
+        "dark": true,
+        "height": 640,
+        "rows": 0,
+        "scrollWidth": 305,
+        "tableViewport": null,
+        "tableWidth": null,
+        "width": 320
+    },
+    "dark-receipt-2560x1440": {
+        "active": "",
+        "dark": true,
+        "height": 1440,
+        "rows": 0,
+        "scrollWidth": 2560,
+        "tableViewport": null,
+        "tableWidth": null,
+        "width": 2560
+    },
+    "system-light": {
+        "active": "",
+        "dark": false,
+        "height": 1440,
+        "rows": 0,
+        "scrollWidth": 2560,
+        "tableViewport": null,
+        "tableWidth": null,
+        "width": 2560
+    },
+    "system-dark": {
+        "active": "",
+        "dark": true,
+        "height": 1440,
+        "rows": 0,
+        "scrollWidth": 2560,
+        "tableViewport": null,
+        "tableWidth": null,
+        "width": 2560
+    },
+    "keyboard-skip-link": {
+        "active": "crm-main-content",
+        "dark": true,
+        "height": 720,
+        "rows": 20,
+        "scrollWidth": 1265,
+        "tableViewport": 939,
+        "tableWidth": 939,
+        "width": 1280
+    },
+    "mobile-drawer": {
+        "active": "",
+        "dark": true,
+        "height": 844,
+        "rows": 20,
+        "scrollWidth": 375,
+        "tableViewport": 341,
+        "tableWidth": 529,
+        "width": 390
+    },
+    "sale-validation-mobile": {
+        "active": "",
+        "dark": true,
+        "height": 844,
+        "rows": 0,
+        "scrollWidth": 375,
+        "tableViewport": null,
+        "tableWidth": null,
+        "width": 390
+    },
+    "sale-decimal-preview": {
+        "active": "",
+        "dark": true,
+        "height": 844,
+        "rows": 1,
+        "scrollWidth": 375,
+        "tableViewport": null,
+        "tableWidth": null,
+        "width": 390
+    },
+    "sale-vietnamese-entry": {
+        "active": "",
+        "dark": true,
+        "height": 844,
+        "rows": 1,
+        "scrollWidth": 375,
+        "tableViewport": null,
+        "tableWidth": null,
+        "width": 390
+    }
+}

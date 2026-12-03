@@ -1,8 +1,24 @@
 <div class="min-w-0 w-full space-y-6" dusk="stock-index">
-    <header class="border-b border-zinc-200 pb-6 dark:border-zinc-800"><h1 class="text-2xl font-semibold">Tồn kho trong quyền xem</h1><p class="mt-2 text-sm text-zinc-500">Bán được và tạm giữ được theo dõi riêng. Tồn lịch sử tính từ sổ kho đến đúng mốc đã chọn.</p></header>
+    <x-crm.page-header title="Tồn kho trong quyền xem" description="Bán được và tạm giữ được theo dõi riêng. Tồn lịch sử tính từ sổ kho đến đúng mốc đã chọn." />
     @include('livewire.inventory.site-filter')
-    <div class="grid gap-3 sm:grid-cols-3"><label class="text-sm">Nội dung<select wire:model.live="tab" dusk="stock-tab" class="mt-1 block w-full rounded-md border border-zinc-300 bg-transparent px-3 py-2 dark:border-zinc-700"><option value="balances">Tồn theo lô</option><option value="movements">Lịch sử nhập xuất</option></select></label><label class="text-sm">Tình trạng<select wire:model.live="condition" dusk="stock-condition" class="mt-1 block w-full rounded-md border border-zinc-300 bg-transparent px-3 py-2 dark:border-zinc-700"><option value="">Tất cả</option><option value="SELLABLE">Bán được</option><option value="HOLD">Tạm giữ</option></select></label><flux:input type="datetime-local" step="1" wire:model.live.debounce.500ms="asOf" :label="'Tồn đến mốc ('.config('crm.business_timezone').')'"/></div>
-    @if($filterError)<p role="alert" class="text-sm text-red-600">{{ $filterError }}</p>@endif
+    <div class="crm-filter-bar"><label class="text-sm font-medium">Nội dung<select wire:model.live="tab" dusk="stock-tab" class="mt-2 block w-full border px-3 py-2"><option value="balances">Tồn theo lô</option><option value="movements">Lịch sử nhập xuất</option></select></label><label class="text-sm font-medium">Tình trạng<select wire:model.live="condition" dusk="stock-condition" class="mt-2 block w-full border px-3 py-2"><option value="">Tất cả</option><option value="SELLABLE">Bán được</option><option value="HOLD">Tạm giữ</option></select></label><flux:input type="datetime-local" step="1" wire:model.live.debounce.500ms="asOf" :label="'Tồn đến mốc ('.config('crm.business_timezone').')'"/></div>
+    @if($filterError)<x-crm.notice tone="danger">{{ $filterError }}</x-crm.notice>@endif
     <p class="text-sm text-zinc-500">{{ $asOf ? 'Dữ liệu đến mốc '.$asOf : 'Tồn hiện tại · Mốc cập nhật từng dòng bên dưới' }}</p>
-    <div class="overflow-x-auto rounded-lg border border-zinc-200 dark:border-zinc-800"><table class="w-full text-left text-sm"><thead class="bg-zinc-50 text-zinc-500 dark:bg-zinc-950"><tr><th class="p-3">Sản phẩm / lô</th><th class="p-3">Điểm</th><th class="p-3">Tình trạng</th><th class="p-3">{{ $tab==='movements' ? 'Tăng / giảm kg' : 'Tồn kg' }}</th><th class="p-3">{{ $tab==='movements' ? 'Giờ ghi sổ' : 'Cập nhật' }}</th></tr></thead><tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">@forelse($records as $row)<tr><td class="p-3"><a href="{{ route('crm.lots.show', ['lot'=>$row['lot']['id'],'site_id'=>$row['site_id']]) }}" wire:navigate class="font-medium underline underline-offset-4">{{ $row['lot']['product']['name'] }}</a><p class="mt-1 text-xs text-zinc-500">{{ $row['lot']['lot_code'] }}</p></td><td class="p-3">{{ $sites->firstWhere('id', $row['site_id'])->code }} · {{ $sites->firstWhere('id', $row['site_id'])->name }}</td><td class="p-3">{{ $row['condition']==='SELLABLE' ? 'Bán được' : 'Tạm giữ' }}</td><td class="p-3 font-mono">{{ $row['qty_delta'] ?? $row['qty'] }}</td><td class="p-3">{{ \Carbon\CarbonImmutable::parse($row['posted_at'] ?? $row['updated_at'])->setTimezone(config('crm.business_timezone'))->format('d/m/Y H:i:s') }}</td></tr>@empty<tr><td colspan="5" class="p-10 text-center text-zinc-500">Chưa có dữ liệu kho phù hợp.</td></tr>@endforelse</tbody></table></div>{{ $records->links() }}
+    <x-crm.table label="Tồn và lịch sử nhập xuất theo lô">
+        <thead><tr><th>Sản phẩm / lô</th><th>Điểm</th><th>Tình trạng</th><th class="crm-numeric">{{ $tab==='movements' ? 'Tăng / giảm kg' : 'Tồn kg' }}</th><th>{{ $tab==='movements' ? 'Giờ ghi sổ' : 'Cập nhật' }}</th></tr></thead>
+        <tbody>
+            @forelse($records as $row)
+                <tr>
+                    <td><a href="{{ route('crm.lots.show', ['lot'=>$row['lot']['id'],'site_id'=>$row['site_id']]) }}" wire:navigate class="font-medium underline">{{ $row['lot']['product']['name'] }}</a><p class="mt-1 text-xs text-zinc-500">{{ $row['lot']['lot_code'] }}</p></td>
+                    <td>{{ $sites->firstWhere('id', $row['site_id'])->code }} · {{ $sites->firstWhere('id', $row['site_id'])->name }}</td>
+                    <td><x-crm.status-badge :tone="$row['condition']==='SELLABLE' ? 'success' : 'warning'">{{ $row['condition']==='SELLABLE' ? 'Bán được' : 'Tạm giữ' }}</x-crm.status-badge></td>
+                    <td class="crm-numeric font-medium">{{ $row['qty_delta'] ?? $row['qty'] }}</td>
+                    <td class="whitespace-nowrap text-xs text-zinc-500">{{ \Carbon\CarbonImmutable::parse($row['posted_at'] ?? $row['updated_at'])->setTimezone(config('crm.business_timezone'))->format('d/m/Y H:i:s') }}</td>
+                </tr>
+            @empty
+                <tr><td colspan="5"><x-crm.empty-state title="Chưa có dữ liệu kho phù hợp." description="Thử chọn sạp, tình trạng hoặc mốc thời gian khác để tiếp tục tra cứu." icon="archive-box" /></td></tr>
+            @endforelse
+        </tbody>
+    </x-crm.table>
+    {{ $records->links() }}
 </div>

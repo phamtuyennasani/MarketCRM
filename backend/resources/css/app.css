@@ -2,6 +2,8 @@
 @import '../../vendor/livewire/flux/dist/flux.css';
 @import './dashboard.css';
 @import './auth.css';
+@import './design-tokens.css';
+@import './crm.css';
 
 @source '../views';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';

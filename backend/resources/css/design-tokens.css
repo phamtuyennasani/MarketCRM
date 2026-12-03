@@ -1,0 +1,67 @@
+/* Sage identity shared by authenticated screens. Scoped to avoid altering auth
+   or the self-contained error pages when a business screen is migrated. */
+.crm-app {
+    --crm-page: #fdfefd;
+    --crm-surface: #ffffff;
+    --crm-sage: #edf2e9;
+    --crm-soft: #f1f5f0;
+    --crm-ink: #203c31;
+    --crm-muted: #52655b;
+    --crm-line: #c9d4cb;
+    --crm-control-line: #7b9281;
+    --crm-accent: #286047;
+    --crm-accent-hover: #1e4d38;
+    --crm-on-accent: #ffffff;
+    --crm-danger: #b42323;
+    --crm-danger-soft: #fff1ef;
+    --crm-warning: #805413;
+    --crm-warning-soft: #fff7e8;
+    --crm-control-radius: 10px;
+    --crm-panel-radius: 14px;
+    --crm-space-page: clamp(20px, 2.5vw, 40px);
+    --color-accent: var(--crm-accent);
+    --color-accent-content: var(--crm-accent);
+    --color-accent-foreground: var(--crm-on-accent);
+    --color-zinc-50: #f5f8f3;
+    --color-zinc-100: #edf2e9;
+    --color-zinc-200: #d9e2d8;
+    --color-zinc-300: #bdccbf;
+    --color-zinc-400: #5a6f60;
+    --color-zinc-500: #52655b;
+    --color-zinc-600: #445c4e;
+    --color-zinc-700: #344f40;
+    --color-zinc-800: #273f33;
+    --color-zinc-900: #203c31;
+    --color-zinc-950: #15231d;
+    color-scheme: light;
+}
+
+.dark .crm-app {
+    --crm-page: #15231d;
+    --crm-surface: #1a2b22;
+    --crm-sage: #1c3025;
+    --crm-soft: #22372b;
+    --crm-ink: #edf4ed;
+    --crm-muted: #b2c3b6;
+    --crm-line: #536c5c;
+    --crm-control-line: #829c89;
+    --crm-accent: #9ed5b0;
+    --crm-accent-hover: #b7e3c5;
+    --crm-on-accent: #15231d;
+    --crm-danger: #ffaaa4;
+    --crm-danger-soft: #3b2523;
+    --crm-warning: #efcb8c;
+    --crm-warning-soft: #352f22;
+    --color-zinc-50: #f5f8f3;
+    --color-zinc-100: #edf4ed;
+    --color-zinc-200: #dbe6dc;
+    --color-zinc-300: #c5d5c9;
+    --color-zinc-400: #b2c3b6;
+    --color-zinc-500: #9caf9f;
+    --color-zinc-600: #7e9686;
+    --color-zinc-700: #536c5c;
+    --color-zinc-800: #22372b;
+    --color-zinc-900: #15231d;
+    --color-zinc-950: #101c16;
+    color-scheme: dark;
+}

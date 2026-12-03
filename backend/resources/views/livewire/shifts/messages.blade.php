@@ -1,3 +1,3 @@
-@if($notice)<div role="status" class="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-100">{{ $notice }}</div>@endif
-@if($failure)<div role="alert" class="rounded-lg border border-red-300 p-3 text-sm text-red-600">{{ $failure }} Dữ liệu và mã yêu cầu vẫn được giữ. Nếu chưa rõ kết quả, thử lại với cùng nội dung.</div>@endif
-@if($errors->any())<div role="alert" class="rounded-lg border border-red-300 p-3 text-sm text-red-600"><p class="font-medium">Chưa ghi nhận thao tác. Kiểm tra dữ liệu:</p><ul class="mt-2 list-inside list-disc">@foreach($errors->all() as $message)<li>{{ $message }}</li>@endforeach</ul></div>@endif
+@if($notice)<x-crm.notice tone="success">{{ $notice }}</x-crm.notice>@endif
+@if($failure)<x-crm.notice tone="danger">{{ $failure }} Dữ liệu và mã yêu cầu vẫn được giữ. Nếu chưa rõ kết quả, thử lại với cùng nội dung.</x-crm.notice>@endif
+@if($errors->any())<x-crm.notice tone="danger"><p class="font-medium">Chưa ghi nhận thao tác. Kiểm tra dữ liệu:</p><ul class="mt-2 list-inside list-disc">@foreach($errors->all() as $message)<li>{{ $message }}</li>@endforeach</ul></x-crm.notice>@endif

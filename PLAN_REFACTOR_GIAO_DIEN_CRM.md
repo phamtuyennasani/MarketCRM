@@ -139,28 +139,30 @@ Luồng chính: **UI00→UI01→UI02→UI03**, sau đó lần lượt UI04–UI1
 
 ### UI01 — Hệ thiết kế dùng chung
 
-- [ ] **UI01.01** Tạo token theo mục3; theme sáng/tối/system, chữ, số, spacing, border/radius và màu trạng thái.
-- [ ] **UI01.02** Chuẩn hóa Flux/native control, focus, disabled/loading, validation; kiểm input tiếng Việt và bộ gõ/thập phân. Rà 5 override trong `resources/views/flux/` cùng CSS checkbox/control hiện hành trước khi thay style chung.
-- [ ] **UI01.03** Đối chiếu auth/error đã chốt; error pages vẫn dựng được khi không có bundle frontend. Không đổi logo, asset và các kích thước đã thống nhất khi chưa có lý do cụ thể.
+- [x] **UI01.01** Tạo token theo mục3; theme sáng/tối/system, chữ, số, spacing, border/radius và màu trạng thái.
+- [x] **UI01.02** Chuẩn hóa Flux/native control, focus, disabled/loading, validation; kiểm input tiếng Việt và bộ gõ/thập phân. Rà 5 override trong `resources/views/flux/` cùng CSS checkbox/control hiện hành trước khi thay style chung.
+- [x] **UI01.03** Đối chiếu auth/error đã chốt; error pages vẫn dựng được khi không có bundle frontend. Không đổi logo, asset và các kích thước đã thống nhất khi chưa có lý do cụ thể.
 
 **Gate:** contrast chữ thường≥4.5:1, thành phần giao diện/focus theo tiêu chí AA phù hợp; nút có nhãn rõ, target≥44px; dark mode không có chữ/nền mất tương phản.
 
 ### UI02 — Khung ứng dụng và ngữ cảnh
 
-- [ ] **UI02.01** Refactor `layouts/app/sidebar.blade.php`, layout app/header thực sự được dùng, navigation và user menu. Giữ route, nhãn/ngữ nghĩa thao tác và điều kiện quyền; thống nhất thuật ngữ Sạp/Điểm bằng bảng đối chiếu trước khi sửa copy.
-- [ ] **UI02.02** Làm lại site-switcher/operating-context: phân cấp sạp thao tác, kỳ, ca/mode, trạng thái; không che ngữ cảnh trong form ghi.
-- [ ] **UI02.03** Drawer/tablet, vùng cuộn sidebar, skip-link, active/pending nav, cảnh báo rời form và khôi phục focus sau `wire:navigate`.
+- [x] **UI02.01** Refactor `layouts/app/sidebar.blade.php`, layout app/header thực sự được dùng, navigation và user menu. Giữ route, nhãn/ngữ nghĩa thao tác và điều kiện quyền; thống nhất thuật ngữ Sạp/Điểm bằng bảng đối chiếu trước khi sửa copy.
+- [x] **UI02.02** Làm lại site-switcher/operating-context: phân cấp sạp thao tác, kỳ, ca/mode, trạng thái; không che ngữ cảnh trong form ghi.
+- [x] **UI02.03** Drawer/tablet, vùng cuộn sidebar, skip-link, active/pending nav, cảnh báo rời form và khôi phục focus sau `wire:navigate`.
 
 **Gate:** admin và vai trò hạn chế có đúng menu; đổi sạp không làm gửi lệnh sang sạp khác; header không che form ở1280×720 và768×1024.
 
 ### UI03 — Component và ba mẫu đại diện
 
-- [ ] **UI03.01** Xây component trình bày theo mục3.3 từ nhu cầu thực, tránh tạo wrapper trừu tượng không có màn sử dụng.
-- [ ] **UI03.02** Pilot danh sách `/crm/stock`: header/filter/số tổng/table/empty/pagination; giữ mốc thời gian và lô.
-- [ ] **UI03.03** Pilot `/crm/sales/create`: form nhiều dòng, FIFO, panel tiền/nợ, pending/stale, khách nhanh và xác nhận.
-- [ ] **UI03.04** Pilot `/crm/payment-receipts/{receipt}`: chứng từ đã ghi sổ, nguồn tiền, liên kết sửa/nhật ký, dữ liệu hạn quyền.
+- [x] **UI03.01** Xây component trình bày theo mục3.3 từ nhu cầu thực, tránh tạo wrapper trừu tượng không có màn sử dụng.
+- [x] **UI03.02** Pilot danh sách `/crm/stock`: header/filter/số tổng/table/empty/pagination; giữ mốc thời gian và lô.
+- [x] **UI03.03** Pilot `/crm/sales/create`: form nhiều dòng, FIFO, panel tiền/nợ, pending/stale, khách nhanh và xác nhận.
+- [x] **UI03.04** Pilot `/crm/payment-receipts/{receipt}`: chứng từ đã ghi sổ, nguồn tiền, liên kết sửa/nhật ký, dữ liệu hạn quyền.
 
 **Gate:** có ảnh trước/sau, kiểm cả sáng/tối, bảng dài và form lỗi; các test Livewire/browser liên quan đạt. Chỉ nhân rộng pattern khi cả ba mẫu đạt; ghi rõ route pilot vẫn thuộc phase nghiệp vụ tương ứng để tránh tính trùng.
+
+**Đầu ra UI01–UI03:** [Nền giao diện và ba màn mẫu](docs/evidence/UI01-03-foundation-20261204.md),77 test/1013 assertions,129 ảnh và22 cặp màu đạt local. Các module nghiệp vụ tiếp tục được nghiệm thu riêng.
 
 ### UI04 — Dashboard và báo cáo hoạt động
 

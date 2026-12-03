@@ -8,7 +8,7 @@ Căn cứ [plan nghiệp vụ1.9](../PLAN_CRM_FLUTTER.md) và [checklist kỹ th
 
 ## Thực hiện refactor giao diện CRM, 04/12/2026
 
-Hoàn thành UI00: kiểm kê155 view, ma trận147 route và80 ảnh baseline trên4 vai trò/5 màn/4 viewport trong database thử riêng; lưu query/HTTP baseline. [Bằng chứng UI00](evidence/UI00-baseline-20261204.md). Bắt đầu UI01–UI03; chưa nghiệm thu refactor các module. Database ứng dụng không thay đổi, không backup SQL.
+Hoàn thành UI00–UI03: baseline155 view/147 route, hệ token sáng/tối, shell/sidebar/ngữ cảnh và ba mẫu tồn kho, bán hàng, phiếu thu.77 test/1013 assertions,129 ảnh sau refactor và22 cặp màu đạt local; sửa mã đối soát dài tràn320px. Query min/max không tăng so baseline. [Bằng chứng UI00](evidence/UI00-baseline-20261204.md), [UI01–UI03](evidence/UI01-03-foundation-20261204.md). Tiếp theo UI04 dashboard/báo cáo; các module UI04–UI16 chưa nghiệm thu. Checklist nghiệp vụ giữ210/278. Database ứng dụng không thay đổi, không backup SQL.
 
 ## Kế hoạch refactor toàn bộ giao diện CRM, 04/12/2026
 

@@ -1,0 +1,38 @@
+{
+  "feature": {
+    "exit_code": 0,
+    "junit": "storage/logs/crm-ui-focused-foundation-feature-20261204-junit.xml",
+    "selection": [
+      "tests/Feature/Core/Bootstrap/AuthenticationTest.php",
+      "tests/Feature/Core/Identity/IdentityUiTest.php",
+      "tests/Feature/Core/Inventory/UiTest.php",
+      "tests/Feature/Core/Inventory/AuthorizedReadSitesTest.php",
+      "tests/Feature/Core/Sales/UiTest.php",
+      "tests/Feature/Payments/Checkout/UiTest.php",
+      "tests/Feature/Payments/Corrections/UiTest.php"
+    ],
+    "tests": 63,
+    "assertions": 660,
+    "errors": 0,
+    "failures": 0,
+    "skippeds": 0
+  },
+  "browser": {
+    "exit_code": 0,
+    "junit": "storage/logs/crm-ui-targeted-foundation-browser-20261204-junit.xml",
+    "selection": [
+      "--configuration=phpunit.dusk.xml",
+      "tests/Browser/Core/BootstrapTest.php",
+      "tests/Browser/Core/NavigationFeedbackTest.php",
+      "tests/Browser/Core/TwoSiteReadBrowsingTest.php",
+      "tests/Browser/Core/StaleAndPendingSaleTest.php",
+      "tests/Browser/Payments/CheckoutTest.php",
+      "tests/Browser/Payments/SettlementCorrectionsTest.php"
+    ],
+    "tests": 14,
+    "assertions": 353,
+    "errors": 0,
+    "failures": 0,
+    "skippeds": 0
+  }
+}

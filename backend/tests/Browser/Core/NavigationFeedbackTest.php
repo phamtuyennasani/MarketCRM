@@ -67,6 +67,7 @@ class NavigationFeedbackTest extends DuskTestCase
                     $this->assertPendingBeforeResponse($page, '/crm/products', '/crm/dashboard', 0);
                     $page->screenshot('navigation-feedback-products-pending');
                 })->waitForLocation('/crm/products')->assertMissing('[data-crm-navigation-pending]');
+                $browser->waitUntil('document.activeElement?.id === "crm-main-content"');
 
                 $browser->waitForNavigate(function (Browser $page): void {
                     $this->nativeClick($page, '[data-crm-navigation] a[href="'.route('dashboard').'"]');
@@ -79,6 +80,7 @@ class NavigationFeedbackTest extends DuskTestCase
                     ->assertSeeIn('@report-page', 'Tổng quan kinh doanh')
                     ->assertMissing('[data-crm-navigation-pending]')
                     ->screenshot('navigation-feedback-dashboard-complete');
+                $this->assertSame('crm-main-content', $browser->script('return document.activeElement?.id;')[0]);
 
                 $this->assertSame([true, true], $browser->script('return window.__crmNavigationProbe.trustedPresses.map(event => event.trusted);')[0]);
                 $this->assertTrue($browser->script(<<<'JS'

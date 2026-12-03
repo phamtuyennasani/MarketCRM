@@ -1,7 +1,9 @@
+@props(['grants' => null])
+
 @php
     $access = app(\App\Modules\Identity\Access::class);
     $actor = auth()->user();
-    $grants = $access->permissions($actor);
+    $grants ??= $access->permissions($actor);
     $can = fn(string $permission) => in_array($permission, $grants['global'], true)
         || collect($grants['sites'])->contains(fn($permissions) => in_array($permission, $permissions, true));
 @endphp
