@@ -79,11 +79,34 @@ Các payload cụ thể dùng OpenAPI, không sao chép ID/token/preview giữa 
 
 ## Thông báo và liên kết an toàn
 
-GET `/notifications`, unread-count/detail và PUT read/read-all quản lý inbox; không coi push là xác nhận ghi sổ. GET/PUT `/me/notification-preferences`; PUT/DELETE `/me/push-installations/{installationId}` gắn cài đặt vào đúng AuthDevice/owner với binding_version, không đồng nhất installation/FID với token đăng nhập.
+GET `/notifications`, unread-count/detail và PUT read/read-all quản lý inbox; không coi push là xác nhận ghi sổ. GET/PUT `/me/notification-preferences` (7 danh mục: `purchase`, `transfer`, `cost`, `stocktake`, `shift`, `announcement`, `finance`); PUT/DELETE `/me/push-installations/{installationId}` gắn cài đặt vào đúng `AuthDevice`/owner với `binding_version`, không đồng nhất `installationId`/FCM token với token đăng nhập.
+
+### Hướng dẫn Flutter truyền FCM token sang backend lưu trữ
+
+1. **Sinh `installationId` cục bộ:** tạo 1 UUID v4 cho mỗi bản cài app và lưu trong `flutter_secure_storage`.
+2. **Lấy FCM token trên máy:** dùng `firebase_core` + `firebase_messaging`; xin quyền thông báo OS, lấy token qua `FirebaseMessaging.instance.getToken()` (trên iOS/iPadOS chờ APNs token sẵn sàng).
+3. **Gửi lên backend để lưu:** gọi `PUT /api/v1/me/push-installations/{installationId}` với `Authorization: Bearer <access_token>` và `X-Device-ID: <device.id>`:
+   ```json
+   {
+     "platform": "android",
+     "fid": "<FCM registration token từ FirebaseMessaging.instance.getToken()>",
+     "permission_status": "authorized",
+     "binding_secret": "<tùy chọn: chỉ gửi khi tái sử dụng installationId sau đổi tài khoản>"
+   }
+   ```
+   - Backend lưu trường `fid` vào `push_installations` và `FcmHttpV1PushGateway` truyền trực tiếp giá trị `fid` này vào `message.token` khi gửi FCM HTTP v1.
+   - Phản hồi `200 OK` trả `{ "installation_id", "binding_version", "binding_secret" }` — lưu `binding_secret` trong secure storage (không ghi log).
+4. **Cập nhật & thu hồi vòng đời:**
+   - Gọi lại `PUT` ngay khi `FirebaseMessaging.instance.onTokenRefresh` đổi token hoặc khi `permission_status` trên OS thay đổi lúc app resume.
+   - Trước khi đăng xuất (`POST /api/v1/auth/logout`), gọi `DELETE /api/v1/me/push-installations/{installationId}`. Khi đổi tài khoản trên cùng thiết bị, tạo `installationId` UUID mới (hoặc truyền `binding_secret` cũ nếu dùng lại ID đã thu hồi).
+   - Nếu gặp `422` do trùng `fid` với bản cài khác trên cùng Firebase project, gọi `FirebaseMessaging.instance.deleteToken()` rồi `getToken()` để xin token mới.
+5. **Nhận push & mở chi tiết:**
+   - Payload FCM từ server luôn không nhạy cảm: `notification: { "title": "MarketCRM", "body": "Bạn có thông báo mới" }`, `data: { "notification_id": "<uuid>", "link_token": "<64-hex>" }` (Android channel ID mặc định: `marketcrm_alerts`).
+   - App nhận `notification_id` (từ `onMessage` / `onMessageOpenedApp` / `getInitialMessage`) rồi gọi `GET /api/v1/notifications/{notification_id}` để lấy `source.title`, `source.body`, `source.route` theo quyền hiện tại, sau đó điều hướng màn hình đọc (ví dụ: `/crm/payment-receipts/{id}` cho phiếu thu sạp, `/crm/notifications/announcements/{id}` cho thông báo tổng Admin, `/crm/return-financial-resolutions/{id}` hoặc `/crm/refund-obligations/{id}`).
 
 NT09 mở GET hồ sơ `/return-financial-resolutions/{id}` hoặc `/refund-obligations/{id}` theo current ACL. NT10 mở GET chứng từ bàn giao/biên nhận/xử lý trách nhiệm qua source resolver; route nhận từ DTO nguồn được allowlist. Link chỉ điều hướng tới màn đọc, không tự duyệt, chi, nhận tiền hoặc xử lý thiếu. Nguồn đã đổi/không còn quyền hiển thị trạng thái thích hợp; không dùng push payload làm số dư hay quyền ghi.
 
-Gateway fake/outbox được kiểm tại backend; FCM/APNs delivery thật, quyền OS, foreground/background/terminated và iPad native sẽ kiểm ở B24–B25. Payload push không chứa thông tin khách, số tiền/số dư/giá vốn. Cài lại/đổi tài khoản phải xử lý binding và inbox đúng chủ; PROVIDER_ACCEPTED không đồng nghĩa đã nhận/đọc.
+Backend đã hoàn tất cả gateway gửi thật `FcmHttpV1PushGateway` (bật qua `.env`: `PUSH_ENABLED=true`, `PUSH_DRIVER=fcm`, `FCM_PROJECT_ID`, `FCM_CREDENTIALS_PATH`/`FCM_CREDENTIALS_JSON`, `PUSH_DISPATCH_AFTER_COMMIT=true`) và kiểm chứng tự động (RS256 JWT + OAuth2 cache + `UNREGISTERED` auto-revoke + outbox); phần tích hợp SDK Flutter, quyền OS, foreground/background/terminated và thử trên máy Android/iPhone/iPad thật thuộc bước B24–B25. Payload push không chứa thông tin khách, số tiền/số dư/giá vốn. Cài lại/đổi tài khoản phải xử lý binding và inbox đúng chủ; `PROVIDER_ACCEPTED` không đồng nghĩa đã nhận/đọc.
 
 ## CRM Vue SPA API (`/api/office/v1/*`)
 

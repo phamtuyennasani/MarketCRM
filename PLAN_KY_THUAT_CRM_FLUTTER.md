@@ -396,16 +396,54 @@ B20 tạo shell/build sau G-CRM, B21–B22 làm màn hình, B23 kiểm tra offli
 
 Giai đoạn CRM triển khai inbox, outbox, quyền và hợp đồng thiết bị trên server; cấu hình phát push production chưa bật. Việc nhận push, xin quyền native và điều hướng app được thực hiện tại B24 sau khi CRM đã đạt G-CRM.
 
-**Gateway và thiết bị.** Dùng firebase_core/firebase_messaging trên Flutter, Laravel HTTP client và OAuth 2.0 phía server cho FCM HTTP v1. Theo API hiện hành, chọn Firebase Installation ID (FID), client đăng ký qua register/onRegistered và backend gửi trường fid. B24 khóa bộ SDK/plugin hỗ trợ luồng này, kiểm tra APNs token sẵn sàng ở Apple và thử gửi/nhận. B03 chỉ triển khai hợp đồng, outbox/hộp thư và PushGateway với bản fake cho test CRM/API. Sanctum vẫn xác thực người dùng và phiên thiết bị. [FCM Flutter registration](https://firebase.google.com/docs/cloud-messaging/flutter/get-started) · [FCM Message API](https://firebase.google.com/docs/reference/fcm/rest/v1/projects.messages)
+**Gateway và thiết bị (đã hoàn tất phía backend ngày 04/12/2026).** Dùng `firebase_core` + `firebase_messaging` trên Flutter; phía Laravel đã triển khai `FcmHttpV1PushGateway` dùng HTTP client + ký JWT RS256 OAuth2 (`https://www.googleapis.com/auth/firebase.messaging`, không cần thêm package) gửi trực tiếp tới FCM HTTP v1 (`/v1/projects/{project}/messages:send`), hỗ trợ cả Android (`channel_id` mặc định `marketcrm_alerts`) và iOS/APNs (`apns-priority: 10`). Bật chạy thật bằng `PUSH_ENABLED=true`, `PUSH_DRIVER=fcm`, `PUSH_DISPATCH_AFTER_COMMIT=true`, `PUSH_PROJECT`/`FCM_PROJECT_ID` và `FCM_CREDENTIALS_PATH` (hoặc `FCM_CREDENTIALS_JSON`) ngoài Git. **Lưu ý quan trọng cho team Flutter:** trường `fid` trong API `PUT /api/v1/me/push-installations/{installationId}` lưu **FCM registration token** lấy từ `FirebaseMessaging.instance.getToken()` (và cập nhật qua `onTokenRefresh`), vì `FcmHttpV1PushGateway` truyền trực tiếp `$address->fid` vào `message.token` của FCM HTTP v1. Sanctum vẫn xác thực người dùng và phiên thiết bị (`auth.device`). [FCM Flutter registration](https://firebase.google.com/docs/cloud-messaging/flutter/get-started) · [FCM Message API](https://firebase.google.com/docs/reference/fcm/rest/v1/projects.messages)
 
 | Bảng core | Trường và ràng buộc cần có |
 |---|---|
-| push_installations | installation_id UUID, user_id và auth_device_id đang liên kết, platform, environment/project, fid, binding_version, permission_status, last_seen_at, revoked_at. UNIQUE(project, fid). Cập nhật địa chỉ hoặc đổi tài khoản tăng binding_version |
+| push_installations | installation_id UUID, user_id và auth_device_id đang liên kết, platform, environment/project, fid (FCM registration token), fid_hash, binding_version, ownership_secret_hash, permission_status, last_seen_at, revoked_at. UNIQUE(project, fid_hash). Cập nhật địa chỉ hoặc đổi tài khoản tăng binding_version |
 | notification_events | id, event_key CHAR(64)/ascii_bin duy nhất, type, source_type/id/version, site_ids và recipient_ids chụp lúc phát sinh, created_at, available_at, expires_at, trạng thái và lease. event_key là hash nội dung định danh sự kiện nghiệp vụ, không lấy thời gian chạy job |
 | notification_cursors | user_id duy nhất, last_sequence. Worker khóa dòng người nhận, cấp sequence rồi ghi inbox trong cùng transaction để mốc đọc phản ánh thứ tự đã commit |
 | notification_inbox | id, event_id, user_id, recipient_sequence, category, source_ref, created_at, read_at, resolved_at. UNIQUE(event_id, user_id) và UNIQUE(user_id, recipient_sequence). Nội dung chi tiết được dựng theo quyền hiện tại |
 | notification_deliveries | inbox_id, installation_id, binding_version, status, attempts, next_attempt_at, lease_until, provider_message_id, error_code. UNIQUE(inbox_id, installation_id, binding_version) |
-| notification_preferences | user_id, category, push_enabled. UNIQUE(user_id, category). Quyền hệ điều hành vẫn áp dụng độc lập |
+| notification_preferences | user_id, category (`purchase`, `transfer`, `cost`, `stocktake`, `shift`, `announcement`, `finance`), push_enabled. UNIQUE(user_id, category). Quyền hệ điều hành vẫn áp dụng độc lập |
+| notification_announcements | id, code duy nhất, scope_type (`ALL_SITES`/`SELECTED_SITES`/`SELECTED_USERS`), site_ids, target_user_ids, title, body, version, created_by. Lưu các thông báo tổng Admin gửi từ CRM (`/api/office/v1/notifications/announcements`) |
+
+**Hợp đồng cụ thể để team Flutter truyền FCM token sang backend lưu trữ:**
+
+1. **Đăng ký / cập nhật token:** `PUT /api/v1/me/push-installations/{installationId}` (`installationId` là UUID v4 sinh một lần cho bản cài app, lưu trong `flutter_secure_storage`).
+   - Headers: `Authorization: Bearer <access_token>`, `X-Device-ID: <device.id>`, `Accept: application/json`, `Content-Type: application/json`.
+   - Request JSON:
+     ```json
+     {
+       "platform": "android",
+       "fid": "<FCM registration token từ FirebaseMessaging.instance.getToken()>",
+       "permission_status": "authorized",
+       "binding_secret": "<tùy chọn: chỉ bắt buộc khi tài khoản/thiết bị mới tái sử dụng installationId đã thu hồi>"
+     }
+     ```
+     - `platform`: `android` | `ios` | `ipados`.
+     - `fid`: chuỗi ASCII in được tối đa 2048 ký tự (`/\A[!-~]+\z/`), **duy nhất theo `(project, fid_hash)`**; nếu trả `422` trùng `fid` từ phiên cũ chưa thu hồi, gọi `FirebaseMessaging.instance.deleteToken()` rồi `getToken()` để xin token mới hoặc thu hồi phiên cũ.
+     - `permission_status`: `authorized` | `provisional` | `denied` | `not_determined` (backend chỉ tạo delivery push cho `authorized` hoặc `provisional`, nhưng app vẫn nên gửi `denied`/`not_determined` để đồng bộ trạng thái).
+   - Response `200 OK`:
+     ```json
+     {
+       "installation_id": "<uuid>",
+       "binding_version": 1,
+       "binding_secret": "<64-hex secret — lưu vào flutter_secure_storage, không ghi log>"
+     }
+     ```
+2. **Khi nào Flutter phải gọi lại `PUT`:**
+   - Ngay sau khi đăng nhập thành công (`POST /api/v1/auth/login`) và có kết quả xin quyền thông báo + FCM token (trên iOS/iPadOS cần có APNs token trước).
+   - Khi `FirebaseMessaging.instance.onTokenRefresh` phát ra token mới.
+   - Khi ứng dụng quay lại foreground và trạng thái quyền OS (`permission_status`) thay đổi so với lần đồng bộ trước.
+3. **Thu hồi & đổi tài khoản:**
+   - Khi người dùng bấm đăng xuất online: gọi `DELETE /api/v1/me/push-installations/{installationId}` (`200 {"revoked": true}`) rồi mới gọi `POST /api/v1/auth/logout`. Backend cũng tự thu hồi mọi `push_installations` của thiết bị khi logout, khóa user, đổi mật khẩu hoặc bị thu hồi thiết bị.
+   - Khi đổi tài khoản trên cùng máy: **nên sinh `installationId` UUID mới** (hoặc gửi kèm `binding_secret` của bản cài đã thu hồi nếu tái sử dụng cùng `installationId`), đồng thời gọi `deleteToken()` + `getToken()` nếu cần bảo đảm tách biệt hoàn toàn giữa 2 user.
+   - Khi thiết bị báo lỗi `UNREGISTERED` ở backend: `SendPushDelivery` tự thu hồi `push_installations`; lần kế app mở lên và `onTokenRefresh`/`getToken()` gửi lại `PUT` sẽ tự phục hồi liên kết với `binding_version` mới.
+4. **Xử lý tin nhận từ Firebase trên Flutter:**
+   - Payload FCM backend gửi luôn không nhạy cảm: `notification: {title: "MarketCRM", body: "Bạn có thông báo mới"}`, `data: {notification_id: "<uuid>", link_token: "<64-hex>"}`.
+   - Foreground (`onMessage`), background/terminated (`onMessageOpenedApp` / `getInitialMessage`): lấy `notification_id`, kiểm tra đã đăng nhập đúng phiên, gọi `GET /api/v1/notifications/{notification_id}` để nhận `source.title`, `source.body`, `source.route` (đã kiểm quyền hiện tại trên server) rồi hiển thị/điều hướng. Các nguồn mới đã sẵn sàng gồm phiếu thu cho quản lý sạp (`type: payment-receipt.posted`, `category: finance`, `route: /crm/payment-receipts/{id}`) và thông báo tổng Admin (`type: admin.announcement`, `category: announcement`, `route: /crm/notifications/announcements/{id}`).
+   - Tạo sẵn Android Notification Channel có ID khớp `FCM_ANDROID_CHANNEL_ID` (mặc định `marketcrm_alerts`, importance `HIGH`).
 
 Các FK identity được tạo sau users và sites. Nguồn chứng từ dùng loại được liệt kê rõ và resolver của module sở hữu. Adapter tiền/nợ chỉ đăng ký khi payments đã bật; schema core và worker core không truy vấn bảng payments. Mỗi loại sự kiện có recipient resolver, điều kiện còn cần xử lý, template và route trong docs/notifications.md, bám bảng nghiệp vụ 13.3.
 
@@ -1514,7 +1552,7 @@ flutter test integration_test/device_layout_test.dart -d "$TEST_DEVICE_ID"
 
 ### B24 · Hộp thư app và push FCM/APNs
 
-**Đầu vào:** Backend outbox/hộp thư và adapter nguồn đã nghiệm thu CRM. App có auth, các route nghiệp vụ và lớp storage từ B20–B23.
+**Đầu vào:** Backend outbox/hộp thư, `FcmHttpV1PushGateway` (gửi FCM HTTP v1), nguồn `payment-receipt.posted` (bắn tới quản lý sạp khi tạo phiếu thu) và `admin.announcement` (Admin gửi thông báo tổng) đã hoàn tất và kiểm chứng tự động ở backend. App có auth, các route nghiệp vụ và lớp storage từ B20–B23. Team Flutter thực hiện đăng ký/đồng bộ FCM registration token qua `PUT /api/v1/me/push-installations/{installationId}` (truyền token vào trường `fid`) và thu hồi qua `DELETE` đúng hợp đồng tại mục 3.7 và [api-handoff.md](docs/api-handoff.md).
 
 **Tạo/sửa chính**
 
