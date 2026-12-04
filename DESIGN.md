@@ -8,13 +8,15 @@ Phạm vi mới nhất theo [sạp độc lập](docs/crm-independent-sites.md):
 
 CRM phục vụ quản lý, tra cứu tổng và quyết định còn áp dụng tại văn phòng, gồm form nhập kho/điều chỉnh của Admin theo [phạm vi Admin](docs/crm-admin-scope.md). Bán hàng, thu tiền và thực hiện tại chính sạp qua Flutter/API theo [ma trận kênh](docs/crm-office-workflow.md); chức năng điều chuyển đã bỏ không chuyển sang Flutter. Không có sạp thao tác, kỳ/ca/chế độ bán hàng trong header. Sạp chỉ ở filter trang hoặc form quản lý.
 
+Theo [trả hàng tại quầy](docs/crm-counter-returns.md), nhân viên có quyền nhận sản phẩm/kg, xác nhận F/C có căn cứ và giảm nợ/hoàn ngay trên Flutter tại sạp bán gốc, không chờ Admin duyệt thông thường. CRM đọc/đối soát/audit và giữ sửa sai quản lý riêng; không có nút/hàng chờ duyệt trả, nhận hàng hoặc chi tiền hộ. Giữ nợ cộng dồn, proof/giới hạn lượng-tiền/version/quỹ/idempotency; không tự ưu tiên cấn nợ, chia tỷ lệ hoặc phân bổ lần thu theo đơn. Hồ sơ pending cũ chỉ được chuyển tiếp sau đối chiếu, không tự approve/post/chi. Đây là yêu cầu thiết kế, chưa nghiệm thu luồng mới; token hình ảnh giữ nguyên.
+
 Chữ ký thị giác: dải tổng phẳng → bảng số liệu/căn cứ → vùng quyết định. Không hero, trend giả, dashboard card lặp hay card lồng nhau. Mỗi họ màn có bố cục phục vụ công việc riêng:
 
-- Tổng quan: filter, dải số thực, biểu đồ có bảng tương đương, liên kết hàng chờ theo quyền.
+- Tổng quan: filter, dải số thực, biểu đồ có bảng tương đương, liên kết hàng chờ còn áp dụng theo quyền; không có hàng chờ Admin duyệt trả thông thường.
 - Danh sách: heading, tìm/lọc, tổng nếu có query đáng tin, bảng, phân trang.
 - Chứng từ: mã/trạng thái, số tổng, metadata, căn cứ, phân bổ và lịch sử.
 - Form quản lý: metadata, nhóm trường/dòng hàng, tóm tắt và action có căn cứ.
-- Phê duyệt: đối chiếu/bằng chứng bên trái; lý do/quyết định bên phải. Số thực tế chỉ đọc.
+- Phê duyệt quản lý còn áp dụng: đối chiếu/bằng chứng bên trái; lý do/quyết định bên phải. Số thực tế chỉ đọc; trả hàng thông thường dùng hồ sơ đọc/audit, không có quyết định duyệt CRM.
 
 ## Token và mật độ
 

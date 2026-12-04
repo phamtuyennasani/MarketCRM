@@ -4,6 +4,8 @@ Cập nhật theo yêu cầu người dùng ngày 04/12/2026, sau đợt rà so�
 
 **Quyết định tiếp theo của khách hàng:** [sạp độc lập, không điều chuyển hàng](crm-independent-sites.md). Danh mục sản phẩm/NCC có thể dùng chung; mỗi sạp nhập, giữ tồn và bán hàng của mình. Bỏ trả nguồn/bù hai đầu/TRANSIT và mọi ngoại lệ điều chuyển của Admin; các lệnh quản lý khác bên dưới vẫn giữ.
 
+**Trả hàng tại sạp:** [quyết định mới nhất](crm-counter-returns.md) bỏ bước Admin duyệt thường lệ trước hoàn/giảm nợ. Nhân viên được phân quyền nhận từng sản phẩm/kg, xác nhận tài chính và chi ngay qua Flutter tại sạp bán gốc. CRM xem hồ sơ/kết quả/lịch sử, đối soát và sửa sai quản lý riêng, không chi tiền hộ hoặc là nơi khách phải chờ duyệt. Giữ cơ chế tiền hiện có, chưa tự thêm cấn nợ trước/phân bổ thanh toán vào đơn; yêu cầu mới chưa nghiệm thu runtime.
+
 ## Các nhóm chức năng
 
 | Nhóm | Nghiệp vụ Admin trên CRM |
@@ -16,9 +18,9 @@ Cập nhật theo yêu cầu người dùng ngày 04/12/2026, sau đợt rà so�
 | Giá theo lô nhập | Nhập/cập nhật giá vốn và giá bán dự kiến cho từng sản phẩm trong lần nhập; xem phiên bản, người sửa, thời gian và lý do |
 | Tồn kho | Xem tồn gộp sản phẩm/sạp, chi tiết lô; lập và ghi phiếu điều chỉnh tăng/giảm tồn có ghi chú và lịch sử đầy đủ |
 | Khách sỉ | Tạo, sửa, tìm kiếm, quản lý hồ sơ/trạng thái, xem lịch sử mua và các sạp có giao dịch |
-| Công nợ | Xem tiền hàng, tiền đã thanh toán, nợ đầu/phát sinh, lịch sử ghi nợ/trả nợ, điều chỉnh và số nợ còn lại của từng khách |
+| Công nợ | Xem tiền hàng, tiền đã thanh toán, nợ đầu/phát sinh, lịch sử ghi nợ/trả nợ, giảm nợ hàng trả đã xác nhận tại sạp, điều chỉnh và số nợ còn lại của từng khách |
 
-Các luồng đối soát/phê duyệt còn trong phạm vi theo ma trận; điều chuyển/trả nguồn/bù hai đầu đã loại bỏ. CRM không có bán hàng, giỏ hàng, thu tiền khách, chi hoàn tại sạp hoặc mở/chốt ca. Nhập kho và điều chỉnh tồn Admin được ghi kho riêng tại sạp của chứng từ.
+Các luồng đối soát/phê duyệt quản lý còn trong phạm vi theo ma trận; trả hàng thường lệ không qua duyệt Admin, điều chuyển/trả nguồn/bù hai đầu đã loại bỏ. CRM không có bán hàng, giỏ hàng, thu tiền khách, chi hoàn tại sạp hoặc mở/chốt ca. Nhập kho và điều chỉnh tồn Admin được ghi kho riêng tại sạp của chứng từ.
 
 Số **4 sạp** trong plan và fixture cũ là phạm vi ban đầu, không phải giới hạn cố định. Sạp Admin tạo mới phải xuất hiện đúng quyền trong phân công, bộ lọc, thống kê và quản lý kỳ; chỉ tác nghiệp sau khi hoàn tất điều kiện khởi tạo/sẵn sàng. Ngừng sạp giữ lịch sử và xử lý chứng từ đang mở, không xóa sạp đã có giao dịch.
 
@@ -69,7 +71,8 @@ Yêu cầu đã chốt; việc triển khai và kiểm tra theo yêu cầu mới
 2. Thiết kế và triển khai phân công một sạp, chuyển sạp, kiểm quyền và chuyển đổi dữ liệu hiện có.
 3. Thiết kế mốc ghi sổ quản lý; mở đúng quyền nhập kho Admin và luồng giá theo dòng/lô, giữ từ chối nhân viên/snapshot ngoài quyền và chống nhận trùng CRM–Flutter.
 4. Bổ sung chứng từ điều chỉnh tồn Admin độc lập với kiểm kê/chốt ca, ledger, lịch sử và ca kiểm thử tranh chấp/retry.
-5. Hoàn thiện các trang thống kê, khách sỉ và công nợ theo chỉ số/công thức trên; sau đó mới nối giao diện và nghiệm thu từng luồng Admin.
+5. Đối chiếu luồng trả/hoàn ngay tại sạp và màn CRM chỉ đọc/audit, bỏ guard Admin cho xác nhận trả thường lệ nhưng giữ quyền tài chính hiện trường và guard nguồn/giới hạn. Không tự approve/chi hồ sơ cũ.
+6. Hoàn thiện các trang thống kê, khách sỉ và công nợ theo chỉ số/công thức trên; sau đó mới nối giao diện và nghiệm thu từng luồng Admin.
 
 ## Các trường hợp phải nghiệm thu bổ sung
 
@@ -82,3 +85,5 @@ Yêu cầu đã chốt; việc triển khai và kiểm tra theo yêu cầu mới
 - Khách có nợ đầu 1.000.000đ, mua thêm 400.000đ trả ngay 250.000đ, trả nợ tiếp 300.000đ: tiền hàng mới 400.000đ, nợ mới 150.000đ, nợ còn 850.000đ; hồ sơ/sổ hiển thị được từng bước và sạp phát sinh.
 - Bán/thu khách/chi hoàn/mở-chốt ca trên CRM vẫn bị chặn; các API Flutter hợp lệ vẫn hoạt động theo quyền một sạp và dữ liệu hiện hành.
 - Sạp A hết hàng không được bán bằng tồn B; nhập/điều chỉnh A không thay tồn B. Các lệnh điều chuyển/trả nguồn/bù/close/apply cũ bị từ chối trên cả CRM và Flutter/API; dữ liệu cũ vẫn được bảo toàn và đối chiếu.
+
+- Trả riêng Su su 200.000đ trong đơn Su su 200.000đ + cà chua 300.000đ: nhân viên đúng quyền hoàn/giảm nợ tại sạp không cần Admin duyệt; kho/doanh thu/nợ/quỹ và lịch sử CRM khớp, giữ nguyên đơn gốc và phần cà chua. Sửa sai quản lý không bị bỏ phê duyệt cùng luồng trả thường lệ.

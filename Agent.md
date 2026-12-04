@@ -8,6 +8,8 @@ CRM dành cho Admin quản lý, tra cứu tổng và phê duyệt tại văn ph�
 
 **Sạp độc lập, quyết định mới nhất:** [bỏ điều chuyển hàng giữa sạp](docs/crm-independent-sites.md) ở cả CRM, Flutter, API và tác vụ nền. Bỏ cả trả nguồn, bù hai đầu, TRANSIT và ngoại lệ Admin close/apply của luồng này; không phục hồi theo plan/test cũ. Sản phẩm/NCC dùng danh mục chung, nhưng phiếu nhập/lô/tồn và FIFO bán thuộc từng sạp. Admin điều chỉnh tồn không được dùng để chuyển hàng giữa sạp. Khi triển khai phải chặn lệnh ghi điều chuyển ở mọi entry point; giữ lịch sử và audit dữ liệu cũ trước phương án chuyển tiếp, không tự xóa/zero/đóng chứng từ hoặc loại số cũ khỏi đối chiếu. Hiện đang cập nhật phạm vi, chưa coi guard/runtime đã hoàn thành.
 
+**Trả hàng ngay tại sạp:** theo [luồng trả/hoàn mới](docs/crm-counter-returns.md), nhân viên được quyền nhận từng sản phẩm/kg, xác nhận tiền hoàn/giảm nợ và chi ngay trên Flutter tại sạp bán gốc, không chờ Admin duyệt thường lệ. CRM theo dõi/audit và sửa sai quản lý riêng; không mở nhận trả hoặc chi tiền tại sạp trên web. Giữ quy tắc F/C có căn cứ và hạn mức hiện có, không tự đổi sang cấn nợ trước, chia theo tỷ lệ hoặc phân bổ thu nợ vào đơn. Giữ proof/quyền/sạp/version/idempotency/giới hạn lượng/nợ/quỹ; hồ sơ pending cũ phải audit/chuyển tiếp, không tự duyệt hoặc chi. Đây là yêu cầu mới chưa triển khai runtime.
+
 ## Tự lưu mốc sau mỗi hạng mục lớn
 
 Sau khi hoàn thành một hạng mục lớn, tự thực hiện đầy đủ quy trình dưới đây trước khi chuyển sang hạng mục lớn tiếp theo hoặc kết thúc phiên.

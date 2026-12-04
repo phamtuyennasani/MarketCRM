@@ -8,9 +8,11 @@ Ngày 04/12/2026. Đi cùng [kế hoạch viết lại UI](../../PLAN_VIET_LAI_G
 
 Phạm vi mới theo [nghiệp vụ Admin](../crm-admin-scope.md): thêm form nhập kho trực tiếp và điều chỉnh tồn có lịch sử/ghi chú; nhân viên thuộc một sạp. Các mẫu foundation trước đây chưa chứng minh các luồng mới đã triển khai; cần cập nhật inventory/contract trước khi viết tiếp UI.
 
+Theo [trả hàng tại quầy](../crm-counter-returns.md), nhân viên có quyền tại sạp bán gốc nhận sản phẩm/kg, xác nhận F/C có căn cứ và giảm nợ/hoàn tiền ngay trên Flutter, không chờ Admin duyệt thông thường. CRM có danh sách/chi tiết, nguồn, giá trị, số giảm nợ/phải hoàn/đã chi/còn lại và audit; không có nút/hàng chờ duyệt trả, nhận hàng hoặc chi tiền. Giữ sửa sai quản lý riêng theo quyền, nợ cộng dồn và kiểm tra proof/giới hạn/version/quỹ/idempotency; không tự cấn nợ trước, chia tỷ lệ hoặc phân bổ lần thu theo đơn. Đây là yêu cầu chờ triển khai/kiểm, không chứng nhận luồng mới từ prototype cũ.
+
 Mỗi sạp nhập/tồn/bán riêng. Catalogue sản phẩm/NCC dùng chung nhưng phiếu nhập/lô/tồn và FIFO thuộc sạp sở hữu; thống kê tổng của Admin không cấp quyền dùng tồn sạp khác. Bỏ điều chuyển hàng, trả nguồn, bù và TRANSIT trên CRM/Admin, API, Flutter và tác vụ nền, kể cả Admin CLOSE phần trả dư và APPLY bù. Không còn đích menu, form, KPI/cột chờ chuyển hoặc thông báo tác nghiệp cho các luồng này; không hướng dẫn chuyển sang Flutter. Đây là phạm vi chờ triển khai/kiểm, chưa phải xác nhận đã chặn runtime.
 
-**MarketCRM là bàn làm việc để đọc số liệu, kiểm tra căn cứ và duyệt hồ sơ.** Đặc trưng cần nhận ra là bảng chứng từ dễ quét và vùng quyết định rõ: người duyệt biết hồ sơ nào, ai làm, số nào thay đổi, căn cứ ở đâu và quyết định dẫn tới kết quả gì.
+**MarketCRM là bàn làm việc để đọc số liệu, kiểm tra căn cứ và quyết định quản lý còn áp dụng.** Đặc trưng cần nhận ra là bảng chứng từ dễ quét và vùng quyết định rõ: người xử lý biết hồ sơ nào, ai làm, số nào thay đổi, căn cứ ở đâu và quyết định dẫn tới kết quả gì. Trả hàng thông thường chỉ tra cứu/đối soát/audit kết quả tại sạp, không đưa vào mẫu duyệt quản lý.
 
 Định hướng: nền sáng trung tính hơi ấm; chữ graphite; xanh trầm dùng cho lựa chọn hiện tại, liên kết và hành động chính. Bề mặt phẳng, đường phân cách mảnh, ít khung bo; số liệu có phân cấp và căn cột; không để toàn bộ sidebar, bảng và card cùng một màu sage. Giữ tên MarketCRM và anchor xanh hiện có, xây lại cách bố trí thông tin.
 
@@ -60,7 +62,7 @@ Bảng nhiều cột cuộn trong vùng riêng, giữ cột nhận dạng và kh
 
 Thứ tự vùng: tiêu đề và mốc dữ liệu → toolbar lọc theo sạp/thời gian → một dải số tổng có đường phân cách → nội dung chính: diễn biến kinh doanh và những hàng chờ cần xem → bảng tổng theo sạp hoặc liên kết báo cáo nếu đã có dữ liệu tương ứng.
 
-Số liệu theo quyền và filter thực. Bảng/queue phải có read model được kiểm chứng; trước đó dùng các liên kết hàng chờ hiện có, không tạo count/trend giả. Cần phân biệt 0 với thiếu dữ liệu/quyền giá vốn. Chart có nhãn, đơn vị, dữ liệu tương đương để đọc và drill-down đúng mốc.
+Số liệu theo quyền và filter thực. Bảng/queue còn áp dụng phải có read model được kiểm chứng; trước đó chỉ dùng liên kết hợp lệ theo phạm vi hiện hành, không tạo count/trend giả hoặc khôi phục hàng chờ Admin duyệt trả thông thường. Cần phân biệt 0 với thiếu dữ liệu/quyền giá vốn. Chart có nhãn, đơn vị, dữ liệu tương đương để đọc và drill-down đúng mốc.
 
 Không có KPI/queue TRANSIT, chờ nhận chuyển, trả nguồn hoặc bù trong tổng quan hiện hành. Tổng nhiều sạp là số thống kê tại cùng mốc/quyền; nếu có số điều chuyển lịch sử chưa xử lý thì phải giải thích/đối chiếu theo kế hoạch riêng, không giả định bằng 0 hoặc bỏ khỏi sổ để mẫu mới khớp.
 
@@ -80,7 +82,7 @@ Cột kg căn phải, tabular figures, precision hiện hành. Lọc giữ đún
 
 Record header gồm loại/mã/trạng thái; ngay dưới là số tiền, khách hàng, sạp, người thực hiện và mốc. Phần chính trình bày căn cứ, phân bổ/liên kết chứng từ; phần phụ là lịch sử và bằng chứng. Trên màn hẹp, thứ tự DOM vẫn đọc được từ hồ sơ đến căn cứ, lịch sử.
 
-Màn chỉ đọc, chỉ dẫn tới lệnh quản lý được phép như lập hồ sơ sửa thu. Không có thu tiền, sửa trực tiếp ledger hoặc tạo chi hoàn. Tách trường không có dữ liệu với số 0. Có đường về danh sách giữ filter và liên kết chứng từ gốc đúng scope.
+Màn chỉ đọc, chỉ dẫn tới lệnh quản lý được phép như lập hồ sơ sửa thu. Trả hàng/hoàn tiền liên quan mở hồ sơ đọc kết quả nhân viên xác nhận tại sạp và các lần chi; không có quyết định Admin duyệt trả thông thường. Không có thu tiền, sửa trực tiếp ledger hoặc tạo chi hoàn. Tách trường không có dữ liệu với số 0. Có đường về danh sách giữ filter và liên kết chứng từ gốc đúng scope.
 
 ### Mẫu D: Form kế hoạch nhập
 
@@ -103,7 +105,7 @@ Thử cả không quyền, trạng thái vừa bị người khác quyết đị
 | Danh sách | Heading, toolbar, filters, tổng, table, pagination | Dense/comfortable, read-only/management, limited columns theo quyền |
 | Hồ sơ/chứng từ | Record header, số tổng, sections, sources/evidence, timeline | Dòng hàng dài, nhiều chứng từ nguồn, lịch sử bất biến |
 | Form quản lý | Field groups, line editor nếu có, summary, actions | Tạo/sửa, draft/locked, validation/dirty, pending/stale |
-| Phê duyệt/đối soát | Căn cứ, đối chiếu, bằng chứng, decision panel | Approve/return/reject/resolve còn áp dụng theo ma trận/overlay, concurrent update; không duyệt/CLOSE/APPLY điều chuyển |
+| Phê duyệt/đối soát | Căn cứ, đối chiếu, bằng chứng, decision panel cho quyết định quản lý được phép | Approve/return/reject/resolve còn áp dụng theo ma trận/overlay, concurrent update; không duyệt trả hàng thông thường hoặc duyệt/CLOSE/APPLY điều chuyển. Trả hàng dùng hồ sơ đọc/audit, tách sửa sai quản lý |
 | Báo cáo | Filter, mốc dữ liệu, summary, chart/table, export | Null/âm/thiếu giá, aggregate/site; 12 kind là phân loại baseline lịch sử, RW09 chỉ triển khai kind còn áp dụng theo overlay; lịch sử điều chuyển nếu cần tách riêng, chỉ đọc |
 | Danh mục/quyền | Table → record/form, quyền và trạng thái rõ | Duplicate, inactive, global/site grants, revoke |
 | Tài khoản/xác thực | Layout tập trung, form gọn, helper/error | Flow đang bật, confirm/reset, session-expired |
@@ -145,6 +147,8 @@ Dùng thuật ngữ nghiệp vụ tiếng Việt nhất quán, tên sạp/chứn
 Prototype dùng fixture sandbox có nhãn dữ liệu thử, không lấy PII/ảnh chứng từ thật vào asset public. Không tự bịa doanh thu, tỷ lệ tăng, số hồ sơ chờ hay số liệu quảng bá. Các số trong ảnh cũ chỉ là trạng thái của fixture/mốc chụp, không là requirement hoặc mục tiêu kinh doanh.
 
 Không xóa hoặc làm sạch dữ liệu để bỏ tính năng điều chuyển. Nếu tồn tại chứng từ/TRANSIT/reservation/lô/giá/snapshot cũ thì giữ lịch sử và liên kết, khảo sát/phương án chuyển tiếp riêng trước rollout; không tự zero, close/cancel, nhận hoặc áp bù. Brief này chưa xác nhận database có dữ liệu đó, cũng chưa nghiệm thu retirement. Giữ ID/status/evidence và số checkbox lịch sử; áp dụng [overlay nghiệm thu](../acceptance.md#overlay-phạm-vi-ngừng-điều-chuyển-hàng-giữa-sạp), không khôi phục luồng/test điều chuyển để làm đủ bộ mẫu.
+
+Hồ sơ trả/hoàn chờ duyệt hoặc chờ chi từ luồng cũ giữ nguồn/phiên bản/lần chi và audit theo quyền; không tự approve/post/chi hay nhận kho lại. Cần mapping/kiểm thử mới cho xác nhận tại quầy và phương án chuyển tiếp, không dùng lịch sử Admin duyệt để phục hồi gate đã bỏ hoặc tăng tick tiến độ.
 
 ## 8. Gói thiết kế cần bàn giao ở RW01
 

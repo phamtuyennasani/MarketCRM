@@ -10,6 +10,8 @@ Theo [quyết định hiện hành](crm-independent-sites.md), mỗi sạp nhậ
 
 Form **Nhập kho Admin** và **Điều chỉnh tồn Admin** là yêu cầu còn áp dụng cần triển khai/kiểm. Khi form và quyền đã được kiểm chứng, Admin có thể được dẫn từ trang tồn/empty state tới form; nhân viên không dùng form Admin. Phiếu ghi một sạp và không xác nhận lặp cùng lần nhập CRM–Flutter. Không dùng hai phiếu tăng/giảm, nhập giả hoặc đổi sạp của lô/chứng từ để thay điều chuyển.
 
+Theo [trả hàng tại quầy](crm-counter-returns.md), nhân viên có quyền nhận sản phẩm/kg, xác nhận phần hoàn tiền F/giảm nợ C có căn cứ và xử lý ngay trên Flutter tại sạp bán gốc, không chờ Admin duyệt thông thường. CRM chỉ tra cứu/đối soát/audit kết quả và giữ sửa sai quản lý riêng; không có nút/hàng chờ duyệt trả, nhận hàng hoặc chi tiền hộ. Giữ nợ cộng dồn, không tự cấn nợ trước, chia tỷ lệ hoặc phân bổ thu theo đơn; server vẫn kiểm nguồn/lượng/tiền/version/quỹ/idempotency. Thiếu quỹ hoặc chưa rõ đã giao tiền thì hiển thị còn phải chi/chưa rõ, không ghi đã hoàn. Hồ sơ chờ cũ phải đối chiếu trước chuyển tiếp, không tự approve/post/chi; nội dung này chưa xác nhận luồng mới đã triển khai.
+
 Các nội dung này là cập nhật phạm vi, **chưa xác nhận giao diện/guard/API mới đã chạy**, cũng chưa kết luận database có dữ liệu điều chuyển cũ hay không. Nếu có, phải giữ chứng từ/ledger/lô/giá/snapshot/reservation và liên kết để tra cứu/đối chiếu đúng quyền theo phương án riêng; không tự zero, close/cancel, nhận/bù hoặc xóa. URL/snapshot/token/nháp/retry cũ phải bị chặn ghi khi triển khai retirement; mở lịch sử không chạy tiếp workflow. Checkpoint **13/46** và các số đếm trong tài liệu cũ là baseline lịch sử; áp dụng [overlay nghiệm thu](acceptance.md#overlay-phạm-vi-ngừng-điều-chuyển-hàng-giữa-sạp), không khôi phục luồng/test hoặc đổi checkbox để khớp mẫu số cũ.
 
 ## Hướng dẫn giao diện và giới hạn lịch sử
@@ -30,7 +32,7 @@ CRM mặc định thống kê tổng các sạp thuộc quyền xem. Dùng bộ 
 
 Bộ lọc trong trang dùng cho tra cứu; đổi bộ lọc không đổi sạp của lệnh ghi. Menu và hành động hiển thị theo quyền; server kiểm lại quyền khi đọc hoặc gửi lệnh. Hộp thư dẫn tới chứng từ nguồn hiện tại; đọc thông báo không xác nhận giao dịch.
 
-Với lệnh tài chính, xem căn cứ, nguồn, người giao/nhận và số tiền trước khi xác nhận. Mỗi bước duyệt, lập lần chi, thực nhận và ghi trách nhiệm có ý nghĩa riêng. Khi mất phản hồi, dùng tra kết quả cùng mã yêu cầu và giữ nội dung đã xác nhận cho tới khi biết kết quả. Số tiền hiển thị có phân nhóm hàng nghìn; dữ liệu gửi/nhận vẫn dùng chuỗi số theo hợp đồng API. **Chưa xác định**, **Chưa nhập**, **Chưa tính**, **Chưa xác nhận** khác **0 đ** đã biết.
+Với lệnh quản lý tài chính được phép trên CRM, xem căn cứ, nguồn, người giao/nhận và số tiền trước khi xác nhận; phê duyệt sửa sai quản lý không là bước duyệt trả hàng thông thường. Nhận trả, xác nhận F/C và thực chi hoàn tại sạp qua Flutter; đã nhận hàng hoặc xác nhận tài chính chưa đồng nghĩa đã giao tiền. Khi mất phản hồi, dùng tra kết quả cùng mã yêu cầu và giữ nội dung đã xác nhận cho tới khi biết kết quả. Số tiền hiển thị có phân nhóm hàng nghìn; dữ liệu gửi/nhận vẫn dùng chuỗi số theo hợp đồng API. **Chưa xác định**, **Chưa nhập**, **Chưa tính**, **Chưa xác nhận** khác **0 đ** đã biết.
 
 Trên màn hình nhỏ, bảng rộng cuộn trong vùng bảng; trang có thể cuộn dọc để tới phần xem trước và nút cuối. Dùng Tab để di chuyển, liên kết **Đến nội dung chính** để bỏ qua menu, Enter/Space cho các điều khiển phù hợp. Bộ lọc, trạng thái và lỗi có nhãn bằng chữ; màu bổ sung thông tin.
 

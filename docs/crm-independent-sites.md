@@ -11,7 +11,7 @@ Quyết định mới nhất của khách hàng được người dùng xác nh�
 | Lô và tồn | Lô nhập mới và số dư thuộc sạp nhận; không chuyển lô, chuyển số dư hoặc tạo kho chung để các sạp cùng xuất bán. Gộp lô chỉ trong cùng sản phẩm/sạp tại danh sách tồn |
 | Bán hàng | Nhân viên có một sạp hiện hành; FIFO chỉ lấy SELLABLE của chính sạp đó. Sạp A hết hàng không được lấy tồn sạp B, kể cả cùng mã sản phẩm |
 | Điều chỉnh tồn | Admin sửa sai trong từng sạp bằng phiếu có lịch sử/lý do/ghi chú. Không dùng hai phiếu tăng/giảm, đổi sạp trên chứng từ/lô hoặc phiếu nhập giả để luân chuyển hàng giữa sạp |
-| Đơn và khách trả | Đơn giữ sạp bán gốc; nhận trả/đảo và xử lý tài chính theo quyền tại sạp bán, không biến thành trả hàng sang sạp khác |
+| Đơn và khách trả | Đơn giữ sạp bán gốc; nhận trả/đảo và [xử lý tiền ngay trên Flutter](crm-counter-returns.md) theo quyền tại sạp bán, không chờ Admin hoặc trả sang sạp khác |
 | Tiền và công nợ | Giữ sổ tiền/nợ theo khách và sạp, lịch sử ghi/trả nợ và số còn lại. Không tự chuyển hoặc bù nợ giữa sạp; bàn giao tiền theo ca là nghiệp vụ riêng, không bị bỏ cùng điều chuyển hàng |
 | CRM tổng hợp | Admin vẫn xem tổng toàn hệ thống, lọc từng sạp và so sánh sản phẩm/đơn/dòng tiền/công nợ. Tổng tồn là cộng tồn các sạp để thống kê, không tạo quyền bán từ kho của sạp khác |
 

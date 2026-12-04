@@ -1,5 +1,15 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Trả hàng ngay tại sạp, không chờ Admin — 04/12/2026
+
+Người dùng chỉ rõ khách thường trả hàng ngay tại sạp nên không thể đợi Admin duyệt. Đã cập nhật [luồng trả/hoàn tại sạp](crm-counter-returns.md): nhân viên có quyền trên Flutter chọn từng sản phẩm/kg của đơn gốc, nhận toàn bộ hoặc một phần, xác nhận tiền hoàn/giảm nợ và chi ngay tại sạp bán gốc. CRM xem hồ sơ/kết quả/lịch sử, audit và sửa sai quản lý riêng; không có queue duyệt thường lệ hoặc POS/chi tiền hộ. Ví dụ Su su 200.000đ + cà chua 300.000đ, trả Su su thì chỉ xử lý 200.000đ; đơn gốc và phần cà chua giữ nguyên.
+
+Giữ chính sách tiền hiện có: phần đã thanh toán được hoàn, phần thực còn nợ được giảm; nhân viên được cấp quyền xác nhận F/C có căn cứ tại sạp thay Admin, F+C bằng giá trị trả. Đợt này đổi người/kênh xác nhận, không tự áp chính sách cấn nợ trước/chia tỷ lệ/phân bổ thu nợ cộng dồn vào đơn; chính sách tự động khác nếu có sẽ cập nhật riêng. Phê duyệt sửa phiếu thu/hoàn dư do sửa sai quản lý vẫn riêng. Thiếu quyền/nguồn/phiên bản/lượng/nợ/quỹ hoặc ca khóa không được bỏ guard để ghi thành công.
+
+Đã đồng bộ plan nghiệp vụ/kỹ thuật/UI, đặc tả Laravel, ma trận kênh, phạm vi Admin, prompt/thiết kế/hướng dẫn và overlay nghiệm thu/rủi ro. Hồ sơ duyệt cũ phải audit/chuyển tiếp riêng; không auto-approve, tự giảm nợ hoặc chi. **Chỉ cập nhật tài liệu, chưa code/kiểm runtime**; giữ baseline B **210/278**, RW **13/46**, Flutter **0/68**, 149 dòng nghiệm thu và 18 dòng R lịch sử, không tick hoặc lấy DAT cũ làm kết quả luồng mới. [Bằng chứng và phần phải triển khai](evidence/CRM-counter-returns-plan-20261204.md).
+
+Không gọi ứng dụng/API/browser/database và không thay đổi database nguồn; không backup SQL/dọn bộ cũ. Source UI đang dở được giữ ngoài commit tài liệu.
+
 ## Sạp độc lập, bỏ điều chuyển hàng — 04/12/2026
 
 Khách hàng xác nhận **sạp nào nhập/tồn/bán tại sạp đó, không chuyển hàng giữa sạp**. Đã cập nhật [phạm vi sạp độc lập](crm-independent-sites.md), plan nghiệp vụ/kỹ thuật/UI, đặc tả Laravel, ma trận kênh, prompt, thiết kế và overlay nghiệm thu/rủi ro. Bỏ tạo/xuất/nhận chuyển, TRANSIT, hao hụt vận chuyển giữa sạp, trả nguồn và bù hai đầu ở CRM, Flutter, API và tác vụ nền; bỏ cả ngoại lệ Admin close/apply. Danh mục sản phẩm/NCC/khách sỉ vẫn chung; phiếu nhập/lô mới và FIFO bán thuộc từng sạp. Tồn gộp một dòng sản phẩm/sạp và thống kê tổng giữ nguyên, tổng hệ thống không thành kho dùng chung.
