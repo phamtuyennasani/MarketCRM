@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Purchasing;
 
+use App\Livewire\Concerns\RequiresFieldApp;
 use App\Livewire\Shifts\HandlesCommandFailure;
 use App\Models\Shift;
 use App\Modules\Identity\Access;
@@ -25,6 +26,7 @@ use Throwable;
 class ReceiveForm extends Component
 {
     use HandlesCommandFailure, WithFileUploads;
+    use RequiresFieldApp;
 
     #[Locked]
     public string $planId;

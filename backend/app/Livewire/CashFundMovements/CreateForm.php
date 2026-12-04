@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Livewire\CashFundMovements;
 
 use App\Livewire\Cash\CashCommandForm;
+use App\Livewire\Concerns\RequiresFieldApp;
 use App\Modules\Cash\Queries\CashQuery;
 use App\Modules\Identity\Access;
 use App\Modules\Payments\CashClose\Actions\CreateCashFundMovement;
@@ -16,6 +17,8 @@ use Livewire\Attributes\Locked;
 
 class CreateForm extends CashCommandForm
 {
+    use RequiresFieldApp;
+
     #[Locked]
     public string $sessionId;
 

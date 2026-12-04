@@ -30,11 +30,13 @@ use App\Modules\Shifts\Actions\ActivateBusinessPeriod;
 use App\Modules\Shifts\Actions\CloseShift;
 use App\Modules\Shifts\Actions\CreateBusinessPeriod;
 use App\Modules\Shifts\Actions\OpenShift;
+use App\Modules\Transfers\Actions\ConfirmTransferCompensation;
 use App\Modules\Transfers\Actions\CreateTransfer;
 use App\Modules\Transfers\Actions\DispatchTransfer;
 use App\Modules\Transfers\Actions\PreviewDispatch;
 use App\Modules\Transfers\Actions\PreviewTransferReceipt;
 use App\Modules\Transfers\Actions\ReceiveTransfer;
+use App\Modules\Transfers\Services\TransferCompensationFacts;
 use App\Modules\Transfers\Services\TransferLineState;
 use App\Support\Clock\BusinessCalendar;
 use App\Support\Clock\Clock;
@@ -127,15 +129,16 @@ class TransferCompensationsTest extends DuskTestCase
         $this->destinationOperator = $this->operator($this->destination, 'Đích xác minh hàng nhận thừa');
     }
 
-    public function test_web07_two_native_actors_post_the_count_chain_and_follow_child_documents_and_the_unchanged_close_report(): void
+    public function test_office_posts_the_chain_after_field_proofs_and_follows_child_documents_and_the_unchanged_close_report(): void
     {
         $snapshot = $this->originalSnapshot->fresh()->getRawOriginal();
         $lot = $this->lot->fresh()->getRawOriginal();
         $this->browse(function (Browser $destinationBrowser, Browser $sourceBrowser): void {
             $case = $this->createInBrowser($destinationBrowser);
             $this->loginAt($sourceBrowser, $this->sourceOperator);
-            $this->confirmInBrowser($sourceBrowser, $case, 'Nguồn xác minh điều chỉnh thiếu1kg đã ghi do hàng gửi thêm thiếu chứng từ.');
-            $this->confirmInBrowser($destinationBrowser, $case, 'Đích xác minh1kg cùng lô đang giữ riêng, chưa được ghi tăng tồn.');
+            $sourceBrowser->visit($this->path($case).'/confirm')->assertSee('Thực hiện thao tác này trên ứng dụng Flutter.');
+            $this->confirmInField($case, $this->sourceOperator, $this->source, 'Nguồn xác minh điều chỉnh thiếu1kg đã ghi do hàng gửi thêm thiếu chứng từ.');
+            $this->confirmInField($case, $this->destinationOperator, $this->destination, 'Đích xác minh1kg cùng lô đang giữ riêng, chưa được ghi tăng tồn.');
             $events = StockEvent::count();
             $this->applyInBrowser($destinationBrowser, $case);
             $destinationBrowser->assertSeeIn('@compensation-status', 'Đã ghi toàn bộ chứng từ')
@@ -167,8 +170,8 @@ class TransferCompensationsTest extends DuskTestCase
         $this->browse(function (Browser $destinationBrowser, Browser $sourceBrowser): void {
             $case = $this->createInBrowser($destinationBrowser);
             $this->loginAt($sourceBrowser, $this->sourceOperator);
-            $this->confirmInBrowser($sourceBrowser, $case, 'Nguồn xác minh đủ căn cứ bù điều chỉnh đã chốt.');
-            $this->confirmInBrowser($destinationBrowser, $case, 'Đích xác minh đủ hàng nhận thừa cùng lô.');
+            $this->confirmInField($case, $this->sourceOperator, $this->source, 'Nguồn xác minh đủ căn cứ bù điều chỉnh đã chốt.');
+            $this->confirmInField($case, $this->destinationOperator, $this->destination, 'Đích xác minh đủ hàng nhận thừa cùng lô.');
             $count = app(BeginStockCount::class)->handle($this->administrator, 'web-comp-current-count', [
                 'site_id' => $this->source->id, 'expected_shift_id' => $this->sourceShift,
                 'version' => Shift::query()->findOrFail($this->sourceShift)->version,
@@ -199,9 +202,9 @@ class TransferCompensationsTest extends DuskTestCase
         $this->browse(function (Browser $destinationBrowser, Browser $sourceBrowser): void {
             $case = $this->createInBrowser($destinationBrowser);
             $this->loginAt($sourceBrowser, $this->sourceOperator);
-            $this->confirmInBrowser($sourceBrowser, $case, 'Nguồn xác minh căn cứ trước khi thay người phụ trách.');
+            $this->confirmInField($case, $this->sourceOperator, $this->source, 'Nguồn xác minh căn cứ trước khi thay người phụ trách.');
             $oldConfirmation = TransferCompensationConfirmation::query()->where('endpoint', 'SOURCE')->sole();
-            $this->confirmInBrowser($destinationBrowser, $case, 'Đích giữ nguyên xác nhận hàng nhận thừa.');
+            $this->confirmInField($case, $this->destinationOperator, $this->destination, 'Đích giữ nguyên xác nhận hàng nhận thừa.');
             $this->activateBrowser($sourceBrowser);
             $sourceBrowser->click('@account-menu')->waitFor('@logout-button')->press('@logout-button')->waitForLocation('/login');
             $this->sourceOperator->sites()->detach($this->source);
@@ -212,7 +215,7 @@ class TransferCompensationsTest extends DuskTestCase
             $this->assertSame($events, StockEvent::count());
             $replacement = $this->operator($this->source, 'Nguồn xác minh thay thế');
             $this->loginAt($sourceBrowser, $replacement);
-            $this->confirmInBrowser($sourceBrowser, $case, 'Người phụ trách mới kiểm tra lại đúng căn cứ tại nguồn.');
+            $this->confirmInField($case, $replacement, $this->source, 'Người phụ trách mới kiểm tra lại đúng căn cứ tại nguồn.');
             $this->assertSame(3, TransferCompensationConfirmation::count());
             $this->applyInBrowser($destinationBrowser, $case);
             $destinationBrowser->assertSeeIn('@compensation-status', 'Đã ghi toàn bộ chứng từ')
@@ -282,6 +285,7 @@ class TransferCompensationsTest extends DuskTestCase
             ->assertInputValue('@compensation-reason', 'Hai đầu đối soát21/20kg, liên kết điều chỉnh kiểm kê gốc.');
         $events = StockEvent::count();
         $this->postReviewed($browser);
+        $browser->assertMissing('@compensation-confirm-basis');
         $this->assertSame($events, StockEvent::count());
         $this->assertSame('0.000', $this->qty($this->source));
         $this->assertSame('20.000', $this->qty($this->destination));
@@ -289,15 +293,13 @@ class TransferCompensationsTest extends DuskTestCase
         return TransferCompensation::query()->sole();
     }
 
-    private function confirmInBrowser(Browser $browser, TransferCompensation $case, string $proof): void
+    private function confirmInField(TransferCompensation $case, User $actor, Site $site, string $proof): void
     {
-        $this->activateBrowser($browser);
-        $browser->visit($this->path($case));
-        $this->ready($browser, 'compensation-show');
-        $browser->click('@compensation-confirm-basis')->waitFor('@compensation-form');
-        $this->ready($browser, 'compensation-form');
-        $browser->type('@compensation-proof', $proof)->assertInputValue('@compensation-proof', $proof);
-        $this->postReviewed($browser);
+        $facts = app(TransferCompensationFacts::class)->read($this->transfer->fresh(), $case->fresh(), false, 'mysql');
+        app(ConfirmTransferCompensation::class)->handle($actor, $this->transfer->id, $case->id,
+            'field-confirm-'.$actor->id.'-'.$case->fresh()->version, ['site_id' => $site->id, 'version' => $case->fresh()->version,
+                'basis_fingerprint' => $facts[$site->id === $this->source->id ? 'source_fingerprint' : 'destination_fingerprint'],
+                'proof_note' => $proof]);
     }
 
     private function applyInBrowser(Browser $browser, TransferCompensation $case): void

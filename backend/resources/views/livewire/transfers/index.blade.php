@@ -1,6 +1,6 @@
 <div class="min-w-0 w-full space-y-6" dusk="{{ $discrepancies ? 'transfer-discrepancies' : 'transfers' }}-index">
     <header class="crm-page-header"><div class="min-w-0"><h1 class="text-2xl font-semibold">{{ $discrepancies ? 'Thiếu và thừa cần đối chiếu' : 'Điều chuyển giữa các điểm' }}</h1><p class="mt-2 text-sm text-zinc-500">{{ $selectedSite?->name ?? 'Tất cả sạp được cấp quyền' }} · Hàng đang chuyển và hàng quan sát được theo dõi riêng với tồn tại điểm.</p></div>
-        @if(!$discrepancies && $canCreate)<flux:button class="crm-wrap-button" :href="route('crm.transfers.create')" variant="primary" wire:navigate dusk="transfer-create">Lập phiếu chuyển</flux:button>@endif</header>
+</header>
     <x-crm.site-filter :sites="$sites" wire:model.live="filterSiteId" dusk="transfer-site-filter" class="max-w-sm" />
     <div class="crm-filter-bar">
         <flux:input wire:model.live.debounce.300ms="search" label="Mã phiếu chuyển" dusk="transfer-search"/>

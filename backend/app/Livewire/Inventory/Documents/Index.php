@@ -32,15 +32,12 @@ abstract class Index extends Component
         $sites = $access->sitesWith(['stock.view', 'shifts.view']);
         abort_if($sites->isEmpty(), 403);
         $readSites = $this->filteredReadSites($sites);
-        $creationSites = $sites->filter(fn ($site) => $site->is_active && ($this->kind === 'waste'
-            ? $access->allows('wastage.create', $site->id)
-            : ($access->allows('hold.create', $site->id) || $access->allows('hold.release', $site->id))));
         $page = PageParameters::fromArray(['page' => $this->getPage(), 'per_page' => 20]);
         $query = app(StockDocumentQuery::class);
         $result = $query->listingForSites($actor, $this->kind, array_values($readSites->modelKeys()), $query->filters(['site_id' => $readSites->first()->id, 'search' => $this->search]), $page);
 
-        return view('livewire.inventory.documents.index', ['kind' => $this->kind, 'sites' => $sites, 'creationSites' => $creationSites,
+        return view('livewire.inventory.documents.index', ['kind' => $this->kind, 'sites' => $sites,
             'records' => new LengthAwarePaginator($result['data'], $result['total'], $page->perPage, $page->page, ['path' => request()->url()]),
-            'canCreate' => $creationSites->isNotEmpty()])->layout('layouts::app');
+            'canCreate' => false])->layout('layouts::app');
     }
 }

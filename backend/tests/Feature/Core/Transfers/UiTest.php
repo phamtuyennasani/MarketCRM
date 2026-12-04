@@ -9,194 +9,90 @@ use App\Livewire\Transfers\InspectionForm;
 use App\Livewire\Transfers\ReceiveForm;
 use App\Livewire\Transfers\Show;
 use App\Livewire\Transfers\TransitWasteForm;
-use App\Models\Permission;
-use App\Models\Reason;
-use App\Models\Site;
 use App\Models\StockEvent;
-use App\Models\StockMovement;
-use App\Models\Transfer;
-use App\Models\TransferDiscrepancy;
-use App\Models\TransferInspection;
 use App\Models\TransferReceipt;
-use App\Modules\Transfers\Actions\ReceiveTransfer;
-use Illuminate\Support\Facades\Event;
-use Livewire\Features\SupportTesting\Testable;
+use App\Support\Crm\OfficeChannel;
+use Closure;
+use Livewire\Features\SupportReleaseTokens\ReleaseToken;
 use Livewire\Livewire;
-use RuntimeException;
+use Livewire\Mechanisms\HandleComponents\ComponentContext;
+use Livewire\Mechanisms\HandleComponents\HandleComponents;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 
 class UiTest extends TransferTestCase
 {
-    public function test_draft_form_prepares_before_writing_and_supports_edit_cancel(): void
-    {
-        $this->transferStock();
-        $this->web($this->site->id);
-        $before = StockEvent::count();
-        $component = Livewire::test(Form::class, ['site_id' => $this->site->id])->set('form.destination_site_id', $this->destination->id)
-            ->set('form.lines.0.lot_id', $this->lots[0]->id)->set('form.lines.0.qty', '12')->call('save')->assertHasNoErrors()
-            ->assertSet('confirmedInput.lines.0.qty', '12')->assertSee('Xác nhận lưu nháp');
-        $this->assertDatabaseCount('transfers', 0);
-        $component->call('post')->assertRedirect();
-        $transfer = Transfer::sole();
-        Livewire::test(Form::class, ['transfer' => $transfer->id])->set('form.lines.0.qty', '15')->call('save')->call('post')->assertRedirect();
-        $this->assertSame('15.000', $transfer->lines()->sole()->planned_qty);
-        Livewire::test(Form::class, ['transfer' => $transfer->id])->set('cancellationReason', 'Dừng chuyến chưa xuất')->call('cancel')
-            ->assertSee('Xác nhận hủy nháp')->call('post')->assertRedirect();
-        $this->assertSame('CANCELLED', $transfer->fresh()->status);
-        $this->assertSame($before, StockEvent::count());
-    }
-
-    public function test_dispatch_receipt_one_physical_weighing_split_sellable_hold_and_excess_are_visible(): void
+    public function test_office_routes_reject_physical_transfer_operations_even_for_an_authorized_manager(): void
     {
         $this->transferStock();
         $transfer = $this->createTransfer();
-        $this->web($this->site->id);
-        Livewire::test(DispatchForm::class, ['transfer' => $transfer->id])->assertSee('SALE-LOT-1')->call('viewPreview')
-            ->assertHasNoErrors()->assertSet('preview.totals.total_qty', '20.000')->call('post')->assertRedirect();
-        $transfer->refresh();
-        $this->receiptForm($transfer)->set('form.lines.0.declared_qty', '21')->set('form.lines.0.sellable_qty', '12')->set('form.lines.0.hold_qty', '8')
-            ->set('form.lines.0.observed_location', 'Khu cân riêng')->set('form.lines.0.reason', 'Thừa đang xác minh')->call('viewPreview')
-            ->assertHasNoErrors()->assertSet('preview.totals.total_declared_qty', '21.000')->assertSet('preview.totals.total_accepted_qty', '20.000')
-            ->assertSet('preview.totals.total_excess_qty', '1.000')->call('post')->assertRedirect();
-        Livewire::test(Show::class, ['transfer' => $transfer->id])->assertSee('21.000')->assertSee('Khu cân riêng')->assertSee('HOLD')->assertDontSee('Giá vốn');
-        Livewire::test(Index::class)->assertSee($transfer->code);
-        $this->assertSame('12.000', $this->siteQty($this->destination));
-        $this->assertSame('8.000', $this->siteQty($this->destination, 'HOLD'));
-        $this->assertSame(1, TransferReceipt::sole()->lines()->count());
+        $this->actingAs($this->actor, 'web');
+        $events = StockEvent::count();
+        $this->get(route('crm.transfers.create'))->assertForbidden()->assertSee('Thực hiện thao tác này trên ứng dụng Flutter.');
+        foreach (['edit', 'dispatch', 'receive', 'inspection', 'transit-waste'] as $action) {
+            $this->get(route('crm.transfers.'.$action, $transfer->id))->assertForbidden();
+        }
+        $this->assertSame($events, StockEvent::count());
+        $this->assertSame('DRAFT', $transfer->fresh()->status);
     }
 
-    public function test_inspection_is_separate_zero_movement_then_waste_needs_short_and_reason(): void
+    public function test_physical_command_methods_and_old_signed_livewire_snapshots_cannot_bypass_the_office_boundary(): void
     {
         $this->transferStock();
         $transfer = $this->createTransfer();
-        $this->dispatchTransfer($transfer);
-        $this->receiveTransfer($transfer, $this->receiptInput($transfer, '18'));
-        $this->web($this->destination->id);
-        $before = StockEvent::count();
-        Livewire::test(InspectionForm::class, ['transfer' => $transfer->id])->call('viewPreview')->assertHasErrors('form.reason')
-            ->set('form.reason', 'Đã kiểm xong thiếu 2 kg')->call('viewPreview')->assertHasNoErrors()->call('post')->assertRedirect();
-        $this->assertSame($before, StockEvent::count());
-        $this->assertSame(1, TransferInspection::count());
-        $this->assertSame(1, TransferReceipt::count());
-        $short = TransferDiscrepancy::sole();
-        $reason = Reason::factory()->create(['type' => 'WASTE']);
-        Livewire::test(TransitWasteForm::class, ['transfer' => $transfer->id, 'site_id' => $this->destination->id])->set('form.discrepancy_id', $short->id)
-            ->set('form.qty', '2')->set('form.reason_id', $reason->id)->call('viewPreview')->assertHasNoErrors()
-            ->assertSet('preview.totals.total_qty', '2.000')->call('post')->assertRedirect();
-        Livewire::test(\App\Livewire\Transfers\Discrepancies\Show::class, ['discrepancy' => $short->id])->assertSee('Đã có chứng từ xử lý')->assertSee('Hao hụt vận chuyển');
-        $this->assertSame('18.000', $this->siteQty($this->destination));
+        $this->actingAs($this->actor, 'web');
+        foreach ([Form::class => ['save', 'cancel', 'post', 'retry', 'lookupResult'],
+            DispatchForm::class => ['viewPreview', 'post', 'retry', 'lookupResult'],
+            ReceiveForm::class => ['viewPreview', 'post', 'retry', 'lookupResult'],
+            InspectionForm::class => ['viewPreview', 'post'], TransitWasteForm::class => ['viewPreview', 'post']] as $class => $methods) {
+            foreach ($methods as $method) {
+                $this->fieldOnly(fn () => (new $class)->{$method}());
+            }
+            $component = app('livewire')->new($class);
+            $component->siteId = $this->site->id;
+            $component->transferId = $transfer->id;
+            $component->requestKey = 'old-browser-request';
+            $component->confirmedInput = ['version' => 1];
+            $component->pending = true;
+            $context = new ComponentContext($component);
+            $context->addMemo('children', []);
+            $context->addMemo('locale', app()->getLocale());
+            $context->addMemo('release', ReleaseToken::generate($component));
+            $snapshot = app('livewire')->snapshot($component, $context);
+            $this->fieldOnly(fn () => app(HandleComponents::class)->update($snapshot, [], [['method' => 'post', 'params' => []]]));
+        }
+        $this->assertSame('DRAFT', $transfer->fresh()->status);
+        $this->assertSame(0, TransferReceipt::count());
     }
 
-    public function test_unknown_post_and_missing_lookup_keep_exact_payload_key_and_receipt_reference(): void
+    public function test_office_reads_field_receipts_and_discrepancies_without_physical_action_links(): void
     {
         $this->transferStock();
         $transfer = $this->createTransfer();
         $this->dispatchTransfer($transfer);
-        $component = $this->receiptForm($transfer)->call('viewPreview')->assertHasNoErrors();
-        $key = $component->get('requestKey');
-        $payload = $component->get('confirmedInput');
-        $ref = $component->get('receiptRef');
-        $event = 'eloquent.created: '.StockMovement::class;
-        Event::listen($event, fn () => throw new RuntimeException('Injected unknown transfer receipt outcome.'));
+        $input = $this->receiptInput($transfer, '20');
+        $input['lines'][0]['declared_qty'] = '21';
+        $input['lines'][0]['observed_location'] = 'Khu cân riêng';
+        $input['lines'][0]['reason'] = 'Thừa đang xác minh';
+        $this->receiveTransfer($transfer, $input);
+        $this->actingAs($this->actor, 'web');
+        Livewire::test(Show::class, ['transfer' => $transfer->id])->assertSee('21.000')->assertSee('Khu cân riêng')
+            ->assertSee('dusk="transfer-compensation-create"', false)->assertDontSee('dusk="transfer-edit"', false)
+            ->assertDontSee('dusk="transfer-dispatch"', false)->assertDontSee('dusk="transfer-receive"', false)
+            ->assertDontSee('dusk="transfer-inspection"', false)->assertDontSee('dusk="transfer-return-create"', false)
+            ->assertDontSee('dusk="transfer-waste"', false);
+        Livewire::test(Index::class)->assertSee($transfer->code)->assertDontSee('dusk="transfer-create"', false)
+            ->set('filterSiteId', $this->destination->id)->assertSee($transfer->code)
+            ->set('fromAt', '2026-02-30T12:00')->assertSee('Ngày giờ tra cứu không hợp lệ');
+    }
+
+    private function fieldOnly(Closure $command): void
+    {
         try {
-            $component->call('post')->assertSet('pending', true)->assertSet('confirmedInput', $payload)->assertSet('requestKey', $key)
-                ->assertSet('receiptRef', $ref)->assertNotDispatched('crm-command-resolved');
-        } finally {
-            Event::forget($event);
+            $command();
+            $this->fail('Office must reject a field operation before executing it.');
+        } catch (HttpException $exception) {
+            $this->assertSame(403, $exception->getStatusCode());
+            $this->assertSame(OfficeChannel::FIELD_APP_MESSAGE, $exception->getMessage());
         }
-        $component->call('lookupResult')->assertSee('Chưa tìm thấy kết quả')->assertSet('pending', true)->assertSet('confirmedInput', $payload)->assertSet('requestKey', $key);
-        $this->assertSame(0, TransferReceipt::count());
-        $component->call('retry')->assertRedirect();
-        $this->assertSame(1, TransferReceipt::count());
-    }
-
-    public function test_committed_lost_response_retries_after_write_revocation_and_site_change_without_duplicate(): void
-    {
-        $this->transferStock();
-        $transfer = $this->createTransfer();
-        $this->dispatchTransfer($transfer);
-        $component = $this->receiptForm($transfer)->call('viewPreview');
-        $posted = app(ReceiveTransfer::class)->handle($this->actor, $transfer->id, $component->get('requestKey'), $component->get('confirmedInput'));
-        $this->actor->roles()->sole()->permissions()->detach(Permission::query()->where('code', 'transfers.receive')->sole());
-        session()->put('crm.site_id', $this->site->id);
-        $component->call('retry')->assertRedirect(route('crm.transfers.show', $posted['transfer_id']));
-        $this->assertSame(1, TransferReceipt::count());
-    }
-
-    public function test_stale_preview_requires_review_and_the_reviewed_receipt_keeps_its_document_origin(): void
-    {
-        $this->transferStock();
-        $transfer = $this->createTransfer();
-        $this->dispatchTransfer($transfer);
-        $component = $this->receiptForm($transfer)->call('viewPreview');
-        $key = $component->get('requestKey');
-        $this->receiveTransfer($transfer, $this->receiptInput($transfer, '1', 'other-weighing'), 'other-receipt');
-        $component->call('post')->assertSet('pending', false)->assertSet('needsReview', true)->assertSet('requestKey', $key)
-            ->assertSet('form.lines.0.declared_qty', '18')->assertDispatched('crm-command-resolved');
-        $component->call('refreshSource')->assertSet('preview', [])->assertSet('form.lines.0.declared_qty', '18')->call('viewPreview')->assertHasNoErrors();
-        $payload = $component->get('confirmedInput');
-        session()->forget('crm.site_id');
-        $component->call('post')->assertRedirect()->assertSet('confirmedInput', $payload)->assertSet('siteId', $this->destination->id);
-        $this->assertSame(2, TransferReceipt::count());
-    }
-
-    public function test_new_transfer_chooses_its_own_source_and_rejects_unassigned_sources(): void
-    {
-        $this->transferStock();
-        $this->web($this->site->id);
-        session()->put('crm.site_id', $this->destination->id);
-        Livewire::test(Form::class)->assertSet('siteId', '')->assertSee('dusk="command-site-picker"', false)
-            ->assertDontSee('dusk="transfer-lot-0"', false);
-        Livewire::test(Form::class, ['site_id' => $this->site->id])->assertSet('siteId', $this->site->id)->assertSee('SALE-LOT-1');
-        Livewire::test(Form::class, ['site_id' => Site::factory()->create()->id])->assertForbidden();
-        Livewire::test(Index::class)->assertViewHas('canCreate', true);
-        $this->assertSame($this->destination->id, session('crm.site_id'));
-    }
-
-    public function test_waste_responsibility_requires_a_local_endpoint_choice(): void
-    {
-        $this->transferStock();
-        $transfer = $this->createTransfer();
-        $this->dispatchTransfer($transfer);
-        $this->web($this->site->id);
-        Livewire::test(TransitWasteForm::class, ['transfer' => $transfer->id])->assertSet('siteId', '')
-            ->assertSee('dusk="command-site-picker"', false)->assertDontSee('dusk="transit-waste-qty"', false);
-        Livewire::test(TransitWasteForm::class, ['transfer' => $transfer->id, 'site_id' => Site::factory()->create()->id])->assertForbidden();
-    }
-
-    public function test_pending_form_cannot_refresh_or_change_frozen_request(): void
-    {
-        $this->transferStock();
-        $transfer = $this->createTransfer();
-        $this->dispatchTransfer($transfer);
-        foreach (['refreshSource', 'viewPreview'] as $method) {
-            $component = $this->receiptForm($transfer)->call('viewPreview')->call('lookupResult')->assertSet('pending', true);
-            $component->call($method)->assertStatus(409);
-        }
-        $this->assertSame(0, TransferReceipt::count());
-    }
-
-    public function test_filters_retain_invalid_local_date_and_readonly_detail_hides_stock_links(): void
-    {
-        $this->transferStock();
-        $transfer = $this->createTransfer();
-        $this->web($this->site->id);
-        Livewire::test(Index::class)->set('fromAt', '2026-02-30T12:00')->assertSet('fromAt', '2026-02-30T12:00')->assertSee('Ngày giờ tra cứu không hợp lệ');
-        $this->actor->roles()->sole()->permissions()->detach(Permission::query()->whereIn('code', ['stock.view', 'transfers.create', 'transfers.receive', 'transfers.reconcile'])->pluck('id'));
-        $this->get(route('crm.transfers.show', $transfer->id))->assertOk()->assertDontSee('/crm/lots/', false);
-        $this->get(route('crm.transfers.edit', $transfer->id))->assertForbidden();
-        $this->get(route('crm.transfers.dispatch', $transfer->id))->assertForbidden();
-    }
-
-    private function web(string $site): void
-    {
-        $this->actingAs($this->actor, 'web')->withSession(['crm.site_id' => $site]);
-    }
-
-    /** @return Testable<ReceiveForm> */
-    private function receiptForm(Transfer $transfer): Testable
-    {
-        $this->web($this->destination->id);
-
-        return Livewire::test(ReceiveForm::class, ['transfer' => $transfer->id])->set('form.lines.0.declared_qty', '18')->set('form.lines.0.sellable_qty', '18');
     }
 }

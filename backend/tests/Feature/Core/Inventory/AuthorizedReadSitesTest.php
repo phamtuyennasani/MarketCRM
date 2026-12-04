@@ -14,7 +14,6 @@ use App\Models\RequestResult;
 use App\Models\Role;
 use App\Models\Shift;
 use App\Models\Site;
-use App\Models\StockCount;
 use App\Models\StockMovement;
 use App\Models\User;
 use App\Modules\Inventory\Actions\BeginStockCount;
@@ -86,12 +85,9 @@ class AuthorizedReadSitesTest extends StockCountTestCase
         [$b] = $this->sitesWithStock();
         $this->actor->sites()->detach(Site::query()->where('code', 'READ-C')->sole());
         $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
-        $page = Livewire::test(CountIndex::class)->set('siteFilter', $b->id)->set('beginSiteId', $this->site->id)->call('prepareBegin')
-            ->assertSet('siteId', $this->site->id)->assertSet('beginPrepared', true);
-        $this->assertSame($this->site->id, $page->get('lastInput')['site_id']);
-        $page->call('begin')->assertHasNoErrors()->assertRedirect();
-        $this->assertSame($this->site->id, StockCount::query()->sole()->site_id);
-        $this->assertSame('OPEN', Shift::query()->where('site_id', $b->id)->sole()->status);
+        Livewire::test(CountIndex::class)->set('siteFilter', $b->id)->assertViewHas('canBegin', false)
+            ->assertDontSee('dusk="count-prepare-begin"', false)->call('prepareBegin')->assertForbidden();
+        $this->assertDatabaseCount('stock_counts', 0);
     }
 
     /** @param list<string> $quantities

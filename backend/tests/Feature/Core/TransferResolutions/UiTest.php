@@ -11,68 +11,81 @@ use App\Models\AuditLog;
 use App\Models\Permission;
 use App\Models\RequestResult;
 use App\Models\StockEvent;
-use App\Models\StockMovement;
 use App\Models\Transfer;
-use App\Models\TransferDiscrepancy;
 use App\Models\TransferResolution;
 use App\Models\TransferReturnConfirmation;
 use App\Models\TransferReturnReceipt;
-use App\Models\User;
 use App\Modules\Transfers\Actions\ConfirmTransferReturnRemainder;
-use App\Modules\Transfers\Actions\ReceiveTransferReturn;
+use App\Support\Crm\OfficeChannel;
+use Closure;
 use Illuminate\Support\Facades\Event;
+use Livewire\Features\SupportReleaseTokens\ReleaseToken;
 use Livewire\Features\SupportTesting\Testable;
 use Livewire\Livewire;
+use Livewire\Mechanisms\HandleComponents\ComponentContext;
+use Livewire\Mechanisms\HandleComponents\HandleComponents;
 use RuntimeException;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 
 class UiTest extends TransferResolutionTestCase
 {
-    public function test_crm_review_then_create_and_source_receipts_are_read_back_with_distinct_stock_states(): void
-    {
-        $transfer = $this->returnFixture();
-        $this->web($this->destination->id);
-        $component = $this->createForm($transfer)->call('review')->assertHasNoErrors();
-        $code = $component->get('documentRef');
-        $component->assertSet('confirmedInput.code', $code)->assertSet('confirmedInput.qty', '1.000');
-        $this->assertSame(0, TransferResolution::count());
-        $component->call('post')->assertRedirect();
-        $resolution = TransferResolution::sole();
-        $this->assertSame($code, $resolution->code);
-        $this->assertSame('0.000', $this->siteQty($this->site));
-        $this->assertSame('1.000', $this->transferState($transfer)['totals']['reserved_qty']);
-
-        $this->web($this->site->id);
-        $first = Livewire::test(ReceiveForm::class, ['transfer' => $transfer->id, 'resolution' => $resolution->id])
-            ->set('form.qty', '0.4')->set('form.notes', 'Cân lần thứ nhất')->call('review')->assertHasNoErrors();
-        $receiptRef = $first->get('documentRef');
-        $first->assertSet('confirmedInput.receipt_ref', $receiptRef)->call('post')->assertRedirect();
-        $this->assertSame($receiptRef, TransferReturnReceipt::sole()->receipt_ref);
-        Livewire::test(ReceiveForm::class, ['transfer' => $transfer->id, 'resolution' => $resolution->id])
-            ->set('form.qty', '0.6')->set('form.condition', 'HOLD')->set('form.notes', 'Cân lần hai, cần kiểm tra hàng')
-            ->call('review')->assertHasNoErrors()->call('post')->assertRedirect();
-        Livewire::test(Show::class, ['transfer' => $transfer->id, 'resolution' => $resolution->id])
-            ->assertSee('Nguồn đã nhận đủ')->assertSee('0.400')->assertSee('0.600')->assertSee('Tạm giữ')
-            ->assertDontSee('Nguồn nhận một đợt')->assertDontSee('Giá vốn');
-        $this->assertSame('0.400', $this->siteQty($this->site));
-        $this->assertSame('0.600', $this->siteQty($this->site, 'HOLD'));
-        $this->assertSame(2, TransferReturnReceipt::count());
-    }
-
-    public function test_crm_source_confirmation_and_destination_close_show_the_remaining_transit_without_new_stock_event(): void
+    public function test_office_reads_return_receipts_from_the_field_without_physical_action_links(): void
     {
         $transfer = $this->returnFixture();
         $resolution = $this->reserveReturn($transfer);
-        $this->receiveReturn($transfer, $resolution, '0.4');
-        $this->web($this->site->id);
-        Livewire::test(ConfirmForm::class, ['transfer' => $transfer->id, 'resolution' => $resolution['resolution_id']])
-            ->set('form.proof_note', 'Nguồn và người giao thống nhất còn 0,6kg chưa nhận')->call('review')->assertHasNoErrors()
-            ->call('post')->assertRedirect();
-        $confirmation = TransferReturnConfirmation::sole();
+        $receipt = $this->receiveReturn($transfer, $resolution, '0.4');
+        $resolution['resolution_version'] = $receipt['resolution_version'];
+        $this->receiveReturn($transfer, $resolution, '0.6', 'second-weighing', 'second-receipt', 'HOLD');
+        $this->actingAs($this->actor, 'web');
+        Livewire::test(Show::class, ['transfer' => $transfer->id, 'resolution' => $resolution['resolution_id']])
+            ->assertSee('Nguồn đã nhận đủ')->assertSee('0.400')->assertSee('0.600')->assertSee('Tạm giữ')
+            ->assertDontSee('dusk="return-receive"', false)->assertDontSee('dusk="return-confirm-remainder"', false);
+        $this->assertSame('0.400', $this->siteQty($this->site));
+        $this->assertSame('0.600', $this->siteQty($this->site, 'HOLD'));
+    }
+
+    public function test_field_return_routes_commands_and_signed_old_snapshots_are_rejected(): void
+    {
+        $transfer = $this->returnFixture();
+        $resolution = $this->reserveReturn($transfer);
+        $this->actingAs($this->actor, 'web');
+        $this->get(route('crm.transfers.returns.create', $transfer->id))->assertForbidden();
+        foreach (['receive', 'confirm'] as $action) {
+            $this->get(route('crm.transfers.returns.'.$action, [$transfer->id, $resolution['resolution_id']]))->assertForbidden();
+        }
+        foreach ([ReturnForm::class, ReceiveForm::class, ConfirmForm::class] as $class) {
+            foreach (['review', 'post', 'retry', 'lookupResult'] as $method) {
+                $this->fieldOnly(fn () => (new $class)->{$method}());
+            }
+            $component = app('livewire')->new($class);
+            $component->transferId = $transfer->id;
+            $component->resolutionId = $class === ReturnForm::class ? null : $resolution['resolution_id'];
+            $component->siteId = $this->site->id;
+            $component->sourceVersion = $transfer->fresh()->version;
+            $component->requestKey = 'legacy-return-request';
+            $component->documentRef = 'legacy-return-reference';
+            $component->confirmedInput = ['version' => $transfer->fresh()->version];
+            $component->pending = true;
+            $context = new ComponentContext($component);
+            $context->addMemo('children', []);
+            $context->addMemo('locale', app()->getLocale());
+            $context->addMemo('release', ReleaseToken::generate($component));
+            $snapshot = app('livewire')->snapshot($component, $context);
+            $this->fieldOnly(fn () => app(HandleComponents::class)->update($snapshot, [], [['method' => 'post', 'params' => []]]));
+        }
+        $this->assertSame(0, TransferReturnReceipt::count());
+        $this->assertSame('1.000', $this->transferState($transfer)['totals']['reserved_qty']);
+    }
+
+    public function test_office_can_close_a_confirmed_remainder_without_recording_a_new_physical_movement(): void
+    {
+        [$transfer, $resolution, $confirmation] = $this->confirmedRemainder();
         $events = StockEvent::count();
-        $this->web($this->destination->id);
-        Livewire::test(CloseForm::class, ['transfer' => $transfer->id, 'resolution' => $resolution['resolution_id']])
-            ->set('form.confirmation_id', $confirmation->id)->set('form.reason', 'Đóng phiếu trả, tiếp tục đối soát phần chưa về nguồn')
-            ->call('review')->assertHasNoErrors()->call('post')->assertRedirect();
+        $this->actingAs($this->actor, 'web');
+        Livewire::test(Show::class, ['transfer' => $transfer->id, 'resolution' => $resolution['resolution_id']])
+            ->assertSee('dusk="return-close-remainder"', false)->assertDontSee('dusk="return-confirm-remainder"', false);
+        $this->closeForm($transfer, $resolution['resolution_id'], $confirmation->id)->call('review')->assertHasNoErrors()
+            ->call('post')->assertRedirect();
         Livewire::test(Show::class, ['transfer' => $transfer->id, 'resolution' => $resolution['resolution_id']])
             ->assertSee('Đã đóng phần chưa nhận')->assertSee('0.600')->assertSee('Chứng từ đóng phần dư');
         $this->assertSame($events, StockEvent::count());
@@ -80,154 +93,41 @@ class UiTest extends TransferResolutionTestCase
         $this->assertSame('0.000', $this->transferState($transfer)['totals']['reserved_qty']);
     }
 
-    public function test_return_keeps_the_destination_origin_when_a_legacy_session_site_changes(): void
+    public function test_revocation_after_office_close_review_prevents_a_new_request_and_preserves_the_review(): void
     {
-        $transfer = $this->returnFixture();
-        $this->web($this->destination->id);
-        $component = $this->createForm($transfer)->call('review')->assertHasNoErrors();
-        $payload = $component->get('confirmedInput');
-        session()->put('crm.site_id', $this->site->id);
-        $component->call('post')->assertRedirect()->assertSet('confirmedInput', $payload)->assertSet('siteId', $this->destination->id);
-        $this->assertSame(1, TransferResolution::count());
-        $this->assertSame($this->destination->id, TransferResolution::sole()->destination_site_id);
-        $this->assertSame('1.000', $this->transferState($transfer)['totals']['reserved_qty']);
-    }
-
-    public function test_unknown_create_result_keeps_the_business_code_payload_and_request_key_until_retry(): void
-    {
-        $transfer = $this->returnFixture();
-        $this->web($this->destination->id);
-        $component = $this->createForm($transfer)->call('review')->assertHasNoErrors();
+        [$transfer, $resolution, $confirmation] = $this->confirmedRemainder();
+        $this->actingAs($this->actor, 'web');
+        $component = $this->closeForm($transfer, $resolution['resolution_id'], $confirmation->id)->call('review')->assertHasNoErrors();
+        $input = $component->get('confirmedInput');
         $key = $component->get('requestKey');
-        $code = $component->get('documentRef');
-        $payload = $component->get('confirmedInput');
-        $event = 'eloquent.created: '.AuditLog::class;
-        Event::listen($event, fn () => throw new RuntimeException('Injected unknown return creation outcome.'));
-        try {
-            $component->call('post')->assertSet('pending', true)->assertSet('requestKey', $key)
-                ->assertSet('documentRef', $code)->assertSet('confirmedInput', $payload)->assertNotDispatched('crm-command-resolved');
-        } finally {
-            Event::forget($event);
-        }
-        $this->assertSame(0, TransferResolution::count());
-        $component->call('lookupResult')->assertSet('pending', true)->assertSet('requestKey', $key)->assertSet('confirmedInput', $payload);
-        $component->call('retry')->assertRedirect();
-        $this->assertSame(1, TransferResolution::count());
-        $this->assertSame($code, TransferResolution::sole()->code);
-        $this->assertSame('1.000', $this->transferState($transfer)['totals']['reserved_qty']);
-    }
-
-    public function test_write_revoke_after_review_stops_the_first_post_without_an_unknown_result_or_a_new_request(): void
-    {
-        $transfer = $this->returnFixture();
-        $this->web($this->destination->id);
-        $component = $this->createForm($transfer)->call('review')->assertHasNoErrors();
-        $key = $component->get('requestKey');
-        $code = $component->get('documentRef');
-        $payload = $component->get('confirmedInput');
-        $fields = $component->get('form');
         $requests = RequestResult::count();
-        $events = StockEvent::count();
         $this->actor->roles()->sole()->permissions()->detach(Permission::where('code', 'transfers.reconcile')->sole());
-
-        $component->call('post')->assertSet('pending', false)->assertSet('needsReview', true)
-            ->assertSet('requestKey', $key)->assertSet('documentRef', $code)->assertSet('confirmedInput', $payload)
-            ->assertSet('form', $fields)->assertSee('Chưa gửi yêu cầu mới')->assertDispatched('crm-command-resolved');
-
-        $this->assertSame(0, TransferResolution::count());
+        $component->call('post')->assertSet('pending', false)->assertSet('needsReview', true)->assertSet('confirmedInput', $input)
+            ->assertSet('requestKey', $key)->assertSee('Chưa gửi yêu cầu mới');
         $this->assertSame($requests, RequestResult::count());
-        $this->assertSame(0, RequestResult::query()->where('request_key', $key)->count());
-        $this->assertSame($events, StockEvent::count());
-        $this->assertSame('1.000', $this->transferState($transfer)['totals']['free_qty']);
+        $this->assertSame('0.600', TransferResolution::sole()->reserved_qty);
     }
 
-    public function test_pending_return_receipt_retries_an_already_committed_result_after_site_change_and_write_revoke(): void
+    public function test_unknown_office_close_result_keeps_the_request_until_lookup_and_retry(): void
     {
-        $transfer = $this->returnFixture();
-        $resolution = $this->reserveReturn($transfer);
-        $this->web($this->site->id);
-        $component = Livewire::test(ReceiveForm::class, ['transfer' => $transfer->id, 'resolution' => $resolution['resolution_id']])
-            ->set('form.qty', '0.4')->call('review')->assertHasNoErrors();
+        [$transfer, $resolution, $confirmation] = $this->confirmedRemainder();
+        $this->actingAs($this->actor, 'web');
+        $component = $this->closeForm($transfer, $resolution['resolution_id'], $confirmation->id)->call('review')->assertHasNoErrors();
         $key = $component->get('requestKey');
-        $payload = $component->get('confirmedInput');
-        $ref = $component->get('documentRef');
-        $event = 'eloquent.created: '.StockMovement::class;
-        Event::listen($event, fn () => throw new RuntimeException('Injected unknown return receipt outcome.'));
+        $input = $component->get('confirmedInput');
+        $event = 'eloquent.created: '.AuditLog::class;
+        Event::listen($event, fn () => throw new RuntimeException('Unknown office remainder closure result.'));
         try {
-            $component->call('post')->assertSet('pending', true)->assertSet('confirmedInput', $payload)->assertSet('requestKey', $key);
+            $component->call('post')->assertSet('pending', true)->assertSet('requestKey', $key)->assertSet('confirmedInput', $input);
         } finally {
             Event::forget($event);
         }
-        $this->assertSame(0, TransferReturnReceipt::count());
-        app(ReceiveTransferReturn::class)->handle($this->actor, $transfer->id, $resolution['resolution_id'], $key, $payload);
-        $this->actor->roles()->sole()->permissions()->detach(Permission::where('code', 'transfers.receive')->sole());
-        session()->put('crm.site_id', $this->destination->id);
+        $component->call('lookupResult')->assertSet('pending', true)->assertSet('requestKey', $key);
         $component->call('retry')->assertRedirect();
-        $this->assertSame(1, TransferReturnReceipt::count());
-        $this->assertSame($ref, TransferReturnReceipt::sole()->receipt_ref);
-        $this->assertSame('0.400', $this->siteQty($this->site));
+        $this->assertSame('0.000', TransferResolution::sole()->reserved_qty);
     }
 
-    public function test_lost_response_before_client_pending_sync_retries_the_committed_receipt_after_write_revoke_and_site_change(): void
-    {
-        $transfer = $this->returnFixture();
-        $resolution = $this->reserveReturn($transfer);
-        $this->web($this->site->id);
-        $component = Livewire::test(ReceiveForm::class, ['transfer' => $transfer->id, 'resolution' => $resolution['resolution_id']])
-            ->set('form.qty', '0.4')->call('review')->assertHasNoErrors()->assertSet('pending', false)
-            ->assertSee('dusk="return-retry"', false)->assertSee('dusk="return-lookup"', false);
-        $key = $component->get('requestKey');
-        $payload = $component->get('confirmedInput');
-        $ref = $component->get('documentRef');
-        $events = StockEvent::count();
-        $movements = StockMovement::count();
-
-        $committed = app(ReceiveTransferReturn::class)->handle($this->actor, $transfer->id, $resolution['resolution_id'], $key, $payload);
-        $requests = RequestResult::count();
-        $this->actor->roles()->sole()->permissions()->detach(Permission::where('code', 'transfers.receive')->sole());
-        session()->put('crm.site_id', $this->destination->id);
-
-        $component->assertSet('pending', false)->call('retry')->assertRedirect()
-            ->assertSet('requestKey', $key)->assertSet('confirmedInput', $payload)->assertSet('documentRef', $ref);
-        $this->assertSame(1, TransferReturnReceipt::count());
-        $this->assertSame($committed['document_id'], TransferReturnReceipt::sole()->id);
-        $this->assertSame($ref, TransferReturnReceipt::sole()->receipt_ref);
-        $this->assertSame($requests, RequestResult::count());
-        $this->assertSame($events + 1, StockEvent::count());
-        $this->assertSame($movements + 2, StockMovement::count());
-        $this->assertSame('0.400', $this->siteQty($this->site));
-        $this->assertSame('0.600', $this->transferState($transfer)['totals']['reserved_qty']);
-    }
-
-    public function test_a_new_source_version_keeps_typed_input_and_requires_explicit_re_review(): void
-    {
-        $transfer = $this->returnFixture();
-        $this->web($this->destination->id);
-        $component = $this->createForm($transfer)->call('review')->assertHasNoErrors();
-        $this->reserveReturn($transfer, '0.4', 'other-return', 'OTHER-RETURN');
-        $component->call('post')->assertSet('pending', false)->assertSet('needsReview', true)->assertSet('form.qty', '1');
-        $this->assertSame(1, TransferResolution::count());
-        $component->call('refreshSource')->assertSet('confirmedInput', [])->assertSet('form.qty', '1')->assertSet('needsReview', false)
-            ->set('form.qty', '0.6')->call('review')->assertHasNoErrors()->call('post')->assertRedirect();
-        $this->assertSame(2, TransferResolution::count());
-        $this->assertSame('1.000', $this->transferState($transfer)['totals']['reserved_qty']);
-    }
-
-    public function test_read_only_source_sees_history_but_has_no_write_routes_or_action_links(): void
-    {
-        $transfer = $this->returnFixture();
-        $resolution = $this->reserveReturn($transfer);
-        $reader = $this->endpointActor($this->site, ['transfers.view']);
-        $this->web($this->site->id, $reader);
-        $this->get(route('crm.transfers.returns.show', [$transfer->id, $resolution['resolution_id']]))->assertOk()
-            ->assertSee('Nguồn chưa xác nhận lần cân nào')->assertDontSee('Nguồn nhận một đợt')->assertDontSee('Xác minh chưa nhận');
-        $this->get(route('crm.transfers.returns.receive', [$transfer->id, $resolution['resolution_id']]))->assertForbidden();
-        $this->get(route('crm.transfers.returns.confirm', [$transfer->id, $resolution['resolution_id']]))->assertForbidden();
-        $this->get(route('crm.transfers.returns.create', $transfer->id))->assertForbidden();
-        $this->assertSame(0, TransferReturnReceipt::count());
-    }
-
-    public function test_revoked_source_confirmer_is_not_presented_as_current_in_the_close_form(): void
+    public function test_revoked_field_confirmer_is_not_a_current_basis_for_office_closure(): void
     {
         $transfer = $this->returnFixture();
         $resolution = $this->reserveReturn($transfer);
@@ -235,20 +135,39 @@ class UiTest extends TransferResolutionTestCase
         $confirmation = app(ConfirmTransferReturnRemainder::class)->handle($source, $transfer->id, $resolution['resolution_id'],
             'ui-confirm-before-revoke', $this->confirmationInput($transfer, $resolution));
         $source->sites()->detach($this->site);
-        $this->web($this->destination->id);
+        $this->actingAs($this->actor, 'web');
         Livewire::test(CloseForm::class, ['transfer' => $transfer->id, 'resolution' => $resolution['resolution_id']])
             ->assertDontSee('value="'.$confirmation['confirmation_id'].'"', false);
     }
 
-    private function web(string $site, ?User $actor = null): void
+    /** @return array{Transfer, array<string, mixed>, TransferReturnConfirmation} */
+    private function confirmedRemainder(): array
     {
-        $this->actingAs($actor ?? $this->actor, 'web')->withSession(['crm.site_id' => $site]);
+        $transfer = $this->returnFixture();
+        $resolution = $this->reserveReturn($transfer);
+        $receipt = $this->receiveReturn($transfer, $resolution, '0.4');
+        $resolution['resolution_version'] = $receipt['resolution_version'];
+        app(ConfirmTransferReturnRemainder::class)->handle($this->actor, $transfer->id, $resolution['resolution_id'],
+            'field-confirm-remainder', $this->confirmationInput($transfer, $resolution));
+
+        return [$transfer, $resolution, TransferReturnConfirmation::sole()];
     }
 
-    /** @return Testable<ReturnForm> */
-    private function createForm(Transfer $transfer): Testable
+    /** @return Testable<CloseForm> */
+    private function closeForm(Transfer $transfer, string $resolution, string $confirmation): Testable
     {
-        return Livewire::test(ReturnForm::class, ['transfer' => $transfer->id])->set('form.discrepancy_id', TransferDiscrepancy::sole()->id)
-            ->set('form.qty', '1')->set('form.handed_over_by', 'Người giao thử UI')->set('form.reason', 'Trả phần đang chuyển về nguồn');
+        return Livewire::test(CloseForm::class, ['transfer' => $transfer->id, 'resolution' => $resolution])
+            ->set('form.confirmation_id', $confirmation)->set('form.reason', 'Đóng phiếu trả, tiếp tục đối soát phần chưa về nguồn');
+    }
+
+    private function fieldOnly(Closure $command): void
+    {
+        try {
+            $command();
+            $this->fail('Office must reject the physical return operation.');
+        } catch (HttpException $exception) {
+            $this->assertSame(403, $exception->getStatusCode());
+            $this->assertSame(OfficeChannel::FIELD_APP_MESSAGE, $exception->getMessage());
+        }
     }
 }

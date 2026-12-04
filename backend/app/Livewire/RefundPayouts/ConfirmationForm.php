@@ -2,6 +2,7 @@
 
 namespace App\Livewire\RefundPayouts;
 
+use App\Livewire\Concerns\RequiresFieldApp;
 use App\Modules\Identity\Access;
 use App\Modules\Payments\Refunds\Actions\CancelPayoutIntent;
 use App\Modules\Payments\Refunds\Actions\PostRefundPayout;
@@ -17,6 +18,8 @@ use Livewire\Attributes\Locked;
 /** Confirmation describes physical delivery against one previously saved intent, never a new handover. */
 class ConfirmationForm extends RefundCommandForm
 {
+    use RequiresFieldApp;
+
     #[Locked]
     public string $intentId;
 

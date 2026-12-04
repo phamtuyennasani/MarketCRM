@@ -14,6 +14,7 @@ use App\Modules\Payments\CashClose\Actions\ResolveCashHandover;
 use App\Modules\Payments\CashClose\Data\CashCloseInput;
 use App\Modules\Payments\CashClose\Queries\CashCloseQuery;
 use App\Modules\Payments\CashClose\Queries\CashWorkflowParties;
+use App\Support\Crm\OfficeChannel;
 use App\Support\Errors\DomainError;
 use Illuminate\Contracts\View\View;
 use Livewire\Attributes\Locked;
@@ -31,14 +32,26 @@ class LineForm extends CashCommandForm
 
     public function mount(string $line, string $decision): void
     {
-        abort_unless(in_array($decision, ['release', 'receive', 'dispute', 'resolve'], true), 404);
         $this->lineId = $line;
         $this->decision = $decision;
+        $this->assertOfficeDecision();
         $entry = $this->readContext();
         $this->siteId = $entry['site_id'];
         $this->expectedVersion = $entry['version'];
         $this->form = ['amount' => '', 'actual_amount' => '', 'destination_type' => 'NEXT_SHIFT', 'recipient_id' => '',
             'responsible_user_id' => '', 'reason' => '', 'evidence_note' => '', 'same_keeper_recount' => false];
+    }
+
+    public function hydrate(): void
+    {
+        $this->assertOfficeDecision();
+    }
+
+    private function assertOfficeDecision(): void
+    {
+        if (($this->decision ?? '') !== 'resolve') {
+            OfficeChannel::fieldOnly();
+        }
     }
 
     public function refreshSource(): void
@@ -56,6 +69,8 @@ class LineForm extends CashCommandForm
 
     protected function readContext(): array
     {
+        $this->assertOfficeDecision();
+
         return app(CashCloseQuery::class)->line(auth()->user(), $this->lineId);
     }
 
@@ -87,6 +102,7 @@ class LineForm extends CashCommandForm
 
     protected function execute(string $key, array $input): array
     {
+        $this->assertOfficeDecision();
         $action = match ($this->decision) {
             'release' => ReleaseRetainedCash::class, 'receive' => ReceiveCashHandover::class,
             'dispute' => AcknowledgeCashDispute::class, default => ResolveCashHandover::class,

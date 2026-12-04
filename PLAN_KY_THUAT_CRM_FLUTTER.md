@@ -1,5 +1,7 @@
 # Kế hoạch kỹ thuật triển khai CRM và Flutter
 
+**Phân luồng hiện hành từ 04/12/2026:** CRM phục vụ quản lý, tra cứu và phê duyệt tại văn phòng; tác nghiệp bán hàng/vận hành sạp qua Flutter/API theo [ma trận](docs/crm-office-workflow.md). Các checkbox B01–B19 bao gồm backend/API cho nghiệp vụ tại sạp, không yêu cầu mở các lệnh đó trên CRM. Các kết quả web tác nghiệp cũ là lịch sử; đợt chỉnh này được kiểm riêng tại [bằng chứng phân luồng](docs/evidence/CRM-office-channel-20261204.md). Flutter giữ 0/68.
+
 Phiên bản 1.6, ngày 02/12/2026; checkpoint triển khai cập nhật03/12/2026. Căn cứ nghiệp vụ là PLAN_CRM_FLUTTER.md phiên bản 1.9, gồm69AC,64CN,6MB và10NT, tổng149 kịch bản. CRM dùng PHP8.4, Laravel13, Livewire4, Blade/Tailwind và MySQL9.6.0/InnoDB; Flutter hỗ trợ Android, iPhone và iPad, hộp thư và push. Thứ tự bắt buộc là CRM/backend/API B01–B19, đạt G-CRM rồi mới triển khai app B20–B25. B01–B19 hoàn tất local, G-KHO và G-CRM đã đạt; trạng thái thực tế lấy từ checkbox, bằng chứng và bảng tiến độ. [Kế hoạch nghiệp vụ](PLAN_CRM_FLUTTER.md)
 
 Đợt đầu hoàn thiện CRM và backend cho kho, bán, điều chuyển, giá, thu chi, công nợ, chốt/bàn giao và báo cáo. Mốc G-KHO kiểm chứng nền kho, G-CRM kiểm chứng toàn bộ CRM/API. Sau G-CRM mới tạo dự án Flutter và tích hợp điện thoại Android, iPhone, iPad, offline và push.
@@ -539,7 +541,7 @@ php artisan test tests/Concurrency/Core/Notifications
 - [x] **B04.03** Tạo Inventory/PostStockEvent. Nhận các dòng có dấu, kiểm tra nguồn, quyền, ca, lượng và cập nhật ledger cùng balance dưới khóa.
 - [x] **B04.04** Tạo PostOpeningBalance với một OPENING đã ghi sổ tại điểm. Xử lý điểm tồn 0, lô chưa biết nguồn, fifo_at ước tính và giá null.
 - [x] **B04.05** Cùng transaction chốt đầu chuyển điểm sang READY_TO_OPERATE. OpenShift giữ cùng khóa site để chặn mở ca trước khi hoàn tất tồn đầu.
-- [x] **B04.06** Tạo trang kỳ/ca, OPENING, thao tác mở ca và lịch sử/tồn kho trên CRM theo quyền.
+- [x] **B04.06** CRM quản lý kỳ ca/tồn đầu và xem lịch sử ca/tồn theo quyền; mở ca thực tế chỉ qua Flutter/API.
 - [x] **B04.07** Viết lệnh đối chiếu inventory từ tổng stock_movements tới stock_balances. Lệnh báo rõ location, lot, condition, số sổ và số balance.
 - [x] **B04.08** Lệnh crm:reconcile-inventory chỉ đọc, dùng cùng snapshot khi đối chiếu ledger và balance, trả mã thoát khác 0 nếu lệch. Seed tồn đầu qua action, không sửa trực tiếp bảng số dư.
 
@@ -583,7 +585,7 @@ php artisan crm:reconcile-inventory --env=testing
 - [x] **B05.02** Viết ReceiveGoods. Mỗi sản phẩm trong lần nhận tạo một lot mới, ghi accepted_qty và tăng đúng tồn điểm bằng Inventory/PostStockEvent.
 - [x] **B05.03** Nhận thiếu giữ phần còn chờ hoặc quản lý đóng thiếu. Nhận thừa nhà cung cấp lưu số cân, lý do và cảnh báo.
 - [x] **B05.04** Lưu origin_received_at, fifo_at, received_local_date, cấu hình hạn giá tại lần nhận và cost_due_date. Giữ phân biệt null và 0.
-- [x] **B05.05** CRM có danh sách dự kiến, nhận thực tế, chi tiết lô và form nhận đủ/nhập số cân. Giữ mã lần nhận khi gửi, tra kết quả nếu mất phản hồi.
+- [x] **B05.05** CRM lập/gửi kế hoạch nhập, xem thực nhận và chi tiết lô. Nhập số cân/nhận hàng, giữ mã lần nhận và tra kết quả khi mất phản hồi thuộc Flutter/API.
 - [x] **B05.06** Thêm upload ảnh riêng và liên kết attachment_id theo quyền. Kiểm tra thao tác nhận có thể hoàn thành khi ảnh là tùy chọn.
 - [x] **B05.07** Ghi outbox cho gửi phiếu, nhận lệch và hoàn tất phiếu cùng transaction. Thử rollback sau tạo lô, replay lần nhận và quyền attachment khác điểm; không phát thông báo từ lần nhận bị rollback.
 
@@ -627,7 +629,7 @@ php artisan crm:reconcile-inventory --env=testing
 - [x] **B06.03** Tính tiền nhóm bằng HALF_UP(qty × unit_price, 0). Tiền dòng lô lấy phần nguyên, phân bổ đồng còn lại theo phần lẻ lớn nhất, nếu bằng nhau theo FIFO và khóa dòng.
 - [x] **B06.04** PreviewSale trả nhóm, từng lô, số lượng, tiền và token xác nhận. PostSale kiểm tra lại preview dưới khóa rồi ghi đơn, xuất kho và request result nguyên tử.
 - [x] **B06.05** Đơn nháp được sửa trước khi chốt. Bản đã chốt chỉ đọc và đi qua nghiệp vụ đảo/trả ở B08.
-- [x] **B06.06** CRM có luồng chọn khách, sản phẩm, kg, giá, xem lô và xác nhận. Hiển thị rõ cần xem lại khi STOCK_CHANGED.
+- [x] **B06.06** CRM tra cứu đơn và phân bổ FIFO đã ghi, không có giỏ hàng hoặc lệnh bán. Chọn khách/sản phẩm/kg/giá, preview và xác nhận/STOCK_CHANGED thuộc Flutter/API.
 - [x] **B06.07** Test hai người bán kg cuối, bán cạnh tranh với xuất kho kiểm thử, và hai request cùng key.
 - [x] **B06.08** Tạo fixture 8 kg lô A, 30 kg lô B và đơn 12 kg; test tổng tiền nhóm bằng tổng dòng sau phân bổ. Thử preview đổi FIFO, khách sỉ thiếu hồ sơ và lượng vượt tồn.
 - [x] **B06.09** Kiểm tra CRM/API mất phản hồi sau commit, gửi lại cùng mã sau khi ca đóng và quyền đọc kết quả hiện tại; hoàn thành phần CRM/API của AC18 và AC50.
@@ -674,7 +676,7 @@ php artisan crm:reconcile-inventory --env=testing
 - [x] **B07.04** CancelStockCount chỉ hủy phiên chưa chốt, đưa ca về OPEN. Lần kiểm kê tiếp theo chụp mốc mới.
 - [x] **B07.05** CloseShift kiểm tra phiên đã duyệt, ghi các khoản hao hụt/chênh của phiên đúng một lần, lưu snapshot cùng phiên bản giá từng lô rồi đóng ca trong transaction.
 - [x] **B07.06** Đóng ca STOCK_ONLY chạy trên cơ sở dữ liệu chỉ có migration core. Giá vốn chưa biết được ghi thành tình trạng thiếu giá.
-- [x] **B07.07** CRM thực hiện được đếm, gửi duyệt, xác nhận theo quyền. Test bán cạnh tranh với bắt đầu kiểm kê và gửi chốt hai lần.
+- [x] **B07.07** CRM xem số cân/bằng chứng đã lưu và duyệt/trả sửa/hủy kiểm kê theo quyền. Bắt đầu/nhập số cân/gửi/chốt chỉ qua Flutter/API; giữ test bán cạnh tranh với kiểm kê và gửi chốt hai lần ở backend/API.
 - [x] **B07.08** Ghi outbox khi gửi duyệt, duyệt và chốt ca. Chạy AC61 trên database chỉ core; kiểm tra không query bảng cash/payments. Biên bản chốt lưu tình trạng/phiên bản giá tại lúc chốt.
 
 Đầu ra CRM/API là mốc trình diễn đầu tiên từ nhận hai lô → bán FIFO → đối chiếu → chốt kho. Chạy AC31–AC34, AC44 và AC61. Lưu thời gian hoàn thành thực tế để đánh giá lại dự báo phần 1.
@@ -717,7 +719,7 @@ php artisan crm:reconcile-inventory --env=testing
 - [x] **B08.03** Hàng tốt vào SELLABLE, hàng cần kiểm tra vào HOLD. Hàng hủy ngay ghi nhận trả và hao hụt HOLD liên kết cùng transaction.
 - [x] **B08.04** Tính tiền trả theo lượng trả lũy kế của dòng gốc. Số tiền lũy kế bằng HALF_UP(line_amount × returned_qty / original_qty, 0), số lần này bằng số lũy kế mới trừ phần đã ghi. Lần trả hết nhận phần tiền còn lại.
 - [x] **B08.05** Ghi giảm doanh thu tại ca nhận trả, liên kết ca/đơn gốc. Điều chỉnh chỉ giá dùng chứng từ loại riêng có giá trị tăng/giảm và quyền duyệt.
-- [x] **B08.06** CRM mở đơn cũ, xem lượng còn được trả, chọn tình trạng hàng và nhận trả. Lưu đủ căn cứ tài chính để bật phần tiền tại B13–B16.
+- [x] **B08.06** CRM mở đơn cũ và xem phiếu trả/đảo/chỉnh giá. Nhập lượng/tình trạng và nhận trả chỉ qua Flutter/API. Căn cứ tài chính phục vụ quản lý/duyệt B13–B16.
 - [x] **B08.07** Giữ luồng STOCK_ONLY chỉ tạo bút ghi kho/doanh thu của phần 1. Lưu đủ nguồn để B16 nối quyết định tài chính, nhưng không tạo phụ thuộc vào schema payments ở bước này.
 
 Đầu ra CRM/API là các lần trả có cả kg và tiền khớp tới lần cuối. Chạy AC40, AC43, AC45, AC46, AC53 và AC60, gồm cạnh tranh đảo/trả bằng hai mã khác nhau.
@@ -759,7 +761,7 @@ php artisan crm:reconcile-inventory --env=testing
 - [x] **B09.03** ReceiveTransfer kiểm tra quyền điểm đích, ca đích, dòng gốc và lượng TRANSIT tự do. Ghi giảm TRANSIT/tăng đích cùng transaction.
 - [x] **B09.04** Lưu số cân thực tế riêng. Phần nhận vượt nguồn đã xác minh đi vào discrepancy với vị trí quan sát và lượng unresolved.
 - [x] **B09.05** Ghi hao hụt vận chuyển dưới quyền và ca của điểm chịu trách nhiệm được lưu trên hồ sơ, liên kết dòng chuyển. Kiểm tra cùng giới hạn TRANSIT tự do.
-- [x] **B09.06** CRM có chuyển đi, nhận nhiều lần, báo kiểm xong thiếu/thừa và lịch sử hai đầu.
+- [x] **B09.06** CRM tra cứu phiếu điều chuyển, lịch sử hai đầu và hồ sơ thiếu/thừa. Lập/xuất/nhận/kiểm hàng/hao hụt thực tế chỉ qua Flutter/API.
 - [x] **B09.07** Gắn thông báo xuất/nhận/lệch theo đầu cần thao tác. Chạy lại AC13 với DispatchTransfer thật, thử đích COUNTING và hai điểm mở ca khác kỳ.
 
 Checkpoint mới 02/12/2026: **B09.01–.07/K1/K2/D1 đã đạt trong phạm vi local**; xem [bằng chứng9.6](docs/evidence/B09-mysql96-20261202.md). Core51/839 gồm API/Livewire/notification/schema/down, concurrency core8/211, full functional40/363, full concurrency8/211 và hồi quy Inventory/StockCounts10/94 đều PASS. Full không chạy lặp11schema/down đã kiểm ở core. AC13 dùng PostSale/DispatchTransfer thật; COUNTING, nhận qua kỳ và FIFO tại đích đã kiểm. K2 đóng sau Dusk toàn bộ21/577 PASS trên Headless Shell153 và các kiểm tra chung đạt. B10.01 là mục tiếp theo; các cổng G-KHO/G-CRM vẫn chưa đạt. [Checkpoint cũ](docs/evidence/B09-20261202.md) và [API/Livewire cũ](docs/evidence/B09-api-ui-20261202.md) giữ nguyên lịch sử8.4.
@@ -979,7 +981,7 @@ B14 đạt kỹ thuật local: [bằng chứng](docs/evidence/B14-checkout-20261
 - [x] **B14.03** Mở rộng PreviewSale/PostSale đang có. Với ca STOCK_AND_CASH, đọc tài khoản, so account_version và preview, rồi ghi đơn, kho, receipt nếu có, quỹ, nợ và snapshot cùng transaction.
 - [x] **B14.04** Checkout khách lẻ bắt buộc đủ tiền. Khách sỉ bắt buộc account READY kể cả thu đủ. Khoản thiếu tạo SALE_CREDIT. Lượt P bằng 0 chỉ ghi tăng nợ và snapshot.
 - [x] **B14.05** Enforce loại phiếu và liên kết. CHECKOUT cùng đơn/khách/điểm/ca, DEBT_COLLECTION độc lập có khách và sale_id trống.
-- [x] **B14.06** CRM có màn hình thu nợ riêng, bán kèm tiền đưa, tiền thừa và nợ sau. Hiển thị Thu tại lúc mua tách trạng thái tài khoản hiện tại.
+- [x] **B14.06** CRM xem phiếu thu, đơn, Thu tại lúc mua và tài khoản hiện tại riêng biệt. Thu nợ riêng và bán kèm tiền đưa/tiền thừa/nợ sau chỉ qua Flutter/API.
 - [x] **B14.07** Test giao dịch cạnh tranh làm đổi tiền thừa và bản xem trước. Replay lệnh thành công qua ca đã đóng trả chứng từ cũ.
 - [x] **B14.08** Test lỗi giữa kho/receipt/cash/receivable và request_results. Đơn phần 2 dùng cùng PostSale có dispatch theo operating_mode, không nhân bản thuật toán FIFO hoặc tạo đường chốt riêng.
 
@@ -1070,7 +1072,7 @@ php artisan crm:reconcile-cash --env=testing
 - [x] **B16.05** CreatePayoutIntent dành tiền cả ở nghĩa vụ và quỹ, lưu payout_intent_id trước khi giao. Hai intent cùng cạnh tranh phần cuối phải kiểm tra tổng đang dành. Bổ sung guard cho sửa phiếu và nộp quỹ để số tiền còn khả dụng đủ cho các intent đang xác nhận. Phần được dành được tính từ intent PENDING_CONFIRMATION dưới cùng khóa phiên quỹ.
 - [x] **B16.06** PostRefundPayout dùng đúng intent, người nhận và số thực chi, ghi payout, cash event và số đã trả nguyên tử. Nhận lại cùng intent trả kết quả đã ghi.
 - [x] **B16.07** Intent chưa rõ đã giao tiền hay chưa giữ trạng thái chờ xác minh. Chỉ hủy khi xác nhận chưa giao. Trước kiểm kê phải xử lý các lần giao tiền đang chờ.
-- [x] **B16.08** CRM duyệt tài chính, tạo intent chi, xác nhận chi theo nghĩa vụ đã duyệt và xem số còn phải trả/đã chi. Danh sách admin truy được bằng chứng, người duyệt và người thực chi.
+- [x] **B16.08** CRM duyệt tài chính và xem nghĩa vụ còn phải trả/đã chi, bằng chứng, người duyệt/người chi. Tạo intent và xác nhận/hủy chi thực tế chỉ qua Flutter/API.
 - [x] **B16.09** Bổ sung test sửa nguồn sau khi đã giảm nợ/chi hoàn hoặc đang có intent dành tiền. Gắn outbox yêu cầu/kết quả duyệt và nghĩa vụ có thể chi, chạy NT09 và kiểm tra schema chỉ core không đăng ký handler tiền.
 
 Tiến độ B16: **DA_CODE / DAT / DAT**,12/12checkbox đạt local; [hợp đồng](docs/b16-return-refunds-contract.md), [bằng chứng](docs/evidence/B16-refunds-20261203.md), [map CN/NT](docs/evidence/B16-acceptance-map-20261203.md). M10/typed source, RETURN/VOID pending, duyệt F/C, intent/actual payout, API/Livewire và NT09 đã được kiểm bằng lệnh thực. Source-change guards, atomicity và hai process đạt. Core1843/16068 sạch; inventory full2341/24286 đạt theoIDcuối sau bốn target đúngprofile. Lỗi B15 tạo/từ chối sửa tiếp khi đã có nghĩa vụ được sửa bằng proof từngoperation, không mở rộng pending exemption của refund; affected22/251 và API/CRM27/321 sau sửa đạt. Checklist177/278. B16.07 đóng phần pending/non-delivery và barrier hiện hành; COUNTING/close/cutoff thật cùng cash-out mới nối tạiB17, CN45 vẫnCHO_XAC_MINH. CN43 giữ phần báo cáo tổng hợp chờB18. Không suy report tổng/push/Flutter đã đạt từ query server.
@@ -1120,7 +1122,7 @@ Tiến độ B17 hiện hành: **DA_CODE / DAT / DAT**,11/11 mục local; [hợp
 - [x] **B17.05** Người nhận tự xác nhận đủ/thiếu/tranh chấp. Từng phần đã thực nhận có nguồn riêng, unique lần sử dụng áp dụng chung cho mở quỹ và cấp giữa ca.
 - [x] **B17.06** Xử lý phần thiếu bằng receipt/chứng từ con dưới khóa dòng bàn giao. Số nhận thêm khi ca sau đã mở trở thành nguồn cấp thực nhận của ca đó.
 - [x] **B17.07** Test nhận bàn giao sau đóng ca, nhận một phần, dùng nguồn hai lần, cùng người giữ qua hai ca và cạnh tranh thu/chi với kiểm kê.
-- [x] **B17.08** Hoàn thành UI kiểm đếm và bàn giao trên CRM, nối người nhận xác nhận vào đúng source dùng một lần. Gắn outbox NT10, chạy lại CN17/CN45 và AC61 trên schema phù hợp.
+- [x] **B17.08** CRM đối chiếu/duyệt hoặc trả kiểm đếm, xem bàn giao và giải quyết trách nhiệm. Nhập thực đếm, gửi/chốt/giao/nhận thực tế chỉ qua Flutter/API; nguồn vẫn dùng một lần. Giữ outbox NT10 và hồi quy CN17/CN45/AC61.
 
 Đầu ra CRM/API là ca CLOSED và trạng thái bàn giao riêng, nguồn tiền qua ca truy vết đủ, thông báo đúng các bên. Chạy CN22, CN47–CN51, CN63 và NT10, chạy lại CN17 và CN45.
 
@@ -1205,7 +1207,7 @@ Checkpoint lịch sử khi chốt B18: **10/10checkbox DAT local**. Khi đó che
 **Checklist code**
 
 - [x] **B19.01** Chạy Unit/Core/CoreConcurrency trên schema chỉ core và toàn bộ suite trên core + payments. Nghiệm thu 139 phần CRM/API áp dụng trong bảng nghiệm thu, không chờ 10 mã chỉ dành cho app.
-- [x] **B19.02** Chạy Dusk WEB01–WEB12 và trình diễn toàn luồng bán/thu độc lập/sửa phiếu/trả/duyệt/chi hoàn/chốt/bàn giao/báo cáo bằng dữ liệu thử. Đối chiếu từng màn mục 4 đặc tả Laravel: field, nút, quyền và trạng thái lỗi phải hoạt động. CRM đủ thao tác vận hành cả kho và tiền trước app.
+- [x] **B19.02** Kiểm trình duyệt cho CRM quản lý/tra cứu/phê duyệt và chặn URL/lệnh Livewire tác nghiệp tại sạp; kiểm toàn bộ nghiệp vụ tại sạp bằng action/API. WEB01–WEB12 tác nghiệp trước 04/12 là bằng chứng lịch sử, thay bằng ma trận kênh hiện hành tại docs/crm-office-workflow.md.
 - [x] **B19.03** Dry run nâng từ dữ liệu phần kho sang phần tiền: cutoff, nợ đầu kể cả 0, READY, nguồn quỹ, UNKNOWN_PRE_CUTOVER và chuyển ca STOCK_ONLY → STOCK_AND_CASH. Có kiểm tra nâng cấp chạy lại an toàn.
 - [x] **B19.04** Đối chiếu inventory, receivables và cash cho tình huống sửa nhầm khách, hoàn từng phần, quỹ đang dành tiền và bàn giao thiếu. Khôi phục bản sao có cả nợ/tiền/ảnh, đọc lại lịch sử.
 - [x] **B19.05** Chốt docs/openapi.yaml cho auth/quyền, ca/mode, toàn bộ nghiệp vụ, mã yêu cầu, decimal string, pagination, offline_read_until, notifications và installation. Bổ sung test hợp đồng request/response/error; không dùng app làm điều kiện để kiểm tra API.

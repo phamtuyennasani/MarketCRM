@@ -39,7 +39,7 @@ class FinalUiReviewTest extends SettlementCorrectionsBrowserTestCase
                 $pages = [
                     'dashboard' => ['/crm/dashboard', '[dusk=dashboard-shell]'],
                     'stock' => ['/crm/stock', $role === 'restricted' ? '[data-error-page="403"]' : '[dusk=stock-index]'],
-                    'sale' => ['/crm/sales/create', $role === 'manager' ? '[dusk=sales-create]' : '[data-error-page="403"]'],
+                    'sale' => ['/crm/sales/create', '[data-error-page="403"]'],
                     'receipt' => ['/crm/payment-receipts/'.$this->receipt->id, $role === 'manager' ? '[dusk=payment-receipt-show]' : '[data-error-page="403"]'],
                     'users' => ['/crm/users', $role === 'manager' ? '[dusk=identity-users]' : '[data-error-page="403"]'],
                 ];

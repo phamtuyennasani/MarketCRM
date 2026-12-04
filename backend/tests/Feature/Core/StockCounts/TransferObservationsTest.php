@@ -161,11 +161,12 @@ class TransferObservationsTest extends StockCountTestCase
         $this->assertArrayNotHasKey('transfer_id', $body['observations'][0]);
         $this->assertArrayNotHasKey('discrepancy_id', $body['observations'][0]);
         $this->assertArrayNotHasKey('observation_manifest', $body);
+        $this->savePhysical($count, '21', true);
         $this->actingAs($this->actor);
         Livewire::test(Show::class, ['count' => $count->id])
-            ->assertSee('Hàng quan sát chưa xác minh')->assertSee('1.000 kg')
-            ->set('form.physical_lots.0.physical_qty', '21')->set('form.physical_lots.0.separation_confirmed', true)
-            ->set('form.lines.0.actual_qty', '20')->set('form.lines.1.actual_qty', '0')->call('save')->assertHasNoErrors();
+            ->assertSee('Hàng quan sát chưa xác minh')->assertSee('1.000 kg')->assertSee('21.000')
+            ->assertDontSee('dusk="count-physical-0"', false)
+            ->set('form.physical_lots.0.physical_qty', '22')->assertForbidden();
         $this->assertSame('21.000', $count->physicalLots()->sole()->physical_qty);
         $this->assertSame('20.000', StockBalance::query()->sum('qty'));
         $entry = app(StockCountQuery::class)->show($this->actor, $count->id);

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Livewire\CashHandovers;
 
 use App\Livewire\Cash\CashCommandForm;
+use App\Livewire\Concerns\RequiresFieldApp;
 use App\Modules\Identity\Access;
 use App\Modules\Payments\CashClose\Actions\CreateCashHandover;
 use App\Modules\Payments\CashClose\Actions\SaveCashHandover;
@@ -18,6 +19,8 @@ use Livewire\Attributes\Locked;
 
 class Form extends CashCommandForm
 {
+    use RequiresFieldApp;
+
     #[Locked]
     public string $sourceId;
 

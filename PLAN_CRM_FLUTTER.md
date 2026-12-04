@@ -2,6 +2,8 @@
 
 Kế hoạch triển khai CRM web và ứng dụng Flutter cho 4 điểm bán trong cùng một chợ đầu mối. Mục tiêu là theo dõi chính xác hàng từ lúc lên kế hoạch nhập, nhận theo lô, bán FIFO, điều chuyển giữa sạp đến kiểm kê và chốt ca; giá nhập được bổ sung sau khoảng 2 ngày.
 
+**Điều chỉnh phân luồng 04/12/2026:** CRM là hệ thống quản lý tại văn phòng: danh mục, kế hoạch, giá nhập, đối soát, phê duyệt và thống kê tổng. Bán hàng và thao tác thực tế tại sạp chỉ qua Flutter/API. [Ma trận hiện hành](docs/crm-office-workflow.md) được ưu tiên khi đọc các mô tả cũ về màn nhập giao dịch CRM. Vai trò/quyền vẫn áp dụng cho từng kênh; quyền bán không cho phép bán trên web. Không thay đổi 149 mã nghiệm thu hoặc coi API đã chạy là Flutter đã hoàn thành.
+
 **Phiên bản 1.9 ngày 02/12/2026.** CRM được viết bằng PHP 8.4, Laravel 13, Livewire 4, Blade/Tailwind; CRM và API Flutter dùng chung MySQL 9.6.0 với InnoDB. Flutter phục vụ điện thoại Android, iPhone và iPad, có hộp thư thông báo và push theo quyền của người dùng nội bộ. Kế hoạch mô tả nghiệp vụ và tiêu chí cho phần mềm sẽ xây dựng. Các mặc định triển khai và ước lượng được ghi riêng với các quyết định vận hành đã thống nhất. Mục 25 đối chiếu 18 rủi ro tester nêu trên phiên bản 1.3 với các mục đã cập nhật và bằng chứng nghiệm thu cần thu thập.
 
 **Thứ tự triển khai bắt buộc:** hoàn thiện CRM, backend và API cho toàn bộ kho, bán, tiền, công nợ và báo cáo trước. Sau khi CRM đạt nghiệm thu mới tạo và lập trình app Flutter. “Phần 1” và “Phần 2” dưới đây chỉ hai phạm vi nghiệp vụ kho/tiền, không phải lịch xen kẽ CRM và app.

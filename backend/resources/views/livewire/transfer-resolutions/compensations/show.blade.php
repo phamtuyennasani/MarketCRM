@@ -12,9 +12,6 @@
         </div>
         <div class="flex flex-wrap content-start gap-3">
             <flux:button class="crm-wrap-button" wire:click="$refresh" dusk="compensation-refresh">Đọc lại trạng thái</flux:button>
-            @if($compensation['permissions']['confirm_source'] || $compensation['permissions']['confirm_destination'])
-                <flux:button class="crm-wrap-button" :href="route('crm.transfers.compensations.confirm', [$transfer['id'], $compensation['id']])" wire:navigate dusk="compensation-confirm-basis">Xác nhận căn cứ tại điểm này</flux:button>
-            @endif
             @if($compensation['permissions']['resolve_sites'] !== [])
                 <flux:button class="crm-wrap-button" :href="route('crm.transfers.compensations.apply', [$transfer['id'], $compensation['id']])" wire:navigate variant="primary" dusk="compensation-apply">Kiểm tra và tiếp tục</flux:button>
             @endif
@@ -77,7 +74,7 @@
                 <p class="whitespace-pre-wrap text-sm">{{ $confirmation['proof_note'] }}</p>
             </article>
         @empty
-            <p class="text-sm text-zinc-500">Chưa có xác nhận. Mỗi đầu kiểm tra chứng từ của mình trước khi ghi kho.</p>
+            <p class="text-sm text-zinc-500">Chưa có xác nhận. Mỗi đầu kiểm tra hàng và căn cứ trên ứng dụng Flutter trước khi đối soát.</p>
         @endforelse
     </section>
     <section class="space-y-4">

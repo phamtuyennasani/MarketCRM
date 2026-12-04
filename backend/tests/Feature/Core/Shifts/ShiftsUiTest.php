@@ -8,7 +8,6 @@ use App\Livewire\Shifts\Periods\Show as PeriodShow;
 use App\Models\BusinessPeriod;
 use App\Models\Shift;
 use App\Models\ShiftCloseSnapshot;
-use App\Models\Site;
 use App\Models\StockCount;
 use Livewire\Livewire;
 
@@ -49,19 +48,17 @@ class ShiftsUiTest extends ShiftsTestCase
         $this->assertSame('SKIPPED', $period->participants()->firstOrFail()->participation_status);
     }
 
-    public function test_open_form_keeps_payload_and_request_key_on_not_ready_then_opens_after_readiness(): void
+    public function test_office_can_read_shifts_but_cannot_open_from_a_direct_livewire_action(): void
     {
-        $site = Site::factory()->create(['opening_status' => 'NOT_READY']);
+        $site = $this->readySite();
         $actor = $this->actor(sites: [$site]);
-        $period = $this->period($actor);
+        $this->period($actor);
         $this->actingAs($actor);
-        $component = Livewire::test(Index::class)->call('openForm')->assertSet('form.business_period_id', $period->id);
-        $key = $component->get('requestKey');
-        $component->call('save')->assertSet('formOpen', true)->assertSet('requestKey', $key)->assertSee('chưa hoàn tất');
-        $this->assertSame(0, Shift::count());
-        $site->update(['opening_status' => 'READY_TO_OPERATE', 'ready_at' => now()]);
-        $component->call('save')->assertHasNoErrors()->assertSet('formOpen', false)->assertSee('Đã mở ca');
-        $this->assertSame(1, Shift::count());
+        Livewire::test(Index::class)->assertDontSee('dusk="shift-open"', false);
+        foreach (['openForm', 'save', 'review', 'post', 'lookupResult'] as $action) {
+            Livewire::test(Index::class)->call($action)->assertForbidden();
+        }
+        $this->assertDatabaseCount('shifts', 0);
     }
 
     public function test_staff_crm_sees_only_assigned_site_and_cannot_call_admin_actions(): void

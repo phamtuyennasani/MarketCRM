@@ -4,7 +4,6 @@ namespace Tests\Browser\Payments;
 
 use App\Models\BusinessPeriod;
 use App\Models\CashSession;
-use App\Models\CashSource;
 use App\Models\Customer;
 use App\Models\CustomerSiteAccount;
 use App\Models\OpeningReceivable;
@@ -17,6 +16,7 @@ use App\Models\SitePaymentSetting;
 use App\Models\StockCount;
 use App\Models\User;
 use App\Modules\Cash\Actions\ConfirmCashSource;
+use App\Modules\Cash\Actions\FundCashSession;
 use App\Modules\Inventory\Actions\ApproveStockCount;
 use App\Modules\Inventory\Actions\BeginStockCount;
 use App\Modules\Inventory\Actions\SaveStockCount;
@@ -101,7 +101,7 @@ class PaymentsFoundationTest extends SalesBrowserTestCase
         $this->assertSame(0, Artisan::call('crm:reconcile-receivables'));
     }
 
-    public function test_native_cash_receipt_pagination_funding_and_session_history_preserve_one_use(): void
+    public function test_office_browses_cash_source_pagination_and_field_funding_history_without_entry_controls(): void
     {
         $this->activateFixture();
         $session = $this->zeroCashSession();
@@ -115,43 +115,34 @@ class PaymentsFoundationTest extends SalesBrowserTestCase
         $cross = app(ConfirmCashSource::class)->handle($receiver, 'web-source-other-receiver', ['site_id' => $this->site->id,
             'code' => 'WEB-RECEIPT-OTHER-RECEIVER', 'confirmed_amount' => '3000', 'giver_id' => $giver->id, 'receiver_id' => $receiver->id,
             'evidence_note' => 'Người nhận khác xác nhận tiền dùng cho quỹ chung cùng điểm.']);
-        $this->browse(function (Browser $browser) use ($giver, $session, $cross): void {
+        $source = app(ConfirmCashSource::class)->handle($this->actor, 'office-source-receipt', [
+            'site_id' => $this->site->id, 'code' => 'WEB-RECEIPT-NATIVE', 'confirmed_amount' => '25000',
+            'giver_id' => $giver->id, 'receiver_id' => $this->actor->id, 'evidence_note' => 'Đã nhận đủ25000 tại điểm bán.',
+        ]);
+        $this->browse(function (Browser $browser) use ($session, $source, $cross): void {
             $this->loginAt($browser, $this->actor);
             $browser->visit('/crm/cash-sources?site_id='.$this->site->id);
             $this->ready($browser, 'cash-sources');
-            $browser->type($this->field('cash-sources', 'code'), 'WEB-RECEIPT-NATIVE')->assertInputValue($this->field('cash-sources', 'code'), 'WEB-RECEIPT-NATIVE')
-                ->type($this->field('cash-sources', 'confirmed_amount'), '25000')->assertInputValue($this->field('cash-sources', 'confirmed_amount'), '25.000')
-                ->select($this->field('cash-sources', 'giver_id'), $giver->id)->assertSelected($this->field('cash-sources', 'giver_id'), $giver->id)
-                ->keys($this->field('cash-sources', 'giver_id'), '{escape}', '{tab}')
-                ->click($this->field('cash-sources', 'evidence_note'))->type($this->field('cash-sources', 'evidence_note'), 'Đã nhận đủ 25000 đ tiền mặt từ người giao.')
-                ->assertInputValue($this->field('cash-sources', 'evidence_note'), 'Đã nhận đủ 25000 đ tiền mặt từ người giao.')
-                ->waitForLivewire(fn (Browser $page) => $page->click('[dusk="cash-sources"] button[type="submit"]'))->waitForText('Kiểm tra trước khi ghi sổ');
-            $this->assertSame(22, CashSource::count());
-            $this->postReviewed($browser, 'cash-sources');
-            $browser->assertSee('WEB-RECEIPT-NATIVE')->assertDontSee('WEB-PAGE-01');
-            $this->viewport($browser, 1440, 900, 'B13-cash-sources-1440x900');
+            $browser->assertSee('WEB-RECEIPT-NATIVE')->assertDontSee('WEB-PAGE-01')
+                ->assertMissing('[dusk="cash-sources"] input')->assertMissing('[dusk="cash-sources"] button[type="submit"]');
             $browser->waitForLivewire(function (Browser $page): void {
                 $this->nativeNextPage($page);
             })->waitForText('WEB-PAGE-01')->assertDontSee('WEB-RECEIPT-NATIVE');
-            $this->viewport($browser, 768, 1024, 'B13-cash-sources-page2-768x1024');
-            $source = CashSource::query()->where('code', 'WEB-RECEIPT-NATIVE')->sole();
+            foreach ([$source['document_id'], $cross['document_id']] as $index => $sourceId) {
+                app(FundCashSession::class)->handle($this->actor, 'office-field-funding-'.$index, [
+                    'site_id' => $this->site->id, 'shift_id' => $session->shift_id, 'cash_session_id' => $session->id,
+                    'cash_source_id' => $sourceId, 'version' => $session->fresh()->version,
+                ]);
+            }
             $browser->visit('/crm/cash-sessions/'.$session->id);
             $this->ready($browser, 'cash-session-show');
-            $browser->assertSee('Tiền đầu ca: 0 đ')->select($this->field('cash-session-show', 'cash_source_id'), $source->id)
-                ->assertSelected($this->field('cash-session-show', 'cash_source_id'), $source->id)->keys($this->field('cash-session-show', 'cash_source_id'), '{escape}', '{tab}')
-                ->waitForLivewire(fn (Browser $page) => $page->click('[dusk="cash-session-show"] button[type="submit"]'))->waitForText('Kiểm tra trước khi ghi sổ');
-            $this->postReviewed($browser, 'cash-session-show');
-            $browser->assertSee('25.000 đ')->assertSee('Cấp thêm tiền')->refresh()->waitFor('@cash-session-show')->assertSee('25.000 đ');
-            $browser->select($this->field('cash-session-show', 'cash_source_id'), $cross['document_id'])
-                ->assertSelected($this->field('cash-session-show', 'cash_source_id'), $cross['document_id'])
-                ->keys($this->field('cash-session-show', 'cash_source_id'), '{escape}', '{tab}')
-                ->waitForLivewire(fn (Browser $page) => $page->click('[dusk="cash-session-show"] button[type="submit"]'))->waitForText('Kiểm tra trước khi ghi sổ');
-            $this->postReviewed($browser, 'cash-session-show');
-            $browser->assertSee('28.000 đ')->refresh()->waitFor('@cash-session-show')->assertSee('28.000 đ');
-            $this->viewport($browser, 768, 1024, 'B13-cash-session-history-768x1024');
+            $browser->assertSee('28.000 đ')->assertMissing('select[name="form.cash_source_id"]')
+                ->assertMissing('[dusk="cash-session-show"] button[type="submit"]')
+                ->refresh()->waitFor('@cash-session-show')->assertSee('28.000 đ');
+            $this->viewport($browser, 768, 1024, 'office-cash-session-history-768x1024');
             $this->assertSame('28000', $session->fresh()->posted_balance);
             $this->assertSame(3, DB::table('cash_events')->where('cash_session_id', $session->id)->count());
-            $this->assertSame(1, DB::table('cash_source_uses')->where('cash_source_id', $source->id)->count());
+            $this->assertSame(1, DB::table('cash_source_uses')->where('cash_source_id', $source['document_id'])->count());
             $this->assertSame(1, DB::table('cash_source_uses')->where('cash_source_id', $cross['document_id'])->count());
         });
         $this->assertSame(0, Artisan::call('crm:reconcile-cash'));

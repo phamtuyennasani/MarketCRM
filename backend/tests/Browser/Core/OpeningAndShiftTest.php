@@ -9,6 +9,7 @@ use App\Models\Role;
 use App\Models\Shift;
 use App\Models\Site;
 use App\Models\User;
+use App\Modules\Shifts\Actions\OpenShift;
 use Database\Seeders\PermissionSeeder;
 use Laravel\Dusk\Browser;
 use PHPUnit\Framework\Attributes\Group;
@@ -68,7 +69,7 @@ class OpeningAndShiftTest extends DuskTestCase
             ->assertSelected('@opening-site', $site->id)->assertMissing('@site-switcher');
     }
 
-    public function test_web03_zero_opening_gates_shift_and_uses_site_selected_for_the_document(): void
+    public function test_office_manages_period_and_opening_while_shift_opening_stays_on_field_channel(): void
     {
         $site = Site::factory()->create(['code' => 'WEB-ZERO', 'name' => 'Điểm tồn bằng không']);
         $other = Site::factory()->create(['code' => 'WEB-OTHER']);
@@ -92,11 +93,7 @@ class OpeningAndShiftTest extends DuskTestCase
 
             $browser->visit('/crm/shifts');
             $this->ready($browser, 'shifts-index');
-            $browser->waitForLivewire(fn (Browser $page) => $page->click('@shift-open'));
-            $this->ready($browser, 'shift-form');
-            $browser->waitForLivewire(fn (Browser $page) => $page->select('@shift-site', $site->id)->keys('@shift-site', '{escape}', '{tab}'));
-            $browser->waitForLivewire(fn (Browser $page) => $page->click('@shift-save'))
-                ->assertSee('tồn đầu');
+            $browser->assertMissing('@shift-open')->assertMissing('@shift-form');
             $this->assertDatabaseCount('shifts', 0);
 
             $browser->visit('/crm/opening-balances/create');
@@ -123,11 +120,8 @@ class OpeningAndShiftTest extends DuskTestCase
 
             $browser->visit('/crm/shifts');
             $this->ready($browser, 'shifts-index');
-            $browser->waitForLivewire(fn (Browser $page) => $page->click('@shift-open'));
-            $this->ready($browser, 'shift-form');
-            $browser->waitForLivewire(fn (Browser $page) => $page->select('@shift-site', $site->id)->keys('@shift-site', '{escape}', '{tab}'));
-            $browser->waitForLivewire(fn (Browser $page) => $page->click('@shift-save'));
-            $browser->waitForLivewire(fn (Browser $page) => $page->click('@financial-command-confirm'))->assertSee('Đã mở ca');
+            $browser->assertMissing('@shift-open')->assertMissing('@shift-form');
+            app(OpenShift::class)->handle($actor, 'office-browser-field-open', ['site_id' => $site->id, 'business_period_id' => $period->id]);
             $this->assertDatabaseCount('shifts', 1);
             // The shell stays compact; shift details remain on the shift page.
             $browser->visit('/crm/dashboard')->waitFor('@dashboard-shell')->assertMissing('@operating-context')

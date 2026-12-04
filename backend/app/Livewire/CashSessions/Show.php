@@ -7,8 +7,8 @@ use App\Modules\Cash\Actions\FundCashSession;
 use App\Modules\Cash\Data\CashData;
 use App\Modules\Cash\Queries\CashQuery;
 use App\Modules\Identity\Access;
+use App\Support\Crm\OfficeChannel;
 use Illuminate\Contracts\View\View;
-use Illuminate\Pagination\LengthAwarePaginator;
 use Livewire\Attributes\Locked;
 use Livewire\WithPagination;
 
@@ -36,6 +36,16 @@ class Show extends FinancialCommandForm
         return FundCashSession::OPERATION;
     }
 
+    public function review(): void
+    {
+        OfficeChannel::fieldOnly();
+    }
+
+    public function post(): void
+    {
+        OfficeChannel::fieldOnly();
+    }
+
     public function refreshContext(): void
     {
         $this->assertReadAccess();
@@ -54,17 +64,14 @@ class Show extends FinancialCommandForm
 
     protected function execute(string $key, array $input): array
     {
-        return app(FundCashSession::class)->handle(auth()->user(), $key, $input);
+        OfficeChannel::fieldOnly();
     }
 
     public function render(): View
     {
         $this->assertReadAccess();
         $query = app(CashQuery::class);
-        $sources = $query->sources(auth()->user(), ['site_id' => $this->siteId, 'unused_only' => true, 'page' => $this->getPage(), 'per_page' => 20]);
 
-        return view('livewire.cash-sessions.show', ['entry' => $query->session(auth()->user(), $this->sessionId),
-            'sources' => new LengthAwarePaginator($sources['data'], $sources['meta']['total'], 20, $this->getPage(), ['path' => request()->url()]),
-            'canFund' => app(Access::class)->allows(auth()->user(), $this->operation(), $this->siteId)])->layout('layouts::app');
+        return view('livewire.cash-sessions.show', ['entry' => $query->session(auth()->user(), $this->sessionId)])->layout('layouts::app');
     }
 }

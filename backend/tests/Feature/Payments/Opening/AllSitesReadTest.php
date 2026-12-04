@@ -18,7 +18,7 @@ use Livewire\Livewire;
 
 class AllSitesReadTest extends OpeningTestCase
 {
-    public function test_cash_source_list_defaults_to_all_authorized_sites_and_selects_a_local_receipt_site(): void
+    public function test_cash_source_history_defaults_to_all_authorized_sites_and_filters_locally(): void
     {
         $other = Site::factory()->create();
         $outside = Site::factory()->create();
@@ -33,7 +33,7 @@ class AllSitesReadTest extends OpeningTestCase
         $this->actor->sites()->detach($outside);
         $this->actingAs($this->actor);
 
-        Livewire::test(Sources::class)->assertSet('siteId', '')->assertSee('dusk="command-site-picker"', false)
+        Livewire::test(Sources::class)->assertSet('siteId', '')->assertDontSee('dusk="command-site-picker"', false)
             ->assertSee('SOURCE-LOCAL')->assertSee('SOURCE-SECOND')->assertDontSee('SOURCE-OUTSIDE')
             ->set('siteFilter', $other->id)->assertSee('SOURCE-SECOND')->assertDontSee('SOURCE-LOCAL')->assertDontSee('SOURCE-OUTSIDE')
             ->assertSet('siteId', $other->id);
@@ -48,7 +48,7 @@ class AllSitesReadTest extends OpeningTestCase
         $this->actor->sites()->attach($other);
         $this->actingAs($this->actor);
 
-        foreach ([[CollectionForm::class, []], [OpeningForm::class, ['customer' => $this->customer->id]],
+        foreach ([[OpeningForm::class, ['customer' => $this->customer->id]],
             [CutoverForm::class, ['decision' => 'prepare']]] as [$component, $parameters]) {
             Livewire::test($component, $parameters)->assertSet('siteId', '')->assertSee('dusk="command-site-picker"', false)
                 ->call('review')->assertStatus(422);
@@ -61,17 +61,22 @@ class AllSitesReadTest extends OpeningTestCase
         $this->assertDatabaseCount(CustomerSiteAccount::class, 0);
     }
 
-    public function test_cash_source_review_locks_the_local_filter_and_preserves_its_source_site(): void
+    public function test_cash_source_filter_remains_read_only_and_debt_collection_is_blocked_at_every_site(): void
     {
         $other = Site::factory()->create();
         $this->actor->sites()->attach($other);
         $this->actingAs($this->actor);
-        $form = Livewire::withQueryParams(['site_id' => $this->site->id])->test(Sources::class)
-            ->set('form.code', 'LOCAL-SOURCE')->set('form.confirmed_amount', '100')
-            ->set('form.giver_id', $this->actor->id)->set('form.evidence_note', 'Đã kiểm đếm tại sạp đã chọn.')
-            ->call('review')->assertHasNoErrors()->assertSet('confirmedInput.site_id', $this->site->id);
-        $form->set('siteFilter', $other->id)->assertStatus(409);
+        foreach (['review', 'post'] as $method) {
+            Livewire::withQueryParams(['site_id' => $this->site->id])->test(Sources::class)->call($method)->assertForbidden();
+        }
+        Livewire::withQueryParams([])->test(Sources::class)->set('siteFilter', $other->id)->assertSet('siteId', $other->id)
+            ->set('siteFilter', '')->assertSet('siteId', '');
+        foreach ([$this->site->id, $other->id, Site::factory()->create()->id] as $siteId) {
+            Livewire::withQueryParams(['site_id' => $siteId])->test(CollectionForm::class)->assertForbidden();
+        }
+        Livewire::withQueryParams([]);
         $this->assertDatabaseCount(CashSource::class, 0);
+        $this->assertDatabaseCount(CustomerSiteAccount::class, 0);
     }
 
     public function test_receivable_list_and_financial_report_default_to_assigned_sites_without_creating_accounts(): void

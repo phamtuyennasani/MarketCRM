@@ -15,7 +15,7 @@ final class CutoverSurfaceTest extends StockCountTestCase
 {
     use AuthenticatesApiDevice;
 
-    public function test_stock_only_public_opening_context_and_crm_review_keep_legacy_stock_only_mode(): void
+    public function test_stock_only_opening_remains_available_on_api_while_crm_denies_opening_actions(): void
     {
         $this->stock();
         $this->closeCount($this->approveCount($this->saveCount($this->beginCount())));
@@ -24,10 +24,16 @@ final class CutoverSurfaceTest extends StockCountTestCase
         $this->authenticateApiDevice($this->actor);
         $this->getJson('/api/v1/shifts/opening-context?site_id='.$this->site->id)->assertOk()->assertJsonPath('data.mode', 'STOCK_ONLY')
             ->assertJsonPath('data.source_options', [])->assertJsonPath('data.cash_opening_required', false);
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
-        $form = Livewire::test(Index::class)->call('openForm')->assertSee('Chỉ kho')->assertDontSee('shift-cash-opening', false)
-            ->call('review')->call('post')->assertSet('result.operating_mode', 'STOCK_ONLY')->assertSet('formOpen', false);
-        $this->assertArrayNotHasKey('cash_session', $form->get('result'));
+        $this->actingAs($this->actor);
+        Livewire::test(Index::class)->call('openForm')->assertForbidden();
+        Livewire::test(Index::class)->call('review')->assertForbidden();
+        Livewire::test(Index::class)->call('post')->assertForbidden();
+        $this->assertDatabaseCount('shifts', 1);
+        $this->authenticateApiDevice($this->actor);
+        $opened = $this->postJson('/api/v1/shifts/open', ['business_period_id' => $period['document_id'], 'site_id' => $this->site->id],
+            ['Idempotency-Key' => 'surface-api-open'])->assertOk()->assertJsonPath('operating_mode', 'STOCK_ONLY')->json();
+        $this->assertArrayNotHasKey('cash_session', $opened);
+        $this->assertDatabaseCount('shifts', 2);
         $this->assertDatabaseCount('cash_sessions', 0);
         $this->assertDatabaseCount('cash_source_uses', 0);
     }

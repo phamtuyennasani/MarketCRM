@@ -2,6 +2,7 @@
 
 namespace App\Livewire\RefundPayouts;
 
+use App\Livewire\Concerns\RequiresFieldApp;
 use App\Modules\Identity\Access;
 use App\Modules\Payments\Refunds\Actions\CreatePayoutIntent;
 use App\Modules\Payments\Refunds\Actions\PreviewRefundPayoutIntent;
@@ -14,6 +15,8 @@ use Livewire\Attributes\Locked;
 
 class IntentForm extends RefundCommandForm
 {
+    use RequiresFieldApp;
+
     #[Locked]
     public string $obligationId;
 

@@ -67,12 +67,9 @@ class TwoSiteReadBrowsingTest extends SalesBrowserTestCase
             // Fresh navigation returns to the same two authorized sites.
             $browser->visit('/crm/dashboard')->waitFor('@report-page', 15)->waitFor('@dashboard-stock-chart')
                 ->assertSeeIn('@dashboard-stock-chart', '45,000')->assertSelected('@report-site-scope', '');
-            $browser->visit('/crm/sales/create')->waitFor('@command-site-picker')->assertMissing('@site-switcher')
-                ->screenshot('crm-local-document-site-picker');
-            $browser->select('@command-site-select', $siteB->id)->keys('@command-site-select', '{escape}', '{tab}')
-                ->clickAndWaitForReload('@command-site-confirm');
-            $this->ready($browser, 'sales-create');
-            $browser->assertQueryStringHas('site_id', $siteB->id)->assertMissing('@command-site-picker')->assertSee($siteB->name);
+            $browser->visit('/crm/sales/create')->waitFor('[data-error-page="403"]')
+                ->assertSee('Thực hiện thao tác này trên ứng dụng Flutter.')
+                ->assertMissing('@site-switcher')->assertMissing('@command-site-picker');
         });
     }
 

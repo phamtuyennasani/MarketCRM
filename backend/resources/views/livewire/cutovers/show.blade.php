@@ -32,6 +32,6 @@
     @if($entry['state']==='LEGACY_FROZEN')
         <flux:button class="crm-wrap-button" :href="route('crm.cutovers.form',[$entry['id'],'activate'])" variant="primary" wire:navigate dusk="cutover-activate-link">Đối chiếu và kích hoạt</flux:button>
     @elseif($entry['state']==='ACTIVE')
-        <p dusk="cutover-active">Đã kích hoạt sổ tại điểm. Cấu hình cho phép ghi tiền của môi trường hiện {{ $entry['runtime_enabled'] ? 'đang bật' : 'đang tắt' }}; yêu cầu không thể tự bật cấu hình này.</p><flux:button class="crm-wrap-button" :href="route('crm.shifts.index')" wire:navigate dusk="cutover-open-shift-link">Mở ca mới</flux:button>
+        <p dusk="cutover-active">Đã kích hoạt sổ tại điểm. Cấu hình cho phép ghi tiền của môi trường hiện {{ $entry['runtime_enabled'] ? 'đang bật' : 'đang tắt' }}; yêu cầu không thể tự bật cấu hình này.</p><flux:button class="crm-wrap-button" :href="route('crm.shifts.index')" wire:navigate dusk="cutover-open-shift-link">Xem danh sách ca</flux:button><p class="text-sm text-zinc-500">Mở ca trên ứng dụng Flutter.</p>
     @endif
 </div>

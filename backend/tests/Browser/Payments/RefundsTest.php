@@ -9,11 +9,14 @@ use App\Models\RefundPayoutIntent;
 use App\Models\ReturnFinancialResolution;
 use App\Models\Sale;
 use App\Modules\Payments\Refunds\Actions\ApproveReturnResolution;
+use App\Modules\Payments\Refunds\Actions\CreatePayoutIntent;
+use App\Modules\Payments\Refunds\Actions\PreviewRefundPayoutIntent;
 use App\Modules\Payments\Refunds\Actions\PreviewReturnResolution;
 use App\Modules\Sales\Actions\PostSale;
 use App\Modules\Sales\Actions\PreviewSale;
 use App\Modules\Sales\Actions\PreviewSaleReturn;
 use App\Modules\Sales\Actions\ReceiveSaleReturn;
+use App\Support\Crm\OfficeChannel;
 use Facebook\WebDriver\Chrome\ChromeDevToolsDriver;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
@@ -43,7 +46,7 @@ class RefundsTest extends SettlementCorrectionsBrowserTestCase
         $this->resolution = ReturnFinancialResolution::query()->whereKey($result['financial_resolution_id'])->firstOrFail();
     }
 
-    public function test_native_return_approval_saved_intent_and_partial_handover_show_actual_cash_on_desktop_and_768_by_1024(): void
+    public function test_native_office_return_approval_leaves_an_unpaid_obligation_and_blocks_field_payout_creation(): void
     {
         $this->browse(function (Browser $browser): void {
             $this->loginAt($browser);
@@ -55,6 +58,15 @@ class RefundsTest extends SettlementCorrectionsBrowserTestCase
                 'return-evidence-note' => 'Căn cứ phiếu mua, phiếu thu và xác nhận khách tại quầy.'] as $field => $value) {
                 $this->nativeInput($browser, '@'.$field, $value);
             }
+            // Let the final live model update finish before the review action;
+            // its response must not reset a preview that was just produced.
+            $browser->keys('@return-evidence-note', '{tab}')->waitUntil(<<<'JS'
+                (() => {
+                    const root = document.querySelector('[dusk="return-resolution-review-form"]');
+                    const component = window.Livewire.find(root.getAttribute('wire:id'));
+                    return JSON.stringify(component.__instance.canonical.form) === JSON.stringify(component.form);
+                })()
+                JS);
             $browser->waitForLivewire(fn (Browser $page) => $page->click('@return-resolution-preview'))
                 ->waitFor('@return-resolution-preview-result')->assertSeeIn('@return-resolution-preview-result', '125.000 đ')
                 ->assertSeeIn('@return-resolution-preview-result', $this->wrongCustomer->name)
@@ -67,74 +79,48 @@ class RefundsTest extends SettlementCorrectionsBrowserTestCase
                 ->assertSeeIn('@resolution-creator', $this->actor->name)->assertSeeIn('@resolution-approver', $this->actor->name)
                 ->assertSeeIn('@return-resolution-quantity-sale_remaining_returnable_qty', '5.000 kg');
             $this->viewport($browser, 1440, 900, 'B16-return-approved-actors-quantity-1440x900');
-            $this->reviewIntent($browser, $obligation);
-            $browser->waitForLivewire(fn (Browser $page) => $page->click('@financial-command-confirm'))->waitFor('@refund-intent-saved');
-            $intent = RefundPayoutIntent::query()->sole();
-            $this->assertSame('0', $obligation->fresh()->paid_amount);
-            $this->assertSame('100000', $obligation->fresh()->reserved_amount);
-            $this->viewport($browser, 1440, 900, 'B16-intent-saved-before-handover-1440x900');
-            $browser->visit('/crm/refund-payouts/'.$intent->id.'/confirm');
-            $this->ready($browser, 'refund-confirmation-form');
-            $this->nativeInput($browser, '@refund-actual-amount', '60000');
-            $browser->waitForLivewire(fn (Browser $page) => $page->check('@refund-confirmed-delivered'))
-                ->waitForLivewire(fn (Browser $page) => $page->check('@refund-remainder-not-delivered'));
-            $this->nativeInput($browser, '@refund-remainder-reason', 'Đã giao60000, khách và thu ngân xác nhận40000 của lần này chưa giao.');
-            $browser->waitForLivewire(fn (Browser $page) => $page->click('@refund-confirmation-review'))->waitFor('@refund-physical-preview')
-                ->assertSeeIn('@refund-physical-preview', '60.000 đ')
-                ->waitForLivewire(fn (Browser $page) => $page->click('@financial-command-confirm'))->waitForText('Đã có kết quả:');
-            $browser->visit('/crm/refund-payouts/'.$intent->id)->waitFor('@refund-payout-show')
-                ->assertSeeIn('@refund-actual-payout', '60.000 đ')->assertSee('100.000 đ')
-                ->assertSeeIn('@refund-actual-cashier', $this->actor->name);
-            $this->viewport($browser, 768, 1024, 'B16-partial-payout-actual-768x1024');
-            $this->assertSame(['60000', '65000', '0'], [$obligation->fresh()->paid_amount, $obligation->fresh()->remaining_amount, $obligation->fresh()->reserved_amount]);
-            $this->assertSame('490000', $this->cash->fresh()->posted_balance);
+            $browser->visit('/crm/refund-obligations/'.$obligation->id)->waitFor('@refund-obligation-show')
+                ->assertSeeIn('@refund-paid-amount', '0 đ')->assertSeeIn('@refund-remaining-amount', '125.000 đ')
+                ->assertSeeIn('@refund-reserved-amount', '0 đ')
+                ->assertMissing('a[href$="/crm/refund-obligations/'.$obligation->id.'/payout-intents/create"]');
+            $this->viewport($browser, 768, 1024, 'OFFICE-return-approved-unpaid-768x1024');
+            $browser->visit('/crm/refund-obligations/'.$obligation->id.'/payout-intents/create')
+                ->waitForText(OfficeChannel::FIELD_APP_MESSAGE)->assertSee(OfficeChannel::FIELD_APP_MESSAGE);
+            $this->assertSame(['0', '125000', '0'], [$obligation->fresh()->paid_amount, $obligation->fresh()->remaining_amount, $obligation->fresh()->reserved_amount]);
+            $this->assertSame(0, RefundPayoutIntent::query()->count());
+            $this->assertSame(0, RefundPayout::query()->count());
+            $this->assertSame('550000', $this->cash->fresh()->posted_balance);
         });
         $this->assertReconciled();
     }
 
-    public function test_native_lost_intent_response_keeps_original_request_and_read_only_lookup_then_cancellation_records_no_cash(): void
+    public function test_office_reads_a_field_created_pending_payout_but_cannot_confirm_or_cancel_the_delivery(): void
     {
         $this->approveOutsideBrowser();
         $obligation = RefundObligation::query()->sole();
+        $intent = $this->createIntentOutsideBrowser($obligation);
         $cashBefore = $this->cash->fresh()->getAttributes();
-        $this->browse(function (Browser $browser) use ($obligation): void {
+        $intentBefore = $intent->getAttributes();
+        $this->browse(function (Browser $browser) use ($obligation, $intent): void {
             $this->loginAt($browser);
-            $this->reviewIntent($browser, $obligation);
-            $before = $this->commandState($browser);
-            $browser->script(<<<'JS'
-                const originalFetch = window.fetch.bind(window);
-                window.__crmLostRefundResponse = null;
-                window.fetch = async (input, options) => {
-                    let request;
-                    try { request = JSON.parse(options?.body ?? '{}'); } catch {}
-                    if (!request?.components?.some(component => component.calls?.some(call => call.method === 'post'))) return originalFetch(input, options);
-                    window.fetch = originalFetch;
-                    const response = await originalFetch(input, options);
-                    const body = await response.clone().text();
-                    window.__crmLostRefundResponse = {status: response.status, bodyReceived: body.length > 0};
-                    throw new TypeError('Injected response loss after actual saved payout intent.');
-                };
-                JS);
-            $browser->click('@financial-command-confirm')
-                ->waitUntil('window.__crmLostRefundResponse?.status === 200 && window.__crmLostRefundResponse.bodyReceived')
-                ->waitFor('@financial-command-lookup')->waitUntil('document.querySelector(\'[dusk="financial-command-content"]\').inert');
-            $this->assertSame($before, $this->commandState($browser));
-            $this->assertSame(1, RefundPayoutIntent::query()->count());
-            $this->viewport($browser, 768, 1024, 'B16-intent-response-loss-768x1024');
-            $browser->waitForLivewire(fn (Browser $page) => $page->click('@financial-command-lookup'))->waitFor('@refund-intent-saved');
-            $this->assertSame($before['requestKey'], $this->commandState($browser)['requestKey']);
-            $intent = RefundPayoutIntent::query()->sole();
-            $browser->visit('/crm/refund-payouts/'.$intent->id.'/cancel');
-            $this->ready($browser, 'refund-confirmation-form');
-            $browser->waitForLivewire(fn (Browser $page) => $page->check('@refund-confirmed-not-delivered'));
-            $this->nativeInput($browser, '@refund-cancellation-reason', 'Đã xác minh tại quầy chưa giao tiền của lần chi đã lưu.');
-            $browser->waitForLivewire(fn (Browser $page) => $page->click('@refund-confirmation-review'))->waitFor('@refund-physical-preview')
-                ->waitForLivewire(fn (Browser $page) => $page->click('@financial-command-confirm'))->waitForText('Đã có kết quả:');
-            $browser->visit('/crm/refund-payouts/'.$intent->id)->waitFor('@refund-payout-show')->assertSee('Đã xác minh chưa giao và hủy');
-            $this->viewport($browser, 1440, 900, 'B16-intent-cancelled-no-cash-1440x900');
+            $browser->visit('/crm/refund-obligations/'.$obligation->id)->waitFor('@refund-obligation-show')
+                ->assertSeeIn('@refund-paid-amount', '0 đ')->assertSeeIn('@refund-reserved-amount', '100.000 đ')
+                ->assertSeeIn('@refund-remaining-amount', '125.000 đ');
+            $this->viewport($browser, 768, 1024, 'OFFICE-pending-refund-obligation-768x1024');
+            $browser->visit('/crm/refund-payouts/'.$intent->id)->waitFor('@refund-payout-show')
+                ->assertSee('Chờ xác minh việc giao tiền')->assertSee('100.000 đ')
+                ->assertSeeIn('@refund-intent-cashier', $this->actor->name)->assertMissing('@refund-actual-payout')
+                ->assertMissing('a[href$="/crm/refund-payouts/'.$intent->id.'/confirm"]')
+                ->assertMissing('a[href$="/crm/refund-payouts/'.$intent->id.'/cancel"]');
+            $this->viewport($browser, 1440, 900, 'OFFICE-pending-field-payout-read-1440x900');
+            foreach (['confirm', 'cancel'] as $decision) {
+                $browser->visit('/crm/refund-payouts/'.$intent->id.'/'.$decision)
+                    ->waitForText(OfficeChannel::FIELD_APP_MESSAGE)->assertSee(OfficeChannel::FIELD_APP_MESSAGE);
+            }
         });
         $this->assertSame($cashBefore, $this->cash->fresh()->getAttributes());
-        $this->assertSame(['0', '125000', '0'], [$obligation->fresh()->paid_amount, $obligation->fresh()->remaining_amount, $obligation->fresh()->reserved_amount]);
+        $this->assertSame($intentBefore, $intent->fresh()->getAttributes());
+        $this->assertSame(['0', '125000', '100000'], [$obligation->fresh()->paid_amount, $obligation->fresh()->remaining_amount, $obligation->fresh()->reserved_amount]);
         $this->assertSame(0, RefundPayout::query()->count());
         $this->assertSame(1, RefundPayoutIntent::query()->count());
         $this->assertReconciled();
@@ -150,14 +136,15 @@ class RefundsTest extends SettlementCorrectionsBrowserTestCase
         $this->ready($browser, 'dashboard-shell');
     }
 
-    private function reviewIntent(Browser $browser, RefundObligation $obligation): void
+    private function createIntentOutsideBrowser(RefundObligation $obligation): RefundPayoutIntent
     {
-        $browser->visit('/crm/refund-obligations/'.$obligation->id.'/payout-intents/create');
-        $this->ready($browser, 'refund-intent-form');
-        $this->nativeInput($browser, '@refund-intent-amount', '100000');
-        $this->nativeInput($browser, '@refund-delivery-reference', 'Khách và thu ngân đối chiếu đúng người nhận tại quầy01.');
-        $browser->waitForLivewire(fn (Browser $page) => $page->click('@refund-intent-review'))->waitFor('@refund-intent-preview')
-            ->assertSeeIn('@refund-intent-preview', '100.000 đ')->waitFor('@financial-command-confirm');
+        $input = ['schema' => 1, 'obligation_id' => $obligation->id, 'expected_version' => $obligation->version,
+            'expected_shift_id' => $this->shiftId, 'amount' => '100000', 'method' => 'CASH',
+            'delivery_reference' => 'Người nhận đã được đối chiếu tại điểm qua ứng dụng hiện trường.'];
+        $token = app(PreviewRefundPayoutIntent::class)->handle($this->actor, $input)['preview_token'];
+        $result = app(CreatePayoutIntent::class)->handle($this->actor, 'web-office-field-payout-fixture', [...$input, 'preview_token' => $token]);
+
+        return RefundPayoutIntent::query()->findOrFail($result['document_id']);
     }
 
     private function nativeInput(Browser $browser, string $selector, string $value): void
@@ -185,16 +172,6 @@ class RefundsTest extends SettlementCorrectionsBrowserTestCase
             'reason' => 'Đối chiếu đúng phần hàng trả, số đã thanh toán và số còn ghi nợ.', 'evidence_note' => 'Phiếu mua và phiếu thu đã xác minh cùng khách và điểm.'];
         $token = app(PreviewReturnResolution::class)->handle($this->actor, $input)['preview_token'];
         app(ApproveReturnResolution::class)->handle($this->actor, 'web-b16-approval', [...$input, 'preview_token' => $token]);
-    }
-
-    /** @return array<string,mixed> */
-    private function commandState(Browser $browser): array
-    {
-        return $browser->script(<<<'JS'
-            const root = document.querySelector('[dusk="refund-intent-form"]');
-            const component = window.Livewire.find(root.getAttribute('wire:id'));
-            return {requestKey: component.requestKey, confirmedInput: component.confirmedInput, form: component.form, preview: component.preview};
-            JS)[0];
     }
 
     private function viewport(Browser $browser, int $width, int $height, string $image): void

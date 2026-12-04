@@ -1,5 +1,7 @@
 # Theo dõi nghiệm thu CRM/API và Flutter
 
+**Phân luồng từ 04/12/2026:** cột CRM/API bao gồm server và API cho tác nghiệp Flutter; CRM web chỉ quản lý, tra cứu và phê duyệt theo [ma trận hiện hành](crm-office-workflow.md). Các dẫn chứng UI bán/thu/nhận/đếm trước mốc này là lịch sử, được thay bằng kiểm thử web đọc/duyệt và chặn tác nghiệp ngoài kênh tại [đợt chỉnh luồng](evidence/CRM-office-channel-20261204.md). Các bằng chứng action/API vẫn áp dụng; Flutter giữ CHUA_LAM cho tới khi triển khai và kiểm thiết bị.
+
 Căn cứ [plan nghiệp vụ1.9](../PLAN_CRM_FLUTTER.md) và [checklist kỹ thuật1.6](../PLAN_KY_THUAT_CRM_FLUTTER.md). Giữ149mã và cộtCRM/API–Flutter. Cập nhật 03/12/2026: **B01–B19 hoàn tất local; G-KHO và G-CRM DAT, G-APP CHUA_DAT**. CRM/API có **139 DAT,10 KAD**; [map139](evidence/B19-acceptance-map-20261203.md) và [nghiệm thu B19](evidence/B19-crm-acceptance-20261203.md) nối bằng chứng cuối: core2006/full2772 ID, browser46/46, upgrade/cutover, restore core/full, OpenAPI/handoff/runbook. Flutter chưa triển khai; cột tổng vẫn theo mọi phần áp dụng, không suy CI remote/physical devices/pilot đã đạt.
 
 ## Cách đánh giá

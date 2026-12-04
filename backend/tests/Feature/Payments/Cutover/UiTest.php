@@ -21,30 +21,27 @@ use RuntimeException;
 
 final class UiTest extends CutoverApiTestCase
 {
-    public function test_blocked_opening_context_cannot_be_reviewed_or_silently_fall_back_to_stock_only(): void
+    public function test_office_cannot_open_a_shift_regardless_of_cutover_or_payment_readiness(): void
     {
         $this->actingAs($this->actor);
         $before = $this->adapterDigest();
-        Livewire::test(ShiftIndex::class)->call('openForm')->call('review')->assertHasErrors('form.site_id')
-            ->assertSet('confirmedInput', [])->assertSee('tồn đầu');
+        Livewire::test(ShiftIndex::class)->call('openForm')->assertForbidden();
         $this->assertAdapterUnchanged($before);
         $this->stock();
         $this->prepareCutover();
         $this->closeLegacy();
         $this->freezeCutover();
         $before = $this->adapterDigest();
-        Livewire::test(ShiftIndex::class)->call('openForm')->call('review')->assertHasErrors('form.site_id')
-            ->assertSet('confirmedInput', [])->assertSee('Hoàn tất kích hoạt');
+        Livewire::test(ShiftIndex::class)->call('openForm')->assertForbidden();
         $this->assertAdapterUnchanged($before);
         $this->activateCutover($this->nextCutoverPeriod());
         config(['payments.enabled' => false]);
         $before = $this->adapterDigest();
-        Livewire::test(ShiftIndex::class)->call('openForm')->call('review')->assertHasErrors('form.site_id')
-            ->assertSet('confirmedInput', [])->assertSee('Không thể mở lại ca chỉ kho');
+        Livewire::test(ShiftIndex::class)->call('openForm')->assertForbidden();
         $this->assertAdapterUnchanged($before);
     }
 
-    public function test_crm_actual_prepare_freeze_opening_zero_activate_and_positive_public_cash_open(): void
+    public function test_office_prepares_freezes_and_activates_cutover_then_reads_cash_opened_by_the_field(): void
     {
         $this->stock();
         $this->actingAs($this->actor);
@@ -70,13 +67,15 @@ final class UiTest extends CutoverApiTestCase
         config(['payments.enabled' => true]);
         $source = app(ConfirmCashSource::class)->handle($this->actor, 'ui-confirm-source', ['site_id' => $this->site->id, 'code' => 'UI-REAL-CASH', 'confirmed_amount' => '250000',
             'giver_id' => $this->actor->id, 'receiver_id' => $this->actor->id, 'evidence_note' => 'Tôi tự xác nhận số tiền thực nhận đầu ca.']);
-        $shift = Livewire::test(ShiftIndex::class)->call('openForm')->assertSee('Kho và tiền')->assertSee('UI-REAL-CASH')
-            ->set('form.opening_amount', '250000')->set('form.cash_source_ids', [$source['document_id']])->call('review')
-            ->assertSee('250.000')->call('post')->assertSet('formOpen', false)->assertSee('Đã mở ca.');
-        $this->assertSame($period, $shift->get('result.business_period_id'));
-        $this->assertSame(1, $shift->get('result.version'));
-        $this->assertSame(1, $shift->get('result.cash_session.version'));
-        $this->get('/crm/shifts/'.$shift->get('result.document_id'))->assertOk()->assertSee('Phiên ca 1 · phiên quỹ 1')->assertSee('250.000');
+        $before = $this->adapterDigest();
+        Livewire::test(ShiftIndex::class)->call('openForm')->assertForbidden();
+        $this->assertAdapterUnchanged($before);
+        $shift = app(OpenShift::class)->handle($this->actor, 'ui-field-cash-open', ['site_id' => $this->site->id, 'business_period_id' => $period,
+            'opening' => ['opening_amount' => '250000', 'cash_source_ids' => [$source['document_id']]]]);
+        $this->assertSame($period, $shift['business_period_id']);
+        $this->assertSame(1, $shift['version']);
+        $this->assertSame(1, $shift['cash_session']['version']);
+        $this->get('/crm/shifts/'.$shift['document_id'])->assertOk()->assertSee('Phiên ca 1 · phiên quỹ 1')->assertSee('250.000');
         $this->assertSame('250000', CashSession::query()->sole()->posted_balance);
         $this->assertSame(1, CashSourceUse::count());
     }
@@ -103,27 +102,22 @@ final class UiTest extends CutoverApiTestCase
         $this->assertSame(1, ReceivableCutoverBatch::count());
     }
 
-    public function test_committed_cash_open_response_loss_preserves_nested_opening_and_lookup_without_reconsuming_zero_source(): void
+    public function test_office_reads_a_field_opened_zero_cash_session_but_all_shift_mutations_stay_forbidden(): void
     {
-        $this->actualActivatedPeriod();
+        $period = $this->actualActivatedPeriod();
+        $shift = app(OpenShift::class)->handle($this->actor, 'ui-field-zero-open', ['site_id' => $this->site->id, 'business_period_id' => $period,
+            'opening' => ['opening_amount' => '0', 'cash_source_ids' => []]]);
         $this->actingAs($this->actor);
-        $form = Livewire::test(ShiftIndex::class)->call('openForm')->set('form.opening_amount', '0')->call('review')
-            ->assertSee('Xác nhận đã kiểm đếm tiền đầu ca bằng 0.');
-        $input = $form->get('confirmedInput');
-        $key = $form->get('requestKey');
-        $real = app(OpenShift::class);
-        app()->instance(OpenShift::class, new LostPublicOpenResponse($real));
-        try {
-            $form->call('post')->assertSet('pending', true)->assertSet('confirmedInput', $input)->assertSet('requestKey', $key);
-        } finally {
-            app()->instance(OpenShift::class, $real);
-        }
         $cash = CashSession::query()->sole();
         config(['payments.enabled' => false]);
         $before = $this->adapterDigest();
-        $form->call('lookupResult')->assertSet('pending', false)->assertSet('formOpen', false)->assertSet('requestKey', $key)
-            ->assertSet('result.cash_session.cash_session_id', $cash->id)->assertSet('result.cash_session.posted_balance', '0');
+        $this->get('/crm/shifts/'.$shift['document_id'])->assertOk()->assertSee('shift-cash-session', false);
+        $this->get('/crm/cash-sessions/'.$cash->id)->assertOk();
+        foreach (['openForm', 'review', 'post', 'save'] as $method) {
+            Livewire::test(ShiftIndex::class)->call($method)->assertForbidden();
+        }
         $this->assertAdapterUnchanged($before);
+        $this->assertSame('0', $cash->fresh()->posted_balance);
         $this->assertSame(1, CashSourceUse::count());
         $this->assertSame(1, CashSession::count());
     }
@@ -169,19 +163,5 @@ final class LostPrepareCutoverResponse
     {
         $this->real->handle($actor, $key, $input);
         throw new RuntimeException('Lost response after real prepare commit.');
-    }
-}
-
-final class LostPublicOpenResponse
-{
-    public function __construct(private OpenShift $real) {}
-
-    /** @param array<string,mixed> $input
-     * @return array<string,mixed>
-     */
-    public function handle(User $actor, string $key, array $input): array
-    {
-        $this->real->handle($actor, $key, $input);
-        throw new RuntimeException('Lost response after real shift and cash commit.');
     }
 }

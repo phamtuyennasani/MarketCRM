@@ -1,5 +1,7 @@
 # Bàn giao API CRM cho ứng dụng
 
+**Điều chỉnh kênh 04/12/2026:** tác nghiệp tại sạp chỉ thực hiện qua Flutter/API; CRM web dùng cho quản lý, tra cứu và phê duyệt theo [ma trận](crm-office-workflow.md). API/action/quyền nghiệp vụ vẫn giữ nguyên. Những entrypoint browser tác nghiệp được mô tả ở bằng chứng B19 bên dưới là lịch sử, không còn là cách ghi giao dịch qua CRM hiện hành. Flutter B20–B25 chưa triển khai.
+
 Ngày03/12/2026. API `/api/v1`, OpenAPI hiện hành **0.19.0**: [hợp đồng](openapi.yaml). [B19/G-CRM đã DAT local](evidence/B19-crm-acceptance-20261203.md); [tiến độ](implementation-progress.md) chuyển điểm tiếp tục sang B20.01. Tài liệu này mô tả backend đã có; cache/push/native Android/iPhone/iPad thuộc B20–B25.
 
 ## Môi trường và dữ liệu thử đã quan sát

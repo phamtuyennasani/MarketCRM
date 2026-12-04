@@ -93,7 +93,7 @@ class ReceivingTest extends DuskTestCase
             ->press('@login-button')->waitForLocation('/crm/dashboard')->waitFor('@dashboard-shell');
     }
 
-    public function test_native_plan_create_validate_send_receive_96_then_4_creates_two_lots_and_exact_stock(): void
+    public function test_office_plans_receipt_and_reads_actual_goods_received_by_the_field_channel(): void
     {
         $this->browse(function (Browser $browser): void {
             $this->login($browser, $this->manager);
@@ -123,27 +123,28 @@ class ReceivingTest extends DuskTestCase
             $this->assertDatabaseCount('goods_receipts', 0);
             $this->assertDatabaseCount('stock_movements', 0);
             $this->ready($browser, 'purchase-plan-show');
-            $browser->click('@purchase-plan-receive')->waitFor('@receive-form');
-            $this->ready($browser, 'receive-form');
-            $browser->waitForLivewire(fn (Browser $page) => $page->click('@receive-fill-remaining'))
-                ->assertInputValue('@receive-qty-0', '100.000');
-            $browser->type('@receive-qty-0', '96')->assertInputValue('@receive-qty-0', '96')
-                ->click('@receive-prepare')->waitFor('@receive-review');
-            $this->ready($browser, 'receive-review');
-            $browser->assertSee('96.000')->click('@receive-confirm')->waitFor('@goods-receipt-show')
-                ->assertSee('96.000')->screenshot('B05-receipt-96-desktop');
+            $browser->assertMissing('@purchase-plan-receive')
+                ->visit('/crm/purchase-plans/'.$plan->id.'/receive')->waitFor('[data-error-page="403"]')
+                ->assertSee('Thực hiện thao tác này trên ứng dụng Flutter.');
+            $source = $plan->lines()->sole();
+            $receipt = app(ReceiveGoods::class)->handle($this->manager, $plan->id, 'office-field-receive-96', [
+                'site_id' => $this->site->id, 'expected_shift_id' => $this->shiftId, 'version' => $plan->fresh()->version,
+                'lines' => [['purchase_plan_line_id' => $source->id, 'accepted_qty' => '96']],
+            ]);
+            $browser->visit('/crm/goods-receipts/'.$receipt['document_id'])->waitFor('@goods-receipt-show')
+                ->assertSee('96.000')->screenshot('office-receipt-96-desktop');
             $this->assertSame('PARTIAL', $plan->fresh()->status);
             $this->assertDatabaseCount('lots', 1);
             $this->assertSame('96.000', StockBalance::query()->sole()->qty);
             $browser->visit('/crm/purchase-plans/'.$plan->id);
             $this->ready($browser, 'purchase-plan-show');
-            $browser->assertSee('4.000')->click('@purchase-plan-receive')->waitFor('@receive-form');
-            $this->ready($browser, 'receive-form');
-            $browser->waitForLivewire(fn (Browser $page) => $page->click('@receive-fill-remaining'))
-                ->assertInputValue('@receive-qty-0', '4.000')->click('@receive-prepare')->waitFor('@receive-review');
-            $this->ready($browser, 'receive-review');
-            $browser->click('@receive-confirm')->waitFor('@goods-receipt-show')->assertSee('4.000')
-                ->resize(768, 1024)->screenshot('B05-receipt-4-tablet');
+            $browser->assertSee('4.000')->assertMissing('@purchase-plan-receive');
+            $receipt = app(ReceiveGoods::class)->handle($this->manager, $plan->id, 'office-field-receive-4', [
+                'site_id' => $this->site->id, 'expected_shift_id' => $this->shiftId, 'version' => $plan->fresh()->version,
+                'lines' => [['purchase_plan_line_id' => $source->id, 'accepted_qty' => '4']],
+            ]);
+            $browser->visit('/crm/goods-receipts/'.$receipt['document_id'])->waitFor('@goods-receipt-show')->assertSee('4.000')
+                ->resize(768, 1024)->screenshot('office-receipt-4-tablet');
             $browser->assertScript('document.documentElement.scrollWidth <= window.innerWidth', true);
             $this->assertSame('RECEIVED', $plan->fresh()->status);
             $this->assertSame('100.000', StockBalance::query()->sum('qty'));

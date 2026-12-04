@@ -8,12 +8,12 @@ use App\Livewire\CashCounts\Form as CountForm;
 use App\Livewire\CashFundMovements\CreateForm;
 use App\Livewire\CashFundMovements\DecisionForm;
 use App\Livewire\CashHandovers\LineForm;
-use App\Models\CashFundMovement;
-use App\Models\Permission;
 use App\Models\User;
 use App\Modules\Payments\CashClose\Actions\ConfirmCashFundMovement;
 use App\Modules\Payments\CashClose\Actions\CreateCashFundMovement;
 use App\Modules\Payments\CashClose\Actions\PreviewCashFundMovement;
+use App\Modules\Payments\CashClose\Actions\SaveCashCount;
+use App\Modules\Payments\CashClose\Actions\SubmitCashCount;
 use DOMDocument;
 use DOMElement;
 use DOMXPath;
@@ -22,78 +22,70 @@ use RuntimeException;
 
 final class UiTest extends CashCloseApiTestCase
 {
-    public function test_count_pages_render_and_real_livewire_count_transitions_preserve_difference_without_posting_cash(): void
+    public function test_count_history_and_office_approval_preserve_recorded_difference_without_posting_cash(): void
     {
         $this->prepareCheckout();
         $this->collect('500000');
         $count = $this->beginCashCount();
+        app(SaveCashCount::class)->handle($this->actor, 'ui-field-count-save', ['cash_count_id' => $count->id,
+            'expected_version' => $count->version, 'counted_amount' => '490000', 'reason' => 'Đã đếm thiếu10000; lưu đúng sự việc.']);
+        app(SubmitCashCount::class)->handle($this->actor, 'ui-field-count-submit', ['cash_count_id' => $count->id, 'expected_version' => $count->fresh()->version]);
         $this->actingAs($this->actor);
-        foreach (['/crm/cash-counts', '/crm/cash-counts/'.$count->id, '/crm/cash-counts/'.$count->id.'/save',
-            '/crm/shifts/'.$this->shift.'/cash-count'] as $url) {
+        foreach (['/crm/cash-counts', '/crm/cash-counts/'.$count->id] as $url) {
             $before = $this->rowDigests();
-            $this->followingRedirects()->get($url)->assertOk();
+            $this->get($url)->assertOk();
+            $this->assertSame($before, $this->rowDigests());
+        }
+        $before = $this->rowDigests();
+        $this->followingRedirects()->get('/crm/shifts/'.$this->shift.'/cash-count')->assertOk();
+        $this->assertSame($before, $this->rowDigests());
+        foreach (['/crm/cash-counts/'.$count->id.'/save', '/crm/cash-counts/'.$count->id.'/submit'] as $url) {
+            $before = $this->rowDigests();
+            $this->get($url)->assertForbidden();
             $this->assertSame($before, $this->rowDigests());
         }
         $wallet = $this->rowDigests(['cash_events', 'cash_sessions']);
-        Livewire::test(CountForm::class, ['count' => $count->id, 'decision' => 'save'])
-            ->set('form.counted_amount', '490000')->set('form.reason', 'Đã đếm thiếu10000; lưu đúng sự việc.')
-            ->call('review')->assertSet('preview.counted_amount', '490000')->call('post')->assertSet('pending', false);
-        Livewire::test(CountForm::class, ['count' => $count->id, 'decision' => 'submit'])->call('review')->call('post')->assertSet('pending', false);
-        Livewire::test(CountForm::class, ['count' => $count->id, 'decision' => 'approve'])->call('review')->call('post')->assertSet('pending', false);
+        Livewire::test(CountForm::class, ['count' => $count->id, 'decision' => 'return'])->set('form.reason', 'Đối chiếu lại bằng chứng số đếm.')
+            ->call('review')->assertHasNoErrors()->call('post')->assertSet('pending', false);
+        $this->assertSame('DRAFT', $count->fresh()->status);
+        app(SubmitCashCount::class)->handle($this->actor, 'ui-field-count-resubmit', ['cash_count_id' => $count->id, 'expected_version' => $count->fresh()->version]);
+        Livewire::test(CountForm::class, ['count' => $count->id, 'decision' => 'approve'])->call('review')->assertHasNoErrors()
+            ->assertSet('preview.counted_amount', '490000')->call('post')->assertSet('pending', false);
         $this->assertSame(['APPROVED', '-10000'], [$count->fresh()->status, $count->fresh()->difference_amount]);
         $this->assertSame($wallet, $this->rowDigests(array_keys($wallet)));
         $this->get('/crm/cash-counts/'.$count->id)->assertOk()->assertSee('Các thành phần đã khóa')->assertSee('490.000 đ');
     }
 
-    public function test_receiver_pages_and_livewire_partial_receipt_use_self_confirmation_without_full_wallet(): void
+    public function test_receiver_can_read_handover_history_but_cannot_record_a_physical_receipt_on_crm(): void
     {
         $this->prepareCheckout();
         $receiver = $this->cashActor(['cash.handover']);
         [$handover, $line] = $this->sentHandover($receiver, '400000');
         $this->actingAs($receiver);
-        foreach (['/crm/cash-handovers', '/crm/cash-handovers/'.$handover->id, '/crm/cash-handover-lines/'.$line->id.'/receive'] as $url) {
-            $before = $this->rowDigests();
+        $before = $this->rowDigests();
+        foreach (['/crm/cash-handovers', '/crm/cash-handovers/'.$handover->id] as $url) {
             $this->get($url)->assertOk()->assertDontSee('500000');
-            $this->assertSame($before, $this->rowDigests());
         }
-        Livewire::test(LineForm::class, ['line' => $line->id, 'decision' => 'receive'])
-            ->assertSee($receiver->name)->assertSee($this->actor->name)
-            ->set('form.actual_amount', '300000')->set('form.evidence_note', 'Tôi đã đếm và nhận đúng300000 đồng.')
-            ->call('review')->assertSet('preview.amount', '300000')->call('post')->assertSet('pending', false);
-        $this->assertSame('100000', $line->fresh()->outstanding_amount);
-        $this->get('/crm/cash-handovers/'.$handover->id)->assertOk()->assertSee('Chưa sử dụng')->assertSee('300.000 đ')->assertSee($receiver->name);
+        $this->get('/crm/cash-handover-lines/'.$line->id.'/receive')->assertForbidden();
+        Livewire::test(LineForm::class, ['line' => $line->id, 'decision' => 'receive'])->assertForbidden();
+        $this->assertSame($before, $this->rowDigests());
+        $this->assertSame('400000', $line->fresh()->outstanding_amount);
     }
 
-    public function test_lost_committed_remittance_response_keeps_same_key_and_lookup_after_write_revocation(): void
+    public function test_crm_cannot_create_a_physical_remittance_or_reserve_wallet_money(): void
     {
         $this->prepareCheckout();
         $this->collect('500000');
-        $giver = $this->cashActor(['cash.view', 'cash.remit']);
-        $receiver = $this->cashActor(['cash.remit']);
-        $this->actingAs($giver);
-        $form = Livewire::test(CreateForm::class, ['session' => $this->checkoutSession->id])
-            ->set('form.recipient_id', $receiver->id)->set('form.amount', '100000')->set('form.reason', 'Đã đối chiếu lần nộp quỹ thực tế.')
-            ->call('review');
-        $key = $form->get('requestKey');
-        $input = $form->get('confirmedInput');
-        $real = app(CreateCashFundMovement::class);
-        app()->instance(CreateCashFundMovement::class, new MovementResponseLoss($real));
-        try {
-            $form->call('post')->assertSet('pending', true)->assertSet('requestKey', $key)->assertSet('confirmedInput', $input);
-            $movement = CashFundMovement::query()->sole();
-            $giver->roles()->sole()->permissions()->detach(Permission::query()->where('code', 'cash.remit')->sole()->id);
-            $before = $this->rowDigests();
-            $form->call('lookupResult')->assertSet('pending', false)->assertSet('result.document_id', $movement->id)
-                ->assertSet('requestKey', $key)->assertSet('confirmedInput', []);
-            $this->assertSame($before, $this->rowDigests());
-            $this->assertDatabaseCount('cash_fund_movements', 1);
-            $this->assertSame('500000', $this->checkoutSession->fresh()->posted_balance);
-        } finally {
-            app()->instance(CreateCashFundMovement::class, $real);
-        }
+        $this->actingAs($this->actor);
+        $before = $this->rowDigests();
+        $this->get('/crm/cash-sessions/'.$this->checkoutSession->id.'/fund-movements/create')->assertForbidden();
+        Livewire::test(CreateForm::class, ['session' => $this->checkoutSession->id])->assertForbidden();
+        $this->assertSame($before, $this->rowDigests());
+        $this->assertDatabaseCount('cash_fund_movements', 0);
+        $this->assertSame('500000', $this->checkoutSession->fresh()->posted_balance);
     }
 
-    public function test_full_handover_command_pages_render_current_proven_facts_without_writes(): void
+    public function test_handover_field_command_urls_are_forbidden_while_resolution_and_stock_history_remain_readable(): void
     {
         $this->prepareCheckout();
         $receiver = $this->cashActor(['cash.handover']);
@@ -101,8 +93,13 @@ final class UiTest extends CashCloseApiTestCase
         $this->actingAs($this->actor);
         foreach (['/crm/cash-counts/'.$handover->source_cash_count_id.'/handover/create',
             '/crm/cash-handovers/'.$handover->id.'/save', '/crm/cash-handovers/'.$handover->id.'/send',
-            '/crm/cash-handover-lines/'.$line->id.'/dispute', '/crm/cash-handover-lines/'.$line->id.'/resolve',
-            '/crm/cash-handover-lines/'.$line->id.'/release', '/crm/stock-counts/'.$handover->cashCount->stock_count_id] as $url) {
+            '/crm/cash-handover-lines/'.$line->id.'/dispute', '/crm/cash-handover-lines/'.$line->id.'/release'] as $url) {
+            $before = $this->rowDigests();
+            $this->get($url)->assertForbidden();
+            $this->assertSame($before, $this->rowDigests());
+        }
+        foreach (['/crm/cash-handover-lines/'.$line->id.'/resolve',
+            '/crm/stock-counts/'.$handover->cashCount->stock_count_id] as $url) {
             $before = $this->rowDigests();
             $this->get($url)->assertOk();
             $this->assertSame($before, $this->rowDigests());
@@ -204,21 +201,6 @@ final class UiTest extends CashCloseApiTestCase
         } finally {
             app()->instance(ConfirmCashFundMovement::class, $real);
         }
-    }
-}
-
-/** Transport loss occurs after the real command commits, without a fake outer transaction. */
-final class MovementResponseLoss
-{
-    public function __construct(private CreateCashFundMovement $real) {}
-
-    /** @param array<string,mixed> $input
-     * @return array<string,mixed>
-     */
-    public function handle(User $actor, string $key, array $input): array
-    {
-        $this->real->handle($actor, $key, $input);
-        throw new RuntimeException('Lost actual committed remittance response.');
     }
 }
 

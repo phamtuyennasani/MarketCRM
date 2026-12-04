@@ -2,16 +2,10 @@
 
 namespace Tests\Browser\Core;
 
-use App\Models\Reason;
-use App\Models\RequestResult;
 use App\Models\Shift;
 use App\Models\Site;
-use App\Models\StockBalance;
 use App\Models\StockEvent;
 use App\Models\Transfer;
-use App\Models\TransferDiscrepancy;
-use App\Models\TransferReceipt;
-use App\Models\TransferTransitWaste;
 use App\Modules\Inventory\Actions\PostOpeningBalance;
 use App\Modules\Inventory\Actions\SaveOpeningBalance;
 use App\Modules\Shifts\Actions\OpenShift;
@@ -29,8 +23,6 @@ class TransfersTest extends SalesBrowserTestCase
 {
     private Site $destination;
 
-    private string $destinationShift;
-
     protected function setUp(): void
     {
         parent::setUp();
@@ -41,122 +33,45 @@ class TransfersTest extends SalesBrowserTestCase
             'counted_total_qty' => '0', 'count_confirmed' => true, 'lines' => [],
         ]);
         app(PostOpeningBalance::class)->handle($this->actor, 'web-transfer-zero-post', ['opening_balance_id' => $opening['document_id'], 'version' => 1]);
-        $this->destinationShift = app(OpenShift::class)->handle($this->actor, 'web-transfer-destination-shift', ['site_id' => $this->destination->id,
+        app(OpenShift::class)->handle($this->actor, 'web-transfer-destination-shift', ['site_id' => $this->destination->id,
             'business_period_id' => Shift::findOrFail($this->shiftId)->business_period_id])['document_id'];
     }
 
-    public function test_web07_native_draft_dispatch_mixed_receipt_keeps_unverified_excess_outside_stock(): void
-    {
-        $original = $this->lots[1]->getAttributes();
-        $this->browse(function (Browser $browser): void {
-            $this->loginAt($browser);
-            $browser->visit('/crm/transfers/create');
-            $this->chooseCommandSite($browser, $this->site, 'transfer-draft-form');
-            $browser->select('@transfer-destination', $this->destination->id)->assertSelected('@transfer-destination', $this->destination->id)
-                ->keys('@transfer-destination', '{escape}', '{tab}')->select('@transfer-lot-0', $this->lots[1]->id)->assertSelected('@transfer-lot-0', $this->lots[1]->id)
-                ->keys('@transfer-lot-0', '{escape}', '{tab}')->type('@transfer-qty-0', '20')->assertInputValue('@transfer-qty-0', '20')
-                ->waitForLivewire(fn (Browser $page) => $page->click('@transfer-draft-review'))->waitFor('@transfer-draft-confirm');
-            $this->assertDatabaseCount('transfers', 0);
-            $browser->click('@transfer-draft-confirm')->waitFor('@transfer-show');
-            $transfer = Transfer::sole();
-            $browser->click('@transfer-dispatch')->waitFor('@transfer-dispatch-form');
-            $this->ready($browser, 'transfer-dispatch-form');
-            $browser->waitForLivewire(fn (Browser $page) => $page->click('@transfer-dispatch-preview'))->waitFor('@transfer-dispatch-confirm')
-                ->assertSeeIn('@transfer-dispatch-preview-total', '20.000 kg')->click('@transfer-dispatch-confirm')->waitFor('@transfer-show')
-                ->assertSeeIn('@transfer-total-transit_qty', '20.000 kg')->screenshot('B09-dispatched-transit-desktop');
-            $browser->waitFor('@transfer-show')->click('@transfer-receive')->waitFor('@transfer-receipt-form');
-            $this->ready($browser, 'transfer-receipt-form');
-            $browser->type('@transfer-receipt-declared-0', '21')->assertInputValue('@transfer-receipt-declared-0', '21')
-                ->type('@transfer-receipt-sellable-0', '12')->assertInputValue('@transfer-receipt-sellable-0', '12')
-                ->type('@transfer-receipt-hold-0', '8')->assertInputValue('@transfer-receipt-hold-0', '8')
-                ->type('@transfer-receipt-location-0', 'Khu cân giữ riêng')->assertInputValue('@transfer-receipt-location-0', 'Khu cân giữ riêng')
-                ->type('@transfer-receipt-reason-0', 'Phần thừa chưa xác minh nguồn')->assertInputValue('@transfer-receipt-reason-0', 'Phần thừa chưa xác minh nguồn')
-                ->waitForLivewire(fn (Browser $page) => $page->click('@transfer-receipt-preview'))->waitFor('@transfer-receipt-confirm');
-            $this->ready($browser, 'transfer-receipt-preview-panel');
-            $browser->assertSeeIn('@transfer-receipt-preview-declared', '21.000 kg')->assertSeeIn('@transfer-receipt-preview-accepted', '20.000 kg')
-                ->assertSeeIn('@transfer-receipt-preview-excess', '1.000 kg')->screenshot('B09-mixed-receipt-preview-desktop')
-                ->click('@transfer-receipt-confirm')->waitFor('@transfer-show')->assertPathIs('/crm/transfers/'.$transfer->id)
-                ->assertSeeIn('@transfer-total-transit_qty', '0.000 kg')->assertSeeIn('@transfer-total-excess_qty', '1.000 kg')
-                ->assertSee('Khu cân giữ riêng')->resize(768, 1024)->screenshot('B09-mixed-receipt-detail-tablet');
-        });
-        $this->assertSame('12.000', $this->destinationQty('SELLABLE'));
-        $this->assertSame('8.000', $this->destinationQty('HOLD'));
-        $this->assertSame(1, TransferReceipt::sole()->lines()->count());
-        $this->assertSame($original, $this->lots[1]->fresh()->getAttributes());
-        $this->assertSame(0, Artisan::call('crm:reconcile-inventory'));
-    }
-
-    public function test_native_receipt_response_loss_retries_same_receipt_reference_and_key_once(): void
+    public function test_office_browses_transit_totals_and_filters_without_field_operation_links(): void
     {
         $transfer = $this->dispatchedFixture();
+        $events = StockEvent::count();
         $this->browse(function (Browser $browser) use ($transfer): void {
             $this->loginAt($browser);
-            $browser->visit('/crm/transfers/'.$transfer->id.'/receive');
-            $this->ready($browser, 'transfer-receipt-form');
-            $browser->type('@transfer-receipt-declared-0', '12')->assertInputValue('@transfer-receipt-declared-0', '12')
-                ->type('@transfer-receipt-sellable-0', '12')->assertInputValue('@transfer-receipt-sellable-0', '12')
-                ->waitForLivewire(fn (Browser $page) => $page->click('@transfer-receipt-preview'))->waitFor('@transfer-receipt-confirm');
-            $this->ready($browser, 'transfer-receipt-preview-panel');
-            $before = $this->receiptState($browser);
-            // Fault only the returned HTTP body after the real commit. Native
-            // inputs and the Livewire model are never synthesized.
-            $browser->script(<<<'JS'
-                const originalFetch = window.fetch.bind(window);
-                window.__crmLostTransferResponse = null;
-                window.fetch = async (input, options) => {
-                    let request;
-                    try { request = JSON.parse(options?.body ?? '{}'); } catch {}
-                    if (!request?.components?.some(component => component.calls?.some(call => call.method === 'post'))) return originalFetch(input, options);
-                    window.fetch = originalFetch;
-                    const response = await originalFetch(input, options);
-                    const body = await response.clone().text();
-                    window.__crmLostTransferResponse = {status: response.status, bodyReceived: body.length > 0};
-                    throw new TypeError('Injected response loss after real transfer receipt commit.');
-                };
-                JS);
-            $browser->click('@transfer-receipt-confirm')->waitUntil('window.__crmLostTransferResponse?.status === 200 && window.__crmLostTransferResponse.bodyReceived')
-                ->waitFor('@transfer-receipt-retry')->assertDisabled('@transfer-receipt-declared-0')->assertDisabled('@transfer-receipt-sellable-0')
-                ->screenshot('B09-receipt-pending-after-commit-desktop');
-            $this->assertSame($before, $this->receiptState($browser));
-            $this->assertReceiptOnce($before);
-            $browser->click('@transfer-receipt-retry')->waitFor('@transfer-show')->resize(768, 1024)->screenshot('B09-receipt-retry-same-key-tablet');
-            $this->assertReceiptOnce($before);
+            $browser->visit('/crm/transfers');
+            $this->ready($browser, 'transfers-index');
+            $browser->assertSee($transfer->code)->assertMissing('@transfer-create')
+                ->waitForLivewire(fn (Browser $page) => $page->select('@transfer-site-filter', $this->destination->id)
+                    ->keys('@transfer-site-filter', '{escape}', '{tab}'));
+            $browser->clickLink($transfer->code)->waitFor('@transfer-show');
+            $this->ready($browser, 'transfer-show');
+            $browser->assertSeeIn('@transfer-total-transit_qty', '20.000 kg')->assertMissing('@transfer-edit')
+                ->assertMissing('@transfer-dispatch')->assertMissing('@transfer-receive')->assertMissing('@transfer-inspection')
+                ->assertMissing('@transfer-return-create')->assertMissing('@transfer-waste')->resize(768, 1024)
+                ->screenshot('B09-office-transfer-read-tablet');
         });
-        $this->assertSame('12.000', $this->destinationQty('SELLABLE'));
+        $this->assertSame($events, StockEvent::count());
         $this->assertSame(0, Artisan::call('crm:reconcile-inventory'));
     }
 
-    public function test_native_check_complete_is_zero_movement_and_waste_has_separate_evidence(): void
+    public function test_office_direct_urls_reject_physical_transfer_forms(): void
     {
         $transfer = $this->dispatchedFixture();
-        $reason = Reason::factory()->create(['type' => 'WASTE', 'name' => 'Mất hàng vận chuyển đã xác minh']);
-        $before = StockEvent::count();
-        $this->browse(function (Browser $browser) use ($transfer, $reason, $before): void {
+        $events = StockEvent::count();
+        $this->browse(function (Browser $browser) use ($transfer): void {
             $this->loginAt($browser);
-            $browser->visit('/crm/transfers/'.$transfer->id.'/inspection');
-            $this->ready($browser, 'transfer-inspection-form');
-            $browser->type('@transfer-inspection-reason', 'Đã kiểm hết chuyến, hàng chưa đến, cần xác minh')->assertInputValue('@transfer-inspection-reason', 'Đã kiểm hết chuyến, hàng chưa đến, cần xác minh')
-                ->waitForLivewire(fn (Browser $page) => $page->click('@transfer-inspection-preview'))->waitFor('@transfer-inspection-confirm')
-                ->click('@transfer-inspection-confirm')->waitFor('@transfer-show')->assertSeeIn('@transfer-total-transit_qty', '20.000 kg');
-            $this->assertSame($before, StockEvent::count());
-            $this->assertDatabaseCount('transfer_receipts', 0);
-            $short = TransferDiscrepancy::sole();
-            $browser->click('@transfer-waste')->waitFor('@transit-waste-form');
-            $this->chooseCommandSite($browser, $this->destination, 'transit-waste-form');
-            $browser->select('@transit-waste-discrepancy', $short->id)->assertSelected('@transit-waste-discrepancy', $short->id)
-                ->keys('@transit-waste-discrepancy', '{escape}', '{tab}')->type('@transit-waste-qty', '2')->assertInputValue('@transit-waste-qty', '2')
-                ->select('@transit-waste-reason', $reason->id)->assertSelected('@transit-waste-reason', $reason->id)->keys('@transit-waste-reason', '{escape}', '{tab}')
-                ->waitForLivewire(fn (Browser $page) => $page->click('@transit-waste-preview'))->waitFor('@transit-waste-confirm')
-                ->assertSeeIn('@transit-waste-preview-total', '2.000 kg')->screenshot('B09-transit-waste-confirm-desktop')
-                ->click('@transit-waste-confirm')->waitFor('@transfer-show')->assertSeeIn('@transfer-total-transit_qty', '18.000 kg')
-                ->assertSee($reason->name)->resize(768, 1024)->screenshot('B09-inspection-waste-detail-tablet');
+            foreach (['/crm/transfers/create', ...array_map(fn ($action) => '/crm/transfers/'.$transfer->id.'/'.$action,
+                ['edit', 'dispatch', 'receive', 'inspection', 'transit-waste'])] as $path) {
+                $browser->visit($path)->assertSee('Thực hiện thao tác này trên ứng dụng Flutter.');
+            }
         });
-        $this->assertDatabaseCount('transfer_inspections', 1);
-        $this->assertDatabaseCount('transfer_transit_wastes', 1);
-        $this->assertSame('18.000', TransferDiscrepancy::sole()->unresolved_qty);
-        $this->assertSame('0.000', $this->destinationQty('SELLABLE'));
-        $this->assertSame($this->destination->id, TransferTransitWaste::sole()->responsibility_site_id);
-        $this->assertSame(0, Artisan::call('crm:reconcile-inventory'));
+        $this->assertSame($events, StockEvent::count());
+        $this->assertDatabaseCount('transfer_receipts', 0);
     }
 
     private function loginAt(Browser $browser): void
@@ -169,16 +84,6 @@ class TransfersTest extends SalesBrowserTestCase
         $browser->assertMissing('@site-switcher');
     }
 
-    private function chooseCommandSite(Browser $browser, Site $site, string $form): void
-    {
-        $this->ready($browser, $form);
-        $browser->waitFor('@command-site-picker')->select('@command-site-select', $site->id)->assertSelected('@command-site-select', $site->id);
-        $this->exitNativeSelect($browser);
-        $browser->click('@command-site-confirm')->waitUntil('new URL(location.href).searchParams.get("site_id") === '.json_encode($site->id, JSON_THROW_ON_ERROR));
-        $this->ready($browser, $form);
-        $browser->assertMissing('@command-site-picker')->assertMissing('@site-switcher');
-    }
-
     private function dispatchedFixture(): Transfer
     {
         $result = app(CreateTransfer::class)->handle($this->actor, 'web-transfer-create', ['source_site_id' => $this->site->id,
@@ -189,31 +94,5 @@ class TransfersTest extends SalesBrowserTestCase
         app(DispatchTransfer::class)->handle($this->actor, $transfer->id, 'web-transfer-dispatch', [...$input, 'preview_token' => $preview['preview_token']]);
 
         return $transfer->fresh();
-    }
-
-    private function destinationQty(string $condition): string
-    {
-        return StockBalance::whereHas('location', fn ($query) => $query->where('type', 'SITE')->where('site_id', $this->destination->id))
-            ->where('lot_id', $this->lots[1]->id)->where('condition', $condition)->value('qty') ?? '0.000';
-    }
-
-    /** @return array<string,mixed> */
-    private function receiptState(Browser $browser): array
-    {
-        return $browser->script(<<<'JS'
-            const root = document.querySelector('[dusk="transfer-receipt-form"]');
-            const component = window.Livewire.find(root.getAttribute('wire:id'));
-            return {requestKey: component.requestKey, receiptRef: component.receiptRef, confirmedInput: component.confirmedInput,
-                preview: component.preview, pending: component.pending, needsReview: component.needsReview};
-            JS)[0];
-    }
-
-    /** @param array<string,mixed> $state */
-    private function assertReceiptOnce(array $state): void
-    {
-        $this->assertDatabaseCount('transfer_receipts', 1);
-        $this->assertSame($state['receiptRef'], TransferReceipt::sole()->receipt_ref);
-        $this->assertSame(1, RequestResult::where('operation', 'transfers.receipt.post')->where('request_key', $state['requestKey'])->count());
-        $this->assertSame(1, StockEvent::where('type', 'TRANSFER_RECEIPT')->count());
     }
 }

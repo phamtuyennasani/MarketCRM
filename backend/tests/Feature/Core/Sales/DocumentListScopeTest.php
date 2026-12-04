@@ -42,8 +42,8 @@ class DocumentListScopeTest extends SalesTestCase
         $before = [RequestResult::query()->count(), StockEvent::query()->count()];
 
         $component = Livewire::test(SalesIndex::class)->assertOk()->assertSee($local->code)->assertSee($historical->code)->assertDontSee($hidden->code)
-            ->assertSee('Ngừng hoạt động')->assertViewHas('canCreate', true)->assertViewHas('records', fn ($rows) => $rows->total() === 2);
-        $component->set('filterSiteId', $other->id)->assertSee($historical->code)->assertDontSee($local->code)->assertViewHas('canCreate', true)
+            ->assertSee('Ngừng hoạt động')->assertViewHas('canCreate', false)->assertViewHas('records', fn ($rows) => $rows->total() === 2);
+        $component->set('filterSiteId', $other->id)->assertSee($historical->code)->assertDontSee($local->code)->assertViewHas('canCreate', false)
             ->set('filterSiteId', '')->assertSee($local->code)->assertSee($historical->code);
         $this->assertSame($this->site->id, session('crm.site_id'));
         $this->assertSame($before, [RequestResult::query()->count(), StockEvent::query()->count()]);
@@ -51,7 +51,7 @@ class DocumentListScopeTest extends SalesTestCase
         // The URL is a read filter even when the command context points elsewhere.
         $this->get(route('crm.sales.index', ['site_id' => $other->id]))->assertOk()->assertSee($historical->code)->assertDontSee($local->code);
         $this->withSession(['crm.site_id' => null]);
-        Livewire::test(SalesIndex::class)->assertSee($local->code)->assertSee($historical->code)->assertViewHas('canCreate', true);
+        Livewire::test(SalesIndex::class)->assertSee($local->code)->assertSee($historical->code)->assertViewHas('canCreate', false);
     }
 
     public function test_sales_use_one_global_order_and_page_across_sites_and_reset_page_on_local_filter(): void
@@ -132,21 +132,20 @@ class DocumentListScopeTest extends SalesTestCase
             ->every(fn ($entry) => ! array_key_exists('supplier_id', $entry) && ! array_key_exists('supplier', $entry)));
     }
 
-    public function test_shift_list_filter_is_separate_from_opening_form_and_command_key(): void
+    public function test_shift_list_filters_historical_assigned_sites_without_opening_a_shift(): void
     {
         $this->stock();
         $other = $this->assignedSite();
         $historical = Shift::factory()->closed()->create(['site_id' => $other->id, 'business_period_id' => Shift::query()->findOrFail($this->shift)->business_period_id]);
         $other->update(['is_active' => false]);
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         $component = Livewire::test(ShiftsIndex::class)->assertViewHas('records', fn (LengthAwarePaginator $rows) => $rows->total() === 2)
-            ->call('openForm')->assertSet('form.site_id', $this->site->id)->assertSet('siteId', $this->site->id);
-        $key = $component->get('requestKey');
-        $component->set('filterSiteId', $other->id)->assertViewHas('records', fn (LengthAwarePaginator $rows) => $rows->modelKeys() === [$historical->id])
-            ->assertSet('form.site_id', $this->site->id)->assertSet('siteId', $this->site->id)->assertSet('requestKey', $key)
+            ->assertDontSee('dusk="shift-open"', false)
+            ->set('filterSiteId', $other->id)->assertViewHas('records', fn (LengthAwarePaginator $rows) => $rows->modelKeys() === [$historical->id])
             ->set('filterSiteId', '')->assertViewHas('records', fn (LengthAwarePaginator $rows) => $rows->total() === 2);
-        $this->assertSame($this->site->id, session('crm.site_id'));
         $component->set('filterSiteId', Site::factory()->create()->id)->assertForbidden();
+        Livewire::test(ShiftsIndex::class)->call('openForm')->assertForbidden();
+        $this->assertDatabaseCount('shifts', 2);
     }
 
     public function test_api_filter_contract_still_requires_one_explicit_site_for_each_document_family(): void

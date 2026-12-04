@@ -15,16 +15,11 @@
     </section>
     @endif
     <div class="flex flex-wrap gap-3"><flux:button class="crm-wrap-button" :href="route('crm.stock-counts.show',$entry['stock_count_id'])" wire:navigate>Kiểm kê kho cùng mốc</flux:button>
-    @foreach(['save'=>'Nhập thực đếm','submit'=>'Gửi duyệt','approve'=>'Duyệt thực đếm','return'=>'Trả lại để sửa'] as $verb=>$label)
+    @foreach(['approve'=>'Duyệt thực đếm','return'=>'Trả lại để sửa'] as $verb=>$label)
         @if($entry['permissions'][$verb])
         <flux:button class="crm-wrap-button" :href="route('crm.cash-counts.form',[$entry['id'],$verb])" wire:navigate>{{ $label }}</flux:button>
         @endif
     @endforeach
-    @if($canClose)
-    <flux:button class="crm-wrap-button" :href="route('crm.cash-counts.form',[$entry['id'],'close'])" wire:navigate variant="primary" dusk="cash-count-close">Chốt kho và quỹ</flux:button>
-    @endif
-    @if($entry['permissions']['create_handover'])
-    <flux:button class="crm-wrap-button" :href="route('crm.cash-handovers.create',$entry['id'])" wire:navigate variant="primary">Lập bàn giao từ số thực đếm</flux:button>
-    @endif
     </div>
+    <p class="text-sm text-zinc-500">Nhập thực đếm, gửi duyệt, chốt kho/quỹ và lập bàn giao được thực hiện trên ứng dụng Flutter.</p>
 </div>

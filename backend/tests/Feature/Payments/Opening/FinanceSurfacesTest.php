@@ -80,15 +80,19 @@ class FinanceSurfacesTest extends OpeningTestCase
         $this->assertSame(0, ReceivableEntry::count());
     }
 
-    public function test_livewire_cash_source_receiver_is_actual_actor_and_malicious_note_is_escaped(): void
+    public function test_cash_source_history_escapes_persisted_evidence_and_cannot_confirm_a_receipt_on_crm(): void
     {
         $giver = User::factory()->create();
         $giver->sites()->attach($this->site);
+        app(ConfirmCashSource::class)->handle($this->actor, 'source-history-fixture', ['site_id' => $this->site->id,
+            'code' => 'CASH-UI', 'confirmed_amount' => '500000', 'giver_id' => $giver->id,
+            'receiver_id' => $this->actor->id, 'evidence_note' => '<img src=x onerror=alert(1)>']);
         $this->actingAs($this->actor);
-        $form = Livewire::test(Sources::class)->set('form.code', 'CASH-UI')->set('form.confirmed_amount', '500000')
-            ->set('form.giver_id', $giver->id)->set('form.evidence_note', '<img src=x onerror=alert(1)>')->call('review')->assertHasNoErrors();
-        $this->assertSame(0, CashSource::count());
-        $form->call('post')->assertHasNoErrors()->assertSee('Đã ghi nhận thành công')->assertSeeHtml('&lt;img src=x onerror=alert(1)&gt;');
+        $before = CashSource::query()->sole()->toArray();
+        Livewire::test(Sources::class)->assertSee('CASH-UI')->assertSeeHtml('&lt;img src=x onerror=alert(1)&gt;')
+            ->assertDontSee('Kiểm tra biên nhận')->call('review')->assertForbidden();
+        Livewire::test(Sources::class)->call('post')->assertForbidden();
+        $this->assertSame($before, CashSource::query()->sole()->toArray());
         $this->assertSame($this->actor->id, CashSource::query()->sole()->receiver_id);
         $this->assertSame('500000', CashSource::query()->sole()->confirmed_amount);
     }

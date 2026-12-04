@@ -10,7 +10,6 @@ use App\Livewire\TransferResolutions\Compensations\PostingShow;
 use App\Livewire\TransferResolutions\Compensations\Show;
 use App\Models\AuditLog;
 use App\Models\Permission;
-use App\Models\Reason;
 use App\Models\RequestResult;
 use App\Models\Site;
 use App\Models\StockEvent;
@@ -20,12 +19,17 @@ use App\Models\TransferCompensationConfirmation;
 use App\Models\TransferCompensationPosting;
 use App\Models\TransferDiscrepancy;
 use App\Models\User;
-use App\Modules\Inventory\Actions\PostWaste;
 use App\Modules\Transfers\Actions\ResolveTransferDifference;
+use App\Support\Crm\OfficeChannel;
+use Closure;
 use Illuminate\Support\Facades\Event;
+use Livewire\Features\SupportReleaseTokens\ReleaseToken;
 use Livewire\Features\SupportTesting\Testable;
 use Livewire\Livewire;
+use Livewire\Mechanisms\HandleComponents\ComponentContext;
+use Livewire\Mechanisms\HandleComponents\HandleComponents;
 use RuntimeException;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 
 class UiTest extends TransferCompensationTestCase
 {
@@ -41,7 +45,7 @@ class UiTest extends TransferCompensationTestCase
         $this->assertSame($this->destination->id, session('crm.site_id'));
     }
 
-    public function test_crm_two_actors_create_confirm_review_and_apply_the_chain_with_links_to_each_posting(): void
+    public function test_office_creates_and_applies_the_chain_after_field_confirmations_and_can_follow_each_posting(): void
     {
         $transfer = $this->compensationFixture();
         $this->web($this->destination->id, $this->destinationOperator);
@@ -52,14 +56,8 @@ class UiTest extends TransferCompensationTestCase
         $component->call('post')->assertRedirect();
         $case = TransferCompensation::query()->sole();
         $this->assertSame($code, $case->code);
-        $this->web($this->site->id, $this->sourceOperator);
-        Livewire::test(ConfirmForm::class, ['transfer' => $transfer->id, 'compensation' => $case->id])
-            ->set('form.proof_note', 'Nguồn xác minh phần điều chỉnh thiếu do đã gửi thêm cùng lô.')
-            ->call('review')->assertHasNoErrors()->call('post')->assertRedirect();
+        $this->confirmBoth($transfer, ['compensation_id' => $case->id]);
         $this->web($this->destination->id, $this->destinationOperator);
-        Livewire::test(ConfirmForm::class, ['transfer' => $transfer->id, 'compensation' => $case->id])
-            ->set('form.proof_note', 'Đích đã giữ riêng một kg nhận thừa và đối chiếu người giao.')
-            ->call('review')->assertHasNoErrors()->call('post')->assertRedirect();
         $events = StockEvent::count();
         $apply = Livewire::test(ApplyForm::class, ['transfer' => $transfer->id, 'compensation' => $case->id])
             ->call('review')->assertHasNoErrors();
@@ -98,22 +96,33 @@ class UiTest extends TransferCompensationTestCase
         $this->assertSame('POSTED', TransferCompensation::query()->sole()->status);
     }
 
-    public function test_changed_source_facts_keep_the_typed_proof_and_require_explicit_refresh_and_review(): void
+    public function test_physical_compensation_confirmation_is_field_only_in_routes_commands_and_old_snapshots(): void
     {
         $transfer = $this->compensationFixture(countCorrection: false);
         $case = $this->createCompensation($transfer, $this->compensationInput($transfer, '0.4'));
         $this->web($this->site->id, $this->sourceOperator);
-        $proof = 'Nguồn đang kiểm tra số hàng gửi thêm và phần tồn tương ứng.';
-        $component = Livewire::test(ConfirmForm::class, ['transfer' => $transfer->id, 'compensation' => $case['compensation_id']])
-            ->set('form.proof_note', $proof)->call('review')->assertHasNoErrors();
-        $reason = Reason::factory()->create(['type' => 'WASTE']);
-        app(PostWaste::class)->handle($this->actor, 'ui-source-change', ['site_id' => $this->site->id, 'expected_shift_id' => $this->shift,
-            'lines' => [['lot_id' => $this->lots[0]->id, 'condition' => 'SELLABLE', 'qty' => '0.1', 'reason_id' => $reason->id]]]);
-        $component->call('post')->assertSet('pending', false)->assertSet('needsReview', true)->assertSet('form.proof_note', $proof);
+        $this->get(route('crm.transfers.compensations.confirm', [$transfer->id, $case['compensation_id']]))->assertForbidden();
+        Livewire::test(Show::class, ['transfer' => $transfer->id, 'compensation' => $case['compensation_id']])
+            ->assertDontSee('dusk="compensation-confirm-basis"', false)->assertSee('dusk="compensation-apply"', false);
+        foreach (['review', 'post', 'retry', 'lookupResult'] as $method) {
+            $this->fieldOnly(fn () => (new ConfirmForm)->{$method}());
+        }
+        $component = app('livewire')->new(ConfirmForm::class);
+        $component->transferId = $transfer->id;
+        $component->compensationId = $case['compensation_id'];
+        $component->siteId = $this->site->id;
+        $component->sourceVersion = 1;
+        $component->requestKey = 'old-confirmation-request';
+        $component->codeRef = 'old-confirmation-reference';
+        $component->reviewedInput = ['site_id' => $this->site->id, 'version' => 1, 'proof_note' => 'Old browser proof'];
+        $component->pending = true;
+        $context = new ComponentContext($component);
+        $context->addMemo('children', []);
+        $context->addMemo('locale', app()->getLocale());
+        $context->addMemo('release', ReleaseToken::generate($component));
+        $snapshot = app('livewire')->snapshot($component, $context);
+        $this->fieldOnly(fn () => app(HandleComponents::class)->update($snapshot, [], [['method' => 'post', 'params' => []]]));
         $this->assertSame(0, TransferCompensationConfirmation::count());
-        $component->call('refreshSource')->assertSet('reviewedInput', [])->assertSet('form.proof_note', $proof)
-            ->call('review')->assertHasNoErrors()->call('post')->assertRedirect();
-        $this->assertSame(1, TransferCompensationConfirmation::count());
     }
 
     public function test_initial_write_revoke_after_create_review_retains_fields_and_key_without_entering_unknown_pending(): void
@@ -214,6 +223,17 @@ class UiTest extends TransferCompensationTestCase
         $this->assertSame($events, StockEvent::count());
         $this->assertSame('1.000', TransferDiscrepancy::query()->sole()->unresolved_qty);
         $this->assertSame(0, TransferCompensationPosting::count());
+    }
+
+    private function fieldOnly(Closure $command): void
+    {
+        try {
+            $command();
+            $this->fail('Office cannot confirm physical evidence at either endpoint.');
+        } catch (HttpException $exception) {
+            $this->assertSame(403, $exception->getStatusCode());
+            $this->assertSame(OfficeChannel::FIELD_APP_MESSAGE, $exception->getMessage());
+        }
     }
 
     private function web(string $siteId, User $actor): void

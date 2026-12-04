@@ -1,0 +1,2738 @@
+{
+  "checked_at_utc": "2026-12-04T06:02:00.057460+00:00",
+  "scope": "Office CRM read/manage/approve; field commands only through Flutter/API. Targeted regression, not full repository suite.",
+  "base_commit": "bc05601cb797b6401a70268f31bd0f7751d2c224",
+  "runtime": {
+    "php": "8.4.27",
+    "test_mysql": "9.6.0",
+    "test_port": 13316,
+    "schema_tables": 118,
+    "migrations": 29,
+    "native_foreign_keys": true,
+    "browser": "Chrome Headless Shell 153.0.8010.52",
+    "driver": "ChromeDriver 153.0.8010.52",
+    "http": "127.0.0.1:8014",
+    "golden_http_clock": "2026-12-05T10:03:00.000000Z (golden browser run only)"
+  },
+  "summaries": {
+    "feature": {
+      "unique_tests": 280,
+      "passed": 280,
+      "assertions": 3750,
+      "non_passed": [],
+      "cases": [
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\AuthorizedReadSitesTest::test_count_read_filter_never_retargets_the_prepared_write",
+          "status": "passed",
+          "assertions": 4,
+          "source": "backend/tests/Feature/Core/Inventory/AuthorizedReadSitesTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\AuthorizedReadSitesTest::test_each_explicit_unassigned_inventory_filter_is_forbidden_and_grants_are_rechecked",
+          "status": "passed",
+          "assertions": 7,
+          "source": "backend/tests/Feature/Core/Inventory/AuthorizedReadSitesTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\AuthorizedReadSitesTest::test_inventory_lists_ignore_operating_context_and_filter_authorized_history_without_writes",
+          "status": "passed",
+          "assertions": 42,
+          "source": "backend/tests/Feature/Core/Inventory/AuthorizedReadSitesTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\AuthorizedReadSitesTest::test_stock_pagination_spans_the_authorized_union_and_resets_when_filter_changes",
+          "status": "passed",
+          "assertions": 3,
+          "source": "backend/tests/Feature/Core/Inventory/AuthorizedReadSitesTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\LotReadSitesTest::test_direct_lot_detail_resolves_only_authorized_related_site_ignoring_operating_context_and_redacts_prices",
+          "status": "passed",
+          "assertions": 12,
+          "source": "backend/tests/Feature/Core/Inventory/LotReadSitesTest.php",
+          "run": "b14-office-core-extra-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\UiTest::test_draft_edit_uses_product_labels_and_derives_fifo_flag_without_sending_server_fields",
+          "status": "passed",
+          "assertions": 8,
+          "source": "backend/tests/Feature/Core/Inventory/UiTest.php",
+          "run": "b14-office-core-extra-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\UiTest::test_hidden_price_or_due_date_draft_cannot_be_opened_for_edit_and_no_price_is_in_html",
+          "status": "passed",
+          "assertions": 4,
+          "source": "backend/tests/Feature/Core/Inventory/UiTest.php",
+          "run": "b14-office-core-extra-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\UiTest::test_market_only_account_reads_the_limited_crm_projection_and_revocation_applies_on_refresh",
+          "status": "passed",
+          "assertions": 11,
+          "source": "backend/tests/Feature/Core/Inventory/UiTest.php",
+          "run": "b14-office-core-extra-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\UiTest::test_shared_lot_picker_uses_codes_and_products_from_all_authorized_origins_without_prices",
+          "status": "passed",
+          "assertions": 10,
+          "source": "backend/tests/Feature/Core/Inventory/UiTest.php",
+          "run": "b14-office-core-extra-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\UiTest::test_stale_version_keeps_form_and_request_key_for_review_without_auto_posting",
+          "status": "passed",
+          "assertions": 4,
+          "source": "backend/tests/Feature/Core/Inventory/UiTest.php",
+          "run": "b14-office-core-extra-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\UiTest::test_stock_ui_local_time_validation_retains_invalid_and_future_filter_values",
+          "status": "passed",
+          "assertions": 6,
+          "source": "backend/tests/Feature/Core/Inventory/UiTest.php",
+          "run": "b14-office-core-extra-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\UiTest::test_zero_opening_saves_draft_then_requires_explicit_separate_post_confirmation",
+          "status": "passed",
+          "assertions": 9,
+          "source": "backend/tests/Feature/Core/Inventory/UiTest.php",
+          "run": "b14-office-core-extra-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Payments\\CutoverSurfaceTest::test_stock_only_opening_remains_available_on_api_while_crm_denies_opening_actions",
+          "status": "passed",
+          "assertions": 15,
+          "source": "backend/tests/Feature/Core/Payments/CutoverSurfaceTest.php",
+          "run": "b14-office-core-cutover-surface-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Purchasing\\GoodsReceiptsApiTest::test_missing_wrong_key_and_client_supplied_business_fields_fail_without_receipt_or_ledger_writes",
+          "status": "passed",
+          "assertions": 16,
+          "source": "backend/tests/Feature/Core/Purchasing/GoodsReceiptsApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Purchasing\\GoodsReceiptsApiTest::test_only_plan_read_permission_does_not_allow_reading_actual_receipts_and_create_alone_cannot_commit_unreadable_results",
+          "status": "passed",
+          "assertions": 8,
+          "source": "backend/tests/Feature/Core/Purchasing/GoodsReceiptsApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Purchasing\\GoodsReceiptsApiTest::test_partial_and_follow_up_receipts_post_only_actual_quantities_and_do_not_promote_expected_cost_to_actual",
+          "status": "passed",
+          "assertions": 27,
+          "source": "backend/tests/Feature/Core/Purchasing/GoodsReceiptsApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Purchasing\\GoodsReceiptsApiTest::test_receipt_attachment_projection_uses_private_urls_and_never_returns_disk_or_path",
+          "status": "passed",
+          "assertions": 9,
+          "source": "backend/tests/Feature/Core/Purchasing/GoodsReceiptsApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Purchasing\\GoodsReceiptsApiTest::test_receipt_listing_applies_site_plan_shift_discrepancy_time_and_literal_search_filters_with_pagination",
+          "status": "passed",
+          "assertions": 16,
+          "source": "backend/tests/Feature/Core/Purchasing/GoodsReceiptsApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Purchasing\\GoodsReceiptsApiTest::test_receipt_readers_get_their_own_lot_projection_without_stock_access_or_supplier_and_cost_leaks",
+          "status": "passed",
+          "assertions": 14,
+          "source": "backend/tests/Feature/Core/Purchasing/GoodsReceiptsApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Purchasing\\GoodsReceiptsApiTest::test_receipt_replay_after_shift_counting_returns_original_result_and_a_new_stale_command_cannot_double_stock",
+          "status": "passed",
+          "assertions": 10,
+          "source": "backend/tests/Feature/Core/Purchasing/GoodsReceiptsApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Purchasing\\PlansUiTest::test_cancel_and_close_short_require_reason_and_keep_request_key_until_resolved",
+          "status": "passed",
+          "assertions": 11,
+          "source": "backend/tests/Feature/Core/Purchasing/PlansUiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Purchasing\\PlansUiTest::test_copy_committed_with_lost_response_looks_up_after_manage_revoke_without_creating_again",
+          "status": "passed",
+          "assertions": 4,
+          "source": "backend/tests/Feature/Core/Purchasing/PlansUiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Purchasing\\PlansUiTest::test_copy_creates_new_draft_at_source_site_with_new_dates_and_zero_received_quantity",
+          "status": "passed",
+          "assertions": 8,
+          "source": "backend/tests/Feature/Core/Purchasing/PlansUiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Purchasing\\PlansUiTest::test_copy_unknown_failure_and_missing_lookup_retry_same_payload_without_duplicate_draft",
+          "status": "passed",
+          "assertions": 12,
+          "source": "backend/tests/Feature/Core/Purchasing/PlansUiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Purchasing\\PlansUiTest::test_cost_reader_without_cost_manage_preserves_existing_price_while_editing_notes",
+          "status": "passed",
+          "assertions": 6,
+          "source": "backend/tests/Feature/Core/Purchasing/PlansUiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Purchasing\\PlansUiTest::test_create_uses_friendly_catalog_names_decimal_strings_and_per_line_dates_without_stock",
+          "status": "passed",
+          "assertions": 13,
+          "source": "backend/tests/Feature/Core/Purchasing/PlansUiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Purchasing\\PlansUiTest::test_known_validation_releases_browser_pending_without_private_livewire_internals",
+          "status": "passed",
+          "assertions": 8,
+          "source": "backend/tests/Feature/Core/Purchasing/PlansUiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Purchasing\\PlansUiTest::test_list_retains_date_filter_errors_without_unassigned_site_data",
+          "status": "passed",
+          "assertions": 6,
+          "source": "backend/tests/Feature/Core/Purchasing/PlansUiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Purchasing\\PlansUiTest::test_lookup_missing_keeps_original_payload_for_retry_after_first_response_was_lost",
+          "status": "passed",
+          "assertions": 9,
+          "source": "backend/tests/Feature/Core/Purchasing/PlansUiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Purchasing\\PlansUiTest::test_no_command_site_still_lists_authorized_points_but_creation_requires_selection",
+          "status": "passed",
+          "assertions": 7,
+          "source": "backend/tests/Feature/Core/Purchasing/PlansUiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Purchasing\\PlansUiTest::test_open_priced_draft_fails_closed_when_cost_read_is_revoked_mid_form",
+          "status": "passed",
+          "assertions": 3,
+          "source": "backend/tests/Feature/Core/Purchasing/PlansUiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Purchasing\\PlansUiTest::test_plan_lookup_after_committed_save_uses_current_read_without_manage_permission",
+          "status": "passed",
+          "assertions": 5,
+          "source": "backend/tests/Feature/Core/Purchasing/PlansUiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Purchasing\\PlansUiTest::test_receiving_staff_reads_sent_plan_without_supplier_costs_or_management_controls",
+          "status": "passed",
+          "assertions": 8,
+          "source": "backend/tests/Feature/Core/Purchasing/PlansUiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Purchasing\\PlansUiTest::test_send_has_separate_confirmation_and_sent_detail_is_read_only_without_stock_writes",
+          "status": "passed",
+          "assertions": 10,
+          "source": "backend/tests/Feature/Core/Purchasing/PlansUiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Purchasing\\PlansUiTest::test_stale_form_keeps_data_and_key_and_does_not_automatically_send",
+          "status": "passed",
+          "assertions": 7,
+          "source": "backend/tests/Feature/Core/Purchasing/PlansUiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Purchasing\\PlansUiTest::test_unknown_plan_action_cannot_be_closed_to_rotate_the_request_key",
+          "status": "passed",
+          "assertions": 3,
+          "source": "backend/tests/Feature/Core/Purchasing/PlansUiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Purchasing\\ReceiptsUiTest::test_goods_receipt_entry_is_flutter_only_and_office_can_read_the_received_document",
+          "status": "passed",
+          "assertions": 9,
+          "source": "backend/tests/Feature/Core/Purchasing/ReceiptsUiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Purchasing\\ReceiptsUiTest::test_receipt_filters_use_business_local_time_retain_bad_calendar_and_keep_other_site_hidden",
+          "status": "passed",
+          "assertions": 8,
+          "source": "backend/tests/Feature/Core/Purchasing/ReceiptsUiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Purchasing\\ReceiptsUiTest::test_unassigned_documents_and_receipt_without_current_read_are_forbidden",
+          "status": "passed",
+          "assertions": 3,
+          "source": "backend/tests/Feature/Core/Purchasing/ReceiptsUiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\SaleReturns\\ApiTest::test_count_revenue_projection_is_frozen_whitelisted_and_requires_current_sales_read",
+          "status": "passed",
+          "assertions": 13,
+          "source": "backend/tests/Feature/Core/SaleReturns/ApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\SaleReturns\\ApiTest::test_filter_invalid_date_or_type_does_not_broaden_site_scope",
+          "status": "passed",
+          "assertions": 9,
+          "source": "backend/tests/Feature/Core/SaleReturns/ApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\SaleReturns\\ApiTest::test_historical_inactive_site_stays_readable_without_opening_new_transactions",
+          "status": "passed",
+          "assertions": 6,
+          "source": "backend/tests/Feature/Core/SaleReturns/ApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\SaleReturns\\ApiTest::test_oversized_mixed_fragments_return_business_conflict_without_overflow_or_writes",
+          "status": "passed",
+          "assertions": 3,
+          "source": "backend/tests/Feature/Core/SaleReturns/ApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\SaleReturns\\ApiTest::test_preview_and_post_return_keep_original_sale_and_expose_safe_read_documents",
+          "status": "passed",
+          "assertions": 24,
+          "source": "backend/tests/Feature/Core/SaleReturns/ApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\SaleReturns\\ApiTest::test_price_preview_requires_explicit_confirmation_to_post_and_read_shows_basis_separately",
+          "status": "passed",
+          "assertions": 20,
+          "source": "backend/tests/Feature/Core/SaleReturns/ApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\SaleReturns\\ApiTest::test_read_requires_sales_site_assignment_and_hides_customer_cost_and_supplier_fields",
+          "status": "passed",
+          "assertions": 20,
+          "source": "backend/tests/Feature/Core/SaleReturns/ApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\SaleReturns\\ApiTest::test_return_header_body_replay_and_lookup_use_current_read_after_write_permission_is_removed",
+          "status": "passed",
+          "assertions": 8,
+          "source": "backend/tests/Feature/Core/SaleReturns/ApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\SaleReturns\\ApiTest::test_strict_keys_payload_types_and_conflicts_cannot_create_extra_returns",
+          "status": "passed",
+          "assertions": 9,
+          "source": "backend/tests/Feature/Core/SaleReturns/ApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\SaleReturns\\ApiTest::test_void_uses_explicit_not_delivered_confirmation_and_derived_state_does_not_mutate_sale",
+          "status": "passed",
+          "assertions": 16,
+          "source": "backend/tests/Feature/Core/SaleReturns/ApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\SaleReturns\\ImagesTest::test_claim_rejects_another_owner_site_purpose_or_second_return_without_rebinding",
+          "status": "passed",
+          "assertions": 4,
+          "source": "backend/tests/Feature/Core/SaleReturns/ImagesTest.php",
+          "run": "b14-office-core-extra-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\SaleReturns\\ImagesTest::test_claim_rejects_wrong_manifest_and_finalized_source_and_duplicate_ids",
+          "status": "passed",
+          "assertions": 4,
+          "source": "backend/tests/Feature/Core/SaleReturns/ImagesTest.php",
+          "run": "b14-office-core-extra-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\SaleReturns\\ImagesTest::test_claim_requires_the_return_transaction_and_rolls_back_with_it",
+          "status": "passed",
+          "assertions": 5,
+          "source": "backend/tests/Feature/Core/SaleReturns/ImagesTest.php",
+          "run": "b14-office-core-extra-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\SaleReturns\\ImagesTest::test_failed_attachment_persistence_rolls_back_result_audit_and_private_file",
+          "status": "passed",
+          "assertions": 5,
+          "source": "backend/tests/Feature/Core/SaleReturns/ImagesTest.php",
+          "run": "b14-office-core-extra-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\SaleReturns\\ImagesTest::test_linked_image_uses_current_sales_read_acl_and_history_assignment_without_requiring_write_or_stock_access",
+          "status": "passed",
+          "assertions": 5,
+          "source": "backend/tests/Feature/Core/SaleReturns/ImagesTest.php",
+          "run": "b14-office-core-extra-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\SaleReturns\\ImagesTest::test_manifest_tampering_cross_site_and_storage_path_cannot_expose_an_image",
+          "status": "passed",
+          "assertions": 3,
+          "source": "backend/tests/Feature/Core/SaleReturns/ImagesTest.php",
+          "run": "b14-office-core-extra-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\SaleReturns\\ImagesTest::test_other_image_purpose_endpoints_and_revoked_api_device_cannot_open_the_return_file",
+          "status": "passed",
+          "assertions": 3,
+          "source": "backend/tests/Feature/Core/SaleReturns/ImagesTest.php",
+          "run": "b14-office-core-extra-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\SaleReturns\\ImagesTest::test_private_api_upload_without_stock_permissions_replays_once_and_web_and_api_stream_safe_images",
+          "status": "passed",
+          "assertions": 24,
+          "source": "backend/tests/Feature/Core/SaleReturns/ImagesTest.php",
+          "run": "b14-office-core-extra-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\SaleReturns\\ImagesTest::test_strict_upload_dto_mime_size_dimensions_and_idempotency_mismatch_write_nothing",
+          "status": "passed",
+          "assertions": 13,
+          "source": "backend/tests/Feature/Core/SaleReturns/ImagesTest.php",
+          "run": "b14-office-core-extra-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\SaleReturns\\ImagesTest::test_unlinked_image_requires_current_owner_return_and_view_permissions_and_active_site",
+          "status": "passed",
+          "assertions": 4,
+          "source": "backend/tests/Feature/Core/SaleReturns/ImagesTest.php",
+          "run": "b14-office-core-extra-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\SaleReturns\\ImagesTest::test_upload_replay_after_final_binding_uses_current_read_permission_without_return_permission",
+          "status": "passed",
+          "assertions": 3,
+          "source": "backend/tests/Feature/Core/SaleReturns/ImagesTest.php",
+          "run": "b14-office-core-extra-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\SaleReturns\\UiTest::test_filters_keep_invalid_local_date_visible_and_readonly_links_do_not_offer_stock_bypass",
+          "status": "passed",
+          "assertions": 8,
+          "source": "backend/tests/Feature/Core/SaleReturns/UiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\SaleReturns\\UiTest::test_return_void_and_price_entry_are_flutter_only_while_office_reads_documents",
+          "status": "passed",
+          "assertions": 12,
+          "source": "backend/tests/Feature/Core/SaleReturns/UiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Sales\\ApiTest::test_header_and_body_replay_return_one_sale_after_shift_close_preview_expiry_and_write_revoke",
+          "status": "passed",
+          "assertions": 11,
+          "source": "backend/tests/Feature/Core/Sales/ApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Sales\\ApiTest::test_preview_returns_friendly_fifo_labels_and_exact_strings_without_reserving_or_posting",
+          "status": "passed",
+          "assertions": 13,
+          "source": "backend/tests/Feature/Core/Sales/ApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Sales\\ApiTest::test_read_and_write_require_current_site_assignment_and_real_device",
+          "status": "passed",
+          "assertions": 5,
+          "source": "backend/tests/Feature/Core/Sales/ApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Sales\\ApiTest::test_sale_projection_hides_customer_identifiers_without_customer_read_and_never_exposes_cost_or_supplier",
+          "status": "passed",
+          "assertions": 16,
+          "source": "backend/tests/Feature/Core/Sales/ApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Sales\\ApiTest::test_sales_list_filters_period_shift_kind_and_local_offset_with_stable_snapshot",
+          "status": "passed",
+          "assertions": 7,
+          "source": "backend/tests/Feature/Core/Sales/ApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Sales\\ApiTest::test_same_key_changed_payload_conflicts_and_header_body_mismatch_is_validation",
+          "status": "passed",
+          "assertions": 7,
+          "source": "backend/tests/Feature/Core/Sales/ApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Sales\\ApiTest::test_stale_fifo_returns_stock_changed_without_automatically_posting_the_new_allocation",
+          "status": "passed",
+          "assertions": 8,
+          "source": "backend/tests/Feature/Core/Sales/ApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Sales\\ApiTest::test_unknown_site_uuid_is_validation_for_preview_and_post_without_claim_audit_or_ledger_writes",
+          "status": "passed",
+          "assertions": 17,
+          "source": "backend/tests/Feature/Core/Sales/ApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Sales\\ApiTest::test_wholesale_missing_customer_decimal_float_and_invalid_calendar_return_422_without_sale",
+          "status": "passed",
+          "assertions": 10,
+          "source": "backend/tests/Feature/Core/Sales/ApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Sales\\CheckoutFieldsTest::test_stock_only_checkout_is_also_a_flutter_only_operation",
+          "status": "passed",
+          "assertions": 3,
+          "source": "backend/tests/Feature/Core/Sales/CheckoutFieldsTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Sales\\DocumentListScopeTest::test_api_filter_contract_still_requires_one_explicit_site_for_each_document_family",
+          "status": "passed",
+          "assertions": 5,
+          "source": "backend/tests/Feature/Core/Sales/DocumentListScopeTest.php",
+          "run": "b14-office-core-recheck-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Sales\\DocumentListScopeTest::test_purchase_and_receipt_lists_include_inactive_history_and_recheck_assignment_on_filter_refresh",
+          "status": "passed",
+          "assertions": 17,
+          "source": "backend/tests/Feature/Core/Sales/DocumentListScopeTest.php",
+          "run": "b14-office-core-recheck-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Sales\\DocumentListScopeTest::test_receiving_only_reader_can_list_plans_at_each_assigned_site_without_supplier_profiles",
+          "status": "passed",
+          "assertions": 5,
+          "source": "backend/tests/Feature/Core/Sales/DocumentListScopeTest.php",
+          "run": "b14-office-core-recheck-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Sales\\DocumentListScopeTest::test_return_and_correction_lists_share_all_site_scope_and_reject_explicit_unassigned_site",
+          "status": "passed",
+          "assertions": 13,
+          "source": "backend/tests/Feature/Core/Sales/DocumentListScopeTest.php",
+          "run": "b14-office-core-recheck-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Sales\\DocumentListScopeTest::test_sales_default_to_all_authorized_history_and_filter_without_changing_command_context",
+          "status": "passed",
+          "assertions": 21,
+          "source": "backend/tests/Feature/Core/Sales/DocumentListScopeTest.php",
+          "run": "b14-office-core-recheck-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Sales\\DocumentListScopeTest::test_sales_use_one_global_order_and_page_across_sites_and_reset_page_on_local_filter",
+          "status": "passed",
+          "assertions": 3,
+          "source": "backend/tests/Feature/Core/Sales/DocumentListScopeTest.php",
+          "run": "b14-office-core-recheck-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Sales\\DocumentListScopeTest::test_shift_list_filters_historical_assigned_sites_without_opening_a_shift",
+          "status": "passed",
+          "assertions": 7,
+          "source": "backend/tests/Feature/Core/Sales/DocumentListScopeTest.php",
+          "run": "b14-office-core-recheck-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Sales\\OfficeSnapshotTest::test_signed_preexisting_field_components_are_denied_during_hydration_before_any_method_runs",
+          "status": "passed",
+          "assertions": 8,
+          "source": "backend/tests/Feature/Core/Sales/OfficeSnapshotTest.php",
+          "run": "b14-office-snapshots-r3-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Sales\\UiTest::test_list_local_date_filter_still_retains_validation_without_writing",
+          "status": "passed",
+          "assertions": 3,
+          "source": "backend/tests/Feature/Core/Sales/UiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Sales\\UiTest::test_office_crm_rejects_checkout_even_with_sales_permission_and_keeps_documents_readable",
+          "status": "passed",
+          "assertions": 11,
+          "source": "backend/tests/Feature/Core/Sales/UiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Sales\\UiTest::test_sales_read_without_customer_permission_hides_profiles_in_html_and_cannot_open_other_site",
+          "status": "passed",
+          "assertions": 5,
+          "source": "backend/tests/Feature/Core/Sales/UiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Shifts\\ShiftsApiTest::test_api_replay_checks_current_acl_and_actor_before_revealing_results",
+          "status": "passed",
+          "assertions": 4,
+          "source": "backend/tests/Feature/Core/Shifts/ShiftsApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Shifts\\ShiftsApiTest::test_business_period_and_open_endpoints_support_header_body_replay_and_real_device_auth",
+          "status": "passed",
+          "assertions": 17,
+          "source": "backend/tests/Feature/Core/Shifts/ShiftsApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Shifts\\ShiftsApiTest::test_catalog_style_transient_sanctum_and_revoked_device_cannot_access_shifts",
+          "status": "passed",
+          "assertions": 3,
+          "source": "backend/tests/Feature/Core/Shifts/ShiftsApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Shifts\\ShiftsApiTest::test_global_calendar_management_does_not_grant_site_shift_documents_or_actor_details",
+          "status": "passed",
+          "assertions": 19,
+          "source": "backend/tests/Feature/Core/Shifts/ShiftsApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Shifts\\ShiftsApiTest::test_header_validation_route_override_and_server_owned_fields_fail_422",
+          "status": "passed",
+          "assertions": 8,
+          "source": "backend/tests/Feature/Core/Shifts/ShiftsApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Shifts\\ShiftsApiTest::test_open_with_unknown_site_uuid_returns_validation_before_claim_audit_or_shift_writes",
+          "status": "passed",
+          "assertions": 9,
+          "source": "backend/tests/Feature/Core/Shifts/ShiftsApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Shifts\\ShiftsApiTest::test_shift_current_returns_null_and_pagination_filters_are_validated",
+          "status": "passed",
+          "assertions": 7,
+          "source": "backend/tests/Feature/Core/Shifts/ShiftsApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Shifts\\ShiftsApiTest::test_skip_with_unknown_site_uuid_returns_validation_before_claim_audit_or_participation_writes",
+          "status": "passed",
+          "assertions": 9,
+          "source": "backend/tests/Feature/Core/Shifts/ShiftsApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Shifts\\ShiftsApiTest::test_staff_list_detail_and_current_hide_other_sites_and_personal_data",
+          "status": "passed",
+          "assertions": 15,
+          "source": "backend/tests/Feature/Core/Shifts/ShiftsApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Shifts\\ShiftsUiTest::test_closed_shift_links_to_existing_report_only_with_report_read_permission",
+          "status": "passed",
+          "assertions": 9,
+          "source": "backend/tests/Feature/Core/Shifts/ShiftsUiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Shifts\\ShiftsUiTest::test_manager_can_create_activate_and_skip_through_crm_components",
+          "status": "passed",
+          "assertions": 7,
+          "source": "backend/tests/Feature/Core/Shifts/ShiftsUiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Shifts\\ShiftsUiTest::test_office_can_read_shifts_but_cannot_open_from_a_direct_livewire_action",
+          "status": "passed",
+          "assertions": 7,
+          "source": "backend/tests/Feature/Core/Shifts/ShiftsUiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Shifts\\ShiftsUiTest::test_staff_crm_sees_only_assigned_site_and_cannot_call_admin_actions",
+          "status": "passed",
+          "assertions": 6,
+          "source": "backend/tests/Feature/Core/Shifts/ShiftsUiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\StockCounts\\ApiTest::test_condition_and_waste_endpoints_keep_friendly_labels_and_block_normal_commands_while_counting",
+          "status": "passed",
+          "assertions": 24,
+          "source": "backend/tests/Feature/Core/StockCounts/ApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\StockCounts\\ApiTest::test_count_and_close_projections_hide_sales_sources_and_money_without_sales_read_and_preserve_frozen_labels",
+          "status": "passed",
+          "assertions": 36,
+          "source": "backend/tests/Feature/Core/StockCounts/ApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\StockCounts\\ApiTest::test_current_stock_and_shift_read_and_site_assignment_are_all_required_even_for_global_calendar_manager",
+          "status": "passed",
+          "assertions": 9,
+          "source": "backend/tests/Feature/Core/StockCounts/ApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\StockCounts\\ApiTest::test_http_count_lifecycle_requires_explicit_actuals_and_close_is_replayed_with_current_read_permission",
+          "status": "passed",
+          "assertions": 29,
+          "source": "backend/tests/Feature/Core/StockCounts/ApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\StockCounts\\ApiTest::test_list_filters_normalize_timezone_and_reject_invalid_calendar_status_and_unknown_filters",
+          "status": "passed",
+          "assertions": 13,
+          "source": "backend/tests/Feature/Core/StockCounts/ApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\StockCounts\\ApiTest::test_return_requires_reason_then_only_draft_can_cancel_without_stock_changes",
+          "status": "passed",
+          "assertions": 15,
+          "source": "backend/tests/Feature/Core/StockCounts/ApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\StockCounts\\ApiTest::test_strict_keys_shift_path_unknown_fields_and_decimal_types_fail_without_claiming_a_count_write",
+          "status": "passed",
+          "assertions": 16,
+          "source": "backend/tests/Feature/Core/StockCounts/ApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\StockCounts\\ApiTest::test_submit_approve_and_close_require_their_distinct_current_permissions",
+          "status": "passed",
+          "assertions": 8,
+          "source": "backend/tests/Feature/Core/StockCounts/ApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\StockCounts\\ApiTest::test_zero_stock_count_and_close_return_empty_rows_without_zero_movements",
+          "status": "passed",
+          "assertions": 11,
+          "source": "backend/tests/Feature/Core/StockCounts/ApiTest.php",
+          "run": "b14-office-core-boundary-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\StockCounts\\InventoryImagesTest::test_an_image_cannot_be_claimed_by_another_owner_site_purpose_or_second_document",
+          "status": "passed",
+          "assertions": 4,
+          "source": "backend/tests/Feature/Core/StockCounts/InventoryImagesTest.php",
+          "run": "b14-office-core-extra-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\StockCounts\\InventoryImagesTest::test_claim_is_transactional_and_same_source_can_be_retained_by_another_authorized_editor",
+          "status": "passed",
+          "assertions": 7,
+          "source": "backend/tests/Feature/Core/StockCounts/InventoryImagesTest.php",
+          "run": "b14-office-core-extra-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\StockCounts\\InventoryImagesTest::test_corrupt_binding_manifest_and_storage_paths_do_not_open_a_private_file",
+          "status": "passed",
+          "assertions": 3,
+          "source": "backend/tests/Feature/Core/StockCounts/InventoryImagesTest.php",
+          "run": "b14-office-core-extra-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\StockCounts\\InventoryImagesTest::test_failed_persistence_rolls_back_claim_audit_and_file",
+          "status": "passed",
+          "assertions": 5,
+          "source": "backend/tests/Feature/Core/StockCounts/InventoryImagesTest.php",
+          "run": "b14-office-core-extra-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\StockCounts\\InventoryImagesTest::test_invalid_bytes_dimensions_client_storage_metadata_and_key_conflicts_leave_no_file_or_claim",
+          "status": "passed",
+          "assertions": 15,
+          "source": "backend/tests/Feature/Core/StockCounts/InventoryImagesTest.php",
+          "run": "b14-office-core-extra-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\StockCounts\\InventoryImagesTest::test_linked_images_use_current_document_read_acl_instead_of_upload_ownership with data set #0",
+          "status": "passed",
+          "assertions": 5,
+          "source": "backend/tests/Feature/Core/StockCounts/InventoryImagesTest.php",
+          "run": "b14-office-core-extra-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\StockCounts\\InventoryImagesTest::test_linked_images_use_current_document_read_acl_instead_of_upload_ownership with data set #1",
+          "status": "passed",
+          "assertions": 5,
+          "source": "backend/tests/Feature/Core/StockCounts/InventoryImagesTest.php",
+          "run": "b14-office-core-extra-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\StockCounts\\InventoryImagesTest::test_linked_images_use_current_document_read_acl_instead_of_upload_ownership with data set #2",
+          "status": "passed",
+          "assertions": 5,
+          "source": "backend/tests/Feature/Core/StockCounts/InventoryImagesTest.php",
+          "run": "b14-office-core-extra-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\StockCounts\\InventoryImagesTest::test_private_upload_replays_once_and_each_api_and_web_route_enforces_its_own_purpose with data set #0",
+          "status": "passed",
+          "assertions": 28,
+          "source": "backend/tests/Feature/Core/StockCounts/InventoryImagesTest.php",
+          "run": "b14-office-core-extra-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\StockCounts\\InventoryImagesTest::test_private_upload_replays_once_and_each_api_and_web_route_enforces_its_own_purpose with data set #1",
+          "status": "passed",
+          "assertions": 28,
+          "source": "backend/tests/Feature/Core/StockCounts/InventoryImagesTest.php",
+          "run": "b14-office-core-extra-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\StockCounts\\InventoryImagesTest::test_private_upload_replays_once_and_each_api_and_web_route_enforces_its_own_purpose with data set #2",
+          "status": "passed",
+          "assertions": 28,
+          "source": "backend/tests/Feature/Core/StockCounts/InventoryImagesTest.php",
+          "run": "b14-office-core-extra-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\StockCounts\\InventoryImagesTest::test_unlinked_image_requires_current_owner_create_permission_and_active_site",
+          "status": "passed",
+          "assertions": 4,
+          "source": "backend/tests/Feature/Core/StockCounts/InventoryImagesTest.php",
+          "run": "b14-office-core-extra-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\StockCounts\\InventoryImagesTest::test_upload_replay_after_binding_checks_read_permission_without_requiring_write_again",
+          "status": "passed",
+          "assertions": 3,
+          "source": "backend/tests/Feature/Core/StockCounts/InventoryImagesTest.php",
+          "run": "b14-office-core-extra-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\StockCounts\\TransferObservationsTest::test_actual_only_legacy_input_and_a_phantom_positive_adjustment_are_rejected_atomically",
+          "status": "passed",
+          "assertions": 9,
+          "source": "backend/tests/Feature/Core/StockCounts/TransferObservationsTest.php",
+          "run": "b14-office-core-extra-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\StockCounts\\TransferObservationsTest::test_api_and_livewire_show_physical_exclusion_but_hide_transfer_source_ids_without_current_permission",
+          "status": "passed",
+          "assertions": 13,
+          "source": "backend/tests/Feature/Core/StockCounts/TransferObservationsTest.php",
+          "run": "b14-office-core-extra-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\StockCounts\\TransferObservationsTest::test_approval_fingerprint_covers_physical_inputs_and_the_close_rechecks_them",
+          "status": "passed",
+          "assertions": 4,
+          "source": "backend/tests/Feature/Core/StockCounts/TransferObservationsTest.php",
+          "run": "b14-office-core-extra-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\StockCounts\\TransferObservationsTest::test_changed_observation_source_or_frozen_exclusion_requires_a_new_count_instead_of_silent_recalculation",
+          "status": "passed",
+          "assertions": 3,
+          "source": "backend/tests/Feature/Core/StockCounts/TransferObservationsTest.php",
+          "run": "b14-office-core-extra-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\StockCounts\\TransferObservationsTest::test_draft_can_keep_incomplete_physical_count_but_submit_requires_raw_quantity_and_separation_confirmation",
+          "status": "passed",
+          "assertions": 4,
+          "source": "backend/tests/Feature/Core/StockCounts/TransferObservationsTest.php",
+          "run": "b14-office-core-extra-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\StockCounts\\TransferObservationsTest::test_observation_only_lot_is_in_the_count_at_book_zero_and_is_fully_excluded_from_recorded_stock",
+          "status": "passed",
+          "assertions": 6,
+          "source": "backend/tests/Feature/Core/StockCounts/TransferObservationsTest.php",
+          "run": "b14-office-core-extra-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\StockCounts\\TransferObservationsTest::test_physical_21_with_known_20_and_observed_1_closes_at_20_without_phantom_adjustment_and_freezes_the_observation",
+          "status": "passed",
+          "assertions": 17,
+          "source": "backend/tests/Feature/Core/StockCounts/TransferObservationsTest.php",
+          "run": "b14-office-core-extra-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\StockCounts\\UiTest::test_office_can_approve_return_and_cancel_counts_without_closing_the_shift",
+          "status": "passed",
+          "assertions": 11,
+          "source": "backend/tests/Feature/Core/StockCounts/UiTest.php",
+          "run": "b14-office-count-upload-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\StockCounts\\UiTest::test_office_cannot_start_count_or_record_physical_stock_documents",
+          "status": "passed",
+          "assertions": 12,
+          "source": "backend/tests/Feature/Core/StockCounts/UiTest.php",
+          "run": "b14-office-count-upload-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\StockCounts\\UiTest::test_office_reads_draft_quantities_but_direct_save_submit_close_and_upload_are_forbidden",
+          "status": "passed",
+          "assertions": 25,
+          "source": "backend/tests/Feature/Core/StockCounts/UiTest.php",
+          "run": "b14-office-count-final-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\StockCounts\\UiTest::test_stock_reader_cannot_gain_count_approval_or_sales_amounts_from_the_ui",
+          "status": "passed",
+          "assertions": 7,
+          "source": "backend/tests/Feature/Core/StockCounts/UiTest.php",
+          "run": "b14-office-count-upload-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferCompensations\\ApiTest::test_api_rejects_conflicting_keys_floating_quantities_and_forged_server_state_without_creating_an_intent",
+          "status": "passed",
+          "assertions": 5,
+          "source": "backend/tests/Feature/Core/TransferCompensations/ApiTest.php",
+          "run": "b14-office-transfer-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferCompensations\\ApiTest::test_api_replay_and_lookup_use_current_parent_read_scope_after_write_revoke_and_endpoint_reassignment",
+          "status": "passed",
+          "assertions": 13,
+          "source": "backend/tests/Feature/Core/TransferCompensations/ApiTest.php",
+          "run": "b14-office-transfer-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferCompensations\\ApiTest::test_api_waits_without_a_source_shift_and_get_never_applies_the_chain_when_the_shift_becomes_ready",
+          "status": "passed",
+          "assertions": 15,
+          "source": "backend/tests/Feature/Core/TransferCompensations/ApiTest.php",
+          "run": "b14-office-transfer-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferCompensations\\ApiTest::test_read_only_endpoint_can_see_the_case_but_cannot_discover_write_options_confirm_preview_or_cancel",
+          "status": "passed",
+          "assertions": 9,
+          "source": "backend/tests/Feature/Core/TransferCompensations/ApiTest.php",
+          "run": "b14-office-transfer-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferCompensations\\ApiTest::test_two_api_actors_confirm_and_post_the_count_chain_with_readable_child_stock_documents",
+          "status": "passed",
+          "assertions": 31,
+          "source": "backend/tests/Feature/Core/TransferCompensations/ApiTest.php",
+          "run": "b14-office-transfer-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferCompensations\\CommandsTest::test_a_stable_business_code_cannot_create_another_case_with_a_new_request_key",
+          "status": "passed",
+          "assertions": 4,
+          "source": "backend/tests/Feature/Core/TransferCompensations/CommandsTest.php",
+          "run": "b14-office-transfer-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferCompensations\\CommandsTest::test_ac47_count_correction_from_zero_source_posts_a_linked_chain_without_rewriting_closed_history with data set \"destination first\"",
+          "status": "passed",
+          "assertions": 62,
+          "source": "backend/tests/Feature/Core/TransferCompensations/CommandsTest.php",
+          "run": "b14-office-transfer-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferCompensations\\CommandsTest::test_ac47_count_correction_from_zero_source_posts_a_linked_chain_without_rewriting_closed_history with data set \"source first\"",
+          "status": "passed",
+          "assertions": 62,
+          "source": "backend/tests/Feature/Core/TransferCompensations/CommandsTest.php",
+          "run": "b14-office-transfer-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferCompensations\\CommandsTest::test_ac49_partial_compensation_keeps_the_unresolved_excess_open_until_the_last_fraction_is_posted",
+          "status": "passed",
+          "assertions": 81,
+          "source": "backend/tests/Feature/Core/TransferCompensations/CommandsTest.php",
+          "run": "b14-office-transfer-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferCompensations\\CommandsTest::test_available_stock_uses_two_events_and_can_receive_the_original_lot_into_hold",
+          "status": "passed",
+          "assertions": 33,
+          "source": "backend/tests/Feature/Core/TransferCompensations/CommandsTest.php",
+          "run": "b14-office-transfer-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferCompensations\\CommandsTest::test_non_posted_intent_can_be_cancelled_with_evidence_without_changing_the_parent_transfer_or_stock",
+          "status": "passed",
+          "assertions": 8,
+          "source": "backend/tests/Feature/Core/TransferCompensations/CommandsTest.php",
+          "run": "b14-office-transfer-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferCompensations\\CommandsTest::test_posted_resolution_replay_survives_shift_close_and_write_revoke_without_repeating_any_stage",
+          "status": "passed",
+          "assertions": 5,
+          "source": "backend/tests/Feature/Core/TransferCompensations/CommandsTest.php",
+          "run": "b14-office-transfer-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferCompensations\\UiTest::test_crm_cancel_keeps_the_original_excess_and_posts_no_stock_document",
+          "status": "passed",
+          "assertions": 7,
+          "source": "backend/tests/Feature/Core/TransferCompensations/UiTest.php",
+          "run": "b14-transfer-office-separation-final-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferCompensations\\UiTest::test_crm_waiting_case_identifies_the_unready_endpoint_and_refresh_does_not_post_when_it_becomes_ready",
+          "status": "passed",
+          "assertions": 11,
+          "source": "backend/tests/Feature/Core/TransferCompensations/UiTest.php",
+          "run": "b14-transfer-office-separation-final-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferCompensations\\UiTest::test_initial_write_revoke_after_create_review_retains_fields_and_key_without_entering_unknown_pending",
+          "status": "passed",
+          "assertions": 11,
+          "source": "backend/tests/Feature/Core/TransferCompensations/UiTest.php",
+          "run": "b14-transfer-office-separation-final-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferCompensations\\UiTest::test_lost_resolve_response_retries_the_committed_result_from_client_pending_false_after_write_revoke_and_site_change",
+          "status": "passed",
+          "assertions": 12,
+          "source": "backend/tests/Feature/Core/TransferCompensations/UiTest.php",
+          "run": "b14-transfer-office-separation-final-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferCompensations\\UiTest::test_multi_endpoint_actor_selects_a_local_site_and_cannot_use_an_unrelated_site",
+          "status": "passed",
+          "assertions": 7,
+          "source": "backend/tests/Feature/Core/TransferCompensations/UiTest.php",
+          "run": "b14-transfer-office-separation-final-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferCompensations\\UiTest::test_office_creates_and_applies_the_chain_after_field_confirmations_and_can_follow_each_posting",
+          "status": "passed",
+          "assertions": 20,
+          "source": "backend/tests/Feature/Core/TransferCompensations/UiTest.php",
+          "run": "b14-transfer-office-separation-final-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferCompensations\\UiTest::test_physical_compensation_confirmation_is_field_only_in_routes_commands_and_old_snapshots",
+          "status": "passed",
+          "assertions": 14,
+          "source": "backend/tests/Feature/Core/TransferCompensations/UiTest.php",
+          "run": "b14-transfer-office-boundary-snapshots-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferCompensations\\UiTest::test_read_only_endpoint_can_follow_posting_history_but_has_no_mutation_routes_or_buttons",
+          "status": "passed",
+          "assertions": 10,
+          "source": "backend/tests/Feature/Core/TransferCompensations/UiTest.php",
+          "run": "b14-transfer-office-separation-final-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferCompensations\\UiTest::test_unknown_create_response_keeps_the_stable_code_payload_and_key_for_lookup_and_retry",
+          "status": "passed",
+          "assertions": 13,
+          "source": "backend/tests/Feature/Core/TransferCompensations/UiTest.php",
+          "run": "b14-transfer-office-separation-final-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferResolutions\\ApiTest::test_api_confirmation_then_close_preserves_partial_receipt_and_remaining_transit",
+          "status": "passed",
+          "assertions": 15,
+          "source": "backend/tests/Feature/Core/TransferResolutions/ApiTest.php",
+          "run": "b14-office-transfer-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferResolutions\\ApiTest::test_create_and_two_source_receipts_expose_the_persisted_return_and_exact_quantities",
+          "status": "passed",
+          "assertions": 27,
+          "source": "backend/tests/Feature/Core/TransferResolutions/ApiTest.php",
+          "run": "b14-office-transfer-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferResolutions\\ApiTest::test_header_body_mismatch_and_forged_server_owned_fields_do_not_create_a_reservation",
+          "status": "passed",
+          "assertions": 5,
+          "source": "backend/tests/Feature/Core/TransferResolutions/ApiTest.php",
+          "run": "b14-office-transfer-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferResolutions\\ApiTest::test_read_only_destination_cannot_receive_or_confirm_on_behalf_of_the_source",
+          "status": "passed",
+          "assertions": 10,
+          "source": "backend/tests/Feature/Core/TransferResolutions/ApiTest.php",
+          "run": "b14-office-transfer-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferResolutions\\ApiTest::test_receive_replay_and_lookup_survive_write_revoke_but_still_require_current_transfer_read_access",
+          "status": "passed",
+          "assertions": 14,
+          "source": "backend/tests/Feature/Core/TransferResolutions/ApiTest.php",
+          "run": "b14-office-transfer-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferResolutions\\CommandsTest::test_a_confirmation_cannot_close_a_newer_state_after_another_receipt",
+          "status": "passed",
+          "assertions": 5,
+          "source": "backend/tests/Feature/Core/TransferResolutions/CommandsTest.php",
+          "run": "b14-office-transfer-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferResolutions\\CommandsTest::test_ac25_ac63_ac64_reserved_one_kg_stays_in_transit_until_source_weighs_point_four_and_point_six",
+          "status": "passed",
+          "assertions": 39,
+          "source": "backend/tests/Feature/Core/TransferResolutions/CommandsTest.php",
+          "run": "b14-office-transfer-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferResolutions\\CommandsTest::test_create_replay_after_destination_shift_closed_keeps_one_resolution_and_one_reservation",
+          "status": "passed",
+          "assertions": 5,
+          "source": "backend/tests/Feature/Core/TransferResolutions/CommandsTest.php",
+          "run": "b14-office-transfer-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferResolutions\\CommandsTest::test_partial_return_close_releases_the_unreceived_reservation_and_preserves_transit_and_evidence",
+          "status": "passed",
+          "assertions": 14,
+          "source": "backend/tests/Feature/Core/TransferResolutions/CommandsTest.php",
+          "run": "b14-office-transfer-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferResolutions\\CommandsTest::test_receipt_reference_is_unique_for_a_physical_weighing_even_with_another_request_key",
+          "status": "passed",
+          "assertions": 6,
+          "source": "backend/tests/Feature/Core/TransferResolutions/CommandsTest.php",
+          "run": "b14-office-transfer-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferResolutions\\CommandsTest::test_receive_replay_after_source_shift_closed_returns_original_event_and_does_not_restore_stock_twice",
+          "status": "passed",
+          "assertions": 5,
+          "source": "backend/tests/Feature/Core/TransferResolutions/CommandsTest.php",
+          "run": "b14-office-transfer-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferResolutions\\CommandsTest::test_stable_return_code_cannot_be_created_again_with_another_request_key",
+          "status": "passed",
+          "assertions": 5,
+          "source": "backend/tests/Feature/Core/TransferResolutions/CommandsTest.php",
+          "run": "b14-office-transfer-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferResolutions\\CommandsTest::test_unused_return_can_be_cancelled_only_after_source_confirmation_without_removing_transit",
+          "status": "passed",
+          "assertions": 7,
+          "source": "backend/tests/Feature/Core/TransferResolutions/CommandsTest.php",
+          "run": "b14-office-transfer-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferResolutions\\UiTest::test_field_return_routes_commands_and_signed_old_snapshots_are_rejected",
+          "status": "passed",
+          "assertions": 35,
+          "source": "backend/tests/Feature/Core/TransferResolutions/UiTest.php",
+          "run": "b14-transfer-office-boundary-snapshots-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferResolutions\\UiTest::test_office_can_close_a_confirmed_remainder_without_recording_a_new_physical_movement",
+          "status": "passed",
+          "assertions": 10,
+          "source": "backend/tests/Feature/Core/TransferResolutions/UiTest.php",
+          "run": "b14-transfer-office-separation-final-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferResolutions\\UiTest::test_office_reads_return_receipts_from_the_field_without_physical_action_links",
+          "status": "passed",
+          "assertions": 8,
+          "source": "backend/tests/Feature/Core/TransferResolutions/UiTest.php",
+          "run": "b14-transfer-office-separation-final-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferResolutions\\UiTest::test_revocation_after_office_close_review_prevents_a_new_request_and_preserves_the_review",
+          "status": "passed",
+          "assertions": 8,
+          "source": "backend/tests/Feature/Core/TransferResolutions/UiTest.php",
+          "run": "b14-transfer-office-separation-final-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferResolutions\\UiTest::test_revoked_field_confirmer_is_not_a_current_basis_for_office_closure",
+          "status": "passed",
+          "assertions": 1,
+          "source": "backend/tests/Feature/Core/TransferResolutions/UiTest.php",
+          "run": "b14-transfer-office-separation-final-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferResolutions\\UiTest::test_unknown_office_close_result_keeps_the_request_until_lookup_and_retry",
+          "status": "passed",
+          "assertions": 8,
+          "source": "backend/tests/Feature/Core/TransferResolutions/UiTest.php",
+          "run": "b14-transfer-office-separation-final-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Transfers\\ApiTest::test_dispatch_receive_reports_one_weighing_with_sellable_hold_and_unverified_excess",
+          "status": "passed",
+          "assertions": 20,
+          "source": "backend/tests/Feature/Core/Transfers/ApiTest.php",
+          "run": "b14-office-transfer-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Transfers\\ApiTest::test_draft_create_update_cancel_contract_never_moves_stock",
+          "status": "passed",
+          "assertions": 15,
+          "source": "backend/tests/Feature/Core/Transfers/ApiTest.php",
+          "run": "b14-office-transfer-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Transfers\\ApiTest::test_inactive_historical_endpoint_remains_readable_but_cannot_receive_new_stock",
+          "status": "passed",
+          "assertions": 4,
+          "source": "backend/tests/Feature/Core/Transfers/ApiTest.php",
+          "run": "b14-office-transfer-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Transfers\\ApiTest::test_inspection_creates_short_without_movement_and_transit_waste_is_explicit",
+          "status": "passed",
+          "assertions": 15,
+          "source": "backend/tests/Feature/Core/Transfers/ApiTest.php",
+          "run": "b14-office-transfer-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Transfers\\ApiTest::test_invalid_filters_and_strict_receipt_shapes_cannot_broaden_scope_or_write",
+          "status": "passed",
+          "assertions": 10,
+          "source": "backend/tests/Feature/Core/Transfers/ApiTest.php",
+          "run": "b14-office-transfer-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Transfers\\ApiTest::test_read_is_scoped_to_either_endpoint_and_never_exposes_other_endpoint_shift_or_cost",
+          "status": "passed",
+          "assertions": 12,
+          "source": "backend/tests/Feature/Core/Transfers/ApiTest.php",
+          "run": "b14-office-transfer-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Transfers\\ApiTest::test_receipt_replay_header_body_and_lookup_require_current_endpoint_read_after_write_revoke",
+          "status": "passed",
+          "assertions": 8,
+          "source": "backend/tests/Feature/Core/Transfers/ApiTest.php",
+          "run": "b14-office-transfer-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Transfers\\ApiTest::test_source_catalog_lists_other_active_destinations_without_requiring_destination_assignment",
+          "status": "passed",
+          "assertions": 7,
+          "source": "backend/tests/Feature/Core/Transfers/ApiTest.php",
+          "run": "b14-office-transfer-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Transfers\\ApiTest::test_source_only_sender_and_destination_only_receiver_write_only_at_their_endpoint",
+          "status": "passed",
+          "assertions": 8,
+          "source": "backend/tests/Feature/Core/Transfers/ApiTest.php",
+          "run": "b14-office-transfer-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Transfers\\CommandsTest::test_ac20_ac21_ac23_ac37_actual_dispatch_then_receive_twelve_and_eight_preserves_system_total_and_original_lot",
+          "status": "passed",
+          "assertions": 25,
+          "source": "backend/tests/Feature/Core/Transfers/CommandsTest.php",
+          "run": "b14-office-transfer-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Transfers\\ListScopeTest::test_default_scope_deduplicates_both_endpoints_and_directions_use_all_authorized_sites",
+          "status": "passed",
+          "assertions": 17,
+          "source": "backend/tests/Feature/Core/Transfers/ListScopeTest.php",
+          "run": "b14-transfer-office-separation-final-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Transfers\\ListScopeTest::test_destination_only_reader_sees_inactive_transfer_history_and_discrepancy_without_source_assignment",
+          "status": "passed",
+          "assertions": 10,
+          "source": "backend/tests/Feature/Core/Transfers/ListScopeTest.php",
+          "run": "b14-transfer-office-separation-final-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Transfers\\UiTest::test_office_reads_field_receipts_and_discrepancies_without_physical_action_links",
+          "status": "passed",
+          "assertions": 13,
+          "source": "backend/tests/Feature/Core/Transfers/UiTest.php",
+          "run": "b14-transfer-office-separation-final-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Transfers\\UiTest::test_office_routes_reject_physical_transfer_operations_even_for_an_authorized_manager",
+          "status": "passed",
+          "assertions": 10,
+          "source": "backend/tests/Feature/Core/Transfers/UiTest.php",
+          "run": "b14-transfer-office-separation-final-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Transfers\\UiTest::test_physical_command_methods_and_old_signed_livewire_snapshots_cannot_bypass_the_office_boundary",
+          "status": "passed",
+          "assertions": 47,
+          "source": "backend/tests/Feature/Core/Transfers/UiTest.php",
+          "run": "b14-transfer-office-boundary-snapshots-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\CashClose\\ApiTest::test_actual_http_count_save_submit_return_and_stale_approval_keep_cutoff_frozen",
+          "status": "passed",
+          "assertions": 13,
+          "source": "backend/tests/Feature/Payments/CashClose/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\CashClose\\ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"denomination mismatch\"",
+          "status": "passed",
+          "assertions": 2,
+          "source": "backend/tests/Feature/Payments/CashClose/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\CashClose\\ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"forged cutoff\"",
+          "status": "passed",
+          "assertions": 2,
+          "source": "backend/tests/Feature/Payments/CashClose/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\CashClose\\ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"numeric money\"",
+          "status": "passed",
+          "assertions": 2,
+          "source": "backend/tests/Feature/Payments/CashClose/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\CashClose\\ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"path identity\"",
+          "status": "passed",
+          "assertions": 2,
+          "source": "backend/tests/Feature/Payments/CashClose/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\CashClose\\ApiTest::test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes with data set \"string version\"",
+          "status": "passed",
+          "assertions": 2,
+          "source": "backend/tests/Feature/Payments/CashClose/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\CashClose\\ApiTest::test_no_count_is_materialized_by_get_and_unrelated_receiver_cannot_read_line_or_count",
+          "status": "passed",
+          "assertions": 10,
+          "source": "backend/tests/Feature/Payments/CashClose/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\CashClose\\ApiTest::test_receiver_only_http_partial_receipt_preserves_wallet_and_immutable_replay_and_hides_other_allocations",
+          "status": "passed",
+          "assertions": 19,
+          "source": "backend/tests/Feature/Payments/CashClose/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\CashClose\\ApiTest::test_recipient_only_remittance_partial_confirmation_uses_private_cash_token_and_no_cash_aggregate",
+          "status": "passed",
+          "assertions": 18,
+          "source": "backend/tests/Feature/Payments/CashClose/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\CashClose\\OfficeChannelTest::test_cash_count_approval_and_return_remain_office_actions_and_do_not_post_cash",
+          "status": "passed",
+          "assertions": 10,
+          "source": "backend/tests/Feature/Payments/CashClose/OfficeChannelTest.php",
+          "run": "b14-office-finance-boundary-r2-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\CashClose\\OfficeChannelTest::test_field_financial_forms_are_forbidden_before_resource_lookup_even_for_a_manager",
+          "status": "passed",
+          "assertions": 30,
+          "source": "backend/tests/Feature/Payments/CashClose/OfficeChannelTest.php",
+          "run": "b14-office-finance-boundary-r2-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\CashClose\\OfficeChannelTest::test_preexisting_signed_count_form_snapshots_cannot_resume_field_decisions",
+          "status": "passed",
+          "assertions": 6,
+          "source": "backend/tests/Feature/Payments/CashClose/OfficeChannelTest.php",
+          "run": "b14-office-finance-boundary-r2-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\CashClose\\OfficeChannelTest::test_preexisting_signed_handover_snapshots_cannot_resume_receipt_or_release",
+          "status": "passed",
+          "assertions": 6,
+          "source": "backend/tests/Feature/Payments/CashClose/OfficeChannelTest.php",
+          "run": "b14-office-finance-boundary-r2-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\CashClose\\OfficeChannelTest::test_source_and_session_history_remain_readable_but_cannot_review_or_post_field_commands",
+          "status": "passed",
+          "assertions": 10,
+          "source": "backend/tests/Feature/Payments/CashClose/OfficeChannelTest.php",
+          "run": "b14-office-finance-boundary-r2-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\CashClose\\UiTest::test_count_history_and_office_approval_preserve_recorded_difference_without_posting_cash",
+          "status": "passed",
+          "assertions": 22,
+          "source": "backend/tests/Feature/Payments/CashClose/UiTest.php",
+          "run": "b14-office-finance-surfaces-recheck-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\CashClose\\UiTest::test_crm_cannot_create_a_physical_remittance_or_reserve_wallet_money",
+          "status": "passed",
+          "assertions": 6,
+          "source": "backend/tests/Feature/Payments/CashClose/UiTest.php",
+          "run": "b14-office-finance-surfaces-recheck-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\CashClose\\UiTest::test_handover_field_command_urls_are_forbidden_while_resolution_and_stock_history_remain_readable",
+          "status": "passed",
+          "assertions": 15,
+          "source": "backend/tests/Feature/Payments/CashClose/UiTest.php",
+          "run": "b14-office-finance-surfaces-recheck-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\CashClose\\UiTest::test_receiver_can_read_handover_history_but_cannot_record_a_physical_receipt_on_crm",
+          "status": "passed",
+          "assertions": 9,
+          "source": "backend/tests/Feature/Payments/CashClose/UiTest.php",
+          "run": "b14-office-finance-surfaces-recheck-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\CashClose\\UiTest::test_recipient_without_cash_view_resolves_lost_real_confirmation_by_original_key_without_wallet_data",
+          "status": "passed",
+          "assertions": 17,
+          "source": "backend/tests/Feature/Payments/CashClose/UiTest.php",
+          "run": "b14-office-finance-surfaces-recheck-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\CashClose\\UiTest::test_remittance_detail_and_confirmation_pages_render_for_receiver_without_wallet_access",
+          "status": "passed",
+          "assertions": 31,
+          "source": "backend/tests/Feature/Payments/CashClose/UiTest.php",
+          "run": "b14-office-finance-surfaces-recheck-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\CashClose\\UiTest::test_responsibility_form_allows_current_resolver_to_select_assigned_staff_without_granting_them_cash_permissions",
+          "status": "passed",
+          "assertions": 8,
+          "source": "backend/tests/Feature/Payments/CashClose/UiTest.php",
+          "run": "b14-office-finance-surfaces-recheck-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Checkout\\ApiTest::test_cn57_checkout_rejects_missing_customer_or_client_receipt_sources_without_any_write with data set \"missing wholesale customer\"",
+          "status": "passed",
+          "assertions": 11,
+          "source": "backend/tests/Feature/Payments/Checkout/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Checkout\\ApiTest::test_cn57_checkout_rejects_missing_customer_or_client_receipt_sources_without_any_write with data set \"retail debt component\"",
+          "status": "passed",
+          "assertions": 11,
+          "source": "backend/tests/Feature/Payments/Checkout/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Checkout\\ApiTest::test_cn57_checkout_rejects_missing_customer_or_client_receipt_sources_without_any_write with data set \"wrong same-site sale\"",
+          "status": "passed",
+          "assertions": 11,
+          "source": "backend/tests/Feature/Payments/Checkout/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Checkout\\ApiTest::test_cn57_collection_rejects_missing_customer_or_client_sale_link_without_any_write with data set \"missing customer\"",
+          "status": "passed",
+          "assertions": 12,
+          "source": "backend/tests/Feature/Payments/Checkout/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Checkout\\ApiTest::test_cn57_collection_rejects_missing_customer_or_client_sale_link_without_any_write with data set \"sale-linked collection\"",
+          "status": "passed",
+          "assertions": 11,
+          "source": "backend/tests/Feature/Payments/Checkout/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Checkout\\ApiTest::test_cn57_uninitialized_wholesale_account_returns_http_409_without_sale_stock_or_money_writes",
+          "status": "passed",
+          "assertions": 8,
+          "source": "backend/tests/Feature/Payments/Checkout/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Checkout\\ApiTest::test_existing_sales_api_posts_partial_payment_with_the_original_two_lot_fifo",
+          "status": "passed",
+          "assertions": 61,
+          "source": "backend/tests/Feature/Payments/Checkout/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Checkout\\ApiTest::test_inactive_wholesale_customer_can_pay_old_debt_but_cannot_preview_a_new_sale",
+          "status": "passed",
+          "assertions": 12,
+          "source": "backend/tests/Feature/Payments/Checkout/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Checkout\\ApiTest::test_no_collection_returns_no_token_and_post_without_token_records_no_zero_money with data set \"no old debt\"",
+          "status": "passed",
+          "assertions": 10,
+          "source": "backend/tests/Feature/Payments/Checkout/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Checkout\\ApiTest::test_no_collection_returns_no_token_and_post_without_token_records_no_zero_money with data set \"no payment\"",
+          "status": "passed",
+          "assertions": 10,
+          "source": "backend/tests/Feature/Payments/Checkout/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Checkout\\ApiTest::test_original_partial_checkout_paid_credit_and_status_stay_frozen_after_aggregate_debt_is_fully_collected",
+          "status": "passed",
+          "assertions": 16,
+          "source": "backend/tests/Feature/Payments/Checkout/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Checkout\\ApiTest::test_receipt_get_list_filters_and_scope_are_read_only_with_bounded_pagination",
+          "status": "passed",
+          "assertions": 22,
+          "source": "backend/tests/Feature/Payments/Checkout/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Checkout\\ApiTest::test_receipt_profile_and_source_sale_links_follow_separate_current_permissions",
+          "status": "passed",
+          "assertions": 22,
+          "source": "backend/tests/Feature/Payments/Checkout/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Checkout\\ApiTest::test_revoking_payment_read_blocks_get_preview_replay_and_lookup_even_when_write_remains",
+          "status": "passed",
+          "assertions": 17,
+          "source": "backend/tests/Feature/Payments/Checkout/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Checkout\\ApiTest::test_staff_without_cash_view_can_checkout_and_collect_but_never_receives_cash_aggregates",
+          "status": "passed",
+          "assertions": 201,
+          "source": "backend/tests/Feature/Payments/Checkout/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Checkout\\ApiTest::test_standalone_collection_reuses_header_or_body_key_and_rejects_changed_payload_without_collecting_twice",
+          "status": "passed",
+          "assertions": 12,
+          "source": "backend/tests/Feature/Payments/Checkout/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Checkout\\ApiTest::test_standalone_partial_collection_changes_no_sale_revenue_quantity_stock_or_checkout_snapshot",
+          "status": "passed",
+          "assertions": 52,
+          "source": "backend/tests/Feature/Payments/Checkout/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Checkout\\ApiTest::test_zero_payment_still_posts_a_known_unpaid_snapshot_and_credit_without_a_zero_receipt_or_cash_event",
+          "status": "passed",
+          "assertions": 14,
+          "source": "backend/tests/Feature/Payments/Checkout/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Checkout\\UiTest::test_crm_denies_checkout_and_debt_collection_without_any_business_write",
+          "status": "passed",
+          "assertions": 8,
+          "source": "backend/tests/Feature/Payments/Checkout/UiTest.php",
+          "run": "b14-office-finance-surfaces-recheck-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Checkout\\UiTest::test_office_reads_an_api_collection_receipt_and_cash_history_without_reposting_money",
+          "status": "passed",
+          "assertions": 46,
+          "source": "backend/tests/Feature/Payments/Checkout/UiTest.php",
+          "run": "b14-office-finance-surfaces-recheck-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Checkout\\UiTest::test_office_reads_the_immutable_api_checkout_settlement_and_cannot_create_another_sale",
+          "status": "passed",
+          "assertions": 12,
+          "source": "backend/tests/Feature/Payments/Checkout/UiTest.php",
+          "run": "b14-office-finance-surfaces-recheck-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Corrections\\ApiTest::test_amount_preview_create_approval_and_original_create_replay_use_separate_immutable_results",
+          "status": "passed",
+          "assertions": 31,
+          "source": "backend/tests/Feature/Payments/Corrections/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Corrections\\ApiTest::test_cn32_customer_correction_creates_unpaid_obligation_without_a_payout",
+          "status": "passed",
+          "assertions": 20,
+          "source": "backend/tests/Feature/Payments/Corrections/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Corrections\\ApiTest::test_cn33_checkout_cannot_change_customer_in_preview_or_write",
+          "status": "passed",
+          "assertions": 5,
+          "source": "backend/tests/Feature/Payments/Corrections/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Corrections\\ApiTest::test_reject_is_idempotent_without_changing_effective_receipt_or_ledger",
+          "status": "passed",
+          "assertions": 10,
+          "source": "backend/tests/Feature/Payments/Corrections/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Corrections\\ApiTest::test_strict_route_adapter_and_evidence_policy_reject_invalid_payload_without_any_write with data set \"evidence\"",
+          "status": "passed",
+          "assertions": 6,
+          "source": "backend/tests/Feature/Payments/Corrections/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Corrections\\ApiTest::test_strict_route_adapter_and_evidence_policy_reject_invalid_payload_without_any_write with data set \"number money\"",
+          "status": "passed",
+          "assertions": 6,
+          "source": "backend/tests/Feature/Payments/Corrections/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Corrections\\ApiTest::test_strict_route_adapter_and_evidence_policy_reject_invalid_payload_without_any_write with data set \"route kind\"",
+          "status": "passed",
+          "assertions": 6,
+          "source": "backend/tests/Feature/Payments/Corrections/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Corrections\\ApiTest::test_strict_route_adapter_and_evidence_policy_reject_invalid_payload_without_any_write with data set \"route receipt\"",
+          "status": "passed",
+          "assertions": 6,
+          "source": "backend/tests/Feature/Payments/Corrections/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Corrections\\ApiTest::test_strict_route_adapter_and_evidence_policy_reject_invalid_payload_without_any_write with data set \"string schema\"",
+          "status": "passed",
+          "assertions": 6,
+          "source": "backend/tests/Feature/Payments/Corrections/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Corrections\\ApiTest::test_strict_route_adapter_and_evidence_policy_reject_invalid_payload_without_any_write with data set \"unknown\"",
+          "status": "passed",
+          "assertions": 6,
+          "source": "backend/tests/Feature/Payments/Corrections/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Corrections\\UiTest::test_lookup_after_an_actual_committed_create_uses_original_key_even_after_write_revocation",
+          "status": "passed",
+          "assertions": 12,
+          "source": "backend/tests/Feature/Payments/Corrections/UiTest.php",
+          "run": "b14-office-finance-office-actions-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Corrections\\UiTest::test_partial_customer_form_and_rejection_preserve_current_attribution_until_approval",
+          "status": "passed",
+          "assertions": 34,
+          "source": "backend/tests/Feature/Payments/Corrections/UiTest.php",
+          "run": "b14-office-finance-office-actions-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Corrections\\UiTest::test_pending_result_lookup_keeps_its_original_scope_and_unresolved_input_without_a_write",
+          "status": "passed",
+          "assertions": 8,
+          "source": "backend/tests/Feature/Payments/Corrections/UiTest.php",
+          "run": "b14-office-finance-office-actions-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Corrections\\UiTest::test_request_and_same_actor_approval_keep_original_and_effective_amounts_separate",
+          "status": "passed",
+          "assertions": 25,
+          "source": "backend/tests/Feature/Payments/Corrections/UiTest.php",
+          "run": "b14-office-finance-office-actions-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Corrections\\UiTest::test_stale_confirmation_keeps_factual_inputs_but_discards_old_preview_until_explicit_review",
+          "status": "passed",
+          "assertions": 9,
+          "source": "backend/tests/Feature/Payments/Corrections/UiTest.php",
+          "run": "b14-office-finance-office-actions-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Cutover\\ApiTest::test_cutover_read_permissions_site_isolation_and_profile_revocation_never_expose_private_account_facts",
+          "status": "passed",
+          "assertions": 59,
+          "source": "backend/tests/Feature/Payments/Cutover/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Cutover\\ApiTest::test_freeze_candidate_uses_latest_business_period_when_close_timestamps_tie",
+          "status": "passed",
+          "assertions": 7,
+          "source": "backend/tests/Feature/Payments/Cutover/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Cutover\\ApiTest::test_public_http_prepare_freeze_opening_zero_and_positive_activate_then_cash_open_consumes_actual_source_once",
+          "status": "passed",
+          "assertions": 106,
+          "source": "backend/tests/Feature/Payments/Cutover/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Cutover\\ApiTest::test_public_zero_opening_has_new_zero_evidence_and_cash_sidecar_requires_current_cash_view",
+          "status": "passed",
+          "assertions": 20,
+          "source": "backend/tests/Feature/Payments/Cutover/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Cutover\\ApiTest::test_route_owned_batch_strict_fields_and_stale_snapshot_or_versions_fail_without_writes",
+          "status": "passed",
+          "assertions": 15,
+          "source": "backend/tests/Feature/Payments/Cutover/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Cutover\\UiTest::test_committed_prepare_response_loss_keeps_frozen_key_input_and_lookup_does_not_prepare_again",
+          "status": "passed",
+          "assertions": 9,
+          "source": "backend/tests/Feature/Payments/Cutover/UiTest.php",
+          "run": "b14-office-finance-office-actions-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Cutover\\UiTest::test_current_profile_and_cash_permissions_are_rechecked_on_existing_crm_pages",
+          "status": "passed",
+          "assertions": 9,
+          "source": "backend/tests/Feature/Payments/Cutover/UiTest.php",
+          "run": "b14-office-finance-office-actions-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Cutover\\UiTest::test_freeze_review_does_not_silently_refresh_versions_after_another_command_and_can_be_reviewed_again",
+          "status": "passed",
+          "assertions": 5,
+          "source": "backend/tests/Feature/Payments/Cutover/UiTest.php",
+          "run": "b14-office-finance-office-actions-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Cutover\\UiTest::test_office_cannot_open_a_shift_regardless_of_cutover_or_payment_readiness",
+          "status": "passed",
+          "assertions": 6,
+          "source": "backend/tests/Feature/Payments/Cutover/UiTest.php",
+          "run": "b14-office-finance-office-actions-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Cutover\\UiTest::test_office_prepares_freezes_and_activates_cutover_then_reads_cash_opened_by_the_field",
+          "status": "passed",
+          "assertions": 26,
+          "source": "backend/tests/Feature/Payments/Cutover/UiTest.php",
+          "run": "b14-office-finance-office-actions-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Cutover\\UiTest::test_office_reads_a_field_opened_zero_cash_session_but_all_shift_mutations_stay_forbidden",
+          "status": "passed",
+          "assertions": 11,
+          "source": "backend/tests/Feature/Payments/Cutover/UiTest.php",
+          "run": "b14-office-finance-office-actions-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Opening\\AllSitesReadTest::test_cash_source_filter_remains_read_only_and_debt_collection_is_blocked_at_every_site",
+          "status": "passed",
+          "assertions": 9,
+          "source": "backend/tests/Feature/Payments/Opening/AllSitesReadTest.php",
+          "run": "b14-office-finance-surfaces-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Opening\\AllSitesReadTest::test_cash_source_history_defaults_to_all_authorized_sites_and_filters_locally",
+          "status": "passed",
+          "assertions": 11,
+          "source": "backend/tests/Feature/Payments/Opening/AllSitesReadTest.php",
+          "run": "b14-office-finance-surfaces-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Opening\\AllSitesReadTest::test_multi_site_financial_forms_require_a_local_site_and_reject_unassigned_sites",
+          "status": "passed",
+          "assertions": 14,
+          "source": "backend/tests/Feature/Payments/Opening/AllSitesReadTest.php",
+          "run": "b14-office-finance-surfaces-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Opening\\AllSitesReadTest::test_receivable_list_and_financial_report_default_to_assigned_sites_without_creating_accounts",
+          "status": "passed",
+          "assertions": 8,
+          "source": "backend/tests/Feature/Payments/Opening/AllSitesReadTest.php",
+          "run": "b14-office-finance-surfaces-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Opening\\FinanceSurfacesTest::test_cash_api_funding_and_result_lookup_never_double_add_opening_amount",
+          "status": "passed",
+          "assertions": 11,
+          "source": "backend/tests/Feature/Payments/Opening/FinanceSurfacesTest.php",
+          "run": "b14-office-finance-surfaces-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Opening\\FinanceSurfacesTest::test_cash_source_history_escapes_persisted_evidence_and_cannot_confirm_a_receipt_on_crm",
+          "status": "passed",
+          "assertions": 8,
+          "source": "backend/tests/Feature/Payments/Opening/FinanceSurfacesTest.php",
+          "run": "b14-office-finance-surfaces-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Opening\\FinanceSurfacesTest::test_cn19_cn29_api_zero_opening_lookup_replay_and_current_scope_revocation",
+          "status": "passed",
+          "assertions": 14,
+          "source": "backend/tests/Feature/Payments/Opening/FinanceSurfacesTest.php",
+          "run": "b14-office-finance-surfaces-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Opening\\FinanceSurfacesTest::test_full_api_unknown_get_and_missing_account_context_are_read_only_and_scoped",
+          "status": "passed",
+          "assertions": 12,
+          "source": "backend/tests/Feature/Payments/Opening/FinanceSurfacesTest.php",
+          "run": "b14-office-finance-surfaces-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Opening\\FinanceSurfacesTest::test_full_public_shift_open_respects_freeze_and_requires_explicit_cash_opening_after_activation",
+          "status": "passed",
+          "assertions": 4,
+          "source": "backend/tests/Feature/Payments/Opening/FinanceSurfacesTest.php",
+          "run": "b14-office-finance-surfaces-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Opening\\FinanceSurfacesTest::test_livewire_review_does_not_write_and_post_uses_immutable_confirmed_zero_including_inactive_customer",
+          "status": "passed",
+          "assertions": 10,
+          "source": "backend/tests/Feature/Payments/Opening/FinanceSurfacesTest.php",
+          "run": "b14-office-finance-surfaces-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Opening\\FinanceSurfacesTest::test_livewire_reviewed_site_cannot_be_written_after_assignment_is_revoked",
+          "status": "passed",
+          "assertions": 3,
+          "source": "backend/tests/Feature/Payments/Opening/FinanceSurfacesTest.php",
+          "run": "b14-office-finance-surfaces-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Opening\\FinanceSurfacesTest::test_opening_source_and_cash_pages_recheck_live_permissions_on_each_request",
+          "status": "passed",
+          "assertions": 6,
+          "source": "backend/tests/Feature/Payments/Opening/FinanceSurfacesTest.php",
+          "run": "b14-office-finance-surfaces-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Refunds\\ApiTest::test_actual_return_approval_reservation_and_partial_cash_confirmation_have_current_resources_and_immutable_replay",
+          "status": "passed",
+          "assertions": 34,
+          "source": "backend/tests/Feature/Payments/Refunds/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Refunds\\ApiTest::test_b15_receipt_and_sale_show_current_partial_payout_without_mutating_original_creation_proof",
+          "status": "passed",
+          "assertions": 13,
+          "source": "backend/tests/Feature/Payments/Refunds/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Refunds\\ApiTest::test_cancel_requires_physical_non_delivery_releases_reservation_once_and_blocks_later_confirmation",
+          "status": "passed",
+          "assertions": 14,
+          "source": "backend/tests/Feature/Payments/Refunds/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Refunds\\ApiTest::test_intervening_real_collection_makes_approval_preview_stale_without_persisting_a_claim_or_decision",
+          "status": "passed",
+          "assertions": 8,
+          "source": "backend/tests/Feature/Payments/Refunds/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Refunds\\ApiTest::test_payments_read_does_not_grant_customer_account_or_cash_details_and_same_customer_at_another_site_cannot_read",
+          "status": "passed",
+          "assertions": 13,
+          "source": "backend/tests/Feature/Payments/Refunds/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Refunds\\ApiTest::test_strict_http_approval_adapter_rejects_path_claims_and_untrusted_facts_without_writes with data set \"forged balance\"",
+          "status": "passed",
+          "assertions": 2,
+          "source": "backend/tests/Feature/Payments/Refunds/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Refunds\\ApiTest::test_strict_http_approval_adapter_rejects_path_claims_and_untrusted_facts_without_writes with data set \"matching path identity\"",
+          "status": "passed",
+          "assertions": 2,
+          "source": "backend/tests/Feature/Payments/Refunds/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Refunds\\ApiTest::test_strict_http_approval_adapter_rejects_path_claims_and_untrusted_facts_without_writes with data set \"number money\"",
+          "status": "passed",
+          "assertions": 2,
+          "source": "backend/tests/Feature/Payments/Refunds/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Refunds\\ApiTest::test_strict_http_approval_adapter_rejects_path_claims_and_untrusted_facts_without_writes with data set \"preview token on preview\"",
+          "status": "passed",
+          "assertions": 2,
+          "source": "backend/tests/Feature/Payments/Refunds/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Refunds\\ApiTest::test_strict_http_approval_adapter_rejects_path_claims_and_untrusted_facts_without_writes with data set \"string schema\"",
+          "status": "passed",
+          "assertions": 2,
+          "source": "backend/tests/Feature/Payments/Refunds/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Refunds\\ApiTest::test_strict_http_approval_adapter_rejects_path_claims_and_untrusted_facts_without_writes with data set \"string version\"",
+          "status": "passed",
+          "assertions": 2,
+          "source": "backend/tests/Feature/Payments/Refunds/ApiTest.php",
+          "run": "b14-office-finance-api-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Refunds\\UiTest::test_livewire_office_approval_creates_an_unpaid_obligation_and_cannot_create_or_confirm_a_payout",
+          "status": "passed",
+          "assertions": 12,
+          "source": "backend/tests/Feature/Payments/Refunds/UiTest.php",
+          "run": "b14-office-finance-office-actions-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Refunds\\UiTest::test_lost_committed_office_approval_response_is_resolved_by_original_key_after_write_revocation",
+          "status": "passed",
+          "assertions": 12,
+          "source": "backend/tests/Feature/Payments/Refunds/UiTest.php",
+          "run": "b14-office-finance-office-actions-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Refunds\\UiTest::test_office_reads_and_approval_pages_render_while_field_payout_pages_are_forbidden_without_writes",
+          "status": "passed",
+          "assertions": 21,
+          "source": "backend/tests/Feature/Payments/Refunds/UiTest.php",
+          "run": "b14-office-finance-office-actions-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Refunds\\UiTest::test_stale_approval_keeps_factual_inputs_and_requires_explicit_fresh_review",
+          "status": "passed",
+          "assertions": 8,
+          "source": "backend/tests/Feature/Payments/Refunds/UiTest.php",
+          "run": "b14-office-finance-office-actions-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Refunds\\UiTest::test_uncertain_unsent_office_approval_keeps_its_original_payload_during_read_only_lookup",
+          "status": "passed",
+          "assertions": 7,
+          "source": "backend/tests/Feature/Payments/Refunds/UiTest.php",
+          "run": "b14-office-finance-office-actions-20261204-junit.xml"
+        }
+      ]
+    },
+    "browser": {
+      "unique_tests": 38,
+      "passed": 38,
+      "assertions": 973,
+      "non_passed": [],
+      "cases": [
+        {
+          "id": "Tests\\Browser\\Core\\B03Test::test_notifications_empty_inbox_and_preferences_save_and_reload_in_real_browser_database",
+          "status": "passed",
+          "assertions": 14,
+          "source": "backend/tests/Browser/Core/B03Test.php",
+          "run": "b14-office-transfers-browser-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Browser\\Core\\B03Test::test_web01_locked_account_cannot_continue_an_existing_browser_session",
+          "status": "passed",
+          "assertions": 5,
+          "source": "backend/tests/Browser/Core/B03Test.php",
+          "run": "b14-office-transfers-browser-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Browser\\Core\\B03Test::test_web01_staff_selects_only_assigned_sites_and_menu_and_direct_urls_enforce_permissions",
+          "status": "passed",
+          "assertions": 32,
+          "source": "backend/tests/Browser/Core/B03Test.php",
+          "run": "b14-office-transfers-browser-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Browser\\Core\\B03Test::test_web02_manager_creates_edits_deactivates_and_rereads_product_on_desktop_and_tablet",
+          "status": "passed",
+          "assertions": 17,
+          "source": "backend/tests/Browser/Core/B03Test.php",
+          "run": "b14-office-transfers-browser-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Browser\\Core\\B03Test::test_web02_staff_confirms_duplicate_phone_and_creates_a_separate_customer_without_merging",
+          "status": "passed",
+          "assertions": 13,
+          "source": "backend/tests/Browser/Core/B03Test.php",
+          "run": "b14-office-transfers-browser-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Browser\\Core\\BootstrapTest::test_user_can_login_view_crm_and_logout_on_desktop_and_tablet",
+          "status": "passed",
+          "assertions": 8,
+          "source": "backend/tests/Browser/Core/BootstrapTest.php",
+          "run": "b14-office-transfers-browser-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Browser\\Core\\CostsReportsInboxTest::test_exhausted_pending_lot_receives_price_and_reports_and_csv_obey_current_rights_on_desktop_and_tablet",
+          "status": "passed",
+          "assertions": 105,
+          "source": "backend/tests/Browser/Core/CostsReportsInboxTest.php",
+          "run": "b14-office-transfers-browser-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Browser\\Core\\NavigationFeedbackTest::test_native_menu_click_shows_feedback_before_response_and_dashboard_before_deferred_report",
+          "status": "passed",
+          "assertions": 14,
+          "source": "backend/tests/Browser/Core/NavigationFeedbackTest.php",
+          "run": "b14-office-transfers-browser-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Browser\\Core\\OfficeWorkflowTest::test_office_approves_submitted_count_but_does_not_edit_actuals_submit_or_close_shift",
+          "status": "passed",
+          "assertions": 19,
+          "source": "backend/tests/Browser/Core/OfficeWorkflowTest.php",
+          "run": "b14-office-count-browser-r3-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Browser\\Core\\OfficeWorkflowTest::test_office_reads_field_sale_without_sale_return_void_or_price_commands_on_desktop_and_mobile",
+          "status": "passed",
+          "assertions": 33,
+          "source": "backend/tests/Browser/Core/OfficeWorkflowTest.php",
+          "run": "b14-office-core-browser-r2-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Browser\\Core\\OpeningAndShiftTest::test_office_manages_period_and_opening_while_shift_opening_stays_on_field_channel",
+          "status": "passed",
+          "assertions": 27,
+          "source": "backend/tests/Browser/Core/OpeningAndShiftTest.php",
+          "run": "b14-office-core-browser-r2-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Browser\\Core\\OpeningAndShiftTest::test_web03_nonzero_opening_is_read_back_as_stock_and_ledger_in_the_browser",
+          "status": "passed",
+          "assertions": 17,
+          "source": "backend/tests/Browser/Core/OpeningAndShiftTest.php",
+          "run": "b14-office-core-browser-r2-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Browser\\Core\\ReceivingTest::test_native_receipt_reader_sees_own_lot_without_supplier_or_cost_fields",
+          "status": "passed",
+          "assertions": 10,
+          "source": "backend/tests/Browser/Core/ReceivingTest.php",
+          "run": "b14-office-core-browser-r2-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Browser\\Core\\ReceivingTest::test_office_plans_receipt_and_reads_actual_goods_received_by_the_field_channel",
+          "status": "passed",
+          "assertions": 34,
+          "source": "backend/tests/Browser/Core/ReceivingTest.php",
+          "run": "b14-office-core-browser-r2-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Browser\\Core\\TransferCompensationsTest::test_office_posts_the_chain_after_field_proofs_and_follows_child_documents_and_the_unchanged_close_report",
+          "status": "passed",
+          "assertions": 28,
+          "source": "backend/tests/Browser/Core/TransferCompensationsTest.php",
+          "run": "b14-office-transfers-browser-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Browser\\Core\\TransferCompensationsTest::test_web07_counting_waits_without_a_half_chain_and_continues_after_count_cancel_without_reconfirming_unchanged_facts",
+          "status": "passed",
+          "assertions": 24,
+          "source": "backend/tests/Browser/Core/TransferCompensationsTest.php",
+          "run": "b14-office-transfers-browser-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Browser\\Core\\TransferCompensationsTest::test_web07_revoked_source_confirmation_waits_until_a_current_source_actor_confirms_again",
+          "status": "passed",
+          "assertions": 26,
+          "source": "backend/tests/Browser/Core/TransferCompensationsTest.php",
+          "run": "b14-office-transfers-browser-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Browser\\Core\\TransferReturnsTest::test_office_closes_a_remainder_after_the_field_source_confirms_it",
+          "status": "passed",
+          "assertions": 13,
+          "source": "backend/tests/Browser/Core/TransferReturnsTest.php",
+          "run": "b14-office-transfers-browser-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Browser\\Core\\TransferReturnsTest::test_office_reads_field_return_receipts_and_rejects_physical_return_routes",
+          "status": "passed",
+          "assertions": 14,
+          "source": "backend/tests/Browser/Core/TransferReturnsTest.php",
+          "run": "b14-office-transfers-browser-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Browser\\Core\\TransfersTest::test_office_browses_transit_totals_and_filters_without_field_operation_links",
+          "status": "passed",
+          "assertions": 15,
+          "source": "backend/tests/Browser/Core/TransfersTest.php",
+          "run": "b14-office-transfers-browser-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Browser\\Core\\TransfersTest::test_office_direct_urls_reject_physical_transfer_forms",
+          "status": "passed",
+          "assertions": 11,
+          "source": "backend/tests/Browser/Core/TransfersTest.php",
+          "run": "b14-office-transfers-browser-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Browser\\Core\\TwoSiteReadBrowsingTest::test_dashboard_and_stock_report_browse_all_assigned_sites_with_page_filters_only",
+          "status": "passed",
+          "assertions": 22,
+          "source": "backend/tests/Browser/Core/TwoSiteReadBrowsingTest.php",
+          "run": "b14-office-core-browser-r2-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Browser\\Payments\\CashCloseTest::test_native_recipient_partial_remittance_lost_response_same_key_lookup_and_verified_non_delivery_cancel",
+          "status": "passed",
+          "assertions": 24,
+          "source": "backend/tests/Browser/Payments/CashCloseTest.php",
+          "run": "b14-office-final-finance-browser-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Browser\\Payments\\CashCloseTest::test_office_returns_and_approves_recorded_count_then_reads_field_close_and_partial_handover",
+          "status": "passed",
+          "assertions": 34,
+          "source": "backend/tests/Browser/Payments/CashCloseTest.php",
+          "run": "b14-office-final-finance-browser-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Browser\\Payments\\CheckoutTest::test_office_reads_checkout_snapshot_and_collection_without_sale_or_collection_controls",
+          "status": "passed",
+          "assertions": 19,
+          "source": "backend/tests/Browser/Payments/CheckoutTest.php",
+          "run": "b14-office-finance-reads-browser-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Browser\\Payments\\CutoverAndCashOpeningTest::test_office_prepares_freezes_reconciles_and_activates_cutover_then_reads_field_cash_opening",
+          "status": "passed",
+          "assertions": 55,
+          "source": "backend/tests/Browser/Payments/CutoverAndCashOpeningTest.php",
+          "run": "b14-office-cutover-browser-r2-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Browser\\Payments\\CutoverAndCashOpeningTest::test_office_reads_zero_cash_opened_in_field_without_creating_more_evidence_or_commands",
+          "status": "passed",
+          "assertions": 19,
+          "source": "backend/tests/Browser/Payments/CutoverAndCashOpeningTest.php",
+          "run": "b14-office-final-finance-browser-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Browser\\Payments\\PaymentsFoundationTest::test_native_explicit_zero_opening_remains_a_document_and_entry_after_reload",
+          "status": "passed",
+          "assertions": 15,
+          "source": "backend/tests/Browser/Payments/PaymentsFoundationTest.php",
+          "run": "b14-office-finance-reads-browser-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Browser\\Payments\\PaymentsFoundationTest::test_native_opening_review_post_reload_and_current_read_only_site_scope",
+          "status": "passed",
+          "assertions": 30,
+          "source": "backend/tests/Browser/Payments/PaymentsFoundationTest.php",
+          "run": "b14-office-finance-reads-browser-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Browser\\Payments\\PaymentsFoundationTest::test_office_browses_cash_source_pagination_and_field_funding_history_without_entry_controls",
+          "status": "passed",
+          "assertions": 17,
+          "source": "backend/tests/Browser/Payments/PaymentsFoundationTest.php",
+          "run": "b14-office-finance-reads-browser-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Browser\\Payments\\RefundsTest::test_native_office_return_approval_leaves_an_unpaid_obligation_and_blocks_field_payout_creation",
+          "status": "passed",
+          "assertions": 44,
+          "source": "backend/tests/Browser/Payments/RefundsTest.php",
+          "run": "b14-office-final-finance-browser-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Browser\\Payments\\RefundsTest::test_office_reads_a_field_created_pending_payout_but_cannot_confirm_or_cancel_the_delivery",
+          "status": "passed",
+          "assertions": 27,
+          "source": "backend/tests/Browser/Payments/RefundsTest.php",
+          "run": "b14-office-final-finance-browser-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Browser\\Payments\\ReportsAndPermissionsTest::test_web12_two_shift_golden_filters_original_effective_source_links_and_same_key_export_after_response_loss",
+          "status": "passed",
+          "assertions": 54,
+          "source": "backend/tests/Browser/Payments/ReportsAndPermissionsTest.php",
+          "run": "b14-office-golden-browser-r2-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Browser\\Payments\\SettlementCorrectionsTest::test_native_closed_source_reconciliation_rejection_and_checkout_customer_lock_are_explicit",
+          "status": "passed",
+          "assertions": 26,
+          "source": "backend/tests/Browser/Payments/SettlementCorrectionsTest.php",
+          "run": "b14-office-finance-approvals-browser-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Browser\\Payments\\SettlementCorrectionsTest::test_native_cn31_full_customer_approval_restores_wrong_debt_and_applies_all_three_hundred_thousand",
+          "status": "passed",
+          "assertions": 26,
+          "source": "backend/tests/Browser/Payments/SettlementCorrectionsTest.php",
+          "run": "b14-office-finance-approvals-browser-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Browser\\Payments\\SettlementCorrectionsTest::test_native_cn32_approval_creates_an_unpaid_obligation_without_a_payout_button",
+          "status": "passed",
+          "assertions": 28,
+          "source": "backend/tests/Browser/Payments/SettlementCorrectionsTest.php",
+          "run": "b14-office-finance-approvals-browser-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Browser\\Payments\\SettlementCorrectionsTest::test_native_lost_create_response_keeps_exact_request_and_stale_preview_preserves_factual_inputs",
+          "status": "passed",
+          "assertions": 25,
+          "source": "backend/tests/Browser/Payments/SettlementCorrectionsTest.php",
+          "run": "b14-office-finance-approvals-browser-20261204-junit.xml"
+        },
+        {
+          "id": "Tests\\Browser\\Payments\\SettlementCorrectionsTest::test_native_partial_customer_approval_shows_multiple_attributions_on_desktop_and_tablet",
+          "status": "passed",
+          "assertions": 29,
+          "source": "backend/tests/Browser/Payments/SettlementCorrectionsTest.php",
+          "run": "b14-office-finance-approvals-browser-20261204-junit.xml"
+        }
+      ]
+    }
+  },
+  "runs": [
+    {
+      "log": "b14-office-finance-boundary-junit.xml",
+      "completed_at_utc": "2026-12-04T05:42:49.150932+00:00",
+      "tests": 5,
+      "passed": 0,
+      "assertions": 0,
+      "non_passed": [
+        {
+          "id": "Tests\\Feature\\Payments\\CashClose\\OfficeChannelTest::test_field_financial_forms_are_forbidden_before_resource_lookup_even_for_a_manager",
+          "status": "error"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\CashClose\\OfficeChannelTest::test_source_and_session_history_remain_readable_but_cannot_review_or_post_field_commands",
+          "status": "error"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\CashClose\\OfficeChannelTest::test_cash_count_approval_and_return_remain_office_actions_and_do_not_post_cash",
+          "status": "error"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\CashClose\\OfficeChannelTest::test_preexisting_signed_count_form_snapshots_cannot_resume_field_decisions",
+          "status": "error"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\CashClose\\OfficeChannelTest::test_preexisting_signed_handover_snapshots_cannot_resume_receipt_or_release",
+          "status": "error"
+        }
+      ]
+    },
+    {
+      "log": "b14-transfer-office-separation-junit.xml",
+      "completed_at_utc": "2026-12-04T05:43:56.693958+00:00",
+      "tests": 20,
+      "passed": 16,
+      "assertions": 204,
+      "non_passed": [
+        {
+          "id": "Tests\\Feature\\Core\\Transfers\\UiTest::test_office_routes_reject_physical_transfer_operations_even_for_an_authorized_manager",
+          "status": "failure"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Transfers\\UiTest::test_physical_command_methods_and_old_signed_livewire_snapshots_cannot_bypass_the_office_boundary",
+          "status": "failure"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferResolutions\\UiTest::test_field_return_routes_commands_and_signed_old_snapshots_are_rejected",
+          "status": "failure"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferCompensations\\UiTest::test_physical_compensation_confirmation_is_field_only_in_routes_commands_and_old_snapshots",
+          "status": "failure"
+        }
+      ]
+    },
+    {
+      "log": "b14-office-core-boundary-20261204-junit.xml",
+      "completed_at_utc": "2026-12-04T05:44:09.042216+00:00",
+      "tests": 88,
+      "passed": 86,
+      "assertions": 946,
+      "non_passed": [
+        {
+          "id": "Tests\\Feature\\Core\\Sales\\DocumentListScopeTest::test_shift_list_filter_is_separate_from_opening_form_and_command_key",
+          "status": "failure"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\StockCounts\\UiTest::test_office_can_approve_return_and_cancel_counts_without_closing_the_shift",
+          "status": "error"
+        }
+      ]
+    },
+    {
+      "log": "b14-office-snapshots-20261204-junit.xml",
+      "completed_at_utc": "2026-12-04T05:45:04.288625+00:00",
+      "tests": 1,
+      "passed": 0,
+      "assertions": 2,
+      "non_passed": [
+        {
+          "id": "Tests\\Feature\\Core\\Sales\\OfficeSnapshotTest::test_signed_preexisting_field_components_are_denied_during_hydration_before_any_method_runs",
+          "status": "failure"
+        }
+      ]
+    },
+    {
+      "log": "b14-office-core-browser-20261204-junit.xml",
+      "completed_at_utc": "2026-12-04T05:45:22.152575+00:00",
+      "tests": 7,
+      "passed": 0,
+      "assertions": 0,
+      "non_passed": [
+        {
+          "id": "Tests\\Browser\\Core\\OfficeWorkflowTest::test_office_reads_field_sale_without_sale_return_void_or_price_commands_on_desktop_and_mobile",
+          "status": "error"
+        },
+        {
+          "id": "Tests\\Browser\\Core\\OfficeWorkflowTest::test_office_approves_submitted_count_but_does_not_edit_actuals_submit_or_close_shift",
+          "status": "error"
+        },
+        {
+          "id": "Tests\\Browser\\Core\\ReceivingTest::test_office_plans_receipt_and_reads_actual_goods_received_by_the_field_channel",
+          "status": "error"
+        },
+        {
+          "id": "Tests\\Browser\\Core\\ReceivingTest::test_native_receipt_reader_sees_own_lot_without_supplier_or_cost_fields",
+          "status": "error"
+        },
+        {
+          "id": "Tests\\Browser\\Core\\OpeningAndShiftTest::test_office_manages_period_and_opening_while_shift_opening_stays_on_field_channel",
+          "status": "error"
+        },
+        {
+          "id": "Tests\\Browser\\Core\\OpeningAndShiftTest::test_web03_nonzero_opening_is_read_back_as_stock_and_ledger_in_the_browser",
+          "status": "error"
+        },
+        {
+          "id": "Tests\\Browser\\Core\\TwoSiteReadBrowsingTest::test_dashboard_and_stock_report_browse_all_assigned_sites_with_page_filters_only",
+          "status": "error"
+        }
+      ]
+    },
+    {
+      "log": "b14-office-snapshots-r2-20261204-junit.xml",
+      "completed_at_utc": "2026-12-04T05:45:36.947624+00:00",
+      "tests": 1,
+      "passed": 0,
+      "assertions": 1,
+      "non_passed": [
+        {
+          "id": "Tests\\Feature\\Core\\Sales\\OfficeSnapshotTest::test_signed_preexisting_field_components_are_denied_during_hydration_before_any_method_runs",
+          "status": "error"
+        }
+      ]
+    },
+    {
+      "log": "b14-transfer-office-separation-final-junit.xml",
+      "completed_at_utc": "2026-12-04T05:45:43.458336+00:00",
+      "tests": 20,
+      "passed": 17,
+      "assertions": 208,
+      "non_passed": [
+        {
+          "id": "Tests\\Feature\\Core\\Transfers\\UiTest::test_physical_command_methods_and_old_signed_livewire_snapshots_cannot_bypass_the_office_boundary",
+          "status": "error"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferResolutions\\UiTest::test_field_return_routes_commands_and_signed_old_snapshots_are_rejected",
+          "status": "error"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\TransferCompensations\\UiTest::test_physical_compensation_confirmation_is_field_only_in_routes_commands_and_old_snapshots",
+          "status": "error"
+        }
+      ]
+    },
+    {
+      "log": "b14-office-core-recheck-20261204-junit.xml",
+      "completed_at_utc": "2026-12-04T05:46:12.554653+00:00",
+      "tests": 11,
+      "passed": 11,
+      "assertions": 116,
+      "non_passed": []
+    },
+    {
+      "log": "b14-office-snapshots-r3-20261204-junit.xml",
+      "completed_at_utc": "2026-12-04T05:46:35.457239+00:00",
+      "tests": 1,
+      "passed": 1,
+      "assertions": 8,
+      "non_passed": []
+    },
+    {
+      "log": "b14-transfer-office-boundary-snapshots-junit.xml",
+      "completed_at_utc": "2026-12-04T05:47:31.443769+00:00",
+      "tests": 3,
+      "passed": 3,
+      "assertions": 96,
+      "non_passed": []
+    },
+    {
+      "log": "b14-office-count-upload-20261204-junit.xml",
+      "completed_at_utc": "2026-12-04T05:47:31.695870+00:00",
+      "tests": 4,
+      "passed": 4,
+      "assertions": 51,
+      "non_passed": []
+    },
+    {
+      "log": "b14-office-core-browser-r2-20261204-junit.xml",
+      "completed_at_utc": "2026-12-04T05:48:24.964010+00:00",
+      "tests": 7,
+      "passed": 6,
+      "assertions": 154,
+      "non_passed": [
+        {
+          "id": "Tests\\Browser\\Core\\OfficeWorkflowTest::test_office_approves_submitted_count_but_does_not_edit_actuals_submit_or_close_shift",
+          "status": "error"
+        }
+      ]
+    },
+    {
+      "log": "b14-office-core-extra-20261204-junit.xml",
+      "completed_at_utc": "2026-12-04T05:48:28.258234+00:00",
+      "tests": 39,
+      "passed": 39,
+      "assertions": 333,
+      "non_passed": []
+    },
+    {
+      "log": "b14-office-count-final-20261204-junit.xml",
+      "completed_at_utc": "2026-12-04T05:49:04.199861+00:00",
+      "tests": 1,
+      "passed": 1,
+      "assertions": 25,
+      "non_passed": []
+    },
+    {
+      "log": "b14-office-count-browser-r3-20261204-junit.xml",
+      "completed_at_utc": "2026-12-04T05:49:13.923305+00:00",
+      "tests": 1,
+      "passed": 1,
+      "assertions": 19,
+      "non_passed": []
+    },
+    {
+      "log": "b14-office-core-cutover-surface-20261204-junit.xml",
+      "completed_at_utc": "2026-12-04T05:49:38.549571+00:00",
+      "tests": 1,
+      "passed": 1,
+      "assertions": 15,
+      "non_passed": []
+    },
+    {
+      "log": "b14-office-transfer-api-20261204-junit.xml",
+      "completed_at_utc": "2026-12-04T05:50:12.370862+00:00",
+      "tests": 35,
+      "passed": 35,
+      "assertions": 609,
+      "non_passed": []
+    },
+    {
+      "log": "b14-office-transfers-browser-20261204-junit.xml",
+      "completed_at_utc": "2026-12-04T05:51:40.826371+00:00",
+      "tests": 15,
+      "passed": 15,
+      "assertions": 339,
+      "non_passed": []
+    },
+    {
+      "log": "b14-office-finance-boundary-r2-20261204-junit.xml",
+      "completed_at_utc": "2026-12-04T05:52:17.193125+00:00",
+      "tests": 5,
+      "passed": 5,
+      "assertions": 62,
+      "non_passed": []
+    },
+    {
+      "log": "b14-office-finance-surfaces-junit.xml",
+      "completed_at_utc": "2026-12-04T05:52:37.487181+00:00",
+      "tests": 22,
+      "passed": 19,
+      "assertions": 258,
+      "non_passed": [
+        {
+          "id": "Tests\\Feature\\Payments\\Checkout\\UiTest::test_office_reads_an_api_collection_receipt_and_cash_history_without_reposting_money",
+          "status": "failure"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\Checkout\\UiTest::test_office_reads_the_immutable_api_checkout_settlement_and_cannot_create_another_sale",
+          "status": "failure"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\CashClose\\UiTest::test_count_history_and_office_approval_preserve_recorded_difference_without_posting_cash",
+          "status": "failure"
+        }
+      ]
+    },
+    {
+      "log": "b14-office-finance-surfaces-recheck-junit.xml",
+      "completed_at_utc": "2026-12-04T05:53:36.345927+00:00",
+      "tests": 10,
+      "passed": 10,
+      "assertions": 174,
+      "non_passed": []
+    },
+    {
+      "log": "b14-office-finance-reads-browser-20261204-junit.xml",
+      "completed_at_utc": "2026-12-04T05:54:15.326542+00:00",
+      "tests": 5,
+      "passed": 4,
+      "assertions": 88,
+      "non_passed": [
+        {
+          "id": "Tests\\Browser\\Payments\\ReportsAndPermissionsTest::test_web12_two_shift_golden_filters_original_effective_source_links_and_same_key_export_after_response_loss",
+          "status": "error"
+        }
+      ]
+    },
+    {
+      "log": "b14-office-finance-api-20261204-junit.xml",
+      "completed_at_utc": "2026-12-04T05:55:41.761171+00:00",
+      "tests": 53,
+      "passed": 53,
+      "assertions": 986,
+      "non_passed": []
+    },
+    {
+      "log": "b14-office-finance-approvals-browser-20261204-junit.xml",
+      "completed_at_utc": "2026-12-04T05:57:45.263198+00:00",
+      "tests": 7,
+      "passed": 6,
+      "assertions": 181,
+      "non_passed": [
+        {
+          "id": "Tests\\Browser\\Payments\\RefundsTest::test_native_office_return_approval_leaves_an_unpaid_obligation_and_blocks_field_payout_creation",
+          "status": "error"
+        }
+      ]
+    },
+    {
+      "log": "b14-office-finance-office-actions-20261204-junit.xml",
+      "completed_at_utc": "2026-12-04T05:57:51.220083+00:00",
+      "tests": 16,
+      "passed": 16,
+      "assertions": 214,
+      "non_passed": []
+    },
+    {
+      "log": "b14-office-final-finance-browser-20261204-junit.xml",
+      "completed_at_utc": "2026-12-04T05:59:34.034574+00:00",
+      "tests": 6,
+      "passed": 5,
+      "assertions": 185,
+      "non_passed": [
+        {
+          "id": "Tests\\Browser\\Payments\\CutoverAndCashOpeningTest::test_office_prepares_freezes_reconciles_and_activates_cutover_then_reads_field_cash_opening",
+          "status": "error"
+        }
+      ]
+    },
+    {
+      "log": "b14-office-cutover-browser-r2-20261204-junit.xml",
+      "completed_at_utc": "2026-12-04T06:00:17.786462+00:00",
+      "tests": 1,
+      "passed": 1,
+      "assertions": 55,
+      "non_passed": []
+    },
+    {
+      "log": "b14-office-golden-browser-r2-20261204-junit.xml",
+      "completed_at_utc": "2026-12-04T06:01:37.178155+00:00",
+      "tests": 1,
+      "passed": 1,
+      "assertions": 54,
+      "non_passed": []
+    }
+  ],
+  "obsolete_test_ids_excluded": [
+    "Tests\\Feature\\Core\\Sales\\DocumentListScopeTest::test_shift_list_filter_is_separate_from_opening_form_and_command_key"
+  ],
+  "static": {
+    "build": "passed; optional fontaine warning matches baseline",
+    "pint_repository": "passed",
+    "phpstan_full_source_errors": 0,
+    "diff_check": "passed",
+    "domain_api_routes_migrations_diff": "empty"
+  },
+  "source_database": {
+    "database": "marketcrm_dev",
+    "host": "localhost",
+    "port": 3306,
+    "mysql": "8.4.13",
+    "canonical_sha256": "58ae3a128a5291ede277d412c0878303b058bb88a0202c0fbb1d911d554b8de0",
+    "matches_latest_verified_backup": true,
+    "changed_tables": [],
+    "backup_created": false,
+    "backup_pruned": false,
+    "existing_backup": "marketcrm_dev-20261204T041138Z.sql"
+  },
+  "flutter": {
+    "completed_checkboxes": 0,
+    "total_checkboxes": 68,
+    "app_implemented": false
+  },
+  "changed_php_source_sha256": {
+    "backend/app/Livewire/CashCounts/Form.php": "feb8ae6f7b935a1acb8b086988b65dcbaa06acf6258dcaf18cb5c086e4309586",
+    "backend/app/Livewire/CashCounts/Show.php": "a5ac6239bce5e8d6eb6eaeb6ee354f56d265cb77f6bf8ceb4c6f210d680c0ae4",
+    "backend/app/Livewire/CashFundMovements/CreateForm.php": "f1e7fbf689b6d12f2e41ad375b4839f3598617e75103f8bc7863915d98a259c2",
+    "backend/app/Livewire/CashFundMovements/DecisionForm.php": "8d4798ed80d64e28b2bca850fe4150216247d19db9dc7181b3b8a85ed95ddbb3",
+    "backend/app/Livewire/CashHandovers/Form.php": "f5df23f81c01aecf72b9613b87f6f6ed77b9f185ac7becad134f01906910d8f8",
+    "backend/app/Livewire/CashHandovers/LineForm.php": "2bd5f1116375cbf1a7a21a4c9e91ce8232d7587062c80f455c68fd2634d6e235",
+    "backend/app/Livewire/CashSessions/Show.php": "00bde5c8bd764435d89f0c5987d7aa0bc1086a2a597f938dc75877d3a80eb940",
+    "backend/app/Livewire/CashSessions/Sources.php": "602f6cac5d67d1a68ef014ca5feb6f60f487403fd2616db892152afd3094360f",
+    "backend/app/Livewire/Concerns/RequiresFieldApp.php": "230df546593af96f1ead172d389e78cf2aa8c4cd5dece03a5bb0241c441abc54",
+    "backend/app/Livewire/DebtCollections/Form.php": "5cb7c3adaf7da784a298f87962b3ece9def0129b818a67f12df25ebf736ac5f5",
+    "backend/app/Livewire/Inventory/Counts/Index.php": "fbc982e68f34d4f8c82f58d68bab5750d799b6097fb3d8ae7a43eaf4404a470a",
+    "backend/app/Livewire/Inventory/Counts/Show.php": "726cf326cf4153cd1d0b20da08706c0fbcacca1413a65d3820bfbfa8d2174bbc",
+    "backend/app/Livewire/Inventory/Documents/Form.php": "d68974e614ee28ffa3bfe3333d411d1b9be6213f67a6825d2f653aad6174af39",
+    "backend/app/Livewire/Inventory/Documents/Index.php": "b3a1de3cd02d4b91ac2fe697495091ef4244bfb302b16e21bf65fae2edcb898c",
+    "backend/app/Livewire/PaymentReceipts/Index.php": "01256d005a42f58b5b58a1ea067535162f19255c586fecda60cd1a180e1f70ac",
+    "backend/app/Livewire/Purchasing/ReceiveForm.php": "4b57d677faabc798a661b9717c3447b76473fca70f78e1f2b280b6556d6735cf",
+    "backend/app/Livewire/RefundPayouts/ConfirmationForm.php": "c8850d32da09e611c5c012feb02600c187638a1b2ea9107e88654928742cf7d1",
+    "backend/app/Livewire/RefundPayouts/IntentForm.php": "3d666ddcc470742d031e1874b29dc0d84b55ea2dbbe301975ec94a954eda2c10",
+    "backend/app/Livewire/Sales/Corrections/SourceForm.php": "f5ebcdbab869cf92230f204de929a2ac798d9a6089608541db0ca4c70798a3d0",
+    "backend/app/Livewire/Sales/Create.php": "67d7ebe69f35a64f81bba9e1711c823a094f522f88501747555dcc5f0972927d",
+    "backend/app/Livewire/Sales/Index.php": "3680426f104ce261b5449982a42ad697f93a4c2dd4fc59bbacf1a6bc46cba694",
+    "backend/app/Livewire/Shifts/Index.php": "502afe2b604188ed179ab17a49f3232f723d24b2d80e0a262c8e94cd2a5e5dca",
+    "backend/app/Livewire/TransferResolutions/Compensations/ConfirmForm.php": "954a0788cc904068822ab7b30b61288940674b19a4e86b42c98e44900f92bf85",
+    "backend/app/Livewire/TransferResolutions/Compensations/Form.php": "77bc79d347a07c09133ea257df8c4af01955fd0e31559dc8d7bb0c84526daf75",
+    "backend/app/Livewire/TransferResolutions/ConfirmForm.php": "9731b59edaf5dc82d345377f676ef3be592aaf240331ad08152269674b883b87",
+    "backend/app/Livewire/TransferResolutions/ReceiveForm.php": "c679171b1b5edd012e376c3842f98d79a8e776fff926d647bf024124b3f2e530",
+    "backend/app/Livewire/TransferResolutions/ReturnForm.php": "05aa19097087fbe666f1bea215505d74e93ed48c6d3d1fec4673890298b1c33a",
+    "backend/app/Livewire/Transfers/CommandForm.php": "e35d976cef7ecc284b09b5df11b9dd80df36d0813baa2870781bb7d765e181ba",
+    "backend/app/Livewire/Transfers/Form.php": "96b575d4db609b1ad60cb477095bf6b9225f97dc899f97cc887505c16114ae3f",
+    "backend/app/Livewire/Transfers/Index.php": "3d839edee4b6bd6a577665dbba542e645969e8b95305d919c732754f95145f78",
+    "backend/app/Support/Crm/OfficeChannel.php": "88c7cf3464616a2485256cc5a30f0a74a4d96ab501a7c331488de8cb9e11bee9",
+    "backend/resources/views/components/crm/navigation.blade.php": "0c360c07fb5ac090fc937fe2053ae42df7438999dcb157c354d019ad8967dcef",
+    "backend/resources/views/errors/403.blade.php": "a9b252b6386cdb90dc828e7daab09baf3a38560ada028d24aa62f82122fe85c1",
+    "backend/resources/views/livewire/cash-counts/shift.blade.php": "1cd1591042dbf06f3812d8a46cd5c7c82e18d671b30a2719eda58c5aaa887885",
+    "backend/resources/views/livewire/cash-counts/show.blade.php": "b02cb50458413d8e706c989657cda316b555975b018aceaeb2fd0499ed564f53",
+    "backend/resources/views/livewire/cash-handovers/show.blade.php": "16400cb5d2736d75732595fa3678a593a08056503c47a8eb7501ad90c90335e6",
+    "backend/resources/views/livewire/cash-sessions/show.blade.php": "59b8ca15b4c2654fc2ea80f4fab2045b94bff12257084ce8ed64657712275b9d",
+    "backend/resources/views/livewire/cash-sessions/sources.blade.php": "6c98732478f0f7f966454d7825da6817a4d88c0da2acfdc735fa6a649f8b130b",
+    "backend/resources/views/livewire/cutovers/show.blade.php": "624f380c58bf09ae147a3c8bec5644ad864c6b7de4fb6a466d2f39191c8d19d7",
+    "backend/resources/views/livewire/inventory/counts/index.blade.php": "05ca6d9995afb5eb30cf37b1dd24254982bddad1de45ce7e09cbe7552491e0a4",
+    "backend/resources/views/livewire/inventory/counts/show.blade.php": "d040be524bb58b3f9e2859fa541aa5cede78aab183b4c3247cbc1b158a41e2d0",
+    "backend/resources/views/livewire/inventory/documents/index.blade.php": "b68d2ca6148e4c401e0819e69586426b491fdd42471bc7dae16577e0ef59f0ca",
+    "backend/resources/views/livewire/payment-receipts/index.blade.php": "93d6b5a83e2c64f9fccddd2f9cf8ff0aa7e3969d7e64c244508f87612eadd104",
+    "backend/resources/views/livewire/purchasing/plans/show.blade.php": "5d169c3425fc1ad2f731fef0bbf9f2b59e78dd4b371da525521d2dea4ba740a7",
+    "backend/resources/views/livewire/refund-obligations/show.blade.php": "93b717e3a03a8e28af547ae04d932027b0ebe42683729829ccd811f7d360e836",
+    "backend/resources/views/livewire/refund-payouts/show.blade.php": "4acc8188fa59f40ff4ef2cc395d0dbc5bad224f7e06974883ca9633f375b1565",
+    "backend/resources/views/livewire/sales/index.blade.php": "abecc7276278d0d5fb514e0b8d245d48269b26ba7b41372742febf47e7082622",
+    "backend/resources/views/livewire/sales/show.blade.php": "d48f3e2366b38a6068fc166527b61c52467784481a2c870e763e81e79d6260d1",
+    "backend/resources/views/livewire/shifts/index.blade.php": "53ac9682fee55c4e7758efe8be07d2072ec5f9ed86b2a3c2e2869072e81be4af",
+    "backend/resources/views/livewire/shifts/show.blade.php": "7576139728a0f11bfa7e4d60ff3ee7c4a06708c710317fbabec66cc5ca88ce1d",
+    "backend/resources/views/livewire/transfer-resolutions/compensations/show.blade.php": "965e8ac6f19447d435a74aeaac04dc63c2afeaa04d33936c7ba6cff8ebc2a327",
+    "backend/resources/views/livewire/transfer-resolutions/show.blade.php": "de4fb23bf4e8a861147aa4e038df15861eb052d680286d9bee86e9486ced28ed",
+    "backend/resources/views/livewire/transfers/index.blade.php": "b518411523cb9909b327064278358412f0a0153827ca53f4eade5e0e1c09def7",
+    "backend/resources/views/livewire/transfers/show.blade.php": "e4f32b441984e0c05939ab61161a76b2a9a95c85a3e7f371937821d3d1f11432",
+    "backend/tests/Browser/Core/OfficeWorkflowTest.php": "6534190fe3c84affcdf261799adc357756932ca10df57680d14cc41766ee3b71",
+    "backend/tests/Browser/Core/OpeningAndShiftTest.php": "62de23d3f57b69edcf179878669ecfcbc8e72d93e0f9f840edebc3dc64aaa5ac",
+    "backend/tests/Browser/Core/ReceivingTest.php": "41846d1a96e1b16c07caddce81d22ed26feda445f90ef336dee2b20b4c7c292f",
+    "backend/tests/Browser/Core/TransferCompensationsTest.php": "097e8424c349e8d7075fd0f12d8dc92b414010ea4f334dcb8b91ad833f6c6f8c",
+    "backend/tests/Browser/Core/TransferReturnsTest.php": "a3d59bc2bc73e5fef228c95f7976701c595ab76c3af431f4370273f7dc323ac8",
+    "backend/tests/Browser/Core/TransfersTest.php": "dce68f7a866daa5f6ec22b18c1bb7559660518fac0d2f8bbca6c60241bec5a90",
+    "backend/tests/Browser/Core/TwoSiteReadBrowsingTest.php": "e5094f10138df20e69a78618e4382c8e45dad7c0e8802f2aa1934c56b3606353",
+    "backend/tests/Browser/Design/FinalUiReviewTest.php": "13cd760f7004ddcdf8ac6f3517be1914b77b37671a9326cd7efbfa9d44989e0d",
+    "backend/tests/Browser/Design/UiReferenceTest.php": "831ad2cd779ff25f63e40de5d927e937ec5817e5886bc23450edcec830958a02",
+    "backend/tests/Browser/Payments/CashCloseTest.php": "e0edb76ef99b279a858e72c80741fe4022d7e56cc876018d88d8391b6967fe86",
+    "backend/tests/Browser/Payments/CheckoutTest.php": "b479439452fc5821b9019a17bcea09ae181cf544cd59f4f48a923a413188dd15",
+    "backend/tests/Browser/Payments/CutoverAndCashOpeningTest.php": "80c56d4d7d8993104003e52f5cf41d84b082f04da3e9e39217ee5999e8d490e6",
+    "backend/tests/Browser/Payments/PaymentsFoundationTest.php": "53de297700e6379d1f7a010000424562a59714a9208523882f6ab1728952b7a3",
+    "backend/tests/Browser/Payments/RefundsTest.php": "cfa0a4d8b4a9237a2c323f61a20d014429e97b10267174e43edd6b0e29925d6e",
+    "backend/tests/Browser/Payments/SettlementCorrectionsTest.php": "9f26d80f87d46531222236bf44bf872038da0a798b1e178b1bf36aa2bc3aafad",
+    "backend/tests/Feature/Core/Inventory/AuthorizedReadSitesTest.php": "b859455f8eebc428f28182eb25ceae36e9a9723faf22bf78acd2fbc13ca2ad5e",
+    "backend/tests/Feature/Core/Payments/CutoverSurfaceTest.php": "bf2cde530cdf7da6bd4a4317771704e6079a26e438bf807887eb421cc240b6ae",
+    "backend/tests/Feature/Core/Purchasing/ReceiptsUiTest.php": "9d4dba3fa0aa96648c31ef601372287af87e22823a374a3429095031c0fb7793",
+    "backend/tests/Feature/Core/SaleReturns/UiTest.php": "4b1c51d957991aa36db41fa912aba41184d3036eaedceb6d512bb9028555d19c",
+    "backend/tests/Feature/Core/Sales/CheckoutFieldsTest.php": "ca53966a6e72bcb378bcf62e4a5f050af551f576296928b5f93490fa839fdb90",
+    "backend/tests/Feature/Core/Sales/DocumentListScopeTest.php": "9742dc1bfe42b5c713b6fddc845fb2be05e5d12e46d2803566ec6af5a9b7b432",
+    "backend/tests/Feature/Core/Sales/OfficeSnapshotTest.php": "43d450f3adaea3d98276308c5c0a471d5378ece70bdfcb498b46cf4437bdc118",
+    "backend/tests/Feature/Core/Sales/UiTest.php": "78179cf152b28709ccbc7ac9d43fadb30b2dd0ff837ae709e0df92e79d4fe086",
+    "backend/tests/Feature/Core/Shifts/ShiftsUiTest.php": "fa8c5620607fe96ec1233b4291c5e28e82c94c32fe2ff5968312858a1efea9b4",
+    "backend/tests/Feature/Core/StockCounts/TransferObservationsTest.php": "158ee0289a9d07522dcbca688fae5536cce020f1cbf229d4ae9156d8ce0afc6b",
+    "backend/tests/Feature/Core/StockCounts/UiTest.php": "ad9b1769592c374292f3e1e36502c1243394a211bc5b71c0ecd589400d6eee42",
+    "backend/tests/Feature/Core/TransferCompensations/UiTest.php": "1c75b87951bbe92c8e89049e66bfef3880814d8060810289ee045a8155302067",
+    "backend/tests/Feature/Core/TransferResolutions/UiTest.php": "b4d8b84dc9fbf8de3aedfb040df03fe3f57383e134b0ea5cac24084881d7d7a7",
+    "backend/tests/Feature/Core/Transfers/UiTest.php": "8f488ff2634e78bdfabc6f9d91d9a2de3889c1925d46155971ed5ddcc0c04b21",
+    "backend/tests/Feature/Payments/CashClose/OfficeChannelTest.php": "00baf9375dce70cdd262ff7394547cebb0570ddc3b7bc93c53f0aa7679715ef8",
+    "backend/tests/Feature/Payments/CashClose/UiTest.php": "cf175521e24e9966516eefa63a589a93afee88dffe7485fc8e20eb21bb939b29",
+    "backend/tests/Feature/Payments/Checkout/UiTest.php": "43cde501c20011ce041079bf68ba74d685a4196fb025f2095c1d0accf0a47d3a",
+    "backend/tests/Feature/Payments/Cutover/UiTest.php": "fa1a2b2837e07d43028dfa438a6c24c968947024e535eafa45afe1440234a1a8",
+    "backend/tests/Feature/Payments/Opening/AllSitesReadTest.php": "0673a3c0361fffae5f39f4917f3c19bd0f184f3bd7f0695c3c9f19797aad830f",
+    "backend/tests/Feature/Payments/Opening/FinanceSurfacesTest.php": "d8f89f326a80b804f4a84aa0a237fe50a8027e6fca9faa9739f7b454dd991500",
+    "backend/tests/Feature/Payments/Refunds/UiTest.php": "40f70f9adea3e5827ed4dab7eccc88b2e798a4269687f36850fb0ba006dcd662"
+  }
+}

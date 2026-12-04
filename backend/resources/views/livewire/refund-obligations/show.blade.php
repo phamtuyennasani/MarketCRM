@@ -5,8 +5,7 @@
 @else
 <flux:button class="crm-wrap-button" :href="route('crm.settlement-corrections.show',$entry['source']['source_id'])" wire:navigate>Yêu cầu sửa đã duyệt</flux:button>
 @endif
- @if($entry['permissions']['pay'] && $entry['available_amount']!=='0')<flux:button class="crm-wrap-button" :href="route('crm.refund-obligations.intent',$entry['id'])" variant="primary" wire:navigate>Lập lần giao tiền</flux:button>
-@endif
+
 </div>
     <dl class="crm-receipt-summary crm-record-details grid gap-4 sm:grid-cols-2 lg:grid-cols-3">@foreach(['approved_amount'=>'Số đã duyệt phải hoàn','paid_amount'=>'Số đã thực chi','remaining_amount'=>'Còn phải hoàn','reserved_amount'=>'Đang dành cho lần chi chờ xác minh','available_amount'=>'Có thể lập lần giao mới'] as $field=>$label)<div class="border-b border-zinc-200 pb-3 dark:border-zinc-800"><dt class="text-sm text-zinc-500">{{ $label }}</dt><dd class="font-mono text-lg" dusk="refund-{{ str_replace('_','-',$field) }}">{{ \App\Support\Display\MoneyFormatter::format($entry[$field]) }} đ</dd></div>
 @endforeach

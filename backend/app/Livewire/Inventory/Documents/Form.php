@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Inventory\Documents;
 
+use App\Livewire\Concerns\RequiresFieldApp;
 use App\Livewire\Inventory\Concerns\HandlesStockCommand;
 use App\Livewire\Inventory\Concerns\UploadsStockImages;
 use App\Models\Shift;
@@ -22,6 +23,7 @@ use Livewire\Component;
 abstract class Form extends Component
 {
     use HandlesStockCommand { resolveStockCommand as private resolveStockState; }
+    use RequiresFieldApp;
     use UploadsStockImages;
 
     protected string $kind = 'waste';

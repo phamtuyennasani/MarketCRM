@@ -13,6 +13,7 @@ use App\Modules\Sales\Actions\PreviewSale;
 use App\Modules\Shifts\Actions\ActivateBusinessPeriod;
 use App\Modules\Shifts\Actions\CreateBusinessPeriod;
 use App\Support\Clock\Clock;
+use App\Support\Crm\OfficeChannel;
 use Facebook\WebDriver\Chrome\ChromeDevToolsDriver;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
@@ -91,7 +92,14 @@ class SettlementCorrectionsTest extends SettlementCorrectionsBrowserTestCase
             $this->viewport($browser, 1440, 900, 'B15-CN32-obligation-unpaid-1440x900');
             $this->assertSame('1000000', CustomerSiteAccount::query()->where('customer_id', $this->wrongCustomer->id)->sole()->balance);
             $this->assertSame('0', CustomerSiteAccount::query()->where('customer_id', $this->correctCustomer->id)->sole()->balance);
-            $this->assertSame('0', DB::table('refund_obligations')->sole()->paid_amount);
+            $obligation = DB::table('refund_obligations')->sole();
+            $this->assertSame('0', $obligation->paid_amount);
+            $browser->visit('/crm/refund-obligations/'.$obligation->id)->waitFor('@refund-obligation-show')
+                ->assertSeeIn('@refund-paid-amount', '0 đ')->assertSeeIn('@refund-remaining-amount', '200.000 đ')
+                ->assertMissing('a[href$="/crm/refund-obligations/'.$obligation->id.'/payout-intents/create"]');
+            $browser->visit('/crm/refund-obligations/'.$obligation->id.'/payout-intents/create')
+                ->waitForText(OfficeChannel::FIELD_APP_MESSAGE)->assertSee(OfficeChannel::FIELD_APP_MESSAGE);
+            $this->assertSame(0, DB::table('refund_payout_intents')->count());
         });
         $this->assertSame('300000', $this->cash->fresh()->posted_balance);
         $this->assertReconciled();

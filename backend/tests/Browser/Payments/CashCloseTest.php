@@ -13,7 +13,12 @@ use App\Modules\Inventory\StockCountCommands;
 use App\Modules\Payments\CashClose\Actions\CreateCashFundMovement;
 use App\Modules\Payments\CashClose\Actions\CreateCashHandover;
 use App\Modules\Payments\CashClose\Actions\PreviewCashFundMovement;
+use App\Modules\Payments\CashClose\Actions\ReceiveCashHandover;
+use App\Modules\Payments\CashClose\Actions\SaveCashCount;
 use App\Modules\Payments\CashClose\Actions\SendCashHandover;
+use App\Modules\Payments\CashClose\Actions\SubmitCashCount;
+use App\Modules\Shifts\Actions\CloseShift;
+use App\Support\Crm\OfficeChannel;
 use Facebook\WebDriver\Chrome\ChromeDevToolsDriver;
 use Facebook\WebDriver\Remote\DriverCommand;
 use Facebook\WebDriver\WebDriverKeys;
@@ -25,7 +30,7 @@ use Tests\Browser\Support\SettlementCorrectionsBrowserTestCase;
 #[Group('crm-b17')]
 class CashCloseTest extends SettlementCorrectionsBrowserTestCase
 {
-    public function test_native_paired_count_difference_close_and_same_keeper_partial_handover(): void
+    public function test_office_returns_and_approves_recorded_count_then_reads_field_close_and_partial_handover(): void
     {
         $shift = Shift::query()->whereKey($this->shiftId)->firstOrFail();
         $begun = app(StockCountCommands::class)->begin($this->actor, 'web-b17-begin', [
@@ -36,42 +41,63 @@ class CashCloseTest extends SettlementCorrectionsBrowserTestCase
         app(StockCountCommands::class)->change($this->actor, $stock->id, 'web-b17-stock-save', ['version' => $stock->version, 'lines' => $lines], 'save');
         app(StockCountCommands::class)->change($this->actor, $stock->id, 'web-b17-stock-submit', ['version' => $stock->fresh()->version], 'submit');
         app(StockCountCommands::class)->change($this->actor, $stock->id, 'web-b17-stock-approve', ['version' => $stock->fresh()->version], 'approve');
-        $this->browse(function (Browser $browser) use ($count): void {
+        app(SaveCashCount::class)->handle($this->actor, 'web-b17-field-count-save', [
+            'cash_count_id' => $count->id, 'expected_version' => $count->version, 'counted_amount' => '290000',
+            'reason' => 'Đã đếm thực tế 290000, thiếu 10000 so với quỹ sổ 300000.']);
+        app(SubmitCashCount::class)->handle($this->actor, 'web-b17-field-count-submit', [
+            'cash_count_id' => $count->id, 'expected_version' => $count->fresh()->version]);
+        $events = $this->cash->events()->count();
+        $this->browse(function (Browser $browser) use ($count, $stock, $shift, $events): void {
             $this->loginAt($browser, $this->actor);
-            $browser->visit('/crm/cash-counts/'.$count->id.'/save');
-            $this->ready($browser, 'cash-count-form');
-            $this->nativeInput($browser, '@cash-count-counted', '290000');
-            $this->nativeInput($browser, '@cash-count-reason', 'Đã đếm thực tế290000, thiếu10000 so với quỹ sổ300000.');
-            $this->reviewAndPost($browser, '@cash-count-review');
-            foreach (['submit', 'approve'] as $verb) {
-                $browser->visit('/crm/cash-counts/'.$count->id.'/'.$verb);
-                $this->ready($browser, 'cash-count-form');
-                $this->reviewAndPost($browser, '@cash-count-review');
-            }
             $browser->visit('/crm/cash-counts/'.$count->id)->waitFor('@cash-count-show')
                 ->assertSeeIn('@cash-count-expected', '300.000 đ')->assertSeeIn('@cash-count-actual', '290.000 đ')
-                ->assertSeeIn('@cash-count-difference', '-10.000 đ');
-            $this->viewport($browser, 1440, 900, 'B17-count-approved-difference-1440x900');
-            $browser->visit('/crm/cash-counts/'.$count->id.'/close');
+                ->assertSeeIn('@cash-count-difference', '-10.000 đ')->assertMissing('a[href$="/save"]');
+            $browser->visit('/crm/cash-counts/'.$count->id.'/return');
+            $this->ready($browser, 'cash-count-form');
+            $this->nativeInput($browser, '[dusk="cash-count-form"] textarea', 'Đối chiếu lại bằng chứng số tiền đã đếm.');
+            $this->reviewAndPost($browser, '@cash-count-review');
+            $this->assertSame('DRAFT', $count->fresh()->status);
+            app(SubmitCashCount::class)->handle($this->actor, 'web-b17-field-count-resubmit', [
+                'cash_count_id' => $count->id, 'expected_version' => $count->fresh()->version]);
+            $browser->visit('/crm/cash-counts/'.$count->id.'/approve');
             $this->ready($browser, 'cash-count-form');
             $this->reviewAndPost($browser, '@cash-count-review');
-            $this->assertSame('POSTED', $count->fresh()->status);
+            $this->assertSame(['APPROVED', '-10000'], [$count->fresh()->status, $count->fresh()->difference_amount]);
             $this->assertSame('300000', $this->cash->fresh()->posted_balance);
+            $this->assertSame($events, $this->cash->events()->count());
+            $browser->visit('/crm/cash-counts/'.$count->id)->waitFor('@cash-count-show')
+                ->assertSeeIn('@cash-count-approver', $this->actor->name);
+            $this->viewport($browser, 1440, 900, 'B17-office-count-approved-difference-1440x900');
+            foreach (['/crm/cash-counts/'.$count->id.'/save', '/crm/cash-counts/'.$count->id.'/submit',
+                '/crm/cash-counts/'.$count->id.'/close'] as $url) {
+                $this->assertFieldUrlForbidden($browser, $url);
+            }
+            $this->assertSame('APPROVED', $count->fresh()->status);
+            $browser->visit('/crm/shifts/'.$shift->id.'/cash-count')->waitFor('@cash-count-show')->assertSeeIn('@cash-count-actual', '290.000 đ');
+            app(CloseShift::class)->handle($this->actor, $shift->id, 'web-b17-field-close', [
+                'version' => $shift->fresh()->version, 'stock_count_id' => $stock->id,
+                'stock_count_version' => $stock->fresh()->version, 'cash_count_id' => $count->id,
+                'cash_count_version' => $count->fresh()->version]);
+            $this->assertSame('POSTED', $count->fresh()->status);
             $created = app(CreateCashHandover::class)->handle($this->actor, 'web-b17-handover-create', [
                 'cash_count_id' => $count->id, 'expected_version' => $count->fresh()->version]);
             app(SendCashHandover::class)->handle($this->actor, 'web-b17-handover-send', ['handover_id' => $created['document_id'], 'expected_version' => 1,
                 'lines' => [['destination_type' => 'NEXT_SHIFT', 'recipient_id' => $this->actor->id, 'amount' => '290000']]]);
             $line = CashHandoverLine::query()->where('handover_id', $created['document_id'])->sole();
-            $browser->visit('/crm/cash-handover-lines/'.$line->id.'/receive');
-            $this->ready($browser, 'cash-handover-line-form');
-            $this->nativeInput($browser, '@cash-handover-line-amount', '200000');
-            $browser->waitForLivewire(fn (Browser $page) => $page->check('@cash-handover-same-keeper'));
-            $this->nativeInput($browser, '@cash-handover-evidence', 'Cùng người giữ đã đếm lại và xác nhận chuyển200000 sang trách nhiệm ca sau.');
-            $this->reviewAndPost($browser, '@cash-handover-line-review');
+            foreach (['/crm/cash-counts/'.$count->id.'/handover/create', '/crm/cash-handovers/'.$created['document_id'].'/save',
+                '/crm/cash-handovers/'.$created['document_id'].'/send', '/crm/cash-handover-lines/'.$line->id.'/receive'] as $url) {
+                $this->assertFieldUrlForbidden($browser, $url);
+            }
+            $this->assertSame('290000', $line->fresh()->outstanding_amount);
+            app(ReceiveCashHandover::class)->handle($this->actor, 'web-b17-field-handover-receive', [
+                'handover_line_id' => $line->id, 'expected_version' => $line->version, 'actual_amount' => '200000',
+                'same_keeper_recount' => true, 'evidence_note' => 'Cùng người giữ đã đếm lại và xác nhận chuyển 200000 sang trách nhiệm ca sau.']);
             $this->assertSame(['200000', '90000'], [$line->fresh()->accepted_amount, $line->fresh()->outstanding_amount]);
             $this->assertSame('200000', CashSource::query()->where('source_kind', 'HANDOVER_RECEIPT')->sole()->confirmed_amount);
-            $browser->visit('/crm/cash-handovers/'.$created['document_id'])->waitFor('@cash-handover-show')->assertSee('Chưa sử dụng');
-            $this->viewport($browser, 768, 1024, 'B17-partial-handover-768x1024');
+            $browser->visit('/crm/cash-handovers/'.$created['document_id'])->waitFor('@cash-handover-show')->assertSee('Chưa sử dụng')
+                ->assertSeeIn('@cash-handover-line-accepted', '200.000 đ')->assertSeeIn('@cash-handover-line-outstanding', '90.000 đ')
+                ->assertMissing('a[href$="/receive"]');
+            $this->viewport($browser, 768, 1024, 'B17-office-partial-handover-history-768x1024');
         });
     }
 
@@ -81,6 +107,8 @@ class CashCloseTest extends SettlementCorrectionsBrowserTestCase
         $movement = $this->createMovement($receiver, '200000', 'web-b17-remittance');
         $this->browse(function (Browser $browser) use ($receiver, $movement): void {
             $this->loginAt($browser, $receiver);
+            $this->assertFieldUrlForbidden($browser, '/crm/cash-sessions/'.$this->cash->id.'/fund-movements/create');
+            $this->assertSame('300000', $this->cash->fresh()->posted_balance);
             $browser->visit('/crm/cash-fund-movements/'.$movement->id.'/confirm');
             $this->ready($browser, 'cash-remittance-decision');
             $browser->assertSeeIn('@cash-remittance-decision-giver', $this->actor->name)
@@ -127,6 +155,11 @@ class CashCloseTest extends SettlementCorrectionsBrowserTestCase
         });
     }
 
+    private function assertFieldUrlForbidden(Browser $browser, string $url): void
+    {
+        $browser->visit($url)->waitFor('[data-error-page="403"]')->assertSee(OfficeChannel::FIELD_APP_MESSAGE);
+    }
+
     private function createMovement(User $receiver, string $amount, string $key): CashFundMovement
     {
         $input = ['schema' => 1, 'site_id' => $this->site->id, 'cash_session_id' => $this->cash->id,
@@ -151,7 +184,7 @@ class CashCloseTest extends SettlementCorrectionsBrowserTestCase
     private function nativeInput(Browser $browser, string $selector, string $value): void
     {
         $this->nativeClick($browser, $selector);
-        $css = json_encode('[dusk="'.substr($selector, 1).'"]', JSON_THROW_ON_ERROR);
+        $css = json_encode(str_starts_with($selector, '@') ? '[dusk="'.substr($selector, 1).'"]' : $selector, JSON_THROW_ON_ERROR);
         $browser->waitUntil('document.activeElement === document.querySelector('.$css.')');
         $platform = strtolower((string) $browser->driver->getCapabilities()->getCapability('platformName'));
         // Element SendKeys can return without any keyboard event in pinned CfT
@@ -175,8 +208,7 @@ class CashCloseTest extends SettlementCorrectionsBrowserTestCase
         ]]);
         $browser->assertInputValue($selector, $value);
         if (getenv('DUSK_INPUT_DIAGNOSTICS')) {
-            $target = json_encode(substr($selector, 1), JSON_THROW_ON_ERROR);
-            $this->assertTrue($browser->script('return window.__crmInputDiagnostics().events.some(e => e.kind === "event" && e.type === "input" && e.trusted && e.target?.dusk === '.$target.');')[0]);
+            $this->assertTrue($browser->script('const diagnostic = window.__crmInputDiagnostics(); return diagnostic.events.some(e => e.kind === "event" && e.type === "input" && e.trusted && e.target?.node === diagnostic.active?.node);')[0]);
         }
     }
 

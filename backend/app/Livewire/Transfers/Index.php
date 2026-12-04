@@ -51,7 +51,6 @@ class Index extends Component
         abort_if($sites->isEmpty(), 403);
         $site = $this->filterSiteId !== '' ? $sites->firstWhere('id', $this->filterSiteId) : null;
         abort_if($this->filterSiteId !== '' && $site === null, 403);
-        $creationSites = $access->siteAccess($actor)->sitesWith(['transfers.view', 'transfers.create', 'stock.view']);
         $page = PageParameters::fromArray(['page' => $this->getPage(), 'per_page' => 20]);
         $result = ['data' => [], 'total' => 0];
         $filterError = '';
@@ -79,7 +78,7 @@ class Index extends Component
         }
 
         return view('livewire.transfers.index', ['discrepancies' => $this->discrepancies, 'selectedSite' => $site, 'sites' => $sites, 'filterError' => $filterError,
-            'canCreate' => $creationSites->isNotEmpty(),
+            'canCreate' => false,
             'records' => new LengthAwarePaginator($result['data'], $result['total'], $page->perPage, $page->page, ['path' => request()->url()])])->layout('layouts::app');
     }
 }

@@ -11,6 +11,7 @@ Mọi đường dẫn trong prompt đều tương đối từ thư mục gốc r
 
 Yêu cầu bắt buộc: LÀM TOÀN BỘ CRM TRƯỚC, SAU ĐÓ MỚI LÀM APP.
 CRM bao gồm cả kho/bán/điều chuyển/giá và tiền/công nợ/thu chi/bàn giao/báo cáo.
+Phân luồng bắt buộc: đọc docs/crm-office-workflow.md trước đặc tả UI. CRM chỉ quản lý, tra cứu tổng và phê duyệt tại văn phòng; lệnh bán hàng và vận hành thực tế tại sạp qua Flutter/API. Backend/API vẫn triển khai đủ nghiệp vụ, không tái tạo tác nghiệp tại sạp trên Livewire theo các mô tả lịch sử.
 
 Đọc:
 0. Agent.md — quy định làm việc, tự backup database, commit và push sau mỗi hạng mục lớn hoàn thành.

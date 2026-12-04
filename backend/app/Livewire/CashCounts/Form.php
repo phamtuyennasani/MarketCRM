@@ -12,6 +12,7 @@ use App\Modules\Payments\CashClose\Actions\SubmitCashCount;
 use App\Modules\Payments\CashClose\Data\CashCloseInput;
 use App\Modules\Payments\CashClose\Queries\CashCloseQuery;
 use App\Modules\Shifts\Actions\CloseShift;
+use App\Support\Crm\OfficeChannel;
 use App\Support\Errors\DomainError;
 use Illuminate\Contracts\View\View;
 use Livewire\Attributes\Locked;
@@ -33,9 +34,9 @@ class Form extends CashCommandForm
 
     public function mount(string $count, string $decision = 'save'): void
     {
-        abort_unless(in_array($decision, ['save', 'submit', 'approve', 'return', 'close'], true), 404);
         $this->countId = $count;
         $this->decision = $decision;
+        $this->assertOfficeDecision();
         $this->source = $this->readContext();
         $this->siteId = $this->source['site_id'];
         $this->expectedVersion = $this->source['version'];
@@ -45,20 +46,24 @@ class Form extends CashCommandForm
 
     public function addDenomination(): void
     {
-        abort_if($this->pending, 409);
-        $this->assertReadAccess();
-        abort_if(count($this->form['denominations']) >= 30, 422);
-        $this->form['denominations'][] = ['denomination' => '', 'pieces' => ''];
-        $this->confirmedInput = $this->preview = [];
+        OfficeChannel::fieldOnly();
     }
 
     public function removeDenomination(int $index): void
     {
-        abort_if($this->pending, 409);
-        $this->assertReadAccess();
-        unset($this->form['denominations'][$index]);
-        $this->form['denominations'] = array_values($this->form['denominations']);
-        $this->confirmedInput = $this->preview = [];
+        OfficeChannel::fieldOnly();
+    }
+
+    public function hydrate(): void
+    {
+        $this->assertOfficeDecision();
+    }
+
+    private function assertOfficeDecision(): void
+    {
+        if (! in_array($this->decision ?? '', ['approve', 'return'], true)) {
+            OfficeChannel::fieldOnly();
+        }
     }
 
     public function refreshSource(): void
@@ -77,6 +82,8 @@ class Form extends CashCommandForm
 
     protected function readContext(): array
     {
+        $this->assertOfficeDecision();
+
         return app(CashCloseQuery::class)->count(auth()->user(), $this->countId);
     }
 
@@ -107,6 +114,7 @@ class Form extends CashCommandForm
 
     protected function execute(string $key, array $input): array
     {
+        $this->assertOfficeDecision();
         if ($this->decision === 'close') {
             return app(CloseShift::class)->handle(auth()->user(), $this->source['shift_id'], $key, $input);
         }

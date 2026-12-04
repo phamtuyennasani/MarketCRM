@@ -16,6 +16,7 @@ use App\Modules\Transfers\Queries\TransferCompensationQuery;
 use App\Modules\Transfers\Queries\TransferQuery;
 use App\Modules\Transfers\Services\TransferCompensationFacts;
 use App\Support\Commands\RequestResultLookup;
+use App\Support\Crm\OfficeChannel;
 use App\Support\Errors\DomainError;
 use App\Support\Errors\RequestInProgress;
 use App\Support\Http\FormSiteSelection;
@@ -31,6 +32,18 @@ use Throwable;
 class Form extends Component
 {
     protected string $kind = 'CREATE';
+
+    public function boot(): void
+    {
+        $this->assertOfficeChannel();
+    }
+
+    private function assertOfficeChannel(): void
+    {
+        if ($this->kind === 'CONFIRM') {
+            OfficeChannel::fieldOnly();
+        }
+    }
 
     #[Locked]
     public string $transferId;
@@ -76,6 +89,7 @@ class Form extends Component
 
     public function mount(string $transfer, ?string $compensation = null, ?string $site_id = null): void
     {
+        $this->assertOfficeChannel();
         abort_unless(($this->kind === 'CREATE') === ($compensation === null), 404);
         $this->transferId = $transfer;
         $this->compensationId = $compensation;
@@ -145,6 +159,7 @@ class Form extends Component
 
     public function updated(string $property): void
     {
+        $this->assertOfficeChannel();
         abort_if($this->pending, 409, 'Cần tra kết quả hoặc thử lại cùng yêu cầu trước khi sửa.');
         if (str_starts_with($property, 'form.')) {
             $this->reviewedInput = [];
@@ -157,6 +172,7 @@ class Form extends Component
 
     public function refreshSource(): void
     {
+        $this->assertOfficeChannel();
         abort_if($this->pending, 409, 'Giữ nguyên yêu cầu đang chờ kết quả.');
         $this->authorizeContext();
         $this->readContext($this->read());
@@ -168,6 +184,7 @@ class Form extends Component
 
     public function review(): void
     {
+        $this->assertOfficeChannel();
         abort_if($this->pending, 409, 'Giữ nguyên yêu cầu đang chờ kết quả.');
         $this->failure = '';
         $this->resetValidation();
@@ -217,6 +234,7 @@ class Form extends Component
 
     public function post(): void
     {
+        $this->assertOfficeChannel();
         abort_unless($this->reviewedInput !== [] && ! $this->needsReview, 422, 'Cần kiểm tra nội dung trước khi xác nhận.');
         if (! $this->pending) {
             try {
@@ -255,6 +273,7 @@ class Form extends Component
 
     public function retry(): void
     {
+        $this->assertOfficeChannel();
         abort_unless($this->reviewedInput !== [] && ! $this->needsReview, 422, 'Không có nội dung đã xác nhận để thử lại.');
         $this->pending = true;
         $this->post();
@@ -262,6 +281,7 @@ class Form extends Component
 
     public function lookupResult(): void
     {
+        $this->assertOfficeChannel();
         abort_unless($this->reviewedInput !== [], 422, 'Chưa có yêu cầu đã xác nhận.');
         $this->pending = true;
         try {
@@ -329,6 +349,7 @@ class Form extends Component
 
     public function render(): View
     {
+        $this->assertOfficeChannel();
         $context = $this->read();
         $sourceSide = $this->siteId === $context['transfer']['source_site_id'];
         $canWrite = $this->siteId !== '' && match ($this->kind) {

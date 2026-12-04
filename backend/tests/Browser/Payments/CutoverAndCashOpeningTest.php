@@ -11,8 +11,10 @@ use App\Models\Customer;
 use App\Models\CustomerSiteAccount;
 use App\Models\OpeningReceivable;
 use App\Models\ReceivableCutoverBatch;
-use App\Models\Site;
 use App\Models\User;
+use App\Modules\Cash\Actions\ConfirmCashSource;
+use App\Modules\Shifts\Actions\OpenShift;
+use App\Support\Crm\OfficeChannel;
 use Facebook\WebDriver\Chrome\ChromeDevToolsDriver;
 use Facebook\WebDriver\Chrome\ChromeOptions;
 use Facebook\WebDriver\Remote\DesiredCapabilities;
@@ -27,7 +29,7 @@ use PHPUnit\Framework\Attributes\BeforeClass;
 use PHPUnit\Framework\Attributes\Group;
 use Tests\Feature\Payments\Cutover\CutoverApiTestCase;
 
-/** Real public cutover and opening; keyboard/pointer inputs are trusted native WebDriver actions. */
+/** Public office cutover/opening debt; physical cash admission is recorded through domain fixtures. */
 #[Group('crm-b19')]
 class CutoverAndCashOpeningTest extends CutoverApiTestCase
 {
@@ -93,7 +95,7 @@ class CutoverAndCashOpeningTest extends CutoverApiTestCase
         parent::tearDown();
     }
 
-    public function test_actual_prepare_freeze_zero_and_positive_opening_activate_and_public_cash_open(): void
+    public function test_office_prepares_freezes_reconciles_and_activates_cutover_then_reads_field_cash_opening(): void
     {
         $this->stock();
         $this->closeLegacy();
@@ -102,9 +104,6 @@ class CutoverAndCashOpeningTest extends CutoverApiTestCase
         $untouched = Customer::factory()->create(['code' => 'B19-UNCONFIRMED', 'name' => 'Khách chưa đối chiếu']);
         $giver = User::factory()->create(['name' => 'Người giao tiền B19']);
         $giver->sites()->attach($this->site);
-        $other = Site::factory()->create(['code' => 'B19-OTHER', 'name' => 'Điểm riêng chưa chuyển sổ']);
-        $this->actor->sites()->attach($other);
-        $this->saveHandoff($other, $giver);
         $this->browse(function (Browser $browser) use ($period, $positive, $untouched, $giver): void {
             $this->login($browser);
             $browser->visit('/crm/receivable-cutovers/prepare?site_id='.$this->site->id);
@@ -141,89 +140,70 @@ class CutoverAndCashOpeningTest extends CutoverApiTestCase
             $browser->waitForLivewire(fn (Browser $page) => $page->click('@cutover-review'));
             $this->postReviewed($browser);
             $browser->click('@cutover-result-link')->waitFor('@cutover-active')->assertSeeIn('@cutover-state', 'Đã kích hoạt');
-            $browser->visit('/crm/cash-sources?site_id='.$this->site->id);
-            $this->ready($browser, 'cash-sources');
-            $this->nativeInput($browser, '[name="form.code"]', 'B19-NATIVE-FUNDING');
-            $this->nativeInput($browser, '[name="form.confirmed_amount"]', '250000', '250.000');
-            $this->select($browser, '[name="form.giver_id"]', $giver->id);
-            $this->nativeInput($browser, '[name="form.evidence_note"]', 'Tôi đã thực nhận đủ 250000 đồng tiền mặt từ người giao.');
-            $browser->waitForLivewire(fn (Browser $page) => $page->click('[dusk="cash-sources"] button[type="submit"]'));
-            $this->postReviewed($browser);
-            $source = CashSource::query()->where('code', 'B19-NATIVE-FUNDING')->sole();
-            $browser->visit('/crm/shifts');
-            $this->ready($browser, 'shifts-index');
-            $browser->waitForLivewire(fn (Browser $page) => $page->click('@shift-open'));
-            $this->ready($browser, 'shift-form');
-            $browser->waitForLivewire(function (Browser $page): void {
-                $page->select('@shift-site', $this->site->id)->assertSelected('@shift-site', $this->site->id)
-                    ->keys('@shift-site', '{escape}', '{tab}');
-            });
-            $this->ready($browser, 'shift-cash-opening');
-            $browser->assertSeeIn('@shift-opening-mode', 'Kho và tiền')->assertSee('B19-NATIVE-FUNDING');
-            $this->nativeInput($browser, '[dusk="shift-opening-amount"]', '250000');
-            $browser->check('@shift-source-'.$source->id);
-            $browser->waitForLivewire(fn (Browser $page) => $page->click('@shift-save'));
-            $browser->assertSeeIn('@shift-opening-reviewed-amount', '250.000 đ')->assertSee('B19-NATIVE-FUNDING');
-            $this->viewport($browser, 768, 1024, 'B19-public-cash-review-768x1024');
-            $this->postReviewed($browser);
+            $browser->assertSeeIn('@cutover-open-shift-link', 'Xem danh sách ca')->assertSee('Mở ca trên ứng dụng Flutter.');
+            $browser->click('@cutover-open-shift-link')->waitFor('@shifts-index')->assertMissing('@shift-open');
+            config(['payments.enabled' => true]);
+            $source = app(ConfirmCashSource::class)->handle($this->actor, 'b19-field-funding', [
+                'site_id' => $this->site->id, 'code' => 'B19-FIELD-FUNDING', 'confirmed_amount' => '250000',
+                'giver_id' => $giver->id, 'receiver_id' => $this->actor->id,
+                'evidence_note' => 'Tôi đã thực nhận đủ 250000 đồng tiền mặt từ người giao tại sạp.']);
+            app(OpenShift::class)->handle($this->actor, 'b19-field-cash-open', [
+                'site_id' => $this->site->id, 'business_period_id' => $period,
+                'opening' => ['opening_amount' => '250000', 'cash_source_ids' => [$source['document_id']]]]);
             $cash = CashSession::query()->sole();
             $this->assertSame('250000', $cash->opening_amount);
-            $this->assertSame(1, CashSourceUse::query()->where('cash_source_id', $source->id)->count());
+            $this->assertSame(1, CashSourceUse::query()->where('cash_source_id', $source['document_id'])->count());
+            $browser->visit('/crm/cash-sources?site_id='.$this->site->id)->waitFor('@cash-sources')
+                ->assertSee('B19-FIELD-FUNDING')->assertSee('250.000')->assertSee('Đã dùng vào quỹ')
+                ->assertMissing('input[name="form.code"]');
             $browser->visit('/crm/shifts/'.$cash->shift_id)->waitFor('@shift-cash-session')
                 ->assertSeeIn('@shift-cash-session', '250.000 đ')->assertSeeIn('@shift-cash-session', 'Phiên ca 1 · phiên quỹ 1');
-            $this->viewport($browser, 1440, 900, 'B19-public-cash-opened-1440x900');
+            $this->viewport($browser, 1440, 900, 'B19-office-field-cash-history-1440x900');
             $browser->refresh()->waitFor('@shift-cash-session')->assertSeeIn('@shift-cash-session', '250.000 đ');
+            $browser->visit('/crm/shifts/'.$cash->shift_id.'/cash-count')->waitFor('@shift-cash-count')
+                ->assertSee('Bắt đầu kiểm kê và nhập thực đếm trên ứng dụng Flutter.')->assertMissing('button[wire\\:click="begin"]');
+            $this->assertFieldUrlForbidden($browser, '/crm/cash-sessions/'.$cash->id.'/fund-movements/create');
+            $this->assertSame(1, CashSession::count());
+            $this->assertSame(1, CashSourceUse::count());
         });
         $this->assertSame(0, Artisan::call('crm:reconcile-cash'));
         $this->assertSame(0, Artisan::call('crm:reconcile-receivables'));
     }
 
-    public function test_public_zero_cash_open_lost_response_keeps_exact_key_and_payload_for_read_only_lookup(): void
+    public function test_office_reads_zero_cash_opened_in_field_without_creating_more_evidence_or_commands(): void
     {
-        $this->actualActivatedPeriod();
-        $this->browse(function (Browser $browser): void {
+        $period = $this->actualActivatedPeriod();
+        app(OpenShift::class)->handle($this->actor, 'b19-field-zero-open', [
+            'site_id' => $this->site->id, 'business_period_id' => $period,
+            'opening' => ['opening_amount' => '0', 'cash_source_ids' => []]]);
+        $cash = CashSession::query()->sole();
+        $source = CashSource::query()->sole();
+        $this->assertSame('ZERO_OPENING_COUNT', $source->source_kind);
+        $this->assertSame($cash->shift_id, $source->intended_shift_id);
+        $this->browse(function (Browser $browser) use ($cash): void {
             $this->login($browser);
-            $browser->visit('/crm/shifts');
-            $this->ready($browser, 'shifts-index');
-            $browser->waitForLivewire(fn (Browser $page) => $page->click('@shift-open'));
-            $this->nativeInput($browser, '[dusk="shift-opening-amount"]', '0');
-            $browser->waitForLivewire(fn (Browser $page) => $page->click('@shift-save'));
-            $browser->assertSee('Xác nhận đã kiểm đếm tiền đầu ca bằng 0.');
-            $before = $this->commandState($browser);
-            $browser->script(<<<'JS'
-                const original = window.fetch.bind(window);
-                window.__b19Lost = null;
-                window.fetch = async (input, options) => {
-                    let request;
-                    try { request = JSON.parse(options?.body ?? '{}'); } catch {}
-                    if (!request?.components?.some(c => c.calls?.some(call => call.method === 'post'))) return original(input, options);
-                    window.fetch = original;
-                    const response = await original(input, options);
-                    const body = await response.clone().text();
-                    window.__b19Lost = {status: response.status, received: body.length > 0};
-                    throw new TypeError('Injected loss after public cash opening committed.');
-                };
-                JS);
-            $browser->click('@financial-command-confirm')->waitUntil('window.__b19Lost?.status === 200 && window.__b19Lost.received');
-            $this->assertSame($before, $this->commandState($browser));
-            $this->assertSame(1, CashSession::count());
-            $this->assertSame(1, CashSourceUse::count());
-            $source = CashSource::query()->sole();
-            $this->assertSame('ZERO_OPENING_COUNT', $source->source_kind);
-            $cash = CashSession::query()->sole();
-            $this->assertSame($cash->shift_id, $source->intended_shift_id);
             $digest = $this->adapterDigest();
             unset($digest['sessions']);
-            $this->viewport($browser, 768, 1024, 'B19-zero-open-response-lost-768x1024');
-            $browser->waitForLivewire(fn (Browser $page) => $page->click('@financial-command-lookup'))->assertSee('Đã mở ca.');
-            $state = $this->commandState($browser);
-            $this->assertSame($before['requestKey'], $state['requestKey']);
-            $this->assertSame([], $state['confirmedInput']);
+            $browser->visit('/crm/shifts')->waitFor('@shifts-index')->assertMissing('@shift-open')->assertMissing('@shift-form')
+                ->assertSee('Mở và chốt ca tại điểm bán được thực hiện trên ứng dụng Flutter.');
+            $browser->visit('/crm/shifts/'.$cash->shift_id)->waitFor('@shift-cash-session')->assertSeeIn('@shift-cash-session', '0 đ');
+            $this->viewport($browser, 768, 1024, 'B19-office-zero-cash-history-768x1024');
+            $browser->visit('/crm/cash-sessions/'.$cash->id)->waitFor('@cash-session-show')->assertSee('0 đ')
+                ->assertMissing('select[name="form.cash_source_id"]');
+            $browser->visit('/crm/shifts/'.$cash->shift_id.'/cash-count')->waitFor('@shift-cash-count')
+                ->assertSee('Bắt đầu kiểm kê và nhập thực đếm trên ứng dụng Flutter.')->assertMissing('button[wire\\:click="begin"]');
+            $this->assertFieldUrlForbidden($browser, '/crm/cash-sessions/'.$cash->id.'/fund-movements/create');
             $after = $this->adapterDigest();
             unset($after['sessions']);
             $this->assertSame($digest, $after);
-            $browser->visit('/crm/shifts/'.$cash->shift_id)->waitFor('@shift-cash-session')->assertSeeIn('@shift-cash-session', '0 đ');
         });
+        $this->assertSame(1, CashSession::count());
+        $this->assertSame(1, CashSourceUse::count());
+    }
+
+    private function assertFieldUrlForbidden(Browser $browser, string $url): void
+    {
+        $browser->visit($url)->waitFor('[data-error-page="403"]')->assertSee(OfficeChannel::FIELD_APP_MESSAGE);
     }
 
     private function login(Browser $browser): void
@@ -239,30 +219,6 @@ class CutoverAndCashOpeningTest extends CutoverApiTestCase
     private function postReviewed(Browser $browser): void
     {
         $browser->waitForLivewire(fn (Browser $page) => $page->click('@financial-command-confirm'))->waitForText('Đã ghi nhận thành công.');
-    }
-
-    /** @return array<string,mixed> */
-    private function commandState(Browser $browser): array
-    {
-        return $browser->script(<<<'JS'
-            const component = window.Livewire.find(document.querySelector('[dusk="shifts-index"]').getAttribute('wire:id'));
-            return {requestKey: component.requestKey, confirmedInput: component.confirmedInput};
-            JS)[0];
-    }
-
-    private function saveHandoff(Site $other, User $giver): void
-    {
-        $directory = base_path('../.runtime/b19-native-handoff');
-        if (! is_dir($directory)) {
-            mkdir($directory, 0700, true);
-        }
-        $file = $directory.'/fixture.json';
-        file_put_contents($file, json_encode(['base_url' => config('app.url'), 'payments_enabled_http' => true,
-            'site_ids' => [$this->site->id, $other->id], 'users' => [['role' => 'manager', 'id' => $this->actor->id, 'email' => $this->actor->email, 'password' => 'password'],
-                ['role' => 'physical_giver', 'id' => $giver->id, 'email' => $giver->email, 'password' => 'password']],
-            'entrypoint' => self::class.'::test_actual_prepare_freeze_zero_and_positive_opening_activate_and_public_cash_open',
-            'ephemeral' => true], JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR));
-        chmod($file, 0600);
     }
 
     private function ready(Browser $browser, string $dusk): void

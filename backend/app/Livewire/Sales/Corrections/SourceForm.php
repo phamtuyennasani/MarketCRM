@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Sales\Corrections;
 
+use App\Livewire\Concerns\RequiresFieldApp;
 use App\Models\Reason;
 use App\Modules\Identity\Access;
 use App\Modules\Sales\Actions\AdjustSalePrice;
@@ -22,6 +23,8 @@ use Throwable;
 
 abstract class SourceForm extends Component
 {
+    use RequiresFieldApp;
+
     protected string $kind = 'RETURN';
 
     #[Locked]

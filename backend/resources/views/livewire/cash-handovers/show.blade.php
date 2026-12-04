@@ -3,13 +3,6 @@
     @if(isset($entry['counted_amount']))
     <p dusk="cash-handover-counted">Số thực đếm đã chốt: {{ \App\Support\Display\MoneyFormatter::currency($entry['counted_amount']) }}</p><a class="crm-document-reference underline" href="{{ route('crm.cash-counts.show',$entry['source_cash_count_id']) }}" wire:navigate>Biên bản kiểm đếm nguồn</a>
     @endif
-    <div class="flex flex-wrap gap-3">
-    @foreach(['save'=>'Sửa phân bổ nháp','send'=>'Đối chiếu và gửi phân bổ'] as $verb=>$label)
-        @if($entry['permissions'][$verb])
-        <flux:button class="crm-wrap-button" :href="route('crm.cash-handovers.form',[$entry['id'],$verb])" wire:navigate>{{ $label }}</flux:button>
-        @endif
-    @endforeach
-    </div>
     <section class="space-y-4"><h2 class="text-lg font-semibold">Các phần giao nhận</h2>
     @forelse($entry['lines'] as $line)
     <article class="crm-section space-y-3" dusk="cash-handover-line"><h3 class="font-semibold">Phần {{ $line['line_no'] }} · {{ \App\Livewire\Reports\Payments\ReportDisplay::label($line['destination_type']) }} · {{ \App\Livewire\Reports\Payments\ReportDisplay::label($line['status']) }}</h3>
@@ -18,7 +11,7 @@
         @endif
         <dl class="grid gap-3 sm:grid-cols-3"><div><dt>Người giao</dt><dd>@include('livewire.cash.actor',['id'=>$line['giver_id']])</dd></div><div><dt>Người nhận / giữ</dt><dd>@include('livewire.cash.actor',['id'=>$line['recipient_id']])</dd></div><div><dt>Dự kiến giao</dt><dd>{{ \App\Support\Display\MoneyFormatter::currency($line['amount_sent']) }}</dd></div><div><dt>Thực nhận</dt><dd dusk="cash-handover-line-accepted">{{ \App\Support\Display\MoneyFormatter::currency($line['accepted_amount']) }}</dd></div><div><dt>Đã giải trình trách nhiệm</dt><dd>{{ \App\Support\Display\MoneyFormatter::currency($line['documented_amount']) }}</dd></div><div><dt>Còn trách nhiệm</dt><dd dusk="cash-handover-line-outstanding">{{ \App\Support\Display\MoneyFormatter::currency($line['outstanding_amount']) }}</dd></div></dl>
         <div class="flex flex-wrap gap-3">
-        @foreach(['receive'=>'Tôi xác nhận thực nhận','dispute'=>'Báo thiếu / tranh chấp','release'=>'Giao tiếp phần còn giữ','resolve'=>'Xử lý trách nhiệm'] as $verb=>$label)
+        @foreach(['resolve'=>'Xử lý trách nhiệm'] as $verb=>$label)
             @if($line['permissions'][$verb])
             <flux:button class="crm-wrap-button" :href="route('crm.cash-handovers.line',[$line['id'],$verb])" wire:navigate>{{ $label }}</flux:button>
             @endif

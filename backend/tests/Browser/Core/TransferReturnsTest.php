@@ -5,23 +5,24 @@ namespace Tests\Browser\Core;
 use App\Models\Role;
 use App\Models\Shift;
 use App\Models\Site;
-use App\Models\StockBalance;
 use App\Models\StockEvent;
 use App\Models\Transfer;
 use App\Models\TransferDiscrepancy;
 use App\Models\TransferResolution;
 use App\Models\TransferReturnClosure;
 use App\Models\TransferReturnConfirmation;
-use App\Models\TransferReturnReceipt;
 use App\Models\User;
 use App\Modules\Inventory\Actions\PostOpeningBalance;
 use App\Modules\Inventory\Actions\SaveOpeningBalance;
 use App\Modules\Shifts\Actions\OpenShift;
+use App\Modules\Transfers\Actions\ConfirmTransferReturnRemainder;
 use App\Modules\Transfers\Actions\CreateTransfer;
+use App\Modules\Transfers\Actions\CreateTransferReturn;
 use App\Modules\Transfers\Actions\DispatchTransfer;
 use App\Modules\Transfers\Actions\PreviewDispatch;
 use App\Modules\Transfers\Actions\PreviewTransferReceipt;
 use App\Modules\Transfers\Actions\ReceiveTransfer;
+use App\Modules\Transfers\Actions\ReceiveTransferReturn;
 use App\Modules\Transfers\Services\TransferLineState;
 use Illuminate\Support\Facades\Artisan;
 use Laravel\Dusk\Browser;
@@ -72,75 +73,55 @@ class TransferReturnsTest extends SalesBrowserTestCase
         $this->destinationOperator = $this->operator($this->destination, 'Đích giao hàng trả');
     }
 
-    public function test_two_endpoint_operators_reserve_one_kg_and_source_weighs_point_four_then_point_six_without_duplication(): void
+    public function test_office_reads_field_return_receipts_and_rejects_physical_return_routes(): void
     {
-        $originalLot = $this->lots[1]->getAttributes();
-        $this->browse(function (Browser $destinationBrowser, Browser $sourceBrowser): void {
-            $resolution = $this->createReturnInBrowser($destinationBrowser);
-            $events = StockEvent::count();
-            $this->assertSame($this->destinationOperator->id, $resolution->created_by);
-            $this->assertSame('1.000', $this->state()['totals']['reserved_qty']);
-            $this->assertSame('1.000', $this->state()['totals']['transit_qty']);
-            $this->assertSame('10.000', $this->qty($this->site, 'SELLABLE'));
-            $this->loginAt($sourceBrowser, $this->sourceOperator);
-            $this->receiveInBrowser($sourceBrowser, $resolution, '0.4', 'SELLABLE');
-            $sourceBrowser->assertSeeIn('@return-received_qty', '0.400 kg')->assertSeeIn('@return-reserved_qty', '0.600 kg')
-                ->screenshot('B10-source-partial-receipt-desktop');
-            $this->assertSame('10.400', $this->qty($this->site, 'SELLABLE'));
-            $this->assertSame($events + 1, StockEvent::count());
-            $this->receiveInBrowser($sourceBrowser, $resolution, '0.6', 'HOLD');
-            $sourceBrowser->assertSeeIn('@return-status', 'Nguồn đã nhận đủ')->assertSeeIn('@return-received_qty', '1.000 kg')
-                ->assertSeeIn('@return-reserved_qty', '0.000 kg')->resize(768, 1024)->screenshot('B10-source-full-receipt-tablet');
-            $this->assertSame('10.400', $this->qty($this->site, 'SELLABLE'));
-            $this->assertSame('0.600', $this->qty($this->site, 'HOLD'));
-            $this->assertSame('19.000', $this->qty($this->destination, 'SELLABLE'));
-            $this->assertSame('0.000', $this->state()['totals']['transit_qty']);
-            $this->assertSame('RESOLVED', TransferDiscrepancy::sole()->status);
-            $this->assertSame($events + 2, StockEvent::count());
-            $this->assertDatabaseCount('transfer_return_receipts', 2);
-            $this->assertSame(2, TransferReturnReceipt::where('posted_by', $this->sourceOperator->id)->count());
-            $this->assertSame(2, TransferReturnReceipt::distinct()->count('receipt_ref'));
+        $resolution = $this->createReturnInField();
+        $this->receiveInField($resolution, '0.4', 'SELLABLE');
+        $this->receiveInField($resolution, '0.6', 'HOLD');
+        $events = StockEvent::count();
+        $this->browse(function (Browser $browser) use ($resolution): void {
+            $this->loginAt($browser, $this->sourceOperator);
+            $browser->visit($this->showPath($resolution));
+            $this->ready($browser, 'transfer-return-show');
+            $browser->assertSeeIn('@return-received_qty', '1.000 kg')->assertSeeIn('@return-reserved_qty', '0.000 kg')
+                ->assertSee('Tạm giữ')->assertMissing('@return-receive')->assertMissing('@return-confirm-remainder')
+                ->resize(768, 1024)->screenshot('B10-office-return-history-tablet');
+            foreach (['/crm/transfers/'.$this->transfer->id.'/return', $this->showPath($resolution).'/receive',
+                $this->showPath($resolution).'/confirm-remainder'] as $path) {
+                $browser->visit($path)->assertSee('Thực hiện thao tác này trên ứng dụng Flutter.');
+            }
         });
-        $this->assertSame($originalLot, $this->lots[1]->fresh()->getAttributes());
+        $this->assertSame($events, StockEvent::count());
+        $this->assertDatabaseCount('transfer_return_receipts', 2);
         $this->assertSame(0, Artisan::call('crm:reconcile-inventory'));
     }
 
-    public function test_source_confirms_unreceived_remainder_and_destination_closes_it_without_erasing_transit(): void
+    public function test_office_closes_a_remainder_after_the_field_source_confirms_it(): void
     {
-        $this->browse(function (Browser $destinationBrowser, Browser $sourceBrowser): void {
-            $resolution = $this->createReturnInBrowser($destinationBrowser);
-            $this->loginAt($sourceBrowser, $this->sourceOperator);
-            $this->receiveInBrowser($sourceBrowser, $resolution, '0.4', 'SELLABLE');
-            $events = StockEvent::count();
-            $this->activateBrowser($sourceBrowser);
-            $sourceBrowser->click('@return-confirm-remainder')->waitFor('@transfer-return-form');
-            $this->ready($sourceBrowser, 'transfer-return-form');
-            $sourceBrowser->type('@return-proof', 'Đã nhận 0,4 kg; người giao và nguồn xác nhận 0,6 kg còn chưa nhận.')
-                ->assertInputValue('@return-proof', 'Đã nhận 0,4 kg; người giao và nguồn xác nhận 0,6 kg còn chưa nhận.');
-            $this->postReviewed($sourceBrowser);
-            $sourceBrowser->assertSee('Căn cứ hiện tại')->screenshot('B10-source-confirm-remainder-desktop');
-            $this->assertSame($events, StockEvent::count());
-            $confirmation = TransferReturnConfirmation::sole();
-            $this->assertSame($this->sourceOperator->id, $confirmation->confirmed_by);
-            $this->activateBrowser($destinationBrowser);
-            $destinationBrowser->visit($this->showPath($resolution))->waitFor('@transfer-return-show')->click('@return-close-remainder')
-                ->waitFor('@transfer-return-form');
-            $this->ready($destinationBrowser, 'transfer-return-form');
-            $destinationBrowser->select('@return-confirmation', $confirmation->id)->assertSelected('@return-confirmation', $confirmation->id)
-                ->keys('@return-confirmation', '{escape}', '{tab}')->type('@return-reason', 'Hai đầu thống nhất đóng phần chờ; 0,6 kg tiếp tục đối soát tại TRANSIT.')
-                ->assertInputValue('@return-reason', 'Hai đầu thống nhất đóng phần chờ; 0,6 kg tiếp tục đối soát tại TRANSIT.');
-            $this->postReviewed($destinationBrowser);
-            $destinationBrowser->assertSeeIn('@return-status', 'Đã đóng phần chưa nhận')->assertSeeIn('@return-received_qty', '0.400 kg')
-                ->assertSeeIn('@return-reserved_qty', '0.000 kg')->assertSeeIn('@return-released_qty', '0.600 kg')
-                ->assertPresent('@return-closure')->resize(768, 1024)->screenshot('B10-destination-close-remainder-tablet');
-            $this->assertSame('0.600', $this->state()['totals']['transit_qty']);
-            $this->assertSame('0.600', $this->state()['totals']['free_qty']);
-            $this->assertSame('0.600', TransferDiscrepancy::sole()->unresolved_qty);
-            $this->assertSame('10.400', $this->qty($this->site, 'SELLABLE'));
-            $this->assertSame($this->destinationOperator->id, TransferReturnClosure::sole()->closed_by);
-            $this->assertSame($events, StockEvent::count());
-            $this->assertDatabaseCount('transfer_return_receipts', 1);
+        $resolution = $this->createReturnInField();
+        $this->receiveInField($resolution, '0.4', 'SELLABLE');
+        app(ConfirmTransferReturnRemainder::class)->handle($this->sourceOperator, $this->transfer->id, $resolution->id,
+            'web-field-confirm-remainder', ['version' => $this->transfer->fresh()->version, 'resolution_version' => $resolution->fresh()->version,
+                'expected_shift_id' => $this->shiftId, 'proof_note' => 'Nguồn xác minh còn 0,6kg chưa nhận.']);
+        $confirmation = TransferReturnConfirmation::sole();
+        $events = StockEvent::count();
+        $this->browse(function (Browser $browser) use ($resolution, $confirmation): void {
+            $this->loginAt($browser, $this->destinationOperator);
+            $browser->visit($this->showPath($resolution));
+            $this->ready($browser, 'transfer-return-show');
+            $browser->assertMissing('@return-receive')->assertMissing('@return-confirm-remainder')
+                ->click('@return-close-remainder')->waitFor('@transfer-return-form');
+            $this->ready($browser, 'transfer-return-form');
+            $browser->select('@return-confirmation', $confirmation->id)->keys('@return-confirmation', '{escape}', '{tab}')
+                ->type('@return-reason', 'Đối soát đóng phần chờ, tiếp tục theo dõi tại TRANSIT.');
+            $this->postReviewed($browser);
+            $browser->assertSeeIn('@return-status', 'Đã đóng phần chưa nhận')->assertSeeIn('@return-released_qty', '0.600 kg')
+                ->assertPresent('@return-closure')->screenshot('B10-office-close-remainder-desktop');
         });
+        $this->assertSame($events, StockEvent::count());
+        $this->assertSame($this->destinationOperator->id, TransferReturnClosure::sole()->closed_by);
+        $this->assertSame('0.600', $this->state()['totals']['transit_qty']);
+        $this->assertSame('0.600', $this->state()['totals']['free_qty']);
         $this->assertSame(0, Artisan::call('crm:reconcile-inventory'));
     }
 
@@ -153,31 +134,25 @@ class TransferReturnsTest extends SalesBrowserTestCase
         return $user;
     }
 
-    private function createReturnInBrowser(Browser $browser): TransferResolution
+    private function createReturnInField(): TransferResolution
     {
-        $this->loginAt($browser, $this->destinationOperator);
-        $browser->visit('/crm/transfers/'.$this->transfer->id)->waitFor('@transfer-show')->click('@transfer-return-create')->waitFor('@transfer-return-form');
-        $this->ready($browser, 'transfer-return-form');
-        $browser->select('@return-discrepancy', TransferDiscrepancy::sole()->id)->keys('@return-discrepancy', '{escape}', '{tab}')
-            ->type('@return-qty', '1')->assertInputValue('@return-qty', '1')
-            ->type('@return-handed-over', 'Người giao thử hai đầu')->assertInputValue('@return-handed-over', 'Người giao thử hai đầu')
-            ->type('@return-reason', 'Chuyển một kg chưa nhận vào sổ trở lại nguồn.')->assertInputValue('@return-reason', 'Chuyển một kg chưa nhận vào sổ trở lại nguồn.');
-        $events = StockEvent::count();
-        $this->postReviewed($browser);
-        $browser->assertSeeIn('@return-status', 'Chờ nguồn nhận')->assertSeeIn('@return-reserved_qty', '1.000 kg');
-        $this->assertSame($events, StockEvent::count());
+        $short = TransferDiscrepancy::sole();
+        app(CreateTransferReturn::class)->handle($this->destinationOperator, $this->transfer->id, 'web-field-return-create', [
+            'type' => 'RETURN_TO_SOURCE', 'version' => $this->transfer->fresh()->version, 'expected_shift_id' => $this->destinationShift,
+            'code' => 'WEB-FIELD-RETURN', 'transfer_line_id' => $short->transfer_line_id, 'discrepancy_id' => $short->id,
+            'qty' => '1', 'handed_over_by' => 'Người giao tại hiện trường', 'reason' => 'Trả phần TRANSIT chưa nhận về nguồn.',
+        ]);
 
         return TransferResolution::sole();
     }
 
-    private function receiveInBrowser(Browser $browser, TransferResolution $resolution, string $qty, string $condition): void
+    private function receiveInField(TransferResolution $resolution, string $qty, string $condition): void
     {
-        $this->activateBrowser($browser);
-        $browser->visit($this->showPath($resolution))->waitFor('@transfer-return-show')->click('@return-receive')->waitFor('@transfer-return-form');
-        $this->ready($browser, 'transfer-return-form');
-        $browser->type('@return-qty', $qty)->assertInputValue('@return-qty', $qty)->select('@return-condition', $condition)
-            ->assertSelected('@return-condition', $condition)->keys('@return-condition', '{escape}', '{tab}');
-        $this->postReviewed($browser);
+        app(ReceiveTransferReturn::class)->handle($this->sourceOperator, $this->transfer->id, $resolution->id, 'web-field-receive-'.$qty, [
+            'version' => $this->transfer->fresh()->version, 'resolution_version' => $resolution->fresh()->version,
+            'expected_shift_id' => $this->shiftId, 'receipt_ref' => 'field-weighing-'.$qty, 'qty' => $qty,
+            'condition' => $condition, 'notes' => 'Số cân từ hiện trường.',
+        ]);
     }
 
     private function postReviewed(Browser $browser): void
@@ -200,12 +175,6 @@ class TransferReturnsTest extends SalesBrowserTestCase
     private function showPath(TransferResolution $resolution): string
     {
         return '/crm/transfers/'.$this->transfer->id.'/returns/'.$resolution->id;
-    }
-
-    private function qty(Site $site, string $condition): string
-    {
-        return StockBalance::whereHas('location', fn ($query) => $query->where('type', 'SITE')->where('site_id', $site->id))
-            ->where('lot_id', $this->lots[1]->id)->where('condition', $condition)->value('qty') ?? '0.000';
     }
 
     /** @return array<string, mixed> */

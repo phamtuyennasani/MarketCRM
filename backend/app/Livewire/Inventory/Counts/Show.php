@@ -4,16 +4,12 @@ namespace App\Livewire\Inventory\Counts;
 
 use App\Livewire\Inventory\Concerns\HandlesStockCommand;
 use App\Livewire\Inventory\Concerns\UploadsStockImages;
-use App\Models\Shift;
 use App\Modules\Inventory\Actions\ApproveStockCount;
 use App\Modules\Inventory\Actions\CancelStockCount;
 use App\Modules\Inventory\Actions\ReturnStockCount;
-use App\Modules\Inventory\Actions\SaveStockCount;
-use App\Modules\Inventory\Actions\SubmitStockCount;
 use App\Modules\Inventory\Attachments\InventoryAttachments;
 use App\Modules\Inventory\Queries\StockCountQuery;
-use App\Modules\Inventory\Queries\StockOperationCatalog;
-use App\Modules\Shifts\Actions\CloseShift;
+use App\Support\Crm\OfficeChannel;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Str;
 use Livewire\Attributes\Locked;
@@ -57,30 +53,27 @@ class Show extends Component
 
     public function updated(string $property): void
     {
+        if ($property === 'form' || str_starts_with($property, 'form.')) {
+            OfficeChannel::fieldOnly();
+        }
         $this->guardStockEditing();
         abort_if($this->imagePending, 409, 'Cần xác định kết quả tải ảnh trước.');
-        if (str_starts_with($property, 'form.')) {
-            $this->dirty = true;
-        }
     }
 
     public function save(): void
     {
-        abort_if($this->imagePending, 409, 'Cần xác định kết quả tải ảnh trước.');
-        if (! $this->pending) {
-            $this->operation = 'save';
-            $this->commandOperation = 'inventory.stock-count.save';
-        }
-        abort_unless($this->operation === 'save', 409, 'Cần xác định thao tác đang gửi trước.');
-        $this->runStockCommand('inventory.stock-count.save', $this->stockCommandInput(), fn (array $input): array => app(SaveStockCount::class)->handle(auth()->user(), $this->countId, $this->requestKey, $input));
+        OfficeChannel::fieldOnly();
     }
 
     public function prepare(string $operation): void
     {
+        if (in_array($operation, ['submit', 'close'], true)) {
+            OfficeChannel::fieldOnly();
+        }
         $this->guardStockEditing();
         abort_if($this->imagePending, 409, 'Cần xác định kết quả tải ảnh trước.');
         abort_if($this->dirty, 422, 'Lưu số cân đang nhập trước khi chuyển bước.');
-        abort_unless(in_array($operation, ['submit', 'approve', 'return', 'cancel', 'close'], true), 404);
+        abort_unless(in_array($operation, ['approve', 'return', 'cancel'], true), 404);
         $entry = app(StockCountQuery::class)->show(auth()->user(), $this->countId);
         abort_unless($entry['permissions'][$operation], 403);
         if ($entry['version'] !== $this->expectedVersion) {
@@ -89,7 +82,7 @@ class Show extends Component
             return;
         }
         $this->operation = $operation;
-        $this->commandOperation = $operation === 'close' ? 'shifts.close' : 'inventory.stock-count.'.$operation;
+        $this->commandOperation = 'inventory.stock-count.'.$operation;
         $this->expectedVersion = $entry['version'];
         $this->expectedShiftVersion = $entry['shift_version'];
         $this->requestKey = (string) Str::uuid();
@@ -100,15 +93,16 @@ class Show extends Component
 
     public function confirm(): void
     {
-        abort_unless(in_array($this->operation, ['submit', 'approve', 'return', 'cancel', 'close'], true), 422);
+        if (! in_array($this->operation, ['approve', 'return', 'cancel'], true)) {
+            OfficeChannel::fieldOnly();
+        }
         abort_if(! $this->pending && $this->dirty, 422, 'Lưu số cân đang nhập trước khi chuyển bước.');
         $this->runStockCommand($this->commandOperation, $this->stockCommandInput(), function (array $input): array {
             $action = match ($this->operation) {
-                'submit' => SubmitStockCount::class, 'approve' => ApproveStockCount::class, 'return' => ReturnStockCount::class,
-                'cancel' => CancelStockCount::class, default => CloseShift::class,
+                'approve' => ApproveStockCount::class, 'return' => ReturnStockCount::class, default => CancelStockCount::class,
             };
 
-            return app($action)->handle(auth()->user(), $this->operation === 'close' ? $this->shiftId : $this->countId, $this->requestKey, $input);
+            return app($action)->handle(auth()->user(), $this->countId, $this->requestKey, $input);
         });
     }
 
@@ -219,9 +213,9 @@ class Show extends Component
     {
         $entry = app(StockCountQuery::class)->show(auth()->user(), $this->countId);
 
-        return view('livewire.inventory.counts.show', ['entry' => $entry,
-            'cashCloseRequired' => Shift::query()->whereKey($this->shiftId)->where('operating_mode', 'STOCK_AND_CASH')->exists(),
-            'reasons' => app(StockOperationCatalog::class)->reasons(auth()->user(), $this->siteId)])->layout('layouts::app');
+        $entry['permissions']['save'] = $entry['permissions']['submit'] = $entry['permissions']['close'] = false;
+
+        return view('livewire.inventory.counts.show', ['entry' => $entry])->layout('layouts::app');
     }
 
     protected function imagePurpose(): string
@@ -234,9 +228,30 @@ class Show extends Component
         $this->dirty = true;
     }
 
+    /** @param array<int, array<string, mixed>> $fileInfo */
+    public function _startUpload(string $name, array $fileInfo, bool $isMultiple): void
+    {
+        OfficeChannel::fieldOnly();
+    }
+
+    /** @param array<int, string> $tmpPath */
+    public function _finishUpload(string $name, array $tmpPath, bool $isMultiple, bool $append = true): void
+    {
+        OfficeChannel::fieldOnly();
+    }
+
+    public function _uploadErrored(string $name, ?string $errorsInJson, bool $isMultiple): void
+    {
+        OfficeChannel::fieldOnly();
+    }
+
+    public function _removeUpload(string $name, string $tmpFilename): void
+    {
+        OfficeChannel::fieldOnly();
+    }
+
     protected function guardImageEditing(): void
     {
-        $this->guardStockEditing();
-        abort_unless($this->operation === 'save', 409, 'Hoàn tất hoặc hủy bước xác nhận trước khi đổi ảnh.');
+        OfficeChannel::fieldOnly();
     }
 }

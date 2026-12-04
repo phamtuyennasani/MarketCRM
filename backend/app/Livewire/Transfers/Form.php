@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Transfers;
 
+use App\Livewire\Concerns\RequiresFieldApp;
 use App\Models\Site;
 use App\Modules\Identity\Access;
 use App\Modules\Transfers\Actions\CancelTransfer;
@@ -24,6 +25,8 @@ use Throwable;
 
 class Form extends Component
 {
+    use RequiresFieldApp;
+
     #[Locked]
     public ?string $transferId = null;
 
@@ -57,6 +60,7 @@ class Form extends Component
 
     public function mount(?string $transfer = null, ?string $site_id = null): void
     {
+        $this->bootRequiresFieldApp();
         $entry = $transfer ? app(TransferQuery::class)->show(auth()->user(), $transfer) : null;
         $creationSites = FormSiteSelection::sites(auth()->user(), ['transfers.view', 'transfers.create', 'stock.view']);
         abort_if($entry === null && $creationSites->isEmpty(), 403);
@@ -84,6 +88,7 @@ class Form extends Component
 
     public function updated(string $property): void
     {
+        $this->bootRequiresFieldApp();
         $this->guardEditing();
         $this->confirmedInput = [];
         $this->pendingOperation = '';
@@ -96,12 +101,14 @@ class Form extends Component
 
     public function addLine(): void
     {
+        $this->bootRequiresFieldApp();
         $this->guardEditing();
         $this->form['lines'][] = $this->newLine();
     }
 
     public function removeLine(int $index): void
     {
+        $this->bootRequiresFieldApp();
         $this->guardEditing();
         unset($this->form['lines'][$index]);
         $this->form['lines'] = array_values($this->form['lines']);
@@ -109,6 +116,7 @@ class Form extends Component
 
     public function save(): void
     {
+        $this->bootRequiresFieldApp();
         $this->guardEditing();
         $this->assertSite();
         $this->resetValidation();
@@ -127,6 +135,7 @@ class Form extends Component
 
     public function cancel(): void
     {
+        $this->bootRequiresFieldApp();
         $this->guardEditing();
         $this->assertSite();
         abort_if($this->transferId === null, 422);
@@ -138,6 +147,7 @@ class Form extends Component
 
     public function retry(): void
     {
+        $this->bootRequiresFieldApp();
         abort_if($this->confirmedInput === [], 422, 'Chưa có yêu cầu cần thử lại.');
         $this->pending = true;
         $this->post();
@@ -145,6 +155,7 @@ class Form extends Component
 
     public function post(): void
     {
+        $this->bootRequiresFieldApp();
         abort_if($this->confirmedInput === [] || $this->pendingOperation === '', 422, 'Cần kiểm tra nội dung trước khi ghi.');
         $this->pending = true;
         $this->failure = '';
@@ -176,6 +187,7 @@ class Form extends Component
 
     public function lookupResult(): void
     {
+        $this->bootRequiresFieldApp();
         abort_if($this->confirmedInput === [], 422, 'Chưa có yêu cầu để tra kết quả.');
         $this->pending = true;
         try {
@@ -202,6 +214,7 @@ class Form extends Component
 
     public function refreshVersion(): void
     {
+        $this->bootRequiresFieldApp();
         $this->guardEditing();
         if ($this->transferId !== null) {
             $entry = app(TransferQuery::class)->show(auth()->user(), $this->transferId);
@@ -226,6 +239,7 @@ class Form extends Component
 
     public function render(): View
     {
+        $this->bootRequiresFieldApp();
         $access = app(Access::class);
         $actor = auth()->user();
         $creationSites = FormSiteSelection::sites($actor, ['transfers.view', 'transfers.create', 'stock.view']);

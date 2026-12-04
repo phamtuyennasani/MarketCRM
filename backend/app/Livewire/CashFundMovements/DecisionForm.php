@@ -12,6 +12,7 @@ use App\Modules\Payments\CashClose\Actions\PreviewCashFundMovementConfirmation;
 use App\Modules\Payments\CashClose\Data\CancelCashFundMovementData;
 use App\Modules\Payments\CashClose\Data\ConfirmCashFundMovementData;
 use App\Modules\Payments\CashClose\Queries\CashFundMovementQuery;
+use App\Support\Crm\OfficeChannel;
 use App\Support\Errors\DomainError;
 use Illuminate\Contracts\View\View;
 use Livewire\Attributes\Locked;
@@ -32,14 +33,28 @@ class DecisionForm extends CashCommandForm
 
     public function mount(string $movement, string $decision): void
     {
-        abort_unless(in_array($decision, ['confirm', 'cancel'], true), 404);
         $this->movementId = $movement;
         $this->decision = $decision;
+        $this->assertOfficeDecision();
         $entry = $this->readContext();
         $this->siteId = $entry['site_id'];
         $this->expectedVersion = $entry['version'];
         $this->expectedShiftId = $entry['shift_id'];
         $this->form = ['actual_amount' => '', 'remainder_not_delivered' => false, 'confirmed_not_delivered' => false, 'reason' => ''];
+    }
+
+    public function hydrate(): void
+    {
+        $this->assertOfficeDecision();
+    }
+
+    private function assertOfficeDecision(): void
+    {
+        // The receiving manager may verify or cancel an office remittance;
+        // creating the physical outgoing remittance belongs to the field app.
+        if (! in_array($this->decision ?? '', ['confirm', 'cancel'], true)) {
+            OfficeChannel::fieldOnly();
+        }
     }
 
     protected function operation(): string
@@ -49,6 +64,8 @@ class DecisionForm extends CashCommandForm
 
     protected function readContext(): array
     {
+        $this->assertOfficeDecision();
+
         return app(CashFundMovementQuery::class)->show(auth()->user(), $this->movementId);
     }
 
@@ -79,6 +96,8 @@ class DecisionForm extends CashCommandForm
 
     protected function execute(string $key, array $input): array
     {
+        $this->assertOfficeDecision();
+
         return $this->decision === 'confirm' ? app(ConfirmCashFundMovement::class)->handle(auth()->user(), $key, $input)
             : app(CancelCashFundMovement::class)->handle(auth()->user(), $key, $input);
     }

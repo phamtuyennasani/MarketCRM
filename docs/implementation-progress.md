@@ -2,6 +2,14 @@
 
 Căn cứ [plan nghiệp vụ1.9](../PLAN_CRM_FLUTTER.md) và [checklist kỹ thuật1.6](../PLAN_KY_THUAT_CRM_FLUTTER.md). Cập nhật 03/12/2026: **B01–B19 hoàn tất local; G-KHO và G-CRM DAT**. Flutter0/68 chưa bắt đầu; G-APP chưa đạt.
 
+## Tách CRM văn phòng và tác nghiệp Flutter — 04/12/2026
+
+CRM chỉ phục vụ quản lý, tra cứu tổng và phê duyệt tại văn phòng theo [ma trận phân luồng](crm-office-workflow.md). Đã bỏ menu/nút bán, thu tiền, nhận/xuất thực tế, nhập số cân và mở/chốt ca. URL cũ, lệnh Livewire từ snapshot cũ, retry và upload tác nghiệp đều bị chặn tại máy chủ. Giữ biểu mẫu quản lý/kế hoạch, duyệt kiểm kê/quỹ, đối soát, sửa phiếu thu và tài chính trả/hoàn; domain action, quyền nghiệp vụ và API cho Flutter không thay đổi.
+
+Hồi quy theo phạm vi đạt **280 Feature/API khác nhau, 3750 assertions** và **38 browser khác nhau, 973 assertions**; số liệu lấy kết quả cuối theo ID, không cộng trùng rerun. Build, Pint toàn repository, PHPStan toàn source0lỗi và diff check đạt. Đã kiểm desktop/tablet/điện thoại, tổng và bộ lọc trong quyền, lệnh ngoài kênh và luồng phê duyệt còn được phép. Các lỗi fixture/harness và lượt chạy lại được ghi riêng, không gọi đây là full-suite backend hoặc toàn bộ ma trận UI16. [Bằng chứng, ảnh và kết quả từng ID](evidence/CRM-office-channel-20261204.md).
+
+Database nguồn MySQL8.4.13/localhost:3306 khớp canonical của backup đã xác minh `marketcrm_dev-20261204T041138Z.sql`, không thay đổi schema/dữ liệu; không tạo SQL mới hoặc dọn bản cũ. Sandbox MySQL9.6.0/13316 và HTTP/browser thử đã dừng sau kiểm chứng. Đã đồng bộ plan/checklist và tài liệu bàn giao theo kênh mới; giữ210/278, backend/API/CRM quản lý210/210 local, Flutter0/68. Flutter chưa triển khai; không suy app đã hoạt động từ các kiểm thử server này.
+
 ## CRM xem tổng, bỏ bộ chọn sạp chung — 04/12/2026
 
 Theo yêu cầu mới, đã bỏ luôn bộ chọn sạp khỏi header/sidebar và xóa phụ thuộc `crm.site_id` trong production source. CRM mặc định tổng các sạp trong quyền xem; cần xem riêng thì lọc tại từng trang. Lệnh ghi chọn sạp cục bộ trong biểu mẫu hoặc lấy sạp từ chứng từ nguồn, giữ khóa nội dung/request key/pending và kiểm quyền hiện tại. Đã cập nhật toàn bộ kho, bán, nhập, ca, điều chuyển, tài chính và ảnh danh mục; sạp chưa mở ca trả lỗi ngay tại trường kiểm kê.

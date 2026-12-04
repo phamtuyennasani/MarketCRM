@@ -1,5 +1,7 @@
 # Đặc tả triển khai CRM bằng Laravel
 
+**Ưu tiên phân luồng 04/12/2026:** áp dụng [ma trận CRM văn phòng/Flutter](crm-office-workflow.md). Các mô tả cũ về giỏ bán, thu tiền, thực nhận, số cân, giao/nhận hoặc mở/chốt ca bên dưới chỉ còn là hợp đồng backend/API và lịch sử UI. Không triển khai lại chúng trên web. CRM giữ màn tra cứu và các biểu mẫu quản lý/phê duyệt, chặn URL và Livewire cũ của tác nghiệp tại sạp.
+
 Phiên bản 1.1 ngày 02/12/2026. Tài liệu bắt buộc đọc cùng [plan kỹ thuật 1.6](../PLAN_KY_THUAT_CRM_FLUTTER.md) và [nghiệp vụ 1.9](../PLAN_CRM_FLUTTER.md). Đây là hướng dẫn code cho B01–B19, gồm khởi tạo, tổ chức Laravel, màn hình, luồng xử lý và kiểm thử. Checklist để đánh dấu hoàn thành vẫn là 278 mục trong plan kỹ thuật; các mục dưới đây mô tả đầu ra của checklist, không tạo bảng tiến độ thứ hai.
 
 **CRM web được viết bằng PHP 8.4 + Laravel 13 + Livewire 4 + Blade/Tailwind; database là MySQL 9.6.0/InnoDB.** Đây là phiên bản người dùng chọn từ FlyEnv ngày 02/12/2026, thay cho 8.4 LTS trong kế hoạch ban đầu. Laravel đồng thời cung cấp REST API cho app sau này. Hoàn tất kho, tiền, công nợ, báo cáo và G-CRM trước khi tạo Flutter ở B20. Những đường dẫn source, command `crm:*` và test nêu dưới đây được đối chiếu với tiến độ thực tế trước khi tiếp tục.
@@ -198,7 +200,7 @@ Chọn component CRM dạng class tại `app/Livewire` và Blade tại `resource
 | 5 | `app/Http/Requests/ReceiveGoodsRequest.php`, `Controllers/Api/V1/GoodsReceiptController.php`, `Resources/GoodsReceiptResource.php` | POST endpoint theo plan/OpenAPI, validate và gọi action; không nhận giá nhập khi actor không có quyền. Resource không lộ giá vốn |
 | 6 | `app/Livewire/Purchasing/ReceiveForm.php`, `resources/views/livewire/purchasing/receive-form.blade.php` | Dự kiến/đã nhận/còn chờ/nhập thực cân, ảnh, lý do; submit nhận key đã tạo, giữ key khi lỗi mạng và mở chi tiết kết quả |
 | 7 | `app/Livewire/Purchasing/ReceiptShow.php`, view tương ứng | Mã phiếu, ca/người nhận, lượng thực, lô tạo, chênh lệch, ảnh có quyền, link về kế hoạch |
-| 8 | `tests/Feature/Core/Purchasing/`, `tests/Concurrency/Core/Purchasing/`, `tests/Browser/Core/ReceiveAndSellTest.php` | Nhận 96/100, nhận bổ sung, nhận thừa có lý do, sai điểm, ca đóng, hai request, replay và rollback; browser nhận rồi thấy đúng tồn/lô |
+| 8 | `tests/Feature/Core/Purchasing/`, `tests/Concurrency/Core/Purchasing/`, `tests/Browser/Core/ReceivingTest.php` | API nhận 96/100, bổ sung, thừa có lý do, sai điểm/ca, replay và rollback; CRM lập kế hoạch, xem đúng thực nhận/tồn/lô và chặn form nhận thực tế |
 
 Form ở bước 6 gửi key trước lệnh đầu, không tạo key mới mỗi lần bấm. Với timeout sau commit, giữ pending và tra kết quả qua endpoint request-results đã định nghĩa trong OpenAPI. Nếu người dùng đổi nội dung sau lỗi xác định thì dùng key mới; nếu kết quả chưa rõ thì phải giải quyết yêu cầu cũ trước. Khi phiếu thay đổi version, hiển thị dữ liệu mới để xác nhận lại, không tự ghi số cân khác ý người dùng.
 
@@ -434,17 +436,17 @@ Các mã WEB dưới đây là mã test kỹ thuật, liên kết với AC/CN/NT
 
 | Mã / file dưới tests/Browser | Bước hoàn thiện | Luồng và kết quả mong đợi |
 |---|---|---|
-| WEB01 `Core/LoginAndScopeTest.php` | B03 | Login admin/nhân viên, chọn điểm, menu đúng; gõ URL điểm khác bị chặn, khóa tài khoản không tiếp tục dùng phiên |
+| WEB01 `Core/B03Test.php` | B03 | Login admin/nhân viên, menu theo quyền/kênh, tổng các sạp được cấp quyền và bộ lọc trang; URL điểm khác và phiên đã thu hồi bị chặn |
 | WEB02 `Core/CatalogTest.php` | B03, bổ sung sau B05 | Tạo/sửa/ngừng sản phẩm, tạo khách cảnh báo trùng điện thoại; sản phẩm đã dùng còn lịch sử; quyền ẩn giá không lộ qua HTML/Livewire payload |
-| WEB03 `Core/OpeningAndShiftTest.php` | B04 | Điểm chưa READY không mở ca; chốt đầu kỳ kể cả 0, mở ca, header đúng kỳ/mode; đổi điểm khi đang có form phải xử lý nháp |
-| WEB04 `Core/ReceiveAndSellTest.php` | B06 | Fixture 1: dự kiến → nhận 96/100 → tồn96, bổ sung tạo lô riêng. Fixture 2 dùng sản phẩm khác chỉ có A8/B30: bán12 giá15.000đ → A0/B26, một đơn180.000đ |
-| WEB05 `Core/StaleAndPendingSaleTest.php` | B06 | Hai phiên làm preview cũ, UI trình bày phân bổ mới; ngắt phản hồi sau commit cho pending/retry cùng key, đúng một đơn |
-| WEB06 `Core/CountAndReturnTest.php` | B08 | HOLD không bán được; đếm/hủy không đổi sổ; đếm/duyệt/chốt đổi đúng; trả sau ca đóng giữ link gốc, không có nút đảo đơn đã trả |
-| WEB07 `Core/TransferResolutionTest.php` | B10 | Hai tài khoản hai điểm xuất/nhận từng phần/trả nguồn; TRANSIT chỉ giảm khi xác nhận; đối soát 21/20 lưu đủ nguồn và version |
+| WEB03 `Core/OpeningAndShiftTest.php` | B04 | CRM quản lý kỳ và chốt tồn đầu kể cả0, xem ca mở qua field fixture; không có nút mở ca hoặc bộ chọn sạp chung |
+| WEB04 `Core/ReceivingTest.php`, `Core/OfficeWorkflowTest.php` | B05–B06 | CRM lập kế hoạch và xem dữ liệu nhận/bán từ field fixture; FIFO A8/B30 bán12 giữ một đơn180.000đ, A0/B26; không có lệnh nhận/bán trên web |
+| WEB05 `Core/OfficeWorkflowTest.php` + Feature `Core/Sales/OfficeSnapshotTest.php` | B06 | GET và snapshot Livewire cũ không được tiếp tục bán/đảo/trả/chỉnh giá; idempotency/pending/STOCK_CHANGED tiếp tục được kiểm bởi API/action |
+| WEB06 `Core/OfficeWorkflowTest.php` + Feature `Core/StockCounts/UiTest.php` | B07–B08 | CRM xem số cân từ field fixture, duyệt/trả/hủy; chặn nhập/gửi/chốt/ảnh và lệnh cũ; các chuyển trạng thái vật lý, trả hàng và sổ được kiểm bởi API/action |
+| WEB07 `Core/TransfersTest.php`, `Core/TransferReturnsTest.php`, `Core/TransferCompensationsTest.php` | B09–B10 | CRM đọc/lọc phiếu, đóng reservation và đối soát theo bằng chứng hai đầu; thao tác hàng thực tế dùng field fixture và URL web403 |
 | WEB08 `Core/CostsReportsInboxTest.php` | B11 | Lô hết hàng vẫn chờ giá; nhập giá, trạng thái job, báo cáo/cost_as_of/CSV đúng; người không có quyền không đọc vốn; inbox mở đúng chứng từ và thu hồi quyền có hiệu lực |
-| WEB09 `Payments/CheckoutAndCollectionTest.php` | B14 | Nợ D200.000, đơn S300.000, đưa P600.000: thu đơn300.000, thu nợ200.000, thừa100.000, nợ0; thu độc lập không tăng bán/kho |
-| WEB10 `Payments/CorrectionAndRefundTest.php` | B16 | Yêu cầu sửa/duyệt theo vai trò, thu nhầm300.000 với nợ đúng100.000 tạo nghĩa vụ200.000; duyệt hàng trả có F/C; chi đúng intent, gửi lại không chi hai lần |
-| WEB11 `Payments/CloseAndHandoverTest.php` | B17 | Intent chưa rõ chặn kiểm đếm; đếm/chốt một cutoff, người nhận xác nhận thiếu; ca sau chỉ dùng phần nhận thật, nguồn không dùng hai lần |
+| WEB09 `Payments/CheckoutTest.php` | B14 | CRM đọc snapshot lúc mua và phiếu thu từ field fixture; chặn bán/thu nợ. Công thức tiền/nợ, replay và rollback được kiểm bởi API/action |
+| WEB10 `Payments/SettlementCorrectionsTest.php`, `Payments/RefundsTest.php` | B15–B16 | CRM yêu cầu sửa/duyệt theo vai trò, đối soát nợ/hoàn và xem nghĩa vụ; URL lập/xác nhận/hủy chi thực tế403, backend/API giữ intent và idempotency |
+| WEB11 `Payments/CashCloseTest.php` | B17 | CRM duyệt/trả kiểm đếm và quản lý nộp tiền; chỉ đọc bàn giao thực tế từ field fixture. Nhập/gửi/chốt/giao/nhận web403; backend/API giữ cutoff và nguồn dùng một lần |
 | WEB12 `Payments/ReportsAndPermissionsTest.php` | B18 | Hai ca có sửa/hoàn/bàn giao, số tổng và CSV đúng golden; chọn người bán/người thu ra đúng kết quả; bản chốt gốc và đối soát sau sửa khác nhau rõ |
 
 WEB01–WEB08 và các AC/NT áp dụng là đầu vào G-KHO. WEB01–WEB12 cùng 139 phần CRM/API và thử phục hồi là đầu vào G-CRM. B01 chỉ cần browser smoke login/layout; không chạy suite chưa viết hoặc yêu cầu browser tiền trước khi có phần tiền.

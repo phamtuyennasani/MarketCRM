@@ -10,6 +10,7 @@ use App\Modules\Transfers\Actions\ReceiveTransferReturn;
 use App\Modules\Transfers\Data\TransferReturnData;
 use App\Modules\Transfers\Queries\TransferReturnQuery;
 use App\Support\Commands\RequestResultLookup;
+use App\Support\Crm\OfficeChannel;
 use App\Support\Errors\DomainError;
 use App\Support\Errors\RequestInProgress;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -23,6 +24,18 @@ use Throwable;
 class ReturnForm extends Component
 {
     protected string $kind = 'CREATE';
+
+    public function boot(): void
+    {
+        $this->assertOfficeChannel();
+    }
+
+    private function assertOfficeChannel(): void
+    {
+        if ($this->kind !== 'CLOSE') {
+            OfficeChannel::fieldOnly();
+        }
+    }
 
     #[Locked]
     public string $transferId;
@@ -67,6 +80,7 @@ class ReturnForm extends Component
 
     public function mount(string $transfer, ?string $resolution = null): void
     {
+        $this->assertOfficeChannel();
         $this->transferId = $transfer;
         $this->resolutionId = $resolution;
         abort_unless(($this->kind === 'CREATE') === ($resolution === null), 404);
@@ -85,6 +99,7 @@ class ReturnForm extends Component
 
     public function updated(string $property): void
     {
+        $this->assertOfficeChannel();
         abort_if($this->pending, 409, 'Cần tra kết quả hoặc thử lại cùng yêu cầu trước khi sửa nội dung.');
         if (str_starts_with($property, 'form.')) {
             $this->confirmedInput = [];
@@ -109,6 +124,7 @@ class ReturnForm extends Component
 
     public function refreshSource(): void
     {
+        $this->assertOfficeChannel();
         abort_if($this->pending, 409, 'Giữ nguyên yêu cầu đang chờ kết quả.');
         $this->authorizeContext();
         $this->readContext(app(TransferReturnQuery::class)->show(auth()->user(), $this->transferId, $this->resolutionId));
@@ -119,6 +135,7 @@ class ReturnForm extends Component
 
     public function review(): void
     {
+        $this->assertOfficeChannel();
         abort_if($this->pending, 409, 'Giữ nguyên yêu cầu đang chờ kết quả.');
         $this->failure = '';
         $this->confirmedInput = [];
@@ -174,6 +191,7 @@ class ReturnForm extends Component
 
     public function post(): void
     {
+        $this->assertOfficeChannel();
         abort_unless($this->confirmedInput !== [] && ! $this->needsReview, 422, 'Cần kiểm tra nội dung trước khi xác nhận.');
         if (! $this->pending) {
             try {
@@ -214,6 +232,7 @@ class ReturnForm extends Component
 
     public function retry(): void
     {
+        $this->assertOfficeChannel();
         abort_unless($this->confirmedInput !== [] && ! $this->needsReview, 422, 'Không có nội dung đã xác nhận để thử lại.');
         $this->pending = true;
         $this->post();
@@ -221,6 +240,7 @@ class ReturnForm extends Component
 
     public function lookupResult(): void
     {
+        $this->assertOfficeChannel();
         abort_unless($this->confirmedInput !== [], 422, 'Chưa có yêu cầu đã xác nhận.');
         $this->pending = true;
         try {
@@ -268,6 +288,7 @@ class ReturnForm extends Component
 
     public function render(): View
     {
+        $this->assertOfficeChannel();
         $context = app(TransferReturnQuery::class)->show(auth()->user(), $this->transferId, $this->resolutionId);
         $canWrite = $this->kind === 'CREATE' ? $context['transfer']['permissions']['return']
             : $context['resolution']['permissions'][strtolower($this->kind)];

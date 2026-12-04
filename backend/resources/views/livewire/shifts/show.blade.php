@@ -3,9 +3,6 @@
     @if($canViewCloseReport)
         <flux:button class="crm-wrap-button" :href="route('crm.shifts.close-report',$entry['id'])" wire:navigate dusk="shift-close-report-link">Xem biên bản chốt ca</flux:button>
     @endif
-    @if($entry['operating_mode']==='STOCK_AND_CASH' && app(\App\Modules\Identity\Access::class)->allows(auth()->user(),'cash.view',$entry['site_id']))
-    <flux:button class="crm-wrap-button" :href="route('crm.shifts.cash-count',$entry['id'])" wire:navigate>Kiểm đếm quỹ cùng mốc kiểm kê kho</flux:button>
-    @endif
     <dl class="crm-section grid gap-6 sm:grid-cols-2 crm-record-details"><div><dt class="text-sm text-zinc-500">Người chịu trách nhiệm</dt><dd class="mt-1 font-medium">{{ $entry['responsible_user']['name'] }}</dd></div><div><dt class="text-sm text-zinc-500">Mã kỳ</dt><dd class="mt-1"><a href="{{ route('crm.periods.show', $entry['business_period_id']) }}" wire:navigate class="crm-document-reference underline underline-offset-4">{{ $entry['period']['code'] }}</a></dd></div><div><dt class="text-sm text-zinc-500">Mở ca thực tế ({{ config('crm.business_timezone') }})</dt><dd class="mt-1">{{ \Carbon\CarbonImmutable::parse($entry['opened_at'])->setTimezone(config('crm.business_timezone'))->format('d/m/Y H:i:s') }}</dd></div><div><dt class="text-sm text-zinc-500">Chốt ca thực tế</dt><dd class="mt-1">{{ $entry['closed_at'] ? \Carbon\CarbonImmutable::parse($entry['closed_at'])->setTimezone(config('crm.business_timezone'))->format('d/m/Y H:i:s') : 'Chưa chốt' }}</dd></div></dl>
     @if($entry['period']['status']==='CLOSING' && $entry['status']!=='CLOSED')<p class="crm-notice text-sm text-amber-800 dark:text-amber-200" data-tone="warning">Kỳ chung đang chốt. Ca này tiếp tục làm việc đúng kỳ {{ \App\Support\Display\MoneyFormatter::currency($entry['period']['label']) }}ến khi hoàn tất chốt tại điểm.</p>@endif
     @if(isset($entry['cash_session']))

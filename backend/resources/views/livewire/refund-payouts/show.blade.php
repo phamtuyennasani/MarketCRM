@@ -1,10 +1,6 @@
 <div class="min-w-0 w-full space-y-6" dusk="refund-payout-show">
     <header class="crm-page-header"><div class="min-w-0 space-y-2"><h1 class="text-2xl font-semibold">Lần giao tiền · {{ $entry['code'] }}</h1><p>{{ match($entry['status']) {'POSTED'=>'Đã ghi nhận số thực giao','CANCELLED'=>'Đã xác minh chưa giao và hủy',default=>'Chờ xác minh việc giao tiền'} }}</p>@include('livewire.refund-payouts.recipient',['recipient'=>$entry['recipient']])</div></header>
-    <div class="flex flex-wrap gap-3"><flux:button class="crm-wrap-button" :href="route('crm.refund-obligations.show',$entry['obligation_id'])" wire:navigate>Xem khoản phải hoàn</flux:button>@if($entry['permissions']['confirm'])<flux:button class="crm-wrap-button" :href="route('crm.refund-payouts.decision',[$entry['id'],'confirm'])" variant="primary" wire:navigate>Xác nhận số thực giao</flux:button>
-@endif
- @if($entry['permissions']['cancel'])<flux:button class="crm-wrap-button" :href="route('crm.refund-payouts.decision',[$entry['id'],'cancel'])" wire:navigate>Xác minh chưa giao và hủy</flux:button>
-@endif
-</div>
+    <div class="flex flex-wrap gap-3"><flux:button class="crm-wrap-button" :href="route('crm.refund-obligations.show',$entry['obligation_id'])" wire:navigate>Xem khoản phải hoàn</flux:button></div>
     <section class="space-y-3"><h2 class="font-semibold">Lần giao đã lưu</h2><dl class="crm-record-details grid gap-4 sm:grid-cols-2"><div><dt class="text-sm text-zinc-500">Số đã dành cho lần giao</dt><dd class="font-mono text-lg">{{ \App\Support\Display\MoneyFormatter::format($entry['amount']) }} đ</dd></div><div><dt class="text-sm text-zinc-500">Lưu lúc</dt><dd>{{ \App\Livewire\Reports\Payments\ReportDisplay::time($entry['created_at']) }}</dd></div>@if(isset($entry['delivery_reference']))<div><dt class="text-sm text-zinc-500">Mã đối chiếu giao tiền</dt><dd>{{ $entry['delivery_reference'] }}</dd></div>
 @endif
 </dl></section>

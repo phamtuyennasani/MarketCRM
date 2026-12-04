@@ -4,6 +4,6 @@
     <flux:button class="crm-wrap-button" :href="route('crm.cash-counts.show',$entry['cash_count']['id'])" wire:navigate>Mở kiểm đếm quỹ đã có</flux:button>
     @else
     <p>Chưa có lần kiểm đếm quỹ. Bắt đầu kiểm kê kho để khóa kho và quỹ cùng một mốc, sau khi đã xác minh mọi lần giao tiền còn chờ.</p>
-    <flux:button class="crm-wrap-button" :href="route('crm.stock-counts.index',['site_id'=>$entry['site_id']])" wire:navigate>Mở kiểm kê và bắt đầu đếm</flux:button>
+    <p class="text-sm text-zinc-500">Bắt đầu kiểm kê và nhập thực đếm trên ứng dụng Flutter.</p>
     @endif
 </div>

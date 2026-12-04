@@ -2,6 +2,10 @@
 
 Áp dụng cho mọi AI coding làm việc trong repository MarketCRM. Xác định thư mục gốc từ Git và dùng đường dẫn tương đối từ repository để các máy cùng áp dụng được.
 
+## Phân luồng ứng dụng
+
+CRM dành cho quản lý, tra cứu tổng và phê duyệt tại văn phòng; bán hàng và thao tác thực tế tại sạp chỉ thực hiện qua Flutter/API. Tuân thủ [ma trận phân luồng](docs/crm-office-workflow.md), ưu tiên quyết định này so với các mô tả UI tác nghiệp cũ. Không thêm lại giỏ hàng, thu tiền, nhập số cân, nhận/xuất thực tế hoặc mở/chốt ca trên CRM. Chặn cả URL và lệnh Livewire từ snapshot cũ, đồng thời giữ domain action/quyền/API cho Flutter. CRM mặc định xem tổng trong quyền và chỉ chọn sạp tại bộ lọc trang hoặc biểu mẫu quản lý cần sạp.
+
 ## Tự lưu mốc sau mỗi hạng mục lớn
 
 Sau khi hoàn thành một hạng mục lớn, tự thực hiện đầy đủ quy trình dưới đây trước khi chuyển sang hạng mục lớn tiếp theo hoặc kết thúc phiên.

@@ -2,6 +2,7 @@
 
 namespace App\Livewire\DebtCollections;
 
+use App\Livewire\Concerns\RequiresFieldApp;
 use App\Livewire\Payments\FinancialCommandForm;
 use App\Models\Customer;
 use App\Models\Shift;
@@ -20,6 +21,8 @@ use Throwable;
 
 class Form extends FinancialCommandForm
 {
+    use RequiresFieldApp;
+
     #[Locked]
     public ?string $expectedShiftId = null;
 

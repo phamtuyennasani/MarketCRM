@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Sales;
 
+use App\Livewire\Concerns\RequiresFieldApp;
 use App\Livewire\Shifts\HandlesCommandFailure;
 use App\Models\Customer;
 use App\Models\Product;
@@ -28,6 +29,7 @@ use Throwable;
 class Create extends Component
 {
     use HandlesCommandFailure;
+    use RequiresFieldApp;
 
     #[Locked]
     public string $siteId = '';

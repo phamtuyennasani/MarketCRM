@@ -1,5 +1,7 @@
 # Giao diện MarketCRM
 
+CRM là công cụ quản lý tại văn phòng theo [ma trận phân luồng](crm-office-workflow.md). Chỉ hiện tra cứu, báo cáo, quản lý và phê duyệt; không hiện giỏ bán, thu tiền, xác nhận hàng thực tế, số cân hoặc mở/chốt ca. Các thao tác tại sạp thực hiện trên Flutter.
+
 Giao diện dùng tông xanh lá dịu, nền sáng hoặc tối, nội dung toàn chiều rộng và form nhập gọn. Phạm vi màn hình, resource, alias và các template conditional tại mốc UI16 được đối chiếu trong [inventory](evidence/assets/crm-ui-final-inventory-20261204.json). [UI16](evidence/UI16-final-review-20261204.md) ghi nghiệm thu đợt giao diện; [thay đổi CRM xem tổng](evidence/CRM-aggregate-filters-20261204.md) ghi việc bỏ bộ chọn sạp chung sau đó. Các bằng chứng UI00–UI15 là mốc lịch sử của từng nhóm.
 
 ## Vào hệ thống và chọn cách hiển thị

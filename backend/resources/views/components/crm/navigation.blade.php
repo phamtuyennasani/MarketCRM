@@ -20,22 +20,21 @@
     @if($can('stock.view') && $can('shifts.view'))
         <flux:sidebar.item icon="pause-circle" :href="route('crm.condition-changes.index')" :current="request()->routeIs('crm.condition-changes.*')" wire:navigate>Tạm giữ và giải tỏa</flux:sidebar.item>
         <flux:sidebar.item icon="minus-circle" :href="route('crm.waste.index')" :current="request()->routeIs('crm.waste.*')" wire:navigate>Hao hụt</flux:sidebar.item>
-        <flux:sidebar.item icon="scale" :href="route('crm.stock-counts.index')" :current="request()->routeIs('crm.stock-counts.*')" wire:navigate>Kiểm kê và chốt kho</flux:sidebar.item>
+        <flux:sidebar.item icon="scale" :href="route('crm.stock-counts.index')" :current="request()->routeIs('crm.stock-counts.*')" wire:navigate>Duyệt kiểm kê kho</flux:sidebar.item>
     @endif
     @if($can('stock.market.view'))<flux:sidebar.item icon="building-storefront" :href="route('crm.stock.market')" :current="request()->routeIs('crm.stock.market')" wire:navigate>Tồn toàn chợ</flux:sidebar.item>@endif
 </flux:sidebar.group>
 @endif
-@if($can('sales.view') || $can('sales.create'))
-<flux:sidebar.group heading="Bán hàng" class="mt-6 grid">
+@if($can('sales.view'))
+<flux:sidebar.group heading="Đơn hàng" class="mt-6 grid">
     @if($can('sales.view'))<flux:sidebar.item icon="shopping-bag" :href="route('crm.sales.index')" :current="request()->routeIs('crm.sales.index','crm.sales.show')" wire:navigate>Đơn bán</flux:sidebar.item>@endif
-    @if($can('sales.create'))<flux:sidebar.item icon="plus-circle" :href="route('crm.sales.create')" :current="request()->routeIs('crm.sales.create')" wire:navigate>Bán hàng</flux:sidebar.item>@endif
     @if($can('sales.view'))<flux:sidebar.item icon="arrow-uturn-left" :href="route('crm.returns.index')" :current="request()->routeIs('crm.returns.*','crm.sales.return')" wire:navigate>Phiếu nhận trả</flux:sidebar.item>
     <flux:sidebar.item icon="adjustments-horizontal" :href="route('crm.sale-corrections.index')" :current="request()->routeIs('crm.sale-corrections.*','crm.sales.void','crm.sales.price-correction')" wire:navigate>Đảo đơn và chỉnh giá</flux:sidebar.item>@endif
 </flux:sidebar.group>
 @endif
 @if($can('transfers.view'))
 <flux:sidebar.group heading="Điều chuyển" class="mt-6 grid">
-    <flux:sidebar.item icon="arrows-right-left" :href="route('crm.transfers.index')" :current="request()->routeIs('crm.transfers.*')" wire:navigate>Chuyển đi và nhận đến</flux:sidebar.item>
+    <flux:sidebar.item icon="arrows-right-left" :href="route('crm.transfers.index')" :current="request()->routeIs('crm.transfers.*')" wire:navigate>Phiếu điều chuyển</flux:sidebar.item>
     <flux:sidebar.item icon="exclamation-triangle" :href="route('crm.transfer-discrepancies.index')" :current="request()->routeIs('crm.transfer-discrepancies.*')" wire:navigate>Thiếu và thừa cần đối chiếu</flux:sidebar.item>
 </flux:sidebar.group>
 @endif
@@ -89,7 +88,6 @@
         @if($can('payments.view'))<flux:sidebar.item icon="document-magnifying-glass" :href="route('crm.payment-receipts.index')" :current="request()->routeIs('crm.payment-receipts.*')" wire:navigate>Phiếu thu</flux:sidebar.item>@endif
         @if($can('payments.view'))<flux:sidebar.item icon="pencil-square" :href="route('crm.settlement-corrections.index')" :current="request()->routeIs('crm.settlement-corrections.*')" wire:navigate>Sửa phiếu thu</flux:sidebar.item>@endif
         @if($can('payments.view'))<flux:sidebar.item icon="clipboard-document-check" :href="route('crm.return-financial-resolutions.index')" :current="request()->routeIs('crm.return-financial-resolutions.*')" wire:navigate>Tài chính trả và đảo</flux:sidebar.item><flux:sidebar.item icon="arrow-uturn-left" :href="route('crm.refund-obligations.index')" :current="request()->routeIs('crm.refund-obligations.*','crm.refund-payouts.*')" wire:navigate>Hoàn tiền đã duyệt</flux:sidebar.item>@endif
-        @if($can('payments.receive') && $can('payments.view'))<flux:sidebar.item icon="banknotes" :href="route('crm.debt-collections.create')" :current="request()->routeIs('crm.debt-collections.*')" wire:navigate>Thu nợ riêng</flux:sidebar.item>@endif
         @if($can('payments.view'))<flux:sidebar.item icon="book-open" :href="route('crm.customer-accounts.index')" :current="request()->routeIs('crm.customer-accounts.*','crm.opening-receivables.*')" wire:navigate>Công nợ và nợ đầu</flux:sidebar.item>@endif
         @if($can('cash.view'))<flux:sidebar.item icon="banknotes" :href="route('crm.cash-sources.index')" :current="request()->routeIs('crm.cash-sources.*')" wire:navigate>Nguồn tiền đã nhận</flux:sidebar.item><flux:sidebar.item icon="wallet" :href="route('crm.cash-sessions.index')" :current="request()->routeIs('crm.cash-sessions.*')" wire:navigate>Quỹ theo ca</flux:sidebar.item>@endif
     </flux:sidebar.group>

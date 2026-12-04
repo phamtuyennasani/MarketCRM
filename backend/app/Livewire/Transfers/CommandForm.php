@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Transfers;
 
+use App\Livewire\Concerns\RequiresFieldApp;
 use App\Models\Site;
 use App\Models\Transfer;
 use App\Modules\Identity\Access;
@@ -29,6 +30,8 @@ use Throwable;
 
 abstract class CommandForm extends Component
 {
+    use RequiresFieldApp;
+
     protected string $kind = 'DISPATCH';
 
     #[Locked]
@@ -72,6 +75,7 @@ abstract class CommandForm extends Component
 
     public function mount(string $transfer, ?string $site_id = null): void
     {
+        $this->bootRequiresFieldApp();
         $entry = app(TransferQuery::class)->show(auth()->user(), $transfer);
         $this->transferId = $transfer;
         $this->siteId = match ($this->kind) {
@@ -92,6 +96,7 @@ abstract class CommandForm extends Component
 
     public function updated(string $property): void
     {
+        $this->bootRequiresFieldApp();
         $this->guardEditing();
         if (str_starts_with($property, 'form.')) {
             $this->clearPreview();
@@ -112,6 +117,7 @@ abstract class CommandForm extends Component
 
     public function refreshSource(): void
     {
+        $this->bootRequiresFieldApp();
         $this->guardEditing();
         $this->readContext(app(TransferQuery::class)->show(auth()->user(), $this->transferId));
         $this->clearPreview();
@@ -128,6 +134,7 @@ abstract class CommandForm extends Component
 
     public function viewPreview(): void
     {
+        $this->bootRequiresFieldApp();
         $this->guardEditing();
         $this->clearPreview();
         $this->failure = '';
@@ -159,6 +166,7 @@ abstract class CommandForm extends Component
 
     public function post(): void
     {
+        $this->bootRequiresFieldApp();
         abort_unless($this->confirmedInput !== [] && $this->preview !== [], 422, 'Cần xem lại nội dung trước khi xác nhận.');
         abort_if($this->needsReview, 409, 'Cần đọc lại nguồn và kiểm tra nội dung.');
         $this->pending = true;
@@ -188,6 +196,7 @@ abstract class CommandForm extends Component
 
     public function retry(): void
     {
+        $this->bootRequiresFieldApp();
         abort_if($this->confirmedInput === [], 422, 'Chưa có yêu cầu cần thử lại.');
         $this->pending = true;
         $this->post();
@@ -195,6 +204,7 @@ abstract class CommandForm extends Component
 
     public function lookupResult(): void
     {
+        $this->bootRequiresFieldApp();
         abort_if($this->confirmedInput === [], 422, 'Chưa có yêu cầu đã xác nhận để tra.');
         $this->pending = true;
         $this->failure = '';
@@ -314,6 +324,7 @@ abstract class CommandForm extends Component
 
     public function render(): View
     {
+        $this->bootRequiresFieldApp();
         $entry = app(TransferQuery::class)->show(auth()->user(), $this->transferId);
         $canWrite = match ($this->kind) {
             'DISPATCH' => $entry['permissions']['dispatch'], 'RECEIPT' => $entry['permissions']['receive'],
