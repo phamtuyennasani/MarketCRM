@@ -1,5 +1,13 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Kế hoạch viết lại toàn bộ frontend CRM, 04/12/2026
+
+Người dùng yêu cầu giao diện CRM hiện đại, chuyên nghiệp và viết lại toàn bộ phần trình bày, đã chọn **sáng, tinh gọn, xanh trầm**. Đã lập [kế hoạch RW00–RW11](../PLAN_VIET_LAI_GIAO_DIEN_CRM.md), [design brief](crm-ui-rebuild/design-brief.md) và [inventory source](crm-ui-rebuild/inventory.json): 147 GET web/160 Blade, gồm 103 livewire Blade. Metadata route được kế thừa từ inventory đã commit sau khi xác nhận file đăng ký không đổi; phân loại source gồm URL bị chặn và decision hỗn hợp, không gọi toàn bộ 137 mẫu UI là màn văn phòng hoạt động.
+
+Đã hoàn thành **3/46 mục RW** (audit, kế hoạch, brief), **0 màn UI mới đã triển khai**. Plan bao gồm shell/điều hướng mới, component/template mới, 5 pilot văn phòng, mọi module/auth/error, QA và thu hồi UI cũ theo wave. Đợt UI00–UI16 45/45 giữ làm lịch sử. B01–B25 giữ **210/278**, Flutter **0/68**. Điểm tiếp tục của yêu cầu UI: **RW00.03**; Flutter riêng vẫn B20.01.
+
+Chỉ sửa tài liệu/metadata; không boot ứng dụng, gọi web nguồn hoặc query/ghi database. Không thay runtime source, chưa chạy build/test/render của UI mới; kiểm tra của mốc này là tính nhất quán kế hoạch, inventory, link và diff, ghi tại [bằng chứng](evidence/CRM-ui-rebuild-plan-20261204.md). Database không thay đổi do công việc này, không backup SQL hoặc dọn backup cũ.
+
 Căn cứ [plan nghiệp vụ1.9](../PLAN_CRM_FLUTTER.md) và [checklist kỹ thuật1.6](../PLAN_KY_THUAT_CRM_FLUTTER.md). Cập nhật 03/12/2026: **B01–B19 hoàn tất local; G-KHO và G-CRM DAT**. Flutter0/68 chưa bắt đầu; G-APP chưa đạt.
 
 ## Tách CRM văn phòng và tác nghiệp Flutter — 04/12/2026

@@ -1,5 +1,7 @@
 # Kế hoạch refactor toàn bộ giao diện CRM
 
+**Lịch sử của đợt refactor cũ.** Yêu cầu mới ngày 04/12/2026 là viết lại toàn bộ frontend CRM theo hướng sáng, tinh gọn, xanh trầm; thực hiện theo [kế hoạch RW00–RW11](PLAN_VIET_LAI_GIAO_DIEN_CRM.md). Kết quả 45/45 dưới đây không chứng minh yêu cầu viết lại mới đã được triển khai. Các mô tả web tác nghiệp cũ tiếp tục nhường ưu tiên cho [ma trận CRM văn phòng/Flutter](docs/crm-office-workflow.md).
+
 Phiên bản1.1, ngày04/12/2026. Trạng thái: **hoàn thành45/45 hạng mục UI00–UI16 local**. [Biên bản nghiệm thu](docs/evidence/UI16-final-review-20261204.md), [hướng dẫn giao diện](docs/ui-guide.md). Baseline kiểm kê source `7ff9b25b2191c2094ba56c02898b51467c01451c`; baseline ảnh trước refactor `0d207df`.
 
 ## 1. Mục tiêu và phạm vi

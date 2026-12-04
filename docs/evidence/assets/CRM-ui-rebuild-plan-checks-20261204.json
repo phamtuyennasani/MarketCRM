@@ -1,0 +1,64 @@
+{
+  "checked_on": "2026-12-04",
+  "source_revision": "c1e98e1ded3b4839b057d9f5f1318d0ea554c5bf",
+  "scope": "documentation and static source inventory validation only",
+  "status": "PASS",
+  "checks": {
+    "route_metadata_exact_matches": 147,
+    "route_names_unique": true,
+    "route_owner_waves_valid": true,
+    "view_paths_and_hashes_match": 160,
+    "livewire_blade_count": 103,
+    "route_counter_totals_match": true,
+    "source_registration_hashes_match": true,
+    "new_checklist": {
+      "total": 46,
+      "completed": 3,
+      "ui_screens_implemented": 0
+    },
+    "business_checklist": {
+      "total": 278,
+      "completed": 210,
+      "flutter_completed": 0,
+      "flutter_total": 68
+    },
+    "new_document_local_links_valid": 12,
+    "runtime_schema_tests_sql_diff_empty": true,
+    "git_diff_check": "PASS"
+  },
+  "independent_reviews": [
+    {
+      "agent": "redesign_architecture",
+      "scope": "full rewrite architecture, office boundary, rollout/rollback and QA",
+      "result": "PASS after adding purchase plan copy/close-short coverage"
+    },
+    {
+      "agent": "redesign_inventory",
+      "scope": "147 metadata entries, 160 view hashes, 23 field-blocked routes and 2 mixed routes",
+      "result": "PASS; navigation owner aligned to RW03"
+    }
+  ],
+  "validation_attempt_notes": [
+    "Initial checkbox parser counted numeric Bxx.yy only and excluded K1/K2/D1/V1. Corrected to include all Bxx task suffixes; canonical 210/278 confirmed. No product/test assertion changed."
+  ],
+  "not_run": [
+    "Application boot or source web requests",
+    "Database queries/writes/fingerprint",
+    "UI implementation/build/formatter/static analysis/application tests",
+    "Fresh browser baseline or sloplint render",
+    "CI/deployment"
+  ],
+  "database_impact": "No source database interaction; no SQL backup or pruning",
+  "document_sha256": {
+    ".hallmark/preflight.json": "661cce06c3405ffa478f26b19af9db038b08aa77dddaece1a405708d6a8dc019",
+    "PLAN_VIET_LAI_GIAO_DIEN_CRM.md": "e8df2cc78539fbff5c97f5696403eebf860599caaf534eb3d7fe604fc2a08bdf",
+    "docs/crm-ui-rebuild/design-brief.md": "f5c498719ad47d9eabd60a78eb219bcc33371285f0c92f5edc2460283d05cbf2",
+    "docs/crm-ui-rebuild/inventory.json": "48ef233ea7f9709bc30dad0fc536726fda2a88438af62ffbdebade80aafbfa5c",
+    "docs/evidence/CRM-ui-rebuild-plan-20261204.md": "15ea99ea4d8976f51c3b14b0bd8de5b84b6a95060d395bfe4c51dbafd239c8ec",
+    "PLAN_KY_THUAT_CRM_FLUTTER.md": "0414a3864b5a6db57ef27d42b06636b5c400a53a026578112fc038200233dcf2",
+    "PLAN_REFACTOR_GIAO_DIEN_CRM.md": "1c6488ac5df5a313b928b29719d7cb57bf6529135a471a3c50d88e956e2e6306",
+    "PROMPT_AI_CODING_CRM_FLUTTER.md": "fdac427e508948913da76349056b160c74b8aa03038061fcb1908cd1147f0950",
+    "docs/implementation-progress.md": "606a51b93a2f175a7e20daa1cde406c5d7c574eddcab242a3f0623f9875ee8f0",
+    "docs/ui-guide.md": "08431cbb347469983b717e86128c94d21468244e6abd059c66a9bf91ddca1dbd"
+  }
+}

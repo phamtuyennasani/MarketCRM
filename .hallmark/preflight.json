@@ -1,0 +1,39 @@
+{
+  "scanned": "2026-12-04",
+  "source_revision": "c1e98e1ded3b4839b057d9f5f1318d0ea554c5bf",
+  "scope": "app; planning only",
+  "findings": {
+    "fonts": "Instrument Sans self-hosted, declared in backend/resources/css/app.css:16",
+    "palette": "Sage/green named tokens in backend/resources/css/design-tokens.css:1; green anchor #286047",
+    "motion": "Navigation feedback JS and CSS transitions; no marketing animation library dependency in backend/package.json",
+    "spacing": "Scoped crm styles; page spacing token in backend/resources/css/design-tokens.css:22",
+    "framework": "Laravel13 / Livewire4 / Blade / Flux2 / Tailwind4; lockfiles retained",
+    "design_md": "No root design.md or DESIGN.md found",
+    "material": "Repository source and committed historical screenshots; fresh current-office browser captures deferred to RW00.03"
+  },
+  "preserve": [
+    "Office/Flutter boundary",
+    "Domain actions, server ACL and API",
+    "Private assets, decimal/idempotency/pending contracts",
+    "MarketCRM name and restrained green anchor"
+  ],
+  "introduce": [
+    "Proposed new shell/navigation information architecture",
+    "Complete new templates and presentation component contracts",
+    "Five office workflow design pilots",
+    "Versioned route/state baseline and staged UI retirement"
+  ],
+  "user_preference": "Sáng, tinh gọn, xanh trầm; confirmed in chat 2026-12-04",
+  "theme_review": {
+    "deal": "office-market-management-crm-f2f4·e622d8d0·2026-12-04·r0",
+    "pictured": [
+      "dusk",
+      "coral",
+      "sport"
+    ],
+    "material_reference": "coral",
+    "brand_override": "existing MarketCRM green; not a stock Coral implementation",
+    "app_overrides": "No hero, textures, marketing motion or imported display font; density and data workflow take priority"
+  },
+  "render_checks": "Not run; no UI built in this planning task"
+}

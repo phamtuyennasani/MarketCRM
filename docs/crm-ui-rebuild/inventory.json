@@ -1,0 +1,4065 @@
+{
+  "generated_on": "2026-12-04",
+  "source_revision": "c1e98e1ded3b4839b057d9f5f1318d0ea554c5bf",
+  "scope": "planning inventory; no application implementation or runtime route/state certification",
+  "route_metadata_provenance": {
+    "path": "docs/evidence/assets/CRM-ui-refactor-inventory-20261204.json",
+    "source_revision": "0d207df760cbf1b8343c3d2402a7107d1c2f4f89",
+    "sha256": "6ba4b7615f2e2cef32e14ecd44d4d68e3d5228c86eeb9849f7c960588ab24fd9",
+    "registration_files_unchanged_at_current_revision": true,
+    "method": "git diff of backend/routes and Fortify config/provider; no Artisan/application boot"
+  },
+  "database_queries_executed": 0,
+  "source_database_writes": 0,
+  "route_count": 147,
+  "route_counts_by_kind": {
+    "redirect": 1,
+    "resource": 8,
+    "screen": 137,
+    "json_endpoint": 1
+  },
+  "route_counts_by_channel": {
+    "redirect": 1,
+    "private_resource_acl": 8,
+    "office_acl": 112,
+    "mixed_by_variant": 2,
+    "field_blocked_office": 23,
+    "support_endpoint": 1
+  },
+  "route_counts_by_wave": {
+    "RW03": 1,
+    "RW05": 19,
+    "RW06": 39,
+    "RW07": 23,
+    "RW08": 46,
+    "RW09": 7,
+    "RW10": 11,
+    "RW11": 1
+  },
+  "blade_view_count": 160,
+  "livewire_blade_view_count": 103,
+  "routes": [
+    {
+      "name": "home",
+      "uri": "/",
+      "kind": "redirect",
+      "action": "\\Illuminate\\Routing\\RedirectController",
+      "middleware": [
+        "web"
+      ],
+      "constraints": [],
+      "owner_wave": "RW03",
+      "channel": "redirect",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.attachments.show",
+      "uri": "/crm/attachments/{attachment}",
+      "kind": "resource",
+      "action": "App\\Http\\Controllers\\Api\\V1\\AttachmentController@show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "attachment": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW11",
+      "channel": "private_resource_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.audit.index",
+      "uri": "/crm/audit",
+      "kind": "screen",
+      "action": "App\\Livewire\\Reports\\AuditPage",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW09",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.audit.show",
+      "uri": "/crm/audit/{audit}",
+      "kind": "screen",
+      "action": "App\\Livewire\\Reports\\AuditPage",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "audit": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW09",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.cash-counts.index",
+      "uri": "/crm/cash-counts",
+      "kind": "screen",
+      "action": "App\\Livewire\\CashCounts\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW08",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.cash-counts.show",
+      "uri": "/crm/cash-counts/{count}",
+      "kind": "screen",
+      "action": "App\\Livewire\\CashCounts\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "count": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW08",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.cash-counts.form",
+      "uri": "/crm/cash-counts/{count}/{decision}",
+      "kind": "screen",
+      "action": "App\\Livewire\\CashCounts\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "count": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+        "decision": "save|submit|return|approve|close"
+      },
+      "owner_wave": "RW08",
+      "channel": "mixed_by_variant",
+      "verification": "source_review_only",
+      "implementation": "not_started",
+      "variants": [
+        {
+          "parameter": "decision",
+          "value": "save",
+          "channel": "field_blocked_office"
+        },
+        {
+          "parameter": "decision",
+          "value": "submit",
+          "channel": "field_blocked_office"
+        },
+        {
+          "parameter": "decision",
+          "value": "return",
+          "channel": "office_acl"
+        },
+        {
+          "parameter": "decision",
+          "value": "approve",
+          "channel": "office_acl"
+        },
+        {
+          "parameter": "decision",
+          "value": "close",
+          "channel": "field_blocked_office"
+        }
+      ]
+    },
+    {
+      "name": "crm.cash-handovers.create",
+      "uri": "/crm/cash-counts/{source}/handover/create",
+      "kind": "screen",
+      "action": "App\\Livewire\\CashHandovers\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "source": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW08",
+      "channel": "field_blocked_office",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.cash-fund-movements.index",
+      "uri": "/crm/cash-fund-movements",
+      "kind": "screen",
+      "action": "App\\Livewire\\CashFundMovements\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW08",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.cash-fund-movements.show",
+      "uri": "/crm/cash-fund-movements/{movement}",
+      "kind": "screen",
+      "action": "App\\Livewire\\CashFundMovements\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "movement": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW08",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.cash-fund-movements.decision",
+      "uri": "/crm/cash-fund-movements/{movement}/{decision}",
+      "kind": "screen",
+      "action": "App\\Livewire\\CashFundMovements\\DecisionForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "movement": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+        "decision": "confirm|cancel"
+      },
+      "owner_wave": "RW08",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started",
+      "variants": [
+        {
+          "parameter": "decision",
+          "value": "confirm",
+          "channel": "office_acl"
+        },
+        {
+          "parameter": "decision",
+          "value": "cancel",
+          "channel": "office_acl"
+        }
+      ],
+      "note": "Preserve original confirm/cancel ACL; cancel is not recipient-only"
+    },
+    {
+      "name": "crm.cash-handovers.line",
+      "uri": "/crm/cash-handover-lines/{line}/{decision}",
+      "kind": "screen",
+      "action": "App\\Livewire\\CashHandovers\\LineForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "line": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+        "decision": "release|receive|dispute|resolve"
+      },
+      "owner_wave": "RW08",
+      "channel": "mixed_by_variant",
+      "verification": "source_review_only",
+      "implementation": "not_started",
+      "variants": [
+        {
+          "parameter": "decision",
+          "value": "release",
+          "channel": "field_blocked_office"
+        },
+        {
+          "parameter": "decision",
+          "value": "receive",
+          "channel": "field_blocked_office"
+        },
+        {
+          "parameter": "decision",
+          "value": "dispute",
+          "channel": "field_blocked_office"
+        },
+        {
+          "parameter": "decision",
+          "value": "resolve",
+          "channel": "office_acl"
+        }
+      ]
+    },
+    {
+      "name": "crm.cash-handovers.index",
+      "uri": "/crm/cash-handovers",
+      "kind": "screen",
+      "action": "App\\Livewire\\CashHandovers\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW08",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.cash-handovers.show",
+      "uri": "/crm/cash-handovers/{handover}",
+      "kind": "screen",
+      "action": "App\\Livewire\\CashHandovers\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "handover": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW08",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.cash-handovers.form",
+      "uri": "/crm/cash-handovers/{source}/{decision}",
+      "kind": "screen",
+      "action": "App\\Livewire\\CashHandovers\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "source": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+        "decision": "save|send"
+      },
+      "owner_wave": "RW08",
+      "channel": "field_blocked_office",
+      "verification": "source_review_only",
+      "implementation": "not_started",
+      "variants": [
+        {
+          "parameter": "decision",
+          "value": "save",
+          "channel": "field_blocked_office"
+        },
+        {
+          "parameter": "decision",
+          "value": "send",
+          "channel": "field_blocked_office"
+        }
+      ]
+    },
+    {
+      "name": "crm.cash-sessions.index",
+      "uri": "/crm/cash-sessions",
+      "kind": "screen",
+      "action": "App\\Livewire\\CashSessions\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW08",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.cash-sessions.show",
+      "uri": "/crm/cash-sessions/{session}",
+      "kind": "screen",
+      "action": "App\\Livewire\\CashSessions\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "session": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW08",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.cash-fund-movements.create",
+      "uri": "/crm/cash-sessions/{session}/fund-movements/create",
+      "kind": "screen",
+      "action": "App\\Livewire\\CashFundMovements\\CreateForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "session": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW08",
+      "channel": "field_blocked_office",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.cash-sources.index",
+      "uri": "/crm/cash-sources",
+      "kind": "screen",
+      "action": "App\\Livewire\\CashSessions\\Sources",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW08",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.costs.pending",
+      "uri": "/crm/costs/pending",
+      "kind": "screen",
+      "action": "App\\Livewire\\Reports\\LotCosts",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW07",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started",
+      "note": "Alias/shared component; verify both entry points"
+    },
+    {
+      "name": "crm.customer-accounts.index",
+      "uri": "/crm/customer-accounts",
+      "kind": "screen",
+      "action": "App\\Livewire\\OpeningReceivables\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW08",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started",
+      "note": "Alias/shared component; verify both entry points"
+    },
+    {
+      "name": "crm.customer-accounts.show",
+      "uri": "/crm/customer-accounts/{account}",
+      "kind": "screen",
+      "action": "App\\Livewire\\OpeningReceivables\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "account": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW08",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started",
+      "note": "Alias/shared component; verify both entry points"
+    },
+    {
+      "name": "crm.customers.index",
+      "uri": "/crm/customers",
+      "kind": "screen",
+      "action": "App\\Livewire\\Catalog\\Customers\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW05",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.customers.create",
+      "uri": "/crm/customers/create",
+      "kind": "screen",
+      "action": "App\\Livewire\\Catalog\\Customers\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW05",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.customers.show",
+      "uri": "/crm/customers/{id}",
+      "kind": "screen",
+      "action": "App\\Livewire\\Catalog\\Customers\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "id": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW05",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.customers.edit",
+      "uri": "/crm/customers/{id}/edit",
+      "kind": "screen",
+      "action": "App\\Livewire\\Catalog\\Customers\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "id": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW05",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "dashboard",
+      "uri": "/crm/dashboard",
+      "kind": "screen",
+      "action": "\\Illuminate\\Routing\\ViewController",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW09",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.debt-collections.create",
+      "uri": "/crm/debt-collections/create",
+      "kind": "screen",
+      "action": "App\\Livewire\\DebtCollections\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW08",
+      "channel": "field_blocked_office",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.goods-receipts.index",
+      "uri": "/crm/goods-receipts",
+      "kind": "screen",
+      "action": "App\\Livewire\\Purchasing\\ReceiptsIndex",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW07",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.goods-receipts.show",
+      "uri": "/crm/goods-receipts/{receipt}",
+      "kind": "screen",
+      "action": "App\\Livewire\\Purchasing\\ReceiptShow",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "receipt": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW07",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.lot-costs.index",
+      "uri": "/crm/lot-costs",
+      "kind": "screen",
+      "action": "App\\Livewire\\Reports\\LotCosts",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW07",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.lot-costs.show",
+      "uri": "/crm/lot-costs/{lot}",
+      "kind": "screen",
+      "action": "App\\Livewire\\Reports\\LotCostHistory",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "lot": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW07",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.lots.show",
+      "uri": "/crm/lots/{lot}",
+      "kind": "screen",
+      "action": "App\\Livewire\\Inventory\\LotShow",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "lot": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW06",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.costs.history",
+      "uri": "/crm/lots/{lot}/cost-history",
+      "kind": "screen",
+      "action": "App\\Livewire\\Reports\\LotCostHistory",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "lot": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW07",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started",
+      "note": "Alias/shared component; verify both entry points"
+    },
+    {
+      "name": "crm.notification-preferences",
+      "uri": "/crm/notification-preferences",
+      "kind": "screen",
+      "action": "App\\Livewire\\Notifications\\Preferences",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW10",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.notifications.index",
+      "uri": "/crm/notifications",
+      "kind": "screen",
+      "action": "App\\Livewire\\Notifications\\Inbox",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW10",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.notifications.show",
+      "uri": "/crm/notifications/{notification}",
+      "kind": "screen",
+      "action": "App\\Livewire\\Notifications\\Detail",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW10",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.opening.index",
+      "uri": "/crm/opening-balances",
+      "kind": "screen",
+      "action": "App\\Livewire\\Inventory\\Opening\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW06",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.opening.create",
+      "uri": "/crm/opening-balances/create",
+      "kind": "screen",
+      "action": "App\\Livewire\\Inventory\\Opening\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW06",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.opening.show",
+      "uri": "/crm/opening-balances/{opening}",
+      "kind": "screen",
+      "action": "App\\Livewire\\Inventory\\Opening\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "opening": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW06",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.opening.edit",
+      "uri": "/crm/opening-balances/{opening}/edit",
+      "kind": "screen",
+      "action": "App\\Livewire\\Inventory\\Opening\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "opening": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW06",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.opening-receivables.index",
+      "uri": "/crm/opening-receivables",
+      "kind": "screen",
+      "action": "App\\Livewire\\OpeningReceivables\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW08",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.opening-receivables.form",
+      "uri": "/crm/opening-receivables/{customer}",
+      "kind": "screen",
+      "action": "App\\Livewire\\OpeningReceivables\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "customer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW08",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.payment-receipts.index",
+      "uri": "/crm/payment-receipts",
+      "kind": "screen",
+      "action": "App\\Livewire\\PaymentReceipts\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW08",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.payment-receipts.show",
+      "uri": "/crm/payment-receipts/{receipt}",
+      "kind": "screen",
+      "action": "App\\Livewire\\PaymentReceipts\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "receipt": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW08",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.settlement-corrections.create",
+      "uri": "/crm/payment-receipts/{receipt}/corrections/create",
+      "kind": "screen",
+      "action": "App\\Livewire\\SettlementCorrections\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "receipt": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW08",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.periods.index",
+      "uri": "/crm/periods",
+      "kind": "screen",
+      "action": "App\\Livewire\\Shifts\\Periods\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW08",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.periods.show",
+      "uri": "/crm/periods/{period}",
+      "kind": "screen",
+      "action": "App\\Livewire\\Shifts\\Periods\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "period": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW08",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.products.index",
+      "uri": "/crm/products",
+      "kind": "screen",
+      "action": "App\\Livewire\\Catalog\\Products\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW05",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.products.create",
+      "uri": "/crm/products/create",
+      "kind": "screen",
+      "action": "App\\Livewire\\Catalog\\Products\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW05",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.products.show",
+      "uri": "/crm/products/{id}",
+      "kind": "screen",
+      "action": "App\\Livewire\\Catalog\\Products\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "id": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW05",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.products.edit",
+      "uri": "/crm/products/{id}/edit",
+      "kind": "screen",
+      "action": "App\\Livewire\\Catalog\\Products\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "id": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW05",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.purchase-plans.index",
+      "uri": "/crm/purchase-plans",
+      "kind": "screen",
+      "action": "App\\Livewire\\Purchasing\\Plans\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW07",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.purchase-plans.create",
+      "uri": "/crm/purchase-plans/create",
+      "kind": "screen",
+      "action": "App\\Livewire\\Purchasing\\Plans\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW07",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.purchase-plans.show",
+      "uri": "/crm/purchase-plans/{plan}",
+      "kind": "screen",
+      "action": "App\\Livewire\\Purchasing\\Plans\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "plan": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW07",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.purchase-plans.edit",
+      "uri": "/crm/purchase-plans/{plan}/edit",
+      "kind": "screen",
+      "action": "App\\Livewire\\Purchasing\\Plans\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "plan": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW07",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.purchase-plans.receive",
+      "uri": "/crm/purchase-plans/{plan}/receive",
+      "kind": "screen",
+      "action": "App\\Livewire\\Purchasing\\ReceiveForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "plan": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW07",
+      "channel": "field_blocked_office",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.reasons.index",
+      "uri": "/crm/reasons",
+      "kind": "screen",
+      "action": "App\\Livewire\\Catalog\\Reasons\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW05",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.reasons.create",
+      "uri": "/crm/reasons/create",
+      "kind": "screen",
+      "action": "App\\Livewire\\Catalog\\Reasons\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW05",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.reasons.show",
+      "uri": "/crm/reasons/{id}",
+      "kind": "screen",
+      "action": "App\\Livewire\\Catalog\\Reasons\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "id": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW05",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.reasons.edit",
+      "uri": "/crm/reasons/{id}/edit",
+      "kind": "screen",
+      "action": "App\\Livewire\\Catalog\\Reasons\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "id": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW05",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.receipt-images.show",
+      "uri": "/crm/receipt-images/{attachment}",
+      "kind": "resource",
+      "action": "App\\Http\\Controllers\\Api\\V1\\Purchasing\\ReceiptImagesController@show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "attachment": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW07",
+      "channel": "private_resource_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.cutovers.index",
+      "uri": "/crm/receivable-cutovers",
+      "kind": "screen",
+      "action": "App\\Livewire\\Cutovers\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW08",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.cutovers.prepare",
+      "uri": "/crm/receivable-cutovers/prepare",
+      "kind": "screen",
+      "action": "App\\Livewire\\Cutovers\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW08",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.cutovers.show",
+      "uri": "/crm/receivable-cutovers/{batch}",
+      "kind": "screen",
+      "action": "App\\Livewire\\Cutovers\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "batch": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW08",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.cutovers.form",
+      "uri": "/crm/receivable-cutovers/{batch}/{decision}",
+      "kind": "screen",
+      "action": "App\\Livewire\\Cutovers\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "batch": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+        "decision": "freeze|activate"
+      },
+      "owner_wave": "RW08",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started",
+      "variants": [
+        {
+          "parameter": "decision",
+          "value": "freeze",
+          "channel": "office_acl"
+        },
+        {
+          "parameter": "decision",
+          "value": "activate",
+          "channel": "office_acl"
+        }
+      ]
+    },
+    {
+      "name": "crm.refund-obligations.index",
+      "uri": "/crm/refund-obligations",
+      "kind": "screen",
+      "action": "App\\Livewire\\RefundObligations\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW08",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.refund-obligations.show",
+      "uri": "/crm/refund-obligations/{obligation}",
+      "kind": "screen",
+      "action": "App\\Livewire\\RefundObligations\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "obligation": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW08",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.refund-obligations.intent",
+      "uri": "/crm/refund-obligations/{obligation}/payout-intents/create",
+      "kind": "screen",
+      "action": "App\\Livewire\\RefundPayouts\\IntentForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "obligation": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW08",
+      "channel": "field_blocked_office",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.refund-payouts.show",
+      "uri": "/crm/refund-payouts/{intent}",
+      "kind": "screen",
+      "action": "App\\Livewire\\RefundPayouts\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "intent": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW08",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.refund-payouts.decision",
+      "uri": "/crm/refund-payouts/{intent}/{decision}",
+      "kind": "screen",
+      "action": "App\\Livewire\\RefundPayouts\\ConfirmationForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "intent": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+        "decision": "confirm|cancel"
+      },
+      "owner_wave": "RW08",
+      "channel": "field_blocked_office",
+      "verification": "source_review_only",
+      "implementation": "not_started",
+      "variants": [
+        {
+          "parameter": "decision",
+          "value": "confirm",
+          "channel": "field_blocked_office"
+        },
+        {
+          "parameter": "decision",
+          "value": "cancel",
+          "channel": "field_blocked_office"
+        }
+      ]
+    },
+    {
+      "name": "crm.reports.exports.download",
+      "uri": "/crm/report-exports/{export}",
+      "kind": "resource",
+      "action": "App\\Http\\Controllers\\Api\\V1\\Reports\\ReportsController@download",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "export": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW09",
+      "channel": "private_resource_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.reports.payments.exports.download",
+      "uri": "/crm/reports/payments/exports/{export}",
+      "kind": "resource",
+      "action": "App\\Http\\Controllers\\Api\\V1\\Reports\\FinancialReportsController@download",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "export": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW09",
+      "channel": "private_resource_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.reports.payments.show",
+      "uri": "/crm/reports/payments/{kind}",
+      "kind": "screen",
+      "action": "App\\Livewire\\Reports\\Payments\\ReportPage",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "kind": "revenue|collections|receivables|refunds|cash|handovers"
+      },
+      "owner_wave": "RW09",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started",
+      "variants": [
+        {
+          "parameter": "kind",
+          "value": "revenue",
+          "channel": "office_acl"
+        },
+        {
+          "parameter": "kind",
+          "value": "collections",
+          "channel": "office_acl"
+        },
+        {
+          "parameter": "kind",
+          "value": "receivables",
+          "channel": "office_acl"
+        },
+        {
+          "parameter": "kind",
+          "value": "refunds",
+          "channel": "office_acl"
+        },
+        {
+          "parameter": "kind",
+          "value": "cash",
+          "channel": "office_acl"
+        },
+        {
+          "parameter": "kind",
+          "value": "handovers",
+          "channel": "office_acl"
+        }
+      ]
+    },
+    {
+      "name": "crm.reports.show",
+      "uri": "/crm/reports/{kind}",
+      "kind": "screen",
+      "action": "App\\Livewire\\Reports\\ReportPage",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "kind": "dashboard|sales|stock|costs|waste|transfers"
+      },
+      "owner_wave": "RW09",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started",
+      "variants": [
+        {
+          "parameter": "kind",
+          "value": "dashboard",
+          "channel": "office_acl"
+        },
+        {
+          "parameter": "kind",
+          "value": "sales",
+          "channel": "office_acl"
+        },
+        {
+          "parameter": "kind",
+          "value": "stock",
+          "channel": "office_acl"
+        },
+        {
+          "parameter": "kind",
+          "value": "costs",
+          "channel": "office_acl"
+        },
+        {
+          "parameter": "kind",
+          "value": "waste",
+          "channel": "office_acl"
+        },
+        {
+          "parameter": "kind",
+          "value": "transfers",
+          "channel": "office_acl"
+        }
+      ]
+    },
+    {
+      "name": "crm.return-financial-resolutions.index",
+      "uri": "/crm/return-financial-resolutions",
+      "kind": "screen",
+      "action": "App\\Livewire\\ReturnFinancialResolutions\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW08",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.return-financial-resolutions.show",
+      "uri": "/crm/return-financial-resolutions/{resolution}",
+      "kind": "screen",
+      "action": "App\\Livewire\\ReturnFinancialResolutions\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "resolution": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW08",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.return-financial-resolutions.approve",
+      "uri": "/crm/return-financial-resolutions/{resolution}/approve",
+      "kind": "screen",
+      "action": "App\\Livewire\\ReturnFinancialResolutions\\ReviewForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "resolution": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW08",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.returns.index",
+      "uri": "/crm/returns",
+      "kind": "screen",
+      "action": "App\\Livewire\\Returns\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW07",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.returns.show",
+      "uri": "/crm/returns/{return}",
+      "kind": "screen",
+      "action": "App\\Livewire\\Returns\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "return": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW07",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.roles.index",
+      "uri": "/crm/roles",
+      "kind": "screen",
+      "action": "App\\Livewire\\Identity\\Roles",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW05",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.sale-corrections.index",
+      "uri": "/crm/sale-corrections",
+      "kind": "screen",
+      "action": "App\\Livewire\\Sales\\Corrections\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW07",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.sale-corrections.show",
+      "uri": "/crm/sale-corrections/{correction}",
+      "kind": "screen",
+      "action": "App\\Livewire\\Sales\\Corrections\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "correction": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW07",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.return-financial-resolutions.void-register",
+      "uri": "/crm/sale-corrections/{source}/financial-resolution/create",
+      "kind": "screen",
+      "action": "App\\Livewire\\ReturnFinancialResolutions\\RegistrationForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "source": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW08",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.sale-return-images.show",
+      "uri": "/crm/sale-return-images/{attachment}",
+      "kind": "resource",
+      "action": "App\\Http\\Controllers\\Api\\V1\\Sales\\SaleReturnImagesController@show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "attachment": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW07",
+      "channel": "private_resource_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.return-financial-resolutions.return-register",
+      "uri": "/crm/sale-returns/{source}/financial-resolution/create",
+      "kind": "screen",
+      "action": "App\\Livewire\\ReturnFinancialResolutions\\RegistrationForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "source": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW08",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.sales.index",
+      "uri": "/crm/sales",
+      "kind": "screen",
+      "action": "App\\Livewire\\Sales\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW07",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.sales.create",
+      "uri": "/crm/sales/create",
+      "kind": "screen",
+      "action": "App\\Livewire\\Sales\\Create",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW07",
+      "channel": "field_blocked_office",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.sales.show",
+      "uri": "/crm/sales/{sale}",
+      "kind": "screen",
+      "action": "App\\Livewire\\Sales\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "sale": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW07",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.sales.price-correction",
+      "uri": "/crm/sales/{sale}/price-correction",
+      "kind": "screen",
+      "action": "App\\Livewire\\Sales\\PriceCorrectionForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "sale": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW07",
+      "channel": "field_blocked_office",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.sales.return",
+      "uri": "/crm/sales/{sale}/return",
+      "kind": "screen",
+      "action": "App\\Livewire\\Returns\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "sale": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW07",
+      "channel": "field_blocked_office",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.sales.void",
+      "uri": "/crm/sales/{sale}/void",
+      "kind": "screen",
+      "action": "App\\Livewire\\Sales\\VoidForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "sale": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW07",
+      "channel": "field_blocked_office",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.settlement-corrections.index",
+      "uri": "/crm/settlement-corrections",
+      "kind": "screen",
+      "action": "App\\Livewire\\SettlementCorrections\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW08",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.settlement-corrections.show",
+      "uri": "/crm/settlement-corrections/{correction}",
+      "kind": "screen",
+      "action": "App\\Livewire\\SettlementCorrections\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "correction": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW08",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.settlement-corrections.decision",
+      "uri": "/crm/settlement-corrections/{correction}/{decision}",
+      "kind": "screen",
+      "action": "App\\Livewire\\SettlementCorrections\\DecisionForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "correction": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+        "decision": "approve|reject"
+      },
+      "owner_wave": "RW08",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started",
+      "variants": [
+        {
+          "parameter": "decision",
+          "value": "approve",
+          "channel": "office_acl"
+        },
+        {
+          "parameter": "decision",
+          "value": "reject",
+          "channel": "office_acl"
+        }
+      ]
+    },
+    {
+      "name": "crm.shifts.index",
+      "uri": "/crm/shifts",
+      "kind": "screen",
+      "action": "App\\Livewire\\Shifts\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW08",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.shifts.show",
+      "uri": "/crm/shifts/{shift}",
+      "kind": "screen",
+      "action": "App\\Livewire\\Shifts\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "shift": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW08",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.shifts.cash-count",
+      "uri": "/crm/shifts/{shift}/cash-count",
+      "kind": "screen",
+      "action": "App\\Livewire\\CashCounts\\Shift",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "shift": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW08",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started",
+      "note": "Read/redirect to an existing count only; no count creation"
+    },
+    {
+      "name": "crm.shifts.close-report",
+      "uri": "/crm/shifts/{shift}/close-report",
+      "kind": "screen",
+      "action": "App\\Livewire\\Shifts\\CloseReport",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "shift": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW08",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.sites.index",
+      "uri": "/crm/sites",
+      "kind": "screen",
+      "action": "App\\Livewire\\Identity\\Sites",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW05",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.stock.index",
+      "uri": "/crm/stock",
+      "kind": "screen",
+      "action": "App\\Livewire\\Inventory\\Stock\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW06",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.stock-condition-images.show",
+      "uri": "/crm/stock-condition-images/{attachment}",
+      "kind": "resource",
+      "action": "App\\Http\\Controllers\\Api\\V1\\Inventory\\InventoryImagesController@show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "attachment": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW06",
+      "channel": "private_resource_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.stock-count-images.show",
+      "uri": "/crm/stock-count-images/{attachment}",
+      "kind": "resource",
+      "action": "App\\Http\\Controllers\\Api\\V1\\Inventory\\InventoryImagesController@show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "attachment": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW06",
+      "channel": "private_resource_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.stock-counts.index",
+      "uri": "/crm/stock-counts",
+      "kind": "screen",
+      "action": "App\\Livewire\\Inventory\\Counts\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW06",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.stock-counts.show",
+      "uri": "/crm/stock-counts/{count}",
+      "kind": "screen",
+      "action": "App\\Livewire\\Inventory\\Counts\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "count": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW06",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.condition-changes.index",
+      "uri": "/crm/stock/condition-changes",
+      "kind": "screen",
+      "action": "App\\Livewire\\Inventory\\ConditionChanges\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW06",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.condition-changes.create",
+      "uri": "/crm/stock/condition-changes/create",
+      "kind": "screen",
+      "action": "App\\Livewire\\Inventory\\ConditionChanges\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW06",
+      "channel": "field_blocked_office",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.condition-changes.show",
+      "uri": "/crm/stock/condition-changes/{document}",
+      "kind": "screen",
+      "action": "App\\Livewire\\Inventory\\ConditionChanges\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "document": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW06",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.stock.market",
+      "uri": "/crm/stock/market",
+      "kind": "screen",
+      "action": "App\\Livewire\\Inventory\\Stock\\Market",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW06",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.suppliers.index",
+      "uri": "/crm/suppliers",
+      "kind": "screen",
+      "action": "App\\Livewire\\Catalog\\Suppliers\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW05",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.suppliers.create",
+      "uri": "/crm/suppliers/create",
+      "kind": "screen",
+      "action": "App\\Livewire\\Catalog\\Suppliers\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW05",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.suppliers.show",
+      "uri": "/crm/suppliers/{id}",
+      "kind": "screen",
+      "action": "App\\Livewire\\Catalog\\Suppliers\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "id": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW05",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.suppliers.edit",
+      "uri": "/crm/suppliers/{id}/edit",
+      "kind": "screen",
+      "action": "App\\Livewire\\Catalog\\Suppliers\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "id": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW05",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.transfer-discrepancies.index",
+      "uri": "/crm/transfer-discrepancies",
+      "kind": "screen",
+      "action": "App\\Livewire\\Transfers\\Discrepancies\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW06",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.transfer-discrepancies.show",
+      "uri": "/crm/transfer-discrepancies/{discrepancy}",
+      "kind": "screen",
+      "action": "App\\Livewire\\Transfers\\Discrepancies\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "discrepancy": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW06",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.transfers.index",
+      "uri": "/crm/transfers",
+      "kind": "screen",
+      "action": "App\\Livewire\\Transfers\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW06",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.transfers.create",
+      "uri": "/crm/transfers/create",
+      "kind": "screen",
+      "action": "App\\Livewire\\Transfers\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW06",
+      "channel": "field_blocked_office",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.transfers.show",
+      "uri": "/crm/transfers/{transfer}",
+      "kind": "screen",
+      "action": "App\\Livewire\\Transfers\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW06",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.transfers.compensations.create",
+      "uri": "/crm/transfers/{transfer}/compensations/create",
+      "kind": "screen",
+      "action": "App\\Livewire\\TransferResolutions\\Compensations\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW06",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.transfers.compensations.show",
+      "uri": "/crm/transfers/{transfer}/compensations/{compensation}",
+      "kind": "screen",
+      "action": "App\\Livewire\\TransferResolutions\\Compensations\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+        "compensation": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW06",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.transfers.compensations.apply",
+      "uri": "/crm/transfers/{transfer}/compensations/{compensation}/apply",
+      "kind": "screen",
+      "action": "App\\Livewire\\TransferResolutions\\Compensations\\ApplyForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+        "compensation": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW06",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.transfers.compensations.cancel",
+      "uri": "/crm/transfers/{transfer}/compensations/{compensation}/cancel",
+      "kind": "screen",
+      "action": "App\\Livewire\\TransferResolutions\\Compensations\\CancelForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+        "compensation": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW06",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.transfers.compensations.confirm",
+      "uri": "/crm/transfers/{transfer}/compensations/{compensation}/confirm",
+      "kind": "screen",
+      "action": "App\\Livewire\\TransferResolutions\\Compensations\\ConfirmForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+        "compensation": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW06",
+      "channel": "field_blocked_office",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.transfers.compensations.posting",
+      "uri": "/crm/transfers/{transfer}/compensations/{compensation}/postings/{posting}",
+      "kind": "screen",
+      "action": "App\\Livewire\\TransferResolutions\\Compensations\\PostingShow",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+        "compensation": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+        "posting": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW06",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.transfers.dispatch",
+      "uri": "/crm/transfers/{transfer}/dispatch",
+      "kind": "screen",
+      "action": "App\\Livewire\\Transfers\\DispatchForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW06",
+      "channel": "field_blocked_office",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.transfers.edit",
+      "uri": "/crm/transfers/{transfer}/edit",
+      "kind": "screen",
+      "action": "App\\Livewire\\Transfers\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW06",
+      "channel": "field_blocked_office",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.transfers.inspection",
+      "uri": "/crm/transfers/{transfer}/inspection",
+      "kind": "screen",
+      "action": "App\\Livewire\\Transfers\\InspectionForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW06",
+      "channel": "field_blocked_office",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.transfers.receive",
+      "uri": "/crm/transfers/{transfer}/receive",
+      "kind": "screen",
+      "action": "App\\Livewire\\Transfers\\ReceiveForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW06",
+      "channel": "field_blocked_office",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.transfers.returns.create",
+      "uri": "/crm/transfers/{transfer}/return",
+      "kind": "screen",
+      "action": "App\\Livewire\\TransferResolutions\\ReturnForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW06",
+      "channel": "field_blocked_office",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.transfers.returns.show",
+      "uri": "/crm/transfers/{transfer}/returns/{resolution}",
+      "kind": "screen",
+      "action": "App\\Livewire\\TransferResolutions\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+        "resolution": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW06",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.transfers.returns.close",
+      "uri": "/crm/transfers/{transfer}/returns/{resolution}/close-remainder",
+      "kind": "screen",
+      "action": "App\\Livewire\\TransferResolutions\\CloseForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+        "resolution": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW06",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.transfers.returns.confirm",
+      "uri": "/crm/transfers/{transfer}/returns/{resolution}/confirm-remainder",
+      "kind": "screen",
+      "action": "App\\Livewire\\TransferResolutions\\ConfirmForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+        "resolution": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW06",
+      "channel": "field_blocked_office",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.transfers.returns.receive",
+      "uri": "/crm/transfers/{transfer}/returns/{resolution}/receive",
+      "kind": "screen",
+      "action": "App\\Livewire\\TransferResolutions\\ReceiveForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+        "resolution": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW06",
+      "channel": "field_blocked_office",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.transfers.transit-waste",
+      "uri": "/crm/transfers/{transfer}/transit-waste",
+      "kind": "screen",
+      "action": "App\\Livewire\\Transfers\\TransitWasteForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW06",
+      "channel": "field_blocked_office",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.users.index",
+      "uri": "/crm/users",
+      "kind": "screen",
+      "action": "App\\Livewire\\Identity\\Users",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW05",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.waste.index",
+      "uri": "/crm/waste",
+      "kind": "screen",
+      "action": "App\\Livewire\\Inventory\\Waste\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW06",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.waste-images.show",
+      "uri": "/crm/waste-images/{attachment}",
+      "kind": "resource",
+      "action": "App\\Http\\Controllers\\Api\\V1\\Inventory\\InventoryImagesController@show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "attachment": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW06",
+      "channel": "private_resource_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.waste.create",
+      "uri": "/crm/waste/create",
+      "kind": "screen",
+      "action": "App\\Livewire\\Inventory\\Waste\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW06",
+      "channel": "field_blocked_office",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "crm.waste.show",
+      "uri": "/crm/waste/{document}",
+      "kind": "screen",
+      "action": "App\\Livewire\\Inventory\\Waste\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "document": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_wave": "RW06",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "password.request",
+      "uri": "/forgot-password",
+      "kind": "screen",
+      "action": "Laravel\\Fortify\\Http\\Controllers\\PasswordResetLinkController@create",
+      "middleware": [
+        "web",
+        "guest:web"
+      ],
+      "constraints": [],
+      "owner_wave": "RW10",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "login",
+      "uri": "/login",
+      "kind": "screen",
+      "action": "Laravel\\Fortify\\Http\\Controllers\\AuthenticatedSessionController@create",
+      "middleware": [
+        "web",
+        "guest:web"
+      ],
+      "constraints": [],
+      "owner_wave": "RW10",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "password.reset",
+      "uri": "/reset-password/{token}",
+      "kind": "screen",
+      "action": "Laravel\\Fortify\\Http\\Controllers\\NewPasswordController@create",
+      "middleware": [
+        "web",
+        "guest:web"
+      ],
+      "constraints": [],
+      "owner_wave": "RW10",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "appearance.edit",
+      "uri": "/settings/appearance",
+      "kind": "screen",
+      "action": "Livewire\\Mechanisms\\HandleRouting\\LivewirePageController",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW10",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "profile.edit",
+      "uri": "/settings/profile",
+      "kind": "screen",
+      "action": "Livewire\\Mechanisms\\HandleRouting\\LivewirePageController",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_wave": "RW10",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "security.edit",
+      "uri": "/settings/security",
+      "kind": "screen",
+      "action": "Livewire\\Mechanisms\\HandleRouting\\LivewirePageController",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active",
+        "password.confirm"
+      ],
+      "constraints": [],
+      "owner_wave": "RW10",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "password.confirm",
+      "uri": "/user/confirm-password",
+      "kind": "screen",
+      "action": "Laravel\\Fortify\\Http\\Controllers\\ConfirmablePasswordController@show",
+      "middleware": [
+        "web",
+        "auth:web"
+      ],
+      "constraints": [],
+      "owner_wave": "RW10",
+      "channel": "office_acl",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    },
+    {
+      "name": "password.confirmation",
+      "uri": "/user/confirmed-password-status",
+      "kind": "json_endpoint",
+      "action": "Laravel\\Fortify\\Http\\Controllers\\ConfirmedPasswordStatusController@show",
+      "middleware": [
+        "web",
+        "auth:web"
+      ],
+      "constraints": [],
+      "owner_wave": "RW10",
+      "channel": "support_endpoint",
+      "verification": "source_review_only",
+      "implementation": "not_started"
+    }
+  ],
+  "views": [
+    {
+      "path": "backend/resources/views/components/app-logo-icon.blade.php",
+      "sha256": "30bdc12c201a7670858bd2f15e79de6f8d5e4b018871742ae956cd747eaf5ab0",
+      "owner_wave": "RW03",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/components/app-logo.blade.php",
+      "sha256": "e3fb49873030b16d395a325ef860878abad7bff9c8a28a3fc9e371318eb0d7cd",
+      "owner_wave": "RW03",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/components/auth-header.blade.php",
+      "sha256": "3e4072c2167d8a5a198b8c00443e8c2bb0a7431093af8013c577dc639510ee25",
+      "owner_wave": "RW10",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/components/auth-session-status.blade.php",
+      "sha256": "45e46754dbe94278d484097de8ba418b478411b4be820f2fdcea996cdeb9e294",
+      "owner_wave": "RW10",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/components/crm/charts/bars.blade.php",
+      "sha256": "b26f656682fd394a19fbc206ee18298188329210fafe72a1bdd3c5ffec047869",
+      "owner_wave": "RW02",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/components/crm/command-site-picker.blade.php",
+      "sha256": "047ba0cc8fcb02d2fb2ad3efb37afde492f1bd1fbf016523c03f4cd4ebe19aca",
+      "owner_wave": "RW02",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/components/crm/empty-state.blade.php",
+      "sha256": "b0302400c3774cf8424824a76f0c7333d2226b2930340b74df9b1cbfe7f8b75d",
+      "owner_wave": "RW02",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/components/crm/financial-command.blade.php",
+      "sha256": "561f908b561bb357b966d08c94815e8b922160dd056647277f299bfbc09a665e",
+      "owner_wave": "RW02",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/components/crm/form-actions.blade.php",
+      "sha256": "138563aae566dfe83d4c91307397e280c2863d3cbf9923eac89bc77711646a26",
+      "owner_wave": "RW02",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/components/crm/money-input.blade.php",
+      "sha256": "f4bf13eb775579084f958c90a11d4307a0209060ed42512739133ee149705a51",
+      "owner_wave": "RW02",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/components/crm/navigation.blade.php",
+      "sha256": "0c360c07fb5ac090fc937fe2053ae42df7438999dcb157c354d019ad8967dcef",
+      "owner_wave": "RW03",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/components/crm/notice.blade.php",
+      "sha256": "33f2dfabefe0f49250e45c406b95ba03036697db903ddc49c26cf6446eee20e1",
+      "owner_wave": "RW02",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/components/crm/page-header.blade.php",
+      "sha256": "2338d34badc7d6c0f76e8e9569a050ba216e61ce0d69fc9a947cbd40392ee127",
+      "owner_wave": "RW02",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/components/crm/report-site-filter.blade.php",
+      "sha256": "4726a3ed55f3b8cbc7da647bc90a2b9c1dff5bdcf352cf2a809074c2394df1b7",
+      "owner_wave": "RW02",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/components/crm/section.blade.php",
+      "sha256": "92f10742fe369bc77725e3879c5c0ea6b5c58ecadff168442e03041382744697",
+      "owner_wave": "RW02",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/components/crm/site-filter.blade.php",
+      "sha256": "1e7893745525ce89216ddee070824d1c7653280cbb4ea4d7150db6f7ba6f7c7c",
+      "owner_wave": "RW02",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/components/crm/status-badge.blade.php",
+      "sha256": "f31f7cb0de5fb1c9d5a36a8cc2d6ec0e1adf27b4363183183714e32b5d76c554",
+      "owner_wave": "RW02",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/components/crm/table.blade.php",
+      "sha256": "10f954bcbf24fafcf8f75cec4ab992c44ed444a023e2a4d8792a829467eb8deb",
+      "owner_wave": "RW02",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/components/desktop-user-menu.blade.php",
+      "sha256": "b36e20fedea7dd684178416f4da7ab499ab9c423da7bb2e7e3c5b38f8a822099",
+      "owner_wave": "RW03",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/components/passkey-registration.blade.php",
+      "sha256": "814555ea7259a0d7225752557ec67e69b00e640f66b4a6a48b2b91d53b29e55a",
+      "owner_wave": "RW11",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/components/passkey-verify.blade.php",
+      "sha256": "f21cb40f6f4793e93b7ab13afce109549324c7f6b2a7a215cc3bc51447e044db",
+      "owner_wave": "RW11",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/components/placeholder-pattern.blade.php",
+      "sha256": "711f4cc33c5e9558ac36bf7fd5bba51e6b1f7e17d50d4d9ee239f03b1124127a",
+      "owner_wave": "RW11",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/dashboard.blade.php",
+      "sha256": "b8f683947658750eb09866901e1bb57ea90a0dce8f619b0ed6e1771da5b9451c",
+      "owner_wave": "RW09",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/errors/403.blade.php",
+      "sha256": "a9b252b6386cdb90dc828e7daab09baf3a38560ada028d24aa62f82122fe85c1",
+      "owner_wave": "RW10",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/errors/404.blade.php",
+      "sha256": "6ba56c99aa0b93a0bcb2e6db1168ccf00131a0df155455bc365c953e06d53581",
+      "owner_wave": "RW10",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/errors/500.blade.php",
+      "sha256": "9dfe0c5fb2fd85ed4cfc922b186f72abfe472cfd9d2ac2633e7c40c903078e8b",
+      "owner_wave": "RW10",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/errors/503.blade.php",
+      "sha256": "ffc1ab8ae0056bb868372a78df4090abbaae1820a225047567f4cc5af191d8af",
+      "owner_wave": "RW10",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/errors/layout.blade.php",
+      "sha256": "87ef0529167276395d3de6bf1d33b05b50c3124b6814ca643f6cf90b6eb784cf",
+      "owner_wave": "RW10",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/flux/icon/book-open-text.blade.php",
+      "sha256": "72ca4ad75deb9c43fd3b969edbef8b795f16f5745b6c393b744b3159a1958401",
+      "owner_wave": "RW11",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/flux/icon/chevrons-up-down.blade.php",
+      "sha256": "3d5d35856b9cefca1a37f0af68cd26e1a8ff8a16ec438d0f8f46d8e30410b382",
+      "owner_wave": "RW11",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/flux/icon/folder-git-2.blade.php",
+      "sha256": "dd5ad1096f33fa36455d46c7b2348df034c7e7074d291b4e7d6094437411c109",
+      "owner_wave": "RW11",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/flux/icon/layout-grid.blade.php",
+      "sha256": "8e2e462d7f4aa6713d447c961d565e17148379160bac805c6d530e3ab45300ba",
+      "owner_wave": "RW11",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/flux/navlist/group.blade.php",
+      "sha256": "53153a006dafea43374779cab6ac12dadcb20589deaec49e1049024b418447b3",
+      "owner_wave": "RW11",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/layouts/app/header.blade.php",
+      "sha256": "725dcb7da8d99eedde1813ea1c0c942319ad2fea9d540e3731c67057be6cbc13",
+      "owner_wave": "RW03",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/layouts/app/sidebar.blade.php",
+      "sha256": "de3c368f2bf39e70d7120d08d0badcd9475e803bc23d3ec46b02c7951a7684ea",
+      "owner_wave": "RW03",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/layouts/app.blade.php",
+      "sha256": "9c3fe735d6183687e63c21cc922e43b74bc7caddb98658c2d5f20691ce5125d4",
+      "owner_wave": "RW03",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/layouts/auth/card.blade.php",
+      "sha256": "ac41c9fe6327697f5a74befddf90b7f58f8b64ab4beea7995ac9ff7f3d3b765b",
+      "owner_wave": "RW10",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/layouts/auth/market.blade.php",
+      "sha256": "1376d8f6a59aa7a0f9a355085f7f85fbd08ca197b810efa34e3e393ba92d30dd",
+      "owner_wave": "RW10",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/layouts/auth/simple.blade.php",
+      "sha256": "533536e15eeec5ecdb6fd8f3acb72d9b9c29e59ed62c783930a51bfe1599f34e",
+      "owner_wave": "RW10",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/layouts/auth/split.blade.php",
+      "sha256": "6e60823b314d8025f87a2682ddcc0455811a4fa423e7255fcea2d82096595e6d",
+      "owner_wave": "RW10",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/layouts/auth.blade.php",
+      "sha256": "7ea23d7ca9f927a789f2627dd8e4b5a5cf2fa4326af12ee51eb23d20f4e5faf5",
+      "owner_wave": "RW10",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/cash/actor.blade.php",
+      "sha256": "0607b9cd7edb43a6e97d374c11ca5bd660587b829cc8f4a81ab1edc66b79b4ae",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/cash/command-confirmation.blade.php",
+      "sha256": "14aab9ff78f8a2983d9048cff82aa4545507e49669bee0b62c44c9ac2e177264",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/cash/index.blade.php",
+      "sha256": "01e7178a2ff47f5067e5500d3c0d78d14c106f69031b5b4ed2b578ef2a89af00",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/cash-counts/form.blade.php",
+      "sha256": "7ca9172fe8a515a4f8cdde0656642d5a70ce74a3bcd6e3bb7afe8bda5226a103",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/cash-counts/shift.blade.php",
+      "sha256": "1cd1591042dbf06f3812d8a46cd5c7c82e18d671b30a2719eda58c5aaa887885",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/cash-counts/show.blade.php",
+      "sha256": "b02cb50458413d8e706c989657cda316b555975b018aceaeb2fd0499ed564f53",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/cash-fund-movements/create-form.blade.php",
+      "sha256": "ce79785b8c09522d3be6542fb4814ba62b7b17fc4067bbda05f3aa1dc58ce6e2",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/cash-fund-movements/decision-form.blade.php",
+      "sha256": "643448e42ab2471466fceb746e5cc559576e4fc692088dde3a8ebd91489d9026",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/cash-fund-movements/show.blade.php",
+      "sha256": "86ea9f4bd650ab52058ed7c9fc54a9b0aab3faeb3fbefa840ce30b62dcebc41f",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/cash-handovers/form.blade.php",
+      "sha256": "1e2aa6f3ea802fad19a36493a3dfcf5380403b96ffbd8735e8525d8f3e9c25fb",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/cash-handovers/line-form.blade.php",
+      "sha256": "d273bcbf713e23259d9a3cbfc53139fe3a0674ae9e366ee954a79b3052f55f74",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/cash-handovers/show.blade.php",
+      "sha256": "16400cb5d2736d75732595fa3678a593a08056503c47a8eb7501ad90c90335e6",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/cash-sessions/index.blade.php",
+      "sha256": "0ce809f14a87f5b5b7a09b58781444de101c02f2c5b5474c3c003f7ff32207ea",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/cash-sessions/show.blade.php",
+      "sha256": "59b8ca15b4c2654fc2ea80f4fab2045b94bff12257084ce8ed64657712275b9d",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/cash-sessions/sources.blade.php",
+      "sha256": "6c98732478f0f7f966454d7825da6817a4d88c0da2acfdc735fa6a649f8b130b",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/catalog/form.blade.php",
+      "sha256": "77c470b4099a521d0e2147582ffe06e0b9fa37e1f12c22d6772fc98e3055718b",
+      "owner_wave": "RW05",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/catalog/index.blade.php",
+      "sha256": "90419f93f2deee0a891e3487004909b52d7aa089275f3d15a71d13f37d727a21",
+      "owner_wave": "RW05",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/catalog/show.blade.php",
+      "sha256": "9bfda64055dcb43e58fc947052036655d129847101a2aedc345dfb23c7542332",
+      "owner_wave": "RW05",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/catalog/site-filter.blade.php",
+      "sha256": "80fd31eb93a49541bcf0af0b9c168094a1fad8a26cb87a34bffd416c703f6298",
+      "owner_wave": "RW05",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/cutovers/form.blade.php",
+      "sha256": "452760048ff65228eaf2fe6c36ee76db4a74eff22b0e55345a12ff50ed61e9c7",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/cutovers/index.blade.php",
+      "sha256": "65d2b27a231225089c5bd88fe7df2ea2429780864d3da437be2057855281cae7",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/cutovers/show.blade.php",
+      "sha256": "624f380c58bf09ae147a3c8bec5644ad864c6b7de4fb6a466d2f39191c8d19d7",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/debt-collections/form.blade.php",
+      "sha256": "a99682183bdc919555fcfc4c541dbe02c4d886c15fc860bfae33a02012dd1f73",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/identity/manage.blade.php",
+      "sha256": "01d847b6f1da5553a573c121e6210f209d297bf1e3094eec5494b0da9f91808a",
+      "owner_wave": "RW05",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/inventory/counts/index.blade.php",
+      "sha256": "05ca6d9995afb5eb30cf37b1dd24254982bddad1de45ce7e09cbe7552491e0a4",
+      "owner_wave": "RW06",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/inventory/counts/show.blade.php",
+      "sha256": "d040be524bb58b3f9e2859fa541aa5cede78aab183b4c3247cbc1b158a41e2d0",
+      "owner_wave": "RW06",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/inventory/documents/form.blade.php",
+      "sha256": "177a93d7326429f59b2573afeb380b513a80919099438de0d1f3ab8e95cced4b",
+      "owner_wave": "RW06",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/inventory/documents/index.blade.php",
+      "sha256": "b68d2ca6148e4c401e0819e69586426b491fdd42471bc7dae16577e0ef59f0ca",
+      "owner_wave": "RW06",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/inventory/documents/show.blade.php",
+      "sha256": "8229f7d6e1c029f1bfb88435de26365c2715c35aaf989452163714f766203f81",
+      "owner_wave": "RW06",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/inventory/lot-show.blade.php",
+      "sha256": "1dfb8771aca9a2b72b79bc49380e64baa7435332373d2aa6b29188b6d00fa569",
+      "owner_wave": "RW06",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/inventory/opening/form.blade.php",
+      "sha256": "dfc5c5ca7a1343b538816fb49d092252d70cd6d77cac97c3ea441d28d765d2b7",
+      "owner_wave": "RW06",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/inventory/opening/index.blade.php",
+      "sha256": "f8ea092d2c1b339956bb74ede01e72d9c5d03d1872e166260b645a26cb829d23",
+      "owner_wave": "RW06",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/inventory/opening/show.blade.php",
+      "sha256": "244c4fe0404a66da3589dfa76fb595bd45abefbca664d88ae8caa110ebf70f13",
+      "owner_wave": "RW06",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/inventory/site-filter.blade.php",
+      "sha256": "360dabc5667c3d7a9925689219757e34fb4efd791dac9874e7a4bc1bc306a269",
+      "owner_wave": "RW06",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/inventory/stock/index.blade.php",
+      "sha256": "8a31190ac45a17eeb25f29ca8f70c3f872348d9402bfff3bdef5f3de6024f788",
+      "owner_wave": "RW06",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/inventory/stock/market.blade.php",
+      "sha256": "095c28531b48b43f1a4c4e51c08ce26f603186f1ad30f1bf0584eb9950198dd9",
+      "owner_wave": "RW06",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/notifications/detail.blade.php",
+      "sha256": "00833067c00316598124d79ce463eb67521128ccd2cd865dab8f8aad4ab6c078",
+      "owner_wave": "RW10",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/notifications/inbox.blade.php",
+      "sha256": "f61114b6ed75f10b2924bb6270daeb7e96852352cc09e28b0e752a1cecda76af",
+      "owner_wave": "RW10",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/notifications/preferences.blade.php",
+      "sha256": "eec64c08c20a3191bdf2af4494f217dca0e15ecd924e1bd68311e8b25569a45d",
+      "owner_wave": "RW10",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/opening-receivables/form.blade.php",
+      "sha256": "586fc8d51a6d36156b06039eef8c781cb7b62c3ecb0e597cb97b96a2ad7c8763",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/opening-receivables/index.blade.php",
+      "sha256": "f24285639a9e2b86e4126411abf6bc77e64a23614fd7f0aecb2f1a66a4276386",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/opening-receivables/show.blade.php",
+      "sha256": "b6f0b6333f17d3cc839be055f6bcd221ff2b9153532659a3ef496cac0bcaa37b",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/payment-receipts/index.blade.php",
+      "sha256": "93d6b5a83e2c64f9fccddd2f9cf8ff0aa7e3969d7e64c244508f87612eadd104",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/payment-receipts/show.blade.php",
+      "sha256": "6994ffc1587874cf9d05884e07c17a2aa34e19947fc4b94e43cd67d196957619",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/payments/confirmation.blade.php",
+      "sha256": "052fc840c7bf9563a04ba1fa9eb1a0a41349888b8265cb8905c9057251929cdb",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/purchasing/plans/form.blade.php",
+      "sha256": "0e982d4ab0d2569cc4754ffc6674e1f2e50a12f7a6bad36bf220cdccd0338ace",
+      "owner_wave": "RW07",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/purchasing/plans/index.blade.php",
+      "sha256": "256203d6310f366cc68597252eec3ce79f5039b2a7972f56b0b69fac788a4b92",
+      "owner_wave": "RW07",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/purchasing/plans/show.blade.php",
+      "sha256": "5d169c3425fc1ad2f731fef0bbf9f2b59e78dd4b371da525521d2dea4ba740a7",
+      "owner_wave": "RW07",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/purchasing/receipt-show.blade.php",
+      "sha256": "614ccd20abd302d4b2076bb1bee15c18718ee50cee65e8e2bd824af5693c54f5",
+      "owner_wave": "RW07",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/purchasing/receipts-index.blade.php",
+      "sha256": "f0b83623716a94d2ebd4ef641064a61090ce8d6812daff6c2e7df7e277bf7fa6",
+      "owner_wave": "RW07",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/purchasing/receive-form.blade.php",
+      "sha256": "4b884e8c23df1ef09a17ca412b15a7616105f94b550b22c8da9a36568173227b",
+      "owner_wave": "RW07",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/refund-obligations/index.blade.php",
+      "sha256": "6509509c5962f17236e2200768f6d0f25af0f58508c69a18571939499b31db58",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/refund-obligations/show.blade.php",
+      "sha256": "93b717e3a03a8e28af547ae04d932027b0ebe42683729829ccd811f7d360e836",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/refund-payouts/command-confirmation.blade.php",
+      "sha256": "685577c50fc677eca948e3f6734ef30ece13b98989b9d26e3121e61d99d26890",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/refund-payouts/confirmation-form.blade.php",
+      "sha256": "edc8119124425ed9f742952a7b99ff3d6340772799b9a2f3bfcd677fe94cf42e",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/refund-payouts/intent-form.blade.php",
+      "sha256": "e8f874ac1bc7ed7bf4a1c98d3aa150570e00b39b2746e2aaac0c4d4b294b9e73",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/refund-payouts/recipient.blade.php",
+      "sha256": "496e6d0f77f499fdc6e2b300b12a5d647b888bd0bf65ea41a1dc92b96a55dc0e",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/refund-payouts/show.blade.php",
+      "sha256": "4acc8188fa59f40ff4ef2cc395d0dbc5bad224f7e06974883ca9633f375b1565",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/reports/audit-page.blade.php",
+      "sha256": "4a35f9e13f94559fd0aba0d3437f3681360d8db85ef2c06c9e68cc211befec9f",
+      "owner_wave": "RW09",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/reports/dashboard-loading.blade.php",
+      "sha256": "d8db948ff6d473b3501e9d920d8935400fa312c7ac3a685d5de68e1ed34529a0",
+      "owner_wave": "RW09",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/reports/dashboard-overview.blade.php",
+      "sha256": "448790b162f5e63e98ae6e7e778e50cb5f80dd69a6b27214c1268b81455546df",
+      "owner_wave": "RW09",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/reports/lot-cost-history.blade.php",
+      "sha256": "cb35bea91282566e47d7db847ef2e58713085e40ebbba4c262f7beff56127ce6",
+      "owner_wave": "RW07",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/reports/lot-costs.blade.php",
+      "sha256": "ac4f78681a87e65eb331b678ae0e4ca232803ba127b8322f0d92cee1596ce0a1",
+      "owner_wave": "RW07",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/reports/payments/customer-links.blade.php",
+      "sha256": "57c17e8f1277c7881a057485e6ae79873966901095a932cbd7e98a68d21a9b44",
+      "owner_wave": "RW09",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/reports/payments/customer-summary.blade.php",
+      "sha256": "55b30845ad0405135b9105daa3e372b0c54eeaaf650294c44523436e7d32609a",
+      "owner_wave": "RW09",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/reports/payments/nested.blade.php",
+      "sha256": "18f4ef884229c0543aa3429b8a18627763337222771ac3a34d2deeae5d07260a",
+      "owner_wave": "RW09",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/reports/payments/report-page.blade.php",
+      "sha256": "9ad9089f5198f4ebc46058f60d8cc8fc7a7d9fa990a2aa6bf1070086765525e2",
+      "owner_wave": "RW09",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/reports/payments/row.blade.php",
+      "sha256": "109fec2e746c10e0f950a126d4e07f1c68346ee53df9fe225650c243b16a401b",
+      "owner_wave": "RW09",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/reports/report-page.blade.php",
+      "sha256": "11f359adf31223136694a8b202dc59631e48f1eb50f7786e791daee75531c73c",
+      "owner_wave": "RW09",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/return-financial-resolutions/index.blade.php",
+      "sha256": "bd05c09f32b04ddf975aafed9d96ced1339d83f1bc97854bd595df017beded91",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/return-financial-resolutions/registration-form.blade.php",
+      "sha256": "d9bda0a1f400c861cd19594167138230447fc3d06188c9c5a1d886020e80434b",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/return-financial-resolutions/review-form.blade.php",
+      "sha256": "f0b90c5e4c6bf72e57e3039326349858561208831b0dd5118bbaef0c3cb50885",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/return-financial-resolutions/sale-link.blade.php",
+      "sha256": "76b40e9d20acf324546ddef5ae6ca311a68df99e7516431b910b43488c44b3d9",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/return-financial-resolutions/show.blade.php",
+      "sha256": "9d45ecb4f9d78a288a504458731ec13209c52d60a44d57dc35a96eab111782f8",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/sales/corrections/form.blade.php",
+      "sha256": "b215bbdea645da264c0a588000a7b1099119092945b34e6c582fbe85405e081d",
+      "owner_wave": "RW07",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/sales/corrections/index.blade.php",
+      "sha256": "5c5a6308dfad0bc9141d88eb20d1fba9702ed4795d2e5ce85166250ebeca026e",
+      "owner_wave": "RW07",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/sales/corrections/show.blade.php",
+      "sha256": "e8c8fc510f4bc9e2966646584d1bed3bd4e09838ec4deda478be43c111462522",
+      "owner_wave": "RW07",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/sales/create.blade.php",
+      "sha256": "cc2d765487b6ae8157a6b2105f6657931e9429092fb98bbcca083fce9458a8ba",
+      "owner_wave": "RW07",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/sales/index.blade.php",
+      "sha256": "abecc7276278d0d5fb514e0b8d245d48269b26ba7b41372742febf47e7082622",
+      "owner_wave": "RW07",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/sales/revenue-snapshot.blade.php",
+      "sha256": "5ec105e629ed4380741e44499c68564727388c353361f8fec3ecee7ae21e5d41",
+      "owner_wave": "RW07",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/sales/show.blade.php",
+      "sha256": "d48f3e2366b38a6068fc166527b61c52467784481a2c870e763e81e79d6260d1",
+      "owner_wave": "RW07",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/settlement-corrections/decision-form.blade.php",
+      "sha256": "b91120b89c6c2e291281a0291ad0c62348726934b924e2559ad977ee86bd4815",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/settlement-corrections/form.blade.php",
+      "sha256": "4d5de91f2c2eebd409c0e254045c2dd7ce764cc697b718d408bc3084beac43f5",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/settlement-corrections/index.blade.php",
+      "sha256": "77a2f624d7545436269c5789b22300cc72b56cd068c0b23f69296488bfd91a5c",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/settlement-corrections/preview.blade.php",
+      "sha256": "b4a9ae080085f82ebc349dbeebbcada7f264a1a73fa19464b7fb755a1389759e",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/settlement-corrections/show.blade.php",
+      "sha256": "b0e6b6355aab4f05477821ac107a706ba7ad419ea562627b0dc20b7682d679c6",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/settlement-corrections/state.blade.php",
+      "sha256": "5bba081a44005b46c92376a4adbb5c0f4f61f30220a094b5ea5d5e2d21bfd3d5",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/shifts/close-report.blade.php",
+      "sha256": "5fcde898d1d03c3e2213e6275c84a55060e101415306d75275775fd185337b6c",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/shifts/index.blade.php",
+      "sha256": "53ac9682fee55c4e7758efe8be07d2072ec5f9ed86b2a3c2e2869072e81be4af",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/shifts/messages.blade.php",
+      "sha256": "f90f06920d7ce80c07953f7b9f7161189569fc4b60241bb937dd72d2d80cc53b",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/shifts/periods/index.blade.php",
+      "sha256": "303ddf85b6cda277b4f955c49455aa4693c22133ffff4c9de9665965243223fd",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/shifts/periods/show.blade.php",
+      "sha256": "6b743834d213c1c56ba02948a0d163a6cb0d8be73caacabec3dced96431de8a3",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/shifts/show.blade.php",
+      "sha256": "7576139728a0f11bfa7e4d60ff3ee7c4a06708c710317fbabec66cc5ca88ce1d",
+      "owner_wave": "RW08",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/transfer-resolutions/compensations/form.blade.php",
+      "sha256": "ce1f9ee665b473ee15fd6ec72338ad99def8b9ef79772e6b0c0a79d011ced4e4",
+      "owner_wave": "RW06",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/transfer-resolutions/compensations/posting.blade.php",
+      "sha256": "cb8f344d2e98cf8c30ca8aad2458a7c38bdf38b407bac823ce9578cc5f6699eb",
+      "owner_wave": "RW06",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/transfer-resolutions/compensations/show.blade.php",
+      "sha256": "965e8ac6f19447d435a74aeaac04dc63c2afeaa04d33936c7ba6cff8ebc2a327",
+      "owner_wave": "RW06",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/transfer-resolutions/form.blade.php",
+      "sha256": "d0594d52e6a0a9ae3edab3448f2b61d4563a89beec1bd4e6c1709183c30dbdb2",
+      "owner_wave": "RW06",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/transfer-resolutions/show.blade.php",
+      "sha256": "de4fb23bf4e8a861147aa4e038df15861eb052d680286d9bee86e9486ced28ed",
+      "owner_wave": "RW06",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/transfers/command.blade.php",
+      "sha256": "2ea7ea4bc6f7816d24808763414ddd8777ff1f0fb7fbaba70d913df540230f3f",
+      "owner_wave": "RW06",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/transfers/discrepancy.blade.php",
+      "sha256": "77fef82dda6e3bf692499066d6448f0231718e83e4dcdc7beead5ad40c800e49",
+      "owner_wave": "RW06",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/transfers/form.blade.php",
+      "sha256": "6b21195606f319a108c3dc3e0bc8fd8f0ddd82c36c26ad38d78efd7918a50ecb",
+      "owner_wave": "RW06",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/transfers/index.blade.php",
+      "sha256": "b518411523cb9909b327064278358412f0a0153827ca53f4eade5e0e1c09def7",
+      "owner_wave": "RW06",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/livewire/transfers/show.blade.php",
+      "sha256": "e4f32b441984e0c05939ab61161a76b2a9a95c85a3e7f371937821d3d1f11432",
+      "owner_wave": "RW06",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/pages/auth/confirm-password.blade.php",
+      "sha256": "460ebbe770220eb3d3e8525785922eacaefe6df166ef263d77c7e5f648c40488",
+      "owner_wave": "RW10",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/pages/auth/forgot-password.blade.php",
+      "sha256": "748bc1842c473bc0817941d1912bc4bc4325a004fbd6cfc4a228958affe428b3",
+      "owner_wave": "RW10",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/pages/auth/login.blade.php",
+      "sha256": "de8530dbd0626a64ae941b1295307d66c971a6e57bd8fe16f186bd27e5188004",
+      "owner_wave": "RW10",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/pages/auth/register.blade.php",
+      "sha256": "0ccb079011cd8612f4ad52d6912ebaaa9f06a6a034c4c0d6042e0bc01e1a8545",
+      "owner_wave": "RW10",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/pages/auth/reset-password.blade.php",
+      "sha256": "f60e2b9e5282ea5629c3f12b18cae3ba07b97adb66e08700da09a99fa6b3f952",
+      "owner_wave": "RW10",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/pages/auth/two-factor-challenge.blade.php",
+      "sha256": "483166e6adc0aa407a7dd8b89b3e1cb96dbf43eb5fe682328aff3e7ef6d4cd0c",
+      "owner_wave": "RW10",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/pages/auth/verify-email.blade.php",
+      "sha256": "ed657b90796dde599930acc235f852824eb9ac920b3158f5f6726ab1227eec6c",
+      "owner_wave": "RW10",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/pages/settings/layout.blade.php",
+      "sha256": "8bfc4833ced3c76fbf3c88292e5a93655d723e6061ee2887d5c9e7fc321713f8",
+      "owner_wave": "RW10",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/pages/settings/two-factor/⚡recovery-codes.blade.php",
+      "sha256": "d36c62390e60de9d22e19a87446d132826ca40053936fa1610742020846a4be5",
+      "owner_wave": "RW10",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/pages/settings/⚡appearance.blade.php",
+      "sha256": "89595d36b58787fcfdcced5f8fe734b3728856db44801a1a47f8e01f746fd84a",
+      "owner_wave": "RW10",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/pages/settings/⚡profile.blade.php",
+      "sha256": "0f9e5ab3247213316a83aef92b3b666f1bcec3253a198c126ab9c125f0323ecd",
+      "owner_wave": "RW10",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/pages/settings/⚡security.blade.php",
+      "sha256": "8d34b7886a5f96035102e16fa8a1fc43b58dee9141477e42ee6ce0e05d297c40",
+      "owner_wave": "RW10",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/pages/settings/⚡two-factor-setup-modal.blade.php",
+      "sha256": "0382ac387dbe48f74f216ea934f8805b3756a683dc11bc2e4b2c987496b5d2dc",
+      "owner_wave": "RW10",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/partials/head.blade.php",
+      "sha256": "64afc29e7fdd085e1bb1d180dc54202d339ee5fc13f15c110a8bfc3cb3fa9a84",
+      "owner_wave": "RW03",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/partials/settings-heading.blade.php",
+      "sha256": "2e4a98d3079f9f06648255b046929cfb71b7c9302993c33a38e7b569a4e5927f",
+      "owner_wave": "RW03",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    },
+    {
+      "path": "backend/resources/views/welcome.blade.php",
+      "sha256": "787f123bf9ce2e55735840388e873a6fa69af1c4fefebd2e708122d2283de8a9",
+      "owner_wave": "RW11",
+      "consumer_audit": "pending_RW00.04",
+      "implementation": "not_started"
+    }
+  ],
+  "input_hashes": {
+    "backend/app/Livewire/Concerns/RequiresFieldApp.php": "230df546593af96f1ead172d389e78cf2aa8c4cd5dece03a5bb0241c441abc54",
+    "backend/app/Providers/FortifyServiceProvider.php": "d69efdd82f9820e4e61ec5bdfad6a75489fe990334f7203bc6e5c7ab65e70077",
+    "backend/app/Support/Crm/OfficeChannel.php": "88c7cf3464616a2485256cc5a30f0a74a4d96ab501a7c331488de8cb9e11bee9",
+    "backend/composer.json": "abc0196781f43eed1fe1be13575909c09e1e370824d422281b9ce3c820960b2b",
+    "backend/config/fortify.php": "35f27fc1d426282550933c5756cd1603dd6f1ba1f0f4d129666c4343c8636a90",
+    "backend/package.json": "d9f1fe849318aa3912fde164152ea73222bdbde1c847a7bd326857c7ce562cb4",
+    "backend/routes/api.php": "5cf5477c16fbd1c73dc5a8fbca757bb9531b026a995d5ef9720b4d970715d7b1",
+    "backend/routes/catalog-api.php": "07a8df94802af966686a565910cbdeb3146c8802dd3001081e2f005882304f15",
+    "backend/routes/catalog-crm.php": "16c55933697f32396f0ad5d2224facabf4e3909e7e313a47508ef3f0d3c68e2a",
+    "backend/routes/console.php": "a9d473de793e47adf717a2d6965813ee58e0b493897d2dc8cd9c96f58534a1fa",
+    "backend/routes/crm.php": "95079da967eef93ebeb06f74c0e5866ea938c082b3680375bccf0a9683d3d780",
+    "backend/routes/identity-api.php": "ff80e3a44f58e8c9740f83937de2003e933d2f4993fc172559ad73b258ef1c0e",
+    "backend/routes/inventory-api.php": "2396ea8a098b7d9c711b1f63ac435892d40881860e9aaa051c11765338ec92dc",
+    "backend/routes/inventory-crm.php": "7618ec48741edd2a0e21525b0949ace632ef5827bea47f551c6d11686b05d617",
+    "backend/routes/inventory-images-api.php": "71ec3eb45afdf523d791446aa6a01f58697e96b89d2d38353092e1b05de3d89b",
+    "backend/routes/inventory-images-crm.php": "2a6fb928c84afc71580060180ce505132fe5b8336eec129ae926eae573a31784",
+    "backend/routes/notifications-api.php": "bcf2f66ce26a943a0adaf54c89487edec3bb69be186fc883aa290fecf8cb9e0a",
+    "backend/routes/payments-api.php": "6a0358cdcb520716ed4efe0a38bd3188b71b78b73f8b6704be07ae14d74ee9b3",
+    "backend/routes/payments-crm.php": "b67d72fa85fdd3687aef9d40e8bfd968be7ab5de0b2236d061ee55a277821ef8",
+    "backend/routes/purchasing-api.php": "ab6827adffaac12ba77edcea6161fd7ba7f0576f4ed854079c486011e8119ac2",
+    "backend/routes/purchasing-crm.php": "8fb94a7c2d35bb8bfd42d45dcdf1aa3320146ba0559a2a19301d60f7ac09735d",
+    "backend/routes/reports-api.php": "963b8fc343d1b24fa9c3b2badcb83ca73f3011f56784e49b3a184a0ee8a76187",
+    "backend/routes/reports-crm.php": "6d9e33b083189758d2440195573a39ccd6d6f5eacff1f3de7b1c2175674aff24",
+    "backend/routes/sale-corrections-api.php": "0d96dbe9c87aece9911f9ee5995bf3284834f25a8d65c326b2c681f8030dfcb8",
+    "backend/routes/sale-corrections-crm.php": "6efeab1f750e3e27c054e6f15a4d0eadffa866e341fe9308351e688cc8cd30b0",
+    "backend/routes/sale-return-images-api.php": "3d15c6cfd2cd0f95831695cb06f6a0ef04e5e6321395e1dc4507346d33b118b7",
+    "backend/routes/sale-return-images-crm.php": "7fd390d5964d358b6b69fd98e8a7c672648df9ae599c6c354225f1163b2f9ec8",
+    "backend/routes/sales-api.php": "ad3904e173d09674062a3df083c6eb3543b254568fb01549655192ad0e011c9a",
+    "backend/routes/sales-crm.php": "c156775ad9ee9829f1a4efefaf76a5d0f1849ef08dbcf72771e1fc9b91162d53",
+    "backend/routes/settings.php": "4cd484562288118959d6929cd29efbffbd29f1b478454d5831977054ac333706",
+    "backend/routes/shifts-api.php": "ce1a43091908307316b8c1e7c7dba9637e131caf6a484114750306e71afcc55a",
+    "backend/routes/shifts-crm.php": "0a6e78d1bca156652e55b1f036aeddeba1400f325ef406505b276e3febf1b17f",
+    "backend/routes/stock-counts-api.php": "7a731751ce6d8236262e914cc6389e315bee90ad1455624e874362dbe90b4ff5",
+    "backend/routes/stock-counts-crm.php": "2e41bfca9c12b7c2442bf90a0760e4478ad0267f9f57a5c279823912fa773f61",
+    "backend/routes/transfers-api.php": "2c387ec763fda39d10d773828c2df2b222c210937795929c9ea440f1ebf60573",
+    "backend/routes/transfers-crm.php": "b617767d7c190488053e3962f9c1a7be92b82ac131e96b6d869166b54280f666",
+    "backend/routes/web.php": "c226b9c6ccea2ea99ef80a96ef7a39ff441e71cdf464700248a080aad9edf7e3",
+    "backend/vite.config.js": "7f9ca03dd10a4f2d48af45aadbb27c82fd659121bf070a30588e9784cc314e3d",
+    "docs/crm-office-workflow.md": "4dbc8da302597e4c613e6facb22851e9b3cb3207f21c49f0cc256c591c0690c1"
+  },
+  "follow_up": [
+    "RW00.03 current office sandbox visual baseline",
+    "RW00.04 expand state/role/mode/action matrix and resolve all dynamic view consumers",
+    "RW00.05 DOM/Livewire binding contract baseline; POST/actions not enumerated by GET inventory",
+    "No route/view marked implemented; source classification is not a runtime ACL test"
+  ]
+}

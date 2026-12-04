@@ -1,0 +1,279 @@
+# Kế hoạch viết lại toàn bộ giao diện CRM văn phòng
+
+Phiên bản 1.0, ngày 04/12/2026. Căn cứ source `c1e98e1ded3b4839b057d9f5f1318d0ea554c5bf`.
+
+**Trạng thái: đã lập kế hoạch, chưa triển khai giao diện mới.** Người dùng đã chọn hướng **sáng, tinh gọn, xanh trầm**. Đây là đợt xây dựng lại kiến trúc trình bày, cấu trúc màn hình và hệ component. Kết quả 45/45 UI00–UI16 ở [plan cũ](PLAN_REFACTOR_GIAO_DIEN_CRM.md) là lịch sử, không tính là tiến độ đợt này.
+
+Tài liệu đi cùng: [đặc tả thiết kế đề xuất](docs/crm-ui-rebuild/design-brief.md), [inventory source và phân công](docs/crm-ui-rebuild/inventory.json), [bằng chứng lập kế hoạch](docs/evidence/CRM-ui-rebuild-plan-20261204.md). Checklist RW bên dưới là checklist duy nhất của đợt viết lại UI; checklist nghiệp vụ B01–B25 vẫn **210/278**, Flutter **0/68**.
+
+## 1. Kết quả cần bàn giao
+
+Một CRM cho quản lý, kế toán và người duyệt ở văn phòng: đọc tình hình tổng, tìm chứng từ, đối chiếu số liệu, quản lý dữ liệu và ra quyết định. Bán hàng và công việc thực tế tại sạp tiếp tục qua Flutter/API, theo [ma trận phân luồng](docs/crm-office-workflow.md).
+
+Phần cần viết mới gồm khung ứng dụng; cấu trúc điều hướng; layout của từng nhóm màn hình; bộ bảng, filter, biểu mẫu, chứng từ và phê duyệt; các trạng thái tải/lỗi/rỗng; dashboard, báo cáo, tài khoản, xác thực và trang lỗi. Kết quả phải thể hiện ngay trong markup/component và cách hoàn thành công việc, không chỉ trong stylesheet.
+
+Giữ phần đã được kiểm chứng: domain action, Policy, scope, API, ledger, idempotency, định dạng số, trạng thái chứng từ và route name. Giữ stack Laravel 13, Livewire 4, Blade, Flux 2, Tailwind 4 đã có trong repository. Việc tạo component/template mới trên stack này là một lần viết lại frontend đầy đủ; không phụ thuộc việc chuyển sang SPA.
+
+### Tiêu chí phân biệt với đợt đổi CSS
+
+| Đầu ra bắt buộc | Bằng chứng hoàn thành |
+|---|---|
+| Shell và điều hướng mới | Component tree mới, nhóm menu theo nhiệm vụ, dùng được bằng bàn phím |
+| Bố cục mới của từng họ màn | Màn danh sách, chứng từ, form quản lý, phê duyệt, báo cáo có cấu trúc riêng |
+| Component có hợp đồng | Slot/attribute/event/state được ghi rõ và dùng thật ở nhiều module |
+| Luồng làm việc rõ | Tìm → lọc → xem → quyết định → đọc kết quả được kiểm bằng tương tác trình duyệt |
+| Bao phủ toàn bộ CRM | Mỗi route, biến thể, view/partial có trạng thái migrated/retained/blocked/unused có căn cứ |
+| Thu hồi lớp UI cũ | Không còn màn cũ hoạt động lẫn trong UI mới; asset/component bỏ dùng được dọn sau kiểm chứng |
+
+## 2. Audit và baseline
+
+### Kết quả đã kiểm tra từ source
+
+- `backend/resources/views/layouts/app.blade.php` dùng `layouts/app/sidebar.blade.php`; navigation hiện có hơn 30 đích trong 11 nhóm nghiệp vụ cùng Workspace/Account. Shell mới cần thiết kế lại phân cấp, không giữ nguyên một menu dài rồi thay màu.
+- `backend/resources/css/crm.css` và `app.css` đang áp nhiều selector chung lên Flux/native control. `components/crm/table.blade.php` chỉ là wrapper. Cần chuyển sang component với cấu trúc và trạng thái rõ, tránh thêm một lớp ghi đè nữa.
+- Dashboard có dữ liệu tổng, chart, filter, mốc dữ liệu và phân quyền giá vốn. Cần tổ chức lại thứ tự thông tin và mật độ, bảo toàn cách tính/null/âm và scope.
+- Một số copy còn ngữ cảnh cũ, như “Chưa có điểm bán và kỳ ca được chọn” ở `dashboard.blade.php`. Đợt mới cần kiểm tra lại toàn bộ ngôn ngữ theo vai trò văn phòng.
+- Source hiện có **160 Blade, trong đó 103 thuộc `livewire/`**. Inventory router lịch sử có **147 GET web: 137 mẫu UI, 8 resource, 1 JSON hỗ trợ, 1 redirect**. Các file đăng ký route/Fortify không đổi so với revision của inventory; dùng lại metadata và ghi rõ nguồn gốc trong inventory mới.
+
+**137 mẫu UI không phải 137 màn văn phòng đang hoạt động.** Có alias, form dùng chung, `{kind}`/`{decision}`, feature auth tắt và URL tác nghiệp trả 403. Inventory mới đã phân công toàn bộ 147 mục ở mức source; RW00 phải mở rộng theo biến thể, quyền, mode và trạng thái trước khi nghiệm thu.
+
+Ảnh ở `docs/evidence/assets/crm-aggregate-filters-20261204/` và `crm-ui-final-review-native-20261204/` chỉ là tham chiếu lịch sử. Một số ảnh còn menu tác nghiệp trước khi sửa phân luồng. Không coi chúng là ảnh chụp giao diện hiện hành hay bằng chứng UI mới đã chạy.
+
+### Baseline cần làm đầu tiên khi triển khai
+
+Chụp lại CRM **sau phân luồng văn phòng** bằng database/browser sandbox, theo manager, leader, staff và tài khoản giới hạn quyền. Ghi revision, route, fixture, feature flag, theme, viewport và trạng thái cho từng ảnh. Có baseline loading/full/empty/error và pending/stale ở nơi áp dụng; không tạo dữ liệu trên nguồn để lấy ảnh.
+
+`scripts/ui/check-bindings.py` và evidence hiệu năng UI16 đang dựa vào baseline trước phân luồng. Tạo baseline có phiên bản mới; giữ lịch sử và các kiểm tra nghiệp vụ. Không phục hồi `/crm/sales/create` thành HTTP 200 để khớp ảnh hoặc test cũ.
+
+## 3. Định hướng thiết kế
+
+**Thiết kế đọc theo brief:** ứng dụng quản lý B2B cho người dùng văn phòng, ngôn ngữ hình ảnh sáng, điềm tĩnh, chính xác; lấy bảng chứng từ và hàng chờ duyệt làm trọng tâm.
+
+Áp dụng **Hallmark v2 ở scope app**: token có ngữ nghĩa, một điểm nhấn thương hiệu, phân cấp chữ rõ, bảng ưu tiên hơn card, state đầy đủ, focus rõ và chuyển động chỉ phục vụ phản hồi. Dùng audit source của `redesign-existing-projects`; yêu cầu viết lại frontend của người dùng được ưu tiên hơn hướng nâng cấp từng chi tiết của skill đó. `design-taste-frontend` đã được đối chiếu nhưng tự giới hạn ngoài dashboard/data table, vì vậy không lấy quy tắc landing page của nó làm chuẩn nghiệm thu CRM.
+
+Đã xem ba hướng Hallmark Dusk/Coral/Sport. Đề xuất lấy sự tiết chế, nền giấy sáng và tiếng nói giản dị của Coral làm tham chiếu chất liệu; dùng **xanh trầm hiện có của MarketCRM**, typography phù hợp tiếng Việt và cấu trúc ứng dụng riêng. Đây là hệ thiết kế MarketCRM dựa trên Hallmark, không tuyên bố là bản triển khai nguyên theme Coral hoặc Carbon/Fluent.
+
+Các giá trị hình ảnh, kích thước, năm màn mẫu và state được mô tả trong [design brief](docs/crm-ui-rebuild/design-brief.md). Định hướng người dùng chọn đã chốt; pixel/token cuối sẽ được kiểm chứng trên màn mẫu trước khi nhân rộng.
+
+### Cấu trúc điều hướng đề xuất
+
+| Nhóm chính | Đích hiện có được tổ chức lại |
+|---|---|
+| Tổng quan | Dashboard; liên kết tới các hàng chờ xử lý được cấp quyền |
+| Kho và điều chuyển | Tồn/lô/lịch sử, tồn toàn chợ, HOLD/hao hụt chỉ đọc, kiểm kê, phiếu chuyển và chênh lệch |
+| Đơn hàng và nhập hàng | Đơn bán, phiếu trả/đảo/chỉnh giá chỉ đọc; kế hoạch nhập; chứng từ thực nhận |
+| Tiền và công nợ | Công nợ/nợ đầu, phiếu thu, sửa thu, tài chính trả/đảo, nghĩa vụ hoàn, quỹ/kiểm đếm/bàn giao/nộp tiền |
+| Báo cáo | Hoạt động, tiền và công nợ, giá nhập/lịch sử giá, export đúng quyền |
+| Danh mục | Sản phẩm, khách hàng, nhà cung cấp, lý do |
+| Quản trị | Điểm, người dùng, vai trò/phân công, kỳ/ca, chuyển sổ, nhật ký |
+
+Hộp thư và tài khoản nằm ở vị trí utility ổn định. Nhóm có thể mở/thu, đánh dấu đúng trang con; không quá hai cấp. Chỉ hiện đích có quyền và nhóm còn ít nhất một đích. Bộ chọn sạp vẫn nằm trong filter trang hoặc form quản lý, không quay lại header/sidebar. Không thêm menu tác nghiệp Flutter.
+
+Dashboard “Cần xử lý” ban đầu tổng hợp **liên kết** tới các hàng chờ hiện có theo quyền. Count và dữ liệu tổng hợp liên module chỉ hiển thị khi có read query được định nghĩa và kiểm chứng; không dựng số đếm giả hay ngầm bổ sung một hệ công việc mới. Tìm nhanh giai đoạn đầu chỉ tìm menu đã được cấp quyền; tìm chứng từ toàn hệ thống là phạm vi riêng nếu sau này cần.
+
+## 4. Kiến trúc frontend và kế hoạch file
+
+### 4.1 Ranh giới trách nhiệm
+
+```text
+Route hiện có + middleware + Livewire class
+    → Policy / query / action hiện có
+    → resolver chọn presentation theo module phía server
+    → template văn phòng mới
+    → component trình bày + Flux primitive
+    → một bundle office, một hệ token
+```
+
+Livewire tiếp tục làm chủ dữ liệu và lệnh. Blade component làm chủ ngữ nghĩa HTML, bố cục, slot, trạng thái nhìn thấy và accessibility. Component bảng không tự tạo một query engine; drawer/dialog không tự giữ bản sao số tiền hoặc payload giao dịch. Flux primitive đã cài được dùng ở cấp thấp khi phù hợp; component chưa có trong package/license cần xác minh trước, không mặc định dùng Flux Pro.
+
+### 4.2 Manifest dự kiến, chưa tạo các file ứng dụng này trong lượt lập plan
+
+| Hành động | File/phạm vi | Mục đích |
+|---|---|---|
+| Tạo | `DESIGN.md` tại RW01 | Khóa hệ thiết kế sau kiểm chứng bộ mẫu; hiện chưa có file này |
+| Tạo | `backend/resources/views/layouts/office.blade.php` | Shell desktop/tablet/mobile hoàn toàn mới |
+| Tạo | `backend/resources/views/components/office/shell/*.blade.php` | Navigation, brand, utility, account, mobile drawer |
+| Tạo | `backend/resources/views/components/office/*.blade.php` | Bộ component trong design brief, có contract và gallery |
+| Tạo | `backend/resources/views/livewire/office/<module>/*.blade.php` | Template mới đầy đủ theo họ màn, không bọc view cũ bằng CSS |
+| Tạo | `backend/resources/css/office.css`, `office/{tokens,base,shell,components,pages}.css` | Token/theme và style theo component |
+| Tạo | `backend/resources/js/office.js` | Entry gọi các adapter tương thích, không nạp Livewire/Alpine hai lần |
+| Tạo | `backend/config/crm_ui.php`, `backend/app/Support/Crm/Presentation.php` | Map rollout theo module và resolver view/layout server-side; tên file là đề xuất |
+| Sửa | `backend/vite.config.js`, `resources/views/partials/head.blade.php` | Chọn đúng bundle; tách font/favicon/head chung khỏi theme cũ |
+| Sửa | Livewire `render()`/layout của các module được chuyển | Chọn template mới, giữ query/action/quyền trừ thay đổi được ghi riêng |
+| Sửa có phối hợp | `navigation-feedback.js`, `money-input.js`, `components/crm/financial-command.blade.php` | Giữ hoặc chuyển tiếp contract DOM/event khi markup mới yêu cầu |
+| Viết lại | `pages/auth/*`, `pages/settings/*`, `layouts/auth/*`, `errors/*` | Cùng hệ thiết kế; giữ flow xác thực và trang lỗi tự hoạt động |
+| Thu hồi sau parity | View/CSS/component CRM cũ đã hết consumer | Dọn theo từng wave, có manifest và checkpoint rollback |
+
+Không quyết định xóa một thư mục chỉ vì route chính đã chuyển. Kiểm tra include, slot, inheritance, dynamic view, alias, error renderer và test trước khi retire. Field-only template không cần vẽ màn tác nghiệp mới; phân loại quarantined/unused và giữ guard/test, chỉ xóa source khi chắc không còn phụ thuộc.
+
+### 4.3 Chạy song song để chuyển đổi
+
+Giữ một bộ URL và route name chính thức. Cấu hình server chọn giao diện cũ/mới theo module; không tạo bản sao route `/v2` hoặc cho query string/client tự thay quyền. Ban đầu chỉ bật ở test/local. Auth/error có resolver riêng vì không luôn đi qua Livewire shell.
+
+Mỗi request nạp một presentation bundle; không import đồng thời `crm.css` và `office.css` rồi chữa xung đột bằng specificity. Tách formatter/adapter dùng chung khỏi theme. Kiểm tra `wire:navigate` khi đi giữa module cũ/mới: đồng bộ head/assets hoặc dùng full navigation ở ranh giới trong giai đoạn chuyển; giữ focus và phản hồi pending.
+
+Fallback đổi view không được bỏ qua `OfficeChannel`, Policy hoặc điều kiện trạng thái. Snapshot phát hành trước/sau rollout phải được kiểm tra; nếu cần release refresh thì hiện hướng dẫn tải lại, không cho thử lệnh với key mới. Chỉ gỡ map rollout khi tất cả module đã đạt và còn checkpoint Git dùng được.
+
+## 5. Hợp đồng tương tác phải giữ
+
+| Hợp đồng | Yêu cầu trong frontend mới |
+|---|---|
+| Kênh văn phòng | Guard mount/hydrate và mọi public method vẫn chặn lệnh field-only, kể cả snapshot cũ |
+| Phân quyền | Kiểm ở server; dữ liệu không có quyền không được đưa vào HTML/snapshot rồi ẩn bằng CSS |
+| Scope sạp | Mặc định tổng trong quyền; filter trang không thay session tác nghiệp; form quản lý chọn/khóa sạp đúng chứng từ |
+| Số thập phân | Giữ chuỗi decimal, formatter, kg/tiền, paste/IME/caret và canonical sync của `money-input.js`; không chuyển sang JS float |
+| Pending/chưa rõ kết quả | Khóa payload, giữ request key, chỉ tra/retry cùng yêu cầu; giữ state machine của `financial-command` |
+| Preview/stale | Hiển thị thay đổi và yêu cầu xem/xác nhận lại; không ghi bằng dữ liệu vừa tự refresh |
+| URL và lịch sử | Lập danh sách filter/tab/sort/page cần share/back; phần chưa có `#[Url]` là enhancement riêng có validation/test; không đưa dữ liệu nhạy cảm hoặc draft giao dịch vào URL |
+| Navigation | Giữ/adapt `data-crm-navigation`, selector Flux, pending marker, `#crm-main-content`, skip-link và focus sau điều hướng |
+| Biểu mẫu | Chuyển tiếp `wire:*`, `name`, id, key, `dusk`/test hooks và error bag; không dựng hai form responsive cùng bind |
+| Báo cáo | Phân biệt 0/null/chưa đủ dữ liệu, âm, chưa có giá vốn và mốc `as_of`/`cost_as_of`; aggregate/filter/export nhất quán |
+| Private assets | Ảnh và export đi qua endpoint kiểm quyền; không copy chứng từ vào thư mục public để thiết kế |
+| Auth | Không bật đăng ký công khai/2FA/verify-email/passkey feature đang tắt chỉ để có thêm giao diện |
+
+Biến thể quan trọng: cash count chỉ duyệt/trả; handover line chỉ resolve; trả điều chuyển chỉ đóng phần còn lại; bù điều chuyển giữ create/apply/cancel và chặn confirm thực tế; nộp tiền giữ ACL confirm/cancel hiện hành. `/crm/shifts/{shift}/cash-count` là trang đọc/chuyển tới hồ sơ có sẵn, không tạo kiểm đếm.
+
+## 6. Lộ trình và checklist RW
+
+Hiện **3/46 mục**, chỉ gồm audit, lập plan và brief định hướng; **0 màn giao diện mới được triển khai**. Chỉ tick khi có đầu ra cùng kiểm tra đúng phạm vi. Mỗi wave có nguồn vào, file, ca kiểm và bằng chứng; không tick vì đã đổi token hoặc route còn truy cập được.
+
+### RW00. Kiểm kê và baseline, trước mọi code UI
+
+- [x] RW00.01 Audit source, phân luồng và kế hoạch UI cũ; kiểm kê 147 GET/160 Blade, phân công module.
+- [x] RW00.02 Lập kế hoạch viết lại, file manifest, phụ thuộc, QA và cách thu hồi UI cũ.
+- [ ] RW00.03 Chụp baseline hiện hành bằng sandbox theo vai trò/viewport/theme và các trạng thái có thật.
+- [ ] RW00.04 Mở rộng inventory thành route × variant × quyền × mode × state, xác minh conditional/blocked/unused và nguồn view thực.
+- [ ] RW00.05 Lưu contract DOM/Livewire/route/formatter hiện hành, thay baseline pre-office bằng bản có phiên bản mới.
+
+### RW01. Thiết kế trước khi nhân rộng
+
+- [x] RW01.01 Ghi brief sáng, tinh gọn, xanh trầm và năm họ màn mẫu theo lựa chọn của người dùng.
+- [ ] RW01.02 Tạo thiết kế chi tiết năm màn mẫu ở desktop/tablet/mobile, gồm full/loading/empty/error và biến thể quyền.
+- [ ] RW01.03 Review thiết kế và tương tác bằng dữ liệu fixture đúng nghiệp vụ; sửa nhận xét trước khi đóng mẫu, chưa coi brief là duyệt pixel.
+- [ ] RW01.04 Khóa `DESIGN.md`, token, density, navigation, component contract và danh sách ngoại lệ có lý do.
+
+### RW02. Hệ component mới
+
+- [ ] RW02.01 Viết entry/token/theme/base và primitive có focus, reduced-motion, tiếng Việt, con số lớn.
+- [ ] RW02.02 Viết table/toolbar/filter/pagination/row-action/status và gallery các trạng thái.
+- [ ] RW02.03 Viết record/summary/timeline/approval/form/command-state; kiểm attribute/slot/Livewire forwarding.
+- [ ] RW02.04 Kiểm chứng tương phản, keyboard, zoom, responsive và build; cấm dependency chưa kiểm package/license.
+
+### RW03. Shell và điều hướng
+
+- [ ] RW03.01 Viết shell mới, menu theo nhóm nhiệm vụ, utility/account/mobile drawer; quyền lọc từ server.
+- [ ] RW03.02 Viết resolver/map rollout và tách một bundle cho mỗi presentation; thử bật/tắt một module.
+- [ ] RW03.03 Tích hợp navigation feedback, skip-link, focus, theme và history; thử xuyên ranh giới UI cũ/mới.
+- [ ] RW03.04 Hồi quy restricted role, 403 field-only và snapshot cũ; không xuất hiện global site picker hoặc menu bán hàng.
+
+### RW04. Năm màn pilot, làm thành luồng thật
+
+- [ ] RW04.01 Dashboard: filter gọn, số tổng theo quyền, báo cáo và liên kết cần xử lý; đọc đúng null/âm/thiếu giá.
+- [ ] RW04.02 Tồn kho: bảng mật độ văn phòng, lọc, mở lô/lịch sử, phân trang và quay lại đúng filter.
+- [ ] RW04.03 Chi tiết phiếu thu: header chứng từ, số tổng, căn cứ, liên kết và lịch sử chỉ đọc.
+- [ ] RW04.04 Kế hoạch nhập: tạo/sửa → kiểm tra → gửi/hủy, sao chép/đóng phần còn thiếu theo quyền; error/dirty/pending/stale và giá null đúng.
+- [ ] RW04.05 Duyệt kiểm kê: bằng chứng/số chênh lệch → duyệt/trả/hủy → đọc kết quả; không nhập số cân trên web.
+
+### RW05. Danh mục và quản trị
+
+- [ ] RW05.01 Viết lại sản phẩm, khách hàng, nhà cung cấp, lý do; index/show/form và trạng thái/duplicate/ảnh.
+- [ ] RW05.02 Viết lại điểm, người dùng, vai trò, phân công; quyền toàn cục/tại sạp và revoke vẫn đúng.
+- [ ] RW05.03 Kiểm hết route create/edit/show dùng chung view, readonly/disabled và tài khoản giới hạn; dọn consumer UI cũ của nhóm.
+
+### RW06. Kho, kiểm kê và điều chuyển
+
+- [ ] RW06.01 Viết lại tồn/tồn toàn chợ/lô/lịch sử/tồn đầu và chứng từ HOLD/hao hụt chỉ đọc.
+- [ ] RW06.02 Viết lại danh sách/chi tiết/duyệt kiểm kê và ảnh private; giữ begin/save/submit/counting trên Flutter.
+- [ ] RW06.03 Viết lại phiếu điều chuyển, chênh lệch, posting/history và phiếu trả chỉ đọc, đủ hai đầu/nhiều lần nhận.
+- [ ] RW06.04 Viết lại hồ sơ bù create/apply/cancel và đóng phần còn lại; kiểm từng biến thể được phép/bị chặn, dọn UI cũ của nhóm.
+
+### RW07. Nhập hàng, đơn hàng và giá
+
+- [ ] RW07.01 Nhân rộng kế hoạch nhập từ pilot, danh sách/chi tiết/dòng hàng/lịch sử, sao chép và đóng phần còn thiếu; nhận hàng thực tế tiếp tục bị chặn trên CRM.
+- [ ] RW07.02 Viết lại chứng từ thực nhận, đơn bán, phiếu trả, đảo/chỉnh giá chỉ đọc và ảnh/nguồn liên quan.
+- [ ] RW07.03 Viết lại giá nhập theo lô/lịch sử và form quản lý giá; kiểm alias/null/quyền giá vốn và dọn UI cũ của nhóm.
+
+### RW08. Tiền, công nợ, kỳ/ca và chuyển sổ
+
+- [ ] RW08.01 Viết lại tài khoản công nợ, nợ đầu, phiếu thu và liên kết chứng từ; thu nợ trực tiếp vẫn bị chặn.
+- [ ] RW08.02 Viết lại hồ sơ sửa thu/tài chính trả-đảo/duyệt nghĩa vụ hoàn; chi hoàn và intent vẫn trên Flutter.
+- [ ] RW08.03 Viết lại quỹ/nguồn tiền/kiểm đếm/bàn giao/nộp tiền: đọc, duyệt, resolve, confirm/cancel đúng ACL; kiểm pending/stale/idempotency.
+- [ ] RW08.04 Viết lại quản lý kỳ, xem ca/báo cáo chốt, chuẩn bị/freeze/activate chuyển sổ; mở/chốt ca vẫn bị chặn; dọn UI cũ của nhóm.
+
+### RW09. Báo cáo, export và nhật ký
+
+- [ ] RW09.01 Viết lại đủ 6 biến thể báo cáo hoạt động và 6 báo cáo tiền/công nợ; không chỉ test một `{kind}`.
+- [ ] RW09.02 Hoàn thiện dashboard theo read model đã có, deep link/filter/mốc dữ liệu và biểu đồ có bảng dữ liệu tương đương.
+- [ ] RW09.03 Kiểm export/private download/alias/nhật ký, scope và snapshot số liệu; dọn UI cũ của nhóm.
+
+### RW10. Hệ thống và xác thực
+
+- [ ] RW10.01 Viết lại inbox/detail/preferences; giữ unread, poll, permission và xác nhận giao dịch độc lập thông báo.
+- [ ] RW10.02 Viết lại profile/security/appearance và auth đang bật; giữ copy cấp quyền, validation và flow xác thực.
+- [ ] RW10.03 Viết lại 403/404/500/503, logout/session-expired; trang lỗi có fallback tự chứa, không phụ thuộc DB/Vite; phân loại view auth tắt.
+
+### RW11. Nghiệm thu và thu hồi giao diện cũ
+
+- [ ] RW11.01 Đạt matrix toàn bộ route/variant/view/state, native review 4 vai trò, theme, desktop/tablet/mobile và keyboard/zoom.
+- [ ] RW11.02 Đạt hồi quy nghiệp vụ/API/office-channel, build/Pint/PHPStan và hiệu năng trên cùng fixture; ghi rõ mọi phần chưa kiểm.
+- [ ] RW11.03 Chuyển mặc định toàn CRM, kiểm rollback/release refresh; xóa asset/component cũ hết consumer và map rollout tạm khi an toàn.
+- [ ] RW11.04 Cập nhật hướng dẫn/ảnh/bàn giao/checklist, bằng chứng và Git; rà không còn route hoạt động hiển thị UI cũ.
+
+Phụ thuộc: **RW00 → RW01 → RW02 → RW03 → RW04 → RW05–RW10 → RW11**. Sau khi pilot và contract chung ổn định, có thể giao agent độc lập theo module cho RW05–RW10. Shell/token/component chung do một người tích hợp; không để từng module tự định nghĩa hệ UI riêng.
+
+## 7. Phân công bao phủ source
+
+| Wave | Route/view tiêu biểu | Phần cần chú ý |
+|---|---|---|
+| RW03 | `layouts/app*`, `components/crm/navigation`, user-menu, `partials/head` | Shell thực là sidebar, không nhầm file header phụ thành layout chính |
+| RW05 | `crm.products/customers/suppliers/reasons.*`, `sites/users/roles`; `livewire/catalog/*`, `identity/*` | Các Index/Form/Show có kế thừa và share view |
+| RW06 | `crm.stock/lots/opening/stock-counts/condition-changes/waste/transfers/transfer-discrepancies.*` | Bị chặn theo class và method; bù/trả dùng chung Form/variant |
+| RW07 | `crm.purchase-plans/goods-receipts/sales/returns/sale-corrections/lot-costs.*`, `crm.costs.*` | Chỉ quản lý kế hoạch/giá và đọc chứng từ; không tái tạo sale/receive form web |
+| RW08 | `crm.customer-accounts/opening-receivables/payment-receipts/settlement-corrections/return-financial-resolutions/refund-*/cash-*/periods/shifts/cutovers.*` | Quyết định đúng trạng thái, mode cũ, pending và trách nhiệm từng người |
+| RW09 | `crm.reports.*`, `crm.audit.*` | 12 `{kind}`, exports, as-of, thiếu giá vốn và alias |
+| RW10 | Notifications/preferences, auth/settings, `errors/*` | Feature tắt vẫn tắt; HTTP/status/API envelope không đổi |
+| RW11 | Private attachment/image endpoints, JSON support, redirect, partial và view không route | Không coi đây là màn cần vẽ; phải kiểm liên kết/permission/consumer |
+
+Inventory JSON phân công từng GET; asset được wave nghiệp vụ kiểm trong luồng sử dụng, RW11 kiểm chéo toàn cục. Các Livewire POST/action không xuất hiện trong inventory GET phải bổ sung ở RW00.05 và được kiểm ở wave tương ứng, đặc biệt các method cũ có thể gọi từ snapshot.
+
+## 8. Gate chất lượng
+
+### G-Design, trước khi nhân rộng pilot
+
+Có năm bố cục khác nhau theo nhiệm vụ, thể hiện đầy đủ state thực. Ở 1440×900 nhìn được tiêu đề, filter, số liệu/tóm tắt và bắt đầu dữ liệu chính; chi tiết chứng từ đọc được căn cứ và vùng quyết định. So sánh trực tiếp với baseline văn phòng. Review có nhận xét cụ thể về thứ tự thông tin, mật độ và luồng làm việc; chưa đạt thì sửa mẫu.
+
+### G-Workflow, cho mỗi wave
+
+Kiểm được route/quyền/action và mọi biến thể của wave; đọc/ghi quản lý đúng domain; thông báo kết quả có mã chứng từ. Không có hồi quy về tiền/kg, scope, pending, stale, snapshot hoặc field-only. Kiểm browser native cho luồng quan trọng; unit/Feature/API phù hợp phần thay đổi. Không sửa/xóa test nghiệp vụ để hợp thức hóa UI mới; assertion hình ảnh/theme/hook được cập nhật có lý do và giữ kiểm tra hành vi.
+
+### G-UI, trước đóng wave
+
+Kiểm loading/full/empty/error cho mỗi vùng tải dữ liệu; permission/null/pending/stale/validation khi có. Keyboard, focus, Escape/return focus trong drawer/dialog, nhãn cho icon, zoom 200%, reduced-motion, tiếng Việt dài, số lớn và bảng nhiều cột. Không tràn body, không che action, không dùng màu làm dấu hiệu duy nhất. Mục tiêu WCAG 2.2 AA cần kiểm chứng, không tuyên bố đạt chỉ nhờ dùng thư viện.
+
+Ma trận chính: 1440×900, 1280×800, 1024×768, 768×1024, 390×844; thêm 320×640, 2560×1440 cho shell/bảng/rủi ro overflow. Kiểm light/dark/system vì CRM đã có lựa chọn theme; **sáng là mặc định thiết kế**. Dùng pairwise theo họ màn/vai trò cho ảnh và giữ kiểm tra quyền đầy đủ ở backend, không nhân mọi tổ hợp vô ích.
+
+### G-Release, trước RW11
+
+Chạy build/Pint/PHPStan, bộ hồi quy bị ảnh hưởng và office-channel/API; rộng hơn ở lần chuyển mặc định cuối. So hiệu năng cùng fixture, phiên/cache/theme/browser; ghi requests, query/poll, bundle, payload, thời gian điều hướng và CLS đo thật. Thiết kế không được thêm query/poll/round trip chỉ để trang trí. Chốt ngân sách và ngưỡng hồi quy sau baseline RW00, ghi lý do nếu chênh lệch; không dùng số benchmark cũ làm cam kết production.
+
+Tận dụng `OfficeWorkflowTest`, `TwoSiteReadBrowsingTest`, `NavigationFeedbackTest`, `Design/FinalUiReviewTest`, các browser suite điều chuyển/tài chính và Feature channel guards hiện có. Dùng runner/lease tại `scripts/browser-isolated.md`; tuyệt đối không để Dusk truncate database ứng dụng nguồn.
+
+Hallmark sweep khi đã có UI: `sloplint <source-mới> --scope app --genre modern-minimal --render --url <sandbox-route>`. Cần phiên xác thực sandbox đúng quyền để thực sự render màn nghiệp vụ. Không dùng ảnh login làm bằng chứng dashboard; không nới bảo vệ auth để linter chạy. Blade/Flux/dynamic view cần kiểm thủ công cùng browser suite khi linter không hiểu; ghi rõ render không chạy hoặc ngoại lệ, không bịa số gate PASS.
+
+## 9. Quy trình giao việc và lưu mốc
+
+Mỗi gói giao việc phải chỉ rõ: mã RW; module/route/variant được giao; `DESIGN.md` đã khóa; file được sửa; component chung được dùng; contract cần giữ; ca kiểm; bằng chứng và điều kiện xong. Agent module không sửa token/shell hoặc backend ngoài gói khi chưa phối hợp với người tích hợp.
+
+Mỗi wave hoàn tất: chạy kiểm tra phù hợp → cập nhật checklist RW, ghi chú tại plan kỹ thuật và `docs/implementation-progress.md` → lưu ảnh/JSON bằng chứng theo revision → xác định DB nguồn có đổi không → commit/push nhánh upstream và xác minh remote. Chỉ backup SQL nếu DB nguồn thực sự đổi, đúng `Agent.md`. Thay đổi sandbox/fixture không phát sinh backup nguồn.
+
+Ước lượng theo gói sau RW00/RW01: foundation (RW00–03), pilot (RW04), ba gói module song song (RW05–07/RW08/RW09–10), nghiệm thu (RW11). Mỗi gói báo số họ màn, biến thể và rủi ro thực đo trước khi ước lượng ngày công; hiện chưa có cơ sở chốt lịch triển khai hoặc ngày hoàn thành toàn bộ.
+
+**Điểm bắt đầu khi được yêu cầu triển khai: RW00.03.** Chốt thiết kế trực quan và contract trước khi nhân rộng; hoàn thành toàn bộ RW11 mới gọi là viết lại xong giao diện CRM.
+
+## 10. Nguồn tham chiếu thiết kế và kỹ thuật
+
+- Hallmark bản local `~/.agents/skills/hallmark/SKILL.md` v2.0.0, cùng `references/flow.md` phần App screens và `redesign.md`. Dùng bản đã đọc trong phiên, không yêu cầu tải một bộ skill khác.
+- [Flux Table](https://fluxui.dev/components/table): table/slot/sort/pagination có wiring Livewire; xác minh component/package hiện cài trước khi dùng.
+- [Livewire 4 URL query parameters](https://livewire.laravel.com/docs/4.x/url): cơ sở cho filter có thể chia sẻ và browser history; validation/scope vẫn do ứng dụng chịu trách nhiệm.
+- [Carbon data table guidelines](https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines): tham khảo anatomy toolbar, header, row và pagination; không cài hoặc tuyên bố triển khai Carbon.
+- [W3C contrast minimum](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) và [target size minimum](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum): AA tối thiểu 4.5:1 cho chữ thường, 3:1 cho chữ lớn; target minimum 24×24 có ngoại lệ. Mục tiêu hit area 44×44 của dự án là lựa chọn cao hơn tối thiểu, không gọi 44px là yêu cầu AA cho mọi control.

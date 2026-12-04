@@ -1,5 +1,9 @@
 # Prompt giao việc cho AI coding: CRM trước, app sau
 
+## Ưu tiên khi làm lại giao diện CRM
+
+Yêu cầu viết lại toàn bộ frontend ngày 04/12/2026 dùng [PLAN_VIET_LAI_GIAO_DIEN_CRM.md](PLAN_VIET_LAI_GIAO_DIEN_CRM.md), checklist RW00–RW11 và [design brief](docs/crm-ui-rebuild/design-brief.md). Hướng đã chọn: sáng, tinh gọn, xanh trầm; Hallmark scope app. Hiện mới audit/lập plan/brief, 3/46 mục RW, chưa code UI mới; bắt đầu RW00.03 khi triển khai. Giữ phân luồng văn phòng/Flutter, nghiệp vụ 210/278 và Flutter 0/68. Đợt UI00–UI16 là lịch sử, không coi việc đổi CSS hoặc đã có route là hoàn thành lần viết lại này. Các hướng dẫn B20 bên dưới áp dụng cho công việc Flutter riêng.
+
 Dùng cùng [checklist kỹ thuật 1.6](PLAN_KY_THUAT_CRM_FLUTTER.md), [tiến độ](docs/implementation-progress.md) và [bảng nghiệm thu theo nền tảng](docs/acceptance.md). Dùng khối dưới đây để giao việc cho bất kỳ công cụ AI coding nào có quyền truy cập repository.
 
 ## Prompt bắt đầu
