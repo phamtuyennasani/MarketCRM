@@ -99,6 +99,10 @@ final class AuthController extends Controller
         $sites = array_values($this->access->sites($user)->map(
             static fn ($site): array => $site->only(['id', 'code', 'name', 'location_note', 'opening_status', 'ready_at', 'is_active'])
         )->all());
+        $singleSiteRequired = $this->staffSitePolicy->requiresSingleSiteForUser($user);
+        $assignedSiteId = $singleSiteRequired && count($sites) === 1
+            ? $sites[0]['id']
+            : null;
 
         return [
             'user' => [
@@ -107,7 +111,8 @@ final class AuthController extends Controller
                 'username' => $user->username,
                 'email' => $user->email,
                 'is_active' => (bool) $user->is_active,
-                'single_site_required' => $this->staffSitePolicy->requiresSingleSiteForUser($user),
+                'single_site_required' => $singleSiteRequired,
+                'assigned_site_id' => $assignedSiteId,
             ],
             'sites' => $sites,
             'permissions' => $this->access->permissions($user),

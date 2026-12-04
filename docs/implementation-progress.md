@@ -1,5 +1,15 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Hoàn thiện chốt 100% Backend & đồng bộ OpenAPI 2 kênh — 04/12/2026
+
+- **4 điểm chốt cuối sau rà soát đối chiếu toàn bộ plan:**
+  1. **Hồ sơ khách sỉ xuyên sạp (`CustomerProfileQuery`):** bổ sung `opening_debt_amount` (`total_opening_debt_amount`), `adjustment_amount` (`total_adjustment_amount`) và `settlement_correction_amount` (`total_settlement_correction_amount`) theo từng sạp và tổng hợp toàn hệ thống, khép kín đầy đủ đối chiếu mọi loại bút sổ trong `receivable_entries`.
+  2. **Route chỉ đọc & siêu dữ liệu 1 sạp cho Flutter (`/api/v1/*`):** mở `GET /api/v1/lots/{lot}/sale-prices`, `GET /api/v1/stock-adjustments`, `GET /api/v1/stock-adjustments/{adjustment}` (chỉ đọc, `POST` trả `405`) và bổ sung `single_site_required` + `assigned_site_id` cho `/api/v1/auth/login`, `/api/v1/me` và `/api/office/v1/auth/login`, `/api/office/v1/auth/me`.
+  3. **Liên kết trực tiếp quyết toán trả hàng trên `GET /returns/{return}` (`SaleDocumentQuery`):** tự nhúng `financial_resolution` đầy đủ trong cùng snapshot đọc khi người gọi có quyền `payments.view`.
+  4. **Đồng bộ OpenAPI cả 2 kênh:** cập nhật [docs/openapi.yaml](openapi.yaml) lên `0.20.0` (210/210 route `/api/v1/*`), tạo mới [docs/office-openapi.yaml](office-openapi.yaml) `1.0.0` (172/172 route `/api/office/v1/*`), mở rộng [scripts/check-openapi.php](../scripts/check-openapi.php) kiểm chứng cả 2 spec cùng lúc và cập nhật [docs/api-handoff.md](api-handoff.md).
+- **Kiểm tra thực chạy:** Pint **đạt**, PHPStan level 7 **0 lỗi**, `scripts/check-openapi.php` **đạt** (210/210 `/api/v1/*` + 172/172 `/api/office/v1/*`), cùng toàn bộ các ca `OfficeSpaApiTest`, `AuthenticationTest` và `DebtFirstCustomerReturnTest` (35/35 ca kiểm thử liên quan) đều **đạt**.
+- Database nguồn (`marketcrm_dev`) không thay đổi schema hoặc dữ liệu trong đợt chỉnh sửa read-API & tài liệu này nên giữ nguyên bộ backup SQL đã kiểm chứng (`marketcrm_dev-20261204T153312Z.sql`).
+
 ## Mốc 6 backend: migrate `marketcrm_dev`, chạy đủ 5 đối soát & backup SQL đã kiểm chứng restore — 04/12/2026
 
 - **Áp dụng migration lên database nguồn (`marketcrm_dev`, MySQL 9.6.0 Native FK ON):**

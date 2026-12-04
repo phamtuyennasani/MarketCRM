@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Modules\Identity\Access;
 use App\Modules\Identity\AccountAccessRevoker;
 use App\Modules\Identity\OfflineReadGrant;
+use App\Modules\Identity\StaffSitePolicy;
 use App\Modules\Identity\Username;
 use App\Support\Clock\Clock;
 use Illuminate\Http\JsonResponse;
@@ -19,7 +20,7 @@ use Illuminate\Validation\ValidationException;
 
 final class AuthController extends Controller
 {
-    public function login(Request $request, Clock $clock, Access $access, OfflineReadGrant $offline): JsonResponse
+    public function login(Request $request, Clock $clock, Access $access, OfflineReadGrant $offline, StaffSitePolicy $staffSitePolicy): JsonResponse
     {
         $username = $request->input('username');
         if (is_string($username)) {
@@ -33,7 +34,7 @@ final class AuthController extends Controller
             'platform' => ['required', Rule::in(['android', 'ios', 'ipados'])],
         ]);
 
-        return DB::transaction(function () use ($data, $clock, $access, $offline): JsonResponse {
+        return DB::transaction(function () use ($data, $clock, $access, $offline, $staffSitePolicy): JsonResponse {
             // Account lock serializes token issuance against disable/password changes.
             $field = isset($data['username']) ? 'username' : 'email';
             $user = User::query()->where($field, mb_strtolower($data[$field]))->lockForUpdate()->first();
@@ -52,13 +53,14 @@ final class AuthController extends Controller
             // PAT expiry has second precision; cap against persisted values.
             $device->refresh();
             $token->accessToken->refresh();
+            $sites = $this->siteData($user, $access);
 
             return response()->json([
                 'token_type' => 'Bearer',
                 'access_token' => $token->plainTextToken,
                 'device' => $this->deviceData($device),
-                'user' => $this->userData($user),
-                'sites' => $this->siteData($user, $access),
+                'user' => $this->userData($user, $sites, $staffSitePolicy),
+                'sites' => $sites,
                 'permissions' => $access->permissions($user),
                 ...$offline->issue($device->expires_at, $token->accessToken->expires_at),
             ], 201)->header('Cache-Control', 'private, no-store');
@@ -72,16 +74,17 @@ final class AuthController extends Controller
         return response()->json(['logged_out' => true]);
     }
 
-    public function me(Request $request, Access $access, OfflineReadGrant $offline): JsonResponse
+    public function me(Request $request, Access $access, OfflineReadGrant $offline, StaffSitePolicy $staffSitePolicy): JsonResponse
     {
         $device = $request->attributes->get('auth_device');
         $token = $request->user()->currentAccessToken();
         // auth.device has already rejected cookie/transient authentication.
         abort_unless($device instanceof AuthDevice, 401);
+        $sites = $this->siteData($request->user(), $access);
 
-        return response()->json(['data' => $this->userData($request->user()),
+        return response()->json(['data' => $this->userData($request->user(), $sites, $staffSitePolicy),
             'device' => $this->deviceData($device),
-            'sites' => $this->siteData($request->user(), $access),
+            'sites' => $sites,
             'permissions' => $access->permissions($request->user()),
             ...$offline->issue($device->expires_at, $token->expires_at),
         ])->header('Cache-Control', 'private, no-store');
@@ -105,10 +108,26 @@ final class AuthController extends Controller
         return response()->json(['revoked' => true]);
     }
 
-    /** @return array{id: string, name: string, username: string, email: string, is_active: bool} */
-    private function userData(User $user): array
+    /**
+     * @param  list<array<string, mixed>>  $sites
+     * @return array{id: string, name: string, username: string, email: string, is_active: bool, single_site_required: bool, assigned_site_id: string|null}
+     */
+    private function userData(User $user, array $sites, StaffSitePolicy $staffSitePolicy): array
     {
-        return ['id' => $user->id, 'name' => $user->name, 'username' => $user->username, 'email' => $user->email, 'is_active' => (bool) $user->is_active];
+        $singleSiteRequired = $staffSitePolicy->requiresSingleSiteForUser($user);
+        $assignedSiteId = $singleSiteRequired && count($sites) === 1 && is_string($sites[0]['id'] ?? null)
+            ? $sites[0]['id']
+            : null;
+
+        return [
+            'id' => $user->id,
+            'name' => $user->name,
+            'username' => $user->username,
+            'email' => $user->email,
+            'is_active' => (bool) $user->is_active,
+            'single_site_required' => $singleSiteRequired,
+            'assigned_site_id' => $assignedSiteId,
+        ];
     }
 
     /** @return array{id: string, name: string, platform: string, expires_at: string|null} */

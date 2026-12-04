@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 namespace App\Modules\Sales\Queries;
 
+use App\Models\ReturnFinancialResolution;
 use App\Models\SaleCorrection;
 use App\Models\SaleReturn;
 use App\Models\User;
+use App\Modules\Identity\Access;
 use App\Modules\Inventory\Queries\ReadSnapshot;
+use App\Modules\Payments\Refunds\Queries\RefundQuery;
 use App\Modules\Sales\Resources\SaleDocumentResource;
 use App\Modules\Sales\SalesAccess;
 use App\Support\Http\PageParameters;
@@ -15,7 +18,13 @@ use Illuminate\Auth\Access\AuthorizationException;
 
 final class SaleDocumentQuery
 {
-    public function __construct(private SalesAccess $reads, private ReadSnapshot $snapshot, private SaleDocumentFilters $parser, private SaleDocumentResource $resource) {}
+    public function __construct(
+        private SalesAccess $reads,
+        private Access $access,
+        private ReadSnapshot $snapshot,
+        private SaleDocumentFilters $parser,
+        private SaleDocumentResource $resource,
+    ) {}
 
     /** @param array<string, mixed> $input
      * @return array<string, mixed>
@@ -72,7 +81,19 @@ final class SaleDocumentQuery
         return $this->snapshot->run(function () use ($actor, $kind, $id): array {
             $query = $kind === 'return' ? SaleReturn::on('mysql_report') : SaleCorrection::on('mysql_report');
 
-            return $this->resource->make($actor, $query->with(['site', 'period', 'sale.period', 'creator', 'poster'])->where('status', 'POSTED')->findOrFail($id));
+            $result = $this->resource->make($actor, $query->with(['site', 'period', 'sale.period', 'creator', 'poster'])->where('status', 'POSTED')->findOrFail($id));
+            if ($kind === 'return' && $this->access->allows($actor, 'payments.view', $result['site_id'])) {
+                $resolution = ReturnFinancialResolution::on('mysql_report')
+                    ->where('site_id', $result['site_id'])
+                    ->where('source_kind', 'RETURN')
+                    ->where('source_id', $id)
+                    ->first(['id']);
+                $result['financial_resolution'] = $resolution !== null
+                    ? app(RefundQuery::class)->resolutionInSnapshot($actor, $resolution->id)
+                    : null;
+            }
+
+            return $result;
         });
     }
 }

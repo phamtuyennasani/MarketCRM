@@ -42,6 +42,7 @@ use App\Modules\Sales\Actions\PreviewSale;
 use App\Modules\Sales\Actions\PreviewSaleReturn;
 use App\Modules\Sales\Actions\ReceiveSaleReturn;
 use App\Modules\Sales\Actions\VoidSale;
+use App\Modules\Sales\Queries\SaleDocumentQuery;
 use App\Modules\Sales\Services\SaleCorrectionState;
 use App\Modules\Shifts\Actions\CloseShift;
 use App\Modules\Shifts\Actions\OpenShift;
@@ -270,18 +271,37 @@ class DebtFirstCustomerReturnTest extends RefundsApiTestCase
         $this->assertSame($this->actor->id, $cancelRow['actor']['id']);
         $this->assertSame('Khách giao trả hàng đã mua', $cancelRow['note']);
 
-        // Verify cross-site CustomerProfileQuery across Site A + Site B.
+        // Verify SaleDocumentQuery::show embeds financial_resolution directly on GET /returns/{return}.
+        $returnDetail = app(SaleDocumentQuery::class)->show($this->actor, 'return', $resolution->source_id);
+        $this->assertNotNull($returnDetail['financial_resolution']);
+        $this->assertSame($resolution->id, $returnDetail['financial_resolution']['id']);
+        $this->assertSame('DEBT_FIRST', $returnDetail['financial_resolution']['settlement_policy']);
+        $this->assertSame('120000', $returnDetail['financial_resolution']['debt_before']);
+        $this->assertSame('120000', $returnDetail['financial_resolution']['debt_cancel_amount']);
+        $this->assertSame('80000', $returnDetail['financial_resolution']['refund_amount']);
+        $this->assertSame('0', $returnDetail['financial_resolution']['debt_after']);
+
+        // Verify cross-site CustomerProfileQuery across Site A + Site B (including opening debt & adjustments).
         $profile = app(CustomerProfileQuery::class)->show($this->actor, $this->customer->id);
         $this->assertSame($this->customer->id, $profile['customer']['id']);
         $this->assertSame(2, $profile['summary']['site_count']);
         $this->assertSame(0, $profile['summary']['uninitialized_site_count']);
+        $this->assertSame('620000', $profile['summary']['total_opening_debt_amount']);
         $this->assertSame('200000', $profile['summary']['total_sales_amount']);
         $this->assertSame('200000', $profile['summary']['total_return_amount']);
         $this->assertSame('120000', $profile['summary']['total_return_debt_cancel_amount']);
         $this->assertSame('80000', $profile['summary']['total_return_refund_amount']);
         $this->assertSame('200000', $profile['summary']['total_paid_at_checkout_amount']);
+        $this->assertSame('0', $profile['summary']['total_adjustment_amount']);
+        $this->assertSame('0', $profile['summary']['total_settlement_correction_amount']);
         $this->assertSame('500000', $profile['summary']['total_current_debt']);
         $this->assertCount(2, $profile['sites']);
+        $siteARow = collect($profile['sites'])->firstWhere('site_id', $this->site->id);
+        $siteBRow = collect($profile['sites'])->firstWhere('site_id', $siteB->id);
+        $this->assertSame('120000', $siteARow['opening_debt_amount']);
+        $this->assertSame('500000', $siteBRow['opening_debt_amount']);
+        $this->assertSame('0', $siteARow['adjustment_amount']);
+        $this->assertSame('0', $siteARow['settlement_correction_amount']);
         $this->assertGreaterThanOrEqual(3, $profile['ledger']['total']);
         $this->assertLedgersReconcile();
     }

@@ -346,6 +346,55 @@ class OfficeSpaApiTest extends TestCase
         $this->getJson('/api/office/v1/reports/payments/refunds')->assertOk();
         $this->getJson('/api/office/v1/notifications')->assertOk();
         $this->getJson('/api/office/v1/notifications/unread-count')->assertOk();
+
+        // 5. Flutter /api/v1/* read-only endpoints for lot sale prices & Admin stock adjustments + single-site auth metadata.
+        $this->getJson('/api/office/v1/auth/me')
+            ->assertOk()
+            ->assertJsonPath('user.single_site_required', false)
+            ->assertJsonPath('user.assigned_site_id', null);
+
+        $this->postJson('/api/office/v1/auth/logout')->assertOk();
+        $this->app['auth']->forgetGuards();
+
+        $staff = User::factory()->create(['username' => 'staff.flutter.read', 'password' => 'StrongPass123!']);
+        $staffRole = Role::query()->where('code', 'staff')->firstOrFail();
+        $staff->roles()->attach($staffRole->id);
+        $staff->sites()->attach($this->siteA->id);
+
+        $mobileLogin = $this->postJson('/api/v1/auth/login', [
+            'username' => 'staff.flutter.read',
+            'password' => 'StrongPass123!',
+            'device_name' => 'Android Stall A',
+            'platform' => 'android',
+        ])->assertCreated()
+            ->assertJsonPath('user.single_site_required', true)
+            ->assertJsonPath('user.assigned_site_id', $this->siteA->id);
+
+        $token = $mobileLogin->json('access_token');
+        $headers = ['Authorization' => 'Bearer '.$token];
+        $this->app['auth']->forgetGuards();
+
+        $this->getJson('/api/v1/me', $headers)
+            ->assertOk()
+            ->assertJsonPath('data.single_site_required', true)
+            ->assertJsonPath('data.assigned_site_id', $this->siteA->id);
+
+        $this->getJson('/api/v1/lots/'.$lotId.'/sale-prices?site_id='.$this->siteA->id, $headers)
+            ->assertOk()
+            ->assertJsonPath('data.current.suggested_price', '21000.0000')
+            ->assertJsonCount(2, 'data.history');
+
+        $this->getJson('/api/v1/stock-adjustments?site_id='.$this->siteA->id, $headers)
+            ->assertOk()
+            ->assertJsonPath('pagination.total', 1);
+
+        $this->getJson('/api/v1/stock-adjustments/'.$adjId, $headers)
+            ->assertOk()
+            ->assertJsonPath('data.lines.0.qty_delta', '-10.000');
+
+        // Flutter channel cannot write Admin stock adjustments (no POST route registered).
+        $this->postJson('/api/v1/stock-adjustments', ['site_id' => $this->siteA->id], $headers)
+            ->assertStatus(405);
     }
 
     private function readySite(Site $site, string $code): void

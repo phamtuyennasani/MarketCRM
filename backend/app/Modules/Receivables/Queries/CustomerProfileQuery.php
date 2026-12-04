@@ -132,13 +132,21 @@ final class CustomerProfileQuery
             }
 
             $allEntriesForTotals = (clone $entriesQuery)->get(['site_id', 'entry_type', 'signed_amount']);
+            $openingEntries = ReceivableEntry::on('mysql_report')
+                ->where('customer_id', $customer->id)
+                ->whereIn('site_id', $targetSites)
+                ->where('entry_type', 'OPENING')
+                ->get(['site_id', 'signed_amount']);
 
+            $totalOpeningDebt = Money::of('0');
             $totalSales = Money::of('0');
             $totalReturns = Money::of('0');
             $totalReturnDebtCancel = Money::of('0');
             $totalReturnRefund = Money::of('0');
             $totalPaidAtCheckout = Money::of('0');
             $totalDebtCollection = Money::of('0');
+            $totalAdjustment = Money::of('0');
+            $totalCorrection = Money::of('0');
             $totalCurrentDebt = Money::of('0');
             $uninitializedSiteCount = 0;
 
@@ -150,6 +158,12 @@ final class CustomerProfileQuery
                 $siteResolutions = $resolutions->where('site_id', $site->id);
                 $siteSnapshots = $settlementSnapshots->where('site_id', $site->id);
                 $siteEntries = $allEntriesForTotals->where('site_id', $site->id);
+                $siteOpenings = $openingEntries->where('site_id', $site->id);
+
+                $openingDebtAmt = Money::of('0');
+                foreach ($siteOpenings as $openEntry) {
+                    $openingDebtAmt = $openingDebtAmt->plus(Money::of($openEntry->signed_amount));
+                }
 
                 $salesAmt = Money::of('0');
                 foreach ($siteSales as $sale) {
@@ -176,9 +190,15 @@ final class CustomerProfileQuery
                 }
 
                 $debtCollectionAmt = Money::of('0');
+                $adjustmentAmt = Money::of('0');
+                $correctionAmt = Money::of('0');
                 foreach ($siteEntries as $entry) {
                     if ($entry->entry_type === 'DEBT_COLLECTION') {
                         $debtCollectionAmt = $debtCollectionAmt->plus(Money::of($entry->signed_amount)->negated());
+                    } elseif ($entry->entry_type === 'ADJUSTMENT') {
+                        $adjustmentAmt = $adjustmentAmt->plus(Money::of($entry->signed_amount));
+                    } elseif ($entry->entry_type === 'CORRECTION') {
+                        $correctionAmt = $correctionAmt->plus(Money::of($entry->signed_amount));
                     }
                 }
 
@@ -190,12 +210,15 @@ final class CustomerProfileQuery
                     $uninitializedSiteCount++;
                 }
 
+                $totalOpeningDebt = $totalOpeningDebt->plus($openingDebtAmt);
                 $totalSales = $totalSales->plus($salesAmt);
                 $totalReturns = $totalReturns->plus($returnsAmt);
                 $totalReturnDebtCancel = $totalReturnDebtCancel->plus($debtCancelAmt);
                 $totalReturnRefund = $totalReturnRefund->plus($refundAmt);
                 $totalPaidAtCheckout = $totalPaidAtCheckout->plus($paidCheckoutAmt);
                 $totalDebtCollection = $totalDebtCollection->plus($debtCollectionAmt);
+                $totalAdjustment = $totalAdjustment->plus($adjustmentAmt);
+                $totalCorrection = $totalCorrection->plus($correctionAmt);
 
                 $siteRows[] = [
                     'site_id' => $site->id,
@@ -204,6 +227,7 @@ final class CustomerProfileQuery
                     'account_id' => $account?->id,
                     'initialization_status' => $account->initialization_status ?? 'NOT_INITIALIZED',
                     'version' => $account->version ?? 0,
+                    'opening_debt_amount' => $openingDebtAmt->toString(),
                     'current_debt' => $currentDebt,
                     'sales_count' => $siteSales->count(),
                     'sales_amount' => $salesAmt->toString(),
@@ -214,6 +238,8 @@ final class CustomerProfileQuery
                     'paid_at_checkout_amount' => $paidCheckoutAmt->toString(),
                     'debt_added_amount' => $debtAddedAmt->toString(),
                     'debt_collection_amount' => $debtCollectionAmt->toString(),
+                    'adjustment_amount' => $adjustmentAmt->toString(),
+                    'settlement_correction_amount' => $correctionAmt->toString(),
                 ];
             }
 
@@ -240,12 +266,15 @@ final class CustomerProfileQuery
                 'summary' => [
                     'site_count' => count($siteRows),
                     'uninitialized_site_count' => $uninitializedSiteCount,
+                    'total_opening_debt_amount' => $totalOpeningDebt->toString(),
                     'total_sales_amount' => $totalSales->toString(),
                     'total_return_amount' => $totalReturns->toString(),
                     'total_return_debt_cancel_amount' => $totalReturnDebtCancel->toString(),
                     'total_return_refund_amount' => $totalReturnRefund->toString(),
                     'total_paid_at_checkout_amount' => $totalPaidAtCheckout->toString(),
                     'total_debt_collection_amount' => $totalDebtCollection->toString(),
+                    'total_adjustment_amount' => $totalAdjustment->toString(),
+                    'total_settlement_correction_amount' => $totalCorrection->toString(),
                     'total_current_debt' => $totalCurrentDebt->toString(),
                 ],
                 'sites' => $siteRows,

@@ -14,4 +14,7 @@ Route::middleware(['auth:sanctum', 'active', 'auth.device'])->group(function ():
         Route::get('/inventory/'.$action, [InventoryController::class, $action])->name('inventory.'.$action);
     }
     Route::get('/lots/{lot}', [InventoryController::class, 'lot'])->whereUuid('lot')->name('inventory.lots.show');
+    Route::get('/lots/{lot}/sale-prices', [InventoryController::class, 'lotSalePrices'])->whereUuid('lot')->name('inventory.lot-sale-prices.show');
+    Route::get('/stock-adjustments', [InventoryController::class, 'stockAdjustments'])->name('inventory.adjustments.index');
+    Route::get('/stock-adjustments/{adjustment}', [InventoryController::class, 'stockAdjustment'])->whereUuid('adjustment')->name('inventory.adjustments.show');
 });

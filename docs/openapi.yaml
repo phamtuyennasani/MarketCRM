@@ -1,8 +1,8 @@
 openapi: 3.1.0
 info:
   title: MarketCRM API
-  version: 0.19.0
-  description: 'Hợp đồng source B01–B16 đang có: tài khoản/danh mục/hộp thư, kỳ/ca, tồn đầu/sổ kho và dự kiến nhập→thực nhận nhiều đợt→cộng kho
+  version: 0.20.0
+  description: 'Cập nhật 04/12/2026 (v0.20.0): (1) Sạp độc lập — toàn bộ lệnh ghi và preview điều chuyển, trả nguồn, bù hai đầu giữa các sạp trả 410 INTER_SITE_TRANSFER_DISABLED; giữ nguyên tra cứu lịch sử chỉ đọc. (2) Nhân viên 1 sạp — User bổ sung single_site_required và assigned_site_id. (3) Nhập kho & điều chỉnh Admin — POST /purchase-plans/{plan}/receive nhận tùy chọn delivery_ref chống nhập trùng CRM–Flutter (409 GOODS_RECEIPT_DELIVERY_REF_CONFLICT); Lot bổ sung suggested_sale_price và suggested_sale_price_version; mở thêm các endpoint chỉ đọc GET /lots/{lot}/sale-prices, GET /stock-adjustments và GET /stock-adjustments/{adjustment}. (4) Trả hàng cấn nợ trước (C = min(R, D), F = R - C) tại quầy không đợi Admin duyệt thường lệ — SaleReturnPreview bổ sung debt_first_settlement, SaleReturn bổ sung financial_resolution và financial_status (PENDING_REVIEW|APPROVED_PENDING_PAYOUT|SETTLED). CRM web Vue SPA dùng hợp đồng riêng tại docs/office-openapi.yaml (/api/office/v1/*, Sanctum SPA Cookie + CSRF). --- Hợp đồng nền B01–B19: tài khoản/danh mục/hộp thư, kỳ/ca, tồn đầu/sổ kho và dự kiến nhập→thực nhận nhiều đợt→cộng kho
     theo số cân thật; bán FIFO có preview token và chốt nguyên tử. Các API dưới /api/v1 dùng JSON; upload ảnh dùng multipart, tải ảnh private
     trả binary. Ngoại trừ health/login, cần Sanctum PAT gắn AuthDevice còn hiệu lực. Lệnh ghi nhận Idempotency-Key hoặc body.request_key; gửi
     cả hai phải giống chính xác. Query request_key chỉ hợp lệ ở GET /request-results; không phải transport cho lệnh ghi. Kết quả lệnh là snapshot
@@ -2651,6 +2651,160 @@ paths:
           $ref: '#/components/responses/404'
         '422':
           $ref: '#/components/responses/422'
+        '500':
+          $ref: '#/components/responses/500'
+  /lots/{lot}/sale-prices:
+    get:
+      operationId: inventoryLotSalePricesShow
+      summary: Lịch sử giá bán dự kiến theo lô tại điểm bán (chỉ đọc)
+      tags:
+      - Inventory
+      description: Trả giá bán dự kiến hiện hành và lịch sử phiên bản của lô tại sạp trong quyền (stock.view, costs.view, purchase-plans.view hoặc sales.view).
+      parameters:
+      - $ref: '#/components/parameters/DeviceId'
+      - name: lot
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Uuid'
+      - name: site_id
+        in: query
+        required: true
+        schema: *id003
+      x-laravel-middleware:
+      - auth:sanctum
+      - active
+      - auth.device
+      responses:
+        '200':
+          description: Thành công
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/LotSalePriceHistory'
+                required:
+                - data
+                additionalProperties: false
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
+        '422':
+          $ref: '#/components/responses/422'
+        '500':
+          $ref: '#/components/responses/500'
+  /stock-adjustments:
+    get:
+      operationId: inventoryStockAdjustmentsIndex
+      summary: Danh sách phiếu điều chỉnh tồn quản trị tại sạp (chỉ đọc)
+      tags:
+      - Inventory
+      description: Nhân viên/trưởng sạp có quyền stock.view đọc kết quả phiếu điều chỉnh tồn Admin đã ghi tại sạp. Kênh Flutter không cho phép tạo/ghi phiếu điều chỉnh tồn Admin.
+      parameters:
+      - $ref: '#/components/parameters/DeviceId'
+      - name: site_id
+        in: query
+        required: true
+        schema: *id003
+      - name: product_id
+        in: query
+        required: false
+        schema: *id003
+      - name: lot_id
+        in: query
+        required: false
+        schema: *id003
+      - name: from_at
+        in: query
+        required: false
+        schema: *id009
+      - name: to_at
+        in: query
+        required: false
+        schema: *id009
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+      - name: per_page
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      x-laravel-middleware:
+      - auth:sanctum
+      - active
+      - auth.device
+      responses:
+        '200':
+          description: Thành công
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminStockAdjustmentPage'
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '422':
+          $ref: '#/components/responses/422'
+        '500':
+          $ref: '#/components/responses/500'
+  /stock-adjustments/{adjustment}:
+    get:
+      operationId: inventoryStockAdjustmentsShow
+      summary: Chi tiết phiếu điều chỉnh tồn quản trị (chỉ đọc)
+      tags:
+      - Inventory
+      description: Xem chi tiết phân bổ lô, số trước/chênh lệch/sau, lý do, ghi chú và căn cứ nguồn của phiếu điều chỉnh tồn Admin trong quyền stock.view.
+      parameters:
+      - $ref: '#/components/parameters/DeviceId'
+      - name: adjustment
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/Uuid'
+      x-laravel-middleware:
+      - auth:sanctum
+      - active
+      - auth.device
+      responses:
+        '200':
+          description: Thành công
+          headers:
+            X-Request-ID:
+              $ref: '#/components/headers/RequestId'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/AdminStockAdjustment'
+                required:
+                - data
+                additionalProperties: false
+        '401':
+          $ref: '#/components/responses/401'
+        '403':
+          $ref: '#/components/responses/403'
+        '404':
+          $ref: '#/components/responses/404'
         '500':
           $ref: '#/components/responses/500'
   /purchase-plans:
@@ -11526,6 +11680,14 @@ components:
           format: email
         is_active:
           type: boolean
+        single_site_required:
+          type: boolean
+          description: True với tài khoản nhân viên/trưởng sạp chỉ được phân công đúng 1 sạp tác nghiệp.
+        assigned_site_id:
+          anyOf:
+          - $ref: '#/components/schemas/Uuid'
+          - type: 'null'
+          description: UUID sạp duy nhất đang phân công khi single_site_required=true; null với tài khoản quản trị đa sạp.
       additionalProperties: false
     Site:
       type: object
@@ -13543,6 +13705,11 @@ components:
           - type: string
             format: date
           - type: 'null'
+        suggested_sale_price:
+          $ref: '#/components/schemas/UnitPrice'
+        suggested_sale_price_version:
+          type: integer
+          minimum: 1
       required:
       - id
       - lot_code
@@ -13988,6 +14155,199 @@ components:
       - site_id
       - balances
       additionalProperties: false
+    LotSalePriceEntry:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/Uuid'
+        version:
+          type: integer
+          minimum: 1
+        suggested_price:
+          $ref: '#/components/schemas/UnitPrice'
+        reason:
+          anyOf:
+          - type: string
+          - type: 'null'
+        changed_by:
+          type: object
+          properties:
+            id:
+              $ref: '#/components/schemas/Uuid'
+            name:
+              type: string
+            username:
+              type: string
+          required:
+          - id
+          - name
+          - username
+          additionalProperties: false
+        effective_at:
+          $ref: '#/components/schemas/Timestamp'
+      required:
+      - id
+      - version
+      - suggested_price
+      - reason
+      - changed_by
+      - effective_at
+      additionalProperties: false
+    LotSalePriceHistory:
+      type: object
+      properties:
+        lot_id:
+          $ref: '#/components/schemas/Uuid'
+        lot_code:
+          type: string
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        product:
+          $ref: '#/components/schemas/ProductLabel'
+        current:
+          anyOf:
+          - $ref: '#/components/schemas/LotSalePriceEntry'
+          - type: 'null'
+        history:
+          type: array
+          items:
+            $ref: '#/components/schemas/LotSalePriceEntry'
+      required:
+      - lot_id
+      - lot_code
+      - site_id
+      - product
+      - current
+      - history
+      additionalProperties: false
+    AdminStockAdjustmentLine:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/Uuid'
+        line_no:
+          type: integer
+          minimum: 1
+        lot_id:
+          $ref: '#/components/schemas/Uuid'
+        lot_code:
+          type: string
+        product:
+          $ref: '#/components/schemas/ProductLabel'
+        condition:
+          $ref: '#/components/schemas/InventoryCondition'
+        qty_before:
+          $ref: '#/components/schemas/Quantity'
+        qty_delta:
+          $ref: '#/components/schemas/Quantity'
+        qty_after:
+          $ref: '#/components/schemas/Quantity'
+        lot_balance_version_before:
+          type: integer
+          minimum: 0
+        source_basis:
+          anyOf:
+          - type: string
+          - type: 'null'
+        notes:
+          anyOf:
+          - type: string
+          - type: 'null'
+      required:
+      - id
+      - line_no
+      - lot_id
+      - lot_code
+      - product
+      - condition
+      - qty_before
+      - qty_delta
+      - qty_after
+      - lot_balance_version_before
+      - source_basis
+      - notes
+      additionalProperties: false
+    AdminStockAdjustment:
+      type: object
+      properties:
+        id:
+          $ref: '#/components/schemas/Uuid'
+        code:
+          type: string
+        site_id:
+          $ref: '#/components/schemas/Uuid'
+        site:
+          $ref: '#/components/schemas/SiteLabel'
+        reason_id:
+          anyOf:
+          - $ref: '#/components/schemas/Uuid'
+          - type: 'null'
+        reason:
+          anyOf:
+          - $ref: '#/components/schemas/SiteLabel'
+          - type: 'null'
+        reason_text:
+          type: string
+        notes:
+          type: string
+        reference_adjustment_id:
+          anyOf:
+          - $ref: '#/components/schemas/Uuid'
+          - type: 'null'
+        status:
+          type: string
+          enum:
+          - POSTED
+        version:
+          type: integer
+          minimum: 1
+        posted_by:
+          type: object
+          properties:
+            id:
+              $ref: '#/components/schemas/Uuid'
+            name:
+              type: string
+            username:
+              type: string
+          required:
+          - id
+          - name
+          - username
+          additionalProperties: false
+        posted_at:
+          $ref: '#/components/schemas/Timestamp'
+        lines:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminStockAdjustmentLine'
+      required:
+      - id
+      - code
+      - site_id
+      - site
+      - reason_id
+      - reason
+      - reason_text
+      - notes
+      - reference_adjustment_id
+      - status
+      - version
+      - posted_by
+      - posted_at
+      - lines
+      additionalProperties: false
+    AdminStockAdjustmentPage:
+      allOf:
+      - $ref: '#/components/schemas/PaginatedResult'
+      - type: object
+        properties:
+          data:
+            type: array
+            items:
+              $ref: '#/components/schemas/AdminStockAdjustment'
+        required:
+        - data
     PurchasePlanStatus:
       type: string
       enum:
@@ -14581,6 +14941,12 @@ components:
           anyOf:
           - $ref: '#/components/schemas/PurchasingCodeInput'
           - type: 'null'
+        delivery_ref:
+          anyOf:
+          - type: string
+            maxLength: 80
+          - type: 'null'
+          description: Mã định danh đợt giao chống nhập trùng cùng lần nhận giữa CRM Admin và Flutter (409 GOODS_RECEIPT_DELIVERY_REF_CONFLICT).
         notes:
           anyOf:
           - type: string
@@ -18305,6 +18671,51 @@ components:
       - rounding_rule
       additionalProperties: false
       description: Allowlist summary nhóm; không trả groups_snapshot tự do.
+    DebtFirstSettlementPreview:
+      type: object
+      properties:
+        policy:
+          type: string
+          enum:
+          - DEBT_FIRST
+        return_value:
+          $ref: '#/components/schemas/Money'
+        debt_before:
+          $ref: '#/components/schemas/Money'
+        debt_cancel_amount:
+          $ref: '#/components/schemas/Money'
+        refund_amount:
+          $ref: '#/components/schemas/Money'
+        debt_after:
+          $ref: '#/components/schemas/Money'
+        requires_cash_payout:
+          type: boolean
+        account_id:
+          anyOf:
+          - $ref: '#/components/schemas/Uuid'
+          - type: 'null'
+        account_version:
+          anyOf:
+          - type: integer
+          - type: 'null'
+        beneficiary_kind:
+          type: string
+          enum:
+          - CUSTOMER
+          - WALK_IN
+        recipient_reference:
+          anyOf:
+          - type: string
+          - type: 'null'
+      required:
+      - policy
+      - return_value
+      - debt_before
+      - debt_cancel_amount
+      - refund_amount
+      - debt_after
+      - requires_cash_payout
+      additionalProperties: true
     SaleReturnPreview:
       type: object
       properties:
@@ -18320,6 +18731,10 @@ components:
             $ref: '#/components/schemas/SaleReturnPreviewLine'
         totals:
           $ref: '#/components/schemas/SaleReturnTotals'
+        debt_first_settlement:
+          anyOf:
+          - $ref: '#/components/schemas/DebtFirstSettlementPreview'
+          - type: 'null'
       required:
       - site_id
       - sale_id
@@ -18756,7 +19171,16 @@ components:
         total_effective_amount: *id110
         price_reversal_delta: *id110
         financial_status:
-          const: PENDING_REVIEW
+          type: string
+          enum:
+          - PENDING_REVIEW
+          - APPROVED_PENDING_PAYOUT
+          - SETTLED
+        financial_resolution:
+          anyOf:
+          - $ref: '#/components/schemas/ReturnFinancialResolution'
+          - type: 'null'
+          description: Gắn kèm quyết toán cấn nợ trước / hoàn tiền liên kết khi người gọi có quyền payments.view.
         lines:
           type: array
           items:
@@ -29153,6 +29577,11 @@ components:
           enum:
           - CHECKOUT
           - LEGACY
+        settlement_policy:
+          type: string
+          enum:
+          - DEBT_FIRST
+          - LEGACY_MANUAL_SPLIT
         status:
           type: string
           enum:

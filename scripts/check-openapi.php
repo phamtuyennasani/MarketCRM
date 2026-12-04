@@ -8,54 +8,74 @@ use Symfony\Component\Yaml\Parser;
 require dirname(__DIR__).'/backend/vendor/autoload.php';
 
 $root = dirname(__DIR__);
-// The repository contract shares schema fragments through more than 128 aliases.
-// Keep a finite limit while allowing this trusted local document to expand.
-$document = (new Parser(maxAliasesForCollections: 4096))->parseFile($root.'/docs/openapi.yaml');
-if (! is_array($document) || ! isset($document['openapi'], $document['info']['version'], $document['paths'])) {
-    throw new RuntimeException('OpenAPI header or paths are missing.');
-}
+$specs = [
+    ['name' => 'mobile_v1', 'file' => $root.'/docs/openapi.yaml', 'prefix' => 'api/v1/'],
+    ['name' => 'office_v1', 'file' => $root.'/docs/office-openapi.yaml', 'prefix' => 'api/office/v1/'],
+];
 
-$referenceCount = 0;
-$checkReferences = function (mixed $node) use (&$checkReferences, &$referenceCount, $document): void {
-    if (! is_array($node)) {
-        return;
+$inspectSpec = static function (string $file): array {
+    // The repository contract shares schema fragments through more than 128 aliases.
+    // Keep a finite limit while allowing this trusted local document to expand.
+    $document = (new Parser(maxAliasesForCollections: 4096))->parseFile($file);
+    if (! is_array($document) || ! isset($document['openapi'], $document['info']['version'], $document['paths'])) {
+        throw new RuntimeException('OpenAPI header or paths are missing in '.$file);
     }
-    foreach ($node as $key => $value) {
-        if ($key === '$ref') {
-            if (! is_string($value) || ! str_starts_with($value, '#/')) {
-                throw new RuntimeException('Only local OpenAPI references are supported by this check.');
-            }
-            $target = $document;
-            foreach (explode('/', substr($value, 2)) as $segment) {
-                $segment = str_replace(['~1', '~0'], ['/', '~'], rawurldecode($segment));
-                if (! is_array($target) || ! array_key_exists($segment, $target)) {
-                    throw new RuntimeException('Unresolved OpenAPI reference: '.$value);
+
+    $referenceCount = 0;
+    $checkReferences = function (mixed $node) use (&$checkReferences, &$referenceCount, $document, $file): void {
+        if (! is_array($node)) {
+            return;
+        }
+        foreach ($node as $key => $value) {
+            if ($key === '$ref') {
+                if (! is_string($value) || ! str_starts_with($value, '#/')) {
+                    throw new RuntimeException('Only local OpenAPI references are supported by this check: '.$file);
                 }
-                $target = $target[$segment];
+                $target = $document;
+                foreach (explode('/', substr($value, 2)) as $segment) {
+                    $segment = str_replace(['~1', '~0'], ['/', '~'], rawurldecode($segment));
+                    if (! is_array($target) || ! array_key_exists($segment, $target)) {
+                        throw new RuntimeException('Unresolved OpenAPI reference in '.$file.': '.$value);
+                    }
+                    $target = $target[$segment];
+                }
+                $referenceCount++;
             }
-            $referenceCount++;
+            $checkReferences($value);
         }
-        $checkReferences($value);
-    }
-};
-$checkReferences($document);
+    };
+    $checkReferences($document);
 
-$methods = ['get', 'put', 'post', 'delete', 'options', 'head', 'patch', 'trace'];
-$operations = [];
-$operationIds = [];
-foreach ($document['paths'] as $path => $entry) {
-    foreach ($entry as $method => $operation) {
-        if (! in_array($method, $methods, true)) {
-            continue;
+    $methods = ['get', 'put', 'post', 'delete', 'options', 'head', 'patch', 'trace'];
+    $operations = [];
+    $operationIds = [];
+    foreach ($document['paths'] as $path => $entry) {
+        foreach ($entry as $method => $operation) {
+            if (! in_array($method, $methods, true)) {
+                continue;
+            }
+            $id = $operation['operationId'] ?? null;
+            if (! is_string($id) || $id === '' || isset($operationIds[$id])) {
+                throw new RuntimeException('Missing or duplicate operationId at '.strtoupper($method).' '.$path.' in '.$file);
+            }
+            $operationIds[$id] = true;
+            $operations[] = strtoupper($method).' '.$path;
         }
-        $id = $operation['operationId'] ?? null;
-        if (! is_string($id) || $id === '' || isset($operationIds[$id])) {
-            throw new RuntimeException('Missing or duplicate operationId at '.strtoupper($method).' '.$path);
-        }
-        $operationIds[$id] = true;
-        $key = strtoupper($method).' '.$path;
-        $operations[] = $key;
     }
+
+    return [
+        'version' => $document['info']['version'],
+        'source_sha256' => hash_file('sha256', $file),
+        'paths' => count($document['paths']),
+        'operations' => $operations,
+        'schemas' => count($document['components']['schemas'] ?? []),
+        'references' => $referenceCount,
+    ];
+};
+
+$parsedSpecs = [];
+foreach ($specs as $spec) {
+    $parsedSpecs[$spec['name']] = $inspectSpec($spec['file']);
 }
 
 // Route inspection boots the application with private caches and database connectors
@@ -78,7 +98,7 @@ if ($app->resolved('db')) {
     $block($app->make('db'));
 }
 $kernel = $app->make(Illuminate\Contracts\Console\Kernel::class);
-$exit = $kernel->call('route:list', ['--path' => 'api/v1', '--json' => true]);
+$exit = $kernel->call('route:list', ['--path' => 'api/', '--json' => true]);
 echo $kernel->output();
 exit($exit);
 PHP;
@@ -133,24 +153,39 @@ try {
     $process = new Process([PHP_BINARY, '-r', $routeBootstrap, $root], $root.'/backend', $environment, timeout: 60);
     $process->mustRun();
     $routes = json_decode($process->getOutput(), true, flags: JSON_THROW_ON_ERROR);
-    $registered = [];
-    foreach ($routes as $route) {
-        if (! str_starts_with($route['uri'], 'api/v1/')) {
-            continue;
-        }
-        foreach (explode('|', $route['method']) as $method) {
-            if ($method !== 'HEAD') {
-                $registered[] = $method.' /'.substr($route['uri'], strlen('api/v1/'));
+    $failures = [];
+    foreach ($specs as $spec) {
+        $registered = [];
+        foreach ($routes as $route) {
+            if (! str_starts_with($route['uri'], $spec['prefix'])) {
+                continue;
+            }
+            foreach (explode('|', $route['method']) as $method) {
+                if ($method !== 'HEAD') {
+                    $registered[] = $method.' /'.substr($route['uri'], strlen($spec['prefix']));
+                }
             }
         }
+        $documented = $parsedSpecs[$spec['name']]['operations'];
+        $missing = array_values(array_diff($registered, $documented));
+        $extra = array_values(array_diff($documented, $registered));
+        if ($missing !== [] || $extra !== []) {
+            $failures[$spec['name']] = ['undocumented_routes' => $missing, 'unregistered_operations' => $extra];
+        }
+        $coverage[$spec['name']] = [
+            'version' => $parsedSpecs[$spec['name']]['version'],
+            'source_sha256' => $parsedSpecs[$spec['name']]['source_sha256'],
+            'paths' => $parsedSpecs[$spec['name']]['paths'],
+            'operations' => count($documented),
+            'schemas' => $parsedSpecs[$spec['name']]['schemas'],
+            'references' => $parsedSpecs[$spec['name']]['references'],
+            'registered_api_operations' => count($registered),
+            'database_access' => 'blocked',
+        ];
     }
-    $documented = $operations;
-    $missing = array_values(array_diff($registered, $documented));
-    $extra = array_values(array_diff($documented, $registered));
-    if ($missing !== [] || $extra !== []) {
-        $coverageFailure = ['undocumented_routes' => $missing, 'unregistered_operations' => $extra];
+    if ($failures !== []) {
+        $coverageFailure = $failures;
     }
-    $coverage = ['documented' => count($documented), 'registered' => count($registered), 'database_access' => 'blocked'];
 } finally {
     $removeOwned($temporaryRoot);
 }
@@ -162,13 +197,7 @@ if ($coverageFailure !== null) {
 echo json_encode([
     'result' => 'passed',
     'checks' => ['yaml_parse', 'local_references', 'unique_operation_ids', 'exact_api_route_coverage', 'offline_route_bootstrap'],
-    'scope' => 'Structural and route checks; does not replace a full OpenAPI specification validator.',
-    'version' => $document['info']['version'],
-    'source_sha256' => hash_file('sha256', $root.'/docs/openapi.yaml'),
-    'paths' => count($document['paths']),
-    'operations' => count($operations),
-    'schemas' => count($document['components']['schemas'] ?? []),
-    'references' => $referenceCount,
-    'registered_api_operations' => $coverage['registered'],
-    'coverage' => $coverage,
+    'scope' => 'Structural and route checks for both /api/v1 (Flutter) and /api/office/v1 (CRM Vue SPA).',
+    'version' => $coverage['mobile_v1']['version'],
+    'specs' => $coverage,
 ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR).PHP_EOL;
