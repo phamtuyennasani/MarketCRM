@@ -16,11 +16,13 @@
     },
     {
       "id": "02-ton-kho",
-      "path": "docs/crm-ui-rebuild/concepts/20261204/02-ton-kho.png",
+      "path": "docs/crm-ui-rebuild/concepts/20261204/02-ton-kho-v2.png",
       "width": 1568,
       "height": 1003,
-      "bytes": 1487671,
-      "sha256": "db6b4ff9083646b3b702c5788d8164bc81d7dd0cb79cd7ccdf8e4e2deb6dc7ee"
+      "bytes": 1650261,
+      "sha256": "608cc0b191ae0f63746394cce1fe253de83ecdc60ae40a0f5278b86af8925c3e",
+      "revision": 2,
+      "prompt": "02-ton-kho-v2.prompt.json"
     },
     {
       "id": "03-duyet-kiem-ke",
@@ -38,7 +40,8 @@
       "coherent palette and office shell",
       "overview numbers and inventory/count sample totals",
       "no global site picker or field sales/physical count input",
-      "Vietnamese labels and demo disclosure"
+      "Vietnamese labels and demo disclosure",
+      "Revised stock main list has 4 unique products at Sạp A, no lot code or per-lot rows; 200 kg aggregate example visible"
     ],
     "limits": [
       "Conceptual static raster, no live controls or backend data",
@@ -54,11 +57,39 @@
     "png_decodes": 3,
     "image_hashes_match": 3,
     "prompts_parse": 3,
-    "local_links_checked": 18,
+    "local_links_checked": 21,
     "checklist_RW": "3/46",
     "checklist_B": "210/278",
     "runtime_test_schema_sql_diff_empty": true,
     "git_diff_check": "PASS",
-    "independent_visual_review": "demo_design_review: no blocking visual or channel issue"
+    "independent_visual_review": "Initial 3 concepts reviewed by demo_design_review; stock_grouping_review verified source/grouping semantics; root visually inspected v2",
+    "latest_stock_revision": "PASS: v2 visually reviewed; one row/product/site, totals correct",
+    "original_stock_image_preserved": true
+  },
+  "revision_history": [
+    {
+      "id": "02-ton-kho-v1",
+      "image": {
+        "id": "02-ton-kho",
+        "path": "docs/crm-ui-rebuild/concepts/20261204/02-ton-kho.png",
+        "width": 1568,
+        "height": 1003,
+        "bytes": 1487671,
+        "sha256": "db6b4ff9083646b3b702c5788d8164bc81d7dd0cb79cd7ccdf8e4e2deb6dc7ee"
+      },
+      "reason": "Superseded: main stock list now groups lots by site and product"
+    }
+  ],
+  "latest_revision_source": "4c9803c88bdaa7a7ae8ac2b0ad3bef7521f12be9",
+  "stock_list_decision": {
+    "group_by": [
+      "site_id",
+      "product_id"
+    ],
+    "example": "100 kg lot A + 100 kg lot B = one 200 kg row at the same site/product",
+    "lot_breakdown": "detail only",
+    "aggregation": "before pagination; authorization applied before sum",
+    "on_site_total": "SELLABLE + HOLD at SITE; excludes TRANSIT",
+    "implementation": "design requirement only; live application unchanged"
   }
 }

@@ -1,5 +1,11 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Thiết kế tồn kho gộp theo sản phẩm tại sạp, 04/12/2026
+
+Theo phản hồi người dùng, danh sách tồn chính dùng một dòng cho `(site_id, product_id)`, cộng các lô; 100+100 kg thành **Tồn 200 kg**. Lô/FIFO/lịch sử nằm trong chi tiết. Đã cập nhật plan/brief, ảnh demo v2, prompt và manifest; [xem demo](crm-ui-rebuild/concepts/20261204/README.md), [bằng chứng](evidence/CRM-stock-grouped-design-20261204.md). Read model khi triển khai phải gộp trước paginate, giữ quyền/decimal/as-of, tách HOLD và không cộng TRANSIT vào tồn tại sạp.
+
+Đây là chốt thiết kế và sửa ảnh, chưa sửa query hoặc UI đang chạy; RW3/46, B210/278, Flutter0/68 giữ nguyên. Đã kiểm ảnh/file/tổng minh họa/link/diff; không gọi ứng dụng/database, không backup SQL.
+
 ## Ba ảnh demo CRM để xem trước, 04/12/2026
 
 Đã tạo [3 ảnh desktop riêng](crm-ui-rebuild/concepts/20261204/README.md) theo yêu cầu: tổng quan, tồn kho, duyệt kiểm kê; built-in `image_gen`, cùng hướng sáng/tinh gọn/xanh trầm. Mỗi ảnh 1568×1003, có nhãn dữ liệu minh họa; lưu prompt, SHA-256 và giới hạn trong manifest. Đã xem ảnh và kiểm file/JSON/link/diff, [bằng chứng](evidence/CRM-ui-concepts-20261204.md). Chưa có phê duyệt, chưa code giao diện hoặc khóa thiết kế; RW giữ3/46, B giữ210/278, Flutter0/68. Chỉ bổ sung ảnh/tài liệu, không gọi ứng dụng hay database; không backup SQL.

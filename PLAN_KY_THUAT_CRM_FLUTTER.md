@@ -4,6 +4,8 @@
 
 **Ảnh demo 04/12/2026:** [3 concept desktop](docs/crm-ui-rebuild/concepts/20261204/README.md) đã tạo để người dùng xem trước; chưa phê duyệt hoặc code UI, giữ RW 3/46 và B01–B25 210/278. [Bằng chứng](docs/evidence/CRM-ui-concepts-20261204.md).
 
+**Chốt cách xem tồn 04/12/2026:** danh sách gộp theo sản phẩm/sạp, cộng các lô trước phân trang; 100 kg lô A + 100 kg lô B → một dòng Tồn 200 kg, chi tiết mới xem lô. Đã sửa brief/plan và [ảnh demo v2](docs/crm-ui-rebuild/concepts/20261204/02-ton-kho-v2.png), chưa sửa query/UI đang chạy; giữ RW3/46 và B210/278. [Bằng chứng](docs/evidence/CRM-stock-grouped-design-20261204.md).
+
 **Phân luồng hiện hành từ 04/12/2026:** CRM phục vụ quản lý, tra cứu và phê duyệt tại văn phòng; tác nghiệp bán hàng/vận hành sạp qua Flutter/API theo [ma trận](docs/crm-office-workflow.md). Các checkbox B01–B19 bao gồm backend/API cho nghiệp vụ tại sạp, không yêu cầu mở các lệnh đó trên CRM. Các kết quả web tác nghiệp cũ là lịch sử; đợt chỉnh này được kiểm riêng tại [bằng chứng phân luồng](docs/evidence/CRM-office-channel-20261204.md). Flutter giữ 0/68.
 
 Phiên bản 1.6, ngày 02/12/2026; checkpoint triển khai cập nhật03/12/2026. Căn cứ nghiệp vụ là PLAN_CRM_FLUTTER.md phiên bản 1.9, gồm69AC,64CN,6MB và10NT, tổng149 kịch bản. CRM dùng PHP8.4, Laravel13, Livewire4, Blade/Tailwind và MySQL9.6.0/InnoDB; Flutter hỗ trợ Android, iPhone và iPad, hộp thư và push. Thứ tự bắt buộc là CRM/backend/API B01–B19, đạt G-CRM rồi mới triển khai app B20–B25. B01–B19 hoàn tất local, G-KHO và G-CRM đã đạt; trạng thái thực tế lấy từ checkbox, bằng chứng và bảng tiến độ. [Kế hoạch nghiệp vụ](PLAN_CRM_FLUTTER.md)

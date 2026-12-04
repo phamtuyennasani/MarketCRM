@@ -10,9 +10,11 @@ Dải số tổng gọn, biểu đồ doanh thu, liên kết hàng chờ duyệt
 
 ## 2. Tồn kho
 
-Bảng dữ liệu là vùng làm việc chính; phân biệt lượng khả dụng, tạm giữ và đang chuyển, cùng toolbar lọc và mở lịch sử.
+Bản v2 theo phản hồi người dùng: mỗi sản phẩm tại một sạp chỉ hiện một dòng tổng. Ví dụ Bắp cải ở Sạp A có hai lô 100 kg thì danh sách hiện **Tồn 200 kg**; bấm “Chi tiết” mới xem các lô và lịch sử. Bán được/tạm giữ vẫn là các lượng riêng để đối chiếu, không làm tách dòng.
 
-![Tồn kho](02-ton-kho.png)
+![Tồn kho gộp theo sản phẩm tại sạp](02-ton-kho-v2.png)
+
+[Ảnh v1 theo lô, chỉ giữ làm lịch sử](02-ton-kho.png); [prompt chỉnh ảnh v2](02-ton-kho-v2.prompt.json). Chưa sửa hành vi danh sách của ứng dụng đang chạy.
 
 ## 3. Duyệt kiểm kê
 

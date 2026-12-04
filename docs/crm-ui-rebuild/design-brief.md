@@ -60,9 +60,13 @@ Thay đổi về cấu trúc cần thấy rõ so với cũ: filter không chiế
 
 ### Mẫu B: Tồn kho và lịch sử
 
-Page heading → toolbar tìm/lọc → filter chip và tổng theo filter → bảng → phân trang. Cột chính xác định theo query hiện có: sản phẩm/lô/sạp, trạng thái hàng, lượng có thể bán/tạm giữ/đang chuyển và đơn vị. Không gộp các con số có semantics khác nhau chỉ để giảm cột.
+Page heading → toolbar tìm/lọc → filter chip và tổng theo filter → bảng → phân trang. **Quyết định người dùng 04/12/2026: một dòng tồn = một sản phẩm tại một sạp**, khóa nhóm `(site_id, product_id)`. Cùng sản phẩm ở Sạp A có lô A 100 kg và lô B 100 kg thì danh sách chỉ hiện **Tồn 200 kg**. Không hiện mã lô hoặc tách thành hai dòng tại danh sách chính. Khi xem nhiều sạp, cùng sản phẩm tại hai sạp vẫn là hai dòng riêng, không gộp theo tên.
 
-Tên hàng và mã lô có thể mở chi tiết; cột kg căn phải, tabular figures, precision hiện hành. Lọc giữ đúng scope; đổi filter reset page hợp lý. Trở về danh sách giữ state phù hợp. Empty do filter có hành động bỏ filter; chưa có dữ liệu có hướng dẫn quản lý đúng quyền, không nút “Nhập kho” field-only.
+Cột chính là sản phẩm, sạp và **Tồn (kg)**. Có thể giữ cột bán được/tạm giữ để đối chiếu nhưng chúng không làm tách dòng sản phẩm. Tồn tại sạp khi chưa lọc tình trạng là tổng `SELLABLE + HOLD` ở location `SITE`; hàng `TRANSIT` không cộng vào tồn tại sạp. Nếu lọc tình trạng, nhãn/tổng phải nói rõ phạm vi đã lọc, không làm người đọc tưởng đây là toàn bộ tồn. Giữ nghĩa của từng lượng, không gọi tổng là bán được.
+
+Tên hàng hoặc “Chi tiết” mở phần tồn của sản phẩm tại sạp; tại đó mới xem phân bổ các lô, FIFO, chứng từ và lịch sử. Chưa chốt drawer hay route mới; chọn ở RW01 và ghi rõ contract đọc, quyền/sạp. **Phải cộng đủ các lô trước khi phân trang**, không gộp mảng lô đã phân trang rồi suy ra tồn tổng; áp quyền trước khi cộng, giữ decimal 3 chữ số, cùng snapshot/mốc `as_of`.
+
+Cột kg căn phải, tabular figures, precision hiện hành. Lọc giữ đúng scope; đổi filter reset page hợp lý. Trở về danh sách giữ state phù hợp. Empty do filter có hành động bỏ filter; chưa có dữ liệu có hướng dẫn quản lý đúng quyền, không nút “Nhập kho” field-only. [Ảnh tồn kho v2](concepts/20261204/02-ton-kho-v2.png) minh họa quy tắc này; ảnh cũ giữ làm lịch sử.
 
 ### Mẫu C: Chi tiết phiếu thu
 

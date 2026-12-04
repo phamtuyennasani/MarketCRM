@@ -102,6 +102,7 @@ Livewire tiếp tục làm chủ dữ liệu và lệnh. Blade component làm ch
 | Tạo | `backend/config/crm_ui.php`, `backend/app/Support/Crm/Presentation.php` | Map rollout theo module và resolver view/layout server-side; tên file là đề xuất |
 | Sửa | `backend/vite.config.js`, `resources/views/partials/head.blade.php` | Chọn đúng bundle; tách font/favicon/head chung khỏi theme cũ |
 | Sửa | Livewire `render()`/layout của các module được chuyển | Chọn template mới, giữ query/action/quyền trừ thay đổi được ghi riêng |
+| Bổ sung tại RW04.02 | `InventoryQuery` hoặc read query mới và component tồn/chi tiết sản phẩm tại sạp | Cộng lô theo `(site_id, product_id)` trước paginate; không đổi API lô/FIFO hoặc ghi lại ledger |
 | Sửa có phối hợp | `navigation-feedback.js`, `money-input.js`, `components/crm/financial-command.blade.php` | Giữ hoặc chuyển tiếp contract DOM/event khi markup mới yêu cầu |
 | Viết lại | `pages/auth/*`, `pages/settings/*`, `layouts/auth/*`, `errors/*` | Cùng hệ thiết kế; giữ flow xác thực và trang lỗi tự hoạt động |
 | Thu hồi sau parity | View/CSS/component CRM cũ đã hết consumer | Dọn theo từng wave, có manifest và checkpoint rollback |
@@ -171,7 +172,7 @@ Hiện **3/46 mục**, chỉ gồm audit, lập plan và brief định hướng;
 ### RW04. Năm màn pilot, làm thành luồng thật
 
 - [ ] RW04.01 Dashboard: filter gọn, số tổng theo quyền, báo cáo và liên kết cần xử lý; đọc đúng null/âm/thiếu giá.
-- [ ] RW04.02 Tồn kho: bảng mật độ văn phòng, lọc, mở lô/lịch sử, phân trang và quay lại đúng filter.
+- [ ] RW04.02 Tồn kho: một dòng/sản phẩm/sạp, cộng đủ lô trước paginate (100+100→200), lọc; mở chi tiết mới xem lô/lịch sử; giữ decimal/as-of/quyền và quay lại đúng filter.
 - [ ] RW04.03 Chi tiết phiếu thu: header chứng từ, số tổng, căn cứ, liên kết và lịch sử chỉ đọc.
 - [ ] RW04.04 Kế hoạch nhập: tạo/sửa → kiểm tra → gửi/hủy, sao chép/đóng phần còn thiếu theo quyền; error/dirty/pending/stale và giá null đúng.
 - [ ] RW04.05 Duyệt kiểm kê: bằng chứng/số chênh lệch → duyệt/trả/hủy → đọc kết quả; không nhập số cân trên web.
@@ -184,7 +185,7 @@ Hiện **3/46 mục**, chỉ gồm audit, lập plan và brief định hướng;
 
 ### RW06. Kho, kiểm kê và điều chuyển
 
-- [ ] RW06.01 Viết lại tồn/tồn toàn chợ/lô/lịch sử/tồn đầu và chứng từ HOLD/hao hụt chỉ đọc.
+- [ ] RW06.01 Viết lại tồn/tồn toàn chợ/lô/lịch sử/tồn đầu và chứng từ HOLD/hao hụt chỉ đọc; tồn chính gộp theo sản phẩm/sạp, chi tiết giữ lô, không cộng TRANSIT vào tồn tại sạp.
 - [ ] RW06.02 Viết lại danh sách/chi tiết/duyệt kiểm kê và ảnh private; giữ begin/save/submit/counting trên Flutter.
 - [ ] RW06.03 Viết lại phiếu điều chuyển, chênh lệch, posting/history và phiếu trả chỉ đọc, đủ hai đầu/nhiều lần nhận.
 - [ ] RW06.04 Viết lại hồ sơ bù create/apply/cancel và đóng phần còn lại; kiểm từng biến thể được phép/bị chặn, dọn UI cũ của nhóm.
@@ -247,6 +248,8 @@ Có năm bố cục khác nhau theo nhiệm vụ, thể hiện đầy đủ stat
 ### G-Workflow, cho mỗi wave
 
 Kiểm được route/quyền/action và mọi biến thể của wave; đọc/ghi quản lý đúng domain; thông báo kết quả có mã chứng từ. Không có hồi quy về tiền/kg, scope, pending, stale, snapshot hoặc field-only. Kiểm browser native cho luồng quan trọng; unit/Feature/API phù hợp phần thay đổi. Không sửa/xóa test nghiệp vụ để hợp thức hóa UI mới; assertion hình ảnh/theme/hook được cập nhật có lý do và giữ kiểm tra hành vi.
+
+Riêng tồn kho: hai lô cùng sản phẩm/sạp thành một dòng tổng; khác sạp không gộp; số lô vượt một trang vẫn tổng đúng và paginate theo nhóm; HOLD/TRANSIT không nhập nhằng; decimal, mốc lịch sử và scope vẫn đúng; từ nhóm mở được các lô với tổng đối chiếu khớp. Đây là yêu cầu read model khi triển khai, không phải hành vi đã có chỉ vì đã sửa ảnh demo.
 
 ### G-UI, trước đóng wave
 
