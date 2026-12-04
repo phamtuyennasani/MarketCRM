@@ -2,6 +2,8 @@
 
 Ngày 04/12/2026. Đi cùng [kế hoạch viết lại UI](../../PLAN_VIET_LAI_GIAO_DIEN_CRM.md). **Đây là brief để triển khai thiết kế, chưa phải mockup đã được nghiệm thu.** Người dùng đã chọn hướng sáng, tinh gọn, xanh trầm. Không có màn UI mới hoặc hệ component mới được code ở mốc lập kế hoạch này.
 
+Đã bổ sung [3 ảnh demo desktop](concepts/20261204/README.md) để người dùng đánh giá hướng hình ảnh. Chưa có phê duyệt; chưa thay cho 5 mẫu đầy đủ/state/responsive hoặc `DESIGN.md` khóa.
+
 ## 1. Ý tưởng thiết kế
 
 **MarketCRM là bàn làm việc để đọc số liệu, kiểm tra căn cứ và duyệt hồ sơ.** Đặc trưng cần nhận ra là bảng chứng từ dễ quét và vùng quyết định rõ: người duyệt biết hồ sơ nào, ai làm, số nào thay đổi, căn cứ ở đâu và quyết định dẫn tới kết quả gì.

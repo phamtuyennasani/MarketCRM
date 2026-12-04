@@ -4,6 +4,8 @@ Phiên bản 1.0, ngày 04/12/2026. Căn cứ source `c1e98e1ded3b4839b057d9f5f1
 
 **Trạng thái: đã lập kế hoạch, chưa triển khai giao diện mới.** Người dùng đã chọn hướng **sáng, tinh gọn, xanh trầm**. Đây là đợt xây dựng lại kiến trúc trình bày, cấu trúc màn hình và hệ component. Kết quả 45/45 UI00–UI16 ở [plan cũ](PLAN_REFACTOR_GIAO_DIEN_CRM.md) là lịch sử, không tính là tiến độ đợt này.
 
+**Demo xem trước:** đã tạo [3 ảnh desktop](docs/crm-ui-rebuild/concepts/20261204/README.md) theo yêu cầu người dùng, chưa có phê duyệt. Đây là concept ngoại tuyến, không thay baseline RW00 hoặc hoàn thành bộ 5 mẫu/state/breakpoint tại RW01.02; giữ 3/46 mục.
+
 Tài liệu đi cùng: [đặc tả thiết kế đề xuất](docs/crm-ui-rebuild/design-brief.md), [inventory source và phân công](docs/crm-ui-rebuild/inventory.json), [bằng chứng lập kế hoạch](docs/evidence/CRM-ui-rebuild-plan-20261204.md). Checklist RW bên dưới là checklist duy nhất của đợt viết lại UI; checklist nghiệp vụ B01–B25 vẫn **210/278**, Flutter **0/68**.
 
 ## 1. Kết quả cần bàn giao

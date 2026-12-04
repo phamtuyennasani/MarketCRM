@@ -1,5 +1,9 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Ba ảnh demo CRM để xem trước, 04/12/2026
+
+Đã tạo [3 ảnh desktop riêng](crm-ui-rebuild/concepts/20261204/README.md) theo yêu cầu: tổng quan, tồn kho, duyệt kiểm kê; built-in `image_gen`, cùng hướng sáng/tinh gọn/xanh trầm. Mỗi ảnh 1568×1003, có nhãn dữ liệu minh họa; lưu prompt, SHA-256 và giới hạn trong manifest. Đã xem ảnh và kiểm file/JSON/link/diff, [bằng chứng](evidence/CRM-ui-concepts-20261204.md). Chưa có phê duyệt, chưa code giao diện hoặc khóa thiết kế; RW giữ3/46, B giữ210/278, Flutter0/68. Chỉ bổ sung ảnh/tài liệu, không gọi ứng dụng hay database; không backup SQL.
+
 ## Kế hoạch viết lại toàn bộ frontend CRM, 04/12/2026
 
 Người dùng yêu cầu giao diện CRM hiện đại, chuyên nghiệp và viết lại toàn bộ phần trình bày, đã chọn **sáng, tinh gọn, xanh trầm**. Đã lập [kế hoạch RW00–RW11](../PLAN_VIET_LAI_GIAO_DIEN_CRM.md), [design brief](crm-ui-rebuild/design-brief.md) và [inventory source](crm-ui-rebuild/inventory.json): 147 GET web/160 Blade, gồm 103 livewire Blade. Metadata route được kế thừa từ inventory đã commit sau khi xác nhận file đăng ký không đổi; phân loại source gồm URL bị chặn và decision hỗn hợp, không gọi toàn bộ 137 mẫu UI là màn văn phòng hoạt động.

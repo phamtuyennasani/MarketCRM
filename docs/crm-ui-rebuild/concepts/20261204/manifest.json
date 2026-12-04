@@ -1,0 +1,64 @@
+{
+  "generated_on": "2026-12-04",
+  "source_revision": "8b3bebf916615ee1278adfd74529ded60a82e3b8",
+  "mode": "built-in image_gen",
+  "status": "concept_for_user_review_not_approved_not_implemented",
+  "palette": "light neutral, graphite, restrained deep green",
+  "fixture_data": "fictional and marked Dữ liệu minh họa in each image",
+  "images": [
+    {
+      "id": "01-tong-quan",
+      "path": "docs/crm-ui-rebuild/concepts/20261204/01-tong-quan.png",
+      "width": 1568,
+      "height": 1003,
+      "bytes": 1519949,
+      "sha256": "2aa8035c57ca783a5d98bfb8903b78d24cd9359840e584a17bf8beca9ca3db11"
+    },
+    {
+      "id": "02-ton-kho",
+      "path": "docs/crm-ui-rebuild/concepts/20261204/02-ton-kho.png",
+      "width": 1568,
+      "height": 1003,
+      "bytes": 1487671,
+      "sha256": "db6b4ff9083646b3b702c5788d8164bc81d7dd0cb79cd7ccdf8e4e2deb6dc7ee"
+    },
+    {
+      "id": "03-duyet-kiem-ke",
+      "path": "docs/crm-ui-rebuild/concepts/20261204/03-duyet-kiem-ke.png",
+      "width": 1568,
+      "height": 1003,
+      "bytes": 1444500,
+      "sha256": "d43f6360e00c37e025dae1d8efa531364c202a8a6071bd925adb48245f402357"
+    }
+  ],
+  "visual_review": {
+    "result": "All 3 inspected as generated",
+    "checked": [
+      "separate full landscape screens",
+      "coherent palette and office shell",
+      "overview numbers and inventory/count sample totals",
+      "no global site picker or field sales/physical count input",
+      "Vietnamese labels and demo disclosure"
+    ],
+    "limits": [
+      "Conceptual static raster, no live controls or backend data",
+      "Not a pixel-locked system or full responsive/state design",
+      "Exact copy, icons, controls and supported evidence formats need alignment during RW01; PDF row in count image is illustrative, not a new upload requirement"
+    ]
+  },
+  "application_source_changed": false,
+  "database_interaction": "none",
+  "prompts": "prompts.json",
+  "validation": {
+    "status": "PASS",
+    "png_decodes": 3,
+    "image_hashes_match": 3,
+    "prompts_parse": 3,
+    "local_links_checked": 18,
+    "checklist_RW": "3/46",
+    "checklist_B": "210/278",
+    "runtime_test_schema_sql_diff_empty": true,
+    "git_diff_check": "PASS",
+    "independent_visual_review": "demo_design_review: no blocking visual or channel issue"
+  }
+}
