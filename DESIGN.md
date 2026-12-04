@@ -12,7 +12,7 @@ Không có POS, giỏ hàng, thao tác bán/thu tiền hoặc mở/chốt ca tro
 
 Sạp độc lập theo [quyết định bỏ điều chuyển](docs/crm-independent-sites.md). Danh mục dùng chung không làm chung tồn: nhập/lô/tồn/FIFO bán thuộc từng sạp. Không thiết kế menu, KPI hoặc command điều chuyển/trả nguồn/bù/TRANSIT mới. Dữ liệu cũ bảo toàn và audit theo phương án riêng; không tự zero, đóng, nhận, bù hay xóa để giao diện khớp mẫu.
 
-**Trả hàng/hoàn tiền: CHO_KH_CHOT toàn phần** theo [sổ quyết định](docs/crm-counter-returns.md). Chưa chốt actor, kênh, phê duyệt, chính sách từng phần, cách chia hoàn/giảm nợ hoặc trạng thái. Không thiết kế nút, hàng chờ, form, thuật toán hoặc component tài chính cho phần này theo phương án Admin duyệt hay nhân viên Flutter xử lý ngay trước đây. Không tự mặc định F/C thủ công hoặc xử lý hồ sơ pending. Quyền đọc/lịch sử nếu cần cũng phải xác định contract, không coi là mô hình UI cuối cùng đã duyệt.
+**Trả hàng/hoàn tiền đã chốt: ưu tiên cấn nợ, phần dư hoàn tiền mặt** theo [quy tắc hiện hành](docs/crm-counter-returns.md). Laravel tính R từ đúng dòng/kg thực trả và giao dịch gốc, lấy D là nợ hiện tại hợp lệ của đúng khách tại sạp bán gốc, rồi tự tính **C = min(R, D), F = R − C, nợ sau = D − C**. Không dùng nợ riêng của đơn/nợ sạp khác, chia tỷ lệ hoặc cho nhập tay C/F; D thiếu/chưa xác minh không là 0. Nhân viên có quyền thực hiện qua Flutter tại sạp gốc, không đợi Admin duyệt thường lệ. CRM quản lý danh sách/chi tiết, lịch sử khách và báo cáo; không nhận trả hoặc chi tiền mặt hộ sạp. Contract, nhãn trạng thái/ngoại lệ và UI mới còn cần đặc tả/kiểm chứng, không coi quy tắc đã chốt là runtime đã có.
 
 ## Hướng cấu trúc để review
 
@@ -22,7 +22,8 @@ Màn hình phục vụ việc đọc số liệu, tìm đối tượng, kiểm t
 - Danh sách: tìm/lọc, dữ liệu, số tổng khi có read model đáng tin, phân trang; trạng thái rỗng phải phân biệt chưa có dữ liệu với lọc không có kết quả.
 - Hồ sơ/chứng từ: mã/trạng thái, số tổng, thông tin đối tượng, căn cứ/liên kết và lịch sử; action chỉ hiện khi đúng quyền và domain hỗ trợ.
 - Form quản lý: nhóm trường/dòng hàng, validation, tóm tắt tác động và hành động chính; nhập kho/điều chỉnh có chứng từ, không sửa inline số dư.
-- Phê duyệt/đối soát còn áp dụng: căn cứ, chênh lệch, bằng chứng và lý do/quyết định theo ma trận hiện hành; không suy ra quyền cho trả/hoàn đang chờ hoặc điều chuyển đã loại.
+- Lịch sử trả/hoàn: tìm/lọc, hồ sơ nguồn, R/D trước/C/F/D sau và đối chiếu từng lần thực chi/còn phải hoàn; liên kết sổ khách, đơn và chứng từ.
+- Phê duyệt/đối soát còn áp dụng: căn cứ, chênh lệch, bằng chứng và lý do/quyết định theo ma trận hiện hành; không thêm duyệt trả/hoàn thường lệ hoặc phục hồi điều chuyển đã loại.
 
 Hướng sáng, tinh gọn, xanh trầm có thể là phương án mở đầu. Vòng review Vue phải chốt lại navigation, palette semantic, typography tiếng Việt, density, spacing, overflow và responsive. Chưa đặt file token chính thức, đường dẫn component, thư viện UI hoặc kích thước cố định. `backend/resources/css/office/tokens.css`, `components/office`, Flux drawer và `wire:*` chỉ là hiện trạng nguồn cũ, không là contract Vue bắt buộc.
 
@@ -35,6 +36,14 @@ Danh sách tồn chính là một dòng `(site_id, product_id)`, cộng đầy �
 Admin nhập kho với một sạp/phiếu, sản phẩm, lượng, giá vốn/giá bán dự kiến từng dòng/lô. Điều chỉnh tồn nêu trước/chênh lệch/sau, phân bổ cần thiết, lý do/ghi chú và lịch sử. Không đổi sạp chứng từ/lô đã ghi hoặc tạo cặp điều chỉnh hai sạp để chuyển hàng. Chỉ dựng form khi API/ACL/transaction phù hợp; ảnh mẫu không chứng minh đã có nghiệp vụ server.
 
 Mỗi vùng dữ liệu có full/loading/empty/error; thêm validation, dirty, pending, kết quả chưa rõ, stale và success khi contract nghiệp vụ cần. Kết quả chưa rõ không hiển thị thành công hoặc tự gửi lệnh mới: giữ định danh yêu cầu để tra cứu/retry theo contract. Stale yêu cầu tải/xem lại, không âm thầm ghi đè. Server xác thực lại quyền, dữ liệu, version và idempotency; disable/ẩn nút ở Vue không thay kiểm tra Laravel.
+
+## Lịch sử trả/hoàn và công nợ
+
+Danh sách CRM lọc theo sạp, khách, thời gian hoặc kỳ và trạng thái từ Laravel. Chi tiết gồm phiếu trả/đơn/dòng gốc, sản phẩm/kg thực trả và lũy kế, lý do/tình trạng hàng; R, D trước, C, F và D sau được hiển thị từ snapshot server. D là nợ cộng dồn tại sạp ở lúc ghi sổ, kể cả nợ từ lần mua khác; lần thu/trả về sau không thay cách chia của phiếu đã ghi. Liên kết bút **cấn nợ do trả hàng** riêng với thu nợ bằng tiền, kèm actor/kênh/ngày giờ/ghi chú/căn cứ và audit sửa/đảo.
+
+Tách F phải hoàn, tổng thực chi, còn phải hoàn và từng phiếu chi có người giao/nhận, quỹ/ca, thời điểm. Chưa giao tiền, thiếu quỹ hoặc mất phản hồi không hiển thị đã hoàn. C = 0 không tạo bút giảm nợ 0; F = 0 không tạo phiếu chi. Báo cáo tách giá trị hàng trả/cấn nợ/tiền hoàn thực chi/còn phải hoàn, không ghi C thành thu tiền, giảm nợ lần hai bằng F hoặc trừ doanh thu hai lần. Nhãn/enum trạng thái chi tiết và ngoại lệ được thiết kế từ contract server, không tự dựng workflow từ hình cũ.
+
+Khi D/nguồn/phiên bản đổi, Flutter phải hiển thị preview server mới trước xác nhận; CRM đọc lịch sử kết quả và trạng thái có thật, không tự tính lại bằng nợ hiện tại hoặc sửa C/F. Test mới cần chứng minh quy tắc cấn nợ trước và actual payout; test Admin/manual F/C cũ chỉ là bằng chứng lịch sử. Giữ hồ sơ legacy theo chính sách đã ghi, không áp công thức ngược, tự duyệt/chi hoặc xóa/sửa đè. Lịch sử CRM được thiết kế khi contract/read model sẵn sàng; không thêm POS hoặc hàng chờ duyệt thường lệ.
 
 ## Component và accessibility
 

@@ -1,5 +1,17 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## KH chốt trả hàng cấn nợ trước, dư hoàn tiền mặt — 04/12/2026
+
+KH đã xác nhận: **trả hàng ưu tiên cấn nợ, phần dư trả tiền mặt; hệ thống ghi lịch sử để CRM quản lý**. Đã cập nhật [quy tắc trả/hoàn](crm-counter-returns.md), plan nghiệp vụ/kỹ thuật/UI, đặc tả Laravel, thiết kế/brief, ma trận kênh, phạm vi Admin/sạp độc lập, Agent/README/prompt, nghiệm thu/rủi ro và kiến trúc. Mục này thay trạng thái trả/hoàn CHO_KH_CHOT của checkpoint trước bên dưới.
+
+Với R là giá trị đúng sản phẩm/kg trả và D là nợ hiện tại đã xác minh của khách tại sạp bán gốc: **C=min(R,D), F=R−C, nợ sau=D−C**. D có thể gồm nợ từ đơn khác tại cùng sạp, không cấn chéo sạp hoặc cap bằng nợ/tiền lúc mua của riêng đơn; không nhập cách chia thủ công. Giữ yêu cầu thao tác Flutter tại sạp, nhân viên có quyền không đợi Admin duyệt thường lệ. Laravel kiểm nguồn/lượng/quyền/sạp/version/khóa/idempotency; CRM Vue quản lý danh sách/chi tiết/lọc/báo cáo và lịch sử đơn/dòng trả, R, nợ trước-C-sau, phải hoàn/đã chi/còn lại, actor/thời điểm/lý do, chứng từ kho/nợ/chi.
+
+Tiền phải hoàn chưa là tiền đã chi: mỗi lần thực giao cần phiếu chi/quỹ và audit; F0 không phiếu chi, C không thu nợ bằng tiền. Giữ cách chia đã ghi sổ và lịch sử cũ, không tự tính lại/duyệt/chi hồ sơ pending; cần thiết kế state/contract/ACL/chuyển tiếp và test mới trước code. Bằng chứng Admin/manual F-C cũ không chứng minh policy debt-first.
+
+**Chỉ cập nhật plan, chưa triển khai runtime**. Giữ Laravel backend · Vue.js CRM · Flutter mobile và các quyết định tích hợp còn mở, giữ bỏ điều chuyển hàng. Baseline B210/278, RW13/46, Flutter0/68,149 dòng nghiệm thu và18 dòng R nguyên trạng ID/tick/status/evidence. [Bằng chứng, kiểm tra và giới hạn](evidence/CRM-return-debt-first-plan-20261204.md).
+
+Không gọi app/API/browser/database hoặc cài dependency; không thay đổi database ứng dụng nên không backup SQL/dọn bộ cũ. Source UI đang dở giữ nguyên ngoài commit tài liệu.
+
 ## Chốt stack Laravel–Vue–Flutter; trả/hoàn chờ KH — 04/12/2026
 
 Người dùng xác nhận **Backend Laravel · CRM Vue.js · app mobile Flutter** và yêu cầu **trả hàng/hoàn tiền đợi KH chốt**. Đã tạo [plan kiến trúc hiện hành](architecture-laravel-vue-flutter.md), thay [trạng thái trả/hoàn](crm-counter-returns.md), đồng bộ plan nghiệp vụ/kỹ thuật/UI, đặc tả Laravel, design/brief, ma trận kênh, phạm vi Admin, prompt, nghiệm thu/rủi ro và hướng dẫn repository.

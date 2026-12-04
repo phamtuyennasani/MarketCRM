@@ -1,6 +1,6 @@
 # Kiến trúc đích: Laravel backend, Vue.js CRM, Flutter mobile
 
-Quyết định ngày 04/12/2026 của người dùng: **Backend Laravel · CRM Vue.js · App mobile Flutter**. Phần **trả hàng/hoàn tiền chờ khách hàng chốt**. Đây là cập nhật plan, chưa triển khai Vue, thay source, migrate hoặc nghiệm thu kiến trúc mới.
+Quyết định ngày 04/12/2026 của người dùng: **Backend Laravel · CRM Vue.js · App mobile Flutter**. KH đã chốt **trả hàng ưu tiên cấn nợ, phần dư hoàn tiền mặt; lưu lịch sử cho CRM**. Đây là cập nhật plan, chưa triển khai Vue, thay source, migrate hoặc nghiệm thu kiến trúc mới.
 
 ## Phân chia trách nhiệm đã chốt
 
@@ -8,7 +8,7 @@ Quyết định ngày 04/12/2026 của người dùng: **Backend Laravel · CRM 
 |---|---|
 | Laravel backend | Domain action/query, xác thực/phân quyền/sạp, validation, transaction/ledger, FIFO, số lượng/tiền chính xác, idempotency/version/concurrency, báo cáo và hợp đồng phục vụ CRM/mobile |
 | Vue.js CRM | Giao diện quản lý văn phòng: sạp, sản phẩm/NCC, nhân viên một sạp, nhập kho Admin, giá vốn/giá bán dự kiến theo lô, tồn gộp/điều chỉnh có lịch sử, khách sỉ, thống kê và công nợ. Gọi hợp đồng Laravel được phép; không trực tiếp ghi database hoặc tự quyết quyền/giới hạn tại client |
-| Flutter mobile | Giao diện tác nghiệp tại sạp trong phạm vi đã chốt; dùng backend Laravel. Trả/hoàn vẫn CHO_KH_CHOT, không triển khai theo phương án duyệt Admin hoặc xác nhận nhân viên trước đây |
+| Flutter mobile | Tác nghiệp tại sạp theo quyền; nhận trả từng sản phẩm/kg, xem cấn nợ trước/phần dư hoàn tiền mặt do Laravel tính và ghi nhận chi thực tế, không đợi Admin duyệt thường lệ |
 | Database | Giữ schema/dữ liệu nguồn và bất biến hiện có cho phần còn áp dụng; mọi thay đổi tương lai có migration/proof và kế hoạch kiểm riêng. Đổi frontend không là lý do reset/seed/xóa dữ liệu |
 
 ```mermaid
@@ -28,21 +28,23 @@ Xác thực CRM phải thiết kế theo cách tích hợp đã chọn: kiểm s
 
 Hướng sáng, tinh gọn, xanh trầm và mẫu/tokens cũ là **tham khảo của đợt Livewire**, cần xác định/review lại giao diện Vue. Không coi Flux/Blade/wire/resolver hoặc file CSS cũ là component contract bắt buộc của Vue. Trước UI rộng phải có màn mẫu, trạng thái thật và review thiết kế mới.
 
-## Trả hàng và hoàn tiền: CHO_KH_CHOT
+## Trả hàng và hoàn tiền: cấn nợ trước
 
-Theo [trạng thái trả/hoàn](crm-counter-returns.md), chưa chốt quy trình, người xác nhận, có/không phê duyệt, cách chia tiền hoàn/giảm nợ khi trả một phần hoặc đã thu nợ về sau, trạng thái và ngoại lệ. Hai phương án trước (Admin duyệt hoặc nhân viên xử lý ngay) chỉ là đề xuất lịch sử. Không mặc định F/C thủ công, cấn nợ trước, chia tỷ lệ hoặc phân bổ khoản thu vào đơn; không dùng “tiếp tục” trước đây để chốt thay khách hàng.
+[Quy tắc trả/hoàn hiện hành](crm-counter-returns.md): R là giá trị đúng dòng/kg trả theo đơn gốc; D là nợ hiện tại hợp lệ của khách tại sạp bán gốc. Laravel tính **C = min(R, D)**, **F = R − C**, **nợ sau = D − C**; không cấn chéo sạp hoặc giới hạn bằng nợ/tiền đã trả lúc mua của riêng đơn. Thay toàn bộ cơ chế chia F/C thủ công và trạng thái chờ KH trước đó.
 
-Không code/rollout/migrate/nghiệm thu chức năng trả/hoàn hoặc tạo nút/API ghi mới cho nó trước khi có quyết định. Có thể rà source/đọc hồ sơ để xác định câu hỏi và tác động; bảo toàn hồ sơ/ledger/phiếu chi cũ, không tự approve/post/chi hoặc sửa nợ. Các nghiệp vụ độc lập đã chốt vẫn tiếp tục lập kế hoạch; không dừng toàn bộ CRM chỉ vì phần này chờ.
+Nhân viên có quyền xử lý trên Flutter tại sạp gốc, không đợi Admin duyệt thường lệ như yêu cầu trước khi tạm chờ KH. CRM Vue tra cứu/quản lý lịch sử và đối soát: đơn/dòng/lượng trả, R, nợ trước/C/nợ sau, tiền phải hoàn/đã chi/còn lại, phiếu chi, người/thời điểm/lý do. Cấn nợ không là thu tiền; chỉ thực giao tiền mới ghi quỹ chi, không lấy khoản phải hoàn làm tiền đã chi.
+
+Laravel giữ nguồn/scope/version, khóa tài khoản, idempotency và transaction/ledger nhất quán. Cách chia đã ghi sổ và lịch sử giữ nguyên; không tự tính lại/duyệt/chi dữ liệu cũ. Chi tiết trạng thái/contract/quyền/sửa sai và chuyển tiếp cần thiết kế/kiểm trước triển khai. Quy tắc tài chính và yêu cầu lịch sử đã chốt; cập nhật plan không chứng minh code đang chạy.
 
 ## Kế hoạch chuyển tiếp
 
 | Giai đoạn | Đầu ra cần có trước giai đoạn kế |
 |---|---|
-| VUE-01 Đối chiếu phạm vi và kiến trúc | Xác nhận module độc lập còn áp dụng, tách trả/hoàn đang chờ; chọn cách tích hợp/deploy/auth và cấu trúc frontend từ source; mapping URL/quyền/contract và chiến lược chuyển tiếp |
-| VUE-02 Hợp đồng Laravel cho CRM | Query/command Office đúng kênh/role/sạp, pagination/filter/as-of, decimal/null/version, validation/error, unknown/request lookup, private asset/export, upload và tương thích Flutter. Có test server cho từng hợp đồng trước khi nối màn |
+| VUE-01 Đối chiếu phạm vi và kiến trúc | Xác nhận module còn áp dụng và cấn nợ trước/lịch sử trả đã chốt; chọn tích hợp/deploy/auth/cấu trúc frontend từ source, mapping URL/quyền/contract và chuyển tiếp |
+| VUE-02 Hợp đồng Laravel cho CRM | Query/command Office và Field đúng kênh/role/sạp, decimal/version/error/unknown, assets/export/upload; thiết kế và kiểm công thức cấn nợ trước, lịch sử nợ–trả–chi cùng tương thích Flutter trước nối màn |
 | VUE-03 Thiết kế Vue và foundation | Review lại shell/navigation, table/form/record/report, light/dark/responsive, trạng thái tải/rỗng/lỗi/validation/pending/stale; auth/session và các màn mẫu có dữ liệu thử. Chưa tái dùng acceptance Livewire làm bằng chứng Vue |
-| VUE-04 Pilot nghiệp vụ đã chốt | Tồn gộp sản phẩm/sạp, quản lý nhân viên một sạp, nhập kho trực tiếp/giá, điều chỉnh tồn có lịch sử/ghi chú; Laravel vẫn kiểm nguồn/quyền/sạp/số lượng. Không có pilot trả/hoàn đang chờ |
-| VUE-05 Chuyển module và nghiệm thu | Migrate danh mục/quản lý/tra cứu/báo cáo độc lập theo mapping; component/API/browser/integration/accessibility/build và hồi quy backend phù hợp. Giữ dữ liệu, quyền và số liệu khớp; lịch sử transfer chỉ đọc theo phương án riêng |
+| VUE-04 Pilot nghiệp vụ đã chốt | Tồn gộp sản phẩm/sạp, nhân viên một sạp, nhập Admin/giá, điều chỉnh lịch sử; Laravel kiểm nguồn/quyền/lượng. Trả/hoàn cần contract mới và bằng chứng server/API + màn lịch sử CRM trước nghiệm thu riêng Flutter |
+| VUE-05 Chuyển module và nghiệm thu | Danh mục/quản lý/tra cứu/báo cáo, gồm lịch sử trả/cấn nợ/hoàn; component/API/browser/integration/accessibility/build và hồi quy phù hợp. Giữ dữ liệu/quyền/số liệu, lịch sử transfer chỉ đọc theo phương án riêng |
 | VUE-06 Rollout và thu hồi legacy | Chốt cách phục vụ URL/asset/auth cũ, liên kết/chứng từ/private asset và fallback/rollback không reset database; chỉ gỡ dependency/view/livewire sau khi đủ consumer/test và được giao triển khai |
 
 Đây là thứ tự kế hoạch, **chưa có giai đoạn nào được nghiệm thu**. Không bắt đầu cài Vue hoặc tiếp tục code UI trong lượt cập nhật này.

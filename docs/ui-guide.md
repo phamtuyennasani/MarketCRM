@@ -10,9 +10,29 @@ Theo [quyết định hiện hành](crm-independent-sites.md), mỗi sạp nhậ
 
 Form **Nhập kho Admin** và **Điều chỉnh tồn Admin** là yêu cầu còn áp dụng cần triển khai/kiểm. Khi form và quyền đã được kiểm chứng, Admin có thể được dẫn từ trang tồn/empty state tới form; nhân viên không dùng form Admin. Phiếu ghi một sạp và không xác nhận lặp cùng lần nhập CRM–Flutter. Không dùng hai phiếu tăng/giảm, nhập giả hoặc đổi sạp của lô/chứng từ để thay điều chuyển.
 
-**Trả hàng/hoàn tiền — CHO_KH_CHOT:** [toàn bộ nghiệp vụ đang đợi KH xác nhận](crm-counter-returns.md), gồm người/kênh thực hiện, bước duyệt, trả một phần, tiền hoàn/giảm nợ, thời điểm ghi kho–nợ–tiền và trạng thái. Các phương án Admin duyệt hoặc nhân viên xử lý ngay trước đó chỉ là dự thảo/lịch sử, không là mặc định. Không code luồng mới hoặc tự duyệt/chi hồ sơ cũ; bảo toàn dữ liệu hiện hữu.
+**Trả hàng/hoàn tiền đã được KH chốt:** [ưu tiên cấn nợ, phần dư hoàn tiền mặt](crm-counter-returns.md). Laravel tính giá trị thực trả R từ đúng dòng/kg và giao dịch gốc, lấy D là nợ hiện tại hợp lệ của đúng khách tại sạp bán gốc, rồi tự tính **C = min(R, D), F = R − C, nợ sau = D − C**. D là nợ cộng dồn tại sạp, không phải nợ riêng của đơn; nợ sạp khác không được cấn, không chia tỷ lệ tiền đã thu hoặc cho nhập tay C/F. D thiếu/chưa xác minh không được coi là 0.
+
+Nhân viên có quyền xử lý qua Flutter tại sạp bán gốc, không chờ Admin duyệt thường lệ. CRM quản lý danh sách/chi tiết, sổ khách và báo cáo lịch sử; không nhận trả hoặc chi tiền mặt hộ sạp. Quy tắc đã chốt nhưng contract/trạng thái/ngoại lệ chi tiết và UI/API mới còn phải đặc tả, triển khai, kiểm chứng; không tự duyệt/chi hoặc áp công thức ngược vào hồ sơ cũ.
 
 Các nội dung này là cập nhật phạm vi, **chưa xác nhận giao diện/guard/API mới đã chạy**, cũng chưa kết luận database có dữ liệu điều chuyển cũ hay không. Nếu có, phải giữ chứng từ/ledger/lô/giá/snapshot/reservation và liên kết để tra cứu/đối chiếu đúng quyền theo phương án riêng; không tự zero, close/cancel, nhận/bù hoặc xóa. URL/snapshot/token/nháp/retry cũ phải bị chặn ghi khi triển khai retirement; mở lịch sử không chạy tiếp workflow. Checkpoint **13/46** và các số đếm trong tài liệu cũ là baseline lịch sử; áp dụng [overlay nghiệm thu](acceptance.md#overlay-phạm-vi-ngừng-điều-chuyển-hàng-giữa-sạp), không khôi phục luồng/test hoặc đổi checkbox để khớp mẫu số cũ.
+
+## Lịch sử trả/hoàn cần có trên CRM Vue
+
+Đây là yêu cầu UI cần thiết kế theo contract Laravel, chưa phải hướng dẫn màn mới đã chạy. Danh sách/chi tiết trả/hoàn lọc theo sạp, khách, thời gian hoặc kỳ và trạng thái; từ hồ sơ khách, đơn, phiếu trả, sổ nợ và phiếu chi phải truy vết được cùng nguồn trong quyền.
+
+| Nội dung | Thông tin cần đọc được |
+|---|---|
+| Nguồn trả | Mã phiếu trả/đơn/dòng gốc, khách/sạp bán, sản phẩm/kg thực trả và lũy kế, R, lý do/tình trạng hàng |
+| Cấn nợ | D trước, C, D sau và liên kết bút **cấn nợ do trả hàng**, tách khỏi **thu nợ bằng tiền** |
+| Tiền mặt | F phải hoàn, từng lần thực chi, tổng đã chi, còn phải hoàn; phiếu chi, quỹ/ca, người giao/người nhận và thời điểm |
+| Audit | Actor/kênh/ngày giờ, ghi chú/căn cứ, lịch sử sửa/đảo và liên kết chứng từ; snapshot lúc ghi không bị thay bởi dư nợ hiện tại |
+| Báo cáo | Giá trị hàng trả, cấn nợ, tiền hoàn thực chi, còn phải hoàn riêng; không ghi C thành tiền thu, giảm nợ lần hai bằng F hoặc trừ doanh thu hai lần |
+
+Ví dụ trả riêng Su su trị giá 200.000đ: đang nợ 300.000đ tại sạp gốc thì cấn 200.000đ, không hoàn tiền, còn nợ 100.000đ; đang nợ 150.000đ thì cấn 150.000đ, phải hoàn tiền mặt 50.000đ. Không có nợ hợp lệ và đã xác minh D = 0 thì phải hoàn 200.000đ, kể cả khách lẻ. Đơn từng thanh toán đủ nhưng khách còn nợ mua khác tại cùng sạp vẫn dùng D hiện tại để cấn trước.
+
+**Phải hoàn khác đã hoàn:** ghi phiếu trả chưa có nghĩa đã giao tiền. Chỉ khi xác nhận thực giao mới ghi thực chi; thiếu quỹ, chưa giao hoặc mất phản hồi phải giữ phần còn phải hoàn/trạng thái phù hợp theo contract, không báo đã chi. F = 0 không sinh phiếu chi, C = 0 không sinh bút giảm nợ 0. Nhãn/enum trạng thái, ngoại lệ kho/quỹ/ca và liên kết API phải thiết kế trước code; quy tắc tài chính đã chốt không phải toàn bộ state machine đã hoàn thành.
+
+Hồ sơ legacy giữ căn cứ/chính sách tại thời điểm ghi; không tự áp lại phép chia, duyệt/chi, nhận kho lần hai hoặc sửa/xóa đè. Test Admin/manual F/C cũ chỉ là bằng chứng lịch sử; cần test mới và bằng chứng Vue/API/Flutter riêng cho quy tắc cấn nợ trước.
 
 ## Hướng dẫn giao diện và giới hạn lịch sử
 
@@ -32,7 +52,7 @@ CRM mặc định thống kê tổng các sạp thuộc quyền xem. Dùng bộ 
 
 Bộ lọc trong trang dùng cho tra cứu; đổi bộ lọc không đổi sạp của lệnh ghi. Menu và hành động hiển thị theo quyền; server kiểm lại quyền khi đọc hoặc gửi lệnh. Hộp thư dẫn tới chứng từ nguồn hiện tại; đọc thông báo không xác nhận giao dịch.
 
-Với lệnh quản lý tài chính độc lập được phép, hiển thị căn cứ, nguồn, quyền và kết quả từ Laravel. Trả/hoàn toàn luồng chờ KH chốt, chưa chốt form/nút/queue/actor/F/C hoặc trạng thái phải chi. Khi mất phản hồi lệnh còn áp dụng, giữ mã và nội dung yêu cầu để tra lại, không tự phát lệnh mới. Dùng chuỗi số chính xác trong contract, phân biệt chưa biết/chưa nhập/chưa xác nhận với 0 đã biết.
+Với lệnh quản lý tài chính độc lập được phép, hiển thị căn cứ, nguồn, quyền và kết quả từ Laravel. Trả/hoàn trên CRM hiển thị lịch sử R/D trước/C/F/D sau, thực chi và còn phải hoàn theo quy tắc cấn nợ trước; không có nhập tay C/F, hàng chờ duyệt thường lệ hoặc chi tiền hộ sạp. Khi mất phản hồi lệnh còn áp dụng, giữ mã và nội dung yêu cầu để tra lại, không tự phát lệnh mới. Dùng chuỗi số chính xác trong contract, phân biệt chưa biết/chưa nhập/chưa xác nhận với 0 đã biết.
 
 Trên màn hình nhỏ, bảng rộng cuộn trong vùng bảng; trang có thể cuộn dọc để tới phần xem trước và nút cuối. Dùng Tab để di chuyển, liên kết **Đến nội dung chính** để bỏ qua menu, Enter/Space cho các điều khiển phù hợp. Bộ lọc, trạng thái và lỗi có nhãn bằng chữ; màu bổ sung thông tin.
 

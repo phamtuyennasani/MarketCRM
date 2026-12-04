@@ -6,15 +6,15 @@ Kế hoạch triển khai **CRM quản lý tại văn phòng**, backend/API dùn
 
 **Kiến trúc mới nhất 04/12/2026:** [Backend Laravel · CRM Vue.js · App Flutter](docs/architecture-laravel-vue-flutter.md). Backend/MySQL hiện có là nền để đánh giá chuyển tiếp; Livewire/Blade/Flux và phiên bản plan 1.9 trước đây là baseline lịch sử, không là stack CRM đích. Flutter phục vụ điện thoại Android, iPhone và iPad, có hộp thư thông báo và push theo quyền của người dùng nội bộ. Kế hoạch mô tả nghiệp vụ và tiêu chí cho phần mềm sẽ xây dựng. Các mặc định triển khai và ước lượng được ghi riêng với các quyết định vận hành đã thống nhất. Mục 25 đối chiếu 18 rủi ro tester nêu trên phiên bản 1.3 với các mục đã cập nhật và bằng chứng nghiệm thu cần thu thập.
 
-**Thứ tự triển khai bắt buộc:** hoàn thiện CRM quản lý cùng Laravel backend/hợp đồng cho phần kho, bán, tiền, công nợ và báo cáo còn áp dụng trước, rồi Flutter. Trả/hoàn CHO_KH_CHOT không được tự chốt để đóng cổng. “Phần 1”/“Phần 2” là phạm vi kho/tiền, không là lịch xen kẽ CRM và app; xác minh cổng mới theo overlay thay vì DAT lịch sử.
+**Thứ tự triển khai bắt buộc:** CRM Vue quản lý cùng Laravel backend/hợp đồng cho phạm vi kho, bán, tiền, công nợ và báo cáo còn áp dụng trước, rồi Flutter. Trả/hoàn đã chốt cấn nợ trước/phần dư tiền mặt và lịch sử; cần contract và bằng chứng mới, không đóng cổng từ DAT cũ. “Phần 1”/“Phần 2” là phạm vi kho/tiền, không là lịch xen kẽ CRM và app.
 
 “Hoàn thiện CRM trước” nghĩa là hoàn thiện **web quản lý và backend/API**, có kiểm thử nghiệp vụ tại sạp qua API/action. Không yêu cầu xây màn POS trên web để thử nghiệp vụ. Khả năng bán hàng thực tế của nhân viên chỉ được nghiệm thu khi có client Flutter và kiểm thử thiết bị tương ứng.
 
-Phần 1 quản lý kho và bán hàng. Hàng được cân bằng kg tịnh đã trừ bì. Ca chiều tối đến sáng hôm sau mang nhãn ngày bắt đầu → ngày kết thúc. Trả hàng nhà cung cấp nằm ngoài MVP. Phần 2 tại mục 24 bổ sung thu và hoàn bằng tiền mặt, công nợ cộng dồn theo khách và điểm, kiểm đếm và bàn giao quỹ. Phần trả hàng/hoàn tiền đang CHO_KH_CHOT; các phương án xác nhận/phân tiền trước đây chưa là chính sách triển khai. Khoản thu nợ cộng dồn được ghi ở tài khoản khách tại điểm.
+Phần 1 quản lý kho và bán hàng, kg tịnh, kỳ ca mang nhãn ngày bắt đầu → kết thúc; trả NCC ngoài MVP. Phần 2 bổ sung tiền mặt, nợ cộng dồn theo khách/sạp, kiểm đếm/bàn giao. KH đã chốt hàng trả ưu tiên cấn nợ hiện tại của khách tại sạp bán gốc, phần dư hoàn tiền mặt và ghi lịch sử cho CRM; chi tiết tại mục 24.12.
 
 ## 1 Phạm vi MVP
 
-**Quyết định mới nhất:** [trả hàng/hoàn tiền CHO_KH_CHOT](docs/crm-counter-returns.md). Chưa chốt actor, bước duyệt, cách chia tiền hoặc trạng thái; không code/rollout/auto-approve/chi hồ sơ cũ. Kiến trúc đích theo docs/architecture-laravel-vue-flutter.md, chưa triển khai Vue hoặc thay database.
+**Quyết định mới nhất:** [trả hàng cấn nợ trước, dư hoàn tiền mặt](docs/crm-counter-returns.md), lưu lịch sử đơn/dòng trả, nợ trước–cấn–sau, phải hoàn/đã chi/còn lại và actor/thời điểm/lý do. Nhân viên xử lý Flutter tại sạp theo quyền, không đợi Admin duyệt thường lệ. Kiến trúc Laravel–Vue–Flutter giữ nguyên; chỉ cập nhật plan, chưa sửa runtime/database hoặc tự xử lý hồ sơ cũ.
 
 **Quyết định mới nhất: [sạp độc lập, bỏ điều chuyển hàng](docs/crm-independent-sites.md).** Mỗi sạp nhập/tồn/bán riêng; danh mục chung không cho phép xuất bán từ tồn sạp khác. Bỏ chuyển/trả nguồn/bù/TRANSIT ở CRM, Flutter/API, gồm close/apply Admin. Bảng/contract/kết quả điều chuyển cũ chỉ là lịch sử; yêu cầu mới chưa triển khai runtime.
 
@@ -23,7 +23,7 @@ Phần 1 quản lý kho và bán hàng. Hàng được cân bằng kg tịnh đ�
 | Kênh | Người dùng và công việc | Phạm vi ghi dữ liệu |
 |---|---|---|
 | CRM văn phòng | Admin quản lý hệ thống; xem tổng, tra cứu, quản trị, nhập kho và đối soát | Sạp/danh mục/nhân viên/khách sỉ, kế hoạch và phiếu nhập kho trực tiếp, giá vốn/giá bán dự kiến theo lô, điều chỉnh tồn có chứng từ, tồn/nợ đầu và các quyết định quản lý trong ma trận |
-| Flutter tại sạp | Nhân viên bán hàng, người nhận hàng, người giữ quỹ và người kiểm kê | Tạo/chốt đơn, giá bán thực tế, thu nợ, nhận NCC, hao hụt/số cân, mở/chốt ca và bàn giao theo quyền; toàn bộ trả/hoàn CHO_KH_CHOT |
+| Flutter tại sạp | Nhân viên bán hàng, người nhận hàng, người giữ quỹ và người kiểm kê | Tạo/chốt đơn, thu nợ, nhận NCC, nhận trả từng dòng/kg với cấn nợ trước và phần dư tiền mặt, hao hụt/kiểm kê, ca và bàn giao đúng quyền tại sạp |
 | Backend/API | Dùng chung cho hai kênh | Policy, FIFO, preview, idempotency, phiên bản, transaction, ledger và số dư; kiểm tra quyền và kênh gọi trước khi thực hiện |
 
 CRM ghi kho qua phiếu nhập trực tiếp hoặc phiếu điều chỉnh tồn Admin; các quyết định quản lý khác theo ma trận. Mỗi lệnh có căn cứ, quyền, xác nhận và audit; không sửa đè số dư hoặc chứng từ đã ghi. Các quyền này không mở bán/thu tiền khách trên CRM.
@@ -65,7 +65,7 @@ Phần 1 tập trung vận hành kho và bán hàng; thu tiền và công nợ k
 | Luồng dùng chung | Phần 1 · Kho và bán hàng | Phần 2 · Bổ sung tiền và nợ (mục 24) |
 |---|---|---|
 | Chốt bán | Ghi đơn, phân bổ FIFO, xuất kho và doanh thu | Cùng lệnh chốt ghi thêm khoản thu, quỹ và nợ trong một giao dịch |
-| Trả hoặc đảo đơn | CHO_KH_CHOT cho phần trả/hoàn và tài chính liên quan; tham chiếu baseline chỉ để khảo sát | Chưa chốt actor/kho/doanh thu/hoàn-giảm nợ/phê duyệt; không triển khai theo phương án trước |
+| Trả hàng | Nhân viên đúng quyền tại sạp bán gốc qua Flutter, không chờ Admin duyệt thường lệ | Chọn dòng/kg trả; Laravel tính cấn nợ hiện tại trước, dư hoàn tiền mặt; ghi lịch sử và chứng từ kho/nợ/chi. Sửa/đảo là luồng quản lý riêng có audit |
 | Mở, kiểm kê và đóng ca | Chỉ cần dữ liệu kho, quyền và ca | Cùng mốc khóa cho kho, tiền và nợ. Đóng ca cần kiểm đếm quỹ hợp lệ. Bàn giao tiếp tục trên chứng từ riêng |
 
 Backend xác định chế độ `STOCK_ONLY` hoặc `STOCK_AND_CASH` khi mở ca và lưu trên ca. Điểm chuyển sang phần 2 từ một ca mới sau khi hoàn tất ca kho trước đó. API và CRM căn cứ chế độ đã lưu cho toàn bộ vòng đời ca. Triển khai hiện hành dùng một schema đầy đủ; hai mode ca không phải hai cấu hình database. Schema chỉ phần 1/core chỉ còn dùng trong fixture nâng cấp và bằng chứng lịch sử, không là lựa chọn dựng ứng dụng mới. Mục 19 quy định điều kiện chạy thử kho, mục 24.10 quy định điều kiện chạy thử tiền và nợ.
@@ -226,7 +226,7 @@ Giao dịch chốt tạo đơn, dòng theo lô và biến động kho nguyên t�
 
 Đơn đã có trả hàng một phần không được đảo toàn bộ. Phần còn lại được xử lý bằng phiếu trả hoặc điều chỉnh riêng, giới hạn theo từng dòng lô: lượng bán gốc − tổng lượng đã hoàn kho do trả hoặc đảo hợp lệ. Hủy và trả hàng phải khóa cùng đơn và các dòng gốc để không cùng hoàn một lượng; mã yêu cầu khác nhau vẫn phải tuân thủ giới hạn và trạng thái này.
 
-Các quy tắc trả/sửa sai trước đây về ca ghi nhận, lô gốc, SELLABLE/HOLD, giảm doanh thu và thứ tự nhận hàng–tài chính–chi tiền là baseline khảo sát. Toàn bộ trả/hoàn hiện CHO_KH_CHOT theo mục 24.12; chưa mặc định actor, phê duyệt, F/C, thời điểm ghi kho/nợ/quỹ hoặc trạng thái. Không mở luồng mới hoặc xử lý hồ sơ cũ theo bản thảo này. Bán/FIFO độc lập vẫn theo phạm vi đã chốt.
+Trả từng sản phẩm/kg theo đơn/dòng gốc, không phải luôn trả toàn bộ đơn. Giữ đơn/snapshot gốc, lưu lượng và giá trị trả lũy kế không vượt nguồn. Ghi nhận hàng/tình trạng kho theo chứng từ; không mặc định hàng hỏng thành SELLABLE. Laravel tính C=min(R,D nợ hiện tại đúng khách/sạp bán), F=R−C; nhân viên đúng quyền xác nhận qua Flutter tại sạp không đợi Admin thường lệ. Cấn nợ và phải hoàn có nguồn; chỉ thực giao tiền mới ghi chi. Chi tiết contract/trạng thái/kho cần thiết kế và kiểm trước code theo mục 24.12.
 
 Giá trị trả dựa trên thành tiền đã phân bổ của dòng bán gốc. Các lần trả một phần theo tỷ lệ số lượng dùng quy tắc làm tròn xác định; lần trả hết nhận phần tiền còn lại, bảo đảm tổng giảm doanh thu không vượt và bằng đúng tiền dòng gốc khi trả hết. Điều chỉnh chỉ giá bán phải có loại chứng từ riêng, không sinh hoàn kho.
 
@@ -236,21 +236,21 @@ Khách hàng xác nhận không chuyển hàng giữa sạp. Danh mục sản ph
 
 Loại chuyển đi/nhận chuyển, TRANSIT, hao hụt vận chuyển giữa sạp, trả nguồn, đóng phần trả còn lại và bù/xác minh hai đầu ở CRM, Flutter/API và tác vụ nền. Admin không giữ ngoại lệ close/apply. Menu, thông báo và KPI tác nghiệp không còn điều chuyển.
 
-Nhập NCC, HOLD/SELLABLE, hao hụt/kiểm kê và bàn giao tiền độc lập vẫn theo quyền. Admin nhập kho trực tiếp, điều chỉnh có lịch sử/ghi chú và xem báo cáo tổng. Toàn bộ trả/hoàn CHO_KH_CHOT theo mục 24.12.
+Nhập NCC, nhận trả tại sạp gốc, HOLD/SELLABLE, hao hụt/kiểm kê và bàn giao giữ scope/quyền. Admin nhập kho trực tiếp, điều chỉnh lịch sử/ghi chú và xem tổng; không chuyển hàng/nợ giữa sạp. Tài chính trả áp cấn nợ trước/phần dư tiền mặt mục 24.12.
 
 Theo [phạm vi sạp độc lập](docs/crm-independent-sites.md), khi triển khai phải chặn mọi lệnh ghi điều chuyển cũ và audit dữ liệu lịch sử. Không xóa bảng/ledger/chứng từ, tự zero TRANSIT hoặc tự nhận/đóng/bù hồ sơ tồn đọng. Contract cũ và B09/B10 chỉ là lịch sử, không là đầu việc tiếp tục phát triển.
 
 ## 9 Sổ kho và kiểm soát số lượng
 
-Mọi biến động có sạp/vị trí, sản phẩm/lô/trạng thái, lượng tăng giảm, chứng từ nguồn, actor và thời gian. Nghiệp vụ ca giữ context ca/kỳ; tồn đầu và nhập/điều chỉnh quản lý giữ nguồn/mốc hợp lệ, không gán ca giả. Phạm vi độc lập gồm nhập NCC, bán FIFO, hao hụt tại sạp, kiểm kê/điều chỉnh Admin, SELLABLE ↔ HOLD và tồn đầu; trả/hoàn CHO_KH_CHOT, không tạo điều chuyển mới.
+Mọi biến động có sạp/lô/sản phẩm/tình trạng, lượng tăng giảm, nguồn, actor và thời gian. Nghiệp vụ ca giữ context; tồn đầu/nhập-điều chỉnh Admin có mốc hợp lệ, không ca giả. Phạm vi gồm nhập NCC, bán FIFO, trả hàng đúng sạp gốc, hao hụt, kiểm kê/điều chỉnh, SELLABLE↔HOLD và tồn đầu; không điều chuyển.
 
-Tồn ghi sổ tại sạp = SELLABLE + HOLD của chính sạp đó, đối chiếu tồn đầu cộng biến động tăng/giảm hợp lệ theo chứng từ/ledger. Số trả/đảo lịch sử nếu có phải giữ để đối chiếu; quy tắc ghi kho mới của trả/hoàn đang CHO_KH_CHOT. Tổng hệ thống cộng sạp cùng mốc đọc/quyền để thống kê, không tạo kho chung; FIFO chỉ lấy SELLABLE tại sạp của đơn.
+Tồn tại sạp = SELLABLE + HOLD của chính sạp, đối chiếu tồn đầu cộng biến động tăng/giảm có chứng từ/ledger, gồm lượng trả được nhận. Tổng các sạp cùng mốc/quyền chỉ để thống kê, không kho chung. Nhận trả/tình trạng/lô phải thiết kế theo nguồn; tài chính cấn nợ trước không tự chứng minh hàng đã nhập lại hoặc tiền đã chi. Giữ số trả/đảo lịch sử để đối chiếu; FIFO chỉ dùng SELLABLE của sạp bán.
 
 Admin điều chỉnh qua phiếu riêng, không buộc kiểm kê/chốt ca; lưu trước/sau/delta, lô/trạng thái, người/thời gian, lý do/ghi chú bắt buộc. Ledger/balance nguyên tử, giữ lịch sử và chống stale/retry/âm tồn; tăng có nguồn hợp lệ. Không dùng phiếu giảm A/tăng B, đổi sạp lô hoặc nhập giả để luân chuyển hàng.
 
-Cơ chế nhận trả vào SELLABLE/HOLD và hủy hàng sau trả trong baseline là phương án khảo sát, CHO_KH_CHOT cùng toàn bộ luồng trả/hoàn; chưa là quy tắc ghi kho mới. Nghiệp vụ SELLABLE ↔ HOLD độc lập có tổng delta bằng 0 trong cùng sạp/lô, không là điều chuyển giữa sạp; chỉ SELLABLE được bán, HOLD cần giải tỏa/hao hụt đúng quyền.
+Lượng/tình trạng nhận trả có chứng từ và lịch sử theo nguồn; đặc tả xử lý SELLABLE/HOLD/hàng hỏng và hủy sau trả trước khi code, không tự mặc định mọi hàng trả đều bán được. SELLABLE↔HOLD độc lập tổng delta0 cùng sạp/lô; chỉ SELLABLE bán được, HOLD giải tỏa/hao hụt đúng quyền.
 
-Chuyển SELLABLE ↔ HOLD độc lập có chứng từ sạp/lô, trạng thái nguồn/đích, kg, lý do và người xác nhận. Kiểm lượng nguồn, quyền, ca hợp lệ và mã yêu cầu; giảm nguồn/tăng đích nguyên tử, không sửa condition trực tiếp hoặc tự giải tỏa hàng chưa rõ nguồn. Lịch sử chuyển trạng thái/hao hụt giữ đầy đủ và gửi lặp không ghi hai lần. Ví dụ nhận trả vào HOLD trước đây chỉ là baseline CHO_KH_CHOT, không nghiệm thu trước quyết định KH.
+Chuyển SELLABLE↔HOLD có sạp/lô, trạng thái nguồn/đích, kg, lý do/actor. Kiểm lượng/quyền/ca/key, giảm nguồn-tăng đích nguyên tử, không sửa condition trực tiếp hoặc giải tỏa nguồn chưa rõ. Lịch sử và retry không ghi hai lần; với hàng trả phải nối phiếu trả/kho, giữ độc lập với C/F tài chính.
 
 Báo cáo đọc phát sinh gốc và đảo riêng, không trừ xuất gốc rồi cộng hoàn đảo hai lần. Ledger là nguồn truy vết, balance cập nhật cùng transaction, không sửa balance rời chứng từ. Danh sách tồn gộp sản phẩm/sạp trước phân trang, chi tiết giữ lô/FIFO/lịch sử.
 
@@ -362,7 +362,7 @@ Danh sách nghiệp vụ Admin chính thức tại [phạm vi Admin](docs/crm-ad
 | Đơn bán | Tra cứu đơn đã ghi, phân bổ lô, người bán, ca và lịch sử trả/đảo/chỉnh giá; không tạo hoặc chốt bán |
 | Hao hụt và điều chỉnh | Xem chứng từ, lý do, nguồn và lịch sử; duyệt quản lý ở hồ sơ được phép |
 | Kỳ ca và kiểm kê | Quản lý kỳ toàn chợ, xem ca từng sạp, đối chiếu bằng chứng và duyệt/trả/hủy kiểm kê; mở/chốt ca qua Flutter |
-| Tiền và công nợ | Tra cứu phiếu thu/sổ nợ/quỹ/bàn giao và lịch sử; nợ đầu, sửa thu, quyết định quản lý độc lập theo quyền. Trả/hoàn CHO_KH_CHOT, chưa định actor/duyệt/cách tính; không checkout/thu tại sạp trên web |
+| Tiền và công nợ | Xem phiếu thu/sổ nợ/quỹ/bàn giao; nợ đầu/sửa sai/quyết định quản lý đúng quyền. CRM quản lý trả/cấn nợ/hoàn bằng lịch sử nguồn, nợ trước-C-sau, phải hoàn/đã chi/còn lại; không POS hoặc chi tiền hộ sạp |
 | Báo cáo và nhật ký | Bộ lọc, xuất dữ liệu, truy vết thao tác |
 
 CRM phải phân biệt rõ lượng dự kiến và thực nhận; tồn từng sạp và tổng thống kê; giá trống và giá 0; ca mở và ca đã chốt. Không tạo KPI điều chuyển hiện hành; dữ liệu cũ xem riêng theo quyền/mốc lịch sử. Không để một chỉ số tổng che các nhóm có trạng thái khác nhau.
@@ -373,7 +373,7 @@ Danh sách tồn chính có một dòng cho `(site_id, product_id)`, cộng đ�
 
 ### 12.1 Cách triển khai CRM Laravel để giao lập trình
 
-[Plan kỹ thuật](PLAN_KY_THUAT_CRM_FLUTTER.md) giữ 25 bước/278 checkbox lịch sử. [Đặc tả Laravel mục 0](docs/CRM_LARAVEL_IMPLEMENTATION.md#0-hướng-triển-khai-laravel-và-crm-vue) nêu target domain/contract/auth phục vụ Vue và Flutter; các mục UI/Livewire bootstrap cũ chỉ tham khảo chuyển tiếp. Ma trận hiện hành quyết định quyền CRM, gồm nhập kho/điều chỉnh Admin và lệnh quản lý độc lập; trả/hoàn CHO_KH_CHOT.
+[Plan kỹ thuật](PLAN_KY_THUAT_CRM_FLUTTER.md) giữ 25 bước/278 checkbox lịch sử. [Đặc tả Laravel mục 0](docs/CRM_LARAVEL_IMPLEMENTATION.md#0-hướng-triển-khai-laravel-và-crm-vue) nêu target domain/contract/auth phục vụ Vue và Flutter; các mục UI/Livewire bootstrap cũ chỉ tham khảo chuyển tiếp. Ma trận hiện hành quyết định quyền CRM, gồm nhập kho/điều chỉnh Admin và lệnh quản lý độc lập; trả/hoàn cấn nợ trước, dư tiền mặt và lưu lịch sử theo mục24.12.
 
 Mỗi chức năng đi theo thứ tự schema/ràng buộc → model/DTO/Policy → action/query → API → presentation đúng kênh → test → bằng chứng. Vue gọi hợp đồng Laravel cho query/command quản lý được phép, gồm nhập kho và điều chỉnh tồn Admin có kiểm quyền/lịch sử; Laravel kiểm actor/kênh/sạp và gọi domain dùng chung với API Flutter. Cách tích hợp SPA/API hoặc Inertia chưa chốt; không viết thuật toán nghiệp vụ trong Vue. Trang chỉ đọc được nghiệm thu bằng dữ liệu/quyền/truy vết, form quản lý phải ghi được quyết định hợp lệ. Không dựng form bán/thu khách trên web. Không ghi trực tiếp kho/nợ/quỹ trong component.
 
@@ -433,7 +433,7 @@ Thông báo dành cho nhân viên và quản lý nội bộ theo quyền tại �
 | Nhập hàng | Phiếu dự kiến được gửi; lần thực nhận có chênh lệch; phiếu hoàn tất | Người có quyền nhận tại điểm; người lập và quản lý liên quan nhận kết quả |
 | Giá nhập | Lô quá ngày hẹn mà chưa có giá | Người có quyền nhập/xem giá ở phạm vi liên quan; tổng hợp tối đa một nhắc mỗi người trong ngày UTC+7 |
 | Kiểm kê và ca | Gửi kiểm kê chờ duyệt, kết quả duyệt hoặc chốt ca thành công | Người duyệt đúng điểm, người gửi và quản lý được xem kết quả |
-| Tiền và công nợ, phần 2 | Yêu cầu/kết quả sửa phiếu quản lý và nghiệp vụ độc lập; lịch sử trả/hoàn đúng quyền | Trả/hoàn CHO_KH_CHOT, chưa định sự kiện/actor/queue mới; không gửi thông báo như thể phương án cũ còn được duyệt |
+| Tiền và công nợ, phần 2 | Sửa phiếu quản lý; hàng trả đã ghi/cấn nợ/phải hoàn/chi thực tế | Theo quyền đọc nguồn ở CRM/Flutter, không thông báo yêu cầu Admin duyệt trả thường lệ. Sự kiện/version cần thiết kế mới, không suy từ template cũ |
 | Bàn giao quỹ, phần 2 | Chờ xác nhận nhận tiền, xác nhận thiếu hoặc có kết quả xử lý | Đúng người nhận, người giao và người có quyền giải quyết chênh lệch |
 
 Thông báo chỉ được phát từ sự kiện đã commit. Mã sự kiện và người nhận chống tạo trùng trong hộp thư khi job chạy lại. Lỗi hoặc chậm push không làm đảo giao dịch kho/tiền. Hệ thống lưu việc cần phát trong cùng transaction với chứng từ và có worker/scheduler phục hồi việc còn chờ. Một nhắc việc đã hết hiệu lực được bỏ gửi; mở thông báo cũ luôn tải trạng thái hiện tại của chứng từ.
@@ -459,7 +459,7 @@ Kiến trúc đã chọn là backend Laravel theo module, CRM web và API cho Fl
 | Thông báo | Hộp thư trong MySQL và outbox bền vững; push qua Firebase Cloud Messaging, dùng APNs cho iPhone/iPad |
 | Cập nhật màn hình | Tải lại khi thao tác và làm mới định kỳ; có thời điểm dữ liệu |
 
-Laravel backend chia các domain Identity, Catalog, Purchasing, Inventory, Sales, Shifts, Reporting, Notifications, Audit, Payments, Cash và Receivables theo source hiện có. Inventory là nơi ghi ledger/balance kho, Receivables ghi sổ nợ. Vue gọi hợp đồng quản lý Laravel được phép; adapter server kiểm actor/kênh/sạp rồi dùng chung action/query/domain với Flutter. Không nhân đôi thuật toán FIFO/tiền trong client. Phần trả/hoàn hiện CHO_KH_CHOT, không tự nối transaction hoặc cấp actor theo cơ chế cũ.
+Laravel backend chia các domain Identity, Catalog, Purchasing, Inventory, Sales, Shifts, Reporting, Notifications, Audit, Payments, Cash và Receivables theo source hiện có. Inventory là nơi ghi ledger/balance kho, Receivables ghi sổ nợ. Vue gọi hợp đồng quản lý Laravel được phép; adapter server kiểm actor/kênh/sạp rồi dùng chung action/query/domain với Flutter. Không nhân đôi thuật toán FIFO/tiền trong client. Trả/hoàn dùng công thức debt-first tại Laravel với ledger/history nguồn; không nhân đôi logic ở Vue/Flutter hoặc giữ gate/cap cũ.
 
 Source baseline có backend/docs và dự kiến mobile theo đợt sau. Cấu trúc repo của CRM Vue, build/deploy/domain và cách tích hợp với Laravel cần chốt ở VUE-01, không mặc định đặt Vue trong backend hoặc tách repo. Giữ source/dữ liệu hiện có cho tới kế hoạch chuyển tiếp đủ bằng chứng; không tạo lại Laravel/database. Checklist và tiến độ ghi đúng revision/phạm vi, không suy nghiệm thu từ code cũ.
 
@@ -633,15 +633,15 @@ Triển khai tuần tự hai đợt. Đợt 1 hoàn thiện CRM quản lý và b
 | Đợt và mốc | Bước kỹ thuật | Đầu ra và điều kiện chuyển tiếp |
 |---|---|---|
 | CRM nền tảng | Baseline B01–B03; mapping mới theo VUE-01–03 | Laravel backend/domain/API, Vue presentation/auth/contract, MySQL và quyền; không bootstrap lại Livewire |
-| CRM quản lý kho và API tác nghiệp | B04–B11 và phần Admin còn áp dụng | Web tồn đầu, nhập Admin, giá, điều chỉnh có chứng từ, tra cứu/đối soát/duyệt độc lập; API nhận NCC/bán FIFO/kiểm kê/chốt. Trả/hoàn CHO_KH_CHOT; B09/B10 điều chuyển chỉ lịch sử |
+| CRM quản lý kho và API tác nghiệp | B04–B11 và phần Admin còn áp dụng | Tồn đầu/nhập Admin/giá/điều chỉnh/tra cứu/duyệt độc lập; API nhận NCC/bán FIFO/nhận trả theo nguồn/kiểm kê/chốt. Trả nối quy tắc mới mục24.12; B09/B10 điều chuyển chỉ lịch sử |
 | G-KHO | B12 | Web đọc/quản lý và chặn lệnh tại sạp; action/API kho hai điểm, đối chiếu sổ và khôi phục. Đạt rồi mới làm tiền |
-| CRM quản lý tiền và công nợ | B13–B18 | Vue nợ đầu/sửa sai quản lý/đối soát/báo cáo và hợp đồng Laravel cho scope độc lập; trả/hoàn CHO_KH_CHOT, không lập pilot hoặc hoàn thành API tiền trả theo phương án cũ |
+| CRM quản lý tiền và công nợ | B13–B18 và mapping mới | Vue nợ đầu/sửa sai/đối soát/báo cáo và lịch sử trả-cấn nợ-hoàn; Laravel tính C=min(R,D), F=R−C cùng ledger/actual payout. Cần test mới, không dùng Admin/F-C thủ công cũ |
 | G-CRM | B19 | CRM quản lý và API trên schema đầy đủ, quyền, concurrency, restore, kiểm nâng cấp từ dữ liệu core lịch sử và hợp đồng API đã đạt; sau đó mới bắt đầu Flutter |
 | App nền tảng và nghiệp vụ | B20–B22 | Flutter Android/iPhone/iPad, CI mobile, đăng nhập/quyền, các màn kho và tiền dùng API đã nghiệm thu |
 | App offline và thông báo | B23–B24 | Nháp/cache mã hóa, phục hồi, layout iPad, hộp thư và push native FCM/APNs |
 | G-APP | B25 | Bản ký trên ba nhóm thiết bị, tích hợp CRM–app, kịch bản còn áp dụng theo overlay và pilot sạp độc lập có đối chiếu |
 
-Bản trình diễn CRM theo yêu cầu mới đi qua quản lý nhân viên một sạp, nhập kho trực tiếp nhiều sản phẩm, giá theo lô, tồn gộp/điều chỉnh có ghi chú, thống kê và sổ nợ khách sỉ. Kiểm web Admin và từ chối nhân viên, chống nhập trùng CRM–Flutter, ledger/lịch sử. Action/API kiểm bán FIFO, đối soát và nghiệp vụ độc lập tại sạp; trả/hoàn chưa vào pilot vì CHO_KH_CHOT. Chỉ có Flutter mới nghiệm thu UI tại sạp; không dựng web bán/thu tạm.
+Pilot quản lý gồm nhân viên một sạp, nhập Admin/giá, tồn gộp/điều chỉnh có ghi chú, thống kê và sổ nợ. Bổ sung test server/API cấn nợ trước và CRM đọc chuỗi lịch sử trả/nợ/chi, kiểm role/scope/retry/concurrency và nguồn. Chỉ có Flutter mới nghiệm thu UI nhân viên tại sạp; không dựng POS web tạm.
 
 Baseline cũ có 73 phần G-KHO và 139 phần G-CRM. Áp [overlay nghiệm thu](docs/acceptance.md) trước khi chọn ca kiểm: bỏ điều chuyển/trả nguồn/bù, giữ phần hợp lệ của ca ghép, bổ sung cô lập sạp và từ chối writer cũ. Chốt ma trận/mẫu số hiện hành khi triển khai, không lấy baseline hoặc test chuyển thành công cũ để tuyên bố cổng mới đạt. Mỗi mã tách CRM/API và Flutter; kết quả API/gateway fake không thay nghiệm thu thiết bị/push.
 
@@ -659,7 +659,7 @@ Trước vận hành thực tế, kiểm kê tồn ban đầu theo điểm/lô, 
 
 ## 20 Kịch bản nghiệm thu
 
-Bảng giữ nguyên 149 mã baseline lịch sử. Kịch bản điều chuyển đã bỏ; phần ghép chỉ giữ nhận/bán/giá/chốt trong sạp theo [bảng phạm vi nghiệm thu](docs/acceptance.md). Không xem toàn bộ 149 mã là scope hiện hành hoặc yêu cầu phục hồi điều chuyển. Các ca trả/hoàn và phê duyệt cũ trong bảng cũng là lịch sử; scope này CHO_KH_CHOT theo overlay docs/acceptance.md.
+Bảng giữ nguyên149 mã/status/evidence baseline để truy vết, không là scope/gate mới. Áp overlay docs/acceptance.md: bỏ điều chuyển, thay manual F/C/phê duyệt/per-order paid-cap bằng cấn nợ hiện tại trước, dư tiền mặt và lịch sử. Giữ số cũ không có nghĩa test cũ nghiệm thu được policy mới.
 
 | Mã | Tình huống | Kết quả bắt buộc |
 |---|---|---|
@@ -791,7 +791,7 @@ Bộ nghiệm thu giữ nguyên 69 AC, 64 CN, 6 MB và 10 NT, tổng 149 mã bas
 | Tiền đưa khi mua | Ưu tiên đơn hiện tại, phần dư trả nợ tại điểm, dư nữa trả lại khách |
 | Báo cáo tiền | Tách doanh thu, thu khi bán, thu nợ, hoàn thực chi và giảm nợ hàng trả theo kỳ ca |
 | Phương thức thu và hoàn | Tiền mặt trong giai đoạn này |
-| Hàng khách trả | CHO_KH_CHOT; chưa chọn cách xác nhận, ghi kho hoặc chia tiền hoàn/giảm nợ |
+| Hàng khách trả | Đúng dòng/lượng gốc, cấn nợ hiện tại khách/sạp trước, dư hoàn tiền mặt; ghi lịch sử nợ trước-C-sau và từng thực chi/còn phải hoàn |
 | Quỹ theo ca | Tiền đầu, tiền thực đếm, chênh lệch và bàn giao; người nhận xác nhận thực nhận |
 | Bảo quản hàng theo lô | Có nhãn hoặc vị trí tách lô tại sạp |
 
@@ -801,7 +801,7 @@ Cần khảo sát lúc triển khai về số nhân viên và thiết bị đồ
 
 1. Đặc tả nghiệp vụ với trạng thái chứng từ, công thức tồn và định nghĩa từng báo cáo.
 
-2. Thiết kế Vue CRM cho quản lý/tổng quan/tra cứu, nhập kho Admin, giá, điều chỉnh tồn, công nợ, đối soát và thông báo độc lập; thiết kế Flutter cho tác nghiệp còn áp dụng như nhận NCC, bán/thu nợ, thực đếm/chốt/bàn giao. Trả/hoàn CHO_KH_CHOT, chưa giao wireframe/actor/trạng thái xử lý mới. Review desktop/responsive theo client; không dùng POS làm shell CRM.
+2. Thiết kế Vue CRM quản lý/tổng quan/tra cứu/nhập-giá/điều chỉnh/công nợ/đối soát/thông báo và lịch sử trả-cấn nợ-hoàn. Flutter nhận NCC/bán/thu nợ/nhận trả từng dòng, hiển thị C/F tự động và ghi thực chi tại sạp, kiểm kê/chốt/bàn giao; có responsive theo client. Không dùng POS làm shell CRM.
 
 3. ERD, migration, ràng buộc dữ liệu và dữ liệu mẫu đủ 4 điểm.
 
@@ -849,8 +849,8 @@ Phần này bổ sung các yêu cầu thu tiền, công nợ và báo cáo đã 
 - Theo dõi và thu nợ riêng từng điểm. Tiền thu tại điểm 2 không tự trả nợ phát sinh tại điểm 1.
 - Báo cáo hoạt động theo kỳ ca chung, ví dụ 02/12/2026 → 03/12/2026, và có thể lọc từng điểm hoặc toàn hệ thống.
 - Giá nhập bổ sung sau 2 ngày không thay đổi giá bán, khoản đã thu hoặc nợ khách hàng.
-- Phạm vi thanh toán độc lập bằng tiền mặt, có tiền đầu ca, thực đếm, chênh lệch và bàn giao; thiết kế chi hoàn chờ KH chốt.
-- Trả hàng/hoàn tiền CHO_KH_CHOT: mô tả kho, tài chính, actor/phê duyệt và trạng thái cũ chỉ là phương án khảo sát, không triển khai trước quyết định khách hàng.
+- Thanh toán bằng tiền mặt, có tiền đầu/đếm/chênh lệch/bàn giao; tiền hoàn chỉ ghi chi khi thực giao và xác nhận có chứng từ.
+- Trả hàng cấn nợ trước: C=min(R,D hiện tại đúng khách/sạp), F=R−C; không cap bằng nợ/tiền đã trả lúc mua riêng đơn hoặc nhập cách chia thủ công. Lưu nợ trước/C/sau và từng phiếu trả/chi, actor/time/reason cho CRM.
 
 ### 24.2 Hồ sơ khách chung và số dư theo điểm
 
@@ -938,7 +938,7 @@ Giai đoạn này chỉ hỗ trợ tiền mặt. Phiếu thu có mã duy nhất,
 
 Chỉ phiếu đã xác nhận thực nhận và ghi sổ mới tính là thu tiền hoặc giảm nợ. Nháp, lời hẹn và khoản chưa nhận không được tính. Không có phiếu chuyển khoản đang chờ ngân hàng trong giai đoạn này.
 
-Phải phân biệt nhận/chi tiền mặt thật, sửa thông tin đã ghi nhận và xác lập khoản cần hoàn. Quy tắc trả/hoàn về actor, phê duyệt, tính tiền, trạng thái và thời điểm ghi nhận đang CHO_KH_CHOT; các đoạn/schema cũ có liên quan chỉ là baseline khảo sát. Sửa sai quản lý độc lập còn theo quyền riêng, không dùng để lách hoặc quyết định thay workflow đang chờ.
+Phân biệt thu/chi tiền thật, sửa dữ liệu ghi nhận và khoản phải hoàn. Trả hàng dùng C=min(R,D), F=R−C ở sạp gốc, không chờ Admin thường lệ. Ghi C là giảm nợ do hàng trả, F là nghĩa vụ hoàn; phiếu chi thực tế mới giảm quỹ. Sửa sai quản lý giữ quyền/chứng từ riêng và không sửa đè cách chia đã ghi.
 
 Chứng từ sửa phiếu giữ nguyên bản gốc và có phiên bản mới, chênh lệch có dấu theo từng cấu phần, lý do, admin duyệt, kỳ ca gốc được sửa và kỳ ca hiện tại ghi nhận sửa. Sự kiện gốc không bị xóa hoặc đổi số; phiên bản có hiệu lực được dùng cho báo cáo sau đối soát. Chỉ sửa phần chưa được sửa hoặc đảo tương ứng, với ràng buộc chống xử lý hai lần.
 
@@ -954,14 +954,14 @@ Quy trình khóa ca và bàn giao tiền được mô tả tại mục 24.11. Kh
 |---|---|
 | Phiếu thu | `DRAFT → CANCELLED` khi hủy nháp chưa nhận tiền. `DRAFT → POSTED` (hoặc tạo thẳng POSTED) khi xác nhận thực nhận, cùng lúc ghi cấu phần, quỹ và phát sinh nợ nếu có. Với chốt bán, đơn và kho cùng nằm trong giao dịch đó. Phiếu đã ghi sổ chỉ sửa thông qua chứng từ liên kết |
 | Sửa phiếu | `PENDING_APPROVAL → POSTED` khi admin duyệt đúng phiên bản, đủ căn cứ và còn phần được sửa. Từ chối chuyển sang `REJECTED`. Trong lúc chờ duyệt, báo cáo đọc phiên bản đã duyệt gần nhất. Hai yêu cầu cùng sửa một phiên bản chỉ được ghi một lần |
-| Tài chính hàng trả | CHO_KH_CHOT; actor, bước phê duyệt, F/C và trạng thái mới chưa chốt. PENDING_REVIEW/APPROVED_PENDING_PAYOUT và các trạng thái đề xuất chỉ là legacy/bản thảo để audit, không autoapprove/chi |
-| Nghĩa vụ hoàn và phiếu chi | CHO_KH_CHOT đối với thiết kế trả/hoàn; trạng thái/quyền/thời điểm cũ chỉ là baseline tham khảo, không rollout hoặc autoapprove/post/chi hồ sơ. Sửa sai quản lý độc lập phải giữ căn cứ/ledger, không chốt thay cơ chế hoàn tiền đang chờ |
+| Tài chính hàng trả | Nhân viên đúng quyền tại sạp gốc xác nhận preview tự động C=min(R,D), F=R−C, không Admin thường lệ; lưu R,D trước,C,F,D sau. Thiết kế state/contract mới; PENDING_REVIEW/APPROVED_PENDING_PAYOUT cũ không là gate mặc định |
+| Nghĩa vụ hoàn và phiếu chi | F>0 lưu phải hoàn, từng thực chi/đã chi/còn lại và nguồn; F=0 không phiếu chi. Chưa giao/thiếu quỹ/unknown không ghi đã hoàn; retry không chi lặp. Sửa/đảo phải đối chiếu tiền thật và lịch sử, không tự xử lý hồ sơ cũ |
 | Phiên quỹ | `OPEN → COUNTING → CLOSED` cùng ca kho. Hủy lần kiểm đếm nháp trước chốt đưa cả kho và quỹ về OPEN. Quỹ đã đóng chỉ đọc biên bản. Việc nhận bàn giao sau đó dùng chứng từ ở dòng dưới |
 | Bàn giao | Người giao lập rồi gửi (`DRAFT → SENT`). Người nhận xác nhận đủ (`ACCEPTED`), nhận một phần (`PARTIALLY_ACCEPTED`) hoặc báo tranh chấp (`DISPUTED`). Phần thiếu tiếp tục gắn với người đang chịu trách nhiệm đến khi có xác nhận hoặc biên bản xử lý liên kết theo mục 24.11 |
 
 ### 24.6 Báo cáo theo ca và đối soát sau sửa sai
 
-**Giới hạn hiện hành:** các chỉ số có liên quan trả/hoàn dưới đây giữ làm baseline đọc/đối chiếu lịch sử, không chốt công thức, actor hoặc thời điểm ghi mới khi toàn bộ luồng còn CHO_KH_CHOT. Thiết kế báo cáo Vue độc lập phải nêu rõ nguồn/phạm vi dữ liệu, không tự loại lịch sử hoặc tự sinh tác động mới.
+**Báo cáo hiện hành:** tách giá trị hàng trả R, cấn nợ C, tiền phải hoàn F, tiền thực chi và còn phải hoàn. C không là thu nợ bằng tiền; chi F không giảm nợ lần hai, R không bị trừ doanh thu hai lần. Đọc lịch sử chính sách cũ theo căn cứ gốc, không tự tính lại bằng D hôm nay.
 
 Bộ lọc là kỳ ca hoặc khoảng kỳ ca, điểm hoặc toàn hệ thống, khách và người bán hoặc người thu khi phù hợp. Người bán và người thực thu có thể khác nhau. Giữ nhãn ca như 02/12/2026 → 03/12/2026.
 
@@ -976,13 +976,13 @@ Các chỉ số có nguồn đọc riêng. Doanh thu ròng lấy từ đơn, ch�
 | Thu hồi nợ sau đối soát | Cấu phần DEBT_COLLECTION có hiệu lực của các phiếu có kỳ thực thu gốc trong phạm vi lọc; gồm thu kèm mua và thu độc lập |
 | Tiền thu đã phân loại | Thu khi bán + Thu hồi nợ; không cộng lại tổng phiếu thêm một lần |
 | Tiền nhận phải hoàn theo kết quả sửa sai | Phần tiền nhận được phân loại là phải hoàn do sửa sai; giữ nguyên giá trị nhận lịch sử kể cả sau khi đã chi hoàn |
-| Tiền còn chờ hoàn | Baseline chỉ số lịch sử để audit; công thức/actor/trạng thái trả/hoàn mới CHO_KH_CHOT, không tự tính hoặc xác lập nghĩa vụ từ plan này |
+| Tiền còn chờ hoàn | F phải hoàn của các nguồn hợp lệ − thực chi − điều chỉnh hợp lệ; đối chiếu từng phiếu trả/chi, không lấy C hoặc tổng giá trị trả làm khoản đã chi |
 | Tổng tiền mặt nhận ròng tiền thừa | Tiền khách thực đưa trừ tiền thừa thực đã trả, theo phiên bản đối soát; bằng tiền thu đã phân loại cộng tiền nhận phải hoàn theo kết quả sửa sai, không dùng số dư còn chờ hoàn |
 | Hoàn tiền đã chi | Khoản tiền mặt thực trả theo phiếu hoàn, tính vào ca thực chi; không lấy số mới được admin duyệt hoặc số cấn nợ |
 | Tiền mặt thu ròng sau hoàn | Tổng tiền mặt nhận ròng tiền thừa trong kỳ − Hoàn tiền đã chi trong kỳ; không phải doanh thu và cũng chưa phải số tồn quỹ |
 | Sửa số liệu ghi nhận trong ca | Tổng chênh lệch có dấu của các chứng từ sửa được ghi trong ca, tách theo kỳ gốc và loại cấu phần; không coi đây là dòng tiền mặt mới |
 | Nợ mới phát sinh | Phần thiếu của các đơn được ghi nợ trong kỳ |
-| Cấn nợ từ hàng trả | CHO_KH_CHOT về actor, căn cứ và thời điểm/số tiền mới; bảo toàn số giảm nợ đã ghi trong lịch sử, không tự suy hoặc ghi thêm |
+| Cấn nợ từ hàng trả | C=min(R,D trước tại sạp gốc) thực đã ghi sổ, có bút nợ/phiếu trả, dư trước/sau; tách thu nợ bằng tiền, không cap theo nợ gốc của đơn |
 | Nợ đầu và cuối | Số dư theo sổ phát sinh tại mốc đầu cuối; sửa sai ghi ở kỳ xử lý, không tính lại lùi số dư kỳ cũ |
 
 Không có sửa sai hoặc hoàn tiền thì quy tắc gọn vẫn là Tổng tiền thực thu = Thu khi bán + Thu hồi nợ. Ví dụ bán 10 triệu, thu khi bán 7 triệu, thu nợ 2 triệu: doanh thu 10 triệu, thu nợ 2 triệu và tổng thực thu 9 triệu. Không cộng 2 triệu thu nợ vào doanh thu.
@@ -991,7 +991,7 @@ Khi có sửa, chênh lệch −200.000đ ghi ở ca B cho phiếu gốc ca A l�
 
 Khoản tiền chờ hoàn do sửa sai được giữ đúng nguồn phiếu. Khi thực chi, phiếu hoàn chỉ đi vào chi hoàn của ca chi; không đồng thời sửa lùi tiền thừa đã trả của phiếu cũ. Khoản hoàn do hàng trả là sự kiện sau bán, không biến khoản thu thật ban đầu thành thu không tồn tại.
 
-Nợ cuối đối chiếu nợ đầu cộng các phát sinh tăng/giảm hợp lệ từ receivable_entries theo ca ghi sổ. SALE_CREDIT, DEBT_COLLECTION và các phát sinh quản lý độc lập giữ nguồn/bằng chứng; RETURN_DEBT_CANCEL và các quy tắc hoàn/giảm nợ mới đang CHO_KH_CHOT. Số trả/hoàn đã ghi trong lịch sử vẫn được bảo toàn/đối chiếu, không tự thêm, bỏ hoặc đổi nghĩa chỉ vì plan mới. Thu hồi nợ không làm tăng doanh thu hoặc tiền thu lần hai.
+Nợ cuối = nợ đầu + phát sinh tăng − giảm nợ hợp lệ, theo sổ receivable_entries và mốc ghi. SALE_CREDIT tăng, DEBT_COLLECTION giảm nợ do thu tiền, RETURN_DEBT_CANCEL giảm C do hàng trả; không gọi C là thu tiền. Giữ nguồn/actor/phiên bản/nợ trước-sau, không trừ F vào nợ thêm lần nữa hoặc sửa lịch sử theo policy mới.
 
 Bấm KPI mở được chứng từ tạo nên số liệu. Hồ sơ khách tách Nợ ghi sổ, Hàng trả chờ xử lý tài chính và Tiền còn chờ hoàn; không bù trừ ngầm các số này thành một số nợ ròng. Tổng toàn hệ thống chỉ cộng một lần các điểm, không cộng thêm dòng tổng khách.
 
@@ -1018,8 +1018,8 @@ Danh sách Khách còn nợ lọc theo điểm hoặc toàn hệ thống, tìm t
 | Flutter Bán và thu tiền | Nợ tại điểm, tiền đơn, tiền khách đưa, phân bổ, tiền thừa và nợ sau |
 | Flutter Thu nợ | Chọn khách, xem số dư tại điểm, nhập tiền và xác nhận |
 | Flutter Hồ sơ khách tại điểm | Lịch sử mua và nợ trong quyền; không tự mở số dư điểm khác |
-| CRM Theo dõi hàng trả | Chỉ đọc/audit nguồn cũ nếu cần; workflow, action và số liệu tương lai chờ KH chốt, không dựng queue hoặc nút theo phương án cũ |
-| Trả hàng và chi hoàn | CHO_KH_CHOT, không là màn/API được giao triển khai hiện tại; dữ liệu cũ giữ đọc/audit |
+| CRM Theo dõi hàng trả | Danh sách/chi tiết/lọc khách-sạp-thời gian-trạng thái; đơn/dòng/qty/R, nợ trước-C-sau, F phải hoàn/đã chi/còn lại, từng phiếu chi/actor/time/reason và nguồn |
+| Trả hàng và chi hoàn | Nhân viên Flutter có quyền ở sạp bán gốc, không đợi Admin thường lệ; chọn dòng/kg, preview server C/F tự động, xác nhận nguồn/nợ/version rồi giao/xác nhận tiền mặt nếu F>0 |
 | CRM Kiểm đếm/ca/bàn giao | Xem tiền đầu, thu chi, dự kiến, thực đếm và chênh lệch; duyệt/trả sửa kiểm đếm, giải quyết trách nhiệm bàn giao |
 | Flutter Chốt ca | Nhập thực đếm, gửi duyệt, chốt ca và giao/nhận tiền thực tế; CRM đọc kết quả |
 
@@ -1027,7 +1027,7 @@ Nhân viên không chỉnh số dư bằng cách ghi đè con số. Người có
 
 ### 24.8 Dữ liệu API và giao dịch nhất quán
 
-**Phạm vi mới:** contract/schema/API dưới đây là baseline cần phân loại lại cho Laravel backend và Vue CRM. Các dòng liên quan trả/hoàn CHO_KH_CHOT, không là lệnh triển khai hoặc chính sách đã được duyệt; giữ source/schema cũ để khảo sát. Cách tích hợp/auth Office chưa chốt và không tự thay AuthDevice/token của Flutter.
+**Phạm vi mới:** contract/schema/API bên dưới cần phân loại cho Laravel và Vue. Cấn nợ trước/dư tiền mặt đã chốt; điều chỉnh schema/proof/ACL/transaction để tính C từ nợ hiện tại cùng khách/sạp và lưu lịch sử bắt buộc, chưa triển khai. Không giữ cap theo nợ/tiền đã trả riêng đơn hoặc thay AuthDevice/token Flutter bằng cookie CRM.
 
 Dùng cùng backend, dữ liệu khách và điểm của phần 1. Bảng số dư là dữ liệu đọc nhanh và phải đối chiếu được với sổ phát sinh; không có API đặt số dư tùy ý mà thiếu chứng từ. Không tạo bảng phân bổ các khoản thu nợ cộng dồn vào đơn cũ.
 
@@ -1042,7 +1042,7 @@ Dùng cùng backend, dữ liệu khách và điểm của phần 1. Bảng số 
 | correction_refund_sources | correction_id, receipt_id, amount; phần tiền thực nhận được chuyển phân loại thành phải hoàn, giữ số lịch sử sau chi, khác số dư nghĩa vụ còn chờ |
 | opening_receivables | account_id, cutover_batch_id, cutoff_at, opening_amount kể cả 0, source_note, status, posted_by; chỉ một lần khởi tạo tài khoản |
 | receivable_adjustments | account_id, signed_amount, reason, source_reference, approver_id, shift_id, posting_period_id; không dùng thay phiếu thu hoặc phiếu hoàn |
-| return_financial_resolutions | Baseline dữ liệu trả/đảo cũ để khảo sát: nguồn, sạp/khách, return_value, confirmed_paid/unpaid_amount, refund/debt_cancel_amount, source_versions, evidence_note, approver_id/approved_at/status. CHO_KH_CHOT toàn bộ actor, tiền, duyệt, trạng thái và contract; không coi các field là lựa chọn đã duyệt hoặc tự migrate/approve hồ sơ |
+| return_financial_resolutions | Thiết kế mở rộng nguồn đơn/dòng/phiếu trả, khách/sạp, R, D_before, C_debt_offset, F_refund, D_after, account/source_versions, policy_version, actor/channel/device/time/reason, request/result và liên kết ledger. C/F server tính không nhập tay; field confirmed_paid/unpaid/approver cũ chỉ legacy, không là per-order cap/gate mới |
 | refund_obligations | source_type RETURN hoặc CORRECTION, source_id, sale_id nếu có, khách hoặc người nhận, site_id, approved_amount, paid_amount, remaining_amount, version, status; duy nhất theo quyết định nguồn, không phải số dư trả trước của khách |
 | refund_payout_intents | payout_intent_id, obligation_id, cash_session_id, cashier_id, amount, status PENDING_CONFIRMATION, POSTED hoặc CANCELLED. Mã ổn định cho một lần giao tiền thực tế, có thể tra lại khi mất phản hồi |
 | refund_payouts | obligation_id, payout_intent_id duy nhất, amount, method CASH, recipient_reference, cashier_id, cash_session_id, shift_id, business_period_id, paid_at, status; mỗi lần chi có nguồn |
@@ -1053,7 +1053,7 @@ Dùng cùng backend, dữ liệu khách và điểm của phần 1. Bảng số 
 
 `cash_events` là sổ sự kiện tiền mặt bất biến. Phiếu thu kèm hai cấu phần vẫn chỉ sinh một sự kiện cho tiền giữ lại. Mỗi phiếu chi thực tế sinh một sự kiện chi. Ghi phiếu và sự kiện cùng giao dịch. Quỹ đang mở lấy số gốc của từng sự kiện cộng đúng một lần chênh lệch **tiền thực giữ lại** đã duyệt trên chính nguồn đó. Sửa phân loại có chênh lệch tiền giữ lại bằng 0. Mốc chốt lưu thứ tự sổ và các phiên bản điều chỉnh mà lần đếm đã sử dụng. Sửa sau khi đóng chỉ giải thích chênh ở phiên cũ. Đối với bàn giao cuối ca, số thực đếm là nguồn chia tiền cho các bên nhận.
 
-Baseline receivable_entries có OPENING, SALE_CREDIT, DEBT_COLLECTION, RETURN_DEBT_CANCEL, ADJUSTMENT và REVERSAL. SALE_CREDIT tăng phần thiếu của đơn, DEBT_COLLECTION giảm nợ thực thu; CURRENT_SALE không giảm nợ lần nữa vì không ghi tăng toàn bộ đơn. RETURN_DEBT_CANCEL và quy tắc nguồn/actor/số tiền mới chờ KH chốt, không mặc định nhân viên hay Admin xác nhận. Sửa nhầm khách độc lập dùng phát sinh có nguồn, không sửa account_id lịch sử.
+Receivable_entries có OPENING, SALE_CREDIT, DEBT_COLLECTION, RETURN_DEBT_CANCEL, ADJUSTMENT và REVERSAL. RETURN_DEBT_CANCEL ghi C từ nợ hiện tại khóa/kiểm version tại sạp gốc, khác DEBT_COLLECTION tiền thật; CURRENT_SALE không giảm nợ lần hai. Không gán thu nợ cũ vào từng đơn. Mỗi phát sinh bất biến có nguồn/actor/thời gian và đối chiếu số trước/sau.
 
 Tiền ghi sổ dùng DECIMAL với phần thập phân bằng 0 để lưu chính xác đồng VND. Khoản thu, phân bổ, nghĩa vụ hoàn và chi thực tế không âm. Chênh lệch sửa sai, biến động sổ và sai lệch đếm có dấu. Số dư nợ không âm, tiền chi trong giới hạn nghĩa vụ còn lại và số quỹ khả dụng.
 
@@ -1065,7 +1065,7 @@ Ràng buộc theo loại phiếu được kiểm tra ở máy chủ cho mọi đ
 |---|---|
 | CHECKOUT | Bắt buộc gắn đúng đơn tại cùng điểm, cùng ca và cùng khách nếu có. Duy nhất một phiếu thu gốc cho đơn. RETAIL được phép thiếu hồ sơ khách, phải trả đủ và chỉ có cấu phần thu cho đơn. WHOLESALE bắt buộc có khách và tài khoản READY tại điểm, kể cả khi thu đủ. Hai cấu phần và tiền thừa theo công thức mục 24.3. Đơn mua nợ toàn bộ vẫn có bản chụp và SALE_CREDIT mà không phát hành phiếu thu 0đ |
 | DEBT_COLLECTION độc lập | Bắt buộc có khách, site_id và tài khoản READY đúng cặp. sale_id phải trống, CURRENT_SALE bằng 0 và toàn bộ tiền giữ lại dùng trả nợ tại điểm. Nếu số dư bằng 0 thì không lập phiếu |
-| Tài chính trả/đảo | CHO_KH_CHOT. Các field/giới hạn F/C cũ chỉ là baseline khảo sát, không chốt policy hoặc nới quyền triển khai |
+| Tài chính trả hàng | R đúng dòng/kg còn trả được, D hiện tại hợp lệ cùng khách/sạp; C=min(R,D), F=R−C, D_after=D−C. Khóa/version/tài khoản đã xác minh; ghi phiếu trả/kho/nợ/phải hoàn nhất quán, không âm nợ hoặc tạo tiền trả trước |
 
 Payload sai loại, liên kết mâu thuẫn hoặc hai cặp tiền không khớp trả 422. Ca, phiên bản, trạng thái tài khoản hoặc hạn mức đã thay đổi trả 409. Kiểm tra quyền trước khi trả chi tiết chứng từ. Yêu cầu mới bị từ chối giữ nguyên tất cả sổ liên quan.
 
@@ -1085,9 +1085,9 @@ Payload sai loại, liên kết mâu thuẫn hoặc hai cặp tiền không kh�
 | POST /settlement-corrections/{id}/approve hoặc /reject | Admin quyết định trên hồ sơ chờ. Duyệt chỉ có hiệu lực một lần trên phiên bản đang được sửa. Lệnh sửa do admin lập và duyệt ngay có thể gọi cùng xử lý trong một giao dịch |
 | POST /opening-receivables | Xác nhận nợ sổ cũ kể cả 0, ràng buộc khởi tạo duy nhất |
 | POST /receivable-adjustments | Điều chỉnh tăng giảm có phê duyệt và căn cứ |
-| API trả/đảo và xử lý tiền liên quan | CHO_KH_CHOT; endpoint/actor/trạng thái/transaction cần thiết kế sau quyết định KH, không nối command mới theo bản thảo |
-| Preview tài chính trả/hoàn | CHO_KH_CHOT, không mặc định Admin hay nhân viên hoặc cách tính F/C |
-| Xác nhận tài chính trả/hoàn | CHO_KH_CHOT; ví dụ /confirm hoặc /approve trước đây không là contract được duyệt cho triển khai mới |
+| API trả hàng và xử lý tiền | Thiết kế từ domain đã chốt: nguồn/qty/role/site, preview C/F, xác nhận idempotent/atomic, tra kết quả và chi thực tế; contract route/status cần đặc tả trước code |
+| Preview tài chính trả/hoàn | Laravel trả R,D_before,C,F,D_after và nguồn/version; tự tính debt-first, không lấy C/F nhập từ client hoặc hạn mức nợ gốc của đơn |
+| Xác nhận tài chính trả/hoàn | Nhân viên đúng quyền/sạp qua Flutter không đợi Admin thường lệ; server kiểm và khóa nợ/nguồn, stale cần đọc/tính/xác nhận lại, không tự đổi kết quả đã xác nhận |
 | GET /return-resolutions | Kết quả xác nhận tại sạp/ngoại lệ/lịch sử theo sạp, kỳ, actor; F,C,căn cứ/version, đã chi/còn lại và nguồn. CRM chỉ đọc/audit, không có queue duyệt thường lệ. Hồ sơ cũ giữ riêng theo chuyển tiếp |
 | POST /refund-obligations/{id}/payout-intents | Đăng ký số tiền và mã lần chi trước khi giao tiền. POST /payout-intents/{id}/cancel giải phóng phần đã dành khi xác nhận chưa giao |
 | POST /refund-obligations/{id}/payouts | Chi thực tế, giữ mã lần chi ổn định qua gửi lại, kiểm tra số còn phải hoàn và quỹ |
@@ -1106,7 +1106,7 @@ Mọi thao tác ghi kiểm tra quyền và mã yêu cầu đã thành công trư
 
 Bán, thu nợ, xác nhận giảm nợ hàng trả tại sạp và sửa phiếu cùng khóa tài khoản khách tại điểm; so sánh account_version và kết quả xem trước. Trả SETTLEMENT_PREVIEW_STALE trước mọi ghi sổ khi có thay đổi cần xác nhận lại. Tài khoản chưa READY trả ACCOUNT_NOT_INITIALIZED. Lỗi giới hạn trả, hoàn vượt số còn lại hoặc ca đang khóa không được tạo kết quả một phần.
 
-Thu tiền độc lập ghi phiếu, cấu phần, quỹ và phát sinh nợ liên quan cùng giao dịch. Toàn bộ xác nhận trả, khoản hoàn, giảm nợ, ý định chi, dành quỹ, xác nhận/hủy chi và trạng thái chưa rõ đang CHO_KH_CHOT; cơ chế ở bản thảo trước chỉ phục vụ khảo sát. Không code/ghi/duyệt/chi hồ sơ cũ hoặc nới guard theo cơ chế đó; chốt lại contract/transaction/test sau quyết định KH.
+Thu ghi phiếu/cấu phần/quỹ/nợ cùng giao dịch. Nhận trả ghi nguồn/lượng và R,D trước,C,F,D sau nhất quán với chứng từ kho/doanh thu/bút giảm nợ/khoản phải hoàn. Cash phải hoàn F tách từng thực chi: dành/quản lý ý định và tra kết quả trước khi thử lại, thực giao mới ghi phiếu chi/quỹ. Chi tiết khóa/contract/state/unknown cần thiết kế, không nới guard hoặc tự approve/chi pending cũ.
 
 Chống trùng bằng cả idempotency và ràng buộc nguồn nghiệp vụ: một tài khoản mỗi cặp khách/điểm; một khởi tạo cho tài khoản; một ghi sổ cho nguồn/sự kiện; một quyết định có hiệu lực cho hồ sơ trả; một ghi nhận cho payout_intent; một lần tiếp nhận và sử dụng nguồn mở quỹ. Mã yêu cầu khác nhau không được vượt giới hạn hoặc khởi tạo cùng số dư hai lần.
 
@@ -1130,7 +1130,7 @@ Gửi hai yêu cầu khác mã cho cùng số dư đầu chỉ cho một yêu c�
 | Trưởng điểm được cấp quyền | Xem, thu và đối soát tại điểm; duyệt kiểm đếm, theo dõi bàn giao; sửa sai tài chính cần quyền admin riêng |
 | Nhân viên bán hàng | Ghi thu khi bán và ghi nợ khách sỉ tại điểm được phân công; không sửa số dư |
 | Nhân viên được quyền thu nợ | Thu độc lập tại điểm được phân công, xem số dư cần thu và lịch sử trong quyền |
-| Quyền trả/hoàn | CHO_KH_CHOT; chưa cấp actor/quyền theo bản thảo Admin hoặc nhân viên. Giữ ACL/runtime/dữ liệu cũ để khảo sát, không autoapprove/chi |
+| Quyền trả/hoàn | Nhân viên được cấp quyền nhận trả/xác nhận debt-first và thực chi tại sạp bán gốc qua Flutter, không Admin thường lệ. Laravel kiểm kênh/actor/site/source/qty/version/quỹ; CRM đọc/đối soát, sửa sai quản lý riêng. Chưa tự cấp quyền/runtime hoặc duyệt/chi hồ sơ cũ từ việc sửa plan |
 | Người nhận bàn giao | Xác nhận tiền thực nhận trên tài khoản của mình, không xác nhận thay người giao |
 | Người không có quyền xem toàn hệ thống | Không nhận số dư điểm khác hoặc tổng toàn hệ thống từ API, xuất dữ liệu hoặc thống kê |
 
@@ -1148,23 +1148,23 @@ Sửa phiếu thu gắn với đơn phải giữ quan hệ giữa giá trị đ�
 
 Điều chỉnh không được dùng để tạo số dư nợ âm, giữ tiền trả trước hoặc bù trừ nợ giữa các điểm trái với phạm vi đã chốt. Nếu sửa sai dẫn đến khoản cần trả lại khách, phải có xử lý và chứng từ phù hợp theo mục 24.5 và 24.12, không ép số dư về 0 rồi bỏ phần chênh lệch.
 
-Không sử dụng đảo sổ làm bằng chứng đã hoàn tiền thật. Trả/hủy và hoàn/giảm nợ theo mục 24.12 đang CHO_KH_CHOT, gồm actor, duyệt, cách tính và chứng từ chi; chưa triển khai quyền nhân viên hoặc Admin từ phương án cũ. Không dùng quyền sửa sai quản lý để lách phạm vi đang chờ.
+Đảo sổ không chứng minh đã giao tiền. Trả hàng cấn nợ trước theo mục24.12, phần dư ghi phải hoàn và thực chi riêng; giữ liên kết nguồn/nợ/quỹ. Sửa/hủy sau ghi có lý do/quyền/chứng từ bù và đối chiếu tiền thật, không sửa đè D/C/F cũ hoặc tự dùng D hôm nay tính lại.
 
 ### 24.10 Lộ trình và nghiệm thu phần 2
 
-Khung B13–B19 bên dưới là baseline lịch sử để định vị domain, cần phân loại lại theo VUE-01–VUE-06. CRM Vue quản lý cùng Laravel contract/API chỉ nghiệm thu nghiệp vụ còn áp dụng; trả/hoàn CHO_KH_CHOT không là luồng đã được duyệt, không đưa vào pilot mới. Flutter theo sau cổng CRM/backend đã xác minh; B22 và ước lượng cũ không chứng minh mobile đã chạy.
+Khung B13–B19 là baseline định vị domain, cần mapping VUE-01–VUE-06 cho CRM Vue/Laravel contract và quy tắc cấn nợ trước mới. Đặc tả/kiểm server/API và lịch sử CRM trước cổng hiện hành; Flutter theo sau, các số nghiệm thu cũ không chứng minh policy mới.
 
 | Bước | Đầu ra cần đạt |
 |---|---|
 | 1 Chốt hợp đồng dữ liệu | Mã khách chung, tài khoản theo điểm, mốc nợ đầu, công thức và trạng thái |
 | 2 Sổ nợ, phiên quỹ và thu độc lập | Nhập nợ đầu, mở phiên quỹ, ghi sự kiện tiền mặt cùng phiếu thu và phát sinh nợ. Kiểm tra khóa số dư và gửi lại |
 | 3 Thu khi bán | Ưu tiên đơn hiện tại, phần thiếu ghi nợ, phần dư trả nợ rồi trả lại khách |
-| 4 Hàng trả và sửa sai | Trả/hoàn CHO_KH_CHOT; các sửa sai quản lý độc lập giữ scope đã chốt, không dùng chúng để chốt thay hoặc lách workflow trả/hoàn |
+| 4 Hàng trả và sửa sai | Trả từng sản phẩm/kg, C=min(R,D hiện tại cùng khách/sạp), F=R−C, lịch sử đầy đủ và thực chi riêng. Giữ sửa sai quản lý đúng quyền, không sửa đè hoặc cho nhập cách chia thủ công |
 | 5 Kiểm đếm và bàn giao quỹ | Hoàn thiện cấp hoặc nộp quỹ, mốc đếm, duyệt chênh lệch, bàn giao một phần và theo dõi người giữ tiền |
-| 6 CRM quản lý/API và báo cáo | Web quản lý khách, tra cứu bán/thu/ca, quyết định độc lập và báo cáo; giữ đọc lịch sử đúng quyền. Trả/hoàn CHO_KH_CHOT, không mở luồng mới; Flutter theo cổng CRM/backend còn áp dụng |
-| 7 Kiểm thử và chạy thử | Đối chiếu sổ, nợ đầu, thu độc lập, giao dịch đồng thời, khóa ca và lỗi mạng của phạm vi đã chốt. Ca trả/hoàn chờ KH, chưa coi là yêu cầu pilot đang được duyệt |
+| 6 CRM quản lý/API và báo cáo | Quản lý khách/đơn/thu/ca/đối soát và lịch sử trả-cấn nợ-hoàn, server contracts mới; Laravel kiểm giao dịch tại sạp, Flutter theo cổng CRM/backend còn áp dụng |
+| 7 Kiểm thử và chạy thử | Thêm debt-first D>R, =R, 0<D<R, D=0; nợ khác đơn cùng sạp/khác sạp, trả lũy kế, stale/thu nợ đồng thời/retry/unknown/thực chi và audit. Sổ nợ/quỹ/nguồn khớp, không lấy test cũ làm proof mới |
 
-Các dòng CN dưới đây được giữ nguyên như baseline lịch sử để truy vết. Tiêu chí hiện hành phải áp overlay trong docs/acceptance.md: trả/hoàn CHO_KH_CHOT, các phần ghép tách khỏi nghiệp vụ độc lập, không thực thi theo actor/duyệt/F/C cũ hoặc sửa trạng thái lịch sử để tuyên bố đạt phạm vi mới.
+Các dòng CN giữ nguyên lịch sử. Tiêu chí hiện hành dùng overlay docs/acceptance.md và mục24.12: cấn nợ hiện tại trước/dư tiền mặt/lịch sử; không phục hồi manual F/C, per-order cap hoặc gate Admin cũ. Chưa đổi status/evidence baseline để tuyên bố đạt policy mới.
 
 | Mã | Tình huống | Kết quả bắt buộc |
 |---|---|---|
@@ -1233,7 +1233,7 @@ Các dòng CN dưới đây được giữ nguyên như baseline lịch sử đ�
 | CN63 | Bàn giao 500.000đ, người nhận xác nhận 400.000đ. Sau khi dùng phần này mở quỹ, xử lý phần tranh chấp 100.000đ và gửi lại xác nhận | Ca mới chỉ có 400.000đ từ lần đầu. Chỉ khi có chứng từ thực nhận thêm mới dùng được 100.000đ còn lại. Gửi lại từng lần không nhân nguồn. Biên bản cũ bảo toàn số thực đếm và xác định được người giữ từng phần |
 | CN64 | Trả đơn phần 1 thiếu dữ liệu thanh toán, muốn giảm nợ từ số đầu đã nhập. Thử duyệt khi thiếu chứng từ liên hệ, rồi bổ sung căn cứ về chính đơn và số nợ đầu tại điểm | Lần đầu chỉ ghi nhận hàng và giá trị trả một lần, tài chính chờ. Khi đủ căn cứ, đúng quyền, hạn mức còn đủ và phiên bản hợp lệ thì mới được duyệt. Báo cáo quyết định lưu bằng chứng, F/C, người duyệt và chứng từ nguồn |
 
-**Trước pilot tiền và nợ theo phạm vi mới**, lập lại ma trận từ overlay nghiệm thu và contract Laravel–Vue: thu/sổ nợ/quỹ độc lập phải khớp nguồn, quyền, chống ghi hai lần và không tăng doanh thu khi thu nợ. Trả/hoàn CHO_KH_CHOT, không dùng CN cũ để yêu cầu triển khai/chi hoặc tự chốt tiền/duyệt. Chỉ nghiệm thu luồng còn áp dụng và không gọi DAT cũ là kết quả Vue; cần kiểm hồi quy dữ liệu lịch sử nếu có mà không tự sửa số liệu.
+**Trước pilot tiền và nợ mới**, kiểm server/API và Vue lịch sử theo overlay debt-first, quyền/sạp/nguồn/lượng/nợ/quỹ, actualcash và không ghi hai lần. Bao gồm thu/nhận trả đồng thời, stale, unknown, tài khoản chưa xác minh và đối chiếu C/F/nợ trước-sau. DAT cũ không thay bằng chứng policy mới hoặc Flutter; không tự tính lại/chi hồ sơ cũ.
 
 **Trước mở rộng phần 2**, đối chiếu sổ thật ở ít nhất hai điểm trong cùng kỳ, có trả hàng sau thu nợ, sửa phiếu, đếm lệch và bàn giao qua ca. Lưu số dư, bản chốt, báo cáo sau đối soát và các chứng từ giải thích chênh lệch. Kiểm tra lại một lần gửi mất phản hồi với ca gốc đã đóng.
 
@@ -1267,27 +1267,34 @@ Tại lúc bàn giao cuối ca, số tiền chuyển ra là phân chia số dư 
 
 CRM có bảng theo điểm và kỳ ca: tiền đầu, giữ lại từ khách, hoàn thực chi, cấp hoặc nộp quỹ, dự kiến, thực đếm, chênh, để lại, nộp cuối ca, người giao nhận và trạng thái. Tổng toàn hệ thống phân biệt tiền ở các sạp, tiền đang chờ bàn giao và tiền đã nộp quản lý để không đếm một khoản hai lần.
 
-### 24.12 Khách trả hoặc hủy hàng và xử lý tiền
+### 24.12 Khách trả hàng: cấn nợ trước, phần dư hoàn tiền mặt
 
-**CHO_KH_CHOT — chưa chốt nghiệp vụ trả hàng/hoàn tiền.** Theo [trạng thái mới nhất](docs/crm-counter-returns.md), không triển khai hoặc nghiệm thu theo phương án Admin duyệt cũ hay nhân viên xác nhận ngay tại sạp vừa đề xuất. Người xác nhận, phê duyệt, F/C, cách xử lý trả một phần/thu nợ về sau, thời điểm kho/doanh thu/nợ/chi và trạng thái đều đợi khách hàng quyết định.
+**KH đã chốt:** [quy tắc trả/hoàn hiện hành](docs/crm-counter-returns.md) thay trạng thái chờ trước đó và cách xác nhận F/C thủ công theo phần đã thu/chưa thu của riêng đơn. Nhân viên có quyền xử lý qua Flutter tại sạp bán gốc, không đợi Admin duyệt thường lệ; CRM quản lý/tra cứu/đối soát đầy đủ lịch sử.
 
-Ví dụ để chốt: đơn Su su 200.000đ + cà chua 300.000đ, trả riêng Su su. Các bảng tiền và quy tắc xác nhận trong phiên thảo luận trước chỉ là phương án tham khảo, không là policy mặc định. Không tự chọn cấn nợ trước, chia tỷ lệ hoặc phân bổ các lần thu vào đơn.
+Gọi R là giá trị đúng dòng/kg trả theo giao dịch gốc, D là nợ hiện tại đã xác minh của khách tại sạp bán gốc, lấy và khóa/kiểm phiên bản khi ghi sổ:
 
-Giữ dữ liệu/ledger/đơn/phiếu trả/phiếu chi và hồ sơ pending cũ để đọc/audit; không tự approve/post/chi/giảm nợ hoặc reset theo quyết định chờ. Runtime hiện có chưa được thay đổi hoặc tắt trong hạng mục này. [Bản thảo trước tại commit 19b8b53](https://github.com/phamtuyennasani/MarketCRM/blob/19b8b53968bff2550ae651ba2595aff7cda4d4de/PLAN_CRM_FLUTTER.md) chỉ đối chiếu lịch sử.
+- **Cấn nợ C = min(R,D)**; **tiền mặt phải hoàn F = R−C**; **nợ sau = D−C ≥ 0**.
+- D gồm nợ cộng dồn của khách tại cùng sạp, kể cả từ đơn khác khi đơn trả đã thanh toán đủ. Không dùng nợ sạp khác, chia tỷ lệ tiền đã thu, cap theo nợ gốc của riêng đơn hoặc nhập C/F thủ công.
+- Trả một phần đúng dòng/lượng/giá trị, tổng lũy kế không vượt nguồn; đơn gốc/snapshot giữ nguyên. Ví dụ Su su200.000đ + cà chua300.000đ, trả riêng Su su: D300.000đ → C200.000đ/F0/nợ sau100.000đ; D150.000đ → C150.000đ/F50.000đ/nợ sau0; D0 → C0/F200.000đ.
+- Nợ thiếu/chưa khởi tạo không là0. Tài khoản/source/version đổi phải đọc và preview/xác nhận lại; nợ không âm, không tạo tiền trả trước. Sau khi ghi sổ giữ nguyên R,D trước,C,F,D sau của lần trả, không tính lại từ nợ hôm nay.
+- Ghi phiếu trả, kho/doanh thu theo nguồn, bút giảm nợ C và nghĩa vụ hoàn F nhất quán, idempotent. C không là thu tiền mặt; C0 không bút giảm nợ0, F0 không phiếu chi. Cách đưa hàng vào lô/tình trạng kho và chi tiết transaction/state cần đặc tả từ source, không giả định hàng trả luôn bán được.
+- **Phải hoàn khác đã chi:** F được theo dõi riêng; mỗi lần thực giao/xác nhận có phiếu chi/quỹ/actor/người nhận/thời gian. Chưa giao/thiếu quỹ/unknown giữ còn phải hoàn, không ghi tiền đã chi hoặc retry giao tiền hai lần. Tiền chi F không giảm nợ thêm lần nữa.
 
-Khi khách hàng chốt phải cập nhật phạm vi/actor/kênh/contract/quyền/nguồn/giới hạn/cách ghi sổ/khôi phục và ca nghiệm thu trước khi code; không dùng kết quả cũ hoặc yêu cầu “tiếp tục” để tự chốt phương án. Các module độc lập đã thống nhất vẫn được lập kế hoạch theo kiến trúc Laravel–Vue–Flutter.
+CRM cần danh sách/chi tiết trả/hoàn, bộ lọc khách/sạp/thời gian/trạng thái; nguồn đơn/dòng/sản phẩm/kg/R/lý do; sổ nợ **D trước → C → D sau**; **F phải hoàn → từng thực chi → còn lại**, người/kênh/thiết bị/ngày giờ/kỳ của mỗi sự kiện và liên kết chứng từ. Báo cáo tách hàng trả/cấn nợ/thực chi/còn phải hoàn, không tính C vào thu nợ bằng tiền hoặc trừ doanh thu R hai lần. Không sửa/xóa đè; sửa sai có căn cứ/quyền/chứng từ liên kết và đối chiếu tiền thật.
+
+Trước code phải thiết kế/kiểm contract, ACL/channel, khóa/version/idempotency, khoản phải hoàn/chi thực tế, trạng thái unknown và sửa sai. Audit hồ sơ cũ/chuyển tiếp riêng, không tự tính lại/duyệt/chi. Bằng chứng mới phải có D>R, D=R, 0<D<R, D0, trả từng phần/lũy kế, nợ khác đơn cùng sạp/nợ khác sạp, stale và thu nợ/trả đồng thời, retry/unknown và lịch sử CRM khớp nguồn. Đây là cập nhật plan, chưa triển khai runtime/database.
 
 ### 24.13 Phạm vi còn lại và các quyết định triển khai
 
-Thu tiền/công nợ và bàn giao độc lập giữ phạm vi đã chốt. Riêng trả hàng/hoàn tiền chuyển CHO_KH_CHOT, gồm actor/phê duyệt/cách chia tiền và trạng thái; không dùng các quyết định trước để tự đóng backlog này.
+Thu tiền/công nợ/bàn giao và hàng trả cấn nợ trước, dư tiền mặt/lịch sử đều thuộc phạm vi đã chốt. Chi tiết contract/ACL/transaction/state/sửa sai và chuyển tiếp cần thiết kế và kiểm, chưa là runtime đã hoàn tất.
 
 Ngoài phạm vi: chuyển khoản hoặc thanh toán hỗn hợp; giữ tiền khách trả trước; thu hộ hoặc chuyển công nợ giữa điểm; hạn mức, lãi và phí nợ; trả hàng nhà cung cấp; trả hàng không có đơn nguồn; tự phân bổ thu nợ về hóa đơn cũ. Nợ từng điểm và tổng toàn hệ thống vẫn phải được tra cứu theo quyền.
 
-Các cấu hình cho nghiệp vụ độc lập gồm người chịu trách nhiệm quỹ, quyền thu nợ, người nhận bàn giao, mốc chuyển sổ, nợ đầu và khóa ca. Quyền/luồng chi hoàn không là cấu hình tự chốt khi trả/hoàn còn CHO_KH_CHOT. Kiểm đối chiếu trước pilot theo mục 24.10 và overlay hiện hành.
+Cấu hình triển khai gồm người giữ quỹ, quyền nhận trả/thu nợ/chi tại sạp, người nhận bàn giao, mốc chuyển sổ, nợ đầu và khóa ca. Không biến cấu hình thành quyền nhập C/F tùy ý; giữ cấn nợ trước và đối chiếu lịch sử theo mục24.12. Kiểm trước pilot theo overlay hiện hành.
 
 ## 25 Đối chiếu rủi ro và bằng chứng nghiệm thu
 
-Bảng R giữ quyết định/bằng chứng baseline lịch sử. Trả/bù điều chuyển không còn là scope; kiểm rủi ro mới theo [sạp độc lập](docs/crm-independent-sites.md) và overlay nghiệm thu, không phục hồi tính năng để đóng R cũ. R-004/R-009/R-016 và mô tả xác nhận trả cũ giữ lịch sử; phần trả/hoàn CHO_KH_CHOT theo docs/crm-counter-returns.md, chưa áp phương án actor hoặc phân tiền nào.
+Bảng R giữ nguyên quyết định/bằng chứng lịch sử. Điều chuyển đã bỏ; R-004/R-009/R-016 và manual F/C/Admin duyệt cũ không là policy mới. Trả/hoàn nay áp cấn nợ hiện tại trước, dư tiền mặt và audit theo docs/crm-counter-returns.md; rủi ro/test mới kiểm source, scope, stale/concurrency, actualcash và lịch sử, không hồi tố hồ sơ cũ.
 
 Mã R lấy từ báo cáo của tester trên bản 1.3. Mã FIX lấy từ bản đề xuất khắc phục. Cột cuối chỉ đến kịch bản trong kế hoạch này để tester dùng một kết quả cho các tình huống trùng nhau. Trạng thái triển khai và kết quả thực chạy được cập nhật tại [checklist kỹ thuật](PLAN_KY_THUAT_CRM_FLUTTER.md), [bảng nghiệm thu](docs/acceptance.md) và [tiến độ](docs/implementation-progress.md). Chỉ ghi nhận một rủi ro đã được kiểm chứng sau khi đủ xử lý trên phần mềm và kết quả thực chạy, hoặc biên bản chạy thử đối với rủi ro vận hành; thiết kế trong bảng này chưa tự chứng minh đã khắc phục xong.
 

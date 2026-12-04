@@ -4,7 +4,7 @@ Cập nhật ngày 04/12/2026 theo quyết định **Backend Laravel · CRM Vue.
 
 **Trạng thái: rà soát lại plan, chưa triển khai CRM Vue.js.** Công việc Livewire/Blade/Flux trước đây là baseline lịch sử **RW 13/46**, không chứng minh đã hoàn thành component, shell, pilot hoặc thiết kế Vue. Giữ nguyên 46 ID, thứ tự và trạng thái ở mục 6 để truy vết; không tính lại mẫu số hoặc đánh dấu thêm trong lượt này. B 210/278 và Flutter 0/68 cũng là baseline lịch sử, không phải tiến độ theo kiến trúc mới. Kết quả UI00–UI16 ở [plan trước](PLAN_REFACTOR_GIAO_DIEN_CRM.md) không chuyển thành nghiệm thu Vue.
 
-**Trả hàng/hoàn tiền: CHO_KH_CHOT toàn phần.** Theo [sổ quyết định đang chờ](docs/crm-counter-returns.md), chưa chốt actor, kênh thực hiện, quyền/phê duyệt, chính sách nhận trả, cách tính hoàn/giảm nợ, trạng thái hay kế toán liên quan. Nội dung trước đây về Flutter xử lý ngay, không duyệt Admin hoặc xác nhận F/C thủ công chỉ là lịch sử, không được đưa vào backlog triển khai hay gate nghiệm thu hiện hành. Không tự xử lý, duyệt hoặc chi cho hồ sơ legacy.
+**Trả hàng/hoàn tiền đã được KH chốt: ưu tiên cấn nợ, phần dư hoàn tiền mặt.** Theo [quy tắc hiện hành](docs/crm-counter-returns.md), Laravel tính giá trị thực trả R và nợ hiện tại hợp lệ D của đúng khách tại sạp bán gốc, rồi tính **C = min(R, D), F = R − C, nợ sau = D − C**. D là nợ cộng dồn tại sạp ở thời điểm ghi sổ, không phải nợ riêng của đơn; không dùng nợ sạp khác, chia theo tỷ lệ hoặc cho người thao tác nhập tay C/F. D thiếu/chưa xác minh không được coi là 0. Nhân viên có quyền thao tác qua Flutter tại sạp bán gốc, không đợi Admin duyệt thường lệ; CRM Vue quản lý danh sách/chi tiết, sổ khách và báo cáo lịch sử, không nhận trả hoặc chi tiền hộ sạp. Quy tắc đã chốt, nhưng contract/trạng thái chi tiết và runtime vẫn cần thiết kế, triển khai, kiểm chứng mới; không tự duyệt/chi hoặc áp ngược công thức vào hồ sơ legacy.
 
 Tài liệu đi cùng: [phạm vi Admin](docs/crm-admin-scope.md), [ma trận phân luồng](docs/crm-office-workflow.md), [sạp độc lập](docs/crm-independent-sites.md), [brief UI mới](docs/crm-ui-rebuild/design-brief.md), [nguyên tắc thiết kế](DESIGN.md). Lượt này chỉ sửa tài liệu; không sửa source UI dở, cài thư viện, thay API, chạy migration hay thay dữ liệu.
 
@@ -19,7 +19,8 @@ Phạm vi hiện hành:
 - Admin nhập kho trực tiếp, ghi số lượng, giá vốn và giá bán dự kiến từng sản phẩm trong lô; quản lý lịch sử giá, không ghi đè chứng từ đã chốt.
 - Danh sách tồn theo **một dòng/sản phẩm/sạp**, cộng đủ các lô trước phân trang; hai lô 100 và 100 hiện **Tồn 200**. Chi tiết mới phân lô, tình trạng hàng và lịch sử.
 - Admin điều chỉnh tồn bằng chứng từ riêng có trước/chênh lệch/sau, lý do, ghi chú, người thực hiện và thời điểm; cần xác minh contract Laravel trước khi dựng form.
-- Hồ sơ công nợ mỗi khách: tiền hàng, ghi nợ, trả nợ, dư còn lại và căn cứ chứng từ. Số liệu do Laravel trả theo quyền; không tự suy diễn chính sách trả/hoàn đang chờ.
+- Hồ sơ công nợ mỗi khách: tiền hàng, ghi nợ, trả nợ, cấn nợ do trả hàng, dư còn lại và căn cứ chứng từ; phân biệt cấn nợ với thu nợ bằng tiền.
+- Quản lý lịch sử trả/hoàn: danh sách/chi tiết liên kết đơn, phiếu trả, dòng sản phẩm/kg, R/D trước/C/F/D sau, các lần thực chi và còn phải hoàn, actor/thời điểm/lý do/audit; lọc sạp/khách/thời gian hoặc kỳ/trạng thái theo contract Laravel.
 
 CRM không có giỏ hàng, POS, bán/thu tiền tại sạp, mở/chốt ca hoặc bộ chọn sạp/ca/chế độ tác nghiệp trên header. Các nghiệp vụ quản lý/phê duyệt khác chỉ giữ khi được ma trận hiện hành xác nhận, không mặc nhiên phục hồi vì có route cũ.
 
@@ -39,7 +40,7 @@ Các [concept](docs/crm-ui-rebuild/concepts/20261204/README.md), [prototype](doc
 
 Lập matrix mới: nghiệp vụ → màn/biến thể → actor/quyền/sạp → dữ liệu/API Laravel → action quản lý hợp lệ → trạng thái UI → bằng chứng. Phân biệt nguồn đã có, cần sửa và chưa có. Audit cả entry point ghi cũ, snapshot Livewire, API, job và token để không mở lại nghiệp vụ bị loại khi chuyển client.
 
-Đối chiếu kho, công nợ, giá và báo cáo với cùng fixture nghiệp vụ; ghi mốc dữ liệu, quyền và phần chưa triển khai. Không dùng ảnh concept hoặc test cũ để xác nhận API, Vue hay Flutter đã có hành vi tương ứng. Trả/hoàn chỉ được ghi là CHO_KH_CHOT trong matrix hiện hành; riêng bảo toàn/audit dữ liệu lịch sử có thể lập hạng mục sau khi xác định yêu cầu đọc.
+Đối chiếu kho, công nợ, giá và báo cáo với cùng fixture nghiệp vụ; ghi mốc dữ liệu, quyền và phần chưa triển khai. Không dùng ảnh concept hoặc test cũ để xác nhận API, Vue hay Flutter đã có hành vi tương ứng. Matrix trả/hoàn mới phải ánh xạ quy tắc cấn nợ trước, thao tác Flutter và lịch sử quản lý CRM; bảo toàn hồ sơ cũ với căn cứ chính sách tại thời điểm ghi, không tính lại hoặc dùng test F/C thủ công làm nghiệm thu quy tắc mới.
 
 ## 3. Định hướng thiết kế
 
@@ -47,7 +48,7 @@ Thiết kế lại các họ màn cho công việc văn phòng: bảng tra cứu
 
 Vòng thiết kế Vue phải review lại cấu trúc điều hướng, bố cục, density, bảng, biểu mẫu, responsive và trạng thái. Có thể dùng hướng sáng, tinh gọn, xanh trầm làm phương án mở đầu; chưa khóa palette/token/theme/font/kích thước hoặc thư viện UI. Tái sử dụng ý tưởng tốt của prototype khi đáp ứng yêu cầu mới, không tái sử dụng vì đã tick RW01 cũ. [DESIGN.md](DESIGN.md) phân biệt yêu cầu nghiệp vụ với tham khảo hình ảnh.
 
-Điều hướng dự kiến theo nhiệm vụ: Tổng quan/Báo cáo; Danh mục; Nhân sự và sạp; Nhập hàng/Giá; Kho; Khách sỉ/Công nợ; Hệ thống. Tên, nhóm và menu cuối cùng phải review theo quyền và module còn áp dụng. Trả/hoàn chưa có quyết định thì chưa thêm menu, hàng chờ hay nút xử lý; không tự chọn mô hình chỉ đọc cuối cùng cho phần này.
+Điều hướng dự kiến theo nhiệm vụ: Tổng quan/Báo cáo; Danh mục; Nhân sự và sạp; Nhập hàng/Giá; Kho; Khách sỉ/Công nợ; Lịch sử trả/hoàn; Hệ thống. Tên, nhóm và menu cuối cùng phải review theo quyền và module còn áp dụng. Trả/hoàn có màn quản lý danh sách/chi tiết và liên kết sổ khách/báo cáo khi contract server sẵn sàng; không có hàng chờ Admin duyệt thường lệ, POS hoặc nút chi tiền mặt trên CRM.
 
 ## 4. Kiến trúc frontend và kế hoạch file
 
@@ -82,9 +83,15 @@ Lập mapping màn cũ → màn Vue → contract Laravel → quyền → bằng 
 | Lệnh ghi | Idempotency/retry và version/stale/concurrency cho nghiệp vụ cần; hồi đáp có mã chứng từ và kết quả server, không chỉ toast thành công |
 | Tồn kho | Tổng theo `(site_id, product_id)` trước paginate; khác sạp không gộp; số tổng đối chiếu lô/lịch sử, giữ tình trạng tồn và phân quyền |
 | Lịch sử | Actor/thời điểm/ghi chú/căn cứ, private attachment đúng quyền; không xóa dấu vết khi đổi giao diện |
-| Trả/hoàn | CHO_KH_CHOT; chưa lập request ghi, widget quyết định, thuật toán phân bổ, trạng thái hoặc ACL mới |
+| Trả/hoàn | Laravel tự tính C = min(R, D), F = R − C theo nợ hiện tại đúng khách/sạp gốc; CRM đọc snapshot R/D trước/C/F/D sau và lịch sử thực chi/còn phải hoàn, không cho nhập tay phép chia hoặc chạy lệnh tại sạp |
 
 Các contract DOM/Livewire cũ chỉ phục vụ audit tương thích trong giai đoạn chuyển tiếp; không thay thế contract client–API. Với route/snapshot cũ còn tồn tại, cần chứng minh không thể gọi lệnh ngoài phạm vi ngay cả khi Vue đã ẩn màn đó.
+
+### Hồ sơ và báo cáo trả/hoàn trên CRM
+
+Thiết kế danh sách/chi tiết có bộ lọc sạp, khách, thời gian hoặc kỳ và trạng thái theo server. Hồ sơ hiển thị mã phiếu trả/đơn/dòng gốc, sản phẩm/kg thực trả và lũy kế, R, D trước, C, F, D sau, lý do/tình trạng hàng; liên kết bút **cấn nợ do trả hàng** trong sổ khách. Mỗi sự kiện có actor/kênh, ngày giờ, ghi chú/căn cứ và lịch sử sửa/đảo theo quyền. D trước/C/F/D sau là snapshot của lần ghi, không thay bằng nợ hiện tại khi mở hồ sơ về sau.
+
+Phần tiền mặt tách phải hoàn F, từng lần thực chi, tổng đã chi và còn phải hoàn, người giao/nhận, quỹ/ca và mã phiếu chi. F = 0 không sinh phiếu chi, C = 0 không sinh bút giảm nợ 0; ghi phiếu trả chưa phải đã giao tiền. Báo cáo tách giá trị hàng trả, cấn nợ, tiền hoàn thực chi và còn phải hoàn; không ghi C thành phiếu thu, không giảm nợ lần hai bởi F hoặc trừ doanh thu hai lần. Nhãn/enum trạng thái, các ngoại lệ và API/resource phải được đặc tả trước nối UI; màn đọc không thêm nút nhận trả/chi/duyệt thường lệ.
 
 ## 6. Lộ trình và checklist RW
 
@@ -95,17 +102,17 @@ Các contract DOM/Livewire cũ chỉ phục vụ audit tương thích trong giai
 | Giai đoạn | Kết quả cần review/kiểm chứng | ID lịch sử để đối chiếu |
 |---|---|---|
 | VUE-01 Rà phạm vi và kiến trúc | Matrix nghiệp vụ/API/quyền mới, xử lý phần legacy, quyết định kỹ thuật ở mục 4.2, phụ thuộc backend | RW00, RW06.03–.04, RW07.02, RW08.02 |
-| VUE-02 Hợp đồng Laravel cho CRM | Query/command đúng actor/kênh/sạp; dữ liệu, validation/error, version/idempotency và test server trước nối màn | RW00.04–.05, các contract RW04–RW10 còn áp dụng |
+| VUE-02 Hợp đồng Laravel cho CRM | Query/command đúng actor/kênh/sạp; dữ liệu, validation/error, version/idempotency; read contract lịch sử trả/cấn nợ/thực chi và test server trước nối màn | RW00.04–.05, các contract RW04–RW10 còn áp dụng |
 | VUE-03 Thiết kế và foundation Vue | Review shell/mẫu màn/state, chốt DESIGN/component contract mới; rồi build/auth/navigation, component và QA accessibility | RW01–RW03, thiết kế mẫu RW04 |
 | VUE-04 Pilot quản lý | Dashboard tổng, tồn gộp sản phẩm/sạp, nhân viên một sạp, hồ sơ, nhập kho Admin/giá và điều chỉnh tồn khi API đạt | RW04, RW05.02, RW06.01, RW07.01–.03 |
-| VUE-05 Nhân rộng và nghiệm thu | Danh mục/sạp/nhân sự/khách sỉ; kho/giá; công nợ/báo cáo/hệ thống theo matrix mới; test client/API/browser, đối chiếu dữ liệu, accessibility/security/hiệu năng; trả/hoàn vẫn chờ | RW05–RW10 còn áp dụng, RW11.01–.02 |
+| VUE-05 Nhân rộng và nghiệm thu | Danh mục/sạp/nhân sự/khách sỉ; kho/giá; công nợ/báo cáo/hệ thống và lịch sử trả/hoàn khi contract đạt; test client/API/browser, đối chiếu R/C/F/nợ/thực chi, accessibility/security/hiệu năng | RW05–RW10 còn áp dụng, RW11.01–.02 |
 | VUE-06 Rollout và thu hồi legacy | Deployment/phiên/cache, mapping URL/asset, smoke test, fallback/rollback và thu hồi legacy khi hết consumer an toàn | RW11.03–.04 |
 
-Không chạy đồng thời các gói phụ thuộc chưa chốt. Chỉ nhân rộng sau pilot Vue và contract Laravel đạt gate; Flutter có backlog và bằng chứng riêng. Phạm vi trả/hoàn chỉ tái lập sau quyết định KH được ghi vào tài liệu chuẩn, không tự dùng phương án lịch sử để mở khóa.
+Không chạy đồng thời các gói phụ thuộc chưa chốt. Chỉ nhân rộng sau pilot Vue và contract Laravel đạt gate; Flutter có backlog và bằng chứng riêng. Trả/hoàn đưa vào backlog thiết kế theo quy tắc KH đã chốt; các enum/trạng thái, ngoại lệ kho/quỹ/ca và hợp đồng cụ thể phải đặc tả từ source trước triển khai, không mặc nhiên tái dùng phương án/test lịch sử.
 
 ### Checklist baseline lịch sử — không phải backlog Vue đang được phê duyệt
 
-**Toàn bộ 46 dòng dưới đây được giữ nguyên ID, thứ tự, trạng thái và nội dung để truy vết mốc RW 13/46 của kiến trúc/phạm vi cũ.** Các câu về Livewire/Blade/Flux, thiết kế “khóa”, foundation “đã viết”, chuyển rollout hoặc xử lý trả/hoàn chỉ mô tả plan cũ; chúng không là chỉ dẫn hiện hành. Quyết định kiến trúc và CHO_KH_CHOT ở đầu tài liệu luôn được ưu tiên. Hai mục điều chuyển RW06.03–.04 tiếp tục ngoài phạm vi; không tick, xóa hoặc phục hồi chúng để thay đổi tiến độ.
+**Toàn bộ 46 dòng dưới đây được giữ nguyên ID, thứ tự, trạng thái và nội dung để truy vết mốc RW 13/46 của kiến trúc/phạm vi cũ.** Các câu về Livewire/Blade/Flux, thiết kế “khóa”, foundation “đã viết”, chuyển rollout hoặc xử lý trả/hoàn chỉ mô tả plan cũ; chúng không là chỉ dẫn hiện hành. Quyết định kiến trúc và quy tắc cấn nợ trước ở đầu tài liệu luôn được ưu tiên; F/C thủ công hoặc cách chia theo đơn trong baseline không là chính sách hiện hành. Hai mục điều chuyển RW06.03–.04 tiếp tục ngoài phạm vi; không tick, xóa hoặc phục hồi chúng để thay đổi tiến độ.
 
 ### RW00. Kiểm kê và baseline theo phạm vi trước khi đóng wave
 - [x] RW00.01 Audit source, phân luồng và kế hoạch UI cũ; kiểm kê 147 GET/160 Blade, phân công module.
@@ -177,7 +184,7 @@ Không chạy đồng thời các gói phụ thuộc chưa chốt. Chỉ nhân r
 - [ ] RW11.03 Chuyển mặc định toàn CRM, kiểm rollback/release refresh; xóa asset/component cũ hết consumer và map rollout tạm khi an toàn.
 - [ ] RW11.04 Cập nhật hướng dẫn/ảnh/bàn giao/checklist, bằng chứng và Git; rà không còn route hoạt động hiển thị UI cũ.
 
-**Kết thúc baseline lịch sử.** Các dấu `[x]` phía trên không nghiệm thu Vue. Mọi nội dung trả/hoàn trong baseline, kể cả actor Flutter, không duyệt Admin, F/C và tài chính, đều bị treo ở CHO_KH_CHOT theo quyết định mới nhất.
+**Kết thúc baseline lịch sử.** Các dấu `[x]` phía trên không nghiệm thu Vue hoặc quy tắc tài chính mới. Chỉ dẫn F/C thủ công hay không ưu tiên cấn nợ trong baseline đã bị thay bởi C = min(R, D), F = R − C; giữ Flutter tại sạp không chờ Admin thường lệ theo quyết định hiện hành. Không đổi tick hoặc coi test cũ là bằng chứng đã triển khai quy tắc mới.
 
 ## 7. Phân công bao phủ source
 
@@ -190,7 +197,8 @@ Không chạy đồng thời các gói phụ thuộc chưa chốt. Chỉ nhân r
 | Kho/nhập/giá | Stock/lots/opening/counts/purchasing/lot costs | Read model tồn gộp; form Admin nhập/điều chỉnh và lịch sử giá theo dòng/lô |
 | Khách sỉ/công nợ/tài chính | Accounts/payment receipts/reports/periods và ledger | Màn tra cứu/quản lý còn áp dụng, đối chiếu nợ và quyền giá/tài liệu |
 | Báo cáo/hệ thống | Dashboard/reports/audit/notifications/settings/errors | Dữ liệu thật, filter/export/private file, lỗi/notification đúng contract |
-| Ngoài phạm vi/chờ quyết định | Transfers/returns/refund và action liên quan | Điều chuyển không phát sinh mới; trả/hoàn CHO_KH_CHOT; giữ lịch sử và audit riêng |
+| Trả/hoàn và lịch sử khách | Returns/refund/receivables/cash/report và action liên quan | Read model CRM theo cấn nợ trước, đối chiếu R/C/F và thực chi; Flutter ghi tại sạp; audit chính sách cũ và contract/trạng thái mới |
+| Ngoài phạm vi | Transfers và action liên quan | Không phát sinh điều chuyển mới; giữ lịch sử và audit riêng |
 
 ## 8. Gate chất lượng
 
@@ -204,7 +212,9 @@ Kiểm UI Vue và API Laravel cùng nghiệp vụ nhưng ghi bằng chứng riê
 
 Phải chứng minh Admin nhập trực tiếp không nhận trùng với client khác; giá từng dòng/lô đúng; điều chỉnh 200→180 có chứng từ −20, phân bổ/lịch sử/lý do/ghi chú và kết quả đối chiếu. Nhập/điều chỉnh không tự tạo doanh thu hoặc dòng tiền. Tồn hai lô 100+100 hiện 200 trên một dòng, cả khi lô vượt một trang; khác sạp không gộp, scope/filter/as-of/decimal đúng.
 
-A hết tồn không lấy hàng B để bán. Mọi lệnh ghi điều chuyển/trả nguồn/bù/close/apply bị loại phải bị từ chối ở các entry point còn tồn tại; giữ dữ liệu lịch sử và audit theo phương án riêng. Trả/hoàn **không có gate xử lý tài chính/actor/phê duyệt đang được duyệt**; không tự viết test phương án lịch sử thành acceptance mới hoặc auto-approve hồ sơ pending.
+A hết tồn không lấy hàng B để bán. Mọi lệnh ghi điều chuyển/trả nguồn/bù/close/apply bị loại phải bị từ chối ở các entry point còn tồn tại; giữ dữ liệu lịch sử và audit theo phương án riêng.
+
+Trả/hoàn cần test mới cho trả riêng Su su R = 200.000đ: D = 300.000đ → C = 200.000đ/F = 0đ/nợ sau 100.000đ; D = 150.000đ → C = 150.000đ/F = 50.000đ/nợ sau 0đ; D = 0 → hoàn tiền mặt 200.000đ. Kiểm D = R, lượng trả lũy kế, đơn đã trả đủ nhưng khách còn nợ khác cùng sạp, nợ khác sạp, D thiếu/chưa xác minh, thu nợ/trả đồng thời, stale/replay/unknown và actual payout. Server khóa/kiểm phiên bản và không cho đổi tay C/F; CRM hiển thị đúng snapshot đã ghi, liên kết đơn/phiếu trả/sổ nợ/từng phiếu chi, filter/quyền và báo cáo không tính trùng. F phải hoàn khác đã chi; thiếu quỹ/chưa giao tiền/mất phản hồi không được ghi đã hoàn. Browser CRM không có nhận trả, chi tiền hoặc duyệt thường lệ; Flutter/API có bằng chứng riêng tại sạp. Tên trạng thái và chi tiết contract còn cần thiết kế, không dùng test Admin/manual F/C cũ hoặc tự xử lý pending để đóng gate.
 
 ### G-UI và accessibility
 
@@ -220,15 +230,15 @@ Có mapping chuyển đổi, smoke test, rollback và cách xử lý phiên/cach
 
 ## 9. Quy trình giao việc và lưu mốc
 
-Mỗi gói ghi rõ phạm vi đã được chốt, ID RW lịch sử liên quan, quyết định kiến trúc/design hiện hành, file sở hữu, contract client/API, ca kiểm, bằng chứng và điều kiện xong. Không tiếp tục code Livewire đang dở theo dependency cũ. Chưa có quyết định KH về trả/hoàn thì không giao widget, endpoint hay thuật toán xử lý cho phần đó.
+Mỗi gói ghi rõ phạm vi đã được chốt, ID RW lịch sử liên quan, quyết định kiến trúc/design hiện hành, file sở hữu, contract client/API, ca kiểm, bằng chứng và điều kiện xong. Không tiếp tục code Livewire đang dở theo dependency cũ. Gói trả/hoàn bám quy tắc cấn nợ trước từ Laravel, read history CRM và tác nghiệp Flutter; chốt contract/trạng thái/ngoại lệ chi tiết trước code, không giao form nhập tay C/F hoặc CRM chi hộ sạp.
 
 Khi triển khai sau này: kiểm tra phù hợp → cập nhật checklist/progress/evidence theo baseline đã được chấp thuận → xác định database nguồn có thay đổi → commit/push và xác minh remote theo [Agent.md](Agent.md). Chỉ backup SQL khi database nguồn thực sự đổi; tài liệu hoặc source chưa chạy trên nguồn không làm phát sinh backup. Không đóng RW chỉ vì cập nhật kiến trúc hoặc đổi công nghệ trong tài liệu.
 
-**Điểm tiếp tục:** chốt các quyết định ở mục 4.2, lập matrix client/API và review thiết kế Vue mới trước foundation/pilot. Chưa xác nhận lịch triển khai, mẫu số tiến độ mới hoặc giao diện cuối cùng. Trả/hoàn tiếp tục CHO_KH_CHOT; giữ nguyên source dở và lịch sử checklist.
+**Điểm tiếp tục:** chốt các quyết định ở mục 4.2, lập matrix client/API và review thiết kế Vue mới trước foundation/pilot, gồm lịch sử trả/cấn nợ/thực chi theo quyết định KH. Chưa xác nhận lịch triển khai, mẫu số tiến độ mới hoặc giao diện cuối cùng; giữ nguyên source dở và lịch sử checklist. Quy tắc trả/hoàn đã chốt không có nghĩa contract hoặc runtime đã hoàn thành.
 
 ## 10. Nguồn tham chiếu
 
 - [Kiến trúc Laravel–Vue.js–Flutter](docs/architecture-laravel-vue-flutter.md), [plan kỹ thuật](PLAN_KY_THUAT_CRM_FLUTTER.md), [phạm vi Admin](docs/crm-admin-scope.md), [ma trận CRM/Flutter](docs/crm-office-workflow.md).
-- [Sạp độc lập](docs/crm-independent-sites.md) và [trả/hoàn CHO_KH_CHOT](docs/crm-counter-returns.md).
+- [Sạp độc lập](docs/crm-independent-sites.md) và [trả/hoàn ưu tiên cấn nợ](docs/crm-counter-returns.md).
 - [DESIGN.md](DESIGN.md), [brief Vue](docs/crm-ui-rebuild/design-brief.md), [prototype lịch sử](docs/crm-ui-rebuild/prototypes/README.md) và [concept lịch sử](docs/crm-ui-rebuild/concepts/20261204/README.md).
 - [Bản plan Livewire/Blade/Flux ở revision trước](https://github.com/phamtuyennasani/MarketCRM/blob/19b8b53968bff2550ae651ba2595aff7cda4d4de/PLAN_VIET_LAI_GIAO_DIEN_CRM.md): chỉ dùng tra manifest, nguồn và các quyết định lịch sử; không là lựa chọn stack hiện hành.

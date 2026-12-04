@@ -2,7 +2,7 @@
 
 **Stack mới nhất:** **Laravel backend, Vue.js cho CRM, Flutter cho mobile** theo [kiến trúc hiện hành](architecture-laravel-vue-flutter.md). Domain/action/API, ledger và kiểm quyền vẫn ở Laravel. Chưa chọn SPA hay Inertia, phiên bản Vue hoặc UI library. Bằng chứng UI Livewire/Blade/Flux/Dusk cũ là lịch sử, không chứng minh CRM Vue đã triển khai hoặc nghiệm thu.
 
-**Trả hàng/hoàn tiền — CHO_KH_CHOT:** theo [phạm vi đang chờ khách hàng](crm-counter-returns.md), chưa chốt actor, manual F/C/công thức tiền, bước duyệt, quyền, trạng thái và hợp đồng giao dịch. Luồng Admin duyệt cũ và đề xuất nhân viên xử lý ngay tại sạp đều là bản tham chiếu/dự thảo, không chọn luồng nào làm mặc định hiện hành. Không tự implement/approve/pay hoặc đổi dữ liệu legacy theo một trong hai luồng. Phần chờ này không chặn công việc Admin, danh mục, kho và báo cáo đọc độc lập.
+**KH đã chốt trả hàng:** theo [quy tắc hiện hành](crm-counter-returns.md), ưu tiên cấn nợ hiện tại của đúng khách tại sạp bán gốc, phần dư hoàn tiền mặt: **C = min(R, D), F = R − C, nợ sau = D − C**. Nhân viên có quyền xử lý qua Flutter tại sạp gốc, không chờ Admin duyệt thường lệ; Laravel tính/kiểm/ghi sổ, CRM Vue quản lý và đọc lịch sử chi tiết. Không áp cách chia thủ công hoặc cap theo phần đã trả/chưa trả riêng của đơn. Quy tắc không còn CHO_KH_CHOT; API/ACL/trạng thái/chuyển tiếp vẫn cần thiết kế và kiểm, **chưa có nghiệm thu runtime**.
 
 **Sạp độc lập tiếp tục áp dụng:** [quyết định hiện hành](crm-independent-sites.md) bỏ điều chuyển hàng giữa sạp trên mọi kênh, gồm CRM/Admin, API và Flutter. Mỗi sạp nhập, tồn và bán riêng; danh mục sản phẩm/nhà cung cấp chung và thống kê nhiều sạp của Admin vẫn được phép. Nhân viên thuộc một sạp hiện hành. Phần điều chuyển trong các mã dưới đây ngừng áp dụng theo overlay, không đổi trạng thái lịch sử. Đây là cập nhật plan, **chưa xác nhận đã chặn runtime hoặc đã rà database**.
 
@@ -18,7 +18,7 @@ Căn cứ [plan nghiệp vụ1.9](../PLAN_CRM_FLUTTER.md) và [checklist kỹ th
 - DA_CO_TEST: đã có test hoặc runbook, chưa chạy đủ phạm vi.
 - KHONG_DAT: đã chạy và còn lỗi.
 - CHO_XAC_MINH: có phần đã kiểm tra nhưng thiếu bằng chứng bắt buộc còn lại.
-- CHO_KH_CHOT: phạm vi/quy tắc cần khách hàng quyết định; dùng ở overlay hiện hành, không ghi đè trạng thái của 149 dòng lịch sử.
+- CHO_KH_CHOT: dùng khi còn quyết định nghiệp vụ chưa chốt, không ghi đè 149 dòng lịch sử; quy tắc trả cấn nợ trước đã được chốt và không còn ở trạng thái này.
 - DAT: đủ kết quả mong đợi cho phần tương ứng, có test/bằng chứng ở source và môi trường xác định.
 - KAD: không áp dụng cho phần đó theo phạm vi dưới đây, không được dùng để bỏ qua kiểm tra chưa làm.
 
@@ -50,7 +50,7 @@ Overlay này ưu tiên hơn các mô tả tác nghiệp/duyệt điều chuyển
 | **MB01** — ghép | Bỏ bước chuyển hàng trong luồng thiết bị | Giữ nhận → bán → kiểm kê tại chính sạp trên các thiết bị yêu cầu |
 | **NT01–NT03, NT06–NT10** — sự kiện ghép nếu có | Nếu kịch bản/fixture dùng sự kiện điều chuyển/trả điều chuyển/bù/TRANSIT thì bỏ phần phát sinh mới và push/deep link có tác dụng ghi hoặc phê duyệt của sự kiện đó | Không retire toàn mã NT; giữ commit/outbox/dedupe/ACL, inbox và push của nghiệp vụ còn áp dụng. Thông báo điều chuyển cũ nếu tồn tại chỉ mở lịch sử có kiểm quyền, không chạy lệnh cũ |
 
-Có 16 mã AC ngừng toàn tình huống và 5 mã AC/MB ngừng phần ghép nêu trên; đây là phân loại phạm vi, không phải cách tính một bộ nghiệm thu mới. NT04–NT05 vẫn kiểm hành vi native cho sự kiện còn áp dụng, không cần tạo sự kiện điều chuyển. Phần NT09 thuộc trả/hoàn mới giữ CHO_KH_CHOT; không mặc định hàng chờ Admin hoặc nhân viên tự xác nhận. NT10 bàn giao quỹ vẫn giữ nghiệp vụ tiền. Chữ “trả” hoặc “bàn giao” không tự làm mã đó thành điều chuyển hàng. AC44 là đổi SELLABLE/HOLD **trong cùng sạp**, không phải điều chuyển; AC19/AC29, AC57/AC66/AC67 và CN01–CN64 tiếp tục đối chiếu đúng phần quyền, báo cáo, kỳ và tiền/nợ sau các overlay hiện hành.
+Có 16 mã AC ngừng toàn tình huống và 5 mã AC/MB ngừng phần ghép nêu trên; đây là phân loại phạm vi, không phải cách tính một bộ nghiệm thu mới. NT04–NT05 vẫn kiểm hành vi native cho sự kiện còn áp dụng, không cần tạo sự kiện điều chuyển. Phần NT09 thuộc trả/hoàn mới kiểm sự kiện cấn nợ/nghĩa vụ hoàn/thực chi theo quyền và trạng thái; không tạo gate Admin duyệt thường lệ hoặc cho thông báo ghi/chi hộ. NT10 bàn giao quỹ vẫn giữ nghiệp vụ tiền. Chữ “trả” hoặc “bàn giao” không tự làm mã đó thành điều chuyển hàng. AC44 là đổi SELLABLE/HOLD **trong cùng sạp**, không phải điều chuyển; AC19/AC29, AC57/AC66/AC67 và CN01–CN64 tiếp tục đối chiếu đúng phần quyền, báo cáo, kỳ và tiền/nợ sau các overlay hiện hành.
 
 Điều kiện phải kiểm khi triển khai retirement: chặn mọi ghi điều chuyển trên CRM lẫn API/Flutter, kể cả tạo/sửa/hủy nháp, xuất, nhận, kiểm hàng, hao hụt vận chuyển, trả/nhận trả/đóng dư và lập/hủy/xác minh/APPLY bù. Kiểm URL, mount/hydrate, lệnh công khai/snapshot cũ, API ghi và nháp/deep link Flutter cũ; quyền Admin hay quyền bán cũ không mở lại các lệnh này. Các lần retry/lookup phải theo hợp đồng retirement được đặc tả, không tạo thêm bút ghi hoặc chạy tiếp workflow cũ.
 
@@ -58,24 +58,52 @@ Nếu database đã có chứng từ, reservation, chênh lệch hoặc TRANSIT 
 
 Cổng/pilot hiện hành chỉ kiểm phần còn áp dụng của bộ mã và các yêu cầu Admin/sạp độc lập mới. Không yêu cầu thực hiện điều chuyển, trả nguồn, bù hoặc tạo TRANSIT để đóng cổng; thay vào đó cần bằng chứng retirement và bảo toàn lịch sử. Không sửa DAT/CHUA_LAM của các dòng lịch sử để giả định đã nghiệm thu yêu cầu mới.
 
-## Overlay phạm vi: trả hàng và hoàn tiền chờ khách hàng chốt
+## Overlay phạm vi: trả hàng cấn nợ trước, phần dư hoàn tiền mặt
 
-Trạng thái toàn luồng: **CHO_KH_CHOT** theo [tài liệu quyết định trả/hoàn](crm-counter-returns.md). Chưa chốt actor nhận trả/xác nhận tài chính/chi, bước duyệt, manual F/C hay công thức tự động, cách xử lý đơn đã trả đủ/chưa trả/trả một phần/thu nợ về sau, quyền, trạng thái và API contract. Không lấy luồng Admin duyệt lịch sử hoặc đề xuất nhân viên tự xử lý ngay làm mặc định. Các công thức, ví dụ tiền và kết quả trong bằng chứng cũ chỉ mô tả chính sách khi đó, không chốt expected result cho yêu cầu đang chờ.
+KH đã chốt theo [canonical trả/hoàn](crm-counter-returns.md); bỏ trạng thái đóng băng toàn luồng CHO_KH_CHOT. Với R là giá trị sản phẩm/kg thực trả hợp lệ theo dòng/đơn gốc và D là dư nợ hiện tại **đã xác minh của đúng khách tại sạp bán gốc**, Laravel tính **C = min(R, D)**, **F = R − C**, **D sau = D − C**. R = C + F, nợ sau không âm. D là nợ cộng dồn tại sạp, có thể từ đơn khác; không giới hạn C bởi nợ hoặc tiền đã thu của chính đơn trả. Khách không có công nợ hợp lệ, gồm khách lẻ, có D = 0; dữ liệu thiếu/chưa khởi tạo không được coi là 0.
 
-| Mã/nhóm lịch sử | Phạm vi đang CHO_KH_CHOT | Ràng buộc kỹ thuật cần giữ khi chốt thiết kế |
+Nhân viên có quyền thực hiện qua Flutter tại sạp bán gốc, không đợi Admin duyệt thường lệ. Laravel tính preview và kiểm lại actor/sạp/nguồn/lượng/nợ/phiên bản khi xác nhận có mạng; Flutter không nhập tay C/F hoặc dùng dư nợ cache để ghi. CRM chỉ quản lý/tra cứu/audit và sửa sai có chứng từ theo quyền, không nhận hàng hoặc chi tiền mặt hộ sạp. Role/API/state/transaction và đường khôi phục giữa nhận trả, giảm nợ, nghĩa vụ và chi thực tế phải được đặc tả/kiểm trước khi code; quyết định nghiệp vụ không phải runtime PASS.
+
+Các mô tả manual F/C, phân chia theo đã trả/chưa trả của đơn, cap tài chính riêng theo đơn và yêu cầu Admin duyệt trong 149 dòng dưới là **chính sách/bằng chứng lịch sử**. Không dùng chúng làm expected result cho chính sách mới; vẫn giữ cap lượng/giá trị hàng được trả theo nguồn và lũy kế. Không phân bổ các lần thu nợ ngược về từng đơn, không cấn sang sạp khác. Sau ghi sổ, D trước/C/F/D sau của lần trả cố định; thu nợ hoặc trả sau đó không tính lại cách chia cũ.
+
+| Mã/nhóm lịch sử | Phần thay trong nghiệm thu mới | Bằng chứng cần bổ sung |
 |---|---|---|
-| **AC40, AC43, AC45–AC46, AC53, AC60** | Actor/kênh nhận trả/đảo, sản phẩm/kg, tình trạng và thời điểm ghi nhận | Giữ nguồn đơn/dòng/lô, sạp bán gốc, lượng còn được trả, lũy kế/làm tròn, snapshot và chống hoàn kho/giảm doanh thu hai lần |
-| **CN34–CN43, CN46, CN53, CN58, CN64** | Actor tài chính, duyệt hay không, manual F/C/công thức, xử lý dữ liệu thanh toán thiếu và trạng thái | Không tự đổi công nợ cộng dồn, phân bổ thu nợ về đơn, cấn nợ trước hoặc mặc định manual F/C. Bảo toàn căn cứ/nguồn, version và cap tiền/nợ; quyết định mới phải có ca kiểm cụ thể |
-| **CN44–CN45, CN62** | Ai lập/xác nhận chi, điều kiện duyệt/chi, nghĩa vụ và các trạng thái chờ | Không ghi đã chi nếu chưa giao tiền; giữ proof, cap nguồn/quỹ/ca, intent/reservation và idempotency/concurrency; hợp đồng cuối cần khách hàng chốt |
-| **CN55** | Quyền nhân viên/Admin và phân tách nhận hàng, quyết định tài chính, chi tiền | Không mặc định role Admin hoặc mở quyền cho nhân viên; server vẫn kiểm người/sạp/nguồn/token và giới hạn sau khi quyền được chốt |
-| **CN24, CN30–CN33, CN52, CN54, CN56, CN59–CN61** — phần ghép | Phần sửa sai/hoàn/nợ phụ thuộc chính sách trả mới tiếp tục chờ; phần quản lý độc lập đối chiếu riêng | Giữ revision/audit và số trước-sau, không sửa đè nguồn hoặc tự hủy nghĩa vụ đã có giao dịch. Không dùng phần chờ để dừng toàn bộ quản lý độc lập |
-| **NT09** — phần ghép | Sự kiện/recipients/queue/deep link cho trả/duyệt/hoàn mới | Chưa chọn queue Admin hoặc nhân viên tự xác nhận; giữ ACL/dedupe và nguyên tắc mở thông báo không ghi hoặc chi hộ |
+| **AC40, AC43, AC45–AC46, AC53, AC60** | Nhân viên được quyền nhận đúng sản phẩm/kg tại sạp bán gốc, không chờ Admin thường lệ | Nguồn đơn/dòng/lô, trạng thái hàng, lượng/giá trị còn được trả, lũy kế/làm tròn; kho/doanh thu một lần và snapshot nguồn bất biến |
+| **CN34–CN43, CN46, CN53, CN58, CN64** | Thay cách chia cũ bằng C=min(R,D), F=R−C theo dư nợ khách/sạp tại lúc ghi | Không cho manual F/C hoặc giới hạn C theo phần nợ/đã thu của đơn. CN35/CN39/CN58 cũ không chứng minh quy tắc mới; kiểm cả đơn đã trả đủ nhưng còn nợ đơn khác, stale D và nguồn chưa xác minh |
+| **CN44–CN45, CN62** | Nghĩa vụ F khác tiền đã giao; không thêm gate Admin duyệt thường lệ | C không tạo tiền mặt; C=0 không có bút giảm nợ 0, F=0 không có phiếu chi. Giữ intent/reserved/paid/remaining, quyền/ca/quỹ, actual payout và chống chi phần cuối hai lần |
+| **CN55** | Nhân viên có quyền trả/tài chính/chi tại sạp gốc làm được luồng mà không cần role Admin | Thiết kế ACL từng lệnh; sai sạp/khách/nguồn, thiếu quyền, token bị thu hồi hoặc sửa payload bị server chặn; không mở form/lệnh POS trên CRM |
+| **CN24, CN30–CN33, CN52, CN54, CN56, CN59–CN61** — phần ghép | Sửa sai quản lý có quyền/căn cứ; đối chiếu tác động nợ/nghĩa vụ/tiền đã chi theo chính sách và nguồn | Không sửa đè C/F/D của phiếu trả đã ghi hoặc đảo đơn giản nguồn đã có giao dịch; lưu revision/liên kết trước-sau, không áp hồi tố chính sách mới lên chứng từ cũ |
+| **NT09** — phần ghép | Thông báo kết quả trả/cấn nợ/nghĩa vụ/thực chi và sửa sai theo quyền | Đúng current ACL/recipients/dedupe; mở lịch sử hiện hành không xác nhận hoặc chi hộ, không tạo hàng chờ Admin duyệt trả thường lệ |
 
-Không triển khai, nghiệm thu hoặc ghi DAT cho quyết định trả/hoàn mới trước khi khách hàng chốt. Sau khi chốt phải bổ sung expected result theo từng actor/ca/quyền, trạng thái và hợp đồng, kiểm kho/doanh thu/nợ/quỹ cùng retry/tranh chấp; không tái dùng kết quả cũ để bỏ qua thay đổi chính sách.
+### Ca kiểm bắt buộc của quy tắc mới
 
-Không batch-approve, chuyển trạng thái, tự chi/giảm nợ hoặc áp chính sách nháp cho hồ sơ legacy PENDING_REVIEW/APPROVED_PENDING_PAYOUT/thiếu căn cứ. Giữ lịch sử và lập phương án chuyển tiếp sau quyết định. Sạp độc lập/no-transfer vẫn áp dụng; pending trả/hoàn không mở lại điều chuyển.
+Các dòng sau là expected result cần triển khai/kiểm, không thêm mã vào bộ 149 và không phải kết quả đã chạy. Với đơn Su su 200.000đ + cà chua 300.000đ, trả hết Su su hợp lệ có R=200.000đ; đơn gốc và cà chua được giữ để truy vết.
 
-**Không chặn công việc độc lập:** tiếp tục phạm vi Admin/danh mục, nhập kho/điều chỉnh có chứng từ, tồn và báo cáo đọc theo quyền; đọc/audit chứng từ trả/hoàn lịch sử cũng là đầu ra độc lập. Chỉ phần write/approval/math/status phụ thuộc quyết định trả/hoàn giữ CHO_KH_CHOT. Không đổi 149 dòng hoặc checkbox để phản ánh việc chờ.
+| Tình huống | Kết quả phải kiểm |
+|---|---|
+| D > R: D=300.000, R=200.000 | C=200.000, F=0, D sau=100.000; không phiếu chi |
+| D = R: D=200.000, R=200.000 | C=200.000, F=0, D sau=0 |
+| 0 < D < R: D=150.000, R=200.000 | C=150.000, F=50.000, D sau=0; 50.000 là phải hoàn, chưa là đã chi |
+| D=0 đã xác minh: R=200.000 | C=0, F=200.000, D sau=0; không tạo bút giảm nợ 0 |
+| Trả một phần kg/lũy kế: R=100.000, D=150.000 | C=100.000, F=0, D sau=50.000; không dùng cả giá trị sản phẩm/đơn khi chỉ nhận một phần, không vượt lượng/giá trị nguồn qua các lần trả |
+| Đơn gốc từng trả đủ, còn nợ đơn khác cùng sạp D=150.000, R=200.000 | Vẫn C=150.000, F=50.000; không mặc định hoàn hết R vì snapshot đơn gốc PAID |
+| Sạp gốc D=0, sạp khác nợ 300.000, R=200.000 | C=0, F=200.000 tại sạp gốc; không đọc/giảm nợ sạp khác |
+| D thiếu/chưa khởi tạo hoặc preview cũ | Không coi D=0; yêu cầu xác minh/đọc lại. D thay đổi do bán/thu nợ/trả đồng thời phải tính lại preview và người dùng xác nhận, không âm nợ |
+| Hai lần trả/thu nợ cạnh tranh, cùng hoặc khác request key | Khóa/phiên bản giữ R/D/cap nhất quán; chỉ ghi lần hợp lệ. Replay/unknown lookup trả đúng kết quả đã ghi, không cấn nợ/hoàn kho hoặc tạo nghĩa vụ lần hai |
+| Phải hoàn F=50.000, thực giao 20.000 rồi 30.000 | Chưa giao: đã chi=0/còn=50.000; sau mỗi chi có phiếu/quỹ riêng, cuối đã chi=50.000/còn=0. Thiếu quỹ/ca khóa/unknown không giả lập đã chi; chi/retry cạnh tranh không trả hai lần |
+| Thu nợ hoặc sửa hợp lệ sau khi phiếu trả đã ghi | Giữ D trước/C/F/D sau gốc; sửa/đảo có chứng từ và audit riêng. Không tính lại lịch sử hoặc sửa/xóa đè phiếu trả/đơn/snapshot |
+
+### Lịch sử bắt buộc trên CRM Vue
+
+| Nhóm | Nội dung phải lưu, tra cứu và đối chiếu |
+|---|---|
+| Nguồn trả | Phiếu trả/đơn/dòng gốc, khách/sạp bán, sản phẩm/kg/tình trạng, lượng-giá trị từng lần và lũy kế, R, lý do/căn cứ |
+| Cấn nợ | D trước, C, D sau, tài khoản khách/sạp, mốc/phiên bản và bút ledger liên kết. Nhãn **cấn nợ do trả hàng** khác **thu nợ bằng tiền** |
+| Hoàn tiền | F phải hoàn, từng lần thực giao, đã chi/còn phải hoàn; phiếu chi, quỹ/ca, người giao/người nhận, ngày giờ; không ghi đã chi chỉ từ nghĩa vụ |
+| Audit bất biến | Actor/thiết bị/kênh, thời gian/kỳ ghi sổ từng sự kiện, request/result, nguồn/phiên bản, ghi chú và chứng từ sửa/đảo/liên kết trước-sau; không ghi đè snapshot |
+| Danh sách và báo cáo | Lọc khách/sạp/thời gian/trạng thái; mở chuỗi đơn → trả → sổ nợ → từng phiếu chi và hồ sơ khách. Tách giá trị trả, C, tiền thực chi, còn phải hoàn; R=C+F, F=đã chi+còn phải hoàn sau sửa hợp lệ. Không đếm C như phiếu thu, không giảm nợ lần hai khi chi hoặc trừ doanh thu hai lần |
+
+Laravel bảo vệ quyền đọc/xuất/tài sản private; Vue cần bằng chứng UI/history riêng. Giữ luồng quản lý Admin/danh mục/nhập-điều chỉnh/tồn/báo cáo độc lập và no-transfer. Không tự tính lại chứng từ cũ, approve/chi PENDING_REVIEW/APPROVED_PENDING_PAYOUT hoặc đổi ledger theo quy tắc mới; cần audit/phân loại/chuyển tiếp trước rollout. Giữ nguyên 149 dòng/status/evidence và baseline B/RW/Flutter; test Admin/manual F/C/per-order-paid cũ không là bằng chứng debt-first đã triển khai.
 
 ## Overlay kiến trúc: Laravel backend, CRM Vue, Flutter mobile
 
@@ -87,10 +115,10 @@ Không batch-approve, chuyển trạng thái, tự chi/giảm nợ hoặc áp ch
 | Office API và xác thực CRM | Phải thiết kế hợp đồng cho Vue cùng cơ chế auth, session/cookie, CSRF, hết phiên/đăng xuất/thu hồi và phân biệt quyền đọc/ghi. Chốt cách xử lý trước khi nối frontend; không coi endpoint Livewire hiện có là Office API đã sẵn sàng |
 | Mobile AuthDevice | Phân biệt token/thiết bị/thu hồi và scope một sạp của Flutter với cơ chế CRM; không mặc định session web thay token thiết bị hoặc dùng token mobile cho mọi quyền Admin. Thiết kế cả lỗi/hết quyền/retry của từng kênh |
 | Server authorization | Mọi request Office API phải kiểm quyền và scope ở Laravel, kể cả gọi trực tiếp/bỏ Vue guard/sửa payload. Menu/router guard/client state chỉ phục vụ giao diện, không là cơ chế cấp quyền |
-| Giao diện CRM Vue | Cần bằng chứng Vue thực cho Office read/management còn áp dụng: binding/validation, filter/phân trang, decimal/null-vs-zero, loading/empty/error, dirty/pending/unknown/stale và quyền. Không tự mở web POS, điều chuyển hoặc quyết định trả/hoàn đang chờ |
+| Giao diện CRM Vue | Cần bằng chứng Vue thực cho Office read/management: binding/validation, filter/phân trang, decimal/null-vs-zero, loading/empty/error, dirty/pending/unknown/stale và quyền; gồm lịch sử R/D trước/C/F/D sau/thực chi liên kết. Không mở web POS/điều chuyển hoặc cho sửa tay C/F đã ghi |
 | Bằng chứng UI legacy | Livewire/Blade/Flux, WEB/UI16 và Dusk đã chạy trên giao diện cũ giữ nguyên lịch sử, không tính thành Vue PASS. Tách bằng chứng frontend mới khỏi phần Laravel server có thể tái kiểm chứng |
 
-B **210/278**, RW **13/46**, Flutter **0/68**, 73/139 phần CRM/API và bộ 149 mã là baseline lịch sử. Không suy ra mẫu số active mới, tick thêm hoặc đổi ID/status/evidence từ việc chuyển stack; nghiệm thu Vue và phần nghiệp vụ còn áp dụng cần phạm vi/bằng chứng riêng, trả/hoàn giữ CHO_KH_CHOT.
+B **210/278**, RW **13/46**, Flutter **0/68**, 73/139 phần CRM/API và bộ 149 mã là baseline lịch sử. Không suy ra mẫu số active mới, tick thêm hoặc đổi ID/status/evidence từ đổi stack/chính sách; Vue và trả cấn nợ trước cần phạm vi/bằng chứng mới, không dùng kết quả UI/manual F/C cũ để đóng.
 
 ## Phân loại nghiệm thu hiện hành theo kênh
 
@@ -99,9 +127,9 @@ Bốn nhãn dưới đây phân loại **phần kiểm tra**, không tạo thêm
 | Kênh | Phạm vi nghiệm thu hiện tại | Bằng chứng cần có khi kiểm phần bị thay đổi |
 |---|---|---|
 | **Office read** | Tổng quan, tồn, đơn, nhận hàng, thu/chi, lịch sử, báo cáo, ảnh và thông báo trong quyền. Đọc các đầu ra tương ứng của AC/CN và NT01–NT03, NT06–NT10; không nhập giao dịch tại sạp để tạo dữ liệu kiểm tra web. | Trang mặc định tổng các sạp trong quyền; bộ lọc sạp chỉ cục bộ. Danh sách/chi tiết, liên kết nguồn, số liệu và phân quyền khớp dữ liệu nền; không lộ giá/tiền ngoài quyền, không có lệnh tác nghiệp tại sạp. |
-| **Office management** | Vue cho danh mục, nhân viên một sạp, khách sỉ; kỳ/tồn-nợ đầu/chuyển sổ; kế hoạch/nhập kho Admin, giá lô, điều chỉnh tồn và phần quản lý độc lập còn áp dụng | Laravel kiểm quyền/phiên bản/căn cứ/lịch sử qua hợp đồng Office được thiết kế. Phần actor/duyệt/math/status trả-hoàn là CHO_KH_CHOT, không chọn gate Admin hoặc nhân viên làm mặc định. Không có web POS hoặc CLOSE/APPLY điều chuyển |
-| **Field API** | Server/action/API cho nghiệp vụ tại sạp còn đã chốt; nhận NCC/bán/thu, số cân, ca/quỹ theo quyền. Phần trả/hoàn/đảo phụ thuộc quyết định trả mới giữ CHO_KH_CHOT; 67 AC/64 CN/8 NT chỉ là phạm vi lịch sử | Giữ token/AuthDevice, scope một sạp, proof, version, decimal, cap, idempotency, ledger và concurrency. Không thêm quyền/API ghi hoặc chọn công thức trả mới; API điều chuyển phải chặn khi triển khai. Auth CRM và mobile phải phân biệt |
-| **Flutter device** | Phần Flutter còn áp dụng của bộ 149 mã: giao diện tại sạp, tích hợp/offline/bảo mật/push/native; trả/hoàn giữ CHO_KH_CHOT. AC17/AC69, MB01–MB06, NT04–NT05 chỉ có phần này; MB01 bỏ bước chuyển hàng | B20–B25 0/68 là baseline lịch sử, chưa có nghiệm thu thiết bị. Cần model/OS/build/môi trường và bằng chứng đúng phần đã chốt; không dùng API hoặc UI web legacy để xác nhận Flutter, không triển khai luồng trả đang chờ |
+| **Office management** | Vue cho danh mục/nhân viên một sạp/khách sỉ, kỳ/tồn-nợ đầu/chuyển sổ, kế hoạch/nhập Admin, giá lô/điều chỉnh và sửa sai quản lý theo quyền; lịch sử trả/cấn nợ/nghĩa vụ/thực chi | Laravel kiểm Office quyền/phiên bản/căn cứ/lịch sử. CRM không là cash POS hoặc gate Admin duyệt trả thường lệ; không sửa đè C/F/D đã ghi. Contract/ACL/status chi tiết cần thiết kế; không có CLOSE/APPLY điều chuyển |
+| **Field API** | Laravel tính R/D/C/F/D sau, preview/confirm cho nhân viên có quyền trả tại sạp gốc không chờ Admin; nghiệp vụ nhận NCC/bán/thu/kiểm kê/ca/quỹ tiếp tục theo quyền. 67 AC/64 CN/8 NT chỉ là phạm vi lịch sử | Giữ token/AuthDevice, scope khách/sạp/nguồn, proof, version, cap lượng/giá trị/quỹ, idempotency và khóa nợ hiện tại; không cap C theo nợ/đã thu của đơn. Actual payout riêng; API/role/state/recovery cần thiết kế/kiểm |
+| **Flutter device** | Preview cấn nợ trước/phần dư tiền mặt từ Laravel và xác nhận tại sạp gốc theo quyền; tích hợp/offline/bảo mật/push/native. AC17/AC69, MB01–MB06, NT04–NT05 giữ phạm vi tương ứng; MB01 bỏ chuyển hàng | B20–B25 0/68 là baseline lịch sử, chưa nghiệm thu thiết bị. Kiểm nguồn/phiên bản/nợ thay đổi, online confirm, retry/unknown, phiếu chi/thực giao; không nhập tay C/F hoặc ghi từ cache offline. Không dùng API/UI legacy để xác nhận Flutter |
 
 Các mã ghép cần đọc ranh giới như sau:
 
@@ -111,13 +139,13 @@ Các mã ghép cần đọc ranh giới như sau:
 | AC06–AC10, AC56, AC62, AC68; CN21: giá vốn | Quản lý giá lô, lý do/lịch sử; đọc thiếu giá, phiên bản và báo cáo | Tác nghiệp vẫn tuân thủ quy tắc lô thiếu giá; đọc giá theo quyền. Giá lô quản lý khác với chỉnh giá đơn bán tại sạp |
 | AC41, AC54–AC55, AC67; CN19, CN26, CN28–CN29: khởi tạo | Quản lý tồn/nợ đầu, xác nhận 0 và chuyển sổ; tra cứu nguồn | Kiểm điều kiện sẵn sàng khi mở ca/bán, không tự nhập lại số đầu trong tác nghiệp |
 | AC25, AC47–AC49, AC63–AC64: điều chuyển đã ngừng | Chỉ tra cứu lịch sử nếu có; CLOSE phần trả dư và lập/hủy/chấp thuận/APPLY bù đều ngừng áp dụng | Không tạo/nhận trả/cân/xác minh hoặc ghi điều chuyển mới; API và Flutter phải từ chối khi triển khai, không chuyển các bước cũ sang app |
-| AC31–AC34, AC61, AC65–AC66; CN22, CN45, CN47, CN49–CN51, CN63: kỳ, kiểm kê và quỹ | Quản lý/đọc/duyệt kiểm kê và chênh lệch bàn giao theo phần đã chốt; phần CN45 phụ thuộc hoàn tiền giữ CHO_KH_CHOT | Ca/kiểm kê/bàn giao còn áp dụng qua Flutter theo quyền; không dùng nhóm ghép để tự chốt workflow chi hoàn đang chờ |
-| CN24, CN30–CN33, CN52, CN54, CN56, CN59–CN61: sửa sai quản lý | Đọc/audit và hồ sơ quản lý độc lập theo quyền; phần sửa sai/hoàn/nợ phụ thuộc chính sách trả mới giữ CHO_KH_CHOT | Chưa chọn actor/approval/math/status cho phần đang chờ; nguồn/revision và lịch sử tiền/nợ vẫn được bảo toàn |
-| AC40, AC43, AC45–AC46, AC53, AC60; CN34–CN46, CN53, CN55, CN58, CN62, CN64: trả/hoàn đang chờ | Đọc/audit lịch sử trong quyền; chưa chốt có/không duyệt Admin, quy trình sửa sai và quyền mới | CHO_KH_CHOT cả actor, sản phẩm/kg, công thức/manual F/C, approval và status/contract. Admin duyệt cũ và nhân viên xử lý ngay đều không là mặc định |
+| AC31–AC34, AC61, AC65–AC66; CN22, CN45, CN47, CN49–CN51, CN63: kỳ, kiểm kê và quỹ | Quản lý/đọc/duyệt kiểm kê và chênh lệch bàn giao theo quyền; xem nghĩa vụ/thực chi, không chi hộ tại sạp | Giữ ca/quỹ/unknown và nguồn thực nhận; phần CN45 kiểm điều kiện chi/cutoff riêng với C/F đã cố định, không tính lại phép chia tại lúc chi |
+| CN24, CN30–CN33, CN52, CN54, CN56, CN59–CN61: sửa sai quản lý | Hồ sơ quản lý đúng quyền, căn cứ/revision/audit/liên kết số trước-sau; không sửa đè lịch sử trả/cấn nợ hoặc chi | Thiết kế tác động sửa/đảo và khôi phục đối với nợ/nghĩa vụ/thực chi, không tự áp công thức mới hồi tố |
+| AC40, AC43, AC45–AC46, AC53, AC60; CN34–CN46, CN53, CN55, CN58, CN62, CN64: trả cấn nợ trước | CRM tra cứu/audit chi tiết R/D trước/C/F/D sau và từng lần chi, sửa sai quản lý; không Admin duyệt thường lệ hoặc POS | Nhân viên có quyền tại sạp gốc dùng preview server C=min(R,D), F=R−C; không manual F/C/per-order-paid cap. API/ACL/status cần thiết kế; actual cash khác nghĩa vụ |
 
-Các phần chưa liệt kê riêng theo kiến trúc Laravel/Vue/Flutter, overlay sạp độc lập và trạng thái CHO_KH_CHOT trả/hoàn trước, rồi ma trận nghiệp vụ còn áp dụng; không mặc định thành lệnh web/API được phép. Danh mục chung không chia sẻ tồn hoặc quyền bán sạp khác. Các ngoại lệ nghiệp vụ độc lập phải đúng quyền/chứng từ, không dùng chúng để suy ra quyền trả/hoàn đang chờ.
+Các phần chưa liệt kê riêng theo kiến trúc Laravel/Vue/Flutter, overlay sạp độc lập và quy tắc trả cấn nợ trước, rồi ma trận còn áp dụng. Danh mục chung không chia sẻ tồn; D cũng không lấy từ sạp khác. Quy tắc mới không tự nới mọi quyền hoặc mở lệnh web: API/ACL/status phải được đặc tả đúng actor/kênh/nguồn.
 
-Khi nghiệm thu CRM Vue cần kiểm Office UI/contract dương tính và gọi thẳng server/bỏ client guard/sửa payload âm tính; auth/CSRF/session và mobile token/AuthDevice theo thiết kế được chốt. URL/lệnh Livewire/mount/hydrate/snapshot cũ thuộc kế hoạch giữ an toàn hoặc thu hồi legacy, không chứng minh Vue. Lệnh bị chặn không ghi giao dịch; API/action ảnh hưởng kiểm riêng. Trả/hoàn giữ CHO_KH_CHOT, Flutter vẫn cần bằng chứng thiết bị. Đây là tiêu chí phải kiểm, không phải kết quả chạy mới.
+Khi nghiệm thu CRM Vue cần kiểm Office UI/contract dương tính và gọi thẳng server/bỏ client guard/sửa payload âm tính; auth/CSRF/session và AuthDevice theo thiết kế được chốt. URL/lệnh Livewire/mount/hydrate/snapshot thuộc chuyển tiếp legacy, không chứng minh Vue. Kiểm mới debt-first và lịch sử bất biến ở server/CRM/Flutter đúng kênh; không lấy test manual F/C cũ làm PASS. Đây là tiêu chí phải kiểm, chưa là kết quả runtime.
 
 ## Nghiệm thu bổ sung theo phạm vi Admin mới
 
@@ -311,4 +339,4 @@ Kiểm thiết kế kỳ/mốc ghi sổ quản lý cho nhập và điều chỉn
 | G-CRM / B19 | Toàn bộ phần CRM/API ở bảng trên, gồm 64 CN, NT09–NT10 | 139 | Mốc lịch sử: đạt cùng hợp đồng/API bàn giao và restore rồi mới tạo app tại B20 |
 | G-APP / B25 | Tổng của 149 mã | 149 mã | Baseline lịch sử; khi nghiệm thu hiện hành áp dụng overlay, giữ kiểm thiết bị thật/bản ký/push và tích hợp của phần còn áp dụng |
 
-G-KHO/G-CRM chỉ đọc cột CRM/API trong phạm vi lịch sử; G-APP đối chiếu mọi phần áp dụng tại mốc tương ứng. Số 73/139/149 và B210/278, RW13/46, Flutter0/68 không là mẫu số active của Vue hoặc trả/hoàn mới. DAT cũ không cấp quyền web POS, chứng minh Vue hoặc hoàn tất Flutter. Nghiệm thu hiện hành phải có phạm vi/bằng chứng Office Vue/server/Flutter riêng cho phần đã chốt, retirement điều chuyển và bảo toàn lịch sử. Trả/hoàn giữ CHO_KH_CHOT, không đóng cổng cho phần đó bằng luồng Admin hay staff cũ; không chặn phần Admin/danh mục/kho/báo cáo đọc độc lập. Không yêu cầu pilot điều chuyển/trả nguồn/bù/TRANSIT và không đổi 149 dòng hoặc tổng B/RW lịch sử.
+G-KHO/G-CRM chỉ đọc cột CRM/API trong phạm vi lịch sử; G-APP đối chiếu mọi phần áp dụng tại mốc tương ứng. 73/139/149 và B210/278, RW13/46, Flutter0/68 không là mẫu số active mới. DAT cũ không chứng minh Vue/debt-first/Flutter. Nghiệm thu hiện hành cần bằng chứng server tính C=min(R,D), F=R−C tại đúng khách/sạp, staff Flutter không chờ Admin, actual cash và CRM lịch sử chi tiết; cùng retirement điều chuyển/bảo toàn dữ liệu. Các module độc lập vẫn nghiệm thu riêng được. Không yêu cầu điều chuyển/trả nguồn/bù/TRANSIT, không đổi 149 dòng hoặc tổng B/RW lịch sử và không tuyên bố PASS từ sửa plan.

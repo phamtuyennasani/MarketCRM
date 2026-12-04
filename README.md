@@ -8,7 +8,7 @@ Hệ thống quản lý dành cho Admin văn phòng và ứng dụng tác nghi�
 | CRM | **Vue.js** — quản lý và thống kê tổng, lọc theo sạp; không có POS |
 | Mobile | **Flutter** — nhân viên tác nghiệp tại sạp được phân công |
 
-[Plan kiến trúc Laravel–Vue–Flutter](docs/architecture-laravel-vue-flutter.md) là căn cứ hiện hành. **Trả hàng/hoàn tiền đang CHO_KH_CHOT**, chưa triển khai tiếp theo phương án Admin duyệt hay nhân viên xử lý ngay; xem [phần đang chờ](docs/crm-counter-returns.md).
+[Plan kiến trúc Laravel–Vue–Flutter](docs/architecture-laravel-vue-flutter.md) là căn cứ hiện hành. **KH đã chốt trả hàng ưu tiên cấn nợ, phần dư hoàn tiền mặt**; lưu đầy đủ lịch sử để CRM quản lý. [Quy tắc trả/hoàn](docs/crm-counter-returns.md) dùng nợ hiện tại của khách tại sạp bán gốc, không chỉ nợ của đơn trả. Nhân viên thao tác Flutter tại sạp theo quyền, CRM theo dõi/đối soát; đây là yêu cầu mới, chưa triển khai runtime.
 
 Admin quản lý sạp, sản phẩm/NCC, nhân viên **mỗi người một sạp**, khách sỉ; xem thống kê sản phẩm/đơn/dòng tiền và lịch sử công nợ; nhập kho trực tiếp, cập nhật giá theo sản phẩm/lô và điều chỉnh tồn có lịch sử/ghi chú. Danh sách tồn gộp sản phẩm/sạp: hai lô 100 + 100 hiển thị **Tồn 200**. [Mỗi sạp có hàng riêng, không điều chuyển giữa sạp](docs/crm-independent-sites.md). [Phạm vi Admin](docs/crm-admin-scope.md) và [ma trận kênh](docs/crm-office-workflow.md) nêu chi tiết.
 
