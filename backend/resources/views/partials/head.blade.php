@@ -11,5 +11,11 @@
 
 @fonts
 
-@vite(['resources/css/app.css', 'resources/js/app.js'])
+<meta name="crm-presentation" content="{{ $presentation ?? 'legacy' }}">
+<script type="application/json" data-crm-presentation-routes>@json(\App\Support\Crm\Presentation::officePaths())</script>
+@if(($presentation ?? 'legacy') === 'office')
+    @vite(['resources/css/office.css', 'resources/js/office.js'])
+@else
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+@endif
 @fluxAppearance

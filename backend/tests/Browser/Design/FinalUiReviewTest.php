@@ -100,7 +100,8 @@ class FinalUiReviewTest extends SettlementCorrectionsBrowserTestCase
                 tableRows:document.querySelectorAll('tbody tr').length,controls:document.querySelectorAll('input,select,textarea,button').length,
                 documentMs:navigation.responseEnd-navigation.requestStart,resources:performance.getEntriesByType('resource').length,
                 livewireRequests:performance.getEntriesByType('resource').filter(x=>x.name.includes('/update')).length,
-                layoutShift:window.__crmUiShift??null,shell:document.body.classList.contains('crm-app'),
+                layoutShift:window.__crmUiShift??null,shell:document.body.classList.contains('crm-app') || document.body.classList.contains('office-app'),
+                presentation:document.querySelector('meta[name="crm-presentation"]')?.content ?? 'legacy',
                 progressColor:getComputedStyle(document.body).getPropertyValue('--livewire-progress-bar-color').trim().toLowerCase(),
                 navigationLabels:[...document.querySelectorAll('[data-crm-navigation] a')].map(x=>x.textContent.trim())};
             JS);

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Browser\Payments\SettlementCorrectionsTest" file="/Users/phamtuyen/Sites/localhost/MarketCRM/backend/tests/Browser/Payments/SettlementCorrectionsTest.php" tests="1" assertions="26" errors="0" failures="0" skipped="0" time="23.798709">
+    <testcase name="test_native_lost_create_response_keeps_exact_request_and_stale_preview_preserves_factual_inputs" file="/Users/phamtuyen/Sites/localhost/MarketCRM/backend/tests/Browser/Payments/SettlementCorrectionsTest.php" line="108" class="Tests\Browser\Payments\SettlementCorrectionsTest" classname="Tests.Browser.Payments.SettlementCorrectionsTest" assertions="26" time="23.798709"/>
+  </testsuite>
+</testsuites>

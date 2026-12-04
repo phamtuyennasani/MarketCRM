@@ -1,0 +1,115 @@
+{
+  "summary": {
+    "fails": 11,
+    "reflex": 0,
+    "warns": 0,
+    "waived": 0,
+    "rejected": 0,
+    "answered": 0,
+    "dismissed": 0,
+    "notes": 0,
+    "files": 1,
+    "render": "not run: no puppeteer-core found locally, globally or via HALLMARK_PUPPETEER"
+  },
+  "findings": [
+    {
+      "gate": "10a",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "backend/vendor/livewire/flux/dist/flux.css",
+      "line": 89,
+      "evidence": "transition: all on [data-flux-modal] > dialog, [data-flux-modal] > dialog::backdrop",
+      "fix": "List the transitioned properties explicitly"
+    },
+    {
+      "gate": "10a",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "backend/vendor/livewire/flux/dist/flux.css",
+      "line": 103,
+      "evidence": "transition: all on [data-flux-modal] > dialog[open], [data-flux-modal] > dialog[open]::backdrop",
+      "fix": "List the transitioned properties explicitly"
+    },
+    {
+      "gate": "10a",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "backend/vendor/livewire/flux/dist/flux.css",
+      "line": 256,
+      "evidence": "transitioning height on ui-toast [data-flux-toast-dialog]",
+      "fix": "Animate transform or opacity instead"
+    },
+    {
+      "gate": "10a",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "backend/vendor/livewire/flux/dist/flux.css",
+      "line": 261,
+      "evidence": "transitioning height on ui-toast [data-flux-toast-dialog].showing",
+      "fix": "Animate transform or opacity instead"
+    },
+    {
+      "gate": "10a",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "backend/vendor/livewire/flux/dist/flux.css",
+      "line": 335,
+      "evidence": "transitioning height on ui-toast-group [data-flux-toast-dialog]",
+      "fix": "Animate transform or opacity instead"
+    },
+    {
+      "gate": "10a",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "backend/vendor/livewire/flux/dist/flux.css",
+      "line": 348,
+      "evidence": "transitioning height on ui-toast-group [data-flux-toast-dialog] > *",
+      "fix": "Animate transform or opacity instead"
+    },
+    {
+      "gate": "24a",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "backend/vendor/livewire/flux/dist/flux.css",
+      "line": 225,
+      "evidence": "margin: 1.5rem on ui-toast where --space-lg exists",
+      "fix": "Use var(--space-lg)"
+    },
+    {
+      "gate": "24a",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "backend/vendor/livewire/flux/dist/flux.css",
+      "line": 300,
+      "evidence": "margin: 1.5rem on ui-toast-group where --space-lg exists",
+      "fix": "Use var(--space-lg)"
+    },
+    {
+      "gate": "24a",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "backend/vendor/livewire/flux/dist/flux.css",
+      "line": 339,
+      "evidence": "padding-bottom: 0.75rem on [position*=\"top\"] ui-toast-grou… where --space-sm exists",
+      "fix": "Use var(--space-sm)"
+    },
+    {
+      "gate": "24a",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "backend/vendor/livewire/flux/dist/flux.css",
+      "line": 344,
+      "evidence": "padding-top: 0.75rem on [position*=\"bottom\"] ui-toast-g… where --space-sm exists",
+      "fix": "Use var(--space-sm)"
+    },
+    {
+      "gate": "48",
+      "grade": "FAIL",
+      "tier": "floor",
+      "file": "backend/vendor/livewire/flux/dist/flux.css",
+      "line": 119,
+      "evidence": "colour literal rgba(0, 0, 0, 0.10) outside tokens (background-color on [data-flux-modal] > dialog::b…)",
+      "fix": "Lift the value into the token block"
+    }
+  ]
+}

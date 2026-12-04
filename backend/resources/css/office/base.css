@@ -1,0 +1,22 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: brand · states: operational · v2.0.0 */
+/* Hallmark · pre-emit critique: restrained working UI; shared entry supplies tokens and interaction states. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--office-muted) var(--office-canvas); scroll-padding-top: var(--space-lg); }
+body { margin: 0; background: var(--office-canvas); color: var(--office-ink); font-family: var(--office-font); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; caret-color: var(--office-accent); }
+::selection { background: var(--office-accent-soft); color: var(--office-ink); }
+:focus-visible { outline: 2px solid var(--office-focus); outline-offset: 3px; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+h1, h2, h3 { margin: 0; font-family: var(--office-font); font-weight: 600; line-height: 1.25; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1 { font-size: 1.75rem; letter-spacing: -0.025em; }
+h2 { font-size: 1.125rem; letter-spacing: -0.015em; }
+h3 { font-size: 1rem; }
+p { margin: 0; }
+img, video { max-width: 100%; height: auto; }
+svg { display: block; }
+[hidden], [x-cloak] { display: none !important; }
+button, input, select, textarea { font: inherit; }
+button, a, summary, input, select, textarea { touch-action: manipulation; }
+button:enabled:active { transform: translateY(1px); }
+button:disabled, input:disabled, select:disabled, textarea:disabled { cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }

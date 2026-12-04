@@ -2,9 +2,9 @@
 
 Phiên bản 1.0, ngày 04/12/2026. Căn cứ source `c1e98e1ded3b4839b057d9f5f1318d0ea554c5bf`.
 
-**Trạng thái: đã lập kế hoạch, chưa triển khai giao diện mới.** Người dùng đã chọn hướng **sáng, tinh gọn, xanh trầm**. Đây là đợt xây dựng lại kiến trúc trình bày, cấu trúc màn hình và hệ component. Kết quả 45/45 UI00–UI16 ở [plan cũ](PLAN_REFACTOR_GIAO_DIEN_CRM.md) là lịch sử, không tính là tiến độ đợt này.
+**Trạng thái: đang triển khai. Đã khóa DESIGN.md, viết foundation và pilot tồn kho; rollout mới đang bật ở sandbox, các module còn lại tiếp tục theo checklist.** Người dùng đã chọn hướng **sáng, tinh gọn, xanh trầm**. Đây là đợt xây dựng lại kiến trúc trình bày, cấu trúc màn hình và hệ component. Kết quả 45/45 UI00–UI16 ở [plan cũ](PLAN_REFACTOR_GIAO_DIEN_CRM.md) là lịch sử, không tính là tiến độ đợt này.
 
-**Demo xem trước:** đã tạo [3 ảnh desktop](docs/crm-ui-rebuild/concepts/20261204/README.md) theo yêu cầu người dùng, chưa có phê duyệt. Đây là concept ngoại tuyến, không thay baseline RW00 hoặc hoàn thành bộ 5 mẫu/state/breakpoint tại RW01.02; giữ 3/46 mục.
+**Thiết kế:** [3 concept](docs/crm-ui-rebuild/concepts/20261204/README.md) đã được phát triển thành [5 prototype đầy đủ state/breakpoint](docs/crm-ui-rebuild/prototypes/README.md), review nội bộ và khóa [DESIGN.md](DESIGN.md) theo yêu cầu triển khai của người dùng. Concept/prototype vẫn là fixture, không thay bằng chứng nghiệp vụ runtime.
 
 Tài liệu đi cùng: [đặc tả thiết kế đề xuất](docs/crm-ui-rebuild/design-brief.md), [inventory source và phân công](docs/crm-ui-rebuild/inventory.json), [bằng chứng lập kế hoạch](docs/evidence/CRM-ui-rebuild-plan-20261204.md). Checklist RW bên dưới là checklist duy nhất của đợt viết lại UI; checklist nghiệp vụ B01–B25 vẫn **210/278**, Flutter **0/68**.
 
@@ -138,41 +138,41 @@ Biến thể quan trọng: cash count chỉ duyệt/trả; handover line chỉ r
 
 ## 6. Lộ trình và checklist RW
 
-Hiện **3/46 mục**, chỉ gồm audit, lập plan và brief định hướng; **0 màn giao diện mới được triển khai**. Chỉ tick khi có đầu ra cùng kiểm tra đúng phạm vi. Mỗi wave có nguồn vào, file, ca kiểm và bằng chứng; không tick vì đã đổi token hoặc route còn truy cập được.
+Hiện **13/46 mục**. Foundation và pilot tồn kho đã viết, kiểm trong sandbox; chưa chuyển mặc định toàn CRM. RW00.03 có117ảnh baseline cùng10ảnh bổ sung loading/empty/error/pending/stale; RW00.04/05 giữ mở phần runtime matrix toàn route/variant/mode chưa đủ. Chỉ tick khi có đầu ra cùng kiểm tra đúng phạm vi. Mỗi wave có nguồn vào, file, ca kiểm và bằng chứng; không tick vì đã đổi token hoặc route còn truy cập được.
 
 ### RW00. Kiểm kê và baseline, trước mọi code UI
 
 - [x] RW00.01 Audit source, phân luồng và kế hoạch UI cũ; kiểm kê 147 GET/160 Blade, phân công module.
 - [x] RW00.02 Lập kế hoạch viết lại, file manifest, phụ thuộc, QA và cách thu hồi UI cũ.
-- [ ] RW00.03 Chụp baseline hiện hành bằng sandbox theo vai trò/viewport/theme và các trạng thái có thật.
+- [x] RW00.03 Chụp baseline hiện hành bằng sandbox theo vai trò/viewport/theme và các trạng thái có thật.
 - [ ] RW00.04 Mở rộng inventory thành route × variant × quyền × mode × state, xác minh conditional/blocked/unused và nguồn view thực.
 - [ ] RW00.05 Lưu contract DOM/Livewire/route/formatter hiện hành, thay baseline pre-office bằng bản có phiên bản mới.
 
 ### RW01. Thiết kế trước khi nhân rộng
 
 - [x] RW01.01 Ghi brief sáng, tinh gọn, xanh trầm và năm họ màn mẫu theo lựa chọn của người dùng.
-- [ ] RW01.02 Tạo thiết kế chi tiết năm màn mẫu ở desktop/tablet/mobile, gồm full/loading/empty/error và biến thể quyền.
-- [ ] RW01.03 Review thiết kế và tương tác bằng dữ liệu fixture đúng nghiệp vụ; sửa nhận xét trước khi đóng mẫu, chưa coi brief là duyệt pixel.
-- [ ] RW01.04 Khóa `DESIGN.md`, token, density, navigation, component contract và danh sách ngoại lệ có lý do.
+- [x] RW01.02 Tạo thiết kế chi tiết năm màn mẫu ở desktop/tablet/mobile, gồm full/loading/empty/error và biến thể quyền.
+- [x] RW01.03 Review thiết kế và tương tác bằng dữ liệu fixture đúng nghiệp vụ; sửa nhận xét trước khi đóng mẫu, chưa coi brief là duyệt pixel.
+- [x] RW01.04 Khóa `DESIGN.md`, token, density, navigation, component contract và danh sách ngoại lệ có lý do.
 
 ### RW02. Hệ component mới
 
-- [ ] RW02.01 Viết entry/token/theme/base và primitive có focus, reduced-motion, tiếng Việt, con số lớn.
+- [x] RW02.01 Viết entry/token/theme/base và primitive có focus, reduced-motion, tiếng Việt, con số lớn.
 - [ ] RW02.02 Viết table/toolbar/filter/pagination/row-action/status và gallery các trạng thái.
 - [ ] RW02.03 Viết record/summary/timeline/approval/form/command-state; kiểm attribute/slot/Livewire forwarding.
 - [ ] RW02.04 Kiểm chứng tương phản, keyboard, zoom, responsive và build; cấm dependency chưa kiểm package/license.
 
 ### RW03. Shell và điều hướng
 
-- [ ] RW03.01 Viết shell mới, menu theo nhóm nhiệm vụ, utility/account/mobile drawer; quyền lọc từ server.
-- [ ] RW03.02 Viết resolver/map rollout và tách một bundle cho mỗi presentation; thử bật/tắt một module.
-- [ ] RW03.03 Tích hợp navigation feedback, skip-link, focus, theme và history; thử xuyên ranh giới UI cũ/mới.
-- [ ] RW03.04 Hồi quy restricted role, 403 field-only và snapshot cũ; không xuất hiện global site picker hoặc menu bán hàng.
+- [x] RW03.01 Viết shell mới, menu theo nhóm nhiệm vụ, utility/account/mobile drawer; quyền lọc từ server.
+- [x] RW03.02 Viết resolver/map rollout và tách một bundle cho mỗi presentation; thử bật/tắt một module.
+- [x] RW03.03 Tích hợp navigation feedback, skip-link, focus, theme và history; thử xuyên ranh giới UI cũ/mới.
+- [x] RW03.04 Hồi quy restricted role, 403 field-only và snapshot cũ; không xuất hiện global site picker hoặc menu bán hàng.
 
 ### RW04. Năm màn pilot, làm thành luồng thật
 
 - [ ] RW04.01 Dashboard: filter gọn, số tổng theo quyền, báo cáo và liên kết cần xử lý; đọc đúng null/âm/thiếu giá.
-- [ ] RW04.02 Tồn kho: một dòng/sản phẩm/sạp, cộng đủ lô trước paginate (100+100→200), lọc; mở chi tiết mới xem lô/lịch sử; giữ decimal/as-of/quyền và quay lại đúng filter.
+- [x] RW04.02 Tồn kho: một dòng/sản phẩm/sạp, cộng đủ lô trước paginate (100+100→200), lọc; mở chi tiết mới xem lô/lịch sử; giữ decimal/as-of/quyền và quay lại đúng filter.
 - [ ] RW04.03 Chi tiết phiếu thu: header chứng từ, số tổng, căn cứ, liên kết và lịch sử chỉ đọc.
 - [ ] RW04.04 Kế hoạch nhập: tạo/sửa → kiểm tra → gửi/hủy, sao chép/đóng phần còn thiếu theo quyền; error/dirty/pending/stale và giá null đúng.
 - [ ] RW04.05 Duyệt kiểm kê: bằng chứng/số chênh lệch → duyệt/trả/hủy → đọc kết quả; không nhập số cân trên web.
@@ -273,7 +273,7 @@ Mỗi wave hoàn tất: chạy kiểm tra phù hợp → cập nhật checklist 
 
 Ước lượng theo gói sau RW00/RW01: foundation (RW00–03), pilot (RW04), ba gói module song song (RW05–07/RW08/RW09–10), nghiệm thu (RW11). Mỗi gói báo số họ màn, biến thể và rủi ro thực đo trước khi ước lượng ngày công; hiện chưa có cơ sở chốt lịch triển khai hoặc ngày hoàn thành toàn bộ.
 
-**Điểm bắt đầu khi được yêu cầu triển khai: RW00.03.** Chốt thiết kế trực quan và contract trước khi nhân rộng; hoàn thành toàn bộ RW11 mới gọi là viết lại xong giao diện CRM.
+**Điểm tiếp tục:** hoàn thiện gallery/QA của RW02 và bốn pilot còn lại RW04; giữ RW00.04/05 mở tới khi gắn đủ runtime matrix. [Bằng chứng foundation](docs/evidence/CRM-office-foundation-20261204.md). Hoàn thành toàn bộ RW11 mới gọi là viết lại xong giao diện CRM.
 
 ## 10. Nguồn tham chiếu thiết kế và kỹ thuật
 

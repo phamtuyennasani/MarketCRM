@@ -1,0 +1,149 @@
+{
+  "scope": "Token pairs only; no whole-product WCAG certification",
+  "themes": {
+    "light": [
+      {
+        "foreground": "ink",
+        "background": "surface",
+        "ratio": 14.99,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "foreground": "muted",
+        "background": "canvas",
+        "ratio": 4.785,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "foreground": "muted",
+        "background": "surface-subtle",
+        "ratio": 4.597,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "foreground": "ink-secondary",
+        "background": "accent-soft",
+        "ratio": 6.027,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "foreground": "on-accent",
+        "background": "accent",
+        "ratio": 7.357,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "foreground": "accent",
+        "background": "accent-soft",
+        "ratio": 6.274,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "foreground": "danger",
+        "background": "danger-soft",
+        "ratio": 6.369,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "foreground": "warning",
+        "background": "warning-soft",
+        "ratio": 5.998,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "foreground": "control-rule",
+        "background": "surface",
+        "ratio": 3.604,
+        "minimum": 3,
+        "pass": true
+      },
+      {
+        "foreground": "focus",
+        "background": "canvas",
+        "ratio": 6.842,
+        "minimum": 3,
+        "pass": true
+      }
+    ],
+    "dark": [
+      {
+        "foreground": "ink",
+        "background": "surface",
+        "ratio": 13.86,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "foreground": "muted",
+        "background": "canvas",
+        "ratio": 8.064,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "foreground": "muted",
+        "background": "surface-subtle",
+        "ratio": 6.48,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "foreground": "ink-secondary",
+        "background": "accent-soft",
+        "ratio": 7.046,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "foreground": "on-accent",
+        "background": "accent",
+        "ratio": 9.087,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "foreground": "accent",
+        "background": "accent-soft",
+        "ratio": 6.899,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "foreground": "danger",
+        "background": "danger-soft",
+        "ratio": 7.809,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "foreground": "warning",
+        "background": "warning-soft",
+        "ratio": 8.345,
+        "minimum": 4.5,
+        "pass": true
+      },
+      {
+        "foreground": "control-rule",
+        "background": "surface",
+        "ratio": 4.924,
+        "minimum": 3,
+        "pass": true
+      },
+      {
+        "foreground": "focus",
+        "background": "canvas",
+        "ratio": 12.625,
+        "minimum": 3,
+        "pass": true
+      }
+    ]
+  }
+}

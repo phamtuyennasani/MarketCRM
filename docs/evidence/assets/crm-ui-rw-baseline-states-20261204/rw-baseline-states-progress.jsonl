@@ -1,0 +1,6 @@
+{"pid":50284,"at_utc":"2026-12-04T07:56:07.544747Z","event":"run.started","test_id":null,"status":"RUNNING"}
+{"pid":50284,"at_utc":"2026-12-04T07:56:07.653106Z","event":"test.started","test_id":"Tests\\Browser\\Design\\OfficeBaselineStatesTest::test_legacy_stock_empty_error_and_dashboard_deferred_states_are_native","status":"RUNNING"}
+{"pid":50284,"at_utc":"2026-12-04T07:56:30.731374Z","event":"test.finished","test_id":"Tests\\Browser\\Design\\OfficeBaselineStatesTest::test_legacy_stock_empty_error_and_dashboard_deferred_states_are_native","status":"PASSED"}
+{"pid":50284,"at_utc":"2026-12-04T07:56:30.894327Z","event":"test.started","test_id":"Tests\\Browser\\Core\\NavigationFeedbackTest::test_native_menu_click_shows_feedback_before_response_and_dashboard_before_deferred_report","status":"RUNNING"}
+{"pid":50284,"at_utc":"2026-12-04T07:56:37.622844Z","event":"test.finished","test_id":"Tests\\Browser\\Core\\NavigationFeedbackTest::test_native_menu_click_shows_feedback_before_response_and_dashboard_before_deferred_report","status":"PASSED"}
+{"pid":50284,"at_utc":"2026-12-04T07:56:37.681929Z","event":"run.finished","test_id":null,"status":"FINISHED"}

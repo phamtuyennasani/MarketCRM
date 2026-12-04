@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-12-04T07:58:32.037740+00:00",
+  "purpose": "Supplement remaining RW00 native runtime state evidence without replacing immutable source inventory or historic captures.",
+  "runtime_provenance": "Actual current working tree, legacy presentation selected; not exact immutable runtime 494efc9. Native pinned Chromium through private rw-browser runner, isolated test UI database on owned private server; source database unchanged.",
+  "working_tree_head_at_read_capture": "494efc93a1f73e3052f64e2b13fdd1d4dd8f3472",
+  "provenance_metadata": "native-read-states.json",
+  "runs": {
+    "rw-baseline-states": {
+      "command": "scripts/php.sh .runtime/rw-browser.php rw-baseline-states tests/Browser/Design/OfficeBaselineStatesTest.php tests/Browser/Core/NavigationFeedbackTest.php",
+      "result": {
+        "tool": "phpunit",
+        "result": "passed",
+        "tests": 2,
+        "passed": 2,
+        "assertions": 73,
+        "duration_ms": 30137
+      },
+      "testcases": [
+        {
+          "class": "Tests\\Browser\\Design\\OfficeBaselineStatesTest",
+          "test": "test_legacy_stock_empty_error_and_dashboard_deferred_states_are_native",
+          "assertions": 59
+        },
+        {
+          "class": "Tests\\Browser\\Core\\NavigationFeedbackTest",
+          "test": "test_native_menu_click_shows_feedback_before_response_and_dashboard_before_deferred_report",
+          "assertions": 14
+        }
+      ],
+      "output": "rw-baseline-states-output.log",
+      "junit": "rw-baseline-states-junit.xml",
+      "progress": "rw-baseline-states-progress.jsonl"
+    },
+    "rw-baseline-correction-states": {
+      "command": "scripts/php.sh .runtime/rw-browser.php rw-baseline-correction-states tests/Browser/Payments/SettlementCorrectionsTest.php --filter=test_native_lost_create_response_keeps_exact_request_and_stale_preview_preserves_factual_inputs",
+      "result": {
+        "tool": "phpunit",
+        "result": "passed",
+        "tests": 1,
+        "passed": 1,
+        "assertions": 26,
+        "duration_ms": 23966
+      },
+      "testcases": [
+        {
+          "class": "Tests\\Browser\\Payments\\SettlementCorrectionsTest",
+          "test": "test_native_lost_create_response_keeps_exact_request_and_stale_preview_preserves_factual_inputs",
+          "assertions": 26
+        }
+      ],
+      "output": "rw-baseline-correction-states-output.log",
+      "junit": "rw-baseline-correction-states-junit.xml",
+      "progress": "rw-baseline-correction-states-progress.jsonl"
+    }
+  },
+  "total_tests": 3,
+  "total_assertions": 99,
+  "source_sha256_existing_tests_and_views_at_artifact_copy": {
+    "backend/tests/Browser/Core/NavigationFeedbackTest.php": "91fcbb589f8deeccc1e3db6902dfa724bd6805e578d9de72fb7c5146a83b8a4a",
+    "backend/tests/Browser/Payments/SettlementCorrectionsTest.php": "9f26d80f87d46531222236bf44bf872038da0a798b1e178b1bf36aa2bc3aafad",
+    "backend/tests/Browser/Support/SettlementCorrectionsBrowserTestCase.php": "e541b609b671b8b5c8ba15cae9b0ec8698843686726ea00a336369287faba624",
+    "backend/tests/Browser/Support/SalesBrowserTestCase.php": "332f5acabe2cea69f1d8ba7b3c1b8dc5b26a85a2e6f94d673b85c40c1dafe577",
+    "backend/resources/views/livewire/settlement-corrections/form.blade.php": "4d5de91f2c2eebd409c0e254045c2dd7ce764cc697b718d408bc3084beac43f5",
+    "backend/resources/views/livewire/settlement-corrections/preview.blade.php": "b4a9ae080085f82ebc349dbeebbcada7f264a1a73fa19464b7fb755a1389759e",
+    "backend/resources/views/components/crm/financial-command.blade.php": "561f908b561bb357b966d08c94815e8b922160dd056647277f299bfbc09a665e",
+    "backend/app/Livewire/SettlementCorrections/Form.php": "3fa8dc5ce04ea93e02b970848875473f55ab33b688f642eb47b91ebbafb5a2d6",
+    "backend/app/Livewire/SettlementCorrections/CommandForm.php": "21807b5e50d49ad9fbac4612947b402c2c9cdea6f4022eb1cdeb26271b549111"
+  },
+  "copied_captures": {
+    "navigation-products-pending-1440x1000.png": {
+      "sha256": "3811882697fd40d4855fcf3d4100cf15875e5c504763614e412e8a8ddbf9d358",
+      "state": "pending",
+      "role": "manager",
+      "theme": "light, visually inspected; computed theme not recorded by unchanged existing test",
+      "png_dimensions": [
+        1440,
+        1000
+      ],
+      "url_pattern_from_test_source": "/crm/dashboard (current); /crm/products (pending destination)",
+      "exact_url_recorded": false,
+      "run": "rw-baseline-states",
+      "fixture": "NavigationFeedbackTest manager fixture with one authorized empty site.",
+      "trigger_and_assertions": "CDP 1200 ms real network latency; native trusted pointer event and pending attribute precede destination response.",
+      "copied_from_ignored_dusk_output": "backend/tests/Browser/screenshots/navigation-feedback-products-pending.png",
+      "source_output_sha256": "3811882697fd40d4855fcf3d4100cf15875e5c504763614e412e8a8ddbf9d358",
+      "visual_review": "Inspected actual native screenshot; fixed viewport preserves the test scroll position."
+    },
+    "navigation-dashboard-loading-1440x1000.png": {
+      "sha256": "5bf175e7b6e53214d7d9337eedd260e41255dc7546310b97a69c9fa0c3e1314f",
+      "state": "loading",
+      "role": "manager",
+      "theme": "light, visually inspected; computed theme not recorded by unchanged existing test",
+      "png_dimensions": [
+        1440,
+        1000
+      ],
+      "url_pattern_from_test_source": "/crm/dashboard",
+      "exact_url_recorded": false,
+      "run": "rw-baseline-states",
+      "fixture": "NavigationFeedbackTest manager fixture with one authorized empty site.",
+      "trigger_and_assertions": "Actual deferred dashboard loading after native navigation under CDP latency.",
+      "copied_from_ignored_dusk_output": "backend/tests/Browser/screenshots/navigation-feedback-dashboard-deferred.png",
+      "source_output_sha256": "5bf175e7b6e53214d7d9337eedd260e41255dc7546310b97a69c9fa0c3e1314f",
+      "visual_review": "Inspected actual native screenshot; fixed viewport preserves the test scroll position."
+    },
+    "navigation-dashboard-full-1440x1000.png": {
+      "sha256": "2d54f3dd1ed7ced7eba5b7965b10c02c32992af35ac7d000fa2be2253ac67095",
+      "state": "full",
+      "role": "manager",
+      "theme": "light, visually inspected; computed theme not recorded by unchanged existing test",
+      "png_dimensions": [
+        1440,
+        1000
+      ],
+      "url_pattern_from_test_source": "/crm/dashboard",
+      "exact_url_recorded": false,
+      "run": "rw-baseline-states",
+      "fixture": "NavigationFeedbackTest manager fixture with one authorized empty site.",
+      "trigger_and_assertions": "Same actual deferred report completed; no loading placeholder.",
+      "copied_from_ignored_dusk_output": "backend/tests/Browser/screenshots/navigation-feedback-dashboard-complete.png",
+      "source_output_sha256": "2d54f3dd1ed7ced7eba5b7965b10c02c32992af35ac7d000fa2be2253ac67095",
+      "visual_review": "Inspected actual native screenshot; fixed viewport preserves the test scroll position."
+    },
+    "correction-response-loss-768x1024.png": {
+      "sha256": "1b2d92568c3be2253a1e6b265bfb7b8bce064cfa8d75bf62a3d7d4813c579fe0",
+      "state": "unresolved-response",
+      "role": "manager",
+      "theme": "light, visually inspected; computed theme not recorded by unchanged existing test",
+      "png_dimensions": [
+        768,
+        1024
+      ],
+      "url_pattern_from_test_source": "/crm/payment-receipts/{fixture-receipt-id}/corrections/create",
+      "exact_url_recorded": false,
+      "run": "rw-baseline-correction-states",
+      "fixture": "SettlementCorrectionsBrowserTestCase: real opening stock/count/close/cutover/cash and 300000 debt receipt fixture.",
+      "trigger_and_assertions": "Controlled one-shot fetch response loss after actual server 200 body and real committed correction; native command retains exact requestKey/confirmedInput/form/preview/pending, one database correction, content inert. Recovery lookup control is asserted in DOM; it is above the screenshot scroll position.",
+      "copied_from_ignored_dusk_output": "backend/tests/Browser/screenshots/B15-create-response-loss-768x1024.png",
+      "source_output_sha256": "1b2d92568c3be2253a1e6b265bfb7b8bce064cfa8d75bf62a3d7d4813c579fe0",
+      "visual_review": "Inspected actual native screenshot; fixed viewport preserves the test scroll position."
+    },
+    "correction-stale-kept-input-1440x900.png": {
+      "sha256": "e50e699dbe3c1c1af83fac4a3a8a958bf12f3fa63f3b1196b9a84b828be8566c",
+      "state": "stale-preview",
+      "role": "manager",
+      "theme": "light, visually inspected; computed theme not recorded by unchanged existing test",
+      "png_dimensions": [
+        1440,
+        900
+      ],
+      "url_pattern_from_test_source": "/crm/payment-receipts/{fixture-receipt-id}/corrections/create",
+      "exact_url_recorded": false,
+      "run": "rw-baseline-correction-states",
+      "fixture": "Same SettlementCorrectionsBrowserTestCase fixture, after successful result lookup and real approval through domain outside the browser.",
+      "trigger_and_assertions": "Actual domain approval invalidates the preview source version; native confirm preserves input 250.000, clears confirmedInput, removes confirm; one correction remains and four reconciliations pass.",
+      "copied_from_ignored_dusk_output": "backend/tests/Browser/screenshots/B15-stale-kept-input-1440x900.png",
+      "source_output_sha256": "e50e699dbe3c1c1af83fac4a3a8a958bf12f3fa63f3b1196b9a84b828be8566c",
+      "visual_review": "Inspected actual native screenshot; fixed viewport preserves the test scroll position."
+    }
+  },
+  "limits": [
+    "New read-state captures are manager/light/1440x900 only. Existing navigation run is manager/light/1440x1000. Financial screenshots are manager/light at 768x1024 and 1440x900; no all-role/all-theme/all-route/state matrix claim.",
+    "Financial response loss is controlled fault injection after the actual successful server response and committed record; stale preview uses a real domain approval to invalidate the source.",
+    "Existing financial screenshots retain original scroll positions. The response-loss recovery banner/lookup is above the captured viewport; DOM assertions prove it exists and content is inert. The stale error is visible at the viewport bottom.",
+    "Copied existing screenshots do not record exact runtime URL or computed theme; route pattern comes from unchanged test source, light theme from direct visual inspection.",
+    "No immutable baseline files or prior committed screenshots were overwritten; only ignored Dusk outputs were copied to new names."
+  ],
+  "artifact_files_sha256": {
+    "correction-response-loss-768x1024.png": "1b2d92568c3be2253a1e6b265bfb7b8bce064cfa8d75bf62a3d7d4813c579fe0",
+    "correction-stale-kept-input-1440x900.png": "e50e699dbe3c1c1af83fac4a3a8a958bf12f3fa63f3b1196b9a84b828be8566c",
+    "dashboard-full-1440x900.png": "c4489348d2a2628b52c412fc2d1fcc430593431af82a3e5db284a01daa562542",
+    "dashboard-loading-1440x900.png": "afeec8c5b2119214ff0257df04913b3279ace7429d5b635d053782736df68e55",
+    "native-read-states.json": "e2864965e5d73178587f78feb5a3e7645f14e7803f244dee2383af5433cb1037",
+    "navigation-dashboard-full-1440x1000.png": "2d54f3dd1ed7ced7eba5b7965b10c02c32992af35ac7d000fa2be2253ac67095",
+    "navigation-dashboard-loading-1440x1000.png": "5bf175e7b6e53214d7d9337eedd260e41255dc7546310b97a69c9fa0c3e1314f",
+    "navigation-products-pending-1440x1000.png": "3811882697fd40d4855fcf3d4100cf15875e5c504763614e412e8a8ddbf9d358",
+    "rw-baseline-correction-states-junit.xml": "9978aefeff9cb0abda07d8028ffdf9a10184d98e17dafcfc17912af4cdd03b6d",
+    "rw-baseline-correction-states-output.log": "cbfaf87a9bf8a5136240652ec937ec559910cb7732a0bf016918e000a334daa8",
+    "rw-baseline-correction-states-progress.jsonl": "5a5bb2136543a2ea49af0aab7720df09dfe5555b6b9908bc74006357a774b0d7",
+    "rw-baseline-states-junit.xml": "dd3b5ee755102de1b5006f839a4c2adc002ceb4275a38b60343f90f1595b416d",
+    "rw-baseline-states-output.log": "9f92e6e9c1113360baa1ccfdeba36239570319c986cd2f177a2e987e32de59a5",
+    "rw-baseline-states-progress.jsonl": "420931c1d3e4d8addcf38c481b4a42e575e9da01075abf089ea747c2510fa94f",
+    "stock-empty-1440x900.png": "6edc1286bb80221629201d05018ce3787454d873115856f42cb9ac06bb93f707",
+    "stock-filter-error-1440x900.png": "272a79aaa0f644d21f84379ee9561889aa39de3a6311d0be14e8caf450c0ea12",
+    "stock-full-1440x900.png": "5861ccbcefc74fe261de513e73a0b0906e1046c04f925b5d15bb253349a61e24"
+  }
+}

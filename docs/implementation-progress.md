@@ -1,5 +1,15 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Viết lại CRM — foundation và tồn gộp, 04/12/2026
+
+Đã khóa [DESIGN.md](../DESIGN.md) sau bộ năm prototype và review desktop/mobile/dark; tạo shell, nhóm menu theo nhiệm vụ, token/theme và component office riêng. Resolver server chọn đúng view/shell, mỗi request một bundle, full navigation ở ranh giới cũ/mới. Pilot tồn kho có một dòng sản phẩm/sạp, cộng lô trước paginate, tổng toàn bộ kết quả lọc và chi tiết lô/FIFO/lịch sử; giữ decimal, as_of và ACL. Định dạng Việt Nam dùng chuỗi chính xác.
+
+RW **13/46**; B **210/278**, Flutter **0/68** giữ nguyên. UI mới hiện bật trong sandbox, chưa chuyển mặc định toàn CRM. Kế hoạch nhập, duyệt kiểm kê và chi tiết phiếu thu đang triển khai; overview, gallery đầy đủ, runtime matrix toàn bộ và các wave còn lại chưa đóng.
+
+Kết quả foundation: inventory35tests/375assertions; presentation4/52; office guards/signed snapshot6/69; native2tests/421assertions và117ảnh vai trò/theme/viewport; prototype96render checks. Build/Pint/PHPStan đạt. Hallmark CSS do dự án sở hữu0FAIL/REFLEX/WARN; entry còn11finding từ vendor Flux đã override runtime, render tier không chạy do thiếu Puppeteer. Không gọi đó là Hallmark render PASS hay audit WCAG toàn sản phẩm. [Bằng chứng và giới hạn](evidence/CRM-office-foundation-20261204.md).
+
+Nguồn localhost3306/MySQL8.4.13 có canonical `c920976651adf8fa805d3d5d67e681286319776aa0338e804f58748b12bd92d4` giống trước/sau hạng mục. Chỉ cache/sessions đã khác backup từ đầu lượt; công việc này không ghi nguồn, không cần SQL mới. Test/browser dùng sandbox13316 riêng.
+
 ## Thiết kế tồn kho gộp theo sản phẩm tại sạp, 04/12/2026
 
 Theo phản hồi người dùng, danh sách tồn chính dùng một dòng cho `(site_id, product_id)`, cộng các lô; 100+100 kg thành **Tồn 200 kg**. Lô/FIFO/lịch sử nằm trong chi tiết. Đã cập nhật plan/brief, ảnh demo v2, prompt và manifest; [xem demo](crm-ui-rebuild/concepts/20261204/README.md), [bằng chứng](evidence/CRM-stock-grouped-design-20261204.md). Read model khi triển khai phải gộp trước paginate, giữ quyền/decimal/as-of, tách HOLD và không cộng TRANSIT vào tồn tại sạp.

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "source_revision": "494efc93a1f73e3052f64e2b13fdd1d4dd8f3472",
+  "purpose": "Explicit presentation migration from current office source. Unlisted views retain their path. This map never certifies runtime behavior.",
+  "views": {
+    "backend/resources/views/livewire/inventory/stock/index.blade.php": {
+      "targets": [
+        "backend/resources/views/livewire/office/inventory/stock/index.blade.php"
+      ],
+      "reviewed_changes": [
+        {
+          "attribute": "dusk",
+          "value": "stock-tab",
+          "count": 1,
+          "disposition": "retired_in_office_list",
+          "reason": "Office stock main list now groups by product/site. Lot/movement tab is replaced by per-product lot/history detail; legacy fallback retains the old tab. This follows the explicit user stock grouping requirement.",
+          "behavior_evidence": "docs/evidence/CRM-office-foundation-20261204.md"
+        },
+        {
+          "attribute": "wire:model.live",
+          "value": "tab",
+          "count": 1,
+          "disposition": "retired_in_office_list",
+          "reason": "Office stock main list now groups by product/site. Lot/movement tab is replaced by per-product lot/history detail; legacy fallback retains the old tab. This follows the explicit user stock grouping requirement.",
+          "behavior_evidence": "docs/evidence/CRM-office-foundation-20261204.md"
+        }
+      ]
+    }
+  },
+  "semantic_reviews": {
+    "backend/resources/js/app.js": {
+      "reason": "The additive presentation-boundary import retains the exact baseline moneyInput import, navigation-feedback import and crmMoneyInput Alpine registration. This source review does not certify the new boundary runtime behavior.",
+      "reviewed_sha256": "13e4ccf641d624396ea24b1df2267591a395f50e14f45940685d58e54c51153b",
+      "behavior_evidence": "docs/crm-ui-rebuild/foundation-source-contract-review.md"
+    }
+  }
+}

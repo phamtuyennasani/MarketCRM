@@ -9,6 +9,8 @@ export default defineConfig({
             input: [
                 'resources/css/app.css',
                 'resources/js/app.js',
+                'resources/css/office.css',
+                'resources/js/office.js',
                 /* @chisel-passkeys */
                 'resources/js/passkeys.js',
                 /* @end-chisel-passkeys */

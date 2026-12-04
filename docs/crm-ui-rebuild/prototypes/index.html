@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MarketCRM, bộ mẫu thiết kế văn phòng</title>
+  <meta name="description" content="Năm màn mẫu và trạng thái thiết kế của MarketCRM, dữ liệu minh họa ngoại tuyến.">
+  <link rel="stylesheet" href="prototype.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Đến nội dung chính</a>
+  <aside class="sidebar" aria-label="Điều hướng mẫu">
+    <a class="brand" href="?screen=overview"><span class="brand-mark">M</span><span>MarketCRM<small>Quản lý văn phòng</small></span></a>
+    <nav id="desktop-nav" aria-label="Các màn mẫu">
+      <button type="button" data-screen="overview">Tổng quan</button>
+      <details open><summary>Kho và điều chuyển</summary><div class="nav-children"><button type="button" data-screen="stock">Tồn kho</button><button type="button" data-screen="approval">Duyệt kiểm kê kho</button></div></details>
+      <details open><summary>Đơn hàng và nhập hàng</summary><div class="nav-children"><button type="button" data-screen="purchase">Kế hoạch nhập</button></div></details>
+      <details open><summary>Tiền và công nợ</summary><div class="nav-children"><button type="button" data-screen="receipt">Phiếu thu</button></div></details>
+      <span class="nav-muted">Báo cáo</span><span class="nav-muted">Danh mục</span><span class="nav-muted">Quản trị</span>
+    </nav>
+    <div class="sidebar-bottom"><span class="muted">Hộp thư</span><div class="account"><span class="avatar">MA</span><span>Minh Anh<small>Quản lý</small></span></div></div>
+  </aside>
+  <div class="workspace">
+    <div class="preview-tools" aria-label="Điều khiển bản mẫu">
+      <button type="button" class="mobile-menu" id="menu-open" aria-label="Mở điều hướng mẫu" aria-controls="mobile-nav">Menu</button>
+      <span class="preview-label">Bản mẫu thiết kế</span>
+      <label>Màn hình<select id="screen-control"><option value="overview">Tổng quan</option><option value="stock">Tồn kho</option><option value="receipt">Phiếu thu</option><option value="purchase">Kế hoạch nhập</option><option value="approval">Duyệt kiểm kê</option></select></label>
+      <label>Trạng thái<select id="state-control"><option value="full">Có dữ liệu</option><option value="loading">Đang tải</option><option value="empty">Rỗng</option><option value="error">Lỗi tải</option><option value="restricted">Không có quyền</option><option value="pending">Chưa rõ kết quả</option><option value="stale">Dữ liệu đã đổi</option></select></label>
+      <label>Giao diện<select id="theme-control"><option value="system">Theo thiết bị</option><option value="light">Sáng</option><option value="dark">Tối</option></select></label>
+    </div>
+    <main id="main" tabindex="-1"><noscript><header class="page-heading"><div><h1>Tổng quan quản lý</h1><p>Theo dõi kinh doanh và các hồ sơ cần xem.</p></div></header><p class="state-note">Đang xem dữ liệu minh họa ngoại tuyến. Bật JavaScript để chuyển năm màn và trạng thái.</p><dl class="metrics"><div><dt>Doanh thu ròng</dt><dd>48.650.000 đ</dd></div><div><dt>Tiền đã thu</dt><dd>41.200.000 đ</dd></div><div><dt>Công nợ khách hàng</dt><dd>7.450.000 đ</dd></div><div><dt>Tồn có thể bán</dt><dd>2.486,500 kg</dd></div></dl><section><h2>Kinh doanh theo sạp</h2><div class="table-scroll"><table><caption class="sr-only">Kinh doanh theo sạp, dữ liệu minh họa</caption><thead><tr><th scope="col">Sạp</th><th scope="col" class="numeric">Doanh thu ròng</th><th scope="col" class="numeric">Đã thu</th><th scope="col" class="numeric">Công nợ</th></tr></thead><tbody><tr><th scope="row">Sạp A</th><td class="numeric">20.400.000 đ</td><td class="numeric">17.300.000 đ</td><td class="numeric">3.100.000 đ</td></tr><tr><th scope="row">Sạp B</th><td class="numeric">16.250.000 đ</td><td class="numeric">14.100.000 đ</td><td class="numeric">2.150.000 đ</td></tr><tr><th scope="row">Sạp C</th><td class="numeric">12.000.000 đ</td><td class="numeric">9.800.000 đ</td><td class="numeric">2.200.000 đ</td></tr></tbody></table></div></section></noscript></main>
+    <footer class="preview-footer">Dữ liệu minh họa ngoại tuyến. Các thao tác chỉ mô phỏng giao diện, không gửi giao dịch.</footer>
+  </div>
+  <dialog id="mobile-nav" class="menu-dialog" aria-label="Điều hướng mẫu"><div class="dialog-heading"><strong>MarketCRM</strong><button type="button" data-close="mobile-nav">Đóng</button></div><div id="mobile-nav-content"></div></dialog>
+  <dialog id="lot-detail" class="detail-dialog" aria-labelledby="lot-title"><div class="dialog-heading"><div><span class="muted">Sạp A</span><h2 id="lot-title">Bắp cải, tồn 200,000 kg</h2></div><button type="button" data-close="lot-detail">Đóng</button></div><p class="muted">Phân bổ tồn của Bắp cải tại Sạp A.</p><div class="table-scroll" tabindex="0" role="region" aria-label="Chi tiết tồn từng lô"><table><caption class="sr-only">Chi tiết hai lô Bắp cải tại Sạp A</caption><thead><tr><th scope="col">Lô</th><th scope="col">Nhập ngày</th><th scope="col" class="numeric">Tồn (kg)</th></tr></thead><tbody><tr><th scope="row">LO-A</th><td>03/12/2026</td><td class="numeric">100,000</td></tr><tr><th scope="row">LO-B</th><td>04/12/2026</td><td class="numeric">100,000</td></tr></tbody><tfoot><tr><th scope="row" colspan="2">Tổng cộng</th><td class="numeric">200,000</td></tr></tfoot></table></div><p class="footnote">Chi tiết tồn từng lô chỉ đọc.</p></dialog>
+  <dialog id="simulation" class="detail-dialog" aria-labelledby="simulation-title"><div class="dialog-heading"><h2 id="simulation-title">Mô phỏng thiết kế</h2><button type="button" data-close="simulation">Đóng</button></div><p id="simulation-text"></p></dialog>
+  <script src="prototype.js"></script>
+</body>
+</html>

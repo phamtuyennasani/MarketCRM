@@ -1,0 +1,651 @@
+{
+  "source_base": "494efc93a1f73e3052f64e2b13fdd1d4dd8f3472",
+  "scope": "New stock office pilot plus unchanged/mixed office baseline routes; not full rewrite coverage. Source is this foundation commit working diff.",
+  "files": [
+    {
+      "path": "docs/evidence/assets/crm-office-stock-20261204/empty-desktop.png",
+      "sha256": "0f458a329d27f3da9e7edd2084cd6b3bf2071b1c6162025329370839d060c663",
+      "bytes": 112055
+    },
+    {
+      "path": "docs/evidence/assets/crm-office-stock-20261204/full-dark-1024x768.png",
+      "sha256": "81ea613d5cd21b397330289da8f43d68c12a2540a1625dc3a04817e5817b96e0",
+      "bytes": 98106
+    },
+    {
+      "path": "docs/evidence/assets/crm-office-stock-20261204/full-dark-320x640.png",
+      "sha256": "4b58f440664d2446a54cde6df8c18059a9c409fc6aa3703a3ae0b3baf8df9e3c",
+      "bytes": 34100
+    },
+    {
+      "path": "docs/evidence/assets/crm-office-stock-20261204/full-desktop.png",
+      "sha256": "4ac504366e625ad824e014755c35b658edf0fb1b49c3ad89d3fa47989837fc7f",
+      "bytes": 111899
+    },
+    {
+      "path": "docs/evidence/assets/crm-office-stock-20261204/full-light-1280x800.png",
+      "sha256": "a180645145e1f4b46d930a00ce9f0172122c14de6d9c2604b0318354d9356539",
+      "bytes": 105713
+    },
+    {
+      "path": "docs/evidence/assets/crm-office-stock-20261204/full-light-2560x1440.png",
+      "sha256": "78afa38c7e7d8b1f2e67dd9e6296f2cfb63929e222c65419ae84ed740eecd58e",
+      "bytes": 127089
+    },
+    {
+      "path": "docs/evidence/assets/crm-office-stock-20261204/full-light-390x844.png",
+      "sha256": "f69366b600bc2ad915a6d711c5f4d52d50fdc0c2c2eb7098e28bcb30dbfc90f4",
+      "bytes": 54146
+    },
+    {
+      "path": "docs/evidence/assets/crm-office-stock-20261204/full-light-768x1024.png",
+      "sha256": "5ead8b2b3f538d7c63450f3a1a4b9ac848af52e2124f8833fa34c6f55b8fa88a",
+      "bytes": 79466
+    },
+    {
+      "path": "docs/evidence/assets/crm-office-stock-20261204/invalid-filter-desktop.png",
+      "sha256": "a4b3168568f3250e3d280de741d11d4159d724276cc0a6db70ad1b9a92166647",
+      "bytes": 107105
+    },
+    {
+      "path": "docs/evidence/assets/crm-office-stock-20261204/loading-desktop.png",
+      "sha256": "a8b6fbac20e4a8777baeb05fbd34ff4dcb0ec4c283e95b947372fd5b00840897",
+      "bytes": 71852
+    },
+    {
+      "path": "docs/evidence/assets/crm-office-stock-20261204/lots-desktop.png",
+      "sha256": "c27b55b748bc3e12dc684ea1093ce78bca6d01131878ff3f12be0a426ba1e920",
+      "bytes": 139396
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/leader-dashboard-dark-390x844.png",
+      "sha256": "e44c9eb52692773c96359e1647daf5a52609a947ee7c2c9e0cc25ea6455f9886",
+      "bytes": 52568
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/leader-dashboard-light-1280x720.png",
+      "sha256": "a5951dd239d4daac8d98bc93b8812fb157857c154b773d63539c892913295120",
+      "bytes": 98855
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/leader-dashboard-light-1440x900.png",
+      "sha256": "81ab18cd9d2aa7cb8b952d2239e17bf95228f1a67b150ffd80844f458b2672eb",
+      "bytes": 54346
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/leader-dashboard-light-390x844.png",
+      "sha256": "93baffeaaf7dc1d083b59db5ae30d603ad0612b55a371d7f9d5a9e7f6bdf6d31",
+      "bytes": 52126
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/leader-dashboard-light-768x1024.png",
+      "sha256": "19319c7d885af0fde8449589045a6ff61db0db9a41996c32573dd51bb76937e5",
+      "bytes": 67547
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/leader-receipt-dark-390x844.png",
+      "sha256": "51ce25f9c52cc0e0e284abc205c1656e2d20490f03c1a12018ef5972bd411073",
+      "bytes": 51121
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/leader-receipt-light-1280x720.png",
+      "sha256": "83a210787a6ac6fb88f49621cf7a86f55c1fb5458b47161c3427e38a71cdd334",
+      "bytes": 323958
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/leader-receipt-light-1440x900.png",
+      "sha256": "f3a3005c24852ce43b0b58d59a656d608f1ab38f376f81a9ad6c962d1901ed89",
+      "bytes": 330782
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/leader-receipt-light-390x844.png",
+      "sha256": "89ef3da72a8b72ddec4e0b338cb633f1ad0db47232ef87f06ba7ab0c4d083fe5",
+      "bytes": 50345
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/leader-receipt-light-768x1024.png",
+      "sha256": "75f4f357896ef8665e9c730f9c51f8a8ef1eefb233ee49c75baa1687ee4a59d7",
+      "bytes": 53946
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/leader-sale-dark-390x844.png",
+      "sha256": "5c1273bca989b13abf19bea4126511827a761a295946c0626095b1d8695b0ec7",
+      "bytes": 46768
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/leader-sale-light-1280x720.png",
+      "sha256": "789b08ee68352fc9da0771bb30fd7b99aaf38a5d222ad751cad8938d8f7568b0",
+      "bytes": 319640
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/leader-sale-light-1440x900.png",
+      "sha256": "53d195dec2d35d44d772ad0fe07a06263a8299df8ec8bb533736a1b717c0fe75",
+      "bytes": 326127
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/leader-sale-light-390x844.png",
+      "sha256": "66d2d314b9e37fcb1bf103297078f84440332582a255d5b5d4a3096ba8255c4a",
+      "bytes": 46089
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/leader-sale-light-768x1024.png",
+      "sha256": "dd25eb3c601f04e211b9abebc58c412890e11d525ec539755bd13710d35399a3",
+      "bytes": 48458
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/leader-stock-dark-390x844.png",
+      "sha256": "bd9a773fceed37d0cda524aaa1d08cfb13f604feb52b6e2078fff396b4264dd0",
+      "bytes": 54463
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/leader-stock-light-1280x720.png",
+      "sha256": "93055d6a88af310cd8979c639a3b0df9920a853d7c47ce2a413bd6b6835f350c",
+      "bytes": 101928
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/leader-stock-light-1440x900.png",
+      "sha256": "f2397ee5ce3e6ae1083d81af94c3f6de14d014eeac58c22e9251333fddb5a4d7",
+      "bytes": 111264
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/leader-stock-light-390x844.png",
+      "sha256": "f69366b600bc2ad915a6d711c5f4d52d50fdc0c2c2eb7098e28bcb30dbfc90f4",
+      "bytes": 54146
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/leader-stock-light-768x1024.png",
+      "sha256": "917042e636706ba473bf3b9f59fbe55d540ef58130d10dd486ee3a5a1cfc0b6a",
+      "bytes": 79302
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/leader-users-dark-390x844.png",
+      "sha256": "51ce25f9c52cc0e0e284abc205c1656e2d20490f03c1a12018ef5972bd411073",
+      "bytes": 51121
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/leader-users-light-1280x720.png",
+      "sha256": "83a210787a6ac6fb88f49621cf7a86f55c1fb5458b47161c3427e38a71cdd334",
+      "bytes": 323958
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/leader-users-light-1440x900.png",
+      "sha256": "f3a3005c24852ce43b0b58d59a656d608f1ab38f376f81a9ad6c962d1901ed89",
+      "bytes": 330782
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/leader-users-light-390x844.png",
+      "sha256": "89ef3da72a8b72ddec4e0b338cb633f1ad0db47232ef87f06ba7ab0c4d083fe5",
+      "bytes": 50345
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/leader-users-light-768x1024.png",
+      "sha256": "75f4f357896ef8665e9c730f9c51f8a8ef1eefb233ee49c75baa1687ee4a59d7",
+      "bytes": 53946
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/manager-appearance-system-dark-390x844.png",
+      "sha256": "512c6bde5ee211f05657b41025532748b4d2b331324271680efe23069b7211bf",
+      "bytes": 25758
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/manager-appearance-system-light-390x844.png",
+      "sha256": "bbcdbc387f539b519e243c21ef66ddd5076ec1ad5bba7c581a6c3d6484b48375",
+      "bytes": 25447
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/manager-dashboard-dark-1024x768.png",
+      "sha256": "2df94a6161aa680d91beb7e73d1ece39084ef49773068489a22b96c94314362d",
+      "bytes": 102563
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/manager-dashboard-dark-390x844.png",
+      "sha256": "eb1ec3c08e87500cbfa3f888cdc8ffaaa07a45a4e338cfa44c1b8ccb209cc939",
+      "bytes": 51880
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/manager-dashboard-light-1280x720.png",
+      "sha256": "883762d0ba0e9bdf98442871e90a672532ddc029e4cc495fe9e5e515b336a1b6",
+      "bytes": 106657
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/manager-dashboard-light-1440x900.png",
+      "sha256": "6862d94539e29ee8aaff87827c09e419b802cbe0f32c4388e581cdaed552e8ee",
+      "bytes": 141056
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/manager-dashboard-light-2560x1440.png",
+      "sha256": "d9d5242bce379f83f9960acdaf9d8d0ac8a462932315e02fb764c371dcacad2a",
+      "bytes": 230209
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/manager-dashboard-light-320x640.png",
+      "sha256": "4acdf09fff9aaf3ab97d78f0df7bfce0399529c63d65dd2e7d147dc3d847bea9",
+      "bytes": 34760
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/manager-dashboard-light-390x844.png",
+      "sha256": "637e829ff215b5b943177529282b55e0fce93570417afb5bf18431ec115ed819",
+      "bytes": 51538
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/manager-dashboard-light-768x1024.png",
+      "sha256": "9226bb34498ae55ce4dde6fb2691bdadd7ca0b94a1be7191d55ff56605718553",
+      "bytes": 74614
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/manager-receipt-dark-1024x768.png",
+      "sha256": "6b1a55f2fec023eef976d7abaab5e58e2e31bb1651f88acdbc62c82f670c52da",
+      "bytes": 109951
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/manager-receipt-dark-390x844.png",
+      "sha256": "03007d7210acf051c433562fef625f3348f65c3dcf583d863a375050e43bd5f7",
+      "bytes": 49113
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/manager-receipt-light-1280x720.png",
+      "sha256": "7179acd72b2c057fccb431d4953ef0d1b7db4a0b69bf48dbfe90d728e8af4af6",
+      "bytes": 99047
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/manager-receipt-light-1440x900.png",
+      "sha256": "21f01eca4104212008e907c3a8f56bf1a6fe7611985cda89e5f5335351022f38",
+      "bytes": 133324
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/manager-receipt-light-2560x1440.png",
+      "sha256": "d0849521698f8804379967c4ab7c48e16667c080c802a4a6dde4c84138b7ae01",
+      "bytes": 164959
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/manager-receipt-light-320x640.png",
+      "sha256": "824a867f69bb1367c79b148e65e4a9360d48bba9bd1aaaaf366b8f9c041b3da3",
+      "bytes": 36674
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/manager-receipt-light-390x844.png",
+      "sha256": "15ba814ff943a0b4584aae699e82fc3048e5c2396705f665fad88256d8e9d09d",
+      "bytes": 48895
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/manager-receipt-light-768x1024.png",
+      "sha256": "955ac3f2daeb2959ffd394a0ebfba7a5c1f67e01873fe3f6d5b31e7ee47e6b12",
+      "bytes": 89495
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/manager-sale-dark-1024x768.png",
+      "sha256": "407192573d9d0a7769bf110a3eff345d6683f009ce5619b64709d32e4ca46720",
+      "bytes": 229912
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/manager-sale-dark-390x844.png",
+      "sha256": "5c1273bca989b13abf19bea4126511827a761a295946c0626095b1d8695b0ec7",
+      "bytes": 46768
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/manager-sale-light-1280x720.png",
+      "sha256": "789b08ee68352fc9da0771bb30fd7b99aaf38a5d222ad751cad8938d8f7568b0",
+      "bytes": 319640
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/manager-sale-light-1440x900.png",
+      "sha256": "53d195dec2d35d44d772ad0fe07a06263a8299df8ec8bb533736a1b717c0fe75",
+      "bytes": 326127
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/manager-sale-light-2560x1440.png",
+      "sha256": "32663472030e3b5670e879ea25dc98287f2bad98aa961ec33228bc24e1055f82",
+      "bytes": 334624
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/manager-sale-light-320x640.png",
+      "sha256": "0b1f673037f5fc2cc78ce00008781f2d96d7c7688dd1b15704e6eff063282a24",
+      "bytes": 42496
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/manager-sale-light-390x844.png",
+      "sha256": "66d2d314b9e37fcb1bf103297078f84440332582a255d5b5d4a3096ba8255c4a",
+      "bytes": 46089
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/manager-sale-light-768x1024.png",
+      "sha256": "dd25eb3c601f04e211b9abebc58c412890e11d525ec539755bd13710d35399a3",
+      "bytes": 48458
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/manager-stock-dark-1024x768.png",
+      "sha256": "b1c9b28e9b5dd3168912c7057da4c2135440e306235a4455685a80ec126623a7",
+      "bytes": 98387
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/manager-stock-dark-390x844.png",
+      "sha256": "bd9a773fceed37d0cda524aaa1d08cfb13f604feb52b6e2078fff396b4264dd0",
+      "bytes": 54463
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/manager-stock-light-1280x720.png",
+      "sha256": "2d3b069713b543e8f4c3544e3d59cba6d0de8a8ab22e27e87e29a4126a038223",
+      "bytes": 101507
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/manager-stock-light-1440x900.png",
+      "sha256": "feb8d2730b5ac172ec6d625b917adeab9194ff26c58c6f3b5a7a382ac1b3b2df",
+      "bytes": 111299
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/manager-stock-light-2560x1440.png",
+      "sha256": "e7136ba75cd23736e6bde0e69721e91413891c529b00c31e6d23e73140818061",
+      "bytes": 126579
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/manager-stock-light-320x640.png",
+      "sha256": "481494bfcc6b5af6a046e11638ecef0ce2876a7633f25953ce2d8ad857857fef",
+      "bytes": 33810
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/manager-stock-light-390x844.png",
+      "sha256": "f69366b600bc2ad915a6d711c5f4d52d50fdc0c2c2eb7098e28bcb30dbfc90f4",
+      "bytes": 54146
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/manager-stock-light-768x1024.png",
+      "sha256": "16956aaef8898e2dd26eb0d7f258ab0921fd404b0e045b2a2fba8ba4d244346b",
+      "bytes": 79292
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/manager-users-dark-1024x768.png",
+      "sha256": "189a04f3af25cdedcc156c41b9c3fe8894ac73c740656536a6d86fc4c18ce5a3",
+      "bytes": 102839
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/manager-users-dark-390x844.png",
+      "sha256": "5ad7462cad017df9c78dcdd52f8aa3f21edbea6f724dfb079adf3ea2dc7ad194",
+      "bytes": 53912
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/manager-users-light-1280x720.png",
+      "sha256": "596a435243753a0cb6e3d496864235e4012cc5cb393e4d5364359bb53e9fdf44",
+      "bytes": 98622
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/manager-users-light-1440x900.png",
+      "sha256": "8efa6614e668753ba0e6a3d2d3d6021ba8488825924f22c0c0341ff1be1d8c71",
+      "bytes": 113625
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/manager-users-light-2560x1440.png",
+      "sha256": "efcaced0fa0479f892fce2182a965ece655c1cb69f28794623410884275371c7",
+      "bytes": 146577
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/manager-users-light-320x640.png",
+      "sha256": "e46a8585f3c025589b44157cc3c2efdca6694788066b3d71a6d9c7c9389dfa3a",
+      "bytes": 33853
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/manager-users-light-390x844.png",
+      "sha256": "222b244fd0e616e04c313d1413aea6be163e7fb1c0f0aebd0ea0901f0567b43d",
+      "bytes": 53662
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/manager-users-light-768x1024.png",
+      "sha256": "82b36b12590261c2a5826c9a67b21f16caa9d744cc1677b7067cca90972568a8",
+      "bytes": 70554
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/restricted-dashboard-dark-390x844.png",
+      "sha256": "bab1e49ec7b13de3ff94243c8859636b91ff2f9efec0f1eef8cfd00dca175ce2",
+      "bytes": 31500
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/restricted-dashboard-light-1280x720.png",
+      "sha256": "dc91847b59fa762fd27251bd641d73fc3e433a1f59cc6b57c57c09096459e28e",
+      "bytes": 51740
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/restricted-dashboard-light-1440x900.png",
+      "sha256": "318549e73a07799f12eed5f9440cd1235e33877a370437b3b7f552ad3840d880",
+      "bytes": 54414
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/restricted-dashboard-light-390x844.png",
+      "sha256": "2f9b82fab59247bb5af19263f7c9e752f9a71c12061fb95e5ef247d3fe702756",
+      "bytes": 31104
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/restricted-dashboard-light-768x1024.png",
+      "sha256": "65145966088618c4c36846a2e4a7a73a9004b70cd83b732634747105c8737101",
+      "bytes": 34246
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/restricted-receipt-dark-390x844.png",
+      "sha256": "51ce25f9c52cc0e0e284abc205c1656e2d20490f03c1a12018ef5972bd411073",
+      "bytes": 51121
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/restricted-receipt-light-1280x720.png",
+      "sha256": "83a210787a6ac6fb88f49621cf7a86f55c1fb5458b47161c3427e38a71cdd334",
+      "bytes": 323958
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/restricted-receipt-light-1440x900.png",
+      "sha256": "f3a3005c24852ce43b0b58d59a656d608f1ab38f376f81a9ad6c962d1901ed89",
+      "bytes": 330782
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/restricted-receipt-light-390x844.png",
+      "sha256": "89ef3da72a8b72ddec4e0b338cb633f1ad0db47232ef87f06ba7ab0c4d083fe5",
+      "bytes": 50345
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/restricted-receipt-light-768x1024.png",
+      "sha256": "75f4f357896ef8665e9c730f9c51f8a8ef1eefb233ee49c75baa1687ee4a59d7",
+      "bytes": 53946
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/restricted-sale-dark-390x844.png",
+      "sha256": "5c1273bca989b13abf19bea4126511827a761a295946c0626095b1d8695b0ec7",
+      "bytes": 46768
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/restricted-sale-light-1280x720.png",
+      "sha256": "789b08ee68352fc9da0771bb30fd7b99aaf38a5d222ad751cad8938d8f7568b0",
+      "bytes": 319640
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/restricted-sale-light-1440x900.png",
+      "sha256": "53d195dec2d35d44d772ad0fe07a06263a8299df8ec8bb533736a1b717c0fe75",
+      "bytes": 326127
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/restricted-sale-light-390x844.png",
+      "sha256": "66d2d314b9e37fcb1bf103297078f84440332582a255d5b5d4a3096ba8255c4a",
+      "bytes": 46089
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/restricted-sale-light-768x1024.png",
+      "sha256": "dd25eb3c601f04e211b9abebc58c412890e11d525ec539755bd13710d35399a3",
+      "bytes": 48458
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/restricted-stock-dark-390x844.png",
+      "sha256": "51ce25f9c52cc0e0e284abc205c1656e2d20490f03c1a12018ef5972bd411073",
+      "bytes": 51121
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/restricted-stock-light-1280x720.png",
+      "sha256": "83a210787a6ac6fb88f49621cf7a86f55c1fb5458b47161c3427e38a71cdd334",
+      "bytes": 323958
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/restricted-stock-light-1440x900.png",
+      "sha256": "f3a3005c24852ce43b0b58d59a656d608f1ab38f376f81a9ad6c962d1901ed89",
+      "bytes": 330782
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/restricted-stock-light-390x844.png",
+      "sha256": "89ef3da72a8b72ddec4e0b338cb633f1ad0db47232ef87f06ba7ab0c4d083fe5",
+      "bytes": 50345
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/restricted-stock-light-768x1024.png",
+      "sha256": "75f4f357896ef8665e9c730f9c51f8a8ef1eefb233ee49c75baa1687ee4a59d7",
+      "bytes": 53946
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/restricted-users-dark-390x844.png",
+      "sha256": "51ce25f9c52cc0e0e284abc205c1656e2d20490f03c1a12018ef5972bd411073",
+      "bytes": 51121
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/restricted-users-light-1280x720.png",
+      "sha256": "83a210787a6ac6fb88f49621cf7a86f55c1fb5458b47161c3427e38a71cdd334",
+      "bytes": 323958
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/restricted-users-light-1440x900.png",
+      "sha256": "f3a3005c24852ce43b0b58d59a656d608f1ab38f376f81a9ad6c962d1901ed89",
+      "bytes": 330782
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/restricted-users-light-390x844.png",
+      "sha256": "89ef3da72a8b72ddec4e0b338cb633f1ad0db47232ef87f06ba7ab0c4d083fe5",
+      "bytes": 50345
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/restricted-users-light-768x1024.png",
+      "sha256": "75f4f357896ef8665e9c730f9c51f8a8ef1eefb233ee49c75baa1687ee4a59d7",
+      "bytes": 53946
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/screens.json",
+      "sha256": "67ab7816bc610cb8e2d9311900adf33ae1d6c5cc17cf608c1f7f658b51d6fd7e",
+      "bytes": 136647
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/staff-dashboard-dark-390x844.png",
+      "sha256": "e8fad5229e656f7abcca4f9f4e3d39f1b82254dab0360b72f5e3b89e4013bf56",
+      "bytes": 31841
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/staff-dashboard-light-1280x720.png",
+      "sha256": "1b48738743c69c5872db1642ee6281a05f8d3a3ed1dd1c7f5d5f72a5e7db5ac6",
+      "bytes": 65620
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/staff-dashboard-light-1440x900.png",
+      "sha256": "1a86d694b25c697e75bba77e9943cf39f352fdb4372044deec030a87f83b3075",
+      "bytes": 76115
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/staff-dashboard-light-390x844.png",
+      "sha256": "62f5a278edafc3efc34d3cbffbe435244fe5fa384b5f58649c4e49c2a2e4d0c2",
+      "bytes": 31429
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/staff-dashboard-light-768x1024.png",
+      "sha256": "7965ba32084fb285e528e51c517efa3fda2babde4e5611e1abcfd7342d5a27f4",
+      "bytes": 34583
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/staff-receipt-dark-390x844.png",
+      "sha256": "51ce25f9c52cc0e0e284abc205c1656e2d20490f03c1a12018ef5972bd411073",
+      "bytes": 51121
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/staff-receipt-light-1280x720.png",
+      "sha256": "83a210787a6ac6fb88f49621cf7a86f55c1fb5458b47161c3427e38a71cdd334",
+      "bytes": 323958
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/staff-receipt-light-1440x900.png",
+      "sha256": "f3a3005c24852ce43b0b58d59a656d608f1ab38f376f81a9ad6c962d1901ed89",
+      "bytes": 330782
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/staff-receipt-light-390x844.png",
+      "sha256": "89ef3da72a8b72ddec4e0b338cb633f1ad0db47232ef87f06ba7ab0c4d083fe5",
+      "bytes": 50345
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/staff-receipt-light-768x1024.png",
+      "sha256": "75f4f357896ef8665e9c730f9c51f8a8ef1eefb233ee49c75baa1687ee4a59d7",
+      "bytes": 53946
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/staff-sale-dark-390x844.png",
+      "sha256": "5c1273bca989b13abf19bea4126511827a761a295946c0626095b1d8695b0ec7",
+      "bytes": 46768
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/staff-sale-light-1280x720.png",
+      "sha256": "789b08ee68352fc9da0771bb30fd7b99aaf38a5d222ad751cad8938d8f7568b0",
+      "bytes": 319640
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/staff-sale-light-1440x900.png",
+      "sha256": "53d195dec2d35d44d772ad0fe07a06263a8299df8ec8bb533736a1b717c0fe75",
+      "bytes": 326127
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/staff-sale-light-390x844.png",
+      "sha256": "66d2d314b9e37fcb1bf103297078f84440332582a255d5b5d4a3096ba8255c4a",
+      "bytes": 46089
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/staff-sale-light-768x1024.png",
+      "sha256": "dd25eb3c601f04e211b9abebc58c412890e11d525ec539755bd13710d35399a3",
+      "bytes": 48458
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/staff-stock-dark-390x844.png",
+      "sha256": "bd9a773fceed37d0cda524aaa1d08cfb13f604feb52b6e2078fff396b4264dd0",
+      "bytes": 54463
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/staff-stock-light-1280x720.png",
+      "sha256": "8416431361e85d5c5e411d7baeee2b0553d147658247d420cef4a1fe4007927b",
+      "bytes": 102127
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/staff-stock-light-1440x900.png",
+      "sha256": "2e89742fc53288ab7c3090e6af412022cf98b1e86660de37c396a06c5ed8b1ad",
+      "bytes": 110828
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/staff-stock-light-390x844.png",
+      "sha256": "f69366b600bc2ad915a6d711c5f4d52d50fdc0c2c2eb7098e28bcb30dbfc90f4",
+      "bytes": 54146
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/staff-stock-light-768x1024.png",
+      "sha256": "917042e636706ba473bf3b9f59fbe55d540ef58130d10dd486ee3a5a1cfc0b6a",
+      "bytes": 79302
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/staff-users-dark-390x844.png",
+      "sha256": "51ce25f9c52cc0e0e284abc205c1656e2d20490f03c1a12018ef5972bd411073",
+      "bytes": 51121
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/staff-users-light-1280x720.png",
+      "sha256": "83a210787a6ac6fb88f49621cf7a86f55c1fb5458b47161c3427e38a71cdd334",
+      "bytes": 323958
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/staff-users-light-1440x900.png",
+      "sha256": "f3a3005c24852ce43b0b58d59a656d608f1ab38f376f81a9ad6c962d1901ed89",
+      "bytes": 330782
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/staff-users-light-390x844.png",
+      "sha256": "89ef3da72a8b72ddec4e0b338cb633f1ad0db47232ef87f06ba7ab0c4d083fe5",
+      "bytes": 50345
+    },
+    {
+      "path": "docs/evidence/assets/crm-ui-rw-office-foundation-20261204/staff-users-light-768x1024.png",
+      "sha256": "75f4f357896ef8665e9c730f9c51f8a8ef1eefb233ee49c75baa1687ee4a59d7",
+      "bytes": 53946
+    }
+  ]
+}

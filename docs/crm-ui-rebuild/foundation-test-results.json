@@ -1,0 +1,361 @@
+{
+  "scope": "Per-stage results; baseline/final reuse test IDs, never sum attempts as unique coverage. Further pilots excluded.",
+  "runs": [
+    {
+      "label": "rw-baseline-20261204",
+      "junit_sha256": "ea28014b459757889994ae3d82062940c4b1e22b584955a4cc36270cb1ca8fe2",
+      "cases": [
+        {
+          "id": "Tests\\Browser\\Design\\FinalUiReviewTest::test_final_roles_viewports_keyboard_and_system_appearance",
+          "assertions": 380,
+          "seconds": 65.942272,
+          "status": "passed"
+        }
+      ],
+      "tests": 1,
+      "assertions": 380
+    },
+    {
+      "label": "rw-stock-office-final",
+      "junit_sha256": "f3a0754b118a6c719752dfb79bf585a866d6a9614f34bd4e25f9c2d4829aa116",
+      "cases": [
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\StockOfficeUiTest::test_office_groups_lots_by_product_and_site_then_discloses_lots_without_operating_context_or_writes",
+          "assertions": 29,
+          "seconds": 13.887073,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\StockOfficeUiTest::test_search_and_condition_are_shareable_and_invalid_search_is_retained_until_cleared",
+          "assertions": 13,
+          "seconds": 0.135946,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\StockOfficeUiTest::test_historical_detail_uses_the_same_local_time_and_condition_filters_as_the_product_total",
+          "assertions": 15,
+          "seconds": 0.146257,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\StockOfficeUiTest::test_detail_cannot_select_an_unassigned_site_or_escape_the_local_filter_and_revocation_is_rechecked",
+          "assertions": 9,
+          "seconds": 0.242272,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\StockOfficeUiTest::test_detail_lot_pagination_keeps_the_full_product_total_and_resets_when_filters_change",
+          "assertions": 7,
+          "seconds": 0.210552,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\StockOfficeUiTest::test_disabled_pilot_keeps_the_legacy_per_lot_view_and_movement_tab",
+          "assertions": 6,
+          "seconds": 0.106471,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\ProductStockQueryTest::test_all_lots_are_summed_before_group_pagination_and_detail_keeps_the_lots",
+          "assertions": 13,
+          "seconds": 0.136653,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\ProductStockQueryTest::test_group_keys_separate_sites_and_product_ids_even_when_product_names_match",
+          "assertions": 5,
+          "seconds": 0.078082,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\ProductStockQueryTest::test_sellable_hold_and_total_stay_exact_and_transit_is_not_on_site_stock",
+          "assertions": 8,
+          "seconds": 0.105232,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\ProductStockQueryTest::test_historical_groups_use_posted_ledger_time_not_current_balances_and_exclude_transit",
+          "assertions": 7,
+          "seconds": 0.088781,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\ProductStockQueryTest::test_group_rows_count_and_summary_share_one_snapshot_when_balance_changes",
+          "assertions": 5,
+          "seconds": 0.068352,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\ProductStockQueryTest::test_filters_apply_before_group_count_and_summary_without_lot_or_cost_metadata",
+          "assertions": 15,
+          "seconds": 0.079992,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\ProductStockQueryTest::test_every_site_is_authorized_before_reading_or_summing_and_empty_scope_is_forbidden",
+          "assertions": 4,
+          "seconds": 0.092101,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\UiTest::test_zero_opening_saves_draft_then_requires_explicit_separate_post_confirmation",
+          "assertions": 9,
+          "seconds": 0.256036,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\UiTest::test_draft_edit_uses_product_labels_and_derives_fifo_flag_without_sending_server_fields",
+          "assertions": 8,
+          "seconds": 0.178488,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\UiTest::test_stale_version_keeps_form_and_request_key_for_review_without_auto_posting",
+          "assertions": 4,
+          "seconds": 0.159593,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\UiTest::test_shared_lot_picker_uses_codes_and_products_from_all_authorized_origins_without_prices",
+          "assertions": 10,
+          "seconds": 0.215523,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\UiTest::test_hidden_price_or_due_date_draft_cannot_be_opened_for_edit_and_no_price_is_in_html",
+          "assertions": 4,
+          "seconds": 0.132971,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\UiTest::test_stock_ui_local_time_validation_retains_invalid_and_future_filter_values",
+          "assertions": 6,
+          "seconds": 0.17203,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\UiTest::test_market_only_account_reads_the_limited_crm_projection_and_revocation_applies_on_refresh",
+          "assertions": 11,
+          "seconds": 0.158179,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\AuthorizedReadSitesTest::test_inventory_lists_ignore_operating_context_and_filter_authorized_history_without_writes",
+          "assertions": 42,
+          "seconds": 0.660183,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\AuthorizedReadSitesTest::test_each_explicit_unassigned_inventory_filter_is_forbidden_and_grants_are_rechecked",
+          "assertions": 7,
+          "seconds": 0.321223,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\AuthorizedReadSitesTest::test_stock_pagination_spans_the_authorized_union_and_resets_when_filter_changes",
+          "assertions": 3,
+          "seconds": 0.396375,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\AuthorizedReadSitesTest::test_count_read_filter_never_retargets_the_prepared_write",
+          "assertions": 4,
+          "seconds": 0.243605,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\ApiTest::test_save_update_read_and_post_are_separate_idempotent_api_commands",
+          "assertions": 17,
+          "seconds": 0.148383,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\ApiTest::test_zero_opening_requires_explicit_count_confirmation_and_has_no_zero_movements",
+          "assertions": 8,
+          "seconds": 0.128585,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\ApiTest::test_drafts_are_private_to_opening_management_but_posted_documents_allow_site_stock_readers",
+          "assertions": 10,
+          "seconds": 0.152619,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\ApiTest::test_costs_and_supplier_fields_are_whitelisted_per_site_on_every_detail_projection",
+          "assertions": 19,
+          "seconds": 0.16732,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\ApiTest::test_market_permission_only_returns_product_and_site_quantities_without_lot_or_source_access",
+          "assertions": 12,
+          "seconds": 0.133688,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\ApiTest::test_as_of_uses_utc_event_posted_time_not_opening_date_or_todays_balance",
+          "assertions": 11,
+          "seconds": 0.136301,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\ApiTest::test_report_rows_and_count_share_snapshot_when_current_balance_changes_between_queries",
+          "assertions": 6,
+          "seconds": 0.133092,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\ApiTest::test_availability_preserves_large_decimal_strings_and_splits_hold_from_sellable",
+          "assertions": 3,
+          "seconds": 0.123884,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\ApiTest::test_invalid_times_ranges_and_key_transport_return_422_and_device_revocation_returns_401",
+          "assertions": 8,
+          "seconds": 0.103906,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\ApiTest::test_shared_draft_never_reveals_metadata_from_an_unassigned_origin_even_with_destination_cost_permission",
+          "assertions": 6,
+          "seconds": 0.145664,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\TransitQueriesTest::test_site_history_does_not_cancel_dispatch_with_transit_and_market_conserves_site_plus_transit_in_current_and_as_of_reads",
+          "assertions": 31,
+          "seconds": 0.211629,
+          "status": "passed"
+        }
+      ],
+      "tests": 35,
+      "assertions": 375
+    },
+    {
+      "label": "rw-office-presentation-final",
+      "junit_sha256": "a52e281c986898fe845e2222277f848fa56df5d3c7d71e42f16249100ad53223",
+      "cases": [
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\OfficePresentationTest::test_native_field_primitives_keep_wire_hooks_and_merge_error_associations",
+          "assertions": 25,
+          "seconds": 15.517396,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\OfficePresentationTest::test_server_rollout_switches_the_stock_view_and_exactly_one_presentation_bundle",
+          "assertions": 11,
+          "seconds": 0.309333,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\OfficePresentationTest::test_navigation_only_renders_granted_office_destinations_without_global_site_selection",
+          "assertions": 11,
+          "seconds": 0.123367,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Feature\\Core\\Inventory\\OfficePresentationTest::test_boundary_patterns_cover_named_dynamic_routes_and_ignore_unenabled_modules",
+          "assertions": 5,
+          "seconds": 0.062197,
+          "status": "passed"
+        }
+      ],
+      "tests": 4,
+      "assertions": 52
+    },
+    {
+      "label": "rw-office-foundation-final",
+      "junit_sha256": "3ef369e96c1d8b069d07cc7683ecdcdacfe2f37b7e2f3dc281fca898e185ed91",
+      "cases": [
+        {
+          "id": "Tests\\Browser\\Design\\OfficeStockTest::test_grouped_stock_details_filters_keyboard_themes_and_presentation_boundary",
+          "assertions": 37,
+          "seconds": 30.809292,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Browser\\Design\\FinalUiReviewTest::test_final_roles_viewports_keyboard_and_system_appearance",
+          "assertions": 31,
+          "seconds": 6.65999,
+          "status": "failed"
+        }
+      ],
+      "tests": 2,
+      "assertions": 68
+    },
+    {
+      "label": "rw-office-foundation-progress-fixed",
+      "junit_sha256": "fdd0c12e348c557c108b45d4219189809b43b78ac89bcbfe68b2fd8eba21c732",
+      "cases": [
+        {
+          "id": "Tests\\Browser\\Design\\FinalUiReviewTest::test_final_roles_viewports_keyboard_and_system_appearance",
+          "assertions": 380,
+          "seconds": 68.726407,
+          "status": "passed"
+        }
+      ],
+      "tests": 1,
+      "assertions": 380
+    },
+    {
+      "label": "rw-office-guards",
+      "junit_sha256": "013e9e06e27072a7a308524d25f888310b9f93da33ef300a704aa9ff4a990714",
+      "cases": [
+        {
+          "id": "Tests\\Feature\\Core\\Sales\\OfficeSnapshotTest::test_signed_preexisting_field_components_are_denied_during_hydration_before_any_method_runs",
+          "assertions": 8,
+          "seconds": 15.811818,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\CashClose\\OfficeChannelTest::test_field_financial_forms_are_forbidden_before_resource_lookup_even_for_a_manager",
+          "assertions": 29,
+          "seconds": 0.46006,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\CashClose\\OfficeChannelTest::test_source_and_session_history_remain_readable_but_cannot_review_or_post_field_commands",
+          "assertions": 10,
+          "seconds": 1.671215,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\CashClose\\OfficeChannelTest::test_cash_count_approval_and_return_remain_office_actions_and_do_not_post_cash",
+          "assertions": 10,
+          "seconds": 2.054799,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\CashClose\\OfficeChannelTest::test_preexisting_signed_count_form_snapshots_cannot_resume_field_decisions",
+          "assertions": 6,
+          "seconds": 0.771473,
+          "status": "passed"
+        },
+        {
+          "id": "Tests\\Feature\\Payments\\CashClose\\OfficeChannelTest::test_preexisting_signed_handover_snapshots_cannot_resume_receipt_or_release",
+          "assertions": 6,
+          "seconds": 1.511803,
+          "status": "passed"
+        }
+      ],
+      "tests": 6,
+      "assertions": 69
+    },
+    {
+      "label": "rw-office-stock-history-final",
+      "junit_sha256": "1c1e0b6bc82f325ef1bb831b2eeb3d30bc087d5621ea5446de996e0112b8166d",
+      "cases": [
+        {
+          "id": "Tests\\Browser\\Design\\OfficeStockTest::test_grouped_stock_details_filters_keyboard_themes_and_presentation_boundary",
+          "assertions": 41,
+          "seconds": 27.113599,
+          "status": "passed"
+        }
+      ],
+      "tests": 1,
+      "assertions": 41
+    }
+  ]
+}

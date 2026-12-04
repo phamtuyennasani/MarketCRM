@@ -1,0 +1,4 @@
+{"pid":50535,"at_utc":"2026-12-04T07:56:48.774542Z","event":"run.started","test_id":null,"status":"RUNNING"}
+{"pid":50535,"at_utc":"2026-12-04T07:56:48.883765Z","event":"test.started","test_id":"Tests\\Browser\\Payments\\SettlementCorrectionsTest::test_native_lost_create_response_keeps_exact_request_and_stale_preview_preserves_factual_inputs","status":"RUNNING"}
+{"pid":50535,"at_utc":"2026-12-04T07:57:12.683076Z","event":"test.finished","test_id":"Tests\\Browser\\Payments\\SettlementCorrectionsTest::test_native_lost_create_response_keeps_exact_request_and_stale_preview_preserves_factual_inputs","status":"PASSED"}
+{"pid":50535,"at_utc":"2026-12-04T07:57:12.739992Z","event":"run.finished","test_id":null,"status":"FINISHED"}

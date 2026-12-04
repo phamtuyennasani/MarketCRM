@@ -1,0 +1,33 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: brand · states: operational · v2.0.0 */
+/* Hallmark · pre-emit critique: restrained working UI; shared entry supplies tokens and interaction states. */
+.office-sidebar { width: var(--office-sidebar); background: var(--office-surface); border-right: 1px solid var(--office-rule); padding: var(--space-step) var(--space-md); gap: var(--space-lg); }
+.office-sidebar-header { padding: var(--space-2xs) var(--space-2xs) var(--space-step); border-bottom: 1px solid var(--office-rule); }
+.office-brand { display: flex; align-items: center; gap: var(--space-sm); text-decoration: none; font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.025em; }
+.office-brand small { display: block; margin-top: 2px; font-size: 0.75rem; font-weight: 400; letter-spacing: normal; color: var(--office-muted); }
+.office-brand-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--office-radius-control); background: var(--office-accent); color: var(--office-on-accent); }
+.office-brand-mark svg { width: 22px; height: 22px; }
+.office-navigation { display: grid; gap: var(--space-xs); overflow-y: auto; flex: 1; align-content: start; }
+.office-nav-group > summary { display: flex; align-items: center; gap: var(--space-sm); min-height: 44px; padding: var(--space-xs) var(--space-sm); font-size: 0.875rem; font-weight: 500; cursor: pointer; list-style: none; color: var(--office-ink-secondary); border-radius: var(--office-radius-control); }
+.office-nav-group > summary::-webkit-details-marker { display: none; }
+.office-nav-group > summary:hover { background: var(--office-surface-subtle); }
+.office-nav-group > summary > svg { width: 18px; height: 18px; flex-shrink: 0; }
+.office-nav-group > summary > .office-nav-chevron { width: 14px; height: 14px; margin-left: auto; transition: transform var(--office-duration) ease; }
+.office-nav-group[open] > summary > .office-nav-chevron { transform: rotate(180deg); }
+.office-nav-items { display: grid; gap: 2px; margin: var(--space-2xs) 0 var(--space-xs) var(--space-md); padding-left: var(--space-xs); border-left: 1px solid var(--office-rule); }
+.office-sidebar [data-flux-sidebar-item] { min-height: 38px; padding: var(--space-xs) var(--space-sm); border-radius: var(--office-radius-control); font-size: 0.875rem; font-weight: 400; color: var(--office-ink-secondary); text-decoration: none; }
+.office-sidebar [data-flux-sidebar-item]:hover { background: var(--office-surface-subtle); color: var(--office-ink); }
+.office-sidebar [data-flux-sidebar-item][data-current] { color: var(--office-accent); background: var(--office-accent-soft); font-weight: 500; }
+.office-sidebar [data-flux-sidebar-item][data-crm-navigation-pending] { background: var(--office-surface-hover); outline: 1px solid var(--office-accent); outline-offset: -1px; }
+.office-sidebar-utility { display: grid; gap: var(--space-sm); margin-top: auto; padding-top: var(--space-md); border-top: 1px solid var(--office-rule); }
+.office-account-identity { display: grid; gap: var(--space-2xs); padding: var(--space-xs); font-size: 0.875rem; }
+.office-account-identity span { color: var(--office-muted); }
+.office-main { min-width: 0; padding: var(--space-offset) var(--office-gutter); background: var(--office-canvas); }
+.office-main:focus { outline: none; }
+.office-main-inner { width: 100%; max-width: var(--office-container); margin-inline: auto; }
+.office-skip-link { position: fixed; top: -100px; left: 16px; z-index: var(--z-toast); padding: var(--space-sm) var(--space-md); border-radius: var(--office-radius-control); background: var(--office-accent); color: var(--office-on-accent); }
+.office-skip-link:focus-visible { top: 12px; }
+.office-mobile-header { min-width: 0; padding: var(--space-xs) var(--space-md); border-bottom: 1px solid var(--office-rule); background: var(--office-surface); }
+.office-mobile-brand { font-weight: 600; text-decoration: none; }
+@media (max-width: 63.999rem) { .office-main { padding-block: var(--space-lg); } }
+@media (pointer: coarse) { .office-sidebar [data-flux-sidebar-item] { min-height: 44px; } }
+.office-sidebar [data-flux-sidebar-item] [data-content] { white-space: normal; overflow: visible; text-overflow: clip; }

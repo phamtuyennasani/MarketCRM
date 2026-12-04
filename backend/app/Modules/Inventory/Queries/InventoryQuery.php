@@ -51,6 +51,47 @@ final class InventoryQuery
     }
 
     /**
+     * Office projection: one row per product at a site, independent of lot count.
+     *
+     * The grouping happens inside SQL before pagination. The unpaginated summary,
+     * group count and displayed rows are read in the same report snapshot. Keep
+     * balancesForSites() as the lot-level API/detail projection.
+     *
+     * @param  list<string>  $siteIds
+     * @param  array<string, mixed>  $filters
+     * @return array<string, mixed>
+     */
+    public function productBalancesForSites(User $actor, array $siteIds, array $filters, PageParameters $page): array
+    {
+        $this->authorizeSites($actor, $siteIds);
+
+        return $this->snapshot->run(function (Connection $db) use ($siteIds, $filters, $page): array {
+            $grouped = $this->productBalanceBuilder($db, $filters, $siteIds);
+            $summary = $db->query()->fromSub(clone $grouped, 'products_at_sites')
+                ->selectRaw('COALESCE(SUM(qty), 0) AS qty, COALESCE(SUM(sellable_qty), 0) AS sellable_qty, COALESCE(SUM(hold_qty), 0) AS hold_qty')->first();
+            $rows = $grouped->orderBy('products.code')->orderBy('products.id')->orderBy('balances.site_id')
+                ->paginate($page->perPage, ['*'], 'page', $page->page);
+
+            return [
+                'data' => $rows->getCollection()->map(fn (stdClass $row): array => [
+                    'site_id' => $row->site_id,
+                    'product' => ['id' => $row->id, 'code' => $row->code, 'name' => $row->name],
+                    'qty' => self::quantity($row->qty),
+                    'sellable_qty' => self::quantity($row->sellable_qty),
+                    'hold_qty' => self::quantity($row->hold_qty),
+                    'updated_at' => self::timestamp($row->updated_at),
+                ])->all(),
+                'total' => $rows->total(),
+                'summary' => [
+                    'qty' => self::quantity($summary->qty ?? '0'),
+                    'sellable_qty' => self::quantity($summary->sellable_qty ?? '0'),
+                    'hold_qty' => self::quantity($summary->hold_qty ?? '0'),
+                ],
+            ];
+        });
+    }
+
+    /**
      * @param  array<string, mixed>  $filters
      * @return array<string, mixed>
      */
@@ -197,6 +238,23 @@ final class InventoryQuery
         return $db->table('stock_balances as balances')->join('stock_locations as locations', 'locations.id', '=', 'balances.location_id')->join('lots', 'lots.id', '=', 'balances.lot_id')->where('locations.type', 'SITE')->whereIn('locations.site_id', $siteIds)
             ->when($filters['product_id'] ?? null, fn ($query, $id) => $query->where('lots.product_id', $id))->when($filters['lot_id'] ?? null, fn ($query, $id) => $query->where('balances.lot_id', $id))->when($filters['condition'] ?? null, fn ($query, $condition) => $query->where('balances.condition', $condition))
             ->select(['locations.site_id', 'balances.location_id', 'balances.lot_id', 'balances.condition', 'balances.qty', 'balances.updated_at']);
+    }
+
+    /**
+     * @param  array<string, mixed>  $filters
+     * @param  list<string>  $siteIds
+     */
+    private function productBalanceBuilder(Connection $db, array $filters, array $siteIds): Builder
+    {
+        $search = trim((string) ($filters['search'] ?? ''));
+
+        return $db->query()->fromSub($this->balanceBuilder($db, $filters, $siteIds), 'balances')
+            ->join('lots', 'lots.id', '=', 'balances.lot_id')->join('products', 'products.id', '=', 'lots.product_id')
+            ->when($search !== '', fn (Builder $query): Builder => $query->where(fn (Builder $query): Builder => $query
+                ->whereRaw('CONVERT(products.code USING utf8mb4) LIKE ?', ['%'.$search.'%'])->orWhere('products.name', 'like', '%'.$search.'%')))
+            ->select(['balances.site_id', 'products.id', 'products.code', 'products.name'])
+            ->selectRaw("SUM(balances.qty) AS qty, SUM(CASE WHEN balances.`condition` = 'SELLABLE' THEN balances.qty ELSE 0 END) AS sellable_qty, SUM(CASE WHEN balances.`condition` = 'HOLD' THEN balances.qty ELSE 0 END) AS hold_qty, MAX(balances.updated_at) AS updated_at")
+            ->groupBy('balances.site_id', 'products.id', 'products.code', 'products.name');
     }
 
     /** @param array<string, mixed> $filters

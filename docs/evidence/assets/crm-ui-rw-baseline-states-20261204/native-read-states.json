@@ -1,0 +1,133 @@
+{
+    "schema_version": 1,
+    "captured_at_utc": "2026-12-04T07:56:30+00:00",
+    "test": "Tests\\Browser\\Design\\OfficeBaselineStatesTest::test_legacy_stock_empty_error_and_dashboard_deferred_states_are_native",
+    "role": "manager",
+    "fixture": "SalesBrowserTestCase real domain opening stock and shift; one authorized site, two SELLABLE lots, 38 kg; no browser field commands.",
+    "source_provenance": {
+        "head": "494efc93a1f73e3052f64e2b13fdd1d4dd8f3472",
+        "working_tree_status": "M .gitignore\n M PLAN_KY_THUAT_CRM_FLUTTER.md\n M PLAN_VIET_LAI_GIAO_DIEN_CRM.md\n M backend/app/Livewire/Inventory/Counts/Index.php\n M backend/app/Livewire/Inventory/Counts/Show.php\n M backend/app/Livewire/Inventory/Stock/Index.php\n M backend/app/Livewire/PaymentReceipts/Show.php\n M backend/app/Livewire/Purchasing/Plans/Form.php\n M backend/app/Livewire/Purchasing/Plans/Index.php\n M backend/app/Livewire/Purchasing/Plans/Show.php\n M backend/app/Modules/Inventory/Queries/InventoryQuery.php\n M backend/resources/js/app.js\n M backend/resources/views/layouts/app.blade.php\n M backend/resources/views/partials/head.blade.php\n M backend/tests/Browser/Design/FinalUiReviewTest.php\n M backend/vite.config.js\n M docs/implementation-progress.md\n?? DESIGN.md\n?? backend/app/Support/Crm/OfficeNavigation.php\n?? backend/app/Support/Crm/Presentation.php\n?? backend/config/crm_ui.php\n?? backend/resources/css/office.css\n?? backend/resources/css/office/\n?? backend/resources/js/office.js\n?? backend/resources/js/presentation-boundary.js\n?? backend/resources/views/components/office/\n?? backend/resources/views/layouts/office.blade.php\n?? backend/resources/views/livewire/office/\n?? backend/tests/Browser/Design/OfficeBaselineStatesTest.php\n?? backend/tests/Browser/Design/OfficeStockTest.php\n?? backend/tests/Feature/Core/Inventory/OfficePresentationTest.php\n?? backend/tests/Feature/Core/Inventory/ProductStockQueryTest.php\n?? backend/tests/Feature/Core/Inventory/StockOfficeUiTest.php\n?? backend/tests/Feature/Core/Purchasing/OfficePlansUiTest.php\n?? backend/tests/Feature/Core/StockCounts/OfficeStockCountsUiTest.php\n?? backend/tests/Feature/Payments/Checkout/OfficeReceiptPresentationTest.php\n?? docs/crm-ui-rebuild/baselines/\n?? docs/crm-ui-rebuild/foundation-source-contract-review.md\n?? docs/crm-ui-rebuild/foundation-test-results.json\n?? docs/crm-ui-rebuild/office-entry-sloplint.json\n?? docs/crm-ui-rebuild/office-owned-sloplint.json\n?? docs/crm-ui-rebuild/office-token-contrast.json\n?? docs/crm-ui-rebuild/presentation-mapping.json\n?? docs/crm-ui-rebuild/prototypes/\n?? docs/crm-ui-rebuild/source-contracts.md\n?? docs/evidence/CRM-office-design-review-20261204.md\n?? docs/evidence/assets/crm-office-stock-20261204/\n?? docs/evidence/assets/crm-ui-rw-baseline-20261204/\n?? docs/evidence/assets/crm-ui-rw-baseline-states-20261204/\n?? docs/evidence/assets/crm-ui-rw-office-foundation-20261204/\n?? scripts/ui/office-contracts.py",
+        "runtime_basis": "Current working tree with original legacy templates selected; not an immutable exact runtime capture of 494efc9.",
+        "stock_office_enabled": false,
+        "source_sha256": {
+            "backend/tests/Browser/Design/OfficeBaselineStatesTest.php": "353ff2ef33d0840624da38d42139701432f732c99fefdc969db30a34ea8964e4",
+            "backend/tests/Browser/Support/SalesBrowserTestCase.php": "332f5acabe2cea69f1d8ba7b3c1b8dc5b26a85a2e6f94d673b85c40c1dafe577",
+            "backend/resources/views/livewire/inventory/stock/index.blade.php": "8a31190ac45a17eeb25f29ca8f70c3f872348d9402bfff3bdef5f3de6024f788",
+            "backend/app/Livewire/Inventory/Stock/Index.php": "491e61ae5d8ef9f8c59e83d04c0f93fdab16f31b5df41f1948833c5dd101cf4a",
+            "backend/app/Modules/Inventory/Queries/InventoryQuery.php": "660b1f58cd6d063038cc125e51f61c0e55f119211a67e8ce2e1afc8e05b64c82",
+            "backend/resources/views/dashboard.blade.php": "b8f683947658750eb09866901e1bb57ea90a0dce8f619b0ed6e1771da5b9451c",
+            "backend/resources/views/livewire/reports/dashboard-loading.blade.php": "d8db948ff6d473b3501e9d920d8935400fa312c7ac3a685d5de68e1ed34529a0",
+            "backend/app/Livewire/Reports/ReportPage.php": "a74b8043d47baaa048226d0a0308a0b5a864f82b457ab80a21d344c5eefd5d2d",
+            "backend/resources/views/layouts/app.blade.php": "606c78f0de9d6f8b9e586bcf007ae77b2aaacafa9393994ccfede726c40f7696",
+            "backend/resources/views/partials/head.blade.php": "7bbe8c10e34272029938f7c0f7125440fdeea8a8fa86e129b0a9c9aa74793f9e",
+            "backend/resources/js/app.js": "13e4ccf641d624396ea24b1df2267591a395f50e14f45940685d58e54c51153b",
+            "backend/resources/js/navigation-feedback.js": "4431e0a5e38c94b14c61857c5c8d7f2bd268b4c3ea3ac1438e588e69bc82d3bd",
+            "backend/resources/js/presentation-boundary.js": "7f765bfb42ef75bb23343536a5d68f81479846e11bb64df86d62806b4c337fe5",
+            "backend/config/crm_ui.php": "fccc5b530fcdc3ee57b7cd928b66023f6f1a8daf3fbeace8ba214245369e50f3",
+            "backend/app/Support/Crm/Presentation.php": "cbb7b62643277b68df331e2e2bd414df30475bc0bf2161124d646cb0430730fc"
+        }
+    },
+    "scope_limits": "Manager, light, desktop only. Does not claim all routes, roles, states, themes or viewport combinations verified.",
+    "captures": {
+        "stock-full-1440x900": {
+            "file": "stock-full-1440x900.png",
+            "sha256": "5861ccbcefc74fe261de513e73a0b0906e1046c04f925b5d15bb253349a61e24",
+            "state": "full",
+            "trigger": "Two SELLABLE fixture lots, 8 kg and 30 kg, returned by the legacy balances read.",
+            "observed": {
+                "heading": "Tồn kho trong quyền xem",
+                "height": 900,
+                "legacyBody": true,
+                "loadingVisible": false,
+                "presentation": "legacy",
+                "reportVisible": false,
+                "scrollWidth": 1440,
+                "stockCondition": "",
+                "tableRows": 2,
+                "theme": "light",
+                "url": "http://127.0.0.1:8014/crm/stock",
+                "width": 1440
+            }
+        },
+        "stock-empty-1440x900": {
+            "file": "stock-empty-1440x900.png",
+            "sha256": "6edc1286bb80221629201d05018ce3787454d873115856f42cb9ac06bb93f707",
+            "state": "empty",
+            "trigger": "Real HOLD filter; the private fixture contains no HOLD balances.",
+            "observed": {
+                "heading": "Tồn kho trong quyền xem",
+                "height": 900,
+                "legacyBody": true,
+                "loadingVisible": false,
+                "presentation": "legacy",
+                "reportVisible": false,
+                "scrollWidth": 1440,
+                "stockCondition": "HOLD",
+                "tableRows": 1,
+                "theme": "light",
+                "url": "http://127.0.0.1:8014/crm/stock?condition=HOLD",
+                "width": 1440
+            }
+        },
+        "stock-filter-error-1440x900": {
+            "file": "stock-filter-error-1440x900.png",
+            "sha256": "272a79aaa0f644d21f84379ee9561889aa39de3a6311d0be14e8caf450c0ea12",
+            "state": "error",
+            "trigger": "Real future as_of validation error; no response or DOM replacement.",
+            "observed": {
+                "heading": "Tồn kho trong quyền xem",
+                "height": 900,
+                "legacyBody": true,
+                "loadingVisible": false,
+                "presentation": "legacy",
+                "reportVisible": false,
+                "scrollWidth": 1440,
+                "stockCondition": "",
+                "tableRows": 1,
+                "theme": "light",
+                "url": "http://127.0.0.1:8014/crm/stock?as_of=2099-01-01T00%3A00",
+                "width": 1440
+            }
+        },
+        "dashboard-loading-1440x900": {
+            "file": "dashboard-loading-1440x900.png",
+            "sha256": "afeec8c5b2119214ff0257df04913b3279ace7429d5b635d053782736df68e55",
+            "state": "loading",
+            "trigger": "Native sidebar navigation; Chromium CDP adds 1200 ms latency to the actual deferred report request.",
+            "observed": {
+                "heading": "Tổng quan",
+                "height": 900,
+                "legacyBody": true,
+                "loadingVisible": true,
+                "presentation": "legacy",
+                "reportVisible": false,
+                "scrollWidth": 1440,
+                "stockCondition": null,
+                "tableRows": 0,
+                "theme": "light",
+                "url": "http://127.0.0.1:8014/crm/dashboard",
+                "width": 1440
+            }
+        },
+        "dashboard-full-1440x900": {
+            "file": "dashboard-full-1440x900.png",
+            "sha256": "c4489348d2a2628b52c412fc2d1fcc430593431af82a3e5db284a01daa562542",
+            "state": "full",
+            "trigger": "Same real deferred report completed; no loading placeholder remains.",
+            "observed": {
+                "heading": "Tổng quan kinh doanh",
+                "height": 900,
+                "legacyBody": true,
+                "loadingVisible": false,
+                "presentation": "legacy",
+                "reportVisible": true,
+                "scrollWidth": 1425,
+                "stockCondition": null,
+                "tableRows": 0,
+                "theme": "light",
+                "url": "http://127.0.0.1:8014/crm/dashboard",
+                "width": 1440
+            }
+        }
+    }
+}

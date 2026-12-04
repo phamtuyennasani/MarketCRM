@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "source_revision": "494efc93a1f73e3052f64e2b13fdd1d4dd8f3472",
+  "scope": "static source baseline; no application boot, HTTP, SQL or runtime ACL/state verification",
+  "database_queries": 0,
+  "capture_command": "python3 scripts/ui/office-contracts.py capture --revision 494efc93a1f73e3052f64e2b13fdd1d4dd8f3472",
+  "generator_sha256": "63612f8af710d5b0f780d01d91157288da49e5271d99a94647d2749193c77d84",
+  "artifacts": {
+    "route-state-matrix.json": "aaa4225ba02b0f855045865b654447ec19e0443a9010d342187540f40bc58c98",
+    "dom-contract.json": "7f16ef2ab5649f2c8c04811683347f11958d9ce60c9ff5ff721ab6a738ecd6b1",
+    "source-inputs.json": "92ecbe4d22627144b15c87cd81e39e80a740784f8ef9251de554307c25178319"
+  },
+  "runtime_evidence": {
+    "verification": "not_run_by_source_capture",
+    "scope": "no browser, no HTTP, no Artisan, no database",
+    "completion_gate": "Attach separately versioned runtime role/state/mode/route evidence and its checksum; source capture alone cannot close RW00.04/05."
+  }
+}
