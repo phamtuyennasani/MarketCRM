@@ -29,7 +29,7 @@ class AttachmentController extends Controller
     public function show(Request $request, Attachment $attachment, AttachmentPolicy $policy, Access $access): StreamedResponse
     {
         $siteId = $request->validate(['site_id' => ['nullable', 'uuid']])['site_id'] ?? null;
-        if ($siteId === null && $request->is('crm/*')) {
+        if ($siteId === null && ($request->is('crm/*') || $request->is('api/office/*'))) {
             $siteId = $attachment->site_id
                 ?? $access->siteAccess($request->user(), activeOnly: false)->sitesWith(['catalog.view'])->first()?->id;
         }

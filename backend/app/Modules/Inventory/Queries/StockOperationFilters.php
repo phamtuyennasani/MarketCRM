@@ -16,7 +16,7 @@ final class StockOperationFilters
      * @param  array<string, mixed>  $input
      * @return array<string, mixed>
      */
-    public function parse(array $input, bool $counts = false): array
+    public function parse(array $input, bool $counts = false, bool $allowAllSites = false): array
     {
         $allowed = ['site_id', 'shift_id', 'business_period_id', 'search', 'from_at', 'to_at', 'page', 'per_page', ...($counts ? ['status'] : [])];
         foreach (array_keys($input) as $field) {
@@ -24,7 +24,7 @@ final class StockOperationFilters
                 throw ValidationException::withMessages([$field => 'Bộ lọc chứng từ kho không được hỗ trợ.']);
             }
         }
-        $rules = ['site_id' => ['required', 'uuid'], 'shift_id' => ['nullable', 'uuid'], 'business_period_id' => ['nullable', 'uuid'],
+        $rules = ['site_id' => [$allowAllSites ? 'nullable' : 'required', 'uuid'], 'shift_id' => ['nullable', 'uuid'], 'business_period_id' => ['nullable', 'uuid'],
             'search' => ['nullable', 'string', 'max:100'], 'from_at' => ['nullable', 'string'], 'to_at' => ['nullable', 'string']];
         if ($counts) {
             $rules['status'] = ['nullable', Rule::in(['DRAFT', 'SUBMITTED', 'APPROVED', 'POSTING', 'POSTED', 'CANCELLED'])];

@@ -1,6 +1,9 @@
 # Bàn giao API CRM cho ứng dụng
 
-**Điều chỉnh kênh 04/12/2026:** tác nghiệp tại sạp chỉ thực hiện qua Flutter/API; CRM web dùng cho quản lý, tra cứu và phê duyệt theo [ma trận](crm-office-workflow.md). API/action/quyền nghiệp vụ vẫn giữ nguyên. Những entrypoint browser tác nghiệp được mô tả ở bằng chứng B19 bên dưới là lịch sử, không còn là cách ghi giao dịch qua CRM hiện hành. Flutter B20–B25 chưa triển khai.
+**Điều chỉnh kênh & kiến trúc 04/12/2026:**
+- Tác nghiệp tại sạp thực hiện qua Flutter mobile dùng `/api/v1/*` (`Authorization: Bearer` + `AuthDevice`).
+- CRM web mới (Vue.js SPA) kết nối qua **REST JSON API thuần `/api/office/v1/*`** với xác thực **Sanctum SPA Cookie + CSRF** (`web` guard session, tách biệt hoàn toàn khỏi `/api/v1/*`), đã gỡ bỏ hoàn toàn giao diện Livewire/Blade/Fortify legacy. Xem mục **CRM Vue SPA API (`/api/office/v1/*`)** bên dưới.
+- Toàn bộ lệnh ghi điều chuyển hàng giữa các sạp bị chặn vĩnh viễn (`410 INTER_SITE_TRANSFER_DISABLED`); chỉ giữ tra cứu lịch sử chỉ đọc. Trả hàng khách áp dụng quy tắc **cấn nợ trước (`C = min(R, D)`, `F = R - C`)** tại quầy không đợi Admin duyệt thường lệ. Flutter B20–B25 chưa triển khai.
 
 Ngày03/12/2026. API `/api/v1`, OpenAPI hiện hành **0.19.0**: [hợp đồng](openapi.yaml). [B19/G-CRM đã DAT local](evidence/B19-crm-acceptance-20261203.md); [tiến độ](implementation-progress.md) chuyển điểm tiếp tục sang B20.01. Tài liệu này mô tả backend đã có; cache/push/native Android/iPhone/iPad thuộc B20–B25.
 
@@ -81,3 +84,19 @@ GET `/notifications`, unread-count/detail và PUT read/read-all quản lý inbox
 NT09 mở GET hồ sơ `/return-financial-resolutions/{id}` hoặc `/refund-obligations/{id}` theo current ACL. NT10 mở GET chứng từ bàn giao/biên nhận/xử lý trách nhiệm qua source resolver; route nhận từ DTO nguồn được allowlist. Link chỉ điều hướng tới màn đọc, không tự duyệt, chi, nhận tiền hoặc xử lý thiếu. Nguồn đã đổi/không còn quyền hiển thị trạng thái thích hợp; không dùng push payload làm số dư hay quyền ghi.
 
 Gateway fake/outbox được kiểm tại backend; FCM/APNs delivery thật, quyền OS, foreground/background/terminated và iPad native sẽ kiểm ở B24–B25. Payload push không chứa thông tin khách, số tiền/số dư/giá vốn. Cài lại/đổi tài khoản phải xử lý binding và inbox đúng chủ; PROVIDER_ACCEPTED không đồng nghĩa đã nhận/đọc.
+
+## CRM Vue SPA API (`/api/office/v1/*`)
+
+Tách riêng hoàn toàn khỏi `/api/v1/*` của Flutter (`routes/office-api.php`, 172 route dưới prefix `/api/office/v1`, middleware `web` + `auth:web` + `active`).
+
+- **Xác thực & CORS:**
+  - Client Vue gọi `GET /sanctum/csrf-cookie` trước các lệnh ghi, gửi `credentials: 'include'` (`withCredentials: true`), `Accept: application/json`, `X-XSRF-TOKEN`. Cấu hình origin SPA qua biến môi trường `OFFICE_SPA_ORIGINS` (`config/cors.php`, mặc định `http://localhost:5173,http://127.0.0.1:5173`) và `SANCTUM_STATEFUL_DOMAINS` (`config/sanctum.php`).
+  - `POST /api/office/v1/auth/login` nhận `username` (chuẩn hóa chữ thường, không yêu cầu/không phát sinh `AuthDevice`), `password`, tùy chọn `remember`; trả `200` cùng hồ sơ user, danh sách `sites` và `permissions`. `POST /auth/logout`, `GET /auth/me`, `PUT /auth/password`, `GET /request-results`.
+  - Mọi request `/api/*` chưa xác thực đều trả JSON `401` (không redirect HTML). Khóa tài khoản, đổi mật khẩu hoặc giảm quyền/sạp tự động vô hiệu hóa phiên hiện tại.
+- **Đọc tổng đa sạp mặc định:** Toàn bộ endpoint danh sách kho (`GET /inventory/products`, `/inventory/balances`, `/inventory/movements`), kế hoạch/phiếu nhập, đơn bán, trả hàng, quyết toán cấn nợ, sổ nợ, phiếu thu, ca/quỹ, lịch sử điều chuyển và báo cáo đều cho phép bỏ trống `site_id` để tổng hợp theo toàn bộ sạp trong phạm vi quyền của user, hoặc lọc `site_id` cụ thể tại từng màn.
+- **Các nhóm endpoint mới cho Admin & quản trị văn phòng:**
+  - **Quản trị nhân sự & 1 sạp/nhân viên:** `GET/POST/PUT /sites`, `/users` (tự chặn phân công nhiều sạp với vai trò tác nghiệp sạp `STAFF_SINGLE_SITE_REQUIRED`, trả kèm `site_assignment_history`), `/roles`, `GET /permissions`.
+  - **Danh mục & hồ sơ khách sỉ liên sạp:** `GET/POST/PUT /products|suppliers|customers|reasons`, `GET /customers/{customer}/profile` (tổng hợp công nợ và sổ chi tiết giàu ngữ cảnh xuyên các sạp trong quyền).
+  - **Nhập kho trực tiếp, giá dự kiến theo lô & điều chỉnh tồn độc lập:** `POST /goods-receipts/direct` và `POST /purchase-plans/{plan}/receive` (chặn nhân viên 1 sạp, chống trùng bằng `delivery_ref` 409 `GOODS_RECEIPT_DELIVERY_REF_CONFLICT`), `GET/POST /lots/{lot}/sale-prices`, `GET/POST /stock-adjustments` & `GET /stock-adjustments/{adjustment}` (tách riêng `data.summary.flows.admin_adjustment_qty` trong `GET /reports/stock`).
+  - **Tra cứu trả hàng cấn nợ trước & báo cáo tài chính:** `GET /return-financial-resolutions` (lọc `customer_id`, `sale_id`, `settlement_policy`, `from_at`, `to_at`), `GET /refund-obligations`, `GET /reports/payments/{kind}` và xuất/tải CSV qua `POST /reports/payments/{kind}/exports`, `GET /reports/payments/exports/{export}`.
+  - **Tách kênh nghiêm ngặt:** không mở các endpoint tác nghiệp POS/sạp (`POST /sales`, `POST /shifts/open`, `POST /payment-receipts`, `POST /cash-counts`, `POST /transfers`, `POST /returns`...) trên `/api/office/v1/*`.

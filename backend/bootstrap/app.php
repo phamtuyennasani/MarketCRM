@@ -8,6 +8,7 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
 
 $application = Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -16,11 +17,18 @@ $application = Application::configure(basePath: dirname(__DIR__))
         apiPrefix: 'api/v1',
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
+        then: function (): void {
+            Route::middleware(['web'])
+                ->prefix('api/office/v1')
+                ->name('office.v1.')
+                ->group(__DIR__.'/../routes/office-api.php');
+        },
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->trimStrings(except: ['request_key']);
         $middleware->append(RequestContext::class);
         $middleware->web(append: [EnsureActiveAccount::class]);
+        $middleware->redirectGuestsTo(fn (Request $request): ?string => $request->is('api/*') ? null : '/');
         $middleware->alias(['active' => EnsureActiveAccount::class, 'auth.device' => EnsureAuthDevice::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

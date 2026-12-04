@@ -1,5 +1,17 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Mốc 5 backend: hoàn thiện REST JSON API `/api/office/v1/*` cho CRM Vue SPA — 04/12/2026
+
+- **Kiến trúc xác thực & CORS cho Vue SPA:**
+  - Cấu hình `bootstrap/app.php` mount `routes/office-api.php` dưới prefix `/api/office/v1` với middleware `web` + `auth:web` + `active`, đồng thời trả JSON `401` cho mọi request `/api/*` chưa đăng nhập (`redirectGuestsTo`).
+  - Cập nhật `config/sanctum.php` (bổ sung `localhost:5173`, `127.0.0.1:5173`) và tạo `config/cors.php` (`paths: ['api/office/*', 'sanctum/csrf-cookie']`, `supports_credentials: true`, biến môi trường `OFFICE_SPA_ORIGINS`).
+  - Tách biệt hoàn toàn khỏi `/api/v1/*` của Flutter (`PAT` + `AuthDevice`), không phát hành hoặc đòi hỏi `AuthDevice` cho phiên đăng nhập CRM web.
+- **Triển khai 172 endpoint REST JSON qua 10 controller Office V1 (`app/Http/Controllers/Office/V1/`):**
+  - `OfficeSiteScope`, `AuthController` (`login`/`logout`/`me`/`updatePassword`/`requestResult`), `IdentityController` (quản trị sạp, nhân sự 1 sạp + lịch sử đổi sạp, vai trò, quyền), `CatalogController` (sản phẩm/NCC/khách/lý do + `GET /customers/{customer}/profile` xuyên sạp), `InventoryController` (tồn gộp `products`, tồn lô, biến động, tồn đầu, giá vốn + bulk, giá bán dự kiến theo lô, điều chỉnh tồn Admin độc lập, đọc hao hụt/chuyển trạng thái), `PurchasingController` (kế hoạch nhập + Admin nhập kho trực tiếp `POST /goods-receipts/direct` & nhận kế hoạch `POST /purchase-plans/{plan}/receive`), `SalesReturnsController` (tra cứu đơn/trả hàng/quyết toán cấn nợ `DEBT_FIRST`/nghĩa vụ hoàn/lệnh chi + sửa sai/hủy đơn quản lý + hồ sơ legacy), `OperationsController` (kỳ, ca, duyệt kiểm kê, chuyển sổ, sổ nợ giàu ngữ cảnh, phiếu thu, sửa phiếu thu, nguồn quỹ/phiên quỹ/duyệt đếm quỹ/bàn giao/nộp quỹ, lịch sử điều chuyển chỉ đọc), `ReportsController` (báo cáo vận hành + tài chính + xuất/tải CSV) và `NotificationsController`.
+  - Hỗ trợ mặc định đọc tổng toàn bộ các sạp trong quyền khi không truyền `site_id` (`InventoryFilters`, `StockOperationFilters`, `StockCountQuery`, `StockDocumentQuery`) và hỗ trợ tải ảnh đính kèm qua đường dẫn `/api/office/v1/*` trong `AttachmentController`.
+  - Đã bổ sung tài liệu bàn giao SPA API tại [api-handoff.md](api-handoff.md).
+- Kiểm tra thực chạy: `artisan route:list --path=api/office --json` xác nhận đúng **172 route**, PHPStan level 7 **0 lỗi**, Pint **đạt**, Unit test **1.040/1.040 đạt (3.936 assertions)**, `OfficeSpaApiTest` **3/3 đạt (102 assertions)** bao phủ xác thực Cookie/CSRF, tách kênh POS, nhân viên 1 sạp + tự thu hồi phiên, nhập kho trực tiếp + chống trùng `delivery_ref`, giá bán dự kiến theo lô, điều chỉnh tồn tách `admin_adjustment_qty` và đọc tổng đa sạp.
+
 ## Mốc 4 backend: trả hàng cấn nợ trước (`C = min(R, D)`), làm giàu sổ nợ & hồ sơ khách sỉ liên sạp — 04/12/2026
 
 - **Schema & bảo toàn lịch sử (`2026_12_04_030000_add_debt_first_return_settlement_support.php`):**

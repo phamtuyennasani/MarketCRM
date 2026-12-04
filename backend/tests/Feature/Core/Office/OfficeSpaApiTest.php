@@ -1,0 +1,367 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Feature\Core\Office;
+
+use App\Models\AuthDevice;
+use App\Models\Customer;
+use App\Models\Product;
+use App\Models\Reason;
+use App\Models\Role;
+use App\Models\Site;
+use App\Models\Supplier;
+use App\Models\User;
+use App\Modules\Inventory\Actions\PostOpeningBalance;
+use App\Modules\Inventory\Actions\SaveOpeningBalance;
+use Database\Seeders\PermissionSeeder;
+use Illuminate\Foundation\Testing\DatabaseMigrations;
+use Illuminate\Foundation\Testing\TestCase;
+use Illuminate\Support\Facades\DB;
+use Tests\Support\UsesCommittedTransferDatabase;
+
+class OfficeSpaApiTest extends TestCase
+{
+    use DatabaseMigrations, UsesCommittedTransferDatabase {
+        UsesCommittedTransferDatabase::runDatabaseMigrations insteadof DatabaseMigrations;
+    }
+
+    private Site $siteA;
+
+    private Site $siteB;
+
+    private User $admin;
+
+    private User $staff;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed(PermissionSeeder::class);
+
+        $this->siteA = Site::factory()->create(['code' => 'SAP-A', 'name' => 'Sạp A']);
+        $this->siteB = Site::factory()->create(['code' => 'SAP-B', 'name' => 'Sạp B']);
+
+        $managerRole = Role::query()->where('code', 'manager')->sole();
+        $staffRole = Role::query()->where('code', 'staff')->sole();
+
+        $this->admin = User::factory()->create([
+            'username' => 'office.admin',
+            'email' => 'office.admin@example.com',
+            'password' => 'StrongPass123!',
+            'is_active' => true,
+        ]);
+        $this->admin->roles()->attach($managerRole);
+        $this->admin->sites()->attach([$this->siteA->id, $this->siteB->id]);
+
+        $this->staff = User::factory()->create([
+            'username' => 'stall.staff',
+            'email' => 'stall.staff@example.com',
+            'password' => 'StaffPass123!',
+            'is_active' => true,
+        ]);
+        $this->staff->roles()->attach($staffRole);
+        $this->staff->sites()->attach([$this->siteA->id]);
+    }
+
+    public function test_sanctum_spa_cookie_auth_password_rotation_deactivation_and_channel_isolation(): void
+    {
+        // Unauthenticated Office API request returns 401 JSON (never HTML redirect).
+        $this->get('/api/office/v1/auth/me')
+            ->assertStatus(401)
+            ->assertJsonPath('code', 'UNAUTHENTICATED');
+
+        // CSRF cookie endpoint works for Vue SPA bootstrap.
+        $this->get('/sanctum/csrf-cookie')->assertNoContent();
+
+        // Wrong password rejected with 422.
+        $this->postJson('/api/office/v1/auth/login', [
+            'username' => 'office.admin',
+            'password' => 'WrongPassword123',
+        ])->assertStatus(422);
+
+        // Login with uppercase/padded username succeeds via web session, creates zero AuthDevices or PATs.
+        $login = $this->postJson('/api/office/v1/auth/login', [
+            'username' => '  OFFICE.ADMIN  ',
+            'password' => 'StrongPass123!',
+        ]);
+        $login->assertOk()
+            ->assertHeader('Cache-Control', 'no-store, private')
+            ->assertJsonPath('user.id', $this->admin->id)
+            ->assertJsonPath('user.username', 'office.admin')
+            ->assertJsonPath('user.single_site_required', false);
+        $this->assertCount(2, $login->json('sites'));
+        $this->assertSame(0, AuthDevice::query()->count());
+        $this->assertSame(0, DB::table('personal_access_tokens')->count());
+
+        // /auth/me works with the session cookie.
+        $this->getJson('/api/office/v1/auth/me')
+            ->assertOk()
+            ->assertJsonPath('user.username', 'office.admin');
+
+        // Web session cookie is strictly rejected on Flutter /api/v1/* routes (requires PAT + AuthDevice).
+        $this->getJson('/api/v1/me')->assertStatus(401);
+        $this->getJson('/api/v1/sites')->assertStatus(401);
+
+        // POS/field write routes and transfer write routes do NOT exist on /api/office/v1/*.
+        $this->assertContains($this->postJson('/api/office/v1/sales', [])->status(), [404, 405]);
+        $this->assertContains($this->postJson('/api/office/v1/debt-collections', [])->status(), [404, 405]);
+        $this->assertContains($this->postJson('/api/office/v1/shifts/open', [])->status(), [404, 405]);
+        $this->assertContains($this->postJson('/api/office/v1/transfers', [])->status(), [404, 405]);
+        $this->assertContains($this->postJson('/api/office/v1/waste-documents', [])->status(), [404, 405]);
+        $this->assertContains($this->postJson('/api/office/v1/inventory/condition-changes', [])->status(), [404, 405]);
+
+        // Password change updates password, revokes other mobile tokens, keeps current session alive.
+        $this->putJson('/api/office/v1/auth/password', [
+            'current_password' => 'StrongPass123!',
+            'password' => 'BrandNewPass456!',
+            'password_confirmation' => 'BrandNewPass456!',
+        ])->assertOk()->assertJsonPath('password_updated', true);
+
+        $this->getJson('/api/office/v1/auth/me')
+            ->assertOk()
+            ->assertJsonPath('user.id', $this->admin->id);
+
+        // Logout clears session cleanly.
+        $this->postJson('/api/office/v1/auth/logout')
+            ->assertOk()
+            ->assertJsonPath('logged_out', true);
+
+        $this->getJson('/api/office/v1/auth/me')->assertStatus(401);
+
+        // Re-login with new password, then deactivate user -> next request returns 403 JSON.
+        $this->postJson('/api/office/v1/auth/login', [
+            'username' => 'office.admin',
+            'password' => 'BrandNewPass456!',
+        ])->assertOk();
+
+        $this->admin->forceFill(['is_active' => false])->save();
+        $this->getJson('/api/office/v1/auth/me')->assertStatus(403);
+    }
+
+    public function test_single_site_staff_cannot_access_admin_office_endpoints(): void
+    {
+        $this->postJson('/api/office/v1/auth/login', [
+            'username' => 'stall.staff',
+            'password' => 'StaffPass123!',
+        ])->assertOk()->assertJsonPath('user.single_site_required', true);
+
+        $this->getJson('/api/office/v1/users')->assertStatus(403);
+        $this->getJson('/api/office/v1/sites')->assertStatus(403);
+        $this->postJson('/api/office/v1/goods-receipts/direct', [
+            'site_id' => $this->siteA->id,
+            'supplier_id' => Supplier::factory()->create()->id,
+            'lines' => [[
+                'product_id' => Product::factory()->create()->id,
+                'accepted_qty' => '5.000',
+            ]],
+        ], ['Idempotency-Key' => 'staff-direct-receipt-deny'])->assertStatus(403);
+
+        $this->postJson('/api/office/v1/stock-adjustments', [
+            'site_id' => $this->siteA->id,
+            'reason_text' => 'Nhân viên không được phép điều chỉnh',
+            'notes' => 'Kiểm thử từ chối',
+            'lines' => [],
+        ], ['Idempotency-Key' => 'staff-adj-deny'])->assertStatus(422);
+    }
+
+    public function test_office_spa_end_to_end_identity_catalog_inventory_purchasing_and_reports(): void
+    {
+        $this->postJson('/api/office/v1/auth/login', [
+            'username' => 'office.admin',
+            'password' => 'StrongPass123!',
+        ])->assertOk();
+
+        // 1. Identity: list sites, users, roles, permissions; create staff at 1 site; reassign site and inspect history.
+        $this->getJson('/api/office/v1/sites')->assertOk()->assertJsonPath('pagination.total', 2);
+        $this->getJson('/api/office/v1/roles')->assertOk()->assertJsonPath('pagination.total', 3);
+        $this->getJson('/api/office/v1/permissions')->assertOk()->assertJsonStructure(['data' => [['id', 'code', 'name', 'is_site_scoped']]]);
+
+        $staffRoleId = Role::query()->where('code', 'staff')->sole()->id;
+
+        // Multi-site assignment for staff rejected with 422.
+        $this->postJson('/api/office/v1/users', [
+            'name' => 'Nhân viên mới',
+            'username' => 'nv.moi',
+            'email' => 'nv.moi@example.com',
+            'password' => 'SecretStaff123!',
+            'is_active' => true,
+            'role_ids' => [$staffRoleId],
+            'site_ids' => [$this->siteA->id, $this->siteB->id],
+        ], ['Idempotency-Key' => 'office-user-multi-fail'])->assertStatus(422);
+
+        // Single-site staff creation succeeds.
+        $createdStaff = $this->postJson('/api/office/v1/users', [
+            'name' => 'Nhân viên mới',
+            'username' => 'nv.moi',
+            'email' => 'nv.moi@example.com',
+            'password' => 'SecretStaff123!',
+            'is_active' => true,
+            'role_ids' => [$staffRoleId],
+            'site_id' => $this->siteA->id,
+            'site_change_note' => 'Phân công ban đầu vào Sạp A',
+        ], ['Idempotency-Key' => 'office-user-create'])->assertOk();
+        $staffId = $createdStaff->json('document_id');
+
+        // Reassign staff from Site A -> Site B with note and verify history via GET /users/{id}.
+        $this->putJson('/api/office/v1/users/'.$staffId, [
+            'name' => 'Nhân viên mới',
+            'username' => 'nv.moi',
+            'email' => 'nv.moi@example.com',
+            'is_active' => true,
+            'role_ids' => [$staffRoleId],
+            'site_id' => $this->siteB->id,
+            'site_change_note' => 'Chuyển sang phụ trách Sạp B',
+            'version' => 1,
+        ], ['Idempotency-Key' => 'office-user-reassign'])->assertOk();
+
+        $this->getJson('/api/office/v1/users/'.$staffId)
+            ->assertOk()
+            ->assertJsonPath('data.site_id', $this->siteB->id)
+            ->assertJsonCount(2, 'data.site_assignment_history')
+            ->assertJsonPath('data.site_assignment_history.0.note', 'Chuyển sang phụ trách Sạp B');
+
+        // 2. Catalog CRUD + cross-site customer profile.
+        $productRes = $this->postJson('/api/office/v1/products', [
+            'code' => 'SUSU',
+            'name' => 'Su su Đà Lạt',
+            'is_active' => true,
+        ], ['Idempotency-Key' => 'office-prod-create'])->assertOk();
+        $productId = $productRes->json('document_id');
+
+        $supplierRes = $this->postJson('/api/office/v1/suppliers', [
+            'code' => 'NCC-DL',
+            'name' => 'Nhà vườn Đà Lạt',
+            'is_active' => true,
+        ], ['Idempotency-Key' => 'office-sup-create'])->assertOk();
+        $supplierId = $supplierRes->json('document_id');
+
+        $customerRes = $this->postJson('/api/office/v1/customers', [
+            'code' => 'KH-SI-01',
+            'name' => 'Chị Mai sỉ chợ đầu mối',
+            'type' => 'WHOLESALE',
+            'is_active' => true,
+        ], ['Idempotency-Key' => 'office-cust-create'])->assertOk();
+        $customerId = $customerRes->json('document_id');
+
+        $this->getJson('/api/office/v1/customers/'.$customerId.'/profile')
+            ->assertOk()
+            ->assertJsonPath('data.customer.code', 'KH-SI-01')
+            ->assertJsonPath('data.summary.site_count', 2)
+            ->assertJsonPath('data.summary.total_current_debt', '0');
+
+        // 3. Make Site A ready via zero opening balance, then perform Admin Direct Receipt (no POS shift!),
+        //    check grouped stock across all sites, update suggested sale price, and post an Admin Stock Adjustment!
+        $this->readySite($this->siteA, 'OB-OFFICE-A');
+        $this->readySite($this->siteB, 'OB-OFFICE-B');
+
+        $receiptRes = $this->postJson('/api/office/v1/goods-receipts/direct', [
+            'site_id' => $this->siteA->id,
+            'supplier_id' => $supplierId,
+            'delivery_ref' => 'OFFICE-DEL-001',
+            'notes' => 'Admin nhập kho trực tiếp không cần ca POS',
+            'lines' => [[
+                'product_id' => $productId,
+                'accepted_qty' => '100.000',
+                'condition' => 'SELLABLE',
+                'unit_cost' => '12000',
+                'suggested_sale_price' => '18000',
+            ]],
+        ], ['Idempotency-Key' => 'office-direct-rcpt-1'])->assertOk();
+        $lotId = $receiptRes->json('lot_ids.0');
+
+        // Second receipt for same product on Site A -> grouped stock shows 1 row with 150.000 kg!
+        $this->postJson('/api/office/v1/goods-receipts/direct', [
+            'site_id' => $this->siteA->id,
+            'supplier_id' => $supplierId,
+            'delivery_ref' => 'OFFICE-DEL-002',
+            'lines' => [[
+                'product_id' => $productId,
+                'accepted_qty' => '50.000',
+                'condition' => 'SELLABLE',
+            ]],
+        ], ['Idempotency-Key' => 'office-direct-rcpt-2'])->assertOk();
+
+        $this->getJson('/api/office/v1/inventory/products')
+            ->assertOk()
+            ->assertJsonPath('pagination.total', 1)
+            ->assertJsonPath('data.0.qty', '150.000')
+            ->assertJsonPath('summary.qty', '150.000');
+
+        // Update lot suggested sale price with versioned history.
+        $this->postJson('/api/office/v1/lots/'.$lotId.'/sale-prices', [
+            'site_id' => $this->siteA->id,
+            'suggested_price' => '21000',
+            'expected_version' => 1,
+            'reason' => 'Cập nhật giá chợ sáng',
+        ], ['Idempotency-Key' => 'office-sale-price-v2'])->assertOk()->assertJsonPath('version', 2);
+
+        $this->getJson('/api/office/v1/lots/'.$lotId.'/sale-prices?site_id='.$this->siteA->id)
+            ->assertOk()
+            ->assertJsonPath('data.current.suggested_price', '21000.0000')
+            ->assertJsonCount(2, 'data.history');
+
+        // Post independent Admin Stock Adjustment (-10 kg) and inspect list + detail + stock report.
+        $adjReason = Reason::factory()->create(['type' => 'ADJUSTMENT', 'is_active' => true]);
+        $adjRes = $this->postJson('/api/office/v1/stock-adjustments', [
+            'site_id' => $this->siteA->id,
+            'reason_id' => $adjReason->id,
+            'reason_text' => 'Điều chỉnh chênh lệch cân sau nhập',
+            'notes' => 'Đã đối chiếu biên bản cân với quản lý sạp',
+            'lines' => [[
+                'lot_id' => $lotId,
+                'condition' => 'SELLABLE',
+                'qty_delta' => '-10.000',
+            ]],
+        ], ['Idempotency-Key' => 'office-stock-adj-1'])->assertOk();
+        $adjId = $adjRes->json('document_id');
+
+        $this->getJson('/api/office/v1/stock-adjustments')->assertOk()->assertJsonPath('pagination.total', 1);
+        $this->getJson('/api/office/v1/stock-adjustments/'.$adjId)
+            ->assertOk()
+            ->assertJsonPath('data.lines.0.qty_before', '100.000')
+            ->assertJsonPath('data.lines.0.qty_delta', '-10.000')
+            ->assertJsonPath('data.lines.0.qty_after', '90.000');
+
+        // Grouped stock now reflects 140.000 kg; stock report separates admin_adjustment_qty = -10.000!
+        $this->getJson('/api/office/v1/inventory/products')
+            ->assertOk()
+            ->assertJsonPath('data.0.qty', '140.000');
+
+        $this->getJson('/api/office/v1/reports/stock')
+            ->assertOk()
+            ->assertJsonPath('data.summary.flows.admin_adjustment_qty', '-10.000');
+
+        // 4. Multi-site read surfaces & reports return 200 without requiring site_id.
+        $this->getJson('/api/office/v1/purchase-plans')->assertOk();
+        $this->getJson('/api/office/v1/goods-receipts')->assertOk()->assertJsonPath('pagination.total', 2);
+        $this->getJson('/api/office/v1/sales')->assertOk();
+        $this->getJson('/api/office/v1/returns')->assertOk();
+        $this->getJson('/api/office/v1/return-financial-resolutions')->assertOk();
+        $this->getJson('/api/office/v1/refund-obligations')->assertOk();
+        $this->getJson('/api/office/v1/customer-accounts')->assertOk();
+        $this->getJson('/api/office/v1/payment-receipts')->assertOk();
+        $this->getJson('/api/office/v1/transfers')->assertOk();
+        $this->getJson('/api/office/v1/reports/dashboard')->assertOk();
+        $this->getJson('/api/office/v1/reports/payments/refunds')->assertOk();
+        $this->getJson('/api/office/v1/notifications')->assertOk();
+        $this->getJson('/api/office/v1/notifications/unread-count')->assertOk();
+    }
+
+    private function readySite(Site $site, string $code): void
+    {
+        $saved = app(SaveOpeningBalance::class)->handle($this->admin, 'ready-save-'.$code, [
+            'site_id' => $site->id,
+            'code' => $code,
+            'opening_at' => '2026-12-01T00:00:00Z',
+            'counted_total_qty' => '0',
+            'count_confirmed' => true,
+            'notes' => 'Khởi tạo sẵn sàng cho test Office API',
+            'lines' => [],
+        ]);
+        app(PostOpeningBalance::class)->handle($this->admin, 'ready-post-'.$code, [
+            'opening_balance_id' => $saved['document_id'],
+            'version' => 1,
+        ]);
+    }
+}

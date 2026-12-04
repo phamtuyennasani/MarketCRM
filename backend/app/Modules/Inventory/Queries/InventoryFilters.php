@@ -18,10 +18,10 @@ final class InventoryFilters
      * @param  array<string, mixed>  $input
      * @return array<string, mixed>
      */
-    public function stock(array $input, bool $market = false, bool $movements = false): array
+    public function stock(array $input, bool $market = false, bool $movements = false, bool $allowAllSites = false): array
     {
         $values = Validator::make($input, [
-            'site_id' => [$market ? 'prohibited' : 'required', 'uuid'],
+            'site_id' => [$market ? 'prohibited' : ($allowAllSites ? 'nullable' : 'required'), 'uuid'],
             'product_id' => ['nullable', 'uuid'], 'lot_id' => [$market ? 'prohibited' : 'nullable', 'uuid'],
             'condition' => ['nullable', Rule::in(['SELLABLE', 'HOLD'])],
             'as_of' => ['nullable', 'string'], 'cost_as_of' => [$market ? 'prohibited' : 'nullable', 'string'], 'from_at' => [$movements ? 'nullable' : 'prohibited', 'string'], 'to_at' => [$movements ? 'nullable' : 'prohibited', 'string'],

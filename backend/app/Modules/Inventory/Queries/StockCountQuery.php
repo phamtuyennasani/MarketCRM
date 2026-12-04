@@ -17,9 +17,9 @@ final class StockCountQuery
     /** @param array<string, mixed> $input
      * @return array<string, mixed>
      */
-    public function filters(array $input): array
+    public function filters(array $input, bool $allowAllSites = false): array
     {
-        return $this->parser->parse($input, true);
+        return $this->parser->parse($input, true, $allowAllSites);
     }
 
     /** @param array<string, mixed> $filters
