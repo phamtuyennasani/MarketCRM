@@ -1,5 +1,17 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Chốt stack Laravel–Vue–Flutter; trả/hoàn chờ KH — 04/12/2026
+
+Người dùng xác nhận **Backend Laravel · CRM Vue.js · app mobile Flutter** và yêu cầu **trả hàng/hoàn tiền đợi KH chốt**. Đã tạo [plan kiến trúc hiện hành](architecture-laravel-vue-flutter.md), thay [trạng thái trả/hoàn](crm-counter-returns.md), đồng bộ plan nghiệp vụ/kỹ thuật/UI, đặc tả Laravel, design/brief, ma trận kênh, phạm vi Admin, prompt, nghiệm thu/rủi ro và hướng dẫn repository.
+
+Laravel giữ domain/API/quyền/sạp/FIFO/transaction/ledger; Vue là CRM quản lý văn phòng, Flutter là client tại sạp. Chưa chọn SPA/Inertia, phiên bản/UI kit, auth CRM hoặc cấu trúc repo/deploy. Lộ trình **VUE-01–VUE-06** là kế hoạch mới, chưa có bước được nghiệm thu; phải đối chiếu contract server và review thiết kế mới trước mở rộng UI. Source Livewire/Blade/Flux, demo hướng sáng/xanh trầm và test Dusk cũ chỉ là baseline/tham chiếu, không chứng minh Vue đã triển khai. Không tự tiếp tục code UI đang dở hoặc B20 từ checkpoint cũ.
+
+Trả/hoàn **CHO_KH_CHOT toàn luồng**: actor/kênh, duyệt, nhận/trả một phần, cách tính tiền hoàn/giảm nợ, thời điểm kho–doanh thu–nợ–tiền và trạng thái. Hai phương án Admin duyệt và nhân viên xử lý ngay trước đó đều là lịch sử/dự thảo; không dùng như mặc định hoặc fallback. Không tự approve/post/chi hoặc sửa hồ sơ cũ. Module Admin độc lập vẫn lập plan theo phạm vi đã chốt: quản lý sạp/danh mục/nhân viên một sạp/khách sỉ, nhập kho trực tiếp/giá, tồn gộp/điều chỉnh lịch sử và thống kê/công nợ. Quyết định không điều chuyển giữa sạp vẫn giữ.
+
+**Chỉ cập nhật tài liệu:** không cài Vue/dependency, sửa source/JSON, gọi app/API/browser/database hoặc chuyển runtime. B **210/278**, RW **13/46**, Flutter **0/68**, 149 dòng nghiệm thu và 18 dòng R giữ nguyên làm lịch sử; không tick hoặc lấy DAT cũ làm nghiệm thu kiến trúc mới. Các ghi nhận trả/hoàn và stack trước bên dưới đã được mục này thay thế ở phần liên quan. [Bằng chứng, kiểm tra và giới hạn](evidence/CRM-vue-architecture-plan-20261204.md).
+
+Database nguồn không thay đổi bởi hạng mục này; không backup SQL hoặc dọn bộ cũ. Source UI đang dở tiếp tục giữ ngoài commit tài liệu.
+
 ## Trả hàng ngay tại sạp, không chờ Admin — 04/12/2026
 
 Người dùng chỉ rõ khách thường trả hàng ngay tại sạp nên không thể đợi Admin duyệt. Đã cập nhật [luồng trả/hoàn tại sạp](crm-counter-returns.md): nhân viên có quyền trên Flutter chọn từng sản phẩm/kg của đơn gốc, nhận toàn bộ hoặc một phần, xác nhận tiền hoàn/giảm nợ và chi ngay tại sạp bán gốc. CRM xem hồ sơ/kết quả/lịch sử, audit và sửa sai quản lý riêng; không có queue duyệt thường lệ hoặc POS/chi tiền hộ. Ví dụ Su su 200.000đ + cà chua 300.000đ, trả Su su thì chỉ xử lý 200.000đ; đơn gốc và phần cà chua giữ nguyên.

@@ -1,157 +1,105 @@
-# Đặc tả thiết kế đề xuất cho CRM văn phòng
+# Đặc tả review thiết kế CRM Vue.js
 
-Ngày 04/12/2026. Đi cùng [kế hoạch viết lại UI](../../PLAN_VIET_LAI_GIAO_DIEN_CRM.md). Người dùng đã chọn hướng sáng, tinh gọn, xanh trầm. Brief này được lập trước khi code; checkpoint RW **13/46** là baseline lịch sử gồm foundation và pilot tồn gộp, không phải mức hoàn tất được tính lại cho phạm vi mới. Ưu tiên hiện tại là rà soát phạm vi CRM quản lý; phần UI đang dở chưa được tính nghiệm thu và không tự tiếp tục từ brief này.
+Cập nhật ngày 04/12/2026 theo kiến trúc **Laravel backend · Vue.js CRM · Flutter mobile**. [Kiến trúc hiện hành](../architecture-laravel-vue-flutter.md), [plan UI](../../PLAN_VIET_LAI_GIAO_DIEN_CRM.md) và [DESIGN.md](../../DESIGN.md) là nguồn làm việc. Chưa triển khai hoặc nghiệm thu Vue; không lựa chọn sẵn SPA/Inertia, phiên bản Vue, thư viện UI, cấu trúc repository hay deployment trong brief này.
 
-Đã bổ sung [3 ảnh demo desktop](concepts/20261204/README.md), sau đó phát triển [5 prototype](prototypes/README.md) và khóa [DESIGN.md](../../DESIGN.md) ở mốc foundation. Các ảnh và mẫu dùng dữ liệu minh họa, không chứng minh nghiệp vụ runtime đã đạt. Mọi màn/hành động áp dụng [sạp độc lập](../crm-independent-sites.md) trước [ma trận CRM văn phòng/Flutter](../crm-office-workflow.md), ưu tiên quyết định mới hơn mô tả/ảnh tác nghiệp cũ. Không đổi token hình ảnh trong lượt đồng bộ phạm vi này.
+**Các concept/prototype trước đây là tham khảo lịch sử.** [Ba concept](concepts/20261204/README.md), [năm prototype](prototypes/README.md), [DESIGN đề xuất cũ](prototypes/DESIGN.proposed.md) và [review cũ](../evidence/CRM-office-design-review-20261204.md) phục vụ đợt Livewire. Hướng sáng, tinh gọn, xanh trầm từng được chọn có thể mở đầu vòng thiết kế mới; chưa khóa hình ảnh/component Vue. RW 13/46 giữ làm baseline lịch sử, không chuyển thành công việc Vue đã hoàn thành.
 
-## 1. Ý tưởng thiết kế
+## 1. Mục đích và phạm vi
 
-Phạm vi mới theo [nghiệp vụ Admin](../crm-admin-scope.md): thêm form nhập kho trực tiếp và điều chỉnh tồn có lịch sử/ghi chú; nhân viên thuộc một sạp. Các mẫu foundation trước đây chưa chứng minh các luồng mới đã triển khai; cần cập nhật inventory/contract trước khi viết tiếp UI.
+Thiết kế một công cụ quản lý văn phòng có cấu trúc rõ, phù hợp việc đọc bảng, kiểm số, tìm hồ sơ và thực hiện lệnh quản lý đúng quyền. Viết lại màn hình/component/luồng dữ liệu với Laravel; không thay CSS của Blade/Livewire rồi xem là đã có CRM Vue.
 
-Theo [trả hàng tại quầy](../crm-counter-returns.md), nhân viên có quyền tại sạp bán gốc nhận sản phẩm/kg, xác nhận F/C có căn cứ và giảm nợ/hoàn tiền ngay trên Flutter, không chờ Admin duyệt thông thường. CRM có danh sách/chi tiết, nguồn, giá trị, số giảm nợ/phải hoàn/đã chi/còn lại và audit; không có nút/hàng chờ duyệt trả, nhận hàng hoặc chi tiền. Giữ sửa sai quản lý riêng theo quyền, nợ cộng dồn và kiểm tra proof/giới hạn/version/quỹ/idempotency; không tự cấn nợ trước, chia tỷ lệ hoặc phân bổ lần thu theo đơn. Đây là yêu cầu chờ triển khai/kiểm, không chứng nhận luồng mới từ prototype cũ.
+Phạm vi quản lý gồm sạp, sản phẩm/NCC, nhân viên một sạp, khách sỉ, nhập kho Admin trực tiếp, giá vốn/giá bán dự kiến từng dòng/lô, tồn gộp và điều chỉnh có lịch sử/ghi chú, thống kê sản phẩm/đơn hàng/dòng tiền và công nợ. [Phạm vi Admin](../crm-admin-scope.md) và [ma trận kênh](../crm-office-workflow.md) quyết định actor/action được phép. Flutter là client tác nghiệp tại sạp riêng; quyền/domain/giao dịch do Laravel kiểm soát.
 
-Mỗi sạp nhập/tồn/bán riêng. Catalogue sản phẩm/NCC dùng chung nhưng phiếu nhập/lô/tồn và FIFO thuộc sạp sở hữu; thống kê tổng của Admin không cấp quyền dùng tồn sạp khác. Bỏ điều chuyển hàng, trả nguồn, bù và TRANSIT trên CRM/Admin, API, Flutter và tác vụ nền, kể cả Admin CLOSE phần trả dư và APPLY bù. Không còn đích menu, form, KPI/cột chờ chuyển hoặc thông báo tác nghiệp cho các luồng này; không hướng dẫn chuyển sang Flutter. Đây là phạm vi chờ triển khai/kiểm, chưa phải xác nhận đã chặn runtime.
+Không có POS, giỏ hàng, bán/thu tiền hoặc mở/chốt ca trên CRM. Không có sạp thao tác, kỳ/ca/chế độ trên header; mặc định xem tổng trong quyền, cần xem từng sạp thì lọc ở trang. Form quản lý có thể yêu cầu sạp cục bộ theo chứng từ.
 
-**MarketCRM là bàn làm việc để đọc số liệu, kiểm tra căn cứ và quyết định quản lý còn áp dụng.** Đặc trưng cần nhận ra là bảng chứng từ dễ quét và vùng quyết định rõ: người xử lý biết hồ sơ nào, ai làm, số nào thay đổi, căn cứ ở đâu và quyết định dẫn tới kết quả gì. Trả hàng thông thường chỉ tra cứu/đối soát/audit kết quả tại sạp, không đưa vào mẫu duyệt quản lý.
+[Sạp độc lập](../crm-independent-sites.md): danh mục chung, nhập/lô/tồn/FIFO riêng; không có điều chuyển, trả nguồn, bù hai đầu hoặc TRANSIT mới ở bất kỳ kênh nào. Không dùng form điều chỉnh để chuyển hàng. Dữ liệu cũ cần bảo toàn/audit/phương án chuyển tiếp, không tự xóa, đóng hoặc bỏ khỏi đối chiếu.
 
-Định hướng: nền sáng trung tính hơi ấm; chữ graphite; xanh trầm dùng cho lựa chọn hiện tại, liên kết và hành động chính. Bề mặt phẳng, đường phân cách mảnh, ít khung bo; số liệu có phân cấp và căn cột; không để toàn bộ sidebar, bảng và card cùng một màu sage. Giữ tên MarketCRM và anchor xanh hiện có, xây lại cách bố trí thông tin.
+**Trả hàng/hoàn tiền: CHO_KH_CHOT toàn phần** theo [sổ quyết định](../crm-counter-returns.md). Chưa chốt chính sách, người thao tác, kênh, phê duyệt, tính tiền hoàn/giảm nợ, trạng thái hay kế toán. Không dựng form/widget/hàng chờ hoặc gate nghiệm thu theo phương án Admin duyệt hoặc nhân viên Flutter xử lý ngay trước đây; không tự coi F/C thủ công là mặc định. Ví dụ đơn Su su 200.000đ + cà chua 300.000đ trả riêng Su su chỉ dùng làm câu hỏi cho KH, chưa có đáp án tài chính đã duyệt. Không tự xử lý hồ sơ legacy đang chờ.
 
-Hallmark được dùng ở **scope app**: typography cố định, density văn phòng, table trước card, state đầy đủ, motion ngắn. Hướng Coral được chọn làm tham chiếu cho sự sáng và tiết chế sau khi xem Dusk/Coral/Sport; phần mô phỏng giấy, texture, hero, font/theme coral và hoạt cảnh marketing không phải yêu cầu của CRM. Đề xuất là hệ riêng MarketCRM, giữ brand xanh và tài sản tự host đã có.
+## 2. Shell, điều hướng và hướng hình ảnh cần review
 
-### Các quyết định hình ảnh cần thể hiện trên mẫu
+Review menu theo nhiệm vụ quản lý: tổng quan/báo cáo; danh mục; sạp/nhân sự; nhập hàng/giá; kho; khách sỉ/công nợ; hệ thống. Chỉ xuất hiện nhóm còn áp dụng và được quyền; không tự thêm menu trả/hoàn đang chờ hoặc điều chuyển đã loại. Laravel vẫn từ chối request ngoài quyền dù người dùng sửa URL/payload.
 
-| Quyết định | Đề xuất ban đầu | Kiểm chứng ở RW01 |
+Page heading xác định việc đang xem, mốc/scope khi cần và hành động chính hợp lệ. Filter sạp/thời gian ở nội dung trang; không thêm topbar tác nghiệp. Màn hẹp vẫn tìm được menu, nhận dạng đối tượng, đọc số và mở hồ sơ; không dùng toàn row làm nút khiến không chọn được chữ hoặc lồng control khó dùng.
+
+Vòng review mới cần so sánh phương án bằng dữ liệu và nhiệm vụ thực:
+
+| Hạng mục | Điểm bắt đầu tham khảo | Quyết định phải có trước nhân rộng |
 |---|---|---|
-| Canvas | Trung tính sáng, ví dụ `#f5f6f4`; workspace gần trắng, ví dụ `#fcfdfb` | Phân lớp nhìn rõ mà không cần card bọc card |
-| Chữ | Graphite, ví dụ `#1f2924`; chữ phụ đủ tương phản | Tiếng Việt có dấu, dấu âm, chuỗi dài và chữ nhỏ |
-| Nhấn | Xanh trầm hiện có `#286047`; màu hover/focus qua token | Tương phản trên mọi nền, link và trạng thái selected |
-| Trạng thái | Semantic success/warning/danger/info, luôn kèm chữ | Không dùng một màu xanh để diễn đạt cả active, thành công và số tăng |
-| Font | Ưu tiên Instrument Sans tự host đang có, 400/500/600 | Kiểm glyph tiếng Việt, tabular figures, font loading; chỉ đổi nếu mẫu chứng minh cần |
-| Chữ ứng dụng | Body 16px; dữ liệu compact 14px desktop có kiểm chứng; meta 12–13px chỉ cho nội dung phụ | Mobile input/body 16px; zoom 200%; không nén label hoặc số quan trọng |
-| Tiêu đề | Page 24–28px, section 18–20px, line-height phù hợp | Không có headline marketing lớn chiếm màn hình làm việc |
-| Khoảng cách | 4/8/12/16/24/32/48px | Nhịp đều giữa các họ màn, không tăng padding để tạo cảm giác đẹp giả |
-| Bo góc | Control 6px, vùng nội dung độc lập 8–10px, popover/dialog 12px | Không biến mọi thứ thành pill/card |
-| Elevation | Chủ yếu whitespace/hairline; shadow dành cho lớp nổi | Bảng không đặt trong nhiều lớp viền/shadow |
-| Motion | Micro 120ms, short khoảng 180–220ms; focus tức thời | Reduced motion, menu/drawer không gây trễ thao tác |
+| Hình ảnh | Sáng, tinh gọn, xanh trầm; surface trung tính, ít lớp bọc | Palette semantic/contrast, nhịp phân cấp và theme hỗ trợ |
+| Typography | Font có tiếng Việt tốt, số rõ và tabular figures | Font/size/weight/line-height, số dài và zoom |
+| Mật độ | Ưu tiên dữ liệu chính và thao tác văn phòng | Row/control/spacing, comfortable/compact có cần hay không |
+| Navigation | Nhóm nhiệm vụ, vị trí utility ổn định | Menu theo quyền, active state, hẹp/rộng, browser history |
+| Bảng và form | Bảng có semantics, form quản lý có căn cứ | Overflow, cột quan trọng, responsive, focus và validation |
+| Motion | Chỉ hỗ trợ phản hồi trạng thái | Reduced-motion, không animate tiền/bảng để trang trí |
 
-Các mã màu trên là **ứng viên thiết kế**, không phải bảng đã đạt tương phản. RW01/RW02 phải đo và chốt token. Màu và font chỉ khai báo trong token/theme block, component dùng semantic token; không rải hex/font-family hoặc ghi đè toàn bộ bảng zinc để đổi ứng dụng.
+Các token, font, kích thước và breakpoint trong source `office`/Flux trước đây là dữ liệu tham khảo, không là constraint Vue. Chưa chốt thư viện UI, props/slot API hoặc đường dẫn thư mục component; các quyết định đó phụ thuộc cách tích hợp được review ở [plan kiến trúc](../architecture-laravel-vue-flutter.md).
 
-Chế độ tối và theo hệ thống đang có phải tiếp tục dùng được; thiết kế sáng là ưu tiên. Dark dùng bảng token riêng có đo tương phản, không đảo màu và không dùng glow. Ghi ngoại lệ nếu một quy tắc Hallmark không phù hợp với dữ liệu/primitive thực tế; không tự coi cả bộ quy tắc đã PASS.
+## 3. Mẫu nghiệp vụ cần có ở vòng Vue
 
-## 2. Shell và workspace
+### A. Tổng quan quản lý
 
-### Desktop
+Filter sạp/thời gian cục bộ, số tổng đúng quyền/mốc, biểu đồ có dữ liệu tương đương và bảng/liên kết báo cáo có nguồn. Không bịa count, tỷ lệ tăng hoặc trend; phân biệt 0, thiếu dữ liệu và không có quyền giá vốn. Nội dung chính bắt đầu thấy được ở laptop, không chiếm màn hình bằng nhiều card giống nhau. Không có KPI/hàng chờ điều chuyển hoặc quyết định trả/hoàn đang chờ KH.
 
-Sidebar khoảng 240–256px, chia nhóm nhiệm vụ theo plan; cho thu gọn khi vẫn tìm đúng đích. Brand ở đầu, menu cuộn độc lập, hộp thư/tài khoản ở vị trí ổn định. Có active state nhẹ và tên trang con rõ. Trạng thái menu có thể nhớ ở client nhưng không làm thay đổi quyền hoặc scope dữ liệu.
+### B. Danh sách tồn và chi tiết sản phẩm tại sạp
 
-Nhóm kho mang tên **Kho**, tập trung tồn/lô, nhập, điều chỉnh, kiểm kê và lịch sử từng sạp; không giữ nhóm điều chuyển/trả nguồn/bù. Màn lịch sử điều chuyển nếu cần chỉ đọc trong quyền theo kế hoạch dữ liệu riêng, không làm sống lại workflow.
+Một dòng là một `(site_id, product_id)`. Hai lô cùng sản phẩm tại cùng sạp, mỗi lô 100 kg, hiện **Tồn 200 kg** tại danh sách; không tách thành dòng Lô A/Lô B. Cùng sản phẩm ở hai sạp vẫn là hai dòng. Cộng toàn bộ lô sau khi áp quyền và trước phân trang; không gộp lô đã phân trang để suy ra tổng.
 
-Phần đầu nội dung là một **page heading** gồm breadcrumb khi cần, tiêu đề, mô tả ngắn/mốc dữ liệu và hành động chính hợp lệ. Utility gọn cùng vùng này; không đưa cụm sạp/kỳ/ca/chế độ trở lại header. Sạp và thời gian chỉ xuất hiện trong filter hoặc thông tin chứng từ. Không thêm một topbar trống chỉ để giao diện trông giống mẫu SaaS.
+Sản phẩm, sạp và tổng tồn là thông tin chính. Nếu thể hiện bán được/tạm giữ thì nhãn/tổng phải rõ nghĩa, không gọi tổng thành lượng bán được. Dữ liệu TRANSIT lịch sử không trở thành KPI hiện hành hoặc tồn bán được. Chi tiết mới trình bày lô, FIFO, chứng từ và lịch sử với cùng mốc/precision; review route/drawer/disclosure theo Vue, không khóa tương tác cũ.
 
-Workspace có một công thức gutter; overview/form có measure phù hợp, bảng và chứng từ nhiều cột dùng hết vùng được cấp. Ở 2560px không phóng to chữ/control hay kéo paragraph quá dài; có thể tăng vùng bảng. Nếu cap canvas ở RW01, phải kiểm bảng nhiều cột và ngoại lệ có lý do, không áp giới hạn hẹp của auth cho toàn CRM.
+Lọc/tìm/sort/phân trang dùng contract Laravel; quay về giữ ngữ cảnh hợp lý. Empty do filter khác chưa có dữ liệu. Chỉ thêm action Nhập kho/Điều chỉnh của Admin khi API/ACL và màn đích thực sự đạt; không dùng nút chết. [Ảnh tồn kho v2 lịch sử](concepts/20261204/02-ton-kho-v2.png) minh họa ý tưởng tồn gộp, không chứng minh Vue hay form quản lý đã có.
 
-### Tablet và điện thoại
+### C. Hồ sơ khách sỉ, công nợ và chứng từ
 
-Dưới khoảng 960px sidebar chuyển thành drawer. Nút menu/hộp thư luôn có nhãn và vùng bấm đủ lớn; Escape đóng và trả focus. Toolbar xuống hàng theo thứ tự ý nghĩa; filter nâng cao mở disclosure, trạng thái filter đang áp dụng vẫn nhìn được.
+Hồ sơ khách thể hiện tiền hàng, ghi nợ, trả nợ, dư còn lại, mốc dữ liệu và căn cứ/liên kết chứng từ theo read model Laravel. Không suy ra cách phân bổ khoản thu hoặc cách xử lý trả/hoàn chưa chốt. Giữ phân biệt số dư, biến động và thông tin bị giới hạn quyền.
 
-Bảng nhiều cột cuộn trong vùng riêng, giữ cột nhận dạng và khả năng mở hồ sơ; nội dung số liệu không bị cắt mất nghĩa. Chỉ dùng row summary thay bảng khi vẫn đối chiếu được; không nhân đôi form/binding cho hai breakpoint. Action sticky cần chừa chỗ cho content, keyboard và safe area.
+Màn chứng từ như phiếu thu gồm mã/trạng thái, số tiền/đối tượng/sạp/người thực hiện/thời điểm, căn cứ và lịch sử/bằng chứng. Chỉ liên kết tới thao tác quản lý được phép; không sửa ledger hoặc thu tiền trực tiếp trên CRM. Nếu chứng từ có liên hệ trả/hoàn lịch sử, cần quyết định phạm vi đọc và contract riêng, không thiết kế sẵn flow xử lý trả/hoàn cuối cùng.
 
-## 3. Năm màn mẫu bắt buộc
+### D. Nhập kho Admin và quản lý giá theo lô
 
-### Mẫu A: Tổng quan quản lý
+Form ghi rõ một sạp, nhà cung cấp, sản phẩm/lượng, giá vốn và giá bán dự kiến từng dòng/lô, ghi chú/căn cứ. Có review tác động, validation, pending/kết quả chưa rõ/stale theo contract; phản hồi có mã chứng từ và kết quả server. Nhân viên không dùng form Admin, không nhận trùng cùng lần nhập từ client khác. Không buộc mở ca/POS để Admin nhập quản lý.
 
-Thứ tự vùng: tiêu đề và mốc dữ liệu → toolbar lọc theo sạp/thời gian → một dải số tổng có đường phân cách → nội dung chính: diễn biến kinh doanh và những hàng chờ cần xem → bảng tổng theo sạp hoặc liên kết báo cáo nếu đã có dữ liệu tương ứng.
+Giá null khác 0; thay giá cần quyền/lịch sử và không ghi đè chứng từ đã chốt. Nhà cung cấp giao nhiều sạp vẫn có phiếu/lô/tồn riêng. Kế hoạch nhập chỉ giữ các biến thể còn được ma trận xác nhận, không suy ra API mới đã có từ mẫu cũ.
 
-Số liệu theo quyền và filter thực. Bảng/queue còn áp dụng phải có read model được kiểm chứng; trước đó chỉ dùng liên kết hợp lệ theo phạm vi hiện hành, không tạo count/trend giả hoặc khôi phục hàng chờ Admin duyệt trả thông thường. Cần phân biệt 0 với thiếu dữ liệu/quyền giá vốn. Chart có nhãn, đơn vị, dữ liệu tương đương để đọc và drill-down đúng mốc.
+### E. Điều chỉnh tồn Admin
 
-Không có KPI/queue TRANSIT, chờ nhận chuyển, trả nguồn hoặc bù trong tổng quan hiện hành. Tổng nhiều sạp là số thống kê tại cùng mốc/quyền; nếu có số điều chuyển lịch sử chưa xử lý thì phải giải thích/đối chiếu theo kế hoạch riêng, không giả định bằng 0 hoặc bỏ khỏi sổ để mẫu mới khớp.
+Mở trong ngữ cảnh sản phẩm/một sạp, nêu lượng trước, chênh lệch, sau và phân bổ lô/tình trạng khi cần. Lý do/ghi chú rõ, có người/thời điểm và chứng từ lịch sử. Preview 200→180 phải thể hiện −20; Laravel kiểm lượng, quyền, nguồn và version, Vue không ghi trực tiếp số dư. Không tạo cặp tăng/giảm hai sạp hoặc đổi sạp lô/chứng từ để chuyển hàng.
 
-Thay đổi về cấu trúc cần thấy rõ so với cũ: filter không chiếm một đoạn màn hình lớn; các liên kết tài chính không nằm trong một panel cao trước dữ liệu; không mở đầu bằng nhiều card giống nhau. Ở 1280×800 thấy được phần đầu dữ liệu chính.
+### F. Phê duyệt/đối soát quản lý còn áp dụng
 
-### Mẫu B: Tồn kho và lịch sử
+Khi ma trận giữ nghiệp vụ như duyệt kiểm kê, mẫu hiển thị số đã ghi, chênh lệch, bằng chứng, căn cứ/lý do và quyết định đúng quyền. Số cân tác nghiệp không nhập trên CRM. Thử không quyền, cập nhật đồng thời, thiếu căn cứ, lỗi gửi và kết quả chưa rõ. Mẫu này không mặc nhiên áp dụng cho trả/hoàn đang chờ KH hoặc điều chuyển đã loại.
 
-Page heading → toolbar tìm/lọc → filter chip và tổng theo filter → bảng → phân trang. **Quyết định người dùng 04/12/2026: một dòng tồn = một sản phẩm tại một sạp**, khóa nhóm `(site_id, product_id)`. Cùng sản phẩm ở Sạp A có lô A 100 kg và lô B 100 kg thì danh sách chỉ hiện **Tồn 200 kg**. Không hiện mã lô hoặc tách thành hai dòng tại danh sách chính. Khi xem nhiều sạp, cùng sản phẩm tại hai sạp vẫn là hai dòng riêng, không gộp theo tên.
+## 4. Họ màn và trạng thái
 
-Cột chính là sản phẩm, sạp và **Tồn (kg)**. Có thể giữ cột bán được/tạm giữ để đối chiếu nhưng chúng không làm tách dòng sản phẩm. Tồn tại sạp khi chưa lọc tình trạng là tổng `SELLABLE + HOLD` ở location `SITE` của chính sạp; không có cột/KPI TRANSIT hiện hành. Dữ liệu TRANSIT cũ nếu có thuộc phạm vi lịch sử cần đối chiếu, không cộng thành tồn bán được hoặc tự zero. Nếu lọc tình trạng, nhãn/tổng phải nói rõ phạm vi đã lọc, không làm người đọc tưởng đây là toàn bộ tồn. Giữ nghĩa của từng lượng, không gọi tổng là bán được.
+| Họ màn | Nội dung/biến thể cần review |
+|---|---|
+| Danh sách | Tìm/lọc/sort/pagination theo API, cột theo quyền, tổng theo scope; không thêm bulk/export không có nghiệp vụ |
+| Hồ sơ/chứng từ | Metadata, số tổng, dòng dài, căn cứ, lịch sử và private attachment |
+| Form quản lý | Tạo/sửa nếu được phép, validation/dirty, locked/readonly, pending/kết quả chưa rõ/stale/success theo domain |
+| Báo cáo | Dữ liệu thật, null/âm/thiếu giá, aggregate/site, mốc/as-of, chart/table tương đương, export đúng scope |
+| Phê duyệt còn áp dụng | Căn cứ/lý do/quyền và concurrency; không suy ra quyền cho module đang chờ/đã loại |
+| Tài khoản/hệ thống | Auth đang bật, profile/security, logout/hết phiên, inbox theo quyền, lỗi 403/404/500/503 phù hợp |
 
-Tên hàng hoặc “Chi tiết” mở phần tồn của sản phẩm tại sạp; tại đó mới xem phân bổ các lô, FIFO, chứng từ và lịch sử. Chưa chốt drawer hay route mới; chọn ở RW01 và ghi rõ contract đọc, quyền/sạp. **Phải cộng đủ các lô trước khi phân trang**, không gộp mảng lô đã phân trang rồi suy ra tồn tổng; áp quyền trước khi cộng, giữ decimal 3 chữ số, cùng snapshot/mốc `as_of`.
+Mỗi vùng tải dữ liệu có full/loading/empty/error. Skeleton giữ vùng cần thiết; không hiện payload cũ như thể vẫn đang hợp lệ. Lỗi có hướng xử lý thực. Trạng thái chưa rõ của lệnh ghi phải tra cứu bằng định danh yêu cầu, không tự lặp lệnh mới hoặc báo thành công; stale yêu cầu xem lại. Không tự áp state machine cũ cho module chưa chốt.
 
-Cột kg căn phải, tabular figures, precision hiện hành. Lọc giữ đúng scope; đổi filter reset page hợp lý. Trở về danh sách giữ state phù hợp. Empty do filter có hành động bỏ filter; chưa có dữ liệu có hướng dẫn quản lý đúng quyền. **Admin được có nút “Nhập kho”** tới form quản lý khi form/quyền/wiring đã triển khai và kiểm chứng; nhân viên không dùng form Admin. Khi form còn chờ, không tạo nút chết hoặc khẳng định đã hoạt động. [Ảnh tồn kho v2](concepts/20261204/02-ton-kho-v2.png) minh họa quy tắc tồn gộp; ảnh cũ giữ làm lịch sử, không chứng minh form mới đã có.
+## 5. Contract Vue–Laravel và component
 
-### Mẫu C: Chi tiết phiếu thu
+Trước code phải có mapping màn/actor/sạp/action → hợp đồng Laravel, gồm payload/response sau khi chốt kiểu tích hợp, quyền, validation/error, decimal/null, pagination/filter, version/idempotency, private asset/export và xử lý phiên. API/server giữ tính đúng nghiệp vụ; component Vue quản lý presentation và trạng thái tương tác, không tự quyết quyền hoặc tiền chính thức.
 
-Record header gồm loại/mã/trạng thái; ngay dưới là số tiền, khách hàng, sạp, người thực hiện và mốc. Phần chính trình bày căn cứ, phân bổ/liên kết chứng từ; phần phụ là lịch sử và bằng chứng. Trên màn hẹp, thứ tự DOM vẫn đọc được từ hồ sơ đến căn cứ, lịch sử.
+Sau khi chốt toolchain/UI library, lập component contract thực: shell/navigation, heading/filter, table/pagination, record/timeline, field/error summary, form actions và loading/empty/error. Ghi inputs/outputs/event, state owner, native semantics, validation/focus, loading và giới hạn sử dụng; gallery ở môi trường test được bảo vệ. Không bê contract Blade `wire:*`, slot/attribute forwarding hoặc Flux resolver sang Vue như yêu cầu bắt buộc.
 
-Màn chỉ đọc, chỉ dẫn tới lệnh quản lý được phép như lập hồ sơ sửa thu. Trả hàng/hoàn tiền liên quan mở hồ sơ đọc kết quả nhân viên xác nhận tại sạp và các lần chi; không có quyết định Admin duyệt trả thông thường. Không có thu tiền, sửa trực tiếp ledger hoặc tạo chi hoàn. Tách trường không có dữ liệu với số 0. Có đường về danh sách giữ filter và liên kết chứng từ gốc đúng scope.
+Giữ số lượng/tiền chính xác theo domain, không tính nghiệp vụ bằng JS float; không làm tròn để vừa cột. Trường lỗi gắn đúng control, summary điều hướng lỗi và IME/paste hoạt động. Ẩn nút không thay authorization Laravel. Audit URL/action/snapshot cũ trong chuyển tiếp để không gọi được giao dịch ngoài phạm vi.
 
-### Mẫu D: Form kế hoạch nhập
+## 6. Accessibility, responsive và nội dung
 
-Header xác định tạo/sửa → thông tin kế hoạch/nhà cung cấp/sạp cục bộ → bảng dòng dự kiến → ghi chú/căn cứ → tổng hợp và hành động. Mỗi trường có label, helper/error và canonical binding. Form nhiều dòng dùng vùng làm việc rộng; summary gọn bên cạnh chỉ khi có tác dụng.
+Kiểm keyboard, focus-visible, skip-link, main/H1, tên control/icon, caption/header bảng, vùng cuộn có thể dùng bàn phím, thứ tự DOM và lỗi liên kết field. Drawer/dialog có Escape/return focus; không tự tạo focus trap thiếu kiểm chứng. Kiểm zoom 200%, reduced-motion, tương phản, tiếng Việt dài/số lớn và nhãn trạng thái ngoài màu. WCAG 2.2 AA là mục tiêu cần bằng chứng ở component và màn thực.
 
-Thứ tự hành động theo trạng thái: lưu/gửi/hủy, sao chép kế hoạch và đóng thiếu đúng quyền. Theo yêu cầu mới, bổ sung form **Nhập kho Admin**: nhà cung cấp/một sạp, sản phẩm/kg, giá vốn và giá bán dự kiến từng dòng/lô; review rồi xác nhận ghi kho một lần. Nhà cung cấp giao nhiều sạp thì từng sạp có phiếu/lô/số lượng riêng; không chia sẻ tồn chỉ vì chung sản phẩm/NCC. Dirty state không mất khi đổi menu, validation focus đúng, pending giữ payload/key, stale bắt buộc xem lại. Phiếu đã ghi chỉ đọc và giữ sạp gốc; nhân viên không dùng form Admin, không xác nhận lại cùng lần nhập trên Flutter.
+Chọn viewport sau review tác vụ: laptop/desktop là nơi quản lý chính, tablet/mobile giữ khả năng tra cứu và thao tác hợp lệ. Filter xuống hàng có thứ tự; bảng không làm tràn body, không cắt số/đơn vị. Không nhân đôi form để phục vụ breakpoint. Theme/density/font/breakpoint chốt lại cho Vue, không tự kế thừa toàn bộ ma trận cũ.
 
-Form **Điều chỉnh tồn Admin** mở từ dòng tồn gộp của một sạp, hiển thị số trước/sau/chênh lệch và phân bổ theo lô/trạng thái khi cần. Lý do/ghi chú bắt buộc; preview nêu đúng lượng sẽ đổi, sau xác nhận mở phiếu và lịch sử. Không sửa inline số dư, tạo cặp tăng/giảm hai sạp, nhập giả hoặc đổi sạp lô/chứng từ để thay điều chuyển. Cần thêm mẫu và contract cho cả hai luồng, không coi năm prototype cũ là đã bao phủ.
+Dùng thuật ngữ tiếng Việt nhất quán, lỗi nói trường cần sửa và bước tiếp theo. Không đưa class, request internals hoặc framework vào luồng sản phẩm. Dữ liệu prototype là fixture có nhãn sandbox; không đưa PII/ảnh chứng từ thật vào asset public, không bịa KPI/trend. Bảo toàn dữ liệu legacy, không tự approve/post/chi/sửa nợ hoặc zero tồn.
 
-### Mẫu E: Duyệt kiểm kê kho
+## 7. Gói bàn giao và điều kiện nhân rộng
 
-Record header → trạng thái người gửi/kỳ/sạp/mốc → tóm tắt đối chiếu → bảng số đã lưu và chênh lệch → bằng chứng → vùng quyết định có căn cứ/lý do và hậu quả. Số đếm/bằng chứng chỉ đọc. Cho người duyệt theo dõi số nào lệch và lịch sử trước khi bấm duyệt/trả/hủy.
+Bàn giao navigation theo quyền, các mẫu nghiệp vụ trên với state grid/viewport, phương án hình ảnh được review, tokens/component contract mới, mapping Vue–Laravel và danh sách quyết định còn mở. Có so sánh baseline, nhận xét và cách xử lý; tách rõ phần đã review thiết kế, đã triển khai và đã kiểm runtime. Chưa có quyết định KH thì trả/hoàn tiếp tục CHO_KH_CHOT, không xuất hiện như một flow hoàn chỉnh trong gói bàn giao.
 
-Thử cả không quyền, trạng thái vừa bị người khác quyết định, thiếu căn cứ, lỗi gửi và chưa rõ kết quả. Pending không bị thay bằng toast “thành công”. Không có upload ảnh kiểm đếm, nhập số cân, bắt đầu kiểm kê hoặc chốt ca trên web.
-
-## 4. Họ màn hình dùng để nhân rộng
-
-| Họ màn | Bố cục chuẩn | Biến thể phải có |
-|---|---|---|
-| Danh sách | Heading, toolbar, filters, tổng, table, pagination | Dense/comfortable, read-only/management, limited columns theo quyền |
-| Hồ sơ/chứng từ | Record header, số tổng, sections, sources/evidence, timeline | Dòng hàng dài, nhiều chứng từ nguồn, lịch sử bất biến |
-| Form quản lý | Field groups, line editor nếu có, summary, actions | Tạo/sửa, draft/locked, validation/dirty, pending/stale |
-| Phê duyệt/đối soát | Căn cứ, đối chiếu, bằng chứng, decision panel cho quyết định quản lý được phép | Approve/return/reject/resolve còn áp dụng theo ma trận/overlay, concurrent update; không duyệt trả hàng thông thường hoặc duyệt/CLOSE/APPLY điều chuyển. Trả hàng dùng hồ sơ đọc/audit, tách sửa sai quản lý |
-| Báo cáo | Filter, mốc dữ liệu, summary, chart/table, export | Null/âm/thiếu giá, aggregate/site; 12 kind là phân loại baseline lịch sử, RW09 chỉ triển khai kind còn áp dụng theo overlay; lịch sử điều chuyển nếu cần tách riêng, chỉ đọc |
-| Danh mục/quyền | Table → record/form, quyền và trạng thái rõ | Duplicate, inactive, global/site grants, revoke |
-| Tài khoản/xác thực | Layout tập trung, form gọn, helper/error | Flow đang bật, confirm/reset, session-expired |
-| Lỗi hệ thống | Thông báo và hướng xử lý, lối về hợp lệ | 403 ngoài kênh, 404, 500, 503 tự chứa và JSON/API |
-
-## 5. Component contract
-
-Mỗi component có props/slots, danh sách attribute chuyển tiếp, event và trách nhiệm state rõ ràng. Đặt ở `components/office/`; ví dụ bên dưới là tên dự kiến, chỉ tạo khi dùng thật. Gallery chỉ ở local/test, được bảo vệ, không mở trang debug/fixture ra production.
-
-| Component | Contract chính | Kiểm chứng |
-|---|---|---|
-| Shell/navigation | Menu đã lọc quyền; active route; mobile open/close | Focus trap/return, pending, không lộ mục không quyền |
-| Page heading | Title, description, breadcrumbs, meta, actions | Một H1, thứ tự DOM, action không đẩy title mất khỏi mobile |
-| Filter toolbar/chip | Field/slot, active filters, apply/reset, loading | Keyboard, URL state có validation; không tự đổi global site |
-| Table/cell/pagination | Caption, columns, rows, empty/loading; số/đơn vị; server pager | Semantic table, header association, sort aria, overflow, page không nhảy sai |
-| Row action | Đích/lệnh đã có quyền; label rõ; trigger accessible | Không cả dòng click chặn text selection hoặc nested control |
-| Status/notice | Semantic tone + text; icon khi cần | Không chỉ màu, aria hợp lý; không spam live-region |
-| Record header/section | Mã/trạng thái/meta, căn cứ, slot nội dung | Read-only field, label/value, dữ liệu private theo quyền |
-| Timeline/evidence | Sự kiện/nguồn đã có, ảnh private và link | Thời gian đúng nghĩa, không dựng audit event giả |
-| Form field/error summary | Label/name/id, helper/error, control slot | Chuyển tiếp binding/validation, focus lỗi đầu, IME/paste |
-| Form actions/approval panel | Actions được phép, rationale, disabled/loading | Điều kiện server, confirm hậu quả, không bulk approve mới |
-| Command state | Adapter của pending/stale/result hiện có | Payload/request key nguyên vẹn, tra kết quả cùng lệnh |
-| Empty/skeleton/error | Phân biệt chưa có dữ liệu/lọc rỗng/không quyền/lỗi | Một hành động hợp lệ; skeleton đúng hình, content không biến mất giả |
-
-Không hardcode sort, batch edit, drag columns, export mới hoặc bulk action trong table vì muốn trông hiện đại. Chỉ hiển thị control có wiring/domain hỗ trợ; enhancement mới tách task và kiểm quyền/scope.
-
-## 6. Mật độ và tương tác
-
-Desktop mặc định row khoảng 44px, dòng hai hàng khoảng 56px; compact khoảng 36px chỉ cho pointer chính xác và dữ liệu phù hợp. Control nhìn khoảng 36–40px nhưng vùng bấm thiết yếu đạt 44px; coarse pointer ưu tiên 48px. Đây là mục tiêu sản phẩm, không suy rằng mọi hàng cần cao 48px hoặc AA bắt buộc 44px.
-
-Một primary action cho một vùng công việc; điều khiển phụ ít nhấn mạnh. Lệnh nguy hiểm có xác nhận hoặc cơ chế undo thật nếu domain đã hỗ trợ. Kết quả chứa mã/link hồ sơ. Dialog chỉ dùng khi thật sự cần tách ngữ cảnh; không nhét toàn bộ form tài chính phức tạp vào một modal nhỏ.
-
-Hover làm rõ lựa chọn; focus xuất hiện ngay; disabled có native semantics và lý do khi cần. Dữ liệu load có skeleton theo hình, empty rõ nguyên nhân, error có cách thử lại an toàn; không áp retry tự động cho lệnh tài chính. Không animate số tiền/biểu đồ vì trang trí, không entrance stagger cho hàng dữ liệu, không scroll hijack.
-
-## 7. Nội dung và dữ liệu thiết kế
-
-Dùng thuật ngữ nghiệp vụ tiếng Việt nhất quán, tên sạp/chứng từ/mốc dễ đọc. Hướng dẫn lỗi nói trường nào cần sửa và bước tiếp theo; không đưa tên class, request internals hoặc công nghệ vào luồng người dùng. Khi cần hỗ trợ, request/reference id nằm trong khu vực có mục đích cụ thể.
-
-Prototype dùng fixture sandbox có nhãn dữ liệu thử, không lấy PII/ảnh chứng từ thật vào asset public. Không tự bịa doanh thu, tỷ lệ tăng, số hồ sơ chờ hay số liệu quảng bá. Các số trong ảnh cũ chỉ là trạng thái của fixture/mốc chụp, không là requirement hoặc mục tiêu kinh doanh.
-
-Không xóa hoặc làm sạch dữ liệu để bỏ tính năng điều chuyển. Nếu tồn tại chứng từ/TRANSIT/reservation/lô/giá/snapshot cũ thì giữ lịch sử và liên kết, khảo sát/phương án chuyển tiếp riêng trước rollout; không tự zero, close/cancel, nhận hoặc áp bù. Brief này chưa xác nhận database có dữ liệu đó, cũng chưa nghiệm thu retirement. Giữ ID/status/evidence và số checkbox lịch sử; áp dụng [overlay nghiệm thu](../acceptance.md#overlay-phạm-vi-ngừng-điều-chuyển-hàng-giữa-sạp), không khôi phục luồng/test điều chuyển để làm đủ bộ mẫu.
-
-Hồ sơ trả/hoàn chờ duyệt hoặc chờ chi từ luồng cũ giữ nguồn/phiên bản/lần chi và audit theo quyền; không tự approve/post/chi hay nhận kho lại. Cần mapping/kiểm thử mới cho xác nhận tại quầy và phương án chuyển tiếp, không dùng lịch sử Admin duyệt để phục hồi gate đã bỏ hoặc tăng tick tiến độ.
-
-## 8. Gói thiết kế cần bàn giao ở RW01
-
-Năm màn mẫu có annotation về cấu trúc và tương tác; state grid; bản desktop/tablet/mobile; theme tokens; typography/spacing/density; navigation tree theo quyền; component contracts; file manifest có create/edit/retire; so sánh baseline văn phòng; checklist nhận xét và xử lý.
-
-Khi bộ mẫu đã được review và kiểm chứng, tạo `DESIGN.md` chính thức tại root để mọi agent/module tuân theo. Brief này là đầu vào của bước đó; không dùng nó để đánh dấu đã code hay đã hoàn thành cả giao diện.
+Trước nhân rộng phải có pilot Vue và API Laravel đạt kiểm tra UI/component/browser, hợp đồng/authorization/validation/transaction, accessibility, security và đối chiếu dữ liệu ở đúng revision. Flutter cần bằng chứng riêng. Dusk/Livewire/prototype cũ chỉ là tham khảo và bằng chứng phần còn áp dụng, không tự đóng RW Vue. [Plan UI](../../PLAN_VIET_LAI_GIAO_DIEN_CRM.md) quy định chuyển đổi/rollback và giữ nguyên 46 ID, thứ tự, trạng thái baseline lịch sử.
