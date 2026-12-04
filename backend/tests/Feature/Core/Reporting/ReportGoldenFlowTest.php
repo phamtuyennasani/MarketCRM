@@ -11,14 +11,14 @@ use App\Modules\Reporting\Queries\ReportQuery;
 use App\Modules\Sales\Actions\PreviewSaleReturn;
 use App\Modules\Sales\Actions\ReceiveSaleReturn;
 use Illuminate\Support\Facades\Queue;
-use Tests\Feature\Core\TransferResolutions\TransferResolutionTestCase;
+use Tests\Feature\Core\Sales\SalesTestCase;
 
-class ReportGoldenFlowTest extends TransferResolutionTestCase
+class ReportGoldenFlowTest extends SalesTestCase
 {
-    public function test_golden_hundred_kg_matches_sales_returns_waste_hold_transit_and_source_return_without_double_counting(): void
+    public function test_golden_hundred_kg_matches_sales_returns_waste_and_hold_without_double_counting(): void
     {
         Queue::fake();
-        $this->transferStock(['100']);
+        $this->stock(['100']);
         $this->postSale($this->confirmed($this->input('10')), 'golden-sale-ten');
         $sold = $this->postSale($this->confirmed($this->input('20', '12000')), 'golden-sale-twenty');
         $sale = Sale::query()->findOrFail($sold['document_id']);
@@ -30,17 +30,12 @@ class ReportGoldenFlowTest extends TransferResolutionTestCase
             'lines' => [['lot_id' => $this->lots[0]->id, 'condition' => 'SELLABLE', 'qty' => '3', 'reason_id' => Reason::factory()->create(['type' => 'WASTE'])->id]]]);
         app(ChangeStockCondition::class)->handle($this->actor, 'golden-hold-ten', ['site_id' => $this->site->id, 'expected_shift_id' => $this->shift,
             'from_condition' => 'SELLABLE', 'to_condition' => 'HOLD', 'reason' => 'Tạm giữ kiểm chất lượng', 'lines' => [['lot_id' => $this->lots[0]->id, 'qty' => '10']]]);
-        $transfer = $this->createTransfer();
-        $this->dispatchTransfer($transfer);
-        $receive = $this->receiptInput($transfer, '19');
-        $receive['inspection_completed'] = true;
-        $receive['notes'] = 'Đã cân, một kg sẽ trả nguồn';
-        $this->receiveTransfer($transfer, $receive);
         $lot = $this->lots[0]->fresh();
         app(PostLotCostVersion::class)->handle($this->actor, $lot->id, 'golden-cost', ['site_id' => $this->site->id,
             'version' => $lot->version, 'unit_cost' => '10000', 'reason' => 'Giá xác nhận sau nhận hàng']);
+
         $query = app(ReportQuery::class);
-        $filters = ['site_ids' => [$this->site->id, $this->destination->id]];
+        $filters = ['site_ids' => [$this->site->id]];
         $report = $query->read($this->actor, 'dashboard', $filters);
         $this->assertSame(2, $report['summary']['orders_count']);
         $this->assertSame('28.000', $report['summary']['net_sold_qty']);
@@ -50,29 +45,18 @@ class ReportGoldenFlowTest extends TransferResolutionTestCase
         $this->assertSame('690000', $report['summary']['costs']['inventory_value_amount']);
         $this->assertSame('86000', $report['summary']['costs']['gross_profit_amount']);
         $this->assertSame('69.000', $report['summary']['stock']['system_stock_qty']);
-        $this->assertSame('58.000', $report['summary']['stock']['sellable_qty']);
+        $this->assertSame('59.000', $report['summary']['stock']['sellable_qty']);
         $this->assertSame('10.000', $report['summary']['stock']['hold_qty']);
-        $this->assertSame('1.000', $report['summary']['stock']['transit_qty']);
-        $this->assertSame('49.000', $query->read($this->actor, 'stock', ['site_ids' => [$this->site->id]])['summary']['stock']['system_stock_qty']);
-        $pending = $this->reserveReturn($transfer);
-        $this->receiveReturn($transfer, $pending);
-        $after = $query->read($this->actor, 'stock', $filters);
-        $this->assertSame('69.000', $after['summary']['stock']['system_stock_qty']);
-        $this->assertSame('0.000', $after['summary']['stock']['transit_qty']);
-        $this->assertSame('59.000', $after['summary']['stock']['sellable_qty']);
-        $source = array_values(array_filter($after['rows'], fn ($row) => $row['site_id'] === $this->site->id && $row['condition'] === 'SELLABLE'))[0];
-        $this->assertSame('1.000', $source['transfer_return_in_qty']);
-        $this->assertSame('100.000', $after['summary']['flows']['opening_posted_qty']);
-        $this->assertSame('30.000', $after['summary']['flows']['sales_out_qty']);
-        $this->assertSame('2.000', $after['summary']['flows']['customer_return_in_qty']);
-        $this->assertSame('3.000', $after['summary']['flows']['waste_site_qty']);
-        $this->assertSame('10.000', $after['summary']['flows']['condition_in_qty']);
-        $this->assertSame('10.000', $after['summary']['flows']['condition_out_qty']);
-        $transferReport = $query->read($this->actor, 'transfers', $filters);
-        $this->assertSame('20.000', $transferReport['summary']['transfers']['dispatched_qty']);
-        $this->assertSame('19.000', $transferReport['summary']['transfers']['accepted_qty']);
-        $this->assertSame('1.000', $transferReport['summary']['transfers']['returned_qty']);
-        $this->assertSame('0.000', $transferReport['summary']['transfers']['transit_qty']);
+        $this->assertSame('0.000', $report['summary']['stock']['transit_qty']);
+
+        $stock = $query->read($this->actor, 'stock', $filters);
+        $this->assertSame('100.000', $stock['summary']['flows']['opening_posted_qty']);
+        $this->assertSame('30.000', $stock['summary']['flows']['sales_out_qty']);
+        $this->assertSame('2.000', $stock['summary']['flows']['customer_return_in_qty']);
+        $this->assertSame('3.000', $stock['summary']['flows']['waste_site_qty']);
+        $this->assertSame('10.000', $stock['summary']['flows']['condition_in_qty']);
+        $this->assertSame('10.000', $stock['summary']['flows']['condition_out_qty']);
+
         $lot = $this->lots[0]->fresh();
         app(PostLotCostVersion::class)->handle($this->actor, $lot->id, 'golden-cost-v2', ['site_id' => $this->site->id,
             'version' => $lot->version, 'unit_cost' => '12000', 'reason' => 'Nhà cung cấp xác nhận lại giá toàn lô']);

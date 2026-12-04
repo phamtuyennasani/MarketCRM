@@ -1,5 +1,12 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Mốc 2 backend: chặn toàn bộ lệnh ghi điều chuyển hàng giữa các sạp — 04/12/2026
+
+- Đã triển khai `App\Modules\Transfers\Services\InterSiteTransferDisabled` (HTTP `410`, mã `INTER_SITE_TRANSFER_DISABLED`) chặn toàn bộ 19 lệnh ghi/preview điều chuyển, trả nguồn, bù hai đầu ở cả controller API (`TransfersController`, `TransferReturnsController`, `TransferCompensationsController`), các command hub domain (`TransferDraftCommands`, `TransferPostingCommands`, `TransferReturnCommands`, `TransferCompensationCommands`, `TransferPreviews`, `PreviewTransferCompensation`) và lớp sổ kho `PostStockEvent` (6 loại `TRANSIT_SOURCES`).
+- Giữ nguyên schema, bảng dữ liệu và các đường dẫn tra cứu lịch sử chỉ đọc (`GET /api/v1/transfers`, `/transfers/{id}`, `/transfer-discrepancies`, `/resolutions/{id}`, `/compensations/{id}`) cùng đối soát tồn kho `crm:reconcile-inventory`. Gỡ `transfers.create` / `transfers.receive` khỏi bộ quyền mặc định của `leader`/`staff` trong `PermissionSeeder`.
+- Đã kiểm tra thực chạy: PHPStan level 7 **0 lỗi**, Pint **đạt**, 15/15 ca kiểm thử mới & cập nhật (`IndependentSitesTransferDisabledTest`, `ReportGoldenFlowTest`, `ReminderTest`, `RealStockSourceLifecycleTest`, 325 assertions) **đạt**.
+- Database nguồn (`marketcrm_dev`) không thay đổi schema hoặc dữ liệu trong đợt này nên bỏ qua backup SQL.
+
 ## Mốc 1 backend thuần: chốt SPA API + xóa sạch giao diện legacy — 04/12/2026
 
 Theo chỉ đạo mới nhất của người dùng (**hoàn thiện backend trước, xóa toàn bộ phần giao diện cũ**, kết nối Vue SPA qua **REST JSON API `/api/office/v1/*`** với xác thực **Sanctum SPA Cookie + CSRF**):

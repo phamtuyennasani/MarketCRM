@@ -13,6 +13,7 @@ use App\Models\StockMovement;
 use App\Models\User;
 use App\Modules\Inventory\Data\StockEventLine;
 use App\Modules\Inventory\Sources\StockSourceRegistry;
+use App\Modules\Transfers\Services\InterSiteTransferDisabled;
 use App\Support\Clock\Clock;
 use App\Support\Decimal\Quantity;
 use App\Support\Errors\DomainError;
@@ -49,6 +50,9 @@ final class PostStockEvent
     {
         if ($this->database->connection()->transactionLevel() < 1) {
             throw new LogicException('PostStockEvent requires an existing business transaction.');
+        }
+        if (in_array($type.'|'.$sourceType, self::TRANSIT_SOURCES, true)) {
+            InterSiteTransferDisabled::deny();
         }
         if (! User::query()->whereKey($actor->id)->where('is_active', true)->exists()) {
             throw new AuthorizationException('Tài khoản không hoạt động.');

@@ -54,9 +54,9 @@ class PermissionSeeder extends Seeder
         $manager = Role::query()->firstOrCreate(['code' => 'manager'], ['name' => 'Quản lý', 'version' => 1]);
         $leader = Role::query()->firstOrCreate(['code' => 'leader'], ['name' => 'Trưởng điểm', 'version' => 1]);
         $staff = Role::query()->firstOrCreate(['code' => 'staff'], ['name' => 'Nhân viên', 'version' => 1]);
-        $basic = ['catalog.view', 'customers.view', 'customers.create', 'notifications.view', 'stock.view', 'stock.market.view', 'goods-receipts.view', 'goods-receipts.create', 'sales.view', 'sales.create', 'sales.return', 'hold.create', 'wastage.create', 'transfers.view', 'transfers.receive', 'inventory.count', 'shifts.view', 'shifts.close.request'];
+        $basic = ['catalog.view', 'customers.view', 'customers.create', 'notifications.view', 'stock.view', 'stock.market.view', 'goods-receipts.view', 'goods-receipts.create', 'sales.view', 'sales.create', 'sales.return', 'hold.create', 'wastage.create', 'transfers.view', 'inventory.count', 'shifts.view', 'shifts.close.request'];
         $manager->permissions()->sync(Permission::query()->pluck('id'));
-        $leader->permissions()->sync(Permission::query()->whereIn('code', [...$basic, 'suppliers.view', 'purchase-plans.view', 'purchase-plans.manage', 'transfers.create', 'reports.view'])->pluck('id'));
+        $leader->permissions()->sync(Permission::query()->whereIn('code', [...$basic, 'suppliers.view', 'purchase-plans.view', 'purchase-plans.manage', 'reports.view'])->pluck('id'));
         $staff->permissions()->sync(Permission::query()->whereIn('code', $basic)->pluck('id'));
     }
 }

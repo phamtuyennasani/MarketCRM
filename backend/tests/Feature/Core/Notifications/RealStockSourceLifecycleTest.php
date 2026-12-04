@@ -10,6 +10,7 @@ use App\Models\NotificationInbox;
 use App\Models\Permission;
 use App\Models\PushInstallation;
 use App\Models\Role;
+use App\Models\Supplier;
 use App\Models\User;
 use App\Modules\Inventory\Actions\PostLotCostVersion;
 use App\Modules\Inventory\Actions\PostOpeningBalance;
@@ -25,8 +26,9 @@ use App\Modules\Notifications\Gateways\PushFailure;
 use App\Modules\Notifications\Gateways\PushGateway;
 use App\Modules\Notifications\NotificationInboxService;
 use App\Modules\Notifications\Sources\SourceRegistry;
-use App\Modules\Transfers\Notifications\TransferNotifications;
-use App\Modules\Transfers\Notifications\TransferSourceResolver;
+use App\Modules\Purchasing\Notifications\PurchasingNotifications;
+use App\Modules\Purchasing\Notifications\PurchasingSourceResolver;
+use App\Modules\Purchasing\PurchasePlanCommands;
 use App\Support\Clock\Clock;
 use App\Support\Commands\CanonicalPayload;
 use App\Support\Database\TestDatabaseGuard;
@@ -38,10 +40,10 @@ use Illuminate\Support\Str;
 use PHPUnit\Framework\Attributes\DataProvider;
 use RuntimeException;
 use Symfony\Component\Process\Process;
-use Tests\Feature\Core\Transfers\TransferTestCase;
+use Tests\Feature\Core\Sales\SalesTestCase;
 use Tests\Support\Notifications\FrozenClock;
 
-class RealStockSourceLifecycleTest extends TransferTestCase
+class RealStockSourceLifecycleTest extends SalesTestCase
 {
     private FrozenClock $clock;
 
@@ -66,14 +68,14 @@ class RealStockSourceLifecycleTest extends TransferTestCase
         }
     }
 
-    public function test_nt02_real_transfer_outbox_survives_process_death_after_commit_then_retry_and_lost_provider_response_without_reposting_stock(): void
+    public function test_nt02_real_purchasing_outbox_survives_process_death_after_commit_then_retry_and_lost_provider_response_without_reposting_stock(): void
     {
-        $this->transferStock();
+        $this->stock(['40']);
         $receiver = $this->recipient();
         $session = $this->device($receiver);
         $this->installation($receiver, $session);
         $event = $this->dispatchedEvent('20', 'recovery');
-        $this->assertInstanceOf(TransferSourceResolver::class, app(SourceRegistry::class)->require($event->type));
+        $this->assertInstanceOf(PurchasingSourceResolver::class, app(SourceRegistry::class)->require($event->type));
         $this->assertEqualsCanonicalizing([$this->actor->id, $receiver->id], $event->recipient_ids);
         $before = $this->businessState();
         $this->assertSame('PENDING', $event->status);
@@ -139,9 +141,9 @@ class RealStockSourceLifecycleTest extends TransferTestCase
     }
 
     #[DataProvider('revocationMethods')]
-    public function test_nt06_pending_real_transfer_delivery_cannot_cross_accounts_after_device_revocation_and_rebind(string $method): void
+    public function test_nt06_pending_real_purchasing_delivery_cannot_cross_accounts_after_device_revocation_and_rebind(string $method): void
     {
-        $this->transferStock(['40']);
+        $this->stock(['40']);
         $first = $this->recipient();
         $sessionA = $this->device($first);
         $installation = $this->installation($first, $sessionA);
@@ -204,9 +206,9 @@ class RealStockSourceLifecycleTest extends TransferTestCase
         $this->artisan('crm:reconcile-inventory')->assertExitCode(0);
     }
 
-    public function test_nt07_two_api_devices_share_read_state_but_an_older_watermark_does_not_read_a_new_real_transfer_event(): void
+    public function test_nt07_two_api_devices_share_read_state_but_an_older_watermark_does_not_read_a_new_real_purchasing_event(): void
     {
-        $this->transferStock(['40']);
+        $this->stock(['40']);
         $receiver = $this->recipient();
         $sessionA = $this->device($receiver);
         $sessionB = $this->device($receiver, 'ipados');
@@ -295,9 +297,9 @@ class RealStockSourceLifecycleTest extends TransferTestCase
     {
         $user = User::factory()->create();
         $role = Role::factory()->create();
-        $role->permissions()->sync(Permission::query()->whereIn('code', ['notifications.view', 'transfers.view', 'transfers.receive'])->pluck('id'));
+        $role->permissions()->sync(Permission::query()->whereIn('code', ['notifications.view', 'purchase-plans.view', 'goods-receipts.create'])->pluck('id'));
         $user->roles()->attach($role);
-        $user->sites()->attach($this->destination);
+        $user->sites()->attach($this->site);
 
         return $user;
     }
@@ -331,10 +333,16 @@ class RealStockSourceLifecycleTest extends TransferTestCase
 
     private function dispatchedEvent(string $quantity, string $suffix): NotificationEvent
     {
-        $transfer = $this->createTransfer($quantity, key: 'lifecycle-create-'.$suffix);
-        $this->dispatchTransfer($transfer, 'lifecycle-dispatch-'.$suffix);
+        $supplier = Supplier::factory()->create();
+        $commands = app(PurchasePlanCommands::class);
+        $saved = $commands->save($this->actor, 'lifecycle-plan-create-'.$suffix, [
+            'code' => 'PN-'.strtoupper(substr(md5($suffix), 0, 8)),
+            'supplier_id' => $supplier->id, 'site_id' => $this->site->id, 'expected_date' => '2026-12-03',
+            'lines' => [['product_id' => $this->product->id, 'planned_qty' => $quantity, 'expected_date' => '2026-12-03']],
+        ]);
+        $commands->send($this->actor, $saved['document_id'], 'lifecycle-plan-send-'.$suffix, ['site_id' => $this->site->id, 'version' => $saved['version']]);
 
-        return NotificationEvent::query()->where('type', TransferNotifications::DISPATCHED)->where('source_ref->id', $transfer->id)->sole();
+        return NotificationEvent::query()->where('type', PurchasingNotifications::SENT)->where('source_ref->id', $saved['document_id'])->sole();
     }
 
     /** @return array<string,array{count:int,sha256:string}> */
