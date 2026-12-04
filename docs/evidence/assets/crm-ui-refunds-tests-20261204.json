@@ -1,0 +1,287 @@
+{
+  "feature": {
+    "scope": "Latest result per exact test ID; all attempts listed",
+    "tests": 37,
+    "assertions": 455,
+    "failures": [],
+    "skipped": [],
+    "attempts": [
+      {
+        "junit": "backend/storage/logs/crm-ui-focused-refunds-20261204-junit.xml",
+        "classname_prefix": "",
+        "tests": 37,
+        "failures": [],
+        "skipped": []
+      }
+    ],
+    "cases": [
+      {
+        "id": "Tests.Feature.Payments.Refunds.UiTest::test_all_current_read_and_command_pages_render_without_materializing_or_repeating_financial_writes",
+        "status": "PASSED",
+        "assertions": 21,
+        "verified_in": "backend/storage/logs/crm-ui-focused-refunds-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.UiTest::test_livewire_approval_then_persistent_intent_then_partial_confirmation_use_real_commands",
+        "status": "PASSED",
+        "assertions": 14,
+        "verified_in": "backend/storage/logs/crm-ui-focused-refunds-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.UiTest::test_stale_approval_keeps_factual_inputs_and_requires_explicit_fresh_review",
+        "status": "PASSED",
+        "assertions": 8,
+        "verified_in": "backend/storage/logs/crm-ui-focused-refunds-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.UiTest::test_lost_committed_intent_response_is_resolved_by_original_key_after_write_revocation",
+        "status": "PASSED",
+        "assertions": 10,
+        "verified_in": "backend/storage/logs/crm-ui-focused-refunds-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.UiTest::test_uncertain_unsent_intent_cannot_be_dropped_or_resubmitted_after_changing_site",
+        "status": "PASSED",
+        "assertions": 7,
+        "verified_in": "backend/storage/logs/crm-ui-focused-refunds-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.RefundCommandReviewTest::test_new_key_admin_cancel_retry_requires_current_approve_while_same_key_history_requires_read_only",
+        "status": "PASSED",
+        "assertions": 4,
+        "verified_in": "backend/storage/logs/crm-ui-focused-refunds-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.PreviewPresentationTest::test_resolution_uses_explicit_fields_and_rechecks_customer_and_sale_permissions_on_the_same_actor",
+        "status": "PASSED",
+        "assertions": 17,
+        "verified_in": "backend/storage/logs/crm-ui-focused-refunds-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.PreviewPresentationTest::test_anonymous_reference_without_an_account_is_still_sensitive_after_profile_read_revocation",
+        "status": "PASSED",
+        "assertions": 4,
+        "verified_in": "backend/storage/logs/crm-ui-focused-refunds-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.PreviewPresentationTest::test_intent_never_exposes_private_cash_or_plan_fields_even_with_cash_read_and_redacts_recipient_on_revoke",
+        "status": "PASSED",
+        "assertions": 9,
+        "verified_in": "backend/storage/logs/crm-ui-focused-refunds-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.QuantityPresentationTest::test_fractional_source_quantity_is_exact_in_safe_http_preview_and_livewire_review_without_writes",
+        "status": "PASSED",
+        "assertions": 14,
+        "verified_in": "backend/storage/logs/crm-ui-focused-refunds-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.QuantityPresentationTest::test_later_real_return_changes_pending_preview_but_does_not_rewrite_approved_quantity_prefix",
+        "status": "PASSED",
+        "assertions": 17,
+        "verified_in": "backend/storage/logs/crm-ui-focused-refunds-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.QuantityPresentationTest::test_selected_evidence_and_exact_creator_approver_cashier_are_traceable_and_current_permissions_redact_whole_sensitive_lists",
+        "status": "PASSED",
+        "assertions": 66,
+        "verified_in": "backend/storage/logs/crm-ui-focused-refunds-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.QueryTest::test_sale_readiness_exposes_cash_return_and_void_but_price_stays_stock_only_and_runtime_disable_blocks_new_writes",
+        "status": "PASSED",
+        "assertions": 7,
+        "verified_in": "backend/storage/logs/crm-ui-focused-refunds-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.QueryTest::test_sale_return_history_uses_current_financial_status_and_keeps_original_checkout_snapshot",
+        "status": "PASSED",
+        "assertions": 11,
+        "verified_in": "backend/storage/logs/crm-ui-focused-refunds-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.QueryTest::test_cash_void_registration_context_and_original_sale_link_are_read_only_and_use_fixed_void_source",
+        "status": "PASSED",
+        "assertions": 6,
+        "verified_in": "backend/storage/logs/crm-ui-focused-refunds-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.QueryTest::test_foreign_scope_is_rejected_before_private_source_proof_and_bounded_history_does_not_hide_exact_intent_payout",
+        "status": "PASSED",
+        "assertions": 8,
+        "verified_in": "backend/storage/logs/crm-ui-focused-refunds-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.PermissionsAndHistoryTest::test_only_the_actual_intent_cashier_can_post_and_later_history_rechecks_current_read_rights",
+        "status": "PASSED",
+        "assertions": 8,
+        "verified_in": "backend/storage/logs/crm-ui-focused-refunds-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.PermissionsAndHistoryTest::test_receiving_staff_cannot_approve_or_pay_and_other_site_assignment_never_authorizes_the_source",
+        "status": "PASSED",
+        "assertions": 5,
+        "verified_in": "backend/storage/logs/crm-ui-focused-refunds-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.LegacyWorkflowTest::test_cn64_return_of_a_legacy_sale_waits_for_typed_opening_and_exact_sale_evidence",
+        "status": "PASSED",
+        "assertions": 16,
+        "verified_in": "backend/storage/logs/crm-ui-focused-refunds-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.LegacyWorkflowTest::test_existing_stock_only_return_is_registered_explicitly_once_without_rewriting_stock_or_source_claim",
+        "status": "PASSED",
+        "assertions": 20,
+        "verified_in": "backend/storage/logs/crm-ui-focused-refunds-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.LegacyWorkflowTest::test_two_legacy_approvals_share_the_real_opening_ceiling_and_preserve_the_first_evidence_prefix",
+        "status": "PASSED",
+        "assertions": 14,
+        "verified_in": "backend/storage/logs/crm-ui-focused-refunds-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.AcceptanceDecisionsTest::test_whole_return_preserves_unrelated_debt_and_checkout_collection with data set \"CN34 all credit\"",
+        "status": "PASSED",
+        "assertions": 18,
+        "verified_in": "backend/storage/logs/crm-ui-focused-refunds-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.AcceptanceDecisionsTest::test_whole_return_preserves_unrelated_debt_and_checkout_collection with data set \"CN35 fully paid with unrelated debt\"",
+        "status": "PASSED",
+        "assertions": 17,
+        "verified_in": "backend/storage/logs/crm-ui-focused-refunds-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.AcceptanceDecisionsTest::test_whole_return_preserves_unrelated_debt_and_checkout_collection with data set \"CN36 paid and credit\"",
+        "status": "PASSED",
+        "assertions": 17,
+        "verified_in": "backend/storage/logs/crm-ui-focused-refunds-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.AcceptanceDecisionsTest::test_whole_return_preserves_unrelated_debt_and_checkout_collection with data set \"CN46 checkout also collected old debt\"",
+        "status": "PASSED",
+        "assertions": 17,
+        "verified_in": "backend/storage/logs/crm-ui-focused-refunds-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.AcceptanceDecisionsTest::test_cn40_and_cn58_require_exact_confirmed_split_for_a_partial_return",
+        "status": "PASSED",
+        "assertions": 17,
+        "verified_in": "backend/storage/logs/crm-ui-focused-refunds-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.AcceptanceDecisionsTest::test_cash_void_registers_a_real_decision_and_full_payment_settles_only_the_approved_obligation",
+        "status": "PASSED",
+        "assertions": 17,
+        "verified_in": "backend/storage/logs/crm-ui-focused-refunds-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.AcceptanceDecisionsTest::test_cn37_admin_can_prove_later_payment_without_automatically_allocating_the_collection_to_the_sale",
+        "status": "PASSED",
+        "assertions": 14,
+        "verified_in": "backend/storage/logs/crm-ui-focused-refunds-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.AcceptanceDecisionsTest::test_cn39_insufficient_current_debt_never_changes_the_confirmed_split_or_reduces_another_debt",
+        "status": "PASSED",
+        "assertions": 7,
+        "verified_in": "backend/storage/logs/crm-ui-focused-refunds-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.PayoutAcceptanceTest::test_cn62_pending_return_cannot_be_used_as_a_payable_then_one_full_delivery_settles_the_real_approved_obligation",
+        "status": "PASSED",
+        "assertions": 24,
+        "verified_in": "backend/storage/logs/crm-ui-focused-refunds-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.PreparationTest::test_known_payment_uses_verified_source_and_observed_account_without_allocating_old_debt_collections",
+        "status": "PASSED",
+        "assertions": 4,
+        "verified_in": "backend/storage/logs/crm-ui-focused-refunds-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.PreparationTest::test_expected_payment_version_is_not_taken_from_confirmation_or_silently_refreshed",
+        "status": "PASSED",
+        "assertions": 1,
+        "verified_in": "backend/storage/logs/crm-ui-focused-refunds-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.PreparationTest::test_expected_account_version_must_match_current_observation",
+        "status": "PASSED",
+        "assertions": 1,
+        "verified_in": "backend/storage/logs/crm-ui-focused-refunds-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.PreparationTest::test_legacy_paid_only_evidence_does_not_invent_an_opening_allocation",
+        "status": "PASSED",
+        "assertions": 2,
+        "verified_in": "backend/storage/logs/crm-ui-focused-refunds-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.PreparationTest::test_legacy_debt_cancellation_proves_opening_command_and_freezes_evidence_identity",
+        "status": "PASSED",
+        "assertions": 9,
+        "verified_in": "backend/storage/logs/crm-ui-focused-refunds-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.PreparationTest::test_legacy_cancellation_requires_typed_opening_instead_of_using_current_debt_as_evidence",
+        "status": "PASSED",
+        "assertions": 1,
+        "verified_in": "backend/storage/logs/crm-ui-focused-refunds-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Refunds.PreparationTest::test_persisted_opening_result_corruption_is_rejected_without_writes",
+        "status": "PASSED",
+        "assertions": 3,
+        "verified_in": "backend/storage/logs/crm-ui-focused-refunds-20261204-junit.xml"
+      }
+    ]
+  },
+  "browser": {
+    "scope": "Latest result per exact test ID; all attempts listed",
+    "tests": 3,
+    "assertions": 281,
+    "failures": [],
+    "skipped": [],
+    "attempts": [
+      {
+        "junit": "backend/storage/logs/crm-ui-targeted-refunds-20261204-junit.xml",
+        "classname_prefix": "",
+        "tests": 3,
+        "failures": [
+          "Tests.Browser.Design.RefundsUiCaptureTest::test_return_void_registration_and_refund_matrix_through_native_decisions"
+        ],
+        "skipped": []
+      },
+      {
+        "junit": "backend/storage/logs/crm-ui-targeted-refunds-visual-20261204-junit.xml",
+        "classname_prefix": "",
+        "tests": 1,
+        "failures": [],
+        "skipped": []
+      }
+    ],
+    "cases": [
+      {
+        "id": "Tests.Browser.Payments.RefundsTest::test_native_return_approval_saved_intent_and_partial_handover_show_actual_cash_on_desktop_and_768_by_1024",
+        "status": "PASSED",
+        "assertions": 43,
+        "verified_in": "backend/storage/logs/crm-ui-targeted-refunds-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Browser.Payments.RefundsTest::test_native_lost_intent_response_keeps_original_request_and_read_only_lookup_then_cancellation_records_no_cash",
+        "status": "PASSED",
+        "assertions": 24,
+        "verified_in": "backend/storage/logs/crm-ui-targeted-refunds-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Browser.Design.RefundsUiCaptureTest::test_return_void_registration_and_refund_matrix_through_native_decisions",
+        "status": "PASSED",
+        "assertions": 214,
+        "verified_in": "backend/storage/logs/crm-ui-targeted-refunds-visual-20261204-junit.xml"
+      }
+    ]
+  }
+}

@@ -238,10 +238,12 @@ Luồng chính: **UI00→UI01→UI02→UI03**, sau đó lần lượt UI04–UI1
 
 ### UI12 — Tài chính trả/đảo và hoàn tiền
 
-- [ ] **UI12.01** Return-financial-resolutions list/show/register/review/approve; hai nguồn RETURN/VOID phải được kiểm riêng.
-- [ ] **UI12.02** Refund-obligations, payout intent, người nhận và confirm/cancel; giữ căn cứ, số đã hoàn/còn hoàn và nguồn tiền.
+- [x] **UI12.01** Return-financial-resolutions list/show/register/review/approve; hai nguồn RETURN/VOID phải được kiểm riêng.
+- [x] **UI12.02** Refund-obligations, payout intent, người nhận và confirm/cancel; giữ căn cứ, số đã hoàn/còn hoàn và nguồn tiền.
 
 **Gate:** không rút gọn đăng ký→duyệt→chi thành một nút; các trạng thái chưa rõ kết quả/đã ghi nhận/đã hủy có thông báo và lệnh hợp lệ riêng.
+
+**Đầu ra UI12:** [Tài chính trả/đảo và hoàn tiền](docs/evidence/UI12-returns-refunds-20261204.md),40 test/736 assertions và67 ảnh đạt local.
 
 ### UI13 — Quỹ, bàn giao và chuyển sổ
 
