@@ -2,44 +2,67 @@
     "status": "PASS",
     "scope": "SQL_ONLY_DATABASE_BACKUP_AND_ISOLATED_RESTORE",
     "database": "marketcrm_dev",
-    "created_at_utc": "20261204T041138Z",
-    "server_version": "8.4.13",
+    "created_at_utc": "20261204T153312Z",
+    "server_version": "9.6.0",
     "schema_profile": "full",
     "schema_model": "single",
     "source_host": "localhost",
     "source_port": 3306,
-    "reason": "Removed global CRM site selection; source session fingerprint changed since previous backup; UI tests use isolated databases and do not write source business data.",
+    "reason": "Applied backend Milestone 3 & 4 forward migrations (single-site staff assignment history, Admin direct goods receipt, lot sale price suggestion reason, independent Admin stock adjustments, and debt-first customer return settlement) and verified all 5 reconcilers with 0 discrepancies.",
     "changed_tables_since_previous": [
-        "sessions"
+        "admin_stock_adjustment_lines",
+        "admin_stock_adjustments",
+        "cache",
+        "goods_receipts",
+        "lot_sale_price_suggestions",
+        "migrations",
+        "return_financial_resolutions",
+        "sessions",
+        "stock_movements",
+        "user_site_assignment_histories",
+        "users"
     ],
-    "native_foreign_keys": null,
+    "native_foreign_keys": "ON",
     "foreign_key_checks": 1,
-    "tables": 118,
-    "rows": 281,
-    "migrations": 29,
+    "restore_method": "mysql96-native-two-pass-exact-check-v1",
+    "tables": 121,
+    "rows": 282,
+    "migrations": 32,
     "source_unchanged_during_snapshot": true,
     "source_unchanged_during_restore_verification": true,
-    "canonical_sha256": "58ae3a128a5291ede277d412c0878303b058bb88a0202c0fbb1d911d554b8de0",
+    "canonical_sha256": "23c35ca39b2277705f1a2b929d788be0360162ac5aadb8ac7243065c55f57cea",
     "canonical_method": "typed-base64-columns-sort-row-sha256-v1",
     "restored_canonical_identical": true,
     "integrity": {
-        "foreign_keys_checked": 446,
-        "checks_checked": 206,
+        "foreign_keys_checked": 457,
+        "checks_checked": 210,
         "orphans": 0,
         "check_violations": 0
     },
-    "sql_file": "marketcrm_dev-20261204T041138Z.sql",
-    "sql_bytes": 468376,
-    "sql_sha256": "969e7de52f6ac985ed08adea3dd7bb75fe9712145af3f7ec04c43aa313e2a78e",
+    "sql_file": "marketcrm_dev-20261204T153312Z.sql",
+    "sql_bytes": 475135,
+    "sql_sha256": "04b1bb46c80719c7aedd25ba2682ce0d84753fe4a8f860d9bcafca135b8bf696",
     "temporary_credentials_removed": true,
     "owned_verification_database_removed": true,
     "sql_scope": {
         "status": "PASS",
-        "statements": 1104,
+        "statements": 888,
         "scanner": "mysql-quoted-stream-v1"
     },
     "files_and_app_keys_included": false,
     "table_fingerprints": {
+        "admin_stock_adjustment_lines": {
+            "row_count": 0,
+            "schema_sha256": "3a5c5f6e6648932d191bdaeb1a2d5a7eb6807e1788db265ccc17d31f71007742",
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "engine": "InnoDB"
+        },
+        "admin_stock_adjustments": {
+            "row_count": 0,
+            "schema_sha256": "8ab4045480d67c76d5d3cf36178be6f39b7fc53a737758b492dc0b181f0cf958",
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "engine": "InnoDB"
+        },
         "attachments": {
             "row_count": 0,
             "schema_sha256": "29d5a8ffaa8677ac632a87d24f2debf726168774c03643b72921c89ffaa63ac5",
@@ -71,9 +94,9 @@
             "engine": "InnoDB"
         },
         "cache": {
-            "row_count": 4,
+            "row_count": 0,
             "schema_sha256": "c186b980fbf286c7f8bd51a7dca86d6deac1386500f5335aee87018c77d41805",
-            "rows_sha256": "e29cd20a296ac26a27a4cb31dc1dddb13a9e6169ed8bdedd876aad9c9e417981",
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
             "engine": "InnoDB"
         },
         "cache_locks": {
@@ -192,7 +215,7 @@
         },
         "goods_receipts": {
             "row_count": 0,
-            "schema_sha256": "dcdd321cf2468a28c19f33522318cf02c1d8809cc13fd95460655fa0294b30a2",
+            "schema_sha256": "ffdd74182f10e3885ae184727688ae6bee3aadea6d742eb7d4aeb2f2981dafeb",
             "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
             "engine": "InnoDB"
         },
@@ -228,7 +251,7 @@
         },
         "lot_sale_price_suggestions": {
             "row_count": 0,
-            "schema_sha256": "d5ab566d8dc4dc6f6a35b68821ac412a1db8a3636227cbe430d3dc396770a4d0",
+            "schema_sha256": "154f69ce0a913a3e6cf7cbf4a0b13891ad8b83e6950b4adee4483dcf84230e2c",
             "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
             "engine": "InnoDB"
         },
@@ -257,9 +280,9 @@
             "engine": "InnoDB"
         },
         "migrations": {
-            "row_count": 29,
-            "schema_sha256": "6592597b8f0ba3d2cfade01d5aa3b100efa04bd8dcab854ea9852c366e1f15d7",
-            "rows_sha256": "1e848c57d47799d374db97402ed04862314e8840deca9e8c212eb56e26da77c9",
+            "row_count": 32,
+            "schema_sha256": "55a7d6294f1b4be3d2f90751f4b8b2fa8effee3050b2f6a364cabd74360f09d3",
+            "rows_sha256": "3aa94578fa06829a4760d5207176125519095a46e04b4faccd63b3da83b690e6",
             "engine": "InnoDB"
         },
         "notification_cursors": {
@@ -426,7 +449,7 @@
         },
         "return_financial_resolutions": {
             "row_count": 0,
-            "schema_sha256": "581bcaaa95ea64ab4ff30f9e34c0d6594aeef37e391a82e23efcb6e082da58fd",
+            "schema_sha256": "4b13560fd3ab7b4a7b6f147a968399ada02eb481319c939036bc8bc9a43701f0",
             "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
             "engine": "InnoDB"
         },
@@ -497,9 +520,9 @@
             "engine": "InnoDB"
         },
         "sessions": {
-            "row_count": 1,
+            "row_count": 3,
             "schema_sha256": "8d5029e6b50d46288c0ff9cc825d9ada9ced7225177555c6b8db360bad466e0d",
-            "rows_sha256": "1174c03fe55f89d8cf143623c3eea28f76048be92258cda7657f2ed5ba4237a6",
+            "rows_sha256": "edfee074e97b6941870d5fb03df2ffb7616e99dcaa64dcc059736480a6a12758",
             "engine": "InnoDB"
         },
         "settlement_correction_account_effects": {
@@ -612,7 +635,7 @@
         },
         "stock_movements": {
             "row_count": 5,
-            "schema_sha256": "7979baeeaf4ba245f74f11682f77041b165b4c877cee1ed334123a15c171ea2a",
+            "schema_sha256": "5f873b49c7fe590a7232108d8dd947aeace0fc71ed6f9628927d69e69fe4d9bb",
             "rows_sha256": "fa0bd453c11009c365ffa4b848dd742c760d75840f3e57b939a6fc6cc7987e1a",
             "engine": "InnoDB"
         },
@@ -724,6 +747,12 @@
             "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
             "engine": "InnoDB"
         },
+        "user_site_assignment_histories": {
+            "row_count": 0,
+            "schema_sha256": "1c973163d6a6e1894965b4cb2b679e161430f5e9ce7372d96f47102bc7d4a9d0",
+            "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "engine": "InnoDB"
+        },
         "user_sites": {
             "row_count": 12,
             "schema_sha256": "c0bfff347cfc11eab1ce6d3773c3a13e690d407b79117889f3cf45cc7c3269df",
@@ -733,7 +762,7 @@
         "users": {
             "row_count": 9,
             "schema_sha256": "c4aed35ba6369f710f89c07a73ad3a0b580e8bff03e37e4495e1ac2d1db9fe2c",
-            "rows_sha256": "2197570f28c2cb1ab8c13c4e998e9df89400dd76e68f978644b9a682c824a2d8",
+            "rows_sha256": "8cf378412860a9ba5ebf7eb39235ca7de840653f4c7cc0561d2b20d134c6f7b5",
             "engine": "InnoDB"
         },
         "waste_document_lines": {

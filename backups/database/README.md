@@ -14,16 +14,16 @@ Quy định áp dụng từ 03/12/2026. Thư mục hiện chỉ giữ bộ mới
 
 | File | Nội dung |
 |---|---|
-| [marketcrm_dev-20261204T041138Z.sql](marketcrm_dev-20261204T041138Z.sql) | **Mới nhất — bỏ bộ chọn sạp chung**, UTC 04/12/2026 04:11:38, MySQL 8.4.13, 118 bảng/281 dòng/29 migration, 468376 bytes |
-| [marketcrm_dev-20261204T041138Z.manifest.json](marketcrm_dev-20261204T041138Z.manifest.json) | SHA-256 SQL, fingerprint schema/dữ liệu, canonical và kiểm chứng restore |
+| [marketcrm_dev-20261204T153312Z.sql](marketcrm_dev-20261204T153312Z.sql) | **Mới nhất — hoàn thiện backend (Mốc 1–6: sạp độc lập, 1 sạp/nhân viên, nhập kho/điều chỉnh tồn Admin, trả hàng cấn nợ trước & SPA API)**, UTC 04/12/2026 15:33:12, MySQL 9.6.0 (Native FK ON), 121 bảng/282 dòng/32 migration, 475135 bytes |
+| [marketcrm_dev-20261204T153312Z.manifest.json](marketcrm_dev-20261204T153312Z.manifest.json) | SHA-256 SQL, fingerprint schema/dữ liệu, canonical và kiểm chứng restore |
 
-Ứng dụng dùng schema chung. SHA-256 SQL `969e7de52f6ac985ed08adea3dd7bb75fe9712145af3f7ec04c43aa313e2a78e`. Restore riêng khớp toàn bộ canonical/schema/data/constraints/objects; 446 FK/206 CHECK đạt, 0 orphan/vi phạm. Nguồn giữ nguyên khi dump và khi xác minh restore xong. Đích kiểm chứng và credential tạm đã dọn.
+Ứng dụng dùng schema chung. SHA-256 SQL `04b1bb46c80719c7aedd25ba2682ce0d84753fe4a8f860d9bcafca135b8bf696`, canonical `23c35ca39b2277705f1a2b929d788be0360162ac5aadb8ac7243065c55f57cea`. Restore riêng hai lượt trên MySQL 9.6.0 Native FK ON (`mysql96-native-two-pass-exact-check-v1`) khớp toàn bộ canonical/schema/data/constraints/objects; **457 FK / 210 CHECK** đạt, 0 orphan/vi phạm; `SqlScopeGuard` PASS (888 statements). Nguồn giữ nguyên khi dump và khi xác minh restore xong. Đích kiểm chứng và credential tạm đã dọn.
 
-Fingerprint nguồn chỉ khác `sessions` so với bộ trước; các bảng khác, gồm `users` và toàn bộ dữ liệu nghiệp vụ, khớp. Trạng thái nguồn không đổi từ lúc bắt đầu hạng mục đến khi xác minh backup. Hạng mục UI bỏ bộ chọn sạp chung và chuyển ngữ cảnh ghi vào từng biểu mẫu, không chạy migration/seed/giao dịch trên nguồn; kiểm thử dùng sandbox biệt lập. [Bằng chứng CRM xem tổng](../../docs/evidence/CRM-aggregate-filters-20261204.md). Bộ header trước còn tại [commit 3c7635d](https://github.com/phamtuyennasani/MarketCRM/tree/3c7635d756c14a4dd990f2f6414cdf29ace54fa6/backups/database); chỉ dọn sau khi bộ mới đã được xác minh thành công.
+Đã áp dụng 3 migration mới (`2026_12_04_010000`, `2026_12_04_020000`, `2026_12_04_030000`) lên `marketcrm_dev` và chạy đủ 5 lệnh đối soát (`crm:reconcile-inventory`, `crm:reconcile-receivables`, `crm:reconcile-settlement-corrections`, `crm:reconcile-refunds`, `crm:reconcile-cash`) với 0 sai lệch. Bộ trước (`marketcrm_dev-20261204T041138Z.sql`) còn tại [commit f9dbdff](https://github.com/phamtuyennasani/MarketCRM/tree/f9dbdff/backups/database); chỉ dọn sau khi bộ mới đã được xác minh thành công.
 
 ## Khôi phục
 
-Snapshot mới nhất được chụp từ cấu hình thực tế `backend/.env` trên máy đang thao tác: localhost:3306/MySQL 8.4.13, schema chung, FK checks 1. Đã import trực tiếp bằng client 8.4.13 vào database trống riêng trên cùng server rồi đối chiếu canonical và toàn bộ ràng buộc thành công. Phiên này không nâng cấp hoặc thay cấu hình server. Môi trường triển khai MySQL 9.6.0/native FK ON và các snapshot lịch sử được mô tả trong [cấu hình database](../../docs/database.md).
+Snapshot mới nhất được chụp từ cấu hình thực tế `backend/.env` trên máy đang thao tác: localhost:3306/MySQL 9.6.0 (Native FK ON), schema chung, FK checks 1. Đã khôi phục vào database trống riêng trên cùng server bằng adapter `NativeRestorePlan` (hai lượt + tái dựng CHECK) rồi đối chiếu canonical và toàn bộ 457 FK/210 CHECK thành công. Môi trường triển khai MySQL 9.6.0/native FK ON và các snapshot lịch sử được mô tả trong [cấu hình database](../../docs/database.md).
 
 Tạo database đích trống riêng trước khi import; host/port và credential lấy từ cấu hình private của máy khôi phục. MySQL 9.6/native FK ON dùng adapter [NativeRestorePlan](../../backend/app/Support/Backup/NativeRestorePlan.php): tách cấu trúc/dữ liệu khỏi FK, nhập hai lượt với FOREIGN_KEY_CHECKS=1, rồi dựng lại nguyên CHECK và đối chiếu canonical như [biên bản kiểm chứng full](../../docs/evidence/DATABASE-full-upgrade-20261204.md). Các lệnh thêm FK cùng bảng có thể gom trong một ALTER, giữ nguyên mọi ràng buộc. Artifact SQL gốc giữ nguyên byte/checksum; không nhập thẳng dump có các toggle kiểm tra vào cấu hình native này.
 
@@ -42,7 +42,7 @@ Sau khi khôi phục và kiểm chứng thành công, cấu hình `backend/.env`
 ../scripts/php.sh artisan crm:reconcile-cash
 ```
 
-Snapshot mới nhất đã có đủ29migration hiện hành:23core gồm username và6payments, với đầy đủ module tiền/công nợ. Ứng dụng luôn đăng ký mọi module sau restore; không có cờ chọn schema. Các số dư và chứng từ nghiệp vụ giữ theo snapshot; dữ liệu phát sinh được ghi qua CRM.
+Snapshot mới nhất đã có đủ 32 migration hiện hành (23 core gồm username, 6 payments và 3 migration mới 04/12/2026 cho lịch sử phân công sạp, nhập kho/điều chỉnh tồn Admin và trả hàng cấn nợ trước), với đầy đủ module kho, vận hành và tiền/công nợ. Ứng dụng luôn đăng ký mọi module sau restore; không có cờ chọn schema. Các số dư và chứng từ nghiệp vụ giữ theo snapshot; dữ liệu phát sinh được ghi qua CRM/API.
 
 Snapshot cũ ngày 02/12 được tạo trên MySQL 8.4.13, giữ trạng thái dev **trước M07/B09**: 17 migrations đến `2026_12_02_160000_create_sale_return_tables`.
 

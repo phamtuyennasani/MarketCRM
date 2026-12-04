@@ -1,5 +1,16 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Mốc 6 backend: migrate `marketcrm_dev`, chạy đủ 5 đối soát & backup SQL đã kiểm chứng restore — 04/12/2026
+
+- **Áp dụng migration lên database nguồn (`marketcrm_dev`, MySQL 9.6.0 Native FK ON):**
+  - Chạy `artisan config:clear`, `artisan package:discover`, `artisan crm:check-database` (PASS, MySQL 9.6.0 / `innodb_native_foreign_keys = ON` / `foreign_key_checks = 1`) và `artisan migrate --force` thành công cả 3 migration mới (`2026_12_04_010000`, `2026_12_04_020000`, `2026_12_04_030000`) -> **32 migration / 121 bảng / 282 dòng**.
+  - Chạy đủ 5 lệnh đối soát trên `marketcrm_dev` đều **0 sai lệch**: `crm:reconcile-inventory`, `crm:reconcile-receivables`, `crm:reconcile-settlement-corrections`, `crm:reconcile-refunds`, `crm:reconcile-cash`.
+- **Backup SQL & kiểm chứng restore biệt lập (`backups/database/`):**
+  - Tạo snapshot mới [marketcrm_dev-20261204T153312Z.sql](../backups/database/marketcrm_dev-20261204T153312Z.sql) (475.135 bytes, LF, SHA-256 `04b1bb46c80719c7aedd25ba2682ce0d84753fe4a8f860d9bcafca135b8bf696`) và [manifest](../backups/database/marketcrm_dev-20261204T153312Z.manifest.json).
+  - Kiểm tra `SqlScopeGuard` **PASS** (888 statements), restore biệt lập hai lượt theo `NativeRestorePlan` (`mysql96-native-two-pass-exact-check-v1`) vào database tạm riêng rồi đối chiếu toàn bộ canonical (`23c35ca39b2277705f1a2b929d788be0360162ac5aadb8ac7243065c55f57cea` khớp tuyệt đối), **457 FK / 210 CHECK** đạt 0 orphan/vi phạm, nguồn không đổi trong suốt quá trình dump và kiểm chứng, database tạm và tệp thông tin đăng nhập tạm đã dọn sạch.
+  - Chỉ sau khi kiểm chứng PASS mới xóa bộ cũ `marketcrm_dev-20261204T041138Z.sql` + `.manifest.json` và cập nhật [README backup](../backups/database/README.md) theo đúng `Agent.md`.
+- **Kết quả tổng thể Backend thuần:** Toàn bộ 6 mốc backend (gỡ bỏ giao diện legacy, chặn điều chuyển liên sạp, nhân viên 1 sạp + lịch sử, Admin nhập kho trực tiếp + giá bán dự kiến theo lô + điều chỉnh tồn độc lập, trả hàng cấn nợ trước `C = min(R, D)` + hồ sơ khách sỉ xuyên sạp, REST JSON API `/api/office/v1/*` Sanctum SPA Cookie + CSRF và đồng bộ database dev) đã hoàn tất, kiểm chứng và sẵn sàng làm nền để dựng giao diện CRM Vue.js mới.
+
 ## Mốc 5 backend: hoàn thiện REST JSON API `/api/office/v1/*` cho CRM Vue SPA — 04/12/2026
 
 - **Kiến trúc xác thực & CORS cho Vue SPA:**

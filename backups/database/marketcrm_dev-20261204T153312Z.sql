@@ -1,8 +1,8 @@
--- MySQL dump 10.13  Distrib 8.4.13, for macos26.6 (arm64)
+-- MySQL dump 10.13  Distrib 9.6.0, for Win64 (x86_64)
 --
 -- Host: localhost    Database: marketcrm_dev
 -- ------------------------------------------------------
--- Server version	8.4.13
+-- Server version	9.6.0
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -14,6 +14,93 @@
 /*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
 /*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+--
+-- Table structure for table `admin_stock_adjustment_lines`
+--
+
+DROP TABLE IF EXISTS `admin_stock_adjustment_lines`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `admin_stock_adjustment_lines` (
+  `id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `admin_stock_adjustment_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `site_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `line_no` int unsigned NOT NULL,
+  `lot_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `product_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `condition` varchar(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `qty_before` decimal(18,3) NOT NULL,
+  `qty_delta` decimal(18,3) NOT NULL,
+  `qty_after` decimal(18,3) NOT NULL,
+  `lot_balance_version_before` int unsigned NOT NULL DEFAULT '0',
+  `source_basis` varchar(500) DEFAULT NULL,
+  `notes` varchar(1000) DEFAULT NULL,
+  `created_at` datetime(6) DEFAULT NULL,
+  `updated_at` datetime(6) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `asal_line_no_unique` (`admin_stock_adjustment_id`,`line_no`),
+  UNIQUE KEY `asal_lot_condition_unique` (`admin_stock_adjustment_id`,`lot_id`,`condition`),
+  KEY `asal_parent_site_fk` (`admin_stock_adjustment_id`,`site_id`),
+  KEY `asal_lot_fk` (`lot_id`),
+  KEY `asal_product_fk` (`product_id`),
+  KEY `asal_site_lot_idx` (`site_id`,`lot_id`,`created_at`),
+  CONSTRAINT `asal_lot_fk` FOREIGN KEY (`lot_id`) REFERENCES `lots` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `asal_parent_site_fk` FOREIGN KEY (`admin_stock_adjustment_id`, `site_id`) REFERENCES `admin_stock_adjustments` (`id`, `site_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `asal_product_fk` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `asal_values_check` CHECK (((`condition` in (_utf8mb4'SELLABLE',_utf8mb4'HOLD')) and (`line_no` >= 1) and (`qty_before` >= 0) and (`qty_delta` <> 0) and (`qty_after` >= 0) and (`qty_after` = (`qty_before` + `qty_delta`)) and ((`qty_delta` < 0) or ((`source_basis` is not null) and (char_length(trim(`source_basis`)) > 0)))))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `admin_stock_adjustment_lines`
+--
+
+/*!40000 ALTER TABLE `admin_stock_adjustment_lines` DISABLE KEYS */;
+/*!40000 ALTER TABLE `admin_stock_adjustment_lines` ENABLE KEYS */;
+
+--
+-- Table structure for table `admin_stock_adjustments`
+--
+
+DROP TABLE IF EXISTS `admin_stock_adjustments`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `admin_stock_adjustments` (
+  `id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `code` varchar(60) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `site_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `reason_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `reason_text` varchar(500) NOT NULL,
+  `notes` text NOT NULL,
+  `reference_adjustment_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `status` varchar(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'POSTED',
+  `version` int unsigned NOT NULL DEFAULT '1',
+  `posted_by` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `posted_at` datetime(6) NOT NULL,
+  `created_at` datetime(6) DEFAULT NULL,
+  `updated_at` datetime(6) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `asa_id_site_unique` (`id`,`site_id`),
+  UNIQUE KEY `admin_stock_adjustments_code_unique` (`code`),
+  KEY `asa_reason_fk` (`reason_id`),
+  KEY `asa_posted_by_fk` (`posted_by`),
+  KEY `asa_site_posted_idx` (`site_id`,`posted_at`,`id`),
+  KEY `asa_reference_site_fk` (`reference_adjustment_id`,`site_id`),
+  CONSTRAINT `asa_posted_by_fk` FOREIGN KEY (`posted_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `asa_reason_fk` FOREIGN KEY (`reason_id`) REFERENCES `reasons` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `asa_reference_site_fk` FOREIGN KEY (`reference_adjustment_id`, `site_id`) REFERENCES `admin_stock_adjustments` (`id`, `site_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `asa_site_fk` FOREIGN KEY (`site_id`) REFERENCES `sites` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `asa_values_check` CHECK (((`status` = _utf8mb4'POSTED') and (`version` >= 1) and (char_length(trim(`reason_text`)) > 0) and (char_length(trim(`notes`)) > 0)))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `admin_stock_adjustments`
+--
+
+/*!40000 ALTER TABLE `admin_stock_adjustments` DISABLE KEYS */;
+/*!40000 ALTER TABLE `admin_stock_adjustments` ENABLE KEYS */;
 
 --
 -- Table structure for table `attachments`
@@ -49,10 +136,8 @@ CREATE TABLE `attachments` (
 -- Dumping data for table `attachments`
 --
 
-LOCK TABLES `attachments` WRITE;
 /*!40000 ALTER TABLE `attachments` DISABLE KEYS */;
 /*!40000 ALTER TABLE `attachments` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `audit_logs`
@@ -85,11 +170,9 @@ CREATE TABLE `audit_logs` (
 -- Dumping data for table `audit_logs`
 --
 
-LOCK TABLES `audit_logs` WRITE;
 /*!40000 ALTER TABLE `audit_logs` DISABLE KEYS */;
 INSERT INTO `audit_logs` VALUES ('01a23579-c401-787e-a7f0-f1b0e754ca46','01a2354c-d6f2-70f5-9edc-56764ee6c3e9','01a2354c-d5a7-72ac-8514-650d94379ff9','inventory.opening.save','demo-opening-save-D01','inventory.opening.draft_saved','01a23579-c3ff-75a1-9857-e4dac31a8ce5','[]','{\"status\": \"DRAFT\", \"version\": 1, \"total_qty\": \"13.000\", \"document_id\": \"01a23579-c3ff-75a1-9857-e4dac31a8ce5\"}','2026-12-02 06:38:22.209422'),('01a23579-c404-7eb4-813a-368822fb5879','01a2354c-d6f2-70f5-9edc-56764ee6c3e9','01a2354c-d5a7-72ac-8514-650d94379ff9','inventory.opening.save','demo-opening-save-D01','command.completed','01a23579-c3ff-75a1-9857-e4dac31a8ce5','[]','{\"document_id\": \"01a23579-c3ff-75a1-9857-e4dac31a8ce5\"}','2026-12-02 06:38:22.212859'),('01a23579-c42d-7cac-be28-aded3d27c825','01a2354c-d6f2-70f5-9edc-56764ee6c3e9','01a2354c-d5a7-72ac-8514-650d94379ff9','inventory.opening.post','demo-opening-post-D01','inventory.opening.posted','01a23579-c3ff-75a1-9857-e4dac31a8ce5','[]','{\"status\": \"POSTED\", \"version\": 2, \"shift_id\": null, \"posted_at\": \"2026-12-02T06:38:22.253694Z\", \"total_qty\": \"13.000\", \"document_id\": \"01a23579-c3ff-75a1-9857-e4dac31a8ce5\", \"stock_event_id\": \"01a23579-c429-77f7-8efb-347a41bf8a74\", \"business_period_id\": null}','2026-12-02 06:38:22.253729'),('01a23579-c42f-7ebc-b40a-041365a96a28','01a2354c-d6f2-70f5-9edc-56764ee6c3e9','01a2354c-d5a7-72ac-8514-650d94379ff9','inventory.opening.post','demo-opening-post-D01','command.completed','01a23579-c3ff-75a1-9857-e4dac31a8ce5','[]','{\"document_id\": \"01a23579-c3ff-75a1-9857-e4dac31a8ce5\"}','2026-12-02 06:38:22.255865'),('01a23579-c436-7e93-8c3c-06b80f5f3765','01a2354c-d6f2-70f5-9edc-56764ee6c3e9','01a2354c-d5a8-73c2-a1cd-01663e33eda7','inventory.opening.save','demo-opening-save-D02','inventory.opening.draft_saved','01a23579-c435-7f2f-be25-91d52ba7959a','[]','{\"status\": \"DRAFT\", \"version\": 1, \"total_qty\": \"6.250\", \"document_id\": \"01a23579-c435-7f2f-be25-91d52ba7959a\"}','2026-12-02 06:38:22.262839'),('01a23579-c439-739d-89e4-977bd4f0a586','01a2354c-d6f2-70f5-9edc-56764ee6c3e9','01a2354c-d5a8-73c2-a1cd-01663e33eda7','inventory.opening.save','demo-opening-save-D02','command.completed','01a23579-c435-7f2f-be25-91d52ba7959a','[]','{\"document_id\": \"01a23579-c435-7f2f-be25-91d52ba7959a\"}','2026-12-02 06:38:22.265167'),('01a23579-c44e-750a-9d55-8abe24312650','01a2354c-d6f2-70f5-9edc-56764ee6c3e9','01a2354c-d5a8-73c2-a1cd-01663e33eda7','inventory.opening.post','demo-opening-post-D02','inventory.opening.posted','01a23579-c435-7f2f-be25-91d52ba7959a','[]','{\"status\": \"POSTED\", \"version\": 2, \"shift_id\": null, \"posted_at\": \"2026-12-02T06:38:22.286222Z\", \"total_qty\": \"6.250\", \"document_id\": \"01a23579-c435-7f2f-be25-91d52ba7959a\", \"stock_event_id\": \"01a23579-c44c-7083-9210-700e39463c47\", \"business_period_id\": null}','2026-12-02 06:38:22.286254'),('01a23579-c450-7916-922a-c3c790f3a3b3','01a2354c-d6f2-70f5-9edc-56764ee6c3e9','01a2354c-d5a8-73c2-a1cd-01663e33eda7','inventory.opening.post','demo-opening-post-D02','command.completed','01a23579-c435-7f2f-be25-91d52ba7959a','[]','{\"document_id\": \"01a23579-c435-7f2f-be25-91d52ba7959a\"}','2026-12-02 06:38:22.288508'),('01a23579-c456-70c8-8306-708bfb454722','01a2354c-d6f2-70f5-9edc-56764ee6c3e9','01a2354c-d5ab-7497-ad0b-808eeae5c2e2','inventory.opening.save','demo-opening-save-D03','inventory.opening.draft_saved','01a23579-c455-72a7-bbba-b75e7aee259a','[]','{\"status\": \"DRAFT\", \"version\": 1, \"total_qty\": \"0.000\", \"document_id\": \"01a23579-c455-72a7-bbba-b75e7aee259a\"}','2026-12-02 06:38:22.293992'),('01a23579-c458-718d-afd8-7df19a12d7cd','01a2354c-d6f2-70f5-9edc-56764ee6c3e9','01a2354c-d5ab-7497-ad0b-808eeae5c2e2','inventory.opening.save','demo-opening-save-D03','command.completed','01a23579-c455-72a7-bbba-b75e7aee259a','[]','{\"document_id\": \"01a23579-c455-72a7-bbba-b75e7aee259a\"}','2026-12-02 06:38:22.296034'),('01a23579-c468-773b-a744-322b3f2db0f2','01a2354c-d6f2-70f5-9edc-56764ee6c3e9','01a2354c-d5ab-7497-ad0b-808eeae5c2e2','inventory.opening.post','demo-opening-post-D03','inventory.opening.posted','01a23579-c455-72a7-bbba-b75e7aee259a','[]','{\"status\": \"POSTED\", \"version\": 2, \"shift_id\": null, \"posted_at\": \"2026-12-02T06:38:22.312330Z\", \"total_qty\": \"0.000\", \"document_id\": \"01a23579-c455-72a7-bbba-b75e7aee259a\", \"stock_event_id\": \"01a23579-c467-74f5-a861-49d70eaf8b24\", \"business_period_id\": null}','2026-12-02 06:38:22.312368'),('01a23579-c46f-7399-8451-92e45789d1da','01a2354c-d6f2-70f5-9edc-56764ee6c3e9','01a2354c-d5ab-7497-ad0b-808eeae5c2e2','inventory.opening.post','demo-opening-post-D03','command.completed','01a23579-c455-72a7-bbba-b75e7aee259a','[]','{\"document_id\": \"01a23579-c455-72a7-bbba-b75e7aee259a\"}','2026-12-02 06:38:22.319152'),('01a23579-c476-7578-a0b8-cb29e2837759','01a2354c-d6f2-70f5-9edc-56764ee6c3e9','01a2354c-d5ac-70e1-b4e4-93691cae6a16','inventory.opening.save','demo-opening-save-D04','inventory.opening.draft_saved','01a23579-c475-76c4-a936-c6b6ce39be77','[]','{\"status\": \"DRAFT\", \"version\": 1, \"total_qty\": \"5.000\", \"document_id\": \"01a23579-c475-76c4-a936-c6b6ce39be77\"}','2026-12-02 06:38:22.326280'),('01a23579-c478-7420-aca3-44bc888fcb4e','01a2354c-d6f2-70f5-9edc-56764ee6c3e9','01a2354c-d5ac-70e1-b4e4-93691cae6a16','inventory.opening.save','demo-opening-save-D04','command.completed','01a23579-c475-76c4-a936-c6b6ce39be77','[]','{\"document_id\": \"01a23579-c475-76c4-a936-c6b6ce39be77\"}','2026-12-02 06:38:22.328203'),('01a23579-c487-70c4-a40b-e2cf791a199a','01a2354c-d6f2-70f5-9edc-56764ee6c3e9','01a2354c-d5ac-70e1-b4e4-93691cae6a16','inventory.opening.post','demo-opening-post-D04','inventory.opening.posted','01a23579-c475-76c4-a936-c6b6ce39be77','[]','{\"status\": \"POSTED\", \"version\": 2, \"shift_id\": null, \"posted_at\": \"2026-12-02T06:38:22.342950Z\", \"total_qty\": \"5.000\", \"document_id\": \"01a23579-c475-76c4-a936-c6b6ce39be77\", \"stock_event_id\": \"01a23579-c485-7897-8896-9c9dbfc11e46\", \"business_period_id\": null}','2026-12-02 06:38:22.342986'),('01a23579-c489-7122-9cc7-d3d7b5008f08','01a2354c-d6f2-70f5-9edc-56764ee6c3e9','01a2354c-d5ac-70e1-b4e4-93691cae6a16','inventory.opening.post','demo-opening-post-D04','command.completed','01a23579-c475-76c4-a936-c6b6ce39be77','[]','{\"document_id\": \"01a23579-c475-76c4-a936-c6b6ce39be77\"}','2026-12-02 06:38:22.345017');
 /*!40000 ALTER TABLE `audit_logs` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `auth_devices`
@@ -121,10 +204,8 @@ CREATE TABLE `auth_devices` (
 -- Dumping data for table `auth_devices`
 --
 
-LOCK TABLES `auth_devices` WRITE;
 /*!40000 ALTER TABLE `auth_devices` DISABLE KEYS */;
 /*!40000 ALTER TABLE `auth_devices` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `business_period_sites`
@@ -159,10 +240,8 @@ CREATE TABLE `business_period_sites` (
 -- Dumping data for table `business_period_sites`
 --
 
-LOCK TABLES `business_period_sites` WRITE;
 /*!40000 ALTER TABLE `business_period_sites` DISABLE KEYS */;
 /*!40000 ALTER TABLE `business_period_sites` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `business_periods`
@@ -209,10 +288,8 @@ CREATE TABLE `business_periods` (
 -- Dumping data for table `business_periods`
 --
 
-LOCK TABLES `business_periods` WRITE;
 /*!40000 ALTER TABLE `business_periods` DISABLE KEYS */;
 /*!40000 ALTER TABLE `business_periods` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `cache`
@@ -234,11 +311,8 @@ CREATE TABLE `cache` (
 -- Dumping data for table `cache`
 --
 
-LOCK TABLES `cache` WRITE;
 /*!40000 ALTER TABLE `cache` DISABLE KEYS */;
-INSERT INTO `cache` VALUES ('marketcrm-cache-1814671246055907985c96f899c9d89d','i:1;',1796230037),('marketcrm-cache-1814671246055907985c96f899c9d89d:timer','i:1796230037;',1796230037),('marketcrm-cache-1c5fda56cd7a3588c6a04f55a9a68fef','i:1;',1796356220),('marketcrm-cache-1c5fda56cd7a3588c6a04f55a9a68fef:timer','i:1796356220;',1796356220);
 /*!40000 ALTER TABLE `cache` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `cache_locks`
@@ -260,10 +334,8 @@ CREATE TABLE `cache_locks` (
 -- Dumping data for table `cache_locks`
 --
 
-LOCK TABLES `cache_locks` WRITE;
 /*!40000 ALTER TABLE `cache_locks` DISABLE KEYS */;
 /*!40000 ALTER TABLE `cache_locks` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `calendar_locks`
@@ -283,11 +355,9 @@ CREATE TABLE `calendar_locks` (
 -- Dumping data for table `calendar_locks`
 --
 
-LOCK TABLES `calendar_locks` WRITE;
 /*!40000 ALTER TABLE `calendar_locks` DISABLE KEYS */;
 INSERT INTO `calendar_locks` VALUES (1);
 /*!40000 ALTER TABLE `calendar_locks` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `cash_counts`
@@ -396,10 +466,8 @@ CREATE TABLE `cash_counts` (
 -- Dumping data for table `cash_counts`
 --
 
-LOCK TABLES `cash_counts` WRITE;
 /*!40000 ALTER TABLE `cash_counts` DISABLE KEYS */;
 /*!40000 ALTER TABLE `cash_counts` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `cash_events`
@@ -456,10 +524,8 @@ CREATE TABLE `cash_events` (
 -- Dumping data for table `cash_events`
 --
 
-LOCK TABLES `cash_events` WRITE;
 /*!40000 ALTER TABLE `cash_events` DISABLE KEYS */;
 /*!40000 ALTER TABLE `cash_events` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `cash_fund_movements`
@@ -544,10 +610,8 @@ CREATE TABLE `cash_fund_movements` (
 -- Dumping data for table `cash_fund_movements`
 --
 
-LOCK TABLES `cash_fund_movements` WRITE;
 /*!40000 ALTER TABLE `cash_fund_movements` DISABLE KEYS */;
 /*!40000 ALTER TABLE `cash_fund_movements` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `cash_handover_lines`
@@ -619,10 +683,8 @@ CREATE TABLE `cash_handover_lines` (
 -- Dumping data for table `cash_handover_lines`
 --
 
-LOCK TABLES `cash_handover_lines` WRITE;
 /*!40000 ALTER TABLE `cash_handover_lines` DISABLE KEYS */;
 /*!40000 ALTER TABLE `cash_handover_lines` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `cash_handover_receipts`
@@ -683,10 +745,8 @@ CREATE TABLE `cash_handover_receipts` (
 -- Dumping data for table `cash_handover_receipts`
 --
 
-LOCK TABLES `cash_handover_receipts` WRITE;
 /*!40000 ALTER TABLE `cash_handover_receipts` DISABLE KEYS */;
 /*!40000 ALTER TABLE `cash_handover_receipts` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `cash_handover_resolutions`
@@ -738,10 +798,8 @@ CREATE TABLE `cash_handover_resolutions` (
 -- Dumping data for table `cash_handover_resolutions`
 --
 
-LOCK TABLES `cash_handover_resolutions` WRITE;
 /*!40000 ALTER TABLE `cash_handover_resolutions` DISABLE KEYS */;
 /*!40000 ALTER TABLE `cash_handover_resolutions` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `cash_handovers`
@@ -801,10 +859,8 @@ CREATE TABLE `cash_handovers` (
 -- Dumping data for table `cash_handovers`
 --
 
-LOCK TABLES `cash_handovers` WRITE;
 /*!40000 ALTER TABLE `cash_handovers` DISABLE KEYS */;
 /*!40000 ALTER TABLE `cash_handovers` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `cash_sessions`
@@ -857,10 +913,8 @@ CREATE TABLE `cash_sessions` (
 -- Dumping data for table `cash_sessions`
 --
 
-LOCK TABLES `cash_sessions` WRITE;
 /*!40000 ALTER TABLE `cash_sessions` DISABLE KEYS */;
 /*!40000 ALTER TABLE `cash_sessions` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `cash_source_uses`
@@ -903,10 +957,8 @@ CREATE TABLE `cash_source_uses` (
 -- Dumping data for table `cash_source_uses`
 --
 
-LOCK TABLES `cash_source_uses` WRITE;
 /*!40000 ALTER TABLE `cash_source_uses` DISABLE KEYS */;
 /*!40000 ALTER TABLE `cash_source_uses` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `cash_sources`
@@ -961,10 +1013,8 @@ CREATE TABLE `cash_sources` (
 -- Dumping data for table `cash_sources`
 --
 
-LOCK TABLES `cash_sources` WRITE;
 /*!40000 ALTER TABLE `cash_sources` DISABLE KEYS */;
 /*!40000 ALTER TABLE `cash_sources` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `correction_refund_sources`
@@ -1007,10 +1057,8 @@ CREATE TABLE `correction_refund_sources` (
 -- Dumping data for table `correction_refund_sources`
 --
 
-LOCK TABLES `correction_refund_sources` WRITE;
 /*!40000 ALTER TABLE `correction_refund_sources` DISABLE KEYS */;
 /*!40000 ALTER TABLE `correction_refund_sources` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `customer_financial_provenance`
@@ -1058,10 +1106,8 @@ CREATE TABLE `customer_financial_provenance` (
 -- Dumping data for table `customer_financial_provenance`
 --
 
-LOCK TABLES `customer_financial_provenance` WRITE;
 /*!40000 ALTER TABLE `customer_financial_provenance` DISABLE KEYS */;
 /*!40000 ALTER TABLE `customer_financial_provenance` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `customer_site_accounts`
@@ -1110,10 +1156,8 @@ CREATE TABLE `customer_site_accounts` (
 -- Dumping data for table `customer_site_accounts`
 --
 
-LOCK TABLES `customer_site_accounts` WRITE;
 /*!40000 ALTER TABLE `customer_site_accounts` DISABLE KEYS */;
 /*!40000 ALTER TABLE `customer_site_accounts` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `customers`
@@ -1148,11 +1192,9 @@ CREATE TABLE `customers` (
 -- Dumping data for table `customers`
 --
 
-LOCK TABLES `customers` WRITE;
 /*!40000 ALTER TABLE `customers` DISABLE KEYS */;
 INSERT INTO `customers` VALUES ('01a2354c-e105-78bc-b76b-f9f834bd1637','DEMO_KHACH','Khách hàng thử','0900000002',NULL,'Dữ liệu mẫu để kiểm tra CRM.','0900000002','WHOLESALE',1,1,'2026-12-02 05:49:20.517600','2026-12-02 05:49:20.517600');
 /*!40000 ALTER TABLE `customers` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `failed_jobs`
@@ -1179,10 +1221,8 @@ CREATE TABLE `failed_jobs` (
 -- Dumping data for table `failed_jobs`
 --
 
-LOCK TABLES `failed_jobs` WRITE;
 /*!40000 ALTER TABLE `failed_jobs` DISABLE KEYS */;
 /*!40000 ALTER TABLE `failed_jobs` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `goods_receipt_attachments`
@@ -1206,10 +1246,8 @@ CREATE TABLE `goods_receipt_attachments` (
 -- Dumping data for table `goods_receipt_attachments`
 --
 
-LOCK TABLES `goods_receipt_attachments` WRITE;
 /*!40000 ALTER TABLE `goods_receipt_attachments` DISABLE KEYS */;
 /*!40000 ALTER TABLE `goods_receipt_attachments` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `goods_receipt_lines`
@@ -1250,10 +1288,8 @@ CREATE TABLE `goods_receipt_lines` (
 -- Dumping data for table `goods_receipt_lines`
 --
 
-LOCK TABLES `goods_receipt_lines` WRITE;
 /*!40000 ALTER TABLE `goods_receipt_lines` DISABLE KEYS */;
 /*!40000 ALTER TABLE `goods_receipt_lines` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `goods_receipts`
@@ -1267,12 +1303,14 @@ CREATE TABLE `goods_receipts` (
   `code` varchar(60) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
   `purchase_plan_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
   `site_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
-  `shift_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
-  `business_period_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `shift_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `business_period_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
   `received_by` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
   `received_at` datetime(6) NOT NULL,
   `posted_at` datetime(6) NOT NULL,
   `status` varchar(20) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'POSTED',
+  `receipt_channel` varchar(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'FIELD',
+  `delivery_ref` varchar(120) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
   `plan_version_before` int unsigned NOT NULL,
   `version` int unsigned NOT NULL DEFAULT '1',
   `total_qty` decimal(18,3) NOT NULL,
@@ -1283,6 +1321,7 @@ CREATE TABLE `goods_receipts` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `goods_receipts_id_plan_unique` (`id`,`purchase_plan_id`),
   UNIQUE KEY `goods_receipts_code_unique` (`code`),
+  UNIQUE KEY `goods_receipts_site_delivery_ref_unique` (`site_id`,`delivery_ref`),
   KEY `goods_receipts_received_by_foreign` (`received_by`),
   KEY `goods_receipts_plan_site_foreign` (`purchase_plan_id`,`site_id`),
   KEY `goods_receipts_site_shift_period_foreign` (`site_id`,`shift_id`,`business_period_id`),
@@ -1291,8 +1330,9 @@ CREATE TABLE `goods_receipts` (
   CONSTRAINT `goods_receipts_plan_site_foreign` FOREIGN KEY (`purchase_plan_id`, `site_id`) REFERENCES `purchase_plans` (`id`, `site_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
   CONSTRAINT `goods_receipts_received_by_foreign` FOREIGN KEY (`received_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
   CONSTRAINT `goods_receipts_site_shift_period_foreign` FOREIGN KEY (`site_id`, `shift_id`, `business_period_id`) REFERENCES `shifts` (`site_id`, `id`, `business_period_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `goods_receipts_channel_shift_check` CHECK ((((`receipt_channel` = _utf8mb4'FIELD') and (`shift_id` is not null) and (`business_period_id` is not null)) or ((`receipt_channel` = _utf8mb4'OFFICE') and (((`shift_id` is null) and (`business_period_id` is null)) or ((`shift_id` is not null) and (`business_period_id` is not null)))))),
   CONSTRAINT `goods_receipts_qty_check` CHECK (((`total_qty` > 0) and (`plan_version_before` >= 1) and (`version` >= 1))),
-  CONSTRAINT `goods_receipts_status_check` CHECK ((`status` = _utf8mb4'POSTED'))
+  CONSTRAINT `goods_receipts_status_check` CHECK ((`status` = _ascii'POSTED'))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -1300,10 +1340,8 @@ CREATE TABLE `goods_receipts` (
 -- Dumping data for table `goods_receipts`
 --
 
-LOCK TABLES `goods_receipts` WRITE;
 /*!40000 ALTER TABLE `goods_receipts` DISABLE KEYS */;
 /*!40000 ALTER TABLE `goods_receipts` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `inventory_adjustment_lines`
@@ -1354,10 +1392,8 @@ CREATE TABLE `inventory_adjustment_lines` (
 -- Dumping data for table `inventory_adjustment_lines`
 --
 
-LOCK TABLES `inventory_adjustment_lines` WRITE;
 /*!40000 ALTER TABLE `inventory_adjustment_lines` DISABLE KEYS */;
 /*!40000 ALTER TABLE `inventory_adjustment_lines` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `inventory_adjustments`
@@ -1405,10 +1441,8 @@ CREATE TABLE `inventory_adjustments` (
 -- Dumping data for table `inventory_adjustments`
 --
 
-LOCK TABLES `inventory_adjustments` WRITE;
 /*!40000 ALTER TABLE `inventory_adjustments` DISABLE KEYS */;
 /*!40000 ALTER TABLE `inventory_adjustments` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `job_batches`
@@ -1436,10 +1470,8 @@ CREATE TABLE `job_batches` (
 -- Dumping data for table `job_batches`
 --
 
-LOCK TABLES `job_batches` WRITE;
 /*!40000 ALTER TABLE `job_batches` DISABLE KEYS */;
 /*!40000 ALTER TABLE `job_batches` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `jobs`
@@ -1465,10 +1497,8 @@ CREATE TABLE `jobs` (
 -- Dumping data for table `jobs`
 --
 
-LOCK TABLES `jobs` WRITE;
 /*!40000 ALTER TABLE `jobs` DISABLE KEYS */;
 /*!40000 ALTER TABLE `jobs` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `lot_cost_versions`
@@ -1502,10 +1532,8 @@ CREATE TABLE `lot_cost_versions` (
 -- Dumping data for table `lot_cost_versions`
 --
 
-LOCK TABLES `lot_cost_versions` WRITE;
 /*!40000 ALTER TABLE `lot_cost_versions` DISABLE KEYS */;
 /*!40000 ALTER TABLE `lot_cost_versions` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `lot_sale_price_suggestions`
@@ -1522,6 +1550,7 @@ CREATE TABLE `lot_sale_price_suggestions` (
   `version` int unsigned NOT NULL DEFAULT '1',
   `effective_at` datetime(6) NOT NULL,
   `changed_by` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `reason` varchar(500) DEFAULT NULL,
   `created_at` datetime(6) DEFAULT NULL,
   `updated_at` datetime(6) DEFAULT NULL,
   PRIMARY KEY (`id`),
@@ -1540,10 +1569,8 @@ CREATE TABLE `lot_sale_price_suggestions` (
 -- Dumping data for table `lot_sale_price_suggestions`
 --
 
-LOCK TABLES `lot_sale_price_suggestions` WRITE;
 /*!40000 ALTER TABLE `lot_sale_price_suggestions` DISABLE KEYS */;
 /*!40000 ALTER TABLE `lot_sale_price_suggestions` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `lot_valuation_requests`
@@ -1579,10 +1606,8 @@ CREATE TABLE `lot_valuation_requests` (
 -- Dumping data for table `lot_valuation_requests`
 --
 
-LOCK TABLES `lot_valuation_requests` WRITE;
 /*!40000 ALTER TABLE `lot_valuation_requests` DISABLE KEYS */;
 /*!40000 ALTER TABLE `lot_valuation_requests` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `lot_valuation_rows`
@@ -1635,10 +1660,8 @@ CREATE TABLE `lot_valuation_rows` (
 -- Dumping data for table `lot_valuation_rows`
 --
 
-LOCK TABLES `lot_valuation_rows` WRITE;
 /*!40000 ALTER TABLE `lot_valuation_rows` DISABLE KEYS */;
 /*!40000 ALTER TABLE `lot_valuation_rows` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `lot_valuation_runs`
@@ -1678,10 +1701,8 @@ CREATE TABLE `lot_valuation_runs` (
 -- Dumping data for table `lot_valuation_runs`
 --
 
-LOCK TABLES `lot_valuation_runs` WRITE;
 /*!40000 ALTER TABLE `lot_valuation_runs` DISABLE KEYS */;
 /*!40000 ALTER TABLE `lot_valuation_runs` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `lots`
@@ -1745,11 +1766,9 @@ CREATE TABLE `lots` (
 -- Dumping data for table `lots`
 --
 
-LOCK TABLES `lots` WRITE;
 /*!40000 ALTER TABLE `lots` DISABLE KEYS */;
 INSERT INTO `lots` VALUES ('01a23579-c418-7b53-8d1c-d1e213d01a5f','DEMO-LOT-CA-CHUA','01a2354c-e100-7fc6-be7f-9545f007add4','OPENING','01a23579-c3ff-75a1-9857-e4dac31a8ce5',NULL,NULL,'DEMO-OPENING-D01',NULL,'2026-12-01 06:38:22.166522',1,'Dữ liệu DEMO: dùng mốc kiểm đếm vì chưa có ngày nhận gốc.',17.000,NULL,'Asia/Ho_Chi_Minh',NULL,NULL,'PENDING',NULL,2,'2026-12-02 06:38:22.232737','2026-12-02 06:38:22.273780',NULL),('01a23579-c442-7c8f-8569-8766363048bd','DEMO-LOT-CAI-D02','01a2354c-e102-711e-ada5-62a51ac1a7da','OPENING','01a23579-c435-7f2f-be25-91d52ba7959a',NULL,NULL,'DEMO-OPENING-D02',NULL,'2026-12-01 06:38:22.166522',1,'Dữ liệu DEMO: dùng mốc kiểm đếm vì chưa có ngày nhận gốc.',2.250,NULL,'Asia/Ho_Chi_Minh',NULL,NULL,'PENDING',NULL,1,'2026-12-02 06:38:22.274802','2026-12-02 06:38:22.275230',NULL),('01a23579-c47e-7f3f-adb1-5c70a71d3953','DEMO-LOT-CAI-D04','01a2354c-e102-711e-ada5-62a51ac1a7da','OPENING','01a23579-c475-76c4-a936-c6b6ce39be77',NULL,NULL,'DEMO-OPENING-D04',NULL,'2026-12-01 06:38:22.166522',1,'Dữ liệu DEMO: dùng mốc kiểm đếm vì chưa có ngày nhận gốc.',5.000,NULL,'Asia/Ho_Chi_Minh',NULL,NULL,'PENDING',NULL,1,'2026-12-02 06:38:22.334970','2026-12-02 06:38:22.335365',NULL);
 /*!40000 ALTER TABLE `lots` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `migrations`
@@ -1763,18 +1782,16 @@ CREATE TABLE `migrations` (
   `migration` varchar(255) NOT NULL,
   `batch` int NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=30 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=33 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
 -- Dumping data for table `migrations`
 --
 
-LOCK TABLES `migrations` WRITE;
 /*!40000 ALTER TABLE `migrations` DISABLE KEYS */;
-INSERT INTO `migrations` VALUES (1,'0001_01_01_000000_create_users_table',1),(2,'0001_01_01_000001_create_cache_table',1),(3,'0001_01_01_000002_create_jobs_table',1),(4,'2024_01_01_000000_create_passkeys_table',1),(5,'2025_08_14_170933_add_two_factor_columns_to_users_table',1),(6,'2026_12_02_045216_create_personal_access_tokens_table',1),(7,'2026_12_02_060000_create_request_results_table',2),(8,'2026_12_02_060001_create_audit_logs_table',2),(9,'2026_12_02_080000_create_identity_tables',2),(10,'2026_12_02_090000_create_catalog_tables',2),(11,'2026_12_02_100000_create_notification_tables',2),(12,'2026_12_02_110000_create_shifts_tables',3),(13,'2026_12_02_120000_create_inventory_tables',3),(14,'2026_12_02_130000_create_purchasing_tables',4),(15,'2026_12_02_140000_create_sales_tables',5),(16,'2026_12_02_150000_create_stock_count_tables',6),(17,'2026_12_02_160000_create_sale_return_tables',7),(18,'2026_12_02_170000_create_transfer_tables',8),(19,'2026_12_02_180000_create_transfer_return_tables',9),(20,'2026_12_02_190000_create_transfer_compensation_tables',10),(21,'2026_12_02_200000_create_lot_valuation_tables',11),(22,'2026_12_02_210000_create_report_exports_table',11),(23,'2026_12_03_100000_add_usernames_to_users_table',12),(24,'2026_12_03_000000_create_payments_foundation_tables',13),(25,'2026_12_03_010000_create_checkout_payment_tables',13),(26,'2026_12_03_020000_create_settlement_corrections_tables',13),(27,'2026_12_03_030000_create_return_refund_tables',13),(28,'2026_12_03_040000_create_cash_close_tables',13),(29,'2026_12_03_050000_extend_financial_report_exports',13);
+INSERT INTO `migrations` VALUES (1,'0001_01_01_000000_create_users_table',1),(2,'0001_01_01_000001_create_cache_table',1),(3,'0001_01_01_000002_create_jobs_table',1),(4,'2024_01_01_000000_create_passkeys_table',1),(5,'2025_08_14_170933_add_two_factor_columns_to_users_table',1),(6,'2026_12_02_045216_create_personal_access_tokens_table',1),(7,'2026_12_02_060000_create_request_results_table',2),(8,'2026_12_02_060001_create_audit_logs_table',2),(9,'2026_12_02_080000_create_identity_tables',2),(10,'2026_12_02_090000_create_catalog_tables',2),(11,'2026_12_02_100000_create_notification_tables',2),(12,'2026_12_02_110000_create_shifts_tables',3),(13,'2026_12_02_120000_create_inventory_tables',3),(14,'2026_12_02_130000_create_purchasing_tables',4),(15,'2026_12_02_140000_create_sales_tables',5),(16,'2026_12_02_150000_create_stock_count_tables',6),(17,'2026_12_02_160000_create_sale_return_tables',7),(18,'2026_12_02_170000_create_transfer_tables',8),(19,'2026_12_02_180000_create_transfer_return_tables',9),(20,'2026_12_02_190000_create_transfer_compensation_tables',10),(21,'2026_12_02_200000_create_lot_valuation_tables',11),(22,'2026_12_02_210000_create_report_exports_table',11),(23,'2026_12_03_100000_add_usernames_to_users_table',12),(24,'2026_12_03_000000_create_payments_foundation_tables',13),(25,'2026_12_03_010000_create_checkout_payment_tables',13),(26,'2026_12_03_020000_create_settlement_corrections_tables',13),(27,'2026_12_03_030000_create_return_refund_tables',13),(28,'2026_12_03_040000_create_cash_close_tables',13),(29,'2026_12_03_050000_extend_financial_report_exports',13),(30,'2026_12_04_010000_create_user_site_assignment_histories_table',14),(31,'2026_12_04_020000_add_admin_inventory_and_direct_receipt_tables',14),(32,'2026_12_04_030000_add_debt_first_return_settlement_support',14);
 /*!40000 ALTER TABLE `migrations` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `notification_cursors`
@@ -1795,10 +1812,8 @@ CREATE TABLE `notification_cursors` (
 -- Dumping data for table `notification_cursors`
 --
 
-LOCK TABLES `notification_cursors` WRITE;
 /*!40000 ALTER TABLE `notification_cursors` DISABLE KEYS */;
 /*!40000 ALTER TABLE `notification_cursors` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `notification_deliveries`
@@ -1834,10 +1849,8 @@ CREATE TABLE `notification_deliveries` (
 -- Dumping data for table `notification_deliveries`
 --
 
-LOCK TABLES `notification_deliveries` WRITE;
 /*!40000 ALTER TABLE `notification_deliveries` DISABLE KEYS */;
 /*!40000 ALTER TABLE `notification_deliveries` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `notification_events`
@@ -1872,10 +1885,8 @@ CREATE TABLE `notification_events` (
 -- Dumping data for table `notification_events`
 --
 
-LOCK TABLES `notification_events` WRITE;
 /*!40000 ALTER TABLE `notification_events` DISABLE KEYS */;
 /*!40000 ALTER TABLE `notification_events` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `notification_inbox`
@@ -1907,10 +1918,8 @@ CREATE TABLE `notification_inbox` (
 -- Dumping data for table `notification_inbox`
 --
 
-LOCK TABLES `notification_inbox` WRITE;
 /*!40000 ALTER TABLE `notification_inbox` DISABLE KEYS */;
 /*!40000 ALTER TABLE `notification_inbox` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `notification_preferences`
@@ -1936,10 +1945,8 @@ CREATE TABLE `notification_preferences` (
 -- Dumping data for table `notification_preferences`
 --
 
-LOCK TABLES `notification_preferences` WRITE;
 /*!40000 ALTER TABLE `notification_preferences` DISABLE KEYS */;
 /*!40000 ALTER TABLE `notification_preferences` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `opening_balance_lines`
@@ -1974,11 +1981,9 @@ CREATE TABLE `opening_balance_lines` (
 -- Dumping data for table `opening_balance_lines`
 --
 
-LOCK TABLES `opening_balance_lines` WRITE;
 /*!40000 ALTER TABLE `opening_balance_lines` DISABLE KEYS */;
 INSERT INTO `opening_balance_lines` VALUES ('01a23579-c41c-7cb0-b9a4-a7a3857152e9','01a23579-c3ff-75a1-9857-e4dac31a8ce5',1,'01a23579-c418-7b53-8d1c-d1e213d01a5f','SELLABLE',12.500,NULL,NULL,'2026-12-02 06:38:22.236829','2026-12-02 06:38:22.236829'),('01a23579-c41e-7926-8ef9-21c7a2f29f8e','01a23579-c3ff-75a1-9857-e4dac31a8ce5',2,'01a23579-c418-7b53-8d1c-d1e213d01a5f','HOLD',0.500,NULL,NULL,'2026-12-02 06:38:22.238592','2026-12-02 06:38:22.238592'),('01a23579-c442-7526-8569-876635ecfc4a','01a23579-c435-7f2f-be25-91d52ba7959a',1,'01a23579-c418-7b53-8d1c-d1e213d01a5f','SELLABLE',4.000,NULL,NULL,'2026-12-02 06:38:22.274342','2026-12-02 06:38:22.274342'),('01a23579-c443-7bd2-9d0c-63e4a2e8af69','01a23579-c435-7f2f-be25-91d52ba7959a',2,'01a23579-c442-7c8f-8569-8766363048bd','SELLABLE',2.250,NULL,NULL,'2026-12-02 06:38:22.275762','2026-12-02 06:38:22.275762'),('01a23579-c47f-7db6-9372-2d72986e56f3','01a23579-c475-76c4-a936-c6b6ce39be77',1,'01a23579-c47e-7f3f-adb1-5c70a71d3953','HOLD',5.000,NULL,NULL,'2026-12-02 06:38:22.335873','2026-12-02 06:38:22.335873');
 /*!40000 ALTER TABLE `opening_balance_lines` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `opening_balances`
@@ -2025,11 +2030,9 @@ CREATE TABLE `opening_balances` (
 -- Dumping data for table `opening_balances`
 --
 
-LOCK TABLES `opening_balances` WRITE;
 /*!40000 ALTER TABLE `opening_balances` DISABLE KEYS */;
 INSERT INTO `opening_balances` (`id`, `code`, `site_id`, `opening_at`, `status`, `total_qty`, `counted_total_qty`, `count_confirmed`, `draft_lines`, `notes`, `created_by`, `posted_by`, `posted_at`, `version`, `created_at`, `updated_at`) VALUES ('01a23579-c3ff-75a1-9857-e4dac31a8ce5','DEMO-OPENING-D01','01a2354c-d5a7-72ac-8514-650d94379ff9','2026-12-01 06:38:22.166522','POSTED',13.000,13.000,1,'[{\"qty\": \"12.500\", \"notes\": null, \"lot_id\": null, \"fifo_at\": \"2026-12-01T06:38:22.166522Z\", \"lot_code\": \"DEMO-LOT-CA-CHUA\", \"condition\": \"SELLABLE\", \"unit_cost\": null, \"product_id\": \"01a2354c-e100-7fc6-be7f-9545f007add4\", \"supplier_id\": null, \"cost_due_date\": null, \"origin_received_at\": null, \"fifo_date_estimated\": true, \"fifo_estimation_reason\": \"Dữ liệu DEMO: dùng mốc kiểm đếm vì chưa có ngày nhận gốc.\"}, {\"qty\": \"0.500\", \"notes\": null, \"lot_id\": null, \"fifo_at\": \"2026-12-01T06:38:22.166522Z\", \"lot_code\": \"DEMO-LOT-CA-CHUA\", \"condition\": \"HOLD\", \"unit_cost\": null, \"product_id\": \"01a2354c-e100-7fc6-be7f-9545f007add4\", \"supplier_id\": null, \"cost_due_date\": null, \"origin_received_at\": null, \"fifo_date_estimated\": true, \"fifo_estimation_reason\": \"Dữ liệu DEMO: dùng mốc kiểm đếm vì chưa có ngày nhận gốc.\"}]','Dữ liệu DEMO cho phát triển và kiểm tra CRM, không phải số dư thật.','01a2354c-d6f2-70f5-9edc-56764ee6c3e9','01a2354c-d6f2-70f5-9edc-56764ee6c3e9','2026-12-02 06:38:22.231827',2,'2026-12-02 06:38:22.207380','2026-12-02 06:38:22.231959'),('01a23579-c435-7f2f-be25-91d52ba7959a','DEMO-OPENING-D02','01a2354c-d5a8-73c2-a1cd-01663e33eda7','2026-12-01 06:38:22.166522','POSTED',6.250,6.250,1,'[{\"qty\": \"4.000\", \"notes\": null, \"lot_id\": \"01a23579-c418-7b53-8d1c-d1e213d01a5f\", \"condition\": \"SELLABLE\"}, {\"qty\": \"2.250\", \"notes\": null, \"lot_id\": null, \"fifo_at\": \"2026-12-01T06:38:22.166522Z\", \"lot_code\": \"DEMO-LOT-CAI-D02\", \"condition\": \"SELLABLE\", \"unit_cost\": null, \"product_id\": \"01a2354c-e102-711e-ada5-62a51ac1a7da\", \"supplier_id\": null, \"cost_due_date\": null, \"origin_received_at\": null, \"fifo_date_estimated\": true, \"fifo_estimation_reason\": \"Dữ liệu DEMO: dùng mốc kiểm đếm vì chưa có ngày nhận gốc.\"}]','Dữ liệu DEMO cho phát triển và kiểm tra CRM, không phải số dư thật.','01a2354c-d6f2-70f5-9edc-56764ee6c3e9','01a2354c-d6f2-70f5-9edc-56764ee6c3e9','2026-12-02 06:38:22.271729',2,'2026-12-02 06:38:22.261971','2026-12-02 06:38:22.271816'),('01a23579-c455-72a7-bbba-b75e7aee259a','DEMO-OPENING-D03','01a2354c-d5ab-7497-ad0b-808eeae5c2e2','2026-12-01 06:38:22.166522','POSTED',0.000,0.000,1,'[]','Dữ liệu DEMO cho phát triển và kiểm tra CRM, không phải số dư thật.','01a2354c-d6f2-70f5-9edc-56764ee6c3e9','01a2354c-d6f2-70f5-9edc-56764ee6c3e9','2026-12-02 06:38:22.301973',2,'2026-12-02 06:38:22.293184','2026-12-02 06:38:22.302088'),('01a23579-c475-76c4-a936-c6b6ce39be77','DEMO-OPENING-D04','01a2354c-d5ac-70e1-b4e4-93691cae6a16','2026-12-01 06:38:22.166522','POSTED',5.000,5.000,1,'[{\"qty\": \"5.000\", \"notes\": null, \"lot_id\": null, \"fifo_at\": \"2026-12-01T06:38:22.166522Z\", \"lot_code\": \"DEMO-LOT-CAI-D04\", \"condition\": \"HOLD\", \"unit_cost\": null, \"product_id\": \"01a2354c-e102-711e-ada5-62a51ac1a7da\", \"supplier_id\": null, \"cost_due_date\": null, \"origin_received_at\": null, \"fifo_date_estimated\": true, \"fifo_estimation_reason\": \"Dữ liệu DEMO: dùng mốc kiểm đếm vì chưa có ngày nhận gốc.\"}]','Dữ liệu DEMO cho phát triển và kiểm tra CRM, không phải số dư thật.','01a2354c-d6f2-70f5-9edc-56764ee6c3e9','01a2354c-d6f2-70f5-9edc-56764ee6c3e9','2026-12-02 06:38:22.334300',2,'2026-12-02 06:38:22.325447','2026-12-02 06:38:22.334390');
 /*!40000 ALTER TABLE `opening_balances` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `opening_receivables`
@@ -2076,10 +2079,8 @@ CREATE TABLE `opening_receivables` (
 -- Dumping data for table `opening_receivables`
 --
 
-LOCK TABLES `opening_receivables` WRITE;
 /*!40000 ALTER TABLE `opening_receivables` DISABLE KEYS */;
 /*!40000 ALTER TABLE `opening_receivables` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `passkeys`
@@ -2108,10 +2109,8 @@ CREATE TABLE `passkeys` (
 -- Dumping data for table `passkeys`
 --
 
-LOCK TABLES `passkeys` WRITE;
 /*!40000 ALTER TABLE `passkeys` DISABLE KEYS */;
 /*!40000 ALTER TABLE `passkeys` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `password_reset_tokens`
@@ -2132,10 +2131,8 @@ CREATE TABLE `password_reset_tokens` (
 -- Dumping data for table `password_reset_tokens`
 --
 
-LOCK TABLES `password_reset_tokens` WRITE;
 /*!40000 ALTER TABLE `password_reset_tokens` DISABLE KEYS */;
 /*!40000 ALTER TABLE `password_reset_tokens` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `payment_receipts`
@@ -2218,10 +2215,8 @@ CREATE TABLE `payment_receipts` (
 -- Dumping data for table `payment_receipts`
 --
 
-LOCK TABLES `payment_receipts` WRITE;
 /*!40000 ALTER TABLE `payment_receipts` DISABLE KEYS */;
 /*!40000 ALTER TABLE `payment_receipts` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `permissions`
@@ -2246,11 +2241,9 @@ CREATE TABLE `permissions` (
 -- Dumping data for table `permissions`
 --
 
-LOCK TABLES `permissions` WRITE;
 /*!40000 ALTER TABLE `permissions` DISABLE KEYS */;
 INSERT INTO `permissions` VALUES ('01a2354c-d55f-7ed0-8d62-1f21d879bfb5','catalog.manage','Quản lý danh mục',0,'2026-12-02 05:49:17.536635','2026-12-02 05:49:17.536635'),('01a2354c-d564-731e-8e85-ded7f5a2d819','suppliers.manage','Quản lý nhà cung cấp',0,'2026-12-02 05:49:17.540260','2026-12-02 05:49:17.540260'),('01a2354c-d565-70f1-b5c4-d10216c09f0b','customers.manage','Quản lý khách hàng',0,'2026-12-02 05:49:17.541084','2026-12-02 05:49:17.541084'),('01a2354c-d567-7497-95c3-bd52015b6f58','identity.manage','Quản lý tài khoản, vai trò và điểm',0,'2026-12-02 05:49:17.543353','2026-12-02 05:49:17.543353'),('01a2354c-d568-7370-8b0a-635a7d627e61','stock.market.view','Tra cứu tồn toàn chợ',0,'2026-12-02 05:49:17.544242','2026-12-02 05:49:17.544242'),('01a2354c-d568-7e3d-8b0a-635a7dd1c540','periods.manage','Quản lý kỳ ca toàn chợ',0,'2026-12-02 05:49:17.544929','2026-12-02 05:49:17.544929'),('01a2354c-d569-7887-814b-e6cb7a4a7131','catalog.view','Xem danh mục',1,'2026-12-02 05:49:17.545552','2026-12-02 05:49:17.545552'),('01a2354c-d56a-71c2-846b-99333b1b5ef4','suppliers.view','Xem nhà cung cấp',1,'2026-12-02 05:49:17.546130','2026-12-02 05:49:17.546130'),('01a2354c-d56a-79b2-846b-99333bf713f5','customers.view','Xem khách hàng',1,'2026-12-02 05:49:17.546620','2026-12-02 05:49:17.546620'),('01a2354c-d56b-719d-97d9-f3661e16c6a6','customers.create','Tạo khách hàng',1,'2026-12-02 05:49:17.547118','2026-12-02 05:49:17.547118'),('01a2354c-d56b-7f4f-97d9-f3661f0c740d','costs.view','Xem giá vốn và lãi gộp',1,'2026-12-02 05:49:17.547986','2026-12-02 05:49:17.547986'),('01a2354c-d56c-78a7-b308-a1ef6322dd8c','costs.manage','Nhập và sửa giá vốn',1,'2026-12-02 05:49:17.548567','2026-12-02 05:49:17.548567'),('01a2354c-d56d-78b4-ad86-528f5bdf0c05','notifications.view','Xem thông báo',1,'2026-12-02 05:49:17.549665','2026-12-02 05:49:17.549665'),('01a2354c-d56e-7bef-8042-d7ffcac9fd96','stock.view','Xem tồn tại điểm',1,'2026-12-02 05:49:17.550774','2026-12-02 05:49:17.550774'),('01a2354c-d56f-77ef-b4ea-14ee68318cca','purchase-plans.view','Xem phiếu nhập dự kiến',1,'2026-12-02 05:49:17.551517','2026-12-02 05:49:17.551517'),('01a2354c-d570-7164-bfda-f53e2dd74105','purchase-plans.manage','Lập và sửa phiếu nhập dự kiến',1,'2026-12-02 05:49:17.552104','2026-12-02 05:49:17.552104'),('01a2354c-d570-7aa7-bfda-f53e2e9f4501','goods-receipts.view','Xem phiếu thực nhận',1,'2026-12-02 05:49:17.552683','2026-12-02 05:49:17.552683'),('01a2354c-d571-7297-bf9d-6df201f63c0f','goods-receipts.create','Xác nhận thực nhận hàng',1,'2026-12-02 05:49:17.553177','2026-12-02 05:49:17.553177'),('01a2354c-d571-7a72-bf9d-6df202f19188','sales.view','Xem đơn bán',1,'2026-12-02 05:49:17.553665','2026-12-02 05:49:17.553665'),('01a2354c-d572-727e-9c69-26b054c7ea45','sales.create','Bán hàng',1,'2026-12-02 05:49:17.554171','2026-12-02 05:49:17.554171'),('01a2354c-d572-7a87-9c69-26b05546b06a','sales.reverse','Đảo đơn bán nhập sai',1,'2026-12-02 05:49:17.554671','2026-12-02 05:49:17.554671'),('01a2354c-d573-72a3-90fe-3a2036f322f4','sales.return','Lập phiếu trả hàng',1,'2026-12-02 05:49:17.555186','2026-12-02 05:49:17.555186'),('01a2354c-d573-7ea3-90fe-3a2037376f0e','hold.create','Tạm giữ hàng',1,'2026-12-02 05:49:17.555941','2026-12-02 05:49:17.555941'),('01a2354c-d574-7e10-95c0-e470cf30a0a8','hold.release','Giải tỏa hàng tạm giữ',1,'2026-12-02 05:49:17.556917','2026-12-02 05:49:17.556917'),('01a2354c-d577-7d02-a91f-f57863205bad','wastage.create','Ghi nhận hao hụt',1,'2026-12-02 05:49:17.559880','2026-12-02 05:49:17.559880'),('01a2354c-d57a-75a1-b3b1-265479929fc8','transfers.view','Xem điều chuyển',1,'2026-12-02 05:49:17.562447','2026-12-02 05:49:17.562447'),('01a2354c-d57b-7608-b55e-dafdc247d5b4','transfers.create','Lập và xuất điều chuyển',1,'2026-12-02 05:49:17.563401','2026-12-02 05:49:17.563401'),('01a2354c-d57b-7e20-b55e-dafdc2e10fd3','transfers.receive','Nhận điều chuyển',1,'2026-12-02 05:49:17.563897','2026-12-02 05:49:17.563897'),('01a2354c-d57c-76a3-828d-cb046da3902e','transfers.reconcile','Đối soát chênh lệch điều chuyển',1,'2026-12-02 05:49:17.564432','2026-12-02 05:49:17.564432'),('01a2354c-d57c-7f68-828d-cb046e7654f0','inventory.count','Lập kiểm kê',1,'2026-12-02 05:49:17.564977','2026-12-02 05:49:17.564977'),('01a2354c-d57d-7be7-b723-de47a2c0e3ab','inventory.adjust','Điều chỉnh kho',1,'2026-12-02 05:49:17.565782','2026-12-02 05:49:17.565782'),('01a2354c-d57f-7466-9573-cb06b1899132','shifts.view','Xem ca làm',1,'2026-12-02 05:49:17.567322','2026-12-02 05:49:17.567322'),('01a2354c-d57f-7f4f-9573-cb06b24b4421','shifts.open','Mở ca',1,'2026-12-02 05:49:17.567977','2026-12-02 05:49:17.567977'),('01a2354c-d580-7b3f-b3c6-fa711be08d6b','shifts.close.request','Đề nghị chốt ca',1,'2026-12-02 05:49:17.568727','2026-12-02 05:49:17.568727'),('01a2354c-d581-7439-96b5-466055730a00','shifts.close','Xác nhận và chốt ca',1,'2026-12-02 05:49:17.569279','2026-12-02 05:49:17.569279'),('01a2354c-d581-7d3b-96b5-46605661e4e0','opening-balances.manage','Nhập và ghi sổ tồn đầu',1,'2026-12-02 05:49:17.569843','2026-12-02 05:49:17.569843'),('01a2354c-d582-759d-a5a3-eaa93e11e2cb','reports.view','Xem báo cáo tại điểm',1,'2026-12-02 05:49:17.570369','2026-12-02 05:49:17.570369'),('01a2354c-d582-7f2f-a5a3-eaa93e2ef121','payments.view','Xem tiền và công nợ',1,'2026-12-02 05:49:17.570965','2026-12-02 05:49:17.570965'),('01a2354c-d583-7916-9282-88bcb0394f37','payments.receive','Ghi nhận thu tiền',1,'2026-12-02 05:49:17.571585','2026-12-02 05:49:17.571585'),('01a2354c-d584-7312-83e2-5324a932d571','payments.correct','Sửa phiếu thu theo quy trình',1,'2026-12-02 05:49:17.572210','2026-12-02 05:49:17.572210'),('01a2354c-d584-7c41-83e2-5324a94bb2e2','refund.approve','Duyệt hồ sơ hoàn tiền',1,'2026-12-02 05:49:17.572783','2026-12-02 05:49:17.572783'),('01a2354c-d585-74ed-92ee-3fa11c7bade6','refund.pay','Chi hoàn tiền',1,'2026-12-02 05:49:17.573325','2026-12-02 05:49:17.573325'),('01a2354c-d585-7d58-92ee-3fa11d3c6f1a','cash.handover','Bàn giao quỹ',1,'2026-12-02 05:49:17.573851','2026-12-02 05:49:17.573851'),('01a23cd7-a890-78f1-822f-8a113619365c','payments.cutover.manage','Chuẩn bị chuyển sổ tiền và công nợ',1,'2026-12-03 16:58:16.082184','2026-12-03 16:58:16.082184'),('01a23cd7-a897-746a-a509-b5a309a4e6c9','receivables.initialize','Đối chiếu và nhập công nợ đầu',1,'2026-12-03 16:58:16.087331','2026-12-03 16:58:16.087331'),('01a23cd7-a898-7bbe-b755-ba817a3eb90b','receivables.adjust','Điều chỉnh công nợ có chứng từ',1,'2026-12-03 16:58:16.088783','2026-12-03 16:58:16.088783'),('01a23cd7-a89a-708f-b0af-648352a19b70','cash.view','Xem quỹ tiền mặt',1,'2026-12-03 16:58:16.090074','2026-12-03 16:58:16.090074'),('01a23cd7-a89b-7400-9189-0731a0a23d06','cash.sources.confirm','Xác nhận thực nhận nguồn quỹ',1,'2026-12-03 16:58:16.091289','2026-12-03 16:58:16.091289'),('01a23cd7-a89c-7506-96a3-5d7f2120f9d6','cash.sessions.open','Xác nhận tiền đầu ca',1,'2026-12-03 16:58:16.092351','2026-12-03 16:58:16.092351'),('01a23cd7-a89d-74ac-af8e-880325209cf4','cash.sessions.fund','Nhận cấp thêm quỹ trong ca',1,'2026-12-03 16:58:16.093334','2026-12-03 16:58:16.093334'),('01a23cd7-a89e-74d9-b06c-6464327db928','cash.count','Nhập và trình kiểm đếm quỹ',1,'2026-12-03 16:58:16.094341','2026-12-03 16:58:16.094341'),('01a23cd7-a89f-73b2-88c5-9b1f237c533e','cash.count.approve','Duyệt kiểm đếm và chênh lệch quỹ',1,'2026-12-03 16:58:16.095266','2026-12-03 16:58:16.095266'),('01a23cd7-a8a0-73db-a753-1dd64deba0b6','cash.remit','Giao nhận nộp tiền giữa ca',1,'2026-12-03 16:58:16.096285','2026-12-03 16:58:16.096285'),('01a23cd7-a8a1-76f5-b73b-1f0138c8da76','cash.handover.resolve','Xử lý trách nhiệm bàn giao thiếu',1,'2026-12-03 16:58:16.097481','2026-12-03 16:58:16.097481');
 /*!40000 ALTER TABLE `permissions` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `personal_access_tokens`
@@ -2281,10 +2274,8 @@ CREATE TABLE `personal_access_tokens` (
 -- Dumping data for table `personal_access_tokens`
 --
 
-LOCK TABLES `personal_access_tokens` WRITE;
 /*!40000 ALTER TABLE `personal_access_tokens` DISABLE KEYS */;
 /*!40000 ALTER TABLE `personal_access_tokens` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `products`
@@ -2318,11 +2309,9 @@ CREATE TABLE `products` (
 -- Dumping data for table `products`
 --
 
-LOCK TABLES `products` WRITE;
 /*!40000 ALTER TABLE `products` DISABLE KEYS */;
 INSERT INTO `products` VALUES ('01a2354c-e100-7fc6-be7f-9545f007add4','DEMO_CA_CHUA','Cà chua (dữ liệu thử)','Rau củ',NULL,'kg',1,1,'2026-12-02 05:49:20.513049','2026-12-02 05:49:20.513049'),('01a2354c-e102-711e-ada5-62a51ac1a7da','DEMO_CAI_XANH','Cải xanh (dữ liệu thử)','Rau củ',NULL,'kg',1,1,'2026-12-02 05:49:20.514092','2026-12-02 05:49:20.514092');
 /*!40000 ALTER TABLE `products` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `purchase_plan_lines`
@@ -2360,10 +2349,8 @@ CREATE TABLE `purchase_plan_lines` (
 -- Dumping data for table `purchase_plan_lines`
 --
 
-LOCK TABLES `purchase_plan_lines` WRITE;
 /*!40000 ALTER TABLE `purchase_plan_lines` DISABLE KEYS */;
 /*!40000 ALTER TABLE `purchase_plan_lines` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `purchase_plans`
@@ -2421,10 +2408,8 @@ CREATE TABLE `purchase_plans` (
 -- Dumping data for table `purchase_plans`
 --
 
-LOCK TABLES `purchase_plans` WRITE;
 /*!40000 ALTER TABLE `purchase_plans` DISABLE KEYS */;
 /*!40000 ALTER TABLE `purchase_plans` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `push_installations`
@@ -2462,10 +2447,8 @@ CREATE TABLE `push_installations` (
 -- Dumping data for table `push_installations`
 --
 
-LOCK TABLES `push_installations` WRITE;
 /*!40000 ALTER TABLE `push_installations` DISABLE KEYS */;
 /*!40000 ALTER TABLE `push_installations` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `reasons`
@@ -2495,11 +2478,9 @@ CREATE TABLE `reasons` (
 -- Dumping data for table `reasons`
 --
 
-LOCK TABLES `reasons` WRITE;
 /*!40000 ALTER TABLE `reasons` DISABLE KEYS */;
 INSERT INTO `reasons` VALUES ('01a2354c-e107-7087-9b70-ecf82748662e','DEMO_HU_HONG','Hư hỏng (dữ liệu thử)','WASTE',1,1,'2026-12-02 05:49:20.519070','2026-12-02 05:49:20.519070'),('01a2354c-e107-7a72-9b70-ecf827e9ddb9','DEMO_DIEU_CHINH','Điều chỉnh (dữ liệu thử)','ADJUSTMENT',1,1,'2026-12-02 05:49:20.519672','2026-12-02 05:49:20.519672');
 /*!40000 ALTER TABLE `reasons` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `receipt_components`
@@ -2530,10 +2511,8 @@ CREATE TABLE `receipt_components` (
 -- Dumping data for table `receipt_components`
 --
 
-LOCK TABLES `receipt_components` WRITE;
 /*!40000 ALTER TABLE `receipt_components` DISABLE KEYS */;
 /*!40000 ALTER TABLE `receipt_components` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `receivable_adjustments`
@@ -2582,10 +2561,8 @@ CREATE TABLE `receivable_adjustments` (
 -- Dumping data for table `receivable_adjustments`
 --
 
-LOCK TABLES `receivable_adjustments` WRITE;
 /*!40000 ALTER TABLE `receivable_adjustments` DISABLE KEYS */;
 /*!40000 ALTER TABLE `receivable_adjustments` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `receivable_cutover_batches`
@@ -2649,10 +2626,8 @@ CREATE TABLE `receivable_cutover_batches` (
 -- Dumping data for table `receivable_cutover_batches`
 --
 
-LOCK TABLES `receivable_cutover_batches` WRITE;
 /*!40000 ALTER TABLE `receivable_cutover_batches` DISABLE KEYS */;
 /*!40000 ALTER TABLE `receivable_cutover_batches` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `receivable_entries`
@@ -2728,10 +2703,8 @@ CREATE TABLE `receivable_entries` (
 -- Dumping data for table `receivable_entries`
 --
 
-LOCK TABLES `receivable_entries` WRITE;
 /*!40000 ALTER TABLE `receivable_entries` DISABLE KEYS */;
 /*!40000 ALTER TABLE `receivable_entries` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `refund_obligations`
@@ -2793,10 +2766,8 @@ CREATE TABLE `refund_obligations` (
 -- Dumping data for table `refund_obligations`
 --
 
-LOCK TABLES `refund_obligations` WRITE;
 /*!40000 ALTER TABLE `refund_obligations` DISABLE KEYS */;
 /*!40000 ALTER TABLE `refund_obligations` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `refund_payout_intents`
@@ -2873,10 +2844,8 @@ CREATE TABLE `refund_payout_intents` (
 -- Dumping data for table `refund_payout_intents`
 --
 
-LOCK TABLES `refund_payout_intents` WRITE;
 /*!40000 ALTER TABLE `refund_payout_intents` DISABLE KEYS */;
 /*!40000 ALTER TABLE `refund_payout_intents` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `refund_payouts`
@@ -2951,10 +2920,8 @@ CREATE TABLE `refund_payouts` (
 -- Dumping data for table `refund_payouts`
 --
 
-LOCK TABLES `refund_payouts` WRITE;
 /*!40000 ALTER TABLE `refund_payouts` DISABLE KEYS */;
 /*!40000 ALTER TABLE `refund_payouts` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `report_exports`
@@ -3004,10 +2971,8 @@ CREATE TABLE `report_exports` (
 -- Dumping data for table `report_exports`
 --
 
-LOCK TABLES `report_exports` WRITE;
 /*!40000 ALTER TABLE `report_exports` DISABLE KEYS */;
 /*!40000 ALTER TABLE `report_exports` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `request_results`
@@ -3041,11 +3006,9 @@ CREATE TABLE `request_results` (
 -- Dumping data for table `request_results`
 --
 
-LOCK TABLES `request_results` WRITE;
 /*!40000 ALTER TABLE `request_results` DISABLE KEYS */;
 INSERT INTO `request_results` VALUES ('01a23579-c3f3-7231-b33e-bae9df292011','inventory.opening.save','demo-opening-save-D01','01a2354c-d6f2-70f5-9edc-56764ee6c3e9','01a2354c-d5a7-72ac-8514-650d94379ff9','0ee883fd2b025af91707c0cdb5bbbd163f2d793e991666b4986c38ea9b7ab28f','01a23579-c3ff-75a1-9857-e4dac31a8ce5','{\"status\": \"DRAFT\", \"version\": 1, \"total_qty\": \"13.000\", \"document_id\": \"01a23579-c3ff-75a1-9857-e4dac31a8ce5\"}','2026-12-02 06:38:22.212411','2026-12-02 06:38:22.195669','2026-12-02 06:38:22.212497'),('01a23579-c40f-75ca-82c0-0b48aa8bab14','inventory.opening.post','demo-opening-post-D01','01a2354c-d6f2-70f5-9edc-56764ee6c3e9','01a2354c-d5a7-72ac-8514-650d94379ff9','8e5e8eed09715d14ea29463f44844021dc7e569ca3bce013e3c971d27624ab3c','01a23579-c3ff-75a1-9857-e4dac31a8ce5','{\"status\": \"POSTED\", \"version\": 2, \"shift_id\": null, \"posted_at\": \"2026-12-02T06:38:22.253694Z\", \"total_qty\": \"13.000\", \"document_id\": \"01a23579-c3ff-75a1-9857-e4dac31a8ce5\", \"stock_event_id\": \"01a23579-c429-77f7-8efb-347a41bf8a74\", \"business_period_id\": null}','2026-12-02 06:38:22.255480','2026-12-02 06:38:22.223393','2026-12-02 06:38:22.255546'),('01a23579-c433-788f-a9fd-c0441748a788','inventory.opening.save','demo-opening-save-D02','01a2354c-d6f2-70f5-9edc-56764ee6c3e9','01a2354c-d5a8-73c2-a1cd-01663e33eda7','0850b0f03da23828bcaf93704e0881a2e07f3040f89e28a689088ea5b11838de','01a23579-c435-7f2f-be25-91d52ba7959a','{\"status\": \"DRAFT\", \"version\": 1, \"total_qty\": \"6.250\", \"document_id\": \"01a23579-c435-7f2f-be25-91d52ba7959a\"}','2026-12-02 06:38:22.264737','2026-12-02 06:38:22.259570','2026-12-02 06:38:22.264811'),('01a23579-c43a-7ba9-8dd2-df5e83d97e6f','inventory.opening.post','demo-opening-post-D02','01a2354c-d6f2-70f5-9edc-56764ee6c3e9','01a2354c-d5a8-73c2-a1cd-01663e33eda7','e7b93b3dc36429105c3960301f1bbc536193e6cbdf65a37a48a42f12545ab99f','01a23579-c435-7f2f-be25-91d52ba7959a','{\"status\": \"POSTED\", \"version\": 2, \"shift_id\": null, \"posted_at\": \"2026-12-02T06:38:22.286222Z\", \"total_qty\": \"6.250\", \"document_id\": \"01a23579-c435-7f2f-be25-91d52ba7959a\", \"stock_event_id\": \"01a23579-c44c-7083-9210-700e39463c47\", \"business_period_id\": null}','2026-12-02 06:38:22.288096','2026-12-02 06:38:22.266751','2026-12-02 06:38:22.288165'),('01a23579-c452-7c7a-bdc0-4808cf5f2d35','inventory.opening.save','demo-opening-save-D03','01a2354c-d6f2-70f5-9edc-56764ee6c3e9','01a2354c-d5ab-7497-ad0b-808eeae5c2e2','5a40b1d7f64a3114c5d2dd881600fe27d16007766877aa53eaee1cfe8e6ef059','01a23579-c455-72a7-bbba-b75e7aee259a','{\"status\": \"DRAFT\", \"version\": 1, \"total_qty\": \"0.000\", \"document_id\": \"01a23579-c455-72a7-bbba-b75e7aee259a\"}','2026-12-02 06:38:22.295599','2026-12-02 06:38:22.290806','2026-12-02 06:38:22.295666'),('01a23579-c459-7abc-8daa-4a7a5b501b9b','inventory.opening.post','demo-opening-post-D03','01a2354c-d6f2-70f5-9edc-56764ee6c3e9','01a2354c-d5ab-7497-ad0b-808eeae5c2e2','ccade024ffbe8e7a16d30490a30e586a146cd6468155f2944c460f11b62849ed','01a23579-c455-72a7-bbba-b75e7aee259a','{\"status\": \"POSTED\", \"version\": 2, \"shift_id\": null, \"posted_at\": \"2026-12-02T06:38:22.312330Z\", \"total_qty\": \"0.000\", \"document_id\": \"01a23579-c455-72a7-bbba-b75e7aee259a\", \"stock_event_id\": \"01a23579-c467-74f5-a861-49d70eaf8b24\", \"business_period_id\": null}','2026-12-02 06:38:22.318678','2026-12-02 06:38:22.297693','2026-12-02 06:38:22.318757'),('01a23579-c472-7c7e-9d10-eec308e377d4','inventory.opening.save','demo-opening-save-D04','01a2354c-d6f2-70f5-9edc-56764ee6c3e9','01a2354c-d5ac-70e1-b4e4-93691cae6a16','2c1cf2fec827e473e635aad0da0189a86f96db3f5bf56c7feb4fe9baf9dcaa92','01a23579-c475-76c4-a936-c6b6ce39be77','{\"status\": \"DRAFT\", \"version\": 1, \"total_qty\": \"5.000\", \"document_id\": \"01a23579-c475-76c4-a936-c6b6ce39be77\"}','2026-12-02 06:38:22.327845','2026-12-02 06:38:22.322812','2026-12-02 06:38:22.327909'),('01a23579-c479-7acc-8f75-036a70f85baa','inventory.opening.post','demo-opening-post-D04','01a2354c-d6f2-70f5-9edc-56764ee6c3e9','01a2354c-d5ac-70e1-b4e4-93691cae6a16','80aaf312180cb9ef91ac7428f87c8872f620cfa7879b152decc540cc273f719a','01a23579-c475-76c4-a936-c6b6ce39be77','{\"status\": \"POSTED\", \"version\": 2, \"shift_id\": null, \"posted_at\": \"2026-12-02T06:38:22.342950Z\", \"total_qty\": \"5.000\", \"document_id\": \"01a23579-c475-76c4-a936-c6b6ce39be77\", \"stock_event_id\": \"01a23579-c485-7897-8896-9c9dbfc11e46\", \"business_period_id\": null}','2026-12-02 06:38:22.344637','2026-12-02 06:38:22.329698','2026-12-02 06:38:22.344703');
 /*!40000 ALTER TABLE `request_results` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `return_financial_resolutions`
@@ -3081,6 +3044,7 @@ CREATE TABLE `return_financial_resolutions` (
   `source_kind` varchar(8) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
   `correction_type` varchar(5) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
   `basis_kind` varchar(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `settlement_policy` varchar(24) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'LEGACY_MANUAL_SPLIT',
   `status` varchar(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL DEFAULT 'PENDING_REVIEW',
   `source_fingerprint` char(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
   `beneficiary_kind` varchar(16) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
@@ -3161,12 +3125,13 @@ CREATE TABLE `return_financial_resolutions` (
   CONSTRAINT `m10_fk11` FOREIGN KEY (`create_request_result_id`) REFERENCES `request_results` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
   CONSTRAINT `m10_fk12` FOREIGN KEY (`approved_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
   CONSTRAINT `m10_fk13` FOREIGN KEY (`approve_request_result_id`) REFERENCES `request_results` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
-  CONSTRAINT `rfr_account_check` CHECK (((`status` = _ascii'PENDING_REVIEW') or ((`debt_cancel_amount` = 0) and (`debt_entry_id` is null) and (`account_balance_before` is null) and (`account_balance_after` is null) and (`account_version_before` is null) and (`account_version_after` is null) and (`account_sequence_before` is null) and (`account_sequence_after` is null) and (`debt_signed_amount` is null)) or ((`debt_cancel_amount` > 0) and (`account_id` is not null) and (`customer_id` is not null) and (`account_balance_before` is not null) and (`account_balance_after` is not null) and (`account_version_before` is not null) and (`account_version_after` is not null) and (`account_sequence_before` is not null) and (`account_sequence_after` is not null) and (`debt_signed_amount` is not null) and (`debt_signed_amount` = -(`debt_cancel_amount`)) and (`account_balance_before` >= `debt_cancel_amount`) and (`account_balance_after` = (`account_balance_before` - `debt_cancel_amount`)) and (`account_balance_after` >= 0) and (`account_version_before` >= 1) and (`account_version_before` < 4294967295) and (`account_version_after` = (`account_version_before` + 1)) and (`account_sequence_before` < 18446744073709551615) and (`account_sequence_after` > `account_sequence_before`) and ((`account_sequence_after` - `account_sequence_before`) = 1)))),
-  CONSTRAINT `rfr_beneficiary_check` CHECK (((`status` = _utf8mb4'PENDING_REVIEW') or ((`refund_amount` > 0) and (`beneficiary_kind` is not null) and (`beneficiary_key` is not null) and (((`beneficiary_kind` = _utf8mb4'CUSTOMER') and (`customer_id` is not null) and (`beneficiary_key` = `customer_id`) and (`recipient_reference` is null)) or ((`beneficiary_kind` = _utf8mb4'REFERENCE') and (`customer_id` is null) and (`recipient_reference` is not null) and (char_length(trim(`recipient_reference`)) > 0) and (`beneficiary_key` = `recipient_reference`)))) or ((`refund_amount` = 0) and (`beneficiary_kind` is null) and (`beneficiary_key` is null) and (`recipient_reference` is null) and (`refund_obligation_id` is null)))),
+  CONSTRAINT `rfr_account_check` CHECK ((((`settlement_policy` = _ascii'LEGACY_MANUAL_SPLIT') and ((`status` = _ascii'PENDING_REVIEW') or ((`debt_cancel_amount` = 0) and (`debt_entry_id` is null) and (`account_balance_before` is null) and (`account_balance_after` is null) and (`account_version_before` is null) and (`account_version_after` is null) and (`account_sequence_before` is null) and (`account_sequence_after` is null) and (`debt_signed_amount` is null)) or ((`debt_cancel_amount` > 0) and (`account_id` is not null) and (`customer_id` is not null) and (`account_balance_before` is not null) and (`account_balance_after` is not null) and (`account_version_before` is not null) and (`account_version_after` is not null) and (`account_sequence_before` is not null) and (`account_sequence_after` is not null) and (`debt_signed_amount` is not null) and (`debt_signed_amount` = -(`debt_cancel_amount`)) and (`account_balance_before` >= `debt_cancel_amount`) and (`account_balance_after` = (`account_balance_before` - `debt_cancel_amount`)) and (`account_balance_after` >= 0) and (`account_version_before` >= 1) and (`account_version_before` < 4294967295) and (`account_version_after` = (`account_version_before` + 1)) and (`account_sequence_before` < 18446744073709551615) and (`account_sequence_after` > `account_sequence_before`) and ((`account_sequence_after` - `account_sequence_before`) = 1)))) or ((`settlement_policy` = _ascii'DEBT_FIRST') and (((`customer_id` is null) and (`account_id` is null) and (`debt_cancel_amount` = 0) and (`debt_entry_id` is null) and (`account_balance_before` is null) and (`account_balance_after` is null) and (`account_version_before` is null) and (`account_version_after` is null) and (`account_sequence_before` is null) and (`account_sequence_after` is null) and (`debt_signed_amount` is null)) or ((`customer_id` is not null) and (`account_id` is not null) and (`debt_cancel_amount` = 0) and (`debt_entry_id` is null) and (`debt_signed_amount` is null) and (`account_balance_before` is not null) and (`account_balance_after` is not null) and (`account_balance_before` >= 0) and (`account_balance_after` = `account_balance_before`) and ((`account_balance_before` = 0) or (`refund_amount` = 0)) and (`account_version_before` is not null) and (`account_version_after` is not null) and (`account_version_before` >= 1) and (`account_version_after` = `account_version_before`) and (`account_sequence_before` is not null) and (`account_sequence_after` is not null) and (`account_sequence_after` = `account_sequence_before`)) or ((`customer_id` is not null) and (`account_id` is not null) and (`debt_cancel_amount` > 0) and (`account_balance_before` is not null) and (`account_balance_after` is not null) and (`account_version_before` is not null) and (`account_version_after` is not null) and (`account_sequence_before` is not null) and (`account_sequence_after` is not null) and (`debt_signed_amount` is not null) and (`debt_signed_amount` = -(`debt_cancel_amount`)) and (`account_balance_before` >= `debt_cancel_amount`) and (`account_balance_after` = (`account_balance_before` - `debt_cancel_amount`)) and (`account_balance_after` >= 0) and ((`refund_amount` = 0) or (`account_balance_after` = 0)) and (`account_version_before` >= 1) and (`account_version_before` < 4294967295) and (`account_version_after` = (`account_version_before` + 1)) and (`account_sequence_before` < 18446744073709551615) and (`account_sequence_after` > `account_sequence_before`) and ((`account_sequence_after` - `account_sequence_before`) = 1)))))),
+  CONSTRAINT `rfr_beneficiary_check` CHECK (((`status` = _ascii'PENDING_REVIEW') or ((`refund_amount` > 0) and (`beneficiary_kind` is not null) and (`beneficiary_key` is not null) and (((`beneficiary_kind` = _ascii'CUSTOMER') and (`customer_id` is not null) and (`beneficiary_key` = `customer_id`) and (`recipient_reference` is null)) or ((`beneficiary_kind` = _ascii'REFERENCE') and (`customer_id` is null) and (`recipient_reference` is not null) and (char_length(trim(`recipient_reference`)) > 0) and (`beneficiary_key` = `recipient_reference`)))) or ((`refund_amount` = 0) and (`beneficiary_kind` is null) and (`beneficiary_key` is null) and (`recipient_reference` is null) and (`refund_obligation_id` is null)))),
   CONSTRAINT `rfr_identity_check` CHECK (((char_length(trim(`code`)) > 0) and (char_length(trim(`reason`)) > 0) and (`source_version` >= 1) and regexp_like(`source_fingerprint`,_ascii'^[0-9a-f]{64}$') and (json_type(`source_manifest`) = _utf8mb4'OBJECT') and (`return_value` >= 0) and (((`source_kind` = _ascii'RETURN') and (`sale_return_id` is not null) and (`source_id` = `sale_return_id`) and (`sale_correction_id` is null) and (`correction_type` is null)) or ((`source_kind` = _ascii'VOID') and (`sale_correction_id` is not null) and (`source_id` = `sale_correction_id`) and (`sale_return_id` is null) and (`correction_type` is not null) and (`correction_type` = _ascii'VOID'))) and (((`basis_kind` = _ascii'CHECKOUT') and (`sale_settlement_snapshot_id` is not null)) or ((`basis_kind` = _ascii'LEGACY') and (`sale_settlement_snapshot_id` is null) and (`payment_receipt_id` is null))))),
-  CONSTRAINT `rfr_legacy_check` CHECK (((`status` = _ascii'PENDING_REVIEW') or ((`basis_kind` = _ascii'LEGACY') and (`debt_cancel_amount` > 0) and (`opening_receivable_id` is not null) and (`legacy_opening_amount` is not null) and (`legacy_sale_unpaid_cap` is not null) and (`legacy_prior_sale_debt_cancel` is not null) and (`legacy_prior_opening_debt_cancel` is not null) and (`legacy_evidence_note` is not null) and (char_length(trim(`legacy_evidence_note`)) > 0) and (`legacy_opening_amount` >= 0) and (`legacy_sale_unpaid_cap` >= 0) and (`legacy_prior_sale_debt_cancel` >= 0) and (`legacy_prior_opening_debt_cancel` >= 0) and ((`legacy_prior_sale_debt_cancel` + `debt_cancel_amount`) <= `legacy_sale_unpaid_cap`) and ((`legacy_prior_opening_debt_cancel` + `debt_cancel_amount`) <= `legacy_opening_amount`)) or (((`basis_kind` <> _ascii'LEGACY') or (`debt_cancel_amount` = 0)) and (`opening_receivable_id` is null) and (`legacy_opening_amount` is null) and (`legacy_sale_unpaid_cap` is null) and (`legacy_prior_sale_debt_cancel` is null) and (`legacy_prior_opening_debt_cancel` is null) and (`legacy_evidence_note` is null)))),
-  CONSTRAINT `rfr_money_check` CHECK (((`status` = _ascii'PENDING_REVIEW') or ((`confirmed_remaining_paid_amount` >= 0) and (`confirmed_remaining_unpaid_amount` >= 0) and (`confirmed_paid_amount` >= 0) and (`confirmed_unpaid_amount` >= 0) and (`refund_amount` = `confirmed_paid_amount`) and (`debt_cancel_amount` = `confirmed_unpaid_amount`) and ((`refund_amount` + `debt_cancel_amount`) = `return_value`) and (`effective_sale_total` >= 0) and (`prior_refund_amount` >= 0) and (`prior_debt_cancel_amount` >= 0) and ((`confirmed_remaining_paid_amount` + `confirmed_remaining_unpaid_amount`) = ((`effective_sale_total` - `prior_refund_amount`) - `prior_debt_cancel_amount`)) and (`refund_amount` <= `confirmed_remaining_paid_amount`) and (`debt_cancel_amount` <= `confirmed_remaining_unpaid_amount`) and (((`basis_kind` = _ascii'CHECKOUT') and (`effective_paid_amount` is not null) and (`effective_credit_amount` is not null) and (`effective_paid_amount` >= 0) and (`effective_credit_amount` >= 0) and ((`effective_paid_amount` + `effective_credit_amount`) = `effective_sale_total`) and ((`prior_debt_cancel_amount` + `debt_cancel_amount`) <= `effective_credit_amount`) and (`confirmed_remaining_unpaid_amount` <= (`effective_credit_amount` - `prior_debt_cancel_amount`)) and (`confirmed_remaining_paid_amount` >= greatest(0,(`effective_paid_amount` - `prior_refund_amount`)))) or ((`basis_kind` = _ascii'LEGACY') and (`effective_paid_amount` is null) and (`effective_credit_amount` is null)))))),
-  CONSTRAINT `rfr_phase_check` CHECK ((((`status` = _ascii'PENDING_REVIEW') and (`version` = 1) and (`posting_shift_id` is null) and (`posting_period_id` is null) and (`posting_cash_session_id` is null) and (`approved_by` is null) and (`approve_request_result_id` is null) and (`approved_at` is null) and (`approval_manifest` is null) and (`normalized_approval` is null) and (`evidence_refs` is null) and (`evidence_note` is null) and (`confirmed_remaining_paid_amount` is null) and (`confirmed_remaining_unpaid_amount` is null) and (`confirmed_paid_amount` is null) and (`confirmed_unpaid_amount` is null) and (`refund_amount` is null) and (`debt_cancel_amount` is null) and (`effective_sale_total` is null) and (`prior_refund_amount` is null) and (`prior_debt_cancel_amount` is null) and (`posted_at` is null) and (`debt_entry_id` is null) and (`refund_obligation_id` is null) and (`debt_signed_amount` is null) and (`effective_paid_amount` is null) and (`effective_credit_amount` is null) and (`account_balance_before` is null) and (`account_balance_after` is null) and (`account_version_before` is null) and (`account_version_after` is null) and (`account_sequence_before` is null) and (`account_sequence_after` is null) and (`effective_source_version` is null) and (`legacy_opening_amount` is null) and (`legacy_sale_unpaid_cap` is null) and (`legacy_prior_sale_debt_cancel` is null) and (`legacy_prior_opening_debt_cancel` is null) and (`opening_receivable_id` is null) and (`legacy_evidence_note` is null) and (`beneficiary_kind` is null) and (`beneficiary_key` is null) and (`recipient_reference` is null)) or ((`status` in (_ascii'POSTING',_ascii'APPROVED_PENDING_PAYOUT',_ascii'SETTLED')) and (`posting_shift_id` is not null) and (`posting_period_id` is not null) and (`posting_cash_session_id` is not null) and (`approved_by` is not null) and (`approve_request_result_id` is not null) and (`approved_at` is not null) and (`approval_manifest` is not null) and (`normalized_approval` is not null) and (`evidence_refs` is not null) and (`evidence_note` is not null) and (`confirmed_remaining_paid_amount` is not null) and (`confirmed_remaining_unpaid_amount` is not null) and (`confirmed_paid_amount` is not null) and (`confirmed_unpaid_amount` is not null) and (`refund_amount` is not null) and (`debt_cancel_amount` is not null) and (`effective_sale_total` is not null) and (`prior_refund_amount` is not null) and (`prior_debt_cancel_amount` is not null) and (json_type(`approval_manifest`) = _utf8mb4'OBJECT') and (json_type(`normalized_approval`) = _utf8mb4'OBJECT') and (json_type(`evidence_refs`) = _utf8mb4'ARRAY') and (char_length(trim(`evidence_note`)) > 0) and (((`status` = _ascii'POSTING') and (`version` = 1) and (`posted_at` is null)) or ((`version` = 2) and (`posted_at` is not null) and (((`refund_amount` > 0) and (`status` = _ascii'APPROVED_PENDING_PAYOUT') and (`refund_obligation_id` is not null)) or ((`refund_amount` = 0) and (`status` = _ascii'SETTLED') and (`refund_obligation_id` is null))) and (((`debt_cancel_amount` > 0) and (`debt_entry_id` is not null)) or ((`debt_cancel_amount` = 0) and (`debt_entry_id` is null))))))))
+  CONSTRAINT `rfr_legacy_check` CHECK ((((`settlement_policy` = _utf8mb4'LEGACY_MANUAL_SPLIT') and ((`status` = _utf8mb4'PENDING_REVIEW') or ((`basis_kind` = _utf8mb4'LEGACY') and (`debt_cancel_amount` > 0) and (`opening_receivable_id` is not null) and (`legacy_opening_amount` is not null) and (`legacy_sale_unpaid_cap` is not null) and (`legacy_prior_sale_debt_cancel` is not null) and (`legacy_prior_opening_debt_cancel` is not null) and (`legacy_evidence_note` is not null) and (char_length(trim(`legacy_evidence_note`)) > 0) and (`legacy_opening_amount` >= 0) and (`legacy_sale_unpaid_cap` >= 0) and (`legacy_prior_sale_debt_cancel` >= 0) and (`legacy_prior_opening_debt_cancel` >= 0) and ((`legacy_prior_sale_debt_cancel` + `debt_cancel_amount`) <= `legacy_sale_unpaid_cap`) and ((`legacy_prior_opening_debt_cancel` + `debt_cancel_amount`) <= `legacy_opening_amount`)) or (((`basis_kind` <> _utf8mb4'LEGACY') or (`debt_cancel_amount` = 0)) and (`opening_receivable_id` is null) and (`legacy_opening_amount` is null) and (`legacy_sale_unpaid_cap` is null) and (`legacy_prior_sale_debt_cancel` is null) and (`legacy_prior_opening_debt_cancel` is null) and (`legacy_evidence_note` is null)))) or ((`settlement_policy` = _utf8mb4'DEBT_FIRST') and (`opening_receivable_id` is null) and (`legacy_opening_amount` is null) and (`legacy_sale_unpaid_cap` is null) and (`legacy_prior_sale_debt_cancel` is null) and (`legacy_prior_opening_debt_cancel` is null) and (`legacy_evidence_note` is null)))),
+  CONSTRAINT `rfr_money_check` CHECK ((((`settlement_policy` = _ascii'LEGACY_MANUAL_SPLIT') and ((`status` = _ascii'PENDING_REVIEW') or ((`confirmed_remaining_paid_amount` >= 0) and (`confirmed_remaining_unpaid_amount` >= 0) and (`confirmed_paid_amount` >= 0) and (`confirmed_unpaid_amount` >= 0) and (`refund_amount` = `confirmed_paid_amount`) and (`debt_cancel_amount` = `confirmed_unpaid_amount`) and ((`refund_amount` + `debt_cancel_amount`) = `return_value`) and (`effective_sale_total` >= 0) and (`prior_refund_amount` >= 0) and (`prior_debt_cancel_amount` >= 0) and ((`confirmed_remaining_paid_amount` + `confirmed_remaining_unpaid_amount`) = ((`effective_sale_total` - `prior_refund_amount`) - `prior_debt_cancel_amount`)) and (`refund_amount` <= `confirmed_remaining_paid_amount`) and (`debt_cancel_amount` <= `confirmed_remaining_unpaid_amount`) and (((`basis_kind` = _ascii'CHECKOUT') and (`effective_paid_amount` is not null) and (`effective_credit_amount` is not null) and (`effective_paid_amount` >= 0) and (`effective_credit_amount` >= 0) and ((`effective_paid_amount` + `effective_credit_amount`) = `effective_sale_total`) and ((`prior_debt_cancel_amount` + `debt_cancel_amount`) <= `effective_credit_amount`) and (`confirmed_remaining_unpaid_amount` <= (`effective_credit_amount` - `prior_debt_cancel_amount`)) and (`confirmed_remaining_paid_amount` >= greatest(0,(`effective_paid_amount` - `prior_refund_amount`)))) or ((`basis_kind` = _ascii'LEGACY') and (`effective_paid_amount` is null) and (`effective_credit_amount` is null)))))) or ((`settlement_policy` = _ascii'DEBT_FIRST') and (`refund_amount` >= 0) and (`debt_cancel_amount` >= 0) and ((`refund_amount` + `debt_cancel_amount`) = `return_value`) and (`effective_sale_total` >= 0) and (`prior_refund_amount` >= 0) and (`prior_debt_cancel_amount` >= 0) and (((`basis_kind` = _ascii'CHECKOUT') and (`effective_paid_amount` is not null) and (`effective_credit_amount` is not null) and (`effective_paid_amount` >= 0) and (`effective_credit_amount` >= 0) and ((`effective_paid_amount` + `effective_credit_amount`) = `effective_sale_total`)) or ((`basis_kind` = _ascii'LEGACY') and (`effective_paid_amount` is null) and (`effective_credit_amount` is null)))))),
+  CONSTRAINT `rfr_phase_check` CHECK ((((`settlement_policy` = _ascii'LEGACY_MANUAL_SPLIT') and (((`status` = _ascii'PENDING_REVIEW') and (`version` = 1) and (`posting_shift_id` is null) and (`posting_period_id` is null) and (`posting_cash_session_id` is null) and (`approved_by` is null) and (`approve_request_result_id` is null) and (`approved_at` is null) and (`approval_manifest` is null) and (`normalized_approval` is null) and (`evidence_refs` is null) and (`evidence_note` is null) and (`confirmed_remaining_paid_amount` is null) and (`confirmed_remaining_unpaid_amount` is null) and (`confirmed_paid_amount` is null) and (`confirmed_unpaid_amount` is null) and (`refund_amount` is null) and (`debt_cancel_amount` is null) and (`effective_sale_total` is null) and (`prior_refund_amount` is null) and (`prior_debt_cancel_amount` is null) and (`posted_at` is null) and (`debt_entry_id` is null) and (`refund_obligation_id` is null) and (`debt_signed_amount` is null) and (`effective_paid_amount` is null) and (`effective_credit_amount` is null) and (`account_balance_before` is null) and (`account_balance_after` is null) and (`account_version_before` is null) and (`account_version_after` is null) and (`account_sequence_before` is null) and (`account_sequence_after` is null) and (`effective_source_version` is null) and (`legacy_opening_amount` is null) and (`legacy_sale_unpaid_cap` is null) and (`legacy_prior_sale_debt_cancel` is null) and (`legacy_prior_opening_debt_cancel` is null) and (`opening_receivable_id` is null) and (`legacy_evidence_note` is null) and (`beneficiary_kind` is null) and (`beneficiary_key` is null) and (`recipient_reference` is null)) or ((`status` in (_ascii'POSTING',_ascii'APPROVED_PENDING_PAYOUT',_ascii'SETTLED')) and (`posting_shift_id` is not null) and (`posting_period_id` is not null) and (`posting_cash_session_id` is not null) and (`approved_by` is not null) and (`approve_request_result_id` is not null) and (`approved_at` is not null) and (`approval_manifest` is not null) and (`normalized_approval` is not null) and (`evidence_refs` is not null) and (`evidence_note` is not null) and (`confirmed_remaining_paid_amount` is not null) and (`confirmed_remaining_unpaid_amount` is not null) and (`confirmed_paid_amount` is not null) and (`confirmed_unpaid_amount` is not null) and (`refund_amount` is not null) and (`debt_cancel_amount` is not null) and (`effective_sale_total` is not null) and (`prior_refund_amount` is not null) and (`prior_debt_cancel_amount` is not null) and (json_type(`approval_manifest`) = _utf8mb4'OBJECT') and (json_type(`normalized_approval`) = _utf8mb4'OBJECT') and (json_type(`evidence_refs`) = _utf8mb4'ARRAY') and (char_length(trim(`evidence_note`)) > 0) and (((`status` = _ascii'POSTING') and (`version` = 1) and (`posted_at` is null)) or ((`version` = 2) and (`posted_at` is not null) and (((`refund_amount` > 0) and (`status` = _ascii'APPROVED_PENDING_PAYOUT') and (`refund_obligation_id` is not null)) or ((`refund_amount` = 0) and (`status` = _ascii'SETTLED') and (`refund_obligation_id` is null))) and (((`debt_cancel_amount` > 0) and (`debt_entry_id` is not null)) or ((`debt_cancel_amount` = 0) and (`debt_entry_id` is null)))))))) or ((`settlement_policy` = _ascii'DEBT_FIRST') and (`source_kind` = _ascii'RETURN') and (`status` in (_ascii'POSTING',_ascii'APPROVED_PENDING_PAYOUT',_ascii'SETTLED')) and (`posting_shift_id` is not null) and (`posting_period_id` is not null) and (`posting_cash_session_id` is not null) and (`approved_by` is not null) and (`approved_by` = `created_by`) and (`approve_request_result_id` is not null) and (`approve_request_result_id` = `create_request_result_id`) and (`approved_at` is not null) and (`approval_manifest` is not null) and (json_type(`approval_manifest`) = _utf8mb4'OBJECT') and (`normalized_approval` is null) and (`evidence_refs` is null) and (`evidence_note` is null) and (`confirmed_remaining_paid_amount` is null) and (`confirmed_remaining_unpaid_amount` is null) and (`confirmed_paid_amount` is null) and (`confirmed_unpaid_amount` is null) and (`refund_amount` is not null) and (`debt_cancel_amount` is not null) and (`effective_sale_total` is not null) and (`prior_refund_amount` is not null) and (`prior_debt_cancel_amount` is not null) and (((`status` = _ascii'POSTING') and (`version` = 1) and (`posted_at` is null)) or ((`version` = 2) and (`posted_at` is not null) and (((`refund_amount` > 0) and (`status` = _ascii'APPROVED_PENDING_PAYOUT') and (`refund_obligation_id` is not null)) or ((`refund_amount` = 0) and (`status` = _ascii'SETTLED') and (`refund_obligation_id` is null))) and (((`debt_cancel_amount` > 0) and (`debt_entry_id` is not null)) or ((`debt_cancel_amount` = 0) and (`debt_entry_id` is null)))))))),
+  CONSTRAINT `rfr_policy_check` CHECK ((`settlement_policy` in (_ascii'LEGACY_MANUAL_SPLIT',_ascii'DEBT_FIRST')))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -3174,10 +3139,8 @@ CREATE TABLE `return_financial_resolutions` (
 -- Dumping data for table `return_financial_resolutions`
 --
 
-LOCK TABLES `return_financial_resolutions` WRITE;
 /*!40000 ALTER TABLE `return_financial_resolutions` DISABLE KEYS */;
 /*!40000 ALTER TABLE `return_financial_resolutions` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `role_permission`
@@ -3200,11 +3163,9 @@ CREATE TABLE `role_permission` (
 -- Dumping data for table `role_permission`
 --
 
-LOCK TABLES `role_permission` WRITE;
 /*!40000 ALTER TABLE `role_permission` DISABLE KEYS */;
 INSERT INTO `role_permission` VALUES ('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d55f-7ed0-8d62-1f21d879bfb5'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d564-731e-8e85-ded7f5a2d819'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d565-70f1-b5c4-d10216c09f0b'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d567-7497-95c3-bd52015b6f58'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d568-7370-8b0a-635a7d627e61'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d568-7370-8b0a-635a7d627e61'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d568-7370-8b0a-635a7d627e61'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d568-7e3d-8b0a-635a7dd1c540'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d569-7887-814b-e6cb7a4a7131'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d569-7887-814b-e6cb7a4a7131'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d569-7887-814b-e6cb7a4a7131'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d56a-71c2-846b-99333b1b5ef4'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d56a-71c2-846b-99333b1b5ef4'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d56a-79b2-846b-99333bf713f5'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d56a-79b2-846b-99333bf713f5'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d56a-79b2-846b-99333bf713f5'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d56b-719d-97d9-f3661e16c6a6'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d56b-719d-97d9-f3661e16c6a6'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d56b-719d-97d9-f3661e16c6a6'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d56b-7f4f-97d9-f3661f0c740d'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d56c-78a7-b308-a1ef6322dd8c'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d56d-78b4-ad86-528f5bdf0c05'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d56d-78b4-ad86-528f5bdf0c05'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d56d-78b4-ad86-528f5bdf0c05'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d56e-7bef-8042-d7ffcac9fd96'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d56e-7bef-8042-d7ffcac9fd96'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d56e-7bef-8042-d7ffcac9fd96'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d56f-77ef-b4ea-14ee68318cca'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d56f-77ef-b4ea-14ee68318cca'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d570-7164-bfda-f53e2dd74105'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d570-7164-bfda-f53e2dd74105'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d570-7aa7-bfda-f53e2e9f4501'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d570-7aa7-bfda-f53e2e9f4501'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d570-7aa7-bfda-f53e2e9f4501'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d571-7297-bf9d-6df201f63c0f'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d571-7297-bf9d-6df201f63c0f'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d571-7297-bf9d-6df201f63c0f'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d571-7a72-bf9d-6df202f19188'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d571-7a72-bf9d-6df202f19188'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d571-7a72-bf9d-6df202f19188'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d572-727e-9c69-26b054c7ea45'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d572-727e-9c69-26b054c7ea45'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d572-727e-9c69-26b054c7ea45'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d572-7a87-9c69-26b05546b06a'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d573-72a3-90fe-3a2036f322f4'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d573-72a3-90fe-3a2036f322f4'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d573-72a3-90fe-3a2036f322f4'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d573-7ea3-90fe-3a2037376f0e'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d573-7ea3-90fe-3a2037376f0e'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d573-7ea3-90fe-3a2037376f0e'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d574-7e10-95c0-e470cf30a0a8'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d577-7d02-a91f-f57863205bad'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d577-7d02-a91f-f57863205bad'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d577-7d02-a91f-f57863205bad'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d57a-75a1-b3b1-265479929fc8'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d57a-75a1-b3b1-265479929fc8'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d57a-75a1-b3b1-265479929fc8'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d57b-7608-b55e-dafdc247d5b4'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d57b-7608-b55e-dafdc247d5b4'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d57b-7e20-b55e-dafdc2e10fd3'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d57b-7e20-b55e-dafdc2e10fd3'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d57b-7e20-b55e-dafdc2e10fd3'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d57c-76a3-828d-cb046da3902e'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d57c-7f68-828d-cb046e7654f0'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d57c-7f68-828d-cb046e7654f0'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d57c-7f68-828d-cb046e7654f0'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d57d-7be7-b723-de47a2c0e3ab'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d57f-7466-9573-cb06b1899132'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d57f-7466-9573-cb06b1899132'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d57f-7466-9573-cb06b1899132'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d57f-7f4f-9573-cb06b24b4421'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d580-7b3f-b3c6-fa711be08d6b'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d580-7b3f-b3c6-fa711be08d6b'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d580-7b3f-b3c6-fa711be08d6b'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d581-7439-96b5-466055730a00'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d581-7d3b-96b5-46605661e4e0'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d582-759d-a5a3-eaa93e11e2cb'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d582-759d-a5a3-eaa93e11e2cb'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d582-7f2f-a5a3-eaa93e2ef121'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d583-7916-9282-88bcb0394f37'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d584-7312-83e2-5324a932d571'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d584-7c41-83e2-5324a94bb2e2'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d585-74ed-92ee-3fa11c7bade6'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d585-7d58-92ee-3fa11d3c6f1a'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a23cd7-a890-78f1-822f-8a113619365c'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a23cd7-a897-746a-a509-b5a309a4e6c9'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a23cd7-a898-7bbe-b755-ba817a3eb90b'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a23cd7-a89a-708f-b0af-648352a19b70'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a23cd7-a89b-7400-9189-0731a0a23d06'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a23cd7-a89c-7506-96a3-5d7f2120f9d6'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a23cd7-a89d-74ac-af8e-880325209cf4'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a23cd7-a89e-74d9-b06c-6464327db928'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a23cd7-a89f-73b2-88c5-9b1f237c533e'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a23cd7-a8a0-73db-a753-1dd64deba0b6'),('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a23cd7-a8a1-76f5-b73b-1f0138c8da76');
 /*!40000 ALTER TABLE `role_permission` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `role_user`
@@ -3227,11 +3188,9 @@ CREATE TABLE `role_user` (
 -- Dumping data for table `role_user`
 --
 
-LOCK TABLES `role_user` WRITE;
 /*!40000 ALTER TABLE `role_user` DISABLE KEYS */;
 INSERT INTO `role_user` VALUES ('01a2354c-d589-7a45-a8ec-6bdb86229f49','01a2354c-d6f2-70f5-9edc-56764ee6c3e9'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-d833-7347-addb-f659d5dc7e36'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-d969-7445-b18e-1133141145f8'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-da9b-7122-9ffb-79d04129501a'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-dbe3-7d70-98cf-589f4127bbdb'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-dd2a-7ab8-8c0b-761fb1f7bef5'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-de57-7b0a-92f0-5585fdf0645c'),('01a2354c-d58a-7b60-83f2-33062343b25a','01a2354c-dfb5-7804-90bb-edb24079176f'),('01a2354c-d58b-7439-9133-58fababf23a3','01a2354c-e0f7-7cc8-b09a-010c92d41a84');
 /*!40000 ALTER TABLE `role_user` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `roles`
@@ -3256,11 +3215,9 @@ CREATE TABLE `roles` (
 -- Dumping data for table `roles`
 --
 
-LOCK TABLES `roles` WRITE;
 /*!40000 ALTER TABLE `roles` DISABLE KEYS */;
 INSERT INTO `roles` VALUES ('01a2354c-d589-7a45-a8ec-6bdb86229f49','manager','Quản lý',1,'2026-12-02 05:49:17.577771','2026-12-02 05:49:17.577771'),('01a2354c-d58a-7b60-83f2-33062343b25a','leader','Trưởng điểm',1,'2026-12-02 05:49:17.578732','2026-12-02 05:49:17.578732'),('01a2354c-d58b-7439-9133-58fababf23a3','staff','Nhân viên',1,'2026-12-02 05:49:17.579279','2026-12-02 05:49:17.579279');
 /*!40000 ALTER TABLE `roles` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `sale_correction_lines`
@@ -3319,10 +3276,8 @@ CREATE TABLE `sale_correction_lines` (
 -- Dumping data for table `sale_correction_lines`
 --
 
-LOCK TABLES `sale_correction_lines` WRITE;
 /*!40000 ALTER TABLE `sale_correction_lines` DISABLE KEYS */;
 /*!40000 ALTER TABLE `sale_correction_lines` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `sale_corrections`
@@ -3386,10 +3341,8 @@ CREATE TABLE `sale_corrections` (
 -- Dumping data for table `sale_corrections`
 --
 
-LOCK TABLES `sale_corrections` WRITE;
 /*!40000 ALTER TABLE `sale_corrections` DISABLE KEYS */;
 /*!40000 ALTER TABLE `sale_corrections` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `sale_groups`
@@ -3424,10 +3377,8 @@ CREATE TABLE `sale_groups` (
 -- Dumping data for table `sale_groups`
 --
 
-LOCK TABLES `sale_groups` WRITE;
 /*!40000 ALTER TABLE `sale_groups` DISABLE KEYS */;
 /*!40000 ALTER TABLE `sale_groups` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `sale_items`
@@ -3469,10 +3420,8 @@ CREATE TABLE `sale_items` (
 -- Dumping data for table `sale_items`
 --
 
-LOCK TABLES `sale_items` WRITE;
 /*!40000 ALTER TABLE `sale_items` DISABLE KEYS */;
 /*!40000 ALTER TABLE `sale_items` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `sale_return_lines`
@@ -3530,10 +3479,8 @@ CREATE TABLE `sale_return_lines` (
 -- Dumping data for table `sale_return_lines`
 --
 
-LOCK TABLES `sale_return_lines` WRITE;
 /*!40000 ALTER TABLE `sale_return_lines` DISABLE KEYS */;
 /*!40000 ALTER TABLE `sale_return_lines` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `sale_returns`
@@ -3589,10 +3536,8 @@ CREATE TABLE `sale_returns` (
 -- Dumping data for table `sale_returns`
 --
 
-LOCK TABLES `sale_returns` WRITE;
 /*!40000 ALTER TABLE `sale_returns` DISABLE KEYS */;
 /*!40000 ALTER TABLE `sale_returns` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `sale_settlement_snapshots`
@@ -3671,10 +3616,8 @@ CREATE TABLE `sale_settlement_snapshots` (
 -- Dumping data for table `sale_settlement_snapshots`
 --
 
-LOCK TABLES `sale_settlement_snapshots` WRITE;
 /*!40000 ALTER TABLE `sale_settlement_snapshots` DISABLE KEYS */;
 /*!40000 ALTER TABLE `sale_settlement_snapshots` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `sales`
@@ -3725,10 +3668,8 @@ CREATE TABLE `sales` (
 -- Dumping data for table `sales`
 --
 
-LOCK TABLES `sales` WRITE;
 /*!40000 ALTER TABLE `sales` DISABLE KEYS */;
 /*!40000 ALTER TABLE `sales` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `sessions`
@@ -3755,11 +3696,9 @@ CREATE TABLE `sessions` (
 -- Dumping data for table `sessions`
 --
 
-LOCK TABLES `sessions` WRITE;
 /*!40000 ALTER TABLE `sessions` DISABLE KEYS */;
-INSERT INTO `sessions` VALUES ('ZinOgZ0r7bHuc3DlpsYXeXGGoHilrEjlh1niRGs4','01a2354c-d6f2-70f5-9edc-56764ee6c3e9','::1','Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36','ZXlKcGRpSTZJbk5xYWswM1ZFUTNWVEJoVm1sM2IzVm9WSEJQWjFFOVBTSXNJblpoYkhWbElqb2lNRlJ1V2tSR2IyRm5ha2wzU1RCTFZtUlFhVU4xU2tkeU5tdG9ZM0ZUT0RCWWVHMDVkbTAzT0hRM2NHeFFlRmhpYVVKNU5USXlhemhyVTNOSVVtOUtRVTlsU0RBdmRIaHJaRlJrYjBkQ1FtNW5SVWhUV21oeFNFRjJkR3RJYW1oc1REZzVObXd5WlRkNFZYSlVOMHczUm1wRE1FSlphM2xNYjA1NVRuY3JTalo0ZFdaMVZFMWFVMlZrWTBWNVNVVjNaRlphV0ZKQlZsQjRjWFE1TTNGVVJVTTJiRTFSYlZGak0yNVVVRlJ5WTNsTmJXeExiRTE0UjNsd2NYcFFNRFJSUTJ0eE5VMVZTMDE1Ym00MFdVZzFNM2w1Vm5CNWJXMXFWM3BFU3pobGFERk9WMVZxYjBwTVdXbEVSV3RTZUM4MmJ6ZFZabWx6Tm1aSmRuZGtLM1ZzTjA1V1oyczRiVW95TTBadFoyeDZibGswVWxCUlRUaEhRVXByTTBORWNrZ3laa3hTWVhGM1VHTmpPV3AxYjNwR01GWmpTVFp2V0VaT2NVaFNNVmwyZVZNMmNXcG1SRFpFVld4M1RUZGlZM0pJVG5WclNDOHhXRWxJWlZBM1RGZExWRFF2ZUZVd1MyOVJXRWhTV1VKalZFRjZkMlpLYlU1eWRXRnNVRzVsTmtsQk1tdFhjbHAxTkROSVFreG1TMmRDVUZSNVYxVk1lSEpXUmk5eE5VcHhiRXA1VkRCUWJVNXJVWE5rYzFwbVVrczBiSEJLVEhKblFqaHNVMHN6WWs1Q1ZHWkxaM2hDWW1kMk9YTmxRbGN2VFRFcmNXZE9hRUk1WlVsRmVWWTVWbEpYU0VkeWJsWnNNbFpsWlc1cmVYWm9TbEp4TDNKNFRGTnBZemxVZW5RekszSkxhMkl4TjNOdVNXcG5iRFo1VERoRU1rNXNhbUZhUjFWQ1puTjVjVGwwWlVSbFNXVmlTbUZrZVVsNE5WZzVjVGd5UzA5aVZHSnNlR2x1Y2tkU05UbEVhMEYzVjJKM05VNWFZMUpPYjBKelNrZHZiRVV4VUVOaldUWndaa0Y0YUVGMmRreDNXbGx2TUUwM0szTjNSbVJpYzA1eU1XaGlTVzlCUjJRck5EaDJkeUlzSW0xaFl5STZJak5rT1RrMllqWXdaR1U1WXprMFpHWXdNalk0TkRSbU1EWTJNVGs1TlRrMFl6UTFNR0ptWW1Zd1ptVTBZV1kxT1RsaE1Ua3pOVEV3WldFNU5tWmlNR1lpTENKMFlXY2lPaUlpZlE9PQ==',1796356770);
+INSERT INTO `sessions` VALUES ('7Jdp660TVTBfXlxsRGW4Bluu3XzOK9MwkyovRMTu',NULL,'::1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36','ZXlKcGRpSTZJaXRPYVZWUFFVVklZWEY0UjB0SFRGbG9URzVHY2xFOVBTSXNJblpoYkhWbElqb2lRWFJpUjFsYUt6Sm5TVXRIYW5WSGNUWjJUR0ZVVHpOVFIyRmhZbFp6YVd0MGNrcHdXVkJxVVcxamQxVnpWVkozVjBkUGMyUkNSREpXUVhaSE9HMW1VVXc0VEd4Q05scHpabkJDVkVGeFVYQlpZMmhvYUZnd1kydFFhRWhuY0VkelRFUTJTbWM1U3pWR1ZFbzJVRGcxYmxKSlVIaEJSVk50ZUZaSlZGazFSRFZITnk5NmVqTnBiekV2YjJOQ05qUm9SVEpVZVdWUk9VWmFVa3d2UjJWbmQyMUtja1ZXUlM5TVNIZFFjRlFyZVVsSkswMXVkV3RZTWtRMGIyMUtka3gxYVRacE4yZFBkRWd6VmtSVlRsVXhlSE5ZYVhSaGIxRm1RemczVms5RFRYZFdhbWhXYWs1elRuVm1TR2x3Tkd0a2JqWTRNMk5TY21STldpOVlUbXczTDI4M1QwZDVjbFZ5TDFGVlRuQnZOblE1TjJnNE9FcDVialo1T0RScVMweDZlVEozT0hSTVJUbGlhVWdyUW5CR1kwRkRWWE5XVkRsTmVrMVRVMGhaV0dzaUxDSnRZV01pT2lKaU1XTmtaamszWVRrMk56Vm1NREJoTURBM09EVmpOakF3TURoaFpUUTNNVE0zTURnMlpXTTBNalptTWpVNE0ySTNNR1ZoWlRKa01XVmxPRGd6T0dNeElpd2lkR0ZuSWpvaUluMD0=',1796324564),('brncwXDxY05Q4UTODTrQgKYyoooR69rPXkt0BNpQ',NULL,'::1','curl/8.13.0','ZXlKcGRpSTZJbWhNTDB0NWJIWmpiRnBvTTNOd1YwTTFWVk5aTkhjOVBTSXNJblpoYkhWbElqb2laRFJXS3k5UVZGUTFRMjUwVGtWVk4yTm1WbFkwV1RaVU5WQkZRMVpEUzNKM1RVOWllSEkzUlc0eWRUSk5kMFJEVWsxclltaDNka0ZoY1VOc2QzTjZPVUZ6TWtwTmMzWlRhazByVTBzNGRVRmpjRXRrWTFSdVlrVldZVWxYVWtsRlFuWlBhbXMyV1haT2FtbzNXREpOVDJ0Q1kwMHpiREJoTkRkdk9HbFdMekJsWjNZNVZFOTVSalZpV1haeVFrSlRXbWxOT1ZsdlVXdFROemc0WXpnclNWbEVhMk5vWjA0emRGUllUemRDZEZKNmVtdDNaQzlzU1RJMll6RkdXVVpzYVRabFJFRklZMU5JWjNaclpXVTVha2dyVHpsSmVVOHpaWFVyYjFOSE9IUlVLME5NUW14a1VVcDVXVDBpTENKdFlXTWlPaUkyTVRBNE9UVmhZMll3WXpabE56RmpPRFF4TVRNNU1ERTJZMk0wTXpKak9UQmtaVGxtWldJNU1tSTJNMlJrTm1RNU1qWTNObUptWlRBMk5HVTNOR1l5SWl3aWRHRm5Jam9pSW4wPQ==',1796322598),('oZtGEJ3C9JhRjFKNM5pT0PA36jdmu6D7kxhEZTlH',NULL,'::1','Python-urllib/3.15','ZXlKcGRpSTZJazlMY2xoWk56RTROemg1WkhSU0sxVjVPVlZqWjFFOVBTSXNJblpoYkhWbElqb2lUWFphVUhGR09VRXpVV3BaSzFKMVNqVnNORXhCU0ZoTFFrTmpibUU0WjBseU5XUkNlREJwWm5Gc1EyNXBiVmxoVUU5YVltd3hPVE5WY1ZCak9YbDRLMHhUTUd4Q056SjRTemxQWkROdmVrZG9lSGRWYTIxU01FOTFPRVIwUWpWQlkxRmxZa2hwTUU1WEwzcEtVVmwxVDJWSmMyaDVWbGRUUXpKNVNIQm5OV05SVFROYWVEbHlhWGx5WWpGaVNFSktOV05zVTNndmJVeHVSbXREYTNOMloxTjFWbFp2VVdsb1ZIVTNWazFuZEZOcVpHOVdRekZzV2xsRWEwRm9hMHhhUkd0RU0yWlNZWFpqU2tkRE5sQlJUR3BUZDFZMmN6SlBRemQ0Tm14aWMzaFViWGxETjIxemNYQlhhejBpTENKdFlXTWlPaUkyTTJRMVpUQXlObVUzTkdKbFpXUmlNalk1TXpRNU9ETm1PRFkxWW1ZMk1UazNOMk13WlRZNE4yVmtPRGxoWXpFME5EaGtPVFZoT1dSbU56Z3lNVGxrSWl3aWRHRm5Jam9pSW4wPQ==',1796322669);
 /*!40000 ALTER TABLE `sessions` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `settlement_correction_account_effects`
@@ -3809,10 +3748,8 @@ CREATE TABLE `settlement_correction_account_effects` (
 -- Dumping data for table `settlement_correction_account_effects`
 --
 
-LOCK TABLES `settlement_correction_account_effects` WRITE;
 /*!40000 ALTER TABLE `settlement_correction_account_effects` DISABLE KEYS */;
 /*!40000 ALTER TABLE `settlement_correction_account_effects` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `settlement_correction_postings`
@@ -3847,10 +3784,8 @@ CREATE TABLE `settlement_correction_postings` (
 -- Dumping data for table `settlement_correction_postings`
 --
 
-LOCK TABLES `settlement_correction_postings` WRITE;
 /*!40000 ALTER TABLE `settlement_correction_postings` DISABLE KEYS */;
 /*!40000 ALTER TABLE `settlement_correction_postings` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `settlement_correction_roots`
@@ -3884,10 +3819,8 @@ CREATE TABLE `settlement_correction_roots` (
 -- Dumping data for table `settlement_correction_roots`
 --
 
-LOCK TABLES `settlement_correction_roots` WRITE;
 /*!40000 ALTER TABLE `settlement_correction_roots` DISABLE KEYS */;
 /*!40000 ALTER TABLE `settlement_correction_roots` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `settlement_correction_segments`
@@ -3951,10 +3884,8 @@ CREATE TABLE `settlement_correction_segments` (
 -- Dumping data for table `settlement_correction_segments`
 --
 
-LOCK TABLES `settlement_correction_segments` WRITE;
 /*!40000 ALTER TABLE `settlement_correction_segments` DISABLE KEYS */;
 /*!40000 ALTER TABLE `settlement_correction_segments` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `settlement_corrections`
@@ -4080,10 +4011,8 @@ CREATE TABLE `settlement_corrections` (
 -- Dumping data for table `settlement_corrections`
 --
 
-LOCK TABLES `settlement_corrections` WRITE;
 /*!40000 ALTER TABLE `settlement_corrections` DISABLE KEYS */;
 /*!40000 ALTER TABLE `settlement_corrections` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `shift_close_cost_lots`
@@ -4116,10 +4045,8 @@ CREATE TABLE `shift_close_cost_lots` (
 -- Dumping data for table `shift_close_cost_lots`
 --
 
-LOCK TABLES `shift_close_cost_lots` WRITE;
 /*!40000 ALTER TABLE `shift_close_cost_lots` DISABLE KEYS */;
 /*!40000 ALTER TABLE `shift_close_cost_lots` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `shift_close_snapshots`
@@ -4176,10 +4103,8 @@ CREATE TABLE `shift_close_snapshots` (
 -- Dumping data for table `shift_close_snapshots`
 --
 
-LOCK TABLES `shift_close_snapshots` WRITE;
 /*!40000 ALTER TABLE `shift_close_snapshots` DISABLE KEYS */;
 /*!40000 ALTER TABLE `shift_close_snapshots` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `shifts`
@@ -4230,10 +4155,8 @@ CREATE TABLE `shifts` (
 -- Dumping data for table `shifts`
 --
 
-LOCK TABLES `shifts` WRITE;
 /*!40000 ALTER TABLE `shifts` DISABLE KEYS */;
 /*!40000 ALTER TABLE `shifts` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `site_payment_settings`
@@ -4267,10 +4190,8 @@ CREATE TABLE `site_payment_settings` (
 -- Dumping data for table `site_payment_settings`
 --
 
-LOCK TABLES `site_payment_settings` WRITE;
 /*!40000 ALTER TABLE `site_payment_settings` DISABLE KEYS */;
 /*!40000 ALTER TABLE `site_payment_settings` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `sites`
@@ -4299,11 +4220,9 @@ CREATE TABLE `sites` (
 -- Dumping data for table `sites`
 --
 
-LOCK TABLES `sites` WRITE;
 /*!40000 ALTER TABLE `sites` DISABLE KEYS */;
 INSERT INTO `sites` VALUES ('01a2354c-d5a7-72ac-8514-650d94379ff9','D01','Điểm 1',NULL,1,'READY_TO_OPERATE','2026-12-02 06:38:22.253136',3,'2026-12-02 05:49:17.607215','2026-12-02 06:38:22.253227'),('01a2354c-d5a8-73c2-a1cd-01663e33eda7','D02','Điểm 2',NULL,1,'READY_TO_OPERATE','2026-12-02 06:38:22.285697',3,'2026-12-02 05:49:17.608319','2026-12-02 06:38:22.285796'),('01a2354c-d5ab-7497-ad0b-808eeae5c2e2','D03','Điểm 3',NULL,1,'READY_TO_OPERATE','2026-12-02 06:38:22.311677',3,'2026-12-02 05:49:17.611339','2026-12-02 06:38:22.311769'),('01a2354c-d5ac-70e1-b4e4-93691cae6a16','D04','Điểm 4',NULL,1,'READY_TO_OPERATE','2026-12-02 06:38:22.342481',3,'2026-12-02 05:49:17.612074','2026-12-02 06:38:22.342556');
 /*!40000 ALTER TABLE `sites` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `stock_balances`
@@ -4336,11 +4255,9 @@ CREATE TABLE `stock_balances` (
 -- Dumping data for table `stock_balances`
 --
 
-LOCK TABLES `stock_balances` WRITE;
 /*!40000 ALTER TABLE `stock_balances` DISABLE KEYS */;
 INSERT INTO `stock_balances` VALUES ('01a23579-c42c-77ef-b8c2-44977c81a592','01a23579-c415-7a8b-82b2-0f30126f6ce2','01a23579-c418-7b53-8d1c-d1e213d01a5f','HOLD',0.500,1,'2026-12-02 06:38:22.252521','2026-12-02 06:38:22.252521'),('01a23579-c42c-7e62-b8c2-44977cf6e0c1','01a23579-c415-7a8b-82b2-0f30126f6ce2','01a23579-c418-7b53-8d1c-d1e213d01a5f','SELLABLE',12.500,1,'2026-12-02 06:38:22.252912','2026-12-02 06:38:22.252912'),('01a23579-c44d-7235-b45d-ca8005c3e744','01a23579-c43e-7f02-bbce-f02daf41552b','01a23579-c418-7b53-8d1c-d1e213d01a5f','SELLABLE',4.000,1,'2026-12-02 06:38:22.285156','2026-12-02 06:38:22.285156'),('01a23579-c44d-76ed-b45d-ca80067bcaa7','01a23579-c43e-7f02-bbce-f02daf41552b','01a23579-c442-7c8f-8569-8766363048bd','SELLABLE',2.250,1,'2026-12-02 06:38:22.285445','2026-12-02 06:38:22.285445'),('01a23579-c486-73d7-ad44-9f140e80e361','01a23579-c47d-790a-9e12-a8dd6d927317','01a23579-c47e-7f3f-adb1-5c70a71d3953','HOLD',5.000,1,'2026-12-02 06:38:22.342258','2026-12-02 06:38:22.342258');
 /*!40000 ALTER TABLE `stock_balances` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `stock_condition_change_lines`
@@ -4383,10 +4300,8 @@ CREATE TABLE `stock_condition_change_lines` (
 -- Dumping data for table `stock_condition_change_lines`
 --
 
-LOCK TABLES `stock_condition_change_lines` WRITE;
 /*!40000 ALTER TABLE `stock_condition_change_lines` DISABLE KEYS */;
 /*!40000 ALTER TABLE `stock_condition_change_lines` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `stock_condition_changes`
@@ -4433,10 +4348,8 @@ CREATE TABLE `stock_condition_changes` (
 -- Dumping data for table `stock_condition_changes`
 --
 
-LOCK TABLES `stock_condition_changes` WRITE;
 /*!40000 ALTER TABLE `stock_condition_changes` DISABLE KEYS */;
 /*!40000 ALTER TABLE `stock_condition_changes` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `stock_count_lines`
@@ -4495,10 +4408,8 @@ CREATE TABLE `stock_count_lines` (
 -- Dumping data for table `stock_count_lines`
 --
 
-LOCK TABLES `stock_count_lines` WRITE;
 /*!40000 ALTER TABLE `stock_count_lines` DISABLE KEYS */;
 /*!40000 ALTER TABLE `stock_count_lines` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `stock_count_physical_lots`
@@ -4532,10 +4443,8 @@ CREATE TABLE `stock_count_physical_lots` (
 -- Dumping data for table `stock_count_physical_lots`
 --
 
-LOCK TABLES `stock_count_physical_lots` WRITE;
 /*!40000 ALTER TABLE `stock_count_physical_lots` DISABLE KEYS */;
 /*!40000 ALTER TABLE `stock_count_physical_lots` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `stock_counts`
@@ -4621,10 +4530,8 @@ CREATE TABLE `stock_counts` (
 -- Dumping data for table `stock_counts`
 --
 
-LOCK TABLES `stock_counts` WRITE;
 /*!40000 ALTER TABLE `stock_counts` DISABLE KEYS */;
 /*!40000 ALTER TABLE `stock_counts` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `stock_events`
@@ -4658,11 +4565,9 @@ CREATE TABLE `stock_events` (
 -- Dumping data for table `stock_events`
 --
 
-LOCK TABLES `stock_events` WRITE;
 /*!40000 ALTER TABLE `stock_events` DISABLE KEYS */;
 INSERT INTO `stock_events` VALUES ('01a23579-c429-77f7-8efb-347a41bf8a74','OPENING','OPENING','01a23579-c3ff-75a1-9857-e4dac31a8ce5','01a2354c-d6f2-70f5-9edc-56764ee6c3e9','2026-12-02 06:38:22.249360','f9d2900468e4d933a06f63c69674ca3fba57055c73c951419026fe175b04fd0d','2026-12-02 06:38:22.249526','2026-12-02 06:38:22.249526'),('01a23579-c44c-7083-9210-700e39463c47','OPENING','OPENING','01a23579-c435-7f2f-be25-91d52ba7959a','01a2354c-d6f2-70f5-9edc-56764ee6c3e9','2026-12-02 06:38:22.283933','bc93ab4146307bb359792635e7e77652d0026a3313dbcab6554a33c613def02e','2026-12-02 06:38:22.284056','2026-12-02 06:38:22.284056'),('01a23579-c467-74f5-a861-49d70eaf8b24','OPENING','OPENING','01a23579-c455-72a7-bbba-b75e7aee259a','01a2354c-d6f2-70f5-9edc-56764ee6c3e9','2026-12-02 06:38:22.311112','fbc1f3699281024628e5a445bfbac0fa94d2819c367f7eedff23a1589d8d4a84','2026-12-02 06:38:22.311353','2026-12-02 06:38:22.311353'),('01a23579-c485-7897-8896-9c9dbfc11e46','OPENING','OPENING','01a23579-c475-76c4-a936-c6b6ce39be77','01a2354c-d6f2-70f5-9edc-56764ee6c3e9','2026-12-02 06:38:22.341443','8642001e49d066655acb4a41914cc0d5cdcc66767763d6d03f9cebed88c9e9dc','2026-12-02 06:38:22.341559','2026-12-02 06:38:22.341559');
 /*!40000 ALTER TABLE `stock_events` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `stock_locations`
@@ -4693,11 +4598,9 @@ CREATE TABLE `stock_locations` (
 -- Dumping data for table `stock_locations`
 --
 
-LOCK TABLES `stock_locations` WRITE;
 /*!40000 ALTER TABLE `stock_locations` DISABLE KEYS */;
 INSERT INTO `stock_locations` VALUES ('01a23579-c415-7a8b-82b2-0f30126f6ce2','SITE','01a2354c-d5a7-72ac-8514-650d94379ff9','2026-12-02 06:38:22.229704','2026-12-02 06:38:22.229704',NULL),('01a23579-c43e-7f02-bbce-f02daf41552b','SITE','01a2354c-d5a8-73c2-a1cd-01663e33eda7','2026-12-02 06:38:22.270962','2026-12-02 06:38:22.270962',NULL),('01a23579-c45d-7039-9f6c-7cb74dae6bec','SITE','01a2354c-d5ab-7497-ad0b-808eeae5c2e2','2026-12-02 06:38:22.301045','2026-12-02 06:38:22.301045',NULL),('01a23579-c47d-790a-9e12-a8dd6d927317','SITE','01a2354c-d5ac-70e1-b4e4-93691cae6a16','2026-12-02 06:38:22.333594','2026-12-02 06:38:22.333594',NULL);
 /*!40000 ALTER TABLE `stock_locations` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `stock_movements`
@@ -4739,7 +4642,7 @@ CREATE TABLE `stock_movements` (
   CONSTRAINT `stock_movements_site_shift_period_foreign` FOREIGN KEY (`site_id`, `shift_id`, `business_period_id`) REFERENCES `shifts` (`site_id`, `id`, `business_period_id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
   CONSTRAINT `stock_movements_condition_check` CHECK ((`condition` in (_ascii'SELLABLE',_ascii'HOLD'))),
   CONSTRAINT `stock_movements_qty_check` CHECK (((`qty_delta` <> 0) and (`line_no` >= 1))),
-  CONSTRAINT `stock_movements_shift_check` CHECK ((((`event_type` = _ascii'OPENING') and (`shift_id` is null) and (`business_period_id` is null)) or ((`event_type` <> _ascii'OPENING') and (`shift_id` is not null) and (`business_period_id` is not null))))
+  CONSTRAINT `stock_movements_shift_check` CHECK ((((`event_type` = _utf8mb4'OPENING') and (`shift_id` is null) and (`business_period_id` is null)) or ((`event_type` in (_utf8mb4'SUPPLIER_RECEIPT',_utf8mb4'ADMIN_STOCK_ADJUSTMENT')) and (((`shift_id` is null) and (`business_period_id` is null)) or ((`shift_id` is not null) and (`business_period_id` is not null)))) or ((`event_type` not in (_utf8mb4'OPENING',_utf8mb4'SUPPLIER_RECEIPT',_utf8mb4'ADMIN_STOCK_ADJUSTMENT')) and (`shift_id` is not null) and (`business_period_id` is not null))))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -4747,11 +4650,9 @@ CREATE TABLE `stock_movements` (
 -- Dumping data for table `stock_movements`
 --
 
-LOCK TABLES `stock_movements` WRITE;
 /*!40000 ALTER TABLE `stock_movements` DISABLE KEYS */;
 INSERT INTO `stock_movements` (`id`, `event_id`, `event_type`, `line_no`, `site_id`, `location_id`, `lot_id`, `condition`, `qty_delta`, `shift_id`, `business_period_id`, `created_at`, `updated_at`, `location_type`) VALUES ('01a23579-c42a-7b0a-8c2a-17d7da2e31d2','01a23579-c429-77f7-8efb-347a41bf8a74','OPENING',1,'01a2354c-d5a7-72ac-8514-650d94379ff9','01a23579-c415-7a8b-82b2-0f30126f6ce2','01a23579-c418-7b53-8d1c-d1e213d01a5f','SELLABLE',12.500,NULL,NULL,'2026-12-02 06:38:22.250718','2026-12-02 06:38:22.250718','SITE'),('01a23579-c42c-71ca-b8c2-44977c5e2d5f','01a23579-c429-77f7-8efb-347a41bf8a74','OPENING',2,'01a2354c-d5a7-72ac-8514-650d94379ff9','01a23579-c415-7a8b-82b2-0f30126f6ce2','01a23579-c418-7b53-8d1c-d1e213d01a5f','HOLD',0.500,NULL,NULL,'2026-12-02 06:38:22.252140','2026-12-02 06:38:22.252140','SITE'),('01a23579-c44c-767a-9210-700e3970665c','01a23579-c44c-7083-9210-700e39463c47','OPENING',1,'01a2354c-d5a8-73c2-a1cd-01663e33eda7','01a23579-c43e-7f02-bbce-f02daf41552b','01a23579-c418-7b53-8d1c-d1e213d01a5f','SELLABLE',4.000,NULL,NULL,'2026-12-02 06:38:22.284420','2026-12-02 06:38:22.284420','SITE'),('01a23579-c44c-7cd9-9210-700e397c2a81','01a23579-c44c-7083-9210-700e39463c47','OPENING',2,'01a2354c-d5a8-73c2-a1cd-01663e33eda7','01a23579-c43e-7f02-bbce-f02daf41552b','01a23579-c442-7c8f-8569-8766363048bd','SELLABLE',2.250,NULL,NULL,'2026-12-02 06:38:22.284819','2026-12-02 06:38:22.284819','SITE'),('01a23579-c485-7e35-8896-9c9dc02e3fc2','01a23579-c485-7897-8896-9c9dbfc11e46','OPENING',1,'01a2354c-d5ac-70e1-b4e4-93691cae6a16','01a23579-c47d-790a-9e12-a8dd6d927317','01a23579-c47e-7f3f-adb1-5c70a71d3953','HOLD',5.000,NULL,NULL,'2026-12-02 06:38:22.341902','2026-12-02 06:38:22.341902','SITE');
 /*!40000 ALTER TABLE `stock_movements` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `suppliers`
@@ -4783,11 +4684,9 @@ CREATE TABLE `suppliers` (
 -- Dumping data for table `suppliers`
 --
 
-LOCK TABLES `suppliers` WRITE;
 /*!40000 ALTER TABLE `suppliers` DISABLE KEYS */;
 INSERT INTO `suppliers` VALUES ('01a2354c-e103-7bef-a870-f68a8e1e99d1','DEMO_NCC','Nhà cung cấp thử','0900000001',NULL,'Dữ liệu mẫu để kiểm tra CRM.',NULL,1,1,'2026-12-02 05:49:20.515774','2026-12-02 05:49:20.515774');
 /*!40000 ALTER TABLE `suppliers` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `transfer_compensation_confirmations`
@@ -4830,10 +4729,8 @@ CREATE TABLE `transfer_compensation_confirmations` (
 -- Dumping data for table `transfer_compensation_confirmations`
 --
 
-LOCK TABLES `transfer_compensation_confirmations` WRITE;
 /*!40000 ALTER TABLE `transfer_compensation_confirmations` DISABLE KEYS */;
 /*!40000 ALTER TABLE `transfer_compensation_confirmations` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `transfer_compensation_postings`
@@ -4905,10 +4802,8 @@ CREATE TABLE `transfer_compensation_postings` (
 -- Dumping data for table `transfer_compensation_postings`
 --
 
-LOCK TABLES `transfer_compensation_postings` WRITE;
 /*!40000 ALTER TABLE `transfer_compensation_postings` DISABLE KEYS */;
 /*!40000 ALTER TABLE `transfer_compensation_postings` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `transfer_compensations`
@@ -4986,10 +4881,8 @@ CREATE TABLE `transfer_compensations` (
 -- Dumping data for table `transfer_compensations`
 --
 
-LOCK TABLES `transfer_compensations` WRITE;
 /*!40000 ALTER TABLE `transfer_compensations` DISABLE KEYS */;
 /*!40000 ALTER TABLE `transfer_compensations` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `transfer_discrepancies`
@@ -5046,10 +4939,8 @@ CREATE TABLE `transfer_discrepancies` (
 -- Dumping data for table `transfer_discrepancies`
 --
 
-LOCK TABLES `transfer_discrepancies` WRITE;
 /*!40000 ALTER TABLE `transfer_discrepancies` DISABLE KEYS */;
 /*!40000 ALTER TABLE `transfer_discrepancies` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `transfer_discrepancy_links`
@@ -5078,10 +4969,8 @@ CREATE TABLE `transfer_discrepancy_links` (
 -- Dumping data for table `transfer_discrepancy_links`
 --
 
-LOCK TABLES `transfer_discrepancy_links` WRITE;
 /*!40000 ALTER TABLE `transfer_discrepancy_links` DISABLE KEYS */;
 /*!40000 ALTER TABLE `transfer_discrepancy_links` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `transfer_inspection_lines`
@@ -5123,10 +5012,8 @@ CREATE TABLE `transfer_inspection_lines` (
 -- Dumping data for table `transfer_inspection_lines`
 --
 
-LOCK TABLES `transfer_inspection_lines` WRITE;
 /*!40000 ALTER TABLE `transfer_inspection_lines` DISABLE KEYS */;
 /*!40000 ALTER TABLE `transfer_inspection_lines` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `transfer_inspections`
@@ -5171,10 +5058,8 @@ CREATE TABLE `transfer_inspections` (
 -- Dumping data for table `transfer_inspections`
 --
 
-LOCK TABLES `transfer_inspections` WRITE;
 /*!40000 ALTER TABLE `transfer_inspections` DISABLE KEYS */;
 /*!40000 ALTER TABLE `transfer_inspections` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `transfer_lines`
@@ -5208,10 +5093,8 @@ CREATE TABLE `transfer_lines` (
 -- Dumping data for table `transfer_lines`
 --
 
-LOCK TABLES `transfer_lines` WRITE;
 /*!40000 ALTER TABLE `transfer_lines` DISABLE KEYS */;
 /*!40000 ALTER TABLE `transfer_lines` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `transfer_receipt_allocations`
@@ -5240,10 +5123,8 @@ CREATE TABLE `transfer_receipt_allocations` (
 -- Dumping data for table `transfer_receipt_allocations`
 --
 
-LOCK TABLES `transfer_receipt_allocations` WRITE;
 /*!40000 ALTER TABLE `transfer_receipt_allocations` DISABLE KEYS */;
 /*!40000 ALTER TABLE `transfer_receipt_allocations` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `transfer_receipt_lines`
@@ -5284,10 +5165,8 @@ CREATE TABLE `transfer_receipt_lines` (
 -- Dumping data for table `transfer_receipt_lines`
 --
 
-LOCK TABLES `transfer_receipt_lines` WRITE;
 /*!40000 ALTER TABLE `transfer_receipt_lines` DISABLE KEYS */;
 /*!40000 ALTER TABLE `transfer_receipt_lines` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `transfer_receipts`
@@ -5338,10 +5217,8 @@ CREATE TABLE `transfer_receipts` (
 -- Dumping data for table `transfer_receipts`
 --
 
-LOCK TABLES `transfer_receipts` WRITE;
 /*!40000 ALTER TABLE `transfer_receipts` DISABLE KEYS */;
 /*!40000 ALTER TABLE `transfer_receipts` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `transfer_resolutions`
@@ -5403,10 +5280,8 @@ CREATE TABLE `transfer_resolutions` (
 -- Dumping data for table `transfer_resolutions`
 --
 
-LOCK TABLES `transfer_resolutions` WRITE;
 /*!40000 ALTER TABLE `transfer_resolutions` DISABLE KEYS */;
 /*!40000 ALTER TABLE `transfer_resolutions` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `transfer_return_closures`
@@ -5447,10 +5322,8 @@ CREATE TABLE `transfer_return_closures` (
 -- Dumping data for table `transfer_return_closures`
 --
 
-LOCK TABLES `transfer_return_closures` WRITE;
 /*!40000 ALTER TABLE `transfer_return_closures` DISABLE KEYS */;
 /*!40000 ALTER TABLE `transfer_return_closures` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `transfer_return_confirmations`
@@ -5491,10 +5364,8 @@ CREATE TABLE `transfer_return_confirmations` (
 -- Dumping data for table `transfer_return_confirmations`
 --
 
-LOCK TABLES `transfer_return_confirmations` WRITE;
 /*!40000 ALTER TABLE `transfer_return_confirmations` DISABLE KEYS */;
 /*!40000 ALTER TABLE `transfer_return_confirmations` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `transfer_return_receipts`
@@ -5542,10 +5413,8 @@ CREATE TABLE `transfer_return_receipts` (
 -- Dumping data for table `transfer_return_receipts`
 --
 
-LOCK TABLES `transfer_return_receipts` WRITE;
 /*!40000 ALTER TABLE `transfer_return_receipts` DISABLE KEYS */;
 /*!40000 ALTER TABLE `transfer_return_receipts` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `transfer_transit_wastes`
@@ -5600,10 +5469,8 @@ CREATE TABLE `transfer_transit_wastes` (
 -- Dumping data for table `transfer_transit_wastes`
 --
 
-LOCK TABLES `transfer_transit_wastes` WRITE;
 /*!40000 ALTER TABLE `transfer_transit_wastes` DISABLE KEYS */;
 /*!40000 ALTER TABLE `transfer_transit_wastes` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `transfers`
@@ -5657,10 +5524,46 @@ CREATE TABLE `transfers` (
 -- Dumping data for table `transfers`
 --
 
-LOCK TABLES `transfers` WRITE;
 /*!40000 ALTER TABLE `transfers` DISABLE KEYS */;
 /*!40000 ALTER TABLE `transfers` ENABLE KEYS */;
-UNLOCK TABLES;
+
+--
+-- Table structure for table `user_site_assignment_histories`
+--
+
+DROP TABLE IF EXISTS `user_site_assignment_histories`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `user_site_assignment_histories` (
+  `id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `user_id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `from_site_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `to_site_id` char(36) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `from_site_ids` json NOT NULL,
+  `to_site_ids` json NOT NULL,
+  `changed_by` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `changed_at` datetime(6) NOT NULL,
+  `note` varchar(1000) DEFAULT NULL,
+  `created_at` datetime(6) DEFAULT NULL,
+  `updated_at` datetime(6) DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `usah_from_site_fk` (`from_site_id`),
+  KEY `usah_to_site_fk` (`to_site_id`),
+  KEY `usah_changed_by_fk` (`changed_by`),
+  KEY `usah_user_changed_idx` (`user_id`,`changed_at`,`id`),
+  CONSTRAINT `usah_changed_by_fk` FOREIGN KEY (`changed_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `usah_from_site_fk` FOREIGN KEY (`from_site_id`) REFERENCES `sites` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `usah_to_site_fk` FOREIGN KEY (`to_site_id`) REFERENCES `sites` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
+  CONSTRAINT `usah_user_fk` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `user_site_assignment_histories`
+--
+
+/*!40000 ALTER TABLE `user_site_assignment_histories` DISABLE KEYS */;
+/*!40000 ALTER TABLE `user_site_assignment_histories` ENABLE KEYS */;
 
 --
 -- Table structure for table `user_sites`
@@ -5683,11 +5586,9 @@ CREATE TABLE `user_sites` (
 -- Dumping data for table `user_sites`
 --
 
-LOCK TABLES `user_sites` WRITE;
 /*!40000 ALTER TABLE `user_sites` DISABLE KEYS */;
 INSERT INTO `user_sites` VALUES ('01a2354c-d6f2-70f5-9edc-56764ee6c3e9','01a2354c-d5a7-72ac-8514-650d94379ff9'),('01a2354c-d833-7347-addb-f659d5dc7e36','01a2354c-d5a7-72ac-8514-650d94379ff9'),('01a2354c-d969-7445-b18e-1133141145f8','01a2354c-d5a7-72ac-8514-650d94379ff9'),('01a2354c-d6f2-70f5-9edc-56764ee6c3e9','01a2354c-d5a8-73c2-a1cd-01663e33eda7'),('01a2354c-da9b-7122-9ffb-79d04129501a','01a2354c-d5a8-73c2-a1cd-01663e33eda7'),('01a2354c-dbe3-7d70-98cf-589f4127bbdb','01a2354c-d5a8-73c2-a1cd-01663e33eda7'),('01a2354c-d6f2-70f5-9edc-56764ee6c3e9','01a2354c-d5ab-7497-ad0b-808eeae5c2e2'),('01a2354c-dd2a-7ab8-8c0b-761fb1f7bef5','01a2354c-d5ab-7497-ad0b-808eeae5c2e2'),('01a2354c-de57-7b0a-92f0-5585fdf0645c','01a2354c-d5ab-7497-ad0b-808eeae5c2e2'),('01a2354c-d6f2-70f5-9edc-56764ee6c3e9','01a2354c-d5ac-70e1-b4e4-93691cae6a16'),('01a2354c-dfb5-7804-90bb-edb24079176f','01a2354c-d5ac-70e1-b4e4-93691cae6a16'),('01a2354c-e0f7-7cc8-b09a-010c92d41a84','01a2354c-d5ac-70e1-b4e4-93691cae6a16');
 /*!40000 ALTER TABLE `user_sites` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `users`
@@ -5721,11 +5622,9 @@ CREATE TABLE `users` (
 -- Dumping data for table `users`
 --
 
-LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
-INSERT INTO `users` VALUES ('01a2354c-d6f2-70f5-9edc-56764ee6c3e9','Quản lý','manager@marketcrm.test',NULL,'$2y$12$hNOnNMeSvQAJtArSjl/Bo.cGniqM3Qv1pku5WCzrtmeqo1kqZdchO',NULL,NULL,NULL,1,'DRL3jHgJy1m4CS289C1aNdtwffHHRcUcWSXBMZ1ra4ECSsFeELD9lOuU6xtr','2026-12-02 05:49:17.938157','2026-12-04 03:36:09.655551',2,'manager'),('01a2354c-d833-7347-addb-f659d5dc7e36','Trưởng điểm 1','leader.1@marketcrm.test',NULL,'$2y$12$7Of30Gxj20iSpFKYVdKD3.B.bPGQifJLYX7FPaXBDEp8TMwackUfC',NULL,NULL,NULL,1,'MZflKkwG12KE8Iti6SOKlwccrCf8Z6huYgFMM07CBDin6KpIWW8klAYNgupU','2026-12-02 05:49:18.259386','2026-12-04 03:36:09.987654',2,'leader.1'),('01a2354c-d969-7445-b18e-1133141145f8','Nhân viên 1','staff.1@marketcrm.test',NULL,'$2y$12$D5PraKzt8oh4Gvhq5DcCfexPpdEVUu48EA2g3h4lKIpKqLvt93xu2',NULL,NULL,NULL,1,'U6rAqX0VW2Mc86n8zWVg43gKKV55bIdzO2fWbXODoiWMd4yDNoIP4cnYddYh','2026-12-02 05:49:18.569330','2026-12-04 03:36:10.312832',2,'staff.1'),('01a2354c-da9b-7122-9ffb-79d04129501a','Trưởng điểm 2','leader.2@marketcrm.test',NULL,'$2y$12$eLobF9vZebg0pHRx5qeS0.zq/S1eU3MSEw8/7Dr77fuQvQfdDknJ.',NULL,NULL,NULL,1,'q2ZrhKO9dDX8NksqQophv5N78MQGAZGSzUAZ4WhwvR3SHzcJkibl3BZtD6mA','2026-12-02 05:49:18.875283','2026-12-04 03:36:10.672477',2,'leader.2'),('01a2354c-dbe3-7d70-98cf-589f4127bbdb','Nhân viên 2','staff.2@marketcrm.test',NULL,'$2y$12$Gl6e8IHViZO7M28k7QvUbeYuAWYflDbyHW9Xj/1FFmS5PqYRb1gJa',NULL,NULL,NULL,1,'XHKagl3me9tJfuI5SdgbfLR50gB42WI5XDLuyCVCSveyGIYC5fWjy5hgAy4T','2026-12-02 05:49:19.203935','2026-12-04 03:36:10.987693',2,'staff.2'),('01a2354c-dd2a-7ab8-8c0b-761fb1f7bef5','Trưởng điểm 3','leader.3@marketcrm.test',NULL,'$2y$12$5wlzQoyoGLL4y2Bcjpve0O85L6VKBVK/7OeHOy8teIGOs8cAUiUke',NULL,NULL,NULL,1,'KepkHuYkAvO1YUdGrvgqeIcElnmatdprxqHshxZUNYAsP1HYzZM3YBsp0Lca','2026-12-02 05:49:19.530766','2026-12-04 03:36:11.311333',2,'leader.3'),('01a2354c-de57-7b0a-92f0-5585fdf0645c','Nhân viên 3','staff.3@marketcrm.test',NULL,'$2y$12$vvOfuEaG5dfeEhlJ.RFIAOBqTZcCEEFsfcFEuYN7wQDurxNdYHMVu',NULL,NULL,NULL,1,'YXvrf53ngdszVinRAjxF0fsU9gl1N6MYg5OdVVUwlSOeTtCgfzqZEvs6WlyI','2026-12-02 05:49:19.831761','2026-12-04 03:36:11.627842',2,'staff.3'),('01a2354c-dfb5-7804-90bb-edb24079176f','Trưởng điểm 4','leader.4@marketcrm.test',NULL,'$2y$12$mFdyrMVAHuf5bvrdoP8Rb.hLg4luATriwM3Yrwcdp0G4mkqdp8V9m',NULL,NULL,NULL,1,'IZwreXhhUPmSLih1PnP7MhyMmQl4duE71TkS4VwHZaUVpd9W6fUzu8dlPv5J','2026-12-02 05:49:20.181609','2026-12-04 03:36:11.936883',2,'leader.4'),('01a2354c-e0f7-7cc8-b09a-010c92d41a84','Nhân viên 4','staff.4@marketcrm.test',NULL,'$2y$12$5g41d1EG1YbyAwDV/.Bm3.5N9SpSsf65gJTipbwOiwn2ooXWtgcl2',NULL,NULL,NULL,1,'FvhLIEatnEs1We5effC08C6TAZ1vmqNwW1gwbSznL81rLDXGJqznCb27VCvv','2026-12-02 05:49:20.503868','2026-12-04 03:36:12.239338',2,'staff.4');
+INSERT INTO `users` VALUES ('01a2354c-d6f2-70f5-9edc-56764ee6c3e9','Quản lý','manager@marketcrm.test',NULL,'$2y$12$SyyNo0A8MBkqFAbaqTSQZO2YHhIHZuONXt7j6aZiUL2X0Xjs5fMdu',NULL,NULL,NULL,1,'gQp40RMIVnlJynVLQHRuLwcUUWZF3vP1nn8uzWEx4sKYJvGI7YAneNYrK4y0','2026-12-02 05:49:17.938157','2026-12-02 16:34:13.876951',1,'manager'),('01a2354c-d833-7347-addb-f659d5dc7e36','Trưởng điểm 1','leader.1@marketcrm.test',NULL,'$2y$12$3lz5zHo7BtkDUhaZVBiQO.ChGLjEU.q2YXWDYZXwr41yNsdmvCJni',NULL,NULL,NULL,1,NULL,'2026-12-02 05:49:18.259386','2026-12-02 05:49:18.259386',1,'leader.1'),('01a2354c-d969-7445-b18e-1133141145f8','Nhân viên 1','staff.1@marketcrm.test',NULL,'$2y$12$Pv9wZVhziWG79UpX3f9lQ.onBswb1XG0sv3jHKc4v51Vr/aLUC7zu',NULL,NULL,NULL,1,NULL,'2026-12-02 05:49:18.569330','2026-12-02 05:49:18.569330',1,'staff.1'),('01a2354c-da9b-7122-9ffb-79d04129501a','Trưởng điểm 2','leader.2@marketcrm.test',NULL,'$2y$12$VyPAJ9ECh3gtiSkz.8GR/eDEZO7wfrLP2V0oEDQIDiIxcROP57STy',NULL,NULL,NULL,1,NULL,'2026-12-02 05:49:18.875283','2026-12-02 05:49:18.875283',1,'leader.2'),('01a2354c-dbe3-7d70-98cf-589f4127bbdb','Nhân viên 2','staff.2@marketcrm.test',NULL,'$2y$12$QGPcGo0sMBjvGC/OvTRESu7Uz7HRMdDXf4Lceu8db70aGe6wu63rG',NULL,NULL,NULL,1,NULL,'2026-12-02 05:49:19.203935','2026-12-02 05:49:19.203935',1,'staff.2'),('01a2354c-dd2a-7ab8-8c0b-761fb1f7bef5','Trưởng điểm 3','leader.3@marketcrm.test',NULL,'$2y$12$NeoxQuDrag2es0g4wRviYudziF9867pT8IsJY8D.wHyqP4NuTlyBm',NULL,NULL,NULL,1,NULL,'2026-12-02 05:49:19.530766','2026-12-02 05:49:19.530766',1,'leader.3'),('01a2354c-de57-7b0a-92f0-5585fdf0645c','Nhân viên 3','staff.3@marketcrm.test',NULL,'$2y$12$bYdzdnVILQxJtsG60ZvRgOG8qYQ2SqqQUQa6fbXHZEOYm94hCr1H6',NULL,NULL,NULL,1,NULL,'2026-12-02 05:49:19.831761','2026-12-02 05:49:19.831761',1,'staff.3'),('01a2354c-dfb5-7804-90bb-edb24079176f','Trưởng điểm 4','leader.4@marketcrm.test',NULL,'$2y$12$KiCt2mpjbYRnMNXMA9JS.ecRHVG.VFKG2uNjw.rryvDJTOHPGOVDW',NULL,NULL,NULL,1,NULL,'2026-12-02 05:49:20.181609','2026-12-02 05:49:20.181609',1,'leader.4'),('01a2354c-e0f7-7cc8-b09a-010c92d41a84','Nhân viên 4','staff.4@marketcrm.test',NULL,'$2y$12$ze0WAjmiC1jbB3KNi4yUSu4s9A/.En9Jpm.IPkFrV3Le.wibd6Cuq',NULL,NULL,NULL,1,NULL,'2026-12-02 05:49:20.503868','2026-12-02 05:49:20.503868',1,'staff.4');
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `waste_document_lines`
@@ -5779,10 +5678,8 @@ CREATE TABLE `waste_document_lines` (
 -- Dumping data for table `waste_document_lines`
 --
 
-LOCK TABLES `waste_document_lines` WRITE;
 /*!40000 ALTER TABLE `waste_document_lines` DISABLE KEYS */;
 /*!40000 ALTER TABLE `waste_document_lines` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `waste_documents`
@@ -5838,10 +5735,8 @@ CREATE TABLE `waste_documents` (
 -- Dumping data for table `waste_documents`
 --
 
-LOCK TABLES `waste_documents` WRITE;
 /*!40000 ALTER TABLE `waste_documents` DISABLE KEYS */;
 /*!40000 ALTER TABLE `waste_documents` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Dumping events for database 'marketcrm_dev'
@@ -5860,4 +5755,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-04 11:11:40
+-- Dump completed on 2026-12-04 22:33:15
