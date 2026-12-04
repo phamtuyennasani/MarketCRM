@@ -2,6 +2,12 @@
 
 Căn cứ [plan nghiệp vụ1.9](../PLAN_CRM_FLUTTER.md) và [checklist kỹ thuật1.6](../PLAN_KY_THUAT_CRM_FLUTTER.md). Cập nhật 03/12/2026: **B01–B19 hoàn tất local; G-KHO và G-CRM DAT**. Flutter0/68 chưa bắt đầu; G-APP chưa đạt.
 
+## Đổi mật khẩu toàn bộ tài khoản local — 04/12/2026
+
+Theo yêu cầu người dùng, đã đổi mật khẩu của cả 9 tài khoản trong `marketcrm_dev` bằng model User, trong một transaction; từng tài khoản có mã băm riêng và cả 9 mật khẩu mới được xác minh thành công. Luồng thu hồi truy cập của ứng dụng đã chạy; sau đổi không còn phiên, token, thiết bị hay đăng ký push đang hoạt động của các tài khoản này. Đối chiếu trước/sau chỉ bảng `users` thay đổi; schema, tên đăng nhập, trạng thái, vai trò, điểm và dữ liệu nghiệp vụ giữ nguyên. Không ghi mật khẩu rõ vào tài liệu hoặc Git.
+
+Kết nối thực tế tại lượt này là localhost:3306/MySQL 8.4.13, 118 bảng/279 dòng/29 migration. Backup `marketcrm_dev-20261204T033628Z.sql` đã restore riêng, khớp toàn bộ canonical và đạt 446 FK/206 CHECK, không orphan hoặc vi phạm; nguồn không đổi trong lúc backup/kiểm chứng. Chỉ sau xác minh mới dọn bộ SQL/manifest cũ. [Bằng chứng](evidence/USERS-password-reset-20261204.md), [backup hiện hành](../backups/database/README.md). Checklist giữ 210/278, CRM 210/210 local và Flutter 0/68.
+
 ## PHP CLI và Composer dùng PHP 8.4 — 04/12/2026
 
 Đã chuyển junction PHP mặc định của FlyEnv từ 8.3.30 sang 8.4.28; `php -v` và `composer --version` xác nhận PHP 8.4.28. Composer 2.8.1 giữ nguyên; `composer validate --strict --no-check-publish`, toàn bộ 21 yêu cầu trong `composer check-platform-reqs` và `php artisan --version` đều đạt. Không sửa dependency hoặc lockfile. [Bằng chứng và nguyên nhân](evidence/PHP-CLI-Composer-20261204.md). Checklist giữ 210/278, CRM 210/210 local, Flutter 0/68; database không thay đổi, không backup SQL.

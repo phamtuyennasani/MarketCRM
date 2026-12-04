@@ -14,16 +14,16 @@ Quy định áp dụng từ 03/12/2026. Thư mục hiện chỉ giữ bộ mới
 
 | File | Nội dung |
 |---|---|
-| [marketcrm_dev-20261204T021637Z.sql](marketcrm_dev-20261204T021637Z.sql) | **Mới nhất — nghiệm thu UI16**, UTC04/12/2026 02:16:37, MySQL9.6.0/native FK ON,118 bảng/281 dòng/29 migration, 468609 bytes |
-| [marketcrm_dev-20261204T021637Z.manifest.json](marketcrm_dev-20261204T021637Z.manifest.json) | SHA-256 SQL, fingerprint schema/dữ liệu, canonical và kiểm chứng restore |
+| [marketcrm_dev-20261204T033628Z.sql](marketcrm_dev-20261204T033628Z.sql) | **Mới nhất — đổi mật khẩu toàn bộ user local**, UTC 04/12/2026 03:36:28, MySQL 8.4.13, 118 bảng/279 dòng/29 migration, 467613 bytes |
+| [marketcrm_dev-20261204T033628Z.manifest.json](marketcrm_dev-20261204T033628Z.manifest.json) | SHA-256 SQL, fingerprint schema/dữ liệu, canonical và kiểm chứng restore |
 
-Ứng dụng dùng schema chung; `CRM_PAYMENTS_ENABLED=true`. SHA-256 SQL `2abfa5dfc3619ad728b853e08afd5639520ced13001e8c0a2eb078a2c661c2c6`. Restore riêng khớp toàn bộ canonical/schema/data/constraints/objects;446FK/206CHECK đạt,0orphan/vi phạm. Nguồn giữ nguyên khi dump; khi xác minh restore xong, nguồn không đổi. Đích kiểm chứng và credential tạm đã dọn.
+Ứng dụng dùng schema chung. SHA-256 SQL `725c81f9ca9e104b4a4b251a3f377290acb9641521e2a1e19c94f3ba49d629ca`. Restore riêng khớp toàn bộ canonical/schema/data/constraints/objects; 446 FK/206 CHECK đạt, 0 orphan/vi phạm. Nguồn giữ nguyên khi dump và khi xác minh restore xong. Đích kiểm chứng và credential tạm đã dọn.
 
-Đối chiếu nguồn phát hiện fingerprint dòng trong `sessions` thay đổi so với bộ trước; các bảng khác không đổi. Không suy đoán nguồn gốc hoạt động phiên đăng nhập. Refactor UI không chạy migration, seed hoặc giao dịch nghiệp vụ trên database nguồn; mọi fixture/kiểm thử dùng database biệt lập. [Bằng chứng UI16](../../docs/evidence/UI16-final-review-20261204.md). Bộ trước còn tại [commit88f13ca](https://github.com/phamtuyennasani/MarketCRM/tree/88f13cab135d42b8782d364abbaa591d996871cf/backups/database); chỉ dọn sau khi bộ mới đã được xác minh thành công.
+Đã đổi mật khẩu cho toàn bộ 9 tài khoản theo yêu cầu người dùng và kiểm chứng 9/9 mã băm. Snapshot ngay trước/sau thao tác chỉ thay đổi bảng `users`; schema và dữ liệu nghiệp vụ giữ nguyên. [Bằng chứng đổi mật khẩu](../../docs/evidence/USERS-password-reset-20261204.md). Bộ UI16 trước còn tại [commit f0ef0bc](https://github.com/phamtuyennasani/MarketCRM/tree/f0ef0bce6a2a7d4dcd17d74a15b1209a281520b7/backups/database); chỉ dọn sau khi bộ mới đã được xác minh thành công.
 
 ## Khôi phục
 
-Snapshot mới nhất được chụp từ cấu hình `backend/.env` đang chạy FlyEnv MySQL 9.6.0 tại cổng 3306, schema chung, và đã được thử khôi phục trên cùng phiên bản với native FK ON/FK checks1. Cấu hình triển khai ứng dụng hiện hành dùng MySQL 9.6.0 với `innodb_native_foreign_keys=ON`, chi tiết trong [cấu hình database](../../docs/database.md).
+Snapshot mới nhất được chụp từ cấu hình thực tế `backend/.env` trên máy đang thao tác: localhost:3306/MySQL 8.4.13, schema chung, FK checks 1. Đã import trực tiếp bằng client 8.4.13 vào database trống riêng trên cùng server rồi đối chiếu canonical và toàn bộ ràng buộc thành công. Phiên này không nâng cấp hoặc thay cấu hình server. Môi trường triển khai MySQL 9.6.0/native FK ON và các snapshot lịch sử được mô tả trong [cấu hình database](../../docs/database.md).
 
 Tạo database đích trống riêng trước khi import; host/port và credential lấy từ cấu hình private của máy khôi phục. MySQL 9.6/native FK ON dùng adapter [NativeRestorePlan](../../backend/app/Support/Backup/NativeRestorePlan.php): tách cấu trúc/dữ liệu khỏi FK, nhập hai lượt với FOREIGN_KEY_CHECKS=1, rồi dựng lại nguyên CHECK và đối chiếu canonical như [biên bản kiểm chứng full](../../docs/evidence/DATABASE-full-upgrade-20261204.md). Các lệnh thêm FK cùng bảng có thể gom trong một ALTER, giữ nguyên mọi ràng buộc. Artifact SQL gốc giữ nguyên byte/checksum; không nhập thẳng dump có các toggle kiểm tra vào cấu hình native này.
 
