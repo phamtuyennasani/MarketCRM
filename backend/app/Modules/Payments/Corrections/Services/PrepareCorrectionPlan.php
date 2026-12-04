@@ -121,7 +121,7 @@ final class PrepareCorrectionPlan
                     }
                     $prior = array_values(array_filter($before['segments'], fn (array $s): bool => $s['kind'] === $kind))[0] ?? $parent;
                     if ($kind === 'DEBT_COLLECTION') {
-                        Guard::check(! $retail && $account !== null, 'CORRECTION_RETAIL_DEBT_FORBIDDEN');
+                        Guard::check(! $retail, 'CORRECTION_RETAIL_DEBT_FORBIDDEN');
                         $prior['account_id'] = $account['id'];
                     } else {
                         $prior['account_id'] = null;

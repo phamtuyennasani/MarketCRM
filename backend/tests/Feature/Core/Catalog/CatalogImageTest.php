@@ -46,23 +46,6 @@ class CatalogImageTest extends CatalogTestCase
         $this->getJson('/api/v1/attachments/'.$id.'?site_id='.$siteA->id)->assertForbidden();
     }
 
-    public function test_web_image_route_uses_explicit_scope_and_current_permissions_without_global_selection(): void
-    {
-        Storage::fake('local');
-        $site = Site::factory()->create();
-        $other = Site::factory()->create();
-        $staff = $this->actorWith(['catalog.view'], [$site]);
-        $image = Attachment::factory()->create();
-        Storage::disk('local')->put($image->path, 'private-image-bytes');
-        Product::factory()->create(['image_attachment_id' => $image->id]);
-        $this->actingAs($staff)->withSession(['crm.site_id' => $other->id]);
-        $this->get('/crm/attachments/'.$image->id)->assertOk()->assertStreamedContent('private-image-bytes');
-        $this->get('/crm/attachments/'.$image->id.'?site_id='.$other->id)->assertForbidden();
-        $this->get('/crm/attachments/'.$image->id.'?site_id='.$site->id)->assertOk();
-        $staff->sites()->detach($site);
-        $this->get('/crm/attachments/'.$image->id)->assertForbidden();
-    }
-
     public function test_upload_rejects_oversize_svg_and_staff_write_without_creating_private_files(): void
     {
         Storage::fake('local');

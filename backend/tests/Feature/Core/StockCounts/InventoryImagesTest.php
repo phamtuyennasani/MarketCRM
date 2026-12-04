@@ -82,8 +82,6 @@ class InventoryImagesTest extends TestCase
         $this->get('/api/v1/'.$type['segment'].'/'.$id, ['Accept' => 'application/json'])->assertOk()
             ->assertHeader('Content-Type', 'image/png')->assertHeader('Cache-Control', 'no-store, private')
             ->assertHeader('X-Content-Type-Options', 'nosniff')->assertHeader('Content-Disposition', 'inline');
-        $this->withHeader('Authorization', '')->actingAs($this->owner, 'web')->get('/crm/'.$type['segment'].'/'.$id)->assertOk();
-        $this->authenticateApiDevice($this->owner);
         foreach (self::purposes() as [$other]) {
             if ($other !== $purpose) {
                 $this->getJson('/api/v1/'.InventoryAttachments::type($other)['segment'].'/'.$id.'?purpose='.$purpose)->assertForbidden();

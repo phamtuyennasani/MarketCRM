@@ -4,9 +4,6 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Payments\CashClose;
 
-use App\Livewire\CashCounts\Index as CountsIndex;
-use App\Livewire\CashFundMovements\Index as MovementsIndex;
-use App\Livewire\CashHandovers\Index as HandoversIndex;
 use App\Models\CashCount;
 use App\Models\CashFundMovement;
 use App\Models\CashHandover;
@@ -36,7 +33,6 @@ use App\Support\Clock\Clock;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
-use Livewire\Livewire;
 
 final class MultiSiteReadTest extends CashCloseApiTestCase
 {
@@ -106,19 +102,6 @@ final class MultiSiteReadTest extends CashCloseApiTestCase
         $this->assertSame(1, $counts->handovers($other, [], $sites)['meta']['total']);
         $this->assertSame(1, $movements->index($other, [], $sites)['meta']['total']);
         $this->assertSame($before, $this->rowDigests());
-
-        $this->actingAs($this->actor);
-        foreach ([[CountsIndex::class, $a['count']->code, $b['count']->code],
-            [HandoversIndex::class, $a['handover']->code, $b['handover']->code],
-            [MovementsIndex::class, $a['movement']->code, $b['movement']->code]] as [$component, $codeA, $codeB]) {
-            Livewire::test($component)->assertSet('siteId', '')->assertSee($codeA)->assertSee($codeB)
-                ->set('siteId', $siteB->id)->assertSee($codeB)->assertDontSee($codeA);
-            Livewire::test($component)->set('siteId', $outside->id)->assertForbidden();
-        }
-        $this->actingAs($receiver);
-        Livewire::test(HandoversIndex::class)->assertSee($a['handover']->code)->assertSee($b['handover']->code)->assertDontSee('85000');
-        Livewire::test(MovementsIndex::class)->assertSee($a['movement']->code)->assertSee($b['movement']->code);
-        Livewire::test(CountsIndex::class)->assertForbidden();
 
         $this->authenticateApiDevice($receiver);
         foreach (['cash-handovers', 'cash-fund-movements'] as $resource) {

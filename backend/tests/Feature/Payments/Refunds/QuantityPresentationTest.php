@@ -4,22 +4,17 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Payments\Refunds;
 
-use App\Livewire\ReturnFinancialResolutions\ReviewForm;
 use App\Models\PaymentReceipt;
 use App\Models\Permission;
 use App\Models\RefundObligation;
 use App\Models\Sale;
 use App\Modules\Payments\Refunds\Actions\PostRefundPayout;
 use App\Modules\Payments\Refunds\Queries\RefundQuery;
-use DOMDocument;
-use DOMElement;
-use DOMXPath;
-use Livewire\Livewire;
 
 /** Real stock prefixes and commands; no presentation fixture substitutes the quantity source proof. */
 class QuantityPresentationTest extends RefundsApiTestCase
 {
-    public function test_fractional_source_quantity_is_exact_in_safe_http_preview_and_livewire_review_without_writes(): void
+    public function test_fractional_source_quantity_is_exact_in_safe_http_preview_without_writes(): void
     {
         $this->prepareCheckout();
         $checkout = $this->checkout();
@@ -37,14 +32,6 @@ class QuantityPresentationTest extends RefundsApiTestCase
             $this->assertStringNotContainsString($private, json_encode($preview->json(), JSON_THROW_ON_ERROR));
         }
         $this->assertSame($before, $this->httpDigests());
-        $this->actingAs($this->actor, 'web');
-        $form = Livewire::test(ReviewForm::class, ['resolution' => $resolution->id])->assertSee('Còn có thể nhận trả 4.875 kg');
-        foreach (['confirmed_remaining_paid_amount', 'confirmed_remaining_unpaid_amount', 'confirmed_paid_amount', 'confirmed_unpaid_amount',
-            'refund_amount', 'debt_cancel_amount', 'reason', 'evidence_note'] as $field) {
-            $form->set('form.'.$field, $input[$field]);
-        }
-        $form->call('review')->assertSet('preview.quantities', $expected)->assertSee('Chứng từ này đã nhận lại 5.125 kg');
-        $this->assertCommandResultSame($before, $this->httpDigests());
     }
 
     public function test_later_real_return_changes_pending_preview_but_does_not_rewrite_approved_quantity_prefix(): void
@@ -66,10 +53,6 @@ class QuantityPresentationTest extends RefundsApiTestCase
         $this->getJson('/api/v1/return-financial-resolutions/'.$second->id)->assertOk()->assertJsonPath('data.quantities', $secondQuantities);
         $this->assertCommandResultSame($manifest, $first->fresh()->approval_manifest);
         $this->assertSame($before, $this->httpDigests());
-        $this->actingAs($this->actor, 'web');
-        $page = $this->get('/crm/return-financial-resolutions/'.$first->id)->assertOk()->assertSee('Khối lượng tại thời điểm duyệt');
-        $node = $this->node($page->getContent(), 'return-resolution-quantity-sale_remaining_returnable_qty');
-        $this->assertSame('5.000 kg', trim($node->textContent));
     }
 
     public function test_selected_evidence_and_exact_creator_approver_cashier_are_traceable_and_current_permissions_redact_whole_sensitive_lists(): void
@@ -89,23 +72,7 @@ class QuantityPresentationTest extends RefundsApiTestCase
         $this->actor = $payer;
         $obligation = RefundObligation::query()->whereKey($result['refund_obligation_id'])->firstOrFail();
         $intent = $this->createIntent($obligation);
-        $payout = app(PostRefundPayout::class)->handle($payer, 'quantity-actor-payout', $this->confirmationInput($intent));
-        $this->actingAs($creator, 'web');
-        $before = $this->rowDigests();
-        $resolutionPage = $this->get('/crm/return-financial-resolutions/'.$resolution->id)->assertOk()->getContent();
-        $this->assertStringContainsString($creator->name, $this->node($resolutionPage, 'resolution-creator')->textContent);
-        $this->assertStringContainsString($approver->name, $this->node($resolutionPage, 'resolution-approver')->textContent);
-        $evidence = $this->node($resolutionPage, 'return-evidence-receipt-'.$receipt->id);
-        $this->assertStringContainsString($receipt->code, $evidence->textContent);
-        $this->assertStringContainsString('phiên bản đối chiếu 1', $evidence->textContent);
-        $this->assertSame(route('crm.payment-receipts.show', $receipt->id), $evidence->getElementsByTagName('a')->item(0)?->getAttribute('href'));
-        $history = $this->get('/crm/refund-obligations/'.$obligation->id)->assertOk()->getContent();
-        $this->assertStringContainsString($approver->name, $this->node($history, 'refund-obligation-approver')->textContent);
-        $this->assertStringContainsString($payer->name, $this->node($history, 'refund-intent-cashier-'.$intent->id)->textContent);
-        $this->assertStringContainsString($payer->name, $this->node($history, 'refund-payout-cashier-'.$payout['document_id'])->textContent);
-        $detail = $this->get('/crm/refund-payouts/'.$intent->id)->assertOk()->getContent();
-        $this->assertStringContainsString($payer->name, $this->node($detail, 'refund-actual-cashier')->textContent);
-        $this->assertSame($before, $this->rowDigests());
+        app(PostRefundPayout::class)->handle($payer, 'quantity-actor-payout', $this->confirmationInput($intent));
         $this->authenticateApiDevice($approver);
         $url = '/api/v1/return-financial-resolutions/'.$resolution->id;
         $beforeHttp = $this->httpDigests();
@@ -123,26 +90,5 @@ class QuantityPresentationTest extends RefundsApiTestCase
         unset($afterHttp['role_permission']);
         $this->assertSame($beforeHttp, $afterHttp);
         $this->assertArrayNotHasKey('quantities', app(RefundQuery::class)->resolution($approver, $resolution->id));
-    }
-
-    private function node(string|false $html, string $dusk): DOMElement
-    {
-        $this->assertIsString($html);
-        $this->assertMatchesRegularExpression('/\\A[a-z0-9_-]+\\z/D', $dusk);
-        $document = new DOMDocument;
-        $previous = libxml_use_internal_errors(true);
-        try {
-            $this->assertTrue($document->loadHTML('<?xml encoding="UTF-8">'.$html));
-        } finally {
-            libxml_clear_errors();
-            libxml_use_internal_errors($previous);
-        }
-        $nodes = (new DOMXPath($document))->query('//*[@dusk="'.$dusk.'"]');
-        $this->assertNotFalse($nodes);
-        $this->assertCount(1, $nodes);
-        $node = $nodes->item(0);
-        $this->assertInstanceOf(DOMElement::class, $node);
-
-        return $node;
     }
 }

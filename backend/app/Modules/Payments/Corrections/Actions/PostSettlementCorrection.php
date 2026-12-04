@@ -64,7 +64,7 @@ final class PostSettlementCorrection
         }
         $refunds = $context->source->body['refunds'];
         $obligations = $context->source->body['obligations'];
-        if ($refund !== null && $obligation !== null) {
+        if ($refund !== null) {
             $refunds[] = $refund;
             $obligations[] = $obligation;
         }
@@ -99,7 +99,7 @@ final class PostSettlementCorrection
             }
             $stagedSegments[$segment['id']] = SettlementCorrectionSegment::query()->create($staged);
         }
-        if ($refund !== null && $obligation !== null) {
+        if ($refund !== null) {
             CorrectionRefundSource::query()->create($refund);
             $createdObligation = RefundObligation::query()->create([...$obligation, 'settlement_correction_id' => $source->id]);
         }

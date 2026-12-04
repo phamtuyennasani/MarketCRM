@@ -28,7 +28,7 @@ final class PreviewSale
             $context = $this->payments->prepare($actor, $data, connection: 'mysql_report');
             $prepared = $this->allocation->prepare($actor, $data, connection: 'mysql_report', cashPrepared: $context !== null);
             $settlement = $context === null ? null : $this->settlements->checkout($context, $data, $prepared['total_amount']);
-            $settlementFacts = $context !== null && $settlement !== null ? $context->fingerprintFacts($settlement) : null;
+            $settlementFacts = $context === null ? null : $context->fingerprintFacts($settlement);
 
             return ['site_id' => $data->siteId, 'expected_shift_id' => $data->shiftId, 'sale_kind' => $data->saleKind,
                 'customer_id' => $data->customerId, 'groups' => $prepared['groups'], 'total_qty' => $prepared['total_qty'], 'total_amount' => $prepared['total_amount'],

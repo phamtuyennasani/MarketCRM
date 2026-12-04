@@ -2,12 +2,8 @@
 
 namespace Tests\Feature\Payments\Opening;
 
-use App\Livewire\CashSessions\Sources;
-use App\Livewire\OpeningReceivables\Form;
 use App\Models\CashSession;
-use App\Models\CashSource;
 use App\Models\CustomerSiteAccount;
-use App\Models\Permission;
 use App\Models\ReceivableEntry;
 use App\Models\Site;
 use App\Models\User;
@@ -15,7 +11,6 @@ use App\Modules\Cash\Actions\ConfirmCashSource;
 use App\Modules\Shifts\ShiftCommands;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
-use Livewire\Livewire;
 use Tests\Support\AuthenticatesApiDevice;
 use Tests\Support\CashOpeningCommand;
 
@@ -55,48 +50,6 @@ class FinanceSurfacesTest extends OpeningTestCase
         $this->getJson('/api/v1/customer-accounts/'.$result['account_id'])->assertForbidden();
     }
 
-    public function test_livewire_review_does_not_write_and_post_uses_immutable_confirmed_zero_including_inactive_customer(): void
-    {
-        $this->frozen();
-        $this->customer->update(['is_active' => false]);
-        $this->actingAs($this->actor);
-        $form = Livewire::test(Form::class, ['customer' => $this->customer->id])->assertSee('Nợ đầu')
-            ->set('form.code', 'UI-ZERO')->set('form.opening_amount', '0')->set('form.source_note', '<script>old book</script>')
-            ->call('review')->assertHasNoErrors()->assertSee('Kiểm tra trước khi ghi sổ')->assertSeeHtml('&lt;script&gt;old book&lt;/script&gt;');
-        $this->assertSame(0, ReceivableEntry::count());
-        $form->call('post')->assertHasNoErrors()->assertSet('pending', false)->assertSee('Đã ghi nhận thành công');
-        $this->assertSame('0', CustomerSiteAccount::query()->sole()->balance);
-        $this->assertSame(1, ReceivableEntry::count());
-    }
-
-    public function test_livewire_reviewed_site_cannot_be_written_after_assignment_is_revoked(): void
-    {
-        $this->frozen();
-        $this->actingAs($this->actor);
-        $form = Livewire::test(Form::class, ['customer' => $this->customer->id])->set('form.code', 'UI-CHANGED')
-            ->set('form.opening_amount', '100')->set('form.source_note', 'Đối chiếu sổ cũ')->call('review')->assertHasNoErrors();
-        $this->actor->sites()->detach($this->site);
-        $form->call('post')->assertForbidden();
-        $this->assertSame(0, ReceivableEntry::count());
-    }
-
-    public function test_cash_source_history_escapes_persisted_evidence_and_cannot_confirm_a_receipt_on_crm(): void
-    {
-        $giver = User::factory()->create();
-        $giver->sites()->attach($this->site);
-        app(ConfirmCashSource::class)->handle($this->actor, 'source-history-fixture', ['site_id' => $this->site->id,
-            'code' => 'CASH-UI', 'confirmed_amount' => '500000', 'giver_id' => $giver->id,
-            'receiver_id' => $this->actor->id, 'evidence_note' => '<img src=x onerror=alert(1)>']);
-        $this->actingAs($this->actor);
-        $before = CashSource::query()->sole()->toArray();
-        Livewire::test(Sources::class)->assertSee('CASH-UI')->assertSeeHtml('&lt;img src=x onerror=alert(1)&gt;')
-            ->assertDontSee('Kiểm tra biên nhận')->call('review')->assertForbidden();
-        Livewire::test(Sources::class)->call('post')->assertForbidden();
-        $this->assertSame($before, CashSource::query()->sole()->toArray());
-        $this->assertSame($this->actor->id, CashSource::query()->sole()->receiver_id);
-        $this->assertSame('500000', CashSource::query()->sole()->confirmed_amount);
-    }
-
     public function test_cash_api_funding_and_result_lookup_never_double_add_opening_amount(): void
     {
         $this->active();
@@ -114,20 +67,6 @@ class FinanceSurfacesTest extends OpeningTestCase
         $this->getJson('/api/v1/cash-sessions/'.$opened['cash_session_id'])->assertOk()->assertJsonPath('data.events.0.signed_amount', '0')
             ->assertJsonPath('data.events.1.signed_amount', '200000')->assertJsonCount(2, 'data.events');
         $this->assertSame('200000', CashSession::query()->sole()->posted_balance);
-    }
-
-    public function test_opening_source_and_cash_pages_recheck_live_permissions_on_each_request(): void
-    {
-        $this->frozen();
-        $this->actingAs($this->actor);
-        $this->get('/crm/customer-accounts')->assertOk()->assertSee('Chưa đối chiếu');
-        $this->get('/crm/cash-sources')->assertOk();
-        $this->get('/crm/cash-sessions')->assertOk();
-        $component = Livewire::test(Form::class, ['customer' => $this->customer->id]);
-        $role = $this->actor->roles()->sole();
-        $role->permissions()->detach(Permission::query()->where('code', 'payments.view')->sole());
-        $component->call('refreshContext')->assertForbidden();
-        $this->get('/crm/customer-accounts')->assertForbidden();
     }
 
     public function test_full_public_shift_open_respects_freeze_and_requires_explicit_cash_opening_after_activation(): void

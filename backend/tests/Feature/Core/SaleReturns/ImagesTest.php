@@ -70,8 +70,6 @@ class ImagesTest extends TestCase
         $this->assertCount(1, Storage::disk('local')->allFiles());
         $this->get('/api/v1/sale-return-images/'.$id)->assertOk()->assertHeader('Content-Type', 'image/png')
             ->assertHeader('Cache-Control', 'no-store, private')->assertHeader('X-Content-Type-Options', 'nosniff')->assertHeader('Content-Disposition', 'inline');
-        $this->withHeader('Authorization', '')->actingAs($this->owner, 'web')->get('/crm/sale-return-images/'.$id)->assertOk();
-        $this->authenticateApiDevice($this->owner);
         $this->post('/api/v1/sale-return-images', ['site_id' => $this->site->id, 'image' => UploadedFile::fake()->image('changed.png', 121, 80)],
             ['Accept' => 'application/json', 'Idempotency-Key' => 'return-image-once'])->assertConflict()->assertJsonPath('code', 'REQUEST_KEY_CONFLICT');
         $this->assertDatabaseCount('attachments', 1);

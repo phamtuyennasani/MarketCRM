@@ -67,7 +67,7 @@ final class PostSale
                     throw $error;
                 }
                 $settlement = $paymentContext === null ? null : $this->settlements->checkout($paymentContext, $data, $prepared['total_amount']);
-                $settlementFacts = $paymentContext !== null && $settlement !== null ? $paymentContext->fingerprintFacts($settlement) : null;
+                $settlementFacts = $paymentContext === null ? null : $paymentContext->fingerprintFacts($settlement);
                 $fingerprint = $this->tokens->confirm($actor, $data, $prepared['snapshot'], $settlementFacts, $paymentContext?->identityFacts());
                 $shift = $prepared['shift'];
                 $now = $this->clock->now();

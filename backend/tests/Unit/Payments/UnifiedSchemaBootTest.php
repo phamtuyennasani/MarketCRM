@@ -36,7 +36,7 @@ class UnifiedSchemaBootTest extends TestCase
             $this->assertSame(PaymentInformationService::class, $result['payment_service']);
             $this->assertSame(ShiftCashOpeningService::class, $result['shift_opening']);
             $this->assertSame(SaleReturnFinancialService::class, $result['return_bridge']);
-            foreach (['crm/customer-accounts', 'crm/payment-receipts', 'crm/cash-sessions', 'crm/receivable-cutovers', 'crm/refund-obligations'] as $uri) {
+            foreach (['api/v1/customer-accounts', 'api/v1/payment-receipts', 'api/v1/cash-sessions', 'api/v1/receivable-cutovers', 'api/v1/refund-obligations'] as $uri) {
                 $this->assertContains($uri, $result['routes']);
             }
         } finally {

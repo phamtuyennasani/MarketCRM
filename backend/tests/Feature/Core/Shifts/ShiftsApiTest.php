@@ -2,7 +2,6 @@
 
 namespace Tests\Feature\Core\Shifts;
 
-use App\Livewire\Shifts\Show;
 use App\Models\BusinessPeriod;
 use App\Models\Shift;
 use App\Models\Site;
@@ -10,7 +9,6 @@ use App\Modules\Shifts\Actions\OpenShift;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Laravel\Sanctum\Sanctum;
-use Livewire\Livewire;
 
 class ShiftsApiTest extends ShiftsTestCase
 {
@@ -175,12 +173,6 @@ class ShiftsApiTest extends ShiftsTestCase
         $this->getJson('/api/v1/shifts')->assertOk()->assertJsonCount(1, 'data')->assertJsonPath('data.0.id', $first['document_id']);
         $this->getJson('/api/v1/shifts/current?site_id='.$own->id)->assertOk()->assertJsonPath('data.id', $first['document_id']);
         $this->getJson('/api/v1/shifts/'.$second['document_id'])->assertForbidden();
-        $this->withoutHeader('Authorization');
-        $this->app['auth']->forgetGuards();
-        $this->actingAs($scopedCalendar, 'web');
-        $this->get(route('crm.periods.show', $period->id))->assertOk()->assertDontSee(route('crm.shifts.show', $second['document_id']), false);
-        $this->get(route('crm.shifts.show', $second['document_id']))->assertForbidden();
-        Livewire::test(Show::class, ['shift' => $second['document_id']])->assertForbidden();
     }
 
     /** @return array<string, int> */

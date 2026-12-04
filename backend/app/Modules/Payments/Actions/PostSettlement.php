@@ -110,7 +110,7 @@ final class PostSettlement
         }
         // Immediate reciprocal FKs need transient NULL back-references; one final save per source completes them.
         if ($receipt !== null) {
-            $receipt->fill(['cash_event_id' => $cash?->id, 'debt_entry_id' => $debt?->id, 'status' => 'POSTED'])->save();
+            $receipt->fill(['cash_event_id' => $cash->id, 'debt_entry_id' => $debt?->id, 'status' => 'POSTED'])->save();
         }
         $snapshot->fill(['credit_entry_id' => $credit?->id, 'status' => 'POSTED'])->save();
         if ($receipt !== null) {

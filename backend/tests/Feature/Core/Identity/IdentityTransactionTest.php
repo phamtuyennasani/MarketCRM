@@ -2,7 +2,6 @@
 
 namespace Tests\Feature\Core\Identity;
 
-use App\Actions\Fortify\ResetUserPassword;
 use App\Models\AuditLog;
 use App\Models\RequestResult;
 use App\Models\User;
@@ -86,7 +85,7 @@ class IdentityTransactionTest extends TestCase
         $this->assertSame(1, AuditLog::count());
     }
 
-    public function test_listener_failure_rolls_back_fortify_password_change_and_every_revocation_without_outer_transaction(): void
+    public function test_listener_failure_rolls_back_password_change_and_every_revocation_without_outer_transaction(): void
     {
         $user = User::factory()->create();
         $device = $this->authenticateApiDevice($user);
@@ -99,7 +98,7 @@ class IdentityTransactionTest extends TestCase
         });
         $this->assertSame(0, DB::transactionLevel());
         try {
-            app(ResetUserPassword::class)->reset($user, ['password' => 'New-password-12345', 'password_confirmation' => 'New-password-12345']);
+            $user->forceFill(['password' => 'New-password-12345'])->save();
             $this->fail('Expected injected failure.');
         } catch (RuntimeException $exception) {
             $this->assertSame('Injected revocation failure', $exception->getMessage());

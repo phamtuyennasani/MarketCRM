@@ -2,7 +2,6 @@
 
 namespace Tests\Feature\Core\StockCounts;
 
-use App\Livewire\Inventory\Counts\Show;
 use App\Models\InventoryAdjustment;
 use App\Models\Lot;
 use App\Models\Permission;
@@ -28,7 +27,6 @@ use App\Modules\Inventory\Queries\CloseReportQuery;
 use App\Modules\Inventory\Queries\StockCountQuery;
 use App\Modules\Inventory\Services\StockCountBook;
 use Illuminate\Validation\ValidationException;
-use Livewire\Livewire;
 use Tests\Support\AuthenticatesApiDevice;
 use Tests\Support\UsesCommittedTransferDatabase;
 
@@ -162,11 +160,6 @@ class TransferObservationsTest extends StockCountTestCase
         $this->assertArrayNotHasKey('discrepancy_id', $body['observations'][0]);
         $this->assertArrayNotHasKey('observation_manifest', $body);
         $this->savePhysical($count, '21', true);
-        $this->actingAs($this->actor);
-        Livewire::test(Show::class, ['count' => $count->id])
-            ->assertSee('Hàng quan sát chưa xác minh')->assertSee('1.000 kg')->assertSee('21.000')
-            ->assertDontSee('dusk="count-physical-0"', false)
-            ->set('form.physical_lots.0.physical_qty', '22')->assertForbidden();
         $this->assertSame('21.000', $count->physicalLots()->sole()->physical_qty);
         $this->assertSame('20.000', StockBalance::query()->sum('qty'));
         $entry = app(StockCountQuery::class)->show($this->actor, $count->id);

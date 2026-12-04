@@ -20,13 +20,16 @@ flowchart LR
 
 Giữ CRM là hệ thống quản lý, mặc định xem tổng trong quyền và lọc theo sạp tại trang. Không có POS, bộ chọn sạp thao tác hoặc kỳ/ca/chế độ trên header. Admin vẫn nhập kho trực tiếp/điều chỉnh tồn có chứng từ; nhân viên một sạp. Danh mục chung, tồn/lô/FIFO riêng từng sạp; không có điều chuyển giữa sạp theo [phạm vi sạp độc lập](crm-independent-sites.md).
 
-## Những quyết định chưa chốt
+## Quyết định tích hợp đã chốt (cập nhật 04/12/2026)
 
-Người dùng mới chốt ba công nghệ; **chưa chốt** cách tích hợp Vue với Laravel (SPA qua API hoặc Inertia), cấu trúc repo/deploy/domain, phiên bản Vue/thư viện UI/state/router và bộ công cụ kiểm frontend. Chốt các lựa chọn này từ source/contract và nhu cầu vận hành trước khi code, không coi chúng là yêu cầu đã được duyệt. Backend giữ dependency đang có cho tới khi có hạng mục triển khai phù hợp.
+Người dùng đã chốt triển khai **hoàn thiện backend trước, xóa toàn bộ giao diện cũ** với mô hình tích hợp sau:
 
-Xác thực CRM phải thiết kế theo cách tích hợp đã chọn: kiểm session/cookie/CSRF/CORS nếu có và scope phía Laravel, logout/revoke/expired state. API Flutter hiện có token thiết bị/AuthDevice không được tự đổi thành chấp nhận cookie CRM hoặc mở web bán hàng. Nếu bổ sung transport/endpoint Office cho Vue, tái sử dụng action/query/domain và kiểm actor/kênh/quyền tại server, không sao chép thuật toán hoặc dùng token thiết bị Flutter giả cho Admin.
+- **Tích hợp CRM Vue ↔ Laravel:** **REST JSON API thuần cho Vue SPA** dưới tiền tố `/api/office/v1/*`, tách biệt hoàn toàn với `/api/v1/*` của Flutter (`auth.device`).
+- **Xác thực CRM Vue:** **Sanctum SPA Cookie + CSRF** (dùng session trình duyệt chuẩn, đăng nhập bằng `username` + mật khẩu; tự động thu hồi qua `sessions` khi đổi quyền/sạp/khóa tài khoản; không cấp hoặc yêu cầu `AuthDevice` cho web Admin).
+- **Thu hồi giao diện cũ:** đã xóa toàn bộ `app/Livewire/`, `resources/views|css|js/`, `routes/*-crm.php`, `routes/settings.php`, `app/Support/Crm/`, `app/Actions/Fortify/`, `tests/Browser/`, test UI cũ, script Dusk và gỡ các gói `livewire/livewire`, `livewire/flux`, `livewire/blaze`, `laravel/chisel`, `laravel/fortify`, `laravel/dusk` cùng `backend/package.json` để đưa `backend/` về lõi Laravel API + Domain sạch trước khi hoàn thiện nghiệp vụ mới và dựng Vue SPA ở bước sau.
+- **Chưa chốt ở phía frontend Vue:** phiên bản Vue, UI kit, state/router và cấu trúc thư mục/deploy của ứng dụng Vue SPA — sẽ chốt khi hoàn tất backend.
 
-Hướng sáng, tinh gọn, xanh trầm và mẫu/tokens cũ là **tham khảo của đợt Livewire**, cần xác định/review lại giao diện Vue. Không coi Flux/Blade/wire/resolver hoặc file CSS cũ là component contract bắt buộc của Vue. Trước UI rộng phải có màn mẫu, trạng thái thật và review thiết kế mới.
+Hướng sáng, tinh gọn, xanh trầm và mẫu/tokens cũ vẫn là tham khảo khi bước sang thiết kế giao diện Vue sau khi xong backend.
 
 ## Trả hàng và hoàn tiền: cấn nợ trước
 

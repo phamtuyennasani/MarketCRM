@@ -37,8 +37,8 @@ class UnifiedDatabaseTest extends TestCase
     {
         config(['payments.enabled' => false]);
         $routes = collect(Route::getRoutes())->map(fn ($route) => $route->uri())->all();
-        foreach (['crm/customer-accounts', 'crm/payment-receipts', 'crm/cash-sessions', 'crm/receivable-cutovers',
-            'crm/refund-obligations', 'crm/cash-counts', 'crm/cash-handovers'] as $uri) {
+        foreach (['api/v1/customer-accounts', 'api/v1/payment-receipts', 'api/v1/cash-sessions', 'api/v1/receivable-cutovers',
+            'api/v1/refund-obligations', 'api/v1/cash-counts', 'api/v1/cash-handovers'] as $uri) {
             $this->assertContains($uri, $routes);
         }
         $this->assertTrue(Schema::hasTable('cash_events'));

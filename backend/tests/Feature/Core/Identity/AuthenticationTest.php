@@ -2,7 +2,6 @@
 
 namespace Tests\Feature\Core\Identity;
 
-use App\Actions\Fortify\ResetUserPassword;
 use App\Models\AuthDevice;
 use App\Models\Permission;
 use App\Models\Role;
@@ -116,13 +115,6 @@ class AuthenticationTest extends TestCase
         $this->assertDatabaseCount('auth_devices', 0);
     }
 
-    public function test_web_login_rejects_array_email_with_validation_instead_of_server_error(): void
-    {
-        $this->postJson('/login', ['email' => ['invalid'], 'password' => 'password'])
-            ->assertUnprocessable()->assertJsonPath('code', 'VALIDATION_ERROR')->assertJsonValidationErrors('username', 'details.errors');
-        $this->assertGuest();
-    }
-
     public function test_cookie_or_transient_sanctum_authentication_cannot_bypass_device_binding(): void
     {
         Sanctum::actingAs(User::factory()->create());
@@ -192,7 +184,7 @@ class AuthenticationTest extends TestCase
         }
         $this->app['auth']->forgetGuards();
         $this->getJson('/api/v1/me')->assertUnauthorized();
-        $this->actingAs($user)->get('/crm/dashboard')->assertForbidden();
+        $this->actingAs($user)->getJson('/')->assertForbidden();
     }
 
     public function test_raw_account_lock_is_detected_by_api_middleware_and_revokes_access(): void
@@ -210,7 +202,7 @@ class AuthenticationTest extends TestCase
         $user = User::factory()->create();
         $device = $this->authenticateApiDevice($user);
         $this->webSession($user);
-        app(ResetUserPassword::class)->reset($user, ['password' => 'New-password-12345', 'password_confirmation' => 'New-password-12345']);
+        $user->forceFill(['password' => 'New-password-12345'])->save();
         $this->assertTrue(Hash::check('New-password-12345', $user->fresh()->password));
         $this->assertNotNull($device->fresh()->revoked_at);
         $this->assertDatabaseMissing('sessions', ['user_id' => $user->id]);

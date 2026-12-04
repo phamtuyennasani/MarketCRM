@@ -1,5 +1,16 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Mốc 1 backend thuần: chốt SPA API + xóa sạch giao diện legacy — 04/12/2026
+
+Theo chỉ đạo mới nhất của người dùng (**hoàn thiện backend trước, xóa toàn bộ phần giao diện cũ**, kết nối Vue SPA qua **REST JSON API `/api/office/v1/*`** với xác thực **Sanctum SPA Cookie + CSRF**):
+
+- Đã xóa toàn bộ lớp giao diện legacy trong `backend/`: `app/Livewire/` (147 file), `resources/views|css|js/`, `routes/crm.php`, `routes/*-crm.php`, `routes/settings.php`, `app/Support/Crm/`, `app/Actions/Fortify/`, `app/Providers/FortifyServiceProvider.php`, `app/Concerns/`, `app/Http/Requests/LoginRequest.php`, `app/Console/Commands/InstallFeaturesCommand.php`, `config/crm_ui.php`, `config/fortify.php`, `backend/package.json`, `vite.config.js`, `public/build/`, `tests/Browser/` (181 file), `tests/Frontend/`, các test Feature thuần Livewire/UI và script Dusk trong `scripts/`.
+- Đã gỡ các gói Composer cũ (`livewire/livewire`, `livewire/flux`, `livewire/blaze`, `laravel/chisel`, `laravel/fortify`, `laravel/dusk` và phụ thuộc kèm theo, tổng 27 gói), giữ nguyên lõi domain `app/Modules/`, toàn bộ migration, API `/api/v1/*` và hơn 200 file test API/Unit.
+- Đã chuyển `RateLimiter::for('login')` vào `AppServiceProvider`, bổ sung `User::hasEnabledTwoFactorAuthentication()` độc lập với Fortify và khắc phục 6 cảnh báo type hẹp mới từ PHPStan 2.4.
+- Kiểm tra thực chạy: PHPStan level 7 **0 lỗi**, Pint **đạt**, Unit test **1.040/1.040 đạt** (3.932 assertions), các bộ Feature test API đã rà soát (`UnifiedDatabaseTest`, `CatalogImageTest`, `AuthenticationTest`, `IdentityAdministrationTest`, `IdentityTransactionTest`, `CutoverSurfaceTest`, `LotCostsUiApiTest`, `SaleReturns/ImagesTest`, `ShiftsApiTest`, `InventoryImagesTest`, `TransferObservationsTest`, `MultiSiteReadTest`, `FinanceSurfacesTest`, `QuantityPresentationTest`, `Refunds/QueryTest`) đều **đạt**.
+- Database nguồn (`marketcrm_dev`) không thay đổi schema hoặc dữ liệu trong đợt này nên bỏ qua backup SQL và giữ nguyên bộ backup hiện có.
+- Tiếp theo: triển khai tuần tự 5 hạng mục nghiệp vụ backend mới (chặn ghi điều chuyển, nhân viên 1 sạp + lịch sử đổi sạp, Admin nhập kho trực tiếp + giá bán dự kiến theo lô + điều chỉnh tồn độc lập, trả hàng cấn nợ trước `C = min(R, D)` + lịch sử đối soát) và bộ endpoint `/api/office/v1/*`.
+
 ## KH chốt trả hàng cấn nợ trước, dư hoàn tiền mặt — 04/12/2026
 
 KH đã xác nhận: **trả hàng ưu tiên cấn nợ, phần dư trả tiền mặt; hệ thống ghi lịch sử để CRM quản lý**. Đã cập nhật [quy tắc trả/hoàn](crm-counter-returns.md), plan nghiệp vụ/kỹ thuật/UI, đặc tả Laravel, thiết kế/brief, ma trận kênh, phạm vi Admin/sạp độc lập, Agent/README/prompt, nghiệm thu/rủi ro và kiến trúc. Mục này thay trạng thái trả/hoàn CHO_KH_CHOT của checkpoint trước bên dưới.

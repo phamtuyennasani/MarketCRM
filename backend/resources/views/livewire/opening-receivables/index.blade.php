@@ -1,9 +1,0 @@
-<div class="min-w-0 w-full space-y-6" dusk="customer-accounts">
-    <header class="crm-page-header"><div class="min-w-0 space-y-2"><h1 class="text-2xl font-semibold">Công nợ khách hàng</h1><p class="mt-2 text-sm text-zinc-500">Số dư cộng dồn tại điểm bán. Khách chưa đối chiếu nợ đầu được ghi rõ trạng thái.</p></div></header>
-    <div class="crm-filter-bar"><x-crm.site-filter :sites="$sites" wire:model.live="siteId" /><flux:input wire:model.live.debounce.300ms="search" label="Tìm khách" placeholder="Mã hoặc tên khách"/><flux:select wire:model.live="status" label="Khởi tạo"><option value="">Tất cả</option><option value="NOT_INITIALIZED">Chưa đối chiếu</option><option value="READY">Đã xác nhận</option></flux:select></div>
-    <x-crm.table label="Công nợ và phiếu thu"><thead><tr><th>Khách hàng</th><th>Trạng thái</th><th class="crm-numeric">Còn nợ (đ)</th><th>Thao tác</th></tr></thead><tbody>
-    @forelse($rows as $row)
-        <tr><td>{{ $row['code'] }} · {{ $row['name'] }}<p class="mt-1 text-xs text-zinc-500">{{ $sites->find($row['site_id'])?->code }}</p></td><td>{{ $row['initialization_status']==='READY' ? 'Đã xác nhận' : 'Chưa đối chiếu' }}</td><td class="crm-numeric font-mono">{{ \App\Support\Display\MoneyFormatter::format($row['balance'] ?? 'Chưa xác định') }}</td><td><a class="underline" href="{{ route('crm.opening-receivables.form', ['customer'=>$row['customer_id'],'site_id'=>$row['site_id']]) }}" wire:navigate>{{ $row['initialization_status']==='READY' ? 'Xem nợ đầu' : 'Đối chiếu nợ đầu' }}</a>@if($row['account_id']) · <a class="underline" href="{{ route('crm.customer-accounts.show',$row['account_id']) }}" wire:navigate>Sổ nợ</a>@endif</td></tr>
-    @empty<tr><td class="text-zinc-500" colspan="4">Không có khách phù hợp.</td></tr>@endforelse
-    </tbody></x-crm.table>{{ $rows->links() }}
-</div>

@@ -18,9 +18,13 @@ use App\Modules\Transfers\Notifications\TransferSourceResolver;
 use App\Modules\Transfers\Services\TransferCompensationFacts;
 use App\Modules\Transfers\Services\TransferLineState;
 use Carbon\CarbonImmutable;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
 
 class AppServiceProvider extends ServiceProvider
@@ -39,6 +43,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureDefaults();
+        $this->configureRateLimiting();
         $sources = $this->app->make(SourceRegistry::class);
         $sources->register(CostReminderSourceResolver::TYPE, $this->app->make(CostReminderSourceResolver::class));
         foreach ([PurchasingNotifications::SENT, PurchasingNotifications::COMPLETED, PurchasingNotifications::DISCREPANCY] as $type) {
@@ -78,5 +83,15 @@ class AppServiceProvider extends ServiceProvider
                 ->uncompromised()
             : null,
         );
+    }
+
+    protected function configureRateLimiting(): void
+    {
+        RateLimiter::for('login', function (Request $request): Limit {
+            $identifier = $request->input('username', $request->input('email'));
+            $throttleKey = Str::transliterate(Str::lower(is_string($identifier) ? trim($identifier) : '').'|'.$request->ip());
+
+            return Limit::perMinute(5)->by($throttleKey);
+        });
     }
 }
