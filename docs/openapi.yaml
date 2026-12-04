@@ -12850,6 +12850,7 @@ components:
       - cost
       - stocktake
       - shift
+      - announcement
       - finance
     PermissionStatus:
       type: string
@@ -12906,6 +12907,7 @@ components:
       - cost
       - stocktake
       - shift
+      - announcement
       - finance
       properties:
         purchase:
@@ -12917,6 +12919,8 @@ components:
         stocktake:
           type: boolean
         shift:
+          type: boolean
+        announcement:
           type: boolean
         finance:
           type: boolean
@@ -12940,6 +12944,8 @@ components:
             stocktake:
               type: boolean
             shift:
+              type: boolean
+            announcement:
               type: boolean
             finance:
               type: boolean

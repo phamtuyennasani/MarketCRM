@@ -3,6 +3,7 @@
 namespace App\Modules\Notifications\Actions;
 
 use App\Models\NotificationEvent;
+use App\Modules\Notifications\Jobs\ProcessNotificationEventJob;
 use App\Modules\Notifications\Sources\SourceRegistry;
 use App\Support\Clock\Clock;
 use App\Support\Commands\CanonicalPayload;
@@ -59,6 +60,13 @@ final class RecordNotificationEvent
         $event = NotificationEvent::query()->where('event_key', $eventKey)->firstOrFail();
         if (! hash_equals($event->content_hash, $hash)) {
             throw new LogicException('Notification event key reused with different business content.');
+        }
+
+        if ((bool) config('notifications.dispatch_after_commit', false)) {
+            $eventId = $event->id;
+            DB::afterCommit(static function () use ($eventId): void {
+                ProcessNotificationEventJob::dispatch($eventId);
+            });
         }
 
         return $event;

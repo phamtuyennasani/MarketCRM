@@ -18,10 +18,10 @@ class UnifiedDatabaseTest extends TestCase
     public function test_a_fresh_database_installs_every_module_in_one_migration_run(): void
     {
         $this->assertFalse(config()->has('crm.schema_profile'));
-        $this->assertSame(32, DB::table('migrations')->count());
-        $this->assertCount(121, Schema::getTableListing(schemaQualified: false));
+        $this->assertSame(33, DB::table('migrations')->count());
+        $this->assertCount(122, Schema::getTableListing(schemaQualified: false));
         foreach (['stock_balances', 'sales', 'customer_site_accounts', 'receivable_entries', 'payment_receipts', 'cash_sessions',
-            'settlement_corrections', 'refund_payouts', 'cash_counts', 'cash_handovers'] as $table) {
+            'settlement_corrections', 'refund_payouts', 'cash_counts', 'cash_handovers', 'notification_announcements'] as $table) {
             $this->assertTrue(Schema::hasTable($table), $table);
         }
     }

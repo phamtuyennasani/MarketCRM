@@ -1,5 +1,21 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Mốc 7 backend: Firebase Cloud Messaging (FCM HTTP v1), thông báo phiếu thu quản lý sạp & thông báo tổng Admin — 04/12/2026
+
+- **Firebase Cloud Messaging HTTP v1 (`FcmHttpV1PushGateway`):**
+  - Triển khai [FcmHttpV1PushGateway.php](../backend/app/Modules/Notifications/Gateways/FcmHttpV1PushGateway.php) không cần thêm dependency bên ngoài: đọc Service Account JSON qua `FCM_CREDENTIALS_PATH` hoặc `FCM_CREDENTIALS_JSON`, ký JWT RS256 bằng OpenSSL, cache OAuth2 access token (`https://www.googleapis.com/auth/firebase.messaging`), gửi payload FCM HTTP v1 chuẩn cho cả Android (`priority: HIGH`, `ttl`, `channel_id`) và iOS/APNs (`apns-priority: 10`, `apns-expiration`, `sound: default`), và ánh xạ đầy đủ mã lỗi (`UNREGISTERED` / `INVALID_ARGUMENT` tự thu hồi `PushInstallation`, `429` theo `Retry-After`, `5xx`/`TIMEOUT` retry theo backoff, `401`/`403` ghi `CONFIGURATION_ERROR`).
+  - Bổ sung cấu hình `config/notifications.php`, `.env.example`, binding động theo `PUSH_ENABLED` + `PUSH_DRIVER=fcm` trong `CrmServiceProvider`, cặp queued job sau commit (`ProcessNotificationEventJob`, `SendPushDeliveryJob` khi bật `PUSH_DISPATCH_AFTER_COMMIT=true`) và lệnh `php artisan crm:retry-push-config-errors`.
+- **Tự động bắn thông báo cho quản lý sạp khi tạo phiếu thu (`payment-receipt.posted`):**
+  - Tạo `PaymentReceiptNotifications` + `PaymentReceiptSourceResolver`, gắn trực tiếp trong transaction của `PostSettlement::finishCheckout()` và `PostSettlement::finishCollection()` và đăng ký tại `PaymentsServiceProvider`.
+  - Tự động gửi thông báo inbox + FCM push tới toàn bộ tài khoản quản lý/trưởng sạp đang hoạt động tại sạp phát sinh phiếu thu (không bắn cho nhân viên thường hay sạp khác, giữ payload push không nhạy cảm không lộ tên khách/số tiền, mở chi tiết qua `/crm/payment-receipts/{id}` theo quyền hiện tại).
+- **Admin gửi thông báo tổng (`admin.announcement`, category `announcement`):**
+  - Thêm migration `2026_12_04_040000_create_notification_announcements_table.php` (`notification_announcements` có CHECK constraint), model `NotificationAnnouncement`, `SendAdminAnnouncement` (idempotent qua `CommandRunner` + `AuditWriter`, hỗ trợ `ALL_SITES`, `SELECTED_SITES`, `SELECTED_USERS`, chặn nhân viên 1 sạp), `AnnouncementSourceResolver`, `AnnouncementQuery`.
+  - Mở 5 endpoint mới trên `/api/office/v1/*`: `GET/POST /notifications/announcements`, `GET /notifications/announcements/{announcement}`, `GET /notifications/push/status`, `POST /notifications/push/retry-config-errors` (tổng 177 route Office).
+  - Đồng bộ [docs/openapi.yaml](openapi.yaml) (thêm category `announcement`, 210/210 route), [docs/office-openapi.yaml](office-openapi.yaml) (177/177 route) và [docs/api-handoff.md](api-handoff.md).
+- **Kiểm chứng & xoay vòng backup `marketcrm_dev`:**
+  - Pint **đạt**, PHPStan level 7 **0 lỗi**, `scripts/check-openapi.php` **PASS** (210/210 `/api/v1/*` + 177/177 `/api/office/v1/*`), `FirebasePushAndBroadcastTest` (**4/4 đạt, 111 assertions** gồm ký RS256 JWT thật, cache OAuth2, gửi thông báo tổng, bắn FCM tự động khi lập phiếu thu bán hàng & thu nợ, tự thu hồi token `UNREGISTERED` và đối soát `cash`/`receivables`), cùng `UnifiedDatabaseTest` + `InboxApiTest` + `OutboxTest` (**27/27 đạt**).
+  - Migrate `marketcrm_dev` lên **33 migration / 122 bảng / 283 dòng**, chạy đủ 5 `crm:reconcile-*` đạt **0 sai lệch**, xuất & xác minh restore biệt lập 2 lượt bộ backup mới [marketcrm_dev-20261204T165905Z.sql](../backups/database/marketcrm_dev-20261204T165905Z.sql) (SHA-256 `2eee0a58a200093a69ae3185869bc50667897eaaca3e3578b5b50dcc391e9f20`, canonical `4bec1fcd6a84ee1f5ee59abde9d1a2309c667654274555073f81694157bf3cd4`, **458 FK / 212 CHECK** đạt 0 orphan/vi phạm) và dọn bộ backup cũ `marketcrm_dev-20261204T153312Z.sql`.
+
 ## Hoàn thiện chốt 100% Backend & đồng bộ OpenAPI 2 kênh — 04/12/2026
 
 - **4 điểm chốt cuối sau rà soát đối chiếu toàn bộ plan:**

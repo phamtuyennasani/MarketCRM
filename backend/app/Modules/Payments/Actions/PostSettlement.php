@@ -17,6 +17,7 @@ use App\Models\Site;
 use App\Models\User;
 use App\Modules\Cash\Actions\PostCashEvent;
 use App\Modules\Identity\Access;
+use App\Modules\Payments\Notifications\PaymentReceiptNotifications;
 use App\Modules\Payments\PaymentRuntime;
 use App\Modules\Payments\Services\CalculateSettlement;
 use App\Modules\Payments\Services\PaymentContext;
@@ -38,7 +39,8 @@ use LogicException;
 final class PostSettlement
 {
     public function __construct(private PaymentRuntime $runtime, private Access $access, private CalculateSettlement $calculator,
-        private PaymentSourceProof $proof, private PostCashEvent $cash, private PostEntry $entries, private Clock $clock) {}
+        private PaymentSourceProof $proof, private PostCashEvent $cash, private PostEntry $entries, private Clock $clock,
+        private PaymentReceiptNotifications $notifications) {}
 
     public function stageCheckout(User $actor, CommandContext $command, Sale $sale, PaymentContext $context,
         SettlementPlan $plan, string $fingerprint): SaleSettlementSnapshot
@@ -115,6 +117,7 @@ final class PostSettlement
         $snapshot->fill(['credit_entry_id' => $credit?->id, 'status' => 'POSTED'])->save();
         if ($receipt !== null) {
             $this->proof->receipt($receipt, 'POSTED', $actor);
+            $this->notifications->posted($receipt);
         }
         $final = $this->proof->settlement($snapshot, 'POSTED', $actor);
 
@@ -170,6 +173,7 @@ final class PostSettlement
         $debt = $this->entries->post($actor, 'PAYMENT_RECEIPT', $receipt->id);
         $receipt->fill(['cash_event_id' => $cash->id, 'debt_entry_id' => $debt->id, 'status' => 'POSTED'])->save();
         $final = $this->proof->receipt($receipt, 'POSTED', $actor);
+        $this->notifications->posted($receipt);
         $session = CashSession::query()->findOrFail($receipt->cash_session_id);
         $this->must($session->version === $locked->cashSessionVersionBefore + 1, 'COLLECTION_CASH_VERSION_INVALID');
 

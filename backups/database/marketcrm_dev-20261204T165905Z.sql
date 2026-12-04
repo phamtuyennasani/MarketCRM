@@ -1782,7 +1782,7 @@ CREATE TABLE `migrations` (
   `migration` varchar(255) NOT NULL,
   `batch` int NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=33 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=34 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1790,8 +1790,44 @@ CREATE TABLE `migrations` (
 --
 
 /*!40000 ALTER TABLE `migrations` DISABLE KEYS */;
-INSERT INTO `migrations` VALUES (1,'0001_01_01_000000_create_users_table',1),(2,'0001_01_01_000001_create_cache_table',1),(3,'0001_01_01_000002_create_jobs_table',1),(4,'2024_01_01_000000_create_passkeys_table',1),(5,'2025_08_14_170933_add_two_factor_columns_to_users_table',1),(6,'2026_12_02_045216_create_personal_access_tokens_table',1),(7,'2026_12_02_060000_create_request_results_table',2),(8,'2026_12_02_060001_create_audit_logs_table',2),(9,'2026_12_02_080000_create_identity_tables',2),(10,'2026_12_02_090000_create_catalog_tables',2),(11,'2026_12_02_100000_create_notification_tables',2),(12,'2026_12_02_110000_create_shifts_tables',3),(13,'2026_12_02_120000_create_inventory_tables',3),(14,'2026_12_02_130000_create_purchasing_tables',4),(15,'2026_12_02_140000_create_sales_tables',5),(16,'2026_12_02_150000_create_stock_count_tables',6),(17,'2026_12_02_160000_create_sale_return_tables',7),(18,'2026_12_02_170000_create_transfer_tables',8),(19,'2026_12_02_180000_create_transfer_return_tables',9),(20,'2026_12_02_190000_create_transfer_compensation_tables',10),(21,'2026_12_02_200000_create_lot_valuation_tables',11),(22,'2026_12_02_210000_create_report_exports_table',11),(23,'2026_12_03_100000_add_usernames_to_users_table',12),(24,'2026_12_03_000000_create_payments_foundation_tables',13),(25,'2026_12_03_010000_create_checkout_payment_tables',13),(26,'2026_12_03_020000_create_settlement_corrections_tables',13),(27,'2026_12_03_030000_create_return_refund_tables',13),(28,'2026_12_03_040000_create_cash_close_tables',13),(29,'2026_12_03_050000_extend_financial_report_exports',13),(30,'2026_12_04_010000_create_user_site_assignment_histories_table',14),(31,'2026_12_04_020000_add_admin_inventory_and_direct_receipt_tables',14),(32,'2026_12_04_030000_add_debt_first_return_settlement_support',14);
+INSERT INTO `migrations` VALUES (1,'0001_01_01_000000_create_users_table',1),(2,'0001_01_01_000001_create_cache_table',1),(3,'0001_01_01_000002_create_jobs_table',1),(4,'2024_01_01_000000_create_passkeys_table',1),(5,'2025_08_14_170933_add_two_factor_columns_to_users_table',1),(6,'2026_12_02_045216_create_personal_access_tokens_table',1),(7,'2026_12_02_060000_create_request_results_table',2),(8,'2026_12_02_060001_create_audit_logs_table',2),(9,'2026_12_02_080000_create_identity_tables',2),(10,'2026_12_02_090000_create_catalog_tables',2),(11,'2026_12_02_100000_create_notification_tables',2),(12,'2026_12_02_110000_create_shifts_tables',3),(13,'2026_12_02_120000_create_inventory_tables',3),(14,'2026_12_02_130000_create_purchasing_tables',4),(15,'2026_12_02_140000_create_sales_tables',5),(16,'2026_12_02_150000_create_stock_count_tables',6),(17,'2026_12_02_160000_create_sale_return_tables',7),(18,'2026_12_02_170000_create_transfer_tables',8),(19,'2026_12_02_180000_create_transfer_return_tables',9),(20,'2026_12_02_190000_create_transfer_compensation_tables',10),(21,'2026_12_02_200000_create_lot_valuation_tables',11),(22,'2026_12_02_210000_create_report_exports_table',11),(23,'2026_12_03_100000_add_usernames_to_users_table',12),(24,'2026_12_03_000000_create_payments_foundation_tables',13),(25,'2026_12_03_010000_create_checkout_payment_tables',13),(26,'2026_12_03_020000_create_settlement_corrections_tables',13),(27,'2026_12_03_030000_create_return_refund_tables',13),(28,'2026_12_03_040000_create_cash_close_tables',13),(29,'2026_12_03_050000_extend_financial_report_exports',13),(30,'2026_12_04_010000_create_user_site_assignment_histories_table',14),(31,'2026_12_04_020000_add_admin_inventory_and_direct_receipt_tables',14),(32,'2026_12_04_030000_add_debt_first_return_settlement_support',14),(33,'2026_12_04_040000_create_notification_announcements_table',15);
 /*!40000 ALTER TABLE `migrations` ENABLE KEYS */;
+
+--
+-- Table structure for table `notification_announcements`
+--
+
+DROP TABLE IF EXISTS `notification_announcements`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `notification_announcements` (
+  `id` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `code` varchar(60) NOT NULL,
+  `scope_type` varchar(24) NOT NULL,
+  `site_ids` json NOT NULL,
+  `target_user_ids` json DEFAULT NULL,
+  `title` varchar(160) NOT NULL,
+  `body` text NOT NULL,
+  `version` int unsigned NOT NULL DEFAULT '1',
+  `created_by` char(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `created_at` datetime(6) NOT NULL,
+  `updated_at` datetime(6) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `notification_announcements_code_unique` (`code`),
+  KEY `notification_announcements_scope_type_created_at_index` (`scope_type`,`created_at`),
+  KEY `notification_announcements_created_by_created_at_index` (`created_by`,`created_at`),
+  CONSTRAINT `notification_announcements_created_by_foreign` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT,
+  CONSTRAINT `notification_announcements_scope_check` CHECK ((`scope_type` in (_utf8mb4'ALL_SITES',_utf8mb4'SELECTED_SITES',_utf8mb4'SELECTED_USERS'))),
+  CONSTRAINT `notification_announcements_version_check` CHECK ((`version` >= 1))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `notification_announcements`
+--
+
+/*!40000 ALTER TABLE `notification_announcements` DISABLE KEYS */;
+/*!40000 ALTER TABLE `notification_announcements` ENABLE KEYS */;
 
 --
 -- Table structure for table `notification_cursors`
@@ -5755,4 +5791,4 @@ CREATE TABLE `waste_documents` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-04 22:33:15
+-- Dump completed on 2026-12-04 23:59:09

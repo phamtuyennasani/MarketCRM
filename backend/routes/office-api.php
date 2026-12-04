@@ -230,10 +230,15 @@ Route::middleware(['auth:web', 'active'])->group(function (): void {
     Route::post('/reports/{kind}/exports', [ReportsController::class, 'exportOperational'])->whereIn('kind', ['dashboard', 'sales', 'stock', 'costs', 'waste', 'transfers'])->name('reports.exports.store');
     Route::get('/report-exports/{export}', [ReportsController::class, 'downloadOperational'])->whereUuid('export')->name('reports.exports.download');
 
-    // Notifications inbox & preferences
+    // Notifications inbox, preferences, Admin broadcast announcements & FCM push health
     Route::get('/notifications', [NotificationsController::class, 'index'])->name('notifications.index');
     Route::get('/notifications/unread-count', [NotificationsController::class, 'unreadCount'])->name('notifications.unread-count');
     Route::put('/notifications/read-all', [NotificationsController::class, 'readAll'])->name('notifications.read-all');
+    Route::get('/notifications/announcements', [NotificationsController::class, 'announcements'])->name('notifications.announcements.index');
+    Route::post('/notifications/announcements', [NotificationsController::class, 'sendAnnouncement'])->name('notifications.announcements.store');
+    Route::get('/notifications/announcements/{announcement}', [NotificationsController::class, 'showAnnouncement'])->whereUuid('announcement')->name('notifications.announcements.show');
+    Route::get('/notifications/push/status', [NotificationsController::class, 'pushStatus'])->name('notifications.push.status');
+    Route::post('/notifications/push/retry-config-errors', [NotificationsController::class, 'retryPushConfigErrors'])->name('notifications.push.retry-config-errors');
     Route::get('/notifications/{id}', [NotificationsController::class, 'show'])->whereUuid('id')->name('notifications.show');
     Route::put('/notifications/{id}/read', [NotificationsController::class, 'read'])->whereUuid('id')->name('notifications.read');
     Route::get('/me/notification-preferences', [NotificationsController::class, 'preferences'])->name('notifications.preferences.show');

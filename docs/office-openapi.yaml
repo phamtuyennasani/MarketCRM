@@ -2195,6 +2195,180 @@ paths:
           $ref: '#/components/responses/ValidationError'
         500:
           $ref: '#/components/responses/ServerError'
+  /notifications/announcements:
+    get:
+      operationId: officeNotificationsAnnouncementsIndex
+      summary: 'Admin xem danh sách thông báo tổng đã gửi kèm thống kê inbox/push'
+      tags:
+        - Notifications
+      x-laravel-route-name: office.v1.notifications.announcements.index
+      x-laravel-middleware:
+        - web
+        - 'auth:web'
+        - active
+      parameters:
+        -
+          $ref: '#/components/parameters/OptionalSiteId'
+        -
+          $ref: '#/components/parameters/Page'
+        -
+          $ref: '#/components/parameters/PerPage'
+      responses:
+        200:
+          description: 'Thành công'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericJsonResponse'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        422:
+          $ref: '#/components/responses/ValidationError'
+        500:
+          $ref: '#/components/responses/ServerError'
+    post:
+      operationId: officeNotificationsAnnouncementsStore
+      summary: 'Admin gửi thông báo tổng (toàn hệ thống, theo sạp chọn lọc hoặc theo user cụ thể) kèm bắn FCM push'
+      tags:
+        - Notifications
+      x-laravel-route-name: office.v1.notifications.announcements.store
+      x-laravel-middleware:
+        - web
+        - 'auth:web'
+        - active
+      parameters:
+        -
+          $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        200:
+          description: 'Thành công'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericJsonResponse'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        422:
+          $ref: '#/components/responses/ValidationError'
+        500:
+          $ref: '#/components/responses/ServerError'
+        409:
+          $ref: '#/components/responses/Conflict'
+  '/notifications/announcements/{announcement}':
+    get:
+      operationId: officeNotificationsAnnouncementsShow
+      summary: 'Xem chi tiết thông báo tổng và trạng thái gửi FCM push'
+      tags:
+        - Notifications
+      x-laravel-route-name: office.v1.notifications.announcements.show
+      x-laravel-middleware:
+        - web
+        - 'auth:web'
+        - active
+      parameters:
+        -
+          name: announcement
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/Uuid'
+      responses:
+        200:
+          description: 'Thành công'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericJsonResponse'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        422:
+          $ref: '#/components/responses/ValidationError'
+        500:
+          $ref: '#/components/responses/ServerError'
+        404:
+          $ref: '#/components/responses/NotFound'
+  /notifications/push/retry-config-errors:
+    post:
+      operationId: officeNotificationsPushRetryConfigErrors
+      summary: 'Admin đưa các delivery lỗi CONFIGURATION_ERROR về hàng đợi RETRY sau khi cập nhật Firebase credential'
+      tags:
+        - Notifications
+      x-laravel-route-name: office.v1.notifications.push.retry-config-errors
+      x-laravel-middleware:
+        - web
+        - 'auth:web'
+        - active
+      parameters:
+        -
+          $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        200:
+          description: 'Thành công'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericJsonResponse'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        422:
+          $ref: '#/components/responses/ValidationError'
+        500:
+          $ref: '#/components/responses/ServerError'
+        409:
+          $ref: '#/components/responses/Conflict'
+  /notifications/push/status:
+    get:
+      operationId: officeNotificationsPushStatus
+      summary: 'Admin kiểm tra trạng thái cấu hình Firebase FCM HTTP v1 và hàng đợi outbox (không lộ secret)'
+      tags:
+        - Notifications
+      x-laravel-route-name: office.v1.notifications.push.status
+      x-laravel-middleware:
+        - web
+        - 'auth:web'
+        - active
+      parameters:
+        -
+          $ref: '#/components/parameters/OptionalSiteId'
+        -
+          $ref: '#/components/parameters/Page'
+        -
+          $ref: '#/components/parameters/PerPage'
+      responses:
+        200:
+          description: 'Thành công'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericJsonResponse'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        422:
+          $ref: '#/components/responses/ValidationError'
+        500:
+          $ref: '#/components/responses/ServerError'
   /notifications/read-all:
     put:
       operationId: officeNotificationsReadAll

@@ -21,6 +21,8 @@ use App\Modules\Payments\Corrections\Notifications\CorrectionNotifications;
 use App\Modules\Payments\Corrections\Notifications\CorrectionSourceResolver;
 use App\Modules\Payments\Corrections\Queries\DatabaseReceiptGraphReader;
 use App\Modules\Payments\NativeCustomerFinancialInitialization;
+use App\Modules\Payments\Notifications\PaymentReceiptNotifications;
+use App\Modules\Payments\Notifications\PaymentReceiptSourceResolver;
 use App\Modules\Payments\PaymentInformationService;
 use App\Modules\Payments\Refunds\Notifications\RefundNotifications;
 use App\Modules\Payments\Refunds\Notifications\RefundSourceResolver;
@@ -46,6 +48,10 @@ final class PaymentsServiceProvider extends ServiceProvider
         foreach ([RefundNotifications::REQUESTED, RefundNotifications::APPROVED, RefundNotifications::AVAILABLE] as $type) {
             $sources->register($type, new RefundSourceResolver($type, $this->app->make(Access::class)));
         }
+        $sources->register(
+            PaymentReceiptNotifications::POSTED,
+            new PaymentReceiptSourceResolver($this->app->make(Access::class)),
+        );
     }
 
     public function register(): void
