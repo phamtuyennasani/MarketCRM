@@ -147,8 +147,7 @@ class RefundsTest extends SettlementCorrectionsBrowserTestCase
         $this->ready($browser, 'login-button');
         $browser->type('username', $this->actor->username)->assertInputValue('username', $this->actor->username)
             ->type('password', 'password')->assertInputValue('password', 'password')->click('@login-button')->waitForLocation('/crm/dashboard');
-        $this->ready($browser, 'site-switcher');
-        $browser->assertSelected('@site-select', $this->site->id);
+        $this->ready($browser, 'dashboard-shell');
     }
 
     private function reviewIntent(Browser $browser, RefundObligation $obligation): void

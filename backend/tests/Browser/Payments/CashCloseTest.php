@@ -145,8 +145,7 @@ class CashCloseTest extends SettlementCorrectionsBrowserTestCase
         $this->ready($browser, 'login-button');
         $browser->type('username', $actor->username)->assertInputValue('username', $actor->username)
             ->type('password', 'password')->assertInputValue('password', 'password')->click('@login-button')->waitForLocation('/crm/dashboard');
-        $this->ready($browser, 'site-switcher');
-        $browser->assertSelected('@site-select', $this->site->id);
+        $this->ready($browser, 'dashboard-shell');
     }
 
     private function nativeInput(Browser $browser, string $selector, string $value): void

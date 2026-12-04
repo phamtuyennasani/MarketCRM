@@ -1,6 +1,9 @@
 <x-crm.financial-command class="min-w-0 w-full space-y-6" dusk="cash-sources">
     <header class="crm-page-header"><div class="min-w-0 space-y-2"><h1 class="text-2xl font-semibold">Nguồn tiền quỹ đã nhận</h1><p class="mt-2 text-sm text-zinc-500">Xác nhận số tiền đã thực nhận từ người giao. Mỗi nguồn chỉ dùng trọn số tiền một lần.</p></div></header>
     <div class="max-w-sm"><x-crm.site-filter :sites="$sites" wire:model.live="siteFilter" :disabled="$confirmedInput !== []" /></div>
+    @if(!$operatingSite && $creationSites->isNotEmpty())
+        <x-crm.command-site-picker :sites="$creationSites" />
+    @endif
 
     @if($canConfirm && !$confirmedInput)
         <h2 class="font-semibold">Xác nhận nhận tiền tại {{ $operatingSite->name }}</h2>

@@ -8,6 +8,7 @@ use App\Modules\Cash\Actions\ConfirmCashSource;
 use App\Modules\Cash\Data\CashData;
 use App\Modules\Cash\Queries\CashQuery;
 use App\Modules\Identity\Access;
+use App\Support\Http\FormSiteSelection;
 use Illuminate\Contracts\View\View;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Livewire\Attributes\Url;
@@ -23,17 +24,23 @@ class Sources extends FinancialCommandForm
     public function mount(): void
     {
         $this->siteFilter = strtolower(request()->validate(['site_id' => ['nullable', 'uuid']])['site_id'] ?? '');
-        $this->siteId = session('crm.site_id') ?? '';
+        $this->siteId = $this->siteFilter !== '' ? $this->siteFilter
+            : FormSiteSelection::resolve(FormSiteSelection::sites(auth()->user(), ['cash.view', $this->operation()]), '');
         $this->form = ['code' => '', 'confirmed_amount' => '', 'giver_id' => '', 'evidence_note' => ''];
     }
 
     public function updatingSiteFilter(): void
     {
-        abort_if($this->confirmedInput !== [], 409, 'Hoàn tất biên nhận đã kiểm tra trước khi đổi bộ lọc.');
+        abort_if($this->pending || $this->confirmedInput !== [], 409, 'Hoàn tất biên nhận đã kiểm tra trước khi đổi bộ lọc.');
     }
 
     public function updatedSiteFilter(): void
     {
+        $this->siteId = $this->siteFilter !== '' ? $this->siteFilter
+            : FormSiteSelection::resolve(FormSiteSelection::sites(auth()->user(), ['cash.view', $this->operation()]), '');
+        $this->form = ['code' => '', 'confirmed_amount' => '', 'giver_id' => '', 'evidence_note' => ''];
+        $this->result = [];
+        $this->failure = '';
         $this->resetPage();
     }
 
@@ -45,7 +52,7 @@ class Sources extends FinancialCommandForm
     protected function assertSite(): void
     {
         parent::assertSite();
-        abort_unless($this->siteFilter === '' || $this->siteFilter === $this->siteId, 409, 'Chọn sạp thao tác hoặc tất cả sạp để xác nhận nguồn tiền.');
+        abort_unless($this->siteFilter === '' || $this->siteFilter === $this->siteId, 409, 'Sạp của biên nhận không khớp bộ lọc đang chọn.');
     }
 
     protected function input(): array
@@ -75,6 +82,7 @@ class Sources extends FinancialCommandForm
 
         return view('livewire.cash-sessions.sources', ['rows' => new LengthAwarePaginator($page['data'], $page['meta']['total'], 20, $this->getPage(), ['path' => request()->url()]),
             'sites' => $sites, 'siteCodes' => $sites->pluck('code', 'id'), 'operatingSite' => $operatingSite, 'canConfirm' => $canConfirm,
+            'creationSites' => FormSiteSelection::sites($actor, ['cash.view', $this->operation()]),
             'givers' => $canConfirm ? User::query()->where('is_active', true)->whereHas('sites', fn ($q) => $q->whereKey($this->siteId))->orderBy('name')->get(['id', 'name']) : collect(),
         ])->layout('layouts::app');
     }

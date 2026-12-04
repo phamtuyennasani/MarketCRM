@@ -14,6 +14,7 @@ use App\Support\Clock\BusinessCalendar;
 use App\Support\Commands\RequestResultLookup;
 use App\Support\Errors\DomainError;
 use App\Support\Errors\RequestInProgress;
+use App\Support\Http\FormSiteSelection;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -62,8 +63,9 @@ class Form extends Component
                 $this->form['lines'][] = array_intersect_key($line, array_flip(['product_id', 'planned_qty', 'expected_date', 'optional_expected_cost', 'proposed_sale_price', 'notes']));
             }
         } else {
-            $selected = session('crm.site_id');
-            $this->siteId = is_string($selected) ? $selected : '';
+            $creationSites = FormSiteSelection::sites(auth()->user(), ['purchase-plans.manage', 'suppliers.view']);
+            abort_if($creationSites->isEmpty(), 403);
+            $this->siteId = FormSiteSelection::resolve($creationSites);
             $this->form = ['code' => 'DK-'.strtoupper(substr((string) Str::uuid(), -12)), 'supplier_id' => '', 'expected_date' => app(BusinessCalendar::class)->today(), 'notes' => '', 'lines' => []];
             if ($this->siteId !== '') {
                 $this->authorizeEditing();
@@ -172,6 +174,8 @@ class Form extends Component
     {
         $actor = auth()->user();
         $access = app(Access::class);
+        $creationSites = FormSiteSelection::sites($actor, ['purchase-plans.manage', 'suppliers.view']);
+        abort_if($this->siteId === '' && $creationSites->isEmpty(), 403);
         if ($this->siteId !== '') {
             if ($this->pending) {
                 app(PurchasingAccess::class)->planSite($actor, $this->siteId);
@@ -189,7 +193,7 @@ class Form extends Component
         $suppliers = $site && $access->allows($actor, 'suppliers.view', $site->id) ? Supplier::query()->where(fn ($query) => $query->where('is_active', true)->when(is_string($supplierId) && $supplierId !== '', fn ($query) => $query->orWhere('id', $supplierId)))->orderBy('name')->get(['id', 'code', 'name', 'is_active']) : collect();
         $products = $site ? Product::query()->where(fn ($query) => $query->where('is_active', true)->orWhereIn('id', $productIds))->orderBy('name')->get(['id', 'code', 'name', 'is_active']) : collect();
 
-        return view('livewire.purchasing.plans.form', ['selectedSite' => $site, 'suppliers' => $suppliers, 'products' => $products,
+        return view('livewire.purchasing.plans.form', ['selectedSite' => $site, 'creationSites' => $creationSites, 'suppliers' => $suppliers, 'products' => $products,
             'canViewCosts' => $site && $access->allows($actor, 'costs.view', $site->id),
             'canManageCosts' => $site && $access->allows($actor, 'costs.view', $site->id) && $access->allows($actor, 'costs.manage', $site->id)])->layout('layouts::app');
     }

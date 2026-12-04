@@ -12,7 +12,7 @@ final class CheckoutFieldsTest extends SalesTestCase
     public function test_stock_only_sales_form_does_not_offer_tendered_cash(): void
     {
         $this->stock();
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         $form = Livewire::test(Create::class)->assertSet('operatingMode', 'STOCK_ONLY')
             ->assertDontSeeHtml('dusk="sale-cash-input"')->assertDontSeeHtml('dusk="sale-amount-tendered"');
         $this->assertArrayNotHasKey('amount_tendered', $form->get('form'));

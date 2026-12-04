@@ -47,9 +47,9 @@ class LotCostsUiApiTest extends ValuationTestCase
     public function test_review_freezes_keys_without_writing_then_commit_uses_the_reviewed_values(): void
     {
         $this->stock(['2']);
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         $id = $this->lots[0]->id;
-        $component = Livewire::test(LotCosts::class)->set('prices.'.$id.'.unit_cost', '0')
+        $component = Livewire::test(LotCosts::class)->set('siteId', $this->site->id)->set('prices.'.$id.'.unit_cost', '0')
             ->set('prices.'.$id.'.reason', 'Nhà cung cấp tặng')->call('reviewPrices')->assertHasNoErrors()->assertSee('Kiểm tra lần cuối');
         $intent = $component->get('intents.'.$id);
         $this->assertNotEmpty($intent['request_key']);
@@ -59,39 +59,37 @@ class LotCostsUiApiTest extends ValuationTestCase
         $component->assertSet('intents', [])->assertSee('Đã lưu giá');
     }
 
-    public function test_lost_commit_response_replays_frozen_intent_even_after_site_context_changes(): void
+    public function test_lost_commit_response_replays_frozen_intent_at_its_reviewed_local_site(): void
     {
         $this->stock(['2']);
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         $id = $this->lots[0]->id;
-        $component = Livewire::test(LotCosts::class)->set('prices.'.$id.'.unit_cost', '12345')
+        $component = Livewire::test(LotCosts::class)->set('siteId', $this->site->id)->set('prices.'.$id.'.unit_cost', '12345')
             ->set('prices.'.$id.'.reason', 'Giá xác nhận')->call('reviewPrices');
         $intent = $component->get('intents.'.$id);
         app(PostLotCostVersion::class)->handle($this->actor, $id, $intent['request_key'], $intent['input']);
-        session(['crm.site_id' => Site::factory()->create()->id]);
         $component->call('savePrices')->assertSet('intents', [])->assertSee('Đã lưu giá');
         $this->assertDatabaseCount('lot_cost_versions', 1);
     }
 
-    public function test_uncommitted_intent_keeps_its_key_after_site_change_without_posting_at_a_different_site(): void
+    public function test_reviewed_intent_blocks_changing_the_local_site_filter_before_a_write(): void
     {
         $this->stock(['2']);
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         $id = $this->lots[0]->id;
-        $component = Livewire::test(LotCosts::class)->set('prices.'.$id.'.unit_cost', '12345')
+        $component = Livewire::test(LotCosts::class)->set('siteId', $this->site->id)->set('prices.'.$id.'.unit_cost', '12345')
             ->set('prices.'.$id.'.reason', 'Giá xác nhận')->call('reviewPrices');
         $intents = $component->get('intents');
-        session(['crm.site_id' => Site::factory()->create()->id]);
-        $component->call('savePrices')->assertSet('intents', $intents)->assertSee('Chưa có kết quả xác định');
+        $component->assertSet('intents', $intents)->set('siteId', Site::factory()->create()->id)->assertStatus(409);
         $this->assertDatabaseCount('lot_cost_versions', 0);
     }
 
     public function test_stale_lot_version_requires_explicit_refresh_without_overwriting_the_new_price(): void
     {
         $this->stock(['2']);
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         $id = $this->lots[0]->id;
-        $component = Livewire::test(LotCosts::class)->set('prices.'.$id.'.unit_cost', '10000')->set('prices.'.$id.'.reason', 'Giá đang nhập');
+        $component = Livewire::test(LotCosts::class)->set('siteId', $this->site->id)->set('prices.'.$id.'.unit_cost', '10000')->set('prices.'.$id.'.reason', 'Giá đang nhập');
         $this->postCost('12000');
         $component->set('status', 'ALL')->call('reviewPrices')->assertSet('intents', [])->assertSee('Lô đã thay đổi');
         $this->assertSame('12000.0000', LotCostVersion::query()->sole()->unit_cost);
@@ -103,7 +101,7 @@ class LotCostsUiApiTest extends ValuationTestCase
     {
         $this->stock(['2']);
         Storage::fake('local');
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         $component = Livewire::test(ReportPage::class, ['kind' => 'stock'])->call('prepareExport')->assertHasNoErrors();
         $this->assertDatabaseCount('report_exports', 0);
         $input = $component->get('exportInput');
@@ -121,7 +119,7 @@ class LotCostsUiApiTest extends ValuationTestCase
         app()->instance(Clock::class, new FrozenClock(new DateTimeImmutable('2026-12-02T10:01:00Z')));
         $this->postCost('12000', 'crm-price-v2');
         app()->instance(Clock::class, new FrozenClock(new DateTimeImmutable('2026-12-02T10:02:00Z')));
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         $component = Livewire::test(ReportPage::class, ['kind' => 'sales'])->assertSee('24.000')->assertSee('30.000');
         $component->set('costAsOf', '2026-12-02T16:59')->call('applyFilters')->assertHasNoErrors()->assertSee('Chưa đủ giá nhập')->assertSee('30.000');
         $component->set('costAsOf', '2026-12-02T17:00:30')->call('applyFilters')->assertHasNoErrors()->assertSee('20.000')->assertSee('30.000');
@@ -141,7 +139,7 @@ class LotCostsUiApiTest extends ValuationTestCase
         $this->getJson($url.'&from_date=2026-12-05&to_date=2026-12-04')->assertUnprocessable();
     }
 
-    public function test_deep_link_names_its_target_site_and_requires_matching_context_before_preparing_a_price(): void
+    public function test_deep_link_uses_its_local_site_filter_to_prepare_a_price_without_global_context(): void
     {
         $this->stock(['2']);
         $other = Site::factory()->create(['name' => 'Điểm cần nhập giá B']);
@@ -152,15 +150,15 @@ class LotCostsUiApiTest extends ValuationTestCase
         ]);
         app(PostOpeningBalance::class)->handle($this->actor, 'cost-deep-post', ['opening_balance_id' => $draft['document_id'], 'version' => 1]);
         $lot = Lot::query()->where('opening_balance_id', $draft['document_id'])->sole();
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         Livewire::test(LotCosts::class)->assertSee($this->lots[0]->lot_code)->assertSee('COST-DEEP-LOT')
             ->assertSeeHtml(route('crm.lot-costs.show', ['lot' => $lot->id, 'site_id' => $other->id]));
         $this->get(route('crm.lot-costs.show', $lot))->assertOk()->assertSee('COST-DEEP-LOT');
 
         Livewire::withQueryParams(['site_id' => $other->id])->test(LotCosts::class)
-            ->assertSee('Điểm cần nhập giá B')->assertSee('dusk="cost-site-mismatch"', false)->assertSee('COST-DEEP-LOT')
+            ->assertSee('Điểm cần nhập giá B')->assertDontSee('dusk="cost-site-required"', false)->assertSee('COST-DEEP-LOT')
             ->set('prices.'.$lot->id.'.unit_cost', '10000')->set('prices.'.$lot->id.'.reason', 'Giá xác nhận')
-            ->call('reviewPrices')->assertStatus(422);
+            ->call('reviewPrices')->assertHasNoErrors()->assertSet('intents.'.$lot->id.'.input.site_id', $other->id);
         $this->assertDatabaseCount('lot_cost_versions', 0);
     }
 }

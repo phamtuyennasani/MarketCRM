@@ -3,12 +3,15 @@
 <div class="min-w-0 w-full space-y-6" dusk="{{ $prefix }}-form" data-crm-dirty="true" data-command-source="{{ $this->getId() }}"
     x-data="{ unresolved: false }" x-on:crm-command-resolved.window="if ($event.detail.source === $el.dataset.commandSource) unresolved = false">
     <a href="{{ route('crm.transfers.show',$transferId) }}" wire:navigate wire:confirm="Rời nội dung chưa xác nhận? Nếu chưa rõ kết quả, hãy tra trước." class="crm-document-reference text-sm underline underline-offset-4">← {{ $entry['code'] }}</a>
-    <header class="crm-page-header"><div class="min-w-0 space-y-2"><p class="mb-2 text-sm text-zinc-500">{{ $entry['source_site']['name'] }} → {{ $entry['destination_site']['name'] }}</p><h1 class="text-2xl font-semibold">{{ $title }}</h1></div></header>
+    <header class="crm-page-header"><div class="min-w-0 space-y-2"><p class="mb-2 text-sm text-zinc-500">{{ $entry['source_site']['name'] }} → {{ $entry['destination_site']['name'] }}</p><h1 class="text-2xl font-semibold">{{ $title }}</h1>@if($siteId !== '')<p class="text-sm text-zinc-500">{{ $kind === 'WASTE' ? 'Sạp chịu trách nhiệm' : 'Ghi nhận tại sạp' }}: <strong class="font-medium">{{ $siteId === $entry['source_site_id'] ? $entry['source_site']['name'] : $entry['destination_site']['name'] }}</strong></p>@endif</div></header>
+    @if($siteId === '')
+        <p class="text-sm text-zinc-500">Chọn sạp chịu trách nhiệm về lượng mất hoặc hỏng đã xác minh trong chuyến này.</p>
+        <x-crm.command-site-picker :sites="$selectionSites" />
+    @else
     @include('livewire.shifts.messages')
     <div x-show="unresolved || $wire.pending" x-cloak role="status" class="crm-notice space-y-3" data-tone="warning"><p class="text-sm">Chưa xác định được kết quả. Nội dung, mã lần cân và mã yêu cầu được giữ nguyên.</p><div class="flex flex-wrap gap-3"><flux:button wire:click="lookupResult" wire:loading.attr="disabled" :dusk="$prefix.'-lookup'">Tra kết quả</flux:button><flux:button wire:click="retry" wire:loading.attr="disabled" :dusk="$prefix.'-retry'">Thử lại cùng nội dung</flux:button></div></div>
     @if(!$canWrite)<p role="alert" class="crm-notice text-sm" data-tone="warning">Hiện chưa đủ quyền hoặc điều kiện ghi mới. Vẫn có thể tra hoặc gửi lại yêu cầu đã xác nhận.</p>@endif
-    @if(!$siteMatches)<p role="alert" class="crm-notice text-sm" data-tone="warning">Chọn đúng điểm {{ $siteId===$entry['source_site_id'] ? $entry['source_site']['name'] : $entry['destination_site']['name'] }} trên thanh làm việc trước khi xác nhận.</p>@endif
-    <section class="crm-section flex flex-wrap items-center justify-between gap-4"><div><p class="text-sm text-zinc-500">Ca ghi nhận tại đầu đang thao tác</p><p class="mt-1">{{ $context['shift']['period']['label'] ?? 'Chưa có ca đang mở' }} · {{ ($context['shift']['status'] ?? null)==='OPEN' ? 'Đang mở' : 'Chưa thể ghi nhận' }}</p></div><flux:button wire:click="refreshSource" x-bind:disabled="unresolved || $wire.pending || {{ $canWrite ? 'false' : 'true' }}" :dusk="$prefix.'-refresh'">Đọc lại nguồn và ca</flux:button></section>
+    <section class="crm-section flex flex-wrap items-center justify-between gap-4"><div><p class="text-sm text-zinc-500">Ca ghi nhận tại {{ $siteId === $entry['source_site_id'] ? $entry['source_site']['name'] : $entry['destination_site']['name'] }}</p><p class="mt-1">{{ $context['shift']['period']['label'] ?? 'Chưa có ca đang mở' }} · {{ ($context['shift']['status'] ?? null)==='OPEN' ? 'Đang mở' : 'Chưa thể ghi nhận' }}</p></div><flux:button wire:click="refreshSource" x-bind:disabled="unresolved || $wire.pending || {{ $canWrite ? 'false' : 'true' }}" :dusk="$prefix.'-refresh'">Đọc lại nguồn và ca</flux:button></section>
     @if(!$expectedShiftId)<p role="alert" class="crm-notice text-sm" data-tone="warning">Đầu đang ghi sổ chưa có ca OPEN. Nội dung được giữ để tiếp tục sau khi điểm này sẵn sàng.</p>@endif
     <div class="crm-form-grid"><form wire:submit="viewPreview" class="space-y-5"><fieldset class="space-y-5" x-bind:disabled="unresolved || $wire.pending || {{ $canWrite ? 'false' : 'true' }}">
         @if($kind==='RECEIPT')
@@ -25,7 +28,7 @@
             <label class="flex items-start gap-3 text-sm"><input type="checkbox" wire:model="form.inspection_completed" dusk="transfer-receipt-inspection-completed" class="mt-1 rounded border-zinc-300"/><span>Tôi đã kiểm xong toàn bộ chuyến, kể cả các lô không nhận thêm trong lần cân này. Phần còn thiếu cần có mô tả ở ghi chú.</span></label>
             <flux:textarea wire:model="form.notes" label="Ghi chú lần nhận / căn cứ kiểm xong thiếu" rows="3" dusk="transfer-receipt-notes"/>
         @elseif($kind==='WASTE')
-            <p class="crm-notice text-sm leading-6" data-tone="warning">Chỉ dùng khi đã xác minh hàng mất hoặc hỏng thật trong vận chuyển. Hệ thống giảm TRANSIT, không trừ kho tại điểm lần nữa. Điểm chịu trách nhiệm là điểm đang chọn trên thanh làm việc.</p>
+            <p class="crm-notice text-sm leading-6" data-tone="warning">Chỉ dùng khi đã xác minh hàng mất hoặc hỏng thật trong vận chuyển. Hệ thống giảm TRANSIT, không trừ kho tại điểm lần nữa. Điểm chịu trách nhiệm: {{ $siteId === $entry['source_site_id'] ? $entry['source_site']['name'] : $entry['destination_site']['name'] }}.</p>
             <label class="block text-sm">Khai báo thiếu cần xử lý<select wire:model="form.discrepancy_id" required dusk="transit-waste-discrepancy" class="mt-2 block w-full rounded-md border border-zinc-300 bg-transparent p-2 dark:border-zinc-700"><option value="">Chọn phần thiếu có nguồn</option>@foreach($entry['discrepancies'] as $discrepancy)@if($discrepancy['type']==='SHORT' && $discrepancy['status']==='OPEN')<option value="{{ $discrepancy['id'] }}">Thiếu {{ $discrepancy['unresolved_qty'] }} kg · {{ $discrepancy['reason'] }}</option>@endif @endforeach</select></label>
             <flux:input wire:model="form.qty" label="Kg mất/hỏng đã xác minh" inputmode="decimal" required dusk="transit-waste-qty"/>
             <label class="block text-sm">Lý do hao hụt<select wire:model="form.reason_id" required dusk="transit-waste-reason" class="mt-2 block w-full rounded-md border border-zinc-300 bg-transparent p-2 dark:border-zinc-700"><option value="">Chọn lý do</option>@foreach($reasons as $reason)<option value="{{ $reason['id'] }}">{{ $reason['name'] }}</option>@endforeach</select></label>
@@ -38,7 +41,7 @@
             <p class="crm-notice text-sm leading-6">Kiểm đúng các lô đã chuẩn bị để chuyển. Xuất sẽ giảm SELLABLE tại nguồn và tăng TRANSIT của chuyến; điểm nhận chưa tăng tồn.</p>
             @foreach($entry['lines'] as $line)<div class="crm-section text-sm"><p class="font-medium">{{ $line['product']['name'] }} · {{ $line['lot']['lot_code'] }}</p><p class="mt-2 font-mono">{{ $line['planned_qty'] }} kg net</p></div>@endforeach
         @endif
-        <flux:button type="submit" variant="primary" :disabled="!$siteMatches" wire:loading.attr="disabled" :dusk="$prefix.'-preview'">{{ $needsReview ? 'Kiểm tra lại nội dung mới' : 'Kiểm tra trước khi xác nhận' }}</flux:button>
+        <flux:button type="submit" variant="primary" wire:loading.attr="disabled" :dusk="$prefix.'-preview'">{{ $needsReview ? 'Kiểm tra lại nội dung mới' : 'Kiểm tra trước khi xác nhận' }}</flux:button>
     </fieldset></form>
     <aside class="crm-preview-panel space-y-4" dusk="{{ $prefix }}-preview-panel"><h2 class="text-lg font-semibold">Kết quả cần xác nhận</h2>
         @if($preview)
@@ -56,4 +59,5 @@
             @if(!$needsReview)<flux:button variant="primary" wire:click="post" x-on:click="unresolved = true" x-show="!unresolved && !$wire.pending" wire:loading.attr="disabled" :dusk="$prefix.'-confirm'">{{ match($kind) {'DISPATCH'=>'Xác nhận xuất chuyển','RECEIPT'=>'Xác nhận lần nhận','INSPECTION'=>'Xác nhận đã kiểm xong',default=>'Xác nhận hao hụt vận chuyển'} }}</flux:button>@endif
         @else<p class="text-sm leading-6 text-zinc-500">Nhập nội dung rồi kiểm tra. Số cân, lượng ghi sổ và phần còn chờ sẽ hiển thị trước khi xác nhận.</p>@endif
     </aside></div>
+    @endif
 </div>

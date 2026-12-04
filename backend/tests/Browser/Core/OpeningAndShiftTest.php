@@ -61,40 +61,21 @@ class OpeningAndShiftTest extends DuskTestCase
             ->press('@login-button')->waitForLocation('/crm/dashboard')->waitFor('@dashboard-shell');
     }
 
-    private function chooseSite(Browser $browser, Site $site, bool $accept = true): void
+    private function chooseSite(Browser $browser, Site $site): void
     {
-        $this->ready($browser, 'site-switcher');
-        $browser->select('@site-select', $site->id)->assertSelected('@site-select', $site->id)
-            ->keys('@site-select', '{escape}', '{tab}');
-        $expected = json_encode($site->id, JSON_THROW_ON_ERROR);
-        $browser->waitUntil(<<<JS
-            window.Livewire.find(document.querySelector('[dusk="site-switcher"]').getAttribute('wire:id')).siteId === {$expected}
-            JS);
-        $this->ready($browser, 'site-switcher');
-        $browser->waitUntil(<<<'JS'
-            (() => {
-                const button = document.querySelector('[dusk="site-confirm"]');
-                if (!button || button.disabled || typeof button.__livewire_confirm !== 'function') return false;
-                const box = button.getBoundingClientRect();
-                return document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2) === button;
-            })()
-            JS);
-        if ($accept) {
-            $browser->waitForLivewire(fn (Browser $page) => $page->click('@site-confirm')->waitForDialog()->acceptDialog());
-        } else {
-            $browser->click('@site-confirm')->waitForDialog()->dismissDialog();
-        }
+        $this->ready($browser, 'opening-form');
+        $browser->waitForLivewire(fn (Browser $page) => $page->select('@opening-site', $site->id)->keys('@opening-site', '{escape}', '{tab}'))
+            ->assertSelected('@opening-site', $site->id)->assertMissing('@site-switcher');
     }
 
-    public function test_web03_zero_opening_gates_shift_and_cancelled_site_change_keeps_draft(): void
+    public function test_web03_zero_opening_gates_shift_and_uses_site_selected_for_the_document(): void
     {
         $site = Site::factory()->create(['code' => 'WEB-ZERO', 'name' => 'Điểm tồn bằng không']);
         $other = Site::factory()->create(['code' => 'WEB-OTHER']);
         $actor = $this->actor($site, $other);
 
-        $this->browse(function (Browser $browser) use ($actor, $site, $other): void {
+        $this->browse(function (Browser $browser) use ($actor, $site): void {
             $this->login($browser, $actor);
-            $this->chooseSite($browser, $site);
             $browser->visit('/crm/periods');
             $this->ready($browser, 'periods-index');
             $browser->waitForLivewire(fn (Browser $page) => $page->click('@period-create'));
@@ -113,16 +94,17 @@ class OpeningAndShiftTest extends DuskTestCase
             $this->ready($browser, 'shifts-index');
             $browser->waitForLivewire(fn (Browser $page) => $page->click('@shift-open'));
             $this->ready($browser, 'shift-form');
+            $browser->waitForLivewire(fn (Browser $page) => $page->select('@shift-site', $site->id)->keys('@shift-site', '{escape}', '{tab}'));
             $browser->waitForLivewire(fn (Browser $page) => $page->click('@shift-save'))
                 ->assertSee('tồn đầu');
             $this->assertDatabaseCount('shifts', 0);
 
             $browser->visit('/crm/opening-balances/create');
+            $this->chooseSite($browser, $site);
             $this->ready($browser, 'opening-form');
             $browser->type('@opening-code', 'WEB-ZERO-OPENING')->assertInputValue('@opening-code', 'WEB-ZERO-OPENING')
                 ->type('@opening-counted', '0.000')->assertInputValue('@opening-counted', '0.000');
-            $this->chooseSite($browser, $other, false);
-            $browser->assertInputValue('@opening-code', 'WEB-ZERO-OPENING')->assertInputValue('@opening-counted', '0.000');
+            $browser->assertMissing('@site-switcher');
             $browser->keys('@opening-confirm-count', '{space}')->assertChecked('@opening-confirm-count');
             $this->ready($browser, 'opening-form');
             $browser->click('@opening-save')->waitFor('@opening-show');
@@ -143,6 +125,7 @@ class OpeningAndShiftTest extends DuskTestCase
             $this->ready($browser, 'shifts-index');
             $browser->waitForLivewire(fn (Browser $page) => $page->click('@shift-open'));
             $this->ready($browser, 'shift-form');
+            $browser->waitForLivewire(fn (Browser $page) => $page->select('@shift-site', $site->id)->keys('@shift-site', '{escape}', '{tab}'));
             $browser->waitForLivewire(fn (Browser $page) => $page->click('@shift-save'));
             $browser->waitForLivewire(fn (Browser $page) => $page->click('@financial-command-confirm'))->assertSee('Đã mở ca');
             $this->assertDatabaseCount('shifts', 1);

@@ -1,7 +1,11 @@
 <div class="min-w-0 w-full space-y-6" dusk="compensation-form" data-crm-dirty="true" data-command-source="{{ $this->getId() }}" x-data="{ unresolved: false }" x-on:crm-command-resolved.window="if ($event.detail.source === $el.dataset.commandSource) unresolved = false">
     <a href="{{ isset($compensation) ? route('crm.transfers.compensations.show', [$transfer['id'], $compensation['id']]) : route('crm.transfers.show', $transfer['id']) }}" wire:navigate class="crm-document-reference text-sm underline">← {{ $compensation['code'] ?? $transfer['code'] }}</a>
     <header class="crm-page-header"><div class="min-w-0 space-y-2"><h1 class="text-2xl font-semibold">{{ match($kind) {'CREATE'=>'Lập hồ sơ đối soát nhận thừa', 'CONFIRM'=>'Xác nhận căn cứ tại điểm này', 'RESOLVE'=>'Kiểm tra toàn bộ chuỗi ghi kho', default=>'Hủy hồ sơ chưa ghi kho'} }}</h1>
-        <p class="text-sm text-zinc-500">{{ $transfer['source_site']['name'] }} → {{ $transfer['destination_site']['name'] }}</p></div></header>
+        <p class="text-sm text-zinc-500">{{ $transfer['source_site']['name'] }} → {{ $transfer['destination_site']['name'] }}</p>@if($siteId !== '')<p class="text-sm text-zinc-500">Thao tác tại sạp: <strong class="font-medium">{{ $sourceSide ? $transfer['source_site']['name'] : $transfer['destination_site']['name'] }}</strong></p>@endif</div></header>
+    @if($siteId === '')
+        <p class="text-sm text-zinc-500">{{ match($kind) {'CREATE'=>'Chọn sạp lập hồ sơ đối soát cho chuyến này.', 'CONFIRM'=>'Chọn sạp để xác nhận căn cứ tại đầu đó.', 'RESOLVE'=>'Chọn sạp thực hiện đối soát và ghi chuỗi chứng từ.', default=>'Chọn sạp thực hiện hủy hồ sơ chưa ghi kho.'} }}</p>
+        <x-crm.command-site-picker :sites="$selectionSites" />
+    @else
     @if($failure)
         <p role="alert" class="crm-notice text-sm text-red-700" dusk="compensation-failure" data-tone="danger">{{ $failure }}</p>
     @endif
@@ -11,8 +15,8 @@
     @if($errors->any())
         <ul role="alert" class="list-inside list-disc text-sm text-red-700">@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
     @endif
-    @if(!$siteMatches || !$canWrite)
-        <p class="crm-notice text-sm" data-tone="warning">Chọn đúng điểm thao tác và kiểm tra quyền/trạng thái hồ sơ. Nội dung đang nhập được giữ.</p>
+    @if(!$canWrite)
+        <p class="crm-notice text-sm" data-tone="warning">Kiểm tra quyền và trạng thái hồ sơ tại điểm này. Nội dung đang nhập được giữ.</p>
     @endif
     <flux:button wire:click="refreshSource" x-bind:disabled="unresolved || $wire.pending" dusk="compensation-refresh-source">Đọc lại căn cứ và ca</flux:button>
     <aside x-show="unresolved || $wire.pending" x-cloak role="status" class="crm-notice space-y-3" dusk="compensation-pending" data-tone="warning">
@@ -80,7 +84,7 @@
                     <p class="text-sm leading-6">Chỉ hủy hồ sơ chưa ghi kho. Chứng từ xuất, nhận, kiểm kê gốc và mọi xác nhận vẫn được giữ trong lịch sử.</p>
                     <flux:textarea wire:model="form.reason" label="Lý do hủy hồ sơ" required rows="4" dusk="compensation-reason"/>
                 @endif
-                <flux:button type="submit" variant="primary" :disabled="!$siteMatches" wire:loading.attr="disabled" dusk="compensation-review">Kiểm tra trước khi xác nhận</flux:button>
+                <flux:button type="submit" variant="primary" wire:loading.attr="disabled" dusk="compensation-review">Kiểm tra trước khi xác nhận</flux:button>
             </fieldset>
         </form>
         <aside class="crm-preview-panel space-y-4" dusk="compensation-preview">
@@ -109,4 +113,5 @@
             @endif
         </aside>
     </div>
+    @endif
 </div>

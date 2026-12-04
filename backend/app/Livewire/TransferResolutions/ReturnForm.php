@@ -125,7 +125,6 @@ class ReturnForm extends Component
         $this->resetValidation();
         try {
             $this->authorizeContext();
-            abort_unless(session('crm.site_id') === $this->siteId, 422, 'Chọn đúng điểm thao tác.');
             $context = app(TransferReturnQuery::class)->show(auth()->user(), $this->transferId, $this->resolutionId);
             if ($this->sourceVersion !== $context['transfer']['version'] || $this->resolutionVersion !== ($context['resolution']['version'] ?? null)) {
                 $this->needsReview = true;
@@ -176,13 +175,6 @@ class ReturnForm extends Component
     public function post(): void
     {
         abort_unless($this->confirmedInput !== [] && ! $this->needsReview, 422, 'Cần kiểm tra nội dung trước khi xác nhận.');
-        if (! $this->pending && session('crm.site_id') !== $this->siteId) {
-            $this->failure = 'Điểm làm việc đã thay đổi. Chọn lại điểm của thao tác rồi kiểm tra lại.';
-            $this->needsReview = true;
-            $this->resolvePending();
-
-            return;
-        }
         if (! $this->pending) {
             try {
                 $this->authorizeContext();
@@ -281,6 +273,6 @@ class ReturnForm extends Component
             : $context['resolution']['permissions'][strtolower($this->kind)];
 
         return view('livewire.transfer-resolutions.form', [...$context, 'kind' => $this->kind,
-            'canWrite' => $canWrite, 'siteMatches' => session('crm.site_id') === $this->siteId])->layout('layouts::app');
+            'canWrite' => $canWrite])->layout('layouts::app');
     }
 }

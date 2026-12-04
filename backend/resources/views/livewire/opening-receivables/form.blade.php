@@ -1,5 +1,9 @@
 <x-crm.financial-command class="min-w-0 w-full space-y-6" dusk="opening-receivable-form">
-    <header class="crm-page-header"><div class="min-w-0 space-y-2"><h1 class="text-2xl font-semibold">Nợ đầu · {{ $entry['code'] }} · {{ $entry['name'] }}</h1><p class="mt-2 text-sm text-zinc-500">Chỉ nhập số đã đối chiếu với sổ cũ tại điểm bán, kể cả khi nợ bằng 0.</p></div></header>
+    @if($siteId === '')
+        <h1 class="text-2xl font-semibold">Nợ đầu</h1>
+        <x-crm.command-site-picker :sites="$creationSites" />
+    @else
+    <header class="crm-page-header"><div class="min-w-0 space-y-2"><h1 class="text-2xl font-semibold">Nợ đầu · {{ $entry['code'] }} · {{ $entry['name'] }}</h1><p class="mt-2 text-sm text-zinc-500">{{ $site->code }} · {{ $site->name }}. Chỉ nhập số đã đối chiếu với sổ cũ tại sạp này, kể cả khi nợ bằng 0.</p></div></header>
     <flux:button class="crm-wrap-button" :href="route('crm.opening-receivables.index',['site_id'=>$siteId])" wire:navigate>Danh sách công nợ</flux:button>
     @include('livewire.payments.confirmation')
     @if($entry['opening'])
@@ -11,5 +15,6 @@
     @elseif(!$confirmedInput)
         <p class="text-sm">Mốc đối chiếu: {{ \Carbon\CarbonImmutable::parse($context['batch']['cutoff_at'])->setTimezone(config('crm.business_timezone'))->format('d/m/Y H:i:s') }}. Đợt {{ $context['batch']['id'] }}.</p>
         <form wire:submit="review" class="crm-section crm-form-width space-y-4"><flux:input wire:model="form.code" label="Mã phiếu nợ đầu" required maxlength="64"/><x-crm.money-input wire:model="form.opening_amount" label="Nợ đầu đã đối chiếu (đ)" inputmode="numeric" placeholder="Nhập 0 nếu đã xác nhận không nợ" required/><flux:textarea wire:model="form.source_note" label="Căn cứ từ sổ cũ" required maxlength="1000"/><div class="flex flex-wrap gap-3"><flux:button class="crm-wrap-button" type="submit" variant="primary">Kiểm tra nội dung</flux:button><flux:button class="crm-wrap-button" wire:click="refreshContext">Đọc lại mốc chuyển sổ</flux:button></div></form>
+    @endif
     @endif
 </x-crm.financial-command>

@@ -10,6 +10,7 @@ use App\Models\Permission;
 use App\Models\Role;
 use App\Models\Sale;
 use App\Models\Shift;
+use App\Models\Site;
 use App\Models\StockBalance;
 use App\Models\StockMovement;
 use App\Models\User;
@@ -173,7 +174,7 @@ class UiTest extends SalesTestCase
         $role->permissions()->sync(Permission::query()->where('code', 'sales.view')->pluck('id'));
         $reader->roles()->attach($role);
         $reader->sites()->attach($this->site);
-        $this->actingAs($reader, 'web')->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($reader, 'web');
         $this->get(route('crm.sales.show', $sale['document_id']))->assertOk()->assertDontSee($customer->id)->assertDontSee($customer->name)->assertSee('180.000 đ');
         $foreign = Sale::factory()->create();
         $this->get(route('crm.sales.show', $foreign->id))->assertForbidden();
@@ -183,16 +184,21 @@ class UiTest extends SalesTestCase
     {
         $this->stock();
         $this->actingAs($this->actor, 'web');
-        Livewire::test(Create::class)->assertSee('Chọn điểm làm việc')->assertDontSee('Xem phân bổ FIFO');
-        $this->withSession(['crm.site_id' => $this->site->id]);
-        $this->get(route('crm.sales.create'))->assertOk()->assertSee('data-crm-dirty="true"', false)->assertSee('wire:confirm=', false);
+        Livewire::test(Create::class)->assertSet('siteId', $this->site->id)->assertSee('Xem phân bổ FIFO');
+        $second = Site::factory()->create();
+        $this->actor->sites()->attach($second);
+        Livewire::test(Index::class)->assertViewHas('canCreate', true);
+        Livewire::test(Create::class)->assertSee('Chọn sạp cho thao tác này')->assertDontSee('Xem phân bổ FIFO');
+        $this->get(route('crm.sales.create', ['site_id' => $this->site->id]))->assertOk()->assertSee('data-crm-dirty="true"', false)->assertSee('wire:confirm=', false);
+        $this->get(route('crm.sales.create', ['site_id' => Site::factory()->create()->id]))->assertForbidden();
+        $this->get(route('crm.sales.create', ['site_id' => 'invalid-site']))->assertUnprocessable();
         Livewire::test(Index::class)->set('fromAt', '2026-02-30T17:00')->assertSet('fromAt', '2026-02-30T17:00')->assertViewHas('filterError', fn ($error) => $error !== '');
         $this->assertDatabaseCount('sales', 0);
     }
 
     private function openCart(): Testable
     {
-        $this->actingAs($this->actor, 'web')->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor, 'web');
 
         return Livewire::test(Create::class)->set('form.groups.0.product_id', $this->product->id)->set('form.groups.0.total_qty', '12')->set('form.groups.0.unit_price', '15000');
     }

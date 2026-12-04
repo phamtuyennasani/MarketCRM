@@ -19,16 +19,6 @@
 .crm-app .crm-sidebar-nav [data-current] svg { color: inherit; }
 .crm-app .crm-sidebar-nav [data-crm-navigation-pending] { outline: 1px solid var(--crm-accent); outline-offset: 1px; }
 .crm-app .crm-topbar { display: none; gap: 16px; min-height: 56px; padding-inline: var(--crm-space-page); background: var(--crm-surface); border-bottom: 1px solid var(--crm-line); }
-.crm-sidebar-context { flex-shrink: 0; padding-top: 16px; border-top: 1px solid var(--crm-line); }
-.crm-site-context { display: grid; gap: 8px; min-width: 0; }
-.crm-context-label { display: block; color: var(--crm-muted); font-size: 11px; font-weight: 500; }
-.crm-site-selection { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 8px; min-width: 0; }
-.crm-app .crm-site-selection select { width: 100%; min-width: 0; min-height: 44px; font-size: 13px; }
-.crm-app .crm-site-confirm { min-height: 44px; padding: 8px 12px; border: 1px solid var(--crm-line); border-radius: 9px; background: var(--crm-surface); color: var(--crm-accent); font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
-.crm-app .crm-site-confirm:disabled { opacity: 0.5; cursor: wait; }
-.crm-operating-context { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; font-size: 12px; }
-.crm-context-value { display: block; margin-top: 3px; line-height: 1.5; font-weight: 600; color: var(--crm-ink); }
-.crm-context-value a { color: var(--crm-accent); text-decoration: underline; text-underline-offset: 3px; }
 .crm-app .crm-main { min-width: 0; padding: var(--crm-space-page); }
 .crm-app :is(h1,h2,h3) { color: var(--crm-ink); text-wrap: pretty; }
 .crm-app :is(a,button,input,select,textarea,summary,ui-checkbox):focus-visible { outline: 2px solid var(--crm-accent); outline-offset: 3px; }
@@ -126,7 +116,6 @@
 @media (max-width: 639px) {
     .crm-app :is(input,select,textarea) { font-size: 16px; }
     .crm-app .crm-main { padding: 24px 16px; }
-    .crm-app .crm-site-confirm { min-height: 44px; }
     .crm-page-header { padding-bottom: 20px; }
     .crm-section,.crm-preview-panel { padding: 20px 16px; }
     .crm-filter-bar { padding: 16px; }

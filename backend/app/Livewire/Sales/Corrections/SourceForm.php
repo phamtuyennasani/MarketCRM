@@ -149,13 +149,6 @@ abstract class SourceForm extends Component
     {
         abort_unless($this->confirmedInput !== [] && $this->preview !== [], 422, 'Cần xem lại nội dung trước khi xác nhận.');
         abort_if($this->needsReview || $this->imagePending, 409, 'Cần xem lại nội dung hoặc xác định ảnh trước khi ghi.');
-        if (! $this->pending && session('crm.site_id') !== $this->siteId) {
-            $this->failure = 'Điểm làm việc đã thay đổi. Chọn đúng điểm bán gốc rồi kiểm tra lại trước khi xác nhận.';
-            $this->needsReview = true;
-            $this->resolvePending();
-
-            return;
-        }
         if (! $this->pending && $this->kind === 'PRICE') {
             $this->confirmedInput['confirmed_price_change'] = $this->confirmedPriceChange;
         }
@@ -215,7 +208,7 @@ abstract class SourceForm extends Component
 
     protected function assertSelectedSite(): void
     {
-        abort_unless(session('crm.site_id') === $this->siteId, 422, 'Chọn đúng điểm bán gốc trước khi xác nhận.');
+        abort_unless(app(SaleQuery::class)->show(auth()->user(), $this->saleId)['site_id'] === $this->siteId, 409, 'Sạp bán gốc không khớp nội dung đang xem.');
     }
 
     protected function operation(): string
@@ -240,7 +233,7 @@ abstract class SourceForm extends Component
         $entry = app(SaleQuery::class)->show(auth()->user(), $this->saleId);
 
         return view('livewire.sales.corrections.form', ['kind' => $this->kind, 'entry' => $entry,
-            'siteMatches' => session('crm.site_id') === $this->siteId,
+            'siteMatches' => $entry['site_id'] === $this->siteId,
             'reasons' => $this->kind === 'RETURN' && $entry['permissions']['wastage_create']
                 ? Reason::query()->where('type', 'WASTE')->where('is_active', true)->orderBy('name')->get(['id', 'code', 'name']) : collect(),
         ])->layout('layouts::app');

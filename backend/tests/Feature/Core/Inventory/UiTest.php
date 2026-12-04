@@ -34,7 +34,7 @@ class UiTest extends InventoryPostingTestCase
     {
         $site = Site::factory()->create();
         $actor = $this->manager([$site]);
-        $this->actingAs($actor, 'web')->withSession(['crm.site_id' => $site->id]);
+        $this->actingAs($actor, 'web');
         Livewire::test(Form::class)->call('zeroOpening')->set('form.count_confirmed', true)->call('save')->assertHasNoErrors()->assertRedirect();
         $draft = OpeningBalance::query()->sole();
         $this->assertSame('DRAFT', $draft->status);
@@ -87,8 +87,8 @@ class UiTest extends InventoryPostingTestCase
         $this->assertCount(1, $choices);
         $this->assertSame('LOT-VISIBLE', $choices[0]['lot_code']);
         $this->assertEqualsCanonicalizing(['id', 'lot_code', 'product'], array_keys($choices[0]));
-        $this->actingAs($actor, 'web')->withSession(['crm.site_id' => $destination->id]);
-        $component = Livewire::test(Form::class)->call('addLine')->set('form.lines.0.kind', 'shared')->assertSee('LOT-VISIBLE')->assertDontSee('LOT-HIDDEN');
+        $this->actingAs($actor, 'web');
+        $component = Livewire::withQueryParams(['site_id' => $destination->id])->test(Form::class)->call('addLine')->set('form.lines.0.kind', 'shared')->assertSee('LOT-VISIBLE')->assertDontSee('LOT-HIDDEN');
         $component->set('form.lines.0.lot_id', $choices[0]['id'])->set('form.lines.0.qty', '1.000')->set('form.counted_total_qty', '1.000')->set('form.count_confirmed', true)->call('save')->assertHasNoErrors()->assertRedirect();
         $draft = OpeningBalance::query()->where('site_id', $destination->id)->sole();
         $this->assertSame($choices[0]['id'], $draft->draft_lines[0]['lot_id']);
@@ -114,7 +114,7 @@ class UiTest extends InventoryPostingTestCase
         $draft = $this->draft($actor, $site, 'TD-STOCK', 'LOT-STOCK');
         app(PostOpeningBalance::class)->handle($actor, 'stock-post', ['opening_balance_id' => $draft->id, 'version' => 1]);
         $this->app->instance(Clock::class, new FrozenClock(new DateTimeImmutable('2026-12-02T10:02:00Z')));
-        $this->actingAs($actor, 'web')->withSession(['crm.site_id' => $site->id]);
+        $this->actingAs($actor, 'web');
         Livewire::test(StockIndex::class)->set('asOf', '2026-02-30T10:00:00')->assertSet('asOf', '2026-02-30T10:00:00')->assertSee('không');
         Livewire::test(StockIndex::class)->set('asOf', '2027-01-01T10:00:00')->assertSet('asOf', '2027-01-01T10:00:00')->assertSee('tương lai');
         Livewire::test(StockIndex::class)->set('asOf', '2026-12-02T17:00:00')->assertDontSee('LOT-STOCK');

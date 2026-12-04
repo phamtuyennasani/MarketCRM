@@ -16,7 +16,7 @@ class ReportPagePerformanceTest extends ValuationTestCase
     {
         $this->stock(['2']);
         $customer = Customer::factory()->create();
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         $capture = true;
         $optionQueries = [];
         DB::listen(function (QueryExecuted $query) use (&$capture, &$optionQueries): void {
@@ -44,7 +44,7 @@ class ReportPagePerformanceTest extends ValuationTestCase
     {
         $this->stock(['2']);
         $this->site->update(['is_active' => false]);
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         $component = Livewire::test(ReportPage::class, ['kind' => 'dashboard'])->assertHasNoErrors()
             ->assertSet('siteIds', [$this->site->id])
             ->assertViewHas('sites', fn (Collection $sites): bool => $sites->contains('id', $this->site->id))

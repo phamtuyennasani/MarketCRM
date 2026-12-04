@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Livewire\Cutovers;
 
 use App\Livewire\Payments\FinancialCommandForm;
+use App\Models\Site;
 use App\Modules\Identity\Access;
 use App\Modules\Payments\Cutover\Actions\ActivateCutover;
 use App\Modules\Payments\Cutover\Actions\FreezeLegacy;
@@ -13,6 +14,7 @@ use App\Modules\Payments\Cutover\Data\ActivateCutoverData;
 use App\Modules\Payments\Cutover\Data\FreezeLegacyData;
 use App\Modules\Payments\Cutover\Data\PrepareCutoverData;
 use App\Modules\Payments\Cutover\Queries\CutoverQuery;
+use App\Support\Http\FormSiteSelection;
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Validator;
@@ -36,7 +38,9 @@ class Form extends FinancialCommandForm
         $this->decision = $decision;
         $this->batchId = $batch;
         if ($decision === 'prepare') {
-            $this->siteId = request()->validate(['site_id' => ['nullable', 'uuid']])['site_id'] ?? session('crm.site_id') ?? '';
+            $sites = FormSiteSelection::sites(auth()->user(), ['payments.cutover.manage']);
+            abort_if($sites->isEmpty(), 403);
+            $this->siteId = FormSiteSelection::resolve($sites);
         } else {
             abort_if($batch === null, 404);
             $this->context = app(CutoverQuery::class)->show(auth()->user(), $batch);
@@ -53,6 +57,11 @@ class Form extends FinancialCommandForm
 
     protected function assertReadAccess(): void
     {
+        if ($this->siteId === '') {
+            abort_if(FormSiteSelection::sites(auth()->user(), ['payments.cutover.manage'])->isEmpty(), 403);
+
+            return;
+        }
         app(Access::class)->authorize(auth()->user(), 'payments.cutover.manage', $this->siteId);
     }
 
@@ -107,6 +116,7 @@ class Form extends FinancialCommandForm
         $this->assertReadAccess();
         $entry = $this->batchId === null ? null : app(CutoverQuery::class)->show(auth()->user(), $this->batchId);
 
-        return view('livewire.cutovers.form', ['entry' => $entry])->layout('layouts::app');
+        return view('livewire.cutovers.form', ['entry' => $entry, 'site' => $this->siteId === '' ? null : Site::query()->findOrFail($this->siteId),
+            'creationSites' => FormSiteSelection::sites(auth()->user(), ['payments.cutover.manage'])])->layout('layouts::app');
     }
 }

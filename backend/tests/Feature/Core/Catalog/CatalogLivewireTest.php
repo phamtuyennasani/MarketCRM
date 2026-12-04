@@ -36,13 +36,29 @@ class CatalogLivewireTest extends CatalogTestCase
         $site = Site::factory()->create();
         $actor = $this->actorWith(['customers.view', 'customers.create'], [$site]);
         $existing = Customer::factory()->create(['code' => 'KH-OLD', 'name' => 'Khách cũ', 'phone' => '0901234567', 'phone_normalized' => '0901234567']);
-        $this->actingAs($actor)->withSession(['crm.site_id' => $site->id]);
+        $this->actingAs($actor);
         $form = Livewire::test(CustomerForm::class)->set('data.code', 'KH-WEB')->set('data.name', 'Khách hồ sơ riêng')->set('data.phone', '+84 901 234 567')->call('save')
             ->assertHasErrors(['form'])->assertSet('duplicateWarning', true)->assertSee('Khách cũ');
         $this->assertSame(1, Customer::count());
         $form->call('confirmDuplicateAndSave')->assertHasNoErrors();
         $this->assertSame(2, Customer::where('phone_normalized', '0901234567')->count());
         $this->assertSame('Khách cũ', $existing->fresh()->name);
+    }
+
+    public function test_customer_creation_selects_a_local_authorized_site_before_editing(): void
+    {
+        $a = Site::factory()->create();
+        $b = Site::factory()->create();
+        $outside = Site::factory()->create();
+        $actor = $this->actorWith(['customers.view', 'customers.create'], [$a, $b]);
+        $this->actingAs($actor);
+        $this->get('/crm/customers')->assertOk()->assertSee('Tạo mới');
+        Livewire::test(CustomerForm::class)->assertSee('Chọn sạp cho thao tác này')->assertDontSee('dusk="catalog-save"', false);
+        $this->get('/crm/customers/create?site_id='.$outside->id)->assertForbidden();
+        Livewire::withQueryParams(['site_id' => $b->id])->test(CustomerForm::class)->assertSet('commandSiteId', $b->id)
+            ->set('data.code', 'LOCAL-CUSTOMER')->set('data.name', 'Khách chọn tại phiếu')->call('save')->assertHasNoErrors();
+        $this->assertSame($b->id, RequestResult::query()->where('operation', 'catalog.customers.save')->sole()->site_id);
+        $this->assertNull(session('crm.site_id'));
     }
 
     public function test_version_conflict_requires_rereading_before_save_and_preserves_input(): void
@@ -66,11 +82,11 @@ class CatalogLivewireTest extends CatalogTestCase
         $actor = $this->actorWith(['catalog.view', 'stock.market.view'], [$site]);
         $record = Product::factory()->create();
         $supplier = Supplier::factory()->create();
-        $this->actingAs($actor)->withSession(['crm.site_id' => $site->id]);
+        $this->actingAs($actor);
         $this->get('/crm/products/'.$record->id.'/edit')->assertForbidden();
         Livewire::test(ProductForm::class, ['id' => $record->id])->assertForbidden();
         $this->get('/crm/suppliers/'.$supplier->id)->assertForbidden();
-        $this->withSession(['crm.site_id' => $other->id])->get('/crm/products/'.$record->id.'?site_id='.$other->id)->assertForbidden();
+        $this->get('/crm/products/'.$record->id.'?site_id='.$other->id)->assertForbidden();
         $this->get('/crm/products/'.$record->id)->assertOk()->assertSee($record->name);
     }
 
@@ -117,7 +133,7 @@ class CatalogLivewireTest extends CatalogTestCase
         $actor = $this->actorWith(['catalog.view'], [$site]);
         Product::factory()->create(['name' => 'Rau tươi', 'category' => 'Rau', 'is_active' => true]);
         Product::factory()->create(['name' => 'Hàng cũ', 'category' => 'Khác', 'is_active' => false]);
-        $this->actingAs($actor)->withSession(['crm.site_id' => $site->id]);
+        $this->actingAs($actor);
         Livewire::test(ProductIndex::class)->set('search', 'Rau tươi')->assertSee('Rau tươi')->assertDontSee('Hàng cũ')->assertDontSee('Tạo mới')
             ->set('search', 'Không tồn tại')->assertSee('Không có danh mục phù hợp');
     }

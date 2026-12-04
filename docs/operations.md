@@ -174,7 +174,7 @@ Mở http://127.0.0.1:8000/login. API health tại /api/v1/health; response khô
 
 | Trang CRM | Hành vi/quyền hiện có |
 |---|---|
-| Bộ chọn điểm | Chỉ điểm active được phân công; ngữ cảnh session `crm.site_id`, mọi action kiểm lại scope |
+| Phạm vi sạp | Mặc định tổng các sạp trong quyền xem, bộ lọc riêng từng trang; lệnh ghi chọn sạp trong biểu mẫu hoặc dùng sạp của chứng từ, mọi action kiểm lại scope |
 | /crm/sites, /crm/users, /crm/roles | identity.manage; tạo/sửa theo version, vai trò và assignment; khóa user/giảm quyền thu hồi truy cập |
 | /crm/products, /crm/reasons | Tra cứu bằng catalog.view tại điểm; quản lý bằng catalog.manage toàn cục |
 | /crm/suppliers | suppliers.view tại điểm hoặc suppliers.manage toàn cục |

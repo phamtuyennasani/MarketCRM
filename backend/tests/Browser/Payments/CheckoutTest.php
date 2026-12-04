@@ -194,12 +194,7 @@ class CheckoutTest extends SalesBrowserTestCase
         $this->ready($browser, 'login-button');
         $browser->type('username', $this->actor->username)->assertInputValue('username', $this->actor->username)
             ->type('password', 'password')->assertInputValue('password', 'password')->click('@login-button')->waitForLocation('/crm/dashboard');
-        $this->ready($browser, 'site-switcher');
-        // SiteSwitcher::mount selects the actor's single assigned site. This
-        // fixture does not need to request a redundant change to that same site.
-        $browser->assertSelected('@site-select', $this->site->id);
-        $site = json_encode($this->site->id, JSON_THROW_ON_ERROR);
-        $browser->waitUntil("window.Livewire.find(document.querySelector('[dusk=\"site-switcher\"]').getAttribute('wire:id')).siteId === ".$site);
+        $this->ready($browser, 'dashboard-shell');
     }
 
     private function reviewCheckout(Browser $browser, string $amount, bool $wholesale = true, bool $valid = true): void

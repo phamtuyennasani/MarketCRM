@@ -59,7 +59,7 @@ class FinanceSurfacesTest extends OpeningTestCase
     {
         $this->frozen();
         $this->customer->update(['is_active' => false]);
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         $form = Livewire::test(Form::class, ['customer' => $this->customer->id])->assertSee('Nợ đầu')
             ->set('form.code', 'UI-ZERO')->set('form.opening_amount', '0')->set('form.source_note', '<script>old book</script>')
             ->call('review')->assertHasNoErrors()->assertSee('Kiểm tra trước khi ghi sổ')->assertSeeHtml('&lt;script&gt;old book&lt;/script&gt;');
@@ -69,14 +69,14 @@ class FinanceSurfacesTest extends OpeningTestCase
         $this->assertSame(1, ReceivableEntry::count());
     }
 
-    public function test_livewire_reviewed_site_cannot_be_silently_written_after_work_site_change(): void
+    public function test_livewire_reviewed_site_cannot_be_written_after_assignment_is_revoked(): void
     {
         $this->frozen();
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         $form = Livewire::test(Form::class, ['customer' => $this->customer->id])->set('form.code', 'UI-CHANGED')
             ->set('form.opening_amount', '100')->set('form.source_note', 'Đối chiếu sổ cũ')->call('review')->assertHasNoErrors();
-        session(['crm.site_id' => Site::factory()->create()->id]);
-        $form->call('post')->assertStatus(409);
+        $this->actor->sites()->detach($this->site);
+        $form->call('post')->assertForbidden();
         $this->assertSame(0, ReceivableEntry::count());
     }
 
@@ -84,7 +84,7 @@ class FinanceSurfacesTest extends OpeningTestCase
     {
         $giver = User::factory()->create();
         $giver->sites()->attach($this->site);
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         $form = Livewire::test(Sources::class)->set('form.code', 'CASH-UI')->set('form.confirmed_amount', '500000')
             ->set('form.giver_id', $giver->id)->set('form.evidence_note', '<img src=x onerror=alert(1)>')->call('review')->assertHasNoErrors();
         $this->assertSame(0, CashSource::count());
@@ -115,7 +115,7 @@ class FinanceSurfacesTest extends OpeningTestCase
     public function test_opening_source_and_cash_pages_recheck_live_permissions_on_each_request(): void
     {
         $this->frozen();
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         $this->get('/crm/customer-accounts')->assertOk()->assertSee('Chưa đối chiếu');
         $this->get('/crm/cash-sources')->assertOk();
         $this->get('/crm/cash-sessions')->assertOk();

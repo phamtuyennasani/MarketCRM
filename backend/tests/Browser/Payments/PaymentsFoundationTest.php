@@ -222,10 +222,7 @@ class PaymentsFoundationTest extends SalesBrowserTestCase
         $this->ready($browser, 'login-button');
         $browser->type('username', $actor->username)->assertInputValue('username', $actor->username)->type('password', 'password')->assertInputValue('password', 'password')
             ->click('@login-button')->waitForLocation('/crm/dashboard');
-        $this->ready($browser, 'site-switcher');
-        $browser->select('@site-select', $this->site->id)->keys('@site-select', '{escape}', '{tab}');
-        $site = json_encode($this->site->id, JSON_THROW_ON_ERROR);
-        $browser->waitUntil("window.Livewire.find(document.querySelector('[dusk=\"site-switcher\"]').getAttribute('wire:id')).siteId === ".$site);
+        $this->ready($browser, 'dashboard-shell');
     }
 
     private function openingPath(): string

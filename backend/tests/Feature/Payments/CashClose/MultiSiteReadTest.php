@@ -107,13 +107,12 @@ final class MultiSiteReadTest extends CashCloseApiTestCase
         $this->assertSame(1, $movements->index($other, [], $sites)['meta']['total']);
         $this->assertSame($before, $this->rowDigests());
 
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $siteA->id]);
+        $this->actingAs($this->actor);
         foreach ([[CountsIndex::class, $a['count']->code, $b['count']->code],
             [HandoversIndex::class, $a['handover']->code, $b['handover']->code],
             [MovementsIndex::class, $a['movement']->code, $b['movement']->code]] as [$component, $codeA, $codeB]) {
             Livewire::test($component)->assertSet('siteId', '')->assertSee($codeA)->assertSee($codeB)
                 ->set('siteId', $siteB->id)->assertSee($codeB)->assertDontSee($codeA);
-            $this->assertSame($siteA->id, session('crm.site_id'));
             Livewire::test($component)->set('siteId', $outside->id)->assertForbidden();
         }
         $this->actingAs($receiver);

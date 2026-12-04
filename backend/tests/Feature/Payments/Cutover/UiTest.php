@@ -23,7 +23,7 @@ final class UiTest extends CutoverApiTestCase
 {
     public function test_blocked_opening_context_cannot_be_reviewed_or_silently_fall_back_to_stock_only(): void
     {
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         $before = $this->adapterDigest();
         Livewire::test(ShiftIndex::class)->call('openForm')->call('review')->assertHasErrors('form.site_id')
             ->assertSet('confirmedInput', [])->assertSee('tồn đầu');
@@ -47,7 +47,7 @@ final class UiTest extends CutoverApiTestCase
     public function test_crm_actual_prepare_freeze_opening_zero_activate_and_positive_public_cash_open(): void
     {
         $this->stock();
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         $this->get('/crm/receivable-cutovers')->assertOk()->assertSee('Chuyển sổ tài chính');
         $prepare = Livewire::test(Form::class, ['decision' => 'prepare'])->set('form.code', 'UI-CUTOVER')
             ->set('form.source_note', 'Đã đối chiếu sổ tới lần chốt kho cuối.')->call('review')->assertSee('UI-CUTOVER')->call('post')
@@ -84,7 +84,7 @@ final class UiTest extends CutoverApiTestCase
     public function test_committed_prepare_response_loss_keeps_frozen_key_input_and_lookup_does_not_prepare_again(): void
     {
         $this->stock();
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         $form = Livewire::test(Form::class, ['decision' => 'prepare'])->set('form.code', 'LOST-PREPARE')
             ->set('form.source_note', 'Căn cứ đã xác nhận để chuẩn bị chuyển sổ.')->call('review');
         $input = $form->get('confirmedInput');
@@ -106,7 +106,7 @@ final class UiTest extends CutoverApiTestCase
     public function test_committed_cash_open_response_loss_preserves_nested_opening_and_lookup_without_reconsuming_zero_source(): void
     {
         $this->actualActivatedPeriod();
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         $form = Livewire::test(ShiftIndex::class)->call('openForm')->set('form.opening_amount', '0')->call('review')
             ->assertSee('Xác nhận đã kiểm đếm tiền đầu ca bằng 0.');
         $input = $form->get('confirmedInput');
@@ -133,7 +133,7 @@ final class UiTest extends CutoverApiTestCase
         $this->stock();
         $this->prepareCutover();
         $this->closeLegacy();
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         $form = Livewire::test(Form::class, ['decision' => 'freeze', 'batch' => $this->batch->id])->call('review');
         $this->freezeCutover('other-freeze');
         $before = $this->adapterDigest();
@@ -147,7 +147,7 @@ final class UiTest extends CutoverApiTestCase
         $period = $this->actualActivatedPeriod();
         $opened = app(OpenShift::class)->handle($this->actor, 'read-sidecar-open', ['site_id' => $this->site->id, 'business_period_id' => $period,
             'opening' => ['opening_amount' => '0', 'cash_source_ids' => []]]);
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         $this->get('/crm/receivable-cutovers/'.$this->batch->id)->assertOk()->assertSee('cutover-account-progress', false);
         $this->get('/crm/shifts/'.$opened['document_id'])->assertOk()->assertSee('shift-cash-session', false);
         $this->actor->roles()->sole()->permissions()->detach(Permission::query()->whereIn('code', ['customers.view', 'cash.view'])->pluck('id'));

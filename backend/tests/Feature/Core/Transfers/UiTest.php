@@ -11,6 +11,7 @@ use App\Livewire\Transfers\Show;
 use App\Livewire\Transfers\TransitWasteForm;
 use App\Models\Permission;
 use App\Models\Reason;
+use App\Models\Site;
 use App\Models\StockEvent;
 use App\Models\StockMovement;
 use App\Models\Transfer;
@@ -30,7 +31,7 @@ class UiTest extends TransferTestCase
         $this->transferStock();
         $this->web($this->site->id);
         $before = StockEvent::count();
-        $component = Livewire::test(Form::class)->set('form.destination_site_id', $this->destination->id)
+        $component = Livewire::test(Form::class, ['site_id' => $this->site->id])->set('form.destination_site_id', $this->destination->id)
             ->set('form.lines.0.lot_id', $this->lots[0]->id)->set('form.lines.0.qty', '12')->call('save')->assertHasNoErrors()
             ->assertSet('confirmedInput.lines.0.qty', '12')->assertSee('Xác nhận lưu nháp');
         $this->assertDatabaseCount('transfers', 0);
@@ -78,7 +79,7 @@ class UiTest extends TransferTestCase
         $this->assertSame(1, TransferReceipt::count());
         $short = TransferDiscrepancy::sole();
         $reason = Reason::factory()->create(['type' => 'WASTE']);
-        Livewire::test(TransitWasteForm::class, ['transfer' => $transfer->id])->set('form.discrepancy_id', $short->id)
+        Livewire::test(TransitWasteForm::class, ['transfer' => $transfer->id, 'site_id' => $this->destination->id])->set('form.discrepancy_id', $short->id)
             ->set('form.qty', '2')->set('form.reason_id', $reason->id)->call('viewPreview')->assertHasNoErrors()
             ->assertSet('preview.totals.total_qty', '2.000')->call('post')->assertRedirect();
         Livewire::test(\App\Livewire\Transfers\Discrepancies\Show::class, ['discrepancy' => $short->id])->assertSee('Đã có chứng từ xử lý')->assertSee('Hao hụt vận chuyển');
@@ -121,7 +122,7 @@ class UiTest extends TransferTestCase
         $this->assertSame(1, TransferReceipt::count());
     }
 
-    public function test_stale_preview_and_changed_site_preserve_user_input_and_require_review(): void
+    public function test_stale_preview_requires_review_and_the_reviewed_receipt_keeps_its_document_origin(): void
     {
         $this->transferStock();
         $transfer = $this->createTransfer();
@@ -134,8 +135,32 @@ class UiTest extends TransferTestCase
         $component->call('refreshSource')->assertSet('preview', [])->assertSet('form.lines.0.declared_qty', '18')->call('viewPreview')->assertHasNoErrors();
         $payload = $component->get('confirmedInput');
         session()->forget('crm.site_id');
-        $component->call('post')->assertSet('needsReview', true)->assertSet('confirmedInput', $payload)->assertSee('Điểm làm việc đã thay đổi');
-        $this->assertSame(1, TransferReceipt::count());
+        $component->call('post')->assertRedirect()->assertSet('confirmedInput', $payload)->assertSet('siteId', $this->destination->id);
+        $this->assertSame(2, TransferReceipt::count());
+    }
+
+    public function test_new_transfer_chooses_its_own_source_and_rejects_unassigned_sources(): void
+    {
+        $this->transferStock();
+        $this->web($this->site->id);
+        session()->put('crm.site_id', $this->destination->id);
+        Livewire::test(Form::class)->assertSet('siteId', '')->assertSee('dusk="command-site-picker"', false)
+            ->assertDontSee('dusk="transfer-lot-0"', false);
+        Livewire::test(Form::class, ['site_id' => $this->site->id])->assertSet('siteId', $this->site->id)->assertSee('SALE-LOT-1');
+        Livewire::test(Form::class, ['site_id' => Site::factory()->create()->id])->assertForbidden();
+        Livewire::test(Index::class)->assertViewHas('canCreate', true);
+        $this->assertSame($this->destination->id, session('crm.site_id'));
+    }
+
+    public function test_waste_responsibility_requires_a_local_endpoint_choice(): void
+    {
+        $this->transferStock();
+        $transfer = $this->createTransfer();
+        $this->dispatchTransfer($transfer);
+        $this->web($this->site->id);
+        Livewire::test(TransitWasteForm::class, ['transfer' => $transfer->id])->assertSet('siteId', '')
+            ->assertSee('dusk="command-site-picker"', false)->assertDontSee('dusk="transit-waste-qty"', false);
+        Livewire::test(TransitWasteForm::class, ['transfer' => $transfer->id, 'site_id' => Site::factory()->create()->id])->assertForbidden();
     }
 
     public function test_pending_form_cannot_refresh_or_change_frozen_request(): void

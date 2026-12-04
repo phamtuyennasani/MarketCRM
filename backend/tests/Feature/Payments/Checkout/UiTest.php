@@ -18,7 +18,6 @@ use App\Models\ReceivableEntry;
 use App\Models\RequestResult;
 use App\Models\Sale;
 use App\Models\SaleSettlementSnapshot;
-use App\Models\Site;
 use App\Models\User;
 use App\Modules\Payments\Actions\CollectDebt;
 use App\Modules\Payments\Actions\PreviewDebtCollection;
@@ -126,11 +125,9 @@ final class UiTest extends CheckoutApiTestCase
         }
     }
 
-    public function test_pending_work_site_switch_only_looks_up_old_key_and_keeps_404_input_without_writing(): void
+    public function test_pending_read_only_lookup_keeps_the_original_key_and_unresolved_input_without_writing(): void
     {
         $this->prepareCashCheckout();
-        $other = Site::factory()->create();
-        $this->actor->sites()->attach($other);
         $realAction = app(CollectDebt::class);
         $realLookup = app(RequestResultLookup::class);
         $action = new CollectionResponseProbe($realAction, 'BEFORE');
@@ -144,8 +141,7 @@ final class UiTest extends CheckoutApiTestCase
             $fields = $form->get('form');
             $before = $this->ledgerRows();
             $form->call('post')->assertSet('pending', true);
-            session(['crm.site_id' => $other->id]);
-            $form->call('post')->assertSet('pending', true)->assertSet('requestKey', $key)
+            $form->call('lookupResult')->assertSet('pending', true)->assertSet('requestKey', $key)
                 ->assertSet('confirmedInput', $input)->assertSet('form', $fields)->assertSee('Chưa có kết quả xác định');
             $this->assertSame(1, $action->calls);
             $this->assertSame([['operation' => CollectDebt::OPERATION, 'request_key' => $key, 'site_id' => $this->site->id]], $lookup->inputs);
@@ -210,7 +206,7 @@ final class UiTest extends CheckoutApiTestCase
     public function test_wholesale_selection_and_stale_sale_keep_cart_money_until_explicit_repreview(): void
     {
         $this->prepareCashCheckout();
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         $form = Livewire::test(SaleForm::class)->set('form.customer_id', $this->customer->id)
             ->assertSet('form.sale_kind', 'WHOLESALE')->set('form.groups.0.product_id', $this->product->id)
             ->set('form.groups.0.total_qty', '10')->set('form.groups.0.unit_price', '40000')->set('form.amount_tendered', '250000')
@@ -255,9 +251,9 @@ final class UiTest extends CheckoutApiTestCase
 
     private function reviewedCollection(string $amount = '500000', ?User $actor = null): Testable
     {
-        $this->actingAs($actor ?? $this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($actor ?? $this->actor);
 
-        return Livewire::test(CollectionForm::class)->set('form.customer_id', $this->customer->id)
+        return Livewire::withQueryParams(['site_id' => $this->site->id])->test(CollectionForm::class)->set('form.customer_id', $this->customer->id)
             ->set('form.amount_tendered', $amount)->call('review')->assertHasNoErrors();
     }
 

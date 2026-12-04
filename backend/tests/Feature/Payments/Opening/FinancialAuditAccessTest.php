@@ -16,7 +16,7 @@ class FinancialAuditAccessTest extends OpeningTestCase
         $this->frozen();
         $this->opening('987654321');
         $row = AuditLog::query()->where('operation', 'receivables.opening.post')->where('action', 'receivables.opening.posted')->sole();
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         $page = Livewire::test(AuditPage::class, ['audit' => $row->id])->assertSee('987654321');
         $this->revoke('payments.view');
         $page->call('$refresh')->assertSee('ngoài quyền xem')->assertDontSee('987654321');
@@ -34,7 +34,7 @@ class FinancialAuditAccessTest extends OpeningTestCase
         app(ConfirmCashSource::class)->handle($this->actor, 'audit-cash-source', ['site_id' => $this->site->id, 'code' => 'AUDIT-SOURCE',
             'confirmed_amount' => '7654321', 'giver_id' => $giver->id, 'receiver_id' => $this->actor->id, 'evidence_note' => 'Đã nhận nguồn tiền mặt']);
         $row = AuditLog::query()->where('operation', 'cash.sources.confirm')->where('action', 'cash.sources.confirm')->sole();
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         $this->revoke('payments.view');
         $page = Livewire::test(AuditPage::class, ['audit' => $row->id])->assertSee('7654321');
         $this->revoke('cash.view');

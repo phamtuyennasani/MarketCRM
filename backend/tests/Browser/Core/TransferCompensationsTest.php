@@ -133,7 +133,7 @@ class TransferCompensationsTest extends DuskTestCase
         $lot = $this->lot->fresh()->getRawOriginal();
         $this->browse(function (Browser $destinationBrowser, Browser $sourceBrowser): void {
             $case = $this->createInBrowser($destinationBrowser);
-            $this->loginAt($sourceBrowser, $this->sourceOperator, $this->source);
+            $this->loginAt($sourceBrowser, $this->sourceOperator);
             $this->confirmInBrowser($sourceBrowser, $case, 'Nguồn xác minh điều chỉnh thiếu1kg đã ghi do hàng gửi thêm thiếu chứng từ.');
             $this->confirmInBrowser($destinationBrowser, $case, 'Đích xác minh1kg cùng lô đang giữ riêng, chưa được ghi tăng tồn.');
             $events = StockEvent::count();
@@ -166,7 +166,7 @@ class TransferCompensationsTest extends DuskTestCase
     {
         $this->browse(function (Browser $destinationBrowser, Browser $sourceBrowser): void {
             $case = $this->createInBrowser($destinationBrowser);
-            $this->loginAt($sourceBrowser, $this->sourceOperator, $this->source);
+            $this->loginAt($sourceBrowser, $this->sourceOperator);
             $this->confirmInBrowser($sourceBrowser, $case, 'Nguồn xác minh đủ căn cứ bù điều chỉnh đã chốt.');
             $this->confirmInBrowser($destinationBrowser, $case, 'Đích xác minh đủ hàng nhận thừa cùng lô.');
             $count = app(BeginStockCount::class)->handle($this->administrator, 'web-comp-current-count', [
@@ -198,7 +198,7 @@ class TransferCompensationsTest extends DuskTestCase
     {
         $this->browse(function (Browser $destinationBrowser, Browser $sourceBrowser): void {
             $case = $this->createInBrowser($destinationBrowser);
-            $this->loginAt($sourceBrowser, $this->sourceOperator, $this->source);
+            $this->loginAt($sourceBrowser, $this->sourceOperator);
             $this->confirmInBrowser($sourceBrowser, $case, 'Nguồn xác minh căn cứ trước khi thay người phụ trách.');
             $oldConfirmation = TransferCompensationConfirmation::query()->where('endpoint', 'SOURCE')->sole();
             $this->confirmInBrowser($destinationBrowser, $case, 'Đích giữ nguyên xác nhận hàng nhận thừa.');
@@ -211,7 +211,7 @@ class TransferCompensationsTest extends DuskTestCase
             $this->assertSame(0, TransferCompensationPosting::count());
             $this->assertSame($events, StockEvent::count());
             $replacement = $this->operator($this->source, 'Nguồn xác minh thay thế');
-            $this->loginAt($sourceBrowser, $replacement, $this->source);
+            $this->loginAt($sourceBrowser, $replacement);
             $this->confirmInBrowser($sourceBrowser, $case, 'Người phụ trách mới kiểm tra lại đúng căn cứ tại nguồn.');
             $this->assertSame(3, TransferCompensationConfirmation::count());
             $this->applyInBrowser($destinationBrowser, $case);
@@ -268,7 +268,7 @@ class TransferCompensationsTest extends DuskTestCase
 
     private function createInBrowser(Browser $browser): TransferCompensation
     {
-        $this->loginAt($browser, $this->destinationOperator, $this->destination);
+        $this->loginAt($browser, $this->destinationOperator);
         $browser->visit('/crm/transfers/'.$this->transfer->id.'/compensations/create');
         $this->ready($browser, 'compensation-form');
         $browser->waitForLivewire(fn (Browser $page) => $page->select('@compensation-discrepancy', TransferDiscrepancy::query()->sole()->id)
@@ -318,24 +318,14 @@ class TransferCompensationsTest extends DuskTestCase
         $this->ready($browser, 'compensation-show');
     }
 
-    private function loginAt(Browser $browser, User $actor, Site $site): void
+    private function loginAt(Browser $browser, User $actor): void
     {
         $this->activateBrowser($browser);
         $browser->resize(1280, 900)->visit('/login');
         $this->ready($browser, 'login-button');
         $browser->type('username', $actor->username)->assertInputValue('username', $actor->username)->type('password', 'password')
             ->assertInputValue('password', 'password')->click('@login-button')->waitForLocation('/crm/dashboard');
-        $this->ready($browser, 'site-switcher');
-        $browser->select('@site-select', $site->id);
-        $this->exitNativeSelect($browser);
-        $id = json_encode($site->id, JSON_THROW_ON_ERROR);
-        $browser->waitUntil('window.Livewire.find(document.querySelector(\'[dusk="site-switcher"]\').getAttribute(\'wire:id\')).siteId === '.$id);
-        $browser->waitForNavigate(function (Browser $page): void {
-            $this->nativeClick($page, '@site-confirm');
-            $page->waitForDialog()->acceptDialog();
-        });
-        $this->ready($browser, 'site-switcher');
-        $browser->assertSelected('@site-select', $site->id);
+        $browser->assertMissing('@site-switcher');
     }
 
     private function ready(Browser $browser, string $dusk): void

@@ -86,7 +86,7 @@ class AuthorizedReadSitesTest extends StockCountTestCase
         [$b] = $this->sitesWithStock();
         $this->actor->sites()->detach(Site::query()->where('code', 'READ-C')->sole());
         $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
-        $page = Livewire::test(CountIndex::class)->set('siteFilter', $b->id)->call('prepareBegin')
+        $page = Livewire::test(CountIndex::class)->set('siteFilter', $b->id)->set('beginSiteId', $this->site->id)->call('prepareBegin')
             ->assertSet('siteId', $this->site->id)->assertSet('beginPrepared', true);
         $this->assertSame($this->site->id, $page->get('lastInput')['site_id']);
         $page->call('begin')->assertHasNoErrors()->assertRedirect();

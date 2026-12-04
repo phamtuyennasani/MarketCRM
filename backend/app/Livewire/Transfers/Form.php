@@ -12,6 +12,7 @@ use App\Modules\Transfers\Queries\TransferQuery;
 use App\Support\Commands\RequestResultLookup;
 use App\Support\Errors\DomainError;
 use App\Support\Errors\RequestInProgress;
+use App\Support\Http\FormSiteSelection;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
@@ -54,12 +55,15 @@ class Form extends Component
 
     public string $notice = '';
 
-    public function mount(?string $transfer = null): void
+    public function mount(?string $transfer = null, ?string $site_id = null): void
     {
         $entry = $transfer ? app(TransferQuery::class)->show(auth()->user(), $transfer) : null;
-        $this->siteId = $entry['source_site_id'] ?? session('crm.site_id') ?? '';
-        abort_if($this->siteId === '', 422, 'Chọn điểm gửi trước khi lập phiếu.');
-        app(TransferOperationCatalog::class)->source(auth()->user(), $this->siteId);
+        $creationSites = FormSiteSelection::sites(auth()->user(), ['transfers.view', 'transfers.create', 'stock.view']);
+        abort_if($entry === null && $creationSites->isEmpty(), 403);
+        $this->siteId = $entry['source_site_id'] ?? FormSiteSelection::resolve($creationSites, $site_id);
+        if ($this->siteId !== '') {
+            app(TransferOperationCatalog::class)->source(auth()->user(), $this->siteId);
+        }
         if ($entry !== null) {
             abort_unless($entry['status'] === 'DRAFT', 409, 'Chỉ sửa hoặc hủy phiếu chưa xuất.');
             $this->transferId = $entry['id'];
@@ -142,12 +146,6 @@ class Form extends Component
     public function post(): void
     {
         abort_if($this->confirmedInput === [] || $this->pendingOperation === '', 422, 'Cần kiểm tra nội dung trước khi ghi.');
-        if (! $this->pending && session('crm.site_id') !== $this->siteId) {
-            $this->failure = 'Điểm làm việc đã thay đổi. Chọn lại đúng điểm gửi trước khi xác nhận.';
-            $this->resolvePending();
-
-            return;
-        }
         $this->pending = true;
         $this->failure = '';
         try {
@@ -193,7 +191,8 @@ class Form extends Component
 
     private function assertSite(): void
     {
-        abort_unless(session('crm.site_id') === $this->siteId, 422, 'Chọn đúng điểm gửi trước khi xác nhận.');
+        abort_if($this->siteId === '', 422, 'Chọn điểm gửi cho phiếu này trước khi xác nhận.');
+        app(TransferOperationCatalog::class)->source(auth()->user(), $this->siteId);
     }
 
     private function existingTransferId(): string
@@ -229,12 +228,17 @@ class Form extends Component
     {
         $access = app(Access::class);
         $actor = auth()->user();
+        $creationSites = FormSiteSelection::sites($actor, ['transfers.view', 'transfers.create', 'stock.view']);
+        if ($this->siteId === '') {
+            abort_if($creationSites->isEmpty(), 403);
+
+            return view('livewire.transfers.form', ['creationSites' => $creationSites, 'canEdit' => false, 'options' => []])->layout('layouts::app');
+        }
         $access->authorize($actor, 'transfers.view', $this->siteId);
         $canEdit = $access->allows($actor, 'transfers.create', $this->siteId) && $access->allows($actor, 'stock.view', $this->siteId);
         $options = $canEdit ? app(TransferOperationCatalog::class)->source($actor, $this->siteId)
             : ['source_site' => Site::query()->findOrFail($this->siteId)->only(['id', 'code', 'name']), 'destinations' => [], 'lots' => []];
 
-        return view('livewire.transfers.form', ['options' => $options, 'canEdit' => $canEdit,
-            'siteMatches' => session('crm.site_id') === $this->siteId])->layout('layouts::app');
+        return view('livewire.transfers.form', ['options' => $options, 'canEdit' => $canEdit, 'creationSites' => $creationSites])->layout('layouts::app');
     }
 }

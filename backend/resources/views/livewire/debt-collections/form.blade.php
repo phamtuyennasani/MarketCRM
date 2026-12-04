@@ -1,4 +1,8 @@
 <x-crm.financial-command class="min-w-0 w-full space-y-6" dusk="debt-collection-form">
+    @if($siteId === '')
+        <h1 class="text-2xl font-semibold">Thu nợ riêng</h1>
+        <x-crm.command-site-picker :sites="$creationSites" />
+    @else
     <header class="crm-page-header"><div class="min-w-0 space-y-2"><h1 class="text-2xl font-semibold">Thu nợ · {{ $site->name }}</h1>
         <p class="mt-2 text-sm text-zinc-500">Thu vào nợ cộng dồn của khách tại điểm này. Tiền dư được trả lại khách.</p></div></header>
     <flux:button class="crm-wrap-button" :href="route('crm.payment-receipts.index',['site_id'=>$siteId])" wire:navigate>Phiếu thu tại điểm</flux:button>
@@ -33,4 +37,5 @@
         @endif
     @endif
     @include('livewire.payments.confirmation')
+    @endif
 </x-crm.financial-command>

@@ -47,22 +47,20 @@ class CostsReportsInboxTest extends SalesBrowserTestCase
         $event = NotificationEvent::query()->where('type', CostReminderSourceResolver::TYPE)->sole();
         app(DispatchNotificationEvent::class)->dispatch($event->id);
         $inbox = NotificationInbox::query()->where('event_id', $event->id)->where('user_id', $this->actor->id)->sole();
-        $this->browse(function (Browser $browser) use ($inbox, $emptySite): void {
+        $this->browse(function (Browser $browser) use ($inbox): void {
             $this->activateBrowser($browser);
             $browser->resize(1280, 900)->visit('/login');
             $this->ready($browser, 'login-button');
             $browser->type('username', $this->actor->username)->type('password', 'password')->press('@login-button')->waitForLocation('/crm/dashboard');
-            $this->selectWorkingSite($browser, $emptySite);
             $browser->visit('/crm/notifications')->waitFor('@notification-inbox')->assertSee('Lô chờ bổ sung giá nhập')
                 ->click('a[href="'.route('crm.notifications.show', $inbox->id).'"]')->waitFor('@notification-detail')->assertSee('Lô chờ bổ sung giá nhập')
                 ->clickLink('Mở chứng từ nguồn')->waitForLocation('/crm/lot-costs');
             $this->ready($browser, 'lot-costs');
-            $browser->assertPresent('@cost-site-mismatch')->assertSeeIn('@cost-site-mismatch', $this->site->code)
+            $browser->assertMissing('@cost-site-required')->assertSee($this->site->code)
                 ->assertQueryStringHas('site_id', $this->site->id)->screenshot('B11-cost-reminder-target-desktop');
-            $this->selectWorkingSite($browser, $this->site);
             $browser->visit('/crm/lot-costs?site_id='.$this->site->id);
             $this->ready($browser, 'lot-costs');
-            $browser->waitUntilMissing('@cost-site-mismatch')->assertMissing('@cost-site-mismatch');
+            $browser->assertMissing('@cost-site-required');
             $browser->waitForLivewire(fn (Browser $page) => $page->type('@cost-search', 'WEB-FIFO-A'))->waitForText('WEB-FIFO-A')
                 ->assertSee('Tồn 0.000 kg')->screenshot('B11-cost-entry-desktop')
                 ->type('@cost-price-0', '10000')->type('@cost-reason-0', 'Giá nhập nhà cung cấp xác nhận sau hai ngày')
@@ -173,16 +171,6 @@ class CostsReportsInboxTest extends SalesBrowserTestCase
             return rect.top >= 0 && rect.bottom <= innerHeight && rect.left >= 0
                 && rect.right <= document.documentElement.clientWidth + 1;
             JS)[0], 'Report metric or chart must be inside the actual viewport before it is checked or captured.');
-    }
-
-    private function selectWorkingSite(Browser $browser, Site $site): void
-    {
-        $this->ready($browser, 'site-switcher');
-        $browser->select('@site-select', $site->id)->assertSelected('@site-select', $site->id)->keys('@site-select', '{escape}', '{tab}');
-        $expected = json_encode($site->id, JSON_THROW_ON_ERROR);
-        $browser->waitUntil('window.Livewire.find(document.querySelector(\'[dusk="site-switcher"]\').getAttribute(\'wire:id\')).siteId === '.$expected);
-        $browser->waitForLivewire(fn (Browser $page) => $page->click('@site-confirm')->waitForDialog()->acceptDialog());
-        $browser->waitFor('@site-switcher')->assertSelected('@site-select', $site->id);
     }
 
     private function assertMetric(Browser $browser, string $label, string $value): void

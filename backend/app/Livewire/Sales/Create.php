@@ -17,6 +17,7 @@ use App\Modules\Sales\SalesAccess;
 use App\Support\Commands\RequestResultLookup;
 use App\Support\Errors\DomainError;
 use App\Support\Errors\RequestInProgress;
+use App\Support\Http\FormSiteSelection;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -80,8 +81,9 @@ class Create extends Component
 
     public function mount(): void
     {
-        $selected = session('crm.site_id');
-        $this->siteId = is_string($selected) ? $selected : '';
+        $creationSites = FormSiteSelection::sites(auth()->user(), ['sales.create']);
+        abort_if($creationSites->isEmpty(), 403);
+        $this->siteId = FormSiteSelection::resolve($creationSites);
         $this->requestKey = (string) Str::uuid();
         $this->form = ['sale_kind' => 'RETAIL', 'customer_id' => '', 'code' => '', 'notes' => '', 'groups' => []];
         if ($this->siteId !== '') {
@@ -141,9 +143,6 @@ class Create extends Component
         $this->guardEditing();
         $this->clearPreview();
         $this->submitCommand(function (): void {
-            if (session('crm.site_id') !== $this->siteId) {
-                throw new DomainError('WORK_SITE_CHANGED', 'Điểm làm việc đã đổi. Chọn lại đúng điểm trước khi xem và xác nhận đơn đang giữ.');
-            }
             $input = array_intersect_key($this->form, array_flip(['sale_kind', 'customer_id', 'code', 'notes', 'groups',
                 ...($this->moneyMode() ? ['amount_tendered'] : [])]));
             foreach (['customer_id', 'code'] as $field) {
@@ -165,17 +164,12 @@ class Create extends Component
     {
         abort_unless($this->preview !== [] && $this->confirmedInput !== [], 422, 'Cần xem phân bổ trước khi xác nhận bán.');
         abort_if($this->needsReview, 409, 'Cần xem lại phân bổ mới trước khi xác nhận.');
-        $wasPending = $this->pending;
         $this->pending = true;
         $this->failure = '';
         $this->resetValidation();
         try {
-            if (session('crm.site_id') !== $this->siteId && ! $wasPending) {
-                throw new DomainError('WORK_SITE_CHANGED', 'Điểm làm việc đã đổi. Nội dung vẫn được giữ; chọn lại đúng điểm trước khi xác nhận.');
-            }
-            $result = session('crm.site_id') === $this->siteId
-                ? app(PostSale::class)->handle(auth()->user(), $this->requestKey, $this->confirmedInput)
-                : app(RequestResultLookup::class)->handle(auth()->user(), ['operation' => 'sales.post', 'request_key' => $this->requestKey, 'site_id' => $this->siteId]);
+            abort_unless(($this->confirmedInput['site_id'] ?? null) === $this->siteId, 409, 'Sạp trong nội dung xác nhận không khớp đơn bán.');
+            $result = app(PostSale::class)->handle(auth()->user(), $this->requestKey, $this->confirmedInput);
             $this->redirectRoute('crm.sales.show', ['sale' => $result['document_id']], navigate: true);
         } catch (ValidationException $exception) {
             $this->resolvePending();
@@ -332,6 +326,8 @@ class Create extends Component
     {
         $actor = auth()->user();
         $access = app(Access::class);
+        $creationSites = FormSiteSelection::sites($actor, ['sales.create']);
+        abort_if($this->siteId === '' && $creationSites->isEmpty(), 403);
         $site = $this->siteId !== '' ? Site::query()->whereKey($this->siteId)->firstOrFail() : null;
         if ($site) {
             if ($this->moneyMode()) {
@@ -354,6 +350,6 @@ class Create extends Component
         $shift = $site ? Shift::query()->with('period')->where('site_id', $site->id)->whereIn('status', ['OPEN', 'COUNTING'])->first() : null;
 
         return view('livewire.sales.create', ['selectedSite' => $site, 'currentShift' => $shift, 'customers' => $customers, 'products' => $products,
-            'canViewCustomers' => $canViewCustomers, 'canCreateCustomers' => $canCreateCustomers, 'moneyMode' => $this->moneyMode()])->layout('layouts::app');
+            'creationSites' => $creationSites, 'canViewCustomers' => $canViewCustomers, 'canCreateCustomers' => $canCreateCustomers, 'moneyMode' => $this->moneyMode()])->layout('layouts::app');
     }
 }

@@ -9,6 +9,7 @@ use App\Modules\Catalog\SaveCatalogEntry;
 use App\Modules\Catalog\StoreProductImage;
 use App\Support\Errors\DomainError;
 use App\Support\Errors\RequestInProgress;
+use App\Support\Http\FormSiteSelection;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\UploadedFile;
@@ -49,11 +50,25 @@ abstract class CatalogForm extends CatalogComponent
     {
         $this->id = $id;
         $this->requestKey = (string) Str::uuid();
-        $this->loadEntry();
+        if ($this->requiresSiteSelection()) {
+            $sites = FormSiteSelection::sites($this->actor(), ['customers.create']);
+            abort_if($sites->isEmpty(), 403);
+            $this->commandSiteId = FormSiteSelection::resolve($sites) ?: null;
+        }
+        if (! $this->requiresSiteSelection()) {
+            $this->loadEntry();
+        }
+    }
+
+    private function requiresSiteSelection(): bool
+    {
+        return $this->id === null && $this->kind() === CatalogKind::Customers
+            && ! app(CatalogAccess::class)->canManage($this->actor(), $this->kind()) && $this->siteId() === null;
     }
 
     public function save(SaveCatalogEntry $save, StoreProductImage $images): void
     {
+        abort_if($this->requiresSiteSelection(), 422, 'Chọn sạp trước khi tạo khách hàng.');
         $this->resetErrorBag();
         $kind = $this->kind();
         $siteId = $this->siteId();
@@ -134,9 +149,15 @@ abstract class CatalogForm extends CatalogComponent
 
     public function render(): View
     {
-        app(CatalogAccess::class)->authorizeWrite($this->actor(), $this->kind(), $this->id === null, $this->siteId());
+        $waitingForSite = $this->requiresSiteSelection();
+        $creationSites = FormSiteSelection::sites($this->actor(), ['customers.create']);
+        if ($waitingForSite) {
+            abort_if($creationSites->isEmpty(), 403);
+        } else {
+            app(CatalogAccess::class)->authorizeWrite($this->actor(), $this->kind(), $this->id === null, $this->siteId());
+        }
 
-        return view('livewire.catalog.form', ['kind' => $this->kind()])
+        return view('livewire.catalog.form', ['kind' => $this->kind(), 'waitingForSite' => $waitingForSite, 'creationSites' => $creationSites])
             ->layout('layouts::app', ['title' => $this->kind()->label()]);
     }
 }

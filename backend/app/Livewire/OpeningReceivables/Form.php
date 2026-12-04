@@ -3,10 +3,12 @@
 namespace App\Livewire\OpeningReceivables;
 
 use App\Livewire\Payments\FinancialCommandForm;
+use App\Models\Site;
 use App\Modules\Identity\Access;
 use App\Modules\Receivables\Actions\PostOpeningReceivable;
 use App\Modules\Receivables\Queries\CustomerAccountQuery;
 use App\Modules\Receivables\ReceivableData;
+use App\Support\Http\FormSiteSelection;
 use Illuminate\Contracts\View\View;
 use Livewire\Attributes\Locked;
 
@@ -21,16 +23,21 @@ class Form extends FinancialCommandForm
 
     public function mount(string $customer): void
     {
-        $this->siteId = request()->validate(['site_id' => ['nullable', 'uuid']])['site_id'] ?? session('crm.site_id') ?? '';
+        $sites = app(Access::class)->siteAccess(auth()->user(), activeOnly: false)->sitesWith(['payments.view']);
+        abort_if($sites->isEmpty(), 403);
+        $this->siteId = FormSiteSelection::resolve($sites);
         $this->customerId = $customer;
         $this->assertReadAccess();
-        $this->refreshContext();
+        if ($this->siteId !== '') {
+            $this->refreshContext();
+        }
         $this->form = ['code' => '', 'opening_amount' => '', 'source_note' => ''];
     }
 
     public function refreshContext(): void
     {
         $this->assertReadAccess();
+        $this->assertSite();
         abort_if($this->pending, 409, 'Tra kết quả đang chờ trước khi đọc mốc mới.');
         $this->context = app(CustomerAccountQuery::class)->customer(auth()->user(), $this->customerId, $this->siteId);
         $this->confirmedInput = [];
@@ -59,10 +66,13 @@ class Form extends FinancialCommandForm
     public function render(): View
     {
         $this->assertReadAccess();
-        $entry = app(CustomerAccountQuery::class)->customer(auth()->user(), $this->customerId, $this->siteId);
+        $entry = $this->siteId === '' ? null : app(CustomerAccountQuery::class)->customer(auth()->user(), $this->customerId, $this->siteId);
+        $site = $this->siteId === '' ? null : Site::query()->findOrFail($this->siteId);
 
         return view('livewire.opening-receivables.form', ['entry' => $entry,
-            'canPost' => $entry['initialization_status'] === 'NOT_INITIALIZED'
+            'site' => $site,
+            'creationSites' => app(Access::class)->siteAccess(auth()->user(), activeOnly: false)->sitesWith(['payments.view']),
+            'canPost' => $site?->is_active && $entry['initialization_status'] === 'NOT_INITIALIZED'
                 && in_array($entry['batch']['state'] ?? '', ['LEGACY_FROZEN', 'ACTIVE'], true)
                 && app(Access::class)->allows(auth()->user(), 'receivables.initialize', $this->siteId)])->layout('layouts::app');
     }

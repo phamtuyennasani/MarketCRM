@@ -4,8 +4,8 @@
         <h1 class="text-2xl font-semibold">Bổ sung giá nhập</h1>
         <p class="mt-2 max-w-3xl text-sm text-zinc-500">Giá áp dụng cho toàn bộ lô tại các điểm bán, kể cả phần đã bán và điều chuyển. Mỗi lô được lưu độc lập. Giá 0 là đã biết giá; để trống để bỏ qua.</p>
     </div></header>
-    @if($site && !$contextMatches)
-        <p role="status" class="crm-notice" data-tone="warning" dusk="cost-site-mismatch">Danh sách này thuộc điểm {{ $site->code }} · {{ $site->name }}. Chọn đúng điểm làm việc ở thanh trên trước khi nhập giá; nội dung đã chuẩn bị được giữ theo điểm ban đầu.</p>
+    @if(!$canEnterCosts)
+        <p role="status" class="crm-notice" data-tone="warning" dusk="cost-site-required">Chọn một sạp trong bộ lọc để nhập giá. Danh sách mặc định tổng hợp các sạp được cấp quyền.</p>
     @endif
     <div class="crm-filter-bar">
         <x-crm.site-filter :sites="$sites" wire:model.live="siteId" :disabled="$intents !== []" />
@@ -66,12 +66,12 @@
                             </td>
                             <td class="crm-numeric font-mono">{{ \App\Support\Display\MoneyFormatter::format($row['unit_cost'] ?? null, $row['cost_status']==='PENDING' ? 'Chưa có giá' : 'Trong phạm vi quyền xem') }}</td>
                             <td class="min-w-40">
-                                @if($row['can_manage'] && $contextMatches)
+                                @if($row['can_manage'] && $canEnterCosts)
                                     <x-crm.money-input precision="4" aria-label="Giá nhập {{ $row['lot_code'] }}" dusk="cost-price-{{ $loop->index }}" wire:model="prices.{{ $row['id'] }}.unit_cost" @disabled(isset($intents[$row['id']])) />
                                 @endif
                             </td>
                             <td class="min-w-64">
-                                @if($row['can_manage'] && $contextMatches)
+                                @if($row['can_manage'] && $canEnterCosts)
                                     <input aria-label="Lý do {{ $row['lot_code'] }}" dusk="cost-reason-{{ $loop->index }}" wire:model="prices.{{ $row['id'] }}.reason" maxlength="500" @disabled(isset($intents[$row['id']])) class="w-full rounded-md border border-zinc-300 bg-transparent px-3 py-2 dark:border-zinc-700" />
                                 @endif
                             </td>
@@ -81,10 +81,10 @@
                     @endforelse
                 </tbody>
             </x-crm.table>
-        <div class="crm-form-actions"><p class="text-sm text-zinc-500">{{ $contextMatches ? 'Kiểm tra giá và lý do từng dòng trước khi lưu.' : 'Để nhập giá, lọc theo sạp đang thao tác.' }}</p><div class="flex flex-wrap gap-3"><flux:button type="button" wire:click="refreshVersions" wire:loading.attr="disabled">Đọc lại phiên bản lô</flux:button>
+        <div class="crm-form-actions"><p class="text-sm text-zinc-500">{{ $canEnterCosts ? 'Kiểm tra giá và lý do từng dòng trước khi lưu.' : 'Để nhập giá, chọn một sạp trong bộ lọc.' }}</p><div class="flex flex-wrap gap-3"><flux:button type="button" wire:click="refreshVersions" wire:loading.attr="disabled">Đọc lại phiên bản lô</flux:button>
             @if($intents)
                 <flux:button type="button" wire:click="savePrices" variant="primary" wire:loading.attr="disabled" dusk="cost-save">Xác nhận lưu giá từng lô</flux:button>
-            @elseif($contextMatches)
+            @elseif($canEnterCosts)
                 <flux:button type="submit" variant="primary" wire:loading.attr="disabled" dusk="cost-review">Kiểm tra các dòng nhập giá</flux:button>
             @endif
         </div></div>

@@ -1,0 +1,188 @@
+{
+  "scope": "CRM aggregate reads and local document site selection",
+  "date": "2026-12-04",
+  "environment": {
+    "php": "8.4",
+    "test_mysql": "9.6.0",
+    "test_port": 13316,
+    "native_fk": true,
+    "browser": "Chrome Headless Shell 153.0.8010.52"
+  },
+  "build": "PASS (optional fontaine warning)",
+  "pint": "PASS",
+  "phpstan": {
+    "result": "PASS",
+    "errors": 0
+  },
+  "blade_parse": {
+    "core_views": 9,
+    "finance_transfer_views": 15,
+    "result": "PASS"
+  },
+  "latest_result_by_test_id": {
+    "core": {
+      "unique_tests": 544,
+      "statuses": {
+        "PASSED": 544
+      },
+      "all_passed": true
+    },
+    "transfers": {
+      "unique_tests": 150,
+      "statuses": {
+        "PASSED": 150
+      },
+      "all_passed": true
+    },
+    "finance_reporting": {
+      "unique_tests": 82,
+      "statuses": {
+        "PASSED": 82
+      },
+      "all_passed": true
+    },
+    "browser": {
+      "unique_tests": 40,
+      "statuses": {
+        "PASSED": 40
+      },
+      "all_passed": true
+    }
+  },
+  "runs": [
+    {
+      "label": "read-browser",
+      "junit_file": "backend/storage/logs/b14-no-global-read-browser-20261204-junit.xml",
+      "junit_sha256": "69e17f8a4b3ab9c03557c6a044e5c7210441a2766ab19cfa4af75e5b8804c272",
+      "tests": 8,
+      "assertions": 98,
+      "errors": 3,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 112.252141,
+      "initial_nonpassing_tests": [
+        "Tests\\Browser\\Core\\B03Test::test_web02_manager_creates_edits_deactivates_and_rereads_product_on_desktop_and_tablet",
+        "Tests\\Browser\\Core\\B03Test::test_web02_staff_confirms_duplicate_phone_and_creates_a_separate_customer_without_merging",
+        "Tests\\Browser\\Core\\OpeningAndShiftTest::test_web03_zero_opening_gates_shift_and_uses_site_selected_for_the_document"
+      ]
+    },
+    {
+      "label": "core-feature",
+      "junit_file": "backend/storage/logs/b14-no-global-core-feature-20261204-junit.xml",
+      "junit_sha256": "d069434547d9a9fed388a308029cb18547472af61d39af935ecf1ff2e8094039",
+      "tests": 543,
+      "assertions": 6083,
+      "errors": 7,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 436.609068,
+      "initial_nonpassing_tests": [
+        "Tests\\Feature\\Core\\Catalog\\CatalogLivewireTest::test_web02_product_form_creates_real_record_then_edit_deactivates_and_detail_rereads_it",
+        "Tests\\Feature\\Core\\Catalog\\CatalogLivewireTest::test_web02_customer_duplicate_confirmation_keeps_two_independent_profiles",
+        "Tests\\Feature\\Core\\Catalog\\CatalogLivewireTest::test_customer_creation_selects_a_local_authorized_site_before_editing",
+        "Tests\\Feature\\Core\\Catalog\\CatalogLivewireTest::test_version_conflict_requires_rereading_before_save_and_preserves_input",
+        "Tests\\Feature\\Core\\Catalog\\CatalogLivewireTest::test_public_save_action_rechecks_permission_after_the_form_was_already_opened",
+        "Tests\\Feature\\Core\\Catalog\\CatalogLivewireTest::test_product_image_upload_from_livewire_persists_private_image_and_product_reference",
+        "Tests\\Feature\\Core\\Catalog\\CatalogReadSitesTest::test_scoped_catalog_reader_can_load_private_product_image_without_operating_site_session"
+      ]
+    },
+    {
+      "label": "core-final-feature",
+      "junit_file": "backend/storage/logs/b14-no-global-core-final-feature-20261204-junit.xml",
+      "junit_sha256": "11248d3253a6c456afb0c7f7f7fa23e6ab2e3259ae50581152ff72afda5c71df",
+      "tests": 94,
+      "assertions": 793,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 90.760836,
+      "initial_nonpassing_tests": []
+    },
+    {
+      "label": "transfer-feature",
+      "junit_file": "backend/storage/logs/b14-no-global-transfer-feature-20261204-junit.xml",
+      "junit_sha256": "2b3391b12313c7be0821329b6595a69887d4725c65fe6e17306462a540ffcd64",
+      "tests": 150,
+      "assertions": 2598,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 807.469844,
+      "initial_nonpassing_tests": []
+    },
+    {
+      "label": "finance-focused-feature",
+      "junit_file": "backend/storage/logs/b14-no-global-finance-focused-feature-20261204-junit.xml",
+      "junit_sha256": "3d4c82dc42b4fa1e57f60cc710717055704c99aa635ce3f70ca73a3a41a1372e",
+      "tests": 82,
+      "assertions": 1194,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 215.917142,
+      "initial_nonpassing_tests": []
+    },
+    {
+      "label": "command-browser",
+      "junit_file": "backend/storage/logs/b14-no-global-command-browser-20261204-junit.xml",
+      "junit_sha256": "654261e08ec4ac69d7e9f8aa3a8ef53489298d2ca20a0aa20de34bc888844b61",
+      "tests": 13,
+      "assertions": 481,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 259.660209,
+      "initial_nonpassing_tests": []
+    },
+    {
+      "label": "final-browser",
+      "junit_file": "backend/storage/logs/b14-no-global-final-browser-20261204-junit.xml",
+      "junit_sha256": "a36971519e8d0266489b1ac689718c52a8b18cdb19d04651c2e7bd3c38178d7a",
+      "tests": 27,
+      "assertions": 765,
+      "errors": 0,
+      "failures": 1,
+      "skipped": 0,
+      "seconds": 323.290078,
+      "initial_nonpassing_tests": [
+        "Tests\\Browser\\Payments\\CutoverAndCashOpeningTest::test_actual_prepare_freeze_zero_and_positive_opening_activate_and_public_cash_open"
+      ]
+    },
+    {
+      "label": "cash-open-final-browser",
+      "junit_file": "backend/storage/logs/b14-no-global-cash-open-final-browser-20261204-junit.xml",
+      "junit_sha256": "e95bfeca299b62cb7447942e185dd671e2ab9df5c089f67b0d2a77b8e1a16bdf",
+      "tests": 2,
+      "assertions": 61,
+      "errors": 1,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 46.596109,
+      "initial_nonpassing_tests": [
+        "Tests\\Browser\\Payments\\CutoverAndCashOpeningTest::test_actual_prepare_freeze_zero_and_positive_opening_activate_and_public_cash_open"
+      ]
+    },
+    {
+      "label": "cash-open-verified-browser",
+      "junit_file": "backend/storage/logs/b14-no-global-cash-open-verified-browser-20261204-junit.xml",
+      "junit_sha256": "717c304ced1828ac2b5cfe1a0fb2ac1ecc9f6ad85fa697d96694a92284b0e23a",
+      "tests": 1,
+      "assertions": 58,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "seconds": 36.705021,
+      "initial_nonpassing_tests": []
+    }
+  ],
+  "source_database": "No schema or business data writes; only source sessions differ from previous backup. Latest source canonical matches verified backup.",
+  "extended_finance_run": {
+    "scope": "Broader Payments and Core Reporting suite",
+    "status": "PARTIAL_ONLY",
+    "completed_tests": 550,
+    "completed_statuses": {
+      "PASSED": 550
+    },
+    "note": "Stopped after focused changed-form/filter checks completed; no claim that the broader suite passed in full."
+  }
+}

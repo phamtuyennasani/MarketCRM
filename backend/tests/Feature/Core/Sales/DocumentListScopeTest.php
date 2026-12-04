@@ -51,7 +51,7 @@ class DocumentListScopeTest extends SalesTestCase
         // The URL is a read filter even when the command context points elsewhere.
         $this->get(route('crm.sales.index', ['site_id' => $other->id]))->assertOk()->assertSee($historical->code)->assertDontSee($local->code);
         $this->withSession(['crm.site_id' => null]);
-        Livewire::test(SalesIndex::class)->assertSee($local->code)->assertSee($historical->code)->assertViewHas('canCreate', false);
+        Livewire::test(SalesIndex::class)->assertSee($local->code)->assertSee($historical->code)->assertViewHas('canCreate', true);
     }
 
     public function test_sales_use_one_global_order_and_page_across_sites_and_reset_page_on_local_filter(): void

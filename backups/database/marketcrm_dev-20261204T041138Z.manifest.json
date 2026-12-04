@@ -2,15 +2,14 @@
     "status": "PASS",
     "scope": "SQL_ONLY_DATABASE_BACKUP_AND_ISOLATED_RESTORE",
     "database": "marketcrm_dev",
-    "created_at_utc": "20261204T035743Z",
+    "created_at_utc": "20261204T041138Z",
     "server_version": "8.4.13",
     "schema_profile": "full",
     "schema_model": "single",
     "source_host": "localhost",
     "source_port": 3306,
-    "reason": "Header context removed; source cache/session fingerprints changed since previous backup; UI work does not write application business data.",
+    "reason": "Removed global CRM site selection; source session fingerprint changed since previous backup; UI tests use isolated databases and do not write source business data.",
     "changed_tables_since_previous": [
-        "cache",
         "sessions"
     ],
     "native_foreign_keys": null,
@@ -20,7 +19,7 @@
     "migrations": 29,
     "source_unchanged_during_snapshot": true,
     "source_unchanged_during_restore_verification": true,
-    "canonical_sha256": "b6843136a0dce85aac0b0f35a3b863765411c8b1370ba8d1468eeadd1f596f8b",
+    "canonical_sha256": "58ae3a128a5291ede277d412c0878303b058bb88a0202c0fbb1d911d554b8de0",
     "canonical_method": "typed-base64-columns-sort-row-sha256-v1",
     "restored_canonical_identical": true,
     "integrity": {
@@ -29,9 +28,9 @@
         "orphans": 0,
         "check_violations": 0
     },
-    "sql_file": "marketcrm_dev-20261204T035743Z.sql",
-    "sql_bytes": 468224,
-    "sql_sha256": "e42e55e336d08a82be82751f43016c99dae9e9b74d80d5b4707840e62d7ffcf1",
+    "sql_file": "marketcrm_dev-20261204T041138Z.sql",
+    "sql_bytes": 468376,
+    "sql_sha256": "969e7de52f6ac985ed08adea3dd7bb75fe9712145af3f7ec04c43aa313e2a78e",
     "temporary_credentials_removed": true,
     "owned_verification_database_removed": true,
     "sql_scope": {
@@ -500,7 +499,7 @@
         "sessions": {
             "row_count": 1,
             "schema_sha256": "8d5029e6b50d46288c0ff9cc825d9ada9ced7225177555c6b8db360bad466e0d",
-            "rows_sha256": "95939841cd672d8d0882e120328fcb0a5a97d4bfb1e8a3c9063139d107523a7f",
+            "rows_sha256": "1174c03fe55f89d8cf143623c3eea28f76048be92258cda7657f2ed5ba4237a6",
             "engine": "InnoDB"
         },
         "settlement_correction_account_effects": {

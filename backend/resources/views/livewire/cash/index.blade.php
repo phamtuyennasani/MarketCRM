@@ -1,5 +1,5 @@
 <div class="min-w-0 w-full space-y-6" dusk="cash-workflow-index">
-    <header class="crm-page-header"><div class="min-w-0 space-y-2"><h1 class="text-2xl font-semibold">{{ $heading }}</h1><p class="text-sm text-zinc-500">Chứng từ và trạng thái hiện tại tại các sạp thuộc quyền đọc của bạn. Bộ lọc này không thay đổi sạp thao tác.</p></div></header>
+    <header class="crm-page-header"><div class="min-w-0 space-y-2"><h1 class="text-2xl font-semibold">{{ $heading }}</h1><p class="text-sm text-zinc-500">Chứng từ và trạng thái hiện tại tại các sạp thuộc quyền đọc của bạn. Dùng bộ lọc để xem riêng từng sạp.</p></div></header>
     <div class="crm-filter-bar"><x-crm.site-filter :sites="$sites" wire:model.live="siteId" />
     <flux:select wire:model.live="status" label="Trạng thái" class="max-w-sm"><option value="">Tất cả</option>
     @foreach(match($kind) {'counts'=>['DRAFT','SUBMITTED','APPROVED','POSTED','CANCELLED'],'handovers'=>['DRAFT','SENT'],default=>['PENDING_CONFIRMATION','POSTED','CANCELLED']} as $value)

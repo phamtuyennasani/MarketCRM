@@ -37,7 +37,7 @@ class QuantityPresentationTest extends RefundsApiTestCase
             $this->assertStringNotContainsString($private, json_encode($preview->json(), JSON_THROW_ON_ERROR));
         }
         $this->assertSame($before, $this->httpDigests());
-        $this->actingAs($this->actor, 'web')->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor, 'web');
         $form = Livewire::test(ReviewForm::class, ['resolution' => $resolution->id])->assertSee('Còn có thể nhận trả 4.875 kg');
         foreach (['confirmed_remaining_paid_amount', 'confirmed_remaining_unpaid_amount', 'confirmed_paid_amount', 'confirmed_unpaid_amount',
             'refund_amount', 'debt_cancel_amount', 'reason', 'evidence_note'] as $field) {
@@ -66,7 +66,7 @@ class QuantityPresentationTest extends RefundsApiTestCase
         $this->getJson('/api/v1/return-financial-resolutions/'.$second->id)->assertOk()->assertJsonPath('data.quantities', $secondQuantities);
         $this->assertCommandResultSame($manifest, $first->fresh()->approval_manifest);
         $this->assertSame($before, $this->httpDigests());
-        $this->actingAs($this->actor, 'web')->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor, 'web');
         $page = $this->get('/crm/return-financial-resolutions/'.$first->id)->assertOk()->assertSee('Khối lượng tại thời điểm duyệt');
         $node = $this->node($page->getContent(), 'return-resolution-quantity-sale_remaining_returnable_qty');
         $this->assertSame('5.000 kg', trim($node->textContent));
@@ -90,7 +90,7 @@ class QuantityPresentationTest extends RefundsApiTestCase
         $obligation = RefundObligation::query()->whereKey($result['refund_obligation_id'])->firstOrFail();
         $intent = $this->createIntent($obligation);
         $payout = app(PostRefundPayout::class)->handle($payer, 'quantity-actor-payout', $this->confirmationInput($intent));
-        $this->actingAs($creator, 'web')->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($creator, 'web');
         $before = $this->rowDigests();
         $resolutionPage = $this->get('/crm/return-financial-resolutions/'.$resolution->id)->assertOk()->getContent();
         $this->assertStringContainsString($creator->name, $this->node($resolutionPage, 'resolution-creator')->textContent);

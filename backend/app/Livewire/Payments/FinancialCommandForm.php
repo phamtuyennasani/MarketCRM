@@ -49,12 +49,21 @@ abstract class FinancialCommandForm extends Component
 
     protected function assertReadAccess(): void
     {
-        app(Access::class)->authorize(auth()->user(), str_starts_with($this->operation(), 'cash.') ? 'cash.view' : 'payments.view', $this->siteId);
+        $permission = str_starts_with($this->operation(), 'cash.') ? 'cash.view' : 'payments.view';
+        if ($this->siteId === '') {
+            abort_if(app(Access::class)->siteAccess(auth()->user(), activeOnly: false)->sitesWith([$permission])->isEmpty(), 403);
+
+            return;
+        }
+        app(Access::class)->authorize(auth()->user(), $permission, $this->siteId);
     }
 
     protected function assertSite(): void
     {
-        abort_unless(session('crm.site_id') === $this->siteId, 409, 'Điểm làm việc đã đổi. Chọn lại đúng điểm trước khi xác nhận.');
+        abort_if($this->siteId === '', 422, 'Chọn sạp tại biểu mẫu trước khi xác nhận.');
+        $this->assertReadAccess();
+        abort_if(isset($this->confirmedInput['site_id']) && $this->confirmedInput['site_id'] !== $this->siteId,
+            409, 'Sạp của nội dung đã kiểm tra không khớp biểu mẫu.');
     }
 
     public function updated(string $property): void
@@ -92,16 +101,12 @@ abstract class FinancialCommandForm extends Component
         abort_if($this->confirmedInput === [] || $this->requestKey === '', 422, 'Kiểm tra nội dung trước khi xác nhận.');
         $this->failure = '';
         $this->resetValidation();
-        if (! $this->pending) {
-            $this->assertSite();
-        }
+        $this->assertSite();
         $this->pending = true;
         try {
-            // A changed work site may look up the original result, never resubmit
-            // a write against the previous site without restoring its context.
-            $this->result = session('crm.site_id') === $this->siteId
-                ? $this->execute($this->requestKey, $this->confirmedInput)
-                : app(RequestResultLookup::class)->handle(auth()->user(), ['operation' => $this->operation(), 'request_key' => $this->requestKey, 'site_id' => $this->siteId]);
+            // The locked resource/form site and immutable reviewed payload own
+            // every retry; the action rechecks current rights and idempotency.
+            $this->result = $this->execute($this->requestKey, $this->confirmedInput);
             $this->pending = false;
             $this->confirmedInput = [];
         } catch (ValidationException $e) {
@@ -126,7 +131,7 @@ abstract class FinancialCommandForm extends Component
         }
     }
 
-    /** Always read-only, including after a work-site change or lost response. */
+    /** Always read-only, including after a lost response. */
     public function lookupResult(): void
     {
         $this->assertReadAccess();

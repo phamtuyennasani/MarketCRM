@@ -59,7 +59,7 @@ class QueryTest extends RefundsApiTestCase
         $this->assertSame('250000', $current['settlement']['original']['amount_tendered']);
         $this->assertSame('60000', app(RefundQuery::class)->resolution($this->actor, $resolution->id)['obligation']['paid_amount']);
         $this->assertSame($before, $this->rowDigests());
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         $this->get('/crm/sales/'.$sale->id)->assertOk()->assertSee('Đã hoàn một phần')
             ->assertSee(route('crm.return-financial-resolutions.show', $resolution->id));
     }
@@ -78,7 +78,7 @@ class QueryTest extends RefundsApiTestCase
         $this->assertSame('PENDING_REVIEW', $entry['financial_resolutions']['VOID|'.$void['document_id']]['effective_financial_status']);
         $this->assertSame(['source_received_qty' => '10.000', 'sale_received_qty' => '10.000', 'sale_remaining_returnable_qty' => '0.000'],
             app(RefundQuery::class)->resolution($this->actor, $void['financial_resolution_id'])['quantities']);
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         $this->get('/crm/sale-corrections/'.$void['document_id'].'/financial-resolution/create')->assertOk()->assertSee('Nguồn đã có hồ sơ tài chính');
         $this->assertSame($before, $this->rowDigests());
     }

@@ -12,6 +12,7 @@ use App\Models\AuditLog;
 use App\Models\Permission;
 use App\Models\Reason;
 use App\Models\RequestResult;
+use App\Models\Site;
 use App\Models\StockEvent;
 use App\Models\Transfer;
 use App\Models\TransferCompensation;
@@ -28,6 +29,18 @@ use RuntimeException;
 
 class UiTest extends TransferCompensationTestCase
 {
+    public function test_multi_endpoint_actor_selects_a_local_site_and_cannot_use_an_unrelated_site(): void
+    {
+        $transfer = $this->compensationFixture();
+        $this->web($this->destination->id, $this->actor);
+        Livewire::test(Form::class, ['transfer' => $transfer->id])->assertSet('siteId', '')
+            ->assertSee('dusk="command-site-picker"', false)->assertDontSee('dusk="compensation-qty-input"', false);
+        Livewire::test(Form::class, ['transfer' => $transfer->id, 'site_id' => $this->destination->id])->assertSet('siteId', $this->destination->id)
+            ->assertSee('dusk="compensation-qty-input"', false);
+        Livewire::test(Form::class, ['transfer' => $transfer->id, 'site_id' => Site::factory()->create()->id])->assertForbidden();
+        $this->assertSame($this->destination->id, session('crm.site_id'));
+    }
+
     public function test_crm_two_actors_create_confirm_review_and_apply_the_chain_with_links_to_each_posting(): void
     {
         $transfer = $this->compensationFixture();

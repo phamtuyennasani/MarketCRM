@@ -28,12 +28,12 @@ Component bổ sung khi có consumer thực. Không đưa logic đọc dữ li�
 
 Giữ tên trường, wire binding/action/key, Alpine events, dirty/pending marker, route, Dusk selector. `scripts/ui/check-bindings.py` đối chiếu các hook source với baseline; kết quả này không thay cho test nghiệp vụ. Nếu cần đổi hook, phải có phân tích consumer, lý do và test riêng.
 
-Sạp thao tác điều khiển lệnh ghi; bộ lọc Sạp chỉ giới hạn dữ liệu xem. Preview stale/pending không được gộp thành trạng thái tải chung. Xác nhận phải cho thấy sạp, ca và tổng kg/tiền đang ghi. Chứng từ thành công có mã và đường dẫn; lỗi chưa rõ kết quả giữ request key/payload.
+CRM mặc định xem tổng các sạp trong quyền; bộ lọc Sạp giới hạn dữ liệu tại từng trang. Không có bộ chọn sạp chung trên header/sidebar. Lệnh ghi chọn sạp trong biểu mẫu hoặc lấy từ chứng từ nguồn. Preview stale/pending không được gộp thành trạng thái tải chung. Xác nhận phải cho thấy sạp, ca và tổng kg/tiền đang ghi. Chứng từ thành công có mã và đường dẫn; lỗi chưa rõ kết quả giữ request key/payload.
 
 | Thuật ngữ hiển thị | Ý nghĩa giữ nguyên |
 |---|---|
-| Sạp thao tác | Site context của lệnh ghi, chỉ đổi sau xác nhận ở header |
-| Sạp trong bộ lọc | Phạm vi dữ liệu đọc, không đổi sạp thao tác |
+| Sạp của chứng từ | Ngữ cảnh cục bộ của lệnh ghi, giữ cùng nội dung đã kiểm tra/request key khi đang chờ kết quả |
+| Sạp trong bộ lọc | Phạm vi dữ liệu đọc tại trang; không đổi ngữ cảnh chứng từ đang xử lý |
 | Điểm / ca tại điểm | Nhãn nghiệp vụ hiện hành của site và shift; giữ trong chứng từ và menu |
 | Kỳ ca toàn chợ | Business period chung; khác ca đang mở ở từng điểm |
 | Kho và tiền / Chỉ kho | Operating mode hiện hành, không suy từ quyền xem báo cáo |

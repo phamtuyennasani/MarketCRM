@@ -2,7 +2,6 @@
 
 namespace Tests\Feature\Core\Purchasing;
 
-use App\Livewire\Context\SiteSwitcher;
 use App\Livewire\Purchasing\Plans\Form;
 use App\Livewire\Purchasing\Plans\Index;
 use App\Livewire\Purchasing\Plans\Show;
@@ -56,7 +55,7 @@ class PlansUiTest extends TestCase
     public function test_create_uses_friendly_catalog_names_decimal_strings_and_per_line_dates_without_stock(): void
     {
         $actor = $this->actor();
-        $this->actingAs($actor, 'web')->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($actor, 'web');
         $component = Livewire::test(Form::class)->assertSee('Điểm nhận chính')->assertSee($this->supplier->name)->assertSee($this->product->name);
         $component->set('form.code', 'DK-UI')->set('form.supplier_id', $this->supplier->id)->set('form.expected_date', '2026-12-03')
             ->set('form.lines.0.product_id', $this->product->id)->set('form.lines.0.planned_qty', '100.125')->set('form.lines.0.expected_date', '2026-12-04')
@@ -79,7 +78,7 @@ class PlansUiTest extends TestCase
         $this->draft($actor);
         $other = Site::factory()->create(['name' => 'Điểm ngoài quyền']);
         $otherPlan = PurchasePlan::factory()->create(['site_id' => $other->id, 'code' => 'DK-SECRET']);
-        $this->actingAs($actor, 'web')->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($actor, 'web');
         Livewire::test(Index::class)->assertSee('DK-SOURCE')->assertDontSee('DK-SECRET')->set('search', 'không-có')->assertDontSee('DK-SOURCE');
         Livewire::test(Index::class)->set('expectedFrom', '2026-12-05')->set('expectedTo', '2026-12-01')->assertSet('expectedTo', '2026-12-01')->assertViewHas('filterError', fn ($message) => $message !== '');
         $this->get(route('crm.purchase-plans.show', $otherPlan->id))->assertForbidden();
@@ -91,11 +90,9 @@ class PlansUiTest extends TestCase
         $second = Site::factory()->create();
         $actor->sites()->attach($second);
         $this->actingAs($actor, 'web');
-        Livewire::test(Index::class)->assertSee('Tất cả sạp')->assertViewHas('canCreate', false);
-        Livewire::test(Form::class)->assertSee('Chọn điểm làm việc')->assertDontSee('Lưu nháp và xem lại');
-        $this->withSession(['crm.site_id' => $this->site->id]);
-        Livewire::test(SiteSwitcher::class)->assertSee('wire:confirm=', false);
-        $this->get(route('crm.purchase-plans.create'))->assertOk()->assertSee('data-crm-dirty="true"', false)->assertSee('Điểm nhận chính');
+        Livewire::test(Index::class)->assertSee('Tất cả sạp')->assertViewHas('canCreate', true);
+        Livewire::test(Form::class)->assertSee('Chọn sạp cho thao tác này')->assertDontSee('Lưu nháp và xem lại');
+        $this->get(route('crm.purchase-plans.create', ['site_id' => $this->site->id]))->assertOk()->assertSee('data-crm-dirty="true"', false)->assertSee('Điểm nhận chính');
     }
 
     public function test_send_has_separate_confirmation_and_sent_detail_is_read_only_without_stock_writes(): void
@@ -118,7 +115,7 @@ class PlansUiTest extends TestCase
         $plan = $this->draft($manager, ['optional_expected_cost' => '12345.6789']);
         app(PurchasePlanCommands::class)->send($manager, $plan->id, 'send-staff', ['site_id' => $this->site->id, 'version' => 1]);
         $staff = $this->actor(['goods-receipts.view', 'goods-receipts.create']);
-        $this->actingAs($staff, 'web')->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($staff, 'web');
         $this->get(route('crm.purchase-plans.show', $plan->id))->assertOk()->assertSee($this->product->name)->assertDontSee($this->supplier->name)->assertDontSee('12345.6789')->assertDontSee('12.345,6789')->assertDontSee('Giá nhập dự kiến/kg');
         Livewire::test(Show::class, ['plan' => $plan->id])->assertDontSee('Sửa nháp')->call('prepare', 'cancel')->assertForbidden();
     }
@@ -130,7 +127,7 @@ class PlansUiTest extends TestCase
         app(PurchasePlanCommands::class)->send($actor, $plan->id, 'send-copy', ['site_id' => $this->site->id, 'version' => 1]);
         $other = Site::factory()->create();
         $actor->sites()->attach($other);
-        $this->actingAs($actor, 'web')->withSession(['crm.site_id' => $other->id]);
+        $this->actingAs($actor, 'web');
         Livewire::test(Show::class, ['plan' => $plan->id])->call('prepare', 'copy')->set('form.code', 'DK-COPY')->set('form.expected_date', '2026-12-08')->call('confirm')->assertHasNoErrors()->assertRedirect();
         $copy = PurchasePlan::query()->where('code', 'DK-COPY')->sole();
         $this->assertSame($this->site->id, $copy->site_id);
@@ -187,7 +184,7 @@ class PlansUiTest extends TestCase
 
     public function test_known_validation_releases_browser_pending_without_private_livewire_internals(): void
     {
-        $this->actingAs($this->actor(), 'web')->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor(), 'web');
         Livewire::test(Form::class)->assertDontSee('__instance', false)->assertDontSee('serverMemo', false)
             ->call('save')->assertHasErrors('form.supplier_id')
             ->assertSet('pending', false)->assertDispatched('crm-command-resolved');
@@ -196,7 +193,7 @@ class PlansUiTest extends TestCase
 
     public function test_lookup_missing_keeps_original_payload_for_retry_after_first_response_was_lost(): void
     {
-        $this->actingAs($this->actor(), 'web')->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor(), 'web');
         $component = Livewire::test(Form::class)->set('form.code', 'DK-LOOKUP-MISSING')->set('form.supplier_id', $this->supplier->id)
             ->set('form.lines.0.product_id', $this->product->id)->set('form.lines.0.planned_qty', '12.125');
         $key = $component->get('requestKey');

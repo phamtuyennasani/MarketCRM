@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Transfers;
 
+use App\Models\Site;
 use App\Models\Transfer;
 use App\Modules\Identity\Access;
 use App\Modules\Transfers\Actions\CompleteTransferInspection;
@@ -16,7 +17,9 @@ use App\Modules\Transfers\Queries\TransferQuery;
 use App\Support\Commands\RequestResultLookup;
 use App\Support\Errors\DomainError;
 use App\Support\Errors\RequestInProgress;
+use App\Support\Http\FormSiteSelection;
 use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -67,21 +70,17 @@ abstract class CommandForm extends Component
 
     public string $failure = '';
 
-    public function mount(string $transfer): void
+    public function mount(string $transfer, ?string $site_id = null): void
     {
         $entry = app(TransferQuery::class)->show(auth()->user(), $transfer);
         $this->transferId = $transfer;
         $this->siteId = match ($this->kind) {
-            'DISPATCH' => $entry['source_site_id'], 'WASTE' => session('crm.site_id') ?? '', default => $entry['destination_site_id'],
+            'DISPATCH' => $entry['source_site_id'], 'WASTE' => FormSiteSelection::resolve($this->wasteSites($entry), $site_id), default => $entry['destination_site_id'],
         };
-        abort_unless(in_array($this->siteId, [$entry['source_site_id'], $entry['destination_site_id']], true), 403);
-        $access = app(Access::class);
-        $access->authorize(auth()->user(), 'transfers.view', $this->siteId);
-        $access->authorize(auth()->user(), match ($this->kind) {
-            'DISPATCH' => 'transfers.create', 'WASTE' => 'transfers.reconcile', default => 'transfers.receive',
-        }, $this->siteId);
-        if ($this->kind === 'DISPATCH' || $this->kind === 'WASTE') {
-            $access->authorize(auth()->user(), $this->kind === 'DISPATCH' ? 'stock.view' : 'wastage.create', $this->siteId);
+        if ($this->siteId !== '') {
+            $this->assertSite();
+        } else {
+            abort_if($this->kind !== 'WASTE' || $this->wasteSites($entry)->isEmpty(), 403);
         }
         $this->readContext($entry);
         $this->requestKey = (string) Str::uuid();
@@ -124,7 +123,7 @@ abstract class CommandForm extends Component
     {
         $context = $this->siteId === $entry['source_site_id'] ? $entry['source_context'] : $entry['destination_context'];
         $this->sourceVersion = $entry['version'];
-        $this->expectedShiftId = ($context['shift']['status'] ?? null) === 'OPEN' ? $context['shift']['id'] : null;
+        $this->expectedShiftId = $this->siteId !== '' && ($context['shift']['status'] ?? null) === 'OPEN' ? $context['shift']['id'] : null;
     }
 
     public function viewPreview(): void
@@ -162,13 +161,6 @@ abstract class CommandForm extends Component
     {
         abort_unless($this->confirmedInput !== [] && $this->preview !== [], 422, 'Cần xem lại nội dung trước khi xác nhận.');
         abort_if($this->needsReview, 409, 'Cần đọc lại nguồn và kiểm tra nội dung.');
-        if (! $this->pending && session('crm.site_id') !== $this->siteId) {
-            $this->failure = 'Điểm làm việc đã thay đổi. Chọn đúng đầu của phiếu rồi kiểm tra lại trước khi ghi.';
-            $this->needsReview = true;
-            $this->resolvePending();
-
-            return;
-        }
         $this->pending = true;
         $this->failure = '';
         $this->resetValidation();
@@ -225,7 +217,29 @@ abstract class CommandForm extends Component
 
     private function assertSite(): void
     {
-        abort_unless(session('crm.site_id') === $this->siteId, 422, 'Chọn đúng đầu đang thao tác trước khi xác nhận điều chuyển.');
+        $transfer = Transfer::query()->findOrFail($this->transferId);
+        $matchesDocument = match ($this->kind) {
+            'DISPATCH' => $this->siteId === $transfer->source_site_id,
+            'WASTE' => $this->siteId === $transfer->source_site_id || $this->siteId === $transfer->destination_site_id,
+            default => $this->siteId === $transfer->destination_site_id,
+        };
+        abort_unless($matchesDocument, 403, 'Sạp thao tác không khớp đầu ghi nhận của phiếu điều chuyển.');
+        $access = app(Access::class);
+        $access->authorize(auth()->user(), 'transfers.view', $this->siteId);
+        $access->authorize(auth()->user(), match ($this->kind) {
+            'DISPATCH' => 'transfers.create', 'WASTE' => 'transfers.reconcile', default => 'transfers.receive',
+        }, $this->siteId);
+        if ($this->kind === 'DISPATCH' || $this->kind === 'WASTE') {
+            $access->authorize(auth()->user(), $this->kind === 'DISPATCH' ? 'stock.view' : 'wastage.create', $this->siteId);
+        }
+    }
+
+    /** @param array<string,mixed> $entry
+     * @return Collection<int, Site> */
+    private function wasteSites(array $entry): Collection
+    {
+        return FormSiteSelection::sites(auth()->user(), ['transfers.view', 'transfers.reconcile', 'wastage.create'])
+            ->filter(fn (Site $site): bool => in_array($site->id, [$entry['source_site_id'], $entry['destination_site_id']], true));
     }
 
     /** @return array<string,mixed> */
@@ -308,7 +322,7 @@ abstract class CommandForm extends Component
         $reasons = $this->kind === 'WASTE' && $canWrite ? app(TransferOperationCatalog::class)->wasteReasons(auth()->user(), Transfer::query()->findOrFail($this->transferId), $this->siteId) : [];
 
         return view('livewire.transfers.command', ['kind' => $this->kind, 'entry' => $entry, 'reasons' => $reasons, 'canWrite' => $canWrite,
-            'siteMatches' => session('crm.site_id') === $this->siteId,
+            'selectionSites' => $this->kind === 'WASTE' ? $this->wasteSites($entry) : collect(),
             'context' => $this->siteId === $entry['source_site_id'] ? $entry['source_context'] : $entry['destination_context']])->layout('layouts::app');
     }
 }

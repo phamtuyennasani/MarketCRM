@@ -12,6 +12,7 @@ use App\Modules\Shifts\ShiftOpeningQuery;
 use App\Modules\Shifts\ShiftPolicy;
 use App\Modules\Shifts\ShiftQuery;
 use App\Modules\Shifts\ShiftResource;
+use App\Support\Http\FormSiteSelection;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
@@ -52,7 +53,10 @@ class Index extends FinancialCommandForm
         if ($this->formOpen) {
             return;
         }
-        $this->form = ['site_id' => session('crm.site_id') ?? '', 'business_period_id' => BusinessPeriod::query()->where('status', 'ACTIVE')->value('id') ?? '', 'responsible_user_id' => auth()->id()];
+        $openingSites = FormSiteSelection::sites(auth()->user(), ['shifts.open']);
+        abort_if($openingSites->isEmpty(), 403);
+        $siteId = FormSiteSelection::resolve($openingSites, $openingSites->contains('id', $this->filterSiteId) ? $this->filterSiteId : '');
+        $this->form = ['site_id' => $siteId, 'business_period_id' => BusinessPeriod::query()->where('status', 'ACTIVE')->value('id') ?? '', 'responsible_user_id' => auth()->id()];
         $this->siteId = $this->form['site_id'];
         $this->openingContext = $this->siteId !== '' ? app(ShiftOpeningQuery::class)->read(auth()->user(), ['site_id' => $this->siteId]) : [];
         $this->form['opening_amount'] = '0';

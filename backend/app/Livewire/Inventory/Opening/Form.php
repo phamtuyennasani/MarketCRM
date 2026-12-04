@@ -9,6 +9,7 @@ use App\Modules\Inventory\Actions\SaveOpeningBalance;
 use App\Modules\Inventory\Queries\OpeningQuery;
 use App\Support\Clock\Clock;
 use App\Support\Errors\DomainError;
+use App\Support\Http\FormSiteSelection;
 use Carbon\CarbonImmutable;
 use DateTimeZone;
 use Illuminate\Contracts\View\View;
@@ -48,8 +49,8 @@ class Form extends Component
                 $this->form['lines'][] = $row;
             }
         } else {
-            $siteId = session('crm.site_id');
-            $this->form = ['site_id' => is_string($siteId) ? $siteId : '', 'code' => 'TD-'.strtoupper(substr((string) Str::uuid(), -12)), 'opening_local' => app(Clock::class)->now()->setTimezone(new DateTimeZone(config('crm.business_timezone')))->format('Y-m-d\TH:i:s'), 'lines' => [], 'counted_total_qty' => '', 'count_confirmed' => false, 'notes' => ''];
+            $siteId = FormSiteSelection::resolve(FormSiteSelection::sites(auth()->user(), ['opening-balances.manage']));
+            $this->form = ['site_id' => $siteId, 'code' => 'TD-'.strtoupper(substr((string) Str::uuid(), -12)), 'opening_local' => app(Clock::class)->now()->setTimezone(new DateTimeZone(config('crm.business_timezone')))->format('Y-m-d\TH:i:s'), 'lines' => [], 'counted_total_qty' => '', 'count_confirmed' => false, 'notes' => ''];
             abort_unless(app(Access::class)->sites(auth()->user())->contains(fn ($site) => app(Access::class)->allows(auth()->user(), 'opening-balances.manage', $site->id)), 403);
         }
     }

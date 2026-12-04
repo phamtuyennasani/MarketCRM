@@ -20,7 +20,7 @@ class ReportUiFiltersTest extends ValuationTestCase
         app(ChangeStockCondition::class)->handle($this->actor, 'ui-filter-hold', ['site_id' => $this->site->id,
             'expected_shift_id' => $this->shift, 'from_condition' => 'SELLABLE', 'to_condition' => 'HOLD',
             'reason' => 'Tạm giữ ba kg', 'lines' => [['lot_id' => $this->lots[0]->id, 'qty' => '3']]]);
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         $component = Livewire::test(ReportPage::class, ['kind' => 'dashboard'])->assertSee('Trạng thái tồn')
             ->assertSee('dusk="dashboard-charts"', false)->assertSee('Doanh thu theo kỳ')
             ->assertSee($this->lots[0]->lot_code)->assertSee($this->lots[1]->lot_code)
@@ -40,7 +40,7 @@ class ReportUiFiltersTest extends ValuationTestCase
         $this->stock(['2']);
         $other = Site::factory()->create();
         $otherLot = $this->otherSiteLot($other);
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         $component = Livewire::test(ReportPage::class, ['kind' => 'stock'])->assertSee($this->lots[0]->lot_code)
             ->assertSee($otherLot->lot_code)->set('siteIds', [$other->id])->call('applyFilters')->assertHasNoErrors()
             ->assertSee($otherLot->lot_code)->assertDontSee($this->lots[0]->lot_code)
@@ -56,7 +56,7 @@ class ReportUiFiltersTest extends ValuationTestCase
         $other = Site::factory()->create();
         $private = $this->otherSiteLot($other);
         $this->actor->sites()->detach($other);
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         $component = Livewire::test(ReportPage::class, ['kind' => 'dashboard'])->assertSee($this->lots[1]->lot_code)
             ->assertDontSee($private->lot_code)->set('lotId', $this->lots[1]->id)->set('condition', 'SELLABLE')->call('applyFilters');
         $this->actor->roles()->sole()->permissions()->detach(Permission::query()->where('code', 'stock.view')->sole()->id);
@@ -73,7 +73,7 @@ class ReportUiFiltersTest extends ValuationTestCase
         $other = Site::factory()->create();
         $private = $this->otherSiteLot($other);
         $this->actor->sites()->detach($other);
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         // Updating siteIds already renders the component and enforces access.
         // A forbidden response has no snapshot for a subsequent action.
         Livewire::test(ReportPage::class, ['kind' => 'stock'])->assertDontSee($private->lot_code)

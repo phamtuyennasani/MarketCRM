@@ -12,13 +12,13 @@
         </div>
         <div class="flex flex-wrap content-start gap-3">
             <flux:button class="crm-wrap-button" wire:click="$refresh" dusk="compensation-refresh">Đọc lại trạng thái</flux:button>
-            @if(($compensation['permissions']['confirm_source'] && session('crm.site_id') === $transfer['source_site_id']) || ($compensation['permissions']['confirm_destination'] && session('crm.site_id') === $transfer['destination_site_id']))
+            @if($compensation['permissions']['confirm_source'] || $compensation['permissions']['confirm_destination'])
                 <flux:button class="crm-wrap-button" :href="route('crm.transfers.compensations.confirm', [$transfer['id'], $compensation['id']])" wire:navigate dusk="compensation-confirm-basis">Xác nhận căn cứ tại điểm này</flux:button>
             @endif
-            @if(in_array(session('crm.site_id'), $compensation['permissions']['resolve_sites'], true))
+            @if($compensation['permissions']['resolve_sites'] !== [])
                 <flux:button class="crm-wrap-button" :href="route('crm.transfers.compensations.apply', [$transfer['id'], $compensation['id']])" wire:navigate variant="primary" dusk="compensation-apply">Kiểm tra và tiếp tục</flux:button>
             @endif
-            @if(in_array(session('crm.site_id'), $compensation['permissions']['cancel_sites'], true))
+            @if($compensation['permissions']['cancel_sites'] !== [])
                 <flux:button class="crm-wrap-button" :href="route('crm.transfers.compensations.cancel', [$transfer['id'], $compensation['id']])" wire:navigate dusk="compensation-cancel">Hủy hồ sơ</flux:button>
             @endif
         </div></header>

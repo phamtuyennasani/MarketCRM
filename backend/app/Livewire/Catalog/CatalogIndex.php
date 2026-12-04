@@ -3,10 +3,11 @@
 namespace App\Livewire\Catalog;
 
 use App\Modules\Catalog\CatalogAccess;
+use App\Modules\Catalog\CatalogKind;
 use App\Modules\Catalog\CatalogQuery;
 use App\Modules\Catalog\CatalogResource;
+use App\Support\Http\FormSiteSelection;
 use Illuminate\Contracts\View\View;
-use Illuminate\Support\Str;
 use Livewire\Attributes\Url;
 use Livewire\WithPagination;
 
@@ -44,10 +45,11 @@ abstract class CatalogIndex extends CatalogComponent
         $rows = $query->builder($this->actor(), $kind, $filters)->paginate(25);
         $rows->setCollection($rows->getCollection()->map(fn ($record) => CatalogResource::entry($kind, $record, $siteId)));
 
-        $operatingSite = session('crm.site_id');
+        $canCreate = $access->canManage($this->actor(), $kind) || ($kind === CatalogKind::Customers
+            && FormSiteSelection::sites($this->actor(), ['customers.create'])->isNotEmpty());
 
         return view('livewire.catalog.index', ['kind' => $kind, 'rows' => $rows, 'sites' => $context['sites'],
-            'canCreate' => $access->canCreate($this->actor(), $kind, is_string($operatingSite) && Str::isUuid($operatingSite) ? $operatingSite : null),
+            'canCreate' => $canCreate,
             'canManage' => $context['can_manage']])
             ->layout('layouts::app', ['title' => $kind->label()]);
     }

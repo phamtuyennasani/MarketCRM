@@ -1,7 +1,10 @@
 <x-crm.financial-command dusk="cutover-form">
     <header class="crm-page-header"><div class="min-w-0 space-y-2"><p class="text-sm text-zinc-500">Chuyển sổ tài chính</p><h1 class="text-2xl font-semibold">{{ ['prepare'=>'Chuẩn bị chuyển sổ','freeze'=>'Xác nhận khóa sổ kho cũ','activate'=>'Kích hoạt sổ tài chính'][$decision] }}</h1></div></header>
+    @if($site)<p class="crm-document-reference">{{ $site->code }} · {{ $site->name }}</p>@endif
 
-    @if($result)
+    @if($siteId === '')
+        <x-crm.command-site-picker :sites="$creationSites" />
+    @elseif($result)
         <a href="{{ route('crm.cutovers.show',$result['document_id']) }}" wire:navigate class="crm-document-reference font-medium underline" dusk="cutover-result-link">Xem trạng thái và bước tiếp theo</a>
     @elseif(!$confirmedInput)
         <form wire:submit="review" class="crm-section crm-form-width space-y-4">

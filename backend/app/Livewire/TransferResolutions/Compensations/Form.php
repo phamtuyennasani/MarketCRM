@@ -2,6 +2,7 @@
 
 namespace App\Livewire\TransferResolutions\Compensations;
 
+use App\Models\Site;
 use App\Models\Transfer;
 use App\Models\TransferCompensation;
 use App\Modules\Identity\Access;
@@ -17,8 +18,10 @@ use App\Modules\Transfers\Services\TransferCompensationFacts;
 use App\Support\Commands\RequestResultLookup;
 use App\Support\Errors\DomainError;
 use App\Support\Errors\RequestInProgress;
+use App\Support\Http\FormSiteSelection;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Contracts\View\View;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Locked;
@@ -71,13 +74,20 @@ class Form extends Component
 
     public string $notice = '';
 
-    public function mount(string $transfer, ?string $compensation = null): void
+    public function mount(string $transfer, ?string $compensation = null, ?string $site_id = null): void
     {
         abort_unless(($this->kind === 'CREATE') === ($compensation === null), 404);
         $this->transferId = $transfer;
         $this->compensationId = $compensation;
-        $this->siteId = session('crm.site_id') ?? '';
-        $this->authorizeContext();
+        $context = $this->kind === 'CREATE'
+            ? ['transfer' => app(TransferQuery::class)->show(auth()->user(), $this->transferId)]
+            : app(TransferCompensationQuery::class)->show(auth()->user(), $this->transferId, $this->compensationId);
+        $selectionSites = $this->selectionSites($context);
+        abort_if($selectionSites->isEmpty(), 403);
+        $this->siteId = FormSiteSelection::resolve($selectionSites, $site_id);
+        if ($this->siteId !== '') {
+            $this->authorizeContext();
+        }
         $context = $this->read();
         $this->readContext($context);
         $this->requestKey = (string) Str::uuid();
@@ -127,7 +137,7 @@ class Form extends Component
     private function readContext(array $context): void
     {
         $this->sourceVersion = $this->kind === 'CREATE' ? $context['transfer']['version'] : $context['compensation']['version'];
-        if ($this->kind === 'CONFIRM') {
+        if ($this->kind === 'CONFIRM' && $this->siteId !== '') {
             $side = $this->siteId === $context['transfer']['source_site_id'] ? 'SOURCE' : 'DESTINATION';
             $this->basisFingerprint = $context['compensation']['basis_fingerprints'][$side];
         }
@@ -165,7 +175,6 @@ class Form extends Component
         $this->preview = [];
         try {
             $this->authorizeContext();
-            abort_unless(session('crm.site_id') === $this->siteId, 422, 'Chọn đúng điểm đang thao tác.');
             $context = $this->read();
             $version = $this->kind === 'CREATE' ? $context['transfer']['version'] : $context['compensation']['version'];
             $side = $this->siteId === $context['transfer']['source_site_id'] ? 'SOURCE' : 'DESTINATION';
@@ -210,13 +219,6 @@ class Form extends Component
     {
         abort_unless($this->reviewedInput !== [] && ! $this->needsReview, 422, 'Cần kiểm tra nội dung trước khi xác nhận.');
         if (! $this->pending) {
-            if (session('crm.site_id') !== $this->siteId) {
-                $this->needsReview = true;
-                $this->failure = 'Điểm làm việc đã thay đổi. Chọn đúng điểm rồi kiểm tra lại.';
-                $this->resolvePending();
-
-                return;
-            }
             try {
                 $this->authorizeContext();
             } catch (AuthorizationException) {
@@ -305,11 +307,31 @@ class Form extends Component
         }
     }
 
+    /** @param array<string, mixed> $context
+     * @return Collection<int, Site>
+     */
+    private function selectionSites(array $context): Collection
+    {
+        $transfer = $context['transfer'];
+        $siteIds = match ($this->kind) {
+            'CREATE' => $transfer['permissions']['compensation_sites'],
+            'CONFIRM' => array_filter([
+                $context['compensation']['permissions']['confirm_source'] ? $transfer['source_site_id'] : null,
+                $context['compensation']['permissions']['confirm_destination'] ? $transfer['destination_site_id'] : null,
+            ]),
+            'RESOLVE' => $context['compensation']['permissions']['resolve_sites'],
+            'CANCEL' => $context['compensation']['permissions']['cancel_sites'],
+            default => [],
+        };
+
+        return Site::query()->whereIn('id', $siteIds)->orderBy('code')->get();
+    }
+
     public function render(): View
     {
         $context = $this->read();
         $sourceSide = $this->siteId === $context['transfer']['source_site_id'];
-        $canWrite = match ($this->kind) {
+        $canWrite = $this->siteId !== '' && match ($this->kind) {
             'CREATE' => $context['transfer']['totals']['excess_qty'] !== '0.000'
                 && app(Access::class)->allows(auth()->user(), 'transfers.view', $this->siteId)
                 && app(Access::class)->allows(auth()->user(), 'transfers.reconcile', $this->siteId),
@@ -320,6 +342,6 @@ class Form extends Component
         };
 
         return view('livewire.transfer-resolutions.compensations.form', [...$context, 'kind' => $this->kind, 'canWrite' => $canWrite,
-            'sourceSide' => $sourceSide, 'siteMatches' => session('crm.site_id') === $this->siteId])->layout('layouts::app');
+            'sourceSide' => $sourceSide, 'selectionSites' => $this->selectionSites($context)])->layout('layouts::app');
     }
 }

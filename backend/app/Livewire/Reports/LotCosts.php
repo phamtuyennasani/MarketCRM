@@ -11,7 +11,6 @@ use App\Modules\Identity\Access;
 use App\Modules\Inventory\Actions\PostLotCostVersion;
 use App\Modules\Inventory\Data\LotCostData;
 use App\Modules\Inventory\Queries\LotCostQuery;
-use App\Support\Commands\RequestResultLookup;
 use App\Support\Errors\DomainError;
 use App\Support\Errors\RequestInProgress;
 use App\Support\Http\PageParameters;
@@ -78,8 +77,8 @@ class LotCosts extends Component
     {
         abort_if($this->intents !== [], 409, 'Cần xác nhận hoặc thử lại các dòng đã kiểm tra trước khi sửa.');
         $siteIds = $this->filteredSiteIds($this->costSites());
-        $siteId = session('crm.site_id');
-        abort_unless(is_string($siteId) && $siteIds === [$siteId], 422, 'Lọc đúng sạp thao tác trước khi kiểm tra giá nhập.');
+        $siteId = $this->siteId;
+        abort_unless($siteId !== '' && $siteIds === [$siteId], 422, 'Chọn một sạp trong bộ lọc trước khi kiểm tra giá nhập.');
         $this->outcomes = [];
         foreach ($this->read($siteIds)['data'] as $row) {
             $id = $row['id'];
@@ -111,13 +110,9 @@ class LotCosts extends Component
         abort_if($this->intents === [], 422, 'Kiểm tra các dòng để giữ mã yêu cầu trước khi xác nhận lưu.');
         foreach ($this->intents as $id => $intent) {
             $siteId = $intent['input']['site_id'];
+            abort_unless($this->siteId === $siteId, 409, 'Giữ sạp của các dòng giá đã kiểm tra trước khi xác nhận.');
             try {
-                if (session('crm.site_id') !== $siteId) {
-                    app(RequestResultLookup::class)->handle(auth()->user(), ['operation' => PostLotCostVersion::OPERATION,
-                        'request_key' => $intent['request_key'], 'site_id' => $siteId]);
-                } else {
-                    app(PostLotCostVersion::class)->handle(auth()->user(), $id, $intent['request_key'], $intent['input']);
-                }
+                app(PostLotCostVersion::class)->handle(auth()->user(), $id, $intent['request_key'], $intent['input']);
                 $this->outcomes[$id] = 'Đã lưu giá. Yêu cầu tính giá vốn đã được ghi nhận.';
                 unset($this->prices[$id], $this->intents[$id], $this->versions[$id]);
             } catch (ValidationException $e) {
@@ -130,9 +125,6 @@ class LotCosts extends Component
                 $this->outcomes[$id] = $e->getMessage();
                 if ($e->httpStatus < 500 && ! $e instanceof RequestInProgress && $e->errorCode !== 'REQUEST_RESULT_NOT_FOUND') {
                     unset($this->intents[$id]);
-                }
-                if ($e->errorCode === 'REQUEST_RESULT_NOT_FOUND' && session('crm.site_id') !== $siteId) {
-                    $this->outcomes[$id] = 'Điểm làm việc đã đổi. Chưa có kết quả xác định; chọn lại đúng điểm rồi thử lại yêu cầu đã giữ.';
                 }
             } catch (Throwable $e) {
                 report($e);
@@ -188,7 +180,7 @@ class LotCosts extends Component
 
         return view('livewire.reports.lot-costs', ['rows' => $rows,
             'sites' => $sites, 'site' => count($siteIds) === 1 ? $sites->find($siteIds[0]) : null,
-            'contextMatches' => $siteIds === [session('crm.site_id')],
+            'canEnterCosts' => $this->siteId !== '' && count($siteIds) === 1,
             'suppliers' => app(Access::class)->allows(auth()->user(), 'suppliers.view', $siteIds[0]) ? Supplier::query()->orderBy('name')->get(['id', 'name']) : collect(),
         ])->layout('layouts::app');
     }

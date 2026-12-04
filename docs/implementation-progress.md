@@ -2,7 +2,13 @@
 
 Căn cứ [plan nghiệp vụ1.9](../PLAN_CRM_FLUTTER.md) và [checklist kỹ thuật1.6](../PLAN_KY_THUAT_CRM_FLUTTER.md). Cập nhật 03/12/2026: **B01–B19 hoàn tất local; G-KHO và G-CRM DAT**. Flutter0/68 chưa bắt đầu; G-APP chưa đạt.
 
-## Bỏ cụm thông tin ca trên header — 04/12/2026
+## CRM xem tổng, bỏ bộ chọn sạp chung — 04/12/2026
+
+Theo yêu cầu mới, đã bỏ luôn bộ chọn sạp khỏi header/sidebar và xóa phụ thuộc `crm.site_id` trong production source. CRM mặc định tổng các sạp trong quyền xem; cần xem riêng thì lọc tại từng trang. Lệnh ghi chọn sạp cục bộ trong biểu mẫu hoặc lấy sạp từ chứng từ nguồn, giữ khóa nội dung/request key/pending và kiểm quyền hiện tại. Đã cập nhật toàn bộ kho, bán, nhập, ca, điều chuyển, tài chính và ảnh danh mục; sạp chưa mở ca trả lỗi ngay tại trường kiểm kê.
+
+Build/Pint và PHPStan toàn bộ source đạt; Core có 544 tests khác nhau đạt sau khi sửa slot Catalog và chạy lại nhóm UI. Feature điều chuyển 150 tests/2598 assertions và nhóm 17 file tài chính/báo cáo 82 tests/1194 assertions đạt. Browser kho/điều chuyển đạt 13/481; tổng cộng 40 browser tests khác nhau đạt, gồm tra cứu và tài chính, sau khi sửa các helper chọn sạp cục bộ. [Bằng chứng, ảnh và kết quả từng lượt](evidence/CRM-aggregate-filters-20261204.md). Nguồn không thay đổi trong hạng mục; chỉ `sessions` khác backup trước nên đã backup trạng thái chưa được bao phủ, restore riêng và kiểm toàn bộ canonical/446 FK/206 CHECK thành công. Bộ mới `marketcrm_dev-20261204T041138Z.sql`; chỉ dọn bộ cũ sau xác minh. Checklist giữ 210/278, CRM 210/210, UI 45/45, Flutter 0/68.
+
+## Bỏ cụm thông tin ca trên header — 04/12/2026 (mốc trước)
 
 Theo yêu cầu người dùng, đã bỏ hàng Sạp thao tác/Đổi sạp/Kỳ ca/Ca tại điểm/Chế độ khỏi header. Desktop không còn topbar; tablet/mobile chỉ giữ nút mở menu và hộp thư. Bộ chọn sạp chuyển gọn xuống cuối sidebar để các form ghi vẫn có ngữ cảnh sạp; giữ xác nhận đổi sạp, kiểm quyền và chống đổi sạp khi đang xác nhận giao dịch. Kỳ/ca/chế độ vẫn có tại màn nghiệp vụ. Sidebar có vùng menu cuộn riêng và không che bộ chọn sạp/tài khoản.
 

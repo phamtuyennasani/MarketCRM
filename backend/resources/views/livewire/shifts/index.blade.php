@@ -1,6 +1,6 @@
 @php($statuses=['OPEN'=>'Đang mở','COUNTING'=>'Đang kiểm kê','CLOSED'=>'Đã chốt'])
 <x-crm.financial-command class="min-w-0 w-full space-y-6" dusk="shifts-index">
-    <header class="crm-page-header"><div class="min-w-0"><p class="mb-2 text-sm text-zinc-500">Vận hành tại điểm</p><h1 class="text-2xl font-semibold">Ca làm việc</h1><p class="mt-2 text-sm text-zinc-500">Mỗi điểm chỉ có một ca đang mở hoặc kiểm kê. Ca giữ nguyên kỳ kể cả qua nửa đêm.</p></div>@if($sites->isNotEmpty())<flux:button class="crm-wrap-button" variant="primary" wire:click="openForm" dusk="shift-open">Mở ca</flux:button>@endif</header>
+    <header class="crm-page-header"><div class="min-w-0"><p class="mb-2 text-sm text-zinc-500">Vận hành tại điểm</p><h1 class="text-2xl font-semibold">Ca làm việc</h1>@if($formOpen && ($commandSite = $filterSites->firstWhere('id', $siteId)))<p class="mt-2 text-sm font-medium">{{ $commandSite->code }} · {{ $commandSite->name }}</p>@endif<p class="mt-2 text-sm text-zinc-500">Mỗi điểm chỉ có một ca đang mở hoặc kiểm kê. Ca giữ nguyên kỳ kể cả qua nửa đêm.</p></div>@if($sites->isNotEmpty())<flux:button class="crm-wrap-button" variant="primary" wire:click="openForm" dusk="shift-open">Mở ca</flux:button>@endif</header>
     @include('livewire.shifts.messages')
     @include('livewire.payments.confirmation')
     @if($confirmedInput && isset($confirmedInput['opening']))

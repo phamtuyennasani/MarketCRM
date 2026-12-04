@@ -49,9 +49,9 @@ class TransfersTest extends SalesBrowserTestCase
     {
         $original = $this->lots[1]->getAttributes();
         $this->browse(function (Browser $browser): void {
-            $this->loginAt($browser, $this->site);
+            $this->loginAt($browser);
             $browser->visit('/crm/transfers/create');
-            $this->ready($browser, 'transfer-draft-form');
+            $this->chooseCommandSite($browser, $this->site, 'transfer-draft-form');
             $browser->select('@transfer-destination', $this->destination->id)->assertSelected('@transfer-destination', $this->destination->id)
                 ->keys('@transfer-destination', '{escape}', '{tab}')->select('@transfer-lot-0', $this->lots[1]->id)->assertSelected('@transfer-lot-0', $this->lots[1]->id)
                 ->keys('@transfer-lot-0', '{escape}', '{tab}')->type('@transfer-qty-0', '20')->assertInputValue('@transfer-qty-0', '20')
@@ -64,7 +64,6 @@ class TransfersTest extends SalesBrowserTestCase
             $browser->waitForLivewire(fn (Browser $page) => $page->click('@transfer-dispatch-preview'))->waitFor('@transfer-dispatch-confirm')
                 ->assertSeeIn('@transfer-dispatch-preview-total', '20.000 kg')->click('@transfer-dispatch-confirm')->waitFor('@transfer-show')
                 ->assertSeeIn('@transfer-total-transit_qty', '20.000 kg')->screenshot('B09-dispatched-transit-desktop');
-            $this->chooseSite($browser, $this->destination);
             $browser->waitFor('@transfer-show')->click('@transfer-receive')->waitFor('@transfer-receipt-form');
             $this->ready($browser, 'transfer-receipt-form');
             $browser->type('@transfer-receipt-declared-0', '21')->assertInputValue('@transfer-receipt-declared-0', '21')
@@ -91,7 +90,7 @@ class TransfersTest extends SalesBrowserTestCase
     {
         $transfer = $this->dispatchedFixture();
         $this->browse(function (Browser $browser) use ($transfer): void {
-            $this->loginAt($browser, $this->destination);
+            $this->loginAt($browser);
             $browser->visit('/crm/transfers/'.$transfer->id.'/receive');
             $this->ready($browser, 'transfer-receipt-form');
             $browser->type('@transfer-receipt-declared-0', '12')->assertInputValue('@transfer-receipt-declared-0', '12')
@@ -133,7 +132,7 @@ class TransfersTest extends SalesBrowserTestCase
         $reason = Reason::factory()->create(['type' => 'WASTE', 'name' => 'Mất hàng vận chuyển đã xác minh']);
         $before = StockEvent::count();
         $this->browse(function (Browser $browser) use ($transfer, $reason, $before): void {
-            $this->loginAt($browser, $this->destination);
+            $this->loginAt($browser);
             $browser->visit('/crm/transfers/'.$transfer->id.'/inspection');
             $this->ready($browser, 'transfer-inspection-form');
             $browser->type('@transfer-inspection-reason', 'Đã kiểm hết chuyến, hàng chưa đến, cần xác minh')->assertInputValue('@transfer-inspection-reason', 'Đã kiểm hết chuyến, hàng chưa đến, cần xác minh')
@@ -143,7 +142,7 @@ class TransfersTest extends SalesBrowserTestCase
             $this->assertDatabaseCount('transfer_receipts', 0);
             $short = TransferDiscrepancy::sole();
             $browser->click('@transfer-waste')->waitFor('@transit-waste-form');
-            $this->ready($browser, 'transit-waste-form');
+            $this->chooseCommandSite($browser, $this->destination, 'transit-waste-form');
             $browser->select('@transit-waste-discrepancy', $short->id)->assertSelected('@transit-waste-discrepancy', $short->id)
                 ->keys('@transit-waste-discrepancy', '{escape}', '{tab}')->type('@transit-waste-qty', '2')->assertInputValue('@transit-waste-qty', '2')
                 ->select('@transit-waste-reason', $reason->id)->assertSelected('@transit-waste-reason', $reason->id)->keys('@transit-waste-reason', '{escape}', '{tab}')
@@ -160,31 +159,24 @@ class TransfersTest extends SalesBrowserTestCase
         $this->assertSame(0, Artisan::call('crm:reconcile-inventory'));
     }
 
-    private function loginAt(Browser $browser, Site $site): void
+    private function loginAt(Browser $browser): void
     {
         $this->activateBrowser($browser);
         $browser->resize(1280, 900)->visit('/login');
         $this->ready($browser, 'login-button');
         $browser->type('username', $this->actor->username)->assertInputValue('username', $this->actor->username)
             ->type('password', 'password')->assertInputValue('password', 'password')->click('@login-button')->waitForLocation('/crm/dashboard');
-        $this->chooseSite($browser, $site);
+        $browser->assertMissing('@site-switcher');
     }
 
-    private function chooseSite(Browser $browser, Site $site): void
+    private function chooseCommandSite(Browser $browser, Site $site, string $form): void
     {
-        $this->ready($browser, 'site-switcher');
-        $browser->select('@site-select', $site->id)->assertSelected('@site-select', $site->id);
+        $this->ready($browser, $form);
+        $browser->waitFor('@command-site-picker')->select('@command-site-select', $site->id)->assertSelected('@command-site-select', $site->id);
         $this->exitNativeSelect($browser);
-        $expected = json_encode($site->id, JSON_THROW_ON_ERROR);
-        $browser->waitUntil(<<<JS
-            window.Livewire.find(document.querySelector('[dusk="site-switcher"]').getAttribute('wire:id')).siteId === {$expected}
-            JS);
-        $this->ready($browser, 'site-switcher');
-        $browser->waitForLivewire(function (Browser $page): void {
-            $this->nativeClick($page, '@site-confirm');
-            $page->waitForDialog()->acceptDialog();
-        });
-        $browser->waitFor('@site-switcher')->assertSelected('@site-select', $site->id);
+        $browser->click('@command-site-confirm')->waitUntil('new URL(location.href).searchParams.get("site_id") === '.json_encode($site->id, JSON_THROW_ON_ERROR));
+        $this->ready($browser, $form);
+        $browser->assertMissing('@command-site-picker')->assertMissing('@site-switcher');
     }
 
     private function dispatchedFixture(): Transfer

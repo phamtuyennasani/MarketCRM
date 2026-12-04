@@ -12,7 +12,9 @@ use App\Modules\Inventory\Actions\PostWaste;
 use App\Modules\Inventory\Attachments\InventoryAttachments;
 use App\Modules\Inventory\Queries\StockOperationCatalog;
 use App\Modules\Inventory\StockCountAccess;
+use App\Support\Http\FormSiteSelection;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use Livewire\Attributes\Locked;
 use Livewire\Component;
@@ -25,7 +27,7 @@ abstract class Form extends Component
     protected string $kind = 'waste';
 
     #[Locked]
-    public string $siteId;
+    public string $siteId = '';
 
     #[Locked]
     public ?string $expectedShiftId = null;
@@ -38,18 +40,18 @@ abstract class Form extends Component
 
     public function mount(): void
     {
-        $site = session('crm.site_id');
-        abort_unless(is_string($site), 422, 'Chọn điểm làm việc trước khi lập chứng từ.');
-        $this->siteId = $site;
-        app(StockCountAccess::class)->site(auth()->user(), $site);
+        $sites = $this->creationSites();
+        abort_if($sites->isEmpty(), 403);
+        $this->siteId = FormSiteSelection::resolve($sites);
         $access = app(Access::class);
-        abort_unless($this->kind === 'waste' ? $access->allows(auth()->user(), 'wastage.create', $site)
-            : ($access->allows(auth()->user(), 'hold.create', $site) || $access->allows(auth()->user(), 'hold.release', $site)), 403);
-        $this->expectedShiftId = Shift::query()->where('site_id', $site)->where('status', 'OPEN')->value('id');
+        if ($this->siteId !== '') {
+            app(StockCountAccess::class)->site(auth()->user(), $this->siteId);
+            $this->expectedShiftId = Shift::query()->where('site_id', $this->siteId)->where('status', 'OPEN')->value('id');
+        }
         $this->requestKey = (string) Str::uuid();
         $this->imageKey = (string) Str::uuid();
         $this->commandOperation = $this->kind === 'waste' ? 'inventory.waste.post' : 'inventory.condition-change.post';
-        $source = $access->allows(auth()->user(), 'hold.create', $site) ? 'SELLABLE' : 'HOLD';
+        $source = $this->siteId !== '' && $access->allows(auth()->user(), 'hold.create', $this->siteId) ? 'SELLABLE' : 'HOLD';
         $this->form = ['code' => ($this->kind === 'waste' ? 'HH-' : 'TT-').strtoupper(substr((string) Str::uuid(), -12)),
             'notes' => '', 'reason' => '', 'from_condition' => $source, 'attachment_ids' => [], 'lines' => []];
         $this->addLine();
@@ -89,6 +91,7 @@ abstract class Form extends Component
     public function prepareReview(): void
     {
         $this->guardFormEditing();
+        abort_unless($this->siteId !== '', 422, 'Chọn sạp trước khi xem lại nội dung.');
         $this->lastInput = $this->stockCommandInput();
         $this->reviewing = true;
         $this->failure = '';
@@ -148,20 +151,45 @@ abstract class Form extends Component
     protected function guardImageEditing(): void
     {
         $this->guardStockEditing();
+        abort_unless($this->siteId !== '', 422, 'Chọn sạp trước khi tải ảnh.');
         abort_if($this->reviewing, 409, 'Quay lại sửa nội dung trước khi đổi ảnh.');
+    }
+
+    /** @return Collection<int, Site> */
+    private function creationSites(): Collection
+    {
+        $access = app(Access::class);
+
+        return FormSiteSelection::sites(auth()->user(), ['stock.view', 'shifts.view'])
+            ->filter(fn (Site $site): bool => $this->kind === 'waste'
+                ? $access->allows(auth()->user(), 'wastage.create', $site->id)
+                : ($access->allows(auth()->user(), 'hold.create', $site->id) || $access->allows(auth()->user(), 'hold.release', $site->id)));
     }
 
     public function render(): View
     {
-        app(StockCountAccess::class)->site(auth()->user(), $this->siteId);
-        $access = app(Access::class);
-        $catalog = app(StockOperationCatalog::class);
-        $canPost = $this->kind === 'waste' ? $access->allows(auth()->user(), 'wastage.create', $this->siteId)
-            : $access->allows(auth()->user(), $this->form['from_condition'] === 'SELLABLE' ? 'hold.create' : 'hold.release', $this->siteId);
+        $creationSites = $this->creationSites();
+        $site = null;
+        $balances = [];
+        $reasons = [];
+        $currentShift = null;
+        $canPost = false;
+        if ($this->siteId !== '') {
+            app(StockCountAccess::class)->site(auth()->user(), $this->siteId);
+            $site = Site::query()->findOrFail($this->siteId);
+            $access = app(Access::class);
+            $catalog = app(StockOperationCatalog::class);
+            $balances = $catalog->balances(auth()->user(), $this->siteId);
+            $reasons = $catalog->reasons(auth()->user(), $this->siteId);
+            $currentShift = Shift::query()->with('period')->where('site_id', $this->siteId)->whereIn('status', ['OPEN', 'COUNTING'])->first();
+            $canPost = $this->kind === 'waste' ? $access->allows(auth()->user(), 'wastage.create', $this->siteId)
+                : $access->allows(auth()->user(), $this->form['from_condition'] === 'SELLABLE' ? 'hold.create' : 'hold.release', $this->siteId);
+        } else {
+            abort_if($creationSites->isEmpty(), 403);
+        }
 
-        return view('livewire.inventory.documents.form', ['kind' => $this->kind, 'site' => Site::query()->findOrFail($this->siteId),
-            'balances' => $catalog->balances(auth()->user(), $this->siteId), 'reasons' => $catalog->reasons(auth()->user(), $this->siteId),
-            'currentShift' => Shift::query()->with('period')->where('site_id', $this->siteId)->whereIn('status', ['OPEN', 'COUNTING'])->first(),
-            'canPost' => $canPost, 'imageSegment' => InventoryAttachments::type($this->imagePurpose())['segment']])->layout('layouts::app');
+        return view('livewire.inventory.documents.form', compact('site', 'balances', 'reasons', 'currentShift', 'canPost', 'creationSites') + [
+            'kind' => $this->kind, 'imageSegment' => InventoryAttachments::type($this->imagePurpose())['segment'],
+        ])->layout('layouts::app');
     }
 }

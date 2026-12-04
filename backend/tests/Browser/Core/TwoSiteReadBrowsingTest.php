@@ -15,7 +15,7 @@ use Tests\Browser\Support\SalesBrowserTestCase;
 #[Group('crm-core')]
 class TwoSiteReadBrowsingTest extends SalesBrowserTestCase
 {
-    public function test_dashboard_and_stock_report_browse_all_assigned_sites_and_filter_without_changing_transaction_site(): void
+    public function test_dashboard_and_stock_report_browse_all_assigned_sites_with_page_filters_only(): void
     {
         $siteB = Site::factory()->create(['code' => 'WEB-READ-B', 'name' => 'Sạp B xem báo cáo']);
         $outside = Site::factory()->create(['code' => 'WEB-READ-OUT', 'name' => 'Sạp ngoài phân công']);
@@ -32,24 +32,11 @@ class TwoSiteReadBrowsingTest extends SalesBrowserTestCase
             $browser->type('username', $this->actor->username)->type('password', 'password')->press('@login-button')
                 ->waitForLocation('/crm/dashboard')->waitFor('@report-page', 15);
 
-            // Set the genuine transaction context first. Read defaults must not
-            // inherit it, and page filters must never silently change it.
-            $browser->visit('/crm/products');
-            $this->ready($browser, 'site-switcher');
-            $browser->select('@site-select', $this->site->id)->assertSelected('@site-select', $this->site->id);
-            $this->exitNativeSelect($browser);
-            $id = json_encode($this->site->id, JSON_THROW_ON_ERROR);
-            $browser->waitUntil('window.Livewire.find(document.querySelector(\'[dusk="site-switcher"]\').getAttribute("wire:id")).siteId === '.$id)
-                ->waitUntil('typeof document.querySelector(\'[dusk="site-confirm"]\').__livewire_confirm === "function"')
-                ->waitForNavigate(function (Browser $page): void {
-                    $this->nativeClick($page, '@site-confirm');
-                    $page->waitForDialog()->acceptDialog();
-                })->waitFor('@catalog-index')->assertSee($this->product->name);
-
+            // CRM reads the authorized total without a global site selection.
             $browser->visit('/crm/dashboard')->waitFor('@report-page', 15)->waitFor('@dashboard-stock-chart')
-                ->assertSelected('@site-select', $this->site->id)
+                ->assertMissing('@site-switcher')
                 ->assertSeeIn('@dashboard-stock-chart', '45,000')
-                ->assertDontSee($outside->name);
+                ->assertDontSee($outside->name)->screenshot('crm-aggregate-dashboard-desktop');
             $browser->waitFor('@report-site-scope')->assertVisible('@report-site-scope')
                 ->assertSelected('@report-site-scope', '')->assertPresent($this->siteOption($this->site))
                 ->assertPresent($this->siteOption($siteB))->assertMissing($this->siteOption($outside))
@@ -58,32 +45,34 @@ class TwoSiteReadBrowsingTest extends SalesBrowserTestCase
                     $this->exitNativeSelect($page);
                 })
                 ->waitUntil("document.querySelector('[dusk=dashboard-stock-chart] .crm-donut-label strong').textContent.trim() === '7,000'")
-                ->assertSeeIn('@dashboard-stock-chart', '7,000')->assertSelected('@site-select', $this->site->id)
+                ->assertSeeIn('@dashboard-stock-chart', '7,000')
                 ->screenshot('two-site-dashboard-filter-b');
 
             $browser->visit('/crm/reports/stock');
             $this->ready($browser, 'report-page');
             $browser->assertSelected('@report-site-scope', '')->assertPresent($this->siteOption($this->site))
-                ->assertPresent($this->siteOption($siteB))->assertMissing($this->siteOption($outside))->assertDontSee($outside->name)
-                ->assertSelected('@site-select', $this->site->id);
+                ->assertPresent($this->siteOption($siteB))->assertMissing($this->siteOption($outside))->assertDontSee($outside->name);
             $this->assertStockMetric($browser, '45.000');
             $browser->waitForLivewire(function (Browser $page) use ($siteB): void {
                 $page->select('@report-site-scope', $siteB->id);
                 $this->exitNativeSelect($page);
             });
             $this->assertStockMetric($browser, '7.000');
-            $browser->assertSelected('@site-select', $this->site->id)->screenshot('two-site-stock-report-filter-b');
+            $browser->screenshot('two-site-stock-report-filter-b');
             $browser->waitForLivewire(function (Browser $page): void {
                 $page->select('@report-site-scope', '');
                 $this->exitNativeSelect($page);
             });
             $this->assertStockMetric($browser, '45.000');
-            $browser->assertSelected('@site-select', $this->site->id);
-
-            // Fresh navigation resets only the read filter, keeping the chosen
-            // transaction site and the same two authorized sites.
+            // Fresh navigation returns to the same two authorized sites.
             $browser->visit('/crm/dashboard')->waitFor('@report-page', 15)->waitFor('@dashboard-stock-chart')
-                ->assertSeeIn('@dashboard-stock-chart', '45,000')->assertSelected('@site-select', $this->site->id);
+                ->assertSeeIn('@dashboard-stock-chart', '45,000')->assertSelected('@report-site-scope', '');
+            $browser->visit('/crm/sales/create')->waitFor('@command-site-picker')->assertMissing('@site-switcher')
+                ->screenshot('crm-local-document-site-picker');
+            $browser->select('@command-site-select', $siteB->id)->keys('@command-site-select', '{escape}', '{tab}')
+                ->clickAndWaitForReload('@command-site-confirm');
+            $this->ready($browser, 'sales-create');
+            $browser->assertQueryStringHas('site_id', $siteB->id)->assertMissing('@command-site-picker')->assertSee($siteB->name);
         });
     }
 

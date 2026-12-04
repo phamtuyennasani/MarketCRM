@@ -36,9 +36,6 @@
                 </flux:sidebar.group>
             </flux:sidebar.nav>
 
-            <div class="crm-sidebar-context">
-                <livewire:context.site-switcher />
-            </div>
             <x-desktop-user-menu :name="auth()->user()->name" />
         </flux:sidebar>
 

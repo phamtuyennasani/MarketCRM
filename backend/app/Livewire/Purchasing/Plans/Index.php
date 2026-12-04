@@ -5,6 +5,7 @@ namespace App\Livewire\Purchasing\Plans;
 use App\Models\Site;
 use App\Modules\Identity\Access;
 use App\Modules\Purchasing\Queries\PurchasePlanQuery;
+use App\Support\Http\FormSiteSelection;
 use App\Support\Http\PageParameters;
 use Illuminate\Contracts\View\View;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -45,7 +46,7 @@ class Index extends Component
         abort_if($sites->isEmpty(), 403);
         $site = $this->filterSiteId !== '' ? $sites->firstWhere('id', $this->filterSiteId) : null;
         abort_if($this->filterSiteId !== '' && $site === null, 403);
-        $commandSite = $sites->firstWhere('id', session('crm.site_id'));
+        $creationSites = FormSiteSelection::sites($actor, ['purchase-plans.manage', 'suppliers.view']);
         $page = PageParameters::fromArray(['page' => $this->getPage(), 'per_page' => 20]);
         $result = ['data' => [], 'total' => 0];
         $filterError = '';
@@ -64,6 +65,6 @@ class Index extends Component
         $records = new LengthAwarePaginator($result['data'], $result['total'], $page->perPage, $page->page, ['path' => request()->url()]);
 
         return view('livewire.purchasing.plans.index', ['records' => $records, 'selectedSite' => $site, 'sites' => $sites, 'filterError' => $filterError,
-            'canCreate' => $commandSite && $commandSite->is_active && $access->allows($actor, 'purchase-plans.manage', $commandSite->id) && $access->allows($actor, 'suppliers.view', $commandSite->id)])->layout('layouts::app');
+            'canCreate' => $creationSites->isNotEmpty()])->layout('layouts::app');
     }
 }

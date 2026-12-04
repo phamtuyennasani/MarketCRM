@@ -3,8 +3,6 @@
 namespace App\Providers;
 
 use App\Http\Middleware\EnsureActiveAccount;
-use App\Livewire\Context\OperatingContext;
-use App\Livewire\Context\SiteSwitcher;
 use App\Modules\Identity\Events\AccountAccessRevoked;
 use App\Modules\Identity\Events\DeviceRevoked;
 use App\Modules\Inventory\Sources\StockSourceRegistry;
@@ -28,8 +26,6 @@ class CrmServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        Livewire::component('context.site-switcher', SiteSwitcher::class);
-        Livewire::component('context.operating-context', OperatingContext::class);
         Livewire::addPersistentMiddleware([AuthenticateSession::class, EnsureActiveAccount::class]);
         Event::listen(DeviceRevoked::class, [RevokeNotificationInstallations::class, 'device']);
         Event::listen(AccountAccessRevoked::class, [RevokeNotificationInstallations::class, 'account']);

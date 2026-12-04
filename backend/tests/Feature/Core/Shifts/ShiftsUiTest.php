@@ -54,7 +54,7 @@ class ShiftsUiTest extends ShiftsTestCase
         $site = Site::factory()->create(['opening_status' => 'NOT_READY']);
         $actor = $this->actor(sites: [$site]);
         $period = $this->period($actor);
-        $this->actingAs($actor)->withSession(['crm.site_id' => $site->id]);
+        $this->actingAs($actor);
         $component = Livewire::test(Index::class)->call('openForm')->assertSet('form.business_period_id', $period->id);
         $key = $component->get('requestKey');
         $component->call('save')->assertSet('formOpen', true)->assertSet('requestKey', $key)->assertSee('chưa hoàn tất');

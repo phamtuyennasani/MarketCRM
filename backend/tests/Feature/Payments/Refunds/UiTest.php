@@ -11,7 +11,6 @@ use App\Models\Permission;
 use App\Models\RefundObligation;
 use App\Models\RefundPayoutIntent;
 use App\Models\Sale;
-use App\Models\Site;
 use App\Models\User;
 use App\Modules\Payments\Refunds\Actions\CreatePayoutIntent;
 use Livewire\Livewire;
@@ -24,7 +23,7 @@ class UiTest extends RefundsApiTestCase
         $this->prepareCheckout();
         $sale = Sale::query()->whereKey($this->checkout()['document_id'])->firstOrFail();
         $resolution = $this->receiveReturn($sale);
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         foreach (['/crm/return-financial-resolutions', '/crm/return-financial-resolutions/'.$resolution->id,
             '/crm/return-financial-resolutions/'.$resolution->id.'/approve',
             '/crm/sale-returns/'.$resolution->source_id.'/financial-resolution/create'] as $url) {
@@ -49,7 +48,7 @@ class UiTest extends RefundsApiTestCase
         $this->prepareCheckout();
         $sale = Sale::query()->whereKey($this->checkout()['document_id'])->firstOrFail();
         $resolution = $this->receiveReturn($sale);
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         $form = Livewire::test(ReviewForm::class, ['resolution' => $resolution->id]);
         foreach ($this->returnApprovalInput($resolution) as $field => $value) {
             if (in_array($field, ['confirmed_remaining_paid_amount', 'confirmed_remaining_unpaid_amount', 'confirmed_paid_amount',
@@ -78,7 +77,7 @@ class UiTest extends RefundsApiTestCase
         $this->prepareCheckout();
         $sale = Sale::query()->whereKey($this->checkout()['document_id'])->firstOrFail();
         $resolution = $this->receiveReturn($sale);
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         $input = $this->returnApprovalInput($resolution);
         $form = Livewire::test(ReviewForm::class, ['resolution' => $resolution->id]);
         foreach (['confirmed_remaining_paid_amount', 'confirmed_remaining_unpaid_amount', 'confirmed_paid_amount', 'confirmed_unpaid_amount',
@@ -101,7 +100,7 @@ class UiTest extends RefundsApiTestCase
         $resolution = $this->receiveReturn($sale);
         $result = $this->approveReturn($this->returnApprovalInput($resolution));
         $user = $this->refundActor(['payments.view', 'refund.pay', 'customers.view']);
-        $this->actingAs($user)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($user);
         $form = Livewire::test(IntentForm::class, ['obligation' => $result['refund_obligation_id']])
             ->set('form.amount', '100000')->set('form.delivery_reference', 'Đối chiếu người nhận trước lần giao01.')->call('review');
         $key = $form->get('requestKey');
@@ -122,14 +121,13 @@ class UiTest extends RefundsApiTestCase
         }
     }
 
-    public function test_uncertain_unsent_intent_cannot_be_dropped_or_resubmitted_after_changing_site(): void
+    public function test_uncertain_unsent_intent_keeps_its_original_payload_during_read_only_lookup(): void
     {
         $this->prepareCheckout();
         $sale = Sale::query()->whereKey($this->checkout()['document_id'])->firstOrFail();
         $resolution = $this->receiveReturn($sale);
         $result = $this->approveReturn($this->returnApprovalInput($resolution));
-        $other = Site::factory()->create();
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         $form = Livewire::test(IntentForm::class, ['obligation' => $result['refund_obligation_id']])
             ->set('form.amount', '100000')->set('form.delivery_reference', 'Căn cứ đối chiếu chưa gửi.')->call('review');
         $key = $form->get('requestKey');
@@ -138,9 +136,8 @@ class UiTest extends RefundsApiTestCase
         app()->instance(CreatePayoutIntent::class, new IntentResponseProbe($real, false));
         try {
             $form->call('post')->assertSet('pending', true);
-            session(['crm.site_id' => $other->id]);
             $before = $this->rowDigests();
-            $form->call('post')->assertSet('pending', true)->assertSet('requestKey', $key)->assertSet('confirmedInput', $input);
+            $form->call('lookupResult')->assertSet('pending', true)->assertSet('requestKey', $key)->assertSet('confirmedInput', $input);
             $this->assertSame($before, $this->rowDigests());
             $this->assertDatabaseCount('refund_payout_intents', 0);
             $form->call('cancelReview')->assertStatus(409);

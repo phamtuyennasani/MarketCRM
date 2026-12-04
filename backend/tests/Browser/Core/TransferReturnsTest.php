@@ -82,7 +82,7 @@ class TransferReturnsTest extends SalesBrowserTestCase
             $this->assertSame('1.000', $this->state()['totals']['reserved_qty']);
             $this->assertSame('1.000', $this->state()['totals']['transit_qty']);
             $this->assertSame('10.000', $this->qty($this->site, 'SELLABLE'));
-            $this->loginAt($sourceBrowser, $this->sourceOperator, $this->site);
+            $this->loginAt($sourceBrowser, $this->sourceOperator);
             $this->receiveInBrowser($sourceBrowser, $resolution, '0.4', 'SELLABLE');
             $sourceBrowser->assertSeeIn('@return-received_qty', '0.400 kg')->assertSeeIn('@return-reserved_qty', '0.600 kg')
                 ->screenshot('B10-source-partial-receipt-desktop');
@@ -109,7 +109,7 @@ class TransferReturnsTest extends SalesBrowserTestCase
     {
         $this->browse(function (Browser $destinationBrowser, Browser $sourceBrowser): void {
             $resolution = $this->createReturnInBrowser($destinationBrowser);
-            $this->loginAt($sourceBrowser, $this->sourceOperator, $this->site);
+            $this->loginAt($sourceBrowser, $this->sourceOperator);
             $this->receiveInBrowser($sourceBrowser, $resolution, '0.4', 'SELLABLE');
             $events = StockEvent::count();
             $this->activateBrowser($sourceBrowser);
@@ -155,7 +155,7 @@ class TransferReturnsTest extends SalesBrowserTestCase
 
     private function createReturnInBrowser(Browser $browser): TransferResolution
     {
-        $this->loginAt($browser, $this->destinationOperator, $this->destination);
+        $this->loginAt($browser, $this->destinationOperator);
         $browser->visit('/crm/transfers/'.$this->transfer->id)->waitFor('@transfer-show')->click('@transfer-return-create')->waitFor('@transfer-return-form');
         $this->ready($browser, 'transfer-return-form');
         $browser->select('@return-discrepancy', TransferDiscrepancy::sole()->id)->keys('@return-discrepancy', '{escape}', '{tab}')
@@ -187,19 +187,14 @@ class TransferReturnsTest extends SalesBrowserTestCase
         $browser->click('@return-post')->waitFor('@transfer-return-show');
     }
 
-    private function loginAt(Browser $browser, User $actor, Site $site): void
+    private function loginAt(Browser $browser, User $actor): void
     {
         $this->activateBrowser($browser);
         $browser->resize(1280, 900)->visit('/login');
         $this->ready($browser, 'login-button');
         $browser->type('username', $actor->username)->assertInputValue('username', $actor->username)->type('password', 'password')
             ->assertInputValue('password', 'password')->click('@login-button')->waitForLocation('/crm/dashboard');
-        $this->ready($browser, 'site-switcher');
-        $browser->select('@site-select', $site->id)->keys('@site-select', '{escape}', '{tab}');
-        $expected = json_encode($site->id, JSON_THROW_ON_ERROR);
-        $browser->waitUntil("window.Livewire.find(document.querySelector('[dusk=\"site-switcher\"]').getAttribute('wire:id')).siteId === ".$expected);
-        $browser->waitForLivewire(fn (Browser $page) => $page->click('@site-confirm')->waitForDialog()->acceptDialog());
-        $browser->waitFor('@site-switcher')->assertSelected('@site-select', $site->id);
+        $browser->assertMissing('@site-switcher');
     }
 
     private function showPath(TransferResolution $resolution): string

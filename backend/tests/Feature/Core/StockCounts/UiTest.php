@@ -12,6 +12,7 @@ use App\Models\Permission;
 use App\Models\Reason;
 use App\Models\Role;
 use App\Models\Shift;
+use App\Models\Site;
 use App\Models\StockBalance;
 use App\Models\StockCount;
 use App\Models\StockCountLine;
@@ -43,6 +44,33 @@ class UiTest extends StockCountTestCase
         $this->assertSame('38.000', StockBalance::query()->sum('qty'));
         $this->assertSame(4, $count->lines()->count());
         Livewire::test(Show::class, ['count' => $count->id])->assertSee('Trống nghĩa là chưa đếm')->assertSee('SALE-LOT-1')->assertSee('SALE-LOT-2');
+    }
+
+    public function test_begin_without_an_open_shift_shows_the_error_at_the_local_site_field(): void
+    {
+        $this->webActor();
+        Livewire::test(Index::class)->assertViewHas('canBegin', true)->assertSet('beginSiteId', $this->site->id)
+            ->call('prepareBegin')->assertHasErrors('beginSiteId')->assertSee('Sạp chưa có ca đang mở để kiểm kê.')
+            ->assertSet('beginPrepared', false)->assertSet('lastInput', []);
+        $this->assertDatabaseCount('stock_counts', 0);
+        $this->assertDatabaseCount('shifts', 0);
+    }
+
+    public function test_multiple_sites_require_local_count_and_document_selection(): void
+    {
+        $this->stock();
+        $other = Site::factory()->create();
+        $this->actor->sites()->attach($other);
+        $this->webActor();
+        Livewire::test(Index::class)->assertViewHas('canBegin', true)->assertSet('beginSiteId', '')
+            ->call('prepareBegin')->assertHasErrors('beginSiteId')->set('beginSiteId', $this->site->id)->call('prepareBegin')
+            ->assertSet('siteId', $this->site->id)->assertSet('lastInput.site_id', $this->site->id)->assertSet('beginPrepared', true)
+            ->set('beginSiteId', $other->id)->assertStatus(409);
+        Livewire::test(WasteForm::class)->assertSet('siteId', '')->assertSee('Chọn sạp cho thao tác này')->assertDontSee('dusk="stock-document-review"', false);
+        Livewire::withQueryParams(['site_id' => $this->site->id])->test(WasteForm::class)->assertSet('siteId', $this->site->id)->assertSee('SALE-LOT-1');
+        $this->get(route('crm.waste.create', ['site_id' => Site::factory()->create()->id]))->assertForbidden();
+        $this->assertDatabaseCount('stock_counts', 0);
+        $this->assertDatabaseCount('waste_documents', 0);
     }
 
     public function test_save_submit_and_approve_do_not_post_until_explicit_close_creates_one_report(): void
@@ -256,7 +284,7 @@ class UiTest extends StockCountTestCase
         $role->permissions()->sync(Permission::query()->whereIn('code', ['stock.view', 'shifts.view'])->pluck('id'));
         $reader->roles()->attach($role);
         $reader->sites()->attach($this->site);
-        $this->actingAs($reader, 'web')->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($reader, 'web');
         Livewire::test(Show::class, ['count' => $count->id])->assertDontSee('Doanh thu tại mốc')->assertDontSee('Gửi duyệt')->assertDontSee('Duyệt chênh lệch')->assertDontSee('Chốt ca và ghi điều chỉnh');
         Livewire::test(Show::class, ['count' => $count->id])->call('prepare', 'approve')->assertForbidden();
         $this->assertSame('DRAFT', $count->fresh()->status);
@@ -266,7 +294,7 @@ class UiTest extends StockCountTestCase
 
     private function webActor(): void
     {
-        $this->actingAs($this->actor, 'web')->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor, 'web');
     }
 
     /** @return Testable<Show> */

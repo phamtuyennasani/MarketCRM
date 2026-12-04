@@ -25,7 +25,7 @@ final class UiTest extends FinancialReportApiTestCase
     {
         $this->prepareCheckout();
         $this->collect('500000');
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         $before = $this->httpDigests();
         foreach (FinancialReportKinds::SLUGS as $slug => $kind) {
             $page = $this->get('/crm/reports/payments/'.$slug)->assertOk()->assertSee(FinancialReportKinds::LABELS[$kind])
@@ -54,7 +54,7 @@ final class UiTest extends FinancialReportApiTestCase
     {
         $this->prepareCheckout();
         $this->collect('500000');
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         $form = Livewire::test(ReportPage::class, ['kind' => 'collections']);
         $filters = $form->get('displayedFilters');
         $fingerprint = $form->get('displayedFingerprint');
@@ -72,7 +72,7 @@ final class UiTest extends FinancialReportApiTestCase
     {
         $this->prepareCheckout();
         $this->collect('500000');
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         $form = Livewire::test(ReportPage::class, ['kind' => 'collections'])->call('prepareExport');
         $key = $form->get('exportKey');
         $input = $form->get('exportInput');
@@ -99,7 +99,7 @@ final class UiTest extends FinancialReportApiTestCase
         $this->prepareCheckout();
         $this->collect('500000');
         $reader = $this->cashActor(['reports.view', 'payments.view']);
-        $this->actingAs($reader)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($reader);
         $page = Livewire::test(ReportPage::class, ['kind' => 'collections'])->assertSee('500.000 đ')
             ->assertDontSee($this->customer->name)->assertDontSee($this->customer->code)->assertDontSee($this->customer->id)
             ->assertDontSee('financial-report-customer', false)->assertDontSee('financial-report-seller', false);
@@ -113,7 +113,7 @@ final class UiTest extends FinancialReportApiTestCase
     {
         $this->prepareCheckout();
         $this->collect('500000');
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         $before = $this->httpDigests();
         Livewire::test(ReportPage::class, ['kind' => 'collections'])->set('rangeMode', 'ONE')
             ->assertHasErrors(['business_period_id'])->assertDontSee('financial-report-result', false)
@@ -126,7 +126,7 @@ final class UiTest extends FinancialReportApiTestCase
     {
         $this->prepareCheckout();
         $this->collect('500000');
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         $form = Livewire::test(ReportPage::class, ['kind' => 'collections'])->call('prepareExport');
         $oldKey = $form->get('exportKey');
         $real = app(FinancialReportExportService::class);
@@ -153,7 +153,7 @@ final class UiTest extends FinancialReportApiTestCase
         $this->collect('500000');
         $second = Site::factory()->create(['name' => 'Điểm chưa có nợ đầu của khách']);
         $this->actor->sites()->attach($second);
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         $before = $this->httpDigests();
         $profile = Livewire::test(CustomerSummary::class, ['customer' => $this->customer->id])
             ->assertSee('Tổng nợ đã xác định')->assertSee('500.000 đ')->assertSee($this->site->name)->assertSee($second->name)

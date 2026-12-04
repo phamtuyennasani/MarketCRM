@@ -1,5 +1,7 @@
 # Bỏ cụm thông tin ca trên header, 04/12/2026
 
+Đây là mốc trung gian tại [commit 3c7635d](https://github.com/phamtuyennasani/MarketCRM/tree/3c7635d756c14a4dd990f2f6414cdf29ace54fa6). Yêu cầu tiếp theo đã bỏ luôn bộ chọn sạp chung và chuyển sạp ghi vào từng biểu mẫu; xem [kết quả CRM xem tổng](CRM-aggregate-filters-20261204.md). SQL/manifest của mốc này còn trong commit trên.
+
 ## Kết quả
 
 Theo yêu cầu người dùng, đã bỏ hàng **Sạp thao tác / Đổi sạp / Kỳ ca / Ca tại điểm / Chế độ** khỏi header chung. Desktop không còn topbar, nội dung bắt đầu ngay đầu vùng làm việc. Tablet/mobile chỉ giữ thanh 56px với nút mở menu và hộp thư theo quyền.

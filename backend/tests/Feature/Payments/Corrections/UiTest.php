@@ -9,7 +9,6 @@ use App\Livewire\SettlementCorrections\Form;
 use App\Livewire\SettlementCorrections\Show;
 use App\Models\Permission;
 use App\Models\SettlementCorrection;
-use App\Models\Site;
 use App\Models\User;
 use App\Modules\Payments\Corrections\Actions\CreateSettlementCorrection;
 use Livewire\Livewire;
@@ -20,7 +19,7 @@ final class UiTest extends CorrectionsApiTestCase
     public function test_request_and_same_actor_approval_keep_original_and_effective_amounts_separate(): void
     {
         $receipt = $this->prepareCorrectionReceipt();
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         $before = $this->rowDigests();
         $form = Livewire::test(Form::class, ['receipt' => $receipt->id])->set('form.amount_tendered', '200000')
             ->set('form.reason', 'Phiếu đối chiếu xác nhận nhận 200000 ở lần cũ.')->call('review')
@@ -41,7 +40,7 @@ final class UiTest extends CorrectionsApiTestCase
     public function test_partial_customer_form_and_rejection_preserve_current_attribution_until_approval(): void
     {
         $receipt = $this->prepareCorrectionReceipt(correctDebt: '1000000');
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         Livewire::test(Form::class, ['receipt' => $receipt->id])->set('form.kind', 'CUSTOMER')
             ->set('form.correct_customer_id', $this->correctCustomer?->id)->set('form.correction_amount', '100000')
             ->set('form.reason', 'Đối chiếu phân bổ 100000 cho khách đúng.')->call('review')->assertHasNoErrors()
@@ -81,7 +80,7 @@ final class UiTest extends CorrectionsApiTestCase
     public function test_stale_confirmation_keeps_factual_inputs_but_discards_old_preview_until_explicit_review(): void
     {
         $receipt = $this->prepareCorrectionReceipt();
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         $form = Livewire::test(Form::class, ['receipt' => $receipt->id])->set('form.amount_tendered', '200000')
             ->set('form.reason', 'Số thực nhận cần đối chiếu.')->call('review');
         $other = $this->createCorrection($this->correctionAmountInput($receipt, '250000'));
@@ -97,7 +96,7 @@ final class UiTest extends CorrectionsApiTestCase
     {
         $receipt = $this->prepareCorrectionReceipt();
         $actor = $this->correctionActor(['payments.view', 'payments.correct', 'customers.view']);
-        $this->actingAs($actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($actor);
         $form = Livewire::test(Form::class, ['receipt' => $receipt->id])->set('form.amount_tendered', '200000')
             ->set('form.reason', 'Phiếu đối chiếu số tiền.')->call('review');
         $key = $form->get('requestKey');
@@ -118,11 +117,10 @@ final class UiTest extends CorrectionsApiTestCase
         }
     }
 
-    public function test_pending_site_switch_only_looks_up_old_scope_and_keeps_unresolved_input_without_a_write(): void
+    public function test_pending_result_lookup_keeps_its_original_scope_and_unresolved_input_without_a_write(): void
     {
         $receipt = $this->prepareCorrectionReceipt();
-        $otherSite = Site::factory()->create();
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         $form = Livewire::test(Form::class, ['receipt' => $receipt->id])->set('form.amount_tendered', '200000')
             ->set('form.reason', 'Số nhận cần xác minh.')->call('review');
         $key = $form->get('requestKey');
@@ -131,9 +129,8 @@ final class UiTest extends CorrectionsApiTestCase
         app()->instance(CreateSettlementCorrection::class, new CorrectionCreateResponseProbe($real, false));
         try {
             $form->call('post')->assertSet('pending', true);
-            session(['crm.site_id' => $otherSite->id]);
             $before = $this->rowDigests();
-            $form->call('post')->assertSet('pending', true)->assertSet('requestKey', $key)->assertSet('confirmedInput', $input);
+            $form->call('lookupResult')->assertSet('pending', true)->assertSet('requestKey', $key)->assertSet('confirmedInput', $input);
             $this->assertSame($before, $this->rowDigests());
             $this->assertDatabaseCount('settlement_corrections', 0);
             $form->call('cancelReview')->assertStatus(409);

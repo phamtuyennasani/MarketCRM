@@ -5,6 +5,7 @@ namespace App\Livewire\Sales;
 use App\Models\Site;
 use App\Modules\Identity\Access;
 use App\Modules\Sales\Queries\SaleQuery;
+use App\Support\Http\FormSiteSelection;
 use App\Support\Http\PageParameters;
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\View\View;
@@ -45,7 +46,7 @@ class Index extends Component
         abort_if($sites->isEmpty(), 403);
         $site = $this->filterSiteId !== '' ? $sites->firstWhere('id', $this->filterSiteId) : null;
         abort_if($this->filterSiteId !== '' && $site === null, 403);
-        $commandSite = $sites->firstWhere('id', session('crm.site_id'));
+        $creationSites = FormSiteSelection::sites($actor, ['sales.view', 'sales.create']);
         $page = PageParameters::fromArray(['page' => $this->getPage(), 'per_page' => 20]);
         $result = ['data' => [], 'total' => 0];
         $filterError = '';
@@ -69,6 +70,6 @@ class Index extends Component
         $records = new LengthAwarePaginator($result['data'], $result['total'], $page->perPage, $page->page, ['path' => request()->url()]);
 
         return view('livewire.sales.index', ['records' => $records, 'selectedSite' => $site, 'sites' => $sites, 'filterError' => $filterError,
-            'canCreate' => $commandSite && $commandSite->is_active && $access->allows($actor, 'sales.create', $commandSite->id)])->layout('layouts::app');
+            'canCreate' => $creationSites->isNotEmpty()])->layout('layouts::app');
     }
 }

@@ -107,7 +107,7 @@ class CutoverAndCashOpeningTest extends CutoverApiTestCase
         $this->saveHandoff($other, $giver);
         $this->browse(function (Browser $browser) use ($period, $positive, $untouched, $giver): void {
             $this->login($browser);
-            $browser->visit('/crm/receivable-cutovers/prepare');
+            $browser->visit('/crm/receivable-cutovers/prepare?site_id='.$this->site->id);
             $this->ready($browser, 'cutover-form');
             $this->nativeInput($browser, '[dusk="cutover-code"]', 'B19-NATIVE-CUTOVER');
             $this->nativeInput($browser, '[dusk="cutover-source-note"]', 'Đã đối chiếu biên bản chốt kho cuối với sổ ngoài CRM.');
@@ -153,6 +153,12 @@ class CutoverAndCashOpeningTest extends CutoverApiTestCase
             $browser->visit('/crm/shifts');
             $this->ready($browser, 'shifts-index');
             $browser->waitForLivewire(fn (Browser $page) => $page->click('@shift-open'));
+            $this->ready($browser, 'shift-form');
+            $browser->waitForLivewire(function (Browser $page): void {
+                $page->select('@shift-site', $this->site->id)->assertSelected('@shift-site', $this->site->id)
+                    ->keys('@shift-site', '{escape}', '{tab}');
+            });
+            $this->ready($browser, 'shift-cash-opening');
             $browser->assertSeeIn('@shift-opening-mode', 'Kho và tiền')->assertSee('B19-NATIVE-FUNDING');
             $this->nativeInput($browser, '[dusk="shift-opening-amount"]', '250000');
             $browser->check('@shift-source-'.$source->id);
@@ -226,12 +232,7 @@ class CutoverAndCashOpeningTest extends CutoverApiTestCase
         $this->ready($browser, 'login-button');
         $this->nativeInput($browser, 'input[name="username"]', $this->actor->username);
         $this->nativeInput($browser, 'input[name="password"]', 'password');
-        $browser->click('@login-button')->waitForLocation('/crm/dashboard')->waitFor('@site-switcher');
-        $this->select($browser, '@site-select', $this->site->id);
-        $browser->waitUntil('window.Livewire.find(document.querySelector(\'[dusk="site-switcher"]\').getAttribute("wire:id")).siteId === '.json_encode($this->site->id, JSON_THROW_ON_ERROR));
-        $this->ready($browser, 'site-switcher');
-        $browser->waitUntil('typeof document.querySelector(\'[dusk="site-confirm"]\').__livewire_confirm === "function"');
-        $browser->waitForLivewire(fn (Browser $page) => $page->click('@site-confirm')->waitForDialog()->acceptDialog());
+        $browser->click('@login-button')->waitForLocation('/crm/dashboard');
         $this->ready($browser, 'dashboard-shell');
     }
 

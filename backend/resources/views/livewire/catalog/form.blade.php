@@ -1,5 +1,7 @@
 <section class="min-w-0 w-full space-y-6" dusk="catalog-form">
-    <x-crm.page-header :title="($id ? 'Sửa' : 'Tạo').' '.$kind->label()" description="Mã là duy nhất. Danh mục ngừng sử dụng vẫn giữ nguyên lịch sử." />
+    <x-crm.page-header :title="($id ? 'Sửa' : 'Tạo').' '.$kind->label()" description="Mã là duy nhất. Danh mục ngừng sử dụng vẫn giữ nguyên lịch sử.">
+        <x-slot:context>@if($commandSiteId && ($commandSite = $creationSites->firstWhere('id', $commandSiteId))){{ $commandSite->code }} · {{ $commandSite->name }}@endif</x-slot:context>
+    </x-crm.page-header>
     @if (session('catalog_message'))<x-crm.notice tone="success">{{ session('catalog_message') }}</x-crm.notice>@endif
     @error('form')<x-crm.notice tone="danger">{{ $message }}</x-crm.notice>@enderror
     @if ($conflict)
@@ -15,6 +17,9 @@
             <flux:button wire:click="confirmDuplicateAndSave" dusk="catalog-confirm-duplicate" wire:loading.attr="disabled" variant="outline">Xác nhận lưu hồ sơ riêng</flux:button>
         </x-crm.notice>
     @endif
+    @if($waitingForSite)
+        <x-crm.command-site-picker :sites="$creationSites" />
+    @else
     <form wire:submit="save" class="crm-section crm-form-width space-y-5">
         <fieldset @disabled($pending) class="space-y-5">
             <div class="grid gap-5 sm:grid-cols-2">
@@ -51,4 +56,5 @@
             <span wire:loading wire:target="save,confirmDuplicateAndSave" role="status" class="self-center text-sm text-zinc-500">Đang lưu…</span>
         </x-crm.form-actions>
     </form>
+    @endif
 </section>

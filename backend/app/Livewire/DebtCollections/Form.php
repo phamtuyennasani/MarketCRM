@@ -10,6 +10,7 @@ use App\Modules\Identity\Access;
 use App\Modules\Payments\Actions\CollectDebt;
 use App\Modules\Payments\Actions\PreviewDebtCollection;
 use App\Support\Errors\DomainError;
+use App\Support\Http\FormSiteSelection;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Str;
@@ -30,8 +31,9 @@ class Form extends FinancialCommandForm
 
     public function mount(): void
     {
-        $this->siteId = request()->validate(['site_id' => ['nullable', 'uuid']])['site_id'] ?? session('crm.site_id') ?? '';
-        abort_if($this->siteId === '', 422, 'Chọn điểm làm việc để thu nợ.');
+        $sites = FormSiteSelection::sites(auth()->user(), ['payments.view', 'payments.receive', 'customers.view']);
+        abort_if($sites->isEmpty(), 403);
+        $this->siteId = FormSiteSelection::resolve($sites);
         $this->assertReadAccess();
         $this->form = ['customer_id' => '', 'amount_tendered' => '', 'code' => '', 'notes' => ''];
         $this->expectedShiftId = $this->openShiftId();
@@ -153,7 +155,8 @@ class Form extends FinancialCommandForm
             }
         }
 
-        return view('livewire.debt-collections.form', ['site' => Site::query()->findOrFail($this->siteId), 'customers' => $customers,
+        return view('livewire.debt-collections.form', ['site' => $this->siteId === '' ? null : Site::query()->findOrFail($this->siteId), 'customers' => $customers,
+            'creationSites' => FormSiteSelection::sites(auth()->user(), ['payments.view', 'payments.receive', 'customers.view']),
             'canReceive' => $customerRead && $access->allows(auth()->user(), 'payments.receive', $this->siteId)])->layout('layouts::app');
     }
 }

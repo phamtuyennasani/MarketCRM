@@ -27,7 +27,7 @@ final class UiTest extends CashCloseApiTestCase
         $this->prepareCheckout();
         $this->collect('500000');
         $count = $this->beginCashCount();
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         foreach (['/crm/cash-counts', '/crm/cash-counts/'.$count->id, '/crm/cash-counts/'.$count->id.'/save',
             '/crm/shifts/'.$this->shift.'/cash-count'] as $url) {
             $before = $this->rowDigests();
@@ -50,7 +50,7 @@ final class UiTest extends CashCloseApiTestCase
         $this->prepareCheckout();
         $receiver = $this->cashActor(['cash.handover']);
         [$handover, $line] = $this->sentHandover($receiver, '400000');
-        $this->actingAs($receiver)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($receiver);
         foreach (['/crm/cash-handovers', '/crm/cash-handovers/'.$handover->id, '/crm/cash-handover-lines/'.$line->id.'/receive'] as $url) {
             $before = $this->rowDigests();
             $this->get($url)->assertOk()->assertDontSee('500000');
@@ -70,7 +70,7 @@ final class UiTest extends CashCloseApiTestCase
         $this->collect('500000');
         $giver = $this->cashActor(['cash.view', 'cash.remit']);
         $receiver = $this->cashActor(['cash.remit']);
-        $this->actingAs($giver)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($giver);
         $form = Livewire::test(CreateForm::class, ['session' => $this->checkoutSession->id])
             ->set('form.recipient_id', $receiver->id)->set('form.amount', '100000')->set('form.reason', 'Đã đối chiếu lần nộp quỹ thực tế.')
             ->call('review');
@@ -98,7 +98,7 @@ final class UiTest extends CashCloseApiTestCase
         $this->prepareCheckout();
         $receiver = $this->cashActor(['cash.handover']);
         [$handover, $line] = $this->sentHandover($receiver);
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         foreach (['/crm/cash-counts/'.$handover->source_cash_count_id.'/handover/create',
             '/crm/cash-handovers/'.$handover->id.'/save', '/crm/cash-handovers/'.$handover->id.'/send',
             '/crm/cash-handover-lines/'.$line->id.'/dispute', '/crm/cash-handover-lines/'.$line->id.'/resolve',
@@ -119,7 +119,7 @@ final class UiTest extends CashCloseApiTestCase
             'recipient_id' => $receiver->id, 'amount' => '200000', 'reason' => 'Nộp quản lý số tiền đã kiểm đếm.'];
         $token = app(PreviewCashFundMovement::class)->handle($this->actor, $input)['preview_token'];
         $created = app(CreateCashFundMovement::class)->handle($this->actor, 'ui-remittance-pages', [...$input, 'preview_token' => $token]);
-        $this->actingAs($receiver)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($receiver);
         foreach (['/crm/cash-fund-movements', '/crm/cash-fund-movements/'.$created['document_id'],
             '/crm/cash-fund-movements/'.$created['document_id'].'/confirm', '/crm/cash-fund-movements/'.$created['document_id'].'/cancel'] as $url) {
             $before = $this->rowDigests();
@@ -158,7 +158,7 @@ final class UiTest extends CashCloseApiTestCase
         [, $line] = $this->sentHandover($receiver);
         $resolver = $this->cashActor(['cash.view', 'cash.handover.resolve']);
         $responsible = $this->cashActor([]);
-        $this->actingAs($resolver)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($resolver);
         $cashBefore = $this->rowDigests(['cash_events', 'cash_sessions', 'cash_sources']);
         Livewire::test(LineForm::class, ['line' => $line->id, 'decision' => 'resolve'])->assertSee($responsible->name)
             ->set('form.amount', '500000')->set('form.responsible_user_id', $responsible->id)
@@ -181,7 +181,7 @@ final class UiTest extends CashCloseApiTestCase
             'recipient_id' => $receiver->id, 'amount' => '200000', 'reason' => 'Đã đối chiếu khoản giao quản lý.'];
         $token = app(PreviewCashFundMovement::class)->handle($this->actor, $input)['preview_token'];
         $created = app(CreateCashFundMovement::class)->handle($this->actor, 'ui-recipient-lookup-create', [...$input, 'preview_token' => $token]);
-        $this->actingAs($receiver)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($receiver);
         $form = Livewire::test(DecisionForm::class, ['movement' => $created['document_id'], 'decision' => 'confirm'])
             ->set('form.actual_amount', '150000')->set('form.remainder_not_delivered', true)
             ->set('form.reason', 'Tôi đã thực nhận150000, xác minh50000 còn lại chưa giao.')->call('review');

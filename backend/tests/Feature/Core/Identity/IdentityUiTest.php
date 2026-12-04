@@ -2,7 +2,6 @@
 
 namespace Tests\Feature\Core\Identity;
 
-use App\Livewire\Context\SiteSwitcher;
 use App\Livewire\Identity\Roles;
 use App\Livewire\Identity\Sites;
 use App\Livewire\Identity\Users;
@@ -12,12 +11,14 @@ use App\Models\Site;
 use App\Models\User;
 use App\Modules\Identity\IdentityAdministration;
 use App\Support\Database\TestDatabaseGuard;
+use App\Support\Http\FormSiteSelection;
 use Database\Seeders\PermissionSeeder;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Illuminate\Foundation\Testing\TestCase;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Livewire\Livewire;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 use Tests\Support\UsesCommittedTransferDatabase;
 
 class IdentityUiTest extends TestCase
@@ -136,7 +137,7 @@ class IdentityUiTest extends TestCase
         $this->assertDatabaseMissing('sites', ['code' => 'DENIED']);
     }
 
-    public function test_switcher_rejects_unassigned_site_even_when_client_changes_property(): void
+    public function test_command_site_selection_rejects_unassigned_site(): void
     {
         $own = Site::factory()->create(['name' => 'Điểm được giao']);
         $other = Site::factory()->create(['name' => 'Điểm không được giao']);
@@ -144,21 +145,21 @@ class IdentityUiTest extends TestCase
         $staff->roles()->attach(Role::where('code', 'staff')->sole());
         $staff->sites()->attach($own);
         $this->actingAs($staff);
-        $component = Livewire::test(SiteSwitcher::class)->assertSet('siteId', $own->id)->assertSee($own->name)->assertDontSee($other->name);
-        $this->assertSame($own->id, session('crm.site_id'));
-        $component->set('siteId', $other->id)->call('selectSite')->assertForbidden();
-        $this->assertSame($own->id, session('crm.site_id'));
+        $sites = FormSiteSelection::sites($staff, ['sales.create']);
+        $this->assertSame([$own->id], $sites->modelKeys());
+        $this->assertSame($own->id, FormSiteSelection::resolve($sites));
+        $this->expectException(HttpException::class);
+        FormSiteSelection::resolve($sites, $other->id);
     }
 
-    public function test_switcher_discards_context_after_site_assignment_is_removed(): void
+    public function test_command_site_selection_rechecks_removed_assignment(): void
     {
         $site = Site::factory()->create();
         $this->manager->sites()->attach($site);
-        $this->withSession(['crm.site_id' => $site->id]);
-        $component = Livewire::test(SiteSwitcher::class)->assertSet('siteId', $site->id);
+        $this->assertSame($site->id, FormSiteSelection::resolve(FormSiteSelection::sites($this->manager, ['sales.create'])));
         $this->manager->sites()->detach();
-        $component->call('$refresh')->assertSet('siteId', '');
-        $this->assertNull(session('crm.site_id'));
+        $this->expectException(HttpException::class);
+        FormSiteSelection::resolve(FormSiteSelection::sites($this->manager, ['sales.create']), $site->id);
     }
 
     public function test_stale_web_session_cannot_continue_after_password_is_reset_elsewhere(): void

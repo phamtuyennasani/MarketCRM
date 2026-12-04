@@ -80,17 +80,17 @@ class UiTest extends TransferResolutionTestCase
         $this->assertSame('0.000', $this->transferState($transfer)['totals']['reserved_qty']);
     }
 
-    public function test_changing_selected_site_after_review_requires_review_again_and_does_not_create_a_return(): void
+    public function test_return_keeps_the_destination_origin_when_a_legacy_session_site_changes(): void
     {
         $transfer = $this->returnFixture();
         $this->web($this->destination->id);
         $component = $this->createForm($transfer)->call('review')->assertHasNoErrors();
         $payload = $component->get('confirmedInput');
         session()->put('crm.site_id', $this->site->id);
-        $component->call('post')->assertSet('needsReview', true)->assertSet('pending', false)
-            ->assertSet('confirmedInput', $payload)->assertSee('Điểm làm việc đã thay đổi');
-        $this->assertSame(0, TransferResolution::count());
-        $this->assertSame('1.000', $this->transferState($transfer)['totals']['free_qty']);
+        $component->call('post')->assertRedirect()->assertSet('confirmedInput', $payload)->assertSet('siteId', $this->destination->id);
+        $this->assertSame(1, TransferResolution::count());
+        $this->assertSame($this->destination->id, TransferResolution::sole()->destination_site_id);
+        $this->assertSame('1.000', $this->transferState($transfer)['totals']['reserved_qty']);
     }
 
     public function test_unknown_create_result_keeps_the_business_code_payload_and_request_key_until_retry(): void

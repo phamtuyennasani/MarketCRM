@@ -60,8 +60,8 @@ class CatalogReadSitesTest extends CatalogTestCase
         $actor = $this->actorWith(['customers.view', 'customers.create'], [$a, $b]);
         $customer = Customer::factory()->create();
         $this->actingAs($actor);
-        $component = Livewire::test(CustomerIndex::class)->assertSee($customer->name)->assertDontSee('Tạo mới')
-            ->set('siteFilter', $b->id)->assertSee($customer->name)->assertDontSee('Tạo mới');
+        $component = Livewire::test(CustomerIndex::class)->assertSee($customer->name)->assertSee('Tạo mới')
+            ->set('siteFilter', $b->id)->assertSee($customer->name)->assertSee('Tạo mới');
         $this->assertNull(session('crm.site_id'));
         $actor->roles()->sole()->permissions()->detach(Permission::query()->where('code', 'customers.view')->sole()->id);
         $component->call('$refresh')->assertForbidden();

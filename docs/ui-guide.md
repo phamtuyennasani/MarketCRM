@@ -1,6 +1,6 @@
 # Giao diện MarketCRM
 
-Giao diện dùng tông xanh lá dịu, nền sáng hoặc tối, nội dung toàn chiều rộng và form nhập gọn. Phạm vi màn hình, resource, alias và các template conditional được đối chiếu trong [inventory cuối](evidence/assets/crm-ui-final-inventory-20261204.json). Kết quả chạy cuối được ghi ở [UI16](evidence/UI16-final-review-20261204.md); các bằng chứng UI00–UI15 là mốc lịch sử của từng nhóm.
+Giao diện dùng tông xanh lá dịu, nền sáng hoặc tối, nội dung toàn chiều rộng và form nhập gọn. Phạm vi màn hình, resource, alias và các template conditional tại mốc UI16 được đối chiếu trong [inventory](evidence/assets/crm-ui-final-inventory-20261204.json). [UI16](evidence/UI16-final-review-20261204.md) ghi nghiệm thu đợt giao diện; [thay đổi CRM xem tổng](evidence/CRM-aggregate-filters-20261204.md) ghi việc bỏ bộ chọn sạp chung sau đó. Các bằng chứng UI00–UI15 là mốc lịch sử của từng nhóm.
 
 ## Vào hệ thống và chọn cách hiển thị
 
@@ -10,7 +10,7 @@ Trong **Tài khoản → Giao diện**, chọn Sáng, Tối hoặc Theo thiết 
 
 ## Làm việc tại sạp
 
-Chọn **Sạp thao tác** ở cuối thanh bên, ngay trên tài khoản; trên điện thoại hoặc tablet, mở menu điều hướng để chọn. Đổi sạp vẫn yêu cầu xác nhận và tải lại trang để tránh gửi nội dung đang nhập sang sạp khác. Thông tin kỳ, trạng thái ca và chế độ xem tại **Kỳ ca toàn chợ** hoặc **Ca tại điểm**; không còn hàng trạng thái trên header. Trên máy tính, nội dung bắt đầu ngay đầu vùng làm việc; trên màn hình nhỏ chỉ giữ thanh nút mở menu và hộp thư.
+CRM mặc định thống kê tổng các sạp thuộc quyền xem. Dùng bộ lọc **Sạp** ngay trên từng trang khi cần xem riêng; lựa chọn này chỉ áp dụng cho trang đang xem. Header và thanh bên không có bộ chọn sạp chung. Khi tạo chứng từ, chọn sạp ngay trong biểu mẫu nếu có nhiều sạp hợp quyền; chứng từ có sẵn luôn giữ sạp gốc. Thông tin kỳ, trạng thái ca và chế độ xem tại **Kỳ ca toàn chợ** hoặc **Ca tại điểm**. Trên máy tính, nội dung bắt đầu ngay đầu vùng làm việc; trên màn hình nhỏ chỉ giữ thanh nút mở menu và hộp thư.
 
 Bộ lọc trong trang dùng cho tra cứu; đổi bộ lọc không đổi sạp của lệnh ghi. Menu và hành động hiển thị theo quyền; server kiểm lại quyền khi đọc hoặc gửi lệnh. Hộp thư dẫn tới chứng từ nguồn hiện tại; đọc thông báo không xác nhận giao dịch.
 

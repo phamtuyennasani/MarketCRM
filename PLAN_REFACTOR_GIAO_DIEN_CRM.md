@@ -20,7 +20,7 @@ Kế hoạch UI dùng mã **UI00–UI16** để theo dõi hạng mục thiết k
 - Form đăng nhập gọn420px; minh họa lớn, nền trong suốt; đã bỏ ba mục tính năng bên dưới. Giữ kết quả này làm mẫu.
 - Chỉ tài khoản được cấp quyền hệ thống mới được truy cập. Nội dung ngoài hệ thống dùng đúng câu **“Chỉ tài khoản được cấp quyền mới có thể truy cập hệ thống.”**; hướng dẫn xin quyền liên hệ quản trị viên.
 - Bên trong CRM giữ nguyên Policy, phạm vi dữ liệu và điều kiện giao dịch hiện có. Thay câu giới thiệu không đồng nghĩa thay logic phân quyền.
-- Giữ **Sạp thao tác** cho lệnh ghi, tách rõ khỏi bộ lọc **Sạp** khi xem dữ liệu. Không tự biến bộ lọc danh sách thành lựa chọn sạp cho giao dịch.
+- CRM xem tổng các sạp trong quyền; thu hẹp bằng bộ lọc **Sạp** tại từng màn. Lệnh ghi chọn sạp cục bộ trong biểu mẫu hoặc lấy từ chứng từ gốc; không dùng bộ chọn sạp chung hay session để quyết định nơi ghi.
 
 Mẫu tham chiếu: [đăng nhập](docs/evidence/assets/login-layout-20261204/desktop.png), [quên mật khẩu](docs/evidence/assets/forgot-password-20261204/desktop.png), [lỗi404](docs/evidence/assets/error-pages-20261204/404-desktop.png). Ảnh dùng để tham chiếu bố cục/màu; nội dung quyền truy cập lấy từ source hiện hành, vì một số ảnh được chụp trước lần sửa câu footer.
 
@@ -70,7 +70,7 @@ Spacing theo4/8/12/16/24/32/48px. Control bo8–10px, section12–16px; brand ma
 
 ### 3.2 Bố cục nghiệp vụ
 
-- **Shell:** sidebar giữ các nhóm/menu hiện hành và chỉ hiện mục có quyền; theo yêu cầu ngày 04/12/2026, bỏ cụm sạp/kỳ/ca/chế độ khỏi header và chuyển bộ chọn sạp xuống cuối sidebar, ngay trên tài khoản. Desktop không còn topbar; tablet/mobile chỉ giữ nút mở menu và hộp thư. Kỳ/ca/chế độ nằm tại màn nghiệp vụ tương ứng. Sidebar có vùng cuộn riêng khi dài và skip-link tới nội dung. [Kiểm chứng thay đổi header](docs/evidence/HEADER-context-removal-20261204.md).
+- **Shell:** sidebar giữ các nhóm/menu hiện hành và chỉ hiện mục có quyền; theo yêu cầu ngày 04/12/2026, bỏ cụm sạp/kỳ/ca/chế độ khỏi header và bỏ luôn bộ chọn sạp chung. Desktop không còn topbar; tablet/mobile chỉ giữ nút mở menu và hộp thư. CRM mặc định tổng hợp trong quyền, bộ lọc nằm ở từng màn; sạp của lệnh ghi nằm tại biểu mẫu/chứng từ. Kỳ/ca/chế độ nằm tại màn nghiệp vụ tương ứng. Sidebar có vùng cuộn riêng khi dài và skip-link tới nội dung. [Kiểm chứng CRM xem tổng](docs/evidence/CRM-aggregate-filters-20261204.md).
 - **Danh sách:** tiêu đề→hành động chính→filter→tổng theo filter→bảng→phân trang. Hành động theo dòng rõ ràng; bảng cuộn ngang trong vùng của nó, không làm tràn body.
 - **Form:** chia phần theo thứ tự công việc; label trên ô nhập, lỗi dưới trường, error summary khi cần. Form ngắn khoảng640–800px; form nhiều dòng dùng toàn vùng làm việc và panel tóm tắt phù hợp. Sticky action bar chỉ dùng khi không che nội dung/bàn phím.
 - **Chi tiết chứng từ:** mã/trạng thái/sạp/ca/người thao tác ở đầu; tổng và căn cứ dễ đối chiếu; dòng hàng, nguồn/liên kết, ảnh và nhật ký có thứ tự. Chứng từ đã ghi sổ giữ chế độ chỉ đọc và các lệnh sửa/trả hiện hành.
@@ -90,7 +90,7 @@ Giữ `wire:model`, `wire:click`, `wire:submit`, `wire:key`, event, tên field, 
 | Vấn đề | Điều kiện nghiệm thu UI |
 |---|---|
 | Quyền và scope | Giữ kiểm tra server; dữ liệu bị giới hạn không xuất hiện trong HTML/Livewire snapshot, kể cả chỉ bị ẩn bằng CSS |
-| Sạp xem và sạp thao tác | Danh sách/báo cáo giữ filter hiện hành; lệnh ghi giữ sạp/ca gốc. Đổi sạp khi form bẩn phải có cảnh báo và xử lý preview như contract |
+| Sạp xem và sạp của chứng từ | Danh sách/báo cáo mặc định tổng trong quyền, filter riêng từng màn; lệnh ghi chọn sạp tại biểu mẫu, khóa sạp/ca cùng nội dung đã kiểm tra và request key khi đang chờ kết quả |
 | Số và mốc dữ liệu | Giữ tiền/kg/precision/formatter; phân biệt `as_of`, `cost_as_of`, kỳ ca và thời điểm ghi sổ; null/chưa có giá không thành 0 |
 | Preview/version cũ | Chỉ rõ dữ liệu đổi và yêu cầu xem/xác nhận lại; không tự ghi theo giá trị mới |
 | Chưa rõ kết quả | Giữ request key và payload, khóa tạo lệnh khác; còn Tra kết quả/Thử lại cùng yêu cầu. Không tự retry bằng key mới |
@@ -147,11 +147,11 @@ Luồng chính: **UI00→UI01→UI02→UI03**, sau đó lần lượt UI04–UI1
 
 ### UI02 — Khung ứng dụng và ngữ cảnh
 
-- [x] **UI02.01** Refactor `layouts/app/sidebar.blade.php`, layout app/header thực sự được dùng, navigation và user menu. Giữ route, nhãn/ngữ nghĩa thao tác và điều kiện quyền; thống nhất thuật ngữ Sạp/Điểm bằng bảng đối chiếu trước khi sửa copy. Đã bỏ cụm trạng thái header theo yêu cầu, giữ bộ chọn sạp trong sidebar; [bằng chứng 04/12/2026](docs/evidence/HEADER-context-removal-20261204.md).
-- [x] **UI02.02** Làm lại site-switcher/operating-context: phân cấp sạp thao tác, kỳ, ca/mode, trạng thái; không che ngữ cảnh trong form ghi.
+- [x] **UI02.01** Refactor `layouts/app/sidebar.blade.php`, layout app/header thực sự được dùng, navigation và user menu. Giữ route, nhãn/ngữ nghĩa thao tác và điều kiện quyền; thống nhất thuật ngữ Sạp/Điểm bằng bảng đối chiếu trước khi sửa copy. Đã bỏ cụm trạng thái header và bộ chọn sạp chung theo yêu cầu; [bằng chứng 04/12/2026](docs/evidence/CRM-aggregate-filters-20261204.md).
+- [x] **UI02.02** Bỏ site-switcher/operating-context chung theo yêu cầu mới: CRM xem tổng và lọc tại từng trang; sạp/kỳ/ca/mode hiển thị trong màn nghiệp vụ, lệnh ghi giữ ngữ cảnh cục bộ có kiểm quyền.
 - [x] **UI02.03** Drawer/tablet, vùng cuộn sidebar, skip-link, active/pending nav, cảnh báo rời form và khôi phục focus sau `wire:navigate`.
 
-**Gate:** admin và vai trò hạn chế có đúng menu; đổi sạp không làm gửi lệnh sang sạp khác; header không che form ở1280×720 và768×1024.
+**Gate:** admin và vai trò hạn chế có đúng menu; bộ lọc trang không làm gửi lệnh sang sạp khác; biểu mẫu/chứng từ xác định và kiểm quyền sạp ghi; header không che form ở1280×720 và768×1024.
 
 ### UI03 — Component và ba mẫu đại diện
 

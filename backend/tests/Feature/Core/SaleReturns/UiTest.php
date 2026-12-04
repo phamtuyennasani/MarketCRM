@@ -11,6 +11,7 @@ use App\Models\Permission;
 use App\Models\Sale;
 use App\Models\SaleCorrection;
 use App\Models\SaleReturn;
+use App\Models\Site;
 use App\Models\StockMovement;
 use App\Modules\Sales\Actions\ReceiveSaleReturn;
 use Illuminate\Support\Facades\Event;
@@ -111,24 +112,24 @@ class UiTest extends SaleReturnTestCase
         $this->assertDatabaseCount('sale_returns', 0);
     }
 
-    public function test_changed_selected_site_blocks_fresh_post_but_preserves_payload_and_key_for_review(): void
+    public function test_unrelated_session_site_does_not_change_the_source_bound_return(): void
     {
         $this->stock();
         $sale = $this->sale();
         $component = $this->returnForm($sale)->call('viewPreview');
         $key = $component->get('requestKey');
         $input = $component->get('confirmedInput');
-        session()->forget('crm.site_id');
-        $component->call('post')->assertSet('pending', false)->assertSet('needsReview', true)->assertSet('requestKey', $key)->assertSet('confirmedInput', $input)
-            ->assertDispatched('crm-command-resolved')->assertSee('Điểm làm việc đã thay đổi');
-        $this->assertDatabaseCount('sale_returns', 0);
+        session()->put('crm.site_id', Site::factory()->create()->id);
+        $component->call('post')->assertSet('requestKey', $key)->assertSet('confirmedInput', $input)->assertRedirect();
+        $this->assertDatabaseCount('sale_returns', 1);
+        $this->assertSame($this->site->id, SaleReturn::query()->sole()->site_id);
     }
 
     public function test_price_confirmation_and_zero_price_are_explicit_and_original_price_is_preserved(): void
     {
         $this->stock();
         $sale = $this->sale();
-        $this->actingAs($this->actor, 'web')->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor, 'web');
         $component = Livewire::test(PriceCorrectionForm::class, ['sale' => $sale->id])->set('form.reason', 'Xác nhận sửa về giá không thu')
             ->set('form.groups.0.new_unit_price', '0')->call('viewPreview')->assertHasNoErrors()->assertSet('preview.totals.total_revenue_delta', '-100');
         $component->call('post')->assertHasErrors('form.confirmed_price_change')->assertSet('pending', false)->assertSet('needsReview', true)->assertDispatched('crm-command-resolved');
@@ -144,7 +145,7 @@ class UiTest extends SaleReturnTestCase
     {
         $this->stock();
         $sale = $this->sale();
-        $this->actingAs($this->actor, 'web')->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor, 'web');
         $component = Livewire::test(VoidForm::class, ['sale' => $sale->id])->set('form.reason', 'Hàng nhập nhầm chưa giao')->call('viewPreview')
             ->assertHasErrors('form.confirmed_not_delivered')->assertSet('preview', []);
         $component->set('form.confirmed_not_delivered', true)->call('viewPreview')->assertHasNoErrors()->assertSet('preview.affected_qty', '10.000')->call('post')->assertRedirect();
@@ -160,7 +161,7 @@ class UiTest extends SaleReturnTestCase
         $this->stock();
         $sale = $this->sale();
         $return = $this->receive($sale);
-        $this->actingAs($this->actor, 'web')->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor, 'web');
         Livewire::test(Index::class)->set('fromAt', '2026-02-30T12:00')->assertSet('fromAt', '2026-02-30T12:00')->assertSee('Ngày giờ tra cứu không hợp lệ');
         $this->actor->roles()->sole()->permissions()->detach(Permission::query()->whereIn('code', ['sales.return', 'sales.reverse', 'sales.prices.correct', 'stock.view'])->pluck('id'));
         $this->get(route('crm.returns.show', $return['document_id']))->assertOk()->assertSee('Chờ xử lý tài chính')->assertDontSee('/crm/lots/', false);
@@ -172,7 +173,7 @@ class UiTest extends SaleReturnTestCase
     /** @return Testable<Form> */
     private function returnForm(Sale $sale): Testable
     {
-        $this->actingAs($this->actor, 'web')->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor, 'web');
 
         return Livewire::test(Form::class, ['sale' => $sale->id])->set('form.reason', 'Nhận hàng khách trả')
             ->set('form.lines.0.sale_item_id', $sale->items()->orderBy('line_no')->firstOrFail()->id)->set('form.lines.0.qty', '2');

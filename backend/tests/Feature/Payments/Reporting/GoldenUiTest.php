@@ -14,7 +14,7 @@ final class GoldenUiTest extends GoldenReportTestCase
     public function test_six_livewire_reports_show_independent_two_shift_oracles_and_original_effective_differences(): void
     {
         $g = $this->goldenReports();
-        $this->actingAs($this->actor)->withSession(['crm.site_id' => $this->site->id]);
+        $this->actingAs($this->actor);
         $before = $this->rowDigests();
         $input = ['site_ids' => [$this->site->id], 'as_of' => $g['as_of'], 'business_period_id' => $g['period_a']];
         foreach (['ORIGINAL' => ['2.000.000 đ', '0 đ'], 'EFFECTIVE' => ['1.800.000 đ', '200.000 đ']] as $mode => [$debt, $refund]) {
