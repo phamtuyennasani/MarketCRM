@@ -1,6 +1,6 @@
 # Giao diện MarketCRM
 
-> **Kế hoạch UI mới, chưa triển khai:** yêu cầu viết lại frontend ngày 04/12/2026 theo [RW00–RW11](../PLAN_VIET_LAI_GIAO_DIEN_CRM.md), hướng sáng, tinh gọn, xanh trầm. Nội dung hướng dẫn bên dưới mô tả giao diện đang có; không phải chứng nhận UI mới. Khi triển khai, ưu tiên [ma trận văn phòng/Flutter](crm-office-workflow.md) và [design brief](crm-ui-rebuild/design-brief.md), không khôi phục web tác nghiệp từ mô tả/ảnh lịch sử.
+> **Phạm vi quản lý đang được rà soát:** đợt viết lại frontend ngày 04/12/2026 theo [RW00–RW11](../PLAN_VIET_LAI_GIAO_DIEN_CRM.md), hướng sáng, tinh gọn, xanh trầm, đã có checkpoint foundation/tồn gộp **13/46**. UI đang dở chưa được nghiệm thu và không tự tiếp tục khi ưu tiên hiện tại là rà soát plan. Nội dung bên dưới chủ yếu mô tả mốc UI16; không phải chứng nhận UI mới. Áp dụng [ma trận văn phòng/Flutter](crm-office-workflow.md) và [design brief](crm-ui-rebuild/design-brief.md), không khôi phục web tác nghiệp từ mô tả/ảnh lịch sử.
 
 CRM là công cụ quản lý tại văn phòng theo [ma trận phân luồng](crm-office-workflow.md). Chỉ hiện tra cứu, báo cáo, quản lý và phê duyệt; không hiện giỏ bán, thu tiền, xác nhận hàng thực tế, số cân hoặc mở/chốt ca. Các thao tác tại sạp thực hiện trên Flutter.
 

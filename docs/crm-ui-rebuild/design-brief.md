@@ -1,8 +1,8 @@
 # Đặc tả thiết kế đề xuất cho CRM văn phòng
 
-Ngày 04/12/2026. Đi cùng [kế hoạch viết lại UI](../../PLAN_VIET_LAI_GIAO_DIEN_CRM.md). **Đây là brief để triển khai thiết kế, chưa phải mockup đã được nghiệm thu.** Người dùng đã chọn hướng sáng, tinh gọn, xanh trầm. Không có màn UI mới hoặc hệ component mới được code ở mốc lập kế hoạch này.
+Ngày 04/12/2026. Đi cùng [kế hoạch viết lại UI](../../PLAN_VIET_LAI_GIAO_DIEN_CRM.md). Người dùng đã chọn hướng sáng, tinh gọn, xanh trầm. Brief này được lập trước khi code; trạng thái mới nhất là checkpoint RW **13/46**, đã có foundation và pilot tồn gộp. Ưu tiên hiện tại là rà soát phạm vi CRM quản lý; phần UI đang dở chưa được tính nghiệm thu và không tự tiếp tục từ brief này.
 
-Đã bổ sung [3 ảnh demo desktop](concepts/20261204/README.md) để người dùng đánh giá hướng hình ảnh. Chưa có phê duyệt; chưa thay cho 5 mẫu đầy đủ/state/responsive hoặc `DESIGN.md` khóa.
+Đã bổ sung [3 ảnh demo desktop](concepts/20261204/README.md), sau đó phát triển [5 prototype](prototypes/README.md) và khóa [DESIGN.md](../../DESIGN.md) ở mốc foundation. Các ảnh và mẫu dùng dữ liệu minh họa, không chứng minh nghiệp vụ runtime đã đạt. Mọi màn và hành động phải theo [ma trận CRM văn phòng/Flutter](../crm-office-workflow.md), ưu tiên phạm vi quản lý so với mô tả tác nghiệp web cũ.
 
 ## 1. Ý tưởng thiết kế
 

@@ -1,6 +1,6 @@
 # Kế hoạch lập trình CRM và Flutter cho 4 điểm bán trong chợ đầu mối
 
-Kế hoạch triển khai CRM web và ứng dụng Flutter cho 4 điểm bán trong cùng một chợ đầu mối. Mục tiêu là theo dõi chính xác hàng từ lúc lên kế hoạch nhập, nhận theo lô, bán FIFO, điều chuyển giữa sạp đến kiểm kê và chốt ca; giá nhập được bổ sung sau khoảng 2 ngày.
+Kế hoạch triển khai **CRM quản lý tại văn phòng**, backend/API dùng chung và ứng dụng Flutter cho 4 điểm bán trong cùng một chợ đầu mối. CRM phục vụ chủ, quản lý, kế toán và người duyệt: lập kế hoạch, quản lý danh mục, đối soát, phê duyệt và thống kê. Nhân viên tại sạp nhận hàng, bán FIFO, thu tiền, điều chuyển, kiểm kê và chốt ca qua Flutter. Giá nhập được bổ sung sau khoảng 2 ngày.
 
 **Điều chỉnh phân luồng 04/12/2026:** CRM là hệ thống quản lý tại văn phòng: danh mục, kế hoạch, giá nhập, đối soát, phê duyệt và thống kê tổng. Bán hàng và thao tác thực tế tại sạp chỉ qua Flutter/API. [Ma trận hiện hành](docs/crm-office-workflow.md) được ưu tiên khi đọc các mô tả cũ về màn nhập giao dịch CRM. Vai trò/quyền vẫn áp dụng cho từng kênh; quyền bán không cho phép bán trên web. Không thay đổi 149 mã nghiệm thu hoặc coi API đã chạy là Flutter đã hoàn thành.
 
@@ -8,9 +8,25 @@ Kế hoạch triển khai CRM web và ứng dụng Flutter cho 4 điểm bán tr
 
 **Thứ tự triển khai bắt buộc:** hoàn thiện CRM, backend và API cho toàn bộ kho, bán, tiền, công nợ và báo cáo trước. Sau khi CRM đạt nghiệm thu mới tạo và lập trình app Flutter. “Phần 1” và “Phần 2” dưới đây chỉ hai phạm vi nghiệp vụ kho/tiền, không phải lịch xen kẽ CRM và app.
 
+“Hoàn thiện CRM trước” nghĩa là hoàn thiện **web quản lý và backend/API**, có kiểm thử nghiệp vụ tại sạp qua API/action. Không yêu cầu xây màn POS trên web để thử nghiệp vụ. Khả năng bán hàng thực tế của nhân viên chỉ được nghiệm thu khi có client Flutter và kiểm thử thiết bị tương ứng.
+
 Phần 1 quản lý kho và bán hàng. Hàng được cân bằng kg tịnh đã trừ bì. Ca chiều tối đến sáng hôm sau mang nhãn ngày bắt đầu → ngày kết thúc. Trả hàng nhà cung cấp nằm ngoài MVP. Phần 2 tại mục 24 bổ sung thu và hoàn bằng tiền mặt, công nợ cộng dồn theo khách và điểm, kiểm đếm và bàn giao quỹ. Khi khách trả hàng, admin xác minh phần đã thanh toán để hoàn và phần còn nợ để giảm nợ. Khoản thu nợ cộng dồn được ghi ở tài khoản khách tại điểm.
 
 ## 1 Phạm vi MVP
+
+### 1.1 Ranh giới sản phẩm bắt buộc
+
+| Kênh | Người dùng và công việc | Phạm vi ghi dữ liệu |
+|---|---|---|
+| CRM văn phòng | Chủ, quản lý, kế toán, người duyệt; xem tổng, tra cứu, lập kế hoạch, quản trị và đối soát | Danh mục/phân quyền, kế hoạch nhập, giá vốn, tồn/nợ đầu, kỳ/chuyển sổ và các quyết định quản lý được liệt kê trong ma trận |
+| Flutter tại sạp | Nhân viên bán hàng, người nhận/giao hàng, người giữ quỹ và người kiểm kê | Tạo/chốt đơn, giá bán thực tế, thu nợ, nhận/trả hàng, xuất/nhận điều chuyển, ghi hao hụt/số cân, mở/chốt ca và giao/chi tiền thực tế |
+| Backend/API | Dùng chung cho hai kênh | Policy, FIFO, preview, idempotency, phiên bản, transaction, ledger và số dư; kiểm tra quyền và kênh gọi trước khi thực hiện |
+
+CRM có thể thay đổi số liệu qua **quyết định quản lý hợp lệ**, như chốt tồn đầu, duyệt sửa thu hoặc áp hồ sơ bù đã đủ bằng chứng. Mỗi quyết định phải có căn cứ, quyền, xác nhận và audit. Việc này không cho phép nhập bán hàng hoặc ghi nhận hàng/tiền thực tế thay nhân viên tại sạp. [Ma trận phân luồng](docs/crm-office-workflow.md) là danh sách chức năng được phép của từng kênh; quyền admin không mở thêm POS trên CRM.
+
+### 1.2 Nghiệp vụ toàn hệ thống
+
+Các nghiệp vụ dưới đây thuộc hệ thống CRM + backend/API + Flutter; kênh thực hiện theo mục 1.1, không mặc định tất cả đều có form trên CRM.
 
 - CRM quản lý sản phẩm, nhà cung cấp, khách sỉ, 4 điểm bán, nhân viên và quyền truy cập.
 
@@ -46,7 +62,7 @@ Phần 1 tập trung vận hành kho và bán hàng; thu tiền và công nợ k
 | Trả hoặc đảo đơn | Kiểm soát lượng, giá trị trả và tình trạng hàng tại điểm bán gốc | Cùng chứng từ mở hồ sơ duyệt giảm nợ hoặc lập nghĩa vụ hoàn, sau đó ghi chi thực tế |
 | Mở, kiểm kê và đóng ca | Chỉ cần dữ liệu kho, quyền và ca | Cùng mốc khóa cho kho, tiền và nợ. Đóng ca cần kiểm đếm quỹ hợp lệ. Bàn giao tiếp tục trên chứng từ riêng |
 
-Backend xác định chế độ `STOCK_ONLY` hoặc `STOCK_AND_CASH` khi mở ca và lưu trên ca. Điểm chuyển sang phần 2 từ một ca mới sau khi hoàn tất ca kho trước đó. API và CRM căn cứ chế độ đã lưu cho toàn bộ vòng đời ca. Phần 1 phải chạy được khi cơ sở dữ liệu chỉ có các migration phần 1. Mục 19 quy định điều kiện chạy thử kho, mục 24.10 quy định điều kiện chạy thử tiền và nợ.
+Backend xác định chế độ `STOCK_ONLY` hoặc `STOCK_AND_CASH` khi mở ca và lưu trên ca. Điểm chuyển sang phần 2 từ một ca mới sau khi hoàn tất ca kho trước đó. API và CRM căn cứ chế độ đã lưu cho toàn bộ vòng đời ca. Triển khai hiện hành dùng một schema đầy đủ; hai mode ca không phải hai cấu hình database. Schema chỉ phần 1/core chỉ còn dùng trong fixture nâng cấp và bằng chứng lịch sử, không là lựa chọn dựng ứng dụng mới. Mục 19 quy định điều kiện chạy thử kho, mục 24.10 quy định điều kiện chạy thử tiền và nợ.
 
 ## 2 Khái niệm và nguyên tắc dữ liệu
 
@@ -90,7 +106,7 @@ Kỳ ca toàn chợ có ngày bắt đầu và ngày kết thúc kế tiếp, hi
 | Xem giá vốn và lãi gộp | Có | Chỉ khi được cấp riêng | Không mặc định |
 | Hủy sau ghi sổ và điều chỉnh kho | Có | Chỉ khi được cấp riêng | Không mặc định |
 
-Quyền được kiểm tra trên máy chủ cho từng hành động và từng điểm bán, không chỉ ẩn nút trên giao diện. Một nhân viên có thể được phân công nhiều điểm nhưng phải chọn rõ điểm làm việc hiện tại. Mỗi thao tác lưu danh tính người thực hiện, tránh dùng chung tài khoản.
+Quyền được kiểm tra trên máy chủ cho từng hành động, từng điểm bán và kênh thực hiện, không chỉ ẩn nút trên giao diện. Bảng trên mô tả quyền nghiệp vụ của toàn hệ thống, không phải menu CRM. Trên Flutter, nhân viên được phân công nhiều điểm phải chọn rõ điểm tác nghiệp. Trên CRM, tài khoản xem tổng trong quyền và lọc sạp tại trang; biểu mẫu quản lý chọn hoặc khóa sạp riêng. Mỗi thao tác lưu danh tính người thực hiện, tránh dùng chung tài khoản.
 
 Tra cứu toàn chợ chỉ công khai nội bộ tên sản phẩm, lượng tồn theo điểm và thời điểm cập nhật. Không tự mở quyền xem giá nhập, lợi nhuận, danh sách khách, đơn của điểm khác hoặc thông tin nhà cung cấp.
 
@@ -246,7 +262,7 @@ Ví dụ nguồn có 21 kg, thực gửi 21 nhưng ghi xuất 20; nguồn sau đ
 
 Mỗi phần chênh lệch có lượng đã xử lý và còn lại; chứng từ bù không vượt phần chưa được bù của chứng từ gốc. Chỉ hoàn tất phiếu khi hết hàng đang chuyển, hết lượng quan sát chờ xác minh và mọi chênh lệch đã đóng. Gửi lại đối soát không tạo thêm bút ghi.
 
-CRM và Flutter dẫn người dùng qua một hồ sơ đối soát. Màn hình hiển thị số đã xuất, số đã ghi nhận, số cân quan sát, lượng đang trả, phần còn xử lý và người cần xác nhận tiếp. Với trường hợp 21/20 kg ở trên, hai điểm xác nhận chứng từ của mình. Backend lập các bút ghi bù, xuất và nhận bổ sung đã liên kết, kiểm tra lại phiên bản và ca trước khi ghi cùng giao dịch. Nếu một đầu chưa sẵn sàng thì giữ hồ sơ chờ và chỉ rõ điểm cần xử lý. Khi điểm đó có ca mở, tiếp tục hồ sơ với các xác nhận còn hợp lệ. Bên có dữ liệu làm căn cứ đã thay đổi phải xác nhận lại. Người vận hành có thể mở từ hồ sơ sang từng bút ghi.
+CRM và Flutter cùng đọc một hồ sơ đối soát. CRM lập/hủy hồ sơ bù và chấp thuận áp chuỗi khi đủ bằng chứng; nhân viên hai đầu xác nhận thực tế qua Flutter. Màn hình hiển thị số đã xuất, số đã ghi nhận, số cân quan sát, lượng đang trả, phần còn xử lý và người cần xác nhận tiếp. Với trường hợp 21/20 kg ở trên, backend lập các bút ghi bù, xuất và nhận bổ sung đã liên kết, kiểm tra lại phiên bản và ca trước khi ghi cùng giao dịch. Nếu một đầu chưa sẵn sàng thì giữ hồ sơ chờ và chỉ rõ điểm cần xử lý. Khi điểm đó có ca mở, tiếp tục hồ sơ với các xác nhận còn hợp lệ. Bên có dữ liệu làm căn cứ đã thay đổi phải xác nhận lại qua Flutter. Người có quyền có thể mở từ hồ sơ sang từng bút ghi.
 
 Mã lô, nhà cung cấp, ngày nhập gốc và giá nhập được giữ nguyên. Sau điều chuyển một lô có nhiều số dư điểm bán. Giá bán đề xuất tại điểm nhận có thể được cấu hình theo quyền, không làm đổi giá vốn hoặc đơn đã bán.
 
@@ -375,26 +391,29 @@ Với tồn lịch sử toàn hệ thống, phải dùng cùng một mốc thờ
 | Điểm bán và nhân viên | Phân công, vai trò, ca hiện tại |
 | Phiếu nhập dự kiến | Tạo, sao chép, gửi, xem tiến độ nhận |
 | Phiếu thực nhận | Lịch sử nhận, lô tạo ra, chênh lệch và ảnh |
-| Lô và tồn kho | SELLABLE, HOLD, đang chuyển, chờ xác minh; chuyển trạng thái và sổ phát sinh |
+| Lô và tồn kho | Tra cứu tồn gộp theo sản phẩm/sạp; chi tiết lô, SELLABLE/HOLD, đang chuyển, chờ xác minh và lịch sử chuyển trạng thái |
 | Tồn đầu kỳ | Tạo lô đầu kỳ, nguồn chưa xác định, FIFO ước tính, số cân và ghi sổ |
 | Lô chờ giá | Nhập giá sau 2 ngày, nhập nhiều dòng, lịch sử sửa giá |
-| Đơn bán | Dòng sản phẩm theo lô, người bán, ca, sửa sai theo quyền |
-| Điều chuyển | Xuất nhận, chênh lệch, đối soát liên kết kiểm kê và bù sai số |
-| Hao hụt và điều chỉnh | Chứng từ, lý do, người duyệt |
-| Kỳ ca và kiểm kê | Nhãn cặp ngày chung 4 điểm, ca từng điểm, kiểm kê và chốt |
+| Đơn bán | Tra cứu đơn đã ghi, phân bổ lô, người bán, ca và lịch sử trả/đảo/chỉnh giá; không tạo hoặc chốt bán |
+| Điều chuyển | Theo dõi xuất/nhận và chênh lệch; đối soát liên kết kiểm kê, lập/áp/hủy hồ sơ bù và đóng phần trả còn lại theo bằng chứng |
+| Hao hụt và điều chỉnh | Xem chứng từ, lý do, nguồn và lịch sử; duyệt quản lý ở hồ sơ được phép |
+| Kỳ ca và kiểm kê | Quản lý kỳ toàn chợ, xem ca từng sạp, đối chiếu bằng chứng và duyệt/trả/hủy kiểm kê; mở/chốt ca qua Flutter |
+| Tiền và công nợ | Tra cứu phiếu thu/sổ nợ/quỹ/bàn giao; nợ đầu, sửa thu, duyệt tài chính và nghĩa vụ hoàn theo quyền; không checkout, thu nợ hay chi hoàn |
 | Báo cáo và nhật ký | Bộ lọc, xuất dữ liệu, truy vết thao tác |
 
 CRM phải phân biệt rõ lượng dự kiến và thực nhận; tồn tại điểm và đang chuyển; giá trống và giá 0; ca mở và ca đã chốt. Không để một chỉ số tổng che các nhóm có trạng thái khác nhau.
 
-Dashboard, báo cáo và danh sách CRM mặc định hiển thị toàn bộ sạp thuộc quyền xem của tài khoản. Bộ lọc **Sạp** áp dụng cho màn hình đang mở. **Sạp thao tác** trên header xác định sạp cho các lệnh ghi nghiệp vụ.
+Dashboard, báo cáo và danh sách CRM mặc định hiển thị toàn bộ sạp thuộc quyền xem của tài khoản. Bộ lọc **Sạp** chỉ áp dụng cho màn hình đang mở. Không có “Sạp thao tác”, kỳ/ca đang bán hoặc chế độ bán hàng trên header/sidebar. Biểu mẫu quản lý chọn sạp cục bộ hoặc lấy sạp từ chứng từ nguồn; bộ lọc không quyết định sạp ghi.
+
+Danh sách tồn chính có một dòng cho `(site_id, product_id)`, cộng đủ các lô trước phân trang: 100 kg lô A + 100 kg lô B hiển thị **Tồn 200 kg** tại sạp đó. Chi tiết mới xem lô/FIFO/lịch sử; TRANSIT trình bày riêng.
 
 ### 12.1 Cách triển khai CRM Laravel để giao lập trình
 
-[Plan kỹ thuật 1.6](PLAN_KY_THUAT_CRM_FLUTTER.md) chứa 25 bước/278 checkbox. [Đặc tả CRM Laravel](docs/CRM_LARAVEL_IMPLEMENTATION.md) là phần triển khai bắt buộc: lệnh tạo dự án trong backend, cấu hình MySQL/local/test, migration UUID trước lần chạy đầu, cấu trúc action/Policy/API/Livewire, route web, trường nhập, nút thao tác và trạng thái từng màn hình. Mục 4.9–4.13 của đặc tả bao gồm toàn bộ màn tiền/công nợ/bàn giao ở phần 24, không để các luồng đó chỉ thực hiện qua API.
+[Plan kỹ thuật 1.6](PLAN_KY_THUAT_CRM_FLUTTER.md) chứa 25 bước/278 checkbox. [Đặc tả CRM Laravel](docs/CRM_LARAVEL_IMPLEMENTATION.md) là phần triển khai bắt buộc: cấu hình backend, action/Policy/API, màn CRM quản lý và kiểm thử theo từng kênh. Mục 4.9–4.13 triển khai đầy đủ phần tra cứu, đối soát và phê duyệt tiền/công nợ trên CRM; các lệnh thu, giao/nhận và chi thực tế tại sạp chỉ có API cho Flutter. Riêng xác nhận/hủy nộp tiền cho người nhận quản lý vẫn thuộc CRM theo ma trận và ACL, không mở chức năng thu tiền khách trên web.
 
-Mỗi chức năng đi theo thứ tự schema/ràng buộc → model/DTO/Policy → action/query → API → component Livewire/Blade → test → bằng chứng. CRM và API gọi cùng action nghiệp vụ; một form chỉ hiển thị hoặc một endpoint trả JSON chưa đủ để nghiệm thu chức năng CRM. Không ghi trực tiếp kho/nợ/quỹ trong component.
+Mỗi chức năng đi theo thứ tự schema/ràng buộc → model/DTO/Policy → action/query → API → presentation đúng kênh → test → bằng chứng. Livewire chỉ gọi query hoặc action quản lý được phép; API phục vụ tác nghiệp Flutter dùng chung nghiệp vụ. Trang chỉ đọc được nghiệm thu bằng dữ liệu, quyền và truy vết đúng; biểu mẫu quản lý phải thực hiện được quyết định hợp lệ. Không dựng form bán/thu/nhận để đáp ứng tiêu chí “thao tác được”. Không ghi trực tiếp kho/nợ/quỹ trong component.
 
-Kiểm thử gồm PHPUnit cho tính toán/API/transaction, Livewire test cho form/quyền, Dusk cho luồng browser, MySQL thật cho concurrency và thử nâng cấp/khôi phục. Bộ 12 luồng browser WEB01–WEB12 trong đặc tả được liên kết với 149 mã nghiệp vụ, không thay thế chúng. G-KHO và G-CRM yêu cầu màn hình thao tác được và sổ đối chiếu đúng; G-CRM đạt rồi mới khởi tạo Flutter.
+Kiểm thử gồm PHPUnit cho tính toán/API/transaction, Livewire test cho query/quyết định quản lý/quyền và chặn lệnh cũ, Dusk cho luồng CRM đọc/duyệt, MySQL thật cho concurrency và thử nâng cấp/khôi phục. Bộ WEB01–WEB12 giữ mã và kiểm đúng kênh, liên kết với 149 mã nghiệp vụ. G-KHO/G-CRM yêu cầu CRM quản lý hoạt động, tác nghiệp API đúng sổ và web từ chối lệnh chỉ dành cho Flutter; G-CRM đạt rồi mới khởi tạo Flutter. Nghiệm thu app/thiết bị là cổng riêng.
 
 ## 13 Flutter trên điện thoại, iPad và thông báo
 
@@ -468,7 +487,7 @@ Kiến trúc đã chọn là backend Laravel theo module, CRM web và API cho Fl
 
 | Thành phần | Quyết định triển khai |
 |---|---|
-| CRM | PHP 8.4, Laravel 13, Livewire 4, Blade/Tailwind; component class gọi action nghiệp vụ |
+| CRM | PHP 8.4, Laravel 13, Livewire 4, Blade/Tailwind; component class chỉ gọi query và action quản lý được phép |
 | API | Laravel REST API tại /api/v1; dùng chung action/query/Policy với CRM |
 | Ứng dụng nhân viên | Flutter cho điện thoại Android, iPhone và iPad; giao diện theo kích thước cửa sổ |
 | Cơ sở dữ liệu | MySQL 9.6.0, InnoDB, utf8mb4 |
@@ -479,7 +498,7 @@ Kiến trúc đã chọn là backend Laravel theo module, CRM web và API cho Fl
 | Thông báo | Hộp thư trong MySQL và outbox bền vững; push qua Firebase Cloud Messaging, dùng APNs cho iPhone/iPad |
 | Cập nhật màn hình | Tải lại khi thao tác và làm mới định kỳ; có thời điểm dữ liệu |
 
-Backend chia module Identity, Catalog, Purchasing, Inventory, Sales, Transfers, Shifts, Reporting, Notifications và Audit; phần 2 bổ sung Payments, Cash và Receivables. Notifications quản lý sự kiện, hộp thư, thiết bị nhận và việc phát push. Payments quản lý phiếu thu, sửa sai và nghĩa vụ hoàn; Cash quản lý sự kiện tiền mặt, phiên quỹ, kiểm đếm và bàn giao; Receivables là nơi duy nhất ghi sổ công nợ và cập nhật số dư khách tại điểm. Các module phối hợp bằng cùng giao dịch cơ sở dữ liệu khi chốt bán hàng, thu nợ hoặc duyệt trả hàng. Lớp Inventory là nơi duy nhất được ghi sổ kho và số dư. CRM gọi cùng dịch vụ nghiệp vụ với API Flutter, không viết hai phiên bản thuật toán FIFO.
+Backend chia module Identity, Catalog, Purchasing, Inventory, Sales, Transfers, Shifts, Reporting, Notifications và Audit; phần 2 bổ sung Payments, Cash và Receivables. Notifications quản lý sự kiện, hộp thư, thiết bị nhận và việc phát push. Payments quản lý phiếu thu, sửa sai và nghĩa vụ hoàn; Cash quản lý sự kiện tiền mặt, phiên quỹ, kiểm đếm và bàn giao; Receivables là nơi duy nhất ghi sổ công nợ và cập nhật số dư khách tại điểm. Các module phối hợp bằng cùng giao dịch cơ sở dữ liệu khi chốt bán hàng, thu nợ hoặc duyệt trả hàng. Lớp Inventory là nơi duy nhất được ghi sổ kho và số dư. CRM và API dùng chung lớp nghiệp vụ, nhưng web chỉ được gọi query và action quản lý trong ma trận; chỉ API Flutter thực hiện bán/FIFO và các lệnh tại sạp. Không viết hai phiên bản thuật toán FIFO.
 
 Tổ chức một kho mã nguồn với backend, mobile và docs. Backend chứa cả CRM và API, đã được khởi tạo ở B01 theo đặc tả Laravel. Mobile chứa Flutter và chỉ tạo ở B20 sau G-CRM. Docs chứa đặc tả nghiệp vụ, thiết kế màn hình, sơ đồ dữ liệu, OpenAPI, quy tắc báo cáo và hướng dẫn triển khai. Các hạng mục đã code và kiểm thử được đánh dấu trong [checklist kỹ thuật](PLAN_KY_THUAT_CRM_FLUTTER.md); kết quả hiện tại và việc còn lại lấy ở [tiến độ triển khai](docs/implementation-progress.md), không suy nghiệm thu toàn hệ thống từ source đã có.
 
@@ -594,7 +613,7 @@ Vị trí TRANSIT gắn với từng phiếu chuyển để truy vết hàng đa
 | Sửa sai và trả hàng | POST /sales/{id}/void; POST /sales/{id}/returns |
 | Điều chuyển | POST /transfers; GET /transfers; GET /transfers/{id}; POST /transfers/{id}/dispatch |
 | Nhận điều chuyển | POST /transfers/{id}/receipts |
-| Xử lý lệch chuyển | GET /transfers/{id}/discrepancies và GET /transfers/{id}/resolutions. POST /transfers/{id}/resolutions lập hồ sơ có tham chiếu nguồn. Với bù sai số liên điểm, mỗi bên dùng POST /transfers/{id}/resolutions/{resolutionId}/confirm trong quyền của mình. Lần xác nhận đủ hai bên kích hoạt kiểm tra lại ca và phiên bản để ghi cả chuỗi theo mục 8 |
+| Xử lý lệch chuyển | GET /transfers/{id}/discrepancies và /resolutions đọc hồ sơ. Bù sai số dùng POST /transfers/{id}/compensations; mỗi bên xác minh thực tế qua API Flutter tại /compensations/{compensationId}/confirm, chỉ lưu bằng chứng/phiên bản, không tự ghi chuỗi bù. CRM thực hiện quyết định quản lý áp hồ sơ sau đủ xác nhận; preview/resolve kiểm lại quyền, căn cứ, ca và phiên bản trước khi ghi nguyên tử hoặc giữ WAITING theo [contract bù điều chuyển](docs/transfer-compensations.md). API giữ nguyên hợp đồng và quyền; web không được xác nhận thay hai đầu |
 | Trả điều chuyển | Cùng POST /transfers/{id}/resolutions với type=RETURN_TO_SOURCE, mã phiếu trả, dòng gốc và số kg gửi trả. POST /transfers/{id}/resolutions/{resolutionId}/receipts nhận tại nguồn theo receipt_ref và kg thực nhận. POST /transfers/{id}/resolutions/{resolutionId}/close-remainder hủy hoặc đóng phần chưa nhận theo mục 8. Phản hồi trả mã hồ sơ, trạng thái, lượng đã nhận, còn dành và tham chiếu sự kiện kho nếu có |
 | Hao hụt | POST /waste-documents; GET /waste-documents |
 | Ca | POST /shifts/open với business_period_id được chọn chung; GET /shifts/current |
@@ -654,20 +673,20 @@ Sự kiện thông báo được ghi vào outbox cùng transaction nghiệp vụ
 
 ## 19 Lộ trình triển khai CRM trước, app sau
 
-Triển khai tuần tự hai đợt. Đợt 1 hoàn thiện CRM web, backend và API, gồm cả kho/bán và thu chi/công nợ. Đợt 2 bắt đầu khi toàn bộ CRM/API đạt cổng G-CRM, rồi mới tạo dự án Flutter, giao diện điện thoại/iPad, offline và push. Việc xây API cùng CRM tạo hợp đồng cho app; các màn hình và cấu hình native được làm ở đợt sau.
+Triển khai tuần tự hai đợt. Đợt 1 hoàn thiện CRM quản lý và backend/API cho toàn bộ kho, bán, tiền và công nợ. Các nghiệp vụ tại sạp được kiểm bằng action/API, không xây web bán hàng để thay ứng dụng chưa có. Đợt 2 bắt đầu sau G-CRM: tạo Flutter, giao diện điện thoại/iPad, offline và push; nghiệm thu tác nghiệp trên thiết bị trước khi vận hành tại sạp.
 
 | Đợt và mốc | Bước kỹ thuật | Đầu ra và điều kiện chuyển tiếp |
 |---|---|---|
 | CRM nền tảng | B01–B03 | Laravel/Livewire, MySQL, CI backend, danh mục, quyền, API và hộp thư/outbox trên CRM |
-| CRM kho và bán | B04–B11 | Tồn đầu, nhận lô, bán FIFO, trả/đảo, điều chuyển/đối soát, kiểm kê/chốt, giá và báo cáo |
-| G-KHO | B12 | Nghiệm thu phần kho trên CRM/API, luồng trình duyệt hai điểm, đối chiếu sổ và khôi phục. Đạt rồi mới làm tiền |
-| CRM tiền và công nợ | B13–B18 | Nợ đầu, thu/sửa phiếu, hoàn tiền, quỹ/bàn giao, báo cáo và chế độ STOCK_AND_CASH |
-| G-CRM | B19 | Toàn bộ CRM/API, schema core độc lập, core + payments, quyền, concurrency, restore và hợp đồng API đã đạt; sau đó mới bắt đầu Flutter |
+| CRM quản lý kho và API tác nghiệp | B04–B11 | Web tồn đầu, giá, tra cứu, đối soát và duyệt; API nhận lô, bán FIFO, trả/đảo, điều chuyển, kiểm kê/chốt |
+| G-KHO | B12 | Web đọc/quản lý và chặn lệnh tại sạp; action/API kho hai điểm, đối chiếu sổ và khôi phục. Đạt rồi mới làm tiền |
+| CRM quản lý tiền và công nợ | B13–B18 | Web nợ đầu, sửa phiếu, duyệt hoàn, đối soát quỹ/bàn giao và báo cáo; API thu/chi/đếm/chốt theo STOCK_AND_CASH |
+| G-CRM | B19 | CRM quản lý và API trên schema đầy đủ, quyền, concurrency, restore, kiểm nâng cấp từ dữ liệu core lịch sử và hợp đồng API đã đạt; sau đó mới bắt đầu Flutter |
 | App nền tảng và nghiệp vụ | B20–B22 | Flutter Android/iPhone/iPad, CI mobile, đăng nhập/quyền, các màn kho và tiền dùng API đã nghiệm thu |
 | App offline và thông báo | B23–B24 | Nháp/cache mã hóa, phục hồi, layout iPad, hộp thư và push native FCM/APNs |
 | G-APP | B25 | Bản ký trên ba nhóm thiết bị, tích hợp CRM–app, đầy đủ 149 kịch bản và pilot có đối chiếu |
 
-Bản trình diễn đầu tiên của CRM đi qua một sản phẩm, hai lần nhận tạo hai lô, bán FIFO, đối chiếu tồn và chốt kho. Tiếp theo hoàn thành trả/đảo, điều chuyển đủ/thiếu/thừa/trả nguồn, bù 21/20 kg và báo cáo giá trước G-KHO. Tất cả thao tác cần vận hành có màn hình CRM; không để một bước bắt buộc chỉ thực hiện được bằng app chưa xây.
+Bản trình diễn CRM đi qua dashboard tổng, lập kế hoạch nhập, tra cứu tồn gộp, chứng từ đã bán, đối soát điều chuyển và duyệt kiểm kê. Trong môi trường thử, action/API tạo hai lần nhận, bán FIFO, trả/đảo, điều chuyển đủ/thiếu/thừa/trả nguồn và chốt kho để kiểm ledger và dữ liệu CRM đọc lại. Hồ sơ bù 21/20 kg tách xác minh hai đầu qua API và quyết định áp chuỗi trên CRM. Chỉ sau khi có Flutter mới trình diễn đầy đủ giao diện tác nghiệp tại sạp; không mở lại các form web để lấp khoảng chờ ứng dụng.
 
 G-KHO có 73 phần kiểm tra CRM/API: 67 AC (ngoại trừ AC17 và AC69 chỉ dành cho offline app) cùng NT01–NT03, NT06–NT08 ở mức backend/CRM. G-CRM bổ sung 64 CN, NT09–NT10, tổng 139 phần CRM/API. Mỗi mã được theo dõi riêng cho CRM/API và Flutter. Kết quả API hoặc gateway fake không thay thế nghiệm thu thiết bị/push.
 
@@ -677,9 +696,9 @@ Cổng G-CRM kiểm tra chức năng và kỹ thuật ở môi trường thử �
 
 | Mốc vận hành | Bằng chứng cần có |
 |---|---|
-| Pilot CRM tại hai điểm | Các luồng CRM trong phạm vi pilot đạt, sổ từng lô và điểm cùng TRANSIT khớp, quyền/đồng thời/mất phản hồi/restore đã kiểm tra. Nếu bật tiền thì nợ đầu, quỹ và các luồng thu chi/bàn giao phải được đối chiếu |
-| Mở rộng CRM tại bốn điểm | Nhân viên hai đầu tự xử lý được điều chuyển và chênh lệch; tồn đầu, tài khoản, ca, nhãn lô và hướng dẫn vận hành đã sẵn sàng. Các sai lệch đều được giải thích và sửa đúng nghiệp vụ |
-| Pilot CRM cùng app | G-APP đạt trên Android, iPhone, iPad; đủ offline, push, bản ký và các tình huống hai client cùng thao tác. Kết quả được so lại với CRM và sổ gốc |
+| Pilot CRM văn phòng với dữ liệu hai điểm | Người quản lý tự tra cứu, lập kế hoạch, đối soát và duyệt đúng quyền; số liệu đọc khớp chứng từ/ledger. Kiểm quyền kênh, đồng thời, mất phản hồi và restore; nghiệp vụ tại sạp có bằng chứng action/API riêng |
+| Mở rộng phạm vi quản lý bốn điểm | Tồn đầu, tài khoản, quyền và báo cáo tổng sẵn sàng; bộ lọc từng điểm không đổi ngữ cảnh ghi. Mốc này không cấp phép cho nhân viên bán hoặc giao/nhận qua CRM |
+| Pilot tác nghiệp Flutter cùng CRM | G-APP đạt trên Android, iPhone, iPad; nhân viên hai đầu tự xử lý nhận/bán/thu/điều chuyển/đếm/chốt qua Flutter, đủ offline, push, bản ký và hai client cùng thao tác. Đối chiếu với CRM và sổ gốc trước vận hành thật |
 
 Trước vận hành thực tế, kiểm kê tồn ban đầu theo điểm/lô, nhập bằng chứng từ OPENING, phân công tài khoản, tạo kỳ ca chung, xác nhận kg tịnh, hướng dẫn nhận diện lô và xử lý lỗi kết nối. Nợ đầu/quỹ được đưa vào bằng chứng từ theo phần 2. Không sửa trực tiếp bảng số dư.
 
@@ -759,7 +778,7 @@ Các mục dưới đây là kiểm thử cần thực hiện khi xây dựng ph
 | AC68 | Nhận lô lúc 01:00 UTC+7 ngày 03/12, sau đó đổi cấu hình từ 2 sang 3 ngày. Đọc ở cuối 05/12, đầu 06/12 và tra lô OPENING có ngày hẹn riêng | Lô cũ hẹn 05/12 và chỉ quá hạn từ 06/12. Lô nhập mới áp dụng cấu hình mới. Lô OPENING dùng ngày hẹn đã xác nhận |
 | AC69 | A lưu nháp và mã yêu cầu chưa rõ kết quả, đăng xuất. B dùng cùng thiết bị. Kiểm tra SQLite với hồ sơ mẫu, hạn đọc lúc mất mạng và quyền tại điểm sau khi kết nối lại | Số điện thoại của khách và nháp được mã hóa, khóa nằm ngoài SQLite. B không thể đọc hoặc gửi nháp của A. Hết hạn offline hoặc bị thu hồi quyền khi nối mạng đều khóa truy cập. Nếu A còn quyền và đăng nhập lại, A tra được thao tác cùng mã cũ và chỉ nhận một chứng từ |
 
-Kiểm thử đơn vị tập trung vào phân bổ FIFO, công thức tồn, tính tiền và trạng thái. Kiểm thử tích hợp tập trung vào giao dịch kho, quyền, idempotency và khóa đồng thời. Kiểm thử đầu cuối chạy trên CRM và Flutter với người dùng của ít nhất hai điểm. Người vận hành nghiệm thu bằng số cân và chứng từ thật trong đợt chạy thử có kiểm soát.
+Kiểm thử đơn vị tập trung vào phân bổ FIFO, công thức tồn, tính tiền và trạng thái. Kiểm thử tích hợp tập trung vào giao dịch kho, quyền, idempotency và khóa đồng thời. Kiểm thử CRM chạy tra cứu/quản lý/duyệt và từ chối lệnh tại sạp; action/API kiểm toàn bộ nghiệp vụ nền. Kiểm thử đầu cuối tác nghiệp chạy qua Flutter với người dùng của ít nhất hai điểm. Người vận hành nghiệm thu bằng số cân và chứng từ thật trong đợt chạy thử có kiểm soát sau khi ứng dụng sẵn sàng.
 
 Cho phép truyền đồng hồ kiểm thử vào dịch vụ tính hạn, định giá và job. Dùng dữ liệu có giờ UTC cố định, đổi mốc đọc để chạy AC07, AC10, AC62 và AC68 trong một lượt. Worker kiểm thử phải chạy được từng job theo phiên bản chỉ định, cả theo thứ tự ngược và gửi lặp. Ghi lại thời điểm, phiên bản, số liệu mong đợi và số liệu đọc từ API để tester có thể tái hiện.
 
@@ -828,7 +847,7 @@ Cần khảo sát lúc triển khai về số nhân viên và thiết bị đồ
 
 1. Đặc tả nghiệp vụ với trạng thái chứng từ, công thức tồn và định nghĩa từng báo cáo.
 
-2. Wireframe và thiết kế CRM, Flutter điện thoại/iPad cho nhận, bán, chuyển, giá nhập, chốt ca và thông báo; có dọc/ngang và cửa sổ hẹp. Phần 2 bổ sung thu nợ, xử lý hàng trả, chi hoàn, kiểm đếm và bàn giao tiền.
+2. Wireframe và thiết kế CRM văn phòng cho tổng quan, tra cứu, kế hoạch, giá nhập, đối soát, phê duyệt và thông báo. Thiết kế Flutter điện thoại/iPad cho nhận, bán, chuyển, thu nợ, nhận trả, chi hoàn, thực đếm, chốt ca và bàn giao; có dọc/ngang và cửa sổ hẹp. Không dùng lại bố cục POS cho CRM.
 
 3. ERD, migration, ràng buộc dữ liệu và dữ liệu mẫu đủ 4 điểm.
 
@@ -942,7 +961,7 @@ API, CRM và Flutter dùng chung trường đọc `payment_status_at_checkout`, 
 
 ### 24.4 Thu nợ không kèm mua hàng và sổ công nợ
 
-Flutter và CRM có thao tác Thu nợ riêng. Người dùng chọn khách và điểm được phép, xem số dư hiện tại, nhập tiền nhận, xem tiền trả lại nếu đưa dư rồi xác nhận. Không tạo đơn bán để ghi khoản thu này; tồn kho, số đơn và doanh thu không đổi.
+Flutter có thao tác Thu nợ riêng: người dùng chọn khách và điểm được phép, xem số dư hiện tại, nhập tiền nhận, xem tiền trả lại nếu đưa dư rồi xác nhận qua API. CRM chỉ xem phiếu thu, cấu phần, tài khoản và lịch sử; sửa sai qua hồ sơ điều chỉnh quản lý đúng quyền. Không tạo đơn bán để ghi khoản thu này; tồn kho, số đơn và doanh thu không đổi.
 
 Nếu D là số dư và P là tiền khách đưa khi không mua hàng: thu nợ = min(P, D), trả lại = max(P − D, 0), nợ sau = D − thu nợ. Khi khách không còn nợ, thông báo không có khoản cần thu; không ghi tiền khách đưa thành doanh thu hoặc trả trước.
 
@@ -1038,7 +1057,7 @@ Danh sách Khách còn nợ lọc theo điểm hoặc toàn hệ thống, tìm t
 | CRM Dashboard | Doanh thu, thu lúc bán, thu nợ, thực thu, hoàn thực chi, nợ phát sinh, giảm nợ hàng trả và nợ cuối |
 | CRM Hồ sơ khách | Tổng lượng mua, giá trị mua, số đơn, nợ toàn hệ thống và chi tiết từng điểm |
 | CRM Khách còn nợ | Tìm kiếm, lọc, sắp xếp, mở sổ công nợ |
-| CRM Phiếu thu | Thu kèm mua hoặc thu độc lập, cấu phần, người thu, điểm và kỳ ca |
+| CRM Phiếu thu | Tra cứu phiếu thu kèm mua hoặc thu độc lập, cấu phần, người thu, điểm và kỳ ca; không nhập khoản thu |
 | CRM Sổ công nợ | Tăng giảm, số dư trước sau, nguồn chứng từ, điều chỉnh và lịch sử |
 | CRM Nợ đầu kỳ | Nhập và đối chiếu số dư sổ cũ theo khách và điểm |
 | Flutter Bán và thu tiền | Nợ tại điểm, tiền đơn, tiền khách đưa, phân bổ, tiền thừa và nợ sau |
@@ -1046,7 +1065,8 @@ Danh sách Khách còn nợ lọc theo điểm hoặc toàn hệ thống, tìm t
 | Flutter Hồ sơ khách tại điểm | Lịch sử mua và nợ trong quyền; không tự mở số dư điểm khác |
 | CRM Xử lý hàng trả | Xác minh phần đã thanh toán, duyệt giảm nợ và nghĩa vụ hoàn tiền; theo dõi còn chờ |
 | Flutter Chi hoàn | Khoản đã duyệt tại điểm, số còn phải trả, xác nhận chi thực tế và chứng từ |
-| Flutter và CRM Chốt ca | Tiền đầu, thu chi, dự kiến, thực đếm, chênh lệch, người giao nhận và trạng thái bàn giao |
+| CRM Kiểm đếm/ca/bàn giao | Xem tiền đầu, thu chi, dự kiến, thực đếm và chênh lệch; duyệt/trả sửa kiểm đếm, giải quyết trách nhiệm bàn giao |
+| Flutter Chốt ca | Nhập thực đếm, gửi duyệt, chốt ca và giao/nhận tiền thực tế; CRM đọc kết quả |
 
 Nhân viên không chỉnh số dư bằng cách ghi đè con số. Người có quyền điều chỉnh phải nhập chứng từ tăng giảm, lý do và nguồn đối chiếu; lịch sử giữ được cả giá trị cũ và ảnh hưởng của điều chỉnh.
 
@@ -1175,7 +1195,7 @@ Không sử dụng thao tác đảo sổ như bằng chứng đã hoàn tiền t
 
 ### 24.10 Lộ trình và nghiệm thu phần 2
 
-Phần tiền/công nợ được triển khai trên CRM/API tại B13–B18 sau G-KHO, rồi nghiệm thu G-CRM tại B19. Flutter tiền được tích hợp tại B22 sau khi CRM hoàn tất. Ước lượng riêng theo lịch tuần tự mục 19, gồm tiền mặt, trả/hoàn, kiểm đếm và bàn giao.
+Phần tiền/công nợ được triển khai bằng CRM quản lý và backend/API tại B13–B18 sau G-KHO, rồi nghiệm thu G-CRM tại B19. Thu tiền, chi hoàn, thực đếm, chốt và giao/nhận được kiểm qua action/API trong đợt này; giao diện tác nghiệp Flutter tích hợp tại B22. Ước lượng riêng theo lịch tuần tự mục 19, gồm tiền mặt, trả/hoàn, kiểm đếm và bàn giao.
 
 | Bước | Đầu ra cần đạt |
 |---|---|
@@ -1184,7 +1204,7 @@ Phần tiền/công nợ được triển khai trên CRM/API tại B13–B18 sau
 | 3 Thu khi bán | Ưu tiên đơn hiện tại, phần thiếu ghi nợ, phần dư trả nợ rồi trả lại khách |
 | 4 Hàng trả và sửa sai | Admin xác minh phần đã trả; giảm nợ, nghĩa vụ hoàn, chi hoàn và sửa thu nhầm khách |
 | 5 Kiểm đếm và bàn giao quỹ | Hoàn thiện cấp hoặc nộp quỹ, mốc đếm, duyệt chênh lệch, bàn giao một phần và theo dõi người giữ tiền |
-| 6 CRM/API và báo cáo | Hoàn tất hồ sơ khách, bán thu, thu độc lập, trả/hoàn, ca và báo cáo trên CRM trước. Flutter tích hợp sau G-CRM theo cùng hợp đồng |
+| 6 CRM quản lý/API và báo cáo | Hoàn tất web hồ sơ khách, tra cứu bán/thu/hoàn/ca, hồ sơ điều chỉnh/phê duyệt và báo cáo; action/API kiểm giao dịch tại sạp. Flutter tích hợp sau G-CRM theo cùng hợp đồng |
 | 7 Kiểm thử và chạy thử | Đối chiếu sổ thật, thử trả thiếu hoặc dư, hoàn một phần, trả sau thu nợ, nhập đầu, giao dịch đồng thời, khóa ca và lỗi mạng |
 
 Các tình huống dưới đây bổ sung cho AC01–AC69 của phần 1. Đây là bộ tiêu chí để triển khai và chạy thử.

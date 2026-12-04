@@ -1,8 +1,8 @@
 # Theo dõi nghiệm thu CRM/API và Flutter
 
-**Phân luồng từ 04/12/2026:** cột CRM/API bao gồm server và API cho tác nghiệp Flutter; CRM web chỉ quản lý, tra cứu và phê duyệt theo [ma trận hiện hành](crm-office-workflow.md). Các dẫn chứng UI bán/thu/nhận/đếm trước mốc này là lịch sử, được thay bằng kiểm thử web đọc/duyệt và chặn tác nghiệp ngoài kênh tại [đợt chỉnh luồng](evidence/CRM-office-channel-20261204.md). Các bằng chứng action/API vẫn áp dụng; Flutter giữ CHUA_LAM cho tới khi triển khai và kiểm thiết bị.
+**Phân luồng từ 04/12/2026:** CRM web chỉ quản lý, tra cứu và phê duyệt theo [ma trận hiện hành](crm-office-workflow.md). Nghiệm thu hiện tại phân biệt **Office read**, **Office management**, **Field API** và **Flutter device** như mục dưới đây. Cột CRM/API trong bảng lịch sử gộp phần web và server/API; DAT ở cột này không tự chứng minh cả bốn kênh đã đạt. Các dẫn chứng UI bán/thu/nhận/đếm trước mốc này là lịch sử; nghiệm thu web hiện hành phải kiểm tra đọc/duyệt và từ chối tác nghiệp ngoài kênh. [Đợt chỉnh luồng](evidence/CRM-office-channel-20261204.md) ghi bằng chứng đã chạy trong phạm vi của đợt đó. Các bằng chứng action/API vẫn áp dụng cho quy tắc tương ứng; Flutter giữ CHUA_LAM cho tới khi triển khai và kiểm thiết bị.
 
-Căn cứ [plan nghiệp vụ1.9](../PLAN_CRM_FLUTTER.md) và [checklist kỹ thuật1.6](../PLAN_KY_THUAT_CRM_FLUTTER.md). Giữ149mã và cộtCRM/API–Flutter. Cập nhật 03/12/2026: **B01–B19 hoàn tất local; G-KHO và G-CRM DAT, G-APP CHUA_DAT**. CRM/API có **139 DAT,10 KAD**; [map139](evidence/B19-acceptance-map-20261203.md) và [nghiệm thu B19](evidence/B19-crm-acceptance-20261203.md) nối bằng chứng cuối: core2006/full2772 ID, browser46/46, upgrade/cutover, restore core/full, OpenAPI/handoff/runbook. Flutter chưa triển khai; cột tổng vẫn theo mọi phần áp dụng, không suy CI remote/physical devices/pilot đã đạt.
+Căn cứ [plan nghiệp vụ1.9](../PLAN_CRM_FLUTTER.md) và [checklist kỹ thuật1.6](../PLAN_KY_THUAT_CRM_FLUTTER.md). Giữ149mã và cộtCRM/API–Flutter. **Mốc lịch sử 03/12/2026:** **B01–B19 hoàn tất local; G-KHO và G-CRM DAT, G-APP CHUA_DAT**. CRM/API có **139 DAT,10 KAD**; [map139](evidence/B19-acceptance-map-20261203.md) và [nghiệm thu B19](evidence/B19-crm-acceptance-20261203.md) nối bằng chứng cuối: core2006/full2772 ID, browser46/46, upgrade/cutover, restore core/full, OpenAPI/handoff/runbook. Flutter chưa triển khai; cột tổng vẫn theo mọi phần áp dụng, không suy CI remote/physical devices/pilot đã đạt. Mốc này không cho phép tiếp tục web POS và không nghiệm thu thay giao diện CRM sau khi đổi phạm vi. Đợt rà soát tài liệu này giữ nguyên mọi dòng, trạng thái, số liệu và bằng chứng lịch sử; không ghi thêm kết quả chạy phần mềm.
 
 ## Cách đánh giá
 
@@ -13,15 +13,41 @@ Căn cứ [plan nghiệp vụ1.9](../PLAN_CRM_FLUTTER.md) và [checklist kỹ th
 - DAT: đủ kết quả mong đợi cho phần tương ứng, có test/bằng chứng ở source và môi trường xác định.
 - KAD: không áp dụng cho phần đó theo phạm vi dưới đây, không được dùng để bỏ qua kiểm tra chưa làm.
 
-Mỗi hàng có bước chủ trì CRM/API và bước chủ trì app. Cột tổng chỉ DAT khi mọi phần áp dụng của mã đạt; một kết quả API/gateway fake không thay kiểm tra client/native. Khi một phần KAD, cột tổng theo phần còn lại. Bằng chứng ghi đường dẫn test/runbook và file docs/evidence cho từng phần, có thể nhiều link trong cùng ô.
+Mỗi hàng giữ bước chủ trì CRM/API và bước chủ trì app để đối chiếu lịch sử. Một mã có thể gồm nhiều phần thuộc các kênh khác nhau; phải xác định từng lệnh, quyết định hoặc đầu ra theo ma trận hiện hành trước khi kiểm tra. Cột tổng chỉ DAT khi mọi phần áp dụng của mã đạt; một kết quả API/gateway fake không thay kiểm tra client/native. Khi một phần KAD, cột tổng theo phần còn lại. Bằng chứng mới ghi rõ kênh, phạm vi, ngày chạy, môi trường, đường dẫn test/runbook và file docs/evidence; có thể nhiều link trong cùng ô. Không diễn giải DAT lịch sử thành kết quả kiểm lại giao diện hoặc ranh giới kênh mới.
 
-AC17 và AC69 chỉ kiểm tra dữ liệu offline app; MB01–MB06 chỉ kiểm tra app/thiết bị; NT04–NT05 chỉ kiểm tra client/native. Mười mã này có CRM/API=KAD. NT01–NT03, NT06–NT10 có kiểm tra server/CRM ở đợt đầu và kiểm tra tích hợp app ở đợt sau. Các AC/CN còn lại kiểm chứng quy tắc trên CRM/API trước, rồi thao tác hoặc kết quả/quyền tương ứng trên app; không tự mở quyền admin trên app để chạy test.
+AC17 và AC69 chỉ kiểm tra dữ liệu offline app; MB01–MB06 chỉ kiểm tra app/thiết bị; NT04–NT05 chỉ kiểm tra client/native. Mười mã này có CRM/API=KAD. NT01–NT03, NT06–NT10 có kiểm tra server/CRM ở đợt đầu và kiểm tra tích hợp app ở đợt sau. Các AC/CN còn lại kiểm chứng quy tắc nền bằng action/API, phần web đọc hoặc quản lý được phép bằng kiểm thử Office tương ứng, rồi thao tác hoặc kết quả/quyền tương ứng trên app. Không cần tái tạo thao tác tại sạp trên web để nghiệm thu và không tự mở quyền admin trên app để chạy test.
 
 Bước chủ trì tạo test sớm nhất khi có phụ thuộc. Nếu một mã cần kịch bản tích hợp của bước sau thì giữ trạng thái chờ phần đó, cổng nghiệm thu kiểm tra đầy đủ. Đổi code ảnh hưởng mã đã DAT phải chạy lại phần bị ảnh hưởng.
 
-G-KHO tại B12 chỉ kiểm core kho/bán/giá/báo cáo/thông báo hiện hành:67AC và6NT backend/CRM. Quyền, ledger và nguồn thông báo tiền được mở rộng B13–B19 rồi kiểm lại trước G-CRM; không đặt điều kiện G-KHO phải chờ phần tiền chưa được phép bắt đầu. Các dòng CRM/API core đã đủ hồi quy được cập nhật DAT; Flutter và phần tiền chưa làm giữ trạng thái tương ứng.
+Tại mốc lịch sử B12, G-KHO chỉ kiểm core kho/bán/giá/báo cáo/thông báo của phạm vi khi đó:67AC và6NT backend/CRM. Quyền, ledger và nguồn thông báo tiền được mở rộng B13–B19 rồi kiểm lại trước G-CRM; G-KHO khi đó không phải chờ phần tiền của đợt sau. Các dòng CRM/API core đã đủ hồi quy được cập nhật DAT tại mốc tương ứng; kết quả phần tiền ở B19 và trạng thái Flutter được giữ đúng trong bảng. Hai cổng này không quyết định kênh nào được nhập giao dịch theo yêu cầu mới.
 
-[Đặc tả Laravel mục 5](CRM_LARAVEL_IMPLEMENTATION.md#5-kế-hoạch-kiểm-thử-laravel-và-giao-diện) quy định test API/action/Livewire và 12 luồng browser WEB01–WEB12. Khi thực hiện, gắn file test/WEB tương ứng vào từng mã AC/CN/NT ở cột bằng chứng; các mã WEB là test kỹ thuật bổ trợ, không thay hoặc tăng số 149 mã nghiệp vụ. Chỉ có test action/API chưa đủ bằng chứng cho mã yêu cầu thao tác giao diện.
+[Đặc tả Laravel mục 5](CRM_LARAVEL_IMPLEMENTATION.md#5-kế-hoạch-kiểm-thử-laravel-và-giao-diện) quy định test API/action/Livewire và 12 luồng browser WEB01–WEB12. WEB01–WEB12 và UI16 trước 04/12 thuộc phạm vi lịch sử; kịch bản mới tuân thủ phân luồng văn phòng. Khi thực hiện, gắn file test/WEB tương ứng vào từng mã AC/CN/NT ở cột bằng chứng; các mã WEB là test kỹ thuật bổ trợ, không thay hoặc tăng số 149 mã nghiệp vụ. Test action/API chứng minh quy tắc nền; phần yêu cầu giao diện cần bằng chứng đúng giao diện Office hoặc Flutter tương ứng.
+
+## Phân loại nghiệm thu hiện hành theo kênh
+
+Bốn nhãn dưới đây phân loại **phần kiểm tra**, không tạo thêm mã AC/CN/MB/NT và không phải bốn nhóm loại trừ nhau. Bộ mã vẫn là 69 AC, 64 CN, 6 MB và 10 NT, tổng 149 mã. Khi một mã ghép cả chuẩn bị, tác nghiệp và duyệt, chỉ từng phần được phép xuất hiện ở kênh tương ứng.
+
+| Kênh | Phạm vi nghiệm thu hiện tại | Bằng chứng cần có khi kiểm phần bị thay đổi |
+|---|---|---|
+| **Office read** | Tổng quan, tồn, đơn, nhận hàng, thu/chi, lịch sử, báo cáo, ảnh và thông báo trong quyền. Đọc các đầu ra tương ứng của AC/CN và NT01–NT03, NT06–NT10; không nhập giao dịch tại sạp để tạo dữ liệu kiểm tra web. | Trang mặc định tổng các sạp trong quyền; bộ lọc sạp chỉ cục bộ. Danh sách/chi tiết, liên kết nguồn, số liệu và phân quyền khớp dữ liệu nền; không lộ giá/tiền ngoài quyền, không có lệnh tác nghiệp tại sạp. |
+| **Office management** | Quản lý danh mục, người dùng/quyền/phân công; kỳ chung, tồn/nợ đầu và chuyển sổ; kế hoạch nhập; giá lô; hồ sơ, quyết định duyệt/đối soát đúng [ma trận](crm-office-workflow.md). | Luồng quản lý hợp lệ chạy được theo quyền và chứng từ. Kiểm tra từng lệnh quản lý được phép, phiên bản và căn cứ; các trang có cả đọc/duyệt phải từ chối mọi lệnh nhập số thực tế, xuất/nhận, bán/thu/chi tại sạp ngoài kênh. |
+| **Field API** | Server/action và hợp đồng `/api/v1/*` cho tác nghiệp Flutter: nhận/bán/thu/trả/đảo/chỉnh giá đơn, điều chuyển, số cân, mở/chốt ca, tiền thực nhận và chi hoàn. Tiếp tục kiểm quy tắc nền của 67 AC áp dụng, 64 CN và 8 NT có phần server; có thể dùng action hoặc API cho đúng lớp kiểm tra. | Giữ quyền theo sạp/chứng từ, token thiết bị, preview/version, decimal, idempotency, ledger và concurrency. API được phép vẫn chạy đúng sau khi chặn web; session web không thay token thiết bị. Bằng chứng server không xác nhận giao diện Flutter đã có. |
+| **Flutter device** | Phần Flutter của cả 149 mã theo phạm vi và quyền: giao diện tác nghiệp, tích hợp, offline, lưu trữ bảo mật, push và hành vi native. AC17/AC69, MB01–MB06, NT04–NT05 chỉ có phần này. | B20–B25 vẫn 0/68 theo ma trận hiện hành; chưa có ứng dụng để nghiệm thu thiết bị. Giữ CHUA_LAM cho đến khi có triển khai và bằng chứng tương ứng, gồm model/OS/build, môi trường API/push và kịch bản thực chạy. |
+
+Các mã ghép cần đọc ranh giới như sau:
+
+| Nhóm kịch bản | Office management / Office read | Field API / Flutter device |
+|---|---|---|
+| AC01–AC05: kế hoạch và nhận hàng | Lập/sửa/gửi/hủy kế hoạch; xem các lần thực nhận và chênh lệch | Xác nhận hàng thực nhận, số cân và bằng chứng; không chuyển nút nhận hàng trở lại CRM |
+| AC06–AC10, AC56, AC62, AC68; CN21: giá vốn | Quản lý giá lô, lý do/lịch sử; đọc thiếu giá, phiên bản và báo cáo | Tác nghiệp vẫn tuân thủ quy tắc lô thiếu giá; đọc giá theo quyền. Giá lô quản lý khác với chỉnh giá đơn bán tại sạp |
+| AC41, AC54–AC55, AC67; CN19, CN26, CN28–CN29: khởi tạo | Quản lý tồn/nợ đầu, xác nhận 0 và chuyển sổ; tra cứu nguồn | Kiểm điều kiện sẵn sàng khi mở ca/bán, không tự nhập lại số đầu trong tác nghiệp |
+| AC25, AC47–AC49, AC63–AC64: đối soát điều chuyển | Xem hồ sơ; đóng phần trả còn lại; lập/hủy/chấp thuận chuỗi bù theo bằng chứng và quyền | Tạo/nhận trả, cân từng lần và xác minh thực tế hai đầu; quyết định văn phòng không giả lập xác nhận thực nhận |
+| AC31–AC34, AC61, AC65–AC66; CN22, CN45, CN47, CN49–CN51, CN63: kỳ, kiểm kê và quỹ | Quản lý kỳ chung; đọc, duyệt/trả sửa/hủy kiểm kê theo ma trận; xử lý chênh lệch/trách nhiệm bàn giao | Mở/chốt ca, bắt đầu kiểm kê, nhập số cân/tiền, gửi duyệt, lập/giao/xác nhận bàn giao và tiếp nhận nguồn tiền thực tế |
+| CN24, CN30–CN43, CN53, CN55–CN56, CN58, CN60–CN64: sửa sai và hoàn | Lập/phân bổ/duyệt/từ chối hồ sơ tài chính; duyệt nghĩa vụ hoàn; xem đã/chưa chi. Chỉ nghiệm thu phần quản lý có trong từng mã | Nhận trả/đảo tại sạp, lập ý định chi/xác nhận chi/hủy ý định và các bước thực tế còn lại. Duyệt nghĩa vụ không đồng nghĩa đã giao tiền |
+
+Các phần chưa liệt kê riêng vẫn theo bốn nhãn và ma trận nghiệp vụ, không mặc định thành lệnh web. Ngoại lệ như người nhận xác nhận phiếu nộp tiền quản lý phải kiểm đúng quyền/chứng từ trong ma trận; không mở rộng sang xác nhận bàn giao hoặc nguồn tiền tại sạp.
+
+Khi nghiệm thu thay đổi phân luồng, cần cả kiểm tra web dương tính cho đọc/quản lý hợp lệ và âm tính cho URL cũ, mount/hydrate, lệnh Livewire công khai, snapshot cũ. Lệnh bị chặn không được ghi giao dịch. Kiểm lại API/action bị ảnh hưởng riêng; giữ Flutter chờ cho đến khi có bằng chứng thiết bị. Đây là tiêu chí phải kiểm, không phải kết quả chạy mới của đợt rà soát tài liệu.
 
 ## Kho và bán hàng · 69 AC
 
@@ -192,12 +218,12 @@ G-KHO tại B12 chỉ kiểm core kho/bán/giá/báo cáo/thông báo hiện hà
 | NT09 | B16 | B24 | DAT | CHUA_LAM | CHO_XAC_MINH | [B16 map](evidence/B16-acceptance-map-20261203.md), [API/CRM](evidence/B16-api-ui-20261203.md): lệnh thật/outbox8/57, current ACL/dedup/rollback; creationv1 AVAILABLE cảB15; core không handler tiền; app/push thật còn đợt sau |
 | NT10 | B17 | B24 | DAT | CHUA_LAM | CHO_XAC_MINH | [B17 map](evidence/B17-acceptance-map-20261203.md): Bốn typed NT10, immutable recipients+current ACL, positive inbox/dispatch và rollback outbox; không auto-receive/consume. Chưa push thiết bị. |
 
-## Cổng nghiệm thu theo đợt
+## Cổng nghiệm thu theo đợt và giới hạn lịch sử
 
 | Cổng | Phần đánh giá | Số phần áp dụng | Điều kiện chuyển tiếp |
 |---|---|---|---|
-| G-KHO / B12 | CRM/API: 67 AC (trừ AC17/AC69), NT01–NT03, NT06–NT08 | 73 | Đạt cùng kiểm tra trình duyệt/restore rồi chuyển CRM tiền |
-| G-CRM / B19 | Toàn bộ phần CRM/API ở bảng trên, gồm 64 CN, NT09–NT10 | 139 | Đạt cùng hợp đồng/API bàn giao và restore rồi mới tạo app tại B20 |
+| G-KHO / B12 | CRM/API: 67 AC (trừ AC17/AC69), NT01–NT03, NT06–NT08 | 73 | Mốc lịch sử: đạt cùng kiểm tra trình duyệt/restore rồi chuyển CRM tiền |
+| G-CRM / B19 | Toàn bộ phần CRM/API ở bảng trên, gồm 64 CN, NT09–NT10 | 139 | Mốc lịch sử: đạt cùng hợp đồng/API bàn giao và restore rồi mới tạo app tại B20 |
 | G-APP / B25 | Tổng của 149 mã | 149 mã | Mọi phần áp dụng đạt, thiết bị thật/bản ký/push và tích hợp được xác minh |
 
-G-KHO/G-CRM chỉ đọc cột CRM/API, không đòi các cột Flutter hoặc Tổng phải DAT. G-APP đọc cột Tổng. Số 139 là số phần kiểm tra CRM/API, không phải tuyên bố đã nghiệm thu toàn bộ 139 mã đa nền tảng.
+G-KHO/G-CRM chỉ đọc cột CRM/API trong phạm vi tại thời điểm nghiệm thu, không đòi các cột Flutter hoặc Tổng phải DAT. G-APP đọc cột Tổng. Số 139 là số phần kiểm tra CRM/API, không phải tuyên bố đã nghiệm thu toàn bộ 139 mã đa nền tảng. Kết quả G-KHO/G-CRM cũ không cấp quyền web POS, không chứng minh giao diện CRM viết lại đã nghiệm thu và không hoàn tất Flutter. Phần thay đổi hiện nay phải bổ sung bằng chứng Office read/Office management/Field API đúng phạm vi; G-APP vẫn cần Flutter device và mọi phần áp dụng còn lại.

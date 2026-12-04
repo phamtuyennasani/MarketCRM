@@ -1,31 +1,35 @@
 # Kế hoạch kỹ thuật triển khai CRM và Flutter
 
-**Triển khai frontend 04/12/2026:** RW hiện **13/46**; đã khóa [DESIGN.md](DESIGN.md), hoàn thành năm prototype, foundation và pilot tồn kho gộp theo sản phẩm/sạp. Kiểm sandbox: inventory35tests/375assertions; presentation4/52; signed-snapshot/office guards6/69; native hiện hành2/421 với117ảnh vai trò/theme/viewport, chưa tính các pilot đang làm. Rollout mới vẫn giới hạn sandbox; tiếp RW00.04/05 runtime matrix và RW02 gallery/QA còn mở và các pilot RW04. Không thay B210/278 hoặc Flutter0/68. [Bằng chứng](docs/evidence/CRM-office-foundation-20261204.md).
+**Trạng thái frontend 04/12/2026: dừng triển khai UI theo ưu tiên hiện tại, đang rà soát phạm vi CRM là nơi quản lý.** Giữ checkpoint RW **13/46**: đã có [DESIGN.md](DESIGN.md), năm prototype, foundation và pilot tồn kho gộp theo sản phẩm/sạp. Bằng chứng sandbox của checkpoint trước khi dừng: inventory35tests/375assertions; presentation4/52; signed-snapshot/office guards6/69; native2/421 với117ảnh vai trò/theme/viewport, chưa tính các pilot đang làm dở. Rollout mới giới hạn sandbox, chưa chuyển mặc định toàn CRM; UI dở chưa nghiệm thu. RW00.04/05 runtime matrix, RW02 gallery/QA và các pilot RW04 còn mở, không tiếp tục code trong lượt rà soát này. Không thay B210/278 hoặc Flutter0/68; không coi bản rà soát là người dùng đã duyệt mọi đề xuất UI. [Bằng chứng checkpoint](docs/evidence/CRM-office-foundation-20261204.md).
 
-**Mốc lập kế hoạch trước triển khai, ngày 04/12/2026:** theo [plan RW00–RW11](PLAN_VIET_LAI_GIAO_DIEN_CRM.md) và [design brief](docs/crm-ui-rebuild/design-brief.md), hướng sáng, tinh gọn, xanh trầm đã được người dùng chọn. Đã hoàn thành lập kế hoạch, audit source và brief (3/46 mục RW); **chưa triển khai UI mới**. Đây là checklist UI riêng, không đổi checkbox nghiệp vụ B01–B25 (210/278) hoặc Flutter (0/68), không dùng UI00–UI16 cũ làm bằng chứng hoàn thành. Khi tiếp tục yêu cầu UI này, bắt đầu RW00.03; B20.01 vẫn là điểm tiếp tục của phạm vi Flutter riêng. [Bằng chứng lập plan](docs/evidence/CRM-ui-rebuild-plan-20261204.md).
+**Lịch sử lập kế hoạch trước triển khai, ngày 04/12/2026:** theo [plan RW00–RW11](PLAN_VIET_LAI_GIAO_DIEN_CRM.md) và [design brief](docs/crm-ui-rebuild/design-brief.md), hướng sáng, tinh gọn, xanh trầm đã được người dùng chọn. Khi đó đã hoàn thành lập kế hoạch, audit source và brief (3/46 mục RW), chưa triển khai UI mới; điểm tiếp tục khi đó là RW00.03. Đây là mốc lịch sử, không thay trạng thái RW hiện hành ở đầu tài liệu. Checklist UI riêng không đổi checkbox nghiệp vụ B01–B25 (210/278) hoặc Flutter (0/68), không dùng UI00–UI16 cũ làm bằng chứng hoàn thành. B20.01 thuộc phạm vi Flutter riêng. [Bằng chứng lập plan](docs/evidence/CRM-ui-rebuild-plan-20261204.md).
 
-**Ảnh demo 04/12/2026:** [3 concept desktop](docs/crm-ui-rebuild/concepts/20261204/README.md) đã tạo để người dùng xem trước; chưa phê duyệt hoặc code UI, giữ RW 3/46 và B01–B25 210/278. [Bằng chứng](docs/evidence/CRM-ui-concepts-20261204.md).
+**Lịch sử ảnh demo 04/12/2026:** [3 concept desktop](docs/crm-ui-rebuild/concepts/20261204/README.md) được tạo để người dùng xem trước. Tại mốc này chưa phê duyệt hoặc code UI, RW là 3/46 và B01–B25 là 210/278; đây không phải trạng thái triển khai hiện hành. [Bằng chứng](docs/evidence/CRM-ui-concepts-20261204.md).
 
-**Chốt cách xem tồn 04/12/2026:** danh sách gộp theo sản phẩm/sạp, cộng các lô trước phân trang; 100 kg lô A + 100 kg lô B → một dòng Tồn 200 kg, chi tiết mới xem lô. Đã sửa brief/plan và [ảnh demo v2](docs/crm-ui-rebuild/concepts/20261204/02-ton-kho-v2.png), chưa sửa query/UI đang chạy; giữ RW3/46 và B210/278. [Bằng chứng](docs/evidence/CRM-stock-grouped-design-20261204.md).
+**Lịch sử chốt cách xem tồn 04/12/2026:** danh sách gộp theo sản phẩm/sạp, cộng các lô trước phân trang; 100 kg lô A + 100 kg lô B → một dòng Tồn 200 kg, chi tiết mới xem lô. Tại mốc sửa brief/plan và [ảnh demo v2](docs/crm-ui-rebuild/concepts/20261204/02-ton-kho-v2.png) chưa sửa query/UI, RW là 3/46 và B là 210/278. Pilot triển khai sau đó được ghi tại trạng thái hiện hành đầu tài liệu. [Bằng chứng](docs/evidence/CRM-stock-grouped-design-20261204.md).
 
 **Phân luồng hiện hành từ 04/12/2026:** CRM phục vụ quản lý, tra cứu và phê duyệt tại văn phòng; tác nghiệp bán hàng/vận hành sạp qua Flutter/API theo [ma trận](docs/crm-office-workflow.md). Các checkbox B01–B19 bao gồm backend/API cho nghiệp vụ tại sạp, không yêu cầu mở các lệnh đó trên CRM. Các kết quả web tác nghiệp cũ là lịch sử; đợt chỉnh này được kiểm riêng tại [bằng chứng phân luồng](docs/evidence/CRM-office-channel-20261204.md). Flutter giữ 0/68.
 
-Phiên bản 1.6, ngày 02/12/2026; checkpoint triển khai cập nhật03/12/2026. Căn cứ nghiệp vụ là PLAN_CRM_FLUTTER.md phiên bản 1.9, gồm69AC,64CN,6MB và10NT, tổng149 kịch bản. CRM dùng PHP8.4, Laravel13, Livewire4, Blade/Tailwind và MySQL9.6.0/InnoDB; Flutter hỗ trợ Android, iPhone và iPad, hộp thư và push. Thứ tự bắt buộc là CRM/backend/API B01–B19, đạt G-CRM rồi mới triển khai app B20–B25. B01–B19 hoàn tất local, G-KHO và G-CRM đã đạt; trạng thái thực tế lấy từ checkbox, bằng chứng và bảng tiến độ. [Kế hoạch nghiệp vụ](PLAN_CRM_FLUTTER.md)
+Giữ nguyên mã và trạng thái checkbox B/RW cùng các tổng 210/278, 13/46 và Flutter 0/68. Bằng chứng cũ chứng minh phạm vi tại revision đã chạy, không tự chứng minh giao diện văn phòng mới hoặc Flutter đã đạt. Khi nghiệm thu hiện hành, tách phần CRM tra cứu, lệnh quản lý CRM, nghiệp vụ tại sạp qua action/API và client Flutter theo mục 7.1–7.2. Tồn đầu vẫn được lập/ghi sổ trên CRM; trả điều chuyển giữ đóng phần còn lại; bù điều chuyển giữ create/apply/cancel; nộp tiền giữ confirm/cancel đúng ACL. Các ngoại lệ quản lý này không mở lại lệnh ghi nhận hàng hoặc tiền thực tế tại sạp.
 
-Đợt đầu hoàn thiện CRM và backend cho kho, bán, điều chuyển, giá, thu chi, công nợ, chốt/bàn giao và báo cáo. Mốc G-KHO kiểm chứng nền kho, G-CRM kiểm chứng toàn bộ CRM/API. Sau G-CRM mới tạo dự án Flutter và tích hợp điện thoại Android, iPhone, iPad, offline và push.
+Phiên bản 1.6, ngày 02/12/2026; checkpoint triển khai cập nhật03/12/2026. Căn cứ nghiệp vụ là PLAN_CRM_FLUTTER.md phiên bản 1.9, gồm69AC,64CN,6MB và10NT, tổng149 kịch bản. CRM dùng PHP8.4, Laravel13, Livewire4, Blade/Tailwind và MySQL9.6.0/InnoDB; Flutter hỗ trợ Android, iPhone và iPad, hộp thư và push. Thứ tự bắt buộc là CRM/backend/API B01–B19, đạt G-CRM rồi mới triển khai app B20–B25. B01–B19 có checkpoint hoàn tất local, G-KHO và G-CRM DAT tại revision nghiệm thu lịch sử; trạng thái hiện hành phải đối chiếu phân luồng, checkbox, bằng chứng và bảng tiến độ. [Kế hoạch nghiệp vụ](PLAN_CRM_FLUTTER.md)
+
+Đợt đầu hoàn thiện backend/API cho kho, bán, điều chuyển, giá, thu chi, công nợ, chốt/bàn giao và báo cáo; CRM cung cấp màn quản lý, tra cứu và phê duyệt trong phạm vi đó. Mốc G-KHO kiểm chứng nền kho, G-CRM kiểm chứng CRM văn phòng và backend/API theo từng kênh. Sau G-CRM mới tạo dự án Flutter và tích hợp điện thoại Android, iPhone, iPad, offline và push.
 
 ## 0. Cách giao checklist cho AI coding
 
-Dùng [prompt bàn giao](PROMPT_AI_CODING_CRM_FLUTTER.md) để bắt đầu hoặc tiếp tục. Checklist code duy nhất nằm ở mục 5 và 6 của tài liệu này. [Bảng tiến độ](docs/implementation-progress.md) ghi trạng thái từng bước, việc bị chặn và mục tiếp theo. [Bảng nghiệm thu](docs/acceptance.md) có đủ 149 mã để gắn test và bằng chứng thực chạy.
+Dùng [prompt bàn giao](PROMPT_AI_CODING_CRM_FLUTTER.md) để bắt đầu hoặc tiếp tục. Checklist B01–B25 cho backend/API, CRM quản lý và Flutter nằm ở mục 5 và 6 của tài liệu này; checklist viết lại giao diện RW00–RW11 nằm riêng trong [plan giao diện](PLAN_VIET_LAI_GIAO_DIEN_CRM.md). Hai checklist có phạm vi độc lập, không chuyển tick hoặc cộng tổng cho nhau. [Bảng tiến độ](docs/implementation-progress.md) ghi trạng thái từng bước, việc bị chặn và mục tiếp theo. [Bảng nghiệm thu](docs/acceptance.md) có đủ 149 mã để gắn test và bằng chứng thực chạy.
 
 **Đọc bắt buộc khi code CRM:** [Đặc tả triển khai Laravel](docs/CRM_LARAVEL_IMPLEMENTATION.md). Mục 1 chỉ rõ lệnh khởi tạo/local/MySQL; mục 2 chỉ rõ cách viết một chức năng; mục 3–4 chỉ rõ layout, route, field, nút, quyền và lỗi từng màn; mục 5 chỉ rõ PHPUnit/Livewire/Dusk/CI; mục 6 ánh xạ B01–B19. Bản 1.6 giữ nguyên 25 bước và 278 checkbox, bổ sung chi tiết thực thi cho các mục đang có.
+
+Nếu mô tả UI hoặc kịch bản web lịch sử còn yêu cầu bán, nhận/xuất thực tế, thu tiền, nhập số cân hoặc mở/chốt ca trên CRM, áp dụng [ma trận phân luồng hiện hành](docs/crm-office-workflow.md). Giữ action/API và quyền nghiệp vụ cho Flutter; kiểm chặn URL và mọi lệnh Livewire tương ứng, không phục hồi form tác nghiệp để chạy lại test cũ.
 
 ### 0.1 Quy tắc thực hiện
 
 1. Đọc yêu cầu mới nhất của người dùng, plan nghiệp vụ, quy ước kỹ thuật ở mục 1–3, đặc tả Laravel và bước sẽ làm. Báo cáo tester cùng đề xuất cũ dùng để hiểu nguyên nhân, không thay quy tắc đã tích hợp trong plan gốc 1.9.
 2. Kiểm tra source và git status thực tế trước khi code. Nếu đã có phần triển khai, đối chiếu với checklist rồi tiếp tục từ mục còn thiếu. Giữ các thay đổi đang có của người dùng.
 3. Mỗi dòng có mã Bxx.yy là một đầu việc độc lập để theo dõi. Chỉ đổi [ ] thành [x] khi đã có file hoặc hành vi yêu cầu và kiểm tra tương ứng đạt. Không tick toàn bộ bước chỉ vì đã tạo khung thư mục.
-4. Đợt CRM làm schema/ràng buộc → action → API/Policy/Resource → CRM → test → tài liệu. Đợt app làm API client → state/repository → màn hình Flutter → offline/push → test thiết bị. B01–B19 không tạo scaffold, source, CI mobile hoặc luồng native; chỉ chuẩn bị hợp đồng API cho app.
+4. Đợt CRM/backend làm schema/ràng buộc → action → API/Policy/Resource → màn CRM tra cứu/quản lý được phép → test theo kênh → tài liệu. Nghiệp vụ tại sạp được kiểm qua action/API, không thêm bước nhập giao dịch trên CRM. Đợt app làm API client → state/repository → màn hình Flutter → offline/push → test thiết bị. B01–B19 không tạo scaffold, source, CI mobile hoặc luồng native; chỉ chuẩn bị hợp đồng API cho app.
 5. Code đi theo phụ thuộc mục 4. G-KHO tại B12 phải đạt trước phần tiền; G-CRM tại B19 phải đạt trước B20. CRM được kiểm tra bằng trình duyệt/API và gateway fake, không phụ thuộc app, APNs, signing hoặc máy di động. Trong đợt app, thiếu các đầu vào đó ghi CHO_XAC_MINH và tiếp tục phần độc lập; G-APP tại B25 vẫn cần kiểm tra thật.
 6. Khi một checkbox không thể hoàn thành, ghi nguyên nhân cụ thể, phần đã code, dữ liệu/công cụ còn thiếu và đầu việc có thể tiếp tục trong bảng tiến độ. Chỉ hỏi người dùng khi thiếu quyết định nghiệp vụ hoặc đầu vào không thể lấy từ repository/môi trường.
 7. Kết thúc mỗi bước hoặc phiên làm việc bằng cập nhật checkbox, trạng thái AC/CN/MB/NT, file bằng chứng và mã việc tiếp theo. Báo kết quả lệnh thực chạy, kể cả lỗi hoặc mục chưa chạy.
@@ -93,7 +97,7 @@ Flutter tổ chức view, ViewModel và repository theo tính năng. Phần ghi 
 - Có PHP 8.4.27 từ Herd và Composer 2.10.2. PHP có pdo_mysql, bcmath, sodium và pcntl.
 - Có Flutter 3.44.1 stable, Dart 3.12.1 và Node 26.0.0. B01 phải build starter để chốt Node phù hợp với engines của các package.
 - Có mysql client 8.4.13 và mysqld trong PATH. B01 xác minh kết nối, phiên bản server thực dùng, quyền tài khoản ứng dụng và cấu hình của từng connection.
-- Repository hiện chứa tài liệu. B01 tạo backend, database và CI CRM; mobile và CI Android/iOS chỉ được tạo tại B20 sau G-CRM.
+- Khi bắt đầu B01, repository chỉ chứa tài liệu; hiện backend đã có, không khởi tạo lại. Mobile và CI Android/iOS chỉ được tạo tại B20 sau G-CRM.
 
 Ngày 02/12/2026 đã chạy kiểm tra SQL trên một MySQL 8.4.13 tạm biệt lập. Các mẫu cột sinh + UNIQUE ở mục 3.1, CHECK ngày kỳ, FK RESTRICT, phép tính DECIMAL, snapshot REPEATABLE READ và rollback toàn bộ sau timeout 1205 đều đạt. Instance và dữ liệu thử đã được dọn. Đây là kiểm chứng phương án database, các kịch bản nghiệp vụ AC/CN vẫn chờ triển khai và chạy trên ứng dụng.
 
@@ -167,7 +171,7 @@ MarketCRM/
     api-handoff.md
 ```
 
-Controller API và component Livewire chuyển dữ liệu vào cùng action nghiệp vụ; Livewire gọi action trong PHP, không gọi HTTP vòng lại API của chính ứng dụng. Mỗi action thực hiện một thao tác như PostSale, ReceiveGoods hoặc CloseShift. Models lưu quan hệ và cast. Policies kiểm tra hành động theo điểm. Query báo cáo nằm trong Reporting. Shared code chỉ gồm phần thực sự dùng chung như xử lý lệnh, số thập phân, clock và lỗi nghiệp vụ. Cách viết từng lớp và ví dụ xuyên suốt ReceiveGoods có tại mục 2 của đặc tả Laravel.
+Controller API và component Livewire dùng chung lớp action nghiệp vụ trong phạm vi kênh được phép; Livewire gọi action quản lý trong PHP, không gọi HTTP vòng lại API của chính ứng dụng. PostSale, ReceiveGoods và CloseShift là các ví dụ action tại sạp thuộc backend/API cho Flutter, bị chặn qua lệnh Livewire. Models lưu quan hệ và cast. Policies kiểm tra hành động theo điểm; CRM còn kiểm ranh giới kênh. Query báo cáo nằm trong Reporting. Shared code chỉ gồm phần thực sự dùng chung như xử lý lệnh, số thập phân, clock và lỗi nghiệp vụ. Ví dụ ReceiveGoods tại mục 2 của đặc tả Laravel dùng để hiểu backend/API, không phải yêu cầu dựng form nhận hàng trên CRM.
 
 | Module | Trách nhiệm ghi |
 |---|---|
@@ -285,7 +289,7 @@ docs/openapi.yaml được cập nhật theo từng module. Mọi endpoint ghi m
 | 422 | Mã lỗi dữ liệu và lỗi theo từng trường |
 | Danh sách/báo cáo | data, phân trang, bộ lọc thực dùng, mốc dữ liệu, quyền và trạng thái hoàn chỉnh |
 
-Preview bán trả danh sách lô, version số dư, tiền nhóm và token gắn với actor, site, ca, payload cùng thời hạn ngắn. PostSale tính lại dưới khóa và so với phần đã xác nhận. Nếu đổi phân bổ lô hoặc số tiền thì yêu cầu xem lại. Flutter giữ key ngay trước khi gửi lệnh, còn Livewire giữ key trong lần xác nhận trên form.
+Preview bán qua API trả danh sách lô, version số dư, tiền nhóm và token gắn với actor, site, ca, payload cùng thời hạn ngắn. PostSale tính lại dưới khóa và so với phần đã xác nhận. Nếu đổi phân bổ lô hoặc số tiền thì Flutter yêu cầu xem lại; Flutter giữ key ngay trước khi gửi lệnh bán. CRM chỉ xem đơn và phân bổ FIFO đã ghi. Với các biểu mẫu quản lý được phép trên CRM, Livewire giữ key trong lần xác nhận trên form; quy tắc này không mở lệnh bán qua web.
 
 Sanctum token giới hạn theo thiết bị, mọi API tiếp tục kiểm tra quyền ở điểm và tài khoản đang hoạt động. Web session của CRM dùng cùng Policies với API. Kiểm tra quyền trên Resource, export và URL ảnh để tránh trả giá vốn hoặc dữ liệu khách ngoài phạm vi. [Laravel Sanctum](https://laravel.com/docs/13.x/sanctum)
 
@@ -352,7 +356,7 @@ Thông báo đang đến không đổi điểm hoặc thay form đang nhập. Kh
 
 ## 4. Thứ tự thực hiện
 
-Thứ tự bắt buộc là **CRM trước, app sau**. CRM gồm cả phần kho và phần tiền/công nợ. API được xây cùng CRM để Flutter tích hợp sau đó. B01–B19 không tạo dự án Flutter hoặc CI mobile. B20 chỉ bắt đầu khi G-CRM tại B19 có bằng chứng đạt.
+Thứ tự bắt buộc là **CRM quản lý và backend/API trước, app sau**. Backend/API gồm cả kho và tiền/công nợ; CRM chỉ cung cấp phần tra cứu/quản lý/phê duyệt được phép trong các module đó. API được xây cùng CRM để Flutter tích hợp sau đó. B01–B19 không tạo dự án Flutter hoặc CI mobile. B20 chỉ bắt đầu khi G-CRM tại B19 có bằng chứng đạt.
 
 Các phần “kho” và “tiền” là hai module nghiệp vụ trong đợt CRM, không phải hai đợt xen kẽ CRM/app. Việc triển khai production được xử lý bằng runbook riêng; G-CRM là nghiệm thu chức năng và kỹ thuật trên môi trường thử, không đòi app hoặc dữ liệu vận hành thật.
 
@@ -456,7 +460,7 @@ npm run build
 - [x] **B02.01** Tạo Quantity và Money dùng phép tính chính xác, parser decimal, rule HALF_UP và giới hạn của kiểu lưu.
 - [x] **B02.02** Tạo clock có thể thay bằng thời gian cố định trong test. Chuẩn hóa lỗi nghiệp vụ, response, pagination và log theo request_key.
 - [x] **B02.03** Tạo request_results với unique(operation, request_key), actor, scope, payload_hash, result_reference, result_payload và thời gian.
-- [x] **B02.04** Viết xử lý dùng chung cho lệnh ghi theo mục 3.3. Controller và Livewire đều gọi được cùng action. Thử rollback giữa chừng và mất phản hồi sau commit bằng action kiểm thử.
+- [x] **B02.04** Viết xử lý dùng chung cho lệnh ghi theo mục 3.3. Controller và Livewire dùng cùng lớp action, nhưng Livewire chỉ gọi lệnh quản lý được phép sau kiểm kênh; lệnh tại sạp giữ ở backend/API cho Flutter. Thử rollback giữa chừng và mất phản hồi sau commit bằng action kiểm thử.
 - [x] **B02.05** Thêm cơ chế audit trong transaction, lọc token và dữ liệu nhạy cảm khỏi log.
 - [x] **B02.06** Dựng bộ test đồng thời bằng ít nhất hai connection/process MySQL, có điểm hẹn để hai lệnh thật sự tranh khóa. Test riêng deadlock, lock wait timeout, duplicate key và mất phản hồi quanh commit theo mục 3.3.
 - [x] **B02.07** Xây tiện ích test hai process có barrier và fixture đã commit. Lỗi 1205 phải rollback cả phần đã ghi trước câu lệnh lỗi; retry dùng transaction mới, cùng key và payload.
@@ -500,7 +504,7 @@ Bằng chứng B02: [kết quả MySQL và hồi quy](docs/evidence/B02-20261202
 - [x] **B03.02** Đăng nhập web/API bằng username và mật khẩu, đăng xuất, API login/logout/me, danh sách điểm và quyền. Quản trị username tại `/crm/users`, unique không phân biệt hoa/thường, migration cấp tên cho tài khoản cũ và xử lý trùng. Tài khoản bị khóa được thu hồi phiên/token, mỗi API vẫn kiểm tra active. API còn hỗ trợ email cho client cũ. [Kiểm chứng username 03/12/2026](docs/evidence/USERNAME-login-20261203.md). Giao diện đăng nhập dành cho người quản lý sạp chợ: trang toàn chiều rộng, form gọn 420px, minh họa lớn hòa nền, bỏ ba mục tính năng bên dưới và thông báo tiếng Việt về quyền truy cập hệ thống; [kiểm tra 04/12/2026](docs/evidence/LOGIN-design-20261204.md). Màn quên mật khẩu đồng bộ thiết kế, có trạng thái gửi thành công/lỗi/gửi lại; [kiểm tra khôi phục](docs/evidence/FORGOT-PASSWORD-design-20261204.md). Đã đổi mật khẩu toàn bộ 9 tài khoản local theo yêu cầu ngày 04/12/2026, xác minh 9/9 và backup/restore riêng thành công; [bằng chứng vận hành](docs/evidence/USERS-password-reset-20261204.md).
 - [x] **B03.03** Tạo Policies theo hành động và site. Quyền xem tồn toàn chợ chỉ trả sản phẩm, số tồn và mốc cập nhật trong phạm vi đã chốt.
 - [x] **B03.04** CRUD danh mục trên CRM, ngừng dùng danh mục đã có giao dịch, cảnh báo khách trùng số điện thoại.
-- [x] **B03.05** CRM có menu theo quyền và trạng thái người dùng. Màn hình tra cứu mặc định hiển thị tổng tất cả sạp được cấp quyền và có bộ lọc riêng tại màn hình. Đã bỏ bộ chọn sạp chung và cụm sạp/kỳ/ca/chế độ trên header theo yêu cầu ngày 04/12/2026; lệnh ghi chọn sạp tại biểu mẫu hoặc lấy từ chứng từ gốc, xem [kiểm chứng CRM xem tổng](docs/evidence/CRM-aggregate-filters-20261204.md). Đã thử thu hồi session web và token API bằng API client/test. Hoàn thành45/45 hạng mục [refactor UI00–UI16](PLAN_REFACTOR_GIAO_DIEN_CRM.md), đủ147 route/162 view-component, sáng/tối/theo thiết bị, auth và fallback403/404/500/503 không cần assets. [Nghiệm thu UI16](docs/evidence/UI16-final-review-20261204.md) có117 ảnh, hồi quy UI/auth/quyền/native và giới hạn local/CI/production. Sửa lỗi UUID hồ sơ/passkey URL được ghi riêng tại [AUTH guards](docs/evidence/AUTH-account-guards-20261204.md); giữ trạng thái nghiệm thu nghiệp vụ.
+- [x] **B03.05** CRM có menu theo quyền và trạng thái người dùng. Màn hình tra cứu mặc định hiển thị tổng tất cả sạp được cấp quyền và có bộ lọc riêng tại màn hình. Đã bỏ bộ chọn sạp chung và cụm sạp/kỳ/ca/chế độ trên header theo yêu cầu ngày 04/12/2026; lệnh ghi chọn sạp tại biểu mẫu hoặc lấy từ chứng từ gốc, xem [kiểm chứng CRM xem tổng](docs/evidence/CRM-aggregate-filters-20261204.md). Đã thử thu hồi session web và token API bằng API client/test. Checkpoint lịch sử của đợt UI cũ: hoàn thành45/45 hạng mục [refactor UI00–UI16](PLAN_REFACTOR_GIAO_DIEN_CRM.md), đủ147 route/162 view-component, sáng/tối/theo thiết bị, auth và fallback403/404/500/503 không cần assets. [Nghiệm thu UI16](docs/evidence/UI16-final-review-20261204.md) có117 ảnh, hồi quy UI/auth/quyền/native và giới hạn local/CI/production. Sửa lỗi UUID hồ sơ/passkey URL được ghi riêng tại [AUTH guards](docs/evidence/AUTH-account-guards-20261204.md); giữ trạng thái nghiệm thu nghiệp vụ.
 - [x] **B03.06** Xác định Resource allowlist cho dữ liệu trả về, tạo test quyền qua URL, API và action gọi từ Livewire.
 - [x] **B03.07** Tạo các bảng thông báo thuộc M01 và PushGateway có bản fake cho test. Viết RegisterPushInstallation, RevokePushInstallation, RecordNotificationEvent, DispatchNotificationEvent, SendPushDelivery và RecoverNotificationOutbox theo mục 3.7. Gateway fake phục vụ test; cấu hình gửi push thật và SDK native thực hiện tại B24.
 - [x] **B03.08** Viết recipient resolver, API hộp thư/cursor/số chưa đọc/đánh dấu đọc, tùy chọn theo nhóm và trang hộp thư CRM. API đăng ký/thu hồi installation được thử bằng client HTTP giả lập, chưa triển khai client Flutter.
@@ -508,7 +512,7 @@ Bằng chứng B02: [kết quả MySQL và hồi quy](docs/evidence/B02-20261202
 - [x] **B03.10** Đăng ký source resolver theo module với registry chỉ core. Fixture dùng cho kiểm thử; trang CRM sử dụng API/action và dữ liệu thật của database thử.
 - [x] **B03.11** Gắn logout/khóa tài khoản/thu hồi thiết bị vào việc hủy liên kết push và quyền dữ liệu. Thử request trực tiếp tới ID thuộc điểm khác, cả API, Livewire, số chưa đọc và ảnh.
 
-Đầu ra CRM/API là bộ người dùng thử có phân quyền rõ, hộp thư hoạt động và nền push phục hồi được. Chạy AC29, AC30, NT01–NT03, NT06 và NT07 với sự kiện thử; mở rộng sang sự kiện thật khi từng module hoàn tất. Màn hình chọn điểm và hộp thư dùng action/query thật trên database, cùng nghiệp vụ với API.
+Đầu ra CRM/API là bộ người dùng thử có phân quyền rõ, hộp thư hoạt động và nền push phục hồi được. Chạy AC29, AC30, NT01–NT03, NT06 và NT07 với sự kiện thử; mở rộng sang sự kiện thật khi từng module hoàn tất. Bộ lọc sạp tại trang tra cứu, lựa chọn sạp trong biểu mẫu quản lý và hộp thư dùng action/query thật theo quyền. CRM không có màn chọn sạp chung tạo ngữ cảnh tác nghiệp.
 
 **Kiểm tra và cập nhật tiến độ**
 
@@ -553,7 +557,7 @@ php artisan test tests/Concurrency/Core/Notifications
 - [x] **B04.07** Viết lệnh đối chiếu inventory từ tổng stock_movements tới stock_balances. Lệnh báo rõ location, lot, condition, số sổ và số balance.
 - [x] **B04.08** Lệnh crm:reconcile-inventory chỉ đọc, dùng cùng snapshot khi đối chiếu ledger và balance, trả mã thoát khác 0 nếu lệch. Seed tồn đầu qua action, không sửa trực tiếp bảng số dư.
 
-Đầu ra CRM/API là nền kho có thể nhận một sự kiện đúng một lần và đối chiếu được. Chạy AC41, AC54, AC55, AC65, AC66 và AC67. Các ca chốt trong fixture của bước này được dùng để kiểm tra unique và kỳ, luồng chốt UI thực hiện ở B07.
+Đầu ra CRM/API là nền kho có thể nhận một sự kiện đúng một lần và đối chiếu được. Chạy AC41, AC54, AC55, AC65, AC66 và AC67. Các ca chốt trong fixture của bước này được dùng để kiểm tra unique và kỳ; action/API chốt ca được kiểm ở B07, UI chốt ca thuộc Flutter B21. CRM chỉ quản lý kỳ/tồn đầu, xem ca và thực hiện quyết định quản lý được phép.
 
 **Kiểm tra và cập nhật tiến độ**
 
@@ -640,7 +644,7 @@ php artisan crm:reconcile-inventory --env=testing
 - [x] **B06.06** CRM tra cứu đơn và phân bổ FIFO đã ghi, không có giỏ hàng hoặc lệnh bán. Chọn khách/sản phẩm/kg/giá, preview và xác nhận/STOCK_CHANGED thuộc Flutter/API.
 - [x] **B06.07** Test hai người bán kg cuối, bán cạnh tranh với xuất kho kiểm thử, và hai request cùng key.
 - [x] **B06.08** Tạo fixture 8 kg lô A, 30 kg lô B và đơn 12 kg; test tổng tiền nhóm bằng tổng dòng sau phân bổ. Thử preview đổi FIFO, khách sỉ thiếu hồ sơ và lượng vượt tồn.
-- [x] **B06.09** Kiểm tra CRM/API mất phản hồi sau commit, gửi lại cùng mã sau khi ca đóng và quyền đọc kết quả hiện tại; hoàn thành phần CRM/API của AC18 và AC50.
+- [x] **B06.09** Kiểm tra action/API bán mất phản hồi sau commit, gửi lại cùng mã sau khi ca đóng và quyền đọc kết quả hiện tại; CRM chỉ tra cứu kết quả trong quyền, không gửi lệnh bán. Hoàn thành phần backend/API và CRM tra cứu áp dụng của AC18 và AC50; Flutter kiểm độc lập tại B23.
 
 Đầu ra CRM/API là một đơn lấy 8 kg từ lô A và 4 kg từ lô B, có đúng hai dòng lô và một đơn. Chạy phần CRM/API của AC11–AC16, AC18, AC19, AC38, AC50–AC52. AC13 chạy lại với API điều chuyển thật sau B09.
 
@@ -894,7 +898,7 @@ php artisan test tests/Feature/Core/CostReminders
 **Checklist code**
 
 - [x] **B12.01** Chạy schema chỉ core và nghiệm thu phần CRM/API của AC01–AC69, ngoại trừ AC17/AC69 dành cho offline app. Chạy phần backend/CRM của NT01–NT03 và NT06–NT08. Cột Flutter giữ CHUA_LAM.
-- [x] **B12.02** Viết và chạy Dusk WEB01–WEB08 theo đặc tả Laravel mục 5.3, trình diễn hai tài khoản/hai điểm: OPENING → nhận hai lô → bán FIFO → trả/đảo → điều chuyển đủ/thiếu/thừa/trả nguồn → bổ sung giá → kiểm kê/chốt. Các màn có đầy đủ trường/nút/quyền/lỗi theo mục 4.1–4.8.
+- [x] **B12.02** Giữ bằng chứng Dusk WEB01–WEB08 trước 04/12 làm lịch sử của luồng web cũ. Tiêu chí hiện hành với hai tài khoản/hai điểm: CRM lập/ghi sổ tồn đầu, quản lý giá, tra cứu chứng từ và duyệt kiểm kê; action/API thực hiện nhận hai lô → bán FIFO → trả/đảo → điều chuyển đủ/thiếu/thừa/trả nguồn → kiểm kê/chốt. Browser CRM kiểm số liệu, quyền và quyết định quản lý; URL/lệnh Livewire tác nghiệp bị chặn theo ma trận kênh, không ghi ledger. Ghi kết quả theo từng kênh tại mục 7.1, không coi bằng chứng lịch sử là lượt chạy mới.
 - [x] **B12.03** Thử dữ liệu và migration sạch/nâng cấp; rollback giữa transaction, replay qua ca đóng và lệnh cạnh tranh. Chạy lại AC13 với điều chuyển thật.
 - [x] **B12.04** Đối chiếu ledger/balance và snapshot hai điểm cùng TRANSIT, gồm đối soát 21/20 kg và lượng trả từng lần. Sai lệch chưa giải thích làm G-KHO chưa đạt.
 - [x] **B12.05** Đo các thao tác CRM/API, quyền trên trang/URL/export/ảnh và số liệu báo cáo bằng fixture có tổng kỳ vọng độc lập.
@@ -920,9 +924,9 @@ npm run build
 
 - [x] **B12.K2** Chạy kiểm tra chung mục 8 cho phạm vi CRM/API, sửa lỗi rồi chạy lại tập liên quan. Kiểm tra trình duyệt/gateway fake có bằng chứng riêng, không yêu cầu native.
 - [x] **B12.D1** Cập nhật hợp đồng/tài liệu thay đổi, cột CRM/API trong docs/acceptance.md, bằng chứng docs/evidence và điểm tiếp tục trong docs/implementation-progress.md. [Cập nhật database FlyEnv từ snapshot mới nhất 03/12/2026](docs/evidence/RESTORE-FlyEnv-latest-20261203.md): đã kiểm bản dự phòng, khôi phục và đối chiếu schema/dữ liệu; giữ tổng checklist.
-- [x] **B12.V1** Thực hiện kịch bản hai điểm trên CRM ở môi trường thử, lưu tài khoản/điểm, chứng từ, kết quả đối chiếu và người kiểm tra. Không yêu cầu thiết bị di động để đóng mốc này.
+- [x] **B12.V1** Thực hiện kịch bản hai điểm ở môi trường thử: action/API tạo giao dịch tại sạp, CRM tra cứu/đối chiếu và thực hiện lệnh quản lý được phép. Lưu tài khoản/điểm, chứng từ, kết quả từng kênh và người kiểm tra; kết quả web tác nghiệp trước 04/12 là lịch sử. Không yêu cầu thiết bị di động để đóng phần CRM/backend/API, không dùng mốc này làm bằng chứng UI Flutter.
 
-**Điều kiện hoàn tất:** G-KHO đạt khi toàn bộ phần CRM/API áp dụng, đối chiếu, browser flow và restore có bằng chứng. Đây là nghiệm thu kho trên CRM, chưa tuyên bố nghiệm thu app.
+**Điều kiện hoàn tất:** G-KHO đạt khi phần CRM tra cứu/quản lý, backend/API tại sạp, từ chối lệnh sai kênh, đối chiếu và restore có bằng chứng đúng revision. Browser chỉ kiểm luồng văn phòng; giao dịch tại sạp được kiểm qua action/API. Đây là nghiệm thu CRM/backend/API kho, chưa tuyên bố nghiệm thu app; các lượt web tác nghiệp cũ được giữ nguyên là lịch sử.
 
 ### B13 · Schema tiền, chuyển nợ đầu và nền quỹ
 
@@ -1221,7 +1225,7 @@ Checkpoint lịch sử khi chốt B18: **10/10checkbox DAT local**. Khi đó che
 - [x] **B19.05** Chốt docs/openapi.yaml cho auth/quyền, ca/mode, toàn bộ nghiệp vụ, mã yêu cầu, decimal string, pagination, offline_read_until, notifications và installation. Bổ sung test hợp đồng request/response/error; không dùng app làm điều kiện để kiểm tra API.
 - [x] **B19.06** Tạo docs/api-handoff.md gồm URL môi trường thử, cách lấy tài khoản/secret ngoài repo, fixture hai điểm, luồng minh họa, mã lỗi, phiên bản API và các route theo quyền để app tích hợp.
 - [x] **B19.07** Hoàn thành runbook vận hành/cutover/rollback ứng dụng tương thích schema, log và giám sát. Ghi rõ dữ liệu thật/chạy production là đợt vận hành riêng; G-CRM dùng môi trường thử đã đối chiếu.
-- [x] **B19.08** Ghi bằng chứng G-CRM: luồng CRM đầy đủ, 139 phần CRM/API đạt, không còn lỗi làm sai sổ/quyền/hợp đồng API, restore đã kiểm tra. Khi đạt, chuyển điểm tiếp tục sang B20.01.
+- [x] **B19.08** Ghi bằng chứng G-CRM: luồng CRM văn phòng và backend/API đủ phạm vi tương ứng trong 139 phần CRM/API, không còn lỗi làm sai sổ/quyền/hợp đồng API, restore đã kiểm tra. Tách bằng chứng hiện hành và web tác nghiệp lịch sử theo mục 7.1–7.2. Khi đạt, chuyển điểm tiếp tục của phạm vi Flutter sang B20.01; không coi UI Flutter hoặc checklist RW đã hoàn tất.
 
 Đầu ra CRM/API là CRM/API hoàn chỉnh cho cả kho và tiền, có hợp đồng để app sử dụng. G-CRM là điều kiện bắt đầu B20; các cột Flutter/MB/native vẫn để chưa kiểm tra.
 
@@ -1250,11 +1254,11 @@ npm run build
 
 **Điều kiện hoàn tất:** Chỉ bắt đầu B20 khi G-CRM đã DAT. Lỗi hoặc cấu hình native, signing và APNs được xử lý trong đợt app, không được dùng để kết luận CRM chưa có chức năng.
 
-Checkpoint B19 ngày 03/12/2026: **12/12 checkbox DAT local**, tổng **210/278**, CRM **210/210**, **G-CRM DAT**. [Hồ sơ nghiệm thu](docs/evidence/B19-crm-acceptance-20261203.md) nối map139, exact-ID inventories, browser/vai trò/hai điểm, upgrade, backup/restore, hợp đồng API và runbook. Công cụ bàn giao cuối đạt2/77, cleanup6checks/12assertions; các lượt lỗi và source checkpoints giữ nguyên. **Điểm tiếp tục B20.01**; app chưa bắt đầu,0/68.
+Checkpoint lịch sử B19 ngày 03/12/2026: **12/12 checkbox DAT local**, tổng **210/278**, CRM **210/210**, **G-CRM DAT**. [Hồ sơ nghiệm thu](docs/evidence/B19-crm-acceptance-20261203.md) nối map139, exact-ID inventories, browser/vai trò/hai điểm, upgrade, backup/restore, hợp đồng API và runbook tại revision đó. Công cụ bàn giao cuối đạt2/77, cleanup6checks/12assertions; các lượt lỗi và source checkpoints giữ nguyên. Browser tác nghiệp trong hồ sơ này là lịch sử trước phân luồng; nghiệm thu hiện hành theo B19.02 và mục 7.1–7.2. **Điểm tiếp tục B20.01** thuộc phạm vi Flutter; app chưa bắt đầu,0/68, không thay điểm tiếp tục checklist RW riêng.
 
 ## 6. Checklist app sau nghiệm thu CRM
 
-B20–B25 chỉ bắt đầu sau G-CRM. App dùng cùng API/nghiệp vụ đã chạy trên CRM, các điều chỉnh backend phát hiện khi tích hợp cần test hồi quy và cập nhật hợp đồng.
+B20–B25 chỉ bắt đầu sau G-CRM. App dùng backend/API đã được kiểm chứng và cùng dữ liệu nghiệp vụ mà CRM tra cứu/đối soát; các lệnh tại sạp không cần từng có form thực hiện trên CRM. Các điều chỉnh backend phát hiện khi tích hợp cần test hồi quy và cập nhật hợp đồng.
 
 ### B20 · Khởi tạo Flutter sau nghiệm thu CRM
 
@@ -1536,7 +1540,16 @@ flutter build ipa --release
 
 ### 7.1 Phân công nghiệm thu theo CRM/API và app
 
-Giữ đủ 149 mã nghiệp vụ. Mỗi mã có một bước chịu trách nhiệm cho phần CRM/API nếu áp dụng và một bước hoàn tất kiểm tra Flutter. Đánh giá hai phần riêng trong docs/acceptance.md; một test API đạt không thay kết quả thao tác app.
+Giữ đủ 149 mã nghiệp vụ và các bước chịu trách nhiệm bên dưới. Cột CRM/API là nhóm theo dõi kỹ thuật, không có nghĩa mọi giao dịch đều có biểu mẫu trên CRM. Trong bằng chứng của mỗi mã, phân loại phần áp dụng theo bốn kênh sau; phần không áp dụng ghi lý do theo [ma trận phân luồng](docs/crm-office-workflow.md), không tạo thêm mã hoặc thay trạng thái checkbox chỉ vì chỉnh mô tả kế hoạch.
+
+| Phần nghiệm thu | Bằng chứng cần có |
+|---|---|
+| CRM tra cứu | Browser/Livewire đọc chứng từ, số tổng trong quyền, bộ lọc trang, ảnh/export private; không dùng bộ chọn sạp chung |
+| Lệnh quản lý CRM | Route/decision/public method được phép, ACL và trạng thái; review → xác nhận → kết quả, pending/stale/idempotency khi áp dụng |
+| Nghiệp vụ tại sạp qua backend/API | Action/API kiểm giao dịch, FIFO/tiền/kg, ledger, cạnh tranh và retry; CRM từ chối URL cùng lệnh Livewire/snapshot cũ tương ứng bằng 403, kiểm không thay ledger hoặc tạo giao dịch |
+| Client Flutter | B20–B25 kiểm tương tác và tích hợp app trên thiết bị; API hoặc browser đạt không thay kết quả này, hiện giữ 0/68 |
+
+Ngoại lệ quản lý phải có ca cho phép và ca từ chối riêng: tồn đầu create/edit/save/post; đóng phần còn lại của trả điều chuyển; bù điều chuyển create/apply/cancel nhưng không confirm thực tế; nộp tiền confirm/cancel theo ACL người nhận/người xác minh; kiểm kê duyệt/trả/hủy, kiểm đếm quỹ duyệt/trả và bàn giao resolve. Kiểm sai quyền/sạp, trạng thái thay đổi và snapshot cũ cho từng decision; không suy quyền từ việc cùng dùng một Form hoặc cùng tên confirm/cancel. Tách kết quả CRM tra cứu, lệnh quản lý CRM và backend/API trong phần CRM/API của docs/acceptance.md; cột Flutter giữ kết quả độc lập. Một test API đạt không thay bằng chứng browser quản lý hoặc thao tác app.
 
 | Bước | Kịch bản CRM/API | Kịch bản Flutter |
 |---|---|---|
@@ -1572,10 +1585,10 @@ G-APP tại B25 đóng toàn bộ 149 mã sau khi từng phần áp dụng có b
 - Feature/API kiểm tra quyền, input, loại phiếu, ca, idempotency, transaction rollback và JSON theo OpenAPI.
 - Integration database chạy MySQL 9.6.0/InnoDB thật cho cột sinh STORED + UNIQUE, CHECK, FK, DECIMAL, snapshot và đối chiếu ledger.
 - Concurrency dùng process/connection riêng với dữ liệu đã commit trước khi chạy, dựng điểm hẹn ở vị trí cần tranh khóa. Đối chiếu kết quả sau khi cả hai transaction kết thúc.
-- CRM chạy PHPUnit/Livewire tests cho form và quyền trong Feature của từng module; Dusk chạy 12 luồng WEB01–WEB12 nhận → bán → chốt và bán/thu → trả → hoàn → bàn giao theo [đặc tả Laravel mục 5](docs/CRM_LARAVEL_IMPLEMENTATION.md#5-kế-hoạch-kiểm-thử-laravel-và-giao-diện). Có DB browser riêng, HTTP server, assets và fixture đã commit.
+- CRM chạy PHPUnit/Livewire tests cho trang đọc, form quản lý và quyền trong Feature của từng module; Dusk kiểm tra cứu tổng/lọc sạp, quản lý, phê duyệt và từ chối thao tác sai kênh. Các luồng WEB01–WEB12 nhận → bán → chốt và bán/thu → trả → hoàn → bàn giao trước 04/12 là bằng chứng lịch sử; giao dịch tại sạp hiện được kiểm bằng action/API, UI thao tác thuộc Flutter. Đối chiếu [đặc tả Laravel mục 5](docs/CRM_LARAVEL_IMPLEMENTATION.md#5-kế-hoạch-kiểm-thử-laravel-và-giao-diện) với ma trận kênh trước khi chọn ca; không mở lại form web để khớp test cũ. Có DB browser riêng, HTTP server, assets và fixture đã commit.
 - Từ B20, Flutter chạy unit/widget tests theo chiều rộng/text scale và integration_test trên Android/iPhone/iPad thật. Có ngắt phản hồi sau commit, xoay/resize, nâng cấp app và mở lại.
 - Thông báo CRM/API dùng gateway fake để thử outbox/retry/quyền trong CI. B24 thử FCM/APNs thật theo NT01–NT10 trên app. Không đánh dấu đã nhận/đọc chỉ vì nhà cung cấp trả thành công.
-- Nghiệm thu vận hành dùng hai người thực hiện tại hai điểm, có số cân và số tiền thực đếm. Lưu dữ liệu kỳ, chứng từ và người xác nhận.
+- Nghiệm thu vận hành sau khi có app dùng hai người thực hiện tại hai điểm qua Flutter, có số cân và số tiền thực đếm; văn phòng đối soát/phê duyệt trên CRM. Lưu build/API revision, dữ liệu kỳ, chứng từ và người xác nhận. Trước B20 chỉ kiểm backend/API cùng CRM văn phòng trên fixture thử, không coi là đã nghiệm thu tác nghiệp bằng app hoặc vận hành thật.
 
 ### 7.3 Kiểm thử kỹ thuật bổ sung
 
@@ -1617,7 +1630,7 @@ Browser dùng database/HTTP server/assets riêng. `bash scripts/browser-test.sh`
 php vendor/bin/phpunit --configuration=phpunit.dusk.xml
 ```
 
-WEB01–WEB12 đã có; kết quả từng lượt phải được ghi cùng source revision và môi trường thực, không suy từ bằng chứng lịch sử.
+WEB01–WEB12 đã có từ phạm vi cũ; chọn hoặc chuyển ca sang đọc/duyệt/từ chối theo ma trận kênh hiện hành, giữ kiểm tra nghiệp vụ tại sạp ở action/API. Kết quả từng lượt phải được ghi cùng source revision, kênh và môi trường thực, không suy từ bằng chứng lịch sử hoặc khôi phục web tác nghiệp để suite cũ đạt.
 
 Các lệnh mobile chỉ bắt đầu từ B20 sau G-CRM và sau khi khóa SDK/dependencies.
 
@@ -1650,7 +1663,7 @@ Mỗi bước áp dụng các kiểm tra chung sau cho phần thực sự thay �
 | Phần thay đổi | Kiểm tra chung để đánh dấu K2 |
 |---|---|
 | PHP/backend | Chạy test đúng thư mục của bước, Unit bị ảnh hưởng và `vendor/bin/pint --test` trong backend. Có test quyền, dữ liệu sai, rollback và replay cho lệnh ghi |
-| CRM | Test Livewire trong Feature của module, `npm run build`, Dusk của luồng đã nối đủ và mở màn với tài khoản đủ/thiếu quyền. Kiểm tra field/nút/loading/empty/validation/pending/stale theo đặc tả Laravel, cả HTML và Livewire snapshot |
+| CRM | Test Livewire trong Feature của module, `npm run build`, Dusk luồng tra cứu/quản lý/phê duyệt và tài khoản đủ/thiếu quyền. Kiểm field/nút/loading/empty/validation/pending/stale của lệnh quản lý được phép; kiểm 403 và không phát sinh giao dịch cho URL/public method/snapshot field-only. Áp dụng ma trận kênh khi đọc đặc tả Laravel cũ |
 | Flutter, từ B20 | Trong mobile chạy `dart format --output=none --set-exit-if-changed .`, `flutter analyze`, test feature/layout bị ảnh hưởng. Luồng tích hợp phải dùng API thật |
 | Migration | Database test sạch và nâng cấp từ dữ liệu bước trước, kiểm tra constraints, schema chỉ core hoặc core + payments theo phạm vi |
 | Thay đổi ledger | Lệnh đối chiếu và test concurrency thật, kể cả rollback giữa các bảng và mất phản hồi sau commit |
@@ -1661,11 +1674,11 @@ B12/B19 chạy đầy đủ suite backend phù hợp; B25 chạy cả backend v�
 Để nhận một bước hoàn tất, đối chiếu thêm các đầu ra sau.
 
 - Migration, cách phục hồi khi DDL lỗi và backfill chạy lại đã thử trên MySQL thử, dữ liệu nâng cấp có đối chiếu. Chỉ dùng down migration khi đã chứng minh an toàn cho dữ liệu của bước đó.
-- Action dùng chung cho API và CRM, quyền và điều kiện trạng thái được kiểm tra trên máy chủ.
+- Action nghiệp vụ dùng chung ở backend; API kiểm quyền và trạng thái, CRM chỉ gọi action quản lý được phép sau kiểm kênh. Lệnh tại sạp tiếp tục có API cho Flutter và bị chặn trên web kể cả khi người dùng có quyền nghiệp vụ.
 - Hợp đồng request/response/lỗi được kiểm chứng trên CRM/API; trong đợt app thêm bằng chứng Flutter xử lý thành công, pending, stale preview và retry.
 - Test được gắn đúng mã AC/CN/MB/NT, có test lỗi và đồng thời khi hành vi thay đổi số dư.
 - Ledger và balance khớp sau thành công, gửi lặp và rollback.
-- Đợt CRM trình diễn trên trình duyệt/API. Đợt app trình diễn điện thoại/iPad, thông báo và đối chiếu kết quả với CRM bằng tài khoản của dữ liệu thử.
+- Đợt CRM/backend trình diễn trên trình duyệt cho tra cứu/quản lý/phê duyệt và qua action/API cho giao dịch tại sạp, kèm bằng chứng chặn sai kênh. Đợt app trình diễn tác nghiệp trên điện thoại/iPad, thông báo và đối chiếu kết quả với CRM bằng tài khoản của dữ liệu thử.
 
 [docs/acceptance.md](docs/acceptance.md) dùng CHUA_LAM, DA_CO_TEST, KHONG_DAT, CHO_XAC_MINH và DAT. DAT phải có phiên bản source, môi trường và bằng chứng đủ phạm vi. [docs/implementation-progress.md](docs/implementation-progress.md) tách trạng thái code, kiểm tra và hoàn tất để không lẫn phần đã viết với phần đã nghiệm thu. Giữ mã checkbox ổn định khi làm qua nhiều phiên.
 

@@ -2,15 +2,17 @@
 
 Phiên bản 1.0, ngày 04/12/2026. Căn cứ source `c1e98e1ded3b4839b057d9f5f1318d0ea554c5bf`.
 
-**Trạng thái: đang triển khai. Đã khóa DESIGN.md, viết foundation và pilot tồn kho; rollout mới đang bật ở sandbox, các module còn lại tiếp tục theo checklist.** Người dùng đã chọn hướng **sáng, tinh gọn, xanh trầm**. Đây là đợt xây dựng lại kiến trúc trình bày, cấu trúc màn hình và hệ component. Kết quả 45/45 UI00–UI16 ở [plan cũ](PLAN_REFACTOR_GIAO_DIEN_CRM.md) là lịch sử, không tính là tiến độ đợt này.
+**Trạng thái: dừng triển khai UI theo ưu tiên hiện tại, đang rà soát phạm vi CRM là nơi quản lý.** Giữ checkpoint **13/46**: DESIGN.md, foundation và pilot tồn kho đã có bằng chứng sandbox; UI đang làm dở chưa được nghiệm thu hoặc chuyển mặc định toàn CRM. Không tiếp tục các module UI trong lượt rà soát này. Người dùng đã chọn hướng **sáng, tinh gọn, xanh trầm**; lựa chọn đó không đồng nghĩa đã duyệt mọi đề xuất chi tiết trong bản rà soát. Đây là kế hoạch xây dựng lại kiến trúc trình bày, cấu trúc màn hình và hệ component. Kết quả 45/45 UI00–UI16 ở [plan cũ](PLAN_REFACTOR_GIAO_DIEN_CRM.md) là lịch sử, không tính là tiến độ đợt này.
 
-**Thiết kế:** [3 concept](docs/crm-ui-rebuild/concepts/20261204/README.md) đã được phát triển thành [5 prototype đầy đủ state/breakpoint](docs/crm-ui-rebuild/prototypes/README.md), review nội bộ và khóa [DESIGN.md](DESIGN.md) theo yêu cầu triển khai của người dùng. Concept/prototype vẫn là fixture, không thay bằng chứng nghiệp vụ runtime.
+**Checkpoint thiết kế trước lượt rà soát:** [3 concept](docs/crm-ui-rebuild/concepts/20261204/README.md) đã được phát triển thành [5 prototype đầy đủ state/breakpoint](docs/crm-ui-rebuild/prototypes/README.md), review nội bộ và ghi [DESIGN.md](DESIGN.md) làm mốc kỹ thuật. Concept/prototype vẫn là fixture, không thay bằng chứng nghiệp vụ runtime hoặc được dùng để khẳng định người dùng đã duyệt toàn bộ giao diện.
 
 Tài liệu đi cùng: [đặc tả thiết kế đề xuất](docs/crm-ui-rebuild/design-brief.md), [inventory source và phân công](docs/crm-ui-rebuild/inventory.json), [bằng chứng lập kế hoạch](docs/evidence/CRM-ui-rebuild-plan-20261204.md). Checklist RW bên dưới là checklist duy nhất của đợt viết lại UI; checklist nghiệp vụ B01–B25 vẫn **210/278**, Flutter **0/68**.
 
 ## 1. Kết quả cần bàn giao
 
 Một CRM cho quản lý, kế toán và người duyệt ở văn phòng: đọc tình hình tổng, tìm chứng từ, đối chiếu số liệu, quản lý dữ liệu và ra quyết định. Bán hàng và công việc thực tế tại sạp tiếp tục qua Flutter/API, theo [ma trận phân luồng](docs/crm-office-workflow.md).
+
+Biểu mẫu quản lý vẫn thuộc CRM khi ma trận cho phép: tồn đầu/nợ đầu, kế hoạch nhập, giá nhập, kỳ/chuyển sổ, quyết định kiểm kê/tài chính, đóng phần còn lại của trả điều chuyển, bù điều chuyển create/apply/cancel và nộp tiền confirm/cancel đúng ACL. Phân loại theo từng route/decision/public method, không chặn toàn bộ form vì có chữ tồn kho, tiền hoặc confirm; đồng thời không mở thao tác thực tế tại sạp chỉ vì cùng dùng chung class hoặc người dùng có quyền nghiệp vụ.
 
 Phần cần viết mới gồm khung ứng dụng; cấu trúc điều hướng; layout của từng nhóm màn hình; bộ bảng, filter, biểu mẫu, chứng từ và phê duyệt; các trạng thái tải/lỗi/rỗng; dashboard, báo cáo, tài khoản, xác thực và trang lỗi. Kết quả phải thể hiện ngay trong markup/component và cách hoàn thành công việc, không chỉ trong stylesheet.
 
@@ -29,7 +31,7 @@ Giữ phần đã được kiểm chứng: domain action, Policy, scope, API, le
 
 ## 2. Audit và baseline
 
-### Kết quả đã kiểm tra từ source
+### Baseline đã kiểm tra từ source tại revision nêu đầu tài liệu
 
 - `backend/resources/views/layouts/app.blade.php` dùng `layouts/app/sidebar.blade.php`; navigation hiện có hơn 30 đích trong 11 nhóm nghiệp vụ cùng Workspace/Account. Shell mới cần thiết kế lại phân cấp, không giữ nguyên một menu dài rồi thay màu.
 - `backend/resources/css/crm.css` và `app.css` đang áp nhiều selector chung lên Flux/native control. `components/crm/table.blade.php` chỉ là wrapper. Cần chuyển sang component với cấu trúc và trạng thái rõ, tránh thêm một lớp ghi đè nữa.
@@ -88,11 +90,13 @@ Route hiện có + middleware + Livewire class
 
 Livewire tiếp tục làm chủ dữ liệu và lệnh. Blade component làm chủ ngữ nghĩa HTML, bố cục, slot, trạng thái nhìn thấy và accessibility. Component bảng không tự tạo một query engine; drawer/dialog không tự giữ bản sao số tiền hoặc payload giao dịch. Flux primitive đã cài được dùng ở cấp thấp khi phù hợp; component chưa có trong package/license cần xác minh trước, không mặc định dùng Flux Pro.
 
-### 4.2 Manifest dự kiến, chưa tạo các file ứng dụng này trong lượt lập plan
+### 4.2 Manifest lập ban đầu, đối chiếu triển khai theo checkpoint RW
+
+Manifest mô tả đầu ra dự kiến, không phải danh sách file hiện chưa tồn tại. Một phần đã được tạo trong checkpoint 13/46; các phần UI đang làm dở chưa được nghiệm thu. Giữ bằng chứng và trạng thái từng mục RW, không suy hoàn tất từ sự tồn tại của file.
 
 | Hành động | File/phạm vi | Mục đích |
 |---|---|---|
-| Tạo | `DESIGN.md` tại RW01 | Khóa hệ thiết kế sau kiểm chứng bộ mẫu; hiện chưa có file này |
+| Tạo | `DESIGN.md` tại RW01 | Mốc thiết kế đã có ở checkpoint RW01; không thay nghiệm thu từng luồng hoặc duyệt toàn bộ UI |
 | Tạo | `backend/resources/views/layouts/office.blade.php` | Shell desktop/tablet/mobile hoàn toàn mới |
 | Tạo | `backend/resources/views/components/office/shell/*.blade.php` | Navigation, brand, utility, account, mobile drawer |
 | Tạo | `backend/resources/views/components/office/*.blade.php` | Bộ component trong design brief, có contract và gallery |
@@ -134,19 +138,19 @@ Fallback đổi view không được bỏ qua `OfficeChannel`, Policy hoặc đi
 | Private assets | Ảnh và export đi qua endpoint kiểm quyền; không copy chứng từ vào thư mục public để thiết kế |
 | Auth | Không bật đăng ký công khai/2FA/verify-email/passkey feature đang tắt chỉ để có thêm giao diện |
 
-Biến thể quan trọng: cash count chỉ duyệt/trả; handover line chỉ resolve; trả điều chuyển chỉ đóng phần còn lại; bù điều chuyển giữ create/apply/cancel và chặn confirm thực tế; nộp tiền giữ ACL confirm/cancel hiện hành. `/crm/shifts/{shift}/cash-count` là trang đọc/chuyển tới hồ sơ có sẵn, không tạo kiểm đếm.
+Biến thể quan trọng: tồn đầu giữ create/edit/save/post quản lý; kiểm kê giữ duyệt/trả/hủy; cash count chỉ duyệt/trả; handover line chỉ resolve; trả điều chuyển chỉ đóng phần còn lại; bù điều chuyển giữ create/apply/cancel và chặn confirm thực tế; nộp tiền giữ confirm/cancel theo ACL người nhận/người xác minh hiện hành. `/crm/shifts/{shift}/cash-count` là trang đọc/chuyển tới hồ sơ có sẵn, không tạo kiểm đếm. Mỗi quyết định quản lý phải có ca được phép và ca từ chối theo quyền, sạp và trạng thái; các URL/lệnh field-only vẫn trả 403 kể cả từ snapshot cũ và không tạo giao dịch.
 
 ## 6. Lộ trình và checklist RW
 
-Hiện **13/46 mục**. Foundation và pilot tồn kho đã viết, kiểm trong sandbox; chưa chuyển mặc định toàn CRM. RW00.03 có117ảnh baseline cùng10ảnh bổ sung loading/empty/error/pending/stale; RW00.04/05 giữ mở phần runtime matrix toàn route/variant/mode chưa đủ. Chỉ tick khi có đầu ra cùng kiểm tra đúng phạm vi. Mỗi wave có nguồn vào, file, ca kiểm và bằng chứng; không tick vì đã đổi token hoặc route còn truy cập được.
+Giữ checkpoint **13/46 mục** trong lúc dừng triển khai và rà soát phạm vi. Foundation và pilot tồn kho đã viết, kiểm trong sandbox; chưa chuyển mặc định toàn CRM, phần UI dở chưa nghiệm thu. RW00.03 có117ảnh baseline cùng10ảnh bổ sung loading/empty/error/pending/stale; RW00.04/05 giữ mở phần runtime matrix toàn route/variant/mode chưa đủ. Không thay mã hoặc tick trong lượt sửa kế hoạch này. Khi triển khai trở lại, chỉ tick khi có đầu ra cùng kiểm tra đúng phạm vi. Mỗi wave có nguồn vào, file, ca kiểm và bằng chứng; không tick vì đã đổi token hoặc route còn truy cập được.
 
-### RW00. Kiểm kê và baseline, trước mọi code UI
+### RW00. Kiểm kê và baseline theo phạm vi trước khi đóng wave
 
 - [x] RW00.01 Audit source, phân luồng và kế hoạch UI cũ; kiểm kê 147 GET/160 Blade, phân công module.
 - [x] RW00.02 Lập kế hoạch viết lại, file manifest, phụ thuộc, QA và cách thu hồi UI cũ.
 - [x] RW00.03 Chụp baseline hiện hành bằng sandbox theo vai trò/viewport/theme và các trạng thái có thật.
-- [ ] RW00.04 Mở rộng inventory thành route × variant × quyền × mode × state, xác minh conditional/blocked/unused và nguồn view thực.
-- [ ] RW00.05 Lưu contract DOM/Livewire/route/formatter hiện hành, thay baseline pre-office bằng bản có phiên bản mới.
+- [ ] RW00.04 Mở rộng inventory thành route × variant/decision × quyền × mode × state; gắn kênh đọc CRM/lệnh quản lý CRM/field-only, xác minh conditional/blocked/unused và nguồn view thực.
+- [ ] RW00.05 Lưu contract DOM/Livewire/route/formatter hiện hành, gồm public method và snapshot field-only; thay baseline pre-office bằng bản có phiên bản mới.
 
 ### RW01. Thiết kế trước khi nhân rộng
 
@@ -185,10 +189,10 @@ Hiện **13/46 mục**. Foundation và pilot tồn kho đã viết, kiểm trong
 
 ### RW06. Kho, kiểm kê và điều chuyển
 
-- [ ] RW06.01 Viết lại tồn/tồn toàn chợ/lô/lịch sử/tồn đầu và chứng từ HOLD/hao hụt chỉ đọc; tồn chính gộp theo sản phẩm/sạp, chi tiết giữ lô, không cộng TRANSIT vào tồn tại sạp.
+- [ ] RW06.01 Viết lại trang đọc tồn/tồn toàn chợ/lô/lịch sử và chứng từ HOLD/hao hụt; tồn đầu giữ form quản lý create/edit/save/post theo quyền. Tồn chính gộp theo sản phẩm/sạp, chi tiết giữ lô, không cộng TRANSIT vào tồn tại sạp; ghi nhận HOLD/hao hụt thực tế vẫn thuộc Flutter/API.
 - [ ] RW06.02 Viết lại danh sách/chi tiết/duyệt kiểm kê và ảnh private; giữ begin/save/submit/counting trên Flutter.
-- [ ] RW06.03 Viết lại phiếu điều chuyển, chênh lệch, posting/history và phiếu trả chỉ đọc, đủ hai đầu/nhiều lần nhận.
-- [ ] RW06.04 Viết lại hồ sơ bù create/apply/cancel và đóng phần còn lại; kiểm từng biến thể được phép/bị chặn, dọn UI cũ của nhóm.
+- [ ] RW06.03 Viết lại phần tra cứu phiếu điều chuyển, chênh lệch, posting/history và phiếu trả, đủ hai đầu/nhiều lần nhận; lệnh đóng phần còn lại của phiếu trả được quản lý ở RW06.04.
+- [ ] RW06.04 Viết lại hồ sơ bù create/apply/cancel và lệnh quản lý đóng phần còn lại của trả điều chuyển; create/receive phiếu trả và confirm bù thực tế vẫn trên Flutter/API. Kiểm từng biến thể được phép/bị chặn theo mục 5, dọn UI cũ của nhóm.
 
 ### RW07. Nhập hàng, đơn hàng và giá
 
@@ -200,7 +204,7 @@ Hiện **13/46 mục**. Foundation và pilot tồn kho đã viết, kiểm trong
 
 - [ ] RW08.01 Viết lại tài khoản công nợ, nợ đầu, phiếu thu và liên kết chứng từ; thu nợ trực tiếp vẫn bị chặn.
 - [ ] RW08.02 Viết lại hồ sơ sửa thu/tài chính trả-đảo/duyệt nghĩa vụ hoàn; chi hoàn và intent vẫn trên Flutter.
-- [ ] RW08.03 Viết lại quỹ/nguồn tiền/kiểm đếm/bàn giao/nộp tiền: đọc, duyệt, resolve, confirm/cancel đúng ACL; kiểm pending/stale/idempotency.
+- [ ] RW08.03 Viết lại trang đọc quỹ/nguồn tiền; kiểm đếm chỉ approve/return, bàn giao line chỉ resolve, nộp tiền confirm/cancel đúng ACL người nhận/người xác minh theo mục 5. Nhập thực đếm/lập-gửi-giao/nhận tiền tại sạp vẫn trên Flutter/API; kiểm từng decision cùng pending/stale/idempotency.
 - [ ] RW08.04 Viết lại quản lý kỳ, xem ca/báo cáo chốt, chuẩn bị/freeze/activate chuyển sổ; mở/chốt ca vẫn bị chặn; dọn UI cũ của nhóm.
 
 ### RW09. Báo cáo, export và nhật ký
@@ -222,7 +226,7 @@ Hiện **13/46 mục**. Foundation và pilot tồn kho đã viết, kiểm trong
 - [ ] RW11.03 Chuyển mặc định toàn CRM, kiểm rollback/release refresh; xóa asset/component cũ hết consumer và map rollout tạm khi an toàn.
 - [ ] RW11.04 Cập nhật hướng dẫn/ảnh/bàn giao/checklist, bằng chứng và Git; rà không còn route hoạt động hiển thị UI cũ.
 
-Phụ thuộc: **RW00 → RW01 → RW02 → RW03 → RW04 → RW05–RW10 → RW11**. Sau khi pilot và contract chung ổn định, có thể giao agent độc lập theo module cho RW05–RW10. Shell/token/component chung do một người tích hợp; không để từng module tự định nghĩa hệ UI riêng.
+Phụ thuộc khi triển khai trở lại: **RW00.01–.03 + RW01 + RW02.01 → RW03 và pilot RW04**. RW00.04/05 và RW02.02–.04 được hoàn thiện theo phạm vi pilot/component; phải có matrix và contract của phần đang làm trước khi đóng wave, không coi checkpoint shell/pilot là đã hoàn tất các mục còn mở. Chỉ nhân rộng RW05–RW10 khi pilot và contract dùng chung đã qua G-Design/G-Workflow; RW11 yêu cầu matrix toàn CRM và các mục RW00/RW02 còn lại hoàn tất. Shell/token/component chung do một người tích hợp; không để từng module tự định nghĩa hệ UI riêng. Lượt hiện tại chỉ rà soát kế hoạch, không tiếp tục code theo chuỗi này.
 
 ## 7. Phân công bao phủ source
 
@@ -249,6 +253,8 @@ Có năm bố cục khác nhau theo nhiệm vụ, thể hiện đầy đủ stat
 
 Kiểm được route/quyền/action và mọi biến thể của wave; đọc/ghi quản lý đúng domain; thông báo kết quả có mã chứng từ. Không có hồi quy về tiền/kg, scope, pending, stale, snapshot hoặc field-only. Kiểm browser native cho luồng quan trọng; unit/Feature/API phù hợp phần thay đổi. Không sửa/xóa test nghiệp vụ để hợp thức hóa UI mới; assertion hình ảnh/theme/hook được cập nhật có lý do và giữ kiểm tra hành vi.
 
+Bằng chứng của mỗi luồng phải tách: CRM tra cứu; lệnh quản lý CRM được phép; action/API ghi nhận tại sạp; client Flutter nếu đã triển khai. Browser kiểm Office read/management, API kiểm nghiệp vụ tại sạp và quyền, Flutter có bằng chứng thiết bị riêng. Với từng field-only route/decision/public method, kiểm URL và snapshot cũ trả 403, không đổi ledger hoặc tạo giao dịch; đồng thời kiểm ngoại lệ quản lý ở mục 5 vẫn thực hiện được đúng ACL/trạng thái. Một lượt API đạt hoặc việc chặn web không chứng minh đã có UI Flutter; giữ Flutter 0/68. WEB01–WEB12 tác nghiệp cũ là lịch sử, không dùng làm yêu cầu phục hồi giao dịch web.
+
 Riêng tồn kho: hai lô cùng sản phẩm/sạp thành một dòng tổng; khác sạp không gộp; số lô vượt một trang vẫn tổng đúng và paginate theo nhóm; HOLD/TRANSIT không nhập nhằng; decimal, mốc lịch sử và scope vẫn đúng; từ nhóm mở được các lô với tổng đối chiếu khớp. Đây là yêu cầu read model khi triển khai, không phải hành vi đã có chỉ vì đã sửa ảnh demo.
 
 ### G-UI, trước đóng wave
@@ -273,7 +279,7 @@ Mỗi wave hoàn tất: chạy kiểm tra phù hợp → cập nhật checklist 
 
 Ước lượng theo gói sau RW00/RW01: foundation (RW00–03), pilot (RW04), ba gói module song song (RW05–07/RW08/RW09–10), nghiệm thu (RW11). Mỗi gói báo số họ màn, biến thể và rủi ro thực đo trước khi ước lượng ngày công; hiện chưa có cơ sở chốt lịch triển khai hoặc ngày hoàn thành toàn bộ.
 
-**Điểm tiếp tục:** hoàn thiện gallery/QA của RW02 và bốn pilot còn lại RW04; giữ RW00.04/05 mở tới khi gắn đủ runtime matrix. [Bằng chứng foundation](docs/evidence/CRM-office-foundation-20261204.md). Hoàn thành toàn bộ RW11 mới gọi là viết lại xong giao diện CRM.
+**Điểm tiếp tục hiện tại:** rà soát phạm vi theo yêu cầu CRM là nơi quản lý; dừng triển khai UI, giữ checkpoint 13/46 và các mục đang mở. Khi tiếp tục triển khai, đối chiếu lại matrix/contract theo mục 5–6 trước gallery/QA RW02 và bốn pilot còn lại RW04; RW00.04/05 chỉ đóng khi gắn đủ runtime matrix. [Bằng chứng foundation](docs/evidence/CRM-office-foundation-20261204.md) là checkpoint sandbox đã chạy. Hoàn thành toàn bộ RW11 mới gọi là viết lại xong giao diện CRM; bản rà soát này không ghi nhận thêm nghiệm thu hoặc sự phê duyệt UI của người dùng.
 
 ## 10. Nguồn tham chiếu thiết kế và kỹ thuật
 

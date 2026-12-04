@@ -1,5 +1,15 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Rà soát plan: CRM là hệ thống quản lý — 04/12/2026
+
+Theo yêu cầu khách hàng được người dùng cập nhật, chuyển ưu tiên từ triển khai UI sang rà soát phạm vi. CRM phục vụ văn phòng: thống kê tổng, tra cứu, danh mục, kế hoạch, đối soát và quyết định quản lý. Nhận/bán/thu/chi/cân/xuất/giao nhận/mở và chốt ca thuộc Flutter/API. CRM không có POS hoặc ngữ cảnh sạp thao tác chung; chỉ lọc sạp tại trang và chọn sạp có căn cứ trong biểu mẫu quản lý. Tồn chính tiếp tục gộp sản phẩm/sạp, lô nằm trong chi tiết.
+
+Đã thống nhất [ma trận kênh](crm-office-workflow.md), plan nghiệp vụ, checklist kỹ thuật, đặc tả Laravel, plan UI, prompt bàn giao, nghiệm thu và rủi ro. Giữ các lệnh quản lý hợp lệ: tồn/nợ đầu, kế hoạch nhập, giá vốn, sửa tài chính, duyệt kiểm kê/quỹ, đóng phần trả điều chuyển, lập/áp/hủy hồ sơ bù và xác nhận/hủy phiếu nộp quản lý theo ACL. Đổi tiêu chí web tác nghiệp cũ thành web đọc/quản lý + từ chối lệnh ngoài kênh; chứng minh nghiệp vụ tại sạp bằng action/API và nghiệm thu giao diện riêng trên Flutter.
+
+Checkpoint giữ **B 210/278, RW 13/46, Flutter 0/68**; không thêm tick từ việc chỉnh plan. G-KHO/G-CRM và các số test ở mục cũ là kết quả lịch sử tại revision đã chạy, không tự nghiệm thu toàn bộ UI/kênh hiện tại. Phần UI đang dở trong worktree giữ nguyên, chưa nghiệm thu và không nằm trong commit rà soát này. Mục foundation bên dưới là checkpoint trước khi chuyển ưu tiên, không phải lệnh tiếp tục triển khai tự động.
+
+Hạng mục này chỉ sửa tài liệu; kiểm diff, liên kết nội bộ, mã/trạng thái checklist và tính nhất quán phân luồng. Không chạy ứng dụng, API, browser hoặc lệnh database; không thay đổi database nguồn, không backup SQL và không dọn bộ backup cũ. [Bằng chứng và phần cần kiểm khi triển khai](evidence/CRM-management-scope-plan-review-20261204.md).
+
 ## Viết lại CRM — foundation và tồn gộp, 04/12/2026
 
 Đã khóa [DESIGN.md](../DESIGN.md) sau bộ năm prototype và review desktop/mobile/dark; tạo shell, nhóm menu theo nhiệm vụ, token/theme và component office riêng. Resolver server chọn đúng view/shell, mỗi request một bundle, full navigation ở ranh giới cũ/mới. Pilot tồn kho có một dòng sản phẩm/sạp, cộng lô trước paginate, tổng toàn bộ kết quả lọc và chi tiết lô/FIFO/lịch sử; giữ decimal, as_of và ACL. Định dạng Việt Nam dùng chuỗi chính xác.

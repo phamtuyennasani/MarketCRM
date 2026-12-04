@@ -1,8 +1,12 @@
 # Plan rủi ro CRM và Flutter
 
-> Tài liệu này rà soát các mâu thuẫn, điểm chưa hợp lý và rủi ro triển khai trong `PLAN_CRM_FLUTTER.md` phiên bản 1.3 ngày 02/12/2026.
+> **Hồ sơ lịch sử v1.3 — 02/12/2026.** Các mục 1–8 giữ nguyên nội dung rà soát các mâu thuẫn, điểm chưa hợp lý và rủi ro triển khai của `PLAN_CRM_FLUTTER.md` phiên bản 1.3.
 >
-> Mục đích là tạo danh sách rủi ro để xử lý trước khi viết migration, API, giao diện CRM và ứng dụng Flutter. Đây là tài liệu quản trị rủi ro, không thay thế đặc tả nghiệp vụ gốc.
+> Mục đích tại thời điểm đó là tạo danh sách rủi ro để xử lý trước khi viết migration, API, giao diện CRM và ứng dụng Flutter. Trạng thái R-001–R-018 và các điều kiện “trước migration” bên dưới là ghi nhận lịch sử, không phải kết luận rằng những hạng mục đã triển khai hiện vẫn thiếu hoặc phải quay lại bước đầu.
+
+**Áp dụng hiện tại từ 04/12/2026:** CRM phục vụ văn phòng; tác nghiệp tại sạp đi qua Flutter/API theo [ma trận phân luồng](docs/crm-office-workflow.md). Dùng [mục 9](#9-rà-soát-hiện-hành-ranh-giới-kênh-từ-04122026) cho rủi ro và điều kiện nghiệm thu của quyết định này. Phần lịch sử không cấp quyền bán/thu/nhận/đếm/mở hoặc chốt ca trên CRM.
+
+[Plan nghiệp vụ mục 25](PLAN_CRM_FLUTTER.md#25-đối-chiếu-rủi-ro-và-bằng-chứng-nghiệm-thu) đối chiếu R-001–R-018 với quyết định và kịch bản; [bảng nghiệm thu](docs/acceptance.md), [checklist kỹ thuật](PLAN_KY_THUAT_CRM_FLUTTER.md) và [tiến độ](docs/implementation-progress.md) ghi bằng chứng triển khai theo mốc. Không tự đổi trạng thái lịch sử thành “đã đóng” chỉ từ quyết định thiết kế. Đợt rà soát tài liệu này không chạy phần mềm và không xác nhận kết quả runtime mới.
 
 ## 1. Tóm tắt điều hành
 
@@ -283,3 +287,47 @@ Phần thanh toán chỉ nên pilot sau khi các test thu lúc bán, thu nợ, s
 ## 8. Tiêu chí chấp nhận việc đóng rủi ro
 
 Một rủi ro chỉ được đánh dấu đã đóng khi có đủ ba thứ: quyết định nghiệp vụ được ghi trong đặc tả; ràng buộc hoặc xử lý ở backend/database; và ít nhất một test tự động hoặc test nghiệm thu chứng minh kết quả.
+
+## 9. Rà soát hiện hành: ranh giới kênh từ 04/12/2026
+
+Mục này là tiêu chí áp dụng cho thay đổi hiện nay. Mục 1–8 vẫn là hồ sơ v1.3; ví dụ nhận/bán/chốt/thu/chi trong hồ sơ phải được đặt vào kênh hiện hành trước khi kiểm tra. Quyền nghiệp vụ và trạng thái chứng từ vẫn áp dụng sau khi phân kênh. Không đổi domain action hoặc quyền API chỉ để ẩn chức năng web.
+
+### 9.1 Bốn phạm vi nghiệm thu
+
+| Kênh | Trách nhiệm | Giới hạn khi dùng bằng chứng |
+|---|---|---|
+| **Office read** | Tra cứu tổng trong quyền, bộ lọc sạp tại trang, chi tiết/lịch sử, báo cáo, ảnh và thông báo | Kiểm số liệu, liên kết nguồn và quyền đọc. Dữ liệu đã có trong API hoặc ảnh chụp đẹp không tự chứng minh trang CRM hiện tại đúng; lọc sạp không tạo ngữ cảnh tác nghiệp chung |
+| **Office management** | Quản lý danh mục/quyền, kỳ chung, tồn/nợ đầu, chuyển sổ, kế hoạch nhập, giá lô và các quyết định duyệt/đối soát được phép | Kiểm luồng quản lý hợp lệ cùng lệnh bị từ chối trên trang hỗn hợp. Duyệt hồ sơ không thay cân hàng, giao/nhận tiền hay xác minh thực tế hai đầu |
+| **Field API** | Hợp đồng server/action/API phục vụ Flutter và các quy tắc nền dùng chung; giữ ACL sạp/chứng từ, token thiết bị, decimal, ledger, preview, idempotency và khóa đồng thời | API/action PASS chứng minh phần server tương ứng. Session web không thay token thiết bị; chặn web không được làm hỏng API đã được phép |
+| **Flutter device** | Giao diện tác nghiệp, tích hợp, offline/bảo mật cục bộ, push và hành vi native trên thiết bị | Phải có ứng dụng và bằng chứng thiết bị đúng kịch bản, model/OS/build và môi trường. API/gateway fake, web browser hoặc việc chặn web không thay nghiệm thu này |
+
+Một mã AC/CN có thể đi qua nhiều kênh, ví dụ văn phòng lập kế hoạch rồi Flutter nhận hàng, hoặc Flutter nhận trả rồi văn phòng duyệt nghĩa vụ và Flutter chi tiền. Chỉ kiểm từng bước tại kênh được phép; không cho người kiểm thử tự cấp quyền admin trên app hoặc dùng web để làm thay bước tại sạp. Xem phân loại mã ghép trong [bảng nghiệm thu](docs/acceptance.md#phân-loại-nghiệm-thu-hiện-hành-theo-kênh).
+
+### 9.2 Rủi ro phát sinh từ quyết định phân kênh
+
+CB là mã rủi ro bổ sung, không thêm mã vào bộ 149 tiêu chí nghiệp vụ và không thay R-001–R-018. Các dòng dưới đây mô tả rủi ro cần kiểm và điều kiện đóng, không khẳng định đang có lỗi runtime hoặc đã PASS. Kết quả phải trỏ đến bằng chứng thực chạy riêng.
+
+| Mã | Rủi ro / mức | Điều kiện cần kiểm để đóng |
+|---|---|---|
+| CB-01 | **P0:** Chỉ bỏ nút/menu nhưng URL cũ, hydrate hoặc lệnh Livewire từ snapshot cũ vẫn ghi giao dịch tại sạp | Không có luồng web bán, thu, nhận/xuất thực tế, nhập số cân/tiền hay mở/chốt ca. URL tác nghiệp cũ bị chặn ở mount và hydrate; từng lệnh công khai ở trang đọc/duyệt kiểm đúng kênh. Kiểm cả snapshot cũ và người vẫn có quyền bán; lệnh bị từ chối không ghi chứng từ/sổ |
+| CB-02 | **P1:** Chặn rộng làm mất nghiệp vụ quản lý hợp lệ hoặc gom tất cả nút xác nhận thành tác nghiệp tại sạp | Lập bảng lệnh theo ma trận và kiểm dương tính cho kế hoạch, giá lô, khởi tạo, duyệt/đối soát. Tách quyết định quản lý khỏi nhập thực tế trong cùng trang; giữ kiểm quyền, phiên bản, chứng từ và căn cứ cho từng lệnh |
+| CB-03 | **P1:** Bộ lọc sạp tiếp tục đóng vai trò bộ chọn thao tác toàn hệ thống, gây thiếu dữ liệu tổng hoặc dùng nhầm sạp | Header/sidebar không có bộ chọn sạp chung. Trang đọc mặc định tổng trong quyền; bộ lọc chỉ ảnh hưởng trang. Form quản lý chọn sạp cục bộ hoặc khóa theo chứng từ gốc; URL/liên kết không lấy bộ lọc làm quyền hoặc ngữ cảnh bán |
+| CB-04 | **P0:** Quyết định văn phòng giả lập xác nhận vật lý, nhập kho hoặc tiền đã giao | Kiểm riêng trả điều chuyển, bù điều chuyển, kiểm kê, bàn giao, nộp tiền quản lý, sửa phiếu và hoàn tiền theo từng bước trong ma trận. Văn phòng chỉ thực hiện quyết định được phép; xác minh hai đầu, số thực nhận và chi hoàn vẫn qua Field API/Flutter. Ngoại lệ xác nhận của người nhận nộp tiền quản lý phải đúng quyền/chứng từ, không mở rộng thành nhận tiền tại sạp |
+| CB-05 | **P0:** Tách kênh làm yếu ACL/API hoặc biến web session thành quyền thiết bị | Kiểm current ACL theo người/sạp/chứng từ, token và thu hồi thiết bị; role có quyền bán vẫn bị chặn tác nghiệp trên web. API được phép giữ đúng hành vi, mã lỗi, preview/version, replay/idempotency và sổ; không bỏ kiểm quyền để luồng mới chạy được |
+| CB-06 | **P1:** Dùng DAT lịch sử hoặc demo giao diện để công bố toàn bộ CRM mới và Flutter đã nghiệm thu | Bằng chứng phải ghi ngày, môi trường và kênh. Giữ 149 mã, 139 DAT/10 KAD CRM/API và các trạng thái Flutter/Tổng lịch sử; không cộng số test khác phạm vi thành một lần chạy. Thay đổi giao diện cần kiểm Office read/management tương ứng và từ chối ngoài kênh, độc lập với kết quả G-KHO/G-CRM cũ |
+| CB-07 | **P1:** Bỏ web tác nghiệp nhưng chưa có Flutter dùng được, rồi đưa vào vận hành chỉ dựa trên API | Giữ B20–B25 ở 0/68 theo ma trận hiện hành cho đến khi có bằng chứng triển khai thực tế. Chạy các phần Flutter áp dụng, gồm AC17/AC69, MB01–MB06, NT04–NT05 và tích hợp các mã còn lại trên thiết bị; kiểm offline, đổi tài khoản/thu hồi, mất phản hồi và push. Chỉ chốt G-APP/pilot tác nghiệp khi đủ bằng chứng tương ứng |
+
+### 9.3 Điều kiện chuyển tiếp hiện tại
+
+1. **Trước khi nghiệm thu CRM viết lại:** phân loại từng màn hình và từng lệnh theo Office read/Office management; kiểm luồng hợp lệ, dữ liệu tổng/bộ lọc và từ chối URL/lệnh ngoài kênh. Giữ nội dung, số liệu, lịch sử và quyền nghiệp vụ; thiết kế mới không thay các quy tắc kho/tiền.
+2. **Trước khi chấp nhận thay đổi ranh giới server:** chạy phần API/action bị ảnh hưởng và kiểm web mount/hydrate/lệnh công khai/snapshot cũ. Đối chiếu sổ và điều kiện không ghi thêm cho trường hợp bị từ chối, replay hoặc tranh chấp. Không suy rằng ẩn nút đã bảo vệ backend.
+3. **Trước pilot tác nghiệp tại hai điểm:** dùng Flutter/API cho nhận, bán FIFO, xuất/nhận/kiểm hàng, trả/hao hụt, số cân, mở/chốt ca và tiền thực tế; dùng CRM cho chuẩn bị, đọc và quyết định quản lý. Ghi bằng chứng của cả hai kênh cùng chứng từ liên kết, người/quyền và đối chiếu sổ. Các yêu cầu nghiệp vụ ở mục 7 lịch sử vẫn cần kiểm bằng kênh hiện hành.
+4. **Trước nghiệm thu Flutter/G-APP:** đủ mọi phần áp dụng trong bộ 149 mã, gồm thiết bị thật, bản ký, offline, push và tích hợp. Theo trạng thái đang ghi nhận, Flutter chưa triển khai và G-APP CHUA_DAT; tài liệu phân luồng hoặc API PASS không thay điều kiện này.
+
+G-KHO tại B12 và G-CRM tại B19 đã ghi DAT ở mốc local 03/12/2026 theo [bảng nghiệm thu](docs/acceptance.md). Đây là bằng chứng lịch sử của phạm vi khi đó; không cấp quyền web POS, không xác nhận CRM viết lại và không hoàn tất Flutter. Giữ nguyên số liệu và giới hạn của từng bằng chứng, bổ sung kiểm tra hiện hành ở đúng kênh khi có kết quả thực chạy.
+
+### 9.4 Ghi nhận đóng rủi ro theo kênh
+
+Muốn kết luận một rủi ro hiện hành đã đóng phải có quyết định/phạm vi, xử lý tại lớp chịu trách nhiệm và bằng chứng đúng kênh. Với thay đổi phân luồng cần cả kiểm dương tính cho Office được phép, kiểm âm tính ở ranh giới web và kiểm hồi quy API/action liên quan. Nếu có phần Flutter/native thì phải có bằng chứng Flutter device riêng; phần đó giữ chờ khi chưa triển khai.
+
+Ghi rõ ID rủi ro, mã AC/CN/MB/NT liên quan, kênh, source/build, môi trường, ngày chạy, kết quả và phần còn chờ. Không sửa lại trạng thái snapshot R-001–R-018 trong mục 3 để phản ánh một đợt mới; nối đến quyết định tại plan mục 25 và bằng chứng hiện hành. Tiêu chí trong mục 9 không tự tạo một lần PASS hoặc đóng rủi ro.
