@@ -1,0 +1,18 @@
+{
+    "canonical": {
+        "file": "backend/tests/Browser/Payments/ReportsAndPermissionsTest.php",
+        "sha256": "6ecbbfbe377a8a2ad3e26f37a9858d67646a046e3be7972292406dcd1ccc4759",
+        "test_methods": {
+            "test_web12_two_shift_golden_filters_original_effective_source_links_and_same_key_export_after_response_loss": "c1a1e55c8e1e8fa9f6481f3bf30339ecdc37c824367fa690399e004833dffbd6"
+        }
+    },
+    "fixture": {
+        "file": ".runtime/UI15Fixture.php",
+        "sha256": "1c62408ad685cfd415bbe24a4580edc35513a6655a545bcca86a7d4aca5e9f91",
+        "test_methods": {
+            "test_web12_two_shift_golden_filters_original_effective_source_links_and_same_key_export_after_response_loss": "c1a1e55c8e1e8fa9f6481f3bf30339ecdc37c824367fa690399e004833dffbd6"
+        }
+    },
+    "status": "PASS",
+    "scope": "Canonical native B18 test method AST is identical; fixture namespace/class and helper visibility differ to add captures."
+}

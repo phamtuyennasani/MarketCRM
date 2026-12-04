@@ -1,48 +1,293 @@
 {
   "feature": {
-    "exit_code": 0,
-    "junit": "storage/logs/crm-ui-focused-reports-feature-20261204-junit.xml",
-    "selection": [
-      "tests/Feature/Core/Reporting/ReportUiFiltersTest.php",
-      "tests/Feature/Core/Reporting/DashboardPerformanceTest.php",
-      "tests/Feature/Core/Reporting/ReportPagePerformanceTest.php",
-      "tests/Feature/Core/Reporting/ReportExportsTest.php",
-      "tests/Feature/Core/Reporting/SourceDrilldownAccessTest.php",
-      "tests/Feature/Core/Reporting/CorrectedSalesReportTest.php",
-      "tests/Feature/Core/Reporting/PeriodClosureReportTest.php"
+    "scope": "Latest result per exact test ID; all attempts listed",
+    "tests": 35,
+    "assertions": 403,
+    "failures": [],
+    "skipped": [],
+    "attempts": [
+      {
+        "junit": "backend/storage/logs/crm-ui-focused-reportsui-20261204-junit.xml",
+        "classname_prefix": "",
+        "tests": 35,
+        "failures": [
+          "Tests.Feature.Payments.Reporting.ExportTest::test_download_repairs_cache_and_replay_retains_old_snapshot_after_actual_collection"
+        ],
+        "skipped": []
+      },
+      {
+        "junit": "backend/storage/logs/crm-ui-focused-reportsui-cache-20261204-junit.xml",
+        "classname_prefix": "",
+        "tests": 1,
+        "failures": [],
+        "skipped": []
+      }
     ],
-    "tests": 21,
-    "assertions": 196,
-    "errors": 0,
-    "failures": 0,
-    "skippeds": 0
+    "cases": [
+      {
+        "id": "Tests.Feature.Payments.Reporting.UiTest::test_six_crm_reports_render_human_money_and_links_without_writing_history",
+        "status": "PASSED",
+        "assertions": 65,
+        "verified_in": "backend/storage/logs/crm-ui-focused-reportsui-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Reporting.UiTest::test_livewire_export_keeps_the_displayed_filter_and_fingerprint_then_rejects_a_changed_source",
+        "status": "PASSED",
+        "assertions": 10,
+        "verified_in": "backend/storage/logs/crm-ui-focused-reportsui-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Reporting.UiTest::test_lost_committed_export_response_keeps_same_key_and_lookup_resolves_exact_artifact_without_a_second_write",
+        "status": "PASSED",
+        "assertions": 14,
+        "verified_in": "backend/storage/logs/crm-ui-focused-reportsui-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Reporting.UiTest::test_payment_only_livewire_reader_cannot_see_customer_names_or_gain_rights_by_switching_family",
+        "status": "PASSED",
+        "assertions": 10,
+        "verified_in": "backend/storage/logs/crm-ui-focused-reportsui-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Reporting.UiTest::test_incomplete_period_choices_do_not_silently_render_or_export_an_all_period_report",
+        "status": "PASSED",
+        "assertions": 13,
+        "verified_in": "backend/storage/logs/crm-ui-focused-reportsui-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Reporting.UiTest::test_definitive_export_limit_releases_preparation_so_the_user_can_narrow_and_confirm_again",
+        "status": "PASSED",
+        "assertions": 11,
+        "verified_in": "backend/storage/logs/crm-ui-focused-reportsui-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Reporting.UiTest::test_customer_profile_aggregates_current_authorized_sites_at_one_instant_and_marks_missing_opening_unknown",
+        "status": "PASSED",
+        "assertions": 18,
+        "verified_in": "backend/storage/logs/crm-ui-focused-reportsui-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Reporting.GoldenUiTest::test_six_livewire_reports_show_independent_two_shift_oracles_and_original_effective_differences",
+        "status": "PASSED",
+        "assertions": 63,
+        "verified_in": "backend/storage/logs/crm-ui-focused-reportsui-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Reporting.ExportTest::test_real_debt_report_exports_full_snapshot_with_one_durable_claim_and_no_file_before_download",
+        "status": "PASSED",
+        "assertions": 19,
+        "verified_in": "backend/storage/logs/crm-ui-focused-reportsui-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Reporting.ExportTest::test_stale_current_prefix_rejects_without_artifact_request_audit_or_file",
+        "status": "PASSED",
+        "assertions": 4,
+        "verified_in": "backend/storage/logs/crm-ui-focused-reportsui-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Reporting.ExportTest::test_download_repairs_cache_and_replay_retains_old_snapshot_after_actual_collection",
+        "status": "PASSED",
+        "assertions": 9,
+        "verified_in": "backend/storage/logs/crm-ui-focused-reportsui-cache-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Reporting.ExportTest::test_metadata_download_and_replay_require_owner_and_current_saved_optional_cash_scope",
+        "status": "PASSED",
+        "assertions": 9,
+        "verified_in": "backend/storage/logs/crm-ui-focused-reportsui-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Reporting.ExportTest::test_strict_fingerprint_and_unknown_filter_fail_before_any_claim",
+        "status": "PASSED",
+        "assertions": 4,
+        "verified_in": "backend/storage/logs/crm-ui-focused-reportsui-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Reporting.ExportTest::test_same_key_different_payload_conflicts_and_implicit_scope_replay_keeps_original_site",
+        "status": "PASSED",
+        "assertions": 3,
+        "verified_in": "backend/storage/logs/crm-ui-focused-reportsui-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Reporting.ExportTest::test_actual_artifact_fault_rolls_back_claim_audit_and_snapshot_together",
+        "status": "PASSED",
+        "assertions": 4,
+        "verified_in": "backend/storage/logs/crm-ui-focused-reportsui-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Reporting.ExportTest::test_committed_lookup_and_direct_replay_reject_cross_artifact_claim_rebinding",
+        "status": "PASSED",
+        "assertions": 4,
+        "verified_in": "backend/storage/logs/crm-ui-focused-reportsui-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Reporting.ExportTest::test_corrupted_durable_csv_is_rejected_even_when_cache_exists",
+        "status": "PASSED",
+        "assertions": 2,
+        "verified_in": "backend/storage/logs/crm-ui-focused-reportsui-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Reporting.ExportTest::test_six_export_kinds_capture_all_rows_with_same_query_fingerprint_after_real_checkout_and_collection",
+        "status": "PASSED",
+        "assertions": 33,
+        "verified_in": "backend/storage/logs/crm-ui-focused-reportsui-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Reporting.RefundReportPrivacyTest::test_actual_payout_delivery_reference_is_customer_private_in_nested_http_report_and_durable_csv",
+        "status": "PASSED",
+        "assertions": 28,
+        "verified_in": "backend/storage/logs/crm-ui-focused-reportsui-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Opening.FinancialAuditAccessTest::test_receivable_audit_rechecks_read_permission_after_administrator_keeps_all_core_views",
+        "status": "PASSED",
+        "assertions": 7,
+        "verified_in": "backend/storage/logs/crm-ui-focused-reportsui-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Opening.FinancialAuditAccessTest::test_cash_audit_needs_cash_view_independently_of_debt_view_or_source_write_permission",
+        "status": "PASSED",
+        "assertions": 3,
+        "verified_in": "backend/storage/logs/crm-ui-focused-reportsui-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Reporting.AuditUiTest::test_audit_list_defaults_to_authorized_sites_and_global_items_with_an_independent_site_filter",
+        "status": "PASSED",
+        "assertions": 9,
+        "verified_in": "backend/storage/logs/crm-ui-focused-reportsui-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Reporting.AuditUiTest::test_admin_reads_scoped_source_actor_before_after_and_redacts_legacy_secrets",
+        "status": "PASSED",
+        "assertions": 5,
+        "verified_in": "backend/storage/logs/crm-ui-focused-reportsui-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Reporting.AuditUiTest::test_direct_url_cannot_read_an_unassigned_site_and_revoked_cost_rights_block_sensitive_audit",
+        "status": "PASSED",
+        "assertions": 2,
+        "verified_in": "backend/storage/logs/crm-ui-focused-reportsui-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Reporting.AuditUiTest::test_audit_requires_administration_permission_and_global_payload_cannot_bypass_domain_rights",
+        "status": "PASSED",
+        "assertions": 5,
+        "verified_in": "backend/storage/logs/crm-ui-focused-reportsui-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Reporting.ReportExportsTest::test_export_freezes_all_rows_filters_versions_manifest_and_csv_in_one_commit",
+        "status": "PASSED",
+        "assertions": 12,
+        "verified_in": "backend/storage/logs/crm-ui-focused-reportsui-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Reporting.ReportExportsTest::test_replay_and_lookup_keep_the_original_snapshot_after_later_sales",
+        "status": "PASSED",
+        "assertions": 6,
+        "verified_in": "backend/storage/logs/crm-ui-focused-reportsui-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Reporting.ReportExportsTest::test_download_materializes_and_repairs_cache_from_the_durable_database_artifact",
+        "status": "PASSED",
+        "assertions": 4,
+        "verified_in": "backend/storage/logs/crm-ui-focused-reportsui-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Reporting.ReportExportsTest::test_export_has_owner_and_current_cost_permission_checks_even_when_private_file_exists",
+        "status": "PASSED",
+        "assertions": 2,
+        "verified_in": "backend/storage/logs/crm-ui-focused-reportsui-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Reporting.ReportExportsTest::test_dashboard_export_rechecks_stock_permission_captured_in_its_artifact",
+        "status": "PASSED",
+        "assertions": 2,
+        "verified_in": "backend/storage/logs/crm-ui-focused-reportsui-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Reporting.ReportExportsTest::test_quantity_export_without_cost_rights_omits_costs_and_versions_from_csv_and_public_snapshot",
+        "status": "PASSED",
+        "assertions": 6,
+        "verified_in": "backend/storage/logs/crm-ui-focused-reportsui-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Reporting.ReportExportsTest::test_corrupted_database_artifact_cannot_be_downloaded",
+        "status": "PASSED",
+        "assertions": 1,
+        "verified_in": "backend/storage/logs/crm-ui-focused-reportsui-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Reporting.ReportExportsTest::test_fault_after_artifact_insert_rolls_back_snapshot_request_and_audit_together",
+        "status": "PASSED",
+        "assertions": 5,
+        "verified_in": "backend/storage/logs/crm-ui-focused-reportsui-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Reporting.ReportExportsTest::test_api_returns_curated_metadata_and_binary_download_with_current_authentication",
+        "status": "PASSED",
+        "assertions": 8,
+        "verified_in": "backend/storage/logs/crm-ui-focused-reportsui-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Reporting.ReportExportsTest::test_implicit_scope_replay_keeps_the_original_site_context_when_another_site_is_assigned",
+        "status": "PASSED",
+        "assertions": 3,
+        "verified_in": "backend/storage/logs/crm-ui-focused-reportsui-20261204-junit.xml"
+      }
+    ]
   },
-  "charts": {
-    "exit_code": 0,
-    "junit": "storage/logs/crm-ui-focused-reports-charts-20261204-junit.xml",
-    "selection": [
-      "tests/Unit/Core/Reporting/DashboardChartsTest.php"
+  "acl": {
+    "scope": "Latest result per exact test ID; all attempts listed",
+    "tests": 1,
+    "assertions": 4,
+    "failures": [],
+    "skipped": [],
+    "attempts": [
+      {
+        "junit": "backend/storage/logs/crm-ui-focused-reportsui-acl-20261204-junit.xml",
+        "classname_prefix": "",
+        "tests": 1,
+        "failures": [],
+        "skipped": []
+      }
     ],
-    "tests": 4,
-    "assertions": 22,
-    "errors": 0,
-    "failures": 0,
-    "skippeds": 0
+    "cases": [
+      {
+        "id": "Tests.Unit.Backup.BackupPrivateAclTest::test_restrict_removes_a_foreign_read_grant_and_check_rejects_it_before_repair",
+        "status": "PASSED",
+        "assertions": 4,
+        "verified_in": "backend/storage/logs/crm-ui-focused-reportsui-acl-20261204-junit.xml"
+      }
+    ]
   },
   "browser": {
-    "exit_code": 0,
-    "junit": "storage/logs/crm-ui-targeted-reports-browser-20261204-junit.xml",
-    "selection": [
-      "--configuration=phpunit.dusk.xml",
-      "tests/Browser/Core/BootstrapTest.php",
-      "tests/Browser/Core/NavigationFeedbackTest.php",
-      "tests/Browser/Core/TwoSiteReadBrowsingTest.php",
-      "tests/Browser/Core/CostsReportsInboxTest.php"
+    "scope": "Latest result per exact test ID; all attempts listed",
+    "tests": 2,
+    "assertions": 263,
+    "failures": [],
+    "skipped": [],
+    "attempts": [
+      {
+        "junit": "backend/storage/logs/crm-ui-targeted-reportsui-native-20261204-junit.xml",
+        "classname_prefix": "",
+        "tests": 2,
+        "failures": [],
+        "skipped": []
+      }
     ],
-    "tests": 4,
-    "assertions": 157,
-    "errors": 0,
-    "failures": 0,
-    "skippeds": 0
+    "cases": [
+      {
+        "id": "Tests.Browser.Design.ReportsUiCaptureTest::test_web12_two_shift_golden_filters_original_effective_source_links_and_same_key_export_after_response_loss",
+        "status": "PASSED",
+        "assertions": 54,
+        "verified_in": "backend/storage/logs/crm-ui-targeted-reportsui-native-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Browser.Design.ReportsUiCaptureTest::test_financial_six_reports_original_effective_nested_customer_and_audit_matrix",
+        "status": "PASSED",
+        "assertions": 209,
+        "verified_in": "backend/storage/logs/crm-ui-targeted-reportsui-native-20261204-junit.xml"
+      }
+    ]
   }
 }

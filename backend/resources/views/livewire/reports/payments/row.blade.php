@@ -1,4 +1,4 @@
-<article class="space-y-4 rounded-lg border border-zinc-200 p-4 dark:border-zinc-800" dusk="financial-report-row">
+<article class="crm-section crm-document-reference space-y-4" dusk="financial-report-row">
     <header class="space-y-1"><h3 class="font-semibold">{{ $row['label'] }}{{ isset($row['customer_name']) ? ' · '.$row['customer_code'].' · '.$row['customer_name'] : '' }}</h3><p class="text-sm text-zinc-500">{{ $row['site_name'] }}{{ isset($row['period_label']) ? ' · '.$row['period_label'] : '' }}</p>
         @if(isset($row['occurred_at']))
             <p class="text-xs text-zinc-500">{{ \App\Livewire\Reports\Payments\ReportDisplay::time($row['occurred_at']) }}</p>
@@ -21,7 +21,7 @@
     @endif
     <dl class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         @foreach(\App\Livewire\Reports\Payments\ReportDisplay::metrics($row) as $metric)
-            <div><dt class="text-xs text-zinc-500">{{ $metric['label'] }}</dt><dd class="mt-1 font-mono text-sm" dusk="financial-row-{{ $metric['key'] }}">{{ $metric['value'] }}</dd></div>
+            <div><dt class="text-xs text-zinc-500">{{ $metric['label'] }}</dt><dd class="mt-1 font-mono text-sm crm-document-reference" dusk="financial-row-{{ $metric['key'] }}">{{ $metric['value'] }}</dd></div>
         @endforeach
     </dl>
     <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm">

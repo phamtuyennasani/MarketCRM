@@ -268,10 +268,12 @@ Luồng chính: **UI00→UI01→UI02→UI03**, sau đó lần lượt UI04–UI1
 
 ### UI15 — Báo cáo tài chính và nhật ký
 
-- [ ] **UI15.01** `/crm/reports/payments/{kind}` đủ 6 loại revenue, collections, receivables, refunds, cash, handovers; bộ lọc, tổng, hàng chi tiết/nested, link khách và thiếu dữ liệu.
-- [ ] **UI15.02** Audit index/show và export/tải xuống tài chính; giữ quyền giá, scope, snapshot, mốc dữ liệu và pending export.
+- [x] **UI15.01** `/crm/reports/payments/{kind}` đủ 6 loại revenue, collections, receivables, refunds, cash, handovers; bộ lọc, tổng, hàng chi tiết/nested, link khách và thiếu dữ liệu.
+- [x] **UI15.02** Audit index/show và export/tải xuống tài chính; giữ quyền giá, scope, snapshot, mốc dữ liệu và pending export.
 
 **Gate:** cùng bộ lọc cho bảng/tổng/export, không lộ dữ liệu qua snapshot hoặc link tải; số âm/null/đang tính thể hiện đúng, không giả số liệu để làm biểu đồ đẹp.
+
+**Đầu ra UI15:** [Báo cáo tài chính và nhật ký](docs/evidence/UI15-financial-reports-audit-20261204.md),38 test/670 assertions và68 ảnh đạt local.
 
 ### UI16 — Nghiệm thu và bàn giao toàn CRM
 

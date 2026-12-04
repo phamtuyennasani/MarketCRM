@@ -13,6 +13,7 @@ use App\Models\User;
 use App\Modules\Reporting\Financial\Data\FinancialReportFilters;
 use App\Modules\Reporting\Financial\Queries\FinancialReportQuery;
 use App\Modules\Reporting\Financial\Services\FinancialReportExportService;
+use App\Support\Backup\BackupPaths;
 use App\Support\Errors\RequestKeyConflict;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\DB;
@@ -77,7 +78,14 @@ final class ExportTest extends CashCloseCommandTestCase
         $this->assertSame($raw, ReportExport::query()->sole()->getRawOriginal());
         $file = $this->service()->download($this->actor, $first['export_id']);
         $this->assertSame($first['sha256'], hash_file('sha256', $file['path']));
-        $this->assertSame(0600, fileperms($file['path']) & 0777);
+        if (PHP_OS_FAMILY === 'Windows') {
+            // Windows mode bits do not describe the NTFS DACL. Check the actual
+            // owner/allow rules using the repository's private-file verifier.
+            BackupPaths::assertPrivate($file['path']);
+            $this->addToAssertionCount(1);
+        } else {
+            $this->assertSame(0600, fileperms($file['path']) & 0777);
+        }
         file_put_contents($file['path'], 'damaged');
         $fixed = $this->service()->download($this->actor, $first['export_id']);
         $this->assertSame($first['sha256'], hash_file('sha256', $fixed['path']));

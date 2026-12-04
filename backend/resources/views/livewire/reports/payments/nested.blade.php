@@ -1,6 +1,6 @@
 @foreach(['segments'=>'Phân bổ theo khách/người hưởng','entries'=>'Các lần ghi sổ nợ','intents'=>'Các khoản đang dành','payouts'=>'Các lần chi thực tế','children'=>'Phân bổ tiếp từ người đang giữ','receipts'=>'Các lần thực nhận','resolutions'=>'Tranh chấp và quyết định trách nhiệm','source_uses'=>'Nguồn đã dùng mở/cấp quỹ','activity_receipts'=>'Thực nhận phát sinh trong khoảng','activity_resolutions'=>'Quyết định phát sinh trong khoảng'] as $group => $heading)
     @if(($row[$group] ?? []) !== [])
-        <details class="rounded-md border border-zinc-200 p-3 dark:border-zinc-800" dusk="financial-nested-{{ $group }}"><summary class="cursor-pointer text-sm font-medium">{{ $heading }} · {{ count($row[$group]) }}</summary>
+        <details class="crm-report-nested crm-document-reference" dusk="financial-nested-{{ $group }}"><summary class="cursor-pointer text-sm font-medium">{{ $heading }} · {{ count($row[$group]) }}</summary>
             <div class="mt-3 divide-y divide-zinc-200 dark:divide-zinc-800">
                 @foreach($row[$group] as $detail)
                     <div class="space-y-2 py-3 text-sm">
@@ -19,7 +19,7 @@
                         @endforeach
                         <dl class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                             @foreach(\App\Livewire\Reports\Payments\ReportDisplay::metrics($detail) as $metric)
-                                <div><dt class="text-xs text-zinc-500">{{ $metric['label'] }}</dt><dd class="font-mono">{{ $metric['value'] }}</dd></div>
+                                <div><dt class="text-xs text-zinc-500">{{ $metric['label'] }}</dt><dd class="font-mono crm-document-reference">{{ $metric['value'] }}</dd></div>
                             @endforeach
                         </dl>
                         <p class="text-xs text-zinc-500">
