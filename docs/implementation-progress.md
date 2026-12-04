@@ -2,6 +2,12 @@
 
 Căn cứ [plan nghiệp vụ1.9](../PLAN_CRM_FLUTTER.md) và [checklist kỹ thuật1.6](../PLAN_KY_THUAT_CRM_FLUTTER.md). Cập nhật 03/12/2026: **B01–B19 hoàn tất local; G-KHO và G-CRM DAT**. Flutter0/68 chưa bắt đầu; G-APP chưa đạt.
 
+## Bỏ cụm thông tin ca trên header — 04/12/2026
+
+Theo yêu cầu người dùng, đã bỏ hàng Sạp thao tác/Đổi sạp/Kỳ ca/Ca tại điểm/Chế độ khỏi header. Desktop không còn topbar; tablet/mobile chỉ giữ nút mở menu và hộp thư. Bộ chọn sạp chuyển gọn xuống cuối sidebar để các form ghi vẫn có ngữ cảnh sạp; giữ xác nhận đổi sạp, kiểm quyền và chống đổi sạp khi đang xác nhận giao dịch. Kỳ/ca/chế độ vẫn có tại màn nghiệp vụ. Sidebar có vùng menu cuộn riêng và không che bộ chọn sạp/tài khoản.
+
+Build/Pint và feature IdentityUi + DocumentListScope 19 tests/140 assertions đạt; browser Bootstrap/B03/OpeningAndShift/TwoSiteRead/CostsReports 10 tests/265 assertions đạt. Sau khi chốt vùng cuộn sidebar, chạy lại Bootstrap/B03 đạt 6 tests/93 assertions, gồm đổi sạp tại 768×1024 và 390×844. [Bằng chứng và kết quả cuối](evidence/HEADER-context-removal-20261204.md). Chỉ fingerprint `cache`/`sessions` của nguồn khác backup gần nhất; không ghi nghiệp vụ hoặc migrate/seed nguồn trong hạng mục UI. Backup `marketcrm_dev-20261204T035743Z.sql` đã restore riêng, khớp canonical và đạt 446 FK/206 CHECK; chỉ dọn bản cũ sau xác minh. Checklist giữ 210/278, UI 45/45, Flutter 0/68.
+
 ## Đổi mật khẩu toàn bộ tài khoản local — 04/12/2026
 
 Theo yêu cầu người dùng, đã đổi mật khẩu của cả 9 tài khoản trong `marketcrm_dev` bằng model User, trong một transaction; từng tài khoản có mã băm riêng và cả 9 mật khẩu mới được xác minh thành công. Luồng thu hồi truy cập của ứng dụng đã chạy; sau đổi không còn phiên, token, thiết bị hay đăng ký push đang hoạt động của các tài khoản này. Đối chiếu trước/sau chỉ bảng `users` thay đổi; schema, tên đăng nhập, trạng thái, vai trò, điểm và dữ liệu nghiệp vụ giữ nguyên. Không ghi mật khẩu rõ vào tài liệu hoặc Git.

@@ -14,12 +14,12 @@ Quy định áp dụng từ 03/12/2026. Thư mục hiện chỉ giữ bộ mới
 
 | File | Nội dung |
 |---|---|
-| [marketcrm_dev-20261204T033628Z.sql](marketcrm_dev-20261204T033628Z.sql) | **Mới nhất — đổi mật khẩu toàn bộ user local**, UTC 04/12/2026 03:36:28, MySQL 8.4.13, 118 bảng/279 dòng/29 migration, 467613 bytes |
-| [marketcrm_dev-20261204T033628Z.manifest.json](marketcrm_dev-20261204T033628Z.manifest.json) | SHA-256 SQL, fingerprint schema/dữ liệu, canonical và kiểm chứng restore |
+| [marketcrm_dev-20261204T035743Z.sql](marketcrm_dev-20261204T035743Z.sql) | **Mới nhất — bỏ cụm header**, UTC 04/12/2026 03:57:43, MySQL 8.4.13, 118 bảng/281 dòng/29 migration, 468224 bytes |
+| [marketcrm_dev-20261204T035743Z.manifest.json](marketcrm_dev-20261204T035743Z.manifest.json) | SHA-256 SQL, fingerprint schema/dữ liệu, canonical và kiểm chứng restore |
 
-Ứng dụng dùng schema chung. SHA-256 SQL `725c81f9ca9e104b4a4b251a3f377290acb9641521e2a1e19c94f3ba49d629ca`. Restore riêng khớp toàn bộ canonical/schema/data/constraints/objects; 446 FK/206 CHECK đạt, 0 orphan/vi phạm. Nguồn giữ nguyên khi dump và khi xác minh restore xong. Đích kiểm chứng và credential tạm đã dọn.
+Ứng dụng dùng schema chung. SHA-256 SQL `e42e55e336d08a82be82751f43016c99dae9e9b74d80d5b4707840e62d7ffcf1`. Restore riêng khớp toàn bộ canonical/schema/data/constraints/objects; 446 FK/206 CHECK đạt, 0 orphan/vi phạm. Nguồn giữ nguyên khi dump và khi xác minh restore xong. Đích kiểm chứng và credential tạm đã dọn.
 
-Đã đổi mật khẩu cho toàn bộ 9 tài khoản theo yêu cầu người dùng và kiểm chứng 9/9 mã băm. Snapshot ngay trước/sau thao tác chỉ thay đổi bảng `users`; schema và dữ liệu nghiệp vụ giữ nguyên. [Bằng chứng đổi mật khẩu](../../docs/evidence/USERS-password-reset-20261204.md). Bộ UI16 trước còn tại [commit f0ef0bc](https://github.com/phamtuyennasani/MarketCRM/tree/f0ef0bce6a2a7d4dcd17d74a15b1209a281520b7/backups/database); chỉ dọn sau khi bộ mới đã được xác minh thành công.
+Fingerprint nguồn của `cache` và `sessions` khác bộ trước; các bảng khác, gồm `users` và toàn bộ dữ liệu nghiệp vụ, khớp. Không suy đoán nguồn gốc hoạt động phiên/cache. Hạng mục UI chỉ bỏ cụm header và chuyển bộ chọn sạp sang sidebar, không chạy migration/seed/giao dịch trên nguồn; kiểm thử dùng sandbox biệt lập. [Bằng chứng header](../../docs/evidence/HEADER-context-removal-20261204.md). Bộ đổi mật khẩu trước còn tại [commit 99d717d](https://github.com/phamtuyennasani/MarketCRM/tree/99d717d37186b38115f339daac16489974af74b8/backups/database); chỉ dọn sau khi bộ mới đã được xác minh thành công.
 
 ## Khôi phục
 

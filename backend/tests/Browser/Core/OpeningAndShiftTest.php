@@ -6,6 +6,7 @@ use App\Models\BusinessPeriod;
 use App\Models\OpeningBalance;
 use App\Models\Product;
 use App\Models\Role;
+use App\Models\Shift;
 use App\Models\Site;
 use App\Models\User;
 use Database\Seeders\PermissionSeeder;
@@ -145,11 +146,12 @@ class OpeningAndShiftTest extends DuskTestCase
             $browser->waitForLivewire(fn (Browser $page) => $page->click('@shift-save'));
             $browser->waitForLivewire(fn (Browser $page) => $page->click('@financial-command-confirm'))->assertSee('Đã mở ca');
             $this->assertDatabaseCount('shifts', 1);
-            // A full navigation reads the server-selected site and persisted shift.
-            $browser->visit('/crm/dashboard')->waitFor('@operating-context')
-                ->assertSeeIn('@operating-context', $period->label)
-                ->assertSeeIn('@operating-context', 'Đang mở')->assertSeeIn('@operating-context', 'Chỉ kho')
-                ->resize(768, 1024)->screenshot('B04-shift-header-tablet');
+            // The shell stays compact; shift details remain on the shift page.
+            $browser->visit('/crm/dashboard')->waitFor('@dashboard-shell')->assertMissing('@operating-context')
+                ->visit('/crm/shifts/'.Shift::sole()->id)->waitFor('@shift-show')
+                ->assertSeeIn('@shift-show', $period->label)
+                ->assertSeeIn('@shift-show', 'Đang mở')->assertSeeIn('@shift-show', 'Chỉ kho')
+                ->resize(768, 1024)->screenshot('B04-shift-detail-tablet');
         });
     }
 

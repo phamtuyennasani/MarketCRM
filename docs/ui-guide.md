@@ -10,7 +10,9 @@ Trong **Tài khoản → Giao diện**, chọn Sáng, Tối hoặc Theo thiết 
 
 ## Làm việc tại sạp
 
-Thanh đầu trang hiển thị sạp thao tác, kỳ, ca và chế độ. Bộ lọc trong trang dùng cho tra cứu; đổi bộ lọc không đổi sạp của lệnh ghi. Menu và hành động hiển thị theo quyền; server kiểm lại quyền khi đọc hoặc gửi lệnh. Hộp thư dẫn tới chứng từ nguồn hiện tại; đọc thông báo không xác nhận giao dịch.
+Chọn **Sạp thao tác** ở cuối thanh bên, ngay trên tài khoản; trên điện thoại hoặc tablet, mở menu điều hướng để chọn. Đổi sạp vẫn yêu cầu xác nhận và tải lại trang để tránh gửi nội dung đang nhập sang sạp khác. Thông tin kỳ, trạng thái ca và chế độ xem tại **Kỳ ca toàn chợ** hoặc **Ca tại điểm**; không còn hàng trạng thái trên header. Trên máy tính, nội dung bắt đầu ngay đầu vùng làm việc; trên màn hình nhỏ chỉ giữ thanh nút mở menu và hộp thư.
+
+Bộ lọc trong trang dùng cho tra cứu; đổi bộ lọc không đổi sạp của lệnh ghi. Menu và hành động hiển thị theo quyền; server kiểm lại quyền khi đọc hoặc gửi lệnh. Hộp thư dẫn tới chứng từ nguồn hiện tại; đọc thông báo không xác nhận giao dịch.
 
 Với lệnh tài chính, xem căn cứ, nguồn, người giao/nhận và số tiền trước khi xác nhận. Mỗi bước duyệt, lập lần chi, thực nhận và ghi trách nhiệm có ý nghĩa riêng. Khi mất phản hồi, dùng tra kết quả cùng mã yêu cầu và giữ nội dung đã xác nhận cho tới khi biết kết quả. Số tiền hiển thị có phân nhóm hàng nghìn; dữ liệu gửi/nhận vẫn dùng chuỗi số theo hợp đồng API. **Chưa xác định**, **Chưa nhập**, **Chưa tính**, **Chưa xác nhận** khác **0 đ** đã biết.
 

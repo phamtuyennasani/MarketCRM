@@ -36,16 +36,15 @@
                 </flux:sidebar.group>
             </flux:sidebar.nav>
 
-            <flux:spacer />
+            <div class="crm-sidebar-context">
+                <livewire:context.site-switcher />
+            </div>
             <x-desktop-user-menu :name="auth()->user()->name" />
         </flux:sidebar>
 
-        <flux:header class="crm-topbar">
-            <flux:sidebar.toggle class="lg:hidden" icon="bars-2" inset="left" :label="__('Open navigation')" />
-            <div class="crm-workspace-context">
-                <livewire:context.site-switcher />
-                <livewire:context.operating-context />
-            </div>
+        <flux:header class="crm-topbar lg:hidden">
+            <flux:sidebar.toggle class="lg:hidden" icon="bars-2" inset="left" :label="__('Open navigation')" dusk="sidebar-toggle" />
+            <flux:spacer />
             @if($showInbox)
                 <flux:button :href="route('crm.notifications.index')" wire:navigate icon="bell" variant="subtle" square aria-label="Hộp thư" />
             @endif

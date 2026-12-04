@@ -70,7 +70,7 @@ Spacing theo4/8/12/16/24/32/48px. Control bo8–10px, section12–16px; brand ma
 
 ### 3.2 Bố cục nghiệp vụ
 
-- **Shell:** sidebar giữ các nhóm/menu hiện hành và chỉ hiện mục có quyền; header luôn nhận diện được sạp thao tác, kỳ, ca/mode, hộp thư và tài khoản. Drawer trên tablet/mobile; sidebar có vùng cuộn riêng khi dài. Có skip-link tới nội dung.
+- **Shell:** sidebar giữ các nhóm/menu hiện hành và chỉ hiện mục có quyền; theo yêu cầu ngày 04/12/2026, bỏ cụm sạp/kỳ/ca/chế độ khỏi header và chuyển bộ chọn sạp xuống cuối sidebar, ngay trên tài khoản. Desktop không còn topbar; tablet/mobile chỉ giữ nút mở menu và hộp thư. Kỳ/ca/chế độ nằm tại màn nghiệp vụ tương ứng. Sidebar có vùng cuộn riêng khi dài và skip-link tới nội dung. [Kiểm chứng thay đổi header](docs/evidence/HEADER-context-removal-20261204.md).
 - **Danh sách:** tiêu đề→hành động chính→filter→tổng theo filter→bảng→phân trang. Hành động theo dòng rõ ràng; bảng cuộn ngang trong vùng của nó, không làm tràn body.
 - **Form:** chia phần theo thứ tự công việc; label trên ô nhập, lỗi dưới trường, error summary khi cần. Form ngắn khoảng640–800px; form nhiều dòng dùng toàn vùng làm việc và panel tóm tắt phù hợp. Sticky action bar chỉ dùng khi không che nội dung/bàn phím.
 - **Chi tiết chứng từ:** mã/trạng thái/sạp/ca/người thao tác ở đầu; tổng và căn cứ dễ đối chiếu; dòng hàng, nguồn/liên kết, ảnh và nhật ký có thứ tự. Chứng từ đã ghi sổ giữ chế độ chỉ đọc và các lệnh sửa/trả hiện hành.
@@ -147,7 +147,7 @@ Luồng chính: **UI00→UI01→UI02→UI03**, sau đó lần lượt UI04–UI1
 
 ### UI02 — Khung ứng dụng và ngữ cảnh
 
-- [x] **UI02.01** Refactor `layouts/app/sidebar.blade.php`, layout app/header thực sự được dùng, navigation và user menu. Giữ route, nhãn/ngữ nghĩa thao tác và điều kiện quyền; thống nhất thuật ngữ Sạp/Điểm bằng bảng đối chiếu trước khi sửa copy.
+- [x] **UI02.01** Refactor `layouts/app/sidebar.blade.php`, layout app/header thực sự được dùng, navigation và user menu. Giữ route, nhãn/ngữ nghĩa thao tác và điều kiện quyền; thống nhất thuật ngữ Sạp/Điểm bằng bảng đối chiếu trước khi sửa copy. Đã bỏ cụm trạng thái header theo yêu cầu, giữ bộ chọn sạp trong sidebar; [bằng chứng 04/12/2026](docs/evidence/HEADER-context-removal-20261204.md).
 - [x] **UI02.02** Làm lại site-switcher/operating-context: phân cấp sạp thao tác, kỳ, ca/mode, trạng thái; không che ngữ cảnh trong form ghi.
 - [x] **UI02.03** Drawer/tablet, vùng cuộn sidebar, skip-link, active/pending nav, cảnh báo rời form và khôi phục focus sau `wire:navigate`.
 

@@ -5,7 +5,7 @@
     @else
         <div class="crm-site-selection">
             <select id="crm-site-id" wire:model="siteId" dusk="site-select" class="border px-3 py-2">
-                <option value="">Chọn sạp khi thao tác</option>
+                <option value="">Chọn sạp</option>
                 @foreach($sites as $site)
                     <option value="{{ $site->id }}">{{ $site->code }} · {{ $site->name }}</option>
                 @endforeach

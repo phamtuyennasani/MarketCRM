@@ -160,8 +160,10 @@ class CostsReportsInboxTest extends SalesBrowserTestCase
             (() => {
                 const target = document.querySelector({$selected});
                 const rect = target.getBoundingClientRect();
-                const header = document.querySelector('[dusk="site-switcher"]')?.closest('header');
-                const top = Math.max(0, header?.getBoundingClientRect().bottom ?? 0);
+                const header = document.querySelector('.crm-topbar');
+                const headerBox = header?.getBoundingClientRect();
+                const top = headerBox && headerBox.width > 0 && headerBox.height > 0
+                    ? Math.max(0, headerBox.bottom) : 0;
                 return rect.width > 0 && rect.height > 0 && rect.top >= top && rect.bottom <= innerHeight
                     && rect.left >= 0 && rect.right <= document.documentElement.clientWidth + 1;
             })()

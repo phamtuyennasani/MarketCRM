@@ -84,6 +84,12 @@ class B03Test extends DuskTestCase
 
     private function switchSite(Browser $browser, Site $site): void
     {
+        $this->painted($browser);
+        if ($browser->script("return !!document.querySelector('[data-flux-sidebar-on-mobile][data-flux-sidebar-collapsed-mobile]');")[0]) {
+            $browser->waitFor('@sidebar-toggle');
+            $this->nativeClick($browser, '@sidebar-toggle');
+            $browser->waitUntil("!document.querySelector('[data-flux-sidebar-on-mobile][data-flux-sidebar-collapsed-mobile]')");
+        }
         $this->ready($browser, 'site-switcher');
         $expectedSite = json_encode($site->id, JSON_THROW_ON_ERROR);
         $browser->select('@site-select', $site->id)->assertSelected('@site-select', $site->id);
@@ -103,7 +109,13 @@ class B03Test extends DuskTestCase
             ->waitForLivewire(function (Browser $browser): void {
                 $this->nativeClick($browser, '@site-confirm');
                 $browser->waitForDialog()->acceptDialog();
-            })->waitFor('@site-switcher')->assertSelected('@site-select', $site->id);
+            })->waitUntil(<<<JS
+                document.querySelector('[dusk="site-select"]')?.value === {$expectedSite}
+                JS)->assertSelected('@site-select', $site->id);
+        if ($browser->script("return !!document.querySelector('[data-flux-sidebar-on-mobile]:not([data-flux-sidebar-collapsed-mobile])');")[0]) {
+            $this->nativeClick($browser, '[data-flux-sidebar-collapse] button');
+            $browser->waitUntil("!!document.querySelector('[data-flux-sidebar-on-mobile][data-flux-sidebar-collapsed-mobile]')");
+        }
     }
 
     #[Group('crm-b03-scope')]
@@ -134,6 +146,15 @@ class B03Test extends DuskTestCase
             $browser->visit('/crm/products');
             $this->switchSite($browser, $siteB);
             $browser->waitFor('@catalog-index')->assertSee($product->name);
+            $browser->resize(768, 1024);
+            $this->switchSite($browser, $siteA);
+            $browser->waitFor('@catalog-index')->assertSelected('@site-select', $siteA->id)
+                ->assertVisible('@sidebar-toggle')->assertMissing('@operating-context')
+                ->screenshot('B03-site-scope-tablet')->resize(390, 844);
+            $this->switchSite($browser, $siteB);
+            $browser->waitFor('@catalog-index')->assertSelected('@site-select', $siteB->id)
+                ->assertVisible('@sidebar-toggle')->assertMissing('@operating-context')
+                ->screenshot('B03-site-scope-mobile')->resize(1280, 900);
             $browser->visit('/crm/products/'.$product->id.'/edit')->assertSee('403')
                 ->visit('/crm/suppliers')->assertSee('403')->visit('/crm/users')->assertSee('403');
         });
