@@ -6,6 +6,7 @@
     'separator' => __('Or continue with email'),
 ])
 
+@if (\Laravel\Fortify\Features::canManagePasskeys())
 @assets
 @vite('resources/js/passkeys.js')
 @endassets
@@ -74,3 +75,4 @@
         </div>
     </template>
 </div>
+@endif

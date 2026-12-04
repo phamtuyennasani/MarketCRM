@@ -1,0 +1,59 @@
+{
+  "feature": {
+    "scope": "Latest result per exact test ID; all attempts listed",
+    "tests": 5,
+    "assertions": 57,
+    "failures": [],
+    "skipped": [],
+    "attempts": [
+      {
+        "junit": "backend/storage/logs/crm-ui-focused-accounts-auth-20261204-junit.xml",
+        "classname_prefix": "",
+        "tests": 3,
+        "failures": [
+          "Tests.Feature.Core.Bootstrap.AuthUiTest::test_security_still_requires_password_confirmation_and_supports_the_json_status_endpoint"
+        ],
+        "skipped": []
+      },
+      {
+        "junit": "backend/storage/logs/crm-ui-focused-accounts-auth-fixed-20261204-junit.xml",
+        "classname_prefix": "",
+        "tests": 5,
+        "failures": [],
+        "skipped": []
+      }
+    ],
+    "cases": [
+      {
+        "id": "Tests.Feature.Core.Bootstrap.AuthUiTest::test_reset_form_retains_broker_context_after_validation_then_resets_the_password",
+        "status": "PASSED",
+        "assertions": 15,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-auth-fixed-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Bootstrap.AuthUiTest::test_security_still_requires_password_confirmation_and_supports_the_json_status_endpoint",
+        "status": "PASSED",
+        "assertions": 17,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-auth-fixed-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Bootstrap.AuthUiTest::test_error_responses_render_without_build_assets_or_livewire",
+        "status": "PASSED",
+        "assertions": 16,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-auth-fixed-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Bootstrap.ProfileUpdateTest::test_account_with_a_string_id_can_update_its_name_and_retain_its_own_email",
+        "status": "PASSED",
+        "assertions": 4,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-auth-fixed-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Bootstrap.ProfileUpdateTest::test_profile_email_uniqueness_still_checks_other_accounts",
+        "status": "PASSED",
+        "assertions": 5,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-auth-fixed-20261204-junit.xml"
+      }
+    ]
+  }
+}
