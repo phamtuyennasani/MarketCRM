@@ -1,0 +1,36 @@
+# Giao diện MarketCRM
+
+Giao diện dùng tông xanh lá dịu, nền sáng hoặc tối, nội dung toàn chiều rộng và form nhập gọn. Phạm vi màn hình, resource, alias và các template conditional được đối chiếu trong [inventory cuối](evidence/assets/crm-ui-final-inventory-20261204.json). Kết quả chạy cuối được ghi ở [UI16](evidence/UI16-final-review-20261204.md); các bằng chứng UI00–UI15 là mốc lịch sử của từng nhóm.
+
+## Vào hệ thống và chọn cách hiển thị
+
+Chỉ tài khoản được cấp quyền mới có thể truy cập hệ thống. Dùng `/login` với tên đăng nhập; `/forgot-password` gửi liên kết tới email tài khoản. Form đặt lại và xác nhận mật khẩu dùng cùng bố cục. Người chưa có tài khoản hoặc không truy cập được email liên hệ quản trị viên.
+
+Trong **Tài khoản → Giao diện**, chọn Sáng, Tối hoặc Theo thiết bị. Lựa chọn được lưu trên trình duyệt đang dùng; Theo thiết bị thay đổi theo chế độ sáng/tối của hệ điều hành. **Thông tin tài khoản** quản lý tên/email; **Bảo mật** yêu cầu xác nhận mật khẩu trước khi tiếp tục. Đăng ký công khai, email verification, passkeys và 2FA/recovery đang tắt theo cấu hình hiện hành; đợt giao diện không bật các tính năng này.
+
+## Làm việc tại sạp
+
+Thanh đầu trang hiển thị sạp thao tác, kỳ, ca và chế độ. Bộ lọc trong trang dùng cho tra cứu; đổi bộ lọc không đổi sạp của lệnh ghi. Menu và hành động hiển thị theo quyền; server kiểm lại quyền khi đọc hoặc gửi lệnh. Hộp thư dẫn tới chứng từ nguồn hiện tại; đọc thông báo không xác nhận giao dịch.
+
+Với lệnh tài chính, xem căn cứ, nguồn, người giao/nhận và số tiền trước khi xác nhận. Mỗi bước duyệt, lập lần chi, thực nhận và ghi trách nhiệm có ý nghĩa riêng. Khi mất phản hồi, dùng tra kết quả cùng mã yêu cầu và giữ nội dung đã xác nhận cho tới khi biết kết quả. Số tiền hiển thị có phân nhóm hàng nghìn; dữ liệu gửi/nhận vẫn dùng chuỗi số theo hợp đồng API. **Chưa xác định**, **Chưa nhập**, **Chưa tính**, **Chưa xác nhận** khác **0 đ** đã biết.
+
+Trên màn hình nhỏ, bảng rộng cuộn trong vùng bảng; trang có thể cuộn dọc để tới phần xem trước và nút cuối. Dùng Tab để di chuyển, liên kết **Đến nội dung chính** để bỏ qua menu, Enter/Space cho các điều khiển phù hợp. Bộ lọc, trạng thái và lỗi có nhãn bằng chữ; màu bổ sung thông tin.
+
+## Các trang lỗi
+
+| Mã | Cách xử lý trên giao diện |
+|---|---|
+|403|Kiểm tra tài khoản/quyền hoặc trở về trang chủ.|
+|404|Kiểm tra đường dẫn hoặc trở về trang chủ.|
+|500|Thử lại và liên hệ quản trị viên nếu lỗi còn lặp lại.|
+|503|Làm theo thông báo tạm gián đoạn và dùng Kiểm tra lại.|
+
+Các fallback403/404/500/503 có CSS riêng trong HTML, giữ mã HTTP và hiển thị khi assets Vite/Livewire chưa sẵn sàng. Không hiển thị exception nội bộ.
+
+## Kiểm tra, build và hoàn tác
+
+Đọc [vận hành](operations.md), [database](database.md) và [browser sandbox](../scripts/browser-isolated.md) để cấu hình tài khoản/schema thử riêng. Chạy guard test database trước migration hoặc test. Không dùng database ứng dụng để tạo dữ liệu chụp ảnh hoặc chạy nghiệm thu giao dịch.
+
+Build bằng dependency đã khóa trong `backend/`; chạy PHPStan, Pint, unit/backend/concurrency và browser phù hợp với thay đổi. Công cụ kiểm source ở `scripts/ui/check-bindings.py`, `check-contrast.py`, `final-inventory.py` bổ sung cho kiểm runtime. Kiểm màu token hoặc marker source riêng không thay cho thao tác trình duyệt, quyền hoặc đối soát sổ.
+
+Khi phát hành source giao diện, build assets và làm mới cache view theo quy trình vận hành. Hoàn tác bằng revert commit giao diện liên quan rồi build lại, giữ lịch sử Git. Database/sổ giao dịch không cần khôi phục SQL để hoàn tác CSS. Chỉ backup SQL khi database ứng dụng thực sự thay đổi theo [Agent.md](../Agent.md).

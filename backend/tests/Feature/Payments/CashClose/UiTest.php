@@ -42,7 +42,7 @@ final class UiTest extends CashCloseApiTestCase
         Livewire::test(CountForm::class, ['count' => $count->id, 'decision' => 'approve'])->call('review')->call('post')->assertSet('pending', false);
         $this->assertSame(['APPROVED', '-10000'], [$count->fresh()->status, $count->fresh()->difference_amount]);
         $this->assertSame($wallet, $this->rowDigests(array_keys($wallet)));
-        $this->get('/crm/cash-counts/'.$count->id)->assertOk()->assertSee('Các thành phần đã khóa')->assertSee('490000');
+        $this->get('/crm/cash-counts/'.$count->id)->assertOk()->assertSee('Các thành phần đã khóa')->assertSee('490.000 đ');
     }
 
     public function test_receiver_pages_and_livewire_partial_receipt_use_self_confirmation_without_full_wallet(): void
@@ -61,7 +61,7 @@ final class UiTest extends CashCloseApiTestCase
             ->set('form.actual_amount', '300000')->set('form.evidence_note', 'Tôi đã đếm và nhận đúng300000 đồng.')
             ->call('review')->assertSet('preview.amount', '300000')->call('post')->assertSet('pending', false);
         $this->assertSame('100000', $line->fresh()->outstanding_amount);
-        $this->get('/crm/cash-handovers/'.$handover->id)->assertOk()->assertSee('Chưa sử dụng')->assertSee('300000')->assertSee($receiver->name);
+        $this->get('/crm/cash-handovers/'.$handover->id)->assertOk()->assertSee('Chưa sử dụng')->assertSee('300.000 đ')->assertSee($receiver->name);
     }
 
     public function test_lost_committed_remittance_response_keeps_same_key_and_lookup_after_write_revocation(): void

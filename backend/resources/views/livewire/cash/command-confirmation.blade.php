@@ -9,7 +9,7 @@
 </ul>
 @endif
 @if($result)
-<p role="status" class="crm-notice" dusk="cash-command-result" data-tone="success">Đã có kết quả xác định · {{ $result['status'] }} · {{ $result['code'] ?? $result['document_id'] }}</p>
+<p role="status" class="crm-notice" dusk="cash-command-result" data-tone="success">Đã có kết quả xác định · {{ \App\Livewire\Reports\Payments\ReportDisplay::label($result['status']) }} · {{ $result['code'] ?? $result['document_id'] }}</p>
 @endif
 @if($confirmedInput)
 <section class="crm-notice space-y-3" dusk="cash-command-review" data-tone="warning">

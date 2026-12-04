@@ -1,0 +1,42 @@
+{
+  "database": "marketcrm_dev",
+  "method": "read-only normalized schema/data snapshot and reconciliation",
+  "tables": 118,
+  "rows": 281,
+  "migrations": 29,
+  "canonical_sha256": "6d489545389dae3174351ea23a00e64eb7b9db928c6e2dbb8f62a57a885119ab",
+  "compared_manifest": "marketcrm_dev-20261203T183354Z.manifest.json",
+  "matches_latest_verified_backup": false,
+  "integrity": {
+    "foreign_keys_checked": 446,
+    "checks_checked": 206,
+    "orphans": 0,
+    "check_violations": 0
+  },
+  "commands": {
+    "crm:check-database": 0,
+    "crm:reconcile-inventory": 0,
+    "crm:reconcile-receivables": 0,
+    "crm:reconcile-settlement-corrections": 0,
+    "crm:reconcile-refunds": 0,
+    "crm:reconcile-cash": 0
+  },
+  "unchanged_by_readonly_checks": true,
+  "changed_fingerprints_since_previous_backup": {
+    "sessions": [
+      "rows_sha256"
+    ]
+  },
+  "backup_created_after_source_comparison": {
+    "sql_file": "marketcrm_dev-20261204T021637Z.sql",
+    "sql_bytes": 468609,
+    "sql_sha256": "2abfa5dfc3619ad728b853e08afd5639520ced13001e8c0a2eb078a2c661c2c6",
+    "canonical_sha256": "6d489545389dae3174351ea23a00e64eb7b9db928c6e2dbb8f62a57a885119ab",
+    "restored_canonical_identical": true,
+    "source_unchanged_during_snapshot": true,
+    "source_unchanged_during_restore_verification": true,
+    "owned_verification_database_removed": true,
+    "temporary_credentials_removed": true
+  },
+  "final_source_matches_new_verified_backup": true
+}

@@ -24,9 +24,9 @@
         <div class="flex flex-wrap gap-3"><flux:button class="crm-wrap-button" wire:click="refreshSource">Đọc lại phiên bản</flux:button><flux:button class="crm-wrap-button" wire:click="review" variant="primary" dusk="cash-handover-review">Đối chiếu trước khi lưu/gửi</flux:button></div>
     @endif
     @if($preview)
-    <section class="crm-notice space-y-2" dusk="cash-handover-preview" data-tone="warning"><h2 class="font-semibold">Phân bổ đang xác nhận</h2><p>Tổng thực đếm: {{ $preview['counted_amount'] }} đ</p>
+    <section class="crm-notice space-y-2" dusk="cash-handover-preview" data-tone="warning"><h2 class="font-semibold">Phân bổ đang xác nhận</h2><p>Tổng thực đếm: {{ \App\Support\Display\MoneyFormatter::currency($preview['counted_amount']) }}</p>
     @foreach($preview['lines'] as $line)
-    <p>{{ $line['destination_type'] }} · {{ collect($people)->firstWhere('id',$line['recipient_id'])['name'] ?? 'Nhân sự đã chọn' }} · {{ $line['amount'] }} đ</p>
+    <p>{{ \App\Livewire\Reports\Payments\ReportDisplay::label($line['destination_type']) }} · {{ collect($people)->firstWhere('id',$line['recipient_id'])['name'] ?? 'Nhân sự đã chọn' }} · {{ \App\Support\Display\MoneyFormatter::currency($line['amount']) }}</p>
     @endforeach
     </section>
     @endif

@@ -13,7 +13,7 @@ use Livewire\Attributes\Title;
 use Livewire\Component;
 use Laravel\Fortify\Features;
 
-new #[Title('Profile settings')] class extends Component {
+new #[Title('Thông tin tài khoản')] class extends Component {
     use ProfileValidationRules;
 
     public string $name = '';

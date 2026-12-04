@@ -7,7 +7,7 @@
     </div>
     <x-crm.table label="Quỹ tiền mặt và bàn giao"><thead><tr><th>Đợt</th><th>Trạng thái</th><th>Mốc dự kiến</th><th>Mốc khóa thực tế</th></tr></thead><tbody>
     @forelse($records as $entry)
-        <tr class="border-t"><td><a href="{{ route('crm.cutovers.show', $entry['id']) }}" wire:navigate class="font-medium underline">{{ $entry['code'] }}</a><p class="mt-1 text-xs text-zinc-500">{{ $sites->find($entry['site_id'])?->code }}</p></td><td>{{ ['PREPARING'=>'Đang chuẩn bị','LEGACY_FROZEN'=>'Đã khóa sổ cũ','ACTIVE'=>'Đã kích hoạt','CANCELLED'=>'Đã hủy'][$entry['state']] }} · v{{ $entry['version'] }}</td><td>{{ $entry['proposed_cutoff_at'] ?? 'Chưa đề xuất' }}</td><td>{{ $entry['final_cutoff_at'] ?? 'Chưa khóa' }}</td></tr>
+        <tr class="border-t"><td><a href="{{ route('crm.cutovers.show', $entry['id']) }}" wire:navigate class="font-medium underline">{{ $entry['code'] }}</a><p class="mt-1 text-xs text-zinc-500">{{ $sites->find($entry['site_id'])?->code }}</p></td><td>{{ ['PREPARING'=>'Đang chuẩn bị','LEGACY_FROZEN'=>'Đã khóa sổ cũ','ACTIVE'=>'Đã kích hoạt','CANCELLED'=>'Đã hủy'][$entry['state']] }} · v{{ $entry['version'] }}</td><td>{{ $entry['proposed_cutoff_at'] ? \App\Livewire\Reports\Payments\ReportDisplay::time($entry['proposed_cutoff_at']) : 'Chưa đề xuất' }}</td><td>{{ $entry['final_cutoff_at'] ? \App\Livewire\Reports\Payments\ReportDisplay::time($entry['final_cutoff_at']) : 'Chưa khóa' }}</td></tr>
     @empty
         <tr><td colspan="4" class="text-zinc-500">Chưa có đợt chuyển sổ trong bộ lọc.</td></tr>
     @endforelse

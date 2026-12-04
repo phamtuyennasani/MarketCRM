@@ -172,7 +172,3 @@ label:has(> input[type='checkbox']:disabled) {
         display: none;
     }
 }
-
-/* \[:where(&)\]:size-4 {
-    @apply size-4;
-} */

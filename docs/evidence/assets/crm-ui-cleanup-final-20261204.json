@@ -1,0 +1,11 @@
+{
+    "owned_sandbox_groups": 5,
+    "test_schemas_remaining": 0,
+    "test_accounts_remaining": 0,
+    "temporary_profile_files_remaining": 0,
+    "database": "marketcrm_dev",
+    "source_canonical_sha256": "6d489545389dae3174351ea23a00e64eb7b9db928c6e2dbb8f62a57a885119ab",
+    "source_matches_verified_backup": true,
+    "sql_file": "marketcrm_dev-20261204T021637Z.sql",
+    "sql_sha256_matches_manifest": true
+}

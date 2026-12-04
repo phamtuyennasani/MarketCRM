@@ -2,6 +2,8 @@
 
 Tài liệu vận hành CRM Laravel/MySQL cho kho, mua/bán, thu tiền/công nợ, sửa phiếu, hoàn tiền, kiểm đếm/bàn giao và báo cáo. B01–B19 đã đạt local, xem [tiến độ](implementation-progress.md). Đọc [đặc tả Laravel](CRM_LARAVEL_IMPLEMENTATION.md), [database](database.md), [OpenAPI](openapi.yaml) và [hợp đồng B19](b19-crm-acceptance-contract.md). Chỉ triển khai Flutter sau G-CRM. Nghiệm thu local không tự xác nhận đã triển khai production hoặc gửi FCM/APNs thật.
 
+Xem [hướng dẫn giao diện](ui-guide.md) để chọn sáng/tối/theo thiết bị, dùng bộ lọc và ngữ cảnh sạp, phân biệt số tiền chưa xác định với0đ và xử lý các trang lỗi.
+
 ## Database đang dùng: đầy đủ chức năng
 
 Từ đợt nâng đêm03–04/12/2026, `marketcrm_dev` tại FlyEnv localhost:3306 dùng schema chung 118 bảng / 29 migration và `CRM_PAYMENTS_ENABLED=true`; không còn cấu hình core/full. Dữ liệu cũ được bảo toàn; các module tiền và quyền quản lý cần thiết đã bật. [Biên bản triển khai và backup](evidence/DATABASE-full-upgrade-20261204.md). Các bước nghiệp vụ dưới đây dùng để ghi số dư/chứng từ hợp lệ, giữ lịch sử sổ đang có.

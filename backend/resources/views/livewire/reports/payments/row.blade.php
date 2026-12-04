@@ -1,5 +1,5 @@
 <article class="crm-section crm-document-reference space-y-4" dusk="financial-report-row">
-    <header class="space-y-1"><h3 class="font-semibold">{{ $row['label'] }}{{ isset($row['customer_name']) ? ' · '.$row['customer_code'].' · '.$row['customer_name'] : '' }}</h3><p class="text-sm text-zinc-500">{{ $row['site_name'] }}{{ isset($row['period_label']) ? ' · '.$row['period_label'] : '' }}</p>
+    <header class="space-y-1"><h3 class="font-semibold">{{ $row['row_type'] === 'HANDOVER_ROOT' ? 'Bàn giao · '.\App\Livewire\Reports\Payments\ReportDisplay::label($row['destination_type']) : $row['label'] }}{{ isset($row['customer_name']) ? ' · '.$row['customer_code'].' · '.$row['customer_name'] : '' }}</h3><p class="text-sm text-zinc-500">{{ $row['site_name'] }}{{ isset($row['period_label']) ? ' · '.$row['period_label'] : '' }}</p>
         @if(isset($row['occurred_at']))
             <p class="text-xs text-zinc-500">{{ \App\Livewire\Reports\Payments\ReportDisplay::time($row['occurred_at']) }}</p>
         @endif

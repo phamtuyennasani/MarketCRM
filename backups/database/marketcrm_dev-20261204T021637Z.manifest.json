@@ -2,7 +2,7 @@
     "status": "PASS",
     "scope": "SQL_ONLY_DATABASE_BACKUP_AND_ISOLATED_RESTORE",
     "database": "marketcrm_dev",
-    "created_at_utc": "20261203T183354Z",
+    "created_at_utc": "20261204T021637Z",
     "server_version": "9.6.0",
     "schema_profile": "full",
     "schema_model": "single",
@@ -14,7 +14,7 @@
     "rows": 281,
     "migrations": 29,
     "source_unchanged_during_snapshot": true,
-    "canonical_sha256": "522fec09e2eb2ab0d1939029f15a33ea53f1532958484034c842d4a8ff8d56f6",
+    "canonical_sha256": "6d489545389dae3174351ea23a00e64eb7b9db928c6e2dbb8f62a57a885119ab",
     "canonical_method": "typed-base64-columns-sort-row-sha256-v1",
     "restored_canonical_identical": true,
     "integrity": {
@@ -23,9 +23,9 @@
         "orphans": 0,
         "check_violations": 0
     },
-    "sql_file": "marketcrm_dev-20261203T183354Z.sql",
+    "sql_file": "marketcrm_dev-20261204T021637Z.sql",
     "sql_bytes": 468609,
-    "sql_sha256": "b654fb4cff8e96a0061a83fa1a9006139a7b726b975d2f22a89cd80a321e6cb0",
+    "sql_sha256": "2abfa5dfc3619ad728b853e08afd5639520ced13001e8c0a2eb078a2c661c2c6",
     "temporary_credentials_removed": true,
     "owned_verification_database_removed": true,
     "sql_scope": {
@@ -494,7 +494,7 @@
         "sessions": {
             "row_count": 3,
             "schema_sha256": "8d5029e6b50d46288c0ff9cc825d9ada9ced7225177555c6b8db360bad466e0d",
-            "rows_sha256": "12def396a3a5854803ca12501072d8cfd85e90a722d93771ddcce2de81e5effb",
+            "rows_sha256": "edfee074e97b6941870d5fb03df2ffb7616e99dcaa64dcc059736480a6a12758",
             "engine": "InnoDB"
         },
         "settlement_correction_account_effects": {
@@ -744,7 +744,7 @@
             "engine": "InnoDB"
         }
     },
-    "reason": "Debugbar package-discovery repair and HTTP checks. Guest sessions changed since the prior backup; no application schema, business data, seeds or migrations were written by this task.",
+    "reason": "UI16 final source review found changed session-row fingerprints since the latest verified backup; all other table fingerprints match. UI tests used isolated databases. No source migrations, seeds or business transactions were performed by the UI refactor; the origin of session activity is not inferred.",
     "source_unchanged_during_restore_verification": true,
     "changed_tables_since_previous": [
         "sessions"

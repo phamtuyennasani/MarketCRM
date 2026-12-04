@@ -56,7 +56,7 @@ class RefundsTest extends SettlementCorrectionsBrowserTestCase
                 $this->nativeInput($browser, '@'.$field, $value);
             }
             $browser->waitForLivewire(fn (Browser $page) => $page->click('@return-resolution-preview'))
-                ->waitFor('@return-resolution-preview-result')->assertSeeIn('@return-resolution-preview-result', '125000 đ')
+                ->waitFor('@return-resolution-preview-result')->assertSeeIn('@return-resolution-preview-result', '125.000 đ')
                 ->assertSeeIn('@return-resolution-preview-result', $this->wrongCustomer->name)
                 ->assertSeeIn('@return-preview-quantities', 'Chứng từ này đã nhận lại 5.000 kg')
                 ->assertSeeIn('@return-preview-quantities', 'Còn có thể nhận trả 5.000 kg');
@@ -80,7 +80,7 @@ class RefundsTest extends SettlementCorrectionsBrowserTestCase
                 ->waitForLivewire(fn (Browser $page) => $page->check('@refund-remainder-not-delivered'));
             $this->nativeInput($browser, '@refund-remainder-reason', 'Đã giao60000, khách và thu ngân xác nhận40000 của lần này chưa giao.');
             $browser->waitForLivewire(fn (Browser $page) => $page->click('@refund-confirmation-review'))->waitFor('@refund-physical-preview')
-                ->assertSeeIn('@refund-physical-preview', '60000 đ')
+                ->assertSeeIn('@refund-physical-preview', '60.000 đ')
                 ->waitForLivewire(fn (Browser $page) => $page->click('@financial-command-confirm'))->waitForText('Đã có kết quả:');
             $browser->visit('/crm/refund-payouts/'.$intent->id)->waitFor('@refund-payout-show')
                 ->assertSeeIn('@refund-actual-payout', '60.000 đ')->assertSee('100.000 đ')
@@ -158,7 +158,7 @@ class RefundsTest extends SettlementCorrectionsBrowserTestCase
         $this->nativeInput($browser, '@refund-intent-amount', '100000');
         $this->nativeInput($browser, '@refund-delivery-reference', 'Khách và thu ngân đối chiếu đúng người nhận tại quầy01.');
         $browser->waitForLivewire(fn (Browser $page) => $page->click('@refund-intent-review'))->waitFor('@refund-intent-preview')
-            ->assertSeeIn('@refund-intent-preview', '100000 đ')->waitFor('@financial-command-confirm');
+            ->assertSeeIn('@refund-intent-preview', '100.000 đ')->waitFor('@financial-command-confirm');
     }
 
     private function nativeInput(Browser $browser, string $selector, string $value): void

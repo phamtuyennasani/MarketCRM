@@ -6,6 +6,12 @@ namespace App\Support\Display;
 
 final class MoneyFormatter
 {
+    /** Keep an unknown amount distinct from a confirmed zero. */
+    public static function currency(string|int|null $value, string $empty = 'Chưa xác định'): string
+    {
+        return $value === null || $value === '' ? $empty : self::format((string) $value).' đ';
+    }
+
     /** Format exact stored decimals for Vietnamese display without converting to float. */
     public static function format(?string $value, string $empty = '—'): string
     {

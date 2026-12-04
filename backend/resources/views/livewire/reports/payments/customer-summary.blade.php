@@ -30,5 +30,5 @@
             <a class="underline underline-offset-4" href="{{ route('crm.reports.payments.show', ['kind'=>$link['slug'], 'customer_id'=>$customerId, 'site_ids'=>$link['site_ids'], ...($asOf === '' ? [] : ['as_of'=>$asOf])]) }}" wire:navigate>{{ $link['label'] }}</a>
         @endforeach
     </div>
-    <p class="text-xs text-zinc-500">Mở thu tiền và nghĩa vụ hoàn để xem từng nguồn, phân bổ, quyết định sửa hoặc F/C và các lần chi thực tế của khách này.</p>
+    <p class="text-xs text-zinc-500">Mở thu tiền và nghĩa vụ hoàn để xem từng nguồn, phân bổ, quyết định sửa hoặc xử lý tiền hàng trả/đảo và các lần chi thực tế của khách này.</p>
 </section>

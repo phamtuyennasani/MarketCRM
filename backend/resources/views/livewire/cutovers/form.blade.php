@@ -13,7 +13,7 @@
         @else
             <p>Đợt {{ $context['code'] }} · phiên đợt {{ $context['version'] }} · phiên cấu hình {{ $context['setting']['version'] ?? 0 }}</p>
             @if($decision==='freeze')
-                <p>Khóa theo biên bản {{ $context['freeze_candidate']['period_label'] ?? 'chưa có' }} · {{ $context['freeze_candidate']['closed_at'] ?? '' }}.</p><p class="crm-notice" data-tone="warning">Sau khóa, điểm không được mở thêm ca kho cũ. Mốc khóa thực tế là giờ máy chủ khi lệnh thành công; nợ đầu phải dựa trên căn cứ đã khóa.</p>
+                <p>Khóa theo biên bản {{ $context['freeze_candidate']['period_label'] ?? 'chưa có' }} · {{ \App\Livewire\Reports\Payments\ReportDisplay::time($context['freeze_candidate']['closed_at'] ?? null) }}.</p><p class="crm-notice" data-tone="warning">Sau khóa, điểm không được mở thêm ca kho cũ. Mốc khóa thực tế là giờ máy chủ khi lệnh thành công; nợ đầu phải dựa trên căn cứ đã khóa.</p>
             @else
                 <label class="block text-sm">Kỳ bắt đầu dùng sổ tiền<select wire:model="form.effective_business_period_id" required class="mt-1 block w-full rounded-md border bg-transparent px-3 py-2" dusk="cutover-effective-period"><option value="">Chọn kỳ đang hoạt động</option>@foreach($context['activation_periods'] as $period)<option value="{{ $period['id'] }}">{{ $period['label'] }}</option>@endforeach</select></label><p>Kỳ phải sau kỳ kho cũ, chưa mở ca hoặc xác nhận nghỉ tại điểm. Kích hoạt không tự tạo nợ đầu cho khách chưa xác nhận và không tự bật cấu hình môi trường.</p>
             @endif

@@ -1,6 +1,6 @@
 <div class="min-w-0 w-full space-y-6" dusk="refund-obligation-show">
     <header class="crm-page-header"><div class="min-w-0 space-y-2"><h1 class="text-2xl font-semibold">Theo dõi khoản hoàn</h1><p>{{ match($entry['status']) {'PARTIALLY_PAID'=>'Đã hoàn một phần','SETTLED'=>'Đã hoàn đủ',default=>'Đã duyệt, chờ chi hoàn'} }} · {{ $entry['source']['source_type']==='RETURN'?'Từ hàng trả hoặc hủy đơn':'Từ sửa phiếu thu' }}</p>@include('livewire.refund-payouts.recipient',['recipient'=>$entry['recipient']])</div></header>
-    <section class="space-y-2"><h2 class="font-semibold">Người duyệt khoản hoàn</h2><p dusk="refund-obligation-approver">{{ $actors[$entry['source']['approved_by']] ?? 'Chưa có tên người dùng' }}<span class="block break-all font-mono text-xs text-zinc-500">Mã người dùng: {{ $entry['source']['approved_by'] }}</span></p><p>{{ $entry['source']['approved_at'] }}</p></section>
+    <section class="space-y-2"><h2 class="font-semibold">Người duyệt khoản hoàn</h2><p dusk="refund-obligation-approver">{{ $actors[$entry['source']['approved_by']] ?? 'Chưa có tên người dùng' }}<span class="block break-all font-mono text-xs text-zinc-500">Mã người dùng: {{ $entry['source']['approved_by'] }}</span></p><p>{{ \App\Livewire\Reports\Payments\ReportDisplay::time($entry['source']['approved_at']) }}</p></section>
     <div class="flex flex-wrap gap-3"><flux:button class="crm-wrap-button" :href="route('crm.refund-obligations.index',['site_id'=>$entry['site_id']])" wire:navigate>Danh sách khoản hoàn</flux:button>@if($entry['source']['source_type']==='RETURN')<flux:button class="crm-wrap-button" :href="route('crm.return-financial-resolutions.show',$entry['source']['source_id'])" wire:navigate>Quyết định đã duyệt</flux:button>
 @else
 <flux:button class="crm-wrap-button" :href="route('crm.settlement-corrections.show',$entry['source']['source_id'])" wire:navigate>Yêu cầu sửa đã duyệt</flux:button>
@@ -20,7 +20,7 @@
     @else
         Chưa ghi kết quả
     @endif
-    </td><td>{{ $intent['created_at'] }}</td></tr>
+    </td><td>{{ \App\Livewire\Reports\Payments\ReportDisplay::time($intent['created_at']) }}</td></tr>
 @empty
 <tr><td colspan="6">Không có lần giao tiền trên trang này.</td></tr>
 @endforelse
@@ -29,7 +29,7 @@
 @else
 Đã giao đủ số của lần chi.
 @endif
-</td><td>{{ $payout['posted_at'] }}</td></tr>
+</td><td>{{ \App\Livewire\Reports\Payments\ReportDisplay::time($payout['posted_at']) }}</td></tr>
 @empty
 <tr><td colspan="5">Không có phiếu thực chi trên trang này.</td></tr>
 @endforelse

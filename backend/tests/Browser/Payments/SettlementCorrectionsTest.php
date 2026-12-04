@@ -161,7 +161,7 @@ class SettlementCorrectionsTest extends SettlementCorrectionsBrowserTestCase
             $this->ready($browser, 'correction-decision');
             $this->replaceWithNativeKeys($browser, '@correction-rejection-reason', 'Chưa đủ chứng cứ, giữ bản đã duyệt.');
             $browser->waitForLivewire(fn (Browser $page) => $page->click('@correction-decision-review'))->waitFor('@financial-command-confirm')
-                ->waitForLivewire(fn (Browser $page) => $page->click('@financial-command-confirm'))->waitForText('Đã có kết quả REJECTED');
+                ->waitForLivewire(fn (Browser $page) => $page->click('@financial-command-confirm'))->waitForText('Đã có kết quả Đã từ chối');
             $this->viewport($browser, 768, 1024, 'B15-rejected-request-768x1024');
             $input = ['site_id' => $this->site->id, 'expected_shift_id' => $this->shiftId, 'sale_kind' => 'WHOLESALE',
                 'customer_id' => $this->wrongCustomer->id, 'amount_tendered' => '400000', 'groups' => [['product_id' => $this->product->id, 'total_qty' => '10', 'unit_price' => '40000']]];
@@ -240,7 +240,7 @@ class SettlementCorrectionsTest extends SettlementCorrectionsBrowserTestCase
         $browser->visit('/crm/settlement-corrections/'.$source->id.'/approve');
         $this->ready($browser, 'correction-decision');
         $browser->waitForLivewire(fn (Browser $page) => $page->click('@correction-decision-review'))->waitFor('@correction-preview')->waitFor('@financial-command-confirm')
-            ->waitForLivewire(fn (Browser $page) => $page->click('@financial-command-confirm'))->waitForText('Đã có kết quả POSTED');
+            ->waitForLivewire(fn (Browser $page) => $page->click('@financial-command-confirm'))->waitForText('Đã có kết quả Đã ghi nhận');
     }
 
     private function approveOutsideBrowser(SettlementCorrection $source): void

@@ -1,5 +1,5 @@
 <x-crm.financial-command dusk="cash-count-form">
-    <header class="crm-page-header"><div class="min-w-0 space-y-2"><h1 class="text-2xl font-semibold">{{ match($decision) {'save'=>'Nhập kiểm đếm quỹ','submit'=>'Gửi kiểm đếm quỹ','approve'=>'Duyệt kiểm đếm quỹ','return'=>'Trả lại kiểm đếm',default=>'Chốt kho và quỹ'} }}</h1><p>{{ $entry['code'] }} · Mốc kho và quỹ {{ $entry['cutoff_at'] }}</p><a class="crm-document-reference underline" href="{{ route('crm.cash-counts.show',$countId) }}" wire:navigate>Xem kiểm đếm và căn cứ</a></div></header>
+    <header class="crm-page-header"><div class="min-w-0 space-y-2"><h1 class="text-2xl font-semibold">{{ match($decision) {'save'=>'Nhập kiểm đếm quỹ','submit'=>'Gửi kiểm đếm quỹ','approve'=>'Duyệt kiểm đếm quỹ','return'=>'Trả lại kiểm đếm',default=>'Chốt kho và quỹ'} }}</h1><p>{{ $entry['code'] }} · Mốc kho và quỹ {{ \App\Livewire\Reports\Payments\ReportDisplay::time($entry['cutoff_at']) }}</p><a class="crm-document-reference underline" href="{{ route('crm.cash-counts.show',$countId) }}" wire:navigate>Xem kiểm đếm và căn cứ</a></div></header>
     <dl class="grid gap-4 sm:grid-cols-3"><div><dt>Quỹ dự kiến tại mốc</dt><dd>{{ \App\Support\Display\MoneyFormatter::format($entry['expected_amount']) }} đ</dd></div><div><dt>Đã nhập thực đếm</dt><dd>{{ $entry['counted_amount']===null?'Chưa nhập':\App\Support\Display\MoneyFormatter::format($entry['counted_amount']).' đ' }}</dd></div><div><dt>Chênh lệch</dt><dd>{{ $entry['difference_amount']===null?'Chưa tính':$entry['difference_amount'].' đ' }}</dd></div></dl>
 
     @if(!$result)
@@ -21,7 +21,7 @@
     </div>
     @endif
     @if($preview)
-    <section class="crm-notice space-y-2" dusk="cash-count-preview" data-tone="warning"><h2 class="font-semibold">Nội dung đang xác nhận</h2><p>Quỹ dự kiến {{ $preview['expected_amount'] }} đ · Thực đếm {{ $preview['counted_amount'] ?? 'chưa nhập' }} đ</p><p>{{ $preview['reason'] ?? '' }}</p></section>
+    <section class="crm-notice space-y-2" dusk="cash-count-preview" data-tone="warning"><h2 class="font-semibold">Nội dung đang xác nhận</h2><p>Quỹ dự kiến {{ \App\Support\Display\MoneyFormatter::currency($preview['expected_amount']) }} · Thực đếm {{ $preview['counted_amount'] ?? 'chưa nhập' }} đ</p><p>{{ $preview['reason'] ?? '' }}</p></section>
     @endif
     @include('livewire.cash.command-confirmation',['confirmationTitle'=>'Đối chiếu trước khi ghi nhận','confirmationLabel'=>$decision==='close'?'Chốt kho và quỹ cùng mốc':'Xác nhận thao tác kiểm đếm'])
 </x-crm.financial-command>

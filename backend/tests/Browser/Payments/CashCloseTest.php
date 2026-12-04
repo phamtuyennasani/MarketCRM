@@ -49,8 +49,8 @@ class CashCloseTest extends SettlementCorrectionsBrowserTestCase
                 $this->reviewAndPost($browser, '@cash-count-review');
             }
             $browser->visit('/crm/cash-counts/'.$count->id)->waitFor('@cash-count-show')
-                ->assertSeeIn('@cash-count-expected', '300000')->assertSeeIn('@cash-count-actual', '290000')
-                ->assertSeeIn('@cash-count-difference', '-10000');
+                ->assertSeeIn('@cash-count-expected', '300.000 đ')->assertSeeIn('@cash-count-actual', '290.000 đ')
+                ->assertSeeIn('@cash-count-difference', '-10.000 đ');
             $this->viewport($browser, 1440, 900, 'B17-count-approved-difference-1440x900');
             $browser->visit('/crm/cash-counts/'.$count->id.'/close');
             $this->ready($browser, 'cash-count-form');
@@ -112,7 +112,7 @@ class CashCloseTest extends SettlementCorrectionsBrowserTestCase
             $this->viewport($browser, 1440, 900, 'B17-remittance-response-loss-1440x900');
             $browser->waitForLivewire(fn (Browser $page) => $page->click('@financial-command-lookup'))->waitFor('@cash-command-result');
             $this->assertSame($before['requestKey'], $this->commandState($browser)['requestKey']);
-            $browser->visit('/crm/cash-fund-movements/'.$movement->id)->waitFor('@cash-remittance-show')->assertSee('150000');
+            $browser->visit('/crm/cash-fund-movements/'.$movement->id)->waitFor('@cash-remittance-show')->assertSee('150.000 đ');
             $this->viewport($browser, 768, 1024, 'B17-remittance-actual-768x1024');
             $cancel = $this->createMovement($receiver, '50000', 'web-b17-cancel');
             $browser->visit('/crm/cash-fund-movements/'.$cancel->id.'/cancel');

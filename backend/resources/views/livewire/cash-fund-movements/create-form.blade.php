@@ -13,7 +13,7 @@
     </flux:select><flux:input wire:model.live="form.amount" inputmode="numeric" label="Số tiền dành cho lần nộp (đ)" dusk="cash-remittance-amount"/><flux:textarea wire:model.live="form.reason" label="Lý do và căn cứ giao tiền" dusk="cash-remittance-reason"/><div class="flex flex-wrap gap-3"><flux:button class="crm-wrap-button" wire:click="refreshSource">Đọc lại quỹ để đối chiếu</flux:button><flux:button class="crm-wrap-button" wire:click="review" variant="primary" dusk="cash-remittance-review">Đối chiếu trước khi lưu</flux:button></div></div>
     @endif
     @if($preview)
-    <section class="crm-notice" dusk="cash-remittance-preview" data-tone="warning"><h2 class="font-semibold">Lần nộp đang xác nhận</h2><p>Sẽ dành {{ $confirmedInput['amount'] }} đ. Chỉ giao sau khi đã có mã lần nộp được lưu.</p><p>{{ $confirmedInput['reason'] }}</p></section>
+    <section class="crm-notice" dusk="cash-remittance-preview" data-tone="warning"><h2 class="font-semibold">Lần nộp đang xác nhận</h2><p>Sẽ dành {{ \App\Support\Display\MoneyFormatter::currency($confirmedInput['amount']) }}. Chỉ giao sau khi đã có mã lần nộp được lưu.</p><p>{{ $confirmedInput['reason'] }}</p></section>
     @endif
     @include('livewire.cash.command-confirmation',['confirmationTitle'=>'Xác nhận lưu lần nộp trước khi giao','confirmationLabel'=>'Lưu lần nộp và dành tiền'])
 </x-crm.financial-command>

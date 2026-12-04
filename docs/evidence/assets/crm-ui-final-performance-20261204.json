@@ -1,0 +1,248 @@
+{
+  "baseline_stage": "baseline-final-20261204",
+  "comparison_stage": "final-perf-file-20261204",
+  "native_stage": "final-review-native-20261204",
+  "baseline_and_comparison_session_driver": "file",
+  "native_review_session_driver": "database",
+  "basis": "UI05 evidence records file sessions for the original screenshot runner. The isolated runner changes only SESSION_DRIVER for this controlled comparison; application configuration remains database.",
+  "paired_observations": 80,
+  "query_groups": [
+    {
+      "route": "crm.payment-receipts.show",
+      "status": 200,
+      "query_min_before": 56,
+      "query_max_before": 56,
+      "query_min_after": 56,
+      "query_max_after": 56,
+      "response_ms_median_before": 661.52,
+      "response_ms_median_after": 683.45
+    },
+    {
+      "route": "crm.payment-receipts.show",
+      "status": 403,
+      "query_min_before": 4,
+      "query_max_before": 4,
+      "query_min_after": 4,
+      "query_max_after": 4,
+      "response_ms_median_before": 485.88,
+      "response_ms_median_after": 509.88
+    },
+    {
+      "route": "crm.sales.create",
+      "status": 200,
+      "query_min_before": 26,
+      "query_max_before": 26,
+      "query_min_after": 26,
+      "query_max_after": 26,
+      "response_ms_median_before": 551.06,
+      "response_ms_median_after": 566.65
+    },
+    {
+      "route": "crm.sales.create",
+      "status": 403,
+      "query_min_before": 3,
+      "query_max_before": 6,
+      "query_min_after": 3,
+      "query_max_after": 6,
+      "response_ms_median_before": 451.67,
+      "response_ms_median_after": 473.91
+    },
+    {
+      "route": "crm.stock.index",
+      "status": 200,
+      "query_min_before": 26,
+      "query_max_before": 29,
+      "query_min_after": 26,
+      "query_max_after": 29,
+      "response_ms_median_before": 599.79,
+      "response_ms_median_after": 622.47
+    },
+    {
+      "route": "crm.stock.index",
+      "status": 403,
+      "query_min_before": 5,
+      "query_max_before": 5,
+      "query_min_after": 5,
+      "query_max_after": 5,
+      "response_ms_median_before": 452.59,
+      "response_ms_median_after": 479.62
+    },
+    {
+      "route": "crm.users.index",
+      "status": 200,
+      "query_min_before": 21,
+      "query_max_before": 21,
+      "query_min_after": 21,
+      "query_max_after": 21,
+      "response_ms_median_before": 541.06,
+      "response_ms_median_after": 563.55
+    },
+    {
+      "route": "crm.users.index",
+      "status": 403,
+      "query_min_before": 3,
+      "query_max_before": 3,
+      "query_min_after": 3,
+      "query_max_after": 3,
+      "response_ms_median_before": 453.16,
+      "response_ms_median_after": 459.72
+    },
+    {
+      "route": "dashboard",
+      "status": 200,
+      "query_min_before": 14,
+      "query_max_before": 18,
+      "query_min_after": 14,
+      "query_max_after": 18,
+      "response_ms_median_before": 513.43,
+      "response_ms_median_after": 530.48
+    },
+    {
+      "route": "login",
+      "status": 200,
+      "query_min_before": 0,
+      "query_max_before": 0,
+      "query_min_after": 0,
+      "query_max_after": 0,
+      "response_ms_median_before": 435.71,
+      "response_ms_median_after": 421.46
+    }
+  ],
+  "query_max_increases": [],
+  "table_row_count_changes": [],
+  "livewire_round_trip_increases": [],
+  "resource_count_increases": [
+    "leader-dashboard-1440x900",
+    "leader-dashboard-1280x720",
+    "leader-dashboard-768x1024",
+    "leader-dashboard-390x844",
+    "staff-dashboard-1440x900",
+    "staff-dashboard-1280x720",
+    "staff-dashboard-768x1024",
+    "staff-dashboard-390x844",
+    "restricted-dashboard-1440x900",
+    "restricted-dashboard-1280x720",
+    "restricted-dashboard-768x1024",
+    "restricted-dashboard-390x844"
+  ],
+  "additional_static_font": {
+    "path": "/build/assets/instrument-sans-500-normal-Z6ESRlEs.woff",
+    "decoded_bytes": 21652,
+    "purpose": "Instrument Sans weight 500 for the redesigned typographic hierarchy; already part of the locked font assets, no additional library or API request",
+    "trace": "crm-ui-resource-probe-20261204.json"
+  },
+  "native_database_session_comparison": [
+    {
+      "route": "crm.payment-receipts.show",
+      "status": 200,
+      "samples": 8,
+      "query_min_before": 56,
+      "query_max_before": 56,
+      "query_min_after": 58,
+      "query_max_after": 59,
+      "response_ms_median_before": 661.52,
+      "response_ms_median_after": 705.13
+    },
+    {
+      "route": "crm.payment-receipts.show",
+      "status": 403,
+      "samples": 15,
+      "query_min_before": 4,
+      "query_max_before": 4,
+      "query_min_after": 6,
+      "query_max_after": 7,
+      "response_ms_median_before": 485.88,
+      "response_ms_median_after": 538.4
+    },
+    {
+      "route": "crm.sales.create",
+      "status": 200,
+      "samples": 8,
+      "query_min_before": 26,
+      "query_max_before": 26,
+      "query_min_after": 28,
+      "query_max_after": 28,
+      "response_ms_median_before": 551.06,
+      "response_ms_median_after": 607.11
+    },
+    {
+      "route": "crm.sales.create",
+      "status": 403,
+      "samples": 15,
+      "query_min_before": 3,
+      "query_max_before": 6,
+      "query_min_after": 5,
+      "query_max_after": 8,
+      "response_ms_median_before": 451.67,
+      "response_ms_median_after": 495.57
+    },
+    {
+      "route": "crm.stock.index",
+      "status": 200,
+      "samples": 18,
+      "query_min_before": 26,
+      "query_max_before": 29,
+      "query_min_after": 28,
+      "query_max_after": 31,
+      "response_ms_median_before": 599.79,
+      "response_ms_median_after": 671.55
+    },
+    {
+      "route": "crm.stock.index",
+      "status": 403,
+      "samples": 5,
+      "query_min_before": 5,
+      "query_max_before": 5,
+      "query_min_after": 7,
+      "query_max_after": 7,
+      "response_ms_median_before": 452.59,
+      "response_ms_median_after": 485.04
+    },
+    {
+      "route": "crm.users.index",
+      "status": 200,
+      "samples": 8,
+      "query_min_before": 21,
+      "query_max_before": 21,
+      "query_min_after": 23,
+      "query_max_after": 23,
+      "response_ms_median_before": 541.06,
+      "response_ms_median_after": 575.6
+    },
+    {
+      "route": "crm.users.index",
+      "status": 403,
+      "samples": 15,
+      "query_min_before": 3,
+      "query_max_before": 3,
+      "query_min_after": 5,
+      "query_max_after": 5,
+      "response_ms_median_before": 453.16,
+      "response_ms_median_after": 494.67
+    },
+    {
+      "route": "dashboard",
+      "status": 200,
+      "samples": 27,
+      "query_min_before": 14,
+      "query_max_before": 18,
+      "query_min_after": 16,
+      "query_max_after": 21,
+      "response_ms_median_before": 513.43,
+      "response_ms_median_after": 543.32
+    },
+    {
+      "route": "login",
+      "status": 200,
+      "samples": 4,
+      "query_min_before": 0,
+      "query_max_before": 0,
+      "query_min_after": 3,
+      "query_max_after": 4,
+      "response_ms_median_before": 435.71,
+      "response_ms_median_after": 476.02
+    }
+  ],
+  "layout_shift_max_native": 0.00034770108488129195,
+  "timing_limit": "Local medians are observations, not a controlled throughput benchmark; no speed-up claim is inferred."
+}

@@ -1,6 +1,6 @@
 # Kế hoạch refactor toàn bộ giao diện CRM
 
-Phiên bản 1.0, ngày 04/12/2026. Trạng thái: **đã lập kế hoạch và kiểm kê theo source; chưa triển khai refactor giao diện nghiệp vụ**. Baseline source `7ff9b25b2191c2094ba56c02898b51467c01451c`.
+Phiên bản1.1, ngày04/12/2026. Trạng thái: **hoàn thành45/45 hạng mục UI00–UI16 local**. [Biên bản nghiệm thu](docs/evidence/UI16-final-review-20261204.md), [hướng dẫn giao diện](docs/ui-guide.md). Baseline kiểm kê source `7ff9b25b2191c2094ba56c02898b51467c01451c`; baseline ảnh trước refactor `0d207df`.
 
 ## 1. Mục tiêu và phạm vi
 
@@ -277,10 +277,10 @@ Luồng chính: **UI00→UI01→UI02→UI03**, sau đó lần lượt UI04–UI1
 
 ### UI16 — Nghiệm thu và bàn giao toàn CRM
 
-- [ ] **UI16.01** Đối chiếu toàn bộ 137 route UI,8 resource, 1 endpoint hỗ trợ,1 redirect và 155 view; mọi alias, report kind, decision và partial có trạng thái/phase cuối cùng. Tệp unused chỉ dọn sau khi có bằng chứng không được dùng.
-- [ ] **UI16.02** Hồi quy toàn bộ luồng CRM hiện hành, quyền, auth/error, sáng/tối và viewport; kiểm các điểm nối nhập→kho→bán→thu/hoàn→chốt/bàn giao.
-- [ ] **UI16.03** Dọn class/style trùng, bỏ override tạm không còn consumer, rà icon/spacing/thuật ngữ, accessibility và hiệu suất so baseline.
-- [ ] **UI16.04** Hoàn thiện ảnh/bằng chứng, cập nhật tài liệu và hướng dẫn vận hành, commit/push và xác minh remote; ghi rõ local/CI/production đã hoặc chưa kiểm.
+- [x] **UI16.01** Đối chiếu toàn bộ 137 route UI,8 resource, 1 endpoint hỗ trợ,1 redirect và 155 view; mọi alias, report kind, decision và partial có trạng thái/phase cuối cùng. Tệp unused chỉ dọn sau khi có bằng chứng không được dùng.
+- [x] **UI16.02** Hồi quy toàn bộ luồng CRM hiện hành, quyền, auth/error, sáng/tối và viewport; kiểm các điểm nối nhập→kho→bán→thu/hoàn→chốt/bàn giao.
+- [x] **UI16.03** Dọn class/style trùng, bỏ override tạm không còn consumer, rà icon/spacing/thuật ngữ, accessibility và hiệu suất so baseline.
+- [x] **UI16.04** Hoàn thiện ảnh/bằng chứng, cập nhật tài liệu và hướng dẫn vận hành, commit/push và xác minh remote; ghi rõ local/CI/production đã hoặc chưa kiểm.
 
 ## 6. Tiêu chí kiểm tra theo từng đợt
 
@@ -309,8 +309,8 @@ Test giao dịch dùng MySQL thử riêng theo guard của repository, đầy đ
 
 Chỉ backup SQL khi database ứng dụng thực sự thay đổi theo Agent.md. Thay source UI/tài liệu hoặc dữ liệu trên database thử không tự làm phát sinh backup nguồn. Với lần lập kế hoạch này: **0 query khi kiểm kê, không đổi database, không tạo SQL backup**.
 
-## 8. Bước bắt đầu khi triển khai
+## 8. Trạng thái bàn giao
 
-Lần thực hiện tiếp theo bắt đầu **UI00.02**, dựng baseline ảnh/vai trò/trạng thái trên sandbox rồi hoàn thành UI00.03–.04. Sau đó UI01→UI02→UI03 tạo hệ thiết kế, shell và ba mẫu. Chỉ sau khi bộ nền và mẫu đạt mới nhân rộng UI04–UI15.
+UI00–UI16 đã hoàn thành45/45 hạng mục local; inventory cuối đối chiếu147 route và162 view/component. Ảnh, test, giới hạn kiểm tra và backup nguồn được ghi tại [UI16](docs/evidence/UI16-final-review-20261204.md). Các mốc UI00–UI15 ở trên là bằng chứng từng nhóm, không cộng lại thành số test duy nhất.
 
-Lần lập plan này chỉ tạo tài liệu và inventory; không thay source giao diện nghiệp vụ, không đánh dấu các phase triển khai là đã hoàn thành.
+Dùng [hướng dẫn giao diện](docs/ui-guide.md) và [vận hành](docs/operations.md) để build/phát hành/hoàn tác. CI tự động vẫn tạm dừng; production chưa triển khai hoặc kiểm trong đợt refactor. Checklist nghiệp vụ210/278 và Flutter0/68 giữ nguyên.

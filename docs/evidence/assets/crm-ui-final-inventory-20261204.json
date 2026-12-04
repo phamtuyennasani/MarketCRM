@@ -1,0 +1,4341 @@
+{
+  "baseline_revision": "0d207df760cbf1b8343c3d2402a7107d1c2f4f89",
+  "scope": "Final source/ownership reconciliation; module and UI16 runtime evidence are separate",
+  "route_registration_and_fortify_configuration": "unchanged from original inventory (git diff verified)",
+  "unchanged_transaction_and_migration_scopes": [
+    "backend/app/Modules",
+    "backend/app/Models",
+    "backend/app/Support/Database",
+    "backend/tests/Concurrency",
+    "backend/tests/Support",
+    "backend/database",
+    "backend/routes",
+    "backend/config"
+  ],
+  "route_count": 147,
+  "route_counts_by_kind": {
+    "redirect": 1,
+    "resource": 8,
+    "screen": 137,
+    "json_endpoint": 1
+  },
+  "baseline_views": 155,
+  "current_views": 162,
+  "new_views": [
+    "backend/resources/views/components/crm/empty-state.blade.php",
+    "backend/resources/views/components/crm/form-actions.blade.php",
+    "backend/resources/views/components/crm/notice.blade.php",
+    "backend/resources/views/components/crm/page-header.blade.php",
+    "backend/resources/views/components/crm/section.blade.php",
+    "backend/resources/views/components/crm/status-badge.blade.php",
+    "backend/resources/views/components/crm/table.blade.php"
+  ],
+  "view_counts_by_review_status": {
+    "reviewed_shared_component": 32,
+    "reviewed_conditional_disabled": 7,
+    "reviewed_module_view": 113,
+    "reviewed_asset_independent_error_fallback": 5,
+    "retained_alternate_layout": 3,
+    "retained_unused_no_runtime_reference": 2
+  },
+  "financial_report_variants": [
+    "revenue",
+    "collections",
+    "receivables",
+    "refunds",
+    "cash",
+    "handovers"
+  ],
+  "operational_report_variants": [
+    "dashboard",
+    "sales",
+    "stock",
+    "costs",
+    "waste",
+    "transfers"
+  ],
+  "optional_auth_features": "registration, email verification, two-factor and passkeys remain disabled; resetPasswords remains enabled",
+  "routes": [
+    {
+      "uri": "/",
+      "name": "home",
+      "kind": "redirect",
+      "action": "\\Illuminate\\Routing\\RedirectController",
+      "middleware": [
+        "web"
+      ],
+      "constraints": [],
+      "owner_phase": "UI02",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI01-03-foundation-20261204.md"
+    },
+    {
+      "uri": "/crm/attachments/{attachment}",
+      "name": "crm.attachments.show",
+      "kind": "resource",
+      "action": "App\\Http\\Controllers\\Api\\V1\\AttachmentController@show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "attachment": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI03",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI01-03-foundation-20261204.md"
+    },
+    {
+      "uri": "/crm/audit",
+      "name": "crm.audit.index",
+      "kind": "screen",
+      "action": "App\\Livewire\\Reports\\AuditPage",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI15",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI15-financial-reports-audit-20261204.md"
+    },
+    {
+      "uri": "/crm/audit/{audit}",
+      "name": "crm.audit.show",
+      "kind": "screen",
+      "action": "App\\Livewire\\Reports\\AuditPage",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "audit": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI15",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI15-financial-reports-audit-20261204.md"
+    },
+    {
+      "uri": "/crm/cash-counts",
+      "name": "crm.cash-counts.index",
+      "kind": "screen",
+      "action": "App\\Livewire\\CashCounts\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI13",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI13-cash-handovers-cutover-20261204.md"
+    },
+    {
+      "uri": "/crm/cash-counts/{count}",
+      "name": "crm.cash-counts.show",
+      "kind": "screen",
+      "action": "App\\Livewire\\CashCounts\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "count": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI13",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI13-cash-handovers-cutover-20261204.md"
+    },
+    {
+      "uri": "/crm/cash-counts/{count}/{decision}",
+      "name": "crm.cash-counts.form",
+      "kind": "screen",
+      "action": "App\\Livewire\\CashCounts\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "count": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+        "decision": "save|submit|return|approve|close"
+      },
+      "owner_phase": "UI13",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI13-cash-handovers-cutover-20261204.md"
+    },
+    {
+      "uri": "/crm/cash-counts/{source}/handover/create",
+      "name": "crm.cash-handovers.create",
+      "kind": "screen",
+      "action": "App\\Livewire\\CashHandovers\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "source": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI13",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI13-cash-handovers-cutover-20261204.md"
+    },
+    {
+      "uri": "/crm/cash-fund-movements",
+      "name": "crm.cash-fund-movements.index",
+      "kind": "screen",
+      "action": "App\\Livewire\\CashFundMovements\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI13",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI13-cash-handovers-cutover-20261204.md"
+    },
+    {
+      "uri": "/crm/cash-fund-movements/{movement}",
+      "name": "crm.cash-fund-movements.show",
+      "kind": "screen",
+      "action": "App\\Livewire\\CashFundMovements\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "movement": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI13",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI13-cash-handovers-cutover-20261204.md"
+    },
+    {
+      "uri": "/crm/cash-fund-movements/{movement}/{decision}",
+      "name": "crm.cash-fund-movements.decision",
+      "kind": "screen",
+      "action": "App\\Livewire\\CashFundMovements\\DecisionForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "movement": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+        "decision": "confirm|cancel"
+      },
+      "owner_phase": "UI13",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI13-cash-handovers-cutover-20261204.md"
+    },
+    {
+      "uri": "/crm/cash-handover-lines/{line}/{decision}",
+      "name": "crm.cash-handovers.line",
+      "kind": "screen",
+      "action": "App\\Livewire\\CashHandovers\\LineForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "line": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+        "decision": "release|receive|dispute|resolve"
+      },
+      "owner_phase": "UI13",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI13-cash-handovers-cutover-20261204.md"
+    },
+    {
+      "uri": "/crm/cash-handovers",
+      "name": "crm.cash-handovers.index",
+      "kind": "screen",
+      "action": "App\\Livewire\\CashHandovers\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI13",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI13-cash-handovers-cutover-20261204.md"
+    },
+    {
+      "uri": "/crm/cash-handovers/{handover}",
+      "name": "crm.cash-handovers.show",
+      "kind": "screen",
+      "action": "App\\Livewire\\CashHandovers\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "handover": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI13",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI13-cash-handovers-cutover-20261204.md"
+    },
+    {
+      "uri": "/crm/cash-handovers/{source}/{decision}",
+      "name": "crm.cash-handovers.form",
+      "kind": "screen",
+      "action": "App\\Livewire\\CashHandovers\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "source": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+        "decision": "save|send"
+      },
+      "owner_phase": "UI13",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI13-cash-handovers-cutover-20261204.md"
+    },
+    {
+      "uri": "/crm/cash-sessions",
+      "name": "crm.cash-sessions.index",
+      "kind": "screen",
+      "action": "App\\Livewire\\CashSessions\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI13",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI13-cash-handovers-cutover-20261204.md"
+    },
+    {
+      "uri": "/crm/cash-sessions/{session}",
+      "name": "crm.cash-sessions.show",
+      "kind": "screen",
+      "action": "App\\Livewire\\CashSessions\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "session": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI13",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI13-cash-handovers-cutover-20261204.md"
+    },
+    {
+      "uri": "/crm/cash-sessions/{session}/fund-movements/create",
+      "name": "crm.cash-fund-movements.create",
+      "kind": "screen",
+      "action": "App\\Livewire\\CashFundMovements\\CreateForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "session": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI13",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI13-cash-handovers-cutover-20261204.md"
+    },
+    {
+      "uri": "/crm/cash-sources",
+      "name": "crm.cash-sources.index",
+      "kind": "screen",
+      "action": "App\\Livewire\\CashSessions\\Sources",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI13",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI13-cash-handovers-cutover-20261204.md"
+    },
+    {
+      "uri": "/crm/costs/pending",
+      "name": "crm.costs.pending",
+      "kind": "screen",
+      "action": "App\\Livewire\\Reports\\LotCosts",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI07",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI07-purchasing-pricing-20261204.md"
+    },
+    {
+      "uri": "/crm/customer-accounts",
+      "name": "crm.customer-accounts.index",
+      "kind": "screen",
+      "action": "App\\Livewire\\OpeningReceivables\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI11",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI11-receivables-collections-20261204.md"
+    },
+    {
+      "uri": "/crm/customer-accounts/{account}",
+      "name": "crm.customer-accounts.show",
+      "kind": "screen",
+      "action": "App\\Livewire\\OpeningReceivables\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "account": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI11",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI11-receivables-collections-20261204.md"
+    },
+    {
+      "uri": "/crm/customers",
+      "name": "crm.customers.index",
+      "kind": "screen",
+      "action": "App\\Livewire\\Catalog\\Customers\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI05",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI05-catalog-identity-20261204.md"
+    },
+    {
+      "uri": "/crm/customers/create",
+      "name": "crm.customers.create",
+      "kind": "screen",
+      "action": "App\\Livewire\\Catalog\\Customers\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI05",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI05-catalog-identity-20261204.md"
+    },
+    {
+      "uri": "/crm/customers/{id}",
+      "name": "crm.customers.show",
+      "kind": "screen",
+      "action": "App\\Livewire\\Catalog\\Customers\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "id": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI05",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI05-catalog-identity-20261204.md"
+    },
+    {
+      "uri": "/crm/customers/{id}/edit",
+      "name": "crm.customers.edit",
+      "kind": "screen",
+      "action": "App\\Livewire\\Catalog\\Customers\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "id": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI05",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI05-catalog-identity-20261204.md"
+    },
+    {
+      "uri": "/crm/dashboard",
+      "name": "dashboard",
+      "kind": "screen",
+      "action": "\\Illuminate\\Routing\\ViewController",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI04",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI04-dashboard-reports-20261204.md"
+    },
+    {
+      "uri": "/crm/debt-collections/create",
+      "name": "crm.debt-collections.create",
+      "kind": "screen",
+      "action": "App\\Livewire\\DebtCollections\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI11",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI11-receivables-collections-20261204.md"
+    },
+    {
+      "uri": "/crm/goods-receipts",
+      "name": "crm.goods-receipts.index",
+      "kind": "screen",
+      "action": "App\\Livewire\\Purchasing\\ReceiptsIndex",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI07",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI07-purchasing-pricing-20261204.md"
+    },
+    {
+      "uri": "/crm/goods-receipts/{receipt}",
+      "name": "crm.goods-receipts.show",
+      "kind": "screen",
+      "action": "App\\Livewire\\Purchasing\\ReceiptShow",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "receipt": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI07",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI07-purchasing-pricing-20261204.md"
+    },
+    {
+      "uri": "/crm/lot-costs",
+      "name": "crm.lot-costs.index",
+      "kind": "screen",
+      "action": "App\\Livewire\\Reports\\LotCosts",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI07",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI07-purchasing-pricing-20261204.md"
+    },
+    {
+      "uri": "/crm/lot-costs/{lot}",
+      "name": "crm.lot-costs.show",
+      "kind": "screen",
+      "action": "App\\Livewire\\Reports\\LotCostHistory",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "lot": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI07",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI07-purchasing-pricing-20261204.md"
+    },
+    {
+      "uri": "/crm/lots/{lot}",
+      "name": "crm.lots.show",
+      "kind": "screen",
+      "action": "App\\Livewire\\Inventory\\LotShow",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "lot": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI06",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI06-inventory-20261204.md"
+    },
+    {
+      "uri": "/crm/lots/{lot}/cost-history",
+      "name": "crm.costs.history",
+      "kind": "screen",
+      "action": "App\\Livewire\\Reports\\LotCostHistory",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "lot": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI07",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI07-purchasing-pricing-20261204.md"
+    },
+    {
+      "uri": "/crm/notification-preferences",
+      "name": "crm.notification-preferences",
+      "kind": "screen",
+      "action": "App\\Livewire\\Notifications\\Preferences",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI14",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI14-inbox-account-auth-20261204.md"
+    },
+    {
+      "uri": "/crm/notifications",
+      "name": "crm.notifications.index",
+      "kind": "screen",
+      "action": "App\\Livewire\\Notifications\\Inbox",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI14",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI14-inbox-account-auth-20261204.md"
+    },
+    {
+      "uri": "/crm/notifications/{notification}",
+      "name": "crm.notifications.show",
+      "kind": "screen",
+      "action": "App\\Livewire\\Notifications\\Detail",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI14",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI14-inbox-account-auth-20261204.md"
+    },
+    {
+      "uri": "/crm/opening-balances",
+      "name": "crm.opening.index",
+      "kind": "screen",
+      "action": "App\\Livewire\\Inventory\\Opening\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI06",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI06-inventory-20261204.md"
+    },
+    {
+      "uri": "/crm/opening-balances/create",
+      "name": "crm.opening.create",
+      "kind": "screen",
+      "action": "App\\Livewire\\Inventory\\Opening\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI06",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI06-inventory-20261204.md"
+    },
+    {
+      "uri": "/crm/opening-balances/{opening}",
+      "name": "crm.opening.show",
+      "kind": "screen",
+      "action": "App\\Livewire\\Inventory\\Opening\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "opening": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI06",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI06-inventory-20261204.md"
+    },
+    {
+      "uri": "/crm/opening-balances/{opening}/edit",
+      "name": "crm.opening.edit",
+      "kind": "screen",
+      "action": "App\\Livewire\\Inventory\\Opening\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "opening": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI06",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI06-inventory-20261204.md"
+    },
+    {
+      "uri": "/crm/opening-receivables",
+      "name": "crm.opening-receivables.index",
+      "kind": "screen",
+      "action": "App\\Livewire\\OpeningReceivables\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI11",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI11-receivables-collections-20261204.md"
+    },
+    {
+      "uri": "/crm/opening-receivables/{customer}",
+      "name": "crm.opening-receivables.form",
+      "kind": "screen",
+      "action": "App\\Livewire\\OpeningReceivables\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "customer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI11",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI11-receivables-collections-20261204.md"
+    },
+    {
+      "uri": "/crm/payment-receipts",
+      "name": "crm.payment-receipts.index",
+      "kind": "screen",
+      "action": "App\\Livewire\\PaymentReceipts\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI11",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI11-receivables-collections-20261204.md"
+    },
+    {
+      "uri": "/crm/payment-receipts/{receipt}",
+      "name": "crm.payment-receipts.show",
+      "kind": "screen",
+      "action": "App\\Livewire\\PaymentReceipts\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "receipt": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI11",
+      "pilot_in_UI03": true,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI11-receivables-collections-20261204.md"
+    },
+    {
+      "uri": "/crm/payment-receipts/{receipt}/corrections/create",
+      "name": "crm.settlement-corrections.create",
+      "kind": "screen",
+      "action": "App\\Livewire\\SettlementCorrections\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "receipt": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI11",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI11-receivables-collections-20261204.md"
+    },
+    {
+      "uri": "/crm/periods",
+      "name": "crm.periods.index",
+      "kind": "screen",
+      "action": "App\\Livewire\\Shifts\\Periods\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI10",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI10-periods-shifts-20261204.md"
+    },
+    {
+      "uri": "/crm/periods/{period}",
+      "name": "crm.periods.show",
+      "kind": "screen",
+      "action": "App\\Livewire\\Shifts\\Periods\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "period": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI10",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI10-periods-shifts-20261204.md"
+    },
+    {
+      "uri": "/crm/products",
+      "name": "crm.products.index",
+      "kind": "screen",
+      "action": "App\\Livewire\\Catalog\\Products\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI05",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI05-catalog-identity-20261204.md"
+    },
+    {
+      "uri": "/crm/products/create",
+      "name": "crm.products.create",
+      "kind": "screen",
+      "action": "App\\Livewire\\Catalog\\Products\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI05",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI05-catalog-identity-20261204.md"
+    },
+    {
+      "uri": "/crm/products/{id}",
+      "name": "crm.products.show",
+      "kind": "screen",
+      "action": "App\\Livewire\\Catalog\\Products\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "id": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI05",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI05-catalog-identity-20261204.md"
+    },
+    {
+      "uri": "/crm/products/{id}/edit",
+      "name": "crm.products.edit",
+      "kind": "screen",
+      "action": "App\\Livewire\\Catalog\\Products\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "id": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI05",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI05-catalog-identity-20261204.md"
+    },
+    {
+      "uri": "/crm/purchase-plans",
+      "name": "crm.purchase-plans.index",
+      "kind": "screen",
+      "action": "App\\Livewire\\Purchasing\\Plans\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI07",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI07-purchasing-pricing-20261204.md"
+    },
+    {
+      "uri": "/crm/purchase-plans/create",
+      "name": "crm.purchase-plans.create",
+      "kind": "screen",
+      "action": "App\\Livewire\\Purchasing\\Plans\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI07",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI07-purchasing-pricing-20261204.md"
+    },
+    {
+      "uri": "/crm/purchase-plans/{plan}",
+      "name": "crm.purchase-plans.show",
+      "kind": "screen",
+      "action": "App\\Livewire\\Purchasing\\Plans\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "plan": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI07",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI07-purchasing-pricing-20261204.md"
+    },
+    {
+      "uri": "/crm/purchase-plans/{plan}/edit",
+      "name": "crm.purchase-plans.edit",
+      "kind": "screen",
+      "action": "App\\Livewire\\Purchasing\\Plans\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "plan": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI07",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI07-purchasing-pricing-20261204.md"
+    },
+    {
+      "uri": "/crm/purchase-plans/{plan}/receive",
+      "name": "crm.purchase-plans.receive",
+      "kind": "screen",
+      "action": "App\\Livewire\\Purchasing\\ReceiveForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "plan": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI07",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI07-purchasing-pricing-20261204.md"
+    },
+    {
+      "uri": "/crm/reasons",
+      "name": "crm.reasons.index",
+      "kind": "screen",
+      "action": "App\\Livewire\\Catalog\\Reasons\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI05",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI05-catalog-identity-20261204.md"
+    },
+    {
+      "uri": "/crm/reasons/create",
+      "name": "crm.reasons.create",
+      "kind": "screen",
+      "action": "App\\Livewire\\Catalog\\Reasons\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI05",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI05-catalog-identity-20261204.md"
+    },
+    {
+      "uri": "/crm/reasons/{id}",
+      "name": "crm.reasons.show",
+      "kind": "screen",
+      "action": "App\\Livewire\\Catalog\\Reasons\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "id": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI05",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI05-catalog-identity-20261204.md"
+    },
+    {
+      "uri": "/crm/reasons/{id}/edit",
+      "name": "crm.reasons.edit",
+      "kind": "screen",
+      "action": "App\\Livewire\\Catalog\\Reasons\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "id": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI05",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI05-catalog-identity-20261204.md"
+    },
+    {
+      "uri": "/crm/receipt-images/{attachment}",
+      "name": "crm.receipt-images.show",
+      "kind": "resource",
+      "action": "App\\Http\\Controllers\\Api\\V1\\Purchasing\\ReceiptImagesController@show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "attachment": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI07",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI07-purchasing-pricing-20261204.md"
+    },
+    {
+      "uri": "/crm/receivable-cutovers",
+      "name": "crm.cutovers.index",
+      "kind": "screen",
+      "action": "App\\Livewire\\Cutovers\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI13",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI13-cash-handovers-cutover-20261204.md"
+    },
+    {
+      "uri": "/crm/receivable-cutovers/prepare",
+      "name": "crm.cutovers.prepare",
+      "kind": "screen",
+      "action": "App\\Livewire\\Cutovers\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI13",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI13-cash-handovers-cutover-20261204.md"
+    },
+    {
+      "uri": "/crm/receivable-cutovers/{batch}",
+      "name": "crm.cutovers.show",
+      "kind": "screen",
+      "action": "App\\Livewire\\Cutovers\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "batch": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI13",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI13-cash-handovers-cutover-20261204.md"
+    },
+    {
+      "uri": "/crm/receivable-cutovers/{batch}/{decision}",
+      "name": "crm.cutovers.form",
+      "kind": "screen",
+      "action": "App\\Livewire\\Cutovers\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "batch": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+        "decision": "freeze|activate"
+      },
+      "owner_phase": "UI13",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI13-cash-handovers-cutover-20261204.md"
+    },
+    {
+      "uri": "/crm/refund-obligations",
+      "name": "crm.refund-obligations.index",
+      "kind": "screen",
+      "action": "App\\Livewire\\RefundObligations\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI12",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI12-returns-refunds-20261204.md"
+    },
+    {
+      "uri": "/crm/refund-obligations/{obligation}",
+      "name": "crm.refund-obligations.show",
+      "kind": "screen",
+      "action": "App\\Livewire\\RefundObligations\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "obligation": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI12",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI12-returns-refunds-20261204.md"
+    },
+    {
+      "uri": "/crm/refund-obligations/{obligation}/payout-intents/create",
+      "name": "crm.refund-obligations.intent",
+      "kind": "screen",
+      "action": "App\\Livewire\\RefundPayouts\\IntentForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "obligation": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI12",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI12-returns-refunds-20261204.md"
+    },
+    {
+      "uri": "/crm/refund-payouts/{intent}",
+      "name": "crm.refund-payouts.show",
+      "kind": "screen",
+      "action": "App\\Livewire\\RefundPayouts\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "intent": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI12",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI12-returns-refunds-20261204.md"
+    },
+    {
+      "uri": "/crm/refund-payouts/{intent}/{decision}",
+      "name": "crm.refund-payouts.decision",
+      "kind": "screen",
+      "action": "App\\Livewire\\RefundPayouts\\ConfirmationForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "intent": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+        "decision": "confirm|cancel"
+      },
+      "owner_phase": "UI12",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI12-returns-refunds-20261204.md"
+    },
+    {
+      "uri": "/crm/report-exports/{export}",
+      "name": "crm.reports.exports.download",
+      "kind": "resource",
+      "action": "App\\Http\\Controllers\\Api\\V1\\Reports\\ReportsController@download",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "export": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI04",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI04-dashboard-reports-20261204.md"
+    },
+    {
+      "uri": "/crm/reports/payments/exports/{export}",
+      "name": "crm.reports.payments.exports.download",
+      "kind": "resource",
+      "action": "App\\Http\\Controllers\\Api\\V1\\Reports\\FinancialReportsController@download",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "export": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI15",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI15-financial-reports-audit-20261204.md"
+    },
+    {
+      "uri": "/crm/reports/payments/{kind}",
+      "name": "crm.reports.payments.show",
+      "kind": "screen",
+      "action": "App\\Livewire\\Reports\\Payments\\ReportPage",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "kind": "revenue|collections|receivables|refunds|cash|handovers"
+      },
+      "owner_phase": "UI15",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI15-financial-reports-audit-20261204.md"
+    },
+    {
+      "uri": "/crm/reports/{kind}",
+      "name": "crm.reports.show",
+      "kind": "screen",
+      "action": "App\\Livewire\\Reports\\ReportPage",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "kind": "dashboard|sales|stock|costs|waste|transfers"
+      },
+      "owner_phase": "UI04",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI04-dashboard-reports-20261204.md"
+    },
+    {
+      "uri": "/crm/return-financial-resolutions",
+      "name": "crm.return-financial-resolutions.index",
+      "kind": "screen",
+      "action": "App\\Livewire\\ReturnFinancialResolutions\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI12",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI12-returns-refunds-20261204.md"
+    },
+    {
+      "uri": "/crm/return-financial-resolutions/{resolution}",
+      "name": "crm.return-financial-resolutions.show",
+      "kind": "screen",
+      "action": "App\\Livewire\\ReturnFinancialResolutions\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "resolution": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI12",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI12-returns-refunds-20261204.md"
+    },
+    {
+      "uri": "/crm/return-financial-resolutions/{resolution}/approve",
+      "name": "crm.return-financial-resolutions.approve",
+      "kind": "screen",
+      "action": "App\\Livewire\\ReturnFinancialResolutions\\ReviewForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "resolution": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI12",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI12-returns-refunds-20261204.md"
+    },
+    {
+      "uri": "/crm/returns",
+      "name": "crm.returns.index",
+      "kind": "screen",
+      "action": "App\\Livewire\\Returns\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI08",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI08-sales-returns-20261204.md"
+    },
+    {
+      "uri": "/crm/returns/{return}",
+      "name": "crm.returns.show",
+      "kind": "screen",
+      "action": "App\\Livewire\\Returns\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "return": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI08",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI08-sales-returns-20261204.md"
+    },
+    {
+      "uri": "/crm/roles",
+      "name": "crm.roles.index",
+      "kind": "screen",
+      "action": "App\\Livewire\\Identity\\Roles",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI05",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI05-catalog-identity-20261204.md"
+    },
+    {
+      "uri": "/crm/sale-corrections",
+      "name": "crm.sale-corrections.index",
+      "kind": "screen",
+      "action": "App\\Livewire\\Sales\\Corrections\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI08",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI08-sales-returns-20261204.md"
+    },
+    {
+      "uri": "/crm/sale-corrections/{correction}",
+      "name": "crm.sale-corrections.show",
+      "kind": "screen",
+      "action": "App\\Livewire\\Sales\\Corrections\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "correction": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI08",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI08-sales-returns-20261204.md"
+    },
+    {
+      "uri": "/crm/sale-corrections/{source}/financial-resolution/create",
+      "name": "crm.return-financial-resolutions.void-register",
+      "kind": "screen",
+      "action": "App\\Livewire\\ReturnFinancialResolutions\\RegistrationForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "source": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI12",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI12-returns-refunds-20261204.md"
+    },
+    {
+      "uri": "/crm/sale-return-images/{attachment}",
+      "name": "crm.sale-return-images.show",
+      "kind": "resource",
+      "action": "App\\Http\\Controllers\\Api\\V1\\Sales\\SaleReturnImagesController@show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "attachment": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI08",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI08-sales-returns-20261204.md"
+    },
+    {
+      "uri": "/crm/sale-returns/{source}/financial-resolution/create",
+      "name": "crm.return-financial-resolutions.return-register",
+      "kind": "screen",
+      "action": "App\\Livewire\\ReturnFinancialResolutions\\RegistrationForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "source": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI12",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI12-returns-refunds-20261204.md"
+    },
+    {
+      "uri": "/crm/sales",
+      "name": "crm.sales.index",
+      "kind": "screen",
+      "action": "App\\Livewire\\Sales\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI08",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI08-sales-returns-20261204.md"
+    },
+    {
+      "uri": "/crm/sales/create",
+      "name": "crm.sales.create",
+      "kind": "screen",
+      "action": "App\\Livewire\\Sales\\Create",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI08",
+      "pilot_in_UI03": true,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI08-sales-returns-20261204.md"
+    },
+    {
+      "uri": "/crm/sales/{sale}",
+      "name": "crm.sales.show",
+      "kind": "screen",
+      "action": "App\\Livewire\\Sales\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "sale": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI08",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI08-sales-returns-20261204.md"
+    },
+    {
+      "uri": "/crm/sales/{sale}/price-correction",
+      "name": "crm.sales.price-correction",
+      "kind": "screen",
+      "action": "App\\Livewire\\Sales\\PriceCorrectionForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "sale": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI08",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI08-sales-returns-20261204.md"
+    },
+    {
+      "uri": "/crm/sales/{sale}/return",
+      "name": "crm.sales.return",
+      "kind": "screen",
+      "action": "App\\Livewire\\Returns\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "sale": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI08",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI08-sales-returns-20261204.md"
+    },
+    {
+      "uri": "/crm/sales/{sale}/void",
+      "name": "crm.sales.void",
+      "kind": "screen",
+      "action": "App\\Livewire\\Sales\\VoidForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "sale": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI08",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI08-sales-returns-20261204.md"
+    },
+    {
+      "uri": "/crm/settlement-corrections",
+      "name": "crm.settlement-corrections.index",
+      "kind": "screen",
+      "action": "App\\Livewire\\SettlementCorrections\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI11",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI11-receivables-collections-20261204.md"
+    },
+    {
+      "uri": "/crm/settlement-corrections/{correction}",
+      "name": "crm.settlement-corrections.show",
+      "kind": "screen",
+      "action": "App\\Livewire\\SettlementCorrections\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "correction": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI11",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI11-receivables-collections-20261204.md"
+    },
+    {
+      "uri": "/crm/settlement-corrections/{correction}/{decision}",
+      "name": "crm.settlement-corrections.decision",
+      "kind": "screen",
+      "action": "App\\Livewire\\SettlementCorrections\\DecisionForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "correction": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+        "decision": "approve|reject"
+      },
+      "owner_phase": "UI11",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI11-receivables-collections-20261204.md"
+    },
+    {
+      "uri": "/crm/shifts",
+      "name": "crm.shifts.index",
+      "kind": "screen",
+      "action": "App\\Livewire\\Shifts\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI10",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI10-periods-shifts-20261204.md"
+    },
+    {
+      "uri": "/crm/shifts/{shift}",
+      "name": "crm.shifts.show",
+      "kind": "screen",
+      "action": "App\\Livewire\\Shifts\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "shift": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI10",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI10-periods-shifts-20261204.md"
+    },
+    {
+      "uri": "/crm/shifts/{shift}/cash-count",
+      "name": "crm.shifts.cash-count",
+      "kind": "screen",
+      "action": "App\\Livewire\\CashCounts\\Shift",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "shift": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI13",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI13-cash-handovers-cutover-20261204.md"
+    },
+    {
+      "uri": "/crm/shifts/{shift}/close-report",
+      "name": "crm.shifts.close-report",
+      "kind": "screen",
+      "action": "App\\Livewire\\Shifts\\CloseReport",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "shift": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI13",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI13-cash-handovers-cutover-20261204.md"
+    },
+    {
+      "uri": "/crm/sites",
+      "name": "crm.sites.index",
+      "kind": "screen",
+      "action": "App\\Livewire\\Identity\\Sites",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI05",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI05-catalog-identity-20261204.md"
+    },
+    {
+      "uri": "/crm/stock",
+      "name": "crm.stock.index",
+      "kind": "screen",
+      "action": "App\\Livewire\\Inventory\\Stock\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI06",
+      "pilot_in_UI03": true,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI06-inventory-20261204.md"
+    },
+    {
+      "uri": "/crm/stock-condition-images/{attachment}",
+      "name": "crm.stock-condition-images.show",
+      "kind": "resource",
+      "action": "App\\Http\\Controllers\\Api\\V1\\Inventory\\InventoryImagesController@show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "attachment": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI06",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI06-inventory-20261204.md"
+    },
+    {
+      "uri": "/crm/stock-count-images/{attachment}",
+      "name": "crm.stock-count-images.show",
+      "kind": "resource",
+      "action": "App\\Http\\Controllers\\Api\\V1\\Inventory\\InventoryImagesController@show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "attachment": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI06",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI06-inventory-20261204.md"
+    },
+    {
+      "uri": "/crm/stock-counts",
+      "name": "crm.stock-counts.index",
+      "kind": "screen",
+      "action": "App\\Livewire\\Inventory\\Counts\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI06",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI06-inventory-20261204.md"
+    },
+    {
+      "uri": "/crm/stock-counts/{count}",
+      "name": "crm.stock-counts.show",
+      "kind": "screen",
+      "action": "App\\Livewire\\Inventory\\Counts\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "count": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI06",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI06-inventory-20261204.md"
+    },
+    {
+      "uri": "/crm/stock/condition-changes",
+      "name": "crm.condition-changes.index",
+      "kind": "screen",
+      "action": "App\\Livewire\\Inventory\\ConditionChanges\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI06",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI06-inventory-20261204.md"
+    },
+    {
+      "uri": "/crm/stock/condition-changes/create",
+      "name": "crm.condition-changes.create",
+      "kind": "screen",
+      "action": "App\\Livewire\\Inventory\\ConditionChanges\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI06",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI06-inventory-20261204.md"
+    },
+    {
+      "uri": "/crm/stock/condition-changes/{document}",
+      "name": "crm.condition-changes.show",
+      "kind": "screen",
+      "action": "App\\Livewire\\Inventory\\ConditionChanges\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "document": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI06",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI06-inventory-20261204.md"
+    },
+    {
+      "uri": "/crm/stock/market",
+      "name": "crm.stock.market",
+      "kind": "screen",
+      "action": "App\\Livewire\\Inventory\\Stock\\Market",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI06",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI06-inventory-20261204.md"
+    },
+    {
+      "uri": "/crm/suppliers",
+      "name": "crm.suppliers.index",
+      "kind": "screen",
+      "action": "App\\Livewire\\Catalog\\Suppliers\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI05",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI05-catalog-identity-20261204.md"
+    },
+    {
+      "uri": "/crm/suppliers/create",
+      "name": "crm.suppliers.create",
+      "kind": "screen",
+      "action": "App\\Livewire\\Catalog\\Suppliers\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI05",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI05-catalog-identity-20261204.md"
+    },
+    {
+      "uri": "/crm/suppliers/{id}",
+      "name": "crm.suppliers.show",
+      "kind": "screen",
+      "action": "App\\Livewire\\Catalog\\Suppliers\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "id": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI05",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI05-catalog-identity-20261204.md"
+    },
+    {
+      "uri": "/crm/suppliers/{id}/edit",
+      "name": "crm.suppliers.edit",
+      "kind": "screen",
+      "action": "App\\Livewire\\Catalog\\Suppliers\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "id": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI05",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI05-catalog-identity-20261204.md"
+    },
+    {
+      "uri": "/crm/transfer-discrepancies",
+      "name": "crm.transfer-discrepancies.index",
+      "kind": "screen",
+      "action": "App\\Livewire\\Transfers\\Discrepancies\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI09",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI09-transfers-20261204.md"
+    },
+    {
+      "uri": "/crm/transfer-discrepancies/{discrepancy}",
+      "name": "crm.transfer-discrepancies.show",
+      "kind": "screen",
+      "action": "App\\Livewire\\Transfers\\Discrepancies\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "discrepancy": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI09",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI09-transfers-20261204.md"
+    },
+    {
+      "uri": "/crm/transfers",
+      "name": "crm.transfers.index",
+      "kind": "screen",
+      "action": "App\\Livewire\\Transfers\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI09",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI09-transfers-20261204.md"
+    },
+    {
+      "uri": "/crm/transfers/create",
+      "name": "crm.transfers.create",
+      "kind": "screen",
+      "action": "App\\Livewire\\Transfers\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI09",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI09-transfers-20261204.md"
+    },
+    {
+      "uri": "/crm/transfers/{transfer}",
+      "name": "crm.transfers.show",
+      "kind": "screen",
+      "action": "App\\Livewire\\Transfers\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI09",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI09-transfers-20261204.md"
+    },
+    {
+      "uri": "/crm/transfers/{transfer}/compensations/create",
+      "name": "crm.transfers.compensations.create",
+      "kind": "screen",
+      "action": "App\\Livewire\\TransferResolutions\\Compensations\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI09",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI09-transfers-20261204.md"
+    },
+    {
+      "uri": "/crm/transfers/{transfer}/compensations/{compensation}",
+      "name": "crm.transfers.compensations.show",
+      "kind": "screen",
+      "action": "App\\Livewire\\TransferResolutions\\Compensations\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+        "compensation": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI09",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI09-transfers-20261204.md"
+    },
+    {
+      "uri": "/crm/transfers/{transfer}/compensations/{compensation}/apply",
+      "name": "crm.transfers.compensations.apply",
+      "kind": "screen",
+      "action": "App\\Livewire\\TransferResolutions\\Compensations\\ApplyForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+        "compensation": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI09",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI09-transfers-20261204.md"
+    },
+    {
+      "uri": "/crm/transfers/{transfer}/compensations/{compensation}/cancel",
+      "name": "crm.transfers.compensations.cancel",
+      "kind": "screen",
+      "action": "App\\Livewire\\TransferResolutions\\Compensations\\CancelForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+        "compensation": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI09",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI09-transfers-20261204.md"
+    },
+    {
+      "uri": "/crm/transfers/{transfer}/compensations/{compensation}/confirm",
+      "name": "crm.transfers.compensations.confirm",
+      "kind": "screen",
+      "action": "App\\Livewire\\TransferResolutions\\Compensations\\ConfirmForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+        "compensation": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI09",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI09-transfers-20261204.md"
+    },
+    {
+      "uri": "/crm/transfers/{transfer}/compensations/{compensation}/postings/{posting}",
+      "name": "crm.transfers.compensations.posting",
+      "kind": "screen",
+      "action": "App\\Livewire\\TransferResolutions\\Compensations\\PostingShow",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+        "compensation": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+        "posting": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI09",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI09-transfers-20261204.md"
+    },
+    {
+      "uri": "/crm/transfers/{transfer}/dispatch",
+      "name": "crm.transfers.dispatch",
+      "kind": "screen",
+      "action": "App\\Livewire\\Transfers\\DispatchForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI09",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI09-transfers-20261204.md"
+    },
+    {
+      "uri": "/crm/transfers/{transfer}/edit",
+      "name": "crm.transfers.edit",
+      "kind": "screen",
+      "action": "App\\Livewire\\Transfers\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI09",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI09-transfers-20261204.md"
+    },
+    {
+      "uri": "/crm/transfers/{transfer}/inspection",
+      "name": "crm.transfers.inspection",
+      "kind": "screen",
+      "action": "App\\Livewire\\Transfers\\InspectionForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI09",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI09-transfers-20261204.md"
+    },
+    {
+      "uri": "/crm/transfers/{transfer}/receive",
+      "name": "crm.transfers.receive",
+      "kind": "screen",
+      "action": "App\\Livewire\\Transfers\\ReceiveForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI09",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI09-transfers-20261204.md"
+    },
+    {
+      "uri": "/crm/transfers/{transfer}/return",
+      "name": "crm.transfers.returns.create",
+      "kind": "screen",
+      "action": "App\\Livewire\\TransferResolutions\\ReturnForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI09",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI09-transfers-20261204.md"
+    },
+    {
+      "uri": "/crm/transfers/{transfer}/returns/{resolution}",
+      "name": "crm.transfers.returns.show",
+      "kind": "screen",
+      "action": "App\\Livewire\\TransferResolutions\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+        "resolution": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI09",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI09-transfers-20261204.md"
+    },
+    {
+      "uri": "/crm/transfers/{transfer}/returns/{resolution}/close-remainder",
+      "name": "crm.transfers.returns.close",
+      "kind": "screen",
+      "action": "App\\Livewire\\TransferResolutions\\CloseForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+        "resolution": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI09",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI09-transfers-20261204.md"
+    },
+    {
+      "uri": "/crm/transfers/{transfer}/returns/{resolution}/confirm-remainder",
+      "name": "crm.transfers.returns.confirm",
+      "kind": "screen",
+      "action": "App\\Livewire\\TransferResolutions\\ConfirmForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+        "resolution": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI09",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI09-transfers-20261204.md"
+    },
+    {
+      "uri": "/crm/transfers/{transfer}/returns/{resolution}/receive",
+      "name": "crm.transfers.returns.receive",
+      "kind": "screen",
+      "action": "App\\Livewire\\TransferResolutions\\ReceiveForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}",
+        "resolution": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI09",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI09-transfers-20261204.md"
+    },
+    {
+      "uri": "/crm/transfers/{transfer}/transit-waste",
+      "name": "crm.transfers.transit-waste",
+      "kind": "screen",
+      "action": "App\\Livewire\\Transfers\\TransitWasteForm",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "transfer": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI09",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI09-transfers-20261204.md"
+    },
+    {
+      "uri": "/crm/users",
+      "name": "crm.users.index",
+      "kind": "screen",
+      "action": "App\\Livewire\\Identity\\Users",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI05",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI05-catalog-identity-20261204.md"
+    },
+    {
+      "uri": "/crm/waste",
+      "name": "crm.waste.index",
+      "kind": "screen",
+      "action": "App\\Livewire\\Inventory\\Waste\\Index",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI06",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI06-inventory-20261204.md"
+    },
+    {
+      "uri": "/crm/waste-images/{attachment}",
+      "name": "crm.waste-images.show",
+      "kind": "resource",
+      "action": "App\\Http\\Controllers\\Api\\V1\\Inventory\\InventoryImagesController@show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "attachment": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI06",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI06-inventory-20261204.md"
+    },
+    {
+      "uri": "/crm/waste/create",
+      "name": "crm.waste.create",
+      "kind": "screen",
+      "action": "App\\Livewire\\Inventory\\Waste\\Form",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI06",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI06-inventory-20261204.md"
+    },
+    {
+      "uri": "/crm/waste/{document}",
+      "name": "crm.waste.show",
+      "kind": "screen",
+      "action": "App\\Livewire\\Inventory\\Waste\\Show",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": {
+        "document": "[\\da-fA-F]{8}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{4}-[\\da-fA-F]{12}"
+      },
+      "owner_phase": "UI06",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI06-inventory-20261204.md"
+    },
+    {
+      "uri": "/forgot-password",
+      "name": "password.request",
+      "kind": "screen",
+      "action": "Laravel\\Fortify\\Http\\Controllers\\PasswordResetLinkController@create",
+      "middleware": [
+        "web",
+        "guest:web"
+      ],
+      "constraints": [],
+      "owner_phase": "UI14",
+      "pilot_in_UI03": false,
+      "approved_reference": true,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI14-inbox-account-auth-20261204.md"
+    },
+    {
+      "uri": "/login",
+      "name": "login",
+      "kind": "screen",
+      "action": "Laravel\\Fortify\\Http\\Controllers\\AuthenticatedSessionController@create",
+      "middleware": [
+        "web",
+        "guest:web"
+      ],
+      "constraints": [],
+      "owner_phase": "UI14",
+      "pilot_in_UI03": false,
+      "approved_reference": true,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI14-inbox-account-auth-20261204.md"
+    },
+    {
+      "uri": "/reset-password/{token}",
+      "name": "password.reset",
+      "kind": "screen",
+      "action": "Laravel\\Fortify\\Http\\Controllers\\NewPasswordController@create",
+      "middleware": [
+        "web",
+        "guest:web"
+      ],
+      "constraints": [],
+      "owner_phase": "UI14",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI14-inbox-account-auth-20261204.md"
+    },
+    {
+      "uri": "/settings/appearance",
+      "name": "appearance.edit",
+      "kind": "screen",
+      "action": "Livewire\\Mechanisms\\HandleRouting\\LivewirePageController",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI14",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI14-inbox-account-auth-20261204.md"
+    },
+    {
+      "uri": "/settings/profile",
+      "name": "profile.edit",
+      "kind": "screen",
+      "action": "Livewire\\Mechanisms\\HandleRouting\\LivewirePageController",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active"
+      ],
+      "constraints": [],
+      "owner_phase": "UI14",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI14-inbox-account-auth-20261204.md"
+    },
+    {
+      "uri": "/settings/security",
+      "name": "security.edit",
+      "kind": "screen",
+      "action": "Livewire\\Mechanisms\\HandleRouting\\LivewirePageController",
+      "middleware": [
+        "web",
+        "auth",
+        "auth.session",
+        "active",
+        "password.confirm"
+      ],
+      "constraints": [],
+      "owner_phase": "UI14",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI14-inbox-account-auth-20261204.md"
+    },
+    {
+      "uri": "/user/confirm-password",
+      "name": "password.confirm",
+      "kind": "screen",
+      "action": "Laravel\\Fortify\\Http\\Controllers\\ConfirmablePasswordController@show",
+      "middleware": [
+        "web",
+        "auth:web"
+      ],
+      "constraints": [],
+      "owner_phase": "UI14",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI14-inbox-account-auth-20261204.md"
+    },
+    {
+      "uri": "/user/confirmed-password-status",
+      "name": "password.confirmation",
+      "kind": "json_endpoint",
+      "action": "Laravel\\Fortify\\Http\\Controllers\\ConfirmedPasswordStatusController@show",
+      "middleware": [
+        "web",
+        "auth:web"
+      ],
+      "constraints": [],
+      "owner_phase": "UI14",
+      "pilot_in_UI03": false,
+      "approved_reference": false,
+      "review_status": "retained_contract",
+      "module_evidence": "docs/evidence/UI14-inbox-account-auth-20261204.md"
+    }
+  ],
+  "views": [
+    {
+      "path": "backend/resources/views/components/app-logo-icon.blade.php",
+      "phase": "UI01-UI03",
+      "review_status": "reviewed_shared_component",
+      "baseline_classification": "shared_partial_or_layout",
+      "changed_since_baseline": false,
+      "sha256": "30bdc12c201a7670858bd2f15e79de6f8d5e4b018871742ae956cd747eaf5ab0",
+      "module_evidence": "docs/evidence/UI01-03-foundation-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/components/app-logo.blade.php",
+      "phase": "UI01-UI03",
+      "review_status": "reviewed_shared_component",
+      "baseline_classification": "shared_partial_or_layout",
+      "changed_since_baseline": false,
+      "sha256": "e3fb49873030b16d395a325ef860878abad7bff9c8a28a3fc9e371318eb0d7cd",
+      "module_evidence": "docs/evidence/UI01-03-foundation-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/components/auth-header.blade.php",
+      "phase": "UI01-UI03",
+      "review_status": "reviewed_shared_component",
+      "baseline_classification": "shared_partial_or_layout",
+      "changed_since_baseline": false,
+      "sha256": "3e4072c2167d8a5a198b8c00443e8c2bb0a7431093af8013c577dc639510ee25",
+      "module_evidence": "docs/evidence/UI01-03-foundation-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/components/auth-session-status.blade.php",
+      "phase": "UI01-UI03",
+      "review_status": "reviewed_shared_component",
+      "baseline_classification": "shared_partial_or_layout",
+      "changed_since_baseline": false,
+      "sha256": "45e46754dbe94278d484097de8ba418b478411b4be820f2fdcea996cdeb9e294",
+      "module_evidence": "docs/evidence/UI01-03-foundation-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/components/crm/charts/bars.blade.php",
+      "phase": "UI01-UI03",
+      "review_status": "reviewed_shared_component",
+      "baseline_classification": "shared_partial_or_layout",
+      "changed_since_baseline": true,
+      "sha256": "b26f656682fd394a19fbc206ee18298188329210fafe72a1bdd3c5ffec047869",
+      "module_evidence": "docs/evidence/UI01-03-foundation-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/components/crm/empty-state.blade.php",
+      "phase": "UI01",
+      "review_status": "reviewed_shared_component",
+      "baseline_classification": "new_shared_component",
+      "changed_since_baseline": true,
+      "sha256": "b0302400c3774cf8424824a76f0c7333d2226b2930340b74df9b1cbfe7f8b75d",
+      "module_evidence": "docs/evidence/UI01-03-foundation-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/components/crm/financial-command.blade.php",
+      "phase": "UI01-UI03",
+      "review_status": "reviewed_shared_component",
+      "baseline_classification": "shared_partial_or_layout",
+      "changed_since_baseline": true,
+      "sha256": "c95821bb138ca3a3f7c19ce4e42444860584303f4ec7facc39db36c2193831e0",
+      "module_evidence": "docs/evidence/UI01-03-foundation-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/components/crm/form-actions.blade.php",
+      "phase": "UI01",
+      "review_status": "reviewed_shared_component",
+      "baseline_classification": "new_shared_component",
+      "changed_since_baseline": true,
+      "sha256": "138563aae566dfe83d4c91307397e280c2863d3cbf9923eac89bc77711646a26",
+      "module_evidence": "docs/evidence/UI01-03-foundation-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/components/crm/money-input.blade.php",
+      "phase": "UI01-UI03",
+      "review_status": "reviewed_shared_component",
+      "baseline_classification": "shared_partial_or_layout",
+      "changed_since_baseline": false,
+      "sha256": "f4bf13eb775579084f958c90a11d4307a0209060ed42512739133ee149705a51",
+      "module_evidence": "docs/evidence/UI01-03-foundation-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/components/crm/navigation.blade.php",
+      "phase": "UI01-UI03",
+      "review_status": "reviewed_shared_component",
+      "baseline_classification": "shared_partial_or_layout",
+      "changed_since_baseline": true,
+      "sha256": "5bf48d9258b78a1c79b60b6b7623f401013eff896fcd8694b699fd3603f52a6a",
+      "module_evidence": "docs/evidence/UI01-03-foundation-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/components/crm/notice.blade.php",
+      "phase": "UI01",
+      "review_status": "reviewed_shared_component",
+      "baseline_classification": "new_shared_component",
+      "changed_since_baseline": true,
+      "sha256": "33f2dfabefe0f49250e45c406b95ba03036697db903ddc49c26cf6446eee20e1",
+      "module_evidence": "docs/evidence/UI01-03-foundation-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/components/crm/page-header.blade.php",
+      "phase": "UI01",
+      "review_status": "reviewed_shared_component",
+      "baseline_classification": "new_shared_component",
+      "changed_since_baseline": true,
+      "sha256": "2338d34badc7d6c0f76e8e9569a050ba216e61ce0d69fc9a947cbd40392ee127",
+      "module_evidence": "docs/evidence/UI01-03-foundation-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/components/crm/report-site-filter.blade.php",
+      "phase": "UI01-UI03",
+      "review_status": "reviewed_shared_component",
+      "baseline_classification": "shared_partial_or_layout",
+      "changed_since_baseline": false,
+      "sha256": "4726a3ed55f3b8cbc7da647bc90a2b9c1dff5bdcf352cf2a809074c2394df1b7",
+      "module_evidence": "docs/evidence/UI01-03-foundation-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/components/crm/section.blade.php",
+      "phase": "UI01",
+      "review_status": "reviewed_shared_component",
+      "baseline_classification": "new_shared_component",
+      "changed_since_baseline": true,
+      "sha256": "92f10742fe369bc77725e3879c5c0ea6b5c58ecadff168442e03041382744697",
+      "module_evidence": "docs/evidence/UI01-03-foundation-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/components/crm/site-filter.blade.php",
+      "phase": "UI01-UI03",
+      "review_status": "reviewed_shared_component",
+      "baseline_classification": "shared_partial_or_layout",
+      "changed_since_baseline": true,
+      "sha256": "1e7893745525ce89216ddee070824d1c7653280cbb4ea4d7150db6f7ba6f7c7c",
+      "module_evidence": "docs/evidence/UI01-03-foundation-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/components/crm/status-badge.blade.php",
+      "phase": "UI01",
+      "review_status": "reviewed_shared_component",
+      "baseline_classification": "new_shared_component",
+      "changed_since_baseline": true,
+      "sha256": "f31f7cb0de5fb1c9d5a36a8cc2d6ec0e1adf27b4363183183714e32b5d76c554",
+      "module_evidence": "docs/evidence/UI01-03-foundation-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/components/crm/table.blade.php",
+      "phase": "UI01",
+      "review_status": "reviewed_shared_component",
+      "baseline_classification": "new_shared_component",
+      "changed_since_baseline": true,
+      "sha256": "10f954bcbf24fafcf8f75cec4ab992c44ed444a023e2a4d8792a829467eb8deb",
+      "module_evidence": "docs/evidence/UI01-03-foundation-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/components/desktop-user-menu.blade.php",
+      "phase": "UI01-UI03",
+      "review_status": "reviewed_shared_component",
+      "baseline_classification": "shared_partial_or_layout",
+      "changed_since_baseline": false,
+      "sha256": "b36e20fedea7dd684178416f4da7ab499ab9c423da7bb2e7e3c5b38f8a822099",
+      "module_evidence": "docs/evidence/UI01-03-foundation-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/components/passkey-registration.blade.php",
+      "phase": "UI01-UI03",
+      "review_status": "reviewed_conditional_disabled",
+      "baseline_classification": "conditional_auth_feature",
+      "changed_since_baseline": false,
+      "sha256": "814555ea7259a0d7225752557ec67e69b00e640f66b4a6a48b2b91d53b29e55a",
+      "module_evidence": "docs/evidence/UI01-03-foundation-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/components/passkey-verify.blade.php",
+      "phase": "UI01-UI03",
+      "review_status": "reviewed_conditional_disabled",
+      "baseline_classification": "conditional_auth_feature",
+      "changed_since_baseline": true,
+      "sha256": "f21cb40f6f4793e93b7ab13afce109549324c7f6b2a7a215cc3bc51447e044db",
+      "module_evidence": "docs/evidence/UI01-03-foundation-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/components/placeholder-pattern.blade.php",
+      "phase": "UI01-UI03",
+      "review_status": "reviewed_shared_component",
+      "baseline_classification": "shared_partial_or_layout",
+      "changed_since_baseline": false,
+      "sha256": "711f4cc33c5e9558ac36bf7fd5bba51e6b1f7e17d50d4d9ee239f03b1124127a",
+      "module_evidence": "docs/evidence/UI01-03-foundation-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/dashboard.blade.php",
+      "phase": "UI04",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "b8f683947658750eb09866901e1bb57ea90a0dce8f619b0ed6e1771da5b9451c",
+      "module_evidence": "docs/evidence/UI04-dashboard-reports-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/errors/403.blade.php",
+      "phase": "UI14",
+      "review_status": "reviewed_asset_independent_error_fallback",
+      "baseline_classification": "exception_fallback",
+      "changed_since_baseline": false,
+      "sha256": "b0c22196418260d2ff0d183dd686a9589bb148c6194abae97090afd9379faeee",
+      "module_evidence": "docs/evidence/UI14-inbox-account-auth-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/errors/404.blade.php",
+      "phase": "UI14",
+      "review_status": "reviewed_asset_independent_error_fallback",
+      "baseline_classification": "exception_fallback",
+      "changed_since_baseline": false,
+      "sha256": "6ba56c99aa0b93a0bcb2e6db1168ccf00131a0df155455bc365c953e06d53581",
+      "module_evidence": "docs/evidence/UI14-inbox-account-auth-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/errors/500.blade.php",
+      "phase": "UI14",
+      "review_status": "reviewed_asset_independent_error_fallback",
+      "baseline_classification": "exception_fallback",
+      "changed_since_baseline": false,
+      "sha256": "9dfe0c5fb2fd85ed4cfc922b186f72abfe472cfd9d2ac2633e7c40c903078e8b",
+      "module_evidence": "docs/evidence/UI14-inbox-account-auth-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/errors/503.blade.php",
+      "phase": "UI14",
+      "review_status": "reviewed_asset_independent_error_fallback",
+      "baseline_classification": "exception_fallback",
+      "changed_since_baseline": false,
+      "sha256": "ffc1ab8ae0056bb868372a78df4090abbaae1820a225047567f4cc5af191d8af",
+      "module_evidence": "docs/evidence/UI14-inbox-account-auth-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/errors/layout.blade.php",
+      "phase": "UI14",
+      "review_status": "reviewed_asset_independent_error_fallback",
+      "baseline_classification": "exception_fallback",
+      "changed_since_baseline": false,
+      "sha256": "87ef0529167276395d3de6bf1d33b05b50c3124b6814ca643f6cf90b6eb784cf",
+      "module_evidence": "docs/evidence/UI14-inbox-account-auth-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/flux/icon/book-open-text.blade.php",
+      "phase": "UI01-UI03",
+      "review_status": "reviewed_shared_component",
+      "baseline_classification": "shared_partial_or_layout",
+      "changed_since_baseline": false,
+      "sha256": "72ca4ad75deb9c43fd3b969edbef8b795f16f5745b6c393b744b3159a1958401",
+      "module_evidence": "docs/evidence/UI01-03-foundation-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/flux/icon/chevrons-up-down.blade.php",
+      "phase": "UI01-UI03",
+      "review_status": "reviewed_shared_component",
+      "baseline_classification": "shared_partial_or_layout",
+      "changed_since_baseline": false,
+      "sha256": "3d5d35856b9cefca1a37f0af68cd26e1a8ff8a16ec438d0f8f46d8e30410b382",
+      "module_evidence": "docs/evidence/UI01-03-foundation-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/flux/icon/folder-git-2.blade.php",
+      "phase": "UI01-UI03",
+      "review_status": "reviewed_shared_component",
+      "baseline_classification": "shared_partial_or_layout",
+      "changed_since_baseline": false,
+      "sha256": "dd5ad1096f33fa36455d46c7b2348df034c7e7074d291b4e7d6094437411c109",
+      "module_evidence": "docs/evidence/UI01-03-foundation-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/flux/icon/layout-grid.blade.php",
+      "phase": "UI01-UI03",
+      "review_status": "reviewed_shared_component",
+      "baseline_classification": "shared_partial_or_layout",
+      "changed_since_baseline": false,
+      "sha256": "8e2e462d7f4aa6713d447c961d565e17148379160bac805c6d530e3ab45300ba",
+      "module_evidence": "docs/evidence/UI01-03-foundation-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/flux/navlist/group.blade.php",
+      "phase": "UI01-UI03",
+      "review_status": "reviewed_shared_component",
+      "baseline_classification": "shared_partial_or_layout",
+      "changed_since_baseline": false,
+      "sha256": "53153a006dafea43374779cab6ac12dadcb20589deaec49e1049024b418447b3",
+      "module_evidence": "docs/evidence/UI01-03-foundation-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/layouts/app.blade.php",
+      "phase": "UI01-UI03",
+      "review_status": "reviewed_shared_component",
+      "baseline_classification": "shared_partial_or_layout",
+      "changed_since_baseline": true,
+      "sha256": "9c3fe735d6183687e63c21cc922e43b74bc7caddb98658c2d5f20691ce5125d4",
+      "module_evidence": "docs/evidence/UI01-03-foundation-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/layouts/app/header.blade.php",
+      "phase": "UI01-UI03",
+      "review_status": "retained_alternate_layout",
+      "baseline_classification": "alternate_layout_keep_until_consumer_audit",
+      "changed_since_baseline": false,
+      "sha256": "725dcb7da8d99eedde1813ea1c0c942319ad2fea9d540e3731c67057be6cbc13",
+      "module_evidence": "docs/evidence/UI01-03-foundation-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/layouts/app/sidebar.blade.php",
+      "phase": "UI01-UI03",
+      "review_status": "reviewed_shared_component",
+      "baseline_classification": "shared_partial_or_layout",
+      "changed_since_baseline": true,
+      "sha256": "d158a9a00870d5ebbb20441bcc6bbd6c2e63fef8faf779c237b10c6b4bd92fab",
+      "module_evidence": "docs/evidence/UI01-03-foundation-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/layouts/auth.blade.php",
+      "phase": "UI01-UI03",
+      "review_status": "reviewed_shared_component",
+      "baseline_classification": "shared_partial_or_layout",
+      "changed_since_baseline": false,
+      "sha256": "7ea23d7ca9f927a789f2627dd8e4b5a5cf2fa4326af12ee51eb23d20f4e5faf5",
+      "module_evidence": "docs/evidence/UI01-03-foundation-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/layouts/auth/card.blade.php",
+      "phase": "UI01-UI03",
+      "review_status": "retained_alternate_layout",
+      "baseline_classification": "alternate_layout_keep_until_consumer_audit",
+      "changed_since_baseline": false,
+      "sha256": "ac41c9fe6327697f5a74befddf90b7f58f8b64ab4beea7995ac9ff7f3d3b765b",
+      "module_evidence": "docs/evidence/UI01-03-foundation-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/layouts/auth/market.blade.php",
+      "phase": "UI01-UI03",
+      "review_status": "reviewed_shared_component",
+      "baseline_classification": "shared_partial_or_layout",
+      "changed_since_baseline": false,
+      "sha256": "1376d8f6a59aa7a0f9a355085f7f85fbd08ca197b810efa34e3e393ba92d30dd",
+      "module_evidence": "docs/evidence/UI01-03-foundation-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/layouts/auth/simple.blade.php",
+      "phase": "UI01-UI03",
+      "review_status": "reviewed_shared_component",
+      "baseline_classification": "shared_partial_or_layout",
+      "changed_since_baseline": false,
+      "sha256": "533536e15eeec5ecdb6fd8f3acb72d9b9c29e59ed62c783930a51bfe1599f34e",
+      "module_evidence": "docs/evidence/UI01-03-foundation-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/layouts/auth/split.blade.php",
+      "phase": "UI01-UI03",
+      "review_status": "retained_alternate_layout",
+      "baseline_classification": "alternate_layout_keep_until_consumer_audit",
+      "changed_since_baseline": false,
+      "sha256": "6e60823b314d8025f87a2682ddcc0455811a4fa423e7255fcea2d82096595e6d",
+      "module_evidence": "docs/evidence/UI01-03-foundation-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/cash-counts/form.blade.php",
+      "phase": "UI13",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "7ca9172fe8a515a4f8cdde0656642d5a70ce74a3bcd6e3bb7afe8bda5226a103",
+      "module_evidence": "docs/evidence/UI13-cash-handovers-cutover-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/cash-counts/shift.blade.php",
+      "phase": "UI13",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "ffcf9eadd4a40c85360a69af458d65a297e231672f7348a3cd2515d95913356b",
+      "module_evidence": "docs/evidence/UI13-cash-handovers-cutover-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/cash-counts/show.blade.php",
+      "phase": "UI13",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "2078c0b6c2cb8f6217939870b928446a5bd61950357a2ab414e0a4c7b8a8725c",
+      "module_evidence": "docs/evidence/UI13-cash-handovers-cutover-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/cash-fund-movements/create-form.blade.php",
+      "phase": "UI13",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "ce79785b8c09522d3be6542fb4814ba62b7b17fc4067bbda05f3aa1dc58ce6e2",
+      "module_evidence": "docs/evidence/UI13-cash-handovers-cutover-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/cash-fund-movements/decision-form.blade.php",
+      "phase": "UI13",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "643448e42ab2471466fceb746e5cc559576e4fc692088dde3a8ebd91489d9026",
+      "module_evidence": "docs/evidence/UI13-cash-handovers-cutover-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/cash-fund-movements/show.blade.php",
+      "phase": "UI13",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "86ea9f4bd650ab52058ed7c9fc54a9b0aab3faeb3fbefa840ce30b62dcebc41f",
+      "module_evidence": "docs/evidence/UI13-cash-handovers-cutover-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/cash-handovers/form.blade.php",
+      "phase": "UI13",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "1e2aa6f3ea802fad19a36493a3dfcf5380403b96ffbd8735e8525d8f3e9c25fb",
+      "module_evidence": "docs/evidence/UI13-cash-handovers-cutover-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/cash-handovers/line-form.blade.php",
+      "phase": "UI13",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "d273bcbf713e23259d9a3cbfc53139fe3a0674ae9e366ee954a79b3052f55f74",
+      "module_evidence": "docs/evidence/UI13-cash-handovers-cutover-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/cash-handovers/show.blade.php",
+      "phase": "UI13",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "3a7a46a0478e714d419d685a519b8615b5a93ec4c7634ade0b3cea7b1438164d",
+      "module_evidence": "docs/evidence/UI13-cash-handovers-cutover-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/cash-sessions/index.blade.php",
+      "phase": "UI13",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "9bd13655c0ad47989b859354e5d8f7dfa84395ae43f54e4923f39798c182d3d2",
+      "module_evidence": "docs/evidence/UI13-cash-handovers-cutover-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/cash-sessions/show.blade.php",
+      "phase": "UI13",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "5abf37b26f558a3a480f4c31735252c534e57ff088f9c449f74b72e4a88448a8",
+      "module_evidence": "docs/evidence/UI13-cash-handovers-cutover-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/cash-sessions/sources.blade.php",
+      "phase": "UI13",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "1e6835a612deac77b8ae8bcea5796037c095a1fbfebdaaaacc7e0f8727713abd",
+      "module_evidence": "docs/evidence/UI13-cash-handovers-cutover-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/cash/actor.blade.php",
+      "phase": "UI13",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "734f281f27b0ceec9a3cd50bf01f63d3e737e0420986e1577a53f78a9f58551c",
+      "module_evidence": "docs/evidence/UI13-cash-handovers-cutover-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/cash/command-confirmation.blade.php",
+      "phase": "UI13",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "14aab9ff78f8a2983d9048cff82aa4545507e49669bee0b62c44c9ac2e177264",
+      "module_evidence": "docs/evidence/UI13-cash-handovers-cutover-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/cash/index.blade.php",
+      "phase": "UI13",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "6effb81b8a5422fd7ecc1d01be412c0424d0c47125f0a24925a30e7c190eef7c",
+      "module_evidence": "docs/evidence/UI13-cash-handovers-cutover-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/catalog/form.blade.php",
+      "phase": "UI05",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "6348c90164ac384e2ccba718b2acb8dea4280667d85b9da2a0562a993d3c6b92",
+      "module_evidence": "docs/evidence/UI05-catalog-identity-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/catalog/index.blade.php",
+      "phase": "UI05",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "303660724d7a90bd4dc1353de71f0ed3b7958d3034f855bd98af04cfcef38e96",
+      "module_evidence": "docs/evidence/UI05-catalog-identity-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/catalog/select-site.blade.php",
+      "phase": "UI16",
+      "review_status": "retained_unused_no_runtime_reference",
+      "baseline_classification": "unused_no_registered_view_route",
+      "changed_since_baseline": false,
+      "sha256": "b94dc8aaaf49b35792ac6c3f1caafe3a98b600b84a0d1a467896defa1f6b5e14",
+      "module_evidence": "docs/evidence/UI16-final-review-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/catalog/show.blade.php",
+      "phase": "UI05",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "9bfda64055dcb43e58fc947052036655d129847101a2aedc345dfb23c7542332",
+      "module_evidence": "docs/evidence/UI05-catalog-identity-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/catalog/site-filter.blade.php",
+      "phase": "UI05",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": false,
+      "sha256": "80fd31eb93a49541bcf0af0b9c168094a1fad8a26cb87a34bffd416c703f6298",
+      "module_evidence": "docs/evidence/UI05-catalog-identity-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/context/operating-context.blade.php",
+      "phase": "UI02",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "56cf1ab1cc62a61dfc5bea5f4c3f6745bb3a3dd53f6dc3113a80fe25a0ef5fd0",
+      "module_evidence": "docs/evidence/UI01-03-foundation-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/context/site-switcher.blade.php",
+      "phase": "UI02",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "c06f1ea20c1e38fb03545e477556dd21a2c98f4e416858e131377b90963c346a",
+      "module_evidence": "docs/evidence/UI01-03-foundation-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/cutovers/form.blade.php",
+      "phase": "UI13",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "423f5742670f8c056d3da60effb2b5ab157d1218e5b2a53cb89d56d3e231e63c",
+      "module_evidence": "docs/evidence/UI13-cash-handovers-cutover-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/cutovers/index.blade.php",
+      "phase": "UI13",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "3cede2e56e7d963d49aeec814d550edd9406b86950eff2999def3227ba982824",
+      "module_evidence": "docs/evidence/UI13-cash-handovers-cutover-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/cutovers/show.blade.php",
+      "phase": "UI13",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "699720cd2caf969a2c20a2593f63b32c423f0c870f24b49b4a621c3a0208d4a0",
+      "module_evidence": "docs/evidence/UI13-cash-handovers-cutover-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/debt-collections/form.blade.php",
+      "phase": "UI11",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "6bb6b5c13b26d774ddd0625fde0ac98de3a00c7e93cb6fa8b3e995d65ed80194",
+      "module_evidence": "docs/evidence/UI11-receivables-collections-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/identity/manage.blade.php",
+      "phase": "UI05",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "7edf490ed79526696fd7f5a174e954b592e62bdcd9ce113b293f51cd57e2722c",
+      "module_evidence": "docs/evidence/UI05-catalog-identity-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/inventory/counts/index.blade.php",
+      "phase": "UI06",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "c20b803056ec86cc0b0ad360001aed0b2ce83c97f1a5c399bf1ae3ca21171481",
+      "module_evidence": "docs/evidence/UI06-inventory-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/inventory/counts/show.blade.php",
+      "phase": "UI06",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "55111b8d86a6939bf6d3d0cae9988749a995cef203d79b087965b450a7e8a5b2",
+      "module_evidence": "docs/evidence/UI06-inventory-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/inventory/documents/form.blade.php",
+      "phase": "UI06",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "61b227787538c5c8e825ae78992afdc11df8a46ce1ab041131ec048a6b0f29d0",
+      "module_evidence": "docs/evidence/UI06-inventory-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/inventory/documents/index.blade.php",
+      "phase": "UI06",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "60c34d952135de1d6b3354bf9c85c385051986a722b0315e00c7ba9ef4651c6d",
+      "module_evidence": "docs/evidence/UI06-inventory-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/inventory/documents/show.blade.php",
+      "phase": "UI06",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "02506268d4946b9e8fd1b05c9caf87ee21f8a9f45d9713cc117aded85a5d3dae",
+      "module_evidence": "docs/evidence/UI06-inventory-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/inventory/lot-show.blade.php",
+      "phase": "UI06",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "3b165aa139f0d8fa0b4c64294fce03cf59de06c72b17bd3d6b138397db267357",
+      "module_evidence": "docs/evidence/UI06-inventory-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/inventory/opening/form.blade.php",
+      "phase": "UI06",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "52a73a4187d764406a86ac1b142f349f8e146e9f872167a0eaf95a8f3728576a",
+      "module_evidence": "docs/evidence/UI06-inventory-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/inventory/opening/index.blade.php",
+      "phase": "UI06",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "3df42e8fd1b7af42f37796cb95a943516e24a0ec8c6a021309f93a9099c9db66",
+      "module_evidence": "docs/evidence/UI06-inventory-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/inventory/opening/show.blade.php",
+      "phase": "UI06",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "6f273d0ea1d9561bc691e44509f5a1f6978a43c0feaffe15aa3030de572ab340",
+      "module_evidence": "docs/evidence/UI06-inventory-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/inventory/site-filter.blade.php",
+      "phase": "UI06",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": false,
+      "sha256": "360dabc5667c3d7a9925689219757e34fb4efd791dac9874e7a4bc1bc306a269",
+      "module_evidence": "docs/evidence/UI06-inventory-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/inventory/stock/index.blade.php",
+      "phase": "UI06",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "8a31190ac45a17eeb25f29ca8f70c3f872348d9402bfff3bdef5f3de6024f788",
+      "module_evidence": "docs/evidence/UI06-inventory-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/inventory/stock/market.blade.php",
+      "phase": "UI06",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "0786e20601d7be9df9a3482b936b3a6f55c34e19d4dba42825dfd8333716606e",
+      "module_evidence": "docs/evidence/UI06-inventory-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/notifications/detail.blade.php",
+      "phase": "UI14",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "02c6d05f1c40a1deb515bb88f861fd875469a10bb987a1640410439c443af7fb",
+      "module_evidence": "docs/evidence/UI14-inbox-account-auth-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/notifications/inbox.blade.php",
+      "phase": "UI14",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "f45c98d380ba747744281cde097eeb86059a63ff7518c7514dd437e343c7fcaa",
+      "module_evidence": "docs/evidence/UI14-inbox-account-auth-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/notifications/preferences.blade.php",
+      "phase": "UI14",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "f89c0240e7a1e6e280a61a5de76d2061a09b0b7849f478519a7193973a6aa15a",
+      "module_evidence": "docs/evidence/UI14-inbox-account-auth-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/opening-receivables/form.blade.php",
+      "phase": "UI11",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "ce0906bf5af8667b844951059cd09d013750b321e77ec40d5ddd8b9b649042eb",
+      "module_evidence": "docs/evidence/UI11-receivables-collections-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/opening-receivables/index.blade.php",
+      "phase": "UI11",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "adc21ad11e5ab2150146c38f631416e9054b6a01365644d3382cab2270997d06",
+      "module_evidence": "docs/evidence/UI11-receivables-collections-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/opening-receivables/show.blade.php",
+      "phase": "UI11",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "8b5a92b3c71e8e118ca11503bc8c36fb2ede4d77138d6ccc2c245529f43204d2",
+      "module_evidence": "docs/evidence/UI11-receivables-collections-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/payment-receipts/index.blade.php",
+      "phase": "UI11",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "4714c34ac572cef6dd75c12ba3d7a2c247492446afae79cdf72baab994cc22e2",
+      "module_evidence": "docs/evidence/UI11-receivables-collections-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/payment-receipts/show.blade.php",
+      "phase": "UI11",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "1b8c1469b39e2a16322388cd4464500ad15fe3578e7118bc78ad202f4ef779a9",
+      "module_evidence": "docs/evidence/UI11-receivables-collections-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/payments/confirmation.blade.php",
+      "phase": "UI11",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "f6c095d6096b96c9706aad9be62ef51bce025b65f422f02dced8e79a0bdaf7b8",
+      "module_evidence": "docs/evidence/UI11-receivables-collections-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/purchasing/plans/form.blade.php",
+      "phase": "UI07",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "bff9dff7fce17cf1f321f4ce25c86ccf36f0bfdd7109e6abcd49553126af9fc3",
+      "module_evidence": "docs/evidence/UI07-purchasing-pricing-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/purchasing/plans/index.blade.php",
+      "phase": "UI07",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "c02f7e24abbde6c4452d7bd465926f4773bbdfc053e4eed73d8ccd2fa496d9af",
+      "module_evidence": "docs/evidence/UI07-purchasing-pricing-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/purchasing/plans/show.blade.php",
+      "phase": "UI07",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "a54abbfb3ffe54300a79df65103deddaa44f9e0246ece78dc33f60a873350d73",
+      "module_evidence": "docs/evidence/UI07-purchasing-pricing-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/purchasing/receipt-show.blade.php",
+      "phase": "UI07",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "7802ff1fa79a1e72c0321f338cf8056f5c8971154d183235d40957702652dc5f",
+      "module_evidence": "docs/evidence/UI07-purchasing-pricing-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/purchasing/receipts-index.blade.php",
+      "phase": "UI07",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "8d3482aebbd8a35db028b386dededc7e528333c26541e96109f704102468ddc2",
+      "module_evidence": "docs/evidence/UI07-purchasing-pricing-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/purchasing/receive-form.blade.php",
+      "phase": "UI07",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "69ac9f32eb905b0a911a171f2b5a965b38f7962e339c2dc7a8d47dfd3eaec781",
+      "module_evidence": "docs/evidence/UI07-purchasing-pricing-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/refund-obligations/index.blade.php",
+      "phase": "UI12",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "27482d45deb57ad9b9c18cc6b356a268571c1e942458e9f8d55176a3d07621e3",
+      "module_evidence": "docs/evidence/UI12-returns-refunds-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/refund-obligations/show.blade.php",
+      "phase": "UI12",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "aa0af5ea71dd8e4e09a8fa30bd7cbdc8b434c06a15bd59bb54b4a5efef21998a",
+      "module_evidence": "docs/evidence/UI12-returns-refunds-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/refund-payouts/command-confirmation.blade.php",
+      "phase": "UI12",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "c777a670121b017e6f753cd283a949a505d7ae6808653e7e46851b7c4196b493",
+      "module_evidence": "docs/evidence/UI12-returns-refunds-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/refund-payouts/confirmation-form.blade.php",
+      "phase": "UI12",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "edc8119124425ed9f742952a7b99ff3d6340772799b9a2f3bfcd677fe94cf42e",
+      "module_evidence": "docs/evidence/UI12-returns-refunds-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/refund-payouts/intent-form.blade.php",
+      "phase": "UI12",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "e8f874ac1bc7ed7bf4a1c98d3aa150570e00b39b2746e2aaac0c4d4b294b9e73",
+      "module_evidence": "docs/evidence/UI12-returns-refunds-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/refund-payouts/recipient.blade.php",
+      "phase": "UI12",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "e10d0fa7acdb5a870e883564b0f7021eb39bf822e7886471d7fc50248c851c69",
+      "module_evidence": "docs/evidence/UI12-returns-refunds-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/refund-payouts/show.blade.php",
+      "phase": "UI12",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "f6770c9c8170dca999701ff95083c6b7ff4545aa91806bb38b8e53e588df4172",
+      "module_evidence": "docs/evidence/UI12-returns-refunds-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/reports/audit-page.blade.php",
+      "phase": "UI15",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "d14e28483fa6b5730496c29b69ff58bdbd3379148a04556b3deacce0c4f2ec69",
+      "module_evidence": "docs/evidence/UI15-financial-reports-audit-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/reports/dashboard-loading.blade.php",
+      "phase": "UI04",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "d8db948ff6d473b3501e9d920d8935400fa312c7ac3a685d5de68e1ed34529a0",
+      "module_evidence": "docs/evidence/UI04-dashboard-reports-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/reports/dashboard-overview.blade.php",
+      "phase": "UI04",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "448790b162f5e63e98ae6e7e778e50cb5f80dd69a6b27214c1268b81455546df",
+      "module_evidence": "docs/evidence/UI04-dashboard-reports-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/reports/lot-cost-history.blade.php",
+      "phase": "UI07",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "55188fba9a4e3d9e984db35bf5c71dc74a7dbe96ad2733b713a405e87bb63f5f",
+      "module_evidence": "docs/evidence/UI07-purchasing-pricing-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/reports/lot-costs.blade.php",
+      "phase": "UI07",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "ff4424304b7ba77a94e66fc48e76f1f5c0a7c914e2aa98d4d4fd15be8b804d9a",
+      "module_evidence": "docs/evidence/UI07-purchasing-pricing-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/reports/payments/customer-links.blade.php",
+      "phase": "UI15",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "7dfcb1321453aaad07df1e16c82fe390d7b7cae03e5ed8ac5b14b3a1050184cd",
+      "module_evidence": "docs/evidence/UI15-financial-reports-audit-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/reports/payments/customer-summary.blade.php",
+      "phase": "UI15",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "55b30845ad0405135b9105daa3e372b0c54eeaaf650294c44523436e7d32609a",
+      "module_evidence": "docs/evidence/UI15-financial-reports-audit-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/reports/payments/nested.blade.php",
+      "phase": "UI15",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "6de5d3375246c564453b20d0df2cdc07111f5c960e0100a38ed734604ec776a7",
+      "module_evidence": "docs/evidence/UI15-financial-reports-audit-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/reports/payments/report-page.blade.php",
+      "phase": "UI15",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "7daacbb7a4281a77b2082ba22c3abea6b208304614fef53a01cb3210b67fb2b5",
+      "module_evidence": "docs/evidence/UI15-financial-reports-audit-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/reports/payments/row.blade.php",
+      "phase": "UI15",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "109fec2e746c10e0f950a126d4e07f1c68346ee53df9fe225650c243b16a401b",
+      "module_evidence": "docs/evidence/UI15-financial-reports-audit-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/reports/report-page.blade.php",
+      "phase": "UI04",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "11f359adf31223136694a8b202dc59631e48f1eb50f7786e791daee75531c73c",
+      "module_evidence": "docs/evidence/UI04-dashboard-reports-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/return-financial-resolutions/index.blade.php",
+      "phase": "UI12",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "229999c9abdbea6b0dd019f3cf2ecd7bbb4fd95d1c35b47c6f114eec33429fc5",
+      "module_evidence": "docs/evidence/UI12-returns-refunds-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/return-financial-resolutions/registration-form.blade.php",
+      "phase": "UI12",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "d9bda0a1f400c861cd19594167138230447fc3d06188c9c5a1d886020e80434b",
+      "module_evidence": "docs/evidence/UI12-returns-refunds-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/return-financial-resolutions/review-form.blade.php",
+      "phase": "UI12",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "f0b90c5e4c6bf72e57e3039326349858561208831b0dd5118bbaef0c3cb50885",
+      "module_evidence": "docs/evidence/UI12-returns-refunds-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/return-financial-resolutions/sale-link.blade.php",
+      "phase": "UI12",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "d8ad453667259732fabf7853f00f29ff9927e7173b2cc521b936f831aa800fb0",
+      "module_evidence": "docs/evidence/UI12-returns-refunds-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/return-financial-resolutions/show.blade.php",
+      "phase": "UI12",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "9d45ecb4f9d78a288a504458731ec13209c52d60a44d57dc35a96eab111782f8",
+      "module_evidence": "docs/evidence/UI12-returns-refunds-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/sales/corrections/form.blade.php",
+      "phase": "UI08",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "6eedbb6f70cf9c95debfa413ebdf4c913f80325e1851c75407b043e9a21125b0",
+      "module_evidence": "docs/evidence/UI08-sales-returns-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/sales/corrections/index.blade.php",
+      "phase": "UI08",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "c999f6bf73c723d4245b19ed50c7251c8170ffc5b7dd8f95105e16e6e1123016",
+      "module_evidence": "docs/evidence/UI08-sales-returns-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/sales/corrections/show.blade.php",
+      "phase": "UI08",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "da5fadb1d4cd73081386d17f062a6fa1da8d39a9bf6412af55b00699cdaae761",
+      "module_evidence": "docs/evidence/UI08-sales-returns-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/sales/create.blade.php",
+      "phase": "UI08",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "37a9edf245a66409acab2b35551030e42f4472fb273b1d9f6634f8b9db1707bf",
+      "module_evidence": "docs/evidence/UI08-sales-returns-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/sales/index.blade.php",
+      "phase": "UI08",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "bd8191204561cca2276580e86658e2ff67db8b88b0944ee996b954f1561146fb",
+      "module_evidence": "docs/evidence/UI08-sales-returns-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/sales/revenue-snapshot.blade.php",
+      "phase": "UI08",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "5ec105e629ed4380741e44499c68564727388c353361f8fec3ecee7ae21e5d41",
+      "module_evidence": "docs/evidence/UI08-sales-returns-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/sales/show.blade.php",
+      "phase": "UI08",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "628827d0ec10260810933f4d57fdba7d879776b3b48e2c5949b65202c2b106b2",
+      "module_evidence": "docs/evidence/UI08-sales-returns-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/settlement-corrections/decision-form.blade.php",
+      "phase": "UI11",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "b91120b89c6c2e291281a0291ad0c62348726934b924e2559ad977ee86bd4815",
+      "module_evidence": "docs/evidence/UI11-receivables-collections-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/settlement-corrections/form.blade.php",
+      "phase": "UI11",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "bca416017ee6098eba06316c443fd4ebe87a294be1c47b302c553a836ef078f1",
+      "module_evidence": "docs/evidence/UI11-receivables-collections-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/settlement-corrections/index.blade.php",
+      "phase": "UI11",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "dc68ce59199e2112abed7f7264c2c2b122bd2fcf18bcbdedc8b58301fc6ae543",
+      "module_evidence": "docs/evidence/UI11-receivables-collections-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/settlement-corrections/preview.blade.php",
+      "phase": "UI11",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "20b17e60363ab098c4c883cbaa579d981376cd279dab67d9df003c1306d74863",
+      "module_evidence": "docs/evidence/UI11-receivables-collections-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/settlement-corrections/show.blade.php",
+      "phase": "UI11",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "ca29ab904d21ec02f7180b363837fbeeaac64810a1506f0131726a3a788aca71",
+      "module_evidence": "docs/evidence/UI11-receivables-collections-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/settlement-corrections/state.blade.php",
+      "phase": "UI11",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "3eb6d163330cc247b79f3fd52b969a64292051617236bf2c1716d749406741e1",
+      "module_evidence": "docs/evidence/UI11-receivables-collections-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/shifts/close-report.blade.php",
+      "phase": "UI13",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "ed0df27e9d6d0cc20091cc14d8e4583c613e5ba4f6e0bcdab71f9d94b612f43b",
+      "module_evidence": "docs/evidence/UI13-cash-handovers-cutover-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/shifts/index.blade.php",
+      "phase": "UI10",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "6fd2622917a0d2dd1f1dee6c340ad2e0d108a63b811a9295a86451cff7444cd2",
+      "module_evidence": "docs/evidence/UI10-periods-shifts-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/shifts/messages.blade.php",
+      "phase": "UI10",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "f90f06920d7ce80c07953f7b9f7161189569fc4b60241bb937dd72d2d80cc53b",
+      "module_evidence": "docs/evidence/UI10-periods-shifts-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/shifts/periods/index.blade.php",
+      "phase": "UI10",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "4ab4e5d2716ad9564d502d5889d6c6b9f32ec22f25dab1379ebe0a5bc45086dd",
+      "module_evidence": "docs/evidence/UI10-periods-shifts-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/shifts/periods/show.blade.php",
+      "phase": "UI10",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "aeb89ef455ddc3b03f4c682ff831426352acf8531b79676d25628bc4e0622dbb",
+      "module_evidence": "docs/evidence/UI10-periods-shifts-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/shifts/show.blade.php",
+      "phase": "UI10",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "ca941a5234435b0368c50555a37a7ef6d1ffc25255a32cf2b55d7fef493051b8",
+      "module_evidence": "docs/evidence/UI10-periods-shifts-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/transfer-resolutions/compensations/form.blade.php",
+      "phase": "UI09",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "1bb3c9abc400f10c7fb9358adb2bf71a75b58f7673854665e28314ffd5f4e1b3",
+      "module_evidence": "docs/evidence/UI09-transfers-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/transfer-resolutions/compensations/posting.blade.php",
+      "phase": "UI09",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "a3a89f24e5acba05d8ddc3f412844161c161257766817d790991e02f57a5e228",
+      "module_evidence": "docs/evidence/UI09-transfers-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/transfer-resolutions/compensations/show.blade.php",
+      "phase": "UI09",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "e12974679780bc7313ff588536ee9cc83d432856c504b11245d084511518dbb7",
+      "module_evidence": "docs/evidence/UI09-transfers-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/transfer-resolutions/form.blade.php",
+      "phase": "UI09",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "9a9a1863e62356f23e92a1855cfe0dce97379f839280e85a934895291a96694d",
+      "module_evidence": "docs/evidence/UI09-transfers-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/transfer-resolutions/show.blade.php",
+      "phase": "UI09",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "4e744a44e677b7b61ea0ddd9ee878d60281ef8a718d060860cc641427979dec0",
+      "module_evidence": "docs/evidence/UI09-transfers-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/transfers/command.blade.php",
+      "phase": "UI09",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "f7ce3f9ef709124138668f135e986e673992ef6c45c27ba1e8899cf8bc1779e1",
+      "module_evidence": "docs/evidence/UI09-transfers-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/transfers/discrepancy.blade.php",
+      "phase": "UI09",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "b8f9b76e5773e6f659806fd1ac4c9872e3a9c077e1cd35a4994b2958015845ab",
+      "module_evidence": "docs/evidence/UI09-transfers-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/transfers/form.blade.php",
+      "phase": "UI09",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "120dddc07472176ac5cfcee2fc59f8f6ec0ab1aa503cd3b12971c4e66d157c17",
+      "module_evidence": "docs/evidence/UI09-transfers-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/transfers/index.blade.php",
+      "phase": "UI09",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "02ebd5d811bea6709107bd3af50dcdb74133488d811e44810badb8656171d655",
+      "module_evidence": "docs/evidence/UI09-transfers-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/livewire/transfers/show.blade.php",
+      "phase": "UI09",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "493d6307c04897de08e01963aa60193dd28482d86bd263456b0b6a9d5f5fb125",
+      "module_evidence": "docs/evidence/UI09-transfers-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/pages/auth/confirm-password.blade.php",
+      "phase": "UI14",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "861f8b562ff4a6013f1888961c16e7e45991bef89b1ccfd6a5511e89677217aa",
+      "module_evidence": "docs/evidence/UI14-inbox-account-auth-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/pages/auth/forgot-password.blade.php",
+      "phase": "UI14",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": false,
+      "sha256": "748bc1842c473bc0817941d1912bc4bc4325a004fbd6cfc4a228958affe428b3",
+      "module_evidence": "docs/evidence/UI14-inbox-account-auth-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/pages/auth/login.blade.php",
+      "phase": "UI14",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": false,
+      "sha256": "de8530dbd0626a64ae941b1295307d66c971a6e57bd8fe16f186bd27e5188004",
+      "module_evidence": "docs/evidence/UI14-inbox-account-auth-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/pages/auth/register.blade.php",
+      "phase": "UI14",
+      "review_status": "reviewed_conditional_disabled",
+      "baseline_classification": "conditional_auth_feature",
+      "changed_since_baseline": false,
+      "sha256": "0ccb079011cd8612f4ad52d6912ebaaa9f06a6a034c4c0d6042e0bc01e1a8545",
+      "module_evidence": "docs/evidence/UI14-inbox-account-auth-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/pages/auth/reset-password.blade.php",
+      "phase": "UI14",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "4068ed5e8cfa5dcd3f65dfa2ab5b3d484d9248ee573809ddaa328bd5aeba5fa2",
+      "module_evidence": "docs/evidence/UI14-inbox-account-auth-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/pages/auth/two-factor-challenge.blade.php",
+      "phase": "UI14",
+      "review_status": "reviewed_conditional_disabled",
+      "baseline_classification": "conditional_auth_feature",
+      "changed_since_baseline": false,
+      "sha256": "483166e6adc0aa407a7dd8b89b3e1cb96dbf43eb5fe682328aff3e7ef6d4cd0c",
+      "module_evidence": "docs/evidence/UI14-inbox-account-auth-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/pages/auth/verify-email.blade.php",
+      "phase": "UI14",
+      "review_status": "reviewed_conditional_disabled",
+      "baseline_classification": "conditional_auth_feature",
+      "changed_since_baseline": false,
+      "sha256": "ed657b90796dde599930acc235f852824eb9ac920b3158f5f6726ab1227eec6c",
+      "module_evidence": "docs/evidence/UI14-inbox-account-auth-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/pages/settings/layout.blade.php",
+      "phase": "UI14",
+      "review_status": "reviewed_shared_component",
+      "baseline_classification": "shared_partial_or_layout",
+      "changed_since_baseline": true,
+      "sha256": "88701e60c00527637c33fd2b0c6df973980ed494033ce281928dd2495d3f1389",
+      "module_evidence": "docs/evidence/UI14-inbox-account-auth-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/pages/settings/two-factor/⚡recovery-codes.blade.php",
+      "phase": "UI14",
+      "review_status": "reviewed_conditional_disabled",
+      "baseline_classification": "conditional_auth_feature",
+      "changed_since_baseline": false,
+      "sha256": "d36c62390e60de9d22e19a87446d132826ca40053936fa1610742020846a4be5",
+      "module_evidence": "docs/evidence/UI14-inbox-account-auth-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/pages/settings/⚡appearance.blade.php",
+      "phase": "UI14",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "89595d36b58787fcfdcced5f8fe734b3728856db44801a1a47f8e01f746fd84a",
+      "module_evidence": "docs/evidence/UI14-inbox-account-auth-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/pages/settings/⚡profile.blade.php",
+      "phase": "UI14",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "0f9e5ab3247213316a83aef92b3b666f1bcec3253a198c126ab9c125f0323ecd",
+      "module_evidence": "docs/evidence/UI14-inbox-account-auth-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/pages/settings/⚡security.blade.php",
+      "phase": "UI14",
+      "review_status": "reviewed_module_view",
+      "baseline_classification": "referenced_view_or_partial",
+      "changed_since_baseline": true,
+      "sha256": "8d34b7886a5f96035102e16fa8a1fc43b58dee9141477e42ee6ce0e05d297c40",
+      "module_evidence": "docs/evidence/UI14-inbox-account-auth-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/pages/settings/⚡two-factor-setup-modal.blade.php",
+      "phase": "UI14",
+      "review_status": "reviewed_conditional_disabled",
+      "baseline_classification": "conditional_auth_feature",
+      "changed_since_baseline": false,
+      "sha256": "0382ac387dbe48f74f216ea934f8805b3756a683dc11bc2e4b2c987496b5d2dc",
+      "module_evidence": "docs/evidence/UI14-inbox-account-auth-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/partials/head.blade.php",
+      "phase": "UI01-UI03",
+      "review_status": "reviewed_shared_component",
+      "baseline_classification": "shared_partial_or_layout",
+      "changed_since_baseline": false,
+      "sha256": "64afc29e7fdd085e1bb1d180dc54202d339ee5fc13f15c110a8bfc3cb3fa9a84",
+      "module_evidence": "docs/evidence/UI01-03-foundation-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/partials/settings-heading.blade.php",
+      "phase": "UI01-UI03",
+      "review_status": "reviewed_shared_component",
+      "baseline_classification": "shared_partial_or_layout",
+      "changed_since_baseline": true,
+      "sha256": "f819e090fb36e517c5e3743a4742bbf4c7984b76b9cd5a049dd23b9624614e65",
+      "module_evidence": "docs/evidence/UI01-03-foundation-20261204.md"
+    },
+    {
+      "path": "backend/resources/views/welcome.blade.php",
+      "phase": "UI16",
+      "review_status": "retained_unused_no_runtime_reference",
+      "baseline_classification": "unused_no_registered_view_route",
+      "changed_since_baseline": false,
+      "sha256": "787f123bf9ce2e55735840388e873a6fa69af1c4fefebd2e708122d2283de8a9",
+      "module_evidence": "docs/evidence/UI16-final-review-20261204.md"
+    }
+  ]
+}

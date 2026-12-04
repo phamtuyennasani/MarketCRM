@@ -14,12 +14,12 @@ Quy định áp dụng từ 03/12/2026. Thư mục hiện chỉ giữ bộ mới
 
 | File | Nội dung |
 |---|---|
-| [marketcrm_dev-20261203T183354Z.sql](marketcrm_dev-20261203T183354Z.sql) | **Mới nhất — kiểm tra Debugbar local**, UTC03/12/2026 18:33:54, MySQL9.6.0/native FK ON,118 bảng/281 dòng/29 migration, 468609 bytes |
-| [marketcrm_dev-20261203T183354Z.manifest.json](marketcrm_dev-20261203T183354Z.manifest.json) | SHA-256 SQL, fingerprint schema/dữ liệu, canonical và kiểm chứng restore |
+| [marketcrm_dev-20261204T021637Z.sql](marketcrm_dev-20261204T021637Z.sql) | **Mới nhất — nghiệm thu UI16**, UTC04/12/2026 02:16:37, MySQL9.6.0/native FK ON,118 bảng/281 dòng/29 migration, 468609 bytes |
+| [marketcrm_dev-20261204T021637Z.manifest.json](marketcrm_dev-20261204T021637Z.manifest.json) | SHA-256 SQL, fingerprint schema/dữ liệu, canonical và kiểm chứng restore |
 
-Ứng dụng dùng schema chung; `CRM_PAYMENTS_ENABLED=true`. SHA-256 SQL `b654fb4cff8e96a0061a83fa1a9006139a7b726b975d2f22a89cd80a321e6cb0`. Bản SQL đã khôi phục vào database riêng: canonical/schema/data/constraints/objects khớp snapshot nguồn,446FK/206CHECK đạt,0orphan/vi phạm. Nguồn giữ nguyên trong lúc dump; đến khi restore xác minh xong, nguồn không đổi. Backup phản ánh thời điểm snapshot. Đích cùng credential tạm đã dọn.
+Ứng dụng dùng schema chung; `CRM_PAYMENTS_ENABLED=true`. SHA-256 SQL `2abfa5dfc3619ad728b853e08afd5639520ced13001e8c0a2eb078a2c661c2c6`. Restore riêng khớp toàn bộ canonical/schema/data/constraints/objects;446FK/206CHECK đạt,0orphan/vi phạm. Nguồn giữ nguyên khi dump; khi xác minh restore xong, nguồn không đổi. Đích kiểm chứng và credential tạm đã dọn.
 
-Các bảng đổi so với snapshot trước: `sessions`. Các GET kiểm tra Debugbar tạo phiên khách; không có seed, migration hoặc ghi dữ liệu nghiệp vụ trong hạng mục. [Bằng chứng Debugbar](../../docs/evidence/DEBUGBAR-20261204.md). Bộ trước còn tại [commit ad42d11](https://github.com/phamtuyennasani/MarketCRM/tree/ad42d11cf0834b91174b07274fb026df06423e89/backups/database); chỉ dọn SQL/manifest cũ sau khi bộ mới đạt kiểm tra.
+Đối chiếu nguồn phát hiện fingerprint dòng trong `sessions` thay đổi so với bộ trước; các bảng khác không đổi. Không suy đoán nguồn gốc hoạt động phiên đăng nhập. Refactor UI không chạy migration, seed hoặc giao dịch nghiệp vụ trên database nguồn; mọi fixture/kiểm thử dùng database biệt lập. [Bằng chứng UI16](../../docs/evidence/UI16-final-review-20261204.md). Bộ trước còn tại [commit88f13ca](https://github.com/phamtuyennasani/MarketCRM/tree/88f13cab135d42b8782d364abbaa591d996871cf/backups/database); chỉ dọn sau khi bộ mới đã được xác minh thành công.
 
 ## Khôi phục
 

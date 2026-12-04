@@ -10,6 +10,7 @@
     --crm-line: #c9d4cb;
     --crm-control-line: #7b9281;
     --crm-accent: #286047;
+    --livewire-progress-bar-color: var(--crm-accent);
     --crm-accent-hover: #1e4d38;
     --crm-on-accent: #ffffff;
     --crm-danger: #b42323;

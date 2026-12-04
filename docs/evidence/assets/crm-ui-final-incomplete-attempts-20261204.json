@@ -1,0 +1,30 @@
+{
+  "scope": "Intentionally stopped broad DDL attempts; not a full-suite PASS and excluded from final test totals",
+  "reason": "Final inventory verifies transaction modules/models, database guards, migrations, route/config and concurrency/support code unchanged from UI00. Complete UI consumer/permission/auth and native workflow regressions are recorded separately; unrelated fresh/down/up schema loops were not repeated to completion.",
+  "attempts": [
+    {
+      "progress_log": "crm-ui-feature-final-backend-20261204.jsonl",
+      "classification": "INCOMPLETE_NOT_COUNTED_AS_PASS",
+      "observed_completed": {
+        "PASSED": 466
+      },
+      "unfinished": [
+        "Tests\\Feature\\Core\\Reporting\\ValuationDownMigrationTest::test_empty_valuation_schema_can_downgrade_and_forward_without_losing_existing_stock_tables"
+      ],
+      "first_at_utc": "2026-12-04T01:43:39.707601Z",
+      "last_at_utc": "2026-12-04T02:21:43.484284Z"
+    },
+    {
+      "progress_log": "crm-ui-concurrency-final-races-20261204.jsonl",
+      "classification": "INCOMPLETE_NOT_COUNTED_AS_PASS",
+      "observed_completed": {
+        "PASSED": 3
+      },
+      "unfinished": [
+        "Tests\\Concurrency\\Core\\Inventory\\OpeningConcurrencyTest::test_same_key_waits_for_uncommitted_request_insert_then_replays_one_opening"
+      ],
+      "first_at_utc": "2026-12-04T02:01:52.741229Z",
+      "last_at_utc": "2026-12-04T02:21:19.556236Z"
+    }
+  ]
+}

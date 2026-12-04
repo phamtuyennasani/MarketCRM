@@ -1,0 +1,80 @@
+{
+    "fontWeights": [
+        {
+            "family": "Instrument Sans",
+            "weight": "400"
+        },
+        {
+            "family": "Instrument Sans",
+            "weight": "400"
+        },
+        {
+            "family": "Instrument Sans",
+            "weight": "500"
+        },
+        {
+            "family": "Instrument Sans",
+            "weight": "500"
+        },
+        {
+            "family": "Instrument Sans",
+            "weight": "600"
+        },
+        {
+            "family": "Instrument Sans",
+            "weight": "600"
+        }
+    ],
+    "resources": [
+        {
+            "bytes": 16860,
+            "path": "/build/assets/instrument-sans-400-normal-DRC__1Mx.woff2",
+            "type": "link"
+        },
+        {
+            "bytes": 17232,
+            "path": "/build/assets/instrument-sans-500-normal-Dk9ku72i.woff2",
+            "type": "link"
+        },
+        {
+            "bytes": 469570,
+            "path": "/build/assets/app-CPq_q11N.css",
+            "type": "link"
+        },
+        {
+            "bytes": 17408,
+            "path": "/build/assets/instrument-sans-600-normal-B7fBEWYG.woff2",
+            "type": "link"
+        },
+        {
+            "bytes": 135200,
+            "path": "/flux/flux.min.js",
+            "type": "script"
+        },
+        {
+            "bytes": 262216,
+            "path": "/livewire-67f1952d/livewire.min.js",
+            "type": "script"
+        },
+        {
+            "bytes": 2830,
+            "path": "/build/assets/app-DuuDhNOH.js",
+            "type": "other"
+        },
+        {
+            "bytes": 21652,
+            "path": "/build/assets/instrument-sans-500-normal-Z6ESRlEs.woff",
+            "type": "css"
+        },
+        {
+            "bytes": 21676,
+            "path": "/build/assets/instrument-sans-600-normal-B9e8oLYv.woff",
+            "type": "css"
+        },
+        {
+            "bytes": 21240,
+            "path": "/build/assets/instrument-sans-400-normal-D1W7dsQl.woff",
+            "type": "css"
+        }
+    ]
+}

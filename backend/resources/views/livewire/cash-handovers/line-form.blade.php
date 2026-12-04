@@ -1,5 +1,5 @@
 <x-crm.financial-command dusk="cash-handover-line-form">
-    <header class="crm-page-header"><div class="min-w-0 space-y-2"><h1 class="text-2xl font-semibold">{{ match($decision) {'receive'=>'Xác nhận tiền thực nhận','release'=>'Giao tiếp phần còn giữ','dispute'=>'Báo nhận thiếu hoặc tranh chấp',default=>'Ghi nhận xử lý trách nhiệm'} }}</h1><p>{{ $entry['handover_code'] }} · Phần {{ $entry['line_no'] }}</p><p>Đã nhận {{ $entry['accepted_amount'] }} đ · Đã giải trình {{ $entry['documented_amount'] }} đ · Còn trách nhiệm {{ $entry['outstanding_amount'] }} đ</p><p>Người giao: @include('livewire.cash.actor',['id'=>$entry['giver_id']])</p><p>Người nhận: @include('livewire.cash.actor',['id'=>$entry['recipient_id']])</p></div></header>
+    <header class="crm-page-header"><div class="min-w-0 space-y-2"><h1 class="text-2xl font-semibold">{{ match($decision) {'receive'=>'Xác nhận tiền thực nhận','release'=>'Giao tiếp phần còn giữ','dispute'=>'Báo nhận thiếu hoặc tranh chấp',default=>'Ghi nhận xử lý trách nhiệm'} }}</h1><p>{{ $entry['handover_code'] }} · Phần {{ $entry['line_no'] }}</p><p>Đã nhận {{ \App\Support\Display\MoneyFormatter::currency($entry['accepted_amount']) }} · Đã giải trình {{ \App\Support\Display\MoneyFormatter::currency($entry['documented_amount']) }} · Còn trách nhiệm {{ \App\Support\Display\MoneyFormatter::currency($entry['outstanding_amount']) }}</p><p>Người giao: @include('livewire.cash.actor',['id'=>$entry['giver_id']])</p><p>Người nhận: @include('livewire.cash.actor',['id'=>$entry['recipient_id']])</p></div></header>
 
     @if($result)
     <flux:button class="crm-wrap-button" :href="route('crm.cash-handovers.show',$entry['handover_id'])" wire:navigate>Xem lịch sử bàn giao</flux:button>
@@ -34,7 +34,7 @@
     </div>
     @endif
     @if($preview)
-    <p class="crm-notice" dusk="cash-handover-line-preview" data-tone="warning">Số tiền đang xác nhận: <strong>{{ $preview['amount'] }} đ</strong>. {{ $preview['reason'] ?? '' }}</p>
+    <p class="crm-notice" dusk="cash-handover-line-preview" data-tone="warning">Số tiền đang xác nhận: <strong>{{ \App\Support\Display\MoneyFormatter::currency($preview['amount']) }}</strong>. {{ $preview['reason'] ?? '' }}</p>
     @endif
     @include('livewire.cash.command-confirmation',['confirmationTitle'=>'Đối chiếu sự việc và số tiền','confirmationLabel'=>$decision==='receive'?'Tôi xác nhận số tiền đã thực nhận':'Ghi nhận chứng từ đã đối chiếu'])
 </x-crm.financial-command>

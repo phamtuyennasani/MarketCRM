@@ -3,18 +3,18 @@
     <div class="crm-filter-bar"><x-crm.site-filter :sites="$sites" wire:model.live="siteId" />
     <flux:select wire:model.live="status" label="Trạng thái" class="max-w-sm"><option value="">Tất cả</option>
     @foreach(match($kind) {'counts'=>['DRAFT','SUBMITTED','APPROVED','POSTED','CANCELLED'],'handovers'=>['DRAFT','SENT'],default=>['PENDING_CONFIRMATION','POSTED','CANCELLED']} as $value)
-    <option value="{{ $value }}">{{ $value }}</option>
+    <option value="{{ $value }}">{{ ($kind === 'counts' && $value === 'CANCELLED') ? 'Đã hủy kiểm đếm' : \App\Livewire\Reports\Payments\ReportDisplay::label($value) }}</option>
     @endforeach
     </flux:select></div>
     <x-crm.table label="Quỹ tiền mặt và bàn giao"><thead><tr><th>Chứng từ / sạp</th><th>Trạng thái</th><th>Số tiền liên quan</th><th></th></tr></thead><tbody>
     @forelse($rows as $row)
-    <tr class="border-t"><td>{{ $row['code'] }}<p class="mt-1 text-xs text-zinc-500">{{ $siteLabels[$row['site_id']] }}</p></td><td>{{ $row['status'] }}</td><td>
+    <tr class="border-t"><td>{{ $row['code'] }}<p class="mt-1 text-xs text-zinc-500">{{ $siteLabels[$row['site_id']] }}</p></td><td>{{ ($kind === 'counts' && $row['status'] === 'CANCELLED') ? 'Đã hủy kiểm đếm' : \App\Livewire\Reports\Payments\ReportDisplay::label($row['status']) }}</td><td>
         @if($kind==='counts')
-        Dự kiến {{ $row['expected_amount'] }} đ · Thực đếm {{ $row['counted_amount'] ?? 'chưa nhập' }}
+        Dự kiến {{ \App\Support\Display\MoneyFormatter::currency($row['expected_amount']) }} · Thực đếm {{ \App\Support\Display\MoneyFormatter::currency($row['counted_amount'] ?? null, 'chưa nhập') }}
         @elseif($kind==='movements')
-        Dự kiến giao {{ $row['amount'] }} đ · Thực nhận {{ $row['actual_amount'] ?? 'chưa xác nhận' }}
+        Dự kiến giao {{ \App\Support\Display\MoneyFormatter::currency($row['amount']) }} · Thực nhận {{ \App\Support\Display\MoneyFormatter::currency($row['actual_amount'] ?? null, 'chưa xác nhận') }}
         @elseif(isset($row['counted_amount']))
-        Thực đếm {{ $row['counted_amount'] }} đ
+        Thực đếm {{ \App\Support\Display\MoneyFormatter::currency($row['counted_amount']) }}
         @else
         {{ count($row['lines']) }} phần giao nhận thuộc quyền đọc
         @endif

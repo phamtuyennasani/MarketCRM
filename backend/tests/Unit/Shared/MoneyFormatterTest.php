@@ -11,6 +11,18 @@ use PHPUnit\Framework\TestCase;
 
 class MoneyFormatterTest extends TestCase
 {
+    public function test_currency_keeps_unknown_zero_negative_and_large_exact_values_distinct(): void
+    {
+        $this->assertSame('Chưa xác định', MoneyFormatter::currency(null));
+        $this->assertSame('Chưa xác định', MoneyFormatter::currency(''));
+        $this->assertSame('Chưa nhập', MoneyFormatter::currency(null, 'Chưa nhập'));
+        $this->assertSame('0 đ', MoneyFormatter::currency('0'));
+        $this->assertSame('0 đ', MoneyFormatter::currency(0));
+        $this->assertSame('-10.000 đ', MoneyFormatter::currency('-10000'));
+        $this->assertSame('99.999.999.999.999.999.999 đ', MoneyFormatter::currency('99999999999999999999'));
+        $this->assertSame('12.345,6789 đ', MoneyFormatter::currency('12345.6789'));
+    }
+
     #[DataProvider('amounts')]
     public function test_formats_exact_amounts_for_vietnamese_display(?string $value, string $expected): void
     {

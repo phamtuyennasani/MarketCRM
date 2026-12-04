@@ -9,6 +9,7 @@
     --auth-error: #b42323;
     --auth-line: #c9d4cb;
     --auth-accent: #286047;
+    --livewire-progress-bar-color: var(--auth-accent);
     --auth-hover: #1e4d38;
     --auth-soft: #f1f5f0;
     --color-accent: var(--auth-accent);
