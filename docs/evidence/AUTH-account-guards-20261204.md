@@ -4,7 +4,7 @@ Phát hiện trong kiểm tra UI14 ngày04/12/2026, tách khỏi thay đổi tr�
 
 ## Hai lỗi trước sửa
 
-1. Form profile truyền `User.id` dạng chuỗi tới `ProfileValidationRules::profileRules(?int)`/`emailRules(?int)`, gây TypeError trước khi kiểm tra/lưu. Native POST Livewire nhận419 theo error handler hiện hành, log server ghi TypeError và UI không báo lưu thành công. Đây là lỗi kiểu ID trong source cũ, không phải lỗi CSS.
+1. Form profile truyền `User.id` dạng chuỗi tới `ProfileValidationRules::profileRules(?int)`/`emailRules(?int)`, gây TypeError trước khi kiểm tra/lưu. Lượt native nhận419, log server cùng lượt ghi TypeError và UI không báo lưu thành công. Đây là lỗi kiểu ID trong source cũ, không phải lỗi CSS.
 2. Form confirm-password gọi `passkey-verify` khi passkey đang tắt. Component vẫn dựng URL `passkey.confirm-options` không tồn tại, trả500. AuthUiTest đã tái hiện route view thất bại, trong khi reset-password và các fallback lỗi đạt.
 
 Đổi hai tham số validator thành `?string`, khớp ID tài khoản hiện hành; vẫn ignore đúng tài khoản đang sửa và kiểm unique với tài khoản khác. Bọc cả assets và markup passkey-verify bằng `Features::canManagePasskeys()`, không bật feature/đăng ký công khai hoặc thêm route giả. Nhánh tính năng được bật giữ markup và command cũ; chưa kiểm thiết bị WebAuthn vì cấu hình CRM đang tắt tính năng này.

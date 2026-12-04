@@ -7,7 +7,7 @@ new #[Title('Appearance settings')] class extends Component {
     //
 }; ?>
 
-<section class="w-full">
+<section class="min-w-0 w-full" dusk="settings-appearance">
     @include('partials.settings-heading')
 
     <flux:heading level="2" class="sr-only">{{ __('Appearance settings') }}</flux:heading>

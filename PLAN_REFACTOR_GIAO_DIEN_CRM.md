@@ -257,12 +257,14 @@ Luồng chính: **UI00→UI01→UI02→UI03**, sau đó lần lượt UI04–UI1
 
 ### UI14 — Công việc, tài khoản và xác thực
 
-- [ ] **UI14.01** Inbox/detail/preferences: unread, filter, người nhận, lỗi/pending và quyền; detail/read không thay xác nhận giao dịch.
-- [ ] **UI14.02** Settings profile/appearance/security, vùng passkey/2FA/recovery có được cấu hình bật; bố cục cài đặt rõ, nhạy cảm không lộ mặc định.
-- [ ] **UI14.03** `/reset-password/{token}`, `/user/confirm-password`; hồi quy login/forgot-password và bốn trang lỗi đã hoàn tất. Endpoint `/user/confirmed-password-status` vẫn là JSON hỗ trợ.
-- [ ] **UI14.04** Rà view register/verify-email/two-factor không có route hoặc đang tắt. Ghi trạng thái conditional/unused; không tự bật đăng ký hoặc feature để mở rộng phạm vi UI.
+- [x] **UI14.01** Inbox/detail/preferences: unread, filter, người nhận, lỗi/pending và quyền; detail/read không thay xác nhận giao dịch.
+- [x] **UI14.02** Settings profile/appearance/security, vùng passkey/2FA/recovery có được cấu hình bật; bố cục cài đặt rõ, nhạy cảm không lộ mặc định.
+- [x] **UI14.03** `/reset-password/{token}`, `/user/confirm-password`; hồi quy login/forgot-password và bốn trang lỗi đã hoàn tất. Endpoint `/user/confirmed-password-status` vẫn là JSON hỗ trợ.
+- [x] **UI14.04** Rà view register/verify-email/two-factor không có route hoặc đang tắt. Ghi trạng thái conditional/unused; không tự bật đăng ký hoặc feature để mở rộng phạm vi UI.
 
 **Gate:** điều hướng/auth/rate limit/validation đúng, giao diện sáng/tối/system đồng bộ; không thêm dependency Vite vào fallback lỗi500/503.
+
+**Đầu ra UI14:** [Công việc, tài khoản và xác thực](docs/evidence/UI14-inbox-account-auth-20261204.md),44 test/550 assertions và49 ảnh đạt local.
 
 ### UI15 — Báo cáo tài chính và nhật ký
 

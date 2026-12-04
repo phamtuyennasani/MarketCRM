@@ -1,0 +1,354 @@
+{
+  "feature": {
+    "scope": "Latest result per exact test ID; all attempts listed",
+    "tests": 42,
+    "assertions": 281,
+    "failures": [],
+    "skipped": [],
+    "attempts": [
+      {
+        "junit": "backend/storage/logs/crm-ui-focused-accounts-20261204-junit.xml",
+        "classname_prefix": "",
+        "tests": 37,
+        "failures": [],
+        "skipped": []
+      },
+      {
+        "junit": "backend/storage/logs/crm-ui-focused-accounts-auth-20261204-junit.xml",
+        "classname_prefix": "",
+        "tests": 3,
+        "failures": [
+          "Tests.Feature.Core.Bootstrap.AuthUiTest::test_security_still_requires_password_confirmation_and_supports_the_json_status_endpoint"
+        ],
+        "skipped": []
+      },
+      {
+        "junit": "backend/storage/logs/crm-ui-focused-accounts-auth-fixed-20261204-junit.xml",
+        "classname_prefix": "",
+        "tests": 5,
+        "failures": [],
+        "skipped": []
+      }
+    ],
+    "cases": [
+      {
+        "id": "Tests.Feature.Core.Notifications.NotificationsUiTest::test_inbox_filters_reads_one_and_read_all_uses_previously_rendered_watermark",
+        "status": "PASSED",
+        "assertions": 11,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Notifications.NotificationsUiTest::test_detail_uses_current_source_state_escapes_text_and_changes_only_read_state",
+        "status": "PASSED",
+        "assertions": 8,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Notifications.NotificationsUiTest::test_preferences_save_real_rows_without_changing_other_user_or_business_state",
+        "status": "PASSED",
+        "assertions": 6,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Notifications.NotificationsUiTest::test_ui_urls_and_direct_components_deny_user_without_notification_site_permission",
+        "status": "PASSED",
+        "assertions": 6,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Notifications.NotificationsUiTest::test_previously_open_inbox_and_detail_recheck_source_acl_on_direct_actions",
+        "status": "PASSED",
+        "assertions": 6,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Notifications.NotificationsUiTest::test_previously_open_preferences_cannot_save_after_notification_permission_removed",
+        "status": "PASSED",
+        "assertions": 2,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Bootstrap.AuthenticationTest::test_guests_are_redirected_to_login_and_login_page_loads",
+        "status": "PASSED",
+        "assertions": 6,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Bootstrap.AuthenticationTest::test_public_registration_is_unavailable_for_both_get_and_post",
+        "status": "PASSED",
+        "assertions": 4,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Bootstrap.AuthenticationTest::test_active_user_can_login_open_dashboard_and_logout",
+        "status": "PASSED",
+        "assertions": 13,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Bootstrap.AuthenticationTest::test_inactive_user_cannot_login",
+        "status": "PASSED",
+        "assertions": 3,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Bootstrap.AuthenticationTest::test_username_login_is_case_insensitive_and_trims_surrounding_spaces",
+        "status": "PASSED",
+        "assertions": 6,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Bootstrap.AuthenticationTest::test_legacy_email_login_remains_available_to_existing_callers",
+        "status": "PASSED",
+        "assertions": 6,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Bootstrap.AuthenticationTest::test_username_must_be_a_string",
+        "status": "PASSED",
+        "assertions": 3,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Bootstrap.AuthenticationTest::test_a_previously_authenticated_user_is_blocked_after_account_is_disabled",
+        "status": "PASSED",
+        "assertions": 2,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Bootstrap.AuthenticationTest::test_wrong_password_is_rejected_without_authenticating",
+        "status": "PASSED",
+        "assertions": 3,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Bootstrap.AuthenticationTest::test_login_rate_limit_blocks_repeated_failures",
+        "status": "PASSED",
+        "assertions": 12,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Bootstrap.AuthenticationTest::test_case_and_whitespace_variants_share_the_same_login_rate_limit",
+        "status": "PASSED",
+        "assertions": 12,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Bootstrap.AuthenticationTest::test_authenticated_user_can_change_password_through_livewire",
+        "status": "PASSED",
+        "assertions": 3,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Bootstrap.AuthenticationTest::test_password_change_requires_correct_current_password",
+        "status": "PASSED",
+        "assertions": 4,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Identity.AuthenticationTest::test_username_login_requires_no_email_and_returns_the_account_username",
+        "status": "PASSED",
+        "assertions": 6,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Identity.AuthenticationTest::test_username_login_normalizes_case_and_whitespace_and_preserves_generic_failures",
+        "status": "PASSED",
+        "assertions": 14,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Identity.AuthenticationTest::test_username_login_validates_identifier_type_and_rejects_ambiguous_identifiers",
+        "status": "PASSED",
+        "assertions": 9,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Identity.AuthenticationTest::test_username_login_rejects_two_factor_accounts_and_throttles_canonical_variants",
+        "status": "PASSED",
+        "assertions": 8,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Identity.AuthenticationTest::test_login_issues_server_device_and_real_bearer_token_with_allowlisted_data",
+        "status": "PASSED",
+        "assertions": 13,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Identity.AuthenticationTest::test_incorrect_or_inactive_login_is_generic_and_never_issues_device",
+        "status": "PASSED",
+        "assertions": 4,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Identity.AuthenticationTest::test_login_throttles_repeated_guesses",
+        "status": "PASSED",
+        "assertions": 7,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Identity.AuthenticationTest::test_api_login_rejects_array_email_with_validation_instead_of_server_error",
+        "status": "PASSED",
+        "assertions": 5,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Identity.AuthenticationTest::test_web_login_rejects_array_email_with_validation_instead_of_server_error",
+        "status": "PASSED",
+        "assertions": 5,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Identity.AuthenticationTest::test_cookie_or_transient_sanctum_authentication_cannot_bypass_device_binding",
+        "status": "PASSED",
+        "assertions": 1,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Identity.AuthenticationTest::test_token_without_device_or_with_another_owner_is_denied",
+        "status": "PASSED",
+        "assertions": 2,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Identity.AuthenticationTest::test_revoked_expired_and_mismatched_devices_are_denied",
+        "status": "PASSED",
+        "assertions": 3,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Identity.AuthenticationTest::test_logout_revokes_only_the_current_device_and_preserves_another_device",
+        "status": "PASSED",
+        "assertions": 6,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Identity.AuthenticationTest::test_direct_revoke_route_does_not_accept_another_users_device_id",
+        "status": "PASSED",
+        "assertions": 2,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Identity.AuthenticationTest::test_deactivation_revokes_all_tokens_devices_and_web_sessions",
+        "status": "PASSED",
+        "assertions": 8,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Identity.AuthenticationTest::test_raw_account_lock_is_detected_by_api_middleware_and_revokes_access",
+        "status": "PASSED",
+        "assertions": 3,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Identity.AuthenticationTest::test_password_reset_revokes_existing_api_devices_and_sessions",
+        "status": "PASSED",
+        "assertions": 4,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Identity.AuthenticationTest::test_sites_and_permissions_are_filtered_to_current_active_assignments",
+        "status": "PASSED",
+        "assertions": 8,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Bootstrap.AuthUiTest::test_reset_form_retains_broker_context_after_validation_then_resets_the_password",
+        "status": "PASSED",
+        "assertions": 15,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-auth-fixed-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Bootstrap.AuthUiTest::test_security_still_requires_password_confirmation_and_supports_the_json_status_endpoint",
+        "status": "PASSED",
+        "assertions": 17,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-auth-fixed-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Bootstrap.AuthUiTest::test_error_responses_render_without_build_assets_or_livewire",
+        "status": "PASSED",
+        "assertions": 16,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-auth-fixed-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Bootstrap.ProfileUpdateTest::test_account_with_a_string_id_can_update_its_name_and_retain_its_own_email",
+        "status": "PASSED",
+        "assertions": 4,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-auth-fixed-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Core.Bootstrap.ProfileUpdateTest::test_profile_email_uniqueness_still_checks_other_accounts",
+        "status": "PASSED",
+        "assertions": 5,
+        "verified_in": "backend/storage/logs/crm-ui-focused-accounts-auth-fixed-20261204-junit.xml"
+      }
+    ]
+  },
+  "browser": {
+    "scope": "Latest result per exact test ID; all attempts listed",
+    "tests": 2,
+    "assertions": 269,
+    "failures": [],
+    "skipped": [],
+    "attempts": [
+      {
+        "junit": "backend/storage/logs/crm-ui-targeted-accounts-20261204-junit.xml",
+        "classname_prefix": "",
+        "tests": 2,
+        "failures": [
+          "Tests.Browser.Design.AccountsUiCaptureTest::test_account_inbox_auth_and_error_surfaces_keep_real_access_and_native_commands"
+        ],
+        "skipped": []
+      },
+      {
+        "junit": "backend/storage/logs/crm-ui-targeted-accounts-matrix-20261204-junit.xml",
+        "classname_prefix": "",
+        "tests": 1,
+        "failures": [
+          "Tests.Browser.Design.AccountsUiCaptureTest::test_account_inbox_auth_and_error_surfaces_keep_real_access_and_native_commands"
+        ],
+        "skipped": []
+      },
+      {
+        "junit": "backend/storage/logs/crm-ui-targeted-accounts-final-20261204-junit.xml",
+        "classname_prefix": "",
+        "tests": 1,
+        "failures": [
+          "Tests.Browser.Design.AccountsUiCaptureTest::test_account_inbox_auth_and_error_surfaces_keep_real_access_and_native_commands"
+        ],
+        "skipped": []
+      },
+      {
+        "junit": "backend/storage/logs/crm-ui-targeted-accounts-complete-20261204-junit.xml",
+        "classname_prefix": "",
+        "tests": 1,
+        "failures": [
+          "Tests.Browser.Design.AccountsUiCaptureTest::test_account_inbox_auth_and_error_surfaces_keep_real_access_and_native_commands"
+        ],
+        "skipped": []
+      },
+      {
+        "junit": "backend/storage/logs/crm-ui-targeted-accounts-verified-20261204-junit.xml",
+        "classname_prefix": "",
+        "tests": 1,
+        "failures": [],
+        "skipped": []
+      }
+    ],
+    "cases": [
+      {
+        "id": "Tests.Browser.Design.AccountsUiCaptureTest::test_account_inbox_auth_and_error_surfaces_keep_real_access_and_native_commands",
+        "status": "PASSED",
+        "assertions": 160,
+        "verified_in": "backend/storage/logs/crm-ui-targeted-accounts-verified-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Browser.Core.CostsReportsInboxTest::test_exhausted_pending_lot_receives_price_and_reports_and_csv_obey_current_rights_on_desktop_and_tablet",
+        "status": "PASSED",
+        "assertions": 109,
+        "verified_in": "backend/storage/logs/crm-ui-targeted-accounts-20261204-junit.xml"
+      }
+    ]
+  }
+}

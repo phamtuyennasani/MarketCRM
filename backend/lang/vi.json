@@ -40,5 +40,11 @@
     "Open navigation": "Mở menu",
     "Close sidebar": "Đóng menu",
     "Toggle sidebar": "Đóng hoặc mở menu",
-    "Toggle password visibility": "Hiện hoặc ẩn mật khẩu"
+    "Toggle password visibility": "Hiện hoặc ẩn mật khẩu",
+    "Appearance": "Giao diện",
+    "Appearance settings": "Cài đặt giao diện",
+    "Update the appearance settings for your account": "Chọn chế độ hiển thị phù hợp khi làm việc.",
+    "Light": "Sáng",
+    "Dark": "Tối",
+    "System": "Theo thiết bị"
 }

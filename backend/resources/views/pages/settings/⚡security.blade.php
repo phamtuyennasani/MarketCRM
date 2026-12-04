@@ -182,13 +182,13 @@ new #[Title('Security settings')] class extends Component {
     /* @end-chisel-2fa */
 }; ?>
 
-<section class="w-full">
+<section class="min-w-0 w-full" dusk="settings-security">
     @include('partials.settings-heading')
 
     <flux:heading level="2" class="sr-only">{{ __('Security settings') }}</flux:heading>
 
     <x-pages::settings.layout :heading="__('Update password')" :subheading="__('Ensure your account is using a long, random password to stay secure')">
-        <form method="POST" wire:submit="updatePassword" class="mt-6 space-y-6">
+        <form method="POST" wire:submit="updatePassword" class="crm-settings-form space-y-6">
             <flux:input
                 wire:model="current_password"
                 :label="__('Current password')"
@@ -216,7 +216,7 @@ new #[Title('Security settings')] class extends Component {
                 viewable
             />
 
-            <div class="flex items-center gap-4">
+            <div class="flex min-w-0 flex-wrap items-center gap-4">
                 <flux:button variant="primary" type="submit" data-test="update-password-button">
                     {{ __('Save') }}
                 </flux:button>
@@ -225,7 +225,7 @@ new #[Title('Security settings')] class extends Component {
 
         {{-- @chisel-2fa --}}
         @if ($canManageTwoFactor)
-            <section class="mt-12">
+            <section class="crm-settings-extra">
                 <flux:heading>{{ __('Two-factor authentication') }}</flux:heading>
                 <flux:subheading>{{ __('Manage your two-factor authentication settings') }}</flux:subheading>
 
@@ -272,7 +272,7 @@ new #[Title('Security settings')] class extends Component {
 
         {{-- @chisel-passkeys --}}
         @if ($canManagePasskeys)
-            <section class="mt-12">
+            <section class="crm-settings-extra">
                 <flux:heading>{{ __('Passkeys') }}</flux:heading>
                 <flux:subheading>{{ __('Manage your passkeys for passwordless sign-in') }}</flux:subheading>
 
@@ -280,11 +280,11 @@ new #[Title('Security settings')] class extends Component {
                     <div class="border rounded-lg border-zinc-200 dark:border-zinc-700 overflow-hidden">
                         @forelse ($passkeys as $passkey)
                             <div class="flex items-center justify-between p-4 {{ ! $loop->last ? 'border-b border-zinc-200 dark:border-zinc-700' : '' }}">
-                                <div class="flex items-center gap-4">
+                                <div class="flex min-w-0 flex-wrap items-center gap-4">
                                     <div class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-zinc-100 dark:bg-zinc-800">
                                         <flux:icon.key class="size-5 text-zinc-500 dark:text-zinc-400" />
                                     </div>
-                                    <div class="space-y-1">
+                                    <div class="min-w-0 space-y-1 crm-document-reference">
                                         <div class="flex items-center gap-2.5">
                                             <p class="font-medium tracking-tight">{{ $passkey['name'] }}</p>
                                             @if ($passkey['authenticator'])
@@ -307,6 +307,7 @@ new #[Title('Security settings')] class extends Component {
                                     icon="trash"
                                     icon:variant="outline"
                                     wire:click="confirmDelete({{ $passkey['id'] }})"
+                                    :aria-label="__('Remove passkey').': '.$passkey['name']"
                                     class="text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/50"
                                 />
                             </div>
@@ -331,7 +332,7 @@ new #[Title('Security settings')] class extends Component {
     {{-- @chisel-passkeys --}}
     <flux:modal
         name="delete-passkey-modal"
-        class="max-w-md md:min-w-md"
+        class="w-full max-w-md"
         @close="closeDeleteModal"
         wire:model="showDeleteModal"
     >
@@ -343,7 +344,7 @@ new #[Title('Security settings')] class extends Component {
                 </flux:text>
             </div>
 
-            <div class="flex gap-3 justify-end">
+            <div class="flex flex-wrap gap-3 justify-end">
                 <flux:button
                     variant="outline"
                     wire:click="closeDeleteModal"
