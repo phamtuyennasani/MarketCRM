@@ -2,25 +2,29 @@
 
 Phiên bản 1.0, ngày 04/12/2026. Căn cứ source `c1e98e1ded3b4839b057d9f5f1318d0ea554c5bf`.
 
-**Trạng thái: dừng triển khai UI theo ưu tiên hiện tại, đang rà soát phạm vi CRM là nơi quản lý.** Giữ checkpoint **13/46**: DESIGN.md, foundation và pilot tồn kho đã có bằng chứng sandbox; UI đang làm dở chưa được nghiệm thu hoặc chuyển mặc định toàn CRM. Không tiếp tục các module UI trong lượt rà soát này. Người dùng đã chọn hướng **sáng, tinh gọn, xanh trầm**; lựa chọn đó không đồng nghĩa đã duyệt mọi đề xuất chi tiết trong bản rà soát. Đây là kế hoạch xây dựng lại kiến trúc trình bày, cấu trúc màn hình và hệ component. Kết quả 45/45 UI00–UI16 ở [plan cũ](PLAN_REFACTOR_GIAO_DIEN_CRM.md) là lịch sử, không tính là tiến độ đợt này.
+**Trạng thái: dừng triển khai UI theo ưu tiên hiện tại, đang rà soát phạm vi CRM là nơi quản lý.** Giữ baseline lịch sử **13/46** của phạm vi cũ: DESIGN.md, foundation và pilot tồn kho đã có bằng chứng sandbox; UI đang làm dở chưa được nghiệm thu hoặc chuyển mặc định toàn CRM. Không tiếp tục các module UI trong lượt rà soát này. Người dùng đã chọn hướng **sáng, tinh gọn, xanh trầm**; lựa chọn đó không đồng nghĩa đã duyệt mọi đề xuất chi tiết trong bản rà soát. Đây là kế hoạch xây dựng lại kiến trúc trình bày, cấu trúc màn hình và hệ component. Kết quả 45/45 UI00–UI16 ở [plan cũ](PLAN_REFACTOR_GIAO_DIEN_CRM.md) là lịch sử, không tính là tiến độ đợt này.
 
 **Checkpoint thiết kế trước lượt rà soát:** [3 concept](docs/crm-ui-rebuild/concepts/20261204/README.md) đã được phát triển thành [5 prototype đầy đủ state/breakpoint](docs/crm-ui-rebuild/prototypes/README.md), review nội bộ và ghi [DESIGN.md](DESIGN.md) làm mốc kỹ thuật. Concept/prototype vẫn là fixture, không thay bằng chứng nghiệp vụ runtime hoặc được dùng để khẳng định người dùng đã duyệt toàn bộ giao diện.
 
-Tài liệu đi cùng: [đặc tả thiết kế đề xuất](docs/crm-ui-rebuild/design-brief.md), [inventory source và phân công](docs/crm-ui-rebuild/inventory.json), [bằng chứng lập kế hoạch](docs/evidence/CRM-ui-rebuild-plan-20261204.md). Checklist RW bên dưới là checklist duy nhất của đợt viết lại UI; checklist nghiệp vụ B01–B25 vẫn **210/278**, Flutter **0/68**.
+Tài liệu đi cùng: [đặc tả thiết kế đề xuất](docs/crm-ui-rebuild/design-brief.md), [inventory source và phân công](docs/crm-ui-rebuild/inventory.json), [bằng chứng lập kế hoạch](docs/evidence/CRM-ui-rebuild-plan-20261204.md). Giữ ID/trạng thái checklist RW bên dưới cùng **B 210/278, RW 13/46, Flutter 0/68 làm baseline lịch sử của phạm vi cũ**, không là tiến độ hoặc mẫu số phạm vi mới; chưa tự tính tổng thay thế. Mục điều chuyển đã bỏ vẫn lưu ID/tick để truy vết, không tạo yêu cầu phải triển khai hoặc mở lại tính năng.
 
 ## 1. Kết quả cần bàn giao
 
 Một Admin CRM để quản lý toàn bộ sạp, sản phẩm, NCC và nhân viên; thống kê sản phẩm/đơn hàng/dòng tiền; quản lý khách sỉ và lịch sử ghi/trả nợ; nhập kho trực tiếp cùng giá vốn/giá bán dự kiến từng sản phẩm trong lô; điều chỉnh tồn có lịch sử và ghi chú. Nhân viên và trưởng sạp mỗi người đúng một sạp tác nghiệp; bán hàng và vận hành tại sạp qua Flutter/API. [Phạm vi Admin đã chốt](docs/crm-admin-scope.md) và [ma trận phân luồng](docs/crm-office-workflow.md) là chuẩn cho bản kế hoạch này.
 
-Biểu mẫu quản lý vẫn thuộc CRM khi ma trận cho phép: admin nhập kho trực tiếp và điều chỉnh tồn độc lập; tồn đầu/nợ đầu, kế hoạch nhập, giá nhập, kỳ/chuyển sổ, quyết định kiểm kê/tài chính, đóng phần còn lại của trả điều chuyển, bù điều chuyển create/apply/cancel và nộp tiền confirm/cancel đúng ACL. Phân loại theo actor/quyền/sạp và từng route/decision/public method, không chặn blanket lệnh nhận kho của admin; cũng không mở POS hoặc form nhận/điều chỉnh web cho staff/leader chỉ vì dùng chung class.
+**Sạp độc lập, quyết định mới nhất:** theo [phạm vi bỏ điều chuyển hàng giữa sạp](docs/crm-independent-sites.md), mỗi sạp nhập/lô/tồn/bán riêng; danh mục sản phẩm/NCC/khách sỉ vẫn dùng chung. Không có điều chuyển, xuất/nhận chuyển, trả nguồn, bù hai đầu hoặc TRANSIT trong triển khai tiếp theo của CRM, Flutter/API hay tác vụ nền; bỏ cả Admin close/apply/cancel. App mỗi nhân viên một sạp, FIFO không lấy tồn sạp khác. Không dùng điều chỉnh tăng/giảm hai sạp, đổi sạp lô/chứng từ hoặc phiếu nhập giả để lách. Nhập NCC, khách trả tại sạp bán và bàn giao tiền vẫn giữ đúng quyền/kênh.
+
+Biểu mẫu quản lý vẫn thuộc CRM khi ma trận cho phép: admin nhập kho trực tiếp và điều chỉnh tồn độc lập; tồn đầu/nợ đầu, kế hoạch nhập, giá nhập, kỳ/chuyển sổ, quyết định kiểm kê/tài chính và nộp tiền confirm/cancel đúng ACL. Phân loại theo actor/quyền/sạp và từng route/decision/public method, không chặn blanket lệnh nhận kho của admin; cũng không mở POS hoặc form nhận/điều chỉnh web cho staff/leader chỉ vì dùng chung class.
 
 **Thay đổi nghiệp vụ chờ triển khai:** checkpoint 13/46 chưa chứng minh một nhân viên một sạp, admin nhập kho trực tiếp hoặc admin điều chỉnh tồn độc lập. Source đang có quan hệ phân công nhiều-nhiều, guard nhận hàng chặn web và adjustment gắn phiên kiểm kê/chốt ca. Cần hoàn thiện backend/ACL/schema/API và bằng chứng theo [tiêu chí Admin](docs/crm-admin-scope.md) trước khi nghiệm thu UI tương ứng; lượt này chỉ sửa kế hoạch, không mở rollout hoặc tick thêm. Khi chuyển phân công cần giữ quyền admin toàn hệ thống và thu hồi phiên cũ; khi điều chỉnh tồn cần chứng từ, số trước/chênh/sau, actor/thời gian, lý do/ghi chú bắt buộc, ledger/audit và liên kết báo cáo. Không coi đây là thay markup thuần túy hoặc sửa trực tiếp số dư.
 
 Bốn sạp là phạm vi/dữ liệu ban đầu, không phải giới hạn của giao diện. Admin tạo/quản lý thêm sạp; lựa chọn phân công, bộ lọc, thống kê/báo cáo và kỳ lấy dữ liệu động theo quyền/trạng thái. Sạp mới phải qua quy trình tồn đầu/READY phù hợp trước vận hành, không tự ghi sổ tồn đầu, mở/chốt ca hoặc chuyển READY chỉ để hoàn thành form tạo sạp.
 
+Ledger/chứng từ/TRANSIT điều chuyển cũ nếu có phải được giữ để audit và lập phương án chuyển tiếp riêng trước rollout; không xóa, đưa về 0, tự nhận/đóng/bù hoặc bỏ số cũ khỏi đối chiếu. Contract đọc lịch sử phải chốt riêng theo quyền, không mở lại luồng ghi. Đây là thay đổi kế hoạch, chưa xác nhận dữ liệu thực tế hoặc guard/runtime đã đáp ứng.
+
 Phần cần viết mới gồm khung ứng dụng; cấu trúc điều hướng; layout của từng nhóm màn hình; bộ bảng, filter, biểu mẫu, chứng từ và phê duyệt; các trạng thái tải/lỗi/rỗng; dashboard, báo cáo, tài khoản, xác thực và trang lỗi. Kết quả phải thể hiện ngay trong markup/component và cách hoàn thành công việc, không chỉ trong stylesheet.
 
-Giữ phần đã được kiểm chứng: domain action, Policy, scope, API, ledger, idempotency, định dạng số, trạng thái chứng từ và route name. Giữ stack Laravel 13, Livewire 4, Blade, Flux 2, Tailwind 4 đã có trong repository. Việc tạo component/template mới trên stack này là một lần viết lại frontend đầy đủ; không phụ thuộc việc chuyển sang SPA.
+Giữ các bất biến nghiệp vụ đã kiểm chứng của phần còn áp dụng: Policy, scope một sạp, ledger, idempotency, số và trạng thái chứng từ. Route/action/API điều chuyển cũ phải được audit, lên kế hoạch chặn ghi và xử lý lịch sử; không coi parity route/behavior cũ là lý do phục hồi điều chuyển. Giữ stack Laravel 13, Livewire 4, Blade, Flux 2, Tailwind 4 đã có trong repository. Việc tạo component/template mới trên stack này là một lần viết lại frontend đầy đủ; không phụ thuộc việc chuyển sang SPA.
 
 ### Tiêu chí phân biệt với đợt đổi CSS
 
@@ -30,7 +34,7 @@ Giữ phần đã được kiểm chứng: domain action, Policy, scope, API, le
 | Bố cục mới của từng họ màn | Màn danh sách, chứng từ, form quản lý, phê duyệt, báo cáo có cấu trúc riêng |
 | Component có hợp đồng | Slot/attribute/event/state được ghi rõ và dùng thật ở nhiều module |
 | Luồng làm việc rõ | Tìm → lọc → xem → quyết định → đọc kết quả được kiểm bằng tương tác trình duyệt |
-| Bao phủ toàn bộ CRM | Mỗi route, biến thể, view/partial có trạng thái migrated/retained/blocked/unused có căn cứ |
+| Bao phủ toàn bộ CRM | Mỗi route, biến thể, view/partial được phân loại migrated/retained/blocked/unused hoặc historical-excluded có căn cứ; route điều chuyển không là màn bắt buộc viết lại |
 | Thu hồi lớp UI cũ | Không còn màn cũ hoạt động lẫn trong UI mới; asset/component bỏ dùng được dọn sau kiểm chứng |
 
 ## 2. Audit và baseline
@@ -68,7 +72,7 @@ Các giá trị hình ảnh, kích thước, năm màn mẫu và state được 
 | Nhóm chính | Đích hiện có được tổ chức lại |
 |---|---|
 | Tổng quan | Dashboard; liên kết tới các hàng chờ xử lý được cấp quyền |
-| Kho và điều chuyển | Tồn/lô/lịch sử, tồn toàn chợ, admin điều chỉnh tồn có chứng từ; HOLD/hao hụt chỉ đọc, kiểm kê, phiếu chuyển và chênh lệch |
+| Kho | Tồn/lô/lịch sử từng sạp và tổng trong quyền, admin điều chỉnh tồn có chứng từ; HOLD/hao hụt tại sạp chỉ đọc, kiểm kê; không menu điều chuyển/trả nguồn/bù |
 | Đơn hàng và nhập hàng | Admin nhập kho trực tiếp, giá vốn/giá bán dự kiến từng sản phẩm trong lô; kế hoạch/chứng từ nhập; đơn bán và phiếu trả/đảo/chỉnh giá chỉ đọc |
 | Tiền và công nợ | Công nợ/nợ đầu, phiếu thu, sửa thu, tài chính trả/đảo, nghĩa vụ hoàn, quỹ/kiểm đếm/bàn giao/nộp tiền |
 | Báo cáo | Hoạt động, tiền và công nợ, giá nhập/lịch sử giá, export đúng quyền |
@@ -96,7 +100,7 @@ Livewire tiếp tục làm chủ dữ liệu và lệnh. Blade component làm ch
 
 ### 4.2 Manifest lập ban đầu, đối chiếu triển khai theo checkpoint RW
 
-Manifest mô tả đầu ra dự kiến, không phải danh sách file hiện chưa tồn tại. Một phần đã được tạo trong checkpoint 13/46; các phần UI đang làm dở chưa được nghiệm thu. Giữ bằng chứng và trạng thái từng mục RW, không suy hoàn tất từ sự tồn tại của file.
+Manifest mô tả đầu ra dự kiến, không phải danh sách file hiện chưa tồn tại. Một phần đã được tạo trong baseline lịch sử 13/46 của phạm vi cũ; các phần UI đang làm dở chưa được nghiệm thu. Giữ bằng chứng và trạng thái từng mục RW, không suy hoàn tất từ sự tồn tại của file.
 
 | Hành động | File/phạm vi | Mục đích |
 |---|---|---|
@@ -142,18 +146,18 @@ Fallback đổi view không được bỏ qua `OfficeChannel`, Policy hoặc đi
 | Private assets | Ảnh và export đi qua endpoint kiểm quyền; không copy chứng từ vào thư mục public để thiết kế |
 | Auth | Không bật đăng ký công khai/2FA/verify-email/passkey feature đang tắt chỉ để có thêm giao diện |
 
-Biến thể quan trọng: bổ sung admin nhập kho trực tiếp và điều chỉnh tồn độc lập có lý do/ghi chú/lịch sử, đang chờ backend/guard/luồng mới; tồn đầu giữ create/edit/save/post quản lý; kiểm kê giữ duyệt/trả/hủy; cash count chỉ duyệt/trả; handover line chỉ resolve; trả điều chuyển chỉ đóng phần còn lại; bù điều chuyển giữ create/apply/cancel và chặn confirm thực tế; nộp tiền giữ confirm/cancel theo ACL người nhận/người xác minh hiện hành. `/crm/shifts/{shift}/cash-count` là trang đọc/chuyển tới hồ sơ có sẵn, không tạo kiểm đếm. Mỗi quyết định quản lý phải có trường hợp được phép và bị từ chối theo actor/quyền/sạp/trạng thái; snapshot cũ không mở lệnh admin cho staff/leader, các lệnh field-only tiếp tục 403 và không tạo giao dịch.
+Biến thể quan trọng: bổ sung admin nhập kho trực tiếp và điều chỉnh tồn độc lập có lý do/ghi chú/lịch sử, đang chờ backend/guard/luồng mới; tồn đầu giữ create/edit/save/post quản lý; kiểm kê giữ duyệt/trả/hủy; cash count chỉ duyệt/trả; handover line chỉ resolve; nộp tiền giữ confirm/cancel theo ACL người nhận/người xác minh hiện hành. `/crm/shifts/{shift}/cash-count` là trang đọc/chuyển tới hồ sơ có sẵn, không tạo kiểm đếm. Mỗi quyết định quản lý phải có trường hợp được phép và bị từ chối theo actor/quyền/sạp/trạng thái; snapshot cũ không mở lệnh admin cho staff/leader, các lệnh field-only tiếp tục 403 và không tạo giao dịch.
 
 ## 6. Lộ trình và checklist RW
 
-Giữ checkpoint **13/46 mục** trong lúc dừng triển khai và rà soát phạm vi. Foundation và pilot tồn kho đã viết, kiểm trong sandbox; chưa chuyển mặc định toàn CRM, phần UI dở chưa nghiệm thu. RW00.03 có117ảnh baseline cùng10ảnh bổ sung loading/empty/error/pending/stale; RW00.04/05 giữ mở phần runtime matrix toàn route/variant/mode chưa đủ. Không thay mã hoặc tick trong lượt sửa kế hoạch này. Khi triển khai trở lại, chỉ tick khi có đầu ra cùng kiểm tra đúng phạm vi. Mỗi wave có nguồn vào, file, ca kiểm và bằng chứng; không tick vì đã đổi token hoặc route còn truy cập được.
+Giữ **13/46 mục làm baseline lịch sử của phạm vi cũ**, không là tiến độ hoặc mẫu số mới trong lúc dừng triển khai và rà soát phạm vi; chưa tự tính mẫu số thay thế. Foundation và pilot tồn kho đã viết, kiểm trong sandbox; chưa chuyển mặc định toàn CRM, phần UI dở chưa nghiệm thu. RW00.03 có117ảnh baseline cùng10ảnh bổ sung loading/empty/error/pending/stale; RW00.04/05 giữ mở phần runtime matrix toàn route/variant/mode chưa đủ. Không thay mã hoặc tick trong lượt sửa kế hoạch này. Khi triển khai trở lại, chỉ tick khi có đầu ra cùng kiểm tra đúng phạm vi. Mỗi wave có nguồn vào, file, ca kiểm và bằng chứng; không tick vì đã đổi token hoặc route còn truy cập được.
 
 ### RW00. Kiểm kê và baseline theo phạm vi trước khi đóng wave
 
 - [x] RW00.01 Audit source, phân luồng và kế hoạch UI cũ; kiểm kê 147 GET/160 Blade, phân công module.
 - [x] RW00.02 Lập kế hoạch viết lại, file manifest, phụ thuộc, QA và cách thu hồi UI cũ.
 - [x] RW00.03 Chụp baseline hiện hành bằng sandbox theo vai trò/viewport/theme và các trạng thái có thật.
-- [ ] RW00.04 Mở rộng inventory thành route × actor × variant/decision × quyền × mode × state; phân loại read/quản lý Admin/field-only, thêm phần cần triển khai cho nhập và điều chỉnh kho Admin, xác minh conditional/blocked/unused và nguồn view thực.
+- [ ] RW00.04 Mở rộng inventory thành route × actor × variant/decision × quyền × mode × state; phân loại read/quản lý Admin/field-only và điều chuyển ngoài phạm vi ở mọi kênh, thêm phần cần triển khai cho nhập và điều chỉnh kho Admin, xác minh conditional/blocked/unused và nguồn view thực.
 - [ ] RW00.05 Lưu contract DOM/Livewire/route/formatter hiện hành, gồm public method và snapshot field-only; thay baseline pre-office bằng bản có phiên bản mới.
 
 ### RW01. Thiết kế trước khi nhân rộng
@@ -191,12 +195,12 @@ Giữ checkpoint **13/46 mục** trong lúc dừng triển khai và rà soát ph
 - [ ] RW05.02 Viết lại tạo/sửa/quản lý trạng thái sạp, người dùng, vai trò và phân công: staff/leader đúng một sạp, admin quản lý toàn hệ thống; backend/API kiểm ràng buộc và chuyển dữ liệu, UI dùng lựa chọn đơn cho nhân viên, revoke phiên khi đổi sạp. Sạp mới đi vào phân quyền/filter/báo cáo/kỳ động, không hardcode bốn sạp hoặc tự bỏ qua tồn đầu/READY. Không coi quan hệ nhiều-nhiều hiện hành là đã đạt yêu cầu mới.
 - [ ] RW05.03 Kiểm hết route create/edit/show dùng chung view, readonly/disabled và tài khoản giới hạn; dọn consumer UI cũ của nhóm.
 
-### RW06. Kho, kiểm kê và điều chuyển
+### RW06. Kho và kiểm kê; lưu mục điều chuyển ngoài phạm vi mới
 
-- [ ] RW06.01 Viết lại trang đọc tồn/tồn toàn chợ/lô/lịch sử và chứng từ HOLD/hao hụt; tồn đầu giữ form quản lý create/edit/save/post. Thêm luồng admin điều chỉnh tồn độc lập có chứng từ, before/delta/after, lý do/ghi chú và audit sau khi backend/ACL/source mới đạt; không dùng adjustment kiểm kê để giả định đã hỗ trợ. Tồn chính gộp theo sản phẩm/sạp, chi tiết giữ lô, TRANSIT riêng; ghi nhận HOLD/hao hụt thực tế vẫn thuộc Flutter/API.
+- [ ] RW06.01 Viết lại trang đọc tồn/tồn toàn chợ/lô/lịch sử và chứng từ HOLD/hao hụt; tồn đầu giữ form quản lý create/edit/save/post. Thêm luồng admin điều chỉnh tồn độc lập có chứng từ, before/delta/after, lý do/ghi chú và audit sau khi backend/ACL/source mới đạt; không dùng adjustment kiểm kê để giả định đã hỗ trợ. Tồn chính gộp theo sản phẩm/sạp, chi tiết giữ lô và SELLABLE/HOLD; TRANSIT cũ nếu có chỉ audit/đối chiếu theo phương án riêng, không phát sinh mới hoặc tự bỏ số; ghi nhận HOLD/hao hụt thực tế vẫn thuộc Flutter/API.
 - [ ] RW06.02 Viết lại danh sách/chi tiết/duyệt kiểm kê và ảnh private; giữ begin/save/submit/counting trên Flutter.
-- [ ] RW06.03 Viết lại phần tra cứu phiếu điều chuyển, chênh lệch, posting/history và phiếu trả, đủ hai đầu/nhiều lần nhận; lệnh đóng phần còn lại của phiếu trả được quản lý ở RW06.04.
-- [ ] RW06.04 Viết lại hồ sơ bù create/apply/cancel và lệnh quản lý đóng phần còn lại của trả điều chuyển; create/receive phiếu trả và confirm bù thực tế vẫn trên Flutter/API. Kiểm từng biến thể được phép/bị chặn theo mục 5, dọn UI cũ của nhóm.
+- [ ] RW06.03 Lịch sử — điều chuyển/chênh lệch/trả nguồn đã loại khỏi phạm vi mới. Giữ ID/trạng thái baseline, không viết lại menu/màn/pilot/QA luồng điều chuyển theo B09/B10. Việc đọc/audit lịch sử nếu cần phải có contract và phương án chuyển tiếp riêng, không phục hồi lệnh ghi.
+- [ ] RW06.04 Lịch sử — bù hai đầu và đóng phần trả điều chuyển đã loại khỏi phạm vi mới, kể cả create/confirm/apply/resolve/cancel của Admin. Không chuyển luồng này sang Flutter/API hoặc tick/xóa mục để tính lại tiến độ; mọi entry point ghi cũ phải được audit/lập kế hoạch từ chối, giữ dữ liệu lịch sử.
 
 ### RW07. Nhập hàng, đơn hàng và giá
 
@@ -213,7 +217,7 @@ Giữ checkpoint **13/46 mục** trong lúc dừng triển khai và rà soát ph
 
 ### RW09. Báo cáo, export và nhật ký
 
-- [ ] RW09.01 Viết lại đủ 6 biến thể báo cáo hoạt động và 6 báo cáo tiền/công nợ; không chỉ test một `{kind}`.
+- [ ] RW09.01 Đối chiếu 6 biến thể hoạt động và 6 báo cáo tiền/công nợ của baseline lịch sử, phân loại phần còn áp dụng theo sạp độc lập trước khi viết lại; không dùng tổng 12 cũ để phục hồi báo cáo/KPI điều chuyển. Kiểm từng `{kind}` còn áp dụng và cách đối chiếu lịch sử riêng.
 - [ ] RW09.02 Hoàn thiện dashboard theo read model đã có, deep link/filter/mốc dữ liệu và biểu đồ có bảng dữ liệu tương đương.
 - [ ] RW09.03 Kiểm export/private download/alias/nhật ký, scope và snapshot số liệu; dọn UI cũ của nhóm.
 
@@ -238,10 +242,10 @@ Phụ thuộc khi triển khai trở lại: **RW00.01–.03 + RW01 + RW02.01 →
 |---|---|---|
 | RW03 | `layouts/app*`, `components/crm/navigation`, user-menu, `partials/head` | Shell thực là sidebar, không nhầm file header phụ thành layout chính |
 | RW05 | `crm.products/customers/suppliers/reasons.*`, `sites/users/roles`; `livewire/catalog/*`, `identity/*` | Các Index/Form/Show có kế thừa và share view |
-| RW06 | `crm.stock/lots/opening/stock-counts/condition-changes/waste/transfers/transfer-discrepancies.*` | Bổ sung nghiệp vụ điều chỉnh tồn admin có chứng từ; không nới source proof kiểm kê; bù/trả dùng chung Form/variant |
+| RW06 | `crm.stock/lots/opening/stock-counts/condition-changes/waste.*` | Điều chỉnh tồn admin có chứng từ; không nới proof kiểm kê. Route transfers/transfer-discrepancies/trả/bù cũ ngoài phạm vi mới, audit và contract lịch sử riêng; không rollout màn/lệnh điều chuyển |
 | RW07 | `crm.purchase-plans/goods-receipts/sales/returns/sale-corrections/lot-costs.*`, `crm.costs.*` | Admin nhập kho trực tiếp và quản lý giá; guard actor/action mới còn chờ, không tái tạo sale POS hoặc mở receive web cho staff/leader |
 | RW08 | `crm.customer-accounts/opening-receivables/payment-receipts/settlement-corrections/return-financial-resolutions/refund-*/cash-*/periods/shifts/cutovers.*` | Quyết định đúng trạng thái, mode cũ, pending và trách nhiệm từng người |
-| RW09 | `crm.reports.*`, `crm.audit.*` | 12 `{kind}`, exports, as-of, thiếu giá vốn và alias |
+| RW09 | `crm.reports.*`, `crm.audit.*` | Phân loại 12 `{kind}` lịch sử, chỉ triển khai phần còn áp dụng; không KPI điều chuyển mới; exports, as-of, thiếu giá vốn và alias |
 | RW10 | Notifications/preferences, auth/settings, `errors/*` | Feature tắt vẫn tắt; HTTP/status/API envelope không đổi |
 | RW11 | Private attachment/image endpoints, JSON support, redirect, partial và view không route | Không coi đây là màn cần vẽ; phải kiểm liên kết/permission/consumer |
 
@@ -255,13 +259,15 @@ Có năm bố cục khác nhau theo nhiệm vụ, thể hiện đầy đủ stat
 
 ### G-Workflow, cho mỗi wave
 
-Kiểm được route/quyền/action và mọi biến thể của wave; đọc/ghi quản lý đúng domain; thông báo kết quả có mã chứng từ. Không có hồi quy về tiền/kg, scope, pending, stale, snapshot hoặc field-only. Kiểm browser native cho luồng quan trọng; unit/Feature/API phù hợp phần thay đổi. Không sửa/xóa test nghiệp vụ để hợp thức hóa UI mới; assertion hình ảnh/theme/hook được cập nhật có lý do và giữ kiểm tra hành vi.
+Kiểm được route/quyền/action và mọi biến thể của wave; đọc/ghi quản lý đúng domain; thông báo kết quả có mã chứng từ. Không có hồi quy về tiền/kg, scope, pending, stale, snapshot hoặc field-only. Kiểm browser native cho luồng quan trọng; unit/Feature/API phù hợp phần thay đổi. Không sửa/xóa kiểm tra nghiệp vụ còn áp dụng để hợp thức hóa UI mới; suite điều chuyển thành công chỉ giữ lịch sử và phân loại ngoài gate mới; assertion hình ảnh/theme/hook được cập nhật có lý do và giữ kiểm tra hành vi.
 
-Bằng chứng của mỗi luồng phải tách: CRM tra cứu; lệnh quản lý CRM được phép; action/API ghi nhận tại sạp; client Flutter nếu đã triển khai. Browser kiểm Office read/management, API kiểm nghiệp vụ tại sạp và quyền, Flutter có bằng chứng thiết bị riêng. Với từng field-only route/decision/public method, kiểm URL và snapshot cũ trả 403, không đổi ledger hoặc tạo giao dịch; đồng thời kiểm ngoại lệ quản lý ở mục 5 vẫn thực hiện được đúng ACL/trạng thái. Một lượt API đạt hoặc việc chặn web không chứng minh đã có UI Flutter; giữ Flutter 0/68. WEB01–WEB12 tác nghiệp cũ là lịch sử, không dùng làm yêu cầu phục hồi giao dịch web.
+Bằng chứng của mỗi luồng phải tách: CRM tra cứu; lệnh quản lý CRM được phép; action/API ghi nhận tại sạp; client Flutter nếu đã triển khai. Browser kiểm Office read/management, API kiểm nghiệp vụ còn áp dụng tại sạp và quyền, Flutter có bằng chứng thiết bị riêng; điều chuyển bị loại ở mọi kênh, không hướng sang app hoặc mở lại Admin close/apply. Với từng field-only route/decision/public method, kiểm URL và snapshot cũ trả 403, không đổi ledger hoặc tạo giao dịch; đồng thời kiểm ngoại lệ quản lý ở mục 5 vẫn thực hiện được đúng ACL/trạng thái. Một lượt API đạt hoặc việc chặn web không chứng minh đã có UI Flutter; giữ Flutter 0/68. WEB01–WEB12 tác nghiệp cũ là lịch sử, không dùng làm yêu cầu phục hồi giao dịch web.
 
 Phần Admin mới phải qua các [ca nghiệm thu bổ sung](docs/crm-admin-scope.md): staff/leader đúng một sạp và chuyển sạp có lịch sử/thu hồi phiên; admin quản lý mọi sạp, nhập trực tiếp không buộc mở/chốt POS và không nhận trùng CRM–Flutter; giá theo dòng/lô; điều chỉnh 200→180 bằng chứng từ −20 có phân bổ lô, lý do/ghi chú, trước/sau, actor/thời gian và ledger. Kiểm âm tồn, thiếu ghi chú, version cũ, nguồn tăng không hợp lệ và actor ngoài quyền; cập nhật báo cáo/lịch sử/export cùng source nghiệp vụ mới. Nhập/điều chỉnh không tự ghi doanh thu hoặc dòng tiền. Đây là tiêu chí chờ triển khai, các ảnh/test checkpoint cũ không đóng phần này.
 
-Riêng tồn kho: hai lô cùng sản phẩm/sạp thành một dòng tổng; khác sạp không gộp; số lô vượt một trang vẫn tổng đúng và paginate theo nhóm; HOLD/TRANSIT không nhập nhằng; decimal, mốc lịch sử và scope vẫn đúng; từ nhóm mở được các lô với tổng đối chiếu khớp. Đây là yêu cầu read model khi triển khai, không phải hành vi đã có chỉ vì đã sửa ảnh demo.
+Riêng tồn kho: hai lô cùng sản phẩm/sạp thành một dòng tổng; khác sạp không gộp; số lô vượt một trang vẫn tổng đúng và paginate theo nhóm; SELLABLE/HOLD không nhập nhằng; TRANSIT lịch sử nếu có giữ số/audit/đối chiếu theo phương án riêng, không đưa về 0 hoặc biến thành tồn bán được; decimal, mốc lịch sử và scope vẫn đúng; từ nhóm mở được các lô với tổng đối chiếu khớp. Đây là yêu cầu read model khi triển khai, không phải hành vi đã có chỉ vì đã sửa ảnh demo.
+
+Phạm vi sạp độc lập phải có bằng chứng mới: A hết tồn không bán bằng tồn B; sửa site/lot/version/retry không vượt quyền; Admin nhập/điều chỉnh A chỉ ghi A, không dùng hai phiếu để chuyển hàng. Kiểm không có menu/nút/push điều chuyển và mọi lệnh ghi điều chuyển/trả nguồn/bù/close/apply bị từ chối ở web/API/job/snapshot/token cũ, kể cả Admin, không tạo ledger/chứng từ/sự kiện. Đây là tiêu chí chờ triển khai; kiểm nhận NCC, khách trả tại sạp bán và bàn giao tiền vẫn hoạt động đúng kênh, không lấy test luồng điều chuyển thành công cũ làm gate.
 
 ### G-UI, trước đóng wave
 
@@ -273,7 +279,7 @@ Ma trận chính: 1440×900, 1280×800, 1024×768, 768×1024, 390×844; thêm 32
 
 Chạy build/Pint/PHPStan, bộ hồi quy bị ảnh hưởng và office-channel/API; rộng hơn ở lần chuyển mặc định cuối. So hiệu năng cùng fixture, phiên/cache/theme/browser; ghi requests, query/poll, bundle, payload, thời gian điều hướng và CLS đo thật. Thiết kế không được thêm query/poll/round trip chỉ để trang trí. Chốt ngân sách và ngưỡng hồi quy sau baseline RW00, ghi lý do nếu chênh lệch; không dùng số benchmark cũ làm cam kết production.
 
-Tận dụng `OfficeWorkflowTest`, `TwoSiteReadBrowsingTest`, `NavigationFeedbackTest`, `Design/FinalUiReviewTest`, các browser suite điều chuyển/tài chính và Feature channel guards hiện có. Dùng runner/lease tại `scripts/browser-isolated.md`; tuyệt đối không để Dusk truncate database ứng dụng nguồn.
+Tận dụng `OfficeWorkflowTest`, `TwoSiteReadBrowsingTest`, `NavigationFeedbackTest`, `Design/FinalUiReviewTest`, các browser suite kho một sạp/tài chính và Feature channel guards còn áp dụng. Suite điều chuyển cũ là bằng chứng lịch sử, không là yêu cầu chạy thành công hoặc mở lại tính năng; bổ sung proof từ chối ghi theo contract mới khi triển khai. Dùng runner/lease tại `scripts/browser-isolated.md`; tuyệt đối không để Dusk truncate database ứng dụng nguồn.
 
 Hallmark sweep khi đã có UI: `sloplint <source-mới> --scope app --genre modern-minimal --render --url <sandbox-route>`. Cần phiên xác thực sandbox đúng quyền để thực sự render màn nghiệp vụ. Không dùng ảnh login làm bằng chứng dashboard; không nới bảo vệ auth để linter chạy. Blade/Flux/dynamic view cần kiểm thủ công cùng browser suite khi linter không hiểu; ghi rõ render không chạy hoặc ngoại lệ, không bịa số gate PASS.
 
@@ -285,7 +291,7 @@ Mỗi wave hoàn tất: chạy kiểm tra phù hợp → cập nhật checklist 
 
 Ước lượng theo gói sau RW00/RW01: foundation (RW00–03), pilot (RW04), ba gói module song song (RW05–07/RW08/RW09–10), nghiệm thu (RW11). Mỗi gói báo số họ màn, biến thể và rủi ro thực đo trước khi ước lượng ngày công; hiện chưa có cơ sở chốt lịch triển khai hoặc ngày hoàn thành toàn bộ.
 
-**Điểm tiếp tục hiện tại:** rà soát phạm vi theo yêu cầu CRM là nơi quản lý; dừng triển khai UI, giữ checkpoint 13/46 và các mục đang mở. Khi tiếp tục triển khai, đối chiếu lại matrix/contract theo mục 5–6 trước gallery/QA RW02 và bốn pilot còn lại RW04; RW00.04/05 chỉ đóng khi gắn đủ runtime matrix. [Bằng chứng foundation](docs/evidence/CRM-office-foundation-20261204.md) là checkpoint sandbox đã chạy. Hoàn thành toàn bộ RW11 mới gọi là viết lại xong giao diện CRM; bản rà soát này không ghi nhận thêm nghiệm thu hoặc sự phê duyệt UI của người dùng.
+**Điểm tiếp tục hiện tại:** rà soát phạm vi theo yêu cầu CRM là nơi quản lý; dừng triển khai UI, giữ baseline lịch sử 13/46 và nguyên trạng checkbox. Trước khi tiếp tục phải chốt danh mục/tiêu chí còn áp dụng, chưa tự tính mẫu số mới; loại RW06.03–.04/B09/B10/B21.06 khỏi triển khai, rồi đối chiếu matrix/contract theo mục 5–6 trước gallery/QA RW02 và bốn pilot còn lại RW04; RW00.04/05 chỉ đóng khi gắn đủ runtime matrix. [Bằng chứng foundation](docs/evidence/CRM-office-foundation-20261204.md) là checkpoint sandbox đã chạy. Hoàn thành toàn bộ RW11 mới gọi là viết lại xong giao diện CRM; bản rà soát này không ghi nhận thêm nghiệm thu hoặc sự phê duyệt UI của người dùng.
 
 ## 10. Nguồn tham chiếu thiết kế và kỹ thuật
 

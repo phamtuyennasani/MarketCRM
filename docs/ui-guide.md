@@ -2,6 +2,18 @@
 
 > **Phạm vi quản lý đang được rà soát:** đợt viết lại frontend ngày 04/12/2026 theo [RW00–RW11](../PLAN_VIET_LAI_GIAO_DIEN_CRM.md), hướng sáng, tinh gọn, xanh trầm, đã có checkpoint foundation/tồn gộp **13/46**. UI đang dở chưa được nghiệm thu và không tự tiếp tục khi ưu tiên hiện tại là rà soát plan. Nội dung bên dưới chủ yếu mô tả mốc UI16; không phải chứng nhận UI mới. Áp dụng [ma trận văn phòng/Flutter](crm-office-workflow.md) và [design brief](crm-ui-rebuild/design-brief.md), không khôi phục web tác nghiệp từ mô tả/ảnh lịch sử.
 
+## Phạm vi mới nhất: sạp độc lập
+
+Theo [quyết định hiện hành](crm-independent-sites.md), mỗi sạp nhập, tồn và bán riêng. Sản phẩm/NCC có thể chung danh mục nhưng phiếu nhập/lô/tồn và FIFO chỉ thuộc sạp sở hữu; một nhân viên có một sạp hiện hành. Admin vẫn xem tổng nhiều sạp, lọc/so sánh sản phẩm/đơn/dòng tiền/công nợ và được nhập kho trực tiếp, điều chỉnh tồn có lịch sử/lý do/ghi chú. Tổng tồn không cho phép lấy hàng sạp khác để bán. Hai lô 100 + 100 tại cùng sạp hiển thị **Tồn 200 kg**; hàng sạp khác không gộp vào dòng đó.
+
+Điều chuyển hàng giữa sạp, trả nguồn, bù và TRANSIT đã bỏ khỏi phạm vi trên CRM/Admin, API, Flutter và tác vụ nền. Thiết kế hiện hành dùng nhóm **Kho**, không có luồng tạo/xuất/nhận chuyển, cột/KPI chờ chuyển, quyền Admin CLOSE phần trả dư hay APPLY bù. Không hướng dẫn dùng Flutter để tiếp tục chức năng này. HOLD/SELLABLE trong cùng sạp, nhập NCC, trả khách tại sạp bán, hao hụt/kiểm kê tại sạp và bàn giao tiền vẫn theo quyền/kênh riêng.
+
+Form **Nhập kho Admin** và **Điều chỉnh tồn Admin** là yêu cầu còn áp dụng cần triển khai/kiểm. Khi form và quyền đã được kiểm chứng, Admin có thể được dẫn từ trang tồn/empty state tới form; nhân viên không dùng form Admin. Phiếu ghi một sạp và không xác nhận lặp cùng lần nhập CRM–Flutter. Không dùng hai phiếu tăng/giảm, nhập giả hoặc đổi sạp của lô/chứng từ để thay điều chuyển.
+
+Các nội dung này là cập nhật phạm vi, **chưa xác nhận giao diện/guard/API mới đã chạy**, cũng chưa kết luận database có dữ liệu điều chuyển cũ hay không. Nếu có, phải giữ chứng từ/ledger/lô/giá/snapshot/reservation và liên kết để tra cứu/đối chiếu đúng quyền theo phương án riêng; không tự zero, close/cancel, nhận/bù hoặc xóa. URL/snapshot/token/nháp/retry cũ phải bị chặn ghi khi triển khai retirement; mở lịch sử không chạy tiếp workflow. Checkpoint **13/46** và các số đếm trong tài liệu cũ là baseline lịch sử; áp dụng [overlay nghiệm thu](acceptance.md#overlay-phạm-vi-ngừng-điều-chuyển-hàng-giữa-sạp), không khôi phục luồng/test hoặc đổi checkbox để khớp mẫu số cũ.
+
+## Hướng dẫn giao diện và giới hạn lịch sử
+
 CRM là công cụ Admin quản lý tại văn phòng theo [phạm vi Admin mới](crm-admin-scope.md) và [ma trận phân luồng](crm-office-workflow.md): quản lý sạp/danh mục/nhân viên một sạp/khách sỉ, thống kê và công nợ; **được nhập kho trực tiếp, cập nhật giá theo lô và điều chỉnh tồn có lịch sử/ghi chú**. Không có giỏ bán, thu tiền khách, số cân kiểm kê hoặc mở/chốt ca. Đây là yêu cầu cần triển khai/kiểm; không phải xác nhận các form mới đã chạy.
 
 Giao diện dùng tông xanh lá dịu, nền sáng hoặc tối, nội dung toàn chiều rộng và form nhập gọn. Phạm vi màn hình, resource, alias và các template conditional tại mốc UI16 được đối chiếu trong [inventory](evidence/assets/crm-ui-final-inventory-20261204.json). [UI16](evidence/UI16-final-review-20261204.md) ghi nghiệm thu đợt giao diện; [thay đổi CRM xem tổng](evidence/CRM-aggregate-filters-20261204.md) ghi việc bỏ bộ chọn sạp chung sau đó. Các bằng chứng UI00–UI15 là mốc lịch sử của từng nhóm.

@@ -1,5 +1,17 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Sạp độc lập, bỏ điều chuyển hàng — 04/12/2026
+
+Khách hàng xác nhận **sạp nào nhập/tồn/bán tại sạp đó, không chuyển hàng giữa sạp**. Đã cập nhật [phạm vi sạp độc lập](crm-independent-sites.md), plan nghiệp vụ/kỹ thuật/UI, đặc tả Laravel, ma trận kênh, prompt, thiết kế và overlay nghiệm thu/rủi ro. Bỏ tạo/xuất/nhận chuyển, TRANSIT, hao hụt vận chuyển giữa sạp, trả nguồn và bù hai đầu ở CRM, Flutter, API và tác vụ nền; bỏ cả ngoại lệ Admin close/apply. Danh mục sản phẩm/NCC/khách sỉ vẫn chung; phiếu nhập/lô mới và FIFO bán thuộc từng sạp. Tồn gộp một dòng sản phẩm/sạp và thống kê tổng giữ nguyên, tổng hệ thống không thành kho dùng chung.
+
+Giữ Admin quản lý sạp/danh mục/nhân viên một sạp/khách sỉ, nhập kho trực tiếp, giá theo sản phẩm/lô, điều chỉnh tồn có lịch sử/ghi chú và thống kê/công nợ. Điều chỉnh không được giả lập giảm sạp A/tăng sạp B để chuyển hàng. Nhập NCC, khách trả tại sạp bán, HOLD/SELLABLE cùng sạp, hao hụt/kiểm kê và bàn giao tiền vẫn có phạm vi riêng.
+
+**Chỉ cập nhật plan, chưa sửa hoặc nghiệm thu runtime.** Khi triển khai cần rà toàn bộ writer cũ ở web/API/job/import/retry, chặn phát sinh điều chuyển ở mọi actor, kiểm source site của lô/tồn/FIFO và audit dữ liệu điều chuyển/TRANSIT đang có trước rollout. Không tự xóa, zero, nhận, đóng hay bù hồ sơ cũ. Kết quả/bảng/contract cũ giữ làm lịch sử, không là chỉ dẫn phục hồi tính năng đã bỏ. Các ghi nhận trước bên dưới có phạm vi tại thời điểm đó và được quyết định mới này thay thế ở phần điều chuyển.
+
+Giữ nguyên ID/thứ tự/trạng thái B **210/278**, RW **13/46**, Flutter **0/68**, 149 dòng nghiệm thu và 18 dòng rủi ro lịch sử. Đây là baseline cũ, không là mẫu số hoặc tỷ lệ hoàn thành tính lại cho phạm vi mới; không tick thêm từ sửa tài liệu. Ma trận nghiệm thu hiện hành phải áp overlay bỏ ca chuyển và thêm ca cô lập sạp/từ chối writer cũ trước khi triển khai.
+
+Kiểm tĩnh, review chéo và giới hạn được ghi ở [bằng chứng cập nhật plan](evidence/CRM-independent-sites-plan-20261204.md). Không gọi ứng dụng/API/browser/database, không thay đổi database nguồn và không backup SQL/dọn bộ cũ. Phần source UI đang dở giữ nguyên ngoài commit tài liệu.
+
 ## Chốt nghiệp vụ Admin CRM — 04/12/2026
 
 Người dùng chốt [phạm vi Admin](crm-admin-scope.md): tạo/quản lý sạp, sản phẩm, nhà cung cấp, nhân viên một sạp và khách sỉ; thống kê sản phẩm/đơn hàng/dòng tiền; phiếu nhập, giá vốn/giá bán dự kiến theo sản phẩm/lô; tồn kho và công nợ/lịch sử ghi-trả nợ. Đã trả lời rõ **Admin được nhập kho trực tiếp trên CRM**. Admin cũng được điều chỉnh tồn bằng phiếu có số trước/sau/chênh lệch, actor/thời gian, lý do và ghi chú; giữ ledger/history. Bốn sạp là phạm vi ban đầu, không là giới hạn tạo mới.

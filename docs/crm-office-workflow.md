@@ -1,12 +1,12 @@
 # Ranh giới CRM văn phòng và Flutter tại điểm bán
 
-Quyết định của người dùng ngày 04/12/2026: CRM phục vụ Admin quản lý ở văn phòng; nhân viên tác nghiệp qua Flutter. Bổ sung mới nhất: **Admin được nhập kho trực tiếp và điều chỉnh tồn có lịch sử/ghi chú; mỗi nhân viên thuộc một sạp**. [Phạm vi Admin](crm-admin-scope.md) nêu đầy đủ chức năng và các điều kiện cần triển khai. Tài liệu này thay các quy tắc cũ cấm toàn bộ nhận hàng trên web; bán hàng vẫn chỉ qua Flutter.
+Quyết định mới nhất ngày 04/12/2026: **mỗi sạp nhập/tồn/bán riêng, không điều chuyển hàng giữa sạp** theo [phạm vi sạp độc lập](crm-independent-sites.md). CRM dành cho Admin quản lý, nhập kho trực tiếp và điều chỉnh tồn có lịch sử/ghi chú; nhân viên một sạp tác nghiệp qua Flutter. [Phạm vi Admin](crm-admin-scope.md) nêu chức năng còn giữ. Các quy tắc cũ cho chuyển/trả nguồn/bù hàng trên Flutter hoặc ngoại lệ Admin close/apply đều hết hiệu lực.
 
 ## Phạm vi sản phẩm
 
 CRM là nơi Admin quản lý sạp, sản phẩm, nhà cung cấp, nhân viên, khách sỉ; xem thống kê sản phẩm/đơn hàng/dòng tiền, công nợ; tạo phiếu nhập và nhập kho, cập nhật giá theo lô, điều chỉnh tồn và đối soát/phê duyệt. Flutter là nơi nhân viên bán hàng, thu tiền và thực hiện các tác nghiệp tại sạp trong quyền một sạp được phân công. Backend/API dùng chung bảo đảm FIFO, quyền, phiên bản, idempotency, transaction và ledger cho cả hai kênh.
 
-**CRM không phải POS.** Quyền admin không cho phép bán, thu khách hay chốt ca bằng session web. Các lệnh quản lý được ghi sổ gồm nhập kho trực tiếp, điều chỉnh tồn, tồn/nợ đầu, sửa tài chính, phê duyệt và áp hồ sơ bù khi đúng quyền/trạng thái/căn cứ. Phân biệt nhập kg trên phiếu nhập/điều chỉnh Admin với nhập số cân kiểm kê tại sạp. Chỉ cho phép các lệnh nêu rõ trong ma trận; quyền của nhân viên không tự mở form Admin.
+**CRM không phải POS.** Quyền admin không cho phép bán, thu khách hay chốt ca bằng session web. Lệnh quản lý gồm nhập kho trực tiếp, điều chỉnh tồn riêng tại sạp, tồn/nợ đầu, sửa tài chính và phê duyệt theo ma trận; không còn áp hồ sơ bù điều chuyển. Phân biệt nhập kg trên phiếu nhập/điều chỉnh Admin với nhập số cân kiểm kê tại sạp; nhân viên không dùng form Admin.
 
 “CRM trước, app sau” là thứ tự xây **web quản lý + backend/API**, sau đó Flutter. Trước khi có app, kiểm nghiệp vụ tại sạp bằng action/API trong môi trường thử. Không xây form web bán hàng tạm thời, không xem thử API là nghiệm thu nhân viên sử dụng ứng dụng.
 
@@ -23,9 +23,7 @@ CRM là nơi Admin quản lý sạp, sản phẩm, nhà cung cấp, nhân viên,
 | Điều chỉnh tồn Admin | Lập/xác nhận phiếu tăng/giảm theo sạp/sản phẩm/lô, số trước/sau/chênh lệch, người/thời gian và lý do/ghi chú bắt buộc | Đọc kết quả trong quyền; không dùng quyền nhân viên để gọi lệnh điều chỉnh Admin |
 | Bán, thu nợ riêng, nhận trả, đảo đơn và chỉnh giá đơn tại sạp | Xem chứng từ và lịch sử | Nhập, xác nhận, preview, ghi giao dịch |
 | Tạm giữ/giải tỏa, hao hụt tại sạp | Xem chứng từ và lịch sử | Ghi nhận thực tế và đính kèm bằng chứng |
-| Điều chuyển | Xem hồ sơ và đối chiếu thiếu/thừa | Tạo/sửa/hủy nháp, xuất, nhận, kiểm tra hàng và hao hụt trên đường |
-| Trả điều chuyển | Xem; đóng phần còn lại để giải phóng lượng dành theo hồ sơ | Tạo trả, nhận trả và xác nhận lượng còn lại thực tế |
-| Bù điều chuyển sau đối soát | Lập/hủy hồ sơ, chấp thuận áp chuỗi sau khi đủ bằng chứng | Xác minh thực tế ở nguồn và đích |
+| Điều chuyển/trả nguồn/bù giữa sạp | Đã loại khỏi phạm vi; không có lệnh ghi kể cả close/apply của Admin. Lịch sử nếu có chỉ đọc/đối chiếu theo phương án chuyển tiếp | Không có tác nghiệp mới; API và entry point cũ phải từ chối ghi sau triển khai |
 | Kiểm kê kho | Xem số cân/bằng chứng đã lưu; duyệt, trả sửa hoặc hủy kiểm kê | Bắt đầu, nhập số cân, tải ảnh, gửi duyệt và chốt ca |
 | Kiểm đếm quỹ | Xem; duyệt hoặc trả sửa | Bắt đầu, nhập số tiền, gửi duyệt và chốt ca |
 | Bàn giao tiền | Xem; giải quyết chênh lệch và trách nhiệm | Lập/gửi, giao tiền, xác nhận thực nhận hoặc báo chênh lệch |
@@ -34,18 +32,18 @@ CRM là nơi Admin quản lý sạp, sản phẩm, nhà cung cấp, nhân viên,
 | Hoàn tiền | Duyệt nghĩa vụ hoàn, theo dõi số đã/chưa trả | Lập ý định chi, xác nhận chi hoặc hủy ý định chi |
 | Nguồn tiền/quỹ theo ca | Lịch sử và đối soát | Xác nhận tiền thực nhận tại sạp |
 
-Mỗi quyền nghiệp vụ vẫn được kiểm tra theo người dùng, sạp và chứng từ. Quyền bán hàng của vai trò không mở lại chức năng bán trên CRM. Không thay đổi domain action hoặc quyền API chỉ để ẩn nút web.
+Mỗi quyền nghiệp vụ vẫn được kiểm tra theo người dùng, sạp và chứng từ. Quyền bán hàng của vai trò không mở lại chức năng bán trên CRM. Với nghiệp vụ còn áp dụng, không thay đổi domain action hoặc quyền API chỉ để ẩn nút web. Điều chuyển đã bỏ phải chặn ghi ở mọi kênh theo phạm vi mới.
 
 Xác nhận phiếu nộp tiền cho người nhận quản lý là ngoại lệ quản lý được nêu rõ ở trên, không phải chức năng thu tiền khách hoặc xác nhận bàn giao tiền giữa nhân viên tại sạp. Giữ điều kiện người nhận, bằng chứng, trạng thái và ACL của từng lệnh; không dùng ngoại lệ này để mở lại thu/chi tại sạp.
 
 ## Hành vi trên web
 
 - Không có bộ chọn sạp chung trên header/sidebar. Các trang đọc mặc định tổng trong quyền, bộ lọc trang không tạo ngữ cảnh tác nghiệp chung.
-- Danh sách tồn dùng một dòng sản phẩm tại một sạp: lô A 100 kg và lô B 100 kg hiển thị **Tồn 200 kg**. Gộp trước phân trang, giữ decimal, quyền và mốc đọc; xem lô/FIFO ở chi tiết. Phân biệt SELLABLE/HOLD và không cộng TRANSIT vào tồn tại sạp.
+- Danh sách tồn dùng một dòng sản phẩm/sạp: hai lô 100 + 100 tại cùng sạp thành **Tồn 200 kg**. Gộp trước phân trang, giữ decimal/quyền/mốc đọc và chi tiết lô/FIFO. Không cộng tồn sạp khác để bán; SELLABLE/HOLD riêng. TRANSIT cũ nếu có phải được audit/đối chiếu lịch sử, không thành tồn khả dụng hoặc KPI tác nghiệp mới.
 - Chỉ các biểu mẫu quản lý còn hoạt động mới chọn sạp cục bộ hoặc khóa sạp theo chứng từ gốc.
 - Menu và chi tiết chứng từ dẫn tới trang đọc hoặc lệnh quản lý được phép, gồm nhập kho và điều chỉnh tồn Admin. CRM không có giỏ hàng, nút bán, thu tiền khách, nhập số cân kiểm kê hoặc mở/chốt ca.
 - URL/lệnh chỉ thuộc Flutter trả HTTP 403, kiểm mount/hydrate và từng public method/snapshot. Luồng nhập kho Admin phải có guard theo actor/action, không dùng `RequiresFieldApp` chặn toàn bộ; tài khoản nhân viên và quyết định ngoài quyền vẫn bị từ chối. Đây là yêu cầu phải sửa/kiểm khi triển khai, không khẳng định guard hiện tại đã mở đúng ngoại lệ mới.
-- API `/api/v1/*`, action, idempotency, ledger, phân quyền sạp và cơ chế thu hồi thiết bị tiếp tục phục vụ Flutter. Session web không thay thế token thiết bị của API.
+- API `/api/v1/*` và action của nghiệp vụ còn áp dụng tiếp tục phục vụ Flutter, giữ idempotency, ledger, phân quyền sạp và thu hồi thiết bị. Writer điều chuyển/trả nguồn/bù cũ phải bị chặn khi triển khai. Session web không thay thế token thiết bị của API.
 
 ## Luồng phối hợp
 
@@ -55,20 +53,20 @@ Xác nhận phiếu nộp tiền cho người nhận quản lý là ngoại lệ
 | Điều chỉnh tồn | Admin nhập tồn đúng/chênh lệch, phân bổ theo lô, lý do/ghi chú; xác nhận phiếu | Đọc tồn và lịch sử mới trong quyền | Số trước → phiếu/delta/ledger → số sau; không tạo doanh thu/tiền |
 | Bán và thu | Xem đơn, phiếu thu, nợ và báo cáo; lập/duyệt sửa tài chính đúng quyền | Preview FIFO, bán, thu khi mua/thu nợ, nhận trả/đảo theo quyền | Đơn, cấu phần thu, snapshot lúc mua và sổ nợ |
 | Kiểm kê kho/quỹ | Xem bằng chứng; duyệt hoặc trả sửa, hủy kiểm kê kho theo quyền | Bắt đầu, nhập thực tế, gửi duyệt và chốt sau khi đủ điều kiện | Phiên kiểm kê/đếm, phiên bản, quyết định và bản chốt |
-| Bù điều chuyển | Lập/hủy hồ sơ; áp chuỗi sau khi đủ xác nhận | Nguồn/đích xác minh thực tế; xác nhận lại nếu căn cứ đổi | Hai đầu, fingerprint, phiên bản và chuỗi chứng từ |
 | Trả/hoàn | Duyệt giảm nợ/nghĩa vụ hoàn; theo dõi đã/chưa trả | Nhận hàng thực tế; lập ý định chi và xác nhận đã trả | Hồ sơ trả, quyết định F/C, nghĩa vụ và phiếu chi |
 
-Mỗi action trong kế hoạch triển khai phải ghi rõ **người dùng, kênh, sạp/chứng từ nguồn, quyền, trạng thái đầu vào, lệnh được phép, ảnh hưởng dữ liệu và bằng chứng nghiệm thu**. Phân loại từng lệnh, gồm nhập kho/điều chỉnh tồn Admin; các xác minh giao nhận điều chuyển, kiểm kê và giao/chi tiền tại sạp vẫn thuộc Flutter/API như ma trận.
+Mỗi action phải ghi rõ **người dùng, kênh, sạp/chứng từ nguồn, quyền, trạng thái đầu vào, lệnh, ảnh hưởng dữ liệu và bằng chứng**. Nhập/điều chỉnh kho Admin chỉ đổi tồn của sạp chứng từ; kiểm kê và giao/chi tiền còn theo ma trận. Không còn giao nhận hàng giữa sạp ở bất kỳ kênh nào. Đổi sạp nhân viên không chuyển lô/đơn/số nợ cũ sang sạp mới.
 
 ## Tiêu chí nghiệm thu phạm vi hiện hành
 
 1. CRM mở mặc định dữ liệu tổng trong quyền; lọc sạp chỉ ảnh hưởng truy vấn trang, không chọn sạp ghi ngầm và không tạo header kỳ/ca/mode bán hàng.
 2. Menu, nút, URL và mọi public Livewire action đúng ma trận. Admin nhập kho/điều chỉnh tồn được phép ghi đúng một lần; nhân viên, actor thiếu quyền và snapshot ngoài quyền bị chặn không ghi nghiệp vụ. Bán/thu khách/mở-chốt ca vẫn bị chặn trên web kể cả admin.
 3. Các biểu mẫu quản lý vẫn thực hiện được đúng quyền: kiểm nguồn, phiên bản, xác nhận, key và audit; đọc lại được kết quả. Không loại bỏ toàn bộ form vì nhầm CRM với hệ thống chỉ đọc.
-4. Action/API tại sạp giữ quyền theo thiết bị/người dùng/sạp và các kiểm chứng FIFO, tiền, decimal, idempotency, concurrency, ca và ledger. Guard web không được chặn API hợp lệ hoặc mở thêm quyền API.
+4. Action/API tại sạp giữ quyền theo thiết bị/người dùng/sạp và các kiểm chứng FIFO, tiền, decimal, idempotency, concurrency, ca và ledger. Guard web không được chặn API hợp lệ còn trong phạm vi hoặc mở thêm quyền API; lệnh điều chuyển đã bỏ phải bị từ chối cả phía API.
 5. Từng mã nghiệm thu có bằng chứng phù hợp: **web tra cứu**, **web quyết định quản lý**, **action/API tại sạp**, **Flutter/thiết bị**. Bằng chứng thuộc nhóm này không tự thay cho nhóm khác; kết quả cũ ghi rõ thời điểm/phạm vi.
 6. Chỉ bàn giao vận hành tại sạp sau khi luồng Flutter và thiết bị đạt cổng ứng dụng. Không dùng web tác nghiệp hoặc kết quả chặn web để đóng phần Flutter.
 7. Kiểm mới các yêu cầu Admin trong [phạm vi chi tiết](crm-admin-scope.md): một nhân viên/một sạp, nhập kho trực tiếp chống trùng CRM–Flutter, giá theo dòng/lô, điều chỉnh tồn có ledger/lịch sử/ghi chú, thống kê và sổ nợ khách khớp chứng từ. Chưa lấy kết quả guard trước thay đổi làm bằng chứng nghiệm thu các ngoại lệ mới.
+8. Kiểm FIFO/tồn theo sạp và từ chối mọi lệnh ghi điều chuyển/trả nguồn/bù/close/apply trên web/API/snapshot/retry/tác vụ nền. Giữ chứng từ cũ nếu có, không tự xóa/zero/đóng để chuyển phạm vi. Thông báo/menu mới không dẫn tới điều chuyển; không dùng điều chỉnh Admin để chuyển hàng.
 
 ## Kiểm chứng và tiến độ
 
@@ -79,3 +77,5 @@ Checklist kỹ thuật B01–B19 vẫn mô tả backend/API cùng CRM quản lý
 Đợt rà soát plan ngày 04/12/2026 thống nhất lại các điều khoản triển khai và nghiệm thu; không tự chứng nhận mọi màn/guard mới đã đạt. Trạng thái B **210/278**, RW **13/46**, Flutter **0/68** giữ nguyên; xem [bằng chứng rà soát](evidence/CRM-management-scope-plan-review-20261204.md). Khi tài liệu cũ mâu thuẫn, áp dụng ma trận này và cập nhật điều khoản liên quan trước khi code.
 
 Sau đó người dùng chốt danh sách nghiệp vụ Admin và xác nhận quyền nhập kho trực tiếp. Quy tắc blanket403 cho nhận hàng của đợt trước chỉ còn là lịch sử; yêu cầu mới phải triển khai và nghiệm thu riêng. Baseline checklist không tăng từ sửa plan; xem [bằng chứng cập nhật phạm vi Admin](evidence/CRM-admin-scope-plan-20261204.md).
+
+Khách hàng tiếp tục bỏ điều chuyển hàng giữa các sạp. B/RW/Flutter và 149 mã đang lưu là baseline lịch sử; tiêu chí áp dụng mới theo [phạm vi sạp độc lập](crm-independent-sites.md) và [bảng nghiệm thu](acceptance.md), không lấy phần điều chuyển cũ làm yêu cầu phục hồi tính năng.

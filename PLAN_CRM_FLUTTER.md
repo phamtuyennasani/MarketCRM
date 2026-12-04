@@ -1,6 +1,6 @@
 # Kế hoạch lập trình CRM và Flutter cho 4 điểm bán trong chợ đầu mối
 
-Kế hoạch triển khai **CRM quản lý tại văn phòng**, backend/API dùng chung và ứng dụng Flutter cho 4 điểm bán trong cùng một chợ đầu mối. Admin quản lý sạp, sản phẩm, nhà cung cấp, nhân viên, khách sỉ; xem thống kê và công nợ; **nhập kho trực tiếp, cập nhật giá theo lô và điều chỉnh tồn có lịch sử/ghi chú**. Mỗi nhân viên thuộc một sạp, tác nghiệp bán FIFO, thu tiền, nhận hàng, điều chuyển, kiểm kê và chốt ca qua Flutter. Giá nhập có thể bổ sung sau khoảng 2 ngày.
+Kế hoạch triển khai **CRM quản lý tại văn phòng**, backend/API dùng chung và ứng dụng Flutter cho 4 điểm bán trong cùng một chợ đầu mối. Admin quản lý sạp, sản phẩm, nhà cung cấp, nhân viên, khách sỉ; xem thống kê và công nợ; **nhập kho trực tiếp, cập nhật giá theo lô và điều chỉnh tồn có lịch sử/ghi chú**. Mỗi nhân viên thuộc một sạp, tác nghiệp bán FIFO, thu tiền, nhận hàng, kiểm kê và chốt ca qua Flutter. Giá nhập có thể bổ sung sau khoảng 2 ngày.
 
 **Phạm vi Admin mới nhất 04/12/2026:** người dùng xác nhận Admin được nhập kho trực tiếp trên CRM và điều chỉnh tồn bằng chứng từ có lịch sử, lý do, ghi chú; nhân viên chỉ có một sạp hiện hành. [Phạm vi chi tiết](docs/crm-admin-scope.md) và [ma trận hiện hành](docs/crm-office-workflow.md) thay các quy tắc cũ cấm blanket việc nhận hàng trên web. Bán/thu tiền khách và mở/chốt ca vẫn thuộc Flutter. Các thay đổi này chưa được nghiệm thu runtime; giữ 149 mã lịch sử và baseline checklist.
 
@@ -14,12 +14,14 @@ Phần 1 quản lý kho và bán hàng. Hàng được cân bằng kg tịnh đ�
 
 ## 1 Phạm vi MVP
 
+**Quyết định mới nhất: [sạp độc lập, bỏ điều chuyển hàng](docs/crm-independent-sites.md).** Mỗi sạp nhập/tồn/bán riêng; danh mục chung không cho phép xuất bán từ tồn sạp khác. Bỏ chuyển/trả nguồn/bù/TRANSIT ở CRM, Flutter/API, gồm close/apply Admin. Bảng/contract/kết quả điều chuyển cũ chỉ là lịch sử; yêu cầu mới chưa triển khai runtime.
+
 ### 1.1 Ranh giới sản phẩm bắt buộc
 
 | Kênh | Người dùng và công việc | Phạm vi ghi dữ liệu |
 |---|---|---|
 | CRM văn phòng | Admin quản lý hệ thống; xem tổng, tra cứu, quản trị, nhập kho và đối soát | Sạp/danh mục/nhân viên/khách sỉ, kế hoạch và phiếu nhập kho trực tiếp, giá vốn/giá bán dự kiến theo lô, điều chỉnh tồn có chứng từ, tồn/nợ đầu và các quyết định quản lý trong ma trận |
-| Flutter tại sạp | Nhân viên bán hàng, người nhận/giao hàng, người giữ quỹ và người kiểm kê | Tạo/chốt đơn, giá bán thực tế, thu nợ, nhận/trả hàng, xuất/nhận điều chuyển, ghi hao hụt/số cân, mở/chốt ca và giao/chi tiền thực tế |
+| Flutter tại sạp | Nhân viên bán hàng, người nhận/giao hàng, người giữ quỹ và người kiểm kê | Tạo/chốt đơn, giá bán thực tế, thu nợ, nhận NCC/trả tại sạp bán, ghi hao hụt/số cân, mở/chốt ca và giao/chi tiền thực tế |
 | Backend/API | Dùng chung cho hai kênh | Policy, FIFO, preview, idempotency, phiên bản, transaction, ledger và số dư; kiểm tra quyền và kênh gọi trước khi thực hiện |
 
 CRM ghi kho qua phiếu nhập trực tiếp hoặc phiếu điều chỉnh tồn Admin; các quyết định quản lý khác theo ma trận. Mỗi lệnh có căn cứ, quyền, xác nhận và audit; không sửa đè số dư hoặc chứng từ đã ghi. Các quyền này không mở bán/thu tiền khách trên CRM.
@@ -40,7 +42,7 @@ Các nghiệp vụ dưới đây thuộc hệ thống CRM + backend/API + Flutte
 
 - Mỗi sản phẩm trong mỗi lần nhận hàng từ nhà cung cấp tạo một lô mới.
 
-- Bổ sung giá nhập cho từng lô sau khoảng 2 ngày, kể cả lô đã bán hết hoặc đã điều chuyển.
+- Bổ sung giá nhập cho từng lô sau khoảng 2 ngày, kể cả lô đã bán hết tại sạp.
 
 - Bán cho khách sỉ đã lưu và khách lẻ; nhập số kg và giá bán thực tế. Tự xuất lô cũ trước trong điểm bán đang làm.
 
@@ -48,11 +50,11 @@ Các nghiệp vụ dưới đây thuộc hệ thống CRM + backend/API + Flutte
 
 - Nhân viên chỉ tác nghiệp tại một sạp hiện hành; quyền tra cứu tồn toàn chợ nếu được cấp không mở thao tác ở sạp khác. Admin quản lý nhiều sạp và lọc ngay tại trang.
 
-- Điều chuyển hàng giữ nguyên mã lô. Điểm gửi xác nhận xuất, điểm nhận xác nhận thực nhận.
+- Không điều chuyển hàng giữa sạp; mỗi sạp nhận/tồn/bán riêng, danh mục chung không mở quyền dùng tồn sạp khác.
 
 - Ghi nhận hao hụt, kiểm kê theo lô, đối soát chênh lệch và chốt ca.
 
-- CRM thống kê số lượng bán, tồn kho, số đơn, nhập thực tế, hao hụt và điều chuyển.
+- CRM thống kê số lượng bán, tồn kho, số đơn, nhập thực tế, hao hụt và điều chỉnh từng sạp.
 
 - Chỉ chốt các giao dịch làm thay đổi tồn khi có mạng. Mất mạng được lưu đơn nháp trên thiết bị.
 
@@ -75,13 +77,13 @@ Backend xác định chế độ `STOCK_ONLY` hoặc `STOCK_AND_CASH` khi mở c
 | Phiếu thực nhận | Một lần hàng từ nhà cung cấp được kiểm nhận |
 | Lô hàng | Một sản phẩm trong một lần thực nhận từ nhà cung cấp |
 | Tồn điểm bán | Số dư của một mã lô tại một điểm bán và trạng thái hàng |
-| Hàng đang chuyển | Hàng đã xuất khỏi điểm gửi nhưng chưa được nhận hoặc xử lý hết |
+| Hàng đang chuyển (lịch sử) | Dữ liệu điều chuyển cũ nếu có phải audit trước rollout; không còn phát sinh hoặc workflow hiện hành |
 | Kỳ ca toàn chợ | Cặp ngày dùng chung cho các sạp tham gia, ví dụ 02/12/2026 → 03/12/2026 |
 | Ca làm tại điểm | Khoảng vận hành của một điểm thuộc kỳ ca chung, có người chịu trách nhiệm và giờ mở đóng thực tế |
 | Sổ biến động kho | Các bút ghi số lượng tăng giảm, gắn với chứng từ nguồn |
 | Chốt giá nhập | Xác nhận giá vốn của lô, độc lập với chốt ca và số lượng |
 
-Một sản phẩm có thể có nhiều nhà cung cấp và nhiều lô. Một lô có thể hiện diện tại nhiều điểm bán sau điều chuyển; không đặt duy nhất điểm bán trong bản ghi lô để đại diện cho vị trí hiện tại.
+Một sản phẩm có nhiều NCC/lô và có thể bán ở nhiều sạp trong danh mục chung. Lô nhập mới thuộc một sạp nhận, tồn/FIFO không luân chuyển hoặc dùng chung. Lô nhiều sạp do lịch sử cũ nếu có phải audit chuyển tiếp, không tạo mới theo mô hình điều chuyển.
 
 Tồn được tính theo điểm bán, lô và trạng thái như hàng bán được hoặc hàng tạm giữ. Không xóa chứng từ đã ghi sổ hoặc sửa số dư trực tiếp. Mọi sửa sai phải có chứng từ điều chỉnh hoặc đảo giao dịch, người thực hiện và lý do.
 
@@ -99,8 +101,6 @@ Kỳ ca toàn chợ có ngày bắt đầu và ngày kết thúc kế tiếp, hi
 | Điều chỉnh tồn quản lý độc lập | CRM, có phiếu/lịch sử/lý do/ghi chú | Không mặc nhiên có quyền Admin | Không |
 | Bán hàng và ghi hao hụt | Theo điểm được phân công | Tại điểm phụ trách | Tại điểm đang làm |
 | Tra cứu tồn cả 4 điểm | Có | Có | Chỉ xem |
-| Tạo phiếu và xuất điều chuyển | Theo quyền tại điểm gửi | Tại điểm gửi | Nếu được cấp quyền |
-| Xác nhận điều chuyển đến | Theo quyền tại điểm nhận | Tại điểm nhận | Tại điểm nhận |
 | Tạm giữ hoặc giải tỏa hàng | Có, ghi lý do | Nếu được cấp quyền | Tạm giữ theo quyền; giải tỏa phải có quyền riêng |
 | Tạo kỳ ca và nhập tồn đầu | Có | Chỉ khi được cấp riêng | Xem kỳ được phân công |
 | Lập kiểm kê | Có | Tại điểm phụ trách | Tại điểm đang làm |
@@ -130,11 +130,11 @@ Khách lẻ có thể không tạo hồ sơ riêng. Khách sỉ phải chọn h�
 
 ### Nhập tồn đầu kỳ
 
-Trước giao dịch vận hành đầu tiên của mỗi điểm, lập chứng từ OPENING cho điểm đó, chi tiết theo sản phẩm, lô và trạng thái SELLABLE hoặc HOLD. Có thể tạo mã lô nội bộ cho hàng đang có. Nếu xác định được cùng một lô gốc đang ở nhiều điểm thì dùng chung mã lô với nhiều dòng số dư. Nếu thiếu căn cứ thì giữ các lô đầu kỳ riêng.
+Trước giao dịch vận hành đầu tiên của mỗi điểm, lập chứng từ OPENING cho điểm đó, chi tiết theo sản phẩm, lô và trạng thái SELLABLE hoặc HOLD. Có thể tạo mã lô nội bộ cho hàng đang có. Mỗi sạp có lô đầu kỳ riêng, có thể lưu tham chiếu cùng đợt hàng NCC để đối chiếu nhưng không dùng chung tồn/FIFO hoặc đổi sạp của lô. Lô nhiều sạp từ dữ liệu cũ nếu có phải audit riêng, không tạo thêm theo mô hình đó.
 
-Ghi ngày nhận gốc và nhà cung cấp khi biết; thông tin không biết được để trống và đánh dấu chưa xác định. fifo_at dùng ngày nhận gốc nếu có; nếu không, quản lý xác nhận một mốc ước tính không muộn hơn thời điểm nhập số dư đầu kỳ, mặc định chính mốc đầu kỳ. Lưu fifo_date_estimated và lý do; không trình bày mốc ước tính như ngày nhận thật. Mã lô và thứ tự FIFO không đổi khi điều chuyển.
+Ghi ngày nhận gốc và nhà cung cấp khi biết; thông tin không biết được để trống và đánh dấu chưa xác định. fifo_at dùng ngày nhận gốc nếu có; nếu không, quản lý xác nhận một mốc ước tính không muộn hơn thời điểm nhập số dư đầu kỳ, mặc định chính mốc đầu kỳ. Lưu fifo_date_estimated và lý do; không trình bày mốc ước tính như ngày nhận thật. Lô mới giữ sạp nguồn và FIFO, không chuyển sạp.
 
-Giá đầu kỳ có thể để trống, tiếp tục hiển thị Chờ giá và giá trị tồn hoặc giá vốn chưa đầy đủ. Cho phép đặt ngày hẹn có giá riêng. Chốt đầu kỳ ghi sự kiện tăng kho đúng một lần và phải có đối chiếu số cân; gửi lại không nhân đôi số dư. Sau khi bắt đầu bán hoặc chuyển, sửa sai đầu kỳ bằng chứng từ điều chỉnh liên kết, không nhập lại toàn bộ tồn hoặc sửa trực tiếp số dư.
+Giá đầu kỳ có thể để trống, tiếp tục hiển thị Chờ giá và giá trị tồn hoặc giá vốn chưa đầy đủ. Cho phép đặt ngày hẹn có giá riêng. Chốt đầu kỳ ghi sự kiện tăng kho đúng một lần và phải có đối chiếu số cân; gửi lại không nhân đôi số dư. Sau khi bắt đầu vận hành, sửa sai đầu kỳ bằng chứng từ điều chỉnh liên kết, không nhập lại toàn bộ tồn hoặc sửa trực tiếp số dư.
 
 Mỗi điểm đi qua `NOT_READY → OPENING_IN_PROGRESS → READY_TO_OPERATE`. MVP gom các lô và trạng thái hàng của một điểm vào một chứng từ OPENING đã chốt. Điểm có tồn bằng 0 được xác nhận bằng chứng từ tổng 0 và không sinh dòng kho 0 kg. Lệnh chốt đầu kỳ khóa `site_id`, ghi chứng từ, phát sinh, số dư và trạng thái sẵn sàng trong cùng giao dịch. Lệnh mở ca đầu tiên dùng cùng khóa và chỉ thành công khi điểm đã sẵn sàng. Điểm đã vận hành vẫn giao dịch trong lúc điểm khác chuẩn bị tồn đầu.
 
@@ -168,17 +168,17 @@ Ví dụ dự kiến 100 kg, nhận 96 kg: tồn tăng 96 kg; 4 kg còn lại đ
 
 Mỗi lô lưu mã duy nhất, sản phẩm, loại nguồn, thông tin nguồn nhập, thời điểm nhận gốc nếu xác định được, thời điểm dùng cho FIFO, lượng nhập gốc, giá nhập, trạng thái giá và ngày dự kiến có giá. Lô SUPPLIER_RECEIPT liên kết dòng phiếu thực nhận; lô OPENING liên kết chứng từ tồn đầu kỳ, không bắt buộc có phiếu mua hay nhà cung cấp đã xác định. Ví dụ mã hiển thị SS-031226-001; khóa dữ liệu nội bộ độc lập với mã hiển thị.
 
-Với lô nhập nhà cung cấp, backend đổi `origin_received_at` từ UTC sang `Asia/Ho_Chi_Minh` (UTC+7), lấy **ngày lịch thực nhận** rồi cộng số ngày cấu hình, mặc định 2. Lưu ngày lịch nguồn, múi giờ, số ngày đã áp dụng và `cost_due_date` ngay lúc nhận. Hạn bao gồm trọn ngày hẹn. Ví dụ nhận lúc 01:00 ngày 03/12 trong kỳ 02/12 → 03/12 thì hẹn ngày 05/12 và bắt đầu cảnh báo từ 00:00 ngày 06/12 nếu còn thiếu giá. Ngày hẹn đã lưu đi theo lô khi điều chuyển. Cấu hình mới chỉ áp dụng cho các lần nhận tiếp theo. Lô quá hạn vẫn được nhận, bán, chuyển và chốt ca. Lô OPENING có thể có ngày hẹn riêng theo mục 4.
+Với lô nhập nhà cung cấp, backend đổi `origin_received_at` từ UTC sang `Asia/Ho_Chi_Minh` (UTC+7), lấy **ngày lịch thực nhận** rồi cộng số ngày cấu hình, mặc định 2. Lưu ngày lịch nguồn, múi giờ, số ngày đã áp dụng và `cost_due_date` ngay lúc nhận. Hạn bao gồm trọn ngày hẹn. Ví dụ nhận lúc 01:00 ngày 03/12 trong kỳ 02/12 → 03/12 thì hẹn ngày 05/12 và bắt đầu cảnh báo từ 00:00 ngày 06/12 nếu còn thiếu giá. Ngày hẹn đã lưu giữ trên lô tại sạp nhận. Cấu hình mới chỉ áp dụng cho các lần nhận tiếp theo. Lô quá hạn vẫn nhận, bán và chốt ca tại sạp theo quyền. Lô OPENING có thể có ngày hẹn riêng theo mục 4.
 
 Trạng thái giá gồm Chờ giá và Đã chốt giá; Quá ngày dự kiến là cờ cảnh báo tính từ ngày hẹn, không phải một giá nhập tự động. MVP chưa bắt buộc nhập giá tạm tính.
 
-Màn hình Lô chờ giá nhập trên CRM hiển thị mã lô, sản phẩm, nhà cung cấp, ngày nhận, ngày dự kiến có giá, lượng nhập, lượng đã bán, hao hụt, tồn ở các điểm và hàng đang chuyển. Lô hết hàng vẫn nằm trong danh sách nếu thiếu giá. Cho phép lọc theo nhà cung cấp và ngày nhận, nhập nhiều dòng rồi kiểm tra trước khi xác nhận.
+Màn hình Lô chờ giá nhập trên CRM hiển thị mã lô, sản phẩm, nhà cung cấp, ngày nhận, ngày dự kiến có giá, lượng nhập, lượng đã bán, hao hụt và tồn tại sạp của lô. Lô hết hàng vẫn nằm trong danh sách nếu thiếu giá. Cho phép lọc theo nhà cung cấp và ngày nhận, nhập nhiều dòng rồi kiểm tra trước khi xác nhận.
 
 Khi bổ sung hoặc sửa giá:
 
 - Lưu phiên bản giá cũ, giá mới, người thực hiện, thời gian và lý do sửa.
 
-- Áp dụng giá của cùng lô cho lượng đã bán, tồn, hao hụt và hàng đang chuyển ở mọi điểm.
+- Áp dụng giá của cùng lô cho lượng đã bán, tồn và hao hụt tại sạp của lô.
 
 - Không đổi giá bán, số lượng, ngày giao dịch, doanh thu hoặc biên bản chốt ca.
 
@@ -194,9 +194,9 @@ Doanh thu có thể báo cáo ngay. Lãi gộp bán hàng bằng doanh thu bán 
 
 ## 7 Bán hàng và phân bổ FIFO
 
-Nhân viên chọn điểm và ca đang làm, chọn khách sỉ hoặc Khách lẻ, chọn sản phẩm, nhập số kg và giá bán, xem các lô dự kiến rồi chốt đơn. Chốt đơn phần 1 xác nhận xuất hàng bán. Trong ca đã bật phần 2, khách lẻ thanh toán đủ, khách sỉ có thể trả đủ, trả một phần hoặc chưa trả. Đơn, xuất kho, khoản thu và phần thiếu ghi nợ tại điểm được ghi trong cùng giao dịch. Trạng thái thu tại lần mua được trình bày theo mục 24.3.
+Nhân viên tác nghiệp tại sạp được phân công và ca đang mở của sạp đó, chọn khách sỉ hoặc Khách lẻ, chọn sản phẩm, nhập số kg và giá bán, xem các lô dự kiến rồi chốt đơn. Chốt đơn phần 1 xác nhận xuất hàng bán. Trong ca đã bật phần 2, khách lẻ thanh toán đủ, khách sỉ có thể trả đủ, trả một phần hoặc chưa trả. Đơn, xuất kho, khoản thu và phần thiếu ghi nợ tại điểm được ghi trong cùng giao dịch. Trạng thái thu tại lần mua được trình bày theo mục 24.3.
 
-FIFO sắp theo fifo_at tăng dần, nếu bằng nhau dùng khóa lô để thứ tự ổn định. Với nhập nhà cung cấp, fifo_at chính là thời điểm nhận gốc; với tồn đầu kỳ, áp dụng quy tắc dữ liệu đầu kỳ ở phần 4 và đánh dấu nếu thời điểm là ước tính. Chỉ phân bổ SELLABLE tại điểm bán của đơn. Hàng đang chuyển, HOLD, hàng chờ xác minh và hàng đã hủy không được bán. Điều chuyển và khách trả hàng không làm mới fifo_at của lô.
+FIFO sắp theo fifo_at tăng dần, nếu bằng nhau dùng khóa lô để thứ tự ổn định. Với nhập nhà cung cấp, fifo_at chính là thời điểm nhận gốc; với tồn đầu kỳ, áp dụng quy tắc dữ liệu đầu kỳ ở phần 4 và đánh dấu nếu thời điểm là ước tính. Chỉ phân bổ SELLABLE tại điểm bán của đơn. HOLD, hàng chờ xác minh và hàng đã hủy không được bán. Tồn/TRANSIT cũ chưa xử lý nếu có không tự trở thành hàng bán được khi bỏ chức năng. Khách trả tại sạp bán không làm mới FIFO; không chuyển lô sang sạp khác.
 
 Nhân viên nhìn thấy lô cần lấy để thực tế xuất đúng hàng. Một lô cũ hỏng hoặc chưa bán được phải được tạm giữ hoặc ghi hao hụt theo quyền; không cho tự bỏ qua FIFO mà không để lại lý do.
 
@@ -226,84 +226,39 @@ Sau khi ca đã khóa, trả hàng hoặc sửa sai được ghi ở ca hiện t
 
 Giá trị trả dựa trên thành tiền đã phân bổ của dòng bán gốc. Các lần trả một phần theo tỷ lệ số lượng dùng quy tắc làm tròn xác định; lần trả hết nhận phần tiền còn lại, bảo đảm tổng giảm doanh thu không vượt và bằng đúng tiền dòng gốc khi trả hết. Điều chỉnh chỉ giá bán phải có loại chứng từ riêng, không sinh hoàn kho.
 
-## 8 Điều chuyển giữa 4 điểm bán
+## 8 Sạp độc lập, bỏ điều chuyển hàng
 
-Phiếu điều chuyển có điểm gửi, điểm nhận khác nhau, người lập, thời gian, ghi chú và các dòng gồm sản phẩm, mã lô, số kg. Hệ thống có thể gợi ý chọn lô theo FIFO; người gửi xác nhận đúng lô thực chuyển.
+Khách hàng xác nhận không chuyển hàng giữa sạp. Danh mục sản phẩm/NCC dùng chung; phiếu nhập và lô mới thuộc sạp nhận, tồn/FIFO bán độc lập. Sạp A hết hàng không lấy tồn B, không đổi sạp lô/đơn hoặc dùng phiếu giảm A/tăng B để thay điều chuyển.
 
-Trạng thái và tác động:
+Loại chuyển đi/nhận chuyển, TRANSIT, hao hụt vận chuyển giữa sạp, trả nguồn, đóng phần trả còn lại và bù/xác minh hai đầu ở CRM, Flutter/API và tác vụ nền. Admin không giữ ngoại lệ close/apply. Menu, thông báo và KPI tác nghiệp không còn điều chuyển.
 
-| Trạng thái | Sự kiện | Tác động |
-|---|---|---|
-| Nháp | Lập phiếu | Chưa giữ hay trừ tồn |
-| Đang chuyển | Điểm gửi xác nhận xuất | Giảm tồn gửi và tăng hàng đang chuyển |
-| Nhận một phần | Điểm nhận xác nhận một đợt | Giảm đang chuyển và tăng tồn nhận bằng lượng được nhận |
-| Chờ xử lý chênh lệch | Điểm nhận báo đã kiểm xong nhưng thiếu hoặc thừa | Theo dõi lượng chưa đối soát, chưa tự hoàn tất |
-| Hoàn tất | Mọi lượng gửi và mọi khai báo chênh lệch đã được xử lý có chứng từ | Lượng đang chuyển bằng 0, không còn chênh lệch mở hoặc hàng chờ xác minh |
-| Hủy | Hủy phiếu chưa xuất | Không tác động tồn |
+Nhập NCC, khách trả tại sạp bán, HOLD/SELLABLE, hao hụt/kiểm kê tại sạp và bàn giao tiền vẫn theo quyền. Admin vẫn nhập kho trực tiếp, điều chỉnh có lịch sử/ghi chú và xem báo cáo tổng.
 
-Nhân viên điểm nhận phải xác nhận trên tài khoản có quyền tại chính điểm nhận. Điểm gửi không tự ghi nhận rằng điểm khác đã nhận hàng. Phiếu đã xuất không được hủy đơn giản để khôi phục tồn.
-
-Mỗi lần nhận có chứng từ riêng; nhận nhiều lần thì cộng dồn và không được vượt lượng đang chuyển còn lại đã được xác minh. Trạng thái Nhận một phần dùng khi còn chờ đợt giao; Chờ xử lý chênh lệch dùng khi đã kiểm xong đợt hàng nhưng có sai lệch cần xử lý.
-
-Ví dụ gửi 20 kg lô SS-001, thực nhận 19 kg: tồn nguồn giảm 20, tồn đích tăng 19, còn 1 kg đang chuyển chờ đối soát. Tổng hàng vẫn được bảo toàn cho đến khi có chứng từ xác nhận 1 kg đã giao thêm, trả nguồn hoặc hao hụt trong vận chuyển.
-
-Nhận thiếu phải xác định nguyên nhân: hàng còn đang giao thì nhận bổ sung; hàng quay lại nguồn thì nguồn xác nhận nhận lại; mất hoặc hỏng thật trong vận chuyển thì ghi hao hụt vận chuyển. Nếu sai số xuất hoặc cân đã làm lệch sổ, dùng biên bản đối soát sai số liên kết chứng từ xuất, nhận và kiểm kê liên quan, không gán mọi lượng thiếu thành hao hụt. Biên bản ghi người xác minh, lý do và các chứng từ sửa sai.
-
-**Trả hàng đang chuyển về nguồn.** Dùng chứng từ con `RETURN_TO_SOURCE` trên dòng điều chuyển và chênh lệch gốc. Luồng này áp dụng cho lượng còn ở TRANSIT. Hàng đã nhận vào sổ điểm đích muốn chuyển ngược lại cần một phiếu điều chuyển mới.
-
-| Bước | Quyền, số lượng và bút ghi |
-|---|---|
-| Lập phiếu trả | Người có quyền đối soát ở điểm đích ghi lô, lượng gửi trả, người giao, ca và kỳ tại đích. Khóa dòng chuyển và chênh lệch, kiểm tra lượng TRANSIT còn tự do rồi dành lượng đó cho phiếu ở trạng thái `PENDING_RECEIPT`. Sổ kho vẫn ghi tại TRANSIT. Các lệnh nhận thường, trả khác và hao hụt chỉ dùng phần còn tự do |
-| Nguồn xác nhận thực nhận | Người có quyền nhận tại điểm nguồn, trong ca mở của nguồn, xác nhận số kg thực nhận và tình trạng SELLABLE hoặc HOLD. Mỗi lần nhận khóa phiếu và dòng chuyển, ghi chứng từ nhận, giảm TRANSIT và tăng đúng lô tại nguồn trong một giao dịch. Cùng lúc giảm lượng dành và lượng chênh còn mở tương ứng. Nhận một phần chuyển sang `PARTIALLY_RECEIVED`, nhận đủ sang `RECEIVED` |
-| Hủy hoặc xử lý phần còn lại | Người có quyền đối soát tại đích xác minh với nguồn lượng thực tế chưa nhận, ghi lý do và dẫn căn cứ. Khóa cùng dòng với lệnh nhận trước khi giải phóng. Nếu chưa nhận kg nào có thể hủy phiếu (`CANCELLED`). Nếu đã nhận một phần, chỉ đóng phần còn chờ bằng chứng từ liên kết (`CLOSED_WITH_REMAINDER`). Phần được giải phóng tiếp tục đối soát tại TRANSIT. Các lần đã nhận vẫn có chứng từ và tính vào tồn nguồn |
-
-Ví dụ xuất 20 kg, đích nhận 19 kg và lập phiếu trả 1 kg. Trước khi nguồn nhận, sổ có 19 kg tại đích và 1 kg tại TRANSIT. Khi nguồn xác nhận đủ, có 19 kg tại đích, 1 kg tại nguồn và 0 kg tại TRANSIT. Cả ghi nhận lẫn tra cứu sau mất phản hồi phải dùng lại mã chứng từ của cùng lần thao tác.
-
-Nhận thừa: lưu số cân thực tế và phần chênh lệch theo phiếu, dòng lô, điểm nhận và vị trí giữ hàng. Chỉ ghi nhận lượng nhận không vượt lượng đang chuyển đã xác minh. Phần vượt là lượng quan sát chờ xác minh, được hiển thị riêng và chưa bán được; không tự cộng đồng thời vào số dư HOLD hoặc tổng hàng đã ghi sổ khi chưa xác định nguồn, để tránh đếm trùng. Nếu kiểm kê trong lúc chờ, biên bản phải chỉ rõ phần này và không tạo thêm điều chỉnh tăng độc lập cho cùng lượng.
-
-Nếu điểm gửi thực sự gửi thêm và còn đủ tồn ghi sổ, quản lý xác nhận xuất bổ sung cùng lô rồi điểm nhận xác nhận nhận phần bổ sung. Nếu nguồn đã chốt ca và đã ghi chênh lệch kiểm kê cho chính lượng gửi thiếu chứng từ, phải xử lý bằng biên bản đối soát liên kết: bù hoặc phân loại lại phần điều chỉnh sai có căn cứ, xuất bổ sung và nhận bổ sung. Không chỉ yêu cầu xuất thêm từ một số dư nguồn đã về 0.
-
-Ví dụ nguồn có 21 kg, thực gửi 21 nhưng ghi xuất 20; nguồn sau đó kiểm kê và điều chỉnh thiếu 1, đích ghi nhận 20 và khai thừa 1. Sau xác minh, biên bản liên kết ghi bù điều chỉnh sai +1 tại nguồn, xuất bổ sung −1 tại nguồn và +1 đang chuyển, rồi nhận −1 đang chuyển và +1 tại đích. Kết quả nguồn 0, đích 21, đang chuyển 0; điều chỉnh sai cũ được tham chiếu và phân loại lại rõ ràng. Toàn bộ các bước phụ thuộc ghi nguyên tử trong các ca hiện tại của điểm liên quan, có người đúng quyền xác nhận. Nếu một điểm đang kiểm kê hoặc chưa có ca mở, giữ trạng thái chờ xử lý; không sửa số dư xuyên ca đã khóa.
-
-Mỗi phần chênh lệch có lượng đã xử lý và còn lại; chứng từ bù không vượt phần chưa được bù của chứng từ gốc. Chỉ hoàn tất phiếu khi hết hàng đang chuyển, hết lượng quan sát chờ xác minh và mọi chênh lệch đã đóng. Gửi lại đối soát không tạo thêm bút ghi.
-
-CRM và Flutter cùng đọc một hồ sơ đối soát. CRM lập/hủy hồ sơ bù và chấp thuận áp chuỗi khi đủ bằng chứng; nhân viên hai đầu xác nhận thực tế qua Flutter. Màn hình hiển thị số đã xuất, số đã ghi nhận, số cân quan sát, lượng đang trả, phần còn xử lý và người cần xác nhận tiếp. Với trường hợp 21/20 kg ở trên, backend lập các bút ghi bù, xuất và nhận bổ sung đã liên kết, kiểm tra lại phiên bản và ca trước khi ghi cùng giao dịch. Nếu một đầu chưa sẵn sàng thì giữ hồ sơ chờ và chỉ rõ điểm cần xử lý. Khi điểm đó có ca mở, tiếp tục hồ sơ với các xác nhận còn hợp lệ. Bên có dữ liệu làm căn cứ đã thay đổi phải xác nhận lại qua Flutter. Người có quyền có thể mở từ hồ sơ sang từng bút ghi.
-
-Mã lô, nhà cung cấp, ngày nhập gốc và giá nhập được giữ nguyên. Sau điều chuyển một lô có nhiều số dư điểm bán. Giá bán đề xuất tại điểm nhận có thể được cấu hình theo quyền, không làm đổi giá vốn hoặc đơn đã bán.
-
-Điều chuyển qua nửa đêm hoặc qua các kỳ ca là hợp lệ. Xuất thuộc ca tại điểm gửi; nhận thuộc ca tại điểm nhận; cả hai lưu business_period_id qua ca tương ứng. Xuất lúc 23:00 ngày 02/12 và nhận lúc 01:00 ngày 03/12 có thể cùng kỳ 02/12 → 03/12; nếu thực nhận ở kỳ tiếp theo thì giữ đúng hai kỳ khác nhau. Không yêu cầu hai điểm dùng cùng mã ca địa phương. Hàng đang chuyển không nằm trong tồn bán được hoặc số dư đã nhận tại đích.
+Theo [phạm vi sạp độc lập](docs/crm-independent-sites.md), khi triển khai phải chặn mọi lệnh ghi điều chuyển cũ và audit dữ liệu lịch sử. Không xóa bảng/ledger/chứng từ, tự zero TRANSIT hoặc tự nhận/đóng/bù hồ sơ tồn đọng. Contract cũ và B09/B10 chỉ là lịch sử, không là đầu việc tiếp tục phát triển.
 
 ## 9 Sổ kho và kiểm soát số lượng
 
-Mọi biến động số lượng phải có loại sự kiện, điểm/vị trí kho, mã lô, số lượng tăng giảm, chứng từ nguồn, người thực hiện và thời gian; nghiệp vụ ca giữ ca/kỳ liên quan, OPENING có nguồn khởi tạo riêng. Bổ sung nguồn/chứng từ quản lý cho Admin nhập kho và điều chỉnh tồn độc lập, cần thiết kế kỳ/mốc ghi sổ phù hợp schema trước khi triển khai, không gán ca giả. Các loại chính gồm nhập nhà cung cấp, bán gốc, đảo bán, khách trả, điều chuyển/trả chuyển, hao hụt, điều chỉnh kiểm kê, điều chỉnh tồn Admin, bù sửa sai liên kết, chuyển SELLABLE ↔ HOLD và tồn đầu.
+Mọi biến động có sạp/vị trí, sản phẩm/lô/trạng thái, lượng tăng giảm, chứng từ nguồn, actor và thời gian. Nghiệp vụ ca giữ context ca/kỳ; tồn đầu và nhập/điều chỉnh quản lý giữ nguồn/mốc hợp lệ, không gán ca giả. Phạm vi mới gồm nhập NCC, bán/đảo, khách trả tại sạp bán, hao hụt tại sạp, kiểm kê/điều chỉnh Admin, SELLABLE ↔ HOLD và tồn đầu; không tạo điều chuyển mới.
 
-Theo từng điểm bán và lô, phân biệt: tồn đã ghi sổ tại điểm; tồn bán được SELLABLE; tồn tạm giữ HOLD; và lượng thực đếm. Tồn đã ghi sổ tại điểm = SELLABLE + HOLD. Hàng quan sát chờ xác minh nguồn được liệt kê riêng, chưa thuộc số dư đã ghi sổ.
+Tồn ghi sổ tại sạp = SELLABLE + HOLD của chính sạp đó. **Tồn cuối = tồn đầu + nhập NCC + khách trả/hoàn do đảo − bán − hao hụt ± kiểm kê/điều chỉnh hợp lệ.** Tổng hệ thống cộng các sạp trong cùng mốc đọc/quyền để thống kê, không tạo kho dùng chung. FIFO chỉ dùng SELLABLE tại sạp của đơn, không lấy tồn sạp khác.
 
-Tồn đã ghi sổ cuối tại điểm = Tồn đã ghi sổ đầu + Nhận nhà cung cấp + Nhận điều chuyển tại đích + Nhận lại hàng điều chuyển trả về nguồn + Hàng khách trả đã kiểm nhận + Hoàn do đảo giao dịch hợp lệ − Xuất bán gốc − Xuất điều chuyển − Hao hụt thực tế tại điểm ± Điều chỉnh kiểm kê, điều chỉnh tồn Admin và sửa sai hợp lệ.
+Admin điều chỉnh qua phiếu riêng, không buộc kiểm kê/chốt ca; lưu trước/sau/delta, lô/trạng thái, người/thời gian, lý do/ghi chú bắt buộc. Ledger/balance nguyên tử, giữ lịch sử và chống stale/retry/âm tồn; tăng có nguồn hợp lệ. Không dùng phiếu giảm A/tăng B, đổi sạp lô hoặc nhập giả để luân chuyển hàng.
 
-Admin điều chỉnh tồn trực tiếp từ danh sách gộp qua phiếu quản lý riêng, không buộc bắt đầu kiểm kê/chốt ca. Phiếu có số trước/sau/chênh lệch, lô/trạng thái, người/thời gian, lý do và ghi chú bắt buộc; tăng/giảm đi qua ledger cùng transaction với balance. Giữ lịch sử, không sửa đè; stale/retry/âm tồn phải xử lý đúng. Tăng tồn cần căn cứ nguồn hợp lệ; cập nhật báo cáo/đối chiếu/liên kết chứng từ cho loại mới theo [phạm vi Admin](docs/crm-admin-scope.md).
+Khách trả còn bán được tăng SELLABLE, hàng nhận lại để kiểm tra tăng HOLD; hủy sau đó giảm đúng HOLD một lần. SELLABLE ↔ HOLD có tổng delta bằng 0 trong cùng sạp/lô, không phải điều chuyển giữa sạp. Chỉ SELLABLE được bán, HOLD phải giải tỏa hoặc ghi hao hụt đúng quyền.
 
-Hàng khách trả đủ điều kiện bán làm tăng SELLABLE; hàng trả hỏng đã nhận để kiểm tra làm tăng HOLD. Ví dụ không còn hàng, nhận lại 2 kg hỏng để tạm giữ: tồn đã ghi sổ tại điểm là 2 kg, SELLABLE là 0, HOLD là 2. Nếu sau đó hủy 2 kg, hao hụt phải giảm HOLD đúng một lần.
+Chuyển SELLABLE ↔ HOLD phải có chứng từ gồm sạp, lô, trạng thái nguồn/đích, kg, lý do và người xác nhận. Kiểm đủ lượng ở trạng thái nguồn, quyền tạm giữ/giải tỏa, trạng thái ca hợp lệ và mã yêu cầu chống trùng; giảm nguồn/tăng đích nguyên tử, không sửa cột condition trực tiếp hoặc tự giải tỏa hàng chưa rõ nguồn. Chuyển trạng thái, khách trả và hao hụt xuất hiện trong lịch sử lô; gửi lại không hoàn/trừ hàng lần hai. Ví dụ nhận lại 2 kg hỏng vào HOLD thì tồn ghi sổ 2 kg, SELLABLE 0; hủy sau đó giảm đúng HOLD một lần.
 
-Báo cáo đối soát kho dùng phát sinh gốc và sự kiện đảo riêng từ sổ kho. Không vừa loại xuất bán đã đảo khỏi lượng xuất gốc, vừa cộng hoàn do đảo lần nữa. Dashboard bán hàng có thể loại đơn đảo khỏi số bán và số đơn, nhưng không dùng cách lọc đó thay thế phép đối chiếu sổ kho.
+Báo cáo đọc phát sinh gốc và đảo riêng, không trừ xuất gốc rồi cộng hoàn đảo hai lần. Ledger là nguồn truy vết, balance cập nhật cùng transaction, không sửa balance rời chứng từ. Danh sách tồn gộp sản phẩm/sạp trước phân trang, chi tiết giữ lô/FIFO/lịch sử.
 
-Chuyển trạng thái SELLABLE ↔ HOLD là một chứng từ chuyển trạng thái hàng, gồm điểm, lô, trạng thái nguồn và đích, số kg, lý do và người xác nhận. Ghi giảm trạng thái nguồn và tăng trạng thái đích trong cùng giao dịch: tổng tồn tại điểm không đổi. Kiểm tra lượng đủ ở trạng thái nguồn, quyền tạm giữ hoặc giải tỏa, ca đang mở và mã yêu cầu chống trùng. Không sửa cột condition trực tiếp hoặc tự giải tỏa hàng chờ xác minh nguồn.
+Công thức hiện hành áp dụng phát sinh mới không điều chuyển. Ledger điều chuyển/TRANSIT và quan sát chênh lệch cũ nếu có vẫn phải đọc/đối chiếu theo mốc lịch sử và phương án chuyển tiếp; không loại khỏi sổ hoặc giả định bằng 0. Đây là dữ liệu cần audit, không là workflow tiếp tục giữ.
 
-Chuyển trạng thái, trả hàng và hao hụt đều xuất hiện trong lịch sử lô. Chỉ SELLABLE được dùng cho FIFO bán hoặc xuất điều chuyển thông thường; HOLD phải được kiểm tra và giải tỏa trước, hoặc ghi hao hụt từ chính HOLD. Việc hủy hàng đã nhận trả không được hoàn rồi trừ lại nhiều lần khi gửi lặp.
-
-Đang chuyển còn lại = Đã xuất chuyển − Đã nhận tại đích − Đã trả về nguồn và được xác nhận − Hao hụt vận chuyển đã ghi nhận.
-
-Tổng hàng đã ghi sổ toàn hệ thống = SELLABLE và HOLD tại tất cả sạp trong hệ thống + Hàng đang chuyển đã ghi sổ. Tách riêng tồn bán được, tạm giữ, đang chuyển và lượng quan sát chờ xác minh; không đưa lượng chờ xác minh vào tổng ghi sổ lần hai. Chỉ gọi số cân kiểm kê là tồn thực đếm, vì có thể khác tồn ghi sổ.
-
-Sổ kho là nguồn truy vết; bảng số dư phục vụ đọc nhanh phải được cập nhật trong cùng giao dịch với sổ kho. Có chức năng đối chiếu số dư với tổng phát sinh. Không cung cấp API sửa số dư tùy ý.
-
-Vận hành thực tế cần nhãn hoặc khu vực tách lô. Kiểm kê chỉ theo tổng sản phẩm sẽ không đủ xác định phần thiếu thuộc lô nào. Nếu hàng bị trộn không còn nhận diện, lập biên bản và phân bổ chênh lệch có người duyệt; không âm thầm giả định FIFO vật lý luôn đúng.
+Vận hành cần nhãn/khu vực tách lô tại sạp. Kiểm kê tổng sản phẩm vẫn phải phân bổ chênh lệch theo lô có căn cứ/người duyệt, không âm thầm giả định FIFO vật lý.
 
 ## 10 Hao hụt kiểm kê và chốt ca
 
 Mỗi điểm bán chỉ có một ca đang mở hoặc đang kiểm kê tại một thời điểm; nhiều nhân viên có thể giao dịch trong ca. Ca chiều tối đến sáng hôm sau thuộc một kỳ ca toàn chợ, ví dụ 02/12/2026 → 03/12/2026. business_periods lưu ngày bắt đầu, ngày kết thúc kế tiếp và mã kỳ; shifts của từng điểm tham chiếu cùng business_period_id, lưu người chịu trách nhiệm và giờ mở đóng thực tế.
 
-Quản lý tạo hoặc chọn kỳ ca hiện hành chung; nhân viên chọn điểm và mở ca thuộc kỳ đó, không tự gõ một ngày kinh doanh riêng. Mọi nhận, bán, xuất nhận điều chuyển, trả hàng và điều chỉnh lấy kỳ ca từ ca đang mở trên máy chủ. Không lấy ngày lịch của thời điểm giao dịch để gán kỳ, không tự đổi kỳ lúc 00:00 hoặc khi đóng ca muộn. Kỳ của ca không được đổi sau khi có phát sinh; báo cáo hiển thị cặp ngày và giờ thực tế để nhận biết ca kéo dài.
+Quản lý tạo hoặc chọn kỳ ca hiện hành chung; nhân viên mở ca tại sạp được phân công thuộc kỳ đó, không tự gõ một ngày kinh doanh riêng. Các lệnh tác nghiệp tại sạp lấy kỳ ca từ ca đang mở trên máy chủ. Nhập/điều chỉnh quản lý của Admin có chứng từ và mốc ghi sổ quản lý riêng cần thiết kế/kiểm, không gán ca giả hoặc ghi vào kỳ đã khóa. Không lấy ngày lịch của thời điểm giao dịch để gán kỳ, không tự đổi kỳ lúc 00:00 hoặc khi đóng ca muộn. Kỳ của ca không được đổi sau khi có phát sinh; báo cáo hiển thị cặp ngày và giờ thực tế để nhận biết ca kéo dài.
 
 **Mặc định MVP cho lịch ca** là tối đa một ca cho mỗi cặp điểm và kỳ chung. Kỳ đi từ `DRAFT` sang `ACTIVE` khi quản lý kích hoạt. Kích hoạt kỳ kế tiếp chuyển kỳ cũ sang `CLOSING` trong cùng giao dịch. Chỉ kỳ `ACTIVE` cho mở ca mới, kể cả mở muộn. Ca đã mở ở kỳ `CLOSING` tiếp tục sử dụng đúng kỳ cho đến khi tự chốt tại điểm. Kỳ có thể chuyển sang `CLOSED` khi mọi điểm tham gia đã đóng ca hoặc được xác nhận nghỉ. Cho phép hủy kỳ nháp chưa sử dụng. Hai nhãn 02/12 → 03/12 và 03/12 → 04/12 liền kề hợp lệ dù giờ vận hành thực tế của hai điểm có thể giao nhau.
 
@@ -317,7 +272,7 @@ Quy trình chốt:
 
 1. Người có quyền bắt đầu kiểm kê; điểm bán chuyển sang trạng thái Đang kiểm kê.
 
-2. Máy chủ chặn giao dịch số lượng mới tại điểm đó, gồm bán, nhận hàng, xuất hoặc nhận điều chuyển. Yêu cầu đang chạy phải hoàn tất hoặc bị từ chối trước khi lấy mốc kiểm kê.
+2. Máy chủ chặn giao dịch số lượng mới tại điểm đó, gồm bán, nhận hàng và điều chỉnh theo trạng thái được phép. Yêu cầu đang chạy phải hoàn tất hoặc bị từ chối trước khi lấy mốc kiểm kê.
 
 3. Lưu ảnh chụp số dư và mốc sổ kho cho tất cả lô và trạng thái hàng tại điểm.
 
@@ -345,7 +300,7 @@ Trong `COUNTING`, các giao dịch kho thông thường bị chặn. Phiên ki�
 
 Trong ca `STOCK_ONLY`, đóng ca chỉ cần kiểm kê kho hợp lệ của điểm và đã xử lý xong các lệnh kho liên quan trước mốc khóa. Trong ca `STOCK_AND_CASH`, cùng mốc đó chặn cả lệnh mới về tiền và nợ. Lệnh đóng còn cần kiểm đếm quỹ hợp lệ theo mục 24.11. Khoản đã duyệt hoàn còn chờ chi được theo dõi sang ca sau. Bàn giao có trạng thái riêng trên ca đã đóng, ca sau chỉ dùng phần tiền thực nhận hoặc nguồn cấp quỹ đã xác nhận.
 
-Không cần đợi giá nhập để chốt ca. Hàng đã xuất chuyển vẫn nằm ở vị trí đang chuyển; hàng chờ nhận chưa được cộng vào điểm nhận. Phiếu chuyển chưa hoàn tất không tự bị hủy khi đóng ca. Chênh lệch vận chuyển vẫn được theo dõi ở cấp hệ thống.
+Không cần đợi giá nhập để chốt ca. Không có thao tác điều chuyển mới khi mở/chốt ca. Chứng từ/TRANSIT cũ nếu có thuộc phương án audit/chuyển tiếp trước rollout; không tự hủy, nhận, đóng hoặc bù khi chốt ca.
 
 Biên bản đã khóa không sửa đè. Sai sót phát hiện sau đó được ghi ở ca hiện tại bằng chứng từ điều chỉnh tham chiếu ca cũ. Gửi lại thao tác chốt không được tạo điều chỉnh kho lần hai.
 
@@ -362,22 +317,19 @@ CRM mặc định lọc theo kỳ ca hoặc khoảng kỳ ca, hiển thị cặp
 | Doanh thu bán | Tổng thành tiền các dòng bán hợp lệ |
 | Doanh thu ròng | Doanh thu bán trừ giá trị trả hoặc điều chỉnh hợp lệ trong kỳ |
 | Nhập nhà cung cấp | Lượng thực nhận, không lấy số dự kiến |
-| Nhận và xuất điều chuyển | Hai chỉ số riêng, không tính vào mua hoặc bán |
-| Hao hụt | Tách tại điểm, trong vận chuyển và chênh lệch kiểm kê |
+| Hao hụt | Hao hụt tại sạp và chênh lệch kiểm kê/điều chỉnh có chứng từ; phát sinh vận chuyển cũ chỉ đối chiếu lịch sử |
 | Tồn tại điểm | SELLABLE + HOLD đã ghi sổ theo sản phẩm và lô tại mốc báo cáo |
-| Hàng đang chuyển | Lượng đã xuất nhưng chưa được nhận hoặc xử lý hết |
-| Hàng chờ xác minh | Lượng quan sát chưa xác định nguồn, hiển thị riêng ngoài tổng tồn đã ghi sổ |
 | Lô chờ giá | Lô thiếu giá, bao gồm đã hết hàng và quá ngày dự kiến |
 
 Một đơn có nhiều sản phẩm hoặc nhiều lô vẫn đếm một lần trong tổng số đơn. Khi lọc một sản phẩm, đếm số đơn có sản phẩm đó. Không cộng số đơn từng sản phẩm để suy ra tổng vì một đơn có thể chứa nhiều sản phẩm.
 
-Đơn nháp không tham gia doanh thu hoặc số bán. Đảo đơn chỉ trong ca chưa khóa và thỏa điều kiện chưa có trả hoặc điều chỉnh số lượng. Trả hàng hoặc sửa sai sau khóa được ghi ở ca hiện tại, tham chiếu ca gốc. Giao dịch tối 02/12 và sáng 03/12 thuộc cùng kỳ 02/12 → 03/12 nếu ca được mở cho kỳ đó. Hàng trả ở kỳ sau xuất hiện trong lượng trả của kỳ sau, liên kết đơn gốc. Phiếu điều chuyển không phải đơn bán.
+Đơn nháp không tham gia doanh thu hoặc số bán. Đảo đơn chỉ trong ca chưa khóa và thỏa điều kiện chưa có trả hoặc điều chỉnh số lượng. Trả hàng hoặc sửa sai sau khóa được ghi ở ca hiện tại, tham chiếu ca gốc. Giao dịch tối 02/12 và sáng 03/12 thuộc cùng kỳ 02/12 → 03/12 nếu ca được mở cho kỳ đó. Hàng trả ở kỳ sau xuất hiện trong lượng trả của kỳ sau, liên kết đơn gốc. Phạm vi mới không có phiếu điều chuyển.
 
-Bảng nhập xuất tồn theo sản phẩm có tồn đầu, nhập nhà cung cấp, nhận điều chuyển tại đích, nhận lại hàng trả về nguồn, xuất bán gốc, khách trả đã kiểm nhận, hoàn do đảo bán, xuất điều chuyển, hao hụt, điều chỉnh và tồn cuối. Tách SELLABLE và HOLD, mở xuống từng lô và chứng từ. Lượng xuất bán gốc và lượng hoàn do đảo lấy từ hai loại phát sinh của sổ kho.
+Bảng nhập/xuất/tồn theo sản phẩm/sạp có tồn đầu, nhập NCC, xuất bán, khách trả/hoàn đảo, hao hụt, điều chỉnh và tồn cuối; SELLABLE/HOLD riêng, mở lô/nguồn. Phát sinh điều chuyển cũ nếu có đối chiếu lịch sử, không âm thầm bỏ khỏi số liệu kỳ cũ.
 
 Tồn hiện tại lấy số dư mới nhất và hiển thị thời điểm cập nhật. Tồn lịch sử dùng sổ kho tới mốc as_of, không dùng số dư hôm nay cho quá khứ. Bảng nhập xuất tồn theo thời gian có cùng mốc đầu và cuối cho mọi phát sinh; bảng đối soát ca dùng giờ mở và chốt của chính ca đó. Các KPI bán, số đơn và doanh thu lọc theo business_period_id, không cắt đôi ca lúc nửa đêm. Ca hoặc điểm chưa chốt được ghi rõ Chưa chốt. Báo cáo nhiều kỳ hiển thị các nhãn cặp ngày được chọn.
 
-Các báo cáo chi tiết: bán theo kỳ ca và điểm; bán theo sản phẩm và nhân viên; lịch sử mua khách sỉ; tồn theo lô và tuổi lô; nhận thiếu hoặc thừa; điều chuyển chờ nhận và lệch; hao hụt; biên bản ca; giá nhập chờ bổ sung. Có xuất dữ liệu CSV với cùng bộ lọc và kiểm soát quyền.
+Báo cáo chi tiết: bán theo kỳ/sạp/sản phẩm/nhân viên, mua khách sỉ, tồn/lô/tuổi lô, nhập NCC thiếu/thừa, hao hụt, bản chốt và giá chờ; CSV cùng filter/quyền. Không có công việc chờ nhận điều chuyển mới.
 
 Báo cáo toàn chợ cho người có quyền liệt kê các sạp thuộc phạm vi quản lý với trạng thái Chưa vận hành, Chưa mở, Nghỉ kỳ, Đang mở, Đang kiểm kê hoặc Đã chốt. Tỷ lệ chốt lấy số điểm Đã chốt chia số điểm phải mở trong kỳ. Điểm nghỉ đã xác nhận và điểm chưa vận hành hiển thị riêng, ngoài mẫu số. Nếu mẫu số bằng 0, hiển thị “Kỳ không có điểm vận hành”. Nếu còn điểm Chưa mở, Đang mở hoặc Đang kiểm kê, hiển thị “Còn điểm chưa chốt”. Bàn giao chờ nhận của phần 2 có cột riêng. Chi tiết và CSV dùng cùng kỳ, trạng thái và quyền như màn hình.
 
@@ -385,7 +337,7 @@ Các thống kê số lượng và số đơn hoạt động đầy đủ dù ch
 
 Khi triển khai phần 2, dashboard bổ sung tiền thu khi bán, tiền thu hồi công nợ, tổng tiền thực thu, tiền hoàn đã chi, khoản chờ hoàn, giảm nợ hàng trả, nợ phát sinh mới và nợ cuối kỳ; quỹ có bảng tiền đầu, thực đếm, chênh lệch và bàn giao. Biên bản đã chốt và chế độ xem phiếu thu sau đối soát được phân biệt rõ; sửa số liệu không đồng nghĩa có dòng tiền mới. Thu công nợ không làm tăng doanh thu hoặc số đơn. Công thức, phạm vi theo điểm và bộ lọc kỳ ca được định nghĩa tại mục 24.6.
 
-Với tồn lịch sử toàn hệ thống, phải dùng cùng một mốc thời gian cho tất cả sạp trong scope và vị trí đang chuyển; không cộng các biên bản ca chốt ở những giờ khác nhau rồi gọi đó là tồn tại một thời điểm. API phân biệt thống kê theo kỳ ca với truy vấn tồn tại mốc thời gian. Bảng đối soát ca dùng đúng khoảng mở và chốt của ca; bảng nhập xuất tồn theo thời gian dùng cùng mốc đầu cuối cho mọi phát sinh.
+Với tồn lịch sử toàn hệ thống, phải dùng cùng một mốc thời gian cho tất cả sạp trong scope; dữ liệu vị trí đang chuyển cũ nếu có phải được đối chiếu đầy đủ theo phương án chuyển tiếp; không cộng các biên bản ca chốt ở những giờ khác nhau rồi gọi đó là tồn tại một thời điểm. API phân biệt thống kê theo kỳ ca với truy vấn tồn tại mốc thời gian. Bảng đối soát ca dùng đúng khoảng mở và chốt của ca; bảng nhập xuất tồn theo thời gian dùng cùng mốc đầu cuối cho mọi phát sinh.
 
 ## 12 Màn hình CRM
 
@@ -400,21 +352,20 @@ Danh sách nghiệp vụ Admin chính thức tại [phạm vi Admin](docs/crm-ad
 | Điểm bán và nhân viên | Phân công, vai trò, ca hiện tại |
 | Phiếu nhập dự kiến | Tạo, sao chép, gửi, xem tiến độ nhận |
 | Phiếu nhập kho | Admin tạo/xác nhận nhập kho trực tiếp; xem lịch sử nhận, lô tạo ra, chênh lệch và ảnh trong quyền |
-| Lô và tồn kho | Tồn gộp sản phẩm/sạp; chi tiết lô/SELLABLE/HOLD/TRANSIT; Admin lập phiếu tăng/giảm tồn, lưu số trước/sau, chênh lệch, người/thời gian và lý do/ghi chú, không sửa đè balance |
+| Lô và tồn kho | Tồn gộp sản phẩm/sạp, chi tiết lô/SELLABLE/HOLD; Admin điều chỉnh có phiếu/trước-sau/delta/actor/thời gian/lý do/ghi chú, không đổi tồn sạp khác |
 | Tồn đầu kỳ | Tạo lô đầu kỳ, nguồn chưa xác định, FIFO ước tính, số cân và ghi sổ |
 | Lô chờ giá | Nhập giá sau 2 ngày, nhập nhiều dòng, lịch sử sửa giá |
 | Đơn bán | Tra cứu đơn đã ghi, phân bổ lô, người bán, ca và lịch sử trả/đảo/chỉnh giá; không tạo hoặc chốt bán |
-| Điều chuyển | Theo dõi xuất/nhận và chênh lệch; đối soát liên kết kiểm kê, lập/áp/hủy hồ sơ bù và đóng phần trả còn lại theo bằng chứng |
 | Hao hụt và điều chỉnh | Xem chứng từ, lý do, nguồn và lịch sử; duyệt quản lý ở hồ sơ được phép |
 | Kỳ ca và kiểm kê | Quản lý kỳ toàn chợ, xem ca từng sạp, đối chiếu bằng chứng và duyệt/trả/hủy kiểm kê; mở/chốt ca qua Flutter |
 | Tiền và công nợ | Tra cứu phiếu thu/sổ nợ/quỹ/bàn giao; nợ đầu, sửa thu, duyệt tài chính và nghĩa vụ hoàn theo quyền; không checkout, thu nợ hay chi hoàn |
 | Báo cáo và nhật ký | Bộ lọc, xuất dữ liệu, truy vết thao tác |
 
-CRM phải phân biệt rõ lượng dự kiến và thực nhận; tồn tại điểm và đang chuyển; giá trống và giá 0; ca mở và ca đã chốt. Không để một chỉ số tổng che các nhóm có trạng thái khác nhau.
+CRM phải phân biệt rõ lượng dự kiến và thực nhận; tồn từng sạp và tổng thống kê; giá trống và giá 0; ca mở và ca đã chốt. Không tạo KPI điều chuyển hiện hành; dữ liệu cũ xem riêng theo quyền/mốc lịch sử. Không để một chỉ số tổng che các nhóm có trạng thái khác nhau.
 
 Dashboard, báo cáo và danh sách CRM mặc định hiển thị toàn bộ sạp thuộc quyền xem của tài khoản. Bộ lọc **Sạp** chỉ áp dụng cho màn hình đang mở. Không có “Sạp thao tác”, kỳ/ca đang bán hoặc chế độ bán hàng trên header/sidebar. Biểu mẫu quản lý chọn sạp cục bộ hoặc lấy sạp từ chứng từ nguồn; bộ lọc không quyết định sạp ghi.
 
-Danh sách tồn chính có một dòng cho `(site_id, product_id)`, cộng đủ các lô trước phân trang: 100 kg lô A + 100 kg lô B hiển thị **Tồn 200 kg** tại sạp đó. Chi tiết mới xem lô/FIFO/lịch sử; TRANSIT trình bày riêng.
+Danh sách tồn chính có một dòng cho `(site_id, product_id)`, cộng đủ các lô trước phân trang: 100 kg lô A + 100 kg lô B hiển thị **Tồn 200 kg** tại sạp đó. Chi tiết xem lô/FIFO/lịch sử; TRANSIT cũ nếu có thuộc audit chuyển tiếp riêng.
 
 ### 12.1 Cách triển khai CRM Laravel để giao lập trình
 
@@ -434,13 +385,13 @@ Kiểm thử gồm PHPUnit cho tính toán/API/transaction, Livewire test cho qu
 |---|---|
 | Hẹp, dưới 600 logical pixel | Một cột, điều hướng dưới hoặc menu phù hợp, đi từ danh sách vào chi tiết |
 | Vừa, từ 600 đến dưới 840 | Thanh điều hướng bên, form có chiều rộng giới hạn, mở chi tiết theo diện tích còn lại |
-| Rộng, từ 840 trở lên | Danh sách và chi tiết song song. Màn bán có vùng chọn hàng bên cạnh đơn đang nhập; màn nhận, chuyển và kiểm kê dùng bố cục hai vùng khi phù hợp |
+| Rộng, từ 840 trở lên | Danh sách và chi tiết song song. Màn bán có vùng chọn hàng bên cạnh đơn đang nhập; màn nhận NCC và kiểm kê dùng bố cục hai vùng khi phù hợp |
 
 Các mốc trên là mặc định thiết kế cần kiểm chứng bằng nội dung thật. Bố cục lấy kích thước cửa sổ hiện tại, hỗ trợ dọc, ngang và cửa sổ đa nhiệm iPad. Khi xoay hoặc thu nhỏ, giữ sản phẩm, khách, điểm, ca, nháp và mã yêu cầu đang gửi. Bàn phím, vùng an toàn và cỡ chữ lớn không che số kg, tổng tiền hoặc nút xác nhận. Các thao tác quan trọng có vùng chạm ít nhất 48 logical pixel và nhãn đọc được bằng trình hỗ trợ tiếp cận. [Flutter adaptive layout](https://docs.flutter.dev/ui/adaptive-responsive/general)
 
 ### 13.2 Màn hình và dữ liệu khi mất mạng
 
-Luồng chính của nhân viên: đăng nhập, nhận ngữ cảnh một sạp đang được phân công từ server, vào ca đang mở rồi nhận hàng, bán, điều chuyển hoặc kiểm kê theo quyền. Giao diện hiển thị cố định sạp/ca; không chọn sạp khác để tác nghiệp. Thay đổi phân công phải kiểm quyền lại và giữ lịch sử/nháp đúng chủ sở hữu.
+Luồng chính của nhân viên: đăng nhập, nhận ngữ cảnh một sạp đang được phân công từ server, vào ca đang mở rồi nhận hàng, bán hoặc kiểm kê theo quyền. Giao diện hiển thị cố định sạp/ca; không chọn sạp khác để tác nghiệp. Thay đổi phân công phải kiểm quyền lại và giữ lịch sử/nháp đúng chủ sở hữu.
 
 | Màn hình | Nội dung |
 |---|---|
@@ -451,17 +402,15 @@ Luồng chính của nhân viên: đăng nhập, nhận ngữ cảnh một sạp
 | Đơn đã chốt | Xem chi tiết và trạng thái sửa sai hoặc trả hàng |
 | Tồn điểm của tôi | SELLABLE và HOLD theo lô, chuyển trạng thái theo quyền, thời điểm cập nhật |
 | Tra cứu toàn chợ | Tổng tồn và số dư của từng điểm, chỉ đọc |
-| Chuyển đi | Chọn điểm nhận, lô, lượng gửi, xác nhận xuất |
-| Hàng chuyển đến | Thực nhận theo lô, nhận nhiều đợt, báo lệch |
 | Hao hụt | Lô, lượng, lý do, ảnh |
 | Kiểm kê và chốt ca | Tồn kỳ vọng, thực đếm, lệch và gửi chốt |
 | Thông báo | Hộp thư theo tài khoản, lọc điểm/nhóm, số chưa đọc, mở chứng từ và thiết lập nhận push |
 
-Màn hình bán mặc định chỉ dùng hàng tại điểm hiện tại. Tra cứu toàn chợ có thể thấy điểm khác còn hàng nhưng không được tự bán bằng tồn đó. Muốn mang hàng về bán phải hoàn tất xuất nhận điều chuyển.
+Màn hình bán mặc định chỉ dùng hàng tại điểm hiện tại. Tra cứu toàn chợ có thể thấy điểm khác còn hàng nhưng không được tự bán bằng tồn đó. Không chuyển hàng sạp khác về bán; hết tồn sạp thì không chốt đơn bằng tồn nơi khác.
 
 Đề xuất mặc định một giá bán cho lượng sản phẩm đang nhập; cho phép bàn phím số kg tịnh đã trừ bì, hỗ trợ kg lẻ, hỗ trợ dấu phẩy hoặc dấu chấm theo quy ước hiển thị và kiểm tra giá trị rõ ràng. Trước chốt hiển thị tổng kg, tổng tiền và lô thực xuất.
 
-Mất mạng: cho xem dữ liệu đã lưu kèm thời điểm, nhập và lưu nháp đơn; không ghi nhận thành công nhận hàng, bán, điều chuyển, hao hụt hoặc chốt ca. Khi kết nối lại, lấy dữ liệu mới và yêu cầu người dùng chốt; không tự biến mọi nháp thành đơn.
+Mất mạng: cho xem dữ liệu đã lưu kèm thời điểm, nhập và lưu nháp đơn; không ghi nhận thành công nhận hàng, bán, hao hụt hoặc chốt ca. Khi kết nối lại, lấy dữ liệu mới và yêu cầu người dùng chốt; không tự biến mọi nháp thành đơn.
 
 Nếu đã gửi lệnh nhưng bị mất phản hồi, ứng dụng tra cứu kết quả bằng mã yêu cầu cũ trước khi gửi lại. Nút bị vô hiệu trong lúc xử lý chỉ hỗ trợ trải nghiệm; chống trùng thực sự nằm ở backend. Nháp trên thiết bị gắn với người dùng và điểm bán, không lẫn khi đổi tài khoản.
 
@@ -478,7 +427,6 @@ Thông báo dành cho nhân viên và quản lý nội bộ theo quyền tại �
 | Nhóm | Sự kiện phát | Người nhận |
 |---|---|---|
 | Nhập hàng | Phiếu dự kiến được gửi; lần thực nhận có chênh lệch; phiếu hoàn tất | Người có quyền nhận tại điểm; người lập và quản lý liên quan nhận kết quả |
-| Điều chuyển | Xuất thành công, nhận từng đợt, phát sinh lệch, lập phiếu trả nguồn hoặc có kết quả đối soát | Người có quyền nhận ở đầu đích/nguồn tương ứng và quản lý hai điểm theo việc cần xử lý |
 | Giá nhập | Lô quá ngày hẹn mà chưa có giá | Người có quyền nhập/xem giá ở phạm vi liên quan; tổng hợp tối đa một nhắc mỗi người trong ngày UTC+7 |
 | Kiểm kê và ca | Gửi kiểm kê chờ duyệt, kết quả duyệt hoặc chốt ca thành công | Người duyệt đúng điểm, người gửi và quản lý được xem kết quả |
 | Tiền và công nợ, phần 2 | Yêu cầu sửa phiếu/duyệt tài chính, kết quả duyệt, nghĩa vụ hoàn có thể chi | Người có quyền duyệt hoặc chi tại điểm, người tạo hồ sơ; kiểm tra trạng thái nguồn trước khi gửi |
@@ -507,7 +455,7 @@ Kiến trúc đã chọn là backend Laravel theo module, CRM web và API cho Fl
 | Thông báo | Hộp thư trong MySQL và outbox bền vững; push qua Firebase Cloud Messaging, dùng APNs cho iPhone/iPad |
 | Cập nhật màn hình | Tải lại khi thao tác và làm mới định kỳ; có thời điểm dữ liệu |
 
-Backend chia module Identity, Catalog, Purchasing, Inventory, Sales, Transfers, Shifts, Reporting, Notifications và Audit; phần 2 bổ sung Payments, Cash và Receivables. Notifications quản lý sự kiện, hộp thư, thiết bị nhận và việc phát push. Payments quản lý phiếu thu, sửa sai và nghĩa vụ hoàn; Cash quản lý sự kiện tiền mặt, phiên quỹ, kiểm đếm và bàn giao; Receivables là nơi duy nhất ghi sổ công nợ và cập nhật số dư khách tại điểm. Các module phối hợp bằng cùng giao dịch cơ sở dữ liệu khi chốt bán hàng, thu nợ hoặc duyệt trả hàng. Lớp Inventory là nơi duy nhất được ghi sổ kho và số dư. CRM và API dùng chung lớp nghiệp vụ, nhưng web chỉ được gọi query và action quản lý trong ma trận; chỉ API Flutter thực hiện bán/FIFO và các lệnh tại sạp. Không viết hai phiên bản thuật toán FIFO.
+Backend chia module Identity, Catalog, Purchasing, Inventory, Sales, Shifts, Reporting, Notifications và Audit; phần 2 bổ sung Payments, Cash và Receivables. Notifications quản lý sự kiện, hộp thư, thiết bị nhận và việc phát push. Payments quản lý phiếu thu, sửa sai và nghĩa vụ hoàn; Cash quản lý sự kiện tiền mặt, phiên quỹ, kiểm đếm và bàn giao; Receivables là nơi duy nhất ghi sổ công nợ và cập nhật số dư khách tại điểm. Các module phối hợp bằng cùng giao dịch cơ sở dữ liệu khi chốt bán hàng, thu nợ hoặc duyệt trả hàng. Lớp Inventory là nơi duy nhất được ghi sổ kho và số dư. CRM và API dùng chung lớp nghiệp vụ, nhưng web chỉ được gọi query và action quản lý trong ma trận; chỉ API Flutter thực hiện bán/FIFO và các lệnh tại sạp. Không viết hai phiên bản thuật toán FIFO.
 
 Tổ chức một kho mã nguồn với backend, mobile và docs. Backend chứa cả CRM và API, đã được khởi tạo ở B01 theo đặc tả Laravel. Mobile chứa Flutter và chỉ tạo ở B20 sau G-CRM. Docs chứa đặc tả nghiệp vụ, thiết kế màn hình, sơ đồ dữ liệu, OpenAPI, quy tắc báo cáo và hướng dẫn triển khai. Các hạng mục đã code và kiểm thử được đánh dấu trong [checklist kỹ thuật](PLAN_KY_THUAT_CRM_FLUTTER.md); kết quả hiện tại và việc còn lại lấy ở [tiến độ triển khai](docs/implementation-progress.md), không suy nghiệm thu toàn hệ thống từ source đã có.
 
@@ -534,10 +482,10 @@ Các bảng đều có khóa nội bộ ổn định, thời điểm tạo và c
 | purchase_plan_lines | plan_id, product_id, planned_qty, proposed_sale_price, optional_expected_cost |
 | goods_receipts | Baseline có plan_id, site_id, received_at, shift_id, received_by, status; cần contract phiếu Admin trực tiếp và mốc quản lý, định danh lần nhận dùng chung hai kênh, không giả có sẵn đường nhận không kế hoạch/ca |
 | goods_receipt_lines | receipt_id, plan_line_id, product_id, accepted_qty, discrepancy_note; giá vốn/giá dự kiến từng dòng gắn đúng lô và lịch sử phiên bản, không giá chung cả phiếu |
-| lots | lot_code, product_id, origin_type SUPPLIER_RECEIPT hoặc OPENING, supplier_id và origin_receipt_line_id có thể trống cho OPENING, opening_source_ref, origin_received_at có thể trống, fifo_at, fifo_date_estimated, original_qty, received_local_date, cost_due_timezone, cost_due_days_applied, cost_due_date, cost_status, current_cost_version_id |
+| lots | lot_code, product_id, origin_type SUPPLIER_RECEIPT hoặc OPENING, supplier_id và origin_receipt_line_id có thể trống cho OPENING, opening_source_ref, origin_received_at có thể trống, fifo_at, fifo_date_estimated, original_qty, received_local_date, cost_due_timezone, cost_due_days_applied, cost_due_date, cost_status, current_cost_version_id. Cần ràng buộc sạp sở hữu của lô mới với phiếu nhận/OPENING và balance/FIFO; thiết kế cột/proof phù hợp dữ liệu thực tế, không tự gán một sạp cho lô nhiều sạp lịch sử |
 | lot_cost_versions | lot_id, unit_cost, version, recorded_by, recorded_at do máy chủ ghi, reason. Phiên bản tăng dần dưới khóa lô, duy nhất (lot_id, version) |
 | lot_sale_price_suggestions | lot_id, site_id, suggested_price, effective_at, changed_by |
-| stock_locations | Loại SITE hoặc TRANSIT; site_id hoặc transfer_id tương ứng |
+| stock_locations | SITE cho tồn hiện hành từng sạp; TRANSIT cũ nếu có chỉ để audit/đối chiếu lịch sử, không tạo workflow mới |
 | stock_balances | location_id, lot_id, condition, qty, version |
 | stock_events | type, source_document_type, source_document_id, actor_id, posted_at, idempotency_key |
 | stock_movements | event_id, line_no, location_id, lot_id, condition, qty_delta và context nguồn/kỳ; baseline chỉ OPENING không có ca. Cần thiết kế context quản lý cho nhập/điều chỉnh Admin, giữ nguồn typed proof/cutoff/đối chiếu, không mặc định dùng ca POS hoặc nới nullable toàn bộ |
@@ -545,14 +493,8 @@ Các bảng đều có khóa nội bộ ổn định, thời điểm tạo và c
 | sale_groups | sale_id, product_id, total_qty, unit_price, confirmed_amount, rounding_rule |
 | sale_items | sale_id, sale_group_id, product_id, lot_id, qty, unit_price, exact_amount, line_amount, rounding_allocation |
 | sale_corrections, sale_returns, sale_return_lines | Đơn và dòng gốc, loại sửa sai, lượng, allocated_return_amount, trạng thái SELLABLE hoặc HOLD, lý do, ca hiện tại, kết quả ghi sổ; lượng và tiền đã xử lý được kiểm tra theo dòng gốc |
-| transfers | source_site_id, destination_site_id, status, created_by, dispatched_at |
-| transfer_lines | transfer_id, lot_id, planned_qty, dispatched_qty |
-| transfer_receipts, transfer_receipt_lines | Phiếu nhận từng đợt, dòng chuyển gốc, lượng nhận được ghi sổ, số cân khai báo, người nhận, ca nhận |
-| transfer_discrepancies | transfer_line_id, receipt_line_id, declared_qty, unresolved_qty, observed_location, reason, status; lượng quan sát chưa xác minh tách ngoài số dư |
-| transfer_resolutions, transfer_resolution_links | Chênh lệch gốc, lượng, loại xử lý, người xác nhận, liên kết xuất nhận bổ sung và điều chỉnh kiểm kê hoặc chứng từ bù; lưu lượng còn được bù |
-| transfer_resolutions loại RETURN_TO_SOURCE | Mã phiếu trả ổn định, dòng chuyển và chênh lệch gốc, lô, điểm hai đầu, lượng gửi trả, người lập và người giao, ca và kỳ lúc lập, trạng thái, lượng đã nhận và lượng còn dành cho phiếu |
-| transfer_return_receipts | resolution_id, receipt_ref ổn định cho một lần cân nhận, số kg thực nhận, tình trạng hàng, người nhận tại nguồn, ca và kỳ nhận, thời gian và stock_event_id. Chứng từ đóng phần dư tham chiếu phiếu trả và ghi lý do |
-| waste_documents, waste_lines | Điểm hoặc vị trí đang chuyển, lô, lượng, lý do, ca, ảnh, người ghi |
+| Bảng điều chuyển cũ | transfers/lines/receipts/discrepancies/resolutions/return receipts chỉ giữ đọc/audit lịch sử; không là yêu cầu mở workflow hoặc migration xóa dữ liệu. Chốt phương án chuyển tiếp trước rollout |
+| waste_documents, waste_lines | Sạp, lô, lượng, lý do, ca, ảnh, người ghi; hao hụt vận chuyển cũ chỉ đọc/audit |
 | business_periods | start_date, end_date kế tiếp, label cặp ngày, timezone, status. Một lịch dùng chung cho các sạp tham gia |
 | business_period_sites | business_period_id, site_id, tình trạng tham gia hoặc nghỉ, lý do và người xác nhận. Trạng thái mở, kiểm kê và đóng lấy từ ca liên kết |
 | shifts | site_id, business_period_id, operating_mode, opened_at, closed_at, responsible_user_id, status |
@@ -578,9 +520,9 @@ Ràng buộc cần có:
 
 - Số dư không âm; số lượng chứng từ phải dương trước khi đổi sang chiều tăng hoặc giảm trong sổ. Đơn giá không âm; giá nhập chưa biết phải là null, không chuyển thành 0.
 
-- Điểm gửi khác điểm nhận; sản phẩm của dòng phải khớp sản phẩm của lô.
+- Sản phẩm của dòng khớp lô; sạp nguồn/lô/tồn khớp chứng từ, không bán bằng balance sạp khác.
 
-- Khóa cùng dòng chuyển, chênh lệch và số dư TRANSIT cho nhận, trả và hao hụt. Lượng tự do của dòng gốc bằng lượng đang chuyển còn lại của dòng trừ tổng lượng còn dành cho các phiếu trả của nó. Tổng các dòng cùng lô phải khớp số dư vị trí TRANSIT. Một lần nhận trả dùng phần dành trên chính phiếu đó. Duy nhất mã phiếu trả trên dòng gốc, duy nhất cặp (resolution_id, receipt_ref) và một sự kiện kho cho mỗi lần nhận. Khóa nghiệp vụ này áp dụng cả khi hai yêu cầu có mã idempotency khác nhau.
+- Từ chối lệnh điều chuyển/trả nguồn/bù cũ ở mọi kênh sau triển khai, giữ proof/lịch sử để audit, không dùng quyền/replay cũ tạo phát sinh mới.
 
 - Tổng lượng hoàn do trả và đảo không vượt lượng bán gốc theo từng dòng lô. Đơn đã có trả hoặc điều chỉnh số lượng đã ghi sổ không được đảo toàn bộ. Tổng tiền trả không vượt tiền đã phân bổ của dòng gốc; trả hết thì hoàn đúng phần tiền còn lại.
 
@@ -592,13 +534,13 @@ Ràng buộc cần có:
 
 - Chuyển SELLABLE ↔ HOLD có tổng qty_delta bằng 0 theo điểm và lô. Lượng quan sát chờ xác minh chưa được cộng vào stock_balances; khi ghi nhận chính thức phải giảm lượng chờ tương ứng.
 
-- Chứng từ bù điều chỉnh liên kết dòng gốc, không bù vượt phần chưa bù. Hoàn tất điều chuyển yêu cầu đồng thời hết số dư TRANSIT và hết chênh lệch mở.
+- Điều chỉnh quản lý liên kết nguồn hợp lệ, có trước/delta/sau, không dùng điều chỉnh để chuyển hàng giữa sạp.
 
 - Duy nhất một OPENING đã ghi sổ trên site_id bằng cột sinh lấy site_id khi POSTED và NULL ở trạng thái khác, có UNIQUE. Duy nhất một dòng mỗi (opening_id, lot_id, condition). Chốt dưới khóa khởi tạo của chính điểm theo mục 4, kể cả khi hai chứng từ dùng hai mã yêu cầu khác nhau. Sửa sai sau khi điểm sẵn sàng đi qua điều chỉnh trong ca hiện tại.
 
 - Không xóa tham chiếu danh mục hay chứng từ đã ghi sổ; dùng trạng thái ngừng hoạt động và chứng từ đảo.
 
-Vị trí TRANSIT gắn với từng phiếu chuyển để truy vết hàng đang đi. Giao dịch xuất ghi một dòng giảm tại điểm gửi và một dòng tăng tại vị trí TRANSIT; nhận ghi giảm TRANSIT và tăng tại điểm nhận. Nhập nhà cung cấp và bán đi là luồng hàng ra vào hệ thống, không phải điều chuyển nội bộ. Khi bù sai số điều chuyển sau chốt ca, sự kiện đối soát chứa các tham chiếu điều chỉnh gốc và phát sinh mới; không sửa hoặc xóa lịch sử TRANSIT và ca cũ.
+Theo phạm vi mới, dữ liệu TRANSIT/transfer/resolution phải giữ để đối chiếu lịch sử trước rollout; không xóa, tự đóng/zero hoặc ghi bù để lách bỏ tính năng. Chưa triển khai chặn writer; sau triển khai không cho phát sinh luân chuyển mới.
 
 ## 16 Hợp đồng API và xử lý lỗi
 
@@ -622,21 +564,19 @@ Vị trí TRANSIT gắn với từng phiếu chuyển để truy vết hàng đa
 | Xem trước bán | POST /sales/preview trả sale_groups, phân bổ FIFO, tiền nhóm, tiền dòng lô và phiên bản xem trước |
 | Chốt đơn | POST /sales; GET /sales; GET /sales/{id} |
 | Sửa sai và trả hàng | POST /sales/{id}/void; POST /sales/{id}/returns |
-| Điều chuyển | POST /transfers; GET /transfers; GET /transfers/{id}; POST /transfers/{id}/dispatch |
-| Nhận điều chuyển | POST /transfers/{id}/receipts |
-| Xử lý lệch chuyển | GET /transfers/{id}/discrepancies và /resolutions đọc hồ sơ. Bù sai số dùng POST /transfers/{id}/compensations; mỗi bên xác minh thực tế qua API Flutter tại /compensations/{compensationId}/confirm, chỉ lưu bằng chứng/phiên bản, không tự ghi chuỗi bù. CRM thực hiện quyết định quản lý áp hồ sơ sau đủ xác nhận; preview/resolve kiểm lại quyền, căn cứ, ca và phiên bản trước khi ghi nguyên tử hoặc giữ WAITING theo [contract bù điều chuyển](docs/transfer-compensations.md). API giữ nguyên hợp đồng và quyền; web không được xác nhận thay hai đầu |
-| Trả điều chuyển | Cùng POST /transfers/{id}/resolutions với type=RETURN_TO_SOURCE, mã phiếu trả, dòng gốc và số kg gửi trả. POST /transfers/{id}/resolutions/{resolutionId}/receipts nhận tại nguồn theo receipt_ref và kg thực nhận. POST /transfers/{id}/resolutions/{resolutionId}/close-remainder hủy hoặc đóng phần chưa nhận theo mục 8. Phản hồi trả mã hồ sơ, trạng thái, lượng đã nhận, còn dành và tham chiếu sự kiện kho nếu có |
 | Hao hụt | POST /waste-documents; GET /waste-documents |
 | Ca | POST /shifts/open với business_period_id được chọn chung; GET /shifts/current |
 | Kiểm kê | POST /shifts/{id}/counts, PATCH /stock-counts/{id}, POST /stock-counts/{id}/submit, POST /stock-counts/{id}/cancel và POST /shifts/{id}/close. Máy chủ áp dụng điều kiện của operating_mode. Hủy phiên trước chốt trả điểm về OPEN và bỏ mốc nháp của cả kho và quỹ nếu có |
-| Báo cáo | GET /reports/dashboard, /reports/sales, /reports/transfers theo kỳ. GET /reports/stock theo ca hoặc mốc tồn as_of. Báo cáo có định giá nhận thêm cost_as_of. GET /shifts/{id}/close-report đọc bản chốt đã lưu, giới hạn trường theo quyền giá vốn |
+| Báo cáo | GET /reports/dashboard, /reports/sales theo kỳ, /reports/stock theo as_of và cost_as_of; /shifts/{id}/close-report đọc bản chốt. Báo cáo điều chuyển cũ nếu cần chỉ là lịch sử |
 | Kết quả yêu cầu | GET /requests/{requestKey} nhận tham số operation. Ứng dụng lưu cả loại thao tác và mã để tra đúng khóa duy nhất. Nếu thiếu operation, chỉ trả chứng từ khi có duy nhất một kết quả trong phạm vi được xem. Nếu có nhiều kết quả, trả 409 và yêu cầu chỉ rõ thao tác |
 
-Lệnh ghi kho phải mang mã yêu cầu duy nhất, điểm bán hoặc chứng từ đích, phiên bản khi cần và dữ liệu nghiệp vụ. Máy chủ tự gắn người thực hiện, ca và business_period_id từ ca, không nhận ngày kỳ ca tùy ý trên từng đơn. Ngoại lệ OPENING chạy dưới khóa khởi tạo điểm trước vận hành, chưa gắn ca; mọi sửa sai về sau theo ca hiện tại.
+Các namespace điều chuyển/trả nguồn/bù cũ không còn hợp đồng ghi hiện hành: chặn writer ở mọi entry point, kể cả quyền Admin, API, retry, import và worker. Contract phải phân biệt lookup chứng từ/kết quả đã ghi với thực thi command mới; tra lịch sử không phát sinh bút ghi. Không khôi phục chức năng để thỏa lỗi TRANSFER_* hoặc test cũ.
+
+Lệnh ghi kho phải mang mã yêu cầu duy nhất, điểm bán hoặc chứng từ đích, phiên bản khi cần và dữ liệu nghiệp vụ. Máy chủ tự gắn người thực hiện, ca và business_period_id từ ca, không nhận ngày kỳ ca tùy ý trên từng đơn. OPENING chạy dưới khóa khởi tạo sạp trước vận hành, chưa gắn ca. Nhập/điều chỉnh quản lý Admin dùng chứng từ và mốc quản lý theo thiết kế mới, không gán ca giả; các lệnh sửa sai tác nghiệp khác theo ca hiện tại.
 
 Sau xác thực và kiểm tra quyền xem kết quả, dùng lại cùng mã và cùng nội dung thì trả kết quả cũ trước khi kiểm tra ca hoặc tồn hiện tại; cùng mã nhưng nội dung khác thì báo xung đột. Nếu chưa biết lệnh thành công hay chưa do mất mạng, ứng dụng truy vấn kết quả; không lập mã mới ngay.
 
-Các mã trạng thái và lỗi nghiệp vụ cần thống nhất: INSUFFICIENT_STOCK, STOCK_CHANGED, SHIFT_NOT_OPEN, SHIFT_COUNTING, SHIFT_CLOSED, TRANSFER_ALREADY_RECEIVED, TRANSFER_QTY_EXCEEDED, PERMISSION_DENIED, REQUEST_KEY_CONFLICT, REQUEST_IN_PROGRESS, SALE_ALREADY_REVERSED, SALE_HAS_RETURNS và RETURN_QTY_EXCEEDED. Phần 2 bổ sung SETTLEMENT_PREVIEW_STALE, ACCOUNT_NOT_INITIALIZED, OPENING_ALREADY_POSTED, RETURN_RESOLUTION_CONFLICT, REFUND_AMOUNT_EXCEEDED, INSUFFICIENT_CASH và HANDOVER_ALREADY_CONSUMED. Giao diện dịch thành tiếng Việt, nêu rõ bước cần làm như tải lại tồn hoặc chọn ca.
+Các mã trạng thái và lỗi nghiệp vụ cần thống nhất: INSUFFICIENT_STOCK, STOCK_CHANGED, SHIFT_NOT_OPEN, SHIFT_COUNTING, SHIFT_CLOSED, PERMISSION_DENIED, REQUEST_KEY_CONFLICT, REQUEST_IN_PROGRESS, SALE_ALREADY_REVERSED, SALE_HAS_RETURNS và RETURN_QTY_EXCEEDED. Phần 2 bổ sung SETTLEMENT_PREVIEW_STALE, ACCOUNT_NOT_INITIALIZED, OPENING_ALREADY_POSTED, RETURN_RESOLUTION_CONFLICT, REFUND_AMOUNT_EXCEEDED, INSUFFICIENT_CASH và HANDOVER_ALREADY_CONSUMED. Giao diện dịch thành tiếng Việt, nêu rõ bước cần làm như tải lại tồn hoặc chọn ca.
 
 Lỗi kiểm tra dữ liệu dùng HTTP 422; xung đột trạng thái dùng 409; chưa đăng nhập 401; thiếu quyền 403. Yêu cầu đang xử lý có thể trả HTTP 202 với REQUEST_IN_PROGRESS và mã để tra cứu. Danh sách có phân trang, tìm kiếm và sắp xếp ổn định. Báo cáo trả bộ lọc đã dùng, mốc thời gian dữ liệu và trạng thái đầy đủ của giá vốn. API báo cáo bán nhận business_period_id hoặc khoảng kỳ từ from_period đến to_period, trả cả start_date, end_date và nhãn cặp ngày. API tồn tại thời điểm dùng as_of có múi giờ; không diễn giải một ngày lịch đơn lẻ như toàn bộ ca qua đêm.
 
@@ -648,13 +588,13 @@ Chỉ đối với mã yêu cầu mới: chiếm mã bằng ràng buộc duy nh�
 
 Ví dụ đơn đã ghi thành công nhưng điện thoại chưa nhận phản hồi, sau đó ca đóng: GET kết quả yêu cầu hoặc gửi lại cùng mã phải trả đơn cũ. Không trả SHIFT_CLOSED cho yêu cầu thành công đó và không tạo đơn ở ca mới. Lịch sử mã yêu cầu và liên kết chứng từ không hết hạn trong thời gian chứng từ còn được lưu.
 
-Dùng khóa nhất quán theo điểm hoặc vị trí và sản phẩm, sau đó khóa các số dư liên quan. Tất cả nghiệp vụ thay đổi cùng loại tồn phải tuân theo cùng thứ tự khóa, gồm nhập, bán, điều chuyển, hao hụt và kiểm kê. Khi nhiều sản phẩm hoặc điểm cùng tham gia, sắp xếp khóa theo thứ tự cố định để giảm deadlock. Mọi lệnh số lượng và thao tác bắt đầu kiểm kê phải cùng khóa trạng thái ca hoặc điểm; kiểm tra ca trước khi lấy khóa tồn rồi bỏ khóa ca là không đủ. Hủy hoặc trả đơn còn khóa đơn và các dòng gốc; tất cả đường đi dùng cùng thứ tự khóa để giới hạn lượng đã hoàn được giữ đúng.
+Dùng khóa nhất quán theo điểm hoặc vị trí và sản phẩm, sau đó khóa các số dư liên quan. Tất cả nghiệp vụ thay đổi cùng loại tồn phải tuân theo cùng thứ tự khóa, gồm nhập, bán, điều chỉnh, hao hụt và kiểm kê tại sạp. Khi nhiều sản phẩm hoặc điểm cùng tham gia, sắp xếp khóa theo thứ tự cố định để giảm deadlock. Mọi lệnh số lượng và thao tác bắt đầu kiểm kê phải cùng khóa trạng thái ca hoặc điểm; kiểm tra ca trước khi lấy khóa tồn rồi bỏ khóa ca là không đủ. Hủy hoặc trả đơn còn khóa đơn và các dòng gốc; tất cả đường đi dùng cùng thứ tự khóa để giới hạn lượng đã hoàn được giữ đúng.
 
 Các bảng nghiệp vụ dùng InnoDB. Lệnh ghi chạy trong transaction READ COMMITTED, giữ khóa hàng bằng SELECT ... FOR UPDATE đến commit. Lỗi deadlock hoặc hết thời gian chờ khóa phải làm rollback toàn bộ lệnh trước khi retry cùng mã. Báo cáo gồm nhiều truy vấn dùng transaction đọc REPEATABLE READ để các số liệu cùng lấy từ một snapshot. Các trạng thái tạo khóa UNIQUE mới được chuyển theo thứ tự giải phóng khóa cũ rồi nhận khóa mới trong cùng transaction.
 
 Không bỏ qua một lô đang bị khóa rồi bán lô mới hơn nếu điều đó phá quy tắc FIFO. Khi gặp deadlock hoặc xung đột tạm thời, retry có giới hạn với cùng mã yêu cầu; không nhân đôi chứng từ.
 
-Xuất điều chuyển phải kiểm tra và trừ nguồn cùng lúc tăng đang chuyển. Nhận thường tại đích sử dụng lượng TRANSIT tự do. Khi nguồn nhận trả, ghi cặp giảm TRANSIT và tăng nguồn theo chứng từ nhận thực tế dưới cùng khóa với các thao tác ở mục 8. Mọi đường ghi đều kiểm tra lô, dòng chuyển, chênh lệch và phần còn lại sau khi lấy khóa. Lượng đã dành hoặc vượt còn lại trả 409. Dữ liệu sai cấu trúc hoặc số kg không dương trả 422. Bán và chuyển cùng một lô tại nguồn dùng cùng cơ chế khóa.
+Mọi lệnh nhập/bán/điều chỉnh kiểm sạp nguồn/lô/balance dưới khóa; sai sạp bị từ chối. Không gọi writer chuyển cũ qua API/job/import hoặc dùng hai phiếu điều chỉnh để thay luồng đã bỏ.
 
 Kiểm kê khóa quyền ghi số lượng tại điểm ở phía máy chủ, không chỉ khóa màn hình. Xác nhận đóng ca, điều chỉnh số dư và lưu biên bản khóa phải nguyên tử. Hệ thống không được hiển thị Chốt thành công nếu mới lưu một phần.
 
@@ -666,7 +606,7 @@ Sự kiện thông báo được ghi vào outbox cùng transaction nghiệp vụ
 
 - Không đưa giá nhập và lợi nhuận vào phản hồi API của nhân viên không có quyền, kể cả khi giao diện không hiển thị.
 
-- Ghi nhật ký tạo và sửa giá, xác nhận nhập, bán, chuyển, hao hụt, điều chỉnh và chốt ca. Không ghi mật khẩu hoặc token vào log.
+- Ghi nhật ký tạo và sửa giá, xác nhận nhập, bán, hao hụt, điều chỉnh và chốt ca. Không ghi mật khẩu hoặc token vào log.
 
 - Ảnh có giới hạn dung lượng, định dạng và quyền xem theo chứng từ. Ảnh là dữ liệu bổ sung, không thay thế số cân và xác nhận.
 
@@ -689,17 +629,17 @@ Triển khai tuần tự hai đợt. Đợt 1 hoàn thiện CRM quản lý và b
 | Đợt và mốc | Bước kỹ thuật | Đầu ra và điều kiện chuyển tiếp |
 |---|---|---|
 | CRM nền tảng | B01–B03 | Laravel/Livewire, MySQL, CI backend, danh mục, quyền, API và hộp thư/outbox trên CRM |
-| CRM quản lý kho và API tác nghiệp | B04–B11 và phần bổ sung Admin | Web tồn đầu, nhập kho trực tiếp, giá theo lô, điều chỉnh tồn có chứng từ, tra cứu/đối soát/duyệt; API nhận, bán FIFO, trả/đảo, điều chuyển, kiểm kê/chốt theo quyền |
+| CRM quản lý kho và API tác nghiệp | B04–B11 và phần bổ sung Admin | Web tồn đầu, nhập kho trực tiếp, giá theo lô, điều chỉnh tồn có chứng từ, tra cứu/đối soát/duyệt; API nhận NCC, bán FIFO, trả/đảo, kiểm kê/chốt tại sạp; B09/B10 điều chuyển chỉ là lịch sử |
 | G-KHO | B12 | Web đọc/quản lý và chặn lệnh tại sạp; action/API kho hai điểm, đối chiếu sổ và khôi phục. Đạt rồi mới làm tiền |
 | CRM quản lý tiền và công nợ | B13–B18 | Web nợ đầu, sửa phiếu, duyệt hoàn, đối soát quỹ/bàn giao và báo cáo; API thu/chi/đếm/chốt theo STOCK_AND_CASH |
 | G-CRM | B19 | CRM quản lý và API trên schema đầy đủ, quyền, concurrency, restore, kiểm nâng cấp từ dữ liệu core lịch sử và hợp đồng API đã đạt; sau đó mới bắt đầu Flutter |
 | App nền tảng và nghiệp vụ | B20–B22 | Flutter Android/iPhone/iPad, CI mobile, đăng nhập/quyền, các màn kho và tiền dùng API đã nghiệm thu |
 | App offline và thông báo | B23–B24 | Nháp/cache mã hóa, phục hồi, layout iPad, hộp thư và push native FCM/APNs |
-| G-APP | B25 | Bản ký trên ba nhóm thiết bị, tích hợp CRM–app, đầy đủ 149 kịch bản và pilot có đối chiếu |
+| G-APP | B25 | Bản ký trên ba nhóm thiết bị, tích hợp CRM–app, kịch bản còn áp dụng theo overlay và pilot sạp độc lập có đối chiếu |
 
-Bản trình diễn CRM theo yêu cầu mới đi qua quản lý nhân viên một sạp, nhập kho trực tiếp nhiều sản phẩm, cập nhật giá theo lô, tồn gộp/điều chỉnh có ghi chú, thống kê và sổ nợ khách sỉ. Kiểm web được phép cho Admin và từ chối nhân viên; kiểm chống nhập trùng CRM–Flutter, ledger và lịch sử. Action/API kiểm bán FIFO, trả/đảo, điều chuyển/đối soát và chốt; chỉ sau khi có Flutter mới nghiệm thu UI tại sạp. Không dựng web bán/thu trong thời gian chờ app.
+Bản trình diễn CRM theo yêu cầu mới đi qua quản lý nhân viên một sạp, nhập kho trực tiếp nhiều sản phẩm, cập nhật giá theo lô, tồn gộp/điều chỉnh có ghi chú, thống kê và sổ nợ khách sỉ. Kiểm web được phép cho Admin và từ chối nhân viên; kiểm chống nhập trùng CRM–Flutter, ledger và lịch sử. Action/API kiểm bán FIFO, trả/đảo, đối soát sổ tại sạp và chốt; chỉ sau khi có Flutter mới nghiệm thu UI tại sạp. Không dựng web bán/thu trong thời gian chờ app.
 
-G-KHO có 73 phần kiểm tra CRM/API: 67 AC (ngoại trừ AC17 và AC69 chỉ dành cho offline app) cùng NT01–NT03, NT06–NT08 ở mức backend/CRM. G-CRM bổ sung 64 CN, NT09–NT10, tổng 139 phần CRM/API. Mỗi mã được theo dõi riêng cho CRM/API và Flutter. Kết quả API hoặc gateway fake không thay thế nghiệm thu thiết bị/push.
+Baseline cũ có 73 phần G-KHO và 139 phần G-CRM. Áp [overlay nghiệm thu](docs/acceptance.md) trước khi chọn ca kiểm: bỏ điều chuyển/trả nguồn/bù, giữ phần hợp lệ của ca ghép, bổ sung cô lập sạp và từ chối writer cũ. Chốt ma trận/mẫu số hiện hành khi triển khai, không lấy baseline hoặc test chuyển thành công cũ để tuyên bố cổng mới đạt. Mỗi mã tách CRM/API và Flutter; kết quả API/gateway fake không thay nghiệm thu thiết bị/push.
 
 Cổng G-CRM kiểm tra chức năng và kỹ thuật ở môi trường thử đã đối chiếu. Việc triển khai production hoặc giao dịch bằng tiền thật là đợt vận hành theo runbook, không phải điều kiện để bắt đầu viết app. Thiếu thiết bị, APNs hoặc signing không chặn G-CRM; các đầu vào đó phải sẵn sàng khi nghiệm thu app.
 
@@ -709,13 +649,13 @@ Cổng G-CRM kiểm tra chức năng và kỹ thuật ở môi trường thử �
 |---|---|
 | Pilot CRM văn phòng với dữ liệu hai điểm | Người quản lý tự tra cứu, lập kế hoạch, đối soát và duyệt đúng quyền; số liệu đọc khớp chứng từ/ledger. Kiểm quyền kênh, đồng thời, mất phản hồi và restore; nghiệp vụ tại sạp có bằng chứng action/API riêng |
 | Mở rộng phạm vi quản lý bốn điểm | Tồn đầu, tài khoản, quyền và báo cáo tổng sẵn sàng; bộ lọc từng điểm không đổi ngữ cảnh ghi. Mốc này không cấp phép cho nhân viên bán hoặc giao/nhận qua CRM |
-| Pilot tác nghiệp Flutter cùng CRM | G-APP đạt trên Android, iPhone, iPad; nhân viên hai đầu tự xử lý nhận/bán/thu/điều chuyển/đếm/chốt qua Flutter, đủ offline, push, bản ký và hai client cùng thao tác. Đối chiếu với CRM và sổ gốc trước vận hành thật |
+| Pilot tác nghiệp Flutter cùng CRM | Nhân viên từng sạp tự nhận NCC/bán/thu/kiểm kê/chốt tại sạp mình; kiểm thiết bị/offline/push/retry và hai client đúng scope. Không có bước điều chuyển/trả nguồn/bù; đối chiếu CRM/sổ từng sạp |
 
 Trước vận hành thực tế, kiểm kê tồn ban đầu theo điểm/lô, nhập bằng chứng từ OPENING, phân công tài khoản, tạo kỳ ca chung, xác nhận kg tịnh, hướng dẫn nhận diện lô và xử lý lỗi kết nối. Nợ đầu/quỹ được đưa vào bằng chứng từ theo phần 2. Không sửa trực tiếp bảng số dư.
 
 ## 20 Kịch bản nghiệm thu
 
-Các mục dưới đây là kiểm thử cần thực hiện khi xây dựng phần mềm, chưa phải kết quả đã chạy.
+Bảng giữ nguyên 149 mã baseline lịch sử. Kịch bản điều chuyển đã bỏ; phần ghép chỉ giữ nhận/bán/giá/chốt trong sạp theo [bảng phạm vi nghiệm thu](docs/acceptance.md). Không xem toàn bộ 149 mã là scope hiện hành hoặc yêu cầu phục hồi điều chuyển.
 
 | Mã | Tình huống | Kết quả bắt buộc |
 |---|---|---|
@@ -819,7 +759,7 @@ Cho phép truyền đồng hồ kiểm thử vào dịch vụ tính hạn, đị
 | NT09 | Phần 2 có yêu cầu sửa/duyệt trả, quyết định được duyệt hoặc từ chối, nghĩa vụ hoàn đã chi trước lúc chạm push | Đúng người có quyền nhận việc, mở trạng thái hiện hành; push không duyệt/chi hộ, không phát nhóm tiền khi chạy schema chỉ core |
 | NT10 | Bàn giao quỹ gửi hai lần, người nhận báo thiếu, quản lý xử lý rồi mở thông báo cũ | Một mục cho mỗi sự kiện/người nhận, đúng các bên của bàn giao, không tự xác nhận nhận tiền hoặc tiêu thụ nguồn quỹ |
 
-Bộ nghiệm thu giữ 69 AC, 64 CN, 6 MB và 10 NT, tổng 149 mã. Đợt CRM đánh giá 139 phần CRM/API áp dụng; AC17, AC69, MB01–MB06 và NT04–NT05 thuộc đợt app. Các mã thông báo có phần backend và native được theo dõi riêng. G-APP tại B25 đóng đủ 149 mã sau khi cả các phần áp dụng đã đạt. Bằng chứng CRM ghi trình duyệt/API/schema; bằng chứng app thêm model, OS/build và môi trường push.
+Bộ nghiệm thu giữ nguyên 69 AC, 64 CN, 6 MB và 10 NT, tổng 149 mã baseline lịch sử; 139 phần CRM/API là phân bổ của phạm vi cũ. Không yêu cầu ca chuyển/trả nguồn/bù thành công tại G-APP. Dùng overlay tại docs/acceptance.md để chốt phần còn áp dụng và các ca cô lập sạp/retirement mới trước nghiệm thu. Mã thông báo tách backend và native. Bằng chứng CRM ghi trình duyệt/API/schema; app thêm model, OS/build và môi trường push.
 
 ## 21 Các mặc định cần cấu hình trước chạy thật
 
@@ -830,12 +770,11 @@ Bộ nghiệm thu giữ 69 AC, 64 CN, 6 MB và 10 NT, tổng 149 mã. Đợt CRM
 | Thời gian chờ giá | Ngày lịch thực nhận tại UTC+7 cộng 2 ngày. Cấu hình mới áp dụng cho lô nhập sau khi thay đổi |
 | Ca | Tối đa một ca mỗi điểm trong một kỳ và một ca OPEN hoặc COUNTING tại mỗi điểm. Nhiều nhân viên cùng tham gia |
 | Kỳ ca | Chiều tối đến sáng hôm sau, nhãn 02/12 → 03/12; business_period_id chung cho các sạp tham gia, giờ mở đóng thực tế riêng |
-| FIFO | Theo fifo_at: ngày nhận gốc với lô NCC hoặc mốc đầu kỳ được xác nhận; giữ nguyên khi điều chuyển |
+| FIFO | Theo fifo_at: ngày nhận gốc với lô NCC hoặc mốc đầu kỳ được xác nhận; giữ trong sạp của lô, không điều chuyển |
 | Giữ tồn cho nháp | Không giữ; kiểm tra lại khi ghi sổ |
 | Giá bán | Đề xuất theo lô và điểm; người có quyền xác nhận giá bán thực tế |
 | Giá nhập | Chỉ quản lý hoặc người được cấp riêng được xem và sửa |
 | Chênh lệch kiểm kê | Trưởng điểm hoặc quản lý có quyền xác nhận |
-| Nhận thừa điều chuyển | Không ghi tăng tồn bán được phần vượt trước xác minh |
 | Tồn toàn chợ trên Flutter | Chỉ đọc, không tự dùng để xuất bán tại điểm khác |
 | Mất mạng | Đọc dữ liệu lưu và lưu nháp đơn, chốt phải có mạng |
 | Thời hạn đọc offline | Cấu hình hạn xác thực offline và thời gian giữ cache theo dữ liệu được phép đọc. Kiểm tra khóa khi hết hạn và quy trình lấy lại nháp, mã yêu cầu theo AC69 trước pilot |
@@ -858,7 +797,7 @@ Cần khảo sát lúc triển khai về số nhân viên và thiết bị đồ
 
 1. Đặc tả nghiệp vụ với trạng thái chứng từ, công thức tồn và định nghĩa từng báo cáo.
 
-2. Wireframe và thiết kế CRM văn phòng cho tổng quan, tra cứu, kế hoạch, giá nhập, đối soát, phê duyệt và thông báo. Thiết kế Flutter điện thoại/iPad cho nhận, bán, chuyển, thu nợ, nhận trả, chi hoàn, thực đếm, chốt ca và bàn giao; có dọc/ngang và cửa sổ hẹp. Không dùng lại bố cục POS cho CRM.
+2. Wireframe và thiết kế CRM văn phòng cho tổng quan, tra cứu, kế hoạch, giá nhập, đối soát, phê duyệt và thông báo. Thiết kế Flutter điện thoại/iPad cho nhận NCC, bán tại sạp, thu nợ, nhận trả tại sạp bán, chi hoàn, thực đếm, chốt ca và bàn giao; có dọc/ngang và cửa sổ hẹp. Không dùng lại bố cục POS cho CRM.
 
 3. ERD, migration, ràng buộc dữ liệu và dữ liệu mẫu đủ 4 điểm.
 
@@ -866,13 +805,13 @@ Cần khảo sát lúc triển khai về số nhân viên và thiết bị đồ
 
 5. Mã nguồn backend, CRM, Flutter cùng cấu hình môi trường và hướng dẫn chạy.
 
-6. Bộ kiểm thử tự động cho nghiệp vụ trọng yếu và biên bản nghiệm thu 149 kịch bản, gồm thiết bị thật Android/iPhone/iPad, quyền push và điều hướng từ thông báo.
+6. Bộ kiểm thử tự động cho nghiệp vụ trọng yếu và biên bản nghiệm thu theo overlay của 149 mã lịch sử và ca sạp độc lập mới, gồm thiết bị thật Android/iPhone/iPad, quyền push và điều hướng từ thông báo.
 
 7. Hướng dẫn triển khai, sao lưu, khôi phục, cập nhật và xử lý lỗi vận hành.
 
 8. Hướng dẫn ngắn cho quản lý và nhân viên, gồm cách cân nhận, phân lô, nhận thiếu và mất mạng.
 
-CRM kho hoàn tất ở G-KHO; CRM toàn bộ kho/tiền/công nợ hoàn tất ở G-CRM. Sau đó app được nghiệm thu riêng ở G-APP với đủ phạm vi Android/iPhone/iPad, offline và thông báo. Kết quả cuối yêu cầu đủ 149 mã theo các phần áp dụng, sổ từng điểm/lô/quỹ/nợ khớp và có bằng chứng phiên bản, môi trường, người đối chiếu. Điều kiện vận hành thực tế áp dụng theo mục 19 và 24.10.
+CRM kho hoàn tất ở G-KHO; CRM toàn bộ kho/tiền/công nợ hoàn tất ở G-CRM. Sau đó app được nghiệm thu riêng ở G-APP với đủ phạm vi Android/iPhone/iPad, offline và thông báo. Kết quả cuối yêu cầu đầy đủ phần còn áp dụng theo overlay của 149 mã lịch sử và các ca sạp độc lập/retirement mới, sổ từng điểm/lô/quỹ/nợ khớp và có bằng chứng phiên bản, môi trường, người đối chiếu. Điều kiện vận hành thực tế áp dụng theo mục 19 và 24.10.
 
 ## 23 Tài liệu kỹ thuật tham khảo
 
@@ -1371,6 +1310,8 @@ Ngoài phạm vi: chuyển khoản hoặc thanh toán hỗn hợp; giữ tiền 
 Các mặc định kỹ thuật cần cấu hình khi triển khai gồm người chịu trách nhiệm quỹ từng điểm, quyền thu nợ và chi hoàn, người nhận bàn giao, mốc chuyển sổ cũ, số dư đầu và quy tắc khóa ca. Đây là cấu hình triển khai, không thay đổi quy tắc tiền và nợ đã thống nhất. Các kịch bản cần đối chiếu với sổ thực tế trước chạy thật được liệt kê tại mục 24.10.
 
 ## 25 Đối chiếu rủi ro và bằng chứng nghiệm thu
+
+Bảng R giữ quyết định/bằng chứng baseline lịch sử. Trả/bù điều chuyển không còn là scope; kiểm rủi ro mới theo [sạp độc lập](docs/crm-independent-sites.md) và overlay nghiệm thu, không phục hồi tính năng để đóng R cũ.
 
 Mã R lấy từ báo cáo của tester trên bản 1.3. Mã FIX lấy từ bản đề xuất khắc phục. Cột cuối chỉ đến kịch bản trong kế hoạch này để tester dùng một kết quả cho các tình huống trùng nhau. Trạng thái triển khai và kết quả thực chạy được cập nhật tại [checklist kỹ thuật](PLAN_KY_THUAT_CRM_FLUTTER.md), [bảng nghiệm thu](docs/acceptance.md) và [tiến độ](docs/implementation-progress.md). Chỉ ghi nhận một rủi ro đã được kiểm chứng sau khi đủ xử lý trên phần mềm và kết quả thực chạy, hoặc biên bản chạy thử đối với rủi ro vận hành; thiết kế trong bảng này chưa tự chứng minh đã khắc phục xong.
 

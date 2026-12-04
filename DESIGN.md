@@ -2,9 +2,11 @@
 
 Khóa ngày 04/12/2026 sau review năm prototype và màn tồn kho có dữ liệu sandbox. Hướng người dùng chọn: **sáng, tinh gọn, xanh trầm**. [Review](docs/evidence/CRM-office-design-review-20261204.md), [bộ mẫu và giới hạn](docs/crm-ui-rebuild/prototypes/README.md), [đặc tả chi tiết](docs/crm-ui-rebuild/prototypes/DESIGN.proposed.md). Đây là chuẩn để triển khai tiếp, không phải tuyên bố toàn bộ CRM đã chuyển đổi.
 
+Phạm vi mới nhất theo [sạp độc lập](docs/crm-independent-sites.md): bỏ điều chuyển hàng, trả nguồn, bù và TRANSIT ở mọi kênh, kể cả Admin CLOSE phần trả dư và APPLY bù. Danh mục sản phẩm/NCC có thể chung; phiếu nhập/lô/tồn và FIFO thuộc riêng sạp sở hữu, nhân viên có một sạp hiện hành. Admin vẫn xem tổng nhiều sạp, nhập kho trực tiếp và điều chỉnh tồn có lịch sử/ghi chú. Đây là yêu cầu thiết kế chờ triển khai/kiểm chứng runtime, không đổi các token đã khóa.
+
 ## Công việc và cấu trúc
 
-CRM phục vụ quản lý, tra cứu tổng và phê duyệt tại văn phòng. Bán hàng, thu tiền và thực hiện tại sạp qua Flutter/API theo [ma trận kênh](docs/crm-office-workflow.md). Không có sạp thao tác, kỳ/ca/chế độ bán hàng trong header. Sạp chỉ ở filter trang hoặc form quản lý.
+CRM phục vụ quản lý, tra cứu tổng và quyết định còn áp dụng tại văn phòng, gồm form nhập kho/điều chỉnh của Admin theo [phạm vi Admin](docs/crm-admin-scope.md). Bán hàng, thu tiền và thực hiện tại chính sạp qua Flutter/API theo [ma trận kênh](docs/crm-office-workflow.md); chức năng điều chuyển đã bỏ không chuyển sang Flutter. Không có sạp thao tác, kỳ/ca/chế độ bán hàng trong header. Sạp chỉ ở filter trang hoặc form quản lý.
 
 Chữ ký thị giác: dải tổng phẳng → bảng số liệu/căn cứ → vùng quyết định. Không hero, trend giả, dashboard card lặp hay card lồng nhau. Mỗi họ màn có bố cục phục vụ công việc riêng:
 
@@ -20,7 +22,7 @@ Nguồn chính thức là `backend/resources/css/office/tokens.css`. Mọi màu/
 
 Instrument Sans tự host 400/500/600, một family. Body16px; bảng/control desktop14px; input mobile16px; H1 28px, H2 18–20px; số tổng24px. Dùng tabular numerals. Không tracked capitals, chữ nghiêng trang trí hay dấu chấm giữa metadata.
 
-Sidebar248px, nhóm nhiệm vụ tối đa hai cấp: Tổng quan; Kho và điều chuyển; Đơn hàng và nhập hàng; Tiền và công nợ; Báo cáo; Danh mục; Quản trị. Hộp thư/tài khoản cố định ở cuối. Nhóm không quyền không render, nhóm hiện hành mở; không cắt mất tên menu. Flux drawer ở breakpoint1024px để giữ đúng primitive đã cài.
+Sidebar248px, nhóm nhiệm vụ tối đa hai cấp: Tổng quan; Kho; Đơn hàng và nhập hàng; Tiền và công nợ; Báo cáo; Danh mục; Quản trị. Hộp thư/tài khoản cố định ở cuối. Nhóm không quyền không render, nhóm hiện hành mở; không cắt mất tên menu. Flux drawer ở breakpoint1024px để giữ đúng primitive đã cài.
 
 Workspace max1600px, gutter32/24/16px. Spacing theo4px; section24–32px. Bảng ưu tiên chiều rộng dữ liệu, row khoảng45–48px, form row cao theo nội dung. Border control dùng `--office-control-rule`, tách khỏi separator `--office-rule`. Radius control6px, panel10px. Control desktop38–40px; pointer coarse44px trở lên. Không dùng opacity đơn độc cho disabled.
 
@@ -32,11 +34,13 @@ Bảng có caption, vùng cuộn được đặt tên/focusable, số căn phả
 
 Mỗi vùng dữ liệu có full/loading/empty/error. Skeleton giữ hình và chiều cao vùng dữ liệu; loading không cho thao tác payload cũ. Empty chỉ dẫn thay filter hoặc action thực được phép. Lỗi có hướng khắc phục. Form/approval có validation, readonly, dirty, pending/unknown, stale và success khi domain hỗ trợ; không tạo state giao dịch cho màn đọc.
 
-Unknown giữ nguyên request key/payload, khóa command, chỉ lookup/retry cùng yêu cầu. Stale buộc xem lại; không tự gửi tiếp. Giữ state machine của financial-command và money-input. Không bật lại command field-only qua template hay signed snapshot cũ.
+Unknown của nghiệp vụ còn áp dụng giữ nguyên request key/payload, khóa command, chỉ lookup/retry cùng yêu cầu. Stale buộc xem lại; không tự gửi tiếp. Giữ state machine của financial-command và money-input. Không bật lại command field-only qua template hay signed snapshot cũ. Lệnh điều chuyển đã retire phải bị từ chối cả CRM/API/Flutter/tác vụ nền khi triển khai; lookup lịch sử không chạy tiếp workflow, CLOSE hoặc APPLY cũ.
 
 ## Tồn kho và tương tác
 
-Danh sách tồn chính là một dòng `(site_id, product_id)`; cộng mọi lô trước paginate. Hai lô100+100 tại một sạp thành **Tồn200kg**. Tổng tại sạp gồm SELLABLE+HOLD, loại TRANSIT. Giữ scope, decimal, as_of và mốc cập nhật. Lô/FIFO/lịch sử chỉ trong chi tiết, không đẩy người đọc tới từng lô để biết tổng.
+Danh sách tồn chính là một dòng `(site_id, product_id)`; cộng mọi lô của chính sạp trước paginate. Hai lô100+100 tại một sạp thành **Tồn200kg**. Tổng tại sạp gồm SELLABLE+HOLD; catalogue chung không gộp tồn hay quyền bán giữa sạp. Không có KPI/cột/hàng chờ TRANSIT hoặc điều chuyển trong giao diện hiện hành. Giữ scope, decimal, as_of và mốc cập nhật. Lô/FIFO/lịch sử chỉ trong chi tiết, không đẩy người đọc tới từng lô để biết tổng.
+
+Admin nhập NCC và điều chỉnh tồn tại một sạp bằng form/chứng từ đúng quyền, nguồn, lý do và ghi chú; không sửa inline balance hoặc dùng cặp tăng/giảm hai sạp để thay điều chuyển. Lô/chứng từ đã ghi không đổi sạp. Nếu có dữ liệu điều chuyển/TRANSIT cũ, bảo toàn để đọc/đối chiếu đúng quyền theo kế hoạch riêng; không giả định bằng 0, tự nhận/close/bù hoặc xóa lịch sử. Chưa có kết luận database hiện có dữ liệu này hay retirement đã chạy.
 
 Chi tiết tồn dùng vùng disclosure inline thay modal của prototype: không sao chép dữ liệu giao dịch, mở focus/cuộn tới căn cứ, đóng trả focus trigger. Filter giữ URL; filter thay đổi không giành focus. Mọi drawer/dialog dùng primitive có Escape/focus-return; không tự tạo trap mới.
 
