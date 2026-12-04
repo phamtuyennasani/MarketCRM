@@ -28,6 +28,7 @@ final class ReportSources
             'WASTE_DOCUMENT', 'SALE_RETURN_WASTE', 'STOCK_COUNT_WASTE' => ['stock.view', '/crm/waste/'.$id],
             'STOCK_CONDITION_CHANGE' => ['stock.view', '/crm/stock/condition-changes/'.$id],
             'STOCK_COUNT_ADJUSTMENT' => ['stock.view', $this->countRoute($id)],
+            'ADMIN_STOCK_ADJUSTMENT' => ['stock.view', '/crm/stock-adjustments/'.$id],
             'TRANSFER' => ['transfers.view', '/crm/transfers/'.$id],
             'TRANSFER_RECEIPT' => ['transfers.view', '/crm/transfers/'.TransferReceipt::on('mysql_report')->findOrFail($id)->transfer_id],
             'TRANSFER_TRANSIT_WASTE' => ['transfers.view', '/crm/transfers/'.TransferTransitWaste::on('mysql_report')->findOrFail($id)->transfer_id],

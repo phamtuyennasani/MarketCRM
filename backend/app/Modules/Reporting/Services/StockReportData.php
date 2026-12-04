@@ -14,7 +14,7 @@ final class StockReportData
 {
     public const array FLOW_FIELDS = ['opening_posted_qty', 'supplier_received_qty', 'sales_out_qty', 'sale_void_in_qty', 'customer_return_in_qty',
         'transfer_out_qty', 'transfer_in_qty', 'transfer_return_in_qty', 'additional_transfer_out_qty', 'additional_transfer_in_qty',
-        'waste_site_qty', 'waste_transit_qty', 'count_adjustment_qty', 'count_compensation_qty', 'condition_in_qty', 'condition_out_qty', 'transit_in_qty', 'transit_out_qty'];
+        'waste_site_qty', 'waste_transit_qty', 'count_adjustment_qty', 'count_compensation_qty', 'admin_adjustment_qty', 'condition_in_qty', 'condition_out_qty', 'transit_in_qty', 'transit_out_qty'];
 
     public function __construct(private ReportSources $sources) {}
 
@@ -53,6 +53,7 @@ final class StockReportData
                 'SALE' => 'sales_out_qty', 'SALE_VOID' => 'sale_void_in_qty', 'SALE_RETURN' => 'customer_return_in_qty',
                 'WASTE' => 'waste_site_qty', 'TRANSIT_WASTE' => 'waste_transit_qty',
                 'COUNT_ADJUSTMENT' => 'count_adjustment_qty', 'COUNT_COMPENSATION' => 'count_compensation_qty',
+                'ADMIN_STOCK_ADJUSTMENT' => 'admin_adjustment_qty',
                 'CONDITION_CHANGE' => null,
                 'TRANSFER_DISPATCH' => $group->location_type === 'SITE' ? 'transfer_out_qty' : 'transit_in_qty',
                 'TRANSFER_RECEIPT' => $group->location_type === 'SITE' ? 'transfer_in_qty' : 'transit_out_qty',
@@ -63,7 +64,7 @@ final class StockReportData
             };
             if ($field !== null) {
                 $value = in_array($field, ['sales_out_qty', 'transfer_out_qty', 'additional_transfer_out_qty', 'waste_site_qty', 'waste_transit_qty', 'transit_out_qty'], true)
-                    ? $negative : (in_array($field, ['count_adjustment_qty', 'count_compensation_qty'], true) ? $group->delta_qty : $positive);
+                    ? $negative : (in_array($field, ['count_adjustment_qty', 'count_compensation_qty', 'admin_adjustment_qty'], true) ? $group->delta_qty : $positive);
                 $row[$field] = ReportMath::add($row[$field], $value);
             } else {
                 $row['condition_in_qty'] = ReportMath::add($row['condition_in_qty'], $positive);

@@ -11,11 +11,13 @@ use Illuminate\Database\Eloquent\Collection;
 
 final class Access
 {
+    public function __construct(private ?StaffSitePolicy $staffSitePolicy = null) {}
+
     public function allows(User $user, string $permission, ?string $siteId = null): bool
     {
         // Read current account, role and assignment in the same statement.
         // Assignment permits history reads after a site stops operating.
-        return Permission::query()->where('code', $permission)->whereHas('roles.users',
+        $allowed = Permission::query()->where('code', $permission)->whereHas('roles.users',
             fn (Builder $users) => $users->whereKey($user->id)->where('users.is_active', true)
                 ->where(function (Builder $scope) use ($siteId): void {
                     $scope->where('permissions.is_site_scoped', false);
@@ -23,6 +25,20 @@ final class Access
                         $scope->orWhereHas('sites', fn (Builder $sites) => $sites->whereKey($siteId));
                     }
                 }))->exists();
+
+        if (! $allowed || $siteId === null) {
+            return $allowed;
+        }
+
+        $policy = $this->staffSitePolicy ?? new StaffSitePolicy;
+        if ($policy->isStallOperationPermission($permission) && $policy->requiresSingleSiteForUser($user)) {
+            $assignedActiveSites = $user->sites()->where('sites.is_active', true)->count();
+            if ($assignedActiveSites !== 1) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     public function authorize(User $user, string $permission, ?string $siteId = null): void

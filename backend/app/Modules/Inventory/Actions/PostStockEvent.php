@@ -94,10 +94,19 @@ final class PostStockEvent
                 continue;
             }
             $site = $sites->get($line['site_id']);
-            $shift = $shifts->get($line['shift_id']);
             if (! $site || ! $site->is_active || $site->opening_status !== 'READY_TO_OPERATE') {
                 throw new DomainError('STOCK_SITE_NOT_READY', 'Điểm bán chưa sẵn sàng vận hành.');
             }
+            $officeShiftOptional = ($type === 'SUPPLIER_RECEIPT' && $sourceType === 'GOODS_RECEIPT')
+                || ($type === 'ADMIN_STOCK_ADJUSTMENT' && $sourceType === 'ADMIN_STOCK_ADJUSTMENT');
+            if ($officeShiftOptional && $line['shift_id'] === null && $line['business_period_id'] === null) {
+                if (Shift::query()->where('site_id', $line['site_id'])->where('status', 'COUNTING')->lockForUpdate()->exists()) {
+                    throw new DomainError('SITE_COUNTING_IN_PROGRESS', 'Sạp đang có phiên kiểm kê chưa hoàn tất; không thể nhập kho hoặc điều chỉnh tồn lúc này.', 409);
+                }
+
+                continue;
+            }
+            $shift = $shifts->get($line['shift_id']);
             // These two dedicated source resolvers prove a persisted, approved
             // count is POSTING for this close actor. No ordinary source can use
             // COUNTING, and no caller-supplied flag can bypass the shift guard.

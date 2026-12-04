@@ -27,6 +27,9 @@ final class GoodsReceiptStockSourceResolver implements StockSourceResolver
         if ($type !== 'SUPPLIER_RECEIPT' || $receipt->status !== 'POSTED' || $receipt->received_by !== $actor->id) {
             throw new DomainError('STOCK_SOURCE_NOT_POSTED', 'Nguồn nhận hàng chưa được ghi nhận bởi người xác nhận.');
         }
+        if ($receipt->shift_id === null && $receipt->receipt_channel !== 'OFFICE') {
+            throw new DomainError('STOCK_SOURCE_SCOPE_MISMATCH', 'Phiếu nhận tại sạp bắt buộc gắn với ca đang mở.');
+        }
         $sourceLines = $receipt->lines()->orderBy('id')->lockForUpdate()->get();
         $lots = Lot::query()->whereIn('origin_receipt_line_id', $sourceLines->pluck('id'))->orderBy('id')->lockForUpdate()->get()->keyBy('origin_receipt_line_id');
         $expected = [];

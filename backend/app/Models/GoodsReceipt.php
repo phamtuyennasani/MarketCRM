@@ -14,12 +14,14 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property string $code
  * @property string $purchase_plan_id
  * @property string $site_id
- * @property string $shift_id
- * @property string $business_period_id
+ * @property string|null $shift_id
+ * @property string|null $business_period_id
  * @property string $received_by
  * @property CarbonImmutable $received_at
  * @property CarbonImmutable $posted_at
  * @property string $status
+ * @property string $receipt_channel
+ * @property string|null $delivery_ref
  * @property int $plan_version_before
  * @property int $version
  * @property string $total_qty

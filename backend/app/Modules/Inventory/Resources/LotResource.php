@@ -24,6 +24,11 @@ final class LotResource
             $cost = $costAsOf === null ? $lot->currentCostVersion : $lot->costVersions()->where('recorded_at', '<=', str_replace(['T', 'Z'], [' ', ''], $costAsOf))->orderByDesc('recorded_at')->orderByDesc('version')->first();
             $result += ['unit_cost' => $cost?->unit_cost, 'cost_status' => $cost ? 'KNOWN' : 'PENDING', 'cost_due_date' => $lot->cost_due_date?->format('Y-m-d')];
         }
+        $suggestion = $lot->salePriceSuggestions()->where('site_id', $siteId)->orderByDesc('version')->first();
+        if ($suggestion !== null) {
+            $result['suggested_sale_price'] = $suggestion->suggested_price;
+            $result['suggested_sale_price_version'] = $suggestion->version;
+        }
 
         return $result;
     }

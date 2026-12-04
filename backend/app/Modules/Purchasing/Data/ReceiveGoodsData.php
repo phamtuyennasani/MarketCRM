@@ -17,16 +17,17 @@ final readonly class ReceiveGoodsData
     /** @param list<array<string, mixed>> $lines
      * @param  list<string>  $attachmentIds
      */
-    private function __construct(public string $siteId, public string $shiftId, public int $version, public ?string $code, public ?string $notes, public array $lines, public array $attachmentIds, public string $totalQty) {}
+    private function __construct(public string $siteId, public string $shiftId, public int $version, public ?string $code, public ?string $deliveryRef, public ?string $notes, public array $lines, public array $attachmentIds, public string $totalQty) {}
 
     /** @param array<string, mixed> $input */
     public static function from(array $input): self
     {
-        PurchasePlanData::allow($input, ['site_id', 'expected_shift_id', 'version', 'code', 'notes', 'attachment_ids', 'lines']);
+        PurchasePlanData::allow($input, ['site_id', 'expected_shift_id', 'version', 'code', 'delivery_ref', 'notes', 'attachment_ids', 'lines']);
         $values = Validator::make($input, [
             'site_id' => ['required', 'uuid', 'exists:sites,id'], 'expected_shift_id' => ['required', 'uuid'],
             'version' => ['required', 'integer', 'min:1'],
             'code' => ['nullable', 'string', 'max:60', 'regex:/\A[A-Za-z0-9][A-Za-z0-9_-]*\z/D'],
+            'delivery_ref' => ['nullable', 'string', 'max:120', 'regex:/\A[\x21-\x7e]{1,120}\z/D'],
             'notes' => ['nullable', 'string', 'max:5000'],
             'attachment_ids' => ['sometimes', 'array', 'list', 'max:10'], 'attachment_ids.*' => ['required', 'uuid', 'distinct:strict'],
             'lines' => ['required', 'array', 'list', 'min:1', 'max:200'],
@@ -86,13 +87,13 @@ final readonly class ReceiveGoodsData
         sort($attachments, SORT_STRING);
 
         return new self($values['site_id'], $values['expected_shift_id'], PurchasePlanData::version($values['version']),
-            isset($values['code']) ? strtoupper($values['code']) : null, $values['notes'] ?? null, $lines, $attachments, $total->toString());
+            isset($values['code']) ? strtoupper($values['code']) : null, $values['delivery_ref'] ?? null, $values['notes'] ?? null, $lines, $attachments, $total->toString());
     }
 
     /** @return array<string, mixed> */
     public function payload(): array
     {
         return ['site_id' => $this->siteId, 'expected_shift_id' => $this->shiftId, 'version' => $this->version, 'code' => $this->code,
-            'notes' => $this->notes, 'lines' => $this->lines, 'attachment_ids' => $this->attachmentIds, 'total_qty' => $this->totalQty];
+            'delivery_ref' => $this->deliveryRef, 'notes' => $this->notes, 'lines' => $this->lines, 'attachment_ids' => $this->attachmentIds, 'total_qty' => $this->totalQty];
     }
 }

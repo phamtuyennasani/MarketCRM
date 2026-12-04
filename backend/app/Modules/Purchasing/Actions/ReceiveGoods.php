@@ -110,7 +110,8 @@ final class ReceiveGoods
                 $code = $data->code ?? 'NH-'.$now->setTimezone(new \DateTimeZone('Asia/Ho_Chi_Minh'))->format('Ymd').'-'.strtoupper(substr((string) Str::uuid(), -12));
                 $receipt = GoodsReceipt::query()->create(['code' => $code, 'purchase_plan_id' => $plan->id, 'site_id' => $site->id,
                     'shift_id' => $shift->id, 'business_period_id' => $shift->business_period_id, 'received_by' => $actor->id,
-                    'received_at' => $now, 'posted_at' => $now, 'status' => 'POSTED', 'plan_version_before' => $plan->version, 'version' => 1,
+                    'received_at' => $now, 'posted_at' => $now, 'status' => 'POSTED', 'receipt_channel' => 'FIELD', 'delivery_ref' => $data->deliveryRef,
+                    'plan_version_before' => $plan->version, 'version' => 1,
                     'total_qty' => $data->totalQty, 'has_discrepancy' => $hasDiscrepancy, 'notes' => $data->notes]);
                 $location = StockLocation::query()->firstOrCreate(['site_id' => $site->id], ['type' => 'SITE']);
                 $location = StockLocation::query()->whereKey($location->id)->lockForUpdate()->firstOrFail();
@@ -161,6 +162,9 @@ final class ReceiveGoods
         } catch (QueryException $error) {
             if ((int) ($error->errorInfo[1] ?? 0) === 1062 && str_contains($error->getMessage(), 'goods_receipts_code_unique')) {
                 throw ValidationException::withMessages(['code' => 'Mã phiếu nhận đã tồn tại.']);
+            }
+            if ((int) ($error->errorInfo[1] ?? 0) === 1062 && str_contains($error->getMessage(), 'goods_receipts_site_delivery_ref_unique')) {
+                throw new DomainError('GOODS_RECEIPT_DELIVERY_REF_CONFLICT', 'Đợt giao hàng này đã được xác nhận nhập kho trước đó.', 409);
             }
             throw $error;
         }

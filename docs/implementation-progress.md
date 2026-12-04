@@ -1,5 +1,19 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Mốc 3 backend: nhân viên 1 sạp, Admin nhập kho trực tiếp, giá bán dự kiến theo lô & điều chỉnh tồn độc lập — 04/12/2026
+
+- **Nhân viên 1 sạp + lịch sử đổi sạp (`StaffSitePolicy`, `IdentityAdministration`, `Access`, `IdentityQuery`):**
+  - Thêm migration `2026_12_04_010000_create_user_site_assignment_histories_table.php` và model `UserSiteAssignmentHistory`.
+  - Chặn phân công nhiều sạp cho `staff`/`leader` hoặc mọi vai trò có quyền tác nghiệp sạp kể cả khi ghép nhiều vai trò (`STAFF_SINGLE_SITE_REQUIRED`), tự ghi lịch sử đổi sạp (`previous_site_ids`, `new_site_ids`, `changed_by`, `note`, `changed_at`), và thu hồi phiên/token/thiết bị khi giảm sạp.
+  - Bổ sung `Access::assertNoMultiSiteStallConflict()` chặn ghi tác nghiệp sạp ở runtime nếu tài khoản single-site cũ chưa có đúng 1 sạp, và tạo `IdentityQuery` phục vụ đọc danh sách/chi tiết sạp, người dùng (kèm lịch sử phân công sạp), vai trò và quyền.
+- **Admin nhập kho trực tiếp, giá bán dự kiến theo lô và điều chỉnh tồn độc lập:**
+  - Thêm migration `2026_12_04_020000_add_admin_inventory_and_direct_receipt_tables.php` (cho phép `goods_receipts.shift_id`/`business_period_id` null với `receipt_channel = 'OFFICE'`, thêm `delivery_ref` duy nhất theo `(site_id, delivery_ref)`, thêm cột `reason` cho `lot_sale_price_suggestions`, mở rộng `stock_movements_shift_check`, tạo bảng `admin_stock_adjustments` và `admin_stock_adjustment_lines`).
+  - Triển khai `PostAdminDirectReceipt` (`handle()` nhập kho trực tiếp không cần ca POS và `receivePlan()` xác nhận kế hoạch nhập từ CRM, chặn nhân viên 1 sạp, chống nhập trùng với Flutter bằng version kế hoạch và `delivery_ref` 409 `GOODS_RECEIPT_DELIVERY_REF_CONFLICT`), đồng thời bổ sung `delivery_ref` vào `ReceiveGoods` của Flutter.
+  - Triển khai `PostLotSalePriceSuggestion` và `LotSalePriceQuery` quản lý giá bán dự kiến theo lô có phiên bản, lý do và lịch sử, không chạm đơn đã bán.
+  - Triển khai `PostAdminStockAdjustment`, `AdminStockAdjustmentQuery` và `AdminStockAdjustmentStockSourceResolver`: ghi sổ tăng/giảm tồn theo lô (`before_qty`/`delta_qty`/`after_qty`), bắt buộc lý do & ghi chú, bắt buộc `source_basis` khi tăng tồn, chặn lô khác sạp, chặn khi sạp đang kiểm kê `COUNTING`, không sửa đơn bán cũ và tách cột riêng `admin_adjustment_qty` trong báo cáo tồn kho (`StockReportData`, `LedgerClassification`, `ReportLabels`).
+- Kiểm tra thực chạy: PHPStan level 7 **0 lỗi**, Pint **đạt**, `SingleSiteStaffTest` + `AdminInventoryOperationsTest` (**7/7 đạt, 69 assertions**), cùng `UnifiedDatabaseTest`, `IdentityAdministrationTest`, `GoodsReceiptsApiTest`, `ReportGoldenFlowTest` (tổng 27/27 ca kiểm thử liên quan đều đạt).
+- `marketcrm_dev` chưa áp dụng migration trong mốc này (sẽ migrate cùng đợt sau khi hoàn tất trả hàng cấn nợ trước và tạo backup SQL mới theo `Agent.md`).
+
 ## Mốc 2 backend: chặn toàn bộ lệnh ghi điều chuyển hàng giữa các sạp — 04/12/2026
 
 - Đã triển khai `App\Modules\Transfers\Services\InterSiteTransferDisabled` (HTTP `410`, mã `INTER_SITE_TRANSFER_DISABLED`) chặn toàn bộ 19 lệnh ghi/preview điều chuyển, trả nguồn, bù hai đầu ở cả controller API (`TransfersController`, `TransferReturnsController`, `TransferCompensationsController`), các command hub domain (`TransferDraftCommands`, `TransferPostingCommands`, `TransferReturnCommands`, `TransferCompensationCommands`, `TransferPreviews`, `PreviewTransferCompensation`) và lớp sổ kho `PostStockEvent` (6 loại `TRANSIT_SOURCES`).

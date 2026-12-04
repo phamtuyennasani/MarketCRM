@@ -51,6 +51,7 @@ final class ReportLabels
         'opening_balance_qty' => 'Khởi tạo tồn (kg)', 'waste_qty' => 'Hao hụt (kg)', 'transit_waste_qty' => 'Hao hụt vận chuyển (kg)',
         'transfer_in_qty' => 'Nhận điều chuyển (kg)', 'transfer_out_qty' => 'Xuất điều chuyển (kg)',
         'transfer_return_qty' => 'Nhận trả nguồn (kg)', 'count_adjustment_qty' => 'Điều chỉnh kiểm kê (kg)',
+        'admin_adjustment_qty' => 'Điều chỉnh tồn quản trị (kg)',
         'count_compensation_qty' => 'Bù điều chỉnh đếm (kg)', 'additional_dispatch_qty' => 'Bù xuất bổ sung (kg)',
         'additional_receipt_qty' => 'Bù nhận bổ sung (kg)', 'condition_change_qty' => 'Đổi trạng thái (kg)',
         'dispatched_qty' => 'Đã xuất (kg)', 'received_qty' => 'Đã nhận (kg)', 'returned_to_source_qty' => 'Đã trả nguồn (kg)',

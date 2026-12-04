@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $version
  * @property CarbonImmutable $effective_at
  * @property string $changed_by
+ * @property string|null $reason
  */
 class LotSalePriceSuggestion extends CrmModel
 {

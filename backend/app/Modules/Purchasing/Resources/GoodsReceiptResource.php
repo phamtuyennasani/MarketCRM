@@ -20,7 +20,8 @@ final class GoodsReceiptResource
     public function summary(User $actor, GoodsReceipt $receipt): array
     {
         $this->reads->receipt($actor, $receipt);
-        $result = ['id' => $receipt->id, 'code' => $receipt->code, 'status' => $receipt->status, 'version' => $receipt->version,
+        $result = ['id' => $receipt->id, 'code' => $receipt->code, 'status' => $receipt->status,
+            'receipt_channel' => $receipt->receipt_channel ?? 'FIELD', 'delivery_ref' => $receipt->delivery_ref, 'version' => $receipt->version,
             'site_id' => $receipt->site_id, 'site' => $receipt->site->only(['id', 'code', 'name']),
             'plan_id' => $receipt->purchase_plan_id, 'plan' => ['id' => $receipt->plan->id, 'code' => $receipt->plan->code,
                 'status' => $receipt->plan->status, 'version' => $receipt->plan->version, 'expected_date' => $receipt->plan->expected_date->format('Y-m-d')],
