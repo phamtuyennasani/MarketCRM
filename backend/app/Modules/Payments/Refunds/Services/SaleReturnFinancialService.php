@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Modules\Payments\Refunds\Services;
 
+use App\Models\CashSession;
 use App\Models\CustomerSiteAccount;
 use App\Models\ReceivableCutoverBatch;
+use App\Models\RefundObligation;
 use App\Models\RequestResult;
 use App\Models\ReturnFinancialResolution;
 use App\Models\Sale;
@@ -36,7 +38,7 @@ final class SaleReturnFinancialService implements SaleReturnFinancialBridge
         private ReturnFinancialState $returns, private ReturnResolutionPosting $posting, private RefundNotifications $notifications) {}
 
     public function prepare(User $actor, string $siteId, string $shiftId, string $saleId, string $kind,
-        bool $lock = false, string $connection = 'mysql'): ?array
+        bool $lock = false, string $connection = 'mysql', ?int $expectedAccountVersion = null): ?array
     {
         $shift = Shift::on($connection)->select(['id', 'operating_mode'])->whereKey($shiftId)->where('site_id', $siteId)->first();
         if ($shift?->operating_mode === 'STOCK_ONLY') {
@@ -64,23 +66,79 @@ final class SaleReturnFinancialService implements SaleReturnFinancialBridge
             throw new DomainError('REFUND_CONTEXT_CHANGED', 'Căn cứ thanh toán hoặc xử lý trả của đơn đã đổi. Xem trước lại.', 409);
         }
         $this->access->authorize($actor, 'payments.view', $siteId);
+        $customerId = $facts['sale_customer_id'];
+        $customerAccount = null;
+        if ($customerId !== null) {
+            foreach ($accounts as $account) {
+                if ($account->customer_id === $customerId && $account->site_id === $siteId) {
+                    $customerAccount = $account;
+                    break;
+                }
+            }
+            if ($kind === 'RETURN' && ($customerAccount === null || $customerAccount->initialization_status !== 'READY')) {
+                throw new DomainError('ACCOUNT_NOT_INITIALIZED', 'Tài khoản công nợ của khách tại sạp chưa được xác nhận nợ đầu; không thể tự coi nợ bằng 0.', 409);
+            }
+            if ($expectedAccountVersion !== null && $customerAccount !== null && $customerAccount->version !== $expectedAccountVersion) {
+                throw new DomainError('RETURN_ACCOUNT_CHANGED', 'Công nợ hiện tại của khách tại sạp đã thay đổi. Xem trước lại trước khi xác nhận trả hàng.', 409);
+            }
+        }
 
-        return ['schema' => 1, 'site_id' => $site->id, 'shift_id' => $current->id, 'cash_session_id' => $cash->id,
+        return ['schema' => 2, 'site_id' => $site->id, 'shift_id' => $current->id, 'cash_session_id' => $cash->id,
             'activation_epoch_id' => $epoch, 'source' => (new CanonicalPayload)->hash($facts),
+            'customer_account' => $customerAccount === null ? null : [
+                'id' => $customerAccount->id,
+                'customer_id' => $customerAccount->customer_id,
+                'balance' => $customerAccount->balance,
+                'version' => $customerAccount->version,
+                'last_sequence' => (string) $customerAccount->last_sequence,
+            ],
             'account_versions' => array_values(array_map(static fn (CustomerSiteAccount $a): array => ['id' => $a->id, 'version' => $a->version], $accounts))];
     }
 
-    public function register(User $actor, Shift $shift, string $kind, string $sourceId, string $reason, CommandContext $command): ?string
+    public function register(User $actor, Shift $shift, string $kind, string $sourceId, string $reason,
+        CommandContext $command, ?string $recipientReference = null): ?array
     {
         if ($shift->operating_mode !== 'STOCK_AND_CASH') {
             return null;
         }
         Guard::check(in_array($kind, ['RETURN', 'VOID'], true), 'REFUND_SOURCE_KIND');
         $facts = $this->returns->registrationWhilePosting($kind, $sourceId, $command);
+        if ($kind === 'RETURN') {
+            $cash = CashSession::query()->where('shift_id', $shift->id)->where('site_id', $shift->site_id)
+                ->where('business_period_id', $shift->business_period_id)->lockForUpdate()->firstOrFail();
+            $resolution = $this->posting->settleDebtFirst($actor, $facts, $shift, $cash, $reason, $command, $recipientReference);
+            $this->notifications->approved($resolution, $command);
+            if ($resolution->refund_obligation_id !== null) {
+                $this->notifications->available(RefundObligation::query()->findOrFail($resolution->refund_obligation_id), $command);
+            }
+
+            return [
+                'financial_resolution_id' => $resolution->id,
+                'settlement' => self::settlementPayload($resolution),
+            ];
+        }
         $resolution = $this->posting->register($actor, $facts, $reason, $command);
         $this->notifications->requested($resolution, $command);
 
-        return $resolution->id;
+        return ['financial_resolution_id' => $resolution->id];
+    }
+
+    /** @return array<string, mixed> */
+    public static function settlementPayload(ReturnFinancialResolution $resolution): array
+    {
+        return [
+            'settlement_policy' => 'DEBT_FIRST',
+            'status' => $resolution->status,
+            'return_value' => $resolution->return_value,
+            'debt_before' => $resolution->account_balance_before ?? '0',
+            'debt_cancel_amount' => $resolution->debt_cancel_amount,
+            'refund_amount' => $resolution->refund_amount,
+            'debt_after' => $resolution->account_balance_after ?? '0',
+            'debt_entry_id' => $resolution->debt_entry_id,
+            'refund_obligation_id' => $resolution->refund_obligation_id,
+            'beneficiary_kind' => $resolution->beneficiary_kind,
+            'recipient_reference' => $resolution->recipient_reference,
+        ];
     }
 
     public function authorizeResult(User $actor, array $result, CommandContext $command): void
@@ -142,6 +200,6 @@ final class SaleReturnFinancialService implements SaleReturnFinancialBridge
             $decisions[] = $decision->fingerprint;
         }
 
-        return ['lock_ids' => $ids, 'snapshot' => $snapshot?->attributesToArray(), 'receipt' => $receipt?->fingerprint, 'resolutions' => $decisions];
+        return ['lock_ids' => $ids, 'sale_customer_id' => $sale->customer_id, 'snapshot' => $snapshot?->attributesToArray(), 'receipt' => $receipt?->fingerprint, 'resolutions' => $decisions];
     }
 }

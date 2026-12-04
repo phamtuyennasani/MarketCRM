@@ -12,6 +12,7 @@ use App\Modules\Payments\Refunds\Data\RefundObligationSnapshot;
 use App\Modules\Payments\Refunds\Data\RefundProgressionGraph;
 use App\Modules\Payments\Refunds\Data\RefundTerminalPayload;
 use App\Modules\Payments\Refunds\Support\RefundGuard as Guard;
+use App\Modules\Sales\Actions\ReceiveSaleReturn;
 use Brick\Math\BigInteger;
 
 /** Verifies live transitions against a separately proven immutable origin; posts nothing. */
@@ -31,7 +32,10 @@ final class RefundProgressionProof
         $obligation = $graph->obligation;
         $matches = 0;
         if ($current->row['id'] === $obligation['request_result_id']) {
-            Guard::check($current->row['operation'] === ($obligation['source_type'] === 'CORRECTION' ? CorrectionSourceProof::APPROVE : Results::APPROVE)
+            $allowedOperations = $obligation['source_type'] === 'CORRECTION'
+                ? [CorrectionSourceProof::APPROVE]
+                : [Results::APPROVE, ReceiveSaleReturn::OPERATION];
+            Guard::check(in_array($current->row['operation'], $allowedOperations, true)
                 && $current->row['actor_user_id'] === $obligation['approved_by'] && $current->row['site_id'] === $obligation['site_id'], 'REFUND_CURRENT_SOURCE');
             $matches++;
         }

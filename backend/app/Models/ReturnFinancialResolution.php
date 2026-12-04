@@ -35,6 +35,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $source_kind
  * @property string|null $correction_type
  * @property string $basis_kind
+ * @property string $settlement_policy
  * @property string $status
  * @property string $source_fingerprint
  * @property string|null $beneficiary_kind

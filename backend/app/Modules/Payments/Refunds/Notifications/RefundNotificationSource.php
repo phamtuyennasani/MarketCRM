@@ -10,6 +10,7 @@ use App\Modules\Inventory\Queries\ReadSnapshot;
 use App\Modules\Payments\Refunds\Data\RefundCommandResult;
 use App\Modules\Payments\Refunds\Services\RefundObligationState;
 use App\Modules\Payments\Refunds\Services\ReturnFinancialState;
+use App\Modules\Sales\Actions\ReceiveSaleReturn;
 use App\Support\Commands\CommandContext;
 use App\Support\Errors\DomainError;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -67,7 +68,10 @@ final class RefundNotificationSource
         if ($context === null) {
             $state->read($source->id, $connection);
         } elseif ($type === RefundNotifications::APPROVED) {
-            if ($context->operation !== RefundCommandResult::APPROVE || $source->approved_by !== $context->actorUserId) {
+            $allowedOperation = $source->settlement_policy === 'DEBT_FIRST'
+                ? ReceiveSaleReturn::OPERATION
+                : RefundCommandResult::APPROVE;
+            if ($context->operation !== $allowedOperation || $source->approved_by !== $context->actorUserId) {
                 return null;
             }
             $state->assertPosting($source->id, $context, $connection);

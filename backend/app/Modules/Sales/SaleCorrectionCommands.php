@@ -70,9 +70,17 @@ final class SaleCorrectionCommands
                 throw ValidationException::withMessages(['lines' => 'Tổng lượng hoặc tiền vượt giới hạn lưu. Không có phát sinh nào được ghi.']);
             }
             if (in_array($kind, ['RETURN', 'VOID'], true)) {
-                $resolutionId = $this->finances->register($actor, $prepared['shift'], $kind, $result['document_id'], $data['reason'], $context);
-                if ($resolutionId !== null) {
-                    $result['financial_resolution_id'] = $resolutionId;
+                $financialResult = $this->finances->register(
+                    $actor,
+                    $prepared['shift'],
+                    $kind,
+                    $result['document_id'],
+                    $data['reason'],
+                    $context,
+                    $kind === 'RETURN' ? ($data['recipient_reference'] ?? null) : null,
+                );
+                if ($financialResult !== null) {
+                    $result = [...$result, ...$financialResult];
                 }
             }
             $this->audit->record($context, $context->operation.'.posted', after: $result, documentId: $result['document_id']);

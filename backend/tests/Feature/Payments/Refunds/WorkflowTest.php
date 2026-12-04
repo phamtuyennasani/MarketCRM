@@ -60,25 +60,22 @@ class WorkflowTest extends RefundsCommandTestCase
         $this->assertLedgersReconcile();
     }
 
-    public function test_received_return_reduces_stock_revenue_once_then_approval_posts_only_debt_cancel_and_refund_obligation(): void
+    public function test_received_return_settles_debt_first_atomically_and_preserves_cash_until_payout(): void
     {
-        $this->prepareCheckout();
-        $sale = Sale::query()->findOrFail($this->checkout()['document_id']);
-        $moneyBefore = $this->rowDigests(['cash_events', 'cash_sessions', 'receivable_entries', 'customer_site_accounts']);
-        $resolution = $this->receiveReturn($sale);
+        $this->prepareCheckout('0');
+        $sale = Sale::query()->findOrFail($this->checkout('250000')['document_id']);
+        $this->assertSame('150000', $this->account()->balance);
+        $resolution = $this->receiveReturn($sale, '5');
+        $this->assertSame('DEBT_FIRST', $resolution->settlement_policy);
         $this->assertSame('200000', $resolution->return_value);
-        $this->assertSame('PENDING_REVIEW', $resolution->status);
-        $this->assertSame($moneyBefore, $this->rowDigests(array_keys($moneyBefore)));
-        $stockAfter = $this->rowDigests(['sales', 'sale_items', 'sale_returns', 'sale_return_lines', 'stock_events', 'stock_movements', 'stock_balances']);
-        $result = $this->approveReturn($this->returnApprovalInput($resolution));
-        $this->assertSame('125000', $result['refund_amount']);
-        $this->assertSame('75000', $result['debt_cancel_amount']);
-        $this->assertSame('1075000', $this->account()->balance);
-        $this->assertSame('-75000', ReceivableEntry::query()->where('entry_type', 'RETURN_DEBT_CANCEL')->sole()->signed_amount);
-        $obligation = RefundObligation::query()->findOrFail($result['refund_obligation_id']);
-        $this->assertSame(['RETURN', '125000', '0', '125000'], [$obligation->source_type, $obligation->approved_amount, $obligation->paid_amount, $obligation->remaining_amount]);
+        $this->assertSame('APPROVED_PENDING_PAYOUT', $resolution->status);
+        $this->assertSame('150000', $resolution->debt_cancel_amount);
+        $this->assertSame('50000', $resolution->refund_amount);
+        $this->assertSame('0', $this->account()->balance);
+        $this->assertSame('-150000', ReceivableEntry::query()->where('entry_type', 'RETURN_DEBT_CANCEL')->sole()->signed_amount);
+        $obligation = RefundObligation::query()->findOrFail($resolution->refund_obligation_id);
+        $this->assertSame(['RETURN', '50000', '0', '50000'], [$obligation->source_type, $obligation->approved_amount, $obligation->paid_amount, $obligation->remaining_amount]);
         $this->assertSame(0, RefundPayout::query()->count());
-        $this->assertSame($stockAfter, $this->rowDigests(array_keys($stockAfter)));
         $this->assertSame('250000', CashSession::query()->findOrFail($this->checkoutSession->id)->posted_balance);
         $this->assertSame(1, DB::table('return_financial_resolutions')->count());
         $this->assertLedgersReconcile();

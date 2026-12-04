@@ -14,9 +14,11 @@ interface SaleReturnFinancialBridge
      * @return array<string,mixed>|null
      */
     public function prepare(User $actor, string $siteId, string $shiftId, string $saleId, string $kind,
-        bool $lock = false, string $connection = 'mysql'): ?array;
+        bool $lock = false, string $connection = 'mysql', ?int $expectedAccountVersion = null): ?array;
 
-    public function register(User $actor, Shift $shift, string $kind, string $sourceId, string $reason, CommandContext $command): ?string;
+    /** @return array<string,mixed>|null */
+    public function register(User $actor, Shift $shift, string $kind, string $sourceId, string $reason,
+        CommandContext $command, ?string $recipientReference = null): ?array;
 
     /** @param array<string,mixed> $result */
     public function authorizeResult(User $actor, array $result, CommandContext $command): void;

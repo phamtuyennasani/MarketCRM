@@ -26,7 +26,7 @@ final class RefundReportData
         $obligations = $this->rows->query($query->limit(20001));
         FinancialReportWindow::limit(count($obligations));
         $summary = array_fill_keys(['opening_remaining_amount', 'approved_amount', 'actual_paid_amount', 'closing_remaining_amount',
-            'remaining_amount', 'reserved_amount', 'available_amount', 'pending_review_amount'], '0');
+            'remaining_amount', 'reserved_amount', 'available_amount', 'pending_review_amount', 'return_value_total', 'debt_cancel_amount'], '0');
         $summary += ['obligation_count' => 0, 'pending_review_count' => 0];
         $rows = $manifest = [];
         foreach ($obligations as $obligation) {
@@ -74,6 +74,11 @@ final class RefundReportData
             $registeredAt = ReportCommittedTime::of($db, $header['create_request_result_id']);
             $approvedAt = $header['posted_at'];
             if ($approvedAt !== null && ReportCommittedTime::reached($db, $header['approve_request_result_id'], $approvedAt, $filters['as_of'])) {
+                if ($window->contains($header['posting_period_id'], $approvedAt)) {
+                    $summary['return_value_total'] = FinancialReportWindow::add($summary['return_value_total'], $header['return_value']);
+                    $summary['debt_cancel_amount'] = FinancialReportWindow::add($summary['debt_cancel_amount'], $header['debt_cancel_amount'] ?? '0');
+                }
+
                 continue;
             }
             if (! $window->contains($header['source_period_id'], $registeredAt)) {

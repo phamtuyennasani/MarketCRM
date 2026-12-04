@@ -73,6 +73,9 @@ final class RefundContexts
             $evidence = $currentEvidence;
             $source = $current;
         }
+        if (($source->body['resolution']['settlement_policy'] ?? 'LEGACY_MANUAL_SPLIT') !== 'LEGACY_MANUAL_SPLIT') {
+            throw new DomainError('RETURN_RESOLUTION_CHANGED', 'Phiếu trả đã tự động quyết toán theo quy tắc cấn nợ trước và không duyệt thủ công lại.', 409);
+        }
         if ($source->body['resolution']['version'] !== $input['expected_version']) {
             throw new DomainError('RETURN_RESOLUTION_CHANGED', 'Quyết định đã thay đổi. Giữ nội dung và xem trước lại.', 409);
         }

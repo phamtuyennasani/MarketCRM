@@ -111,7 +111,7 @@ final class SaleQuery
                 foreach (ReturnFinancialResolution::on('mysql_report')->where('sale_id', $id)->where('site_id', $result['site_id'])->orderBy('id')->get(['id']) as $resolution) {
                     $entry = app(RefundQuery::class)->resolutionInSnapshot($actor, $resolution->id);
                     $financial[$entry['source_kind'].'|'.$entry['source_id']] = array_intersect_key($entry,
-                        array_flip(['id', 'code', 'status', 'effective_financial_status', 'refund_amount', 'debt_cancel_amount']));
+                        array_flip(['id', 'code', 'settlement_policy', 'status', 'effective_financial_status', 'refund_amount', 'debt_cancel_amount']));
                 }
                 $result['financial_resolutions'] = $financial;
                 $result['financial_permissions'] = ['register' => $this->access->allows($actor, 'refund.approve', $result['site_id'])];

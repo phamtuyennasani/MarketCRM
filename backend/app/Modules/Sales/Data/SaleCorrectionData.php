@@ -29,9 +29,11 @@ final class SaleCorrectionData
             $fields = [...$fields, 'confirmed_not_delivered', 'source_fingerprint'];
             $rules += ['confirmed_not_delivered' => ['required', 'boolean'], 'source_fingerprint' => ['required', 'string', 'regex:/\A[0-9a-f]{64}\z/D']];
         } elseif ($kind === 'RETURN') {
-            $fields = [...$fields, 'lines', 'attachment_ids'];
+            $fields = [...$fields, 'lines', 'attachment_ids', 'expected_account_version', 'recipient_reference'];
             $rules += ['lines' => ['required', 'array', 'list', 'min:1', 'max:300'],
-                'attachment_ids' => ['sometimes', 'array', 'list', 'max:10'], 'attachment_ids.*' => ['required', 'uuid', 'distinct:strict']];
+                'attachment_ids' => ['sometimes', 'array', 'list', 'max:10'], 'attachment_ids.*' => ['required', 'uuid', 'distinct:strict'],
+                'expected_account_version' => ['nullable', 'integer', 'min:1'],
+                'recipient_reference' => ['nullable', 'string', 'max:191']];
         } else {
             $fields[] = 'groups';
             $rules['groups'] = ['required', 'array', 'list', 'min:1', 'max:100'];
@@ -83,6 +85,9 @@ final class SaleCorrectionData
             }
             $values['lines'] = $lines;
             $values['attachment_ids'] ??= [];
+            $values['expected_account_version'] = isset($values['expected_account_version']) ? (int) $values['expected_account_version'] : null;
+            $recipient = is_string($values['recipient_reference'] ?? null) ? trim($values['recipient_reference']) : '';
+            $values['recipient_reference'] = $recipient !== '' ? $recipient : null;
         } elseif ($kind === 'PRICE') {
             $groups = [];
             $seen = [];
@@ -115,7 +120,7 @@ final class SaleCorrectionData
      */
     public static function previewPayload(array $data): array
     {
-        unset($data['preview_token'], $data['confirmed_price_change']);
+        unset($data['preview_token'], $data['confirmed_price_change'], $data['expected_account_version'], $data['recipient_reference']);
 
         return $data;
     }

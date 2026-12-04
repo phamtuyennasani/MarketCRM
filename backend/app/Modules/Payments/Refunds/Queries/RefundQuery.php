@@ -9,8 +9,10 @@ use App\Models\PaymentReceipt;
 use App\Models\RefundObligation;
 use App\Models\RefundPayoutIntent;
 use App\Models\ReturnFinancialResolution;
+use App\Models\Sale;
 use App\Models\SaleCorrection;
 use App\Models\SaleReturn;
+use App\Models\SaleReturnLine;
 use App\Models\User;
 use App\Modules\Identity\Access;
 use App\Modules\Inventory\Queries\ReadSnapshot;
@@ -39,20 +41,39 @@ final class RefundQuery
      */
     public function resolutions(User $actor, array $input, ?array $siteIds = null): array
     {
-        $filters = $this->filters($input, ['source_kind' => ['nullable', Rule::in(['RETURN', 'VOID'])],
-            'status' => ['nullable', Rule::in(['PENDING_REVIEW', 'APPROVED_PENDING_PAYOUT', 'SETTLED'])]], $siteIds === null);
+        $filters = $this->filters($input, [
+            'source_kind' => ['nullable', Rule::in(['RETURN', 'VOID'])],
+            'status' => ['nullable', Rule::in(['PENDING_REVIEW', 'APPROVED_PENDING_PAYOUT', 'SETTLED'])],
+            'settlement_policy' => ['nullable', Rule::in(['LEGACY_MANUAL_SPLIT', 'DEBT_FIRST'])],
+            'customer_id' => ['nullable', 'uuid'],
+            'sale_id' => ['nullable', 'uuid'],
+            'from_at' => ['nullable', 'date'],
+            'to_at' => ['nullable', 'date'],
+        ], $siteIds === null);
         $page = PageParameters::fromArray($input);
         $siteIds ??= [$filters['site_id']];
         $this->access->authorizeSites($actor, 'payments.view', $siteIds);
+        if (isset($filters['customer_id'])) {
+            $this->access->authorizeSites($actor, 'customers.view', $siteIds);
+        }
+        if (isset($filters['sale_id'])) {
+            $this->access->authorizeSites($actor, 'sales.view', $siteIds);
+        }
 
         return $this->snapshots->run(function () use ($actor, $filters, $page, $siteIds): array {
             $this->access->authorizeSites($actor, 'payments.view', $siteIds);
             $query = ReturnFinancialResolution::on('mysql_report')->whereIn('site_id', $siteIds)
                 ->whereIn('status', ['PENDING_REVIEW', 'APPROVED_PENDING_PAYOUT', 'SETTLED']);
-            foreach (['source_kind', 'status'] as $field) {
+            foreach (['source_kind', 'status', 'settlement_policy', 'customer_id', 'sale_id'] as $field) {
                 if (isset($filters[$field])) {
                     $query->where($field, $filters[$field]);
                 }
+            }
+            if (isset($filters['from_at'])) {
+                $query->where('created_at', '>=', CarbonImmutable::parse($filters['from_at'])->utc()->format('Y-m-d H:i:s.u'));
+            }
+            if (isset($filters['to_at'])) {
+                $query->where('created_at', '<=', CarbonImmutable::parse($filters['to_at'])->utc()->format('Y-m-d H:i:s.u'));
             }
             $total = (clone $query)->count();
             $data = [];
@@ -273,18 +294,32 @@ final class RefundQuery
         $body = $snapshot->body;
         $row = $body['resolution'];
         $permissions = $this->permissions($actor, $scope->site_id);
-        $result = $this->pick($row, ['id', 'code', 'site_id', 'source_kind', 'basis_kind', 'status', 'version',
+        $result = $this->pick($row, ['id', 'code', 'site_id', 'source_kind', 'basis_kind', 'settlement_policy', 'status', 'version',
             'source_version', 'return_value', 'created_by', 'approved_by', 'created_at', 'approved_at', 'posted_at',
             'confirmed_remaining_paid_amount', 'confirmed_remaining_unpaid_amount', 'confirmed_paid_amount',
-            'confirmed_unpaid_amount', 'refund_amount', 'debt_cancel_amount',
+            'confirmed_unpaid_amount', 'refund_amount', 'debt_cancel_amount', 'debt_entry_id',
             'effective_sale_total', 'effective_paid_amount', 'effective_credit_amount', 'prior_refund_amount', 'prior_debt_cancel_amount',
             'reason', 'evidence_note', 'legacy_evidence_note', 'refund_obligation_id']);
+        $actorIds = array_values(array_unique(array_filter([$row['created_by'], $row['approved_by']])));
+        $actors = $actorIds === [] ? collect() : User::on('mysql_report')->whereIn('id', $actorIds)->get(['id', 'name', 'username'])->keyBy('id');
+        $result['creator'] = $row['created_by'] !== null && $actors->has($row['created_by'])
+            ? $actors->get($row['created_by'])?->only(['id', 'name', 'username']) : null;
+        $result['approver'] = $row['approved_by'] !== null && $actors->has($row['approved_by'])
+            ? $actors->get($row['approved_by'])?->only(['id', 'name', 'username']) : null;
         $result['permissions'] = $permissions;
         $result['obligation'] = $row['refund_obligation_id'] === null ? null : $this->obligationInSnapshot($actor, $row['refund_obligation_id']);
         $result['effective_financial_status'] = $result['obligation']['status'] ?? $row['status'];
+        $result['paid_amount'] = $result['obligation']['paid_amount'] ?? '0';
+        $result['remaining_refund_amount'] = $result['obligation']['remaining_amount'] ?? '0';
         $result['current_account'] = null;
         if ($permissions['customers_view']) {
             $result += $this->pick($row, ['customer_id', 'account_id', 'opening_receivable_id', 'recipient_reference', 'account_balance_before', 'account_balance_after']);
+            $result['debt_before'] = ($row['settlement_policy'] ?? 'LEGACY_MANUAL_SPLIT') === 'DEBT_FIRST'
+                ? ($row['account_balance_before'] ?? '0')
+                : $row['account_balance_before'];
+            $result['debt_after'] = ($row['settlement_policy'] ?? 'LEGACY_MANUAL_SPLIT') === 'DEBT_FIRST'
+                ? ($row['account_balance_after'] ?? '0')
+                : $row['account_balance_after'];
             $result['customer'] = $row['customer_id'] === null ? null : Customer::on('mysql_report')->whereKey($row['customer_id'])
                 ->first(['id', 'code', 'name'])?->only(['id', 'code', 'name']);
             if ($body['account'] !== null) {
@@ -302,7 +337,33 @@ final class RefundQuery
         if ($permissions['sales_view']) {
             $result['sale_id'] = $row['sale_id'];
             $result['source_id'] = $row['source_id'];
+            $result['sale_code'] = Sale::on('mysql_report')->whereKey($row['sale_id'])->value('code');
+            $result['source_code'] = $row['source_kind'] === 'RETURN'
+                ? SaleReturn::on('mysql_report')->whereKey($row['source_id'])->value('code')
+                : SaleCorrection::on('mysql_report')->whereKey($row['source_id'])->value('code');
             $result['quantities'] = $this->quantities->read($snapshot);
+            if ($row['source_kind'] === 'RETURN') {
+                $result['return_lines'] = SaleReturnLine::on('mysql_report')
+                    ->where('sale_return_id', $row['source_id'])
+                    ->with(['product:id,code,name', 'lot:id,lot_code'])
+                    ->orderBy('line_no')
+                    ->get()
+                    ->map(static fn (SaleReturnLine $line): array => [
+                        'id' => $line->id,
+                        'line_no' => $line->line_no,
+                        'sale_item_id' => $line->sale_item_id,
+                        'product_id' => $line->product_id,
+                        'product_code' => $line->product->code,
+                        'product_name' => $line->product->name,
+                        'lot_id' => $line->lot_id,
+                        'lot_code' => $line->lot->lot_code,
+                        'qty' => $line->qty,
+                        'disposition' => $line->disposition,
+                        'condition' => $line->condition,
+                        'allocated_return_amount' => $line->allocated_return_amount,
+                        'effective_return_amount' => $line->effective_return_amount,
+                    ])->all();
+            }
         }
         if ($permissions['cash_view']) {
             $result += $this->pick($row, ['posting_cash_session_id', 'posting_shift_id', 'posting_period_id']);

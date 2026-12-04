@@ -20,6 +20,7 @@ use App\Models\StockLocation;
 use App\Models\WasteDocument;
 use App\Modules\Payments\Refunds\Data\CurrentRefundClaim;
 use App\Modules\Payments\Refunds\Data\ReturnRegistrationFacts;
+use App\Modules\Payments\Refunds\Services\SaleReturnFinancialService;
 use App\Modules\Payments\Refunds\Support\RefundGuard as Guard;
 use App\Modules\Payments\Sources\PaymentSourceProof;
 use App\Modules\Sales\Services\AllocateGroupAmount;
@@ -471,6 +472,9 @@ final class ReturnStockSourceProof
                 ->when($lock, fn ($q) => $q->lockForUpdate())->first();
             if ($resolution !== null) {
                 $expected['financial_resolution_id'] = $resolution->id;
+                if ($resolution->settlement_policy === 'DEBT_FIRST') {
+                    $expected['settlement'] = SaleReturnFinancialService::settlementPayload($resolution);
+                }
             }
             Guard::check(Guard::same($request->result_payload, $expected), 'REFUND_STOCK_CLAIM');
         }

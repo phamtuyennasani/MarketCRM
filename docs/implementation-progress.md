@@ -1,5 +1,20 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Mốc 4 backend: trả hàng cấn nợ trước (`C = min(R, D)`), làm giàu sổ nợ & hồ sơ khách sỉ liên sạp — 04/12/2026
+
+- **Schema & bảo toàn lịch sử (`2026_12_04_030000_add_debt_first_return_settlement_support.php`):**
+  - Thêm cột `settlement_policy` (`LEGACY_MANUAL_SPLIT` mặc định cho hồ sơ cũ / `DEBT_FIRST` cho trả hàng mới) vào `return_financial_resolutions`, giữ nguyên toàn bộ 34 FK và toàn bộ chứng từ/sổ cũ.
+  - Bổ sung ràng buộc CHECK ở mức MySQL bảo đảm `refund_amount + debt_cancel_amount = return_value`, `account_balance_after = account_balance_before - debt_cancel_amount >= 0`, và `(refund_amount = 0 OR account_balance_after = 0)` — không thể hoàn tiền mặt khi khách vẫn còn nợ tại sạp.
+- **Quyết toán trả hàng cấn nợ trước tại quầy không đợi Admin duyệt:**
+  - `PreviewSaleReturn` trả khối `debt_first_settlement` (`R`, `D` trước, `C = min(R, D)`, `F = R - C`, `D` sau, `account_version`, `requires_cash_payout`, `beneficiary_kind`, `recipient_reference`), không cho nhập tay cách chia `C/F`, chặn 409 `ACCOUNT_NOT_INITIALIZED` nếu tài khoản khách sỉ chưa xác nhận nợ đầu (không coi thiếu dữ liệu là 0).
+  - `SaleCorrectionCommands` + `SaleReturnFinancialService` + `ReturnResolutionPosting::settleDebtFirst()` + `PostReturnDebtCancel` thực hiện nguyên tử trong 1 transaction: kiểm lại `account_version` / preview token (409 `RETURN_ACCOUNT_CHANGED` / `SALE_CORRECTION_CHANGED` khi công nợ biến động đồng thời), chỉ ghi `receivable_entries` (`RETURN_DEBT_CANCEL`) khi `C > 0`, chỉ tạo `refund_obligations` khi `F > 0` (tách biệt **phải hoàn** với **thực chi** — quỹ tiền mặt giữ nguyên tới lúc xác nhận chi), không cấn chéo sạp, cho phép đơn đã thanh toán đủ vẫn cấn vào nợ cũ từ đơn khác tại cùng sạp, và nhân viên có quyền `sales.return` + `payments.view` thực hiện ngay không cần `refund.approve`.
+  - Cập nhật chuỗi chứng minh nguồn và đối soát (`ReturnFinancialSourceProof::approvedDebtFirst()`, `ReturnStockSourceProof`, `RefundProgressionProof`, `RefundNotificationSource`) và bảo toàn `VOID` + `RegisterReturnResolution` (`LEGACY_MANUAL_SPLIT`), chặn `ApproveReturnResolution` duyệt lại hồ sơ `DEBT_FIRST`.
+- **Tra cứu CRM, báo cáo & hồ sơ khách sỉ liên sạp:**
+  - Mở rộng `RefundQuery` (lọc `customer_id`, `sale_id`, `settlement_policy`, `from_at`, `to_at`; trả đủ `debt_before/after`, `debt_cancel_amount`, `refund_amount`, `paid_amount`, `remaining_refund_amount`, `creator/approver`, `sale_code`, `source_code`, `return_lines`) và `RefundReportData` (tách `return_value_total`, `debt_cancel_amount`, `approved_amount`, `actual_paid_amount`, `closing_remaining_amount`).
+  - Tạo `ReceivableLedgerEnricher` làm giàu sổ nợ (`CustomerAccountQuery` + `CustomerProfileQuery`) với `actor`, `source_code`, `note`, `sale_id`, `entry_label` (phân biệt rõ **Cấn nợ do trả hàng** với **Thu nợ bằng tiền**), và tạo `CustomerProfileQuery` tổng hợp hồ sơ khách sỉ xuyên sạp theo quyền.
+- Kiểm tra thực chạy: PHPStan level 7 **0 lỗi**, Pint **đạt**, `DebtFirstCustomerReturnTest` (**4/4 đạt, 134 assertions** gồm đối soát `crm:reconcile-refunds`, `crm:reconcile-receivables`, `crm:reconcile-inventory`, `CashReconciliation`), cùng `UnifiedDatabaseTest`, `WorkflowTest`, `QueryTest`, `LegacyWorkflowTest` (tổng **16/16 đạt**).
+- `marketcrm_dev` sẽ được migrate một lần cùng bộ kiểm chứng + backup SQL sau khi hoàn tất API `/api/office/v1/*` ở Mốc 5.
+
 ## Mốc 3 backend: nhân viên 1 sạp, Admin nhập kho trực tiếp, giá bán dự kiến theo lô & điều chỉnh tồn độc lập — 04/12/2026
 
 - **Nhân viên 1 sạp + lịch sử đổi sạp (`StaffSitePolicy`, `IdentityAdministration`, `Access`, `IdentityQuery`):**

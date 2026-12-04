@@ -39,15 +39,15 @@ class QueryTest extends RefundsApiTestCase
 
     public function test_sale_return_history_uses_current_financial_status_and_keeps_original_checkout_snapshot(): void
     {
-        $this->prepareCheckout();
+        $this->prepareCheckout('0');
         $sale = Sale::query()->whereKey($this->checkout()['document_id'])->firstOrFail();
-        $resolution = $this->receiveReturn($sale);
+        $resolution = $this->receiveReturn($sale, '*');
         $key = 'RETURN|'.$resolution->source_id;
         $query = app(SaleQuery::class);
-        $pending = $query->show($this->actor, $sale->id);
-        $this->assertSame('PENDING_REVIEW', $pending['financial_resolutions'][$key]['effective_financial_status']);
-        $result = $this->approveReturn($this->returnApprovalInput($resolution));
-        $obligation = RefundObligation::query()->whereKey($result['refund_obligation_id'])->firstOrFail();
+        $approved = $query->show($this->actor, $sale->id);
+        $this->assertSame('APPROVED_PENDING_PAYOUT', $approved['financial_resolutions'][$key]['effective_financial_status']);
+        $this->assertSame('DEBT_FIRST', $approved['financial_resolutions'][$key]['settlement_policy']);
+        $obligation = RefundObligation::query()->whereKey($resolution->refund_obligation_id)->firstOrFail();
         $intent = $this->createIntent($obligation);
         app(PostRefundPayout::class)->handle($this->actor, 'query-current-partial', $this->confirmationInput($intent, '60000', true));
         $before = $this->rowDigests();
@@ -80,11 +80,10 @@ class QueryTest extends RefundsApiTestCase
 
     public function test_foreign_scope_is_rejected_before_private_source_proof_and_bounded_history_does_not_hide_exact_intent_payout(): void
     {
-        $this->prepareCheckout();
+        $this->prepareCheckout('0');
         $sale = Sale::query()->whereKey($this->checkout()['document_id'])->firstOrFail();
-        $resolution = $this->receiveReturn($sale);
-        $result = $this->approveReturn($this->returnApprovalInput($resolution));
-        $obligation = RefundObligation::query()->whereKey($result['refund_obligation_id'])->firstOrFail();
+        $resolution = $this->receiveReturn($sale, '*');
+        $obligation = RefundObligation::query()->whereKey($resolution->refund_obligation_id)->firstOrFail();
         $first = $this->createIntent($obligation, '20000', 'query-first-intent', 'FIRST');
         app(CancelPayoutIntent::class)->handle($this->actor, 'query-first-cancel', ['schema' => 1, 'payout_intent_id' => $first->id,
             'expected_version' => 1, 'confirmed_not_delivered' => true, 'reason' => 'Đã xác minh lần đầu chưa giao.']);

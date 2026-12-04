@@ -40,7 +40,7 @@ final class SaleCorrectionPreparation
         if (! $site->is_active || $site->opening_status !== 'READY_TO_OPERATE') {
             throw new DomainError('STOCK_SITE_NOT_READY', 'Điểm chưa sẵn sàng vận hành.');
         }
-        $financial = $this->finances->prepare($actor, $site->id, $data['expected_shift_id'], $saleId, $kind, $lock, $connection);
+        $financial = $this->finances->prepare($actor, $site->id, $data['expected_shift_id'], $saleId, $kind, $lock, $connection, $data['expected_account_version'] ?? null);
         $shift = Shift::on($connection)->whereKey($data['expected_shift_id'])->where('site_id', $site->id)->when($lock, fn ($query) => $query->lockForUpdate())->first();
         if (! $shift || $shift->status !== 'OPEN') {
             throw new DomainError(match ($shift?->status) {

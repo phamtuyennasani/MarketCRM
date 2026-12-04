@@ -43,7 +43,10 @@ final class ReturnFinancialSourceProof
     public function postingEntry(string $id, CommandContext $context, string $connection = 'mysql'): array
     {
         $current = $this->rows->currentClaim($context, $connection);
-        Guard::check($context->operation === Results::APPROVE, 'RETURN_STAGED_ENTRY');
+        $raw = $this->rows->row('return_financial_resolutions', $id, $connection, true);
+        $policy = $raw['settlement_policy'] ?? 'LEGACY_MANUAL_SPLIT';
+        $expectedOperation = $policy === 'DEBT_FIRST' ? ReceiveSaleReturn::OPERATION : Results::APPROVE;
+        Guard::check($context->operation === $expectedOperation, 'RETURN_STAGED_ENTRY');
         $state = $this->verify($id, $connection, true, $current, true);
         $header = $state->body['resolution'];
         Guard::check(Guard::money($header['debt_cancel_amount'])->isPositive() && $header['debt_entry_id'] === null,
@@ -59,6 +62,44 @@ final class ReturnFinancialSourceProof
             'version_after' => $header['account_version_after'], 'sequence_before' => $header['account_sequence_before'],
             'sequence_after' => $header['account_sequence_after'], 'shift_id' => $header['posting_shift_id'],
             'business_period_id' => $header['posting_period_id'], 'actor_id' => $header['approved_by']];
+    }
+
+    /** Canonical pre-settlement snapshot for atomic DEBT_FIRST counter returns.
+     * @return array{schema:int,source:array<string,mixed>,sale:array<string,mixed>,payment_basis:array<string,mixed>,prior_resolutions:list<array<string,mixed>>,account:array<string,mixed>|null}
+     */
+    public function debtFirstBeforeSnapshot(ReturnRegistrationFacts $registration, CommandContext $command, string $connection = 'mysql'): array
+    {
+        $body = $registration->body;
+        $current = $this->rows->currentClaim($command, $connection);
+        $headers = $this->rows->read('return_financial_resolutions', $connection, ['sale_id' => $body['sale_id']], lock: true);
+        $final = [];
+        foreach ($headers as $header) {
+            Guard::check(in_array($header['status'], ['PENDING_REVIEW', 'APPROVED_PENDING_PAYOUT', 'SETTLED'], true), 'RETURN_APPROVAL_PHASE');
+            if (in_array($header['status'], ['APPROVED_PENDING_PAYOUT', 'SETTLED'], true)) {
+                $final[$header['id']] = $header;
+            }
+        }
+        $prior = [];
+        while ($final !== []) {
+            $matches = [];
+            foreach ($final as $key => $header) {
+                $captured = $header['approval_manifest']['source']['prior_resolutions'] ?? null;
+                if (is_array($captured) && Guard::same($captured, $prior)) {
+                    $matches[] = $key;
+                }
+            }
+            Guard::check(count($matches) === 1, 'RETURN_APPROVAL_HISTORY');
+            $key = $matches[0];
+            $header = $final[$key];
+            unset($final[$key]);
+            $prior[] = $this->descriptor($header);
+            usort($prior, static fn (array $left, array $right): int => strcmp($left['id'], $right['id']));
+        }
+        $basis = $this->payments->read($body['sale_id'], $connection, true);
+        $sale = $this->sale($registration, $prior, $connection, true, $current);
+
+        return ['schema' => 2, 'source' => $body, 'sale' => $sale, 'payment_basis' => $basis['payment_basis'],
+            'prior_resolutions' => $prior, 'account' => $basis['account']];
     }
 
     private function verify(string $id, string $connection, bool $lock, ?CurrentRefundClaim $current,
@@ -93,7 +134,9 @@ final class ReturnFinancialSourceProof
             $key = $matches[0];
             $header = $final[$key];
             unset($final[$key]);
-            $state = $this->approved($header, $prior, $connection, $lock, $current !== null && $key === $id ? $current : null);
+            $state = ($header['settlement_policy'] ?? 'LEGACY_MANUAL_SPLIT') === 'DEBT_FIRST'
+                ? $this->approvedDebtFirst($header, $prior, $connection, $lock, $current !== null && $key === $id ? $current : null)
+                : $this->approved($header, $prior, $connection, $lock, $current !== null && $key === $id ? $current : null);
             $states[$key] = $state;
             $ids = RefundLockIds::merge($ids, $state->lockIds);
             $prior[] = $this->descriptor($header);
@@ -103,7 +146,9 @@ final class ReturnFinancialSourceProof
             return new ReturnResolutionSnapshot($states[$id]->body, $ids);
         }
         if ($stagedEntry) {
-            $state = $this->approved($target, $prior, $connection, true, $current, true);
+            $state = ($target['settlement_policy'] ?? 'LEGACY_MANUAL_SPLIT') === 'DEBT_FIRST'
+                ? $this->approvedDebtFirst($target, $prior, $connection, true, $current, true)
+                : $this->approved($target, $prior, $connection, true, $current, true);
         } else {
             Guard::check($target['status'] === 'PENDING_REVIEW' && $target['version'] === 1, 'RETURN_APPROVAL_PHASE');
             $registration = $this->registration($target, $connection, $lock, $current);
@@ -162,6 +207,123 @@ final class ReturnFinancialSourceProof
         }
 
         return $registration;
+    }
+
+    /** @param array<string,mixed> $header
+     * @param  list<array<string,mixed>>  $prior
+     */
+    private function approvedDebtFirst(array $header, array $prior, string $connection, bool $lock, ?CurrentRefundClaim $current,
+        bool $staged = false): ReturnResolutionSnapshot
+    {
+        $registration = $this->registration($header, $connection, $lock, $current);
+        Guard::check($header['source_kind'] === 'RETURN'
+            && ($header['settlement_policy'] ?? null) === 'DEBT_FIRST'
+            && $header['approved_by'] === $header['created_by']
+            && $header['approve_request_result_id'] === $header['create_request_result_id']
+            && $header['posting_shift_id'] === $header['source_shift_id']
+            && $header['posting_period_id'] === $header['source_period_id'], 'RETURN_APPROVAL_PROOF');
+        $manifest = $header['approval_manifest'];
+        Guard::check(is_array($manifest) && ($manifest['schema'] ?? null) === 2 && ($manifest['policy'] ?? null) === 'DEBT_FIRST'
+            && is_array($manifest['source'] ?? null) && is_array($manifest['plan'] ?? null) && is_array($manifest['context'] ?? null)
+            && $header['normalized_approval'] === null && $header['evidence_refs'] === null && $header['evidence_note'] === null, 'RETURN_APPROVAL_PROOF');
+        $before = $manifest['source'];
+        Guard::check(($before['schema'] ?? null) === 2 && is_array($before['sale'] ?? null)
+            && is_array($before['payment_basis'] ?? null) && array_key_exists('account', $before)
+            && ($before['account'] === null || is_array($before['account']))
+            && Guard::same($before['source'] ?? [], $registration->body)
+            && Guard::same($before['prior_resolutions'] ?? [], $prior), 'RETURN_APPROVAL_PROOF');
+        $basis = $this->payments->read($header['sale_id'], $connection, $lock, $header['effective_source_version']);
+        Guard::check(Guard::same($before['payment_basis'], $basis['payment_basis']), 'RETURN_PAYMENT_HISTORY');
+        $sale = $this->sale($registration, $prior, $connection, $lock, $current, $before['sale']);
+        Guard::check(Guard::same($sale, $before['sale']), 'RETURN_APPROVAL_SALE');
+        $account = $before['account'];
+        if ($header['customer_id'] === null) {
+            Guard::check($account === null && $header['account_id'] === null, 'RETURN_ACCOUNT_HISTORY');
+        } else {
+            Guard::check($account !== null, 'RETURN_ACCOUNT_HISTORY');
+            $this->account($account, $header, $connection, $lock);
+        }
+        $r = Guard::money($header['return_value']);
+        $d = $account === null ? BigInteger::zero() : Guard::money($account['balance']);
+        $c = $r->isLessThanOrEqualTo($d) ? $r : $d;
+        $f = $r->minus($c);
+        $dAfter = $d->minus($c);
+        $hasDebt = $c->isPositive();
+        $hasRefund = $f->isPositive();
+        $expectedStatus = $hasRefund ? 'APPROVED_PENDING_PAYOUT' : 'SETTLED';
+        $expectedVersionAfter = $account === null ? null : ($hasDebt ? $account['version'] + 1 : $account['version']);
+        $expectedSequenceAfter = $account === null ? null : ($hasDebt ? BigInteger::of($account['last_sequence'])->plus(1)->__toString() : (string) $account['last_sequence']);
+        $expectedPlan = [
+            'return_value' => (string) $r,
+            'debt_before' => (string) $d,
+            'debt_cancel_amount' => (string) $c,
+            'refund_amount' => (string) $f,
+            'debt_after' => (string) $dAfter,
+            'create_debt_entry' => $hasDebt,
+            'create_obligation' => $hasRefund,
+            'status' => $expectedStatus,
+            'account_delta' => $hasDebt ? (string) $c->negated() : null,
+            'account_version_after' => $expectedVersionAfter,
+            'account_sequence_after' => $expectedSequenceAfter,
+        ];
+        Guard::check(Guard::same($expectedPlan, $manifest['plan']), 'RETURN_APPROVAL_PLAN');
+        Guard::check($header['status'] === ($staged ? 'POSTING' : $expectedStatus)
+            && $header['version'] === ($staged ? 1 : 2)
+            && $header['refund_amount'] === (string) $f
+            && $header['debt_cancel_amount'] === (string) $c
+            && $header['effective_sale_total'] === $sale['value']
+            && $header['prior_refund_amount'] === $sale['prior_refund_amount']
+            && $header['prior_debt_cancel_amount'] === $sale['prior_debt_cancel_amount']
+            && $header['effective_source_version'] === $before['payment_basis']['effective_source_version'], 'RETURN_APPROVAL_FIELDS');
+        $known = $before['payment_basis']['mode'] === 'KNOWN_PAYMENT';
+        Guard::check($header['effective_paid_amount'] === ($known ? $before['payment_basis']['effective_paid_amount'] : null)
+            && $header['effective_credit_amount'] === ($known ? $before['payment_basis']['effective_credit_amount'] : null), 'RETURN_APPROVAL_FIELDS');
+        if ($account === null) {
+            foreach (['account_id', 'account_balance_before', 'account_balance_after', 'account_version_before', 'account_version_after', 'account_sequence_before', 'account_sequence_after', 'debt_signed_amount'] as $field) {
+                Guard::check($header[$field] === null, 'RETURN_APPROVAL_FIELDS');
+            }
+        } else {
+            Guard::check($header['account_id'] === $account['id']
+                && $header['account_balance_before'] === (string) $d
+                && $header['account_balance_after'] === (string) $dAfter
+                && $header['account_version_before'] === $account['version']
+                && $header['account_version_after'] === $expectedVersionAfter
+                && $header['account_sequence_before'] === (string) $account['last_sequence']
+                && $header['account_sequence_after'] === $expectedSequenceAfter
+                && $header['debt_signed_amount'] === ($hasDebt ? (string) $c->negated() : null), 'RETURN_APPROVAL_FIELDS');
+        }
+        foreach (['opening_receivable_id', 'legacy_opening_amount', 'legacy_sale_unpaid_cap', 'legacy_prior_sale_debt_cancel', 'legacy_prior_opening_debt_cancel', 'legacy_evidence_note',
+            'confirmed_remaining_paid_amount', 'confirmed_remaining_unpaid_amount', 'confirmed_paid_amount', 'confirmed_unpaid_amount'] as $field) {
+            Guard::check($header[$field] === null, 'RETURN_APPROVAL_FIELDS');
+        }
+        $beneficiary = $hasRefund ? ($header['customer_id'] === null ? 'REFERENCE' : 'CUSTOMER') : null;
+        if ($beneficiary === 'CUSTOMER') {
+            Guard::check($header['beneficiary_kind'] === 'CUSTOMER' && $header['beneficiary_key'] === $header['customer_id'] && $header['recipient_reference'] === null, 'RETURN_APPROVAL_BENEFICIARY');
+        } elseif ($beneficiary === 'REFERENCE') {
+            Guard::check($header['beneficiary_kind'] === 'REFERENCE' && is_string($header['recipient_reference']) && trim($header['recipient_reference']) !== ''
+                && $header['beneficiary_key'] === $header['recipient_reference'], 'RETURN_APPROVAL_BENEFICIARY');
+        } else {
+            Guard::check($header['beneficiary_kind'] === null && $header['beneficiary_key'] === null && $header['recipient_reference'] === null, 'RETURN_APPROVAL_BENEFICIARY');
+        }
+        Guard::utc($header['approved_at']);
+        Guard::check($staged ? $header['posted_at'] === null : $header['posted_at'] === $header['approved_at'], 'RETURN_APPROVAL_TIME');
+        $cContext = $manifest['context'];
+        $shift = $this->rows->row('shifts', $header['posting_shift_id'], $connection, $lock);
+        $cash = $this->rows->row('cash_sessions', $header['posting_cash_session_id'], $connection, $lock);
+        Guard::check(($cContext['schema'] ?? null) === 2 && ($cContext['site_id'] ?? null) === $header['site_id']
+            && ($cContext['shift']['id'] ?? null) === $header['posting_shift_id'] && ($cContext['shift']['period_id'] ?? null) === $header['posting_period_id']
+            && ($cContext['shift']['mode'] ?? null) === 'STOCK_AND_CASH' && ($cContext['shift']['status'] ?? null) === 'OPEN'
+            && ($cContext['cash']['id'] ?? null) === $header['posting_cash_session_id'] && ($cContext['cash']['state'] ?? null) === 'OPEN'
+            && $shift['site_id'] === $header['site_id'] && $shift['business_period_id'] === $header['posting_period_id']
+            && $cash['site_id'] === $header['site_id'] && $cash['shift_id'] === $shift['id'] && $cash['business_period_id'] === $header['posting_period_id'], 'RETURN_APPROVAL_CONTEXT');
+        $entryIds = $this->entries($header, $connection, $lock, $staged);
+        $obligation = $this->obligation($header, $connection, $lock, $staged);
+        $ids = RefundLockIds::merge($registration->lockIds, $basis['lock_ids'], ['site_id' => $header['site_id'],
+            'resolution_ids' => [$header['id'], ...array_column($prior, 'id')], 'account_ids' => $entryIds,
+            'obligation_ids' => $obligation === null ? [] : [$obligation['id']],
+            'cash_session_ids' => [$header['posting_cash_session_id']]]);
+
+        return new ReturnResolutionSnapshot([...$before, 'resolution' => $header, 'obligation' => $obligation], $ids);
     }
 
     /** @param array<string,mixed> $header

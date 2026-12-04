@@ -16,6 +16,7 @@ use App\Modules\Payments\Refunds\Data\RefundCommandResult;
 use App\Modules\Payments\Refunds\Sources\ReturnFinancialSourceProof;
 use App\Modules\Payments\Refunds\Support\RefundGuard as Guard;
 use App\Modules\Receivables\Sources\ReceivableSourceRegistry;
+use App\Modules\Sales\Actions\ReceiveSaleReturn;
 use App\Support\Clock\Clock;
 use App\Support\Commands\CommandContext;
 use Illuminate\Support\Facades\DB;
@@ -31,7 +32,11 @@ final class PostReturnDebtCancel
         Guard::check(DB::transactionLevel() > 0, 'REFUND_POSTING_CONTEXT');
         $source = $this->registry->returnResolution($resolutionId, true);
         $this->runtime->active($source->site_id);
-        foreach (['payments.view', 'refund.approve', 'sales.view'] as $permission) {
+        $isDebtFirst = $source->settlement_policy === 'DEBT_FIRST';
+        $permissions = $isDebtFirst
+            ? ['payments.view', 'sales.return', 'sales.view']
+            : ['payments.view', 'refund.approve', 'sales.view'];
+        foreach ($permissions as $permission) {
             $this->access->authorize($actor, $permission, $source->site_id);
         }
         $shift = Shift::query()->whereKey($source->posting_shift_id)->lockForUpdate()->firstOrFail();
@@ -41,7 +46,8 @@ final class PostReturnDebtCancel
             && $cash->site_id === $source->site_id && $cash->shift_id === $shift->id && $cash->business_period_id === $shift->business_period_id
             && $cash->state === 'OPEN', 'REFUND_POSTING_SCOPE');
         $request = RequestResult::query()->whereKey($source->approve_request_result_id)->lockForUpdate()->firstOrFail();
-        $context = new CommandContext($actor->id, RefundCommandResult::APPROVE, $request->request_key, $source->site_id);
+        $operation = $isDebtFirst ? ReceiveSaleReturn::OPERATION : RefundCommandResult::APPROVE;
+        $context = new CommandContext($actor->id, $operation, $request->request_key, $source->site_id);
         $leg = $this->proof->postingEntry($resolutionId, $context, DB::connection()->getName());
         $account = CustomerSiteAccount::query()->whereKey($leg['account_id'])->lockForUpdate()->firstOrFail();
         Guard::check($account->site_id === $leg['site_id'] && $account->customer_id === $leg['customer_id']

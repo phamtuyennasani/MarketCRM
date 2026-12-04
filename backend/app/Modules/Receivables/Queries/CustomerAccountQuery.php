@@ -21,7 +21,7 @@ use Illuminate\Validation\ValidationException;
 
 final class CustomerAccountQuery
 {
-    public function __construct(private Access $access, private ReadSnapshot $snapshots) {}
+    public function __construct(private Access $access, private ReadSnapshot $snapshots, private ReceivableLedgerEnricher $enricher) {}
 
     /** @param array<string,mixed> $input
      * @return array<string,mixed>
@@ -120,14 +120,11 @@ final class CustomerAccountQuery
             $context = $this->readCustomer($account->customer_id, $account->site_id);
             $query = ReceivableEntry::on('mysql_report')->where('account_id', $account->id);
 
+            $entries = $query->orderByDesc('sequence')->offset(($page->page - 1) * $page->perPage)->limit($page->perPage)->get();
+
             return [...$context, 'receipt_history' => app(SettlementCorrectionQuery::class)->accountHistoryInSnapshot($actor, $account, $page),
                 'ledger' => ['total' => (clone $query)->count(), 'page' => $page->page, 'per_page' => $page->perPage,
-                    'data' => $query->orderByDesc('sequence')->offset(($page->page - 1) * $page->perPage)->limit($page->perPage)->get()->map(fn (ReceivableEntry $entry): array => [
-                        'id' => $entry->id, 'sequence' => (string) $entry->sequence, 'entry_type' => $entry->entry_type,
-                        'source_type' => $entry->source_type, 'source_id' => $entry->source_id, 'source_leg' => $entry->source_leg,
-                        'signed_amount' => $entry->signed_amount, 'balance_before' => $entry->balance_before, 'balance_after' => $entry->balance_after,
-                        'posted_at' => $entry->posted_at->utc()->format('Y-m-d\TH:i:s.u\Z'),
-                    ])->all()]];
+                    'data' => $this->enricher->format($entries)]];
         });
     }
 }
