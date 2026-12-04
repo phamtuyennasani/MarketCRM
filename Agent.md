@@ -4,7 +4,7 @@
 
 ## Phân luồng ứng dụng
 
-CRM dành cho quản lý, tra cứu tổng và phê duyệt tại văn phòng; bán hàng và thao tác thực tế tại sạp chỉ thực hiện qua Flutter/API. Tuân thủ [ma trận phân luồng](docs/crm-office-workflow.md), ưu tiên quyết định này so với các mô tả UI tác nghiệp cũ. Không thêm lại giỏ hàng, thu tiền, nhập số cân, nhận/xuất thực tế hoặc mở/chốt ca trên CRM. Chặn cả URL và lệnh Livewire từ snapshot cũ, đồng thời giữ domain action/quyền/API cho Flutter. CRM mặc định xem tổng trong quyền và chỉ chọn sạp tại bộ lọc trang hoặc biểu mẫu quản lý cần sạp.
+CRM dành cho Admin quản lý, tra cứu tổng và phê duyệt tại văn phòng theo [phạm vi Admin](docs/crm-admin-scope.md) và [ma trận phân luồng](docs/crm-office-workflow.md). Quyết định mới nhất cho phép Admin **nhập kho trực tiếp** và **điều chỉnh tồn bằng chứng từ có lịch sử, lý do, ghi chú** trên CRM; không áp guard field-only chung cho hai lệnh quản lý này. Mỗi nhân viên chỉ có một sạp đang phân công. Không thêm giỏ hàng, bán/thu tiền khách, xuất bán, nhập số cân kiểm kê, giao nhận tiền tại sạp hoặc mở/chốt ca trên CRM. Chặn URL/lệnh Livewire ngoài quyền và snapshot cũ, giữ domain action/quyền/API Flutter; ngoại lệ Admin không mở thao tác web cho nhân viên. CRM mặc định xem tổng trong quyền, chỉ chọn sạp tại bộ lọc trang hoặc biểu mẫu quản lý cần sạp. Đây là phạm vi yêu cầu; phải kiểm source và bằng chứng trước khi nói đã triển khai.
 
 ## Tự lưu mốc sau mỗi hạng mục lớn
 

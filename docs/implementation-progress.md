@@ -1,5 +1,15 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Chốt nghiệp vụ Admin CRM — 04/12/2026
+
+Người dùng chốt [phạm vi Admin](crm-admin-scope.md): tạo/quản lý sạp, sản phẩm, nhà cung cấp, nhân viên một sạp và khách sỉ; thống kê sản phẩm/đơn hàng/dòng tiền; phiếu nhập, giá vốn/giá bán dự kiến theo sản phẩm/lô; tồn kho và công nợ/lịch sử ghi-trả nợ. Đã trả lời rõ **Admin được nhập kho trực tiếp trên CRM**. Admin cũng được điều chỉnh tồn bằng phiếu có số trước/sau/chênh lệch, actor/thời gian, lý do và ghi chú; giữ ledger/history. Bốn sạp là phạm vi ban đầu, không là giới hạn tạo mới.
+
+Đã cập nhật ma trận, quy định Agent, plan/đặc tả kỹ thuật/UI, prompt và tiêu chí nghiệm thu/rủi ro. Các điều khoản cấm toàn bộ nhận hàng web trong đợt trước chỉ còn là lịch sử. Bán/thu khách/chi hoàn/kiểm kê tại sạp/mở-chốt ca vẫn thuộc Flutter. Giá dự kiến không sửa giá đơn cũ; công nợ vẫn cộng dồn theo khách/sạp, phân biệt tiền hàng, tiền thu và nợ hiện tại.
+
+Đối chiếu source chỉ đọc xác định phần cần triển khai: `user_sites`/Identity hiện hỗ trợ nhiều sạp; ReceiveForm đang field-only; InventoryAdjustment/proof hiện gắn kiểm kê/chốt, chưa phải điều chỉnh Admin độc lập. Cần thiết kế mốc ghi sổ quản lý, phân công một sạp, guard Admin, chống nhập trùng CRM–Flutter và nguồn/ledger/báo cáo điều chỉnh trước khi nối UI. **Chưa code hoặc nghiệm thu yêu cầu mới**, giữ B **210/278**, RW **13/46**, Flutter **0/68** và 149 dòng nghiệm thu lịch sử. Phần UI đang dở tiếp tục được giữ ngoài commit tài liệu.
+
+Kiểm tra tài liệu/IDs/trạng thái/liên kết/diff và review chéo được ghi trong [bằng chứng cập nhật Admin](evidence/CRM-admin-scope-plan-20261204.md). Không gọi ứng dụng hoặc database, không thay đổi schema/dữ liệu nguồn, không backup SQL/dọn bộ cũ.
+
 ## Rà soát plan: CRM là hệ thống quản lý — 04/12/2026
 
 Theo yêu cầu khách hàng được người dùng cập nhật, chuyển ưu tiên từ triển khai UI sang rà soát phạm vi. CRM phục vụ văn phòng: thống kê tổng, tra cứu, danh mục, kế hoạch, đối soát và quyết định quản lý. Nhận/bán/thu/chi/cân/xuất/giao nhận/mở và chốt ca thuộc Flutter/API. CRM không có POS hoặc ngữ cảnh sạp thao tác chung; chỉ lọc sạp tại trang và chọn sạp có căn cứ trong biểu mẫu quản lý. Tồn chính tiếp tục gộp sản phẩm/sạp, lô nằm trong chi tiết.

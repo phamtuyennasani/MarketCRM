@@ -2,6 +2,8 @@
 
 ## Ưu tiên khi làm lại giao diện CRM
 
+**Phạm vi Admin mới nhất:** đọc [docs/crm-admin-scope.md](docs/crm-admin-scope.md). Người dùng cho phép Admin nhập kho trực tiếp và điều chỉnh tồn bằng phiếu có lịch sử/ghi chú, quản lý giá vốn/giá bán dự kiến theo từng sản phẩm/lô; mỗi nhân viên/trưởng sạp thuộc một sạp hiện hành. CRM quản lý sạp, sản phẩm/NCC/nhân viên/khách sỉ, thống kê sản phẩm/đơn/dòng tiền và sổ công nợ. Các yêu cầu mới chưa được nghiệm thu; không áp lại guard cấm nhận hàng chung của đợt trước.
+
 Yêu cầu viết lại toàn bộ frontend ngày 04/12/2026 dùng [PLAN_VIET_LAI_GIAO_DIEN_CRM.md](PLAN_VIET_LAI_GIAO_DIEN_CRM.md), checklist RW00–RW11 và [design brief](docs/crm-ui-rebuild/design-brief.md). Hướng đã chọn: sáng, tinh gọn, xanh trầm; Hallmark scope app. Checkpoint đã commit: **13/46 RW**, gồm foundation và pilot tồn gộp; các thay đổi UI đang dở trong worktree chưa được tính hoàn tất. Người dùng chuyển ưu tiên sang rà soát phạm vi **CRM quản lý**; không tự tiếp tục đợt UI đã dừng chỉ vì prompt này còn liệt kê việc tiếp theo. Đối chiếu yêu cầu mới nhất và tiến độ trước khi triển khai. B giữ **210/278**, Flutter **0/68**. UI00–UI16 là lịch sử; các hướng dẫn B20 bên dưới áp dụng cho công việc Flutter riêng.
 
 Dùng cùng [checklist kỹ thuật 1.6](PLAN_KY_THUAT_CRM_FLUTTER.md), [tiến độ](docs/implementation-progress.md) và [bảng nghiệm thu theo nền tảng](docs/acceptance.md). Dùng khối dưới đây để giao việc cho bất kỳ công cụ AI coding nào có quyền truy cập repository.
@@ -15,7 +17,7 @@ Mọi đường dẫn trong prompt đều tương đối từ thư mục gốc r
 
 Yêu cầu bắt buộc: LÀM TOÀN BỘ CRM TRƯỚC, SAU ĐÓ MỚI LÀM APP.
 “CRM trước” nghĩa là web quản lý cùng backend/API đủ nghiệp vụ kho, bán, điều chuyển, tiền, công nợ và báo cáo; không có web POS. “App sau” triển khai giao diện tác nghiệp Flutter theo hợp đồng API đã kiểm.
-Phân luồng bắt buộc: đọc docs/crm-office-workflow.md trước đặc tả UI. CRM chỉ quản lý, tra cứu tổng và phê duyệt tại văn phòng; lệnh bán hàng và vận hành thực tế tại sạp qua Flutter/API. Backend/API vẫn triển khai đủ nghiệp vụ, không tái tạo tác nghiệp tại sạp trên Livewire theo các mô tả lịch sử.
+Phân luồng bắt buộc: đọc docs/crm-admin-scope.md và docs/crm-office-workflow.md trước đặc tả UI. Admin được nhập kho trực tiếp và điều chỉnh tồn qua chứng từ quản lý trên CRM; nhân viên có một sạp, không dùng form Admin. Bán/thu khách/chi hoàn/mở-chốt ca vẫn qua Flutter/API. Giữ backend/API đủ nghiệp vụ và kiểm chống nhận trùng CRM–Flutter, ledger/history, ghi chú điều chỉnh bắt buộc.
 
 Đọc:
 0. Agent.md — quy định làm việc, tự backup database, commit và push sau mỗi hạng mục lớn hoàn thành.
@@ -36,7 +38,7 @@ Trong B01–B19 không tạo mobile/, source Flutter, CI mobile hoặc luồng n
 
 Công nghệ/phạm vi cố định:
 - CRM viết bằng PHP 8.4 + Laravel 13 + Livewire 4 + Blade/Tailwind. Dự án nằm trong backend/, dùng starter chính thức và PHPUnit. Làm bootstrap theo đặc tả mục 1, chuẩn hóa MySQL/UUID trước lần migrate đầu.
-- Livewire class + Blade chỉ gọi query và action quản lý được cho phép trong ma trận; không gọi HTTP vòng lại ứng dụng hoặc ghi ledger trong component. Lệnh tại sạp chỉ qua API có kiểm quyền/thiết bị; chặn URL và public action Livewire cũ cả khi hydrate snapshot.
+- Livewire class + Blade gọi query/action quản lý trong ma trận, gồm nhập kho/điều chỉnh tồn Admin; không gọi HTTP vòng lại ứng dụng hoặc ghi ledger trong component. Kiểm actor/action từng lệnh, snapshot và retry; không chặn blanket ReceiveGoods cũng không mở các lệnh POS cho nhân viên. API giữ quyền thiết bị và phân công một sạp.
 - MySQL 9.6.0/InnoDB theo quyết định dùng FlyEnv ngày 02/12/2026; transaction/concurrency test chạy MySQL thật trong DB test riêng. Không thay kết quả lịch sử trên 8.4 thành kết quả đã chạy trên 9.6.
 - Một schema đầy đủ hiện hành; STOCK_ONLY và STOCK_AND_CASH là mode nghiệp vụ của ca, không là selector core/full. Schema core riêng chỉ thuộc fixture nâng cấp và bằng chứng lịch sử; không tạo lại hai cấu hình database.
 - Giữ FIFO, decimal chính xác, idempotency, khóa, phiên bản và giới hạn kho/nợ/quỹ.
@@ -46,7 +48,7 @@ Công nghệ/phạm vi cố định:
 Mỗi bước:
 1. Đọc source/git status thực tế, giữ thay đổi của người dùng, chọn checkbox chưa hoàn thành có đủ phụ thuộc.
 2. Code đúng phạm vi được giao. Ghi rõ actor/kênh/sạp nguồn/quyền/trạng thái/lệnh và bằng chứng trước khi nối UI. Backend đi schema → action → API/Policy/Resource → test; web chỉ nối query và quyết định quản lý, app dùng hợp đồng đã nghiệm thu.
-3. Với CRM, thực hiện đủ màn tra cứu và biểu mẫu quản lý được phép: menu/route, trường/bảng, nút, quyền, validation/loading/empty/pending/stale và đọc lại chứng từ. Trang chỉ đọc là đầu ra hợp lệ cho nghiệp vụ tại sạp; không tạo web form giao dịch để tick checklist. Không tick UI khi mới có endpoint hoặc mock.
+3. Với CRM, thực hiện đủ màn tra cứu và biểu mẫu quản lý được phép, gồm Admin tạo/xác nhận phiếu nhập và điều chỉnh tồn có lịch sử; không tạo web bán/thu khách. Kiểm menu/route, trường/bảng, nút, quyền, validation/loading/empty/pending/stale và đọc lại chứng từ. Trang chỉ đọc vẫn là đầu ra hợp lệ với nghiệp vụ Flutter khác; không tick UI khi mới có endpoint/mock hoặc chưa kiểm ngoại lệ Admin mới.
 4. Chạy kiểm tra phù hợp thay đổi: tài liệu kiểm tính nhất quán/link/IDs/diff; code chạy K1/K2 PHPUnit/API/Livewire, MySQL/concurrency khi liên quan, build và Dusk của luồng đã nối. WEB01–08/WEB01–12 theo ma trận văn phòng hiện hành và guard kênh cho G-KHO/G-CRM; web POS trước 04/12 là lịch sử. Suite rỗng/chưa chạy không tính đạt.
 5. Chỉ tick checkbox có đầu ra và kiểm tra thực tế. Cập nhật đúng cột CRM/API hoặc Flutter ở docs/acceptance.md.
 6. Lưu bằng chứng docs/evidence, cập nhật tiến độ/cổng và checkbox tiếp theo.

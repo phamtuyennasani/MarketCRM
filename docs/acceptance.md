@@ -1,5 +1,7 @@
 # Theo dõi nghiệm thu CRM/API và Flutter
 
+**Yêu cầu Admin mới nhất:** [phạm vi Admin](crm-admin-scope.md) cho phép Admin nhập kho trực tiếp trên CRM, cập nhật giá vốn/giá bán dự kiến từng sản phẩm/lô và điều chỉnh tồn có lịch sử/ghi chú. Nhân viên/trưởng sạp thuộc một sạp hiện hành. Các kết quả cũ về từ chối mọi nhận hàng web không còn là tiêu chí hiện hành; cần kiểm dương tính cho Admin, âm tính cho nhân viên và chống trùng CRM–Flutter. Yêu cầu mới **chưa nghiệm thu**, không thay 149 dòng lịch sử hoặc tăng checkbox B/RW.
+
 **Phân luồng từ 04/12/2026:** CRM web chỉ quản lý, tra cứu và phê duyệt theo [ma trận hiện hành](crm-office-workflow.md). Nghiệm thu hiện tại phân biệt **Office read**, **Office management**, **Field API** và **Flutter device** như mục dưới đây. Cột CRM/API trong bảng lịch sử gộp phần web và server/API; DAT ở cột này không tự chứng minh cả bốn kênh đã đạt. Các dẫn chứng UI bán/thu/nhận/đếm trước mốc này là lịch sử; nghiệm thu web hiện hành phải kiểm tra đọc/duyệt và từ chối tác nghiệp ngoài kênh. [Đợt chỉnh luồng](evidence/CRM-office-channel-20261204.md) ghi bằng chứng đã chạy trong phạm vi của đợt đó. Các bằng chứng action/API vẫn áp dụng cho quy tắc tương ứng; Flutter giữ CHUA_LAM cho tới khi triển khai và kiểm thiết bị.
 
 Căn cứ [plan nghiệp vụ1.9](../PLAN_CRM_FLUTTER.md) và [checklist kỹ thuật1.6](../PLAN_KY_THUAT_CRM_FLUTTER.md). Giữ149mã và cộtCRM/API–Flutter. **Mốc lịch sử 03/12/2026:** **B01–B19 hoàn tất local; G-KHO và G-CRM DAT, G-APP CHUA_DAT**. CRM/API có **139 DAT,10 KAD**; [map139](evidence/B19-acceptance-map-20261203.md) và [nghiệm thu B19](evidence/B19-crm-acceptance-20261203.md) nối bằng chứng cuối: core2006/full2772 ID, browser46/46, upgrade/cutover, restore core/full, OpenAPI/handoff/runbook. Flutter chưa triển khai; cột tổng vẫn theo mọi phần áp dụng, không suy CI remote/physical devices/pilot đã đạt. Mốc này không cho phép tiếp tục web POS và không nghiệm thu thay giao diện CRM sau khi đổi phạm vi. Đợt rà soát tài liệu này giữ nguyên mọi dòng, trạng thái, số liệu và bằng chứng lịch sử; không ghi thêm kết quả chạy phần mềm.
@@ -30,7 +32,7 @@ Bốn nhãn dưới đây phân loại **phần kiểm tra**, không tạo thêm
 | Kênh | Phạm vi nghiệm thu hiện tại | Bằng chứng cần có khi kiểm phần bị thay đổi |
 |---|---|---|
 | **Office read** | Tổng quan, tồn, đơn, nhận hàng, thu/chi, lịch sử, báo cáo, ảnh và thông báo trong quyền. Đọc các đầu ra tương ứng của AC/CN và NT01–NT03, NT06–NT10; không nhập giao dịch tại sạp để tạo dữ liệu kiểm tra web. | Trang mặc định tổng các sạp trong quyền; bộ lọc sạp chỉ cục bộ. Danh sách/chi tiết, liên kết nguồn, số liệu và phân quyền khớp dữ liệu nền; không lộ giá/tiền ngoài quyền, không có lệnh tác nghiệp tại sạp. |
-| **Office management** | Quản lý danh mục, người dùng/quyền/phân công; kỳ chung, tồn/nợ đầu và chuyển sổ; kế hoạch nhập; giá lô; hồ sơ, quyết định duyệt/đối soát đúng [ma trận](crm-office-workflow.md). | Luồng quản lý hợp lệ chạy được theo quyền và chứng từ. Kiểm tra từng lệnh quản lý được phép, phiên bản và căn cứ; các trang có cả đọc/duyệt phải từ chối mọi lệnh nhập số thực tế, xuất/nhận, bán/thu/chi tại sạp ngoài kênh. |
+| **Office management** | Quản lý danh mục, nhân viên một sạp, khách sỉ; kỳ/tồn-nợ đầu/chuyển sổ; kế hoạch và phiếu nhập kho trực tiếp Admin; giá vốn/giá bán dự kiến theo lô; điều chỉnh tồn có chứng từ và các quyết định theo [ma trận](crm-office-workflow.md). | Admin được nhập kho/điều chỉnh đúng quyền, phiên bản, căn cứ và lịch sử; nhân viên không dùng lệnh Admin. Không chặn blanket nhập kg của hai form quản lý này; bán/thu khách/xuất bán/kiểm kê thực tế/chi tiền/mở-chốt ca ngoài kênh vẫn bị từ chối. |
 | **Field API** | Server/action và hợp đồng `/api/v1/*` cho tác nghiệp Flutter: nhận/bán/thu/trả/đảo/chỉnh giá đơn, điều chuyển, số cân, mở/chốt ca, tiền thực nhận và chi hoàn. Tiếp tục kiểm quy tắc nền của 67 AC áp dụng, 64 CN và 8 NT có phần server; có thể dùng action hoặc API cho đúng lớp kiểm tra. | Giữ quyền theo sạp/chứng từ, token thiết bị, preview/version, decimal, idempotency, ledger và concurrency. API được phép vẫn chạy đúng sau khi chặn web; session web không thay token thiết bị. Bằng chứng server không xác nhận giao diện Flutter đã có. |
 | **Flutter device** | Phần Flutter của cả 149 mã theo phạm vi và quyền: giao diện tác nghiệp, tích hợp, offline, lưu trữ bảo mật, push và hành vi native. AC17/AC69, MB01–MB06, NT04–NT05 chỉ có phần này. | B20–B25 vẫn 0/68 theo ma trận hiện hành; chưa có ứng dụng để nghiệm thu thiết bị. Giữ CHUA_LAM cho đến khi có triển khai và bằng chứng tương ứng, gồm model/OS/build, môi trường API/push và kịch bản thực chạy. |
 
@@ -38,7 +40,7 @@ Các mã ghép cần đọc ranh giới như sau:
 
 | Nhóm kịch bản | Office management / Office read | Field API / Flutter device |
 |---|---|---|
-| AC01–AC05: kế hoạch và nhận hàng | Lập/sửa/gửi/hủy kế hoạch; xem các lần thực nhận và chênh lệch | Xác nhận hàng thực nhận, số cân và bằng chứng; không chuyển nút nhận hàng trở lại CRM |
+| AC01–AC05: kế hoạch và nhận hàng | Quản lý kế hoạch; Admin tạo/xác nhận phiếu nhập kho trực tiếp, xem lô/lịch sử/chênh lệch | Nhân viên nhận đúng quyền một sạp; không xác nhận lại cùng lần nhập Admin đã ghi, kiểm chống trùng giữa hai kênh |
 | AC06–AC10, AC56, AC62, AC68; CN21: giá vốn | Quản lý giá lô, lý do/lịch sử; đọc thiếu giá, phiên bản và báo cáo | Tác nghiệp vẫn tuân thủ quy tắc lô thiếu giá; đọc giá theo quyền. Giá lô quản lý khác với chỉnh giá đơn bán tại sạp |
 | AC41, AC54–AC55, AC67; CN19, CN26, CN28–CN29: khởi tạo | Quản lý tồn/nợ đầu, xác nhận 0 và chuyển sổ; tra cứu nguồn | Kiểm điều kiện sẵn sàng khi mở ca/bán, không tự nhập lại số đầu trong tác nghiệp |
 | AC25, AC47–AC49, AC63–AC64: đối soát điều chuyển | Xem hồ sơ; đóng phần trả còn lại; lập/hủy/chấp thuận chuỗi bù theo bằng chứng và quyền | Tạo/nhận trả, cân từng lần và xác minh thực tế hai đầu; quyết định văn phòng không giả lập xác nhận thực nhận |
@@ -48,6 +50,20 @@ Các mã ghép cần đọc ranh giới như sau:
 Các phần chưa liệt kê riêng vẫn theo bốn nhãn và ma trận nghiệp vụ, không mặc định thành lệnh web. Ngoại lệ như người nhận xác nhận phiếu nộp tiền quản lý phải kiểm đúng quyền/chứng từ trong ma trận; không mở rộng sang xác nhận bàn giao hoặc nguồn tiền tại sạp.
 
 Khi nghiệm thu thay đổi phân luồng, cần cả kiểm tra web dương tính cho đọc/quản lý hợp lệ và âm tính cho URL cũ, mount/hydrate, lệnh Livewire công khai, snapshot cũ. Lệnh bị chặn không được ghi giao dịch. Kiểm lại API/action bị ảnh hưởng riêng; giữ Flutter chờ cho đến khi có bằng chứng thiết bị. Đây là tiêu chí phải kiểm, không phải kết quả chạy mới của đợt rà soát tài liệu.
+
+## Nghiệm thu bổ sung theo phạm vi Admin mới
+
+Trạng thái: **CHỜ TRIỂN KHAI/ĐỐI CHIẾU VÀ KIỂM CHỨNG** theo [các trường hợp Admin phải nghiệm thu](crm-admin-scope.md#các-trường-hợp-phải-nghiệm-thu-bổ-sung). Không dùng DAT lịch sử để đóng các thay đổi mới; các tiêu chí dưới đây không cộng vào bộ 149 mã hoặc tạo thêm tick B/RW trong lượt sửa plan.
+
+| Phần cần kiểm mới | Bằng chứng bắt buộc |
+|---|---|
+| Nhân viên một sạp | Create/update/import/API từ chối 0 hoặc hơn 1 sạp cho nhân viên; Admin giữ phạm vi quản lý toàn hệ thống; chuyển sạp thu hồi quyền cũ và giữ lịch sử/chứng từ |
+| Nhập kho Admin | Browser Admin tạo phiếu nhiều sản phẩm, xác nhận tạo lô/ledger/balance đúng một lần; nhân viên/snapshot ngoài quyền bị chặn, API Flutter hợp lệ vẫn chạy; cùng lần nhận CRM–Flutter không nhân đôi |
+| Giá theo dòng/lô | Giá vốn và giá bán dự kiến riêng từng sản phẩm/lần nhập, có version/lý do/người/thời gian; null khác 0, không thay giá bán đơn đã ghi |
+| Điều chỉnh tồn Admin | Ví dụ 200 → 180 tạo phiếu −20 có lô/trạng thái/số trước-sau/actor/thời gian/lý do/ghi chú; kiểm tăng có nguồn hợp lệ, thiếu ghi chú, âm tồn, stale version, retry/tranh chấp; ledger/balance/report/source link cùng đúng |
+| Thống kê, khách sỉ và nợ | CRUD giữ lịch sử; tổng sản phẩm/đơn/dòng tiền khớp chi tiết/CSV, nhập kho/điều chỉnh không tạo dòng tiền giả; nợ đầu + nợ mới − trả nợ − giảm nợ ± điều chỉnh khớp số dư theo khách/sạp và tổng |
+
+Kiểm thiết kế kỳ/mốc ghi sổ quản lý cho nhập và điều chỉnh kho; không mở ca POS giả, ghi vào kỳ đã khóa hoặc bỏ guard của writer kiểm kê để hoàn thành form. Luồng điều chỉnh tồn độc lập chưa được chứng minh bởi test chốt kiểm kê hiện có.
 
 ## Kho và bán hàng · 69 AC
 

@@ -6,6 +6,8 @@ Ngày 04/12/2026. Đi cùng [kế hoạch viết lại UI](../../PLAN_VIET_LAI_G
 
 ## 1. Ý tưởng thiết kế
 
+Phạm vi mới theo [nghiệp vụ Admin](../crm-admin-scope.md): thêm form nhập kho trực tiếp và điều chỉnh tồn có lịch sử/ghi chú; nhân viên thuộc một sạp. Các mẫu foundation trước đây chưa chứng minh các luồng mới đã triển khai; cần cập nhật inventory/contract trước khi viết tiếp UI.
+
 **MarketCRM là bàn làm việc để đọc số liệu, kiểm tra căn cứ và duyệt hồ sơ.** Đặc trưng cần nhận ra là bảng chứng từ dễ quét và vùng quyết định rõ: người duyệt biết hồ sơ nào, ai làm, số nào thay đổi, căn cứ ở đâu và quyết định dẫn tới kết quả gì.
 
 Định hướng: nền sáng trung tính hơi ấm; chữ graphite; xanh trầm dùng cho lựa chọn hiện tại, liên kết và hành động chính. Bề mặt phẳng, đường phân cách mảnh, ít khung bo; số liệu có phân cấp và căn cột; không để toàn bộ sidebar, bảng và card cùng một màu sage. Giữ tên MarketCRM và anchor xanh hiện có, xây lại cách bố trí thông tin.
@@ -78,7 +80,9 @@ Màn chỉ đọc, chỉ dẫn tới lệnh quản lý được phép như lập
 
 Header xác định tạo/sửa → thông tin kế hoạch/nhà cung cấp/sạp cục bộ → bảng dòng dự kiến → ghi chú/căn cứ → tổng hợp và hành động. Mỗi trường có label, helper/error và canonical binding. Form nhiều dòng dùng vùng làm việc rộng; summary gọn bên cạnh chỉ khi có tác dụng.
 
-Thứ tự hành động theo trạng thái hiện hành: lưu/gửi/hủy, sao chép kế hoạch và đóng phần còn thiếu cần đúng quyền. Dirty state không bị mất khi đổi menu; validation đưa focus đúng; chưa rõ kết quả khóa payload/key và giữ tra cứu/retry đúng yêu cầu; stale bắt buộc xem lại. Nhận hàng thực tế chỉ là liên kết chứng từ đọc, không đưa form nhận lên CRM.
+Thứ tự hành động theo trạng thái: lưu/gửi/hủy, sao chép kế hoạch và đóng thiếu đúng quyền. Theo yêu cầu mới, bổ sung form **Nhập kho Admin**: nhà cung cấp/sạp, sản phẩm/kg, giá vốn và giá bán dự kiến từng dòng/lô; review rồi xác nhận ghi kho một lần. Dirty state không mất khi đổi menu, validation focus đúng, pending giữ payload/key, stale bắt buộc xem lại. Phiếu đã ghi chỉ đọc; nhân viên không dùng form Admin, không xác nhận lại cùng lần nhập trên Flutter.
+
+Form **Điều chỉnh tồn Admin** mở từ dòng tồn gộp, hiển thị số trước/sau/chênh lệch và phân bổ theo lô/trạng thái khi cần. Lý do/ghi chú bắt buộc; preview nêu đúng lượng sẽ đổi, sau xác nhận mở phiếu và lịch sử. Không sửa inline số dư mà không có chứng từ. Cần thêm mẫu và contract cho cả hai luồng, không coi năm prototype cũ là đã bao phủ.
 
 ### Mẫu E: Duyệt kiểm kê kho
 

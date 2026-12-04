@@ -2,7 +2,7 @@
 
 > **Phạm vi quản lý đang được rà soát:** đợt viết lại frontend ngày 04/12/2026 theo [RW00–RW11](../PLAN_VIET_LAI_GIAO_DIEN_CRM.md), hướng sáng, tinh gọn, xanh trầm, đã có checkpoint foundation/tồn gộp **13/46**. UI đang dở chưa được nghiệm thu và không tự tiếp tục khi ưu tiên hiện tại là rà soát plan. Nội dung bên dưới chủ yếu mô tả mốc UI16; không phải chứng nhận UI mới. Áp dụng [ma trận văn phòng/Flutter](crm-office-workflow.md) và [design brief](crm-ui-rebuild/design-brief.md), không khôi phục web tác nghiệp từ mô tả/ảnh lịch sử.
 
-CRM là công cụ quản lý tại văn phòng theo [ma trận phân luồng](crm-office-workflow.md). Chỉ hiện tra cứu, báo cáo, quản lý và phê duyệt; không hiện giỏ bán, thu tiền, xác nhận hàng thực tế, số cân hoặc mở/chốt ca. Các thao tác tại sạp thực hiện trên Flutter.
+CRM là công cụ Admin quản lý tại văn phòng theo [phạm vi Admin mới](crm-admin-scope.md) và [ma trận phân luồng](crm-office-workflow.md): quản lý sạp/danh mục/nhân viên một sạp/khách sỉ, thống kê và công nợ; **được nhập kho trực tiếp, cập nhật giá theo lô và điều chỉnh tồn có lịch sử/ghi chú**. Không có giỏ bán, thu tiền khách, số cân kiểm kê hoặc mở/chốt ca. Đây là yêu cầu cần triển khai/kiểm; không phải xác nhận các form mới đã chạy.
 
 Giao diện dùng tông xanh lá dịu, nền sáng hoặc tối, nội dung toàn chiều rộng và form nhập gọn. Phạm vi màn hình, resource, alias và các template conditional tại mốc UI16 được đối chiếu trong [inventory](evidence/assets/crm-ui-final-inventory-20261204.json). [UI16](evidence/UI16-final-review-20261204.md) ghi nghiệm thu đợt giao diện; [thay đổi CRM xem tổng](evidence/CRM-aggregate-filters-20261204.md) ghi việc bỏ bộ chọn sạp chung sau đó. Các bằng chứng UI00–UI15 là mốc lịch sử của từng nhóm.
 
@@ -12,7 +12,7 @@ Chỉ tài khoản được cấp quyền mới có thể truy cập hệ thốn
 
 Trong **Tài khoản → Giao diện**, chọn Sáng, Tối hoặc Theo thiết bị. Lựa chọn được lưu trên trình duyệt đang dùng; Theo thiết bị thay đổi theo chế độ sáng/tối của hệ điều hành. **Thông tin tài khoản** quản lý tên/email; **Bảo mật** yêu cầu xác nhận mật khẩu trước khi tiếp tục. Đăng ký công khai, email verification, passkeys và 2FA/recovery đang tắt theo cấu hình hiện hành; đợt giao diện không bật các tính năng này.
 
-## Làm việc tại sạp
+## Quản lý toàn hệ thống và lọc theo sạp
 
 CRM mặc định thống kê tổng các sạp thuộc quyền xem. Dùng bộ lọc **Sạp** ngay trên từng trang khi cần xem riêng; lựa chọn này chỉ áp dụng cho trang đang xem. Header và thanh bên không có bộ chọn sạp chung. Khi tạo chứng từ, chọn sạp ngay trong biểu mẫu nếu có nhiều sạp hợp quyền; chứng từ có sẵn luôn giữ sạp gốc. Thông tin kỳ, trạng thái ca và chế độ xem tại **Kỳ ca toàn chợ** hoặc **Ca tại điểm**. Trên máy tính, nội dung bắt đầu ngay đầu vùng làm việc; trên màn hình nhỏ chỉ giữ thanh nút mở menu và hộp thư.
 

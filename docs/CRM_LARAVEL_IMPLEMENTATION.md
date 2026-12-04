@@ -1,6 +1,8 @@
 # Đặc tả triển khai CRM bằng Laravel
 
-**Ưu tiên phân luồng 04/12/2026:** áp dụng [ma trận CRM văn phòng/Flutter](crm-office-workflow.md). Các mô tả cũ về giỏ bán, thu tiền, thực nhận, số cân, giao/nhận hoặc mở/chốt ca bên dưới chỉ còn là hợp đồng backend/API và lịch sử UI. Không triển khai lại chúng trên web. CRM giữ màn tra cứu và các biểu mẫu quản lý/phê duyệt, chặn URL và Livewire cũ của tác nghiệp tại sạp.
+**Phạm vi Admin CRM được người dùng chốt ngày 04/12/2026:** áp dụng [phạm vi Admin CRM](crm-admin-scope.md) cùng [ma trận CRM/Flutter](crm-office-workflow.md). Admin quản lý sạp, sản phẩm, NCC, nhân viên, khách sỉ/công nợ và số liệu; **được nhập kho trực tiếp**, nhập giá vốn/giá bán gợi ý theo dòng sản phẩm/lô, điều chỉnh tồn bằng phiếu có lịch sử và ghi chú. Nhân viên/leader chỉ có một sạp hoạt động và không được dùng form nhập/điều chỉnh kho Admin trên CRM. Bán/thu tiền, kiểm đếm và mở/chốt ca vẫn qua Flutter/API. Quyết định này thay yêu cầu cũ cấm toàn bộ ReceiveGoods trên web; không mở lại POS trên CRM.
+
+**Trạng thái triển khai:** nhập kho Admin, điều chỉnh tồn, ràng buộc một sạp hoạt động và dữ liệu giá theo yêu cầu mới dưới đây là **đặc tả chờ rà source/schema/Policy và triển khai**, chưa là kết quả runtime. Các URL/component hiện hữu được nêu làm điểm tích hợp; route/model mới chỉ là đề xuất cho đến khi có code và bằng chứng. Không thay checklist đã hoàn tất hoặc ghi đã nghiệm thu chỉ vì tài liệu đã đổi.
 
 Phiên bản 1.1 ngày 02/12/2026. Tài liệu bắt buộc đọc cùng [plan kỹ thuật 1.6](../PLAN_KY_THUAT_CRM_FLUTTER.md) và [nghiệp vụ 1.9](../PLAN_CRM_FLUTTER.md). Đây là hướng dẫn code cho B01–B19, gồm khởi tạo, tổ chức Laravel, màn hình, luồng xử lý và kiểm thử. Checklist để đánh dấu hoàn thành vẫn là 278 mục trong plan kỹ thuật; các mục dưới đây mô tả đầu ra của checklist, không tạo bảng tiến độ thứ hai.
 
@@ -160,25 +162,25 @@ Action → request key → transaction + locks + kiểm tra lại
        → kết quả đã commit → CRM quản lý / API Resource
 ```
 
-CRM dùng query/read DTO cho tra cứu và chỉ gọi action quản lý được [ma trận phân luồng](crm-office-workflow.md) cho phép. Form Livewire quản lý gọi action trong tiến trình PHP, không gọi HTTP vòng lại API. Nhận/xuất hàng thực tế, bán/thu, số cân/số tiền kiểm đếm, mở/chốt ca và xác nhận thực tế tại sạp đi qua API cho Flutter; không tạo form Livewire thay thế trong thời gian chưa có app.
+CRM dùng query/read DTO và gọi action quản lý theo [phạm vi Admin](crm-admin-scope.md): gồm nhập kho NCC trực tiếp và điều chỉnh tồn có chứng từ, ngoài các form/duyệt đã có. Form Livewire quản lý gọi action trong tiến trình PHP, không gọi HTTP vòng lại API. Admin nhập kho là lệnh quản lý được ghi tồn, không chỉ lập kế hoạch; staff/leader không được gọi lệnh này qua CRM. Xuất/nhận điều chuyển, bán/thu, số cân/số tiền kiểm đếm, mở/chốt ca và xác nhận hiện trường khác vẫn qua API cho Flutter. Không mở giỏ bán hoặc form chốt ca để đáp ứng nhập kho Admin.
 
-Kiểm tra kênh web bổ sung cho Policy nghiệp vụ, không đổi quyền domain/API. Component chỉ tác nghiệp giữ URL cũ nhưng trả HTTP 403 kèm hướng dẫn Flutter bằng `RequiresFieldApp` tại mount và hydrate. Trang hỗn hợp kiểm tra từng lệnh công khai, quyết định, preview/confirm/retry và upload để snapshot ký hợp lệ trước đây không ghi được tác nghiệp bị cấm. GET xem chứng từ không thực thi lệnh. API vẫn kiểm token thiết bị, actor/sạp, phiên bản, idempotency và thu hồi thiết bị theo contract; session CRM không thay thế token API.
+Kiểm tra kênh web bổ sung cho Policy nghiệp vụ, không đổi quyền API của Flutter. Component chỉ tác nghiệp bị cấm vẫn giữ URL cũ trả HTTP 403 bằng `RequiresFieldApp` tại mount/hydrate. **ReceiveGoods không còn bị chặn theo toàn bộ kênh web:** khi triển khai phải thay blanket guard của form nhận bằng kiểm Admin + quyền nhập kho/sạp/nguồn ở mọi entry point; staff/leader bị HTTP 403 kể cả có quyền nhận hàng qua API. Trang hỗn hợp kiểm từng quyết định, public method, preview/confirm/retry và upload; snapshot cũ không vượt role/scope hiện tại. GET chứng từ không ghi lệnh. API giữ token thiết bị, actor/sạp, version, idempotency và device revoke; session CRM không thay token API.
 
 Query và read DTO dùng chung; Resource/DTO dùng allowlist để dữ liệu giá vốn/khách/điểm khác không lọt vào JSON, HTML hoặc Livewire snapshot. Form Request và Livewire Form quản lý có thể dùng chung rules/parser, nhưng action vẫn kiểm tra quyền, ca, phiên bản và hạn mức dưới khóa. Không tin public property, hidden field hoặc ID do trình duyệt gửi.
 
 | Lớp | Quy tắc code |
 |---|---|
 | Model | Quan hệ, cast decimal thành chuỗi, enum trạng thái; không tự ghi ledger qua observer. Chứng từ POSTED chỉ đọc, sửa qua action/chứng từ tham chiếu |
-| DTO/Command | Input đã chuẩn hóa, actor context, site ID, expected_shift_id, source/preview version và request key. Không nhận actor ID/quyền từ payload khách |
+| DTO/Command | Input chuẩn hóa, actor context, site ID, source/preview version và request key; expected_shift_id theo contract nghiệp vụ đang có. Contract nguồn/ca của nhập kho trực tiếp và điều chỉnh Admin phải được rà trước triển khai, không tự tạo ca để điền trường. Không nhận actor ID/quyền từ payload khách |
 | Policy | Kiểm tra hành động và điểm của đối tượng thật; quyền chi tiết do máy chủ cấp. Danh sách, chi tiết, export, attachment, Livewire action đều đi qua quyền |
 | Action | Điều phối transaction và thứ tự khóa; kiểm tra invariant; gọi module sở hữu ledger; lưu request result cùng transaction. Không gửi HTTP/push/email trong transaction |
 | Service tính toán | FIFO, Decimal, phân bổ tiền, D/S/P; nhận dữ liệu rõ ràng, trả kết quả xác định, kiểm thử bằng Unit |
 | Query | Filter allowlist, phân trang, query có index/eager loading; báo cáo nhiều truy vấn dùng cùng snapshot và scope quyền |
 | API Controller/Resource | Controller mỏng; trả dữ liệu, lỗi và metadata đúng OpenAPI. Không nhân bản công thức tính hoặc transaction |
-| Livewire component/Blade | Tra cứu và trạng thái form quản lý/phê duyệt; kiểm tra kênh trước preview/action, hiển thị lỗi và kết quả. Tiền/kg giữ chuỗi; không dùng float hoặc JS total làm giá trị ghi sổ. Không chứa form bán/thu/nhận thực tế/kiểm đếm/mở-chốt ca |
+| Livewire component/Blade | Tra cứu, form quản lý/phê duyệt, nhập kho và điều chỉnh tồn chỉ Admin; kiểm role/kênh trước preview/action. Tiền/kg giữ chuỗi; không dùng float hoặc JS total ghi sổ. Không chứa form bán/thu/kiểm đếm/mở-chốt ca |
 | Job/Command | Tham chiếu source ID/version, chạy lại an toàn; job bị mất có recovery từ DB. Lệnh đối chiếu chỉ đọc, exit code khác 0 khi lệch |
 
-Chọn component CRM dạng class tại `app/Livewire` và Blade tại `resources/views/livewire`, thống nhất với checklist. Ví dụ tạo `php artisan make:livewire Purchasing/Plans/Form --class` cho kế hoạch nhập thuộc quản lý; đặt `make_command.type=class` trong config Livewire nếu đã publish. `Purchasing/ReceiveForm` cũ chỉ giữ chặn kênh, không là ví dụ form cần xây lại. Các trang auth do starter tạo có thể giữ nguyên cấu trúc. [Livewire class components](https://livewire.laravel.com/docs/4.x/components#class-based-components)
+Chọn component CRM dạng class tại `app/Livewire` và Blade tại `resources/views/livewire`, thống nhất với checklist. Ví dụ `php artisan make:livewire Purchasing/Plans/Form --class`; đặt `make_command.type=class` trong config nếu đã publish. `Purchasing/ReceiveForm` là điểm cần rà để tích hợp form nhập kho Admin, bỏ cấm blanket nhưng không cấp cho staff/leader; chưa tuyên bố form đã hoạt động theo yêu cầu mới. Auth starter có thể giữ cấu trúc. [Livewire class components](https://livewire.laravel.com/docs/4.x/components#class-based-components)
 
 ### 2.2 Quy trình code một chức năng, áp dụng ở từng B03–B18
 
@@ -187,11 +189,11 @@ Chọn component CRM dạng class tại `app/Livewire` và Blade tại `resource
 3. Viết DTO, rules/parser và Policy. Thử dữ liệu sai, ID khác điểm, ca không hợp lệ trước khi làm UI.
 4. Viết service tính toán và action/query. Thực hiện command runner B02, lock order và audit/outbox; thử rollback, replay và concurrency nếu ghi số dư.
 5. Viết API Request/Controller/Resource, route dưới `/api/v1`, request/response/error trong OpenAPI; kiểm thử contract với dữ liệu thực từ action.
-6. Viết Livewire/Blade cho tra cứu và lệnh quản lý được phép theo mục 3–4; nối action/query thật. Với nghiệp vụ hiện trường, CRM chỉ có danh sách/chi tiết và chặn URL/lệnh web cũ; hợp đồng form Flutter được thực hiện ở B20–B25. Không tạo form tác nghiệp web để đủ checkbox.
+6. Viết Livewire/Blade cho tra cứu và lệnh quản lý được phép, gồm nhập kho trực tiếp/điều chỉnh tồn chỉ Admin theo mục 3–4 sau rà contract. Những tác nghiệp còn dành cho Flutter chỉ có danh sách/chi tiết và guard web; form Flutter ở B20–B25. Không dùng ngoại lệ nhập kho để bật bán/thu/chốt ca.
 7. Chạy API/action test cho nghiệp vụ và Livewire/browser test cho tra cứu, quản lý, phê duyệt và từ chối ngoài kênh. Đối chiếu ledger sau lệnh được phép và chứng minh lệnh web bị chặn không sinh chứng từ/sổ/result ngoài kênh.
 8. Lưu bằng chứng, tick đúng Bxx.yy và tách bằng chứng CRM/API với Flutter. CRM hoàn thành khi người có quyền tra cứu/quản lý từ menu đến chứng từ; backend/API hoàn thành theo contract và invariant. Flutter chỉ hoàn thành sau bằng chứng UI/thiết bị tương ứng, không suy ra từ test API hoặc HTTP 403 của CRM.
 
-### 2.3 Ví dụ xuyên suốt B05: API thực nhận cho Flutter, CRM quản lý kế hoạch và tra cứu
+### 2.3 B05: Admin nhập kho trực tiếp, Flutter dùng chung chứng từ/API
 
 | Thứ tự | File cần viết trong backend | Nội dung |
 |---|---|---|
@@ -200,11 +202,15 @@ Chọn component CRM dạng class tại `app/Livewire` và Blade tại `resource
 | 3 | `app/Policies/PurchasePlanPolicy.php` | Người nhận có quyền ở điểm nhận; attachment cùng actor/scope; xem giá nhập theo quyền riêng |
 | 4 | `app/Modules/Purchasing/Actions/ReceiveGoods.php` | Replay trước kiểm tra ca hiện tại; với mã mới khóa site/shift/plan, kiểm tra version và lượng; tạo receipt/lô, tính ngày hẹn giá, gọi PostStockEvent, cập nhật tiến độ, audit/outbox và result cùng transaction |
 | 5 | `app/Http/Requests/ReceiveGoodsRequest.php`, `Controllers/Api/V1/GoodsReceiptController.php`, `Resources/GoodsReceiptResource.php` | POST endpoint theo plan/OpenAPI, validate và gọi action; không nhận giá nhập khi actor không có quyền. Resource không lộ giá vốn |
-| 6 | `app/Livewire/Purchasing/Plans/*`; route cũ `/crm/purchase-plans/{plan}/receive` | CRM lập/sửa/gửi/hủy kế hoạch theo quyền, xem dự kiến/đã nhận/còn chờ. Route nhận và component `Purchasing/ReceiveForm` cũ trả HTTP 403 tại mount/hydrate và lệnh công khai; không nhập số cân hoặc tải bằng chứng nhận thực tế trên CRM |
+| 6 | `app/Livewire/Purchasing/Plans/*`, `Purchasing/ReceiveForm`; `/crm/purchase-plans/{plan}/receive` | Chờ triển khai: Admin lập/sửa/gửi/hủy kế hoạch hoặc nhập kho trực tiếp bằng phiếu thực nhận, kg thực và dòng giá, không dừng ở kế hoạch. Tái dùng ReceiveGoods/command runner sau rà contract; guard Admin + quyền nguồn/sạp ở mount/hydrate, preview/confirm/retry/upload. Staff/leader trả HTTP 403. Trường hợp nhập trực tiếp chưa có kế hoạch phải chốt contract nguồn trước, không giả có sẵn route/action |
 | 7 | `app/Livewire/Purchasing/ReceiptShow.php`, view tương ứng | Mã phiếu, ca/người nhận, lượng thực, lô tạo, chênh lệch, ảnh có quyền, link về kế hoạch |
-| 8 | `tests/Feature/Core/Purchasing/`, `tests/Concurrency/Core/Purchasing/`, `tests/Browser/Core/ReceivingTest.php` | API nhận 96/100, bổ sung, thừa có lý do, sai điểm/ca, replay và rollback; CRM lập kế hoạch, xem đúng thực nhận/tồn/lô và chặn form nhận thực tế |
+| 8 | `tests/Feature/Core/Purchasing/`, `tests/Concurrency/Core/Purchasing/`, `tests/Browser/Core/ReceivingTest.php` | Cần bổ sung: Admin CRM nhập thành phiếu/lô/ledger đúng một lần, staff/leader trả HTTP 403, request/snapshot đổi scope bị chặn; giữ API nhận 96/100/bổ sung/thừa, version, replay, rollback và cạnh tranh hai kênh không nhập trùng cùng lần nhận |
 
-API thực nhận vẫn nhận actual_kg, ảnh và lý do theo contract hiện hành. Client Flutter ở đợt app tạo key trước lệnh đầu, không tạo key mới mỗi lần bấm; timeout sau commit phải giữ pending và tra request-results. Đổi nội dung sau lỗi xác định dùng key mới; kết quả chưa rõ phải giải quyết yêu cầu cũ trước. Phiếu đổi version phải đọc lại và xác nhận lại, không tự ghi số cân khác ý người dùng. Các form quản lý CRM áp dụng cùng quy tắc request key cho lệnh quản lý của mình, không dùng chúng để gọi ReceiveGoods.
+API thực nhận giữ actual_kg, ảnh, lý do và các invariant hiện hành; Admin CRM dùng cùng nguồn chứng từ/ledger, không có đường cộng tồn riêng. Hai kênh phải nhận diện cùng lần nhận bằng tham chiếu nghiệp vụ ổn định và command result; sau Admin đã ghi, Flutter đọc phiếu đó, không xác nhận cộng kho lại. Cần rà cơ chế tham chiếu/unique/replay hiện có và bổ sung kiểm soát chống trùng nếu thiếu; nhiều lần nhận bổ sung hợp lệ vẫn tạo phiếu/lô riêng. Không chỉ dựa vào nút disabled hoặc request key mới của từng client để ngăn nhập trùng.
+
+Cả form Admin và client API tạo key trước lệnh đầu; timeout giữ pending và tra request-results, không tạo key mới khi kết quả chưa rõ. Nội dung thay đổi sau lỗi xác định dùng key mới; version đổi phải đọc/xác nhận lại. Giá vốn/giá bán gợi ý theo dòng receipt và lô tại mục 4.3; không viết lại giá đơn bán đã ghi.
+
+**Điểm kỹ thuật còn chờ:** ReceiveGoods hiện gắn plan/expected_shift_id và điều kiện ca; phải rà schema, kiểu nguồn, Policy/ACL và contract Admin nhập trực tiếp trước code. Chốt cách ghi nhận hợp lệ khi sạp chưa mở hoặc đã đóng ca mà vẫn giữ lịch sử/snapshot cũ; không tự mở ca giả, mượn ca của nhân viên hoặc xóa kiểm tra ca để cho lệnh qua. Đây là công việc thiết kế/triển khai chưa nghiệm thu; luồng Flutter hiện hành và dữ liệu lịch sử giữ nguyên trong lúc rà.
 
 ## 3. Khung giao diện CRM phải triển khai
 
@@ -225,9 +231,9 @@ CRM ưu tiên thao tác trên laptop/desktop, dùng được trên trình duyệ
 └ Danh mục ────┴───────────────────────────────────────────────────────────────────────┘
 ```
 
-Menu hiển thị theo quyền và kênh CRM quản lý trên schema chung; lịch sử STOCK_ONLY/STOCK_AND_CASH giữ đúng mode đã lưu, không tạo profile giao diện bán hàng web. Dashboard, báo cáo và các danh sách mặc định hiển thị dữ liệu của tất cả sạp được cấp quyền. Bộ lọc **Sạp** trên mỗi màn thu hẹp kết quả của riêng màn đó, không ghi active site vào session hay tạo ngữ cảnh tác nghiệp chung. Chứng từ có mã sạp để nhận diện và tra cứu.
+Menu hiển thị theo role/quyền/kênh CRM quản lý trên schema chung; lịch sử STOCK_ONLY/STOCK_AND_CASH giữ mode đã lưu, không tạo profile bán hàng web. Admin mặc định xem tổng toàn bộ sạp, staff/leader chỉ sạp hoạt động duy nhất và dữ liệu được cấp quyền. Bộ lọc **Sạp** thu hẹp riêng trang, không ghi active site vào session hay tạo ngữ cảnh tác nghiệp chung. Chứng từ có mã sạp để nhận diện/tra cứu; form nhập kho/điều chỉnh tồn chỉ hiện với Admin đủ quyền và vẫn kiểm lại tại máy chủ.
 
-Không có bộ chọn sạp chung trên header hoặc sidebar. Chỉ biểu mẫu quản lý được phép mới chọn sạp cục bộ trong quyền; tự chọn khi chỉ có một sạp hợp quyền, chứng từ có sẵn lấy sạp từ nguồn. Giữ sạp cùng nội dung/version/ca liên quan và request key lúc chờ kết quả; mỗi lệnh kiểm tra quyền hiện tại. Bộ lọc danh sách không quyết định sạp ghi. Nút xác nhận quản lý hiển thị rõ nguồn và ảnh hưởng được duyệt; không có nút bán/thu/nhận thực tế/nhập số cân/mở-chốt ca.
+Không có bộ chọn sạp chung trên header hoặc sidebar. Admin chọn sạp cục bộ trên form quản lý, nhập kho và điều chỉnh tồn; chứng từ có sẵn khóa sạp theo nguồn. Staff/leader có đúng một sạp hoạt động, không có form nhập/điều chỉnh kho Admin hoặc quyền tự đổi sạp qua payload. Giữ sạp cùng nội dung/version/ca liên quan và request key lúc chờ; server kiểm lại quyền hiện tại. Bộ lọc không quyết định sạp ghi. Nút quản lý hiển thị nguồn và ảnh hưởng, Admin có Xác nhận nhập kho/Điều chỉnh tồn; CRM vẫn không có bán/thu/kiểm đếm/mở-chốt ca.
 
 | Thành phần tái sử dụng | File/đầu ra |
 |---|---|
@@ -236,7 +242,7 @@ Không có bộ chọn sạp chung trên header hoặc sidebar. Chỉ biểu m�
 | Bảng và filter | Blade table/filter-bar/pagination, tùy chọn mặc định **Tất cả sạp**, tìm kiếm debounced, sắp xếp theo trường được hỗ trợ. Cột kg và tiền căn phải, có đơn vị và trạng thái bằng chữ. |
 | Form | `decimal-input`, `money-input`, `field-error`, `attachment-input`; label cố định, required rõ, giữ input khi validation fail |
 | Xác nhận lệnh | `command-confirmation`, `pending-command`, `error-summary`; nút gửi có loading/disabled, key vẫn phải được server kiểm soát |
-| Chứng từ | `document-header`, `status-badge`, `source-links`, `audit-timeline`; chứng từ POSTED chỉ đọc, chỉ dẫn đến hồ sơ quản lý được phép như sửa phiếu thu/duyệt tài chính. Không có nút đảo/trả/chỉnh giá đơn hoặc nhận/xuất thực tế |
+| Chứng từ | `document-header`, `status-badge`, `source-links`, `audit-timeline`; POSTED chỉ đọc, dẫn hồ sơ quản lý/sửa thu/duyệt tài chính đúng quyền. Admin tạo phiếu nhập/điều chỉnh tồn riêng, không sửa đè phiếu gốc. Không có đảo/trả/chỉnh giá đơn hoặc xuất/nhận điều chuyển thực tế |
 | Báo cáo | Bộ lọc kỳ/as_of/cost_as_of riêng, dấu thiếu giá, link từ tổng xuống chứng từ; export có cùng quyền/bộ lọc |
 
 ### 3.2 Trạng thái UI và lỗi phải có
@@ -255,7 +261,7 @@ Không có bộ chọn sạp chung trên header hoặc sidebar. Chỉ biểu m�
 
 ## 4. Đặc tả chức năng và màn hình theo bước
 
-Các route hoạt động dưới đây là **route web CRM quản lý/tra cứu**, dùng tên `crm.*` và đăng ký trong routes/crm.php. URL tác nghiệp cũ được nêu để giữ kiểm thử HTTP 403, không là màn hình cần xây lại hoặc redirect sang form ghi khác. Route API giữ hợp đồng plan gốc/OpenAPI cho Flutter; không suy HTTP verb từ URL web. Component nằm tại `app/Livewire/`, view dưới `resources/views/livewire/`; `{id}` phải truy vấn trong scope quyền. Kiểm tra URL lẫn lệnh Livewire từ snapshot cũ theo mục 2.1, kể cả actor có đủ quyền nghiệp vụ bán/nhận/chốt trong API.
+Các route dưới đây là web CRM quản lý/tra cứu và các điểm cần cập nhật theo [phạm vi Admin](crm-admin-scope.md), dùng tên `crm.*` trong routes/crm.php. Route nhận NCC phải cho Admin ghi sau triển khai, staff/leader trả HTTP 403; không áp blanket guard ReceiveGoods. URL tác nghiệp khác còn bị cấm giữ HTTP 403, không redirect sang form ghi khác. API giữ contract cho Flutter; không suy HTTP verb từ URL web. Component tại `app/Livewire/`, view dưới `resources/views/livewire/`; `{id}` truy vấn trong scope hiện tại. Mọi public method và snapshot cũ đều kiểm actor/role/action/kênh như mục 2.1, không suy quyền web từ quyền API.
 
 Mỗi hàng gồm trang danh sách/form/chi tiết cần dùng; các phần không có quyền phải bị loại cả khỏi dữ liệu trả về. Mã AC/CN/NT đầy đủ lấy từ mục 7.1 plan kỹ thuật, không chỉ các ví dụ trong tài liệu này.
 
@@ -263,11 +269,11 @@ Mỗi hàng gồm trang danh sách/form/chi tiết cần dùng; các phần khô
 
 | Route / component | Trường, dữ liệu và thao tác | Quyền, kiểm tra và kết quả |
 |---|---|---|
-| `/login`, `/settings/profile`, `/settings/password` / auth starter | Tên đăng nhập (username), mật khẩu, lỗi đăng nhập; đổi mật khẩu, logout. Mặc định xem tổng các điểm được phân công, lọc điểm tại màn tra cứu | Username unique không phân biệt hoa/thường, tối đa 64 ký tự; chuẩn hóa chữ thường và khoảng trắng đầu/cuối. Rate limit login; account inactive không vào được. Logout/khóa user thu hồi scope phiên/token/installation theo nghiệp vụ |
+| `/login`, `/settings/profile`, `/settings/password` / auth starter | Username/mật khẩu, lỗi, đổi mật khẩu/logout. Admin xem tổng các sạp và lọc tại trang; staff/leader chỉ dữ liệu sạp hoạt động duy nhất theo quyền | Username unique không phân biệt hoa/thường, tối đa 64 ký tự, chuẩn hóa; rate limit và chặn inactive. Logout/khóa user thu hồi scope phiên/token/installation theo nghiệp vụ; không có session sạp chung |
 | `/crm/products` / `Catalog/Products/Index`, `Form` | Mã, tên, nhóm, ảnh, kg tịnh, active; tìm/lọc, tạo/sửa/ngừng dùng | Admin quản lý; nhân viên lookup. Mã trùng bị chặn; hàng đã có giao dịch không xóa |
 | `/crm/suppliers` / `Catalog/Suppliers/Index`, `Form`, `Show` | Mã, tên, điện thoại, địa chỉ, liên hệ, ghi chú; tab phiếu nhập/lô chờ giá khi B05/B11 có dữ liệu | Không lộ thông tin NCC qua tra tồn toàn chợ; lịch sử chỉ trong quyền |
 | `/crm/customers` / `Catalog/Customers/Index`, `Form`, `Show` | Mã, tên, điện thoại, địa chỉ, ghi chú; tạo/sửa hồ sơ theo quyền; tab đơn, phần tiền thêm ở B13/B18 | Cảnh báo điện thoại trùng, không tự gộp hoặc unique cứng số điện thoại. Tạo khách nhanh trong lúc bán thuộc Flutter/API; CRM không có giỏ bán |
-| `/crm/sites`, `/crm/users`, `/crm/roles` / `Identity/Sites`, `Users`, `Roles` | Tên/mã điểm, vị trí, active; user có tên, username, email liên hệ, mật khẩu, role/sites/active; gán quyền từng hành động | Admin cấu hình. Username bắt đầu bằng chữ/số và dùng `a-z`, `0-9`, `.`, `_`, `-`; chặn trùng cả khi chỉ khác hoa/thường. Vai trò trưởng điểm không mặc nhiên có quyền sửa giá/hoàn/giải HOLD; test URL/Livewire/JSON khác điểm |
+| `/crm/sites`, `/crm/users`, `/crm/roles` / `Identity/Sites`, `Users`, `Roles` | Admin quản lý sạp, nhân viên và vai trò; user có tên, username, liên hệ, mật khẩu, role/active và **một sạp hoạt động** với staff/leader, thay multi-select nhiều sạp; sạp bắt buộc khi tạo/kích hoạt nhân viên, Admin quản lý toàn bộ sạp | Chờ rà schema/UI/Policy: từ chối thiếu/hơn một sạp hoặc lách bằng role/payload/concurrency. Chuyển sạp lưu cũ/mới, thời gian, Admin thực hiện và ghi chú; kết thúc phân công cũ, kiểm lại session/token/scope, giữ site/actor chứng từ lịch sử. Không tự chọn một sạp/xóa phân công nhiều sạp hiện có khi mới sửa plan. Username bắt đầu chữ/số, dùng `a-z`, `0-9`, `.`, `_`, `-`, unique không phân biệt hoa/thường. Leader không tự có quyền sửa giá/hoàn/giải HOLD hoặc nhập/điều chỉnh kho Admin web; API theo hợp đồng riêng |
 | `/crm/reasons` / `Catalog/Reasons/Index` | Mã, tên, loại hao hụt/điều chỉnh, active | Danh mục đã dùng chỉ ngừng sử dụng; lịch sử còn tên/mã nguồn |
 | `/crm/notifications`, `/crm/notification-preferences` / `Notifications/Inbox`, `Preferences` | Danh sách phân trang, nhóm, đọc/chưa đọc, thời gian, Mở chi tiết/Đánh dấu đọc, tùy chọn nhóm | Event vào inbox sau commit; đọc chỉ đổi trạng thái đọc. Mở lại kiểm tra quyền đối tượng hiện tại, không tự duyệt/chi |
 
@@ -284,13 +290,27 @@ Code theo thứ tự: schema/factory/seed quyền → auth active/session/Sanctu
 
 Seed tồn mẫu qua PostOpeningBalance. Kiểm chứng OPENING trên CRM/API theo quyền; kiểm chứng hai người mở ca qua API/action và chứng minh CRM không mở ca, rồi đối chiếu stock_movements với stock_balances trước nhận hàng.
 
-### 4.3 B05 — dự kiến nhập và thực nhận
+#### 4.2.1 Điều chỉnh tồn chỉ Admin — yêu cầu mới, chờ triển khai
+
+Admin có form **Điều chỉnh tồn** từ danh sách/chi tiết tồn; staff/leader không được tạo, sửa hoặc ghi phiếu này trên CRM. Đề xuất họ route `/crm/stock-adjustments` cho danh sách/tạo/chi tiết và component `Inventory/Adjustments/*`; đây là thiết kế cần đối chiếu source trước code, không tuyên bố route/schema đã có.
+
+Mỗi dòng bắt buộc sạp, sản phẩm, lô, vị trí/tình trạng và delta kg; preview server hiển thị **tồn trước → delta → tồn sau**. Lý do và ghi chú bắt buộc; actor và timestamp do server ghi, kèm mã phiếu, request key, source/version và căn cứ/ảnh nếu có. Nếu nhập tồn đích, server tính delta từ snapshot đã khóa; không tin before/after client. Nhiều lô phải phân bổ rõ theo lô/SELLABLE/HOLD, tổng dòng khớp delta sản phẩm/sạp; không lấy TRANSIT làm tồn tại sạp. Danh sách gộp vẫn mở được từng dòng lô. Tạo lô quản lý mới nếu cần phải xác định nguồn/FIFO/giá trong contract, không tạo phiếu NCC giả hoặc đổi danh tính lô cũ.
+
+Lệnh ghi tạo **phiếu điều chỉnh + stock event/movements + cập nhật balance + audit/result trong cùng transaction** qua module sở hữu ledger, có Policy Admin/quyền sạp, lock/version/idempotency, rollback, không âm tồn và giữ giới hạn reservation/TRANSIT hiện hành. Không update stock_balances rời chứng từ hoặc sửa movement/sale cũ để khớp số. Phiếu đã ghi bất biến, sửa sai bằng chứng từ tham chiếu; lịch sử có before/after/delta, product/lot/site, actor/time/lý do/ghi chú. Báo cáo kho phân loại dòng điều chỉnh riêng; đây không là phiếu nhập NCC, doanh thu hoặc dòng tiền.
+
+Schema chứng từ, typed stock source, quyền cụ thể và điều kiện ca/kỳ để Admin điều chỉnh là phần **còn chờ rà/triển khai**; không mặc định PostStockEvent đã chấp nhận loại nguồn mới. Không mở ca giả hay ghi lùi vào ca đã chốt. Phải định nghĩa cách gắn mốc quản lý hợp lệ và giữ cutoff/snapshot/ledger cũ trước khi code; điều chỉnh Admin không thay quy trình nhập số cân/duyệt/chốt kiểm kê Flutter.
+
+### 4.3 B05 — Admin lập phiếu nhập và nhập kho trực tiếp
 
 | Route / component | Trường, dữ liệu và nút | Action/query và quy tắc |
 |---|---|---|
 | `/crm/purchase-plans`, `/create`, `/{plan}` / `Purchasing/Plans/Index`, `Form`, `Show` | Nhà cung cấp, điểm nhận, ngày dự kiến; dòng sản phẩm/kg dự kiến/giá nhập nullable/giá bán gợi ý/ghi chú; Lưu nháp/Sao chép/Gửi/Đóng thiếu/Hủy | Action riêng mỗi chuyển trạng thái. Gửi không tăng tồn, có thực nhận không hủy mất lịch sử. Không sửa số dự kiến để che nhận thừa/thiếu |
-| `/crm/purchase-plans/{plan}/receive` / `Purchasing/ReceiveForm` cũ | HTTP 403; không form số cân, nút Nhận đủ hoặc upload thực nhận trên CRM | API ReceiveGoods ở mục 2.3 dành cho Flutter; thực nhận 96/100 tăng 96, còn 4 chờ, nhận bổ sung tạo receipt/lô mới. CRM xem kết quả tại kế hoạch/phiếu nhận |
+| `/crm/purchase-plans/{plan}/receive` / `Purchasing/ReceiveForm` cần cập nhật | Admin xem kế hoạch/đã nhận/còn chờ và **nhập kho trực tiếp**: NCC, sạp, dòng sản phẩm, kg thực, giá vốn, giá bán gợi ý, ghi chú/căn cứ và preview lô/tồn trước-sau; ghi phiếu làm tăng tồn | Chờ triển khai kiểm Admin + quyền ở server, staff/leader trả HTTP 403; dùng ReceiveGoods/ledger thống nhất sau rà contract ca/nguồn mục 2.3. Nhận 96/100 tăng 96, còn 4 chờ; bổ sung tạo receipt/lô mới. Nhập chưa có kế hoạch cần contract nguồn hợp lệ, không buộc Admin dừng ở lập kế hoạch. Không tạo phiếu thứ hai nếu cùng lần nhận đã ghi từ Flutter |
 | `/crm/goods-receipts`, `/{receipt}` / `Purchasing/Receipts/Index`, `ReceiptShow` | Mã, ngày/ca, người nhận, kg thực, chênh, lô, ảnh, link plan; tìm/lọc | Chứng từ đã ghi chỉ đọc; attachment tải qua quyền. Lô giữ thời điểm nhận gốc và hạn giá đã tính |
+
+**Giá theo dòng phiếu/lô:** mỗi receipt line gắn sản phẩm và lô tạo ra, lưu giá vốn/giá nhập và giá bán gợi ý tương ứng lần nhập. Giá trống khác 0; nhập giá muộn/sửa giá vốn theo version, quyền và luồng định giá hiện hành, không gán0 thay thiếu giá. Giá bán gợi ý có nguồn/thời điểm/người cập nhật, được Flutter đọc cho lần bán mới theo quyền; nó không tự sửa đơn giá/chiết khấu/tổng tiền trên đơn đã ghi. Không dùng một giá sản phẩm hiện tại ghi đè giá của mọi lô hoặc lịch sử sale. Cần rà trường/quan hệ receipt-line→lot và contract cập nhật giá gợi ý trước triển khai; không giả định schema hiện có đã đáp ứng đầy đủ.
+
+Xác nhận nhập kho tăng lượng qua phiếu/ledger; không tự tạo tiền trả NCC, chi phí tiền mặt hoặc dòng tiền khi chưa có chứng từ tài chính tương ứng.
 
 ### 4.4 B06/B14 — CRM tra cứu đơn; Flutter bán FIFO và thu tại lúc mua
 
@@ -335,13 +355,13 @@ Backend/API giữ query khả dụng TRANSIT và phần được dành, action d
 
 | Route / component | Trường, dữ liệu và nút | Action/query và quy tắc |
 |---|---|---|
-| `/crm/lot-costs` (alias `/crm/costs/pending`) / `Reports/LotCosts` | Lô/sản phẩm/NCC/ngày nhận/ngày hẹn/kg nhận-bán-trả-hao-tồn-TRANSIT; lọc NCC/ngày/chờ/quá hạn; Nhập giá nhiều dòng/Xem lại/Xác nhận | PostLotCostVersion dưới khóa lô, phiên bản/lý do/người cập nhật. Mỗi dòng thành công/lỗi rõ; source/key được giữ trước khi ghi. Số kg cần stock.view, NCC cần suppliers.view, TRANSIT cần transfers.view |
-| `/crm/lot-costs/{lot}` (alias `/crm/lots/{lot}/cost-history`) / `Reports/LotCostHistory` | Giá cũ/mới, version, thời gian/lý do, trạng thái định giá | Chỉ người có quyền giá vốn; giá null khác0, hết tồn vẫn ở danh sách chờ giá |
+| `/crm/lot-costs` (alias `/crm/costs/pending`) / `Reports/LotCosts` | Lô/sản phẩm/NCC/receipt line/ngày nhận/ngày hẹn/kg nhận-bán-trả-hao-tồn-TRANSIT; lọc NCC/ngày/chờ/quá hạn; Admin nhập/sửa giá vốn nhiều dòng theo quyền, xem giá bán gợi ý của từng lần nhập/lô | PostLotCostVersion dưới khóa lô, version/lý do/người cập nhật; source/key giữ trước ghi, từng dòng thành công/lỗi rõ. Giá gợi ý tách khỏi định giá vốn, cập nhật theo contract cần rà ở 4.3; không sửa đơn bán lịch sử. Kg cần stock.view, NCC cần suppliers.view, TRANSIT cần transfers.view |
+| `/crm/lot-costs/{lot}` (alias `/crm/lots/{lot}/cost-history`) / `Reports/LotCostHistory` | Giá cũ/mới, version, thời gian/lý do, trạng thái định giá | Chỉ người có quyền giá vốn; giá null khác 0, hết tồn vẫn ở danh sách chờ giá |
 | `/crm/dashboard` / `Dashboard` | Doanh thu, số đơn, lượng bán, SELLABLE/HOLD/TRANSIT, cảnh báo; lọc điểm/kỳ, mở chi tiết | Query snapshot; quyền lãi riêng, thiếu giá không thành lãi đầy đủ. Module chưa có dữ liệu không lấy số mock |
 | `/crm/reports/stock`, `/sales`, `/costs`, `/waste`, `/transfers` / `Reports/Stock/*` | Kỳ/as_of, điểm, sản phẩm, nhóm/supplier theo quyền; báo cáo giá có cost_as_of riêng; mở nguồn/Xuất CSV | Reporting queries + authorized export; mốc số lượng và mốc định giá riêng, ghi phiên bản; cảnh báo thiếu giá/đang tính lại |
 | `/crm/audit` và `/{audit}` / `Reports/AuditPage` | Actor/điểm/thời gian/operation/source/request key, thay đổi trước-sau được phép xem | identity.manage và đủ quyền đọc nghiệp vụ core ở điểm; payload global cần quyền domain tương ứng. Redact lại secret của dữ liệu lịch sử; URL/điểm ngoài quyền bị chặn |
 
-Job định giá đọc đúng cost version, recovery quét yêu cầu pending. Reminder lấy ngày lịch nhận + số ngày đã lưu, không lấy nhãn kỳ. B12 nghiệm thu phần quản lý/tra cứu của 4.1–4.8 trên browser, chặn tác nghiệp web và kiểm 73 phần CRM/API theo kênh; không yêu cầu bán/nhận/chốt qua browser hoặc coi API đã đạt là app đã xong.
+Job định giá đọc đúng cost version, recovery quét pending; reminder dùng ngày lịch nhận + số ngày đã lưu, không lấy nhãn kỳ. B12 kiểm phần quản lý/tra cứu 4.1–4.8 trên browser và 73 phần CRM/API theo kênh. Yêu cầu mới cần bằng chứng Admin nhập kho/điều chỉnh tồn, staff/leader bị chặn, giữ API nhận và chống trùng hai kênh; các bằng chứng cũ chưa nghiệm thu phần mới này. Vẫn không bán/thu/chốt qua browser và không coi API đạt là app đã xong.
 
 ### 4.9 B13–B14 — CRM quản lý nợ đầu và tra cứu tiền; Flutter thu tiền và nguồn thực nhận
 
@@ -395,7 +415,7 @@ Route `/crm/reports/payments/revenue`, `/collections`, `/receivables`, `/refunds
 | Quỹ | Đầu quỹ, nguồn cấp, thu/chi thực, quỹ lý thuyết, thực đếm, chênh; ca đã chốt lấy biên bản, đối soát sau sửa có version riêng |
 | Bàn giao | Người đang giữ, số đã giao/nhận, thiếu/tranh chấp, nguồn đã dùng; mở phiếu/receipt và ca đích |
 
-Mỗi báo cáo có bộ lọc, mốc dữ liệu, tổng độc lập từ fixture golden, chi tiết chứng từ và CSV cùng quyền/snapshot. B19 kiểm đầy đủ phần đọc/quản lý được phép của 4.1–4.13 bằng browser, từ chối các URL/lệnh tác nghiệp web và đạt 139 phần CRM/API theo đúng kênh trước bàn giao API cho app. Không dùng browser để bán/thu/nhận thực tế hoặc chốt ca nhằm đạt cổng này.
+Mỗi báo cáo có bộ lọc, mốc dữ liệu, tổng độc lập từ fixture golden, chi tiết chứng từ và CSV cùng quyền/snapshot. B19 kiểm phần đọc/quản lý được phép 4.1–4.13, gồm thống kê sản phẩm/đơn/dòng tiền và khả năng truy nguồn phiếu nhập/điều chỉnh tồn Admin sau triển khai; từ chối lệnh ngoài role/kênh và kiểm 139 phần CRM/API. Thay đổi đặc tả Admin cần bằng chứng mới, không tự nâng trạng thái nghiệm thu cũ. Không bán/thu tiền khách hoặc chốt ca qua browser; nhập kho Admin được phép.
 
 ## 5. Kế hoạch kiểm thử Laravel và giao diện
 
@@ -409,7 +429,7 @@ Chọn PHPUnit cho backend/Livewire và Laravel Dusk cho luồng browser. Dusk c
 | API/action/Livewire core | `tests/Feature/Core/{Module}/`, suite Core | Backend/API kiểm contract, quyền, validation, state, action; Livewire kiểm đọc/quản lý và từ chối ngoài kênh; MySQL thật |
 | API/action/Livewire tiền | `tests/Feature/Payments/{Module}/`, suite Payments | Backend/API kiểm thu/nợ/hoàn/quỹ/correction; Livewire chỉ đọc/quản lý/duyệt, cùng invariant và scope; MySQL full |
 | Concurrency | `tests/Concurrency/Core/`, `tests/Concurrency/Payments/` | Hai process/connection thật, fixture đã commit, barrier, kiểm tra tác động sổ sau cả hai kết thúc |
-| Browser | `tests/Browser/Core/`, `tests/Browser/Payments/` | Đọc/lọc/xuất và nhập/xác nhận lệnh quản lý được phép trên CRM; kiểm HTTP 403 ngoài kênh, selector `dusk`, JS/network lỗi và ảnh bằng chứng; không bán/thu/nhận/chốt qua browser |
+| Browser | `tests/Browser/Core/`, `tests/Browser/Payments/` | Đọc/lọc/xuất và lệnh quản lý, thêm Admin nhập kho/điều chỉnh tồn sau triển khai; staff/leader trả HTTP 403 với hai form này. Kiểm HTTP 403 ngoài kênh, selector `dusk`, JS/network lỗi và ảnh bằng chứng; không bán/thu/kiểm đếm/chốt qua browser |
 | Upgrade/recovery | `tests/Feature/Core/Recovery/`, `tests/Feature/Payments/Upgrade/` | Clean migration, thêm payments vào dữ liệu core, backfill chạy lại, restore DB/ảnh và đối chiếu |
 
 `phpunit.xml` định nghĩa 5 suite, không lẫn `tests/Browser`; Dusk dùng cấu hình riêng. Mọi suite chạy trên cùng schema đầy đủ. Cache migration theo danh tính database vật lý và generation DDL, không có selector profile. Fixture lịch sử chỉ nạp schema kho cũ trong subprocess riêng để kiểm chứng nâng cấp giữ dữ liệu; đây không phải chế độ ứng dụng hiện hành.
@@ -418,15 +438,20 @@ Guard kiểm tra database trước mọi reset, kể cả trong trait/hook setUp
 
 ### 5.2 Test form quản lý CRM, lệnh API và giới hạn kênh
 
-Các trường hợp form dưới đây áp dụng cho lệnh quản lý được phép trên CRM và lệnh API theo actor/quyền nghiệp vụ. Tác nghiệp hiện trường không có form CRM để test submit thành công; phải kiểm API/action thành công đúng contract, CRM đọc kết quả và CRM từ chối ghi ngoài kênh. Không bỏ kiểm thử nghiệp vụ vì đã ẩn nút hoặc trả HTTP 403 trên web.
+Các trường hợp form dưới đây áp dụng cho lệnh quản lý CRM, **gồm Admin nhập kho trực tiếp/điều chỉnh tồn**, và API theo actor/quyền nghiệp vụ. Tác nghiệp còn dành riêng Flutter không có form CRM submit thành công; vẫn phải kiểm API/action đúng contract, CRM đọc kết quả và từ chối ghi ngoài kênh. Các ca mới trong bảng là yêu cầu chờ triển khai, không là kết quả đã chạy.
 
 | Tình huống | Assertion cần có |
 |---|---|
 | Người đúng quyền và đúng kênh nhập hợp lệ | Form quản lý CRM chuyển sang chi tiết có mã; API nghiệp vụ trả đúng contract. Chứng từ/ledger/balance/audit/result đúng một bộ theo action; field UI trên Flutter được kiểm riêng ở đợt app |
 | Input sai/precision sai/danh mục inactive | 422 hoặc lỗi field tương ứng; giữ input, không ghi chứng từ hoặc sổ |
 | Actor thiếu quyền, đổi ID/scope bằng request | Server từ chối cả API và Livewire action; không lộ field nhạy cảm trong HTML/snapshot/JSON/CSV/ảnh |
-| Actor có đủ quyền nghiệp vụ nhưng gọi tác nghiệp qua CRM | URL cũ HTTP 403; mount/hydrate/snapshot cũ và mọi public mutator/confirm/retry/upload bị chặn trước ghi. Không tạo chứng từ, ledger, balance, outbox hay request result nghiệp vụ; quyền API của actor vẫn giữ nguyên |
-| Trang vừa đọc vừa quản lý | Chỉ quyết định quản lý allowlist chạy được; đổi decision/kind/ID trong payload hoặc snapshot không bật save/submit/close/receive. CLOSE phần trả, compensation create/apply/cancel và nộp tiền quản lý vẫn đúng ACL gốc |
+| Actor gọi tác nghiệp còn bị cấm qua CRM | Bán/thu/kiểm đếm/chốt và xác nhận hiện trường khác vẫn trả HTTP 403 qua URL/mount/hydrate/snapshot/public mutator/confirm/retry/upload; không ghi chứng từ/ledger/balance/outbox/result. Staff/leader cũng trả HTTP 403 với form nhập NCC/điều chỉnh Admin dù có quyền nhận qua API. Admin nhập NCC đúng role/quyền không bị blanket HTTP 403 |
+| Trang vừa đọc vừa quản lý | Allowlist theo actor/action/nguồn; đổi decision/kind/ID không bật lệnh ngoài phạm vi. Cho Admin nhập NCC nhưng không nhận điều chuyển hoặc nhận trả đơn thay Flutter. CLOSE phần trả, compensation create/apply/cancel và nộp tiền quản lý giữ ACL gốc |
+| Staff/leader một sạp hoạt động | Server từ chối gán đồng thời hai sạp hoạt động kể cả request/concurrency; chuyển phân công không đổi chứng từ lịch sử, snapshot/token cũ không ghi sang sạp hết quyền. Admin quản lý/xem tổng toàn sạp theo quyền chi tiết |
+| Nhập kho Admin và Flutter cùng lần nhận | Chỉ một bộ phiếu/lô/ledger; retry cùng yêu cầu lấy đúng kết quả trong quyền, client khác tham chiếu cùng lần nhận không tăng lần hai và nhận kết quả/đã ghi/xung đột theo contract. Bổ sung hợp lệ có nguồn riêng; rà unique hoặc cơ chế tương đương, không giả idempotency key khác nhau tự chống trùng |
+| Điều chỉnh tồn Admin | Delta dương/âm theo giới hạn; before/after lấy server dưới khóa, bắt buộc product/lot/site/lý do/ghi chú, actor/time server. Có phiếu + stock event + movements + balance + audit/result nguyên tử; replay/rollback/concurrency đúng, không sửa balance đơn thuần hoặc lịch sử sale |
+| Nhập kho/điều chỉnh khi chưa có ca mở | Có contract nguồn/ca hợp lệ đã được chốt và test; không tạo/mượn ca giả, không bỏ khóa/quyền hoặc sửa snapshot chốt cũ. Trong lúc contract/schema còn chờ, ghi rõ chưa triển khai thay vì đánh dấu test thành công |
+| Giá vốn/giá bán gợi ý theo receipt line và lô | Giá null khác 0, lịch sử version/quyền đọc đúng; giá gợi ý mới phục vụ lần bán mới, không sửa đơn giá/tổng sale cũ. Cost_as_of và định giá lịch sử theo contract, không gán giá hiện tại cho mọi lô |
 | Chọn sạp tại bộ lọc hoặc form quản lý | Filter chỉ đổi dữ liệu trang, không lưu active site chung. Form chọn sạp cục bộ/khóa theo nguồn; server kiểm lại quyền, nguồn/version và ca liên quan khi xác nhận |
 | Ca hoặc version đã thay đổi | Lỗi xác định đúng loại, UI yêu cầu cập nhật/xác nhận; không tự ghi sang ca/lô/khách mới |
 | Double click hoặc replay thành công | Chỉ một tác động, cùng reference/result; replay qua ca đã đóng vẫn trả kết quả cũ trong quyền |
@@ -436,28 +461,28 @@ Các trường hợp form dưới đây áp dụng cho lệnh quản lý đượ
 | Hai lệnh tranh phần cuối/giới hạn | Đủ một kết quả hợp lệ, kết quả còn lại bị từ chối hoặc dùng phần còn lại đúng nghiệp vụ; không âm/vượt/trùng |
 | GET/refresh trang chi tiết | Chỉ đọc, không tái thực thi lệnh ghi hoặc tự duyệt/chi từ deep link |
 
-Livewire test dùng tài khoản/fixture thật để kiểm form quản lý, dữ liệu đọc và lệnh bị cấm, kể cả snapshot ký hợp lệ cũ; đặt property/gọi action rồi assert validation/redirect/trạng thái và DB tương ứng. Field fixture tạo qua action/API trên database thử để CRM đọc, không đi đường bán/nhận web. Đặt test vào Feature của module để K1 hiện có chạy được. Component test không thay browser test cho JS, focus, double click/loading; API test cũng không thay kiểm thử Flutter trên thiết bị. [Livewire testing](https://livewire.laravel.com/docs/4.x/testing)
+Livewire test dùng actor/fixture thật kiểm form quản lý, Admin nhập kho/điều chỉnh, dữ liệu đọc và lệnh bị cấm, kể cả snapshot cũ; assert validation/redirect/trạng thái và DB. Field fixture tạo qua action/API trên database thử; không bán qua web, nhưng phải test riêng đường Admin nhập NCC được ghi sau triển khai. Đặt test trong Feature module để K1 chạy; component test không thay browser cho JS/focus/double-click/loading, API test không thay nghiệm thu Flutter trên thiết bị. [Livewire testing](https://livewire.laravel.com/docs/4.x/testing)
 
 ### 5.3 Bộ luồng browser phải viết
 
-Giữ mã WEB01–WEB12 để truy vết test kỹ thuật với AC/CN/NT trong docs/acceptance.md, không đổi 149 mã nghiệp vụ. Kết quả browser tác nghiệp trước 04/12/2026 là lịch sử của phạm vi cũ; không dùng chúng để xác nhận CRM văn phòng hiện tại hoặc Flutter đã hoàn tất. Bảng dưới là hành vi web cần kiểm sau phân luồng; bằng chứng ghi revision/phạm vi/fixture và kiểm thử nghiệp vụ API/action liên quan. Tạo test khi đủ phụ thuộc, chạy lại phần bị ảnh hưởng khi sửa UI/action dùng chung.
+Giữ mã WEB01–WEB12 để truy vết với AC/CN/NT trong docs/acceptance.md, không đổi 149 mã nghiệp vụ. Bằng chứng browser tác nghiệp cũ và bằng chứng blanket HTTP 403 nhận NCC trước quyết định Admin nhập trực tiếp đều là lịch sử đúng phạm vi/revision lúc chạy, không chứng minh yêu cầu mới đã đạt hoặc Flutter đã hoàn tất. Bảng dưới mô tả kiểm thử cần có, gồm các ca mới **chờ code/chạy lại** về Admin nhập/điều chỉnh, một sạp nhân viên và giá theo receipt line/lô; không tự tính chúng đã nằm trong kết quả cũ.
 
 | Mã / file dưới tests/Browser | Bước hoàn thiện | Luồng và kết quả mong đợi |
 |---|---|---|
-| WEB01 `Core/B03Test.php` | B03 | Login admin/nhân viên, menu theo quyền/kênh, tổng các sạp được cấp quyền và bộ lọc trang; URL điểm khác và phiên đã thu hồi bị chặn |
+| WEB01 `Core/B03Test.php` | B03 | Admin tổng toàn sạp và filter trang; staff/leader đúng một sạp hoạt động, gán hai sạp/request đổi scope/concurrency bị chặn, chuyển sạp giữ chứng từ và thu hồi scope cũ. Menu theo role/kênh, không global picker; thêm kiểm thử mới sau rà schema/Policy |
 | WEB02 `Core/CatalogTest.php` | B03, bổ sung sau B05 | Tạo/sửa/ngừng sản phẩm, tạo khách cảnh báo trùng điện thoại; sản phẩm đã dùng còn lịch sử; quyền ẩn giá không lộ qua HTML/Livewire payload |
 | WEB03 `Core/OpeningAndShiftTest.php` | B04 | CRM quản lý kỳ và chốt tồn đầu kể cả 0, xem ca mở qua field fixture; không có nút mở ca hoặc bộ chọn sạp chung |
-| WEB04 `Core/ReceivingTest.php`, `Core/OfficeWorkflowTest.php` | B05–B06 | CRM lập kế hoạch và xem dữ liệu nhận/bán từ field fixture; FIFO A8/B30 bán12 giữ một đơn180.000đ, A0/B26; không có lệnh nhận/bán trên web |
+| WEB04 `Core/ReceivingTest.php`, `Core/OfficeWorkflowTest.php` | B05–B06 | Chờ bổ sung Admin nhập kho trực tiếp thành phiếu/lô/tồn, giá vốn/gợi ý theo dòng; staff/leader trả HTTP 403, replay và cùng lần nhận qua Flutter không tăng trùng. Giữ API nhận và FIFO A8/B30 bán12 =180.000đ, A0/B26, CRM đọc đơn; không bán trên web. Trường hợp chưa kế hoạch/chưa ca mở phải theo contract đã rà, không mở ca giả |
 | WEB05 `Core/OfficeWorkflowTest.php` + Feature `Core/Sales/OfficeSnapshotTest.php` | B06 | GET và snapshot Livewire cũ không được tiếp tục bán/đảo/trả/chỉnh giá; idempotency/pending/STOCK_CHANGED tiếp tục được kiểm bởi API/action |
-| WEB06 `Core/OfficeWorkflowTest.php` + Feature `Core/StockCounts/UiTest.php` | B07–B08 | CRM xem số cân từ field fixture, duyệt/trả/hủy; chặn nhập/gửi/chốt/ảnh và lệnh cũ; các chuyển trạng thái vật lý, trả hàng và sổ được kiểm bởi API/action |
+| WEB06 `Core/OfficeWorkflowTest.php` + Feature `Core/StockCounts/UiTest.php` | B07–B08 | Giữ CRM xem kiểm kê, duyệt/trả/hủy và chặn nhập/gửi/chốt/ảnh kiểm kê; API/action kiểm trạng thái vật lý/trả/sổ. Thêm ca chờ triển khai Admin điều chỉnh tồn bằng phiếu delta, before/after/actor/time/lý do/ghi chú/lot/product/site đầy đủ; staff/leader trả HTTP 403, không update balance đơn thuần |
 | WEB07 `Core/TransfersTest.php`, `Core/TransferReturnsTest.php`, `Core/TransferCompensationsTest.php` | B09–B10 | CRM đọc/lọc phiếu, CLOSE phần còn lại và compensation create/apply/cancel theo quyền/căn cứ hai đầu; tạo/xuất/nhận/kiểm tra/hao hụt/trả/xác minh thực tế web trả HTTP 403. Field fixture/API kiểm nghiệp vụ lượng, reservation và chuỗi bù |
-| WEB08 `Core/CostsReportsInboxTest.php` | B11 | Lô hết hàng vẫn chờ giá; nhập giá, trạng thái job, báo cáo/cost_as_of/CSV đúng; người không có quyền không đọc vốn; inbox mở đúng chứng từ và thu hồi quyền có hiệu lực |
+| WEB08 `Core/CostsReportsInboxTest.php` | B11 | Lô hết hàng vẫn chờ giá; nhập vốn/version/job/báo cáo/cost_as_of/CSV đúng, quyền vốn và inbox không lộ dữ liệu. Bổ sung giá vốn/gợi ý đúng receipt line→lot, đổi gợi ý không sửa sale cũ; kiểm stats sản phẩm/đơn/dòng tiền và truy nguồn phiếu nhập/điều chỉnh sau code |
 | WEB09 `Payments/CheckoutTest.php` | B14 | CRM đọc snapshot lúc mua và phiếu thu từ field fixture; chặn bán/thu nợ. Công thức tiền/nợ, replay và rollback được kiểm bởi API/action |
-| WEB10 `Payments/SettlementCorrectionsTest.php`, `Payments/RefundsTest.php` | B15–B16 | CRM yêu cầu sửa/duyệt theo vai trò, đối soát nợ/hoàn và xem nghĩa vụ; URL lập/xác nhận/hủy chi thực tế403, backend/API giữ intent và idempotency |
+| WEB10 `Payments/SettlementCorrectionsTest.php`, `Payments/RefundsTest.php` | B15–B16 | CRM yêu cầu sửa/duyệt theo vai trò, đối soát nợ/hoàn và xem nghĩa vụ; URL lập/xác nhận/hủy chi thực tế HTTP 403, backend/API giữ intent và idempotency |
 | WEB11 `Payments/CashCloseTest.php` | B17 | CRM duyệt/trả kiểm đếm, giải quyết chênh lệch/trách nhiệm và confirm/cancel nộp tiền quản lý theo ACL mục 4.12; chỉ đọc bàn giao thực tế từ field fixture. Nhập/gửi/chốt/giao/nhận tại sạp web trả HTTP 403; backend/API giữ cutoff và nguồn dùng một lần. Cancel nộp tiền không bị giới hạn giả thành chỉ người nhận |
 | WEB12 `Payments/ReportsAndPermissionsTest.php` | B18 | Hai ca có sửa/hoàn/bàn giao, số tổng và CSV đúng golden; chọn người bán/người thu ra đúng kết quả; bản chốt gốc và đối soát sau sửa khác nhau rõ |
 
-WEB01–WEB08 và các AC/NT áp dụng là đầu vào G-KHO. WEB01–WEB12 cùng 139 phần CRM/API và thử phục hồi là đầu vào G-CRM, với bằng chứng tách quản lý CRM/hiện trường API/backend dùng chung/Flutter. Cổng này không đòi form tác nghiệp web và không xác nhận UI Flutter; B20–B25 vẫn cần bằng chứng riêng. B01 chỉ cần browser smoke login/layout; không chạy suite chưa viết hoặc yêu cầu browser tiền trước khi có phần tiền.
+WEB01–WEB08 và AC/NT áp dụng là đầu vào G-KHO; WEB01–WEB12 cùng 139 phần CRM/API và phục hồi là đầu vào G-CRM, tách bằng chứng quản lý CRM/hiện trường API/backend/Flutter. Admin nhập kho và điều chỉnh tồn là form quản lý phải được bổ sung code/bằng chứng mới theo yêu cầu hiện tại; số nghiệm thu cũ không bao phủ tự động. Cổng không đòi POS/kiểm đếm/chốt trên web và không xác nhận Flutter; B20–B25 cần bằng chứng riêng. B01 chỉ smoke login/layout, không chạy suite chưa viết.
 
 ### 5.4 Chạy test, CI và bằng chứng
 
@@ -522,15 +547,15 @@ Mỗi lần nghiệm thu ghi revision, phạm vi/kênh, danh tính database, phi
 |---|---|---|
 | B01 | Mục 1, 2.1, 3, 5.1/5.4 | Laravel chạy, login/layout, MySQL/test/CI; chưa có mobile |
 | B02 | Mục 2, 5.2 | Shared command runner/decimal/clock, rollback và tranh khóa thật |
-| B03 | Mục 4.1, WEB01–02 | CRUD đúng quyền, tổng trong quyền/bộ lọc sạp cục bộ, inbox với outbox/gateway fake |
+| B03 | Mục 4.1, WEB01–02 | CRUD/Admin toàn sạp, staff/leader một sạp hoạt động; cần rà/bổ sung constraint/Policy, giữ filter cục bộ/inbox |
 | B04 | Mục 4.2, WEB03 | CRM quản lý kỳ/OPENING/READY, đọc ca/tồn/ledger; API mở ca, web không mở/chốt |
-| B05 | Mục 2.3, 4.3 | CRM lập kế hoạch, đọc phiếu nhận/lô/tồn/ảnh private; API thực nhận, web nhận403 |
+| B05 | Mục 2.3, 4.3 | Chờ code Admin nhập kho trực tiếp thành phiếu/lô/ledger và giá dòng/lô; staff/leader trả HTTP 403; giữ API nhận/chống trùng hai kênh, rà nguồn/ca không mở ca giả |
 | B06 | Mục 4.4, WEB04–05 | API bán FIFO, stale/pending/replay; CRM đọc đơn và từ chối giỏ bán/checkout cũ |
-| B07 | Mục 4.5 | API HOLD/waste/nhập-gửi kiểm kê/chốt; CRM đọc, duyệt/trả/hủy và chặn nhập cân/ảnh/chốt |
+| B07 | Mục 4.2.1, 4.5 | API HOLD/waste/kiểm kê/chốt; CRM đọc/duyệt/trả/hủy, không nhập/chốt kiểm kê. Điều chỉnh delta chỉ Admin là form mới chờ contract/schema/code và lịch sử đầy đủ |
 | B08 | Mục 4.6, WEB06 | API đảo/trả/chỉnh giá qua chứng từ riêng; CRM chỉ đọc và mở hồ sơ quản lý tài chính đúng quyền |
 | B09 | Mục 4.7 | API xuất/nhận nhiều lần và TRANSIT; CRM tra cứu, không lập/xuất/nhận thực tế |
 | B10 | Mục 4.7, WEB07 | API trả/xác minh hai đầu; CRM CLOSE phần dư, compensation create/apply/cancel đúng version/ACL, không xác nhận thay |
-| B11 | Mục 4.8, WEB08 | Giá vốn, báo cáo/CSV, reminder và audit |
+| B11 | Mục 4.3/4.8, WEB08 | Giá vốn/version và gợi ý theo receipt line/lô, không sửa sale cũ; stats sản phẩm/đơn/dòng tiền, CSV/reminder/audit; ca mới cần code/bằng chứng |
 | B12 | Mục 5, G-KHO | 73 phần CRM/API theo kênh, browser đọc/quản lý/chặn tác nghiệp và restore |
 | B13 | Mục 4.9 | CRM nợ đầu/READY, đọc nguồn quỹ; API mở/cấp quỹ đúng quyền trên schema chung |
 | B14 | Mục 4.4/4.9, WEB09 | API thu độc lập và checkout cùng PostSale; CRM đọc snapshot/phiếu thu và chặn thu tiền |
@@ -538,6 +563,6 @@ Mỗi lần nghiệm thu ghi revision, phạm vi/kênh, danh tính database, phi
 | B16 | Mục 4.11, WEB10 | CRM duyệt F/C, theo dõi nghĩa vụ/lần chi; API giữ bằng intent/chi một lần, web không lập/xác nhận/hủy chi |
 | B17 | Mục 4.12, WEB11 | CRM duyệt/trả kiểm đếm, resolve bàn giao, confirm/cancel nộp quản lý đúng ACL; API chốt kho/quỹ, giao/nhận/nguồn dùng một lần |
 | B18 | Mục 4.13, WEB12 | Báo cáo tiền/nợ/hoàn/bàn giao và CSV khớp fixture |
-| B19 | Mục 5, G-CRM | 139 phần CRM/API theo kênh, browser quản lý/đọc/403, restore, OpenAPI/fixture bàn giao; chưa nghiệm thu Flutter |
+| B19 | Mục 5, G-CRM | 139 phần CRM/API theo kênh và ca Admin mới sau code; browser quản lý/nhập/điều chỉnh/đọc/403 đúng role, restore/OpenAPI/fixture; chưa nghiệm thu Flutter |
 
-Ở mỗi bước, CRM phải có đường từ menu/bộ lọc tới chứng từ/báo cáo và lệnh quản lý hợp lệ theo quyền. Trang hiện trường chỉ đọc là đầu ra CRM đúng phạm vi; không bổ sung form bán/thu/nhận/kiểm đếm/chốt để đạt checklist. Form quản lý cần ghi thật và đọc lại kết quả, không chỉ toast/mock; URL/lệnh tác nghiệp cũ phải trả HTTP 403. Controller JSON và test API chứng minh phần backend/API, chưa chứng minh giao diện Flutter. B19 đạt rồi tiếp tục B20 theo checklist và hợp đồng đã bàn giao; mọi bằng chứng browser cũ giữ nhãn lịch sử, không chuyển thành nghiệm thu app.
+CRM có đường từ menu/filter tới chứng từ/báo cáo và lệnh quản lý hợp lệ; **Admin nhập kho trực tiếp và điều chỉnh tồn phải ghi chứng từ/ledger thật, đọc lại lịch sử**, staff/leader bị chặn. Các trang hiện trường khác chỉ đọc vẫn đúng phạm vi; không thêm bán/thu/kiểm đếm/chốt ca. URL/snapshot kiểm đúng action/role, không blanket HTTP 403 ReceiveGoods cho Admin và không cấp nhầm nhận điều chuyển/nhận trả đơn. Yêu cầu mới còn chờ rà schema/contract/code/test, không coi tài liệu này là nghiệm thu runtime hoặc tự tick tiến độ. B19/B20 và Flutter theo checklist/hợp đồng; giữ bằng chứng cũ đúng nhãn lịch sử, không chuyển thành nghiệm thu app.
