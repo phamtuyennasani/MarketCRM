@@ -1,10 +1,10 @@
 <x-crm.financial-command dusk="cash-handover-line-form">
-    <header class="space-y-2"><h1 class="text-2xl font-semibold">{{ match($decision) {'receive'=>'Xác nhận tiền thực nhận','release'=>'Giao tiếp phần còn giữ','dispute'=>'Báo nhận thiếu hoặc tranh chấp',default=>'Ghi nhận xử lý trách nhiệm'} }}</h1><p>{{ $entry['handover_code'] }} · Phần {{ $entry['line_no'] }}</p><p>Đã nhận {{ $entry['accepted_amount'] }} đ · Đã giải trình {{ $entry['documented_amount'] }} đ · Còn trách nhiệm {{ $entry['outstanding_amount'] }} đ</p><p>Người giao: @include('livewire.cash.actor',['id'=>$entry['giver_id']])</p><p>Người nhận: @include('livewire.cash.actor',['id'=>$entry['recipient_id']])</p></header>
-    @include('livewire.cash.command-confirmation',['confirmationTitle'=>'Đối chiếu sự việc và số tiền','confirmationLabel'=>$decision==='receive'?'Tôi xác nhận số tiền đã thực nhận':'Ghi nhận chứng từ đã đối chiếu'])
+    <header class="crm-page-header"><div class="min-w-0 space-y-2"><h1 class="text-2xl font-semibold">{{ match($decision) {'receive'=>'Xác nhận tiền thực nhận','release'=>'Giao tiếp phần còn giữ','dispute'=>'Báo nhận thiếu hoặc tranh chấp',default=>'Ghi nhận xử lý trách nhiệm'} }}</h1><p>{{ $entry['handover_code'] }} · Phần {{ $entry['line_no'] }}</p><p>Đã nhận {{ $entry['accepted_amount'] }} đ · Đã giải trình {{ $entry['documented_amount'] }} đ · Còn trách nhiệm {{ $entry['outstanding_amount'] }} đ</p><p>Người giao: @include('livewire.cash.actor',['id'=>$entry['giver_id']])</p><p>Người nhận: @include('livewire.cash.actor',['id'=>$entry['recipient_id']])</p></div></header>
+
     @if($result)
-    <flux:button :href="route('crm.cash-handovers.show',$entry['handover_id'])" wire:navigate>Xem lịch sử bàn giao</flux:button>
+    <flux:button class="crm-wrap-button" :href="route('crm.cash-handovers.show',$entry['handover_id'])" wire:navigate>Xem lịch sử bàn giao</flux:button>
     @else
-    <div class="max-w-2xl space-y-4">
+    <div class="crm-section crm-form-width space-y-4">
         <flux:input wire:model.live="form.{{ $decision==='receive'?'actual_amount':'amount' }}" inputmode="numeric" :label="$decision==='receive'?'Số tiền tôi đã thực nhận lần này (đ)':'Số tiền của chứng từ này (đ)'" dusk="cash-handover-line-amount"/>
         @if($decision==='release')
         <flux:select wire:model.live="form.destination_type" label="Chuyển phần còn giữ đến"><option value="NEXT_SHIFT">Ca tiếp theo</option><option value="MANAGER">Quản lý</option></flux:select>
@@ -30,10 +30,11 @@
         @if($decision!=='release')
         <flux:textarea wire:model.live="form.evidence_note" label="Căn cứ đối chiếu sự việc" dusk="cash-handover-evidence"/>
         @endif
-        <div class="flex flex-wrap gap-3"><flux:button wire:click="refreshSource">Đọc lại phần còn trách nhiệm</flux:button><flux:button wire:click="review" variant="primary" dusk="cash-handover-line-review">Đối chiếu trước khi ghi nhận</flux:button></div>
+        <div class="flex flex-wrap gap-3"><flux:button class="crm-wrap-button" wire:click="refreshSource">Đọc lại phần còn trách nhiệm</flux:button><flux:button class="crm-wrap-button" wire:click="review" variant="primary" dusk="cash-handover-line-review">Đối chiếu trước khi ghi nhận</flux:button></div>
     </div>
     @endif
     @if($preview)
-    <p class="rounded-lg border p-4" dusk="cash-handover-line-preview">Số tiền đang xác nhận: <strong>{{ $preview['amount'] }} đ</strong>. {{ $preview['reason'] ?? '' }}</p>
+    <p class="crm-notice" dusk="cash-handover-line-preview" data-tone="warning">Số tiền đang xác nhận: <strong>{{ $preview['amount'] }} đ</strong>. {{ $preview['reason'] ?? '' }}</p>
     @endif
+    @include('livewire.cash.command-confirmation',['confirmationTitle'=>'Đối chiếu sự việc và số tiền','confirmationLabel'=>$decision==='receive'?'Tôi xác nhận số tiền đã thực nhận':'Ghi nhận chứng từ đã đối chiếu'])
 </x-crm.financial-command>

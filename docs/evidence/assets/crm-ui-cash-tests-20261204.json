@@ -1,0 +1,324 @@
+{
+  "feature": {
+    "scope": "Latest result per exact test ID; all attempts listed",
+    "tests": 36,
+    "assertions": 525,
+    "failures": [],
+    "skipped": [],
+    "attempts": [
+      {
+        "junit": "backend/storage/logs/crm-ui-focused-cash-20261204-junit.xml",
+        "classname_prefix": "",
+        "tests": 36,
+        "failures": [],
+        "skipped": []
+      }
+    ],
+    "cases": [
+      {
+        "id": "Tests.Feature.Payments.CashClose.UiTest::test_count_pages_render_and_real_livewire_count_transitions_preserve_difference_without_posting_cash",
+        "status": "PASSED",
+        "assertions": 19,
+        "verified_in": "backend/storage/logs/crm-ui-focused-cash-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.CashClose.UiTest::test_receiver_pages_and_livewire_partial_receipt_use_self_confirmation_without_full_wallet",
+        "status": "PASSED",
+        "assertions": 19,
+        "verified_in": "backend/storage/logs/crm-ui-focused-cash-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.CashClose.UiTest::test_lost_committed_remittance_response_keeps_same_key_and_lookup_after_write_revocation",
+        "status": "PASSED",
+        "assertions": 11,
+        "verified_in": "backend/storage/logs/crm-ui-focused-cash-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.CashClose.UiTest::test_full_handover_command_pages_render_current_proven_facts_without_writes",
+        "status": "PASSED",
+        "assertions": 15,
+        "verified_in": "backend/storage/logs/crm-ui-focused-cash-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.CashClose.UiTest::test_remittance_detail_and_confirmation_pages_render_for_receiver_without_wallet_access",
+        "status": "PASSED",
+        "assertions": 31,
+        "verified_in": "backend/storage/logs/crm-ui-focused-cash-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.CashClose.UiTest::test_responsibility_form_allows_current_resolver_to_select_assigned_staff_without_granting_them_cash_permissions",
+        "status": "PASSED",
+        "assertions": 8,
+        "verified_in": "backend/storage/logs/crm-ui-focused-cash-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.CashClose.UiTest::test_recipient_without_cash_view_resolves_lost_real_confirmation_by_original_key_without_wallet_data",
+        "status": "PASSED",
+        "assertions": 17,
+        "verified_in": "backend/storage/logs/crm-ui-focused-cash-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.CashClose.MultiSiteReadTest::test_real_two_site_lists_paginate_together_preserve_party_privacy_and_keep_transaction_context",
+        "status": "PASSED",
+        "assertions": 66,
+        "verified_in": "backend/storage/logs/crm-ui-focused-cash-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.CashClose.QueryTest::test_mixed_receipt_and_responsibility_history_pages_are_bounded_complete_and_keep_real_money_separate",
+        "status": "PASSED",
+        "assertions": 22,
+        "verified_in": "backend/storage/logs/crm-ui-focused-cash-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.CashClose.CountWorkflowTest::test_paired_count_and_close_preserve_financial_counters_and_expected_separate_from_actual",
+        "status": "PASSED",
+        "assertions": 19,
+        "verified_in": "backend/storage/logs/crm-ui-focused-cash-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.CashClose.CountWorkflowTest::test_real_variance_is_recorded_without_balancing_event_or_rewriting_expected",
+        "status": "PASSED",
+        "assertions": 15,
+        "verified_in": "backend/storage/logs/crm-ui-focused-cash-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.CashClose.CountWorkflowTest::test_cancel_returns_both_to_open_without_cash_counter_bump_and_new_begin_has_new_cutoff",
+        "status": "PASSED",
+        "assertions": 7,
+        "verified_in": "backend/storage/logs/crm-ui-focused-cash-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.CashClose.CountSafetyTest::test_unknown_refund_blocks_begin_before_cutoff_with_total_rollback",
+        "status": "PASSED",
+        "assertions": 3,
+        "verified_in": "backend/storage/logs/crm-ui-focused-cash-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.CashClose.CountSafetyTest::test_approved_unpaid_obligation_without_physical_intent_does_not_reduce_expected_or_block_counting",
+        "status": "PASSED",
+        "assertions": 4,
+        "verified_in": "backend/storage/logs/crm-ui-focused-cash-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.CashClose.CountSafetyTest::test_prepared_collection_cannot_post_after_counting_or_change_any_cutoff_rows",
+        "status": "PASSED",
+        "assertions": 3,
+        "verified_in": "backend/storage/logs/crm-ui-focused-cash-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.CashClose.CountSafetyTest::test_nonzero_difference_cannot_submit_without_reason_and_later_correction_requires_return_to_draft",
+        "status": "PASSED",
+        "assertions": 2,
+        "verified_in": "backend/storage/logs/crm-ui-focused-cash-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.CashClose.CountSafetyTest::test_cutoff_claim_and_approval_mutations_fail_strict_reader_without_writes with data set \"expected and arithmetic difference together\"",
+        "status": "PASSED",
+        "assertions": 2,
+        "verified_in": "backend/storage/logs/crm-ui-focused-cash-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.CashClose.CountSafetyTest::test_cutoff_claim_and_approval_mutations_fail_strict_reader_without_writes with data set \"cutoff fingerprint\"",
+        "status": "PASSED",
+        "assertions": 2,
+        "verified_in": "backend/storage/logs/crm-ui-focused-cash-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.CashClose.CountSafetyTest::test_cutoff_claim_and_approval_mutations_fail_strict_reader_without_writes with data set \"approval fingerprint\"",
+        "status": "PASSED",
+        "assertions": 2,
+        "verified_in": "backend/storage/logs/crm-ui-focused-cash-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.CashClose.CountSafetyTest::test_cutoff_claim_and_approval_mutations_fail_strict_reader_without_writes with data set \"original command payload hash\"",
+        "status": "PASSED",
+        "assertions": 2,
+        "verified_in": "backend/storage/logs/crm-ui-focused-cash-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.CashClose.HandoverWorkflowTest::test_actual_partial_next_shift_receipts_only_create_actual_sources_and_replay_once",
+        "status": "PASSED",
+        "assertions": 9,
+        "verified_in": "backend/storage/logs/crm-ui-focused-cash-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.CashClose.HandoverWorkflowTest::test_retained_release_reserves_parent_and_rolls_up_actual_receipt_once",
+        "status": "PASSED",
+        "assertions": 6,
+        "verified_in": "backend/storage/logs/crm-ui-focused-cash-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.CashClose.MovementWorkflowTest::test_partial_receiver_confirmation_preserves_cash_until_actual_and_blocks_counting_while_uncertain",
+        "status": "PASSED",
+        "assertions": 48,
+        "verified_in": "backend/storage/logs/crm-ui-focused-cash-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.CashClose.MovementWorkflowTest::test_verified_cancellation_by_giver_releases_without_cash_event_and_creator_result_remains_historical",
+        "status": "PASSED",
+        "assertions": 17,
+        "verified_in": "backend/storage/logs/crm-ui-focused-cash-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.CashClose.MovementWorkflowTest::test_refund_reservation_prevents_new_remittance_from_spending_the_same_money",
+        "status": "PASSED",
+        "assertions": 14,
+        "verified_in": "backend/storage/logs/crm-ui-focused-cash-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.CashClose.MovementWorkflowTest::test_remittance_reservation_prevents_refund_from_spending_the_same_money",
+        "status": "PASSED",
+        "assertions": 25,
+        "verified_in": "backend/storage/logs/crm-ui-focused-cash-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.CashClose.MovementWorkflowTest::test_only_exact_current_receiver_can_confirm_and_delegated_cancellation_uses_capability",
+        "status": "PASSED",
+        "assertions": 14,
+        "verified_in": "backend/storage/logs/crm-ui-focused-cash-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.CashClose.MovementWorkflowTest::test_committed_reader_does_not_accept_historical_claim_tampering_or_arbitrary_pending_exemption",
+        "status": "PASSED",
+        "assertions": 13,
+        "verified_in": "backend/storage/logs/crm-ui-focused-cash-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.CashClose.BoundaryCountWorkflowTest::test_real_repeated_funding_and_remittance_allow_cumulative_totals_above_storage_bound",
+        "status": "PASSED",
+        "assertions": 12,
+        "verified_in": "backend/storage/logs/crm-ui-focused-cash-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Cutover.UiTest::test_blocked_opening_context_cannot_be_reviewed_or_silently_fall_back_to_stock_only",
+        "status": "PASSED",
+        "assertions": 18,
+        "verified_in": "backend/storage/logs/crm-ui-focused-cash-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Cutover.UiTest::test_crm_actual_prepare_freeze_opening_zero_activate_and_positive_public_cash_open",
+        "status": "PASSED",
+        "assertions": 29,
+        "verified_in": "backend/storage/logs/crm-ui-focused-cash-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Cutover.UiTest::test_committed_prepare_response_loss_keeps_frozen_key_input_and_lookup_does_not_prepare_again",
+        "status": "PASSED",
+        "assertions": 9,
+        "verified_in": "backend/storage/logs/crm-ui-focused-cash-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Cutover.UiTest::test_committed_cash_open_response_loss_preserves_nested_opening_and_lookup_without_reconsuming_zero_source",
+        "status": "PASSED",
+        "assertions": 12,
+        "verified_in": "backend/storage/logs/crm-ui-focused-cash-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Cutover.UiTest::test_freeze_review_does_not_silently_refresh_versions_after_another_command_and_can_be_reviewed_again",
+        "status": "PASSED",
+        "assertions": 5,
+        "verified_in": "backend/storage/logs/crm-ui-focused-cash-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Cutover.UiTest::test_current_profile_and_cash_permissions_are_rechecked_on_existing_crm_pages",
+        "status": "PASSED",
+        "assertions": 9,
+        "verified_in": "backend/storage/logs/crm-ui-focused-cash-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Feature.Payments.Cutover.WorkflowTest::test_actual_prepare_stock_close_freeze_explicit_opening_activate_and_public_cash_open",
+        "status": "PASSED",
+        "assertions": 16,
+        "verified_in": "backend/storage/logs/crm-ui-focused-cash-20261204-junit.xml"
+      }
+    ]
+  },
+  "browser": {
+    "scope": "Latest result per exact test ID; all attempts listed",
+    "tests": 9,
+    "assertions": 655,
+    "failures": [],
+    "skipped": [],
+    "attempts": [
+      {
+        "junit": "backend/storage/logs/crm-ui-targeted-cash-20261204-junit.xml",
+        "classname_prefix": "",
+        "tests": 7,
+        "failures": [],
+        "skipped": []
+      },
+      {
+        "junit": "backend/storage/logs/crm-ui-targeted-cash-core-20261204-junit.xml",
+        "classname_prefix": "",
+        "tests": 1,
+        "failures": [
+          "Tests.Browser.Design.CashUiCaptureTest::test_cash_workflow_matrix_uses_actual_funding_counts_and_handover_records"
+        ],
+        "skipped": []
+      },
+      {
+        "junit": "backend/storage/logs/crm-ui-targeted-cash-matrix-20261204-junit.xml",
+        "classname_prefix": "",
+        "tests": 2,
+        "failures": [],
+        "skipped": []
+      }
+    ],
+    "cases": [
+      {
+        "id": "Tests.Browser.Payments.CashCloseTest::test_native_paired_count_difference_close_and_same_keeper_partial_handover",
+        "status": "PASSED",
+        "assertions": 19,
+        "verified_in": "backend/storage/logs/crm-ui-targeted-cash-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Browser.Payments.CashCloseTest::test_native_recipient_partial_remittance_lost_response_same_key_lookup_and_verified_non_delivery_cancel",
+        "status": "PASSED",
+        "assertions": 20,
+        "verified_in": "backend/storage/logs/crm-ui-targeted-cash-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Browser.Payments.CutoverAndCashOpeningTest::test_actual_prepare_freeze_zero_and_positive_opening_activate_and_public_cash_open",
+        "status": "PASSED",
+        "assertions": 57,
+        "verified_in": "backend/storage/logs/crm-ui-targeted-cash-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Browser.Payments.CutoverAndCashOpeningTest::test_public_zero_cash_open_lost_response_keeps_exact_key_and_payload_for_read_only_lookup",
+        "status": "PASSED",
+        "assertions": 19,
+        "verified_in": "backend/storage/logs/crm-ui-targeted-cash-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Browser.Payments.PaymentsFoundationTest::test_native_opening_review_post_reload_and_current_read_only_site_scope",
+        "status": "PASSED",
+        "assertions": 30,
+        "verified_in": "backend/storage/logs/crm-ui-targeted-cash-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Browser.Payments.PaymentsFoundationTest::test_native_explicit_zero_opening_remains_a_document_and_entry_after_reload",
+        "status": "PASSED",
+        "assertions": 15,
+        "verified_in": "backend/storage/logs/crm-ui-targeted-cash-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Browser.Payments.PaymentsFoundationTest::test_native_cash_receipt_pagination_funding_and_session_history_preserve_one_use",
+        "status": "PASSED",
+        "assertions": 26,
+        "verified_in": "backend/storage/logs/crm-ui-targeted-cash-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Browser.Design.CashUiCaptureTest::test_cash_workflow_matrix_uses_actual_funding_counts_and_handover_records",
+        "status": "PASSED",
+        "assertions": 337,
+        "verified_in": "backend/storage/logs/crm-ui-targeted-cash-matrix-20261204-junit.xml"
+      },
+      {
+        "id": "Tests.Browser.Design.CutoverUiCaptureTest::test_actual_prepare_freeze_zero_and_positive_opening_activate_and_public_cash_open",
+        "status": "PASSED",
+        "assertions": 132,
+        "verified_in": "backend/storage/logs/crm-ui-targeted-cash-matrix-20261204-junit.xml"
+      }
+    ]
+  }
+}

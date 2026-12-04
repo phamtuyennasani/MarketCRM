@@ -247,11 +247,13 @@ Luồng chính: **UI00→UI01→UI02→UI03**, sau đó lần lượt UI04–UI1
 
 ### UI13 — Quỹ, bàn giao và chuyển sổ
 
-- [ ] **UI13.01** Cash-sources, cash-sessions và cash-counts, `/shifts/{shift}/cash-count`, close-report; kiểm đủ save/submit/return/approve/close.
-- [ ] **UI13.02** Cash-handovers và line decisions release/receive/dispute/resolve; bảng người giữ tiền, nguồn và căn cứ đối chiếu.
-- [ ] **UI13.03** Cash-fund-movements create/show/confirm/cancel; receivable-cutovers prepare/show/freeze/activate và danh sách.
+- [x] **UI13.01** Cash-sources, cash-sessions và cash-counts, `/shifts/{shift}/cash-count`, close-report; kiểm đủ save/submit/return/approve/close.
+- [x] **UI13.02** Cash-handovers và line decisions release/receive/dispute/resolve; bảng người giữ tiền, nguồn và căn cứ đối chiếu.
+- [x] **UI13.03** Cash-fund-movements create/show/confirm/cancel; receivable-cutovers prepare/show/freeze/activate và danh sách.
 
 **Gate:** tiền dự kiến/thực đếm/chênh lệch không bị hoán vị; không tự xác nhận bàn giao từ việc đọc màn hình; giữ thứ tự và điều kiện đóng kho/quỹ/chuyển sổ.
+
+**Đầu ra UI13:** [Quỹ, bàn giao và chuyển sổ](docs/evidence/UI13-cash-handovers-cutover-20261204.md),45 test/1180 assertions và123 ảnh đạt local.
 
 ### UI14 — Công việc, tài khoản và xác thực
 
