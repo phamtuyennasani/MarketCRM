@@ -33,6 +33,7 @@ use App\Modules\Inventory\Actions\SubmitStockCount;
 use App\Modules\Notifications\Actions\RecoverNotificationOutbox;
 use App\Modules\Notifications\Actions\RegisterPushInstallation;
 use App\Modules\Notifications\Actions\SendPushDelivery;
+use App\Modules\Notifications\Events\OfficeNotificationReceived;
 use App\Modules\Notifications\Gateways\FcmHttpV1PushGateway;
 use App\Modules\Notifications\Gateways\PushAddress;
 use App\Modules\Notifications\Gateways\PushFailure;
@@ -44,6 +45,7 @@ use App\Modules\Purchasing\Actions\PostAdminDirectReceipt;
 use App\Modules\Receivables\Actions\PostOpeningReceivable;
 use App\Modules\Sales\Actions\PostSale;
 use App\Modules\Sales\Actions\PreviewSale;
+use App\Modules\Sales\Notifications\SaleNotifications;
 use App\Modules\Shifts\Actions\ActivateBusinessPeriod;
 use App\Modules\Shifts\Actions\CloseBusinessPeriod;
 use App\Modules\Shifts\Actions\CloseShift;
@@ -58,6 +60,7 @@ use Illuminate\Http\Client\Factory as HttpFactory;
 use Illuminate\Http\Client\Request as HttpRequest;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 use Tests\Support\Notifications\FrozenClock;
@@ -393,6 +396,7 @@ final class FirebasePushAndBroadcastTest extends TestCase
             ...$saleInput,
             'preview_token' => $salePreview['preview_token'],
         ]);
+        $saleId = $salePosted['document_id'];
         $checkoutReceiptId = $salePosted['receipt_id'];
         $this->assertNotNull($checkoutReceiptId);
 
@@ -411,9 +415,12 @@ final class FirebasePushAndBroadcastTest extends TestCase
         ]);
         $debtReceiptId = $collectPosted['receipt_id'];
 
-        $this->assertSame(2, NotificationEvent::query()->where('type', PaymentReceiptNotifications::POSTED)->count());
+        // 1 sale.posted (no duplicate checkout receipt toast!) + 1 payment-receipt.posted (standalone debt collection).
+        $this->assertSame(1, NotificationEvent::query()->where('type', SaleNotifications::POSTED)->count());
+        $this->assertSame(1, NotificationEvent::query()->where('type', PaymentReceiptNotifications::POSTED)->count());
 
-        // 3. Deliver all pending outbox events & pushes through FcmHttpV1PushGateway!
+        // 3. Deliver all pending outbox events & pushes through FcmHttpV1PushGateway + verify Reverb broadcast events!
+        Event::fake([OfficeNotificationReceived::class]);
         $sentRequests = [];
         Http::fake([
             'https://oauth2.googleapis.com/token' => Http::response(['access_token' => 'ya29.rcpt-token', 'expires_in' => 3600], 200),
@@ -426,9 +433,25 @@ final class FirebasePushAndBroadcastTest extends TestCase
 
         $counts = app(RecoverNotificationOutbox::class)->run();
         $this->assertSame(2, $counts['events']);
-        // 2 receipts x 2 Site A managers (leaderA + admin) = 4 FCM pushes!
+        // 2 events (1 sale + 1 debt receipt) x 2 Site A managers (leaderA + admin) = 4 FCM pushes & 4 Reverb broadcasts!
         $this->assertSame(4, $counts['deliveries']);
         $this->assertCount(4, $sentRequests);
+
+        Event::assertDispatched(OfficeNotificationReceived::class, 4);
+        Event::assertDispatched(OfficeNotificationReceived::class, function (OfficeNotificationReceived $e) use ($saleId): bool {
+            return $e->userId === $this->admin->id
+                && $e->broadcastAs() === 'office.notification.received'
+                && $e->broadcastOn()[0]->name === 'private-office.user.'.$this->admin->id
+                && ($e->payload['notification']['type'] ?? null) === SaleNotifications::POSTED
+                && ($e->payload['notification']['source']['route'] ?? null) === '/crm/sales/'.$saleId
+                && ($e->payload['unread_count'] ?? 0) >= 1;
+        });
+        Event::assertDispatched(OfficeNotificationReceived::class, function (OfficeNotificationReceived $e) use ($debtReceiptId): bool {
+            return $e->userId === $this->admin->id
+                && ($e->payload['notification']['type'] ?? null) === PaymentReceiptNotifications::POSTED
+                && ($e->payload['notification']['source']['route'] ?? null) === '/crm/payment-receipts/'.$debtReceiptId;
+        });
+        Event::assertNotDispatched(OfficeNotificationReceived::class, fn (OfficeNotificationReceived $e): bool => $e->userId === $leaderB->id || $e->userId === $staffA->id);
 
         $tokensSent = array_map(static fn (array $req): string => (string) $req['message']['token'], $sentRequests);
         $this->assertNotContains('fcm-token-staff-a', $tokensSent);
@@ -444,22 +467,31 @@ final class FirebasePushAndBroadcastTest extends TestCase
             $this->assertStringNotContainsString('60000', $json);
         }
 
-        // leaderA and admin see both payment receipt notifications in inbox with safe route; leaderB sees 0!
+        // leaderA and admin see 1 sales + 1 finance notification in inbox with safe routes; leaderB sees 0!
         $this->app['auth']->forgetGuards();
-        $leaderInbox = $this->getJson('/api/v1/notifications?category=finance', ['Authorization' => 'Bearer '.$leaderAToken])
+        $this->getJson('/api/v1/notifications?category=sales', ['Authorization' => 'Bearer '.$leaderAToken])
             ->assertOk()
-            ->assertJsonCount(2, 'data')
-            ->json('data');
-        $routes = array_column(array_column($leaderInbox, 'source'), 'route');
-        $this->assertEqualsCanonicalizing(['/crm/payment-receipts/'.$checkoutReceiptId, '/crm/payment-receipts/'.$debtReceiptId], $routes);
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.source.route', '/crm/sales/'.$saleId);
+
+        $this->app['auth']->forgetGuards();
+        $this->getJson('/api/v1/notifications?category=finance', ['Authorization' => 'Bearer '.$leaderAToken])
+            ->assertOk()
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.source.route', '/crm/payment-receipts/'.$debtReceiptId);
+
+        $this->app['auth']->forgetGuards();
+        $this->getJson('/api/v1/notifications?category=sales', ['Authorization' => 'Bearer '.$adminToken])
+            ->assertOk()
+            ->assertJsonCount(1, 'data');
 
         $this->app['auth']->forgetGuards();
         $this->getJson('/api/v1/notifications?category=finance', ['Authorization' => 'Bearer '.$adminToken])
             ->assertOk()
-            ->assertJsonCount(2, 'data');
+            ->assertJsonCount(1, 'data');
 
         $this->app['auth']->forgetGuards();
-        $this->getJson('/api/v1/notifications?category=finance', ['Authorization' => 'Bearer '.$leaderBToken])
+        $this->getJson('/api/v1/notifications', ['Authorization' => 'Bearer '.$leaderBToken])
             ->assertOk()
             ->assertJsonCount(0, 'data');
 
@@ -467,6 +499,61 @@ final class FirebasePushAndBroadcastTest extends TestCase
         $this->assertSame(4, NotificationDelivery::query()->where('status', 'PROVIDER_ACCEPTED')->count());
         $this->assertSame(0, Artisan::call('crm:reconcile-cash'));
         $this->assertSame(0, Artisan::call('crm:reconcile-receivables'));
+    }
+
+    public function test_office_reverb_realtime_config_and_private_channel_auth_enforce_user_isolation(): void
+    {
+        config([
+            'broadcasting.default' => 'reverb',
+            'broadcasting.connections.reverb.app_id' => '991234',
+            'broadcasting.connections.reverb.key' => 'reverb-public-app-key',
+            'broadcasting.connections.reverb.secret' => 'reverb-super-secret-value',
+            'broadcasting.connections.reverb.options.host' => '127.0.0.1',
+            'broadcasting.connections.reverb.options.port' => 8080,
+            'broadcasting.connections.reverb.options.scheme' => 'http',
+            'notifications.broadcast_realtime' => true,
+        ]);
+
+        // Unauthenticated requests are rejected with JSON 401.
+        $this->getJson('/api/office/v1/notifications/realtime-config')->assertUnauthorized();
+        $this->postJson('/api/office/v1/broadcasting/auth', [
+            'socket_id' => '12345.67890',
+            'channel_name' => 'private-office.user.'.$this->admin->id,
+        ])->assertUnauthorized();
+
+        // Admin reads realtime config (never leaks REVERB_APP_SECRET) and authenticates own private channel.
+        $this->actingAs($this->admin, 'web');
+        $cfgRes = $this->getJson('/api/office/v1/notifications/realtime-config')
+            ->assertOk()
+            ->assertJsonPath('data.enabled', true)
+            ->assertJsonPath('data.broadcaster', 'reverb')
+            ->assertJsonPath('data.key', 'reverb-public-app-key')
+            ->assertJsonPath('data.ws_host', '127.0.0.1')
+            ->assertJsonPath('data.ws_port', 8080)
+            ->assertJsonPath('data.auth_endpoint', '/api/office/v1/broadcasting/auth')
+            ->assertJsonPath('data.channel', 'office.user.'.$this->admin->id)
+            ->assertJsonPath('data.event', 'office.notification.received');
+        $this->assertStringNotContainsString('reverb-super-secret-value', $cfgRes->getContent() ?: '');
+
+        $authRes = $this->postJson('/api/office/v1/broadcasting/auth', [
+            'socket_id' => '12345.67890',
+            'channel_name' => 'private-office.user.'.$this->admin->id,
+        ])->assertOk();
+        $this->assertIsString($authRes->json('auth'));
+        $this->assertStringStartsWith('reverb-public-app-key:', (string) $authRes->json('auth'));
+
+        // Another user cannot subscribe to Admin's private channel (403 Forbidden).
+        $other = User::factory()->create(['username' => 'staff.ws.other', 'password' => 'StrongPass123!']);
+        $staffRole = Role::query()->where('code', 'staff')->firstOrFail();
+        $other->roles()->attach($staffRole->id);
+        $other->sites()->attach($this->siteA->id);
+
+        $this->app['auth']->forgetGuards();
+        $this->actingAs($other, 'web');
+        $this->postJson('/api/office/v1/broadcasting/auth', [
+            'socket_id' => '12345.67890',
+            'channel_name' => 'private-office.user.'.$this->admin->id,
+        ])->assertForbidden();
     }
 
     public function test_unregistered_fcm_response_auto_revokes_push_installation(): void

@@ -8,17 +8,28 @@ use App\Models\NotificationEvent;
 use App\Models\NotificationInbox;
 use App\Models\PushInstallation;
 use App\Models\User;
+use App\Modules\Notifications\Events\OfficeNotificationReceived;
 use App\Modules\Notifications\NotificationAccess;
+use App\Modules\Notifications\NotificationInboxService;
 use App\Modules\Notifications\NotificationPreferences;
 use App\Modules\Notifications\Sources\SourceRegistry;
 use App\Support\Clock\Clock;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
+use Throwable;
 
 final class DispatchNotificationEvent
 {
-    public function __construct(private Clock $clock, private SourceRegistry $sources, private NotificationAccess $access, private NotificationPreferences $preferences, private RegisterPushInstallation $registration) {}
+    public function __construct(
+        private Clock $clock,
+        private SourceRegistry $sources,
+        private NotificationAccess $access,
+        private NotificationPreferences $preferences,
+        private RegisterPushInstallation $registration,
+        private NotificationInboxService $inboxService,
+    ) {}
 
     public function dispatch(string $id): bool
     {
@@ -51,6 +62,8 @@ final class DispatchNotificationEvent
                 return false;
             }
             $actionable = $resolver->isActionable($event->source_ref);
+            /** @var list<array{inbox_id: string, user_id: string}> $createdInboxes */
+            $createdInboxes = [];
             foreach ($event->recipient_ids as $userId) {
                 $user = User::query()->find($userId);
                 if (! $user || ! $this->access->canView($user, $event->type, $event->source_ref, $event->site_ids)) {
@@ -64,6 +77,7 @@ final class DispatchNotificationEvent
                     $inbox = NotificationInbox::query()->create(['event_id' => $event->id, 'user_id' => $userId, 'recipient_sequence' => $sequence,
                         'category' => $event->category, 'source_ref' => $event->source_ref, 'created_at' => $this->clock->now(), 'resolved_at' => $actionable ? null : $this->clock->now()]);
                     DB::table('notification_cursors')->where('user_id', $userId)->update(['last_sequence' => $sequence]);
+                    $createdInboxes[] = ['inbox_id' => $inbox->id, 'user_id' => $user->id];
                 }
                 // Late recovery still creates inbox history after the push TTL.
                 if (! $resolver->isDeliverable($event->source_ref) || $event->expires_at <= $this->clock->now() || ! $this->access->hasActiveSite($user, $event->site_ids) || ! $this->preferences->enabled($user, $event->category)) {
@@ -84,6 +98,30 @@ final class DispatchNotificationEvent
                 }
             }
             $event->forceFill(['status' => 'DISPATCHED', 'lease_token' => null, 'lease_until' => null])->save();
+
+            if ($createdInboxes !== [] && (bool) config('notifications.broadcast_realtime', true)) {
+                $inboxService = $this->inboxService;
+                DB::afterCommit(static function () use ($createdInboxes, $inboxService): void {
+                    foreach ($createdInboxes as $item) {
+                        try {
+                            $user = User::query()->find($item['user_id']);
+                            $inbox = NotificationInbox::query()->with('event')->find($item['inbox_id']);
+                            if (! $user || ! $inbox) {
+                                continue;
+                            }
+                            $payload = $inboxService->presentForBroadcast($user, $inbox);
+                            if ($payload !== null) {
+                                event(new OfficeNotificationReceived($user->id, $payload));
+                            }
+                        } catch (Throwable $error) {
+                            Log::warning('notification.broadcast.failed', [
+                                'inbox_id' => $item['inbox_id'],
+                                'error_code' => class_basename($error),
+                            ]);
+                        }
+                    }
+                });
+            }
 
             return true;
         }, 3);

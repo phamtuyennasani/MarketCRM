@@ -123,6 +123,27 @@ final class NotificationInboxService
         }, 3);
     }
 
+    /**
+     * Present an inbox entry for private real-time broadcast after verifying current ACL.
+     *
+     * @return array{notification: array<string, mixed>, unread_count: int}|null
+     */
+    public function presentForBroadcast(User $user, NotificationInbox $inbox): ?array
+    {
+        $inbox->loadMissing('event');
+        if (! $this->access->inbox($user, $inbox)) {
+            return null;
+        }
+
+        return [
+            'notification' => [
+                ...$this->present($user, $inbox),
+                'type' => $inbox->event->type,
+            ],
+            'unread_count' => $this->unreadCount($user),
+        ];
+    }
+
     /** @return array<string, mixed> */
     private function present(User $user, NotificationInbox $inbox): array
     {

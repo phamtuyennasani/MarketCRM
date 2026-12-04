@@ -9,6 +9,8 @@ use App\Modules\Inventory\Notifications\StockCountNotifications;
 use App\Modules\Notifications\Sources\SourceRegistry;
 use App\Modules\Purchasing\Notifications\PurchasingNotifications;
 use App\Modules\Purchasing\Notifications\PurchasingSourceResolver;
+use App\Modules\Sales\Notifications\SaleNotifications;
+use App\Modules\Sales\Notifications\SaleSourceResolver;
 use App\Modules\Transfers\Notifications\TransferCompensationNotifications;
 use App\Modules\Transfers\Notifications\TransferCompensationSourceResolver;
 use App\Modules\Transfers\Notifications\TransferNotifications;
@@ -52,6 +54,7 @@ class AppServiceProvider extends ServiceProvider
         foreach ([StockCountNotifications::SUBMITTED, StockCountNotifications::APPROVED, StockCountNotifications::RETURNED, StockCountNotifications::CLOSED] as $type) {
             $sources->register($type, new InventoryNotificationSourceResolver($type, $this->app->make(Access::class)));
         }
+        $sources->register(SaleNotifications::POSTED, new SaleSourceResolver($this->app->make(Access::class)));
         foreach ([TransferNotifications::DISPATCHED, TransferNotifications::RECEIVED, TransferNotifications::DISCREPANCY] as $type) {
             $sources->register($type, new TransferSourceResolver($type, $this->app->make(Access::class)));
         }

@@ -230,9 +230,11 @@ Route::middleware(['auth:web', 'active'])->group(function (): void {
     Route::post('/reports/{kind}/exports', [ReportsController::class, 'exportOperational'])->whereIn('kind', ['dashboard', 'sales', 'stock', 'costs', 'waste', 'transfers'])->name('reports.exports.store');
     Route::get('/report-exports/{export}', [ReportsController::class, 'downloadOperational'])->whereUuid('export')->name('reports.exports.download');
 
-    // Notifications inbox, preferences, Admin broadcast announcements & FCM push health
+    // Notifications inbox, preferences, Admin broadcast announcements, FCM push & Reverb realtime WebSocket
+    Route::post('/broadcasting/auth', [NotificationsController::class, 'broadcastAuth'])->name('notifications.broadcasting.auth');
     Route::get('/notifications', [NotificationsController::class, 'index'])->name('notifications.index');
     Route::get('/notifications/unread-count', [NotificationsController::class, 'unreadCount'])->name('notifications.unread-count');
+    Route::get('/notifications/realtime-config', [NotificationsController::class, 'realtimeConfig'])->name('notifications.realtime-config');
     Route::put('/notifications/read-all', [NotificationsController::class, 'readAll'])->name('notifications.read-all');
     Route::get('/notifications/announcements', [NotificationsController::class, 'announcements'])->name('notifications.announcements.index');
     Route::post('/notifications/announcements', [NotificationsController::class, 'sendAnnouncement'])->name('notifications.announcements.store');

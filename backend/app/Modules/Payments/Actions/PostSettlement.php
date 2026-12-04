@@ -117,7 +117,6 @@ final class PostSettlement
         $snapshot->fill(['credit_entry_id' => $credit?->id, 'status' => 'POSTED'])->save();
         if ($receipt !== null) {
             $this->proof->receipt($receipt, 'POSTED', $actor);
-            $this->notifications->posted($receipt);
         }
         $final = $this->proof->settlement($snapshot, 'POSTED', $actor);
 

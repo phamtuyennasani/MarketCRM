@@ -17,6 +17,7 @@ use App\Modules\Payments\CheckoutResultLookup;
 use App\Modules\Payments\Contracts\CheckoutContextProvider;
 use App\Modules\Payments\Services\PrepareSettlement;
 use App\Modules\Sales\Data\SaleData;
+use App\Modules\Sales\Notifications\SaleNotifications;
 use App\Modules\Sales\Services\SaleAllocation;
 use App\Modules\Sales\Services\SalePreviewToken;
 use App\Support\Clock\Clock;
@@ -36,7 +37,7 @@ final class PostSale
     public function __construct(private CommandRunner $commands, private SaleAllocation $allocation, private SalePreviewToken $tokens,
         private PostStockEvent $stock, private AuditWriter $audit, private Clock $clock,
         private CheckoutContextProvider $payments, private PrepareSettlement $settlements, private PostSettlement $posting, private Access $access,
-        private CheckoutResultLookup $results) {}
+        private CheckoutResultLookup $results, private SaleNotifications $saleNotifications) {}
 
     /** @param array<string, mixed> $input
      * @return array<string, mixed>
@@ -94,6 +95,7 @@ final class PostSale
                     'shift_id' => $sale->shift_id, 'business_period_id' => $sale->business_period_id, 'posted_at' => $now->format('Y-m-d\TH:i:s.u\Z'), 'stock_event_id' => $event->id,
                     ...($snapshot === null ? [] : $this->posting->finishCheckout($actor, $snapshot))];
                 $this->audit->record($context, 'sales.posted', after: $result, documentId: $sale->id);
+                $this->saleNotifications->posted($sale);
 
                 return $result;
             }, fn (array $result) => $this->authorizeResult($actor, $context, $result, $data->amountTendered !== null));

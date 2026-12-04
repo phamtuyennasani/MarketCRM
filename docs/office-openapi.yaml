@@ -253,6 +253,43 @@ paths:
           $ref: '#/components/responses/ServerError'
         409:
           $ref: '#/components/responses/Conflict'
+  /broadcasting/auth:
+    post:
+      operationId: officeNotificationsBroadcastingAuth
+      summary: 'Xác thực đăng ký kênh private WebSocket Laravel Reverb (private-office.user.{userId}) bằng Sanctum SPA Cookie + CSRF'
+      tags:
+        - Notifications
+      x-laravel-route-name: office.v1.notifications.broadcasting.auth
+      x-laravel-middleware:
+        - web
+        - 'auth:web'
+        - active
+      parameters:
+        -
+          $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        200:
+          description: 'Thành công'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericJsonResponse'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        422:
+          $ref: '#/components/responses/ValidationError'
+        500:
+          $ref: '#/components/responses/ServerError'
+        409:
+          $ref: '#/components/responses/Conflict'
   /business-periods:
     get:
       operationId: officePeriodsIndex
@@ -2339,7 +2376,7 @@ paths:
   /notifications/push/status:
     get:
       operationId: officeNotificationsPushStatus
-      summary: 'Admin kiểm tra trạng thái cấu hình Firebase FCM HTTP v1 và hàng đợi outbox (không lộ secret)'
+      summary: 'Admin kiểm tra trạng thái cấu hình Firebase FCM HTTP v1, Laravel Reverb và hàng đợi outbox (không lộ secret)'
       tags:
         - Notifications
       x-laravel-route-name: office.v1.notifications.push.status
@@ -2403,6 +2440,39 @@ paths:
           $ref: '#/components/responses/ServerError'
         409:
           $ref: '#/components/responses/Conflict'
+  /notifications/realtime-config:
+    get:
+      operationId: officeNotificationsRealtimeConfig
+      summary: 'Lấy cấu hình kết nối Laravel Echo/Reverb và tên kênh private của user hiện tại (không lộ REVERB_APP_SECRET)'
+      tags:
+        - Notifications
+      x-laravel-route-name: office.v1.notifications.realtime-config
+      x-laravel-middleware:
+        - web
+        - 'auth:web'
+        - active
+      parameters:
+        -
+          $ref: '#/components/parameters/OptionalSiteId'
+        -
+          $ref: '#/components/parameters/Page'
+        -
+          $ref: '#/components/parameters/PerPage'
+      responses:
+        200:
+          description: 'Thành công'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GenericJsonResponse'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        422:
+          $ref: '#/components/responses/ValidationError'
+        500:
+          $ref: '#/components/responses/ServerError'
   /notifications/unread-count:
     get:
       operationId: officeNotificationsUnreadCount

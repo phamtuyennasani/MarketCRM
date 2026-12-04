@@ -12,6 +12,7 @@
         "php": "~8.4.0",
         "brick/math": "^0.14",
         "laravel/framework": "^13.17",
+        "laravel/reverb": "^1.14",
         "laravel/sanctum": "^4.0",
         "laravel/tinker": "^3.0"
     },

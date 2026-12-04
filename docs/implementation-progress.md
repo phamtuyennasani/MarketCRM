@@ -1,5 +1,22 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Mốc 8 backend: thông báo real-time CRM Web qua Laravel Reverb (`WebSocket` + Toast) & sự kiện `sale.posted` — 05/12/2026
+
+- **Cài đặt & cấu hình Laravel Reverb (WebSocket chính chủ Laravel):**
+  - Cài `laravel/reverb` (`^1.14`, `v1.14.0`) vào `backend/composer.json` / `composer.lock`, cấu hình [config/reverb.php](../backend/config/reverb.php), [config/broadcasting.php](../backend/config/broadcasting.php) (`default: BROADCAST_CONNECTION`, hỗ trợ `reverb`, `log`, `null`), đăng ký `channels: routes/channels.php` trong [bootstrap/app.php](../backend/bootstrap/app.php), và cập nhật [backend/.env.example](../backend/.env.example) với bộ biến `BROADCAST_CONNECTION`, `NOTIFICATIONS_BROADCAST_REALTIME`, `REVERB_*`.
+  - Tạo kênh private [routes/channels.php](../backend/routes/channels.php) (`office.user.{userId}`, ràng buộc guard `web`, kiểm tra `is_active` trực tiếp dưới DB, khớp đúng chủ tài khoản và quyền `NotificationAccess::authorize`), chặn tuyệt đối đăng ký chéo giữa các user (`403`).
+- **Phát sóng real-time sau commit (`OfficeNotificationReceived`) & sự kiện bán hàng (`sale.posted`):**
+  - Tạo event [OfficeNotificationReceived.php](../backend/app/Modules/Notifications/Events/OfficeNotificationReceived.php) (`ShouldBroadcastNow`, kênh `PrivateChannel('office.user.'.$userId)`, tên sự kiện `office.notification.received`) và `NotificationInboxService::presentForBroadcast()` tái kiểm tra current ACL, chỉ gửi payload `notification` (đã làm sạch, không lộ tên khách/số tiền/giá vốn) + `unread_count`.
+  - Gắn phát sóng an toàn trong `DB::afterCommit(...)` tại [DispatchNotificationEvent.php](../backend/app/Modules/Notifications/Actions/DispatchNotificationEvent.php) (bọc `try/catch` + `Log::warning`, lỗi Reverb không làm hỏng ghi sổ inbox hay gửi FCM).
+  - Tạo [SaleNotifications.php](../backend/app/Modules/Sales/Notifications/SaleNotifications.php) + [SaleSourceResolver.php](../backend/app/Modules/Sales/Notifications/SaleSourceResolver.php) (`sale.posted`, danh mục `sales`, route `/crm/sales/{id}`), gắn vào [PostSale.php](../backend/app/Modules/Sales/Actions/PostSale.php) và bỏ phát trùng `payment-receipt.posted` trong `PostSettlement::finishCheckout()` (giữ nguyên ở `finishCollection()` cho phiếu thu nợ riêng) — đảm bảo 1 đơn bán (kể cả bán chịu 100%) = 1 toast, 1 phiếu thu nợ = 1 toast, không double-toast.
+- **Mở 2 endpoint Office SPA & đồng bộ OpenAPI / tài liệu:**
+  - Bổ sung `POST /api/office/v1/broadcasting/auth` (trả chữ ký Pusher/Reverb `auth`, trả `503` nếu broadcaster chưa bật, `401`/`403` JSON nếu chưa đăng nhập hoặc khác chủ kênh) và `GET /api/office/v1/notifications/realtime-config` (không lộ `REVERB_APP_SECRET`, `Cache-Control: private, no-store`), đồng thời bổ sung `realtime_enabled`/`realtime_broadcaster`/`reverb_configured` cho `GET /api/office/v1/notifications/push/status`.
+  - Đồng bộ [docs/openapi.yaml](openapi.yaml) (thêm danh mục `sales`, 210/210 route), [docs/office-openapi.yaml](office-openapi.yaml) (**179/179** route) và hướng dẫn tích hợp Laravel Echo/Reverb tại [docs/api-handoff.md](api-handoff.md).
+- **Kiểm chứng thực chạy:**
+  - Pint **đạt**, PHPStan level 7 **0 lỗi**, `scripts/check-openapi.php` **PASS** (`mobile_v1` 210/210 + `office_v1` 179/179), `php artisan reverb:start --help` khởi động bình thường.
+  - Toàn bộ **38/38** test trong `tests/Feature/Core/Notifications/` **đạt (511 assertions)**: `FirebasePushAndBroadcastTest` (**5/5, 140 assertions** gồm `sale.posted`, `payment-receipt.posted`, `OfficeNotificationReceived`, `realtime-config`, xác thực kênh private + cách ly chéo user) và 4 bộ hồi quy `InboxApiTest` + `InstallationTest` + `OutboxTest` + `RealStockSourceLifecycleTest` (**33/33, 371 assertions**).
+  - Không thay đổi schema hay dữ liệu `marketcrm_dev` (giữ nguyên 33 migration / 122 bảng và bộ backup SQL đã kiểm chứng `marketcrm_dev-20261204T165905Z.sql`).
+
 ## Mốc 7 backend: Firebase Cloud Messaging (FCM HTTP v1), thông báo phiếu thu quản lý sạp & thông báo tổng Admin — 04/12/2026
 
 - **Firebase Cloud Messaging HTTP v1 (`FcmHttpV1PushGateway`):**

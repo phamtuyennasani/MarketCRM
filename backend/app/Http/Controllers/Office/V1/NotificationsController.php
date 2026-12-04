@@ -11,6 +11,7 @@ use App\Modules\Identity\Access;
 use App\Modules\Notifications\Actions\RecoverNotificationOutbox;
 use App\Modules\Notifications\Actions\SendAdminAnnouncement;
 use App\Modules\Notifications\Gateways\FcmHttpV1PushGateway;
+use App\Modules\Notifications\NotificationAccess;
 use App\Modules\Notifications\NotificationInboxService;
 use App\Modules\Notifications\NotificationPreferences;
 use App\Modules\Notifications\Queries\AnnouncementQuery;
@@ -20,12 +21,15 @@ use App\Support\Http\IdempotencyKey;
 use App\Support\Http\PageParameters;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Broadcast;
+use Symfony\Component\HttpFoundation\Response;
 
 final class NotificationsController extends Controller
 {
     public function __construct(
         private OfficeSiteScope $scope,
         private Access $access,
+        private NotificationAccess $notificationAccess,
         private NotificationInboxService $inbox,
         private NotificationPreferences $preferences,
         private AnnouncementQuery $announcements,
@@ -96,13 +100,74 @@ final class NotificationsController extends Controller
         return response()->json(['data' => $this->announcements->show($this->scope->actor($request), $announcement)]);
     }
 
+    public function broadcastAuth(Request $request): Response
+    {
+        $connection = (string) config('broadcasting.default', 'null');
+        if ($connection === 'null' || $connection === 'log') {
+            abort(503, 'Kênh thông báo thời gian thực chưa được bật.');
+        }
+
+        if (! Broadcast::getChannels()->has('office.user.{userId}')) {
+            require base_path('routes/channels.php');
+        }
+
+        $result = Broadcast::auth($request);
+        if ($result instanceof Response) {
+            return $result;
+        }
+
+        return response()->json($result);
+    }
+
+    public function realtimeConfig(Request $request): JsonResponse
+    {
+        $actor = $this->scope->actor($request);
+        $this->notificationAccess->authorize($actor);
+        $connection = (string) config('broadcasting.default', 'null');
+        $reverbKey = config('broadcasting.connections.reverb.key');
+        $reverbSecret = config('broadcasting.connections.reverb.secret');
+        $reverbAppId = config('broadcasting.connections.reverb.app_id');
+        $reverbHost = (string) config('broadcasting.connections.reverb.options.host', '127.0.0.1');
+        $reverbPort = (int) config('broadcasting.connections.reverb.options.port', 8080);
+        $reverbScheme = (string) config('broadcasting.connections.reverb.options.scheme', 'http');
+        $reverbReady = is_string($reverbKey) && $reverbKey !== ''
+            && is_string($reverbSecret) && $reverbSecret !== ''
+            && is_string($reverbAppId) && $reverbAppId !== '';
+        $enabled = (bool) config('notifications.broadcast_realtime', true) && $connection === 'reverb' && $reverbReady;
+
+        return response()->json([
+            'data' => [
+                'enabled' => $enabled,
+                'broadcaster' => $connection,
+                'key' => $enabled ? $reverbKey : null,
+                'ws_host' => $enabled ? $reverbHost : null,
+                'ws_port' => $enabled ? $reverbPort : null,
+                'ws_scheme' => $enabled ? $reverbScheme : null,
+                'force_tls' => $enabled && $reverbScheme === 'https',
+                'auth_endpoint' => '/api/office/v1/broadcasting/auth',
+                'channel' => 'office.user.'.$actor->id,
+                'event' => 'office.notification.received',
+            ],
+        ])->header('Cache-Control', 'private, no-store');
+    }
+
     public function pushStatus(Request $request, FcmHttpV1PushGateway $fcm): JsonResponse
     {
         $this->access->authorize($this->scope->actor($request), 'identity.manage');
+        $connection = (string) config('broadcasting.default', 'null');
+        $reverbConfigured = is_string(config('broadcasting.connections.reverb.key'))
+            && config('broadcasting.connections.reverb.key') !== ''
+            && is_string(config('broadcasting.connections.reverb.secret'))
+            && config('broadcasting.connections.reverb.secret') !== ''
+            && is_string(config('broadcasting.connections.reverb.app_id'))
+            && config('broadcasting.connections.reverb.app_id') !== '';
 
         return response()->json([
             'data' => [
                 ...$fcm->status(),
+                'realtime_enabled' => (bool) config('notifications.broadcast_realtime', true) && $connection === 'reverb' && $reverbConfigured,
+                'realtime_broadcaster' => $connection,
+                'reverb_configured' => $reverbConfigured,
                 'pending_events' => NotificationEvent::query()->whereIn('status', ['PENDING', 'PROCESSING'])->count(),
                 'pending_deliveries' => NotificationDelivery::query()->whereIn('status', ['PENDING', 'RETRY', 'SENDING'])->count(),
                 'configuration_error_deliveries' => NotificationDelivery::query()->where('status', 'CONFIGURATION_ERROR')->count(),
