@@ -1,5 +1,11 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## UI-AUTH05 — checkbox và hiệu ứng giao diện — 05/12/2026
+
+Theo [bằng chứng](evidence/UI-AUTH-motion-20261205.md), checkbox mới dùng chung có bo góc, tick động, vùng bấm44px, focus bàn phím và màu sáng/tối; forced colors trả về input native. Thêm hiệu ứng vào trang, ảnh/tiêu đề/form theo nhịp, hover/nhấn nút và Vue Transition khi chuyển màn. Layout Inertia được giữ để ảnh không chạy lại mỗi lần điều hướng; không key theo URL hoặc lỗi validation, hỗ trợ `prefers-reduced-motion` tắt chuyển động.
+
+`npm run check` (typecheck + production build) và diff check đạt. Chrome thực kiểm chọn/bỏ chọn bằng chuột/Space, Tab, sáng/tối, điều hướng login/forgot và focus tiêu đề; xem iPad1024×768/điện thoại375×667, mô phỏng reduced motion và forced colors đạt. Không đổi Laravel/API/dependency hoặc database nguồn, không backup/dọn SQL; giữ B210/278,RW13/46,Flutter0/68,ALIGN8/8. Mốc này bổ sung UI-AUTH05 vào bốn mục auth trước; không tính lại34 test backend của mốc UI-AUTH01–04 thành kết quả mới.
+
 ## UI-AUTH — đăng nhập và khôi phục mật khẩu Laravel Inertia Vue — 05/12/2026
 
 Hoàn thành **UI-AUTH01–04** theo [biên bản](evidence/UI-AUTH-inertia-vue-20261205.md) và [34 kết quả test](evidence/UI-AUTH-inertia-vue-20261205-results.json). Dựng frontend mới trong `backend/` bằng Inertia3/Vue3/Vite/TypeScript; làm lại login theo màn iPad trên Stitch: ảnh chợ bên trái, form bên phải, theme sáng/tối và một cột trên điện thoại. Quên/đặt lại mật khẩu dùng chung layout; trang sau login chỉ xác nhận phiên, các module quản lý còn chờ.

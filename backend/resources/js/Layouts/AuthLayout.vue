@@ -1,6 +1,19 @@
 <script setup lang="ts">
 import { PhStorefront, PhShieldCheck } from '@phosphor-icons/vue';
+import { usePage } from '@inertiajs/vue3';
+import { watch } from 'vue';
 import ThemeSelect from '../Components/ThemeSelect.vue';
+
+const page = usePage();
+let focusAfterNavigation = false;
+watch(() => page.component, () => { focusAfterNavigation = true; });
+function focusPageHeading(element: Element) {
+    if (!focusAfterNavigation) return;
+    focusAfterNavigation = false;
+    const heading = element.querySelector<HTMLElement>('h1');
+    heading?.setAttribute('tabindex', '-1');
+    heading?.focus({ preventScroll: true });
+}
 </script>
 
 <template>
@@ -25,7 +38,11 @@ import ThemeSelect from '../Components/ThemeSelect.vue';
                 <div class="brand brand--mobile"><span class="brand__mark"><PhStorefront :size="23" weight="bold" aria-hidden="true" /></span><strong>Chợ Đầu Mối CRM</strong></div>
                 <ThemeSelect />
             </header>
-            <main id="main-content" class="auth-content"><slot /></main>
+            <main id="main-content" class="auth-content">
+                <Transition name="auth-page" mode="out-in" appear @after-enter="focusPageHeading">
+                    <div :key="page.component" class="auth-page"><slot /></div>
+                </Transition>
+            </main>
             <footer class="auth-footer"><PhShieldCheck :size="16" aria-hidden="true" /> Cổng quản trị dành cho tài khoản được cấp quyền</footer>
         </div>
     </div>
