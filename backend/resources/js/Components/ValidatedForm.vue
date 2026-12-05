@@ -8,6 +8,7 @@ const emit = defineEmits<{
     invalid: [errors: Record<string, string>];
 }>();
 const notice = ref<{ message: string; sequence: number } | null>(null);
+const clientValidation = ref(false);
 let sequence = 0;
 let invalidField: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | undefined;
 
@@ -30,6 +31,7 @@ function validationMessage(field: HTMLInputElement | HTMLSelectElement | HTMLTex
 
 async function submit(event: SubmitEvent) {
     const element = event.currentTarget as HTMLFormElement;
+    clientValidation.value = false;
     emit('validating');
     const errors: Record<string, string> = {};
     let firstInvalid: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | undefined;
@@ -46,6 +48,7 @@ async function submit(event: SubmitEvent) {
         return;
     }
     emit('invalid', errors);
+    clientValidation.value = true;
     invalidField = firstInvalid;
     notice.value = { message: validationMessage(firstInvalid), sequence: ++sequence };
     await nextTick();
@@ -54,7 +57,7 @@ async function submit(event: SubmitEvent) {
 </script>
 
 <template>
-    <form novalidate @submit.prevent="submit" @input="notice = null">
+    <form novalidate :data-client-validation="clientValidation || undefined" @submit.prevent="submit" @input="notice = null">
         <slot />
         <Teleport to="body">
             <div class="toast-region" role="alert" aria-atomic="true">

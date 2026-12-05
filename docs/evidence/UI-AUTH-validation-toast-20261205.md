@@ -19,3 +19,9 @@ Working diff từ `f5f3f3dc96200660024aec7a6b45cd9caf412df9`. Người dùng yê
 Không gửi form với credential hợp lệ hoặc email thật; không thao tác reset mật khẩu hoặc gửi SMTP. Chưa chạy browser reset form, ca gửi hợp lệ qua mạng hay backend regression trong mốc Vue/CSS này; kết quả backend auth34/619 của mốc trước là lịch sử riêng. Không thêm test tự động chỉ để chụp lại cấu trúc triển khai.
 
 Không đổi Laravel/controller/API/dependency/schema/dữ liệu nguồn. Preview dùng file session/array cache. Database không thay đổi, không backup hoặc dọn SQL. Giữ baseline B/RW/Flutter/ALIGN.
+
+## Sửa thông báo trùng
+
+Working diff tiếp từ `bb96410baa544088e4549c53d72b35a6ee71269f`. Bản trước hiện đồng thời toast và chữ lỗi client tại ô; sửa `ValidatedForm.vue` đánh dấu `data-client-validation` khi input sai và xóa cờ trước submit hợp lệ. CSS chỉ ẩn trực quan `.field-error` trong trạng thái client, giữ nội dung/ID cho `aria-describedby`, viền lỗi và focus. Link trong lỗi client được `display:none` để tránh điểm Tab vô hình ở reset email. Lỗi backend sau submit hợp lệ vẫn theo cách hiển thị cũ, không bị ẩn bởi cờ client.
+
+`npm run check` đạt; sau bổ sung CSS ẩn link, `npm run build` và `git diff --check` đạt. Review độc lập chỉ ra link focus ẩn và đã xử lý. Chrome native, hard reload local8765 rồi submit login rỗng: quan sát đúng một toast “Vui lòng nhập tên đăng nhập.”, không còn chữ lỗi bên dưới username/password; password vẫn có viền lỗi và username nhận focus. Nội dung lỗi vẫn có trong accessibility tree theo chủ đích; chưa chạy screen reader thật, backend regression hoặc gửi form hợp lệ qua mạng trong đợt sửa nhỏ này. Không đổi database, không backup/dọn SQL.
