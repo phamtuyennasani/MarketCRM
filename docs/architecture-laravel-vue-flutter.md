@@ -1,6 +1,6 @@
 # Kiến trúc đích: Laravel backend, Vue.js CRM, Flutter mobile
 
-Quyết định ngày 04/12/2026 của người dùng: **Backend Laravel · CRM Vue.js · App mobile Flutter**. Backend hiện có Office REST API với session cookie/CSRF, ràng buộc sạp độc lập, tác nghiệp Admin và trả hàng cấn nợ trước; giao diện legacy đã được thu hồi. Chưa dựng ứng dụng Vue hoặc Flutter; kết quả backend, nghiệm thu giao diện và thử thiết bị là ba phạm vi riêng. Theo dõi đợt đối chiếu hiện hành tại checklist `ALIGN` trong [plan kỹ thuật](../PLAN_KY_THUAT_CRM_FLUTTER.md).
+Quyết định ngày 04/12/2026 của người dùng: **Backend Laravel · CRM Vue.js · App mobile Flutter**. Ngày **05/12/2026**, người dùng chọn **Laravel Inertia + Vue** và giao dựng trước màn đăng nhập, quên mật khẩu. Lát cắt xác thực dùng Inertia 3, Vue 3, Vite/TypeScript và CSS xanh trầm riêng theo Stitch; các màn nghiệp vụ CRM và client Flutter chưa triển khai. Backend giữ Office REST API, ràng buộc sạp độc lập, tác nghiệp Admin và trả hàng cấn nợ trước; UI legacy đã được thu hồi. Kết quả backend, nghiệm thu giao diện và thử thiết bị là ba phạm vi riêng. Theo dõi backend tại checklist `ALIGN`, frontend xác thực tại `UI-AUTH` trong [plan kỹ thuật](../PLAN_KY_THUAT_CRM_FLUTTER.md).
 
 ## Phân chia trách nhiệm đã chốt
 
@@ -20,16 +20,17 @@ flowchart LR
 
 Giữ CRM là hệ thống quản lý, mặc định xem tổng trong quyền và lọc theo sạp tại trang. Không có POS, bộ chọn sạp thao tác hoặc kỳ/ca/chế độ trên header. Admin vẫn nhập kho trực tiếp/điều chỉnh tồn có chứng từ; nhân viên một sạp. Danh mục chung, tồn/lô/FIFO riêng từng sạp; không có điều chuyển giữa sạp theo [phạm vi sạp độc lập](crm-independent-sites.md).
 
-## Quyết định tích hợp đã chốt (cập nhật 04/12/2026)
+## Quyết định tích hợp đã chốt (cập nhật 05/12/2026)
 
-Người dùng đã chốt triển khai **hoàn thiện backend trước, xóa toàn bộ giao diện cũ** với mô hình tích hợp sau:
+Quyết định **hoàn thiện backend trước, xóa toàn bộ giao diện cũ** ngày 04/12 được giữ làm mốc lịch sử. Yêu cầu mới ngày 05/12 bắt đầu frontend xác thực bằng Laravel Inertia + Vue:
 
-- **Tích hợp CRM Vue ↔ Laravel:** **REST JSON API thuần cho Vue SPA** dưới tiền tố `/api/office/v1/*`, tách biệt hoàn toàn với `/api/v1/*` của Flutter (`auth.device`).
-- **Xác thực CRM Vue:** **Sanctum SPA Cookie + CSRF** (dùng session trình duyệt chuẩn, đăng nhập bằng `username` + mật khẩu; tự động thu hồi qua `sessions` khi đổi quyền/sạp/khóa tài khoản; không cấp hoặc yêu cầu `AuthDevice` cho web Admin).
-- **Thu hồi giao diện cũ:** đã xóa toàn bộ `app/Livewire/`, `resources/views|css|js/`, `routes/*-crm.php`, `routes/settings.php`, `app/Support/Crm/`, `app/Actions/Fortify/`, `tests/Browser/`, test UI cũ, script Dusk và gỡ các gói `livewire/livewire`, `livewire/flux`, `livewire/blaze`, `laravel/chisel`, `laravel/fortify`, `laravel/dusk` cùng `backend/package.json` để đưa `backend/` về lõi Laravel API + Domain sạch trước khi hoàn thiện nghiệp vụ mới và dựng Vue SPA ở bước sau.
-- **Chưa chốt ở phía frontend Vue:** phiên bản Vue, UI kit, state/router và cấu trúc thư mục/deploy của ứng dụng Vue SPA — sẽ chốt khi hoàn tất backend.
+- **Tích hợp CRM Vue ↔ Laravel:** **Inertia 3 + Vue 3** trong `backend/`, Laravel sở hữu web route/controller và props, Vite build TypeScript/Vue. Root Blade mới chỉ nạp Inertia, không khôi phục UI legacy. CSS riêng theo thiết kế Stitch xanh trầm, chưa dùng UI kit; chưa cần Vue Router hoặc Pinia riêng cho lát cắt xác thực.
+- **Xác thực CRM Vue:** session guard **`web` + CSRF**, đăng nhập bằng `username` + mật khẩu; khôi phục mật khẩu qua email/token của Laravel. Giữ kiểm active/2FA và thu hồi phiên khi đổi mật khẩu/quyền/sạp/khóa tài khoản; không cấp hoặc yêu cầu `AuthDevice` cho web. Luồng Inertia có validation và flash riêng, không đổi JSON contract của Office API.
+- **API hiện có:** giữ `/api/office/v1/*` (**177 operation**, Sanctum cookie/CSRF) và `/api/v1/*` (**210 operation**, PAT/`auth.device` cho Flutter). Triển khai auth UI không thêm lệnh nghiệp vụ, không nới quyền hoặc thay contract hai kênh.
+- **Thu hồi giao diện cũ:** tại mốc 04/12 đã xóa `app/Livewire/`, `resources/views|css|js/`, `routes/*-crm.php`, `routes/settings.php`, `app/Support/Crm/`, `app/Actions/Fortify/`, `tests/Browser/`, test UI cũ, script Dusk và gỡ các gói `livewire/livewire`, `livewire/flux`, `livewire/blaze`, `laravel/chisel`, `laravel/fortify`, `laravel/dusk` cùng package frontend cũ. Lát cắt auth ngày 05/12 tạo lại resources/package cho Inertia mới; không tái sử dụng UI hoặc writer legacy.
+- **Phạm vi triển khai hiện tại:** foundation và đăng nhập/quên mật khẩu/đặt lại mật khẩu; trang sau đăng nhập chỉ xác nhận phiên, chưa phải dashboard nghiệp vụ. Các module quản lý, deployment production và nghiệm thu toàn CRM còn chờ; kết quả build/test/browser được ghi riêng trong tiến độ và bằng chứng.
 
-Hướng sáng, tinh gọn, xanh trầm và mẫu/tokens cũ vẫn là tham khảo khi bước sang thiết kế giao diện Vue sau khi xong backend.
+Hướng sáng, tinh gọn, xanh trầm theo Stitch được áp dụng cho auth mới; mẫu/tokens cũ chỉ là tham khảo, không phải source frontend được phục hồi.
 
 ## Trả hàng và hoàn tiền: cấn nợ trước
 
@@ -43,14 +44,14 @@ Laravel đã có preview và ghi sổ `DEBT_FIRST`, khóa tài khoản/version/i
 
 | Giai đoạn | Đầu ra cần có trước giai đoạn kế |
 |---|---|
-| VUE-01 Đối chiếu phạm vi và kiến trúc | REST JSON cho Vue SPA và Sanctum cookie/CSRF đã chốt; tiếp tục mapping URL/quyền/contract, chọn cấu trúc frontend/deploy và xác nhận các phần còn áp dụng |
+| VUE-01 Đối chiếu phạm vi và kiến trúc | Inertia 3 + Vue 3/Vite/TypeScript đã được chọn ngày 05/12 cho frontend mới; auth dùng session/CSRF. Giữ Office REST và mobile API, tiếp tục mapping URL/quyền/contract và deployment trước từng module |
 | VUE-02 Hợp đồng Laravel cho CRM | Office/Field API đã có query/command, decimal/version/error/unknown, assets/export/upload và cấn nợ trước; kiểm chứng phạm vi hiện hành theo checklist ALIGN trước nối màn |
 | VUE-03 Thiết kế Vue và foundation | Review lại shell/navigation, table/form/record/report, light/dark/responsive, trạng thái tải/rỗng/lỗi/validation/pending/stale; auth/session và các màn mẫu có dữ liệu thử. Chưa tái dùng acceptance Livewire làm bằng chứng Vue |
 | VUE-04 Pilot nghiệp vụ đã chốt | Tồn gộp sản phẩm/sạp, nhân viên một sạp, nhập Admin/giá, điều chỉnh lịch sử; Laravel kiểm nguồn/quyền/lượng. Trả/hoàn cần contract mới và bằng chứng server/API + màn lịch sử CRM trước nghiệm thu riêng Flutter |
 | VUE-05 Chuyển module và nghiệm thu | Danh mục/quản lý/tra cứu/báo cáo, gồm lịch sử trả/cấn nợ/hoàn; component/API/browser/integration/accessibility/build và hồi quy phù hợp. Giữ dữ liệu/quyền/số liệu, lịch sử transfer chỉ đọc theo phương án riêng |
 | VUE-06 Rollout và chuyển tiếp | Giao diện/dependency legacy đã gỡ ở backend; chốt deployment Vue, URL liên kết chứng từ/private asset, fallback/rollback không reset database và kiểm không khôi phục writer cũ |
 
-Đây là kế hoạch chuyển tiếp giao diện. Backend có implementation cho các hợp đồng trên; không suy ra các giai đoạn Vue đã nghiệm thu hoặc tự bắt đầu cài Vue từ việc đồng bộ plan.
+Đây là kế hoạch chuyển tiếp giao diện. Backend có implementation cho các hợp đồng trên; yêu cầu ngày 05/12 chỉ giao triển khai lát cắt xác thực. Kiểm chứng `UI-AUTH` không đóng toàn bộ VUE-01–VUE-06 hoặc cho phép tự triển khai các module còn lại.
 
 ## Baseline và bằng chứng
 

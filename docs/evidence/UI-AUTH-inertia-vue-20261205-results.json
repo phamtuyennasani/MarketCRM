@@ -1,0 +1,233 @@
+{
+  "scope": "UI-AUTH Laravel Inertia Vue web authentication and Office/mobile regression",
+  "base_revision": "94c20d0794d64aec9ba7cc8125b358fc39889b00",
+  "working_diff": true,
+  "date": "2026-12-05",
+  "environment": {
+    "php": "8.4.27",
+    "mysql": "9.6.0",
+    "native_foreign_keys": true,
+    "schema_profile": "full",
+    "database_kind": "isolated test slot; source database unchanged"
+  },
+  "junit_sha256": "3983d313938a197cd66a3b714e4ad4f2b766d5fbd87d439f49292dc0c86556c0",
+  "summary": {
+    "tests": "34",
+    "assertions": "619",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "time": "39.272044"
+  },
+  "suites": [
+    {
+      "name": "Tests\\Feature\\Core\\Web\\InertiaAuthenticationTest",
+      "summary": {
+        "tests": "10",
+        "assertions": "207",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "time": "22.750836"
+      },
+      "cases": [
+        {
+          "name": "test_guests_receive_auth_pages_and_html_redirects_while_office_api_stays_json",
+          "assertions": "37",
+          "time": "20.065120"
+        },
+        {
+          "name": "test_login_normalizes_username_uses_web_session_and_logout_clears_it",
+          "assertions": "32",
+          "time": "0.138408"
+        },
+        {
+          "name": "test_invalid_locked_and_two_factor_logins_share_the_generic_error",
+          "assertions": "34",
+          "time": "0.155360"
+        },
+        {
+          "name": "test_web_login_throttles_canonical_username_variants",
+          "assertions": "17",
+          "time": "0.042309"
+        },
+        {
+          "name": "test_web_auth_posts_reject_missing_csrf_tokens_with_real_middleware",
+          "assertions": "20",
+          "time": "0.029739"
+        },
+        {
+          "name": "test_forgot_password_sends_real_broker_notification_and_hides_account_existence",
+          "assertions": "23",
+          "time": "0.899492"
+        },
+        {
+          "name": "test_forgot_password_validates_email_and_throttles_bulk_requests",
+          "assertions": "13",
+          "time": "0.861578"
+        },
+        {
+          "name": "test_mail_failure_keeps_the_same_neutral_response_and_does_not_log_private_details",
+          "assertions": "7",
+          "time": "0.039588"
+        },
+        {
+          "name": "test_password_reset_changes_password_consumes_token_and_revokes_old_access_without_login",
+          "assertions": "14",
+          "time": "0.058447"
+        },
+        {
+          "name": "test_reset_rejects_expired_tokens_locked_accounts_and_mismatched_passwords",
+          "assertions": "10",
+          "time": "0.460794"
+        }
+      ]
+    },
+    {
+      "name": "Tests\\Feature\\Core\\Office\\OfficeSpaApiTest",
+      "summary": {
+        "tests": "7",
+        "assertions": "309",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "time": "11.786286"
+      },
+      "cases": [
+        {
+          "name": "test_sanctum_spa_cookie_auth_password_rotation_deactivation_and_channel_isolation",
+          "assertions": "37",
+          "time": "0.752490"
+        },
+        {
+          "name": "test_single_site_staff_cannot_access_admin_office_endpoints",
+          "assertions": "6",
+          "time": "0.234550"
+        },
+        {
+          "name": "test_office_spa_end_to_end_identity_catalog_inventory_purchasing_and_reports",
+          "assertions": "81",
+          "time": "1.072880"
+        },
+        {
+          "name": "test_catalog_detail_and_update_routes_bind_the_record_before_the_catalog_default",
+          "assertions": "81",
+          "time": "1.389172"
+        },
+        {
+          "name": "test_product_image_urls_follow_the_current_channel_on_upload_read_and_cross_channel_replay",
+          "assertions": "27",
+          "time": "1.211233"
+        },
+        {
+          "name": "test_office_recovery_presents_all_stall_image_urls_for_cookie_access_without_weakening_image_policies",
+          "assertions": "49",
+          "time": "2.022508"
+        },
+        {
+          "name": "test_office_csv_download_urls_support_cookie_access_recovery_and_mobile_replay_without_mutating_claims",
+          "assertions": "28",
+          "time": "5.103454"
+        }
+      ]
+    },
+    {
+      "name": "Tests\\Feature\\Core\\Identity\\AuthenticationTest",
+      "summary": {
+        "tests": "17",
+        "assertions": "103",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "time": "4.734922"
+      },
+      "cases": [
+        {
+          "name": "test_username_login_requires_no_email_and_returns_the_account_username",
+          "assertions": "6",
+          "time": "0.748950"
+        },
+        {
+          "name": "test_username_login_normalizes_case_and_whitespace_and_preserves_generic_failures",
+          "assertions": "14",
+          "time": "1.048705"
+        },
+        {
+          "name": "test_username_login_validates_identifier_type_and_rejects_ambiguous_identifiers",
+          "assertions": "9",
+          "time": "0.189478"
+        },
+        {
+          "name": "test_username_login_rejects_two_factor_accounts_and_throttles_canonical_variants",
+          "assertions": "8",
+          "time": "0.265369"
+        },
+        {
+          "name": "test_login_issues_server_device_and_real_bearer_token_with_allowlisted_data",
+          "assertions": "13",
+          "time": "0.467807"
+        },
+        {
+          "name": "test_incorrect_or_inactive_login_is_generic_and_never_issues_device",
+          "assertions": "4",
+          "time": "0.228787"
+        },
+        {
+          "name": "test_login_throttles_repeated_guesses",
+          "assertions": "7",
+          "time": "0.146106"
+        },
+        {
+          "name": "test_api_login_rejects_array_email_with_validation_instead_of_server_error",
+          "assertions": "5",
+          "time": "0.172701"
+        },
+        {
+          "name": "test_cookie_or_transient_sanctum_authentication_cannot_bypass_device_binding",
+          "assertions": "1",
+          "time": "0.216785"
+        },
+        {
+          "name": "test_token_without_device_or_with_another_owner_is_denied",
+          "assertions": "2",
+          "time": "0.162052"
+        },
+        {
+          "name": "test_revoked_expired_and_mismatched_devices_are_denied",
+          "assertions": "3",
+          "time": "0.186702"
+        },
+        {
+          "name": "test_logout_revokes_only_the_current_device_and_preserves_another_device",
+          "assertions": "6",
+          "time": "0.146534"
+        },
+        {
+          "name": "test_direct_revoke_route_does_not_accept_another_users_device_id",
+          "assertions": "2",
+          "time": "0.234578"
+        },
+        {
+          "name": "test_deactivation_revokes_all_tokens_devices_and_web_sessions",
+          "assertions": "8",
+          "time": "0.159749"
+        },
+        {
+          "name": "test_raw_account_lock_is_detected_by_api_middleware_and_revokes_access",
+          "assertions": "3",
+          "time": "0.055185"
+        },
+        {
+          "name": "test_password_reset_revokes_existing_api_devices_and_sessions",
+          "assertions": "4",
+          "time": "0.136461"
+        },
+        {
+          "name": "test_sites_and_permissions_are_filtered_to_current_active_assignments",
+          "assertions": "8",
+          "time": "0.168972"
+        }
+      ]
+    }
+  ]
+}

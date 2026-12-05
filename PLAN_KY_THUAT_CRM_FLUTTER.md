@@ -1,6 +1,6 @@
 # Kế hoạch kỹ thuật triển khai CRM và Flutter
 
-**Kiến trúc đích được người dùng xác định ngày 04/12/2026: Backend Laravel · CRM Vue.js · app mobile Flutter.** Đọc [kiến trúc và kế hoạch chuyển tiếp](docs/architecture-laravel-vue-flutter.md) trước khi giao việc. Laravel sở hữu domain, phân quyền, transaction, ledger và API; Vue.js là giao diện quản lý văn phòng; Flutter là giao diện tác nghiệp tại sạp. Đã chọn Vue SPA gọi REST JSON `/api/office/v1/*`, Sanctum session cookie + CSRF; mobile `/api/v1/*` giữ PAT/AuthDevice. Chưa chọn phiên bản Vue, thư viện UI, state/router, bố cục frontend và deploy. Backend đã thu hồi UI legacy; Vue/Flutter client chưa triển khai.
+**Kiến trúc đích được người dùng xác định ngày 04/12/2026, cập nhật 05/12/2026: Backend Laravel · CRM Laravel Inertia + Vue · app mobile Flutter.** Đọc [kiến trúc và kế hoạch chuyển tiếp](docs/architecture-laravel-vue-flutter.md) trước khi giao việc. Laravel sở hữu domain, phân quyền, transaction, ledger và API; Vue là giao diện quản lý văn phòng; Flutter là giao diện tác nghiệp tại sạp. Người dùng giao dựng trước đăng nhập/quên mật khẩu bằng Inertia 3 + Vue 3, Vite/TypeScript và CSS xanh trầm riêng theo Stitch trong `backend/`; không dùng UI kit, Vue Router hoặc Pinia riêng cho lát cắt này. Web dùng session guard `web` + CSRF. Giữ Office REST `/api/office/v1/*` (177 operation) và mobile `/api/v1/*` (210 operation, PAT/AuthDevice). UI legacy đã thu hồi; các màn nghiệp vụ CRM, deployment production và Flutter còn chờ, kiểm chứng auth riêng ở checklist `UI-AUTH`.
 
 **Trả hàng đã chốt: ưu tiên cấn nợ, dư hoàn tiền mặt, lưu lịch sử CRM.** Laravel tính giá trị hàng trả R của đúng dòng/kg, nợ hiện tại D của đúng khách tại sạp bán gốc, C = min(R, D), F = R − C, nợ sau = D − C. Nhân viên đủ quyền xử lý trên Flutter tại sạp gốc, không chờ Admin thường lệ; CRM quản lý/tra cứu/đối soát lịch sử. Backend đã có contract/action/migration `DEBT_FIRST`, tách hồ sơ cũ `LEGACY_MANUAL_SPLIT` và không tự xử lý dữ liệu cũ. Đối chiếu/kiểm chứng hiện hành theo checklist ALIGN bên dưới, không dùng kết quả policy cũ hoặc việc sửa tài liệu để đóng nghiệm thu mới. [Quy tắc hiện hành](docs/crm-counter-returns.md).
 
@@ -80,6 +80,15 @@ Checklist này theo dõi riêng đợt bảo trì backend/contract hiện hành,
 
 Mốc môi trường này độc lập với **B 210/278**, **RW 13/46**, **Flutter 0/68** và **ALIGN 8/8**; không thay nghiệm thu client hoặc kết quả CI remote.
 
+### 0.1.4 UI-AUTH — đăng nhập và khôi phục mật khẩu Inertia Vue, 05/12/2026
+
+Đây là lát cắt frontend được người dùng giao riêng sau khi duyệt thiết kế Stitch; không phải yêu cầu vẽ thêm trên Stitch. Giữ nguyên các số lịch sử **B 210/278**, **RW 13/46**, **Flutter 0/68** và **ALIGN 8/8**. Chỉ đánh dấu khi có kết quả kiểm chứng thực tế trong [tiến độ](docs/implementation-progress.md) và bằng chứng; hoàn thành auth không đồng nghĩa các màn quản lý CRM đã triển khai.
+
+- [x] **UI-AUTH01** Foundation mới trong `backend/`: Inertia 3, Vue 3, Vite/TypeScript, root Blade nạp Inertia và CSS riêng theo thiết kế xanh trầm; không phục hồi UI legacy hoặc thêm UI kit/router/store riêng khi chưa cần.
+- [x] **UI-AUTH02** Đăng nhập username/mật khẩu, remember, ẩn/hiện mật khẩu, validation/trạng thái gửi và đăng xuất hoạt động với session `web`/CSRF; giữ kiểm active/2FA, throttle và thu hồi phiên. Trang sau đăng nhập chỉ xác nhận phiên, chưa có dashboard nghiệp vụ.
+- [x] **UI-AUTH03** Quên mật khẩu và đặt lại qua email/token Laravel, thông báo chung không lộ tài khoản, xử lý lỗi/gửi lại/token không hợp lệ và mật khẩu xác nhận; lưu qua model để thu hồi phiên/token theo cơ chế hiện có, không thay schema.
+- [x] **UI-AUTH04** Build/typecheck, kiểm auth và hồi quy Office/mobile phù hợp; mở trang Vue thực để kiểm sáng/tối, responsive, bàn phím và trạng thái lỗi. Ghi kết quả từng phạm vi và phần còn chờ; xác minh database nguồn không thay đổi hoặc backup đúng `Agent.md` nếu có thay đổi.
+
 ### 0.2 Đường dẫn và bằng chứng
 
 Các đường dẫn dưới đây tính từ gốc repository. Phần “Tạo/sửa” nêu file hoặc thư mục chính cần triển khai, cho phép thêm file phụ trợ khi có chức năng cụ thể. Các file source/test chưa tồn tại là đầu ra phải viết ở bước tương ứng. Không tạo file test rỗng để đáp ứng tên đường dẫn.
@@ -111,11 +120,11 @@ Mục này và [đặc tả Laravel mục 0](docs/CRM_LARAVEL_IMPLEMENTATION.md#
 | Lớp | Trách nhiệm và việc cần thiết kế |
 |---|---|
 | Laravel domain | Action/query/DTO/Policy, transaction/locks, decimal/FIFO, ledger/balance/audit/outbox, version/idempotency và kết quả đã commit. Giữ một nguồn nghiệp vụ cho hai client; rà action cũ theo scope mới, không dời policy/công thức xuống Vue/Flutter |
-| Laravel adapter cho office | REST JSON `/api/office/v1/*` với Sanctum session cookie/CSRF, controller Office, nguồn actor/kênh, ACL và lookup/result đã có; deployment frontend còn cần chốt. Không giả office và mobile dùng cùng middleware/token chỉ vì cùng backend |
+| Laravel adapter cho office | Web auth mới bằng Inertia/session `web`/CSRF; giữ REST JSON `/api/office/v1/*` với Sanctum cookie/CSRF, controller Office, nguồn actor/kênh, ACL và lookup/result. Deployment production còn cần kiểm; office và mobile giữ middleware/token riêng |
 | Vue CRM | Shell/navigation/pages/components quản lý văn phòng, tổng trong quyền + lọc sạp tại trang, dữ liệu read model và lệnh Admin hợp lệ. Client giữ chuỗi kg/tiền, version/request key, trạng thái validation/forbidden/stale/pending; server quyết định dữ liệu được đọc và tác động ghi |
 | Flutter | API/device token và tác nghiệp một sạp theo contract riêng; giữ B20–B25 và Flutter0/68 lịch sử. Không suy app đã đạt từ Laravel/Vue test; trả/hoàn cấn nợ trước, dư hoàn tiền mặt và có lịch sử CRM |
 
-Trước scaffold Vue, audit route/source/consumer của Office API đã có và chọn phiên bản/thư viện UI/state/router, repository/build/deploy cùng kế hoạch chuyển từng module/cutover/rollback. Office dùng session/cookie; kiểm CSRF trên mutation và origin/CORS/cookie; hợp đồng mobile `AuthDevice`/token/revoke vẫn độc lập. Không cấp device token cho Vue để lách office ACL hoặc dùng session CRM vượt guard mobile. Mọi list/detail/export/attachment/command/replay kiểm quyền và sạp hiện tại phía Laravel; client filter, route guard và nút ẩn không thay kiểm server.
+Ngày 05/12 đã chọn Inertia 3 + Vue 3/Vite/TypeScript trong `backend/`, CSS riêng theo Stitch, không cần Vue Router/Pinia riêng cho auth. Lát cắt được giao hiện tại là đăng nhập/quên mật khẩu; tiếp tục audit route/source/consumer trước từng module nghiệp vụ và kiểm production deploy/cutover/rollback riêng. Office dùng session/cookie; kiểm CSRF trên mutation và origin/CORS/cookie; hợp đồng mobile `AuthDevice`/token/revoke vẫn độc lập. Không cấp device token cho Vue để lách office ACL hoặc dùng session CRM vượt guard mobile. Mọi list/detail/export/attachment/command/replay kiểm quyền và sạp hiện tại phía Laravel; client filter, route guard và nút ẩn không thay kiểm server.
 
 Contract target phải mô tả query/filter/sort/pagination allowlist, tổng và snapshot/as_of, decimal dạng chuỗi/null, field nhạy cảm, nguồn attachment, version và lỗi validation/403/conflict/stale/unknown. Đối với command Admin nhập kho/điều chỉnh, chốt nguồn và kỳ/mốc quản lý, cutoff/COUNTING, transaction/idempotency và chống nhập trùng cùng lần nhận CRM–Flutter; không dùng ca giả hoặc endpoint cộng tồn riêng. Office/mobile có contract OpenAPI riêng và [handoff](docs/api-handoff.md); đối chiếu endpoint/DTO thực tế trước nối client và cập nhật đồng thời khi đổi source.
 
@@ -138,7 +147,7 @@ Ngày 02/12/2026 người dùng quyết định chuyển từ MySQL 8.4 LTS sang
 | Thành phần | Quyết định kỹ thuật | Thời điểm kiểm chứng |
 |---|---|---|
 | Backend và API | PHP 8.4, Laravel 13.x, REST dưới /api/v1 | Cài bản vá tương thích, ghi chính xác vào composer.lock và phiên bản runtime của CI |
-| CRM | Vue.js cho giao diện quản lý văn phòng | Đã chọn SPA REST/cookie-CSRF; phiên bản/UI library/state/router/deploy và test Vue còn chờ. Livewire/Blade/Flux là baseline lịch sử đã gỡ |
+| CRM | Laravel Inertia 3 + Vue 3, Vite/TypeScript, CSS riêng theo Stitch | Chốt ngày 05/12 cho auth trước; không thêm UI kit hoặc Vue Router/Pinia riêng. Nghiệp vụ/deployment production và nghiệm thu toàn CRM còn chờ; Livewire/Flux là baseline đã gỡ |
 | MySQL | MySQL 9.6.0, InnoDB, utf8mb4 cho local, CI và staging | Kiểm tra server và mysql client, hai database riêng cho phát triển và kiểm thử. Khóa 9.6.0; kết quả CI phải được xác minh riêng |
 | Xác thực | Office dùng Sanctum session cookie/CSRF và CORS; mobile giữ hợp đồng PAT/AuthDevice riêng | Không dùng token AuthDevice/mobile để lách quyền office hoặc session office để vượt device guard; xác minh cả revoke, scope, replay và lỗi xác thực |
 | Việc nền | Queue database của Laravel, worker và scheduler riêng | Job chạy sau commit, lỗi job hiện trong giám sát và có thể chạy lại |
@@ -151,7 +160,7 @@ Ngày 02/12/2026 người dùng quyết định chuyển từ MySQL 8.4 LTS sang
 | Dữ liệu trên máy | sqflite, flutter_secure_storage, cryptography | B20 bảo vệ token; B23 mã hóa SQLite, kiểm tra khóa/nháp và hạn đọc |
 | Ảnh chứng từ | Laravel private filesystem trong local, private object storage hoặc volume có sao lưu ở staging | Truy cập qua kiểm tra quyền, giới hạn dung lượng và kiểm tra khôi phục |
 
-Các phiên bản PHP/Laravel/MySQL và starter Livewire trong bảng/checkpoint cũ là thông tin nền backend đã có; đợt rà soát này không đổi dependency hoặc xác minh lại phiên bản. Vue đã chọn SPA REST và cookie/CSRF; phiên bản/UI kit/deploy chưa chốt, không suy ra starter. Đọc lockfile và runtime thực khi triển khai; không tạo lại backend bằng starter Livewire.
+Các phiên bản PHP/Laravel/MySQL và starter Livewire trong bảng/checkpoint cũ là thông tin nền backend đã có. Từ 05/12, frontend auth dùng Inertia 3 + Vue 3/Vite/TypeScript và session/CSRF theo yêu cầu mới; phiên bản cụ thể lấy từ lockfile, kết quả build/runtime được ghi tại bằng chứng UI-AUTH. Deployment production và các màn nghiệp vụ còn chờ; không tạo lại backend bằng starter Livewire.
 
 MySQL dùng DECIMAL cho kg và tiền. Ràng buộc duy nhất theo trạng thái được thực hiện bằng cột sinh STORED và UNIQUE, chi tiết ở mục 3.1. Dùng MySQL 9.6.0/InnoDB cho kiểm thử transaction và các môi trường triển khai. [DECIMAL](https://dev.mysql.com/doc/refman/8.4/en/precision-math-decimal-characteristics.html) · [Generated columns](https://dev.mysql.com/doc/refman/8.4/en/create-table-generated-columns.html)
 

@@ -1,62 +1,57 @@
 # MarketCRM
 
-Hệ thống quản lý dành cho Admin văn phòng và ứng dụng tác nghiệp tại các sạp. Kiến trúc đích người dùng xác nhận ngày 04/12/2026:
+Hệ thống quản lý dành cho Admin văn phòng và ứng dụng tác nghiệp tại các sạp. Kiến trúc hiện hành, cập nhật **05/12/2026**:
 
 | Thành phần | Công nghệ và trách nhiệm |
 |---|---|
-| Backend | **Laravel** — domain, hợp đồng phục vụ CRM/mobile, quyền, kho, tiền và công nợ |
-| CRM | **Vue.js** — quản lý và thống kê tổng, lọc theo sạp; không có POS |
-| Mobile | **Flutter** — nhân viên tác nghiệp tại sạp được phân công |
+| Backend | **Laravel 13 / PHP 8.4**: domain, hợp đồng CRM/mobile, xác thực, quyền, kho, tiền và công nợ |
+| CRM | **Laravel Inertia 3 + Vue 3**, Vite/TypeScript và CSS riêng theo thiết kế Stitch xanh trầm; giao diện quản lý văn phòng, không có POS |
+| Mobile | **Flutter**: client tác nghiệp tại sạp được phân công, chưa triển khai |
 
-[Plan kiến trúc Laravel–Vue–Flutter](docs/architecture-laravel-vue-flutter.md) là căn cứ hiện hành. **KH đã chốt trả hàng ưu tiên cấn nợ, phần dư hoàn tiền mặt**; lưu đầy đủ lịch sử để CRM quản lý. [Quy tắc trả/hoàn](docs/crm-counter-returns.md) dùng nợ hiện tại của khách tại sạp bán gốc, không chỉ nợ của đơn trả. Nhân viên thao tác Flutter tại sạp theo quyền, CRM theo dõi/đối soát; đây là yêu cầu mới, chưa triển khai runtime.
+[Kiến trúc Laravel–Vue–Flutter](docs/architecture-laravel-vue-flutter.md) là căn cứ hiện hành. Laravel quyết định quyền, phạm vi sạp, validation, transaction và số liệu; frontend hiển thị dữ liệu và gửi yêu cầu trong quyền.
 
-Admin quản lý sạp, sản phẩm/NCC, nhân viên **mỗi người một sạp**, khách sỉ; xem thống kê sản phẩm/đơn/dòng tiền và lịch sử công nợ; nhập kho trực tiếp, cập nhật giá theo sản phẩm/lô và điều chỉnh tồn có lịch sử/ghi chú. Danh sách tồn gộp sản phẩm/sạp: hai lô 100 + 100 hiển thị **Tồn 200**. [Mỗi sạp có hàng riêng, không điều chuyển giữa sạp](docs/crm-independent-sites.md). [Phạm vi Admin](docs/crm-admin-scope.md) và [ma trận kênh](docs/crm-office-workflow.md) nêu chi tiết.
+## Trạng thái hiện tại
 
-**Trạng thái source:** backend hiện trong `backend/` vẫn dùng Laravel/Livewire/Blade/Flux; chưa có Vue trong dependency CRM. Đợt này cập nhật tài liệu, chưa cài Vue, sửa UI hoặc chuyển runtime/database. Hướng sáng, tinh gọn, xanh trầm và các demo cũ là tham chiếu để rà soát thiết kế Vue; chưa nghiệm thu lại giao diện.
+Backend trong `backend/` đã thu hồi Livewire/Flux/Fortify và các UI legacy. Office REST JSON `/api/office/v1/*` giữ **177 operation** với session cookie/CSRF; mobile `/api/v1/*` giữ **210 operation** với PAT/AuthDevice. Không phục hồi POS, writer điều chuyển hoặc dùng cookie web để vượt guard thiết bị của mobile.
 
-Lập và nghiệm thu CRM quản lý cùng backend/hợp đồng còn áp dụng trước, rồi triển khai Flutter. Chưa chọn SPA hay Inertia, phiên bản, UI kit hoặc cơ chế auth/deploy CRM; xem các bước **VUE-01–VUE-06** và điểm cần quyết định trong plan kiến trúc. Không tự tiếp tục B20 hoặc đợt Livewire đang dở từ số đếm cũ.
+Frontend Inertia Vue mới đã dựng trước **đăng nhập, quên mật khẩu và đặt lại mật khẩu**. Web auth dùng username/mật khẩu, session guard `web` + CSRF; khôi phục qua email/token Laravel. Root Blade chỉ nạp ứng dụng Inertia. Chưa cần UI kit, Vue Router hoặc Pinia riêng cho lát cắt này. Trang sau đăng nhập chỉ xác nhận phiên; các màn quản lý CRM và dashboard nghiệp vụ còn chờ triển khai. Kết quả kiểm chứng xem checklist `UI-AUTH` trong [plan kỹ thuật](PLAN_KY_THUAT_CRM_FLUTTER.md) và [tiến độ](docs/implementation-progress.md), không lấy thiết kế Stitch làm bằng chứng chức năng đã chạy.
 
-Tài liệu: [nghiệp vụ](PLAN_CRM_FLUTTER.md), [kỹ thuật](PLAN_KY_THUAT_CRM_FLUTTER.md), [đặc tả Laravel](docs/CRM_LARAVEL_IMPLEMENTATION.md), [plan giao diện Vue](PLAN_VIET_LAI_GIAO_DIEN_CRM.md), [prompt bàn giao](PROMPT_AI_CODING_CRM_FLUTTER.md), [tiến độ](docs/implementation-progress.md), [nghiệm thu](docs/acceptance.md).
+Phạm vi CRM: Admin quản lý sạp, sản phẩm/NCC, nhân viên mỗi người một sạp, khách sỉ; tra cứu tổng và lọc theo sạp, nhập kho trực tiếp, giá theo lô và điều chỉnh tồn có lịch sử/ghi chú. Tồn gộp theo sản phẩm/sạp trước phân trang; hai lô 100 + 100 hiển thị **Tồn 200**. [Mỗi sạp có hàng riêng, không điều chuyển giữa sạp](docs/crm-independent-sites.md).
 
-B **210/278**, RW **13/46**, Flutter **0/68**, 149 dòng nghiệm thu và 18 mã rủi ro là baseline lịch sử được giữ nguyên. G-KHO/G-CRM và kết quả PHPUnit/Livewire/Dusk cũ chỉ chứng minh revision/phạm vi đã chạy; không chứng minh Vue hoặc nghiệp vụ mới đã hoàn tất. Overlay hiện hành trong bảng nghiệm thu có ưu tiên khi khác baseline.
+Backend đã có trả hàng ưu tiên cấn nợ hiện tại của khách tại sạp bán gốc, dư hoàn tiền mặt và lịch sử CRM theo [quy tắc trả/hoàn](docs/crm-counter-returns.md). Nhân viên xử lý tại sạp qua Flutter/API trong quyền; CRM tra cứu/đối soát. API/domain có implementation không đồng nghĩa màn Vue hoặc Flutter đã nghiệm thu. [Phạm vi Admin](docs/crm-admin-scope.md) và [ma trận kênh](docs/crm-office-workflow.md) nêu chi tiết.
 
-## Chạy source legacy hiện có
+Giữ **B 210/278**, **RW 13/46**, **Flutter 0/68**, 149 mã nghiệm thu và 18 mã rủi ro làm baseline lịch sử; backend đã đối chiếu **ALIGN 8/8**. G-KHO/G-CRM và kết quả PHPUnit/Livewire/Dusk cũ chỉ chứng minh revision/phạm vi đã chạy. Auth mới, các module Vue và client Flutter có kiểm chứng riêng; deployment production chưa được nghiệm thu từ mốc local này.
 
-Các hướng dẫn dưới đây phục vụ source đang tồn tại, không phải lệnh bootstrap Vue hoặc yêu cầu phục hồi POS/điều chuyển. Chỉ thực hiện khi công việc cần chạy ứng dụng; rà soát tài liệu không cần gọi database.
+## Chạy ứng dụng local
 
-Để dựng trên máy khác, mở terminal tại thư mục gốc repository, chuẩn bị PHP 8.4, Composer, Node và MySQL 9.6.0 rồi chạy:
+Chuẩn bị PHP 8.4, Composer, MySQL 9.6.0 và Node.js tương thích Vite 8 (`^20.19.0` hoặc `>=22.12.0`). Giữ cấu hình riêng trong `backend/.env`; không commit APP_KEY, mật khẩu database hoặc credential email. Với database đã cấu hình và cài schema, chạy từ gốc repository:
 
 ```sh
-bash scripts/local-database.sh
 cd backend
 ../scripts/php.sh "$(command -v composer)" install
 npm ci
-../scripts/php.sh artisan migrate
-npm run build
+npm run check
 ../scripts/php.sh artisan serve --host=127.0.0.1 --port=8000
 ```
 
-Mở [CRM local](http://127.0.0.1:8000/login). Script tạo instance MySQL riêng ở cổng 13306, database dev/test/browser và các file môi trường riêng trên máy; không dùng chung credential giữa các máy. Helper dùng Bash trên macOS/Linux/WSL. Nếu dùng MySQL được quản trị bên ngoài, tạo database/tài khoản riêng và cấu hình `.env` theo [database](docs/database.md) thay cho helper.
+Mở [đăng nhập local](http://127.0.0.1:8000/login) hoặc [quên mật khẩu](http://127.0.0.1:8000/forgot-password). Đăng nhập bằng tài khoản đang có; chức năng khôi phục dùng email liên hệ đã đăng ký. Cấu hình mặc định `MAIL_MAILER=log` ghi thư vào log local; muốn gửi email thực cần cấu hình mail transport. Không chia sẻ log chứa liên kết/token khôi phục.
 
-Để có tài khoản local, đặt `CRM_DEVELOPMENT_PASSWORD` với mật khẩu riêng tối thiểu12 ký tự trong `backend/.env` hoặc biến môi trường shell; không commit giá trị này. Chạy trong backend:
+Khi phát triển giao diện, chạy thêm `npm run dev` trong một terminal tại `backend/`; Laravel serve vẫn chạy ở terminal còn lại. `npm run check` thực hiện typecheck và production build. Không cần khởi chạy ứng dụng Vue hoặc router riêng.
+
+Đối với **môi trường mới chưa có database**, có thể dùng `bash scripts/local-database.sh` từ gốc repository để tạo MySQL riêng ở cổng 13306 cùng database dev/test/browser và các file môi trường private. Helper yêu cầu MySQL 9.6.0 trên PATH và Bash trên macOS/Linux/WSL; không nâng cấp instance cũ tại chỗ. Sau khi xác minh đang trỏ đúng database mới, chạy `../scripts/php.sh artisan migrate` trong `backend/`. Nếu dùng MySQL được quản trị bên ngoài, cấu hình theo [database](docs/database.md). Không chạy migrate/reset/seed chỉ để xem giao diện trên database nguồn đang sử dụng.
+
+## Dữ liệu mẫu và kiểm tra
+
+Seeder là lựa chọn cho môi trường local thử nghiệm. Đặt `CRM_DEVELOPMENT_PASSWORD` tối thiểu 12 ký tự trong cấu hình private, rồi chạy trong `backend/` khi cần tạo dữ liệu mẫu:
 
 ```sh
-../scripts/php.sh artisan config:clear
 ../scripts/php.sh artisan db:seed --class=DevelopmentSeeder
 ```
 
-Seeder chỉ cho local/testing, tạo bốn điểm D01–D04 và username `manager`, `leader.1` đến `leader.4`, `staff.1` đến `staff.4`. Đăng nhập tại `/login` bằng **Tên đăng nhập + Mật khẩu**. Email liên hệ của tài khoản mẫu có dạng `<username>@marketcrm.test`. Mật khẩu ban đầu lấy từ biến môi trường; mỗi tài khoản nhân viên/trưởng điểm chỉ được phân công điểm tương ứng. Có danh mục DEMO để thử form, không seed tồn kho/ledger; các điểm vẫn NOT_READY. Chạy lại giữ dữ liệu danh mục, username và mật khẩu đã tồn tại, đồng thời đồng bộ bộ quyền/phân công mẫu. Chi tiết ở [vận hành](docs/operations.md).
+Seeder chỉ cho local/testing, tạo bốn sạp D01–D04 và username `manager`, `leader.1` đến `leader.4`, `staff.1` đến `staff.4`; email mẫu có dạng `<username>@marketcrm.test`. Mỗi nhân viên/trưởng sạp được phân công sạp tương ứng. Seeder không tạo tồn kho/ledger; chạy lại giữ mật khẩu đã có nhưng đồng bộ bộ quyền/phân công mẫu. Quản lý tài khoản hiện qua Office API trong quyền tương ứng; frontend mới chưa có màn này. Chi tiết seeder và vận hành xem [hướng dẫn vận hành](docs/operations.md).
 
-Database đã có dữ liệu cần chạy `artisan migrate` hiện hành để bổ sung username. Migration cấp tên từ phần trước `@`, chuẩn hóa chữ thường và thêm đuôi `.2`, `.3` khi trùng. Dữ liệu tài khoản, mật khẩu và phân quyền được giữ nguyên. Quản trị viên có thể đặt/sửa tên đăng nhập trong `/crm/users`; tên tối đa 64 ký tự, bắt đầu bằng chữ hoặc số và dùng các ký tự `a-z`, `0-9`, `.`, `_`, `-`.
+Kiểm PHP/auth theo cấu hình MySQL kiểm thử được bảo vệ trong `backend/.env.testing`, tách khỏi database ứng dụng. Dùng các suite Laravel hiện hành và ghi đúng phạm vi/kết quả vào bằng chứng; không dùng kiểm chứng Livewire/Dusk cũ thay kết quả Inertia Vue mới. Hai hợp đồng API và cách gọi nằm trong [Office OpenAPI](docs/office-openapi.yaml), [mobile OpenAPI](docs/openapi.yaml) và [API handoff](docs/api-handoff.md).
 
-Luồng/menu/API legacy hiện có có thể còn POS, trả/hoàn hoặc điều chuyển ngoài phạm vi đích; không dùng chúng làm yêu cầu xây Vue. Header chọn sạp chung đã được loại khỏi thiết kế; CRM đích xem tổng và lọc từng trang. Khi triển khai chuyển tiếp, phải kiểm/chặn writer ngoài phạm vi tại Laravel và bảo toàn dữ liệu lịch sử. [OpenAPI hiện có](docs/openapi.yaml) và [API handoff](docs/api-handoff.md) là baseline cần phân loại lại; API mobile yêu cầu token gắn AuthDevice, không thay bằng cookie CRM. Auth/contract dành cho Vue sẽ được quyết định và kiểm riêng.
+Chạy worker/scheduler, Reverb và cấu hình FCM theo [vận hành](docs/operations.md) khi công việc cần. Gateway fake hoặc backend test không thay bằng chứng push trên thiết bị Flutter thật. [Backup database](backups/database/README.md) quy định backup khi database nguồn thay đổi và kiểm restore trước khi xoay vòng; thay đổi source/frontend đơn thuần không cần backup SQL.
 
-Nếu muốn nạp tồn DEMO trên database local đã chạy DevelopmentSeeder, chạy riêng `../scripts/php.sh artisan db:seed --class=DevelopmentOpeningSeeder` trong backend. Seeder gọi SaveOpeningBalance/PostOpeningBalance cho bốn điểm, có tồn0, SELLABLE/HOLD và lô dùng chung; không sửa trực tiếp số dư. Điểm đã READY được giữ nguyên; chứng từ nháp hiện có cần xem lại qua CRM. Đây là lựa chọn tạo dữ liệu thử, không dùng cho số dư thật.
-
-Source legacy có scheduler/outbox theo [vận hành](docs/operations.md); mô tả sự kiện điều chuyển/trả-hoàn cũ chỉ là lịch sử. Phải rà soát sự kiện, quyền nguồn và đường dẫn thông báo theo phạm vi mới trước rollout Vue. Push native thuộc đợt Flutter; không lấy gateway fake làm bằng chứng push thiết bị.
-
-[Hướng dẫn vận hành](docs/operations.md) ghi đầy đủ phiên bản/cách chọn PHP, cấu hình môi trường, chạy worker/scheduler và lệnh PHPUnit/Dusk. Các lệnh và đường dẫn trong README tính từ repository hiện tại, không phụ thuộc nơi clone dự án.
-
-[Backup database](backups/database/README.md) lưu bản SQL đầy đủ của database dev cùng checksum, thông tin snapshot và hướng dẫn khôi phục. Snapshot đã được thử restore riêng và đối soát kho; không thay nghiệm thu production.
-
-Hợp đồng tích hợp app và môi trường thử xem [API handoff](docs/api-handoff.md); login và `/me` cấp `offline_read_until` có giới hạn từ server. Trạng thái cổng CRM lấy ở bảng tiến độ.
+Tài liệu: [nghiệp vụ](PLAN_CRM_FLUTTER.md), [kỹ thuật](PLAN_KY_THUAT_CRM_FLUTTER.md), [đặc tả Laravel](docs/CRM_LARAVEL_IMPLEMENTATION.md), [plan giao diện lịch sử](PLAN_VIET_LAI_GIAO_DIEN_CRM.md), [tiến độ](docs/implementation-progress.md), [nghiệm thu](docs/acceptance.md), [hướng dẫn AI](Agent.md).

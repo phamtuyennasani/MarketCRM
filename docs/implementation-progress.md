@@ -1,5 +1,13 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## UI-AUTH — đăng nhập và khôi phục mật khẩu Laravel Inertia Vue — 05/12/2026
+
+Hoàn thành **UI-AUTH01–04** theo [biên bản](evidence/UI-AUTH-inertia-vue-20261205.md) và [34 kết quả test](evidence/UI-AUTH-inertia-vue-20261205-results.json). Dựng frontend mới trong `backend/` bằng Inertia3/Vue3/Vite/TypeScript; làm lại login theo màn iPad trên Stitch: ảnh chợ bên trái, form bên phải, theme sáng/tối và một cột trên điện thoại. Quên/đặt lại mật khẩu dùng chung layout; trang sau login chỉ xác nhận phiên, các module quản lý còn chờ.
+
+- Username/password, remember, hiện/ẩn mật khẩu, validation/loading, logout dùng session `web`/CSRF; giữ logic Office active/2FA/throttle. Laravel broker khôi phục mật khẩu qua email/token, phản hồi chung chống lộ tài khoản, đổi mật khẩu thu hồi truy cập cũ. Sửa redirect419/429 với no-store/no-referrer và chặn external Referer; không đổi Office/mobile API.
+- Build/typecheck đạt; PHPStan level7 toàn bộ **0 lỗi**, Pint, Composer validate/platform PHP8.4.27 và OpenAPI **210/210 mobile +177/177 Office** đạt. Lượt cuối MySQL9.6 native FK trong database test biệt lập **34/34,619 assertions**: web10/207,Office7/309,mobile17/103. Chrome thực kiểm desktop/iPad/mobile, theme, link, focus/required và toggle. SMTP thật, browser đăng nhập/reset tài khoản thật, production và CI remote chưa nghiệm thu.
+- Workflow thủ công bổ sung npm ci/typecheck/build; README và hướng dẫn kiến trúc phản ánh Inertia auth mới. Không phục hồi UI legacy. Database nguồn không thay đổi; không backup SQL hoặc dọn backup cũ. Giữ **B210/278,RW13/46,Flutter0/68,ALIGN8/8**.
+
 ## Đồng bộ checkout local với backend main — 05/12/2026
 
 Hoàn thành **LOCAL01** theo [biên bản](evidence/LOCAL-backend-sync-20261205.md). Thư mục `MarketCRM` đã fast-forward từ `5bfac45` lên backend `main` tại `80eb2bf`, sau khi bỏ 46 thay đổi UI chưa commit và xóa 108 file UI untracked theo yêu cầu. Dọn thêm draft Livewire/Blade, công cụ và hook browser/npm CI đã hết nguồn; xóa asset, dependency, compiled view và snapshot UI local theo allowlist, giữ phần backend cùng dữ liệu/backup/cấu hình riêng.
