@@ -2,6 +2,8 @@
 
 ## UI-AUTH07 — toast kiểm tra biểu mẫu — 05/12/2026
 
+Bổ sung theo yêu cầu tiếp: toast tự tắt sau5giây, lỗi mới tính lại thời gian; hủy timer khi nhập lại/đóng/submit hợp lệ/unmount. Chỉ trả focus khi nó đang nằm trong toast, không cướp focus ô nhập. Build/typecheck, diff check và review đạt; Chrome quan sát toast hiện rồi tự gỡ, focus vẫn ở username. Database không thay đổi.
+
 Sửa phản hồi trùng sau `bb96410`: khi validation client sai, chỉ hiện một toast; chữ lỗi tại ô được ẩn trực quan nhưng giữ ID/mô tả cho screen reader, viền lỗi và focus. Cờ client được xóa trước submit hợp lệ để lỗi Laravel vẫn hiện như trước; link khôi phục trong phần lỗi client cũng ẩn để không tạo Tab vô hình. Build/typecheck, diff check và review đạt; Chrome hard reload/submit login rỗng xác nhận không còn chữ lỗi dưới ô. Database không thay đổi.
 
 Theo [bằng chứng](evidence/UI-AUTH-validation-toast-20261205.md), `ValidatedForm.vue` dùng chung cho login/forgot/reset: `novalidate` tắt bubble trình duyệt, kiểm constraint input trước khi phát submit, hiển thị một toast tiếng Việt cùng lỗi tại ô và focus ô đầu tiên. Giữ required/email/minlength/maxlength hiện có, không trim mật khẩu hoặc đổi kiểm tra Laravel. Toast có live region, nút đóng trả focus về ô lỗi, chuyển động opacity/transform và reduced motion; mobile input16px để tránh focus zoom.

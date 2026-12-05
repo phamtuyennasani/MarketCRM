@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { nextTick, ref } from 'vue';
+import { nextTick, ref, watch } from 'vue';
 import { PhWarningCircle, PhX } from '@phosphor-icons/vue';
 
 const emit = defineEmits<{
@@ -8,12 +8,19 @@ const emit = defineEmits<{
     invalid: [errors: Record<string, string>];
 }>();
 const notice = ref<{ message: string; sequence: number } | null>(null);
+const toastRegion = ref<HTMLElement | null>(null);
 const clientValidation = ref(false);
 let sequence = 0;
 let invalidField: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | undefined;
 
-function dismiss(event: MouseEvent) {
-    const restoreFocus = event.currentTarget === document.activeElement;
+watch(notice, (value, _previous, onCleanup) => {
+    if (!value) return;
+    const timer = window.setTimeout(() => dismiss(), 5000);
+    onCleanup(() => window.clearTimeout(timer));
+}, { flush: 'sync' });
+
+function dismiss(event?: MouseEvent) {
+    const restoreFocus = event ? event.currentTarget === document.activeElement : toastRegion.value?.contains(document.activeElement);
     notice.value = null;
     if (restoreFocus && invalidField?.isConnected) invalidField.focus();
 }
@@ -60,7 +67,7 @@ async function submit(event: SubmitEvent) {
     <form novalidate :data-client-validation="clientValidation || undefined" @submit.prevent="submit" @input="notice = null">
         <slot />
         <Teleport to="body">
-            <div class="toast-region" role="alert" aria-atomic="true">
+            <div ref="toastRegion" class="toast-region" role="alert" aria-atomic="true">
                 <Transition name="toast" mode="out-in">
                     <div v-if="notice" :key="notice.sequence" class="validation-toast">
                         <PhWarningCircle class="validation-toast__icon" :size="24" weight="fill" aria-hidden="true" />
