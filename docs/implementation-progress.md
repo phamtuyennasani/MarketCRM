@@ -1,5 +1,11 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## UI-RULE01 — quy chuẩn giao diện cho agent — 05/12/2026
+
+Đã cập nhật mục Quy chuẩn giao diện CRM trong `Agent.md` theo yêu cầu: CRM có animation nhẹ và phản hồi tương tác; CSS đồng bộ input/textarea/checkbox/radio/switch/select/button cùng các trạng thái; select dữ liệu có ô tìm kiếm, danh sách lớn dùng API theo quyền. Nhóm vài lựa chọn cố định có thể dùng icon/radio đã CSS. Giữ ngữ nghĩa, bàn phím/focus, reduced motion, sáng/tối/mobile; ghi lại toast một thông báo tự tắt 5 giây và hover không gạch chân đã chốt.
+
+Bằng chứng là diff tài liệu tại mốc này: rà đủ yêu cầu người dùng, tính nhất quán với Inertia/Vue/CSS riêng và phạm vi CRM, kiểm `git diff --check` và liên kết checklist/bằng chứng đạt; review độc lập không phát hiện mâu thuẫn, đã làm rõ select dữ liệu phải có tìm kiếm. Không sửa runtime hoặc coi các control/màn hình tương lai đã triển khai. Chỉ thay tài liệu nên không chạy lại build/backend/browser. Database ứng dụng nguồn không thay đổi, không backup/dọn SQL; giữ B210/278, RW13/46, Flutter0/68, ALIGN8/8.
+
 ## UI-AUTH08 — bộ icon chọn giao diện — 05/12/2026
 
 Theo [bằng chứng](evidence/UI-AUTH-theme-icons-20261205.md), thay dropdown bằng ba nút icon mặt trời, mặt trăng và màn hình. Chế độ đang chọn có nền/viền và icon fill, kèm tooltip, nhãn accessible và `aria-pressed`; giữ lưu lựa chọn và listener theme thiết bị. Nhóm icon không co nhỏ, header mobile tự xuống hàng khi thiếu chỗ.

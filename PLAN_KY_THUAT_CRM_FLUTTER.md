@@ -93,6 +93,10 @@ Mốc môi trường này độc lập với **B 210/278**, **RW 13/46**, **Flut
 - [x] **UI-AUTH07** Thay popup required mặc định bằng một toast tiếng Việt trên login/forgot/reset; ẩn chữ lỗi client dưới ô nhập để không thông báo trùng, giữ mô tả cho screen reader, viền lỗi và focus ô đầu tiên. Toast tự tắt sau5giây, tính lại khi có lỗi mới; có chuyển động, sáng/tối, nút đóng và live region; giữ validation Laravel. Build/typecheck và kiểm Chrome theo [bằng chứng](docs/evidence/UI-AUTH-validation-toast-20261205.md); không thay database.
 - [x] **UI-AUTH08** Đổi chọn giao diện thành ba nút icon sáng/tối/theo thiết bị, có trạng thái chọn, tooltip và nhãn accessible; giữ lưu lựa chọn và theo theme hệ thống. Header mobile tự xuống hàng khi cần. Build/typecheck, review và Chrome kiểm chuột/bàn phím, reload, viewport 320/375px theo [bằng chứng](docs/evidence/UI-AUTH-theme-icons-20261205.md); không thay database.
 
+### 0.1.5 Quy chuẩn giao diện cho agent — 05/12/2026
+
+- [x] **UI-RULE01** Bổ sung `Agent.md` hướng dẫn CRM có animation, CSS cho control biểu mẫu, select dữ liệu có tìm kiếm, accessibility, responsive/sáng tối và kiểm tra trước bàn giao. Giữ các yêu cầu đã chốt về toast 5 giây và hover không gạch chân. Đây là quy định cho các lần phát triển tiếp theo, không đánh dấu các màn/component chưa triển khai là hoàn thành. [Tiến độ và kiểm chứng](docs/implementation-progress.md#ui-rule01--quy-chuẩn-giao-diện-cho-agent--05122026).
+
 ### 0.2 Đường dẫn và bằng chứng
 
 Các đường dẫn dưới đây tính từ gốc repository. Phần “Tạo/sửa” nêu file hoặc thư mục chính cần triển khai, cho phép thêm file phụ trợ khi có chức năng cụ thể. Các file source/test chưa tồn tại là đầu ra phải viết ở bước tương ứng. Không tạo file test rỗng để đáp ứng tên đường dẫn.
