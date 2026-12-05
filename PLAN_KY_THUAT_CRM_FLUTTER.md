@@ -74,6 +74,12 @@ Checklist này theo dõi riêng đợt bảo trì backend/contract hiện hành,
 
 Đã kiểm chứng **ALIGN 8/8** theo [biên bản](docs/evidence/BACKEND-plan-alignment-20261205.md) và [kết quả từng mã test](docs/evidence/BACKEND-plan-alignment-20261205-results.json). Core/Payments và concurrency được đối chiếu đủ inventory qua quét rộng và các lượt chạy tiếp/chạy lại; không phải một lệnh full-suite duy nhất đều xanh.
 
+### 0.1.3 Đồng bộ môi trường local — 05/12/2026
+
+- [x] **LOCAL01** Đồng bộ checkout `MarketCRM` lên `main` từ revision `80eb2bf`, xóa source/tool UI cũ còn trong draft và CI, dọn asset/package/cache/snapshot UI local theo danh sách đã kiểm kê; Composer khớp lock, backend JSON/route, Unit, PHPStan và OpenAPI đạt. Giữ cấu hình riêng, dữ liệu và backup; database nguồn không thay đổi. [Bằng chứng và phạm vi kiểm tra](docs/evidence/LOCAL-backend-sync-20261205.md).
+
+Mốc môi trường này độc lập với **B 210/278**, **RW 13/46**, **Flutter 0/68** và **ALIGN 8/8**; không thay nghiệm thu client hoặc kết quả CI remote.
+
 ### 0.2 Đường dẫn và bằng chứng
 
 Các đường dẫn dưới đây tính từ gốc repository. Phần “Tạo/sửa” nêu file hoặc thư mục chính cần triển khai, cho phép thêm file phụ trợ khi có chức năng cụ thể. Các file source/test chưa tồn tại là đầu ra phải viết ở bước tương ứng. Không tạo file test rỗng để đáp ứng tên đường dẫn.

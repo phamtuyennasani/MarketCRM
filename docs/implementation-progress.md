@@ -1,5 +1,13 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Đồng bộ checkout local với backend main — 05/12/2026
+
+Hoàn thành **LOCAL01** theo [biên bản](evidence/LOCAL-backend-sync-20261205.md). Thư mục `MarketCRM` đã fast-forward từ `5bfac45` lên backend `main` tại `80eb2bf`, sau khi bỏ 46 thay đổi UI chưa commit và xóa 108 file UI untracked theo yêu cầu. Dọn thêm draft Livewire/Blade, công cụ và hook browser/npm CI đã hết nguồn; xóa asset, dependency, compiled view và snapshot UI local theo allowlist, giữ phần backend cùng dữ liệu/backup/cấu hình riêng.
+
+- Composer cài đúng 132 package trong lockfile, không còn Livewire/Flux/Fortify/Dusk/Chisel/Passkeys; package discovery và health JSON HTTP200 đạt, không còn route UI cũ.
+- Kiểm tra tại chính checkout local bằng PHP8.4.27: Unit **1.101/1.101 (8.988 assertions)**, PHPStan **0 lỗi**, Composer platform check và OpenAPI **210/210 mobile + 177/177 Office** đạt; Office schema đã đồng bộ. YAML/workflow giữ kiểm tra backend, bỏ browser/Node/npm và vẫn chỉ chạy thủ công; chưa chạy CI remote trong mốc này.
+- Database nguồn không thay đổi; không migration/seed/cache-clear database, không tạo hoặc dọn backup SQL. Cấu hình `.env*` riêng giữ nguyên. Giữ **B210/278, RW13/46, Flutter0/68, ALIGN8/8**.
+
 ## Đồng bộ backend với plan và sửa lỗi hồi quy — 05/12/2026
 
 Đợt bảo trì từ `origin/main` revision `a923f43`, theo checklist ALIGN01–ALIGN08 và [biên bản kiểm chứng](evidence/BACKEND-plan-alignment-20261205.md). Các mốc dưới đây giữ kết quả lịch sử tại revision tương ứng; số route Office hiện hành là **177**, OpenAPI **1.1.0**, sau khi thu hồi hai lệnh tác nghiệp sai kênh.

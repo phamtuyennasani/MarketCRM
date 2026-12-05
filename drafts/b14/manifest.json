@@ -4,6 +4,35 @@
     "created_at_utc": "2026-12-03T00:31:20+00:00",
     "checkpoint": "B13 complete local; B14 zero checklist items accepted",
     "preserves": "Interrupted B14 draft source, not active CRM code",
+    "current_archive": {
+        "updated_on": "2026-12-05",
+        "scope": "BACKEND_ONLY_HISTORICAL_ARCHIVE",
+        "historical_source_revision": "80eb2bf75f715098072664bc3dcb12448da26f45",
+        "retained_payload_files": 57,
+        "retired_ui_files": 19,
+        "checkpoint_metadata_is_historical": true,
+        "retired_ui_paths": [
+            "backend/app/Livewire/DebtCollections/Form.php",
+            "backend/app/Livewire/PaymentReceipts/Index.php",
+            "backend/app/Livewire/PaymentReceipts/Show.php",
+            "backend/app/Livewire/Payments/FinancialCommandForm.php",
+            "backend/app/Livewire/Sales/Create.php",
+            "backend/resources/views/components/crm/financial-command.blade.php",
+            "backend/resources/views/components/crm/navigation.blade.php",
+            "backend/resources/views/livewire/cash-sessions/show.blade.php",
+            "backend/resources/views/livewire/cash-sessions/sources.blade.php",
+            "backend/resources/views/livewire/debt-collections/form.blade.php",
+            "backend/resources/views/livewire/opening-receivables/form.blade.php",
+            "backend/resources/views/livewire/payment-receipts/index.blade.php",
+            "backend/resources/views/livewire/payment-receipts/show.blade.php",
+            "backend/resources/views/livewire/payments/confirmation.blade.php",
+            "backend/resources/views/livewire/sales/create.blade.php",
+            "backend/resources/views/livewire/sales/show.blade.php",
+            "backend/routes/payments-crm.php",
+            "backend/tests/Feature/Core/Sales/CheckoutFieldsTest.php",
+            "backend/tests/Feature/Payments/Checkout/UiTest.php"
+        ]
+    },
     "files": {
         "backend/app/Http/Controllers/Api/V1/Payments/DebtCollectionsController.php": {
             "original_sha256": null,

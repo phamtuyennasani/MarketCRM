@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-05",
+  "source_revision": "80eb2bf75f715098072664bc3dcb12448da26f45",
+  "previous_local_revision": "5bfac45cdb4ad35cca8fedac83dcb2fc66d590ac",
+  "local_cleanup": {
+    "discarded_tracked_ui_changes": 46,
+    "removed_untracked_ui_files": 108,
+    "removed_tracked_legacy_ui_sources_and_tools": [
+      "drafts/b14/backend/app/Livewire/DebtCollections/Form.php",
+      "drafts/b14/backend/app/Livewire/PaymentReceipts/Index.php",
+      "drafts/b14/backend/app/Livewire/PaymentReceipts/Show.php",
+      "drafts/b14/backend/app/Livewire/Payments/FinancialCommandForm.php",
+      "drafts/b14/backend/app/Livewire/Sales/Create.php",
+      "drafts/b14/backend/resources/views/components/crm/financial-command.blade.php",
+      "drafts/b14/backend/resources/views/components/crm/navigation.blade.php",
+      "drafts/b14/backend/resources/views/livewire/cash-sessions/show.blade.php",
+      "drafts/b14/backend/resources/views/livewire/cash-sessions/sources.blade.php",
+      "drafts/b14/backend/resources/views/livewire/debt-collections/form.blade.php",
+      "drafts/b14/backend/resources/views/livewire/opening-receivables/form.blade.php",
+      "drafts/b14/backend/resources/views/livewire/payment-receipts/index.blade.php",
+      "drafts/b14/backend/resources/views/livewire/payment-receipts/show.blade.php",
+      "drafts/b14/backend/resources/views/livewire/payments/confirmation.blade.php",
+      "drafts/b14/backend/resources/views/livewire/sales/create.blade.php",
+      "drafts/b14/backend/resources/views/livewire/sales/show.blade.php",
+      "drafts/b14/backend/routes/payments-crm.php",
+      "drafts/b14/backend/tests/Feature/Core/Sales/CheckoutFieldsTest.php",
+      "drafts/b14/backend/tests/Feature/Payments/Checkout/UiTest.php",
+      "scripts/tests/browser-process.php",
+      "scripts/ui/check-bindings.py",
+      "scripts/ui/check-contrast.py",
+      "scripts/ui/final-inventory.py",
+      "scripts/ui/office-contracts.py",
+      "scripts/ui/source-inventory.py",
+      "scripts/ui/summarize-final.py",
+      "scripts/ui/summarize-reference.py"
+    ],
+    "removed_runtime_allowlist_entries": 2115,
+    "recovery_snapshot_ui_files_removed": {
+      "allowlist_entries": 277,
+      "allowlisted_files": 1953,
+      "bytes": 8844770
+    },
+    "removed_legacy_snapshot_vendor_directories": 5,
+    "preserved_mixed_backend_files_verified": 100
+  },
+  "checks": {
+    "unit": {
+      "tests": 1101,
+      "assertions": 8988,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "phpstan_errors": 0,
+    "composer_platform": "passed",
+    "installed_packages": 132,
+    "composer_lock_exact_match": true,
+    "legacy_ui_packages": [],
+    "package_discovery": "passed",
+    "root_json_health_http": 200,
+    "legacy_ui_routes": 0,
+    "registered_routes": 391,
+    "openapi": {
+      "result": "passed",
+      "checks": [
+        "yaml_parse",
+        "local_references",
+        "unique_operation_ids",
+        "office_payload_envelopes",
+        "exact_api_route_coverage",
+        "offline_route_bootstrap"
+      ],
+      "scope": "Structural, Office payload envelope and route checks for both APIs; does not validate runtime values against every DTO field.",
+      "version": "0.20.0",
+      "specs": {
+        "mobile_v1": {
+          "version": "0.20.0",
+          "source_sha256": "9aa44d416ecb511121b761970e3200d8a6bd0921252508ced01afde56a9137a9",
+          "paths": 184,
+          "operations": 210,
+          "schemas": 604,
+          "references": 9456,
+          "registered_api_operations": 210,
+          "database_access": "blocked"
+        },
+        "office_v1": {
+          "version": "1.1.0",
+          "source_sha256": "90e9b72e5e191524cce0f12d75ed85b9d09b6cfbbe327275d1665d8a07b20cba",
+          "paths": 150,
+          "operations": 177,
+          "schemas": 52,
+          "references": 5380,
+          "registered_api_operations": 177,
+          "database_access": "blocked"
+        }
+      }
+    },
+    "office_schema_sync": "passed",
+    "workflow_yaml": "passed",
+    "workflow_jobs": [
+      "backend"
+    ],
+    "workflow_triggers": [
+      "workflow_dispatch"
+    ],
+    "private_environment_files_unchanged": 3,
+    "legacy_ui_source_scan_remaining": 0,
+    "legacy_ui_package_installations_remaining": 0
+  },
+  "source_database_changed": false,
+  "sql_backup_created": false,
+  "ci_remote_run": false
+}

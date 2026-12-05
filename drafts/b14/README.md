@@ -1,18 +1,13 @@
-# B14 — bản nháp chưa áp dụng
+# B14 — bản lưu backend lịch sử
 
-Checkpoint ngày03/12/2026, được lưu để tiếp tục sau yêu cầu backup/commit. **Không phải mã đang chạy của CRM; chưa chạy migration hoặc kiểm thử tích hợp B14.** Backend hiện hành nằm ở `../../backend`, OpenAPI hiện hành là0.13.0 tại `../../docs/openapi.yaml`.
+Checkpoint ngày 03/12/2026 của bản nháp B14 chưa áp dụng, chưa chạy migration hoặc kiểm thử tích hợp. Thư mục chỉ dùng tra cứu lịch sử; backend hiện hành nằm ở `../../backend`, hợp đồng API hiện hành ở `../../docs/openapi.yaml`. Không chép bản nháp trở lại runtime hoặc dùng nó để đánh dấu checklist hiện hành hoàn tất.
 
-Thư mục này bảo toàn76file nháp (75backend +1OpenAPI), gồm34bản sửa dự kiến và42file mới. Có schema M09, calculator, typed writers/proof, shared checkout FIFO, thu nợ riêng, query/API/CRM, bộ test và OpenAPI0.14.0 nháp. Không được dùng số file hoặc syntax lint để đánh dấu checklist B14 hoàn tất.
+Ngày 05/12/2026 đã xóa 19 file UI legacy: 5 component Livewire, 11 template Blade, route `payments-crm.php` và 2 test chỉ kiểm UI (`CheckoutFieldsTest`, `UiTest`). Còn 57 file payload lịch sử: 56 file backend và 1 OpenAPI nháp. Domain/action/query/model, migration, API và các test backend được giữ nguyên byte; archive không có entry point UI.
 
-[manifest.json](manifest.json) ghi SHA của từng bản nháp và source gốc tương ứng, cùng SHA source thực tại checkpoint. 63file PHP đã qua syntax lint; Blade chưa được chứng minh render đúng. Hai lượt unit riêng trước đó đạt50/416 (calculator/context) và71/226 (payload/token); các kết quả và giới hạn được ghi trong [bằng chứng chuẩn bị](../../docs/evidence/B14-isolated-draft-preparation-20261203.md). Feature/concurrency/browser B14 chưa chạy. Một số file được sửa bổ sung sau các lượt unit này, nên phải kiểm lại tập liên quan khi ghép.
+Bản đầy đủ 76 file tại checkpoint, gồm phần UI đã thu hồi, vẫn tra được qua Git revision `80eb2bf75f715098072664bc3dcb12448da26f45`, dưới đường dẫn `drafts/b14/`. Ví dụ: `git show 80eb2bf:drafts/b14/backend/routes/payments-crm.php`. Đây là tham chiếu lịch sử, không phải hướng dẫn phục hồi UI.
 
-Quy tắc người dùng đã xác nhận: khách sỉ bị tắt hồ sơ vẫn trả được nợ cũ tại điểm có tài khoản READY; bán hàng mới vẫn yêu cầu hồ sơ đang hoạt động. Không phân bổ ẩn khoản thu nợ vào các hóa đơn cũ. Tiền thực tế chưa được kích hoạt trước B19.
+[manifest.json](manifest.json) giữ các SHA, danh sách file, lint và trạng thái kiểm thử của checkpoint gốc, kể cả đường dẫn UI đã xóa. Mục `current_archive` mô tả phạm vi còn lưu và danh sách đã thu hồi; các con số và kết quả còn lại trong manifest thuộc thời điểm 03/12/2026. Không dùng manifest gốc như danh sách file bắt buộc phải có hiện tại. [Bằng chứng chuẩn bị](../../docs/evidence/B14-isolated-draft-preparation-20261203.md) cũng chỉ chứng minh checkpoint đó.
 
-Khi tiếp tục:
+Khi tham khảo backend nháp, đối chiếu với [kiến trúc hiện hành](../../docs/architecture-laravel-vue-flutter.md), [hợp đồng B14 lịch sử](../../docs/b14-payments-checkout-contract.md) và [tiến độ](../../docs/implementation-progress.md). Review diff và hash trước khi sử dụng ý tưởng còn phù hợp; không nới guard, phục hồi Livewire/Blade, chép đè source hoặc chạy migration trên database nguồn. Thay đổi backend mới phải có kiểm tra static/unit/API/transaction/concurrency phù hợp trên database test biệt lập.
 
-1. Đọc [hợp đồng B14](../../docs/b14-payments-checkout-contract.md) và [tiến độ](../../docs/implementation-progress.md).
-2. Review diff với source hiện hành, kiểm `original_sha256`; không chép đè toàn bộ thư mục hoặc nới guard để khớp hash.
-3. Ghép vào backend sau review, đồng bộ các source/interface/lookup/view/routes cùng nhau; giữ applied core/M08 migrations nguyên trạng.
-4. Chạy M09 sạch/nâng cấp/down/recovery trên database kiểm thử riêng, rồi static/unit/API/Livewire/fault/concurrency/browser và hồi quy phù hợp. Không migrate/fresh/seed database phát triển để thử nháp.
-
-Đây là bản lưu source, không có `.env`, credential, SQL hoặc khóa ứng dụng. `.gitattributes` giữ nguyên byte của checkpoint để SHA không đổi theo cấu hình xuống dòng của máy khác. Thư mục nằm ngoài Composer autoload, Laravel migration paths và các testsuite hiện hành.
+Archive không có `.env`, credential, SQL hoặc khóa ứng dụng và nằm ngoài Composer autoload, Laravel migration paths cùng các testsuite hiện hành. Các công cụ UI cũ tại `scripts/ui/` và test tool browser có helper đã thu hồi cũng được xóa; tài liệu thiết kế, prototype và bằng chứng lịch sử vẫn được giữ.
