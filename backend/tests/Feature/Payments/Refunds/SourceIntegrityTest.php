@@ -20,6 +20,7 @@ use App\Support\Errors\DomainError;
 use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\DataProvider;
 
+/** Manual-approval cases import historical LEGACY_MANUAL_SPLIT checkpoints; new returns use DEBT_FIRST. */
 final class SourceIntegrityTest extends RefundsCommandTestCase
 {
     #[DataProvider('corruptions')]
@@ -125,7 +126,7 @@ final class SourceIntegrityTest extends RefundsCommandTestCase
         $this->prepareCheckout();
         $posted = $this->checkout();
         $sale = Sale::query()->findOrFail($posted['document_id']);
-        $resolution = $this->receiveReturn($sale);
+        $resolution = $this->receiveHistoricalManualSplitReturn($sale);
         $approval = $progress === 'CANCEL_DEBT' ? $this->returnApprovalInput($resolution)
             : $this->returnApprovalInput($resolution, '200000', '0');
         $result = $this->approveReturn($approval);

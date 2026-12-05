@@ -2,9 +2,9 @@
 
 Quyết định mới nhất ngày 04/12/2026: **mỗi sạp nhập/tồn/bán riêng, không điều chuyển hàng giữa sạp** theo [phạm vi sạp độc lập](crm-independent-sites.md). CRM dành cho Admin quản lý, nhập kho trực tiếp và điều chỉnh tồn có lịch sử/ghi chú; nhân viên một sạp tác nghiệp qua Flutter. [Phạm vi Admin](crm-admin-scope.md) nêu chức năng còn giữ. Các quy tắc cũ cho chuyển/trả nguồn/bù hàng trên Flutter hoặc ngoại lệ Admin close/apply đều hết hiệu lực.
 
-**Kiến trúc đích:** Laravel backend/domain/API · Vue.js CRM · Flutter mobile theo [plan hiện hành](architecture-laravel-vue-flutter.md). Livewire/Blade/Flux và test UI cũ chỉ là baseline legacy. Chưa chọn SPA/Inertia, phiên bản, UI kit hoặc auth/deploy CRM; chưa có triển khai Vue trong hạng mục này.
+**Kiến trúc đích:** Laravel backend/domain/API · Vue.js CRM · Flutter mobile theo [plan hiện hành](architecture-laravel-vue-flutter.md). Livewire/Blade/Flux và test UI cũ là baseline lịch sử đã thu hồi. Backend đã chọn REST JSON `/api/office/v1/*` cho Vue SPA với Sanctum session cookie + CSRF; `/api/v1/*` của mobile giữ PAT/AuthDevice. Vue client, phiên bản/UI kit và deploy frontend chưa triển khai/chốt.
 
-**KH đã chốt trả/hoàn:** [ưu tiên cấn nợ, phần dư hoàn tiền mặt](crm-counter-returns.md). Với R là giá trị hàng trả và D là nợ hiện tại của khách tại sạp bán gốc, Laravel tính C=min(R,D), F=R−C, nợ sau=D−C; không nhập cách chia thủ công hoặc giới hạn theo nợ lúc mua của riêng đơn. Nhân viên có quyền thao tác Flutter tại sạp, không đợi Admin duyệt thường lệ. CRM quản lý lịch sử đơn/dòng trả, nợ trước–cấn–nợ sau, phải hoàn/đã chi/còn lại, người/thời điểm/lý do và chứng từ liên kết. Đây là plan chưa triển khai; cần đặc tả contract/trạng thái và kiểm chuyển tiếp, không tự duyệt/chi hoặc tính lại hồ sơ cũ.
+**KH đã chốt trả/hoàn:** [ưu tiên cấn nợ, phần dư hoàn tiền mặt](crm-counter-returns.md). Với R là giá trị hàng trả và D là nợ hiện tại của khách tại sạp bán gốc, Laravel tính C=min(R,D), F=R−C, nợ sau=D−C; không nhập cách chia thủ công hoặc giới hạn theo nợ lúc mua của riêng đơn. Nhân viên có quyền thao tác Flutter tại sạp, không đợi Admin duyệt thường lệ. CRM quản lý lịch sử đơn/dòng trả, nợ trước–cấn–nợ sau, phải hoàn/đã chi/còn lại, người/thời điểm/lý do và chứng từ liên kết. Backend đã có `DEBT_FIRST`, preview/ghi sổ nguyên tử và API lịch sử; Vue và Flutter chưa xây dựng. Hồ sơ cũ giữ `LEGACY_MANUAL_SPLIT`, không tự duyệt/chi hoặc tính lại. Kiểm chứng hiện hành theo checklist ALIGN và bằng chứng đúng revision, tách khỏi nghiệm thu giao diện/thiết bị.
 
 ## Phạm vi sản phẩm
 
@@ -27,7 +27,7 @@ CRM là nơi Admin quản lý sạp, sản phẩm, nhà cung cấp, nhân viên,
 | Điều chỉnh tồn Admin | Lập/xác nhận phiếu tăng/giảm theo sạp/sản phẩm/lô, số trước/sau/chênh lệch, người/thời gian và lý do/ghi chú bắt buộc | Đọc kết quả trong quyền; không dùng quyền nhân viên để gọi lệnh điều chỉnh Admin |
 | Bán, thu nợ riêng và tác nghiệp tại sạp | Xem chứng từ và lịch sử | Nhập, xác nhận, preview và ghi giao dịch theo quyền; trả/hoàn theo quy tắc cấn nợ trước bên dưới |
 | Tạm giữ/giải tỏa, hao hụt tại sạp | Xem chứng từ và lịch sử | Ghi nhận thực tế và đính kèm bằng chứng |
-| Điều chuyển/trả nguồn/bù giữa sạp | Đã loại khỏi phạm vi; không có lệnh ghi kể cả close/apply của Admin. Lịch sử nếu có chỉ đọc/đối chiếu theo phương án chuyển tiếp | Không có tác nghiệp mới; API và entry point cũ phải từ chối ghi sau triển khai |
+| Điều chuyển/trả nguồn/bù giữa sạp | Đã loại khỏi phạm vi; không có lệnh ghi kể cả close/apply của Admin. Lịch sử nếu có chỉ đọc/đối chiếu theo phương án chuyển tiếp | Không có tác nghiệp mới; API và entry point writer cũ từ chối `410 INTER_SITE_TRANSFER_DISABLED` |
 | Kiểm kê kho | Xem số cân/bằng chứng đã lưu; duyệt, trả sửa hoặc hủy kiểm kê | Bắt đầu, nhập số cân, tải ảnh, gửi duyệt và chốt ca |
 | Kiểm đếm quỹ | Xem; duyệt hoặc trả sửa | Bắt đầu, nhập số tiền, gửi duyệt và chốt ca |
 | Bàn giao tiền | Xem; giải quyết chênh lệch và trách nhiệm | Lập/gửi, giao tiền, xác nhận thực nhận hoặc báo chênh lệch |
@@ -47,8 +47,8 @@ Xác nhận phiếu nộp tiền cho người nhận quản lý là ngoại lệ
 - Danh sách tồn dùng một dòng sản phẩm/sạp: hai lô 100 + 100 tại cùng sạp thành **Tồn 200 kg**. Gộp trước phân trang, giữ decimal/quyền/mốc đọc và chi tiết lô/FIFO. Không cộng tồn sạp khác để bán; SELLABLE/HOLD riêng. TRANSIT cũ nếu có phải được audit/đối chiếu lịch sử, không thành tồn khả dụng hoặc KPI tác nghiệp mới.
 - Chỉ các biểu mẫu quản lý còn hoạt động mới chọn sạp cục bộ hoặc khóa sạp theo chứng từ gốc.
 - Menu và chi tiết chứng từ dẫn tới trang đọc hoặc lệnh quản lý được phép, gồm nhập kho và điều chỉnh tồn Admin. CRM không có giỏ hàng, nút bán, thu tiền khách, nhập số cân kiểm kê hoặc mở/chốt ca.
-- Laravel phải từ chối URL/command ngoài quyền/kênh ở server; Vue route guard hoặc ẩn nút không thay kiểm quyền. Nhập kho Admin kiểm actor/action riêng, không blanket field-only. Khi chuyển tiếp, giữ kiểm soát route/public method/snapshot legacy cho tới khi retirement; không coi mount/hydrate Livewire là kiến trúc Vue. Đây là yêu cầu cần triển khai/kiểm, không là bằng chứng runtime đã đạt.
-- API mobile `/api/v1/*` giữ AuthDevice/token/thu hồi thiết bị/idempotency/ledger/sạp. Adapter/contract/auth Vue thiết kế theo cách tích hợp chưa chốt; không cho cookie CRM vượt device guard hoặc tạo device giả cho Admin. Laravel dùng chung domain, từ chối writer điều chuyển khi triển khai; trả/hoàn tính cấn nợ trước từ tài khoản hiện tại và có test mới.
+- Laravel phải từ chối URL/command ngoài quyền/kênh ở server; Vue route guard hoặc ẩn nút không thay kiểm quyền. Nhập kho Admin kiểm actor/action riêng, không blanket field-only. Route/public method/snapshot Livewire đã thu hồi cùng giao diện cũ; không phục hồi để dùng cho Vue. Office API là allowlist quản lý, không có lệnh đóng ca hoặc tạo/xác nhận nguồn tiền tại sạp; kiểm cả từ chối sai kênh trong checklist ALIGN.
+- API mobile `/api/v1/*` giữ AuthDevice/token/thu hồi thiết bị/idempotency/ledger/sạp. Adapter Office đã dùng REST JSON và session cookie/CSRF; không cho cookie CRM vượt device guard hoặc tạo device giả cho Admin. Laravel dùng chung domain, từ chối writer điều chuyển bằng `410 INTER_SITE_TRANSFER_DISABLED`; trả/hoàn tính cấn nợ trước từ tài khoản hiện tại và có test mới.
 
 ## Luồng phối hợp
 
@@ -78,12 +78,12 @@ Mỗi action phải ghi rõ **người dùng, kênh, sạp/chứng từ nguồn,
 
 Các kết quả WEB01–WEB12 và UI16 trước 04/12 là bằng chứng lịch sử của phạm vi cũ. Kiểm thử web tác nghiệp được chuyển thành kiểm thử đọc/duyệt và từ chối lệnh ngoài kênh. Các kiểm thử action/API vẫn kiểm chứng FIFO, tiền, idempotency, phiên bản và các nghiệp vụ tại sạp. Không dùng việc chặn web làm bằng chứng rằng giao diện Flutter đã hoàn tất.
 
-Checklist kỹ thuật B01–B19 vẫn mô tả backend/API cùng CRM quản lý. Flutter B20–B25 vẫn 0/68; chưa có ứng dụng Flutter để nghiệm thu trên thiết bị. [Bằng chứng sửa phân luồng](evidence/CRM-office-channel-20261204.md) ghi kết quả thực chạy của đợt này.
+Checklist kỹ thuật B01–B19 vẫn mô tả backend/API cùng CRM quản lý. Flutter B20–B25 vẫn 0/68; chưa có ứng dụng Flutter để nghiệm thu trên thiết bị. [Bằng chứng sửa phân luồng](evidence/CRM-office-channel-20261204.md) ghi kết quả lịch sử trước các bổ sung backend hiện nay; checklist ALIGN và [tiến độ](implementation-progress.md) theo dõi kiểm chứng hiện hành.
 
 Đợt rà soát plan ngày 04/12/2026 thống nhất lại các điều khoản triển khai và nghiệm thu; không tự chứng nhận mọi màn/guard mới đã đạt. Trạng thái B **210/278**, RW **13/46**, Flutter **0/68** giữ nguyên; xem [bằng chứng rà soát](evidence/CRM-management-scope-plan-review-20261204.md). Khi tài liệu cũ mâu thuẫn, áp dụng ma trận này và cập nhật điều khoản liên quan trước khi code.
 
-Sau đó người dùng chốt danh sách nghiệp vụ Admin và xác nhận quyền nhập kho trực tiếp. Quy tắc blanket403 cho nhận hàng của đợt trước chỉ còn là lịch sử; yêu cầu mới phải triển khai và nghiệm thu riêng. Baseline checklist không tăng từ sửa plan; xem [bằng chứng cập nhật phạm vi Admin](evidence/CRM-admin-scope-plan-20261204.md).
+Sau đó người dùng chốt danh sách nghiệp vụ Admin và xác nhận quyền nhập kho trực tiếp. Quy tắc blanket403 cho nhận hàng của đợt trước chỉ còn là lịch sử; backend mới đã có action/API riêng, cần kiểm theo revision hiện hành trước khi nghiệm thu giao diện. Baseline checklist không tăng từ sửa plan; xem [bằng chứng cập nhật phạm vi Admin](evidence/CRM-admin-scope-plan-20261204.md).
 
 Khách hàng tiếp tục bỏ điều chuyển hàng giữa các sạp. B/RW/Flutter và 149 mã đang lưu là baseline lịch sử; tiêu chí áp dụng mới theo [phạm vi sạp độc lập](crm-independent-sites.md) và [bảng nghiệm thu](acceptance.md), không lấy phần điều chuyển cũ làm yêu cầu phục hồi tính năng.
 
-Lịch sử: từng tạm chờ KH quyết định, nay KH chốt cấn nợ trước/dư hoàn tiền mặt và lưu lịch sử. Quy tắc cũ Admin duyệt/F-C thủ công theo tiền/nợ riêng đơn chỉ để truy vết; test cũ không chứng minh chính sách mới. Kiến trúc Laravel–Vue–Flutter giữ nguyên; chi tiết contract/ACL/trạng thái phải thiết kế và kiểm.
+Lịch sử: từng tạm chờ KH quyết định, nay KH chốt cấn nợ trước/dư hoàn tiền mặt và lưu lịch sử. Quy tắc cũ Admin duyệt/F-C thủ công theo tiền/nợ riêng đơn chỉ để truy vết; test cũ không chứng minh chính sách mới. Kiến trúc Laravel–Vue–Flutter giữ nguyên; contract/ACL/trạng thái backend đã có và cần kiểm hồi quy riêng, không dùng test cũ thay bằng chứng mới.

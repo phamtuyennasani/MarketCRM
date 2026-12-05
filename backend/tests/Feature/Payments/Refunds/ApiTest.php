@@ -12,13 +12,14 @@ use App\Modules\Sales\Actions\PostSale;
 use LogicException;
 use PHPUnit\Framework\Attributes\DataProvider;
 
+/** Manual-approval cases import historical LEGACY_MANUAL_SPLIT checkpoints; new returns use DEBT_FIRST. */
 class ApiTest extends RefundsApiTestCase
 {
     public function test_actual_return_approval_reservation_and_partial_cash_confirmation_have_current_resources_and_immutable_replay(): void
     {
         $this->prepareCheckout();
         $sale = Sale::query()->whereKey($this->checkout()['document_id'])->firstOrFail();
-        $resolution = $this->receiveReturn($sale);
+        $resolution = $this->receiveHistoricalManualSplitReturn($sale);
         $this->authenticateApiDevice($this->actor);
         $base = '/api/v1/return-financial-resolutions/'.$resolution->id;
         $body = $this->routeBody($this->returnApprovalInput($resolution), 'resolution_id');
@@ -61,7 +62,7 @@ class ApiTest extends RefundsApiTestCase
     {
         $this->prepareCheckout();
         $sale = Sale::query()->whereKey($this->checkout()['document_id'])->firstOrFail();
-        $resolution = $this->receiveReturn($sale);
+        $resolution = $this->receiveHistoricalManualSplitReturn($sale);
         $this->authenticateApiDevice($this->actor);
         $base = '/api/v1/return-financial-resolutions/'.$resolution->id;
         $body = $this->routeBody($this->returnApprovalInput($resolution), 'resolution_id');
@@ -91,7 +92,7 @@ class ApiTest extends RefundsApiTestCase
     {
         $this->prepareCheckout();
         $sale = Sale::query()->whereKey($this->checkout()['document_id'])->firstOrFail();
-        $resolution = $this->receiveReturn($sale);
+        $resolution = $this->receiveHistoricalManualSplitReturn($sale);
         $this->approveReturn($this->returnApprovalInput($resolution));
         $reader = $this->refundActor(['payments.view']);
         $this->authenticateApiDevice($reader);
@@ -114,7 +115,7 @@ class ApiTest extends RefundsApiTestCase
     {
         $this->prepareCheckout();
         $sale = Sale::query()->whereKey($this->checkout()['document_id'])->firstOrFail();
-        $resolution = $this->receiveReturn($sale);
+        $resolution = $this->receiveHistoricalManualSplitReturn($sale);
         $approved = $this->approveReturn($this->returnApprovalInput($resolution));
         $obligation = RefundObligation::query()->whereKey($approved['refund_obligation_id'])->firstOrFail();
         $intent = $this->createIntent($obligation);
@@ -144,7 +145,7 @@ class ApiTest extends RefundsApiTestCase
     {
         $this->prepareCheckout();
         $sale = Sale::query()->whereKey($this->checkout()['document_id'])->firstOrFail();
-        $resolution = $this->receiveReturn($sale);
+        $resolution = $this->receiveHistoricalManualSplitReturn($sale);
         $this->authenticateApiDevice($this->actor);
         $url = '/api/v1/return-financial-resolutions/'.$resolution->id;
         $body = $this->routeBody($this->returnApprovalInput($resolution), 'resolution_id');

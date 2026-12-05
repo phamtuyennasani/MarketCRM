@@ -3,6 +3,7 @@
 namespace Tests\Unit\Shared;
 
 use Illuminate\Database\Connection;
+use Illuminate\Database\MySqlConnection;
 use Illuminate\Database\Schema\Builder;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -17,6 +18,40 @@ use Tests\Support\UsesCommittedTransferDatabase;
 
 class TestSchemaLifecycleTest extends TestCase
 {
+    public function test_table_inventory_scopes_real_mysql_metadata_query_to_the_current_database(): void
+    {
+        $schema = 'marketcrm_current_test';
+        $catalog = [
+            ['schema' => 'another_test', 'name' => 'calendar_locks'],
+            ['schema' => 'another_test', 'name' => 'foreign_only_table'],
+            ['schema' => $schema, 'name' => 'calendar_locks'],
+            ['schema' => $schema, 'name' => 'migrations'],
+        ];
+        $connection = $this->getMockBuilder(MySqlConnection::class)
+            ->setConstructorArgs([static fn () => throw new RuntimeException('Unit test must never connect.'), $schema])
+            ->onlyMethods(['selectFromWriteConnection'])->getMock();
+        $connection->expects($this->once())->method('selectFromWriteConnection')
+            ->willReturnCallback(function (string $sql) use ($schema, $catalog): array {
+                $this->assertStringContainsString("table_schema = '".$schema."'", $sql);
+                $this->assertStringNotContainsString('table_schema not in', $sql);
+
+                return array_values(array_filter($catalog, static fn (array $row): bool => $row['schema'] === $schema));
+            });
+
+        $this->assertSame(['calendar_locks', 'migrations'], TestSchemaLifecycle::tableListing($connection));
+    }
+
+    public function test_table_inventory_rejects_missing_database_before_metadata_or_connection_access(): void
+    {
+        $connection = $this->createMock(Connection::class);
+        $connection->method('getDatabaseName')->willReturn('');
+        $connection->expects($this->never())->method('getSchemaBuilder');
+        $this->expectException(LogicException::class);
+        $this->expectExceptionMessage('explicit current database');
+
+        TestSchemaLifecycle::tableListing($connection);
+    }
+
     public function test_cleanup_failure_restores_foreign_keys_before_propagating_the_original_error(): void
     {
         [$connection, $builder] = $this->connection();

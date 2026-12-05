@@ -160,7 +160,7 @@ final class ApiTest extends FinancialReportApiTestCase
     {
         $this->prepareCheckout();
         $sale = $this->checkout('400000');
-        $resolution = $this->receiveReturn(Sale::query()->whereKey($sale['document_id'])->firstOrFail());
+        $resolution = $this->receiveHistoricalManualSplitReturn(Sale::query()->whereKey($sale['document_id'])->firstOrFail());
         $approved = $this->approveReturn($this->returnApprovalInput($resolution, '200000', '0', '400000', '0'));
         $obligation = RefundObligation::query()->whereKey($approved['refund_obligation_id'])->firstOrFail();
         $intent = $this->createIntent($obligation, '100000', 'http-private-delivery-intent', 'PRIVATE-CUSTOMER-DELIVERY-REFERENCE');

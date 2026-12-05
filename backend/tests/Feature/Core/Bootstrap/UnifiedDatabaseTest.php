@@ -11,6 +11,7 @@ use App\Modules\Payments\ShiftCashOpeningService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
+use Tests\Support\TestSchemaLifecycle;
 use Tests\TestCase;
 
 class UnifiedDatabaseTest extends TestCase
@@ -19,7 +20,7 @@ class UnifiedDatabaseTest extends TestCase
     {
         $this->assertFalse(config()->has('crm.schema_profile'));
         $this->assertSame(33, DB::table('migrations')->count());
-        $this->assertCount(122, Schema::getTableListing(schemaQualified: false));
+        $this->assertCount(122, TestSchemaLifecycle::tableListing(DB::connection()));
         foreach (['stock_balances', 'sales', 'customer_site_accounts', 'receivable_entries', 'payment_receipts', 'cash_sessions',
             'settlement_corrections', 'refund_payouts', 'cash_counts', 'cash_handovers', 'notification_announcements'] as $table) {
             $this->assertTrue(Schema::hasTable($table), $table);

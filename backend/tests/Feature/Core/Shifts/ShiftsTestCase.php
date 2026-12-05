@@ -33,7 +33,7 @@ abstract class ShiftsTestCase extends TestCase
         $user = User::factory()->create();
         $role = Role::factory()->create();
         foreach ($permissions as $code) {
-            $permission = Permission::query()->firstOrCreate(['code' => $code], ['name' => $code, 'is_site_scoped' => $code !== 'periods.manage']);
+            $permission = Permission::query()->firstOrCreate(['code' => $code], ['name' => $code, 'is_site_scoped' => ! in_array($code, ['periods.manage', 'identity.manage'], true)]);
             $role->permissions()->attach($permission);
         }
         $user->roles()->attach($role);

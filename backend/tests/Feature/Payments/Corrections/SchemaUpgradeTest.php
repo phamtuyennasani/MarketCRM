@@ -25,7 +25,9 @@ final class SchemaUpgradeTest extends CorrectionSchemaTestCase
         $this->artisan('migrate:fresh', ['--path' => [database_path('migrations/core'),
             database_path('migrations/payments/2026_12_03_000000_create_payments_foundation_tables.php'),
             database_path('migrations/payments/2026_12_03_010000_create_checkout_payment_tables.php')], '--realpath' => true, '--force' => true])->assertSuccessful();
-        $this->assertSame(25, DB::table('migrations')->count());
+        // Three additive 04/12 core migrations are part of this current-core
+        // checkpoint; payment migrations after M09 remain excluded.
+        $this->assertSame(28, DB::table('migrations')->count());
         $this->assertFalse(Schema::hasTable('settlement_correction_roots'));
         $this->correctionSource = null;
         $this->checkoutSchemaFixture();
@@ -37,7 +39,7 @@ final class SchemaUpgradeTest extends CorrectionSchemaTestCase
         DB::table('customer_site_accounts')->where('id', $this->schemaAccount)->update(['balance' => '1000000', 'version' => 4, 'last_sequence' => 3]);
         $legacy = Sale::factory()->create(['customer_id' => $this->customer->id, 'sale_kind' => 'WHOLESALE']);
         $columns = [];
-        foreach (DB::getSchemaBuilder()->getTableListing(schemaQualified: false) as $table) {
+        foreach (TestSchemaLifecycle::tableListing(DB::connection()) as $table) {
             $columns[$table] = DB::getSchemaBuilder()->getColumnListing($table);
         }
 
@@ -70,7 +72,7 @@ final class SchemaUpgradeTest extends CorrectionSchemaTestCase
         $this->artisan('migrate', ['--path' => [database_path('migrations/payments/'.self::MIGRATION.'.php')], '--realpath' => true, '--force' => true])->assertSuccessful();
         $this->assertSame($before, $this->oldColumnHashes($baseline['columns']));
         $this->assertSame($baseline['migrations'], DB::table('migrations')->where('migration', '<>', self::MIGRATION)->orderBy('id')->get()->map(fn ($row) => (array) $row)->all());
-        $this->assertSame(26, DB::table('migrations')->count());
+        $this->assertSame(29, DB::table('migrations')->count());
         foreach (self::TABLES as $table) {
             $this->assertSame(0, DB::table($table)->count());
         }
@@ -115,7 +117,7 @@ final class SchemaUpgradeTest extends CorrectionSchemaTestCase
         $this->assertFalse(Schema::hasTable('settlement_corrections'));
         $this->assertFalse(DB::table('migrations')->where('migration', self::MIGRATION)->exists());
         $this->assertSame($before, $this->oldColumnHashes($baseline['columns']));
-        $partial = DB::getSchemaBuilder()->getTableListing(schemaQualified: false);
+        $partial = TestSchemaLifecycle::tableListing(DB::connection());
         $this->assertDdlOwner();
         try {
             $migration->up();
@@ -123,7 +125,7 @@ final class SchemaUpgradeTest extends CorrectionSchemaTestCase
         } catch (QueryException $error) {
             $this->assertSame(1061, (int) $error->errorInfo[1]);
         }
-        $this->assertSame($partial, DB::getSchemaBuilder()->getTableListing(schemaQualified: false));
+        $this->assertSame($partial, TestSchemaLifecycle::tableListing(DB::connection()));
         $this->assertSame($before, $this->oldColumnHashes($baseline['columns']));
         $this->assertSame($baseline['migrations'], DB::table('migrations')->orderBy('id')->get()->map(fn ($row) => (array) $row)->all());
         TestSchemaLifecycle::invalidate();

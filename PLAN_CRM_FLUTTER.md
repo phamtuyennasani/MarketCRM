@@ -2,9 +2,9 @@
 
 Kế hoạch triển khai **CRM quản lý tại văn phòng**, backend/API dùng chung và ứng dụng Flutter cho 4 điểm bán trong cùng một chợ đầu mối. Admin quản lý sạp, sản phẩm, nhà cung cấp, nhân viên, khách sỉ; xem thống kê và công nợ; **nhập kho trực tiếp, cập nhật giá theo lô và điều chỉnh tồn có lịch sử/ghi chú**. Mỗi nhân viên thuộc một sạp, tác nghiệp bán FIFO, thu tiền, nhận hàng, kiểm kê và chốt ca qua Flutter. Giá nhập có thể bổ sung sau khoảng 2 ngày.
 
-**Phạm vi Admin mới nhất 04/12/2026:** người dùng xác nhận Admin được nhập kho trực tiếp trên CRM và điều chỉnh tồn bằng chứng từ có lịch sử, lý do, ghi chú; nhân viên chỉ có một sạp hiện hành. [Phạm vi chi tiết](docs/crm-admin-scope.md) và [ma trận hiện hành](docs/crm-office-workflow.md) thay các quy tắc cũ cấm blanket việc nhận hàng trên web. Bán/thu tiền khách và mở/chốt ca vẫn thuộc Flutter. Các thay đổi này chưa được nghiệm thu runtime; giữ 149 mã lịch sử và baseline checklist.
+**Phạm vi Admin mới nhất 04/12/2026:** người dùng xác nhận Admin được nhập kho trực tiếp trên CRM và điều chỉnh tồn bằng chứng từ có lịch sử, lý do, ghi chú; nhân viên chỉ có một sạp hiện hành. [Phạm vi chi tiết](docs/crm-admin-scope.md) và [ma trận hiện hành](docs/crm-office-workflow.md) thay các quy tắc cũ cấm blanket việc nhận hàng trên web. Bán/thu tiền khách và mở/chốt ca vẫn thuộc Flutter. Backend đã có action/API tương ứng; kiểm chứng revision bàn giao theo checklist ALIGN riêng, không suy giao diện Vue hoặc Flutter đã nghiệm thu. Giữ 149 mã lịch sử và baseline checklist.
 
-**Kiến trúc mới nhất 04/12/2026:** [Backend Laravel · CRM Vue.js · App Flutter](docs/architecture-laravel-vue-flutter.md). Backend/MySQL hiện có là nền để đánh giá chuyển tiếp; Livewire/Blade/Flux và phiên bản plan 1.9 trước đây là baseline lịch sử, không là stack CRM đích. Flutter phục vụ điện thoại Android, iPhone và iPad, có hộp thư thông báo và push theo quyền của người dùng nội bộ. Kế hoạch mô tả nghiệp vụ và tiêu chí cho phần mềm sẽ xây dựng. Các mặc định triển khai và ước lượng được ghi riêng với các quyết định vận hành đã thống nhất. Mục 25 đối chiếu 18 rủi ro tester nêu trên phiên bản 1.3 với các mục đã cập nhật và bằng chứng nghiệm thu cần thu thập.
+**Kiến trúc mới nhất 04/12/2026:** [Backend Laravel · CRM Vue.js · App Flutter](docs/architecture-laravel-vue-flutter.md). Backend hiện có REST JSON `/api/office/v1/*` cho Vue SPA với Sanctum session cookie/CSRF, còn `/api/v1/*` giữ PAT/AuthDevice cho mobile. Livewire/Blade/Flux đã gỡ; plan 1.9 và kiểm thử UI cũ là baseline lịch sử. Vue và Flutter client chưa xây dựng. Flutter phục vụ điện thoại Android, iPhone và iPad, có hộp thư thông báo và push theo quyền của người dùng nội bộ. Kế hoạch mô tả nghiệp vụ và tiêu chí cho phần mềm sẽ xây dựng. Các mặc định triển khai và ước lượng được ghi riêng với các quyết định vận hành đã thống nhất. Mục 25 đối chiếu 18 rủi ro tester nêu trên phiên bản 1.3 với các mục đã cập nhật và bằng chứng nghiệm thu cần thu thập.
 
 **Thứ tự triển khai bắt buộc:** CRM Vue quản lý cùng Laravel backend/hợp đồng cho phạm vi kho, bán, tiền, công nợ và báo cáo còn áp dụng trước, rồi Flutter. Trả/hoàn đã chốt cấn nợ trước/phần dư tiền mặt và lịch sử; cần contract và bằng chứng mới, không đóng cổng từ DAT cũ. “Phần 1”/“Phần 2” là phạm vi kho/tiền, không là lịch xen kẽ CRM và app.
 
@@ -14,9 +14,9 @@ Phần 1 quản lý kho và bán hàng, kg tịnh, kỳ ca mang nhãn ngày bắ
 
 ## 1 Phạm vi MVP
 
-**Quyết định mới nhất:** [trả hàng cấn nợ trước, dư hoàn tiền mặt](docs/crm-counter-returns.md), lưu lịch sử đơn/dòng trả, nợ trước–cấn–sau, phải hoàn/đã chi/còn lại và actor/thời điểm/lý do. Nhân viên xử lý Flutter tại sạp theo quyền, không đợi Admin duyệt thường lệ. Kiến trúc Laravel–Vue–Flutter giữ nguyên; chỉ cập nhật plan, chưa sửa runtime/database hoặc tự xử lý hồ sơ cũ.
+**Quyết định mới nhất:** [trả hàng cấn nợ trước, dư hoàn tiền mặt](docs/crm-counter-returns.md), lưu lịch sử đơn/dòng trả, nợ trước–cấn–sau, phải hoàn/đã chi/còn lại và actor/thời điểm/lý do. Nhân viên xử lý Flutter tại sạp theo quyền, không đợi Admin duyệt thường lệ. Backend đã có `DEBT_FIRST`, preview/ghi sổ và API lịch sử; Vue/Flutter còn chờ triển khai, không tự xử lý hồ sơ cũ.
 
-**Quyết định mới nhất: [sạp độc lập, bỏ điều chuyển hàng](docs/crm-independent-sites.md).** Mỗi sạp nhập/tồn/bán riêng; danh mục chung không cho phép xuất bán từ tồn sạp khác. Bỏ chuyển/trả nguồn/bù/TRANSIT ở CRM, Flutter/API, gồm close/apply Admin. Bảng/contract/kết quả điều chuyển cũ chỉ là lịch sử; yêu cầu mới chưa triển khai runtime.
+**Quyết định mới nhất: [sạp độc lập, bỏ điều chuyển hàng](docs/crm-independent-sites.md).** Mỗi sạp nhập/tồn/bán riêng; danh mục chung không cho phép xuất bán từ tồn sạp khác. Bỏ chuyển/trả nguồn/bù/TRANSIT ở CRM, Flutter/API, gồm close/apply Admin. Bảng/contract/kết quả điều chuyển cũ chỉ là lịch sử; writer cũ đã bị chặn `410 INTER_SITE_TRANSFER_DISABLED`, đọc lịch sử theo quyền vẫn giữ.
 
 ### 1.1 Ranh giới sản phẩm bắt buộc
 
@@ -226,7 +226,7 @@ Giao dịch chốt tạo đơn, dòng theo lô và biến động kho nguyên t�
 
 Đơn đã có trả hàng một phần không được đảo toàn bộ. Phần còn lại được xử lý bằng phiếu trả hoặc điều chỉnh riêng, giới hạn theo từng dòng lô: lượng bán gốc − tổng lượng đã hoàn kho do trả hoặc đảo hợp lệ. Hủy và trả hàng phải khóa cùng đơn và các dòng gốc để không cùng hoàn một lượng; mã yêu cầu khác nhau vẫn phải tuân thủ giới hạn và trạng thái này.
 
-Trả từng sản phẩm/kg theo đơn/dòng gốc, không phải luôn trả toàn bộ đơn. Giữ đơn/snapshot gốc, lưu lượng và giá trị trả lũy kế không vượt nguồn. Ghi nhận hàng/tình trạng kho theo chứng từ; không mặc định hàng hỏng thành SELLABLE. Laravel tính C=min(R,D nợ hiện tại đúng khách/sạp bán), F=R−C; nhân viên đúng quyền xác nhận qua Flutter tại sạp không đợi Admin thường lệ. Cấn nợ và phải hoàn có nguồn; chỉ thực giao tiền mới ghi chi. Chi tiết contract/trạng thái/kho cần thiết kế và kiểm trước code theo mục 24.12.
+Trả từng sản phẩm/kg theo đơn/dòng gốc, không phải luôn trả toàn bộ đơn. Giữ đơn/snapshot gốc, lưu lượng và giá trị trả lũy kế không vượt nguồn. Ghi nhận hàng/tình trạng kho theo chứng từ; không mặc định hàng hỏng thành SELLABLE. Laravel tính C=min(R,D nợ hiện tại đúng khách/sạp bán), F=R−C; nhân viên đúng quyền xác nhận qua Flutter tại sạp không đợi Admin thường lệ. Cấn nợ và phải hoàn có nguồn; chỉ thực giao tiền mới ghi chi. Contract/trạng thái/kho hiện hành ở hai OpenAPI và mục 24.12; kiểm theo revision trước khi nối và nghiệm thu client.
 
 Giá trị trả dựa trên thành tiền đã phân bổ của dòng bán gốc. Các lần trả một phần theo tỷ lệ số lượng dùng quy tắc làm tròn xác định; lần trả hết nhận phần tiền còn lại, bảo đảm tổng giảm doanh thu không vượt và bằng đúng tiền dòng gốc khi trả hết. Điều chỉnh chỉ giá bán phải có loại chứng từ riêng, không sinh hoàn kho.
 
@@ -262,7 +262,7 @@ Vận hành cần nhãn/khu vực tách lô tại sạp. Kiểm kê tổng sản
 
 Mỗi điểm bán chỉ có một ca đang mở hoặc đang kiểm kê tại một thời điểm; nhiều nhân viên có thể giao dịch trong ca. Ca chiều tối đến sáng hôm sau thuộc một kỳ ca toàn chợ, ví dụ 02/12/2026 → 03/12/2026. business_periods lưu ngày bắt đầu, ngày kết thúc kế tiếp và mã kỳ; shifts của từng điểm tham chiếu cùng business_period_id, lưu người chịu trách nhiệm và giờ mở đóng thực tế.
 
-Quản lý tạo hoặc chọn kỳ ca hiện hành chung; nhân viên mở ca tại sạp được phân công thuộc kỳ đó, không tự gõ một ngày kinh doanh riêng. Các lệnh tác nghiệp tại sạp lấy kỳ ca từ ca đang mở trên máy chủ. Nhập/điều chỉnh quản lý của Admin có chứng từ và mốc ghi sổ quản lý riêng cần thiết kế/kiểm, không gán ca giả hoặc ghi vào kỳ đã khóa. Không lấy ngày lịch của thời điểm giao dịch để gán kỳ, không tự đổi kỳ lúc 00:00 hoặc khi đóng ca muộn. Kỳ của ca không được đổi sau khi có phát sinh; báo cáo hiển thị cặp ngày và giờ thực tế để nhận biết ca kéo dài.
+Quản lý tạo hoặc chọn kỳ ca hiện hành chung; nhân viên mở ca tại sạp được phân công thuộc kỳ đó, không tự gõ một ngày kinh doanh riêng. Các lệnh tác nghiệp tại sạp lấy kỳ ca từ ca đang mở trên máy chủ. Nhập/điều chỉnh Admin đã có chứng từ và mốc ghi sổ quản lý riêng, không gắn ca POS; giữ kiểm sạp sẵn sàng/COUNTING và nguồn, không gán ca giả hoặc ghi vào kỳ đã khóa. Không lấy ngày lịch của thời điểm giao dịch để gán kỳ, không tự đổi kỳ lúc 00:00 hoặc khi đóng ca muộn. Kỳ của ca không được đổi sau khi có phát sinh; báo cáo hiển thị cặp ngày và giờ thực tế để nhận biết ca kéo dài.
 
 **Mặc định MVP cho lịch ca** là tối đa một ca cho mỗi cặp điểm và kỳ chung. Kỳ đi từ `DRAFT` sang `ACTIVE` khi quản lý kích hoạt. Kích hoạt kỳ kế tiếp chuyển kỳ cũ sang `CLOSING` trong cùng giao dịch. Chỉ kỳ `ACTIVE` cho mở ca mới, kể cả mở muộn. Ca đã mở ở kỳ `CLOSING` tiếp tục sử dụng đúng kỳ cho đến khi tự chốt tại điểm. Kỳ có thể chuyển sang `CLOSED` khi mọi điểm tham gia đã đóng ca hoặc được xác nhận nghỉ. Cho phép hủy kỳ nháp chưa sử dụng. Hai nhãn 02/12 → 03/12 và 03/12 → 04/12 liền kề hợp lệ dù giờ vận hành thực tế của hai điểm có thể giao nhau.
 
@@ -375,9 +375,9 @@ Danh sách tồn chính có một dòng cho `(site_id, product_id)`, cộng đ�
 
 [Plan kỹ thuật](PLAN_KY_THUAT_CRM_FLUTTER.md) giữ 25 bước/278 checkbox lịch sử. [Đặc tả Laravel mục 0](docs/CRM_LARAVEL_IMPLEMENTATION.md#0-hướng-triển-khai-laravel-và-crm-vue) nêu target domain/contract/auth phục vụ Vue và Flutter; các mục UI/Livewire bootstrap cũ chỉ tham khảo chuyển tiếp. Ma trận hiện hành quyết định quyền CRM, gồm nhập kho/điều chỉnh Admin và lệnh quản lý độc lập; trả/hoàn cấn nợ trước, dư tiền mặt và lưu lịch sử theo mục24.12.
 
-Mỗi chức năng đi theo thứ tự schema/ràng buộc → model/DTO/Policy → action/query → API → presentation đúng kênh → test → bằng chứng. Vue gọi hợp đồng Laravel cho query/command quản lý được phép, gồm nhập kho và điều chỉnh tồn Admin có kiểm quyền/lịch sử; Laravel kiểm actor/kênh/sạp và gọi domain dùng chung với API Flutter. Cách tích hợp SPA/API hoặc Inertia chưa chốt; không viết thuật toán nghiệp vụ trong Vue. Trang chỉ đọc được nghiệm thu bằng dữ liệu/quyền/truy vết, form quản lý phải ghi được quyết định hợp lệ. Không dựng form bán/thu khách trên web. Không ghi trực tiếp kho/nợ/quỹ trong component.
+Mỗi chức năng đi theo thứ tự schema/ràng buộc → model/DTO/Policy → action/query → API → presentation đúng kênh → test → bằng chứng. Vue gọi hợp đồng Laravel cho query/command quản lý được phép, gồm nhập kho và điều chỉnh tồn Admin có kiểm quyền/lịch sử; Laravel kiểm actor/kênh/sạp và gọi domain dùng chung với API Flutter. Cách tích hợp đã chọn Vue SPA gọi Office REST JSON với session cookie/CSRF; không viết thuật toán nghiệp vụ trong Vue. Trang chỉ đọc được nghiệm thu bằng dữ liệu/quyền/truy vết, form quản lý phải ghi được quyết định hợp lệ. Không dựng form bán/thu khách trên web. Không ghi trực tiếp kho/nợ/quỹ trong component.
 
-Kiểm thử đích gồm server/domain/API, kiểm Vue component/contract và browser/integration cho luồng CRM, cùng MySQL/concurrency và nâng cấp/khôi phục phù hợp. Chốt bộ công cụ/frontend auth sau lựa chọn tích hợp; Livewire/Dusk của baseline chỉ chứng minh revision cũ, không là bằng chứng Vue. Bộ WEB01–WEB12 giữ mã và kiểm đúng kênh, liên kết với 149 mã nghiệp vụ. G-KHO/G-CRM yêu cầu CRM quản lý hoạt động, tác nghiệp API đúng sổ và web từ chối lệnh chỉ dành cho Flutter; G-CRM đạt rồi mới khởi tạo Flutter. Nghiệm thu app/thiết bị là cổng riêng.
+Kiểm thử đích gồm server/domain/API, kiểm Vue component/contract và browser/integration cho luồng CRM, cùng MySQL/concurrency và nâng cấp/khôi phục phù hợp. Office đã chọn session cookie/CSRF; bộ công cụ frontend/browser còn cần chốt; Livewire/Dusk của baseline chỉ chứng minh revision cũ, không là bằng chứng Vue. Bộ WEB01–WEB12 giữ mã và kiểm đúng kênh, liên kết với 149 mã nghiệp vụ. G-KHO/G-CRM yêu cầu CRM quản lý hoạt động, tác nghiệp API đúng sổ và web từ chối lệnh chỉ dành cho Flutter; G-CRM đạt rồi mới khởi tạo Flutter. Nghiệm thu app/thiết bị là cổng riêng.
 
 ## 13 Flutter trên điện thoại, iPad và thông báo
 
@@ -433,7 +433,7 @@ Thông báo dành cho nhân viên và quản lý nội bộ theo quyền tại �
 | Nhập hàng | Phiếu dự kiến được gửi; lần thực nhận có chênh lệch; phiếu hoàn tất | Người có quyền nhận tại điểm; người lập và quản lý liên quan nhận kết quả |
 | Giá nhập | Lô quá ngày hẹn mà chưa có giá | Người có quyền nhập/xem giá ở phạm vi liên quan; tổng hợp tối đa một nhắc mỗi người trong ngày UTC+7 |
 | Kiểm kê và ca | Gửi kiểm kê chờ duyệt, kết quả duyệt hoặc chốt ca thành công | Người duyệt đúng điểm, người gửi và quản lý được xem kết quả |
-| Tiền và công nợ, phần 2 | **Lập phiếu thu tại sạp (`CHECKOUT` / `DEBT_COLLECTION`)**; sửa phiếu quản lý; hàng trả đã ghi/cấn nợ/phải hoàn/chi thực tế | **Phiếu thu tự bắn thông báo tới toàn bộ tài khoản quản lý/trưởng sạp phụ trách sạp đó**; các sự kiện sửa phiếu/hoàn tiền theo quyền đọc nguồn ở CRM/Flutter, không thông báo yêu cầu Admin duyệt trả thường lệ |
+| Tiền và công nợ, phần 2 | **Đơn bán mới `sale.posted` (gồm bán chịu 100%) và thu nợ riêng `payment-receipt.posted`**; sửa phiếu quản lý; hàng trả đã ghi/cấn nợ/phải hoàn/chi thực tế | **Thông báo tới quản lý/trưởng sạp có quyền tại sạp đó; CHECKOUT dùng sự kiện đơn bán để không báo trùng phiếu thu**; các sự kiện sửa phiếu/hoàn tiền theo quyền đọc nguồn ở CRM/Flutter, không thông báo yêu cầu Admin duyệt trả thường lệ |
 | Bàn giao quỹ, phần 2 | Chờ xác nhận nhận tiền, xác nhận thiếu hoặc có kết quả xử lý | Đúng người nhận, người giao và người có quyền giải quyết chênh lệch |
 | Thông báo tổng Admin | Admin gửi thông báo tổng từ CRM (`ALL_SITES`, `SELECTED_SITES` hoặc `SELECTED_USERS`) | Toàn bộ nhân viên/quản lý đang hoạt động trong phạm vi đã chọn (có quyền `notifications.view`) |
 
@@ -460,7 +460,7 @@ Kiến trúc đã chọn là backend Laravel theo module, CRM web và API cho Fl
 | API | Laravel REST API tại /api/v1; dùng chung action/query/Policy với CRM |
 | Ứng dụng nhân viên | Flutter cho điện thoại Android, iPhone và iPad; giao diện theo kích thước cửa sổ |
 | Cơ sở dữ liệu | MySQL 9.6.0, InnoDB, utf8mb4 |
-| Xác thực | Baseline hiện có phiên web và token thiết bị Flutter. Auth CRM Vue/session/CSRF/CORS/contract chốt theo cách tích hợp chưa chọn; không mở cookie CRM qua AuthDevice mobile hoặc tạo token mobile giả cho Admin |
+| Xác thực | Office REST dùng Sanctum session cookie/CSRF và CORS; mobile giữ PAT/AuthDevice; không mở cookie CRM qua AuthDevice mobile hoặc tạo token mobile giả cho Admin |
 | Lưu nháp và dữ liệu đọc gần nhất | SQLite trên thiết bị |
 | Tệp ảnh | Kho tệp riêng, kiểm soát quyền truy cập |
 | Việc nền | Nhắc lô chờ giá, cập nhật báo cáo giá vốn, xuất báo cáo |
@@ -477,7 +477,7 @@ Flutter tổ chức theo tính năng; mỗi tính năng tách màn hình, trạn
 
 Các bảng đều có khóa nội bộ ổn định, thời điểm tạo và cập nhật. Chứng từ có mã hiển thị duy nhất, trạng thái và người thực hiện. Các trường dưới đây là các trường nghiệp vụ chính của phần 1 để phát triển ERD và migration. Bảng phiếu thu, tài khoản khách theo điểm và sổ công nợ của phần 2 được bổ sung tại mục 24.8.
 
-**Phần cần thiết kế theo yêu cầu Admin mới:** mô hình cũ gắn phiếu nhận với kế hoạch/ca và điều chỉnh với kiểm kê; chưa đủ cho Admin nhập kho/điều chỉnh độc lập. Cần chốt contract nguồn, định danh lần nhận, kỳ/mốc ghi sổ quản lý, phân công một sạp và lịch sử trước khi viết migration/action. Các ràng buộc source/shift cũ dưới đây là baseline cần mở rộng có kiểm soát, không là yêu cầu dùng ca POS hoặc biên bản kiểm kê cho mọi lệnh Admin; không bỏ FK/proof, cho null tùy ý, tạo phiếu NCC hay ca giả để lách.
+**Phần Admin đã có backend riêng:** `PostAdminDirectReceipt` ghi phiếu kênh `OFFICE` không gắn ca POS, chống trùng lần nhận bằng `delivery_ref`; `PostAdminStockAdjustment` ghi nguồn `ADMIN_STOCK_ADJUSTMENT` độc lập kiểm kê, bắt lý do/ghi chú và căn cứ tăng tồn. Schema/action giữ sạp sẵn sàng, chặn COUNTING và lưu lịch sử/version; `StaffSitePolicy` giữ phân công nhân viên một sạp. Các ràng buộc source/shift cũ dưới đây là baseline cần mở rộng có kiểm soát, không là yêu cầu dùng ca POS hoặc biên bản kiểm kê cho mọi lệnh Admin; không bỏ FK/proof, cho null tùy ý, tạo phiếu NCC hay ca giả để lách.
 
 | Bảng hoặc nhóm bảng | Trường và quan hệ chính |
 |---|---|
@@ -1035,7 +1035,7 @@ Nhân viên không chỉnh số dư bằng cách ghi đè con số. Người có
 
 ### 24.8 Dữ liệu API và giao dịch nhất quán
 
-**Phạm vi mới:** contract/schema/API bên dưới cần phân loại cho Laravel và Vue. Cấn nợ trước/dư tiền mặt đã chốt; điều chỉnh schema/proof/ACL/transaction để tính C từ nợ hiện tại cùng khách/sạp và lưu lịch sử bắt buộc, chưa triển khai. Không giữ cap theo nợ/tiền đã trả riêng đơn hoặc thay AuthDevice/token Flutter bằng cookie CRM.
+**Phạm vi hiện hành:** Laravel đã có schema/proof/ACL/transaction cho cấn nợ trước từ tài khoản hiện tại đúng khách/sạp và API lịch sử. Các bảng bên dưới mô tả hợp đồng nghiệp vụ; Office/mobile OpenAPI và checklist ALIGN đối chiếu implementation mới, Vue chưa có màn để nghiệm thu. Không giữ cap theo nợ/tiền đã trả riêng đơn hoặc thay AuthDevice/token Flutter bằng cookie CRM.
 
 Dùng cùng backend, dữ liệu khách và điểm của phần 1. Bảng số dư là dữ liệu đọc nhanh và phải đối chiếu được với sổ phát sinh; không có API đặt số dư tùy ý mà thiếu chứng từ. Không tạo bảng phân bổ các khoản thu nợ cộng dồn vào đơn cũ.
 
@@ -1114,7 +1114,7 @@ Mọi thao tác ghi kiểm tra quyền và mã yêu cầu đã thành công trư
 
 Bán, thu nợ, xác nhận giảm nợ hàng trả tại sạp và sửa phiếu cùng khóa tài khoản khách tại điểm; so sánh account_version và kết quả xem trước. Trả SETTLEMENT_PREVIEW_STALE trước mọi ghi sổ khi có thay đổi cần xác nhận lại. Tài khoản chưa READY trả ACCOUNT_NOT_INITIALIZED. Lỗi giới hạn trả, hoàn vượt số còn lại hoặc ca đang khóa không được tạo kết quả một phần.
 
-Thu ghi phiếu/cấu phần/quỹ/nợ cùng giao dịch. Nhận trả ghi nguồn/lượng và R,D trước,C,F,D sau nhất quán với chứng từ kho/doanh thu/bút giảm nợ/khoản phải hoàn. Cash phải hoàn F tách từng thực chi: dành/quản lý ý định và tra kết quả trước khi thử lại, thực giao mới ghi phiếu chi/quỹ. Chi tiết khóa/contract/state/unknown cần thiết kế, không nới guard hoặc tự approve/chi pending cũ.
+Thu ghi phiếu/cấu phần/quỹ/nợ cùng giao dịch. Nhận trả ghi nguồn/lượng và R,D trước,C,F,D sau nhất quán với chứng từ kho/doanh thu/bút giảm nợ/khoản phải hoàn. Cash phải hoàn F tách từng thực chi: dành/quản lý ý định và tra kết quả trước khi thử lại, thực giao mới ghi phiếu chi/quỹ. Khóa/contract/state/unknown theo API hiện hành; kiểm hồi quy trước tích hợp client, không nới guard hoặc tự approve/chi pending cũ.
 
 Chống trùng bằng cả idempotency và ràng buộc nguồn nghiệp vụ: một tài khoản mỗi cặp khách/điểm; một khởi tạo cho tài khoản; một ghi sổ cho nguồn/sự kiện; một quyết định có hiệu lực cho hồ sơ trả; một ghi nhận cho payout_intent; một lần tiếp nhận và sử dụng nguồn mở quỹ. Mã yêu cầu khác nhau không được vượt giới hạn hoặc khởi tạo cùng số dư hai lần.
 
@@ -1138,7 +1138,7 @@ Gửi hai yêu cầu khác mã cho cùng số dư đầu chỉ cho một yêu c�
 | Trưởng điểm được cấp quyền | Xem, thu và đối soát tại điểm; duyệt kiểm đếm, theo dõi bàn giao; sửa sai tài chính cần quyền admin riêng |
 | Nhân viên bán hàng | Ghi thu khi bán và ghi nợ khách sỉ tại điểm được phân công; không sửa số dư |
 | Nhân viên được quyền thu nợ | Thu độc lập tại điểm được phân công, xem số dư cần thu và lịch sử trong quyền |
-| Quyền trả/hoàn | Nhân viên được cấp quyền nhận trả/xác nhận debt-first và thực chi tại sạp bán gốc qua Flutter, không Admin thường lệ. Laravel kiểm kênh/actor/site/source/qty/version/quỹ; CRM đọc/đối soát, sửa sai quản lý riêng. Chưa tự cấp quyền/runtime hoặc duyệt/chi hồ sơ cũ từ việc sửa plan |
+| Quyền trả/hoàn | Nhân viên được cấp quyền nhận trả/xác nhận debt-first và thực chi tại sạp bán gốc qua Flutter, không Admin thường lệ. Laravel kiểm kênh/actor/site/source/qty/version/quỹ; CRM đọc/đối soát, sửa sai quản lý riêng. Quyền/backend theo contract hiện hành; không tự duyệt/chi hồ sơ cũ hoặc coi sửa plan là nghiệm thu client |
 | Người nhận bàn giao | Xác nhận tiền thực nhận trên tài khoản của mình, không xác nhận thay người giao |
 | Người không có quyền xem toàn hệ thống | Không nhận số dư điểm khác hoặc tổng toàn hệ thống từ API, xuất dữ liệu hoặc thống kê |
 
@@ -1290,11 +1290,11 @@ Gọi R là giá trị đúng dòng/kg trả theo giao dịch gốc, D là nợ 
 
 CRM cần danh sách/chi tiết trả/hoàn, bộ lọc khách/sạp/thời gian/trạng thái; nguồn đơn/dòng/sản phẩm/kg/R/lý do; sổ nợ **D trước → C → D sau**; **F phải hoàn → từng thực chi → còn lại**, người/kênh/thiết bị/ngày giờ/kỳ của mỗi sự kiện và liên kết chứng từ. Báo cáo tách hàng trả/cấn nợ/thực chi/còn phải hoàn, không tính C vào thu nợ bằng tiền hoặc trừ doanh thu R hai lần. Không sửa/xóa đè; sửa sai có căn cứ/quyền/chứng từ liên kết và đối chiếu tiền thật.
 
-Trước code phải thiết kế/kiểm contract, ACL/channel, khóa/version/idempotency, khoản phải hoàn/chi thực tế, trạng thái unknown và sửa sai. Audit hồ sơ cũ/chuyển tiếp riêng, không tự tính lại/duyệt/chi. Bằng chứng mới phải có D>R, D=R, 0<D<R, D0, trả từng phần/lũy kế, nợ khác đơn cùng sạp/nợ khác sạp, stale và thu nợ/trả đồng thời, retry/unknown và lịch sử CRM khớp nguồn. Đây là cập nhật plan, chưa triển khai runtime/database.
+Backend đã có contract, ACL/channel, khóa/version/idempotency và phân biệt khoản phải hoàn/chi thực tế; kiểm hồi quy unknown/sửa sai trước nối client. Audit hồ sơ cũ/chuyển tiếp riêng, không tự tính lại/duyệt/chi. Bằng chứng mới phải có D>R, D=R, 0<D<R, D0, trả từng phần/lũy kế, nợ khác đơn cùng sạp/nợ khác sạp, stale và thu nợ/trả đồng thời, retry/unknown và lịch sử CRM khớp nguồn. Implementation mới được theo dõi tại checklist ALIGN và tiến độ; Vue/Flutter/thiết bị vẫn cần nghiệm thu riêng.
 
 ### 24.13 Phạm vi còn lại và các quyết định triển khai
 
-Thu tiền/công nợ/bàn giao và hàng trả cấn nợ trước, dư tiền mặt/lịch sử đều thuộc phạm vi đã chốt. Chi tiết contract/ACL/transaction/state/sửa sai và chuyển tiếp cần thiết kế và kiểm, chưa là runtime đã hoàn tất.
+Thu tiền/công nợ/bàn giao và hàng trả cấn nợ trước, dư tiền mặt/lịch sử đều thuộc phạm vi đã chốt. Backend đã có contract/ACL/transaction/state cho các luồng này; kiểm hồi quy và chuyển tiếp theo revision hiện hành, không suy hoàn tất Vue/Flutter hoặc thiết bị từ code/API.
 
 Ngoài phạm vi: chuyển khoản hoặc thanh toán hỗn hợp; giữ tiền khách trả trước; thu hộ hoặc chuyển công nợ giữa điểm; hạn mức, lãi và phí nợ; trả hàng nhà cung cấp; trả hàng không có đơn nguồn; tự phân bổ thu nợ về hóa đơn cũ. Nợ từng điểm và tổng toàn hệ thống vẫn phải được tra cứu theo quyền.
 

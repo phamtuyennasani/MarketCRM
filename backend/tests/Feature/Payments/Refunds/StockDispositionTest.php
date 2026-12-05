@@ -26,6 +26,7 @@ use App\Modules\Sales\Actions\ReceiveSaleReturn;
 use App\Modules\Sales\Services\SaleRevenueSnapshot;
 use Illuminate\Support\Facades\DB;
 
+/** Manual-approval cases import historical LEGACY_MANUAL_SPLIT checkpoints; new returns use DEBT_FIRST. */
 class StockDispositionTest extends RefundsCommandTestCase
 {
     public function test_cn42_cash_return_restocks_good_goods_destroys_damaged_goods_and_approves_sale_value_without_inventing_unknown_cost(): void
@@ -48,7 +49,9 @@ class StockDispositionTest extends RefundsCommandTestCase
         $preview = app(PreviewSaleReturn::class)->handle($this->actor, $sale->id, $input);
         $input['preview_token'] = $preview['preview_token'];
         $moneyBefore = $this->rowDigests(['cash_events', 'cash_sessions', 'receivable_entries', 'customer_site_accounts']);
-        $result = app(ReceiveSaleReturn::class)->handle($this->actor, $sale->id, 'cn42-mixed-return', $input);
+        $result = $this->withHistoricalManualSplitReturnFixture(
+            fn (): array => app(ReceiveSaleReturn::class)->handle($this->actor, $sale->id, 'cn42-mixed-return', $input),
+        );
         $return = SaleReturn::query()->whereKey($result['document_id'])->firstOrFail();
         $resolution = ReturnFinancialResolution::query()->whereKey($result['financial_resolution_id'])->firstOrFail();
         $this->assertSame(['5.000', '200000', '200000', '0', 'PENDING_REVIEW'], [$return->total_qty,
@@ -114,7 +117,12 @@ class StockDispositionTest extends RefundsCommandTestCase
         $this->assertSame(0, $lot->costVersions()->count());
 
         $after = $this->rowDigests();
-        $this->assertRefundResult($result, app(ReceiveSaleReturn::class)->handle($this->actor, $sale->id, 'cn42-mixed-return', $input));
+        $replayed = app(ReceiveSaleReturn::class)->handle($this->actor, $sale->id, 'cn42-mixed-return', $input);
+        $this->assertSame('PENDING_REVIEW', $result['effective_financial_status']);
+        $this->assertSame('APPROVED_PENDING_PAYOUT', $replayed['effective_financial_status']);
+        // Current read status may advance; every immutable command fact must still match.
+        unset($result['effective_financial_status'], $replayed['effective_financial_status']);
+        $this->assertRefundResult($result, $replayed);
         $this->assertRefundResult($approved, app(ApproveReturnResolution::class)->handle($this->actor, 'cn42-mixed-approval', $approval));
         $this->assertSame($after, $this->rowDigests());
         $this->assertLedgersReconcile();

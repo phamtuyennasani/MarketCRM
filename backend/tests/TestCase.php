@@ -50,7 +50,7 @@ abstract class TestCase extends BaseTestCase
             $connection = DB::connection();
             TestSandboxLease::verifyOwned($connection);
             CommittedTestSchemaState::markReady($identity,
-                $connection->getSchemaBuilder()->getTableListing(schemaQualified: false), CommittedTestSchemaState::generation($identity));
+                TestSchemaLifecycle::tableListing($connection), CommittedTestSchemaState::generation($identity));
         } catch (Throwable $error) {
             TestSchemaLifecycle::invalidate($identity);
             throw $error;

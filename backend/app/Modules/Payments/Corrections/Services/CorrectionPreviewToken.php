@@ -10,7 +10,7 @@ use App\Support\Clock\Clock;
 use App\Support\Commands\CanonicalPayload;
 use App\Support\Errors\DomainError;
 use Illuminate\Contracts\Encryption\DecryptException;
-use Illuminate\Contracts\Encryption\Encrypter;
+use Illuminate\Contracts\Encryption\StringEncrypter;
 use JsonException;
 
 /** Token contains identities and hashes only; private current cash/account aggregates stay server-side. */
@@ -18,7 +18,7 @@ final class CorrectionPreviewToken
 {
     private const array KEYS = ['schema', 'purpose', 'actor', 'site', 'receipt', 'shift', 'source_version', 'input', 'source', 'context', 'plan', 'issued', 'expires'];
 
-    public function __construct(private Clock $clock, private CanonicalPayload $payloads, private Encrypter $encrypter) {}
+    public function __construct(private Clock $clock, private CanonicalPayload $payloads, private StringEncrypter $encrypter) {}
 
     /**
      * @param  array<string,mixed>  $input

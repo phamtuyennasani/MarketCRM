@@ -41,13 +41,15 @@ final class TwoSiteCutoverUpgradeTest extends CutoverCommandTestCase
     {
         $core = $this->coreFixture();
         $this->assertTrue($core['legacy_warehouse_schema']);
-        $this->assertSame(23, $core['migration_count']);
+        // The worker installs current core only: three additive 04/12 core
+        // migrations are included, while all seven payments migrations are absent.
+        $this->assertSame(26, $core['migration_count']);
         $this->assertTrue($core['financial_tables_absent']);
         $this->assertSame(1, $core['foreign_key_checks']);
         $this->assertSame(0, $core['transaction_level']);
         $this->assertFalse(Schema::hasTable('customer_site_accounts'));
         $this->artisan('migrate', ['--force' => true])->assertSuccessful();
-        $this->assertSame(29, DB::table('migrations')->count());
+        $this->assertSame(33, DB::table('migrations')->count());
         $this->assertSame($core['migrations'], DB::table('migrations')->where('id', '<=', $core['migration_count'])->orderBy('id')->get()->map(fn ($row) => (array) $row)->all());
         foreach ($core['tables'] as $table => $facts) {
             $this->assertSame($facts['hash'], $this->tableHash($table, $facts['columns']), $table.' changed while upgrading.');

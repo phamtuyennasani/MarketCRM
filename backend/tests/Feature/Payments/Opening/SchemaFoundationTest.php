@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 use RuntimeException;
+use Tests\Support\TestSchemaLifecycle;
 use Tests\TestCase;
 
 class SchemaFoundationTest extends TestCase
@@ -210,7 +211,7 @@ class SchemaFoundationTest extends TestCase
     public function test_down_refuses_even_unknown_zero_account_before_any_ddl(): void
     {
         $account = $this->account();
-        $before = DB::connection()->getSchemaBuilder()->getTableListing(schemaQualified: false);
+        $before = TestSchemaLifecycle::tableListing(DB::connection());
         $shiftDdl = (array) DB::selectOne('SHOW CREATE TABLE shifts');
         $migration = require database_path('migrations/payments/2026_12_03_000000_create_payments_foundation_tables.php');
         try {
@@ -219,7 +220,7 @@ class SchemaFoundationTest extends TestCase
         } catch (RuntimeException $error) {
             $this->assertStringContainsString('Refuse downgrade', $error->getMessage());
         }
-        $this->assertSame($before, DB::connection()->getSchemaBuilder()->getTableListing(schemaQualified: false));
+        $this->assertSame($before, TestSchemaLifecycle::tableListing(DB::connection()));
         $this->assertSame($shiftDdl, (array) DB::selectOne('SHOW CREATE TABLE shifts'));
         $this->assertTrue(Schema::hasTable('cash_events'));
         $this->assertSame(1, DB::table('customer_site_accounts')->where('id', $account)->count());

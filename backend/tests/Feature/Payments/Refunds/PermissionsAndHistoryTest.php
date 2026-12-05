@@ -36,13 +36,13 @@ final class PermissionsAndHistoryTest extends RefundsCommandTestCase
 
     public function test_only_the_actual_intent_cashier_can_post_and_later_history_rechecks_current_read_rights(): void
     {
-        $this->prepareCheckout();
-        $resolution = $this->receiveReturn(Sale::query()->findOrFail($this->checkout()['document_id']));
-        $approved = $this->approveReturn($this->returnApprovalInput($resolution));
+        $this->prepareCheckout('0');
+        $resolution = $this->receiveReturn(Sale::query()->findOrFail($this->checkout('400000')['document_id']));
+        $this->assertSame('DEBT_FIRST', $resolution->settlement_policy);
         [$owner, $ownerRole] = $this->userWith(['payments.view', 'refund.pay']);
         [$other] = $this->userWith(['payments.view', 'refund.pay', 'refund.approve']);
         $this->actor = $owner;
-        $intent = $this->createIntent(RefundObligation::query()->findOrFail($approved['refund_obligation_id']));
+        $intent = $this->createIntent(RefundObligation::query()->findOrFail($resolution->refund_obligation_id));
         $input = $this->confirmationInput($intent);
         $before = $this->rowDigests();
         try {
@@ -75,8 +75,8 @@ final class PermissionsAndHistoryTest extends RefundsCommandTestCase
 
     public function test_receiving_staff_cannot_approve_or_pay_and_other_site_assignment_never_authorizes_the_source(): void
     {
-        $this->prepareCheckout();
-        $resolution = $this->receiveReturn(Sale::query()->findOrFail($this->checkout()['document_id']));
+        $this->prepareCheckout('0');
+        $resolution = $this->receiveReturn(Sale::query()->findOrFail($this->checkout('400000')['document_id']));
         [$receiver] = $this->userWith(['payments.view', 'sales.view', 'customers.view', 'sale-returns.receive']);
         [$outsider] = $this->userWith(['payments.view', 'sales.view', 'customers.view', 'refund.approve'], Site::factory()->create());
         $input = $this->returnApprovalInput($resolution);
@@ -90,8 +90,7 @@ final class PermissionsAndHistoryTest extends RefundsCommandTestCase
             }
         }
         $this->assertSame($before, $this->rowDigests());
-        $approved = $this->approveReturn($input);
-        $obligation = RefundObligation::query()->findOrFail($approved['refund_obligation_id']);
+        $obligation = RefundObligation::query()->findOrFail($resolution->refund_obligation_id);
         $before = $this->rowDigests();
         try {
             app(PreviewRefundPayoutIntent::class)->handle($receiver, $this->payoutIntentInput($obligation));

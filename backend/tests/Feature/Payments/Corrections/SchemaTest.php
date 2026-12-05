@@ -21,6 +21,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 use Tests\Support\CashCloseSchemaCheckpoint;
+use Tests\Support\DebtFirstSchemaCheckpoint;
 use Tests\Support\TestSchemaLifecycle;
 
 final class SchemaTest extends CorrectionSchemaTestCase
@@ -28,7 +29,8 @@ final class SchemaTest extends CorrectionSchemaTestCase
     public function test_clean_schema_supports_regular_self_anchor_refund_entry_cycles_and_posted_only_tip(): void
     {
         $this->assertDdlOwner();
-        $this->assertSame(29, DB::table('migrations')->count());
+        // Full current schema: 26 core migrations and seven payments migrations.
+        $this->assertSame(33, DB::table('migrations')->count());
         $graph = $this->refundGraph();
         $root = SettlementCorrectionRoot::query()->sole();
         $this->assertSame($this->correctionSource['receipt'], $root->id);
@@ -191,6 +193,10 @@ final class SchemaTest extends CorrectionSchemaTestCase
     {
         $this->assertDdlOwner();
         $m10 = require database_path('migrations/payments/2026_12_03_030000_create_return_refund_tables.php');
+        $debtFirstState = DebtFirstSchemaCheckpoint::removeEmpty();
+        $this->assertNotNull($debtFirstState);
+        $this->assertTrue($debtFirstState['column_present']);
+        $this->assertCount(5, $debtFirstState['checks']);
         $cashCloseRecords = CashCloseSchemaCheckpoint::removeEmpty();
         $m10->down(); // Assert the immutable B15 checkpoint, before M10 permits real payout progression.
         TestSchemaLifecycle::invalidate();
@@ -212,6 +218,8 @@ final class SchemaTest extends CorrectionSchemaTestCase
         } finally {
             $m10->up();
             CashCloseSchemaCheckpoint::restore($cashCloseRecords);
+            DebtFirstSchemaCheckpoint::restore($debtFirstState);
+            $this->assertSame($debtFirstState, DebtFirstSchemaCheckpoint::currentState());
             TestSchemaLifecycle::invalidate();
         }
     }
@@ -336,6 +344,10 @@ final class SchemaTest extends CorrectionSchemaTestCase
         $before = DB::table('receivable_entries')->get()->map(fn ($row) => (array) $row)->all();
         $migration = require database_path('migrations/payments/'.self::MIGRATION.'.php');
         $m10 = require database_path('migrations/payments/2026_12_03_030000_create_return_refund_tables.php');
+        $debtFirstState = DebtFirstSchemaCheckpoint::removeEmpty();
+        $this->assertNotNull($debtFirstState);
+        $this->assertTrue($debtFirstState['column_present']);
+        $this->assertCount(5, $debtFirstState['checks']);
         $cashCloseRecords = CashCloseSchemaCheckpoint::removeEmpty();
         TestSchemaLifecycle::invalidate();
         try {
@@ -361,6 +373,8 @@ final class SchemaTest extends CorrectionSchemaTestCase
                 $m10->up();
             }
             CashCloseSchemaCheckpoint::restore($cashCloseRecords);
+            DebtFirstSchemaCheckpoint::restore($debtFirstState);
+            $this->assertSame($debtFirstState, DebtFirstSchemaCheckpoint::currentState());
             TestSchemaLifecycle::invalidate();
         }
     }

@@ -22,11 +22,18 @@ final class StaffSitePolicy
         'inventory.count',
         'shifts.open',
         'shifts.close.request',
+        'shifts.close',
         'payments.receive',
         'refund.pay',
+        'cash.sources.confirm',
+        'cash.sessions.open',
+        'cash.sessions.fund',
         'cash.count',
+        'cash.handover',
+        'cash.remit',
         'wastage.create',
         'hold.create',
+        'hold.release',
     ];
 
     /**

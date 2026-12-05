@@ -26,10 +26,9 @@ try {
     $configuration = json_decode(file_get_contents($argv[1]), true, flags: JSON_THROW_ON_ERROR);
     $role = $argv[2];
     $scenario = $configuration['scenario'];
-    if (! in_array($profile, ['core', 'full'], true)
-        || ! in_array($scenario, ['sale_then_begin', 'begin_then_sale', 'receive_then_begin', 'begin_then_receive', 'two_close_keys'], true)
+    if (! in_array($scenario, ['sale_then_begin', 'begin_then_sale', 'receive_then_begin', 'begin_then_receive', 'two_close_keys'], true)
         || ! in_array($role, ['a', 'b'], true)) {
-        throw new RuntimeException('Invalid stock-count worker profile/scenario/role.');
+        throw new RuntimeException('Invalid stock-count worker scenario/role.');
     }
     $app = require dirname(__DIR__, 4).'/bootstrap/app.php';
     $app->loadEnvironmentFrom('.env.testing');

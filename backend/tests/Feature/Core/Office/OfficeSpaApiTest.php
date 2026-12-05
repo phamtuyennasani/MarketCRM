@@ -8,16 +8,20 @@ use App\Models\AuthDevice;
 use App\Models\Customer;
 use App\Models\Product;
 use App\Models\Reason;
+use App\Models\RequestResult;
 use App\Models\Role;
 use App\Models\Site;
 use App\Models\Supplier;
 use App\Models\User;
 use App\Modules\Inventory\Actions\PostOpeningBalance;
 use App\Modules\Inventory\Actions\SaveOpeningBalance;
+use App\Modules\Reporting\Financial\Data\FinancialReportFilters;
 use Database\Seeders\PermissionSeeder;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Illuminate\Foundation\Testing\TestCase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Tests\Support\UsesCommittedTransferDatabase;
 
 class OfficeSpaApiTest extends TestCase
@@ -107,9 +111,15 @@ class OfficeSpaApiTest extends TestCase
         $this->assertContains($this->postJson('/api/office/v1/sales', [])->status(), [404, 405]);
         $this->assertContains($this->postJson('/api/office/v1/debt-collections', [])->status(), [404, 405]);
         $this->assertContains($this->postJson('/api/office/v1/shifts/open', [])->status(), [404, 405]);
+        $this->assertContains($this->postJson('/api/office/v1/shifts/'.$this->siteA->id.'/close', [])->status(), [404, 405]);
+        $this->assertContains($this->postJson('/api/office/v1/cash-sources', [])->status(), [404, 405]);
         $this->assertContains($this->postJson('/api/office/v1/transfers', [])->status(), [404, 405]);
         $this->assertContains($this->postJson('/api/office/v1/waste-documents', [])->status(), [404, 405]);
         $this->assertContains($this->postJson('/api/office/v1/inventory/condition-changes', [])->status(), [404, 405]);
+
+        // The same web session cannot bypass Office restrictions by calling the mobile writers.
+        $this->postJson('/api/v1/shifts/'.$this->siteA->id.'/close', [])->assertUnauthorized();
+        $this->postJson('/api/v1/cash-sources', [])->assertUnauthorized();
 
         // Password change updates password, revokes other mobile tokens, keeps current session alive.
         $this->putJson('/api/office/v1/auth/password', [
@@ -303,6 +313,8 @@ class OfficeSpaApiTest extends TestCase
 
         // Post independent Admin Stock Adjustment (-10 kg) and inspect list + detail + stock report.
         $adjReason = Reason::factory()->create(['type' => 'ADJUSTMENT', 'is_active' => true]);
+        $adjustmentBaseline = $this->getJson('/api/office/v1/lots/'.$lotId.'?site_id='.$this->siteA->id)
+            ->assertOk()->json('data.balances.0');
         $adjRes = $this->postJson('/api/office/v1/stock-adjustments', [
             'site_id' => $this->siteA->id,
             'reason_id' => $adjReason->id,
@@ -312,6 +324,8 @@ class OfficeSpaApiTest extends TestCase
                 'lot_id' => $lotId,
                 'condition' => 'SELLABLE',
                 'qty_delta' => '-10.000',
+                'expected_qty_before' => $adjustmentBaseline['qty'],
+                'expected_balance_version' => $adjustmentBaseline['balance_version'],
             ]],
         ], ['Idempotency-Key' => 'office-stock-adj-1'])->assertOk();
         $adjId = $adjRes->json('document_id');
@@ -395,6 +409,179 @@ class OfficeSpaApiTest extends TestCase
         // Flutter channel cannot write Admin stock adjustments (no POST route registered).
         $this->postJson('/api/v1/stock-adjustments', ['site_id' => $this->siteA->id], $headers)
             ->assertStatus(405);
+    }
+
+    public function test_catalog_detail_and_update_routes_bind_the_record_before_the_catalog_default(): void
+    {
+        $this->loginOfficeAdmin();
+
+        foreach ([
+            'products' => ['unit' => 'kg'],
+            'suppliers' => ['contact' => 'Người giao hàng'],
+            'customers' => ['type' => 'WHOLESALE'],
+            'reasons' => ['type' => 'ADJUSTMENT'],
+        ] as $kind => $fields) {
+            $input = ['code' => 'BIND-'.strtoupper($kind), 'name' => 'Danh mục '.$kind, 'is_active' => true, ...$fields];
+            $created = $this->postJson('/api/office/v1/'.$kind, $input, ['Idempotency-Key' => 'office-bind-'.$kind.'-create'])
+                ->assertOk()->assertJsonPath('version', 1);
+            $id = $created->json('document_id');
+            $path = '/api/office/v1/'.$kind.'/'.$id;
+
+            $this->getJson($path)->assertOk()
+                ->assertJsonPath('data.id', $id)
+                ->assertJsonPath('data.name', $input['name'])
+                ->assertJsonPath('data.version', 1);
+
+            $updated = [...$input, 'name' => 'Đã đổi tên '.$kind, 'version' => 1];
+            $this->putJson($path, $updated, ['Idempotency-Key' => 'office-bind-'.$kind.'-update'])
+                ->assertOk()->assertJsonPath('document_id', $id)
+                ->assertJsonPath('version', 2)->assertJsonPath('entry.name', $updated['name']);
+
+            // Archiving uses the same versioned update route and keeps the record readable.
+            $archived = [...$updated, 'is_active' => false, 'version' => 2];
+            $this->putJson($path, $archived, ['Idempotency-Key' => 'office-bind-'.$kind.'-archive'])
+                ->assertOk()->assertJsonPath('status', 'INACTIVE')->assertJsonPath('version', 3);
+            $this->getJson($path)->assertOk()
+                ->assertJsonPath('data.id', $id)->assertJsonPath('data.name', $updated['name'])
+                ->assertJsonPath('data.is_active', false)->assertJsonPath('data.version', 3);
+
+            $this->putJson($path, $updated, ['Idempotency-Key' => 'office-bind-'.$kind.'-stale'])
+                ->assertConflict()->assertJsonPath('code', 'CATALOG_VERSION_CONFLICT');
+        }
+    }
+
+    public function test_product_image_urls_follow_the_current_channel_on_upload_read_and_cross_channel_replay(): void
+    {
+        Storage::fake('local');
+        $this->loginOfficeAdmin();
+        $file = UploadedFile::fake()->image('product.png', 12, 12);
+        $key = 'office-product-image-url';
+        $uploaded = $this->post('/api/office/v1/attachments', ['image' => $file], [
+            'Accept' => 'application/json', 'Idempotency-Key' => $key,
+        ])->assertOk();
+        $id = $uploaded->json('attachment_id');
+        $officeUrl = $uploaded->json('url');
+        $this->assertSame('/api/office/v1/attachments/'.$id, parse_url($officeUrl, PHP_URL_PATH));
+        $this->get($officeUrl)->assertOk()->assertHeader('Cache-Control', 'no-store, private');
+        $product = Product::factory()->create(['image_attachment_id' => $id]);
+        foreach (['/api/office/v1/products', '/api/office/v1/products/'.$product->id] as $path) {
+            $response = $this->getJson($path)->assertOk();
+            $this->assertSame($officeUrl, $response->json(str_ends_with($path, $product->id) ? 'data.image_url' : 'data.0.image_url'));
+        }
+        $claim = RequestResult::query()->where('operation', 'catalog.product-image.store')->where('request_key', $key)->sole();
+        $immutable = $claim->result_payload;
+        $this->assertSame('/api/v1/attachments/'.$id, parse_url($immutable['url'], PHP_URL_PATH));
+        $this->postJson('/api/office/v1/auth/logout')->assertOk();
+
+        $headers = $this->mobileAdminHeaders();
+        $mobile = $this->post('/api/v1/attachments', ['image' => $file], $headers + ['Idempotency-Key' => $key])->assertOk();
+        $this->assertSame($immutable['url'], $mobile->json('url'));
+        $this->get($mobile->json('url'), $headers)->assertOk();
+        $secondFile = UploadedFile::fake()->image('mobile-product.png', 13, 13);
+        $second = $this->post('/api/v1/attachments', ['image' => $secondFile], $headers + ['Idempotency-Key' => 'mobile-product-image-url'])->assertOk();
+        $secondClaim = RequestResult::query()->where('operation', 'catalog.product-image.store')->where('request_key', 'mobile-product-image-url')->sole();
+        $secondImmutable = $secondClaim->result_payload;
+
+        $this->loginOfficeAdmin();
+        $this->post('/api/office/v1/attachments', ['image' => $file], ['Accept' => 'application/json', 'Idempotency-Key' => $key])
+            ->assertOk()->assertJsonPath('url', $officeUrl);
+        $replayed = $this->post('/api/office/v1/attachments', ['image' => $secondFile], [
+            'Accept' => 'application/json', 'Idempotency-Key' => 'mobile-product-image-url',
+        ])->assertOk()->assertJsonPath('attachment_id', $second->json('attachment_id'));
+        $this->assertStringContainsString('/api/office/v1/attachments/', $replayed->json('url'));
+        $this->get($replayed->json('url'))->assertOk();
+        $this->getJson($immutable['url'])->assertUnauthorized();
+        $this->assertSame($immutable, $claim->fresh()->result_payload);
+        $this->assertSame($secondImmutable, $secondClaim->fresh()->result_payload);
+    }
+
+    public function test_office_recovery_presents_all_stall_image_urls_for_cookie_access_without_weakening_image_policies(): void
+    {
+        Storage::fake('local');
+        $headers = $this->mobileAdminHeaders();
+        $uploads = [];
+        foreach ([
+            'receipt-images' => 'purchasing.receipt-image.store',
+            'sale-return-images' => 'sales.sale-return-image.store',
+            'stock-count-images' => 'inventory.stock-count-image.store',
+            'waste-images' => 'inventory.waste-image.store',
+            'stock-condition-images' => 'inventory.stock-condition-image.store',
+        ] as $segment => $operation) {
+            $key = 'office-url-'.$segment;
+            $result = $this->post('/api/v1/'.$segment, [
+                'site_id' => $this->siteA->id, 'image' => UploadedFile::fake()->image($segment.'.png', 10, 10),
+            ], $headers + ['Idempotency-Key' => $key])->assertOk();
+            $claim = RequestResult::query()->where('operation', $operation)->where('request_key', $key)->sole();
+            $uploads[] = [$segment, $operation, $key, $result->json('attachment_id'), $claim, $claim->result_payload];
+        }
+        $this->loginOfficeAdmin();
+        foreach ($uploads as [$segment, $operation, $key, $id, $claim, $immutable]) {
+            $lookup = '/api/office/v1/request-results?'.http_build_query(['operation' => $operation, 'request_key' => $key, 'site_id' => $this->siteA->id]);
+            $result = $this->getJson($lookup)->assertOk();
+            $this->assertSame('/api/office/v1/'.$segment.'/'.$id, parse_url($result->json('url'), PHP_URL_PATH));
+            $this->get($result->json('url'))->assertOk()->assertHeader('X-Content-Type-Options', 'nosniff');
+            $this->getJson($immutable['url'])->assertUnauthorized();
+            $this->assertSame($immutable, $claim->fresh()->result_payload);
+        }
+        $this->postJson('/api/office/v1/auth/logout')->assertOk();
+        $this->app['auth']->forgetGuards();
+        $this->postJson('/api/office/v1/auth/login', ['username' => 'stall.staff', 'password' => 'StaffPass123!'])->assertOk();
+        foreach ($uploads as [$segment, $operation, $key, $id]) {
+            // An unbound upload remains private to its owner even at the same site.
+            $this->getJson('/api/office/v1/'.$segment.'/'.$id)->assertForbidden();
+        }
+    }
+
+    public function test_office_csv_download_urls_support_cookie_access_recovery_and_mobile_replay_without_mutating_claims(): void
+    {
+        $this->readySite($this->siteA, 'OB-OFFICE-URLS');
+        $this->loginOfficeAdmin();
+        $stockInput = ['site_ids' => [$this->siteA->id], 'include_costs' => false];
+        $stock = $this->postJson('/api/office/v1/reports/stock/exports', $stockInput, ['Idempotency-Key' => 'office-url-stock-export'])->assertOk();
+        $financial = $this->getJson('/api/office/v1/reports/payments/refunds?'.http_build_query(['site_ids' => [$this->siteA->id]]))->assertOk()->json('data');
+        $financialInput = [...app(FinancialReportFilters::class)->requestValues($financial['filters']), 'expected_source_fingerprint' => $financial['source_fingerprint']];
+        $refunds = $this->postJson('/api/office/v1/reports/payments/refunds/exports', $financialInput, ['Idempotency-Key' => 'office-url-refund-export'])->assertOk();
+        $exports = [
+            ['reports.export.create', 'office-url-stock-export', '/reports/stock/exports', $stockInput, $stock],
+            ['financial-reports.export.create', 'office-url-refund-export', '/reports/payments/refunds/exports', $financialInput, $refunds],
+        ];
+        $snapshots = [];
+        foreach ($exports as [$operation, $key, $path, $input, $response]) {
+            $url = $response->json('data.download_url');
+            $this->assertStringStartsWith('/api/office/v1/', $url);
+            $this->get($url)->assertOk()->assertHeader('X-Content-SHA256', $response->json('data.sha256'));
+            $claim = RequestResult::query()->where('operation', $operation)->where('request_key', $key)->sole();
+            $snapshots[$key] = [$claim, $claim->result_payload];
+            $lookup = $this->getJson('/api/office/v1/request-results?'.http_build_query(['operation' => $operation, 'request_key' => $key, 'site_id' => $this->siteA->id]))->assertOk();
+            $this->assertSame($url, $lookup->json('download_url'));
+            $this->getJson($claim->result_payload['download_url'])->assertUnauthorized();
+        }
+        $this->postJson('/api/office/v1/auth/logout')->assertOk();
+        $headers = $this->mobileAdminHeaders();
+        foreach ($exports as [$operation, $key, $path, $input]) {
+            $response = $this->postJson('/api/v1'.$path, $input, $headers + ['Idempotency-Key' => $key])->assertOk();
+            $this->assertStringStartsWith('/api/v1/', $response->json('data.download_url'));
+            $this->get($response->json('data.download_url'), $headers)->assertOk();
+            [$claim, $immutable] = $snapshots[$key];
+            $this->assertSame($immutable, $claim->fresh()->result_payload);
+        }
+    }
+
+    private function loginOfficeAdmin(): void
+    {
+        $this->app['auth']->forgetGuards();
+        $this->postJson('/api/office/v1/auth/login', ['username' => 'office.admin', 'password' => 'StrongPass123!'])->assertOk();
+    }
+
+    /** @return array<string, string> */
+    private function mobileAdminHeaders(): array
+    {
+        $this->app['auth']->forgetGuards();
+        $login = $this->postJson('/api/v1/auth/login', [
+            'username' => 'office.admin', 'password' => 'StrongPass123!', 'device_name' => 'URL regression', 'platform' => 'android',
+        ])->assertCreated();
+
+        return ['Accept' => 'application/json', 'Authorization' => 'Bearer '.$login->json('access_token')];
     }
 
     private function readySite(Site $site, string $code): void

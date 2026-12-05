@@ -17,13 +17,14 @@ use App\Modules\Payments\Refunds\Actions\PreviewRefundPayoutIntent;
 use App\Modules\Payments\Refunds\Actions\PreviewReturnResolution;
 use App\Modules\Sales\Actions\PostSale;
 
+/** Manual-approval cases import historical LEGACY_MANUAL_SPLIT checkpoints; new returns use DEBT_FIRST. */
 class BusinessRulesTest extends RefundsCommandTestCase
 {
     public function test_all_credit_return_can_settle_only_debt_without_creating_an_obligation_or_cash_event(): void
     {
         $this->prepareCheckout('0');
         $sale = Sale::query()->findOrFail($this->checkout('0')['document_id']);
-        $resolution = $this->receiveReturn($sale);
+        $resolution = $this->receiveHistoricalManualSplitReturn($sale);
         $cash = $this->rowDigests(['cash_sessions', 'cash_events']);
         $result = $this->approveReturn($this->returnApprovalInput($resolution, '0', '200000', '0', '400000'));
         $this->assertSame('SETTLED', $result['status']);
@@ -39,7 +40,7 @@ class BusinessRulesTest extends RefundsCommandTestCase
     {
         $this->prepareCheckout('0');
         $result = app(PostSale::class)->handle($this->actor, 'refund-zero-sale', $this->confirmCheckout($this->checkoutInput('0', 'WHOLESALE', '10', '0')));
-        $resolution = $this->receiveReturn(Sale::query()->findOrFail($result['document_id']));
+        $resolution = $this->receiveHistoricalManualSplitReturn(Sale::query()->findOrFail($result['document_id']));
         $this->assertSame('0', $resolution->return_value);
         $before = $this->rowDigests(['cash_sessions', 'cash_events', 'customer_site_accounts', 'receivable_entries']);
         $approved = $this->approveReturn($this->returnApprovalInput($resolution, '0', '0', '0', '0'));
@@ -54,7 +55,7 @@ class BusinessRulesTest extends RefundsCommandTestCase
     public function test_collection_after_approval_preview_requires_new_review_and_rolls_back_the_new_claim(): void
     {
         $this->prepareCheckout();
-        $resolution = $this->receiveReturn(Sale::query()->findOrFail($this->checkout()['document_id']));
+        $resolution = $this->receiveHistoricalManualSplitReturn(Sale::query()->findOrFail($this->checkout()['document_id']));
         $input = $this->returnApprovalInput($resolution);
         $input['preview_token'] = app(PreviewReturnResolution::class)->handle($this->actor, $input)['preview_token'];
         $this->collect('1', 'refund-concurrent-collection');
@@ -67,7 +68,7 @@ class BusinessRulesTest extends RefundsCommandTestCase
     public function test_pending_reservation_is_not_paid_and_cannot_be_silently_cancelled_or_overbooked(): void
     {
         $this->prepareCheckout();
-        $resolution = $this->receiveReturn(Sale::query()->findOrFail($this->checkout()['document_id']));
+        $resolution = $this->receiveHistoricalManualSplitReturn(Sale::query()->findOrFail($this->checkout()['document_id']));
         $approved = $this->approveReturn($this->returnApprovalInput($resolution));
         $obligation = RefundObligation::query()->findOrFail($approved['refund_obligation_id']);
         $input = $this->payoutIntentInput($obligation, '100000');
@@ -87,7 +88,7 @@ class BusinessRulesTest extends RefundsCommandTestCase
     public function test_partial_payout_requires_exact_non_delivery_facts_and_a_new_key_cannot_change_recorded_actual_cash(): void
     {
         $this->prepareCheckout();
-        $resolution = $this->receiveReturn(Sale::query()->findOrFail($this->checkout()['document_id']));
+        $resolution = $this->receiveHistoricalManualSplitReturn(Sale::query()->findOrFail($this->checkout()['document_id']));
         $approved = $this->approveReturn($this->returnApprovalInput($resolution));
         $intent = $this->createIntent(RefundObligation::query()->findOrFail($approved['refund_obligation_id']));
         $before = $this->rowDigests();

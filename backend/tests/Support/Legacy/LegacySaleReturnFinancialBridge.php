@@ -12,12 +12,13 @@ use App\Support\Commands\CommandContext;
 final class LegacySaleReturnFinancialBridge implements SaleReturnFinancialBridge
 {
     public function prepare(User $actor, string $siteId, string $shiftId, string $saleId, string $kind,
-        bool $lock = false, string $connection = 'mysql'): ?array
+        bool $lock = false, string $connection = 'mysql', ?int $expectedAccountVersion = null): ?array
     {
         return null;
     }
 
-    public function register(User $actor, Shift $shift, string $kind, string $sourceId, string $reason, CommandContext $command): ?string
+    public function register(User $actor, Shift $shift, string $kind, string $sourceId, string $reason,
+        CommandContext $command, ?string $recipientReference = null): ?array
     {
         return null;
     }

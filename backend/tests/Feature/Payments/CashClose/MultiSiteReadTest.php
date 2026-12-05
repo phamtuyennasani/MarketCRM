@@ -55,8 +55,10 @@ final class MultiSiteReadTest extends CashCloseApiTestCase
             SitePaymentSetting::query()->where('site_id', $siteB->id)->sole()->update(['enabled' => true, 'version' => 2,
                 'activation_epoch_id' => $epoch, 'activated_by' => $this->actor->id, 'activated_at' => app(Clock::class)->now()]);
         });
-        $receiver = $this->cashActor(['cash.handover', 'cash.remit']);
-        $other = $this->cashActor(['cash.handover', 'cash.remit']);
+        // Cross-site counterparts are privileged Admins; cash.view remains
+        // absent so their reads must still expose only their own allocations.
+        $receiver = $this->cashActor(['identity.manage', 'cash.handover', 'cash.remit']);
+        $other = $this->cashActor(['identity.manage', 'cash.handover', 'cash.remit']);
         $receiver->sites()->attach($siteB);
         $other->sites()->attach($siteB);
         $a = $this->cashGraph($siteA, $batchA, $receiver, 'a', $other);

@@ -12,12 +12,13 @@ use App\Models\User;
 use App\Modules\Payments\Refunds\Actions\CancelPayoutIntent;
 use Illuminate\Auth\Access\AuthorizationException;
 
+/** Manual-approval cases import historical LEGACY_MANUAL_SPLIT checkpoints; new returns use DEBT_FIRST. */
 final class RefundCommandReviewTest extends RefundsCommandTestCase
 {
     public function test_new_key_admin_cancel_retry_requires_current_approve_while_same_key_history_requires_read_only(): void
     {
         $this->prepareCheckout();
-        $resolution = $this->receiveReturn(Sale::query()->findOrFail($this->checkout()['document_id']));
+        $resolution = $this->receiveHistoricalManualSplitReturn(Sale::query()->findOrFail($this->checkout()['document_id']));
         $this->approveReturn($this->returnApprovalInput($resolution));
         $intent = $this->createIntent(RefundObligation::query()->sole());
         $canceller = User::factory()->create();

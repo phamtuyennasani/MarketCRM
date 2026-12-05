@@ -1,12 +1,12 @@
 # Phạm vi nghiệp vụ Admin CRM
 
-Cập nhật theo yêu cầu người dùng ngày 04/12/2026, sau đợt rà soát tại commit `e57ba77`. Người dùng xác nhận **Admin được nhập kho trực tiếp trên CRM**. Tài liệu này và [ma trận kênh](crm-office-workflow.md) thay các điều khoản cũ cấm toàn bộ nhận hàng trên web. Đây là yêu cầu triển khai/nghiệm thu mới, chưa phải xác nhận source hiện tại đã đáp ứng.
+Cập nhật theo yêu cầu người dùng ngày 04/12/2026, sau đợt rà soát tại commit `e57ba77`. Người dùng xác nhận **Admin được nhập kho trực tiếp trên CRM**. Tài liệu này và [ma trận kênh](crm-office-workflow.md) thay các điều khoản cũ cấm toàn bộ nhận hàng trên web. Backend đã có action/API cho nhập trực tiếp, giá theo lô, điều chỉnh tồn độc lập và nhân viên một sạp. Tài liệu mô tả hợp đồng hiện hành; giao diện Vue chưa xây dựng, kết quả kiểm chứng theo checklist ALIGN trong plan kỹ thuật.
 
 **Quyết định tiếp theo của khách hàng:** [sạp độc lập, không điều chuyển hàng](crm-independent-sites.md). Danh mục sản phẩm/NCC có thể dùng chung; mỗi sạp nhập, giữ tồn và bán hàng của mình. Bỏ trả nguồn/bù hai đầu/TRANSIT và mọi ngoại lệ điều chuyển của Admin; các lệnh quản lý khác bên dưới vẫn giữ.
 
-**Kiến trúc đích:** Laravel backend/domain/API · Vue.js CRM · Flutter mobile theo [plan hiện hành](architecture-laravel-vue-flutter.md). Livewire/Blade/Flux và test UI cũ chỉ là baseline legacy. Chưa chọn SPA/Inertia, phiên bản, UI kit hoặc auth/deploy CRM; chưa có triển khai Vue trong hạng mục này.
+**Kiến trúc đích:** Laravel backend/domain/API · Vue.js CRM · Flutter mobile theo [plan hiện hành](architecture-laravel-vue-flutter.md). Livewire/Blade/Flux và test UI cũ là baseline lịch sử đã thu hồi. Backend đã chọn REST JSON `/api/office/v1/*` cho Vue SPA với Sanctum session cookie + CSRF; `/api/v1/*` của mobile giữ PAT/AuthDevice. Vue client, phiên bản/UI kit và deploy frontend chưa triển khai/chốt.
 
-**KH đã chốt trả/hoàn:** [ưu tiên cấn nợ, phần dư hoàn tiền mặt](crm-counter-returns.md). Với R là giá trị hàng trả và D là nợ hiện tại của khách tại sạp bán gốc, Laravel tính C=min(R,D), F=R−C, nợ sau=D−C; không nhập cách chia thủ công hoặc giới hạn theo nợ lúc mua của riêng đơn. Nhân viên có quyền thao tác Flutter tại sạp, không đợi Admin duyệt thường lệ. CRM quản lý lịch sử đơn/dòng trả, nợ trước–cấn–nợ sau, phải hoàn/đã chi/còn lại, người/thời điểm/lý do và chứng từ liên kết. Đây là plan chưa triển khai; cần đặc tả contract/trạng thái và kiểm chuyển tiếp, không tự duyệt/chi hoặc tính lại hồ sơ cũ.
+**KH đã chốt trả/hoàn:** [ưu tiên cấn nợ, phần dư hoàn tiền mặt](crm-counter-returns.md). Với R là giá trị hàng trả và D là nợ hiện tại của khách tại sạp bán gốc, Laravel tính C=min(R,D), F=R−C, nợ sau=D−C; không nhập cách chia thủ công hoặc giới hạn theo nợ lúc mua của riêng đơn. Nhân viên có quyền thao tác Flutter tại sạp, không đợi Admin duyệt thường lệ. CRM quản lý lịch sử đơn/dòng trả, nợ trước–cấn–nợ sau, phải hoàn/đã chi/còn lại, người/thời điểm/lý do và chứng từ liên kết. Backend đã có `DEBT_FIRST`, preview/ghi sổ nguyên tử và API lịch sử; Vue và Flutter chưa xây dựng. Hồ sơ cũ giữ `LEGACY_MANUAL_SPLIT`, không tự duyệt/chi hoặc tính lại. Kiểm chứng hiện hành theo checklist ALIGN và bằng chứng đúng revision, tách khỏi nghiệm thu giao diện/thiết bị.
 
 ## Các nhóm chức năng
 
@@ -44,7 +44,7 @@ Ghi sổ nguyên tử chứng từ → lô → stock event/movement → balance 
 
 Tài khoản nhân viên không được dùng form/URL/action nhập kho Admin, kể cả snapshot cũ. API Flutter giữ quyền nhận NCC theo sạp được phân công. Ngoại lệ Admin không mở xuất bán hoặc thu tiền trên web; điều chuyển đã bỏ ở mọi kênh.
 
-Không buộc Admin mở/chốt ca POS để nhập kho. Khi triển khai phải thiết kế rõ kỳ/mốc ghi sổ quản lý và quan hệ chứng từ với ca, xử lý COUNTING/cutoff/ca đã khóa, quyền và schema hiện có. Nếu trạng thái không cho ghi phải trả lý do rõ ràng, không tự mở ca, dùng ca giả, sửa kỳ cũ hoặc bỏ khóa để nhập bằng được.
+Không buộc Admin mở/chốt ca POS để nhập kho. `PostAdminDirectReceipt` ghi với kênh `OFFICE`, không gắn ca POS; kiểm sạp sẵn sàng và chặn COUNTING. Hợp đồng mốc quản lý/schema cần được giữ khi bảo trì và kiểm hồi quy. Nếu trạng thái không cho ghi phải trả lý do rõ ràng, không tự mở ca, dùng ca giả, sửa kỳ cũ hoặc bỏ khóa để nhập bằng được.
 
 ## Điều chỉnh tồn bằng chứng từ quản lý
 
@@ -54,7 +54,7 @@ Phiếu lưu mã, sạp/sản phẩm/lô/trạng thái, số trước, số sau,
 
 Backend khóa và kiểm lại version/số hiện tại trước khi ghi, không cho tồn âm hoặc ghi lặp; sai số do giao dịch vừa phát sinh phải yêu cầu xem lại. Ghi ledger/balance cùng transaction, không `UPDATE qty` rời chứng từ. Điều chỉnh có dòng riêng trong báo cáo, không phải đơn bán/phiếu NCC/doanh thu/dòng tiền. Không tạo lô nhập giả, đổi sạp lô hoặc dùng phiếu giảm A/tăng B để thay điều chuyển đã bỏ.
 
-Đây là luồng Admin riêng, không buộc nhân viên bắt đầu kiểm kê hoặc chốt ca mới thực hiện được. Phải thiết kế căn cứ nguồn cho lượng tăng, điều kiện kỳ/cutoff và khi nào cần lô khởi tạo quản lý; không tái sử dụng writer kiểm kê theo cách bỏ kiểm tra nguồn/trạng thái. Các quy tắc xử lý ca đã khóa và COUNTING cần được kiểm chứng trước khi triển khai.
+Đây là luồng Admin riêng, không buộc nhân viên bắt đầu kiểm kê hoặc chốt ca mới thực hiện được. `PostAdminStockAdjustment` dùng nguồn `ADMIN_STOCK_ADJUSTMENT`, không gắn biên bản kiểm kê/ca POS; tăng tồn phải có `source_basis`, sạp phải sẵn sàng và không COUNTING. Giữ kiểm nguồn, version và ledger riêng; không tái sử dụng writer kiểm kê để bỏ guard. Kiểm hồi quy theo contract ở revision bàn giao.
 
 ## Thống kê, khách sỉ và công nợ
 
@@ -66,15 +66,15 @@ Hồ sơ khách sỉ có tổng và chi tiết từng sạp: tiền hàng mua tr
 
 ## Đối chiếu và thứ tự triển khai
 
-Phạm vi Admin và **cấn nợ trước, dư hoàn tiền mặt/lịch sử trả** đã được xác nhận. Chi tiết contract/quyền/trạng thái/chuyển tiếp cần thiết kế và kiểm, chưa nghiệm thu runtime. Giữ B210/278, RW13/46, Flutter0/68 và 149 mã lịch sử; không tăng tick từ sửa plan. Trước code cần hoàn tất tích hợp/auth Laravel–Vue và thiết kế, đối chiếu:
+Phạm vi Admin và **cấn nợ trước, dư hoàn tiền mặt/lịch sử trả** đã được xác nhận. Contract backend hiện có ở [API handoff](api-handoff.md) và hai OpenAPI; kiểm đối chiếu trước khi nối Vue. Giữ B210/278, RW13/46, Flutter0/68 và 149 mã lịch sử; checklist ALIGN riêng theo dõi đợt bảo trì, không tăng tick từ sửa plan. Các nhóm cần đối chiếu:
 
 1. Đối chiếu từng nhóm Admin với source, route, quyền, schema và kiểm thử hiện có; lập danh sách đáp ứng/cần sửa/cần thêm, cập nhật inventory UI.
    Loại các màn/lệnh điều chuyển khỏi scope mới, audit dữ liệu lịch sử và chốt cách từ chối lệnh ghi cũ ở mọi kênh; không tự xóa hoặc tự đóng chứng từ còn tồn đọng.
-2. Thiết kế và triển khai phân công một sạp, chuyển sạp, kiểm quyền và chuyển đổi dữ liệu hiện có.
-3. Thiết kế mốc ghi sổ quản lý; mở đúng quyền nhập kho Admin và luồng giá theo dòng/lô, giữ từ chối nhân viên/snapshot ngoài quyền và chống nhận trùng CRM–Flutter.
-4. Bổ sung chứng từ điều chỉnh tồn Admin độc lập với kiểm kê/chốt ca, ledger, lịch sử và ca kiểm thử tranh chấp/retry.
-5. Thiết kế contract cấn nợ trước và audit: nhân viên Flutter tại sạp gốc, không đợi Admin duyệt thường lệ; server tính theo D hiện tại/khóa/version, giữ nợ không âm và chống trả/chi lặp. CRM có danh sách/chi tiết/lọc trả, sổ nợ trước–cấn–sau, phiếu chi/còn phải hoàn. Audit hồ sơ cũ riêng, không tự duyệt/chi hoặc hồi tố số chia.
-6. Hoàn thiện các trang thống kê, khách sỉ và công nợ theo chỉ số/công thức trên; sau đó mới nối giao diện và nghiệm thu từng luồng Admin.
+2. Kiểm `StaffSitePolicy`, lịch sử đổi sạp và thu hồi phiên; audit dữ liệu hiện có trước chuyển tiếp, không tự sửa phân công cũ.
+3. Kiểm nhập kho Admin/giá theo dòng-lô và `delivery_ref`; giữ từ chối nhân viên ngoài quyền, route legacy đã thu hồi và chống nhận trùng CRM–Flutter.
+4. Kiểm chứng từ điều chỉnh tồn Admin độc lập với kiểm kê/chốt ca, ledger, lịch sử và tranh chấp/retry.
+5. Kiểm contract cấn nợ trước và audit: nhân viên Flutter tại sạp gốc, không đợi Admin duyệt thường lệ; server tính theo D hiện tại/khóa/version, giữ nợ không âm và chống trả/chi lặp. CRM có danh sách/chi tiết/lọc trả, sổ nợ trước–cấn–sau, phiếu chi/còn phải hoàn. Audit hồ sơ cũ riêng, không tự duyệt/chi hoặc hồi tố số chia.
+6. Đối chiếu API thống kê, khách sỉ và công nợ theo chỉ số/công thức trên; thiết kế/nối giao diện Vue và nghiệm thu từng luồng Admin ở đợt frontend riêng.
 
 ## Các trường hợp phải nghiệm thu bổ sung
 

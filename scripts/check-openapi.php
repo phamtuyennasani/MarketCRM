@@ -22,29 +22,120 @@ $inspectSpec = static function (string $file): array {
     }
 
     $referenceCount = 0;
-    $checkReferences = function (mixed $node) use (&$checkReferences, &$referenceCount, $document, $file): void {
+    $documents = [realpath($file) => $document];
+    $visited = [];
+    $directory = realpath(dirname($file));
+    $checkReferences = function (mixed $node, string $source) use (&$checkReferences, &$referenceCount, &$documents, &$visited, $directory): void {
         if (! is_array($node)) {
             return;
         }
         foreach ($node as $key => $value) {
             if ($key === '$ref') {
-                if (! is_string($value) || ! str_starts_with($value, '#/')) {
-                    throw new RuntimeException('Only local OpenAPI references are supported by this check: '.$file);
+                if (! is_string($value) || ! str_contains($value, '#/')) {
+                    throw new RuntimeException('Only local OpenAPI file/pointer references are supported: '.$source);
                 }
-                $target = $document;
-                foreach (explode('/', substr($value, 2)) as $segment) {
+                [$relative, $pointer] = explode('#', $value, 2);
+                // Contracts may share components with the adjacent API spec. Never
+                // fetch URLs or follow references outside the checked docs directory.
+                $targetFile = $relative === '' ? $source : realpath(dirname($source).'/'.$relative);
+                if ($targetFile === false || dirname($targetFile) !== $directory
+                    || ($relative !== '' && (str_contains($relative, ':') || ! in_array(basename($targetFile), ['openapi.yaml', 'office-openapi.yaml'], true)))) {
+                    throw new RuntimeException('OpenAPI reference leaves the trusted contract directory: '.$value);
+                }
+                if (! isset($documents[$targetFile])) {
+                    $documents[$targetFile] = (new Parser(maxAliasesForCollections: 4096))->parseFile($targetFile);
+                }
+                $target = $documents[$targetFile];
+                foreach (explode('/', substr($pointer, 1)) as $segment) {
                     $segment = str_replace(['~1', '~0'], ['/', '~'], rawurldecode($segment));
                     if (! is_array($target) || ! array_key_exists($segment, $target)) {
-                        throw new RuntimeException('Unresolved OpenAPI reference in '.$file.': '.$value);
+                        throw new RuntimeException('Unresolved OpenAPI reference in '.$source.': '.$value);
                     }
                     $target = $target[$segment];
                 }
                 $referenceCount++;
+                $identity = $targetFile.'#'.$pointer;
+                if (! isset($visited[$identity])) {
+                    $visited[$identity] = true;
+                    $checkReferences($target, $targetFile);
+                }
             }
-            $checkReferences($value);
+            $checkReferences($value, $source);
         }
     };
-    $checkReferences($document);
+    $checkReferences($document, (string) realpath($file));
+
+    $resolve = static function (array $node, string $source) use (&$documents): array {
+        $seen = [];
+        while (isset($node['$ref'])) {
+            [$relative, $pointer] = explode('#', $node['$ref'], 2);
+            $targetFile = $relative === '' ? $source : (string) realpath(dirname($source).'/'.$relative);
+            $identity = $targetFile.'#'.$pointer;
+            if (isset($seen[$identity])) {
+                throw new RuntimeException('Cyclic OpenAPI wrapper reference: '.$identity);
+            }
+            $seen[$identity] = true;
+            $target = $documents[$targetFile];
+            foreach (explode('/', substr($pointer, 1)) as $segment) {
+                $target = $target[str_replace(['~1', '~0'], ['/', '~'], rawurldecode($segment))];
+            }
+            if (! is_array($target)) {
+                throw new RuntimeException('OpenAPI wrapper must resolve to an object: '.$identity);
+            }
+            $node = [...$target, ...array_diff_key($node, ['$ref' => true])];
+            $source = $targetFile;
+        }
+
+        return [$node, $source];
+    };
+
+    $hasPayloadShape = function (array $schema, string $source, array $seen = []) use (&$hasPayloadShape, &$documents): bool {
+        if (isset($schema['$ref'])) {
+            [$relative, $pointer] = explode('#', $schema['$ref'], 2);
+            $targetFile = $relative === '' ? $source : (string) realpath(dirname($source).'/'.$relative);
+            $identity = $targetFile.'#'.$pointer;
+            if (isset($seen[$identity])) {
+                return false;
+            }
+            $seen[$identity] = true;
+            $target = $documents[$targetFile];
+            foreach (explode('/', substr($pointer, 1)) as $segment) {
+                $target = $target[str_replace(['~1', '~0'], ['/', '~'], rawurldecode($segment))];
+            }
+
+            return is_array($target) && $hasPayloadShape($target, $targetFile, $seen);
+        }
+        // An object can define its payload alongside composition clauses that
+        // only constrain required/exclusive fields (valid JSON Schema).
+        if (($schema['type'] ?? null) === 'object') {
+            if (isset($schema['properties']['data']) && ! $hasPayloadShape($schema['properties']['data'], $source, $seen)) {
+                return false;
+            }
+
+            return ! empty($schema['properties']) || ($schema['additionalProperties'] ?? null) === false
+                || is_array($schema['additionalProperties'] ?? null);
+        }
+        foreach (['allOf', 'anyOf', 'oneOf'] as $composition) {
+            if (isset($schema[$composition])) {
+                $shaped = 0;
+                foreach ($schema[$composition] as $part) {
+                    if ($hasPayloadShape($part, $source, $seen)) {
+                        $shaped++;
+                    } elseif ($composition !== 'allOf') {
+                        return false;
+                    }
+                }
+
+                return $shaped > 0;
+            }
+        }
+        if (($schema['type'] ?? null) === 'array') {
+            return isset($schema['items']) && $hasPayloadShape($schema['items'], $source, $seen);
+        }
+
+        return isset($schema['type'], $schema['properties']) || isset($schema['const']) || isset($schema['enum'])
+            || in_array($schema['type'] ?? null, ['string', 'integer', 'number', 'boolean', 'null'], true);
+    };
 
     $methods = ['get', 'put', 'post', 'delete', 'options', 'head', 'patch', 'trace'];
     $operations = [];
@@ -60,6 +151,29 @@ $inspectSpec = static function (string $file): array {
             }
             $operationIds[$id] = true;
             $operations[] = strtoupper($method).' '.$path;
+            if (basename($file) === 'office-openapi.yaml') {
+                if (isset($operation['requestBody'])) {
+                    [$request, $source] = $resolve($operation['requestBody'], (string) realpath($file));
+                    if (isset($request['content']['application/json'])) {
+                        $schema = $request['content']['application/json']['schema'] ?? null;
+                        if (! is_array($schema) || ! $hasPayloadShape($schema, $source)) {
+                            throw new RuntimeException('Office JSON request needs a concrete schema: '.$id);
+                        }
+                    }
+                }
+                foreach ($operation['responses'] ?? [] as $status => $response) {
+                    if ((int) $status < 200 || (int) $status >= 300) {
+                        continue;
+                    }
+                    [$response, $source] = $resolve($response, (string) realpath($file));
+                    if (isset($response['content']['application/json'])) {
+                        $schema = $response['content']['application/json']['schema'] ?? null;
+                        if (! is_array($schema) || ! $hasPayloadShape($schema, $source)) {
+                            throw new RuntimeException('Office JSON response needs a concrete schema: '.$id);
+                        }
+                    }
+                }
+            }
         }
     }
 
@@ -72,6 +186,11 @@ $inspectSpec = static function (string $file): array {
         'references' => $referenceCount,
     ];
 };
+
+// Unit tests exercise parsing/reference/payload failures without bootstrapping routes.
+if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') !== __FILE__) {
+    return $inspectSpec;
+}
 
 $parsedSpecs = [];
 foreach ($specs as $spec) {
@@ -196,8 +315,8 @@ if ($coverageFailure !== null) {
 
 echo json_encode([
     'result' => 'passed',
-    'checks' => ['yaml_parse', 'local_references', 'unique_operation_ids', 'exact_api_route_coverage', 'offline_route_bootstrap'],
-    'scope' => 'Structural and route checks for both /api/v1 (Flutter) and /api/office/v1 (CRM Vue SPA).',
+    'checks' => ['yaml_parse', 'local_references', 'unique_operation_ids', 'office_payload_envelopes', 'exact_api_route_coverage', 'offline_route_bootstrap'],
+    'scope' => 'Structural, Office payload envelope and route checks for both APIs; does not validate runtime values against every DTO field.',
     'version' => $coverage['mobile_v1']['version'],
     'specs' => $coverage,
 ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR).PHP_EOL;

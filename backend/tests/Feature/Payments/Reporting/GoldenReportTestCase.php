@@ -64,7 +64,7 @@ abstract class GoldenReportTestCase extends CashMovementCommandTestCase
         $this->shift = $this->checkoutSession->shift_id;
         $sale0 = app(PostSale::class)->handle($this->actor, 'golden-prehistory-sale',
             $this->confirmCheckout($this->checkoutInput('500000', 'RETAIL', '5', '100000')));
-        $return0 = $this->receiveReturn(Sale::query()->whereKey($sale0['document_id'])->firstOrFail(), '2.5', 'golden-prehistory-return');
+        $return0 = $this->receiveHistoricalManualSplitReturn(Sale::query()->whereKey($sale0['document_id'])->firstOrFail(), '2.5', 'golden-prehistory-return');
         $decision0 = $this->approveReturn([...$this->returnApprovalInput($return0, '250000', '0', '500000', '0'),
             'recipient_reference' => 'Người mua lẻ cầm phiếu nguồn đã đối chiếu, chờ nhận hoàn 250000.'], 'golden-prehistory-approve');
         $o0 = RefundObligation::query()->whereKey($decision0['refund_obligation_id'])->firstOrFail();

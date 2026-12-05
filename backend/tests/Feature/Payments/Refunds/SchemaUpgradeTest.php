@@ -8,12 +8,16 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Tests\Support\CashCloseSchemaCheckpoint;
+use Tests\Support\DebtFirstSchemaCheckpoint;
 use Tests\Support\TestSchemaLifecycle;
 
 final class SchemaUpgradeTest extends RefundSchemaTestCase
 {
     /** @var list<array<string,mixed>>|null */
     private ?array $cashCloseRecords = null;
+
+    /** @var array{column_present:bool,checks:array<string,string>,migrations:list<array<string,mixed>>}|null */
+    private ?array $debtFirstState = null;
 
     /** @var array{id:mixed,migration:mixed,batch:mixed}|null */
     private ?array $originalM10Record = null;
@@ -26,12 +30,16 @@ final class SchemaUpgradeTest extends RefundSchemaTestCase
         TestSchemaLifecycle::invalidate();
         $record = DB::table('migrations')->where('migration', self::M10)->firstOrFail();
         $this->originalM10Record = ['id' => $record->id, 'migration' => $record->migration, 'batch' => $record->batch];
+        $this->debtFirstState = DebtFirstSchemaCheckpoint::removeEmpty();
+        $this->assertNotNull($this->debtFirstState);
+        $this->assertTrue($this->debtFirstState['column_present']);
+        $this->assertCount(5, $this->debtFirstState['checks']);
         $this->cashCloseRecords = CashCloseSchemaCheckpoint::removeEmpty();
         (require $this->m10Path())->down();
         DB::table('migrations')->where('migration', self::M10)->delete();
         $graph = $this->refundGraph();
         $columns = [];
-        foreach (Schema::getTableListing(schemaQualified: false) as $table) {
+        foreach (TestSchemaLifecycle::tableListing(DB::connection()) as $table) {
             $columns[$table] = Schema::getColumnListing($table);
         }
 
@@ -104,12 +112,15 @@ final class SchemaUpgradeTest extends RefundSchemaTestCase
         DB::table('migrations')->where('migration', self::M10)->update($this->originalM10Record);
         $this->assertSame($this->originalM10Record, (array) DB::table('migrations')->where('migration', self::M10)->firstOrFail());
         CashCloseSchemaCheckpoint::restore($this->cashCloseRecords);
+        DebtFirstSchemaCheckpoint::restore($this->debtFirstState);
+        $this->assertSame($this->debtFirstState, DebtFirstSchemaCheckpoint::currentState());
     }
 
     public function test_fault_before_second_create_is_observable_partial_ddl_and_never_claimed_as_restore_evidence(): void
     {
         $this->assertDdlOwner();
         TestSchemaLifecycle::invalidate();
+        DebtFirstSchemaCheckpoint::removeEmpty();
         CashCloseSchemaCheckpoint::removeEmpty();
         (require $this->m10Path())->down();
         DB::table('migrations')->where('migration', self::M10)->delete();

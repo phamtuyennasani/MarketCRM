@@ -30,7 +30,7 @@ trait UsesGuardedDatabaseMigrations
                 // guards inspect durable history. Assertions have finished;
                 // no application rollback policy is weakened for test cleanup.
                 $connection = DB::connection();
-                $tables = $connection->getSchemaBuilder()->getTableListing(schemaQualified: false);
+                $tables = TestSchemaLifecycle::tableListing($connection);
                 TestSchemaLifecycle::cleanFixtures($connection, function () use ($connection, $tables): void {
                     foreach ($tables as $table) {
                         if (! in_array($table, ['migrations', 'calendar_locks'], true)) {

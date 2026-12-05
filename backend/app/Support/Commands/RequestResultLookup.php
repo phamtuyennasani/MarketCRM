@@ -49,6 +49,7 @@ use App\Modules\Reporting\Services\ReportExportService;
 use App\Modules\Sales\Actions\PostSale;
 use App\Modules\Sales\Attachments\SaleReturnAttachments;
 use App\Modules\Sales\Attachments\StoreSaleReturnImage;
+use App\Modules\Sales\Queries\SaleReturnFinancialStatus;
 use App\Modules\Sales\SalesAccess;
 use App\Modules\Shifts\ShiftPolicy;
 use App\Modules\Transfers\TransfersAccess;
@@ -221,6 +222,21 @@ final class RequestResultLookup
             $safe = array_intersect_key($result, array_flip(['document_id', 'type', 'status', 'version', 'sale_id', 'site_id', 'shift_id',
                 'business_period_id', 'posted_at', 'affected_qty', 'total_revenue_delta', 'base_void_amount', 'effective_void_amount', 'linked_void_delta',
                 'total_qty', 'total_original_amount', 'total_effective_amount', 'price_reversal_delta', 'financial_status', 'stock_event_id', 'waste_document_id', 'waste_event_id', 'financial_resolution_id']));
+            if ($values['operation'] === 'sales.return.receive') {
+                if (isset($result['settlement'])) {
+                    $safe['settlement'] = array_intersect_key($result['settlement'], array_flip([
+                        'settlement_policy', 'status', 'return_value', 'debt_before', 'debt_cancel_amount', 'refund_amount',
+                        'debt_after', 'debt_entry_id', 'refund_obligation_id', 'beneficiary_kind', 'recipient_reference',
+                    ]));
+                    if (! $this->access->allows($actor, 'customers.view', $document->site_id)) {
+                        unset($safe['settlement']['recipient_reference']);
+                    }
+                }
+                $status = app(SaleReturnFinancialStatus::class)->current($actor, $document->id, $document->site_id);
+                if ($status !== null) {
+                    $safe['effective_financial_status'] = $status;
+                }
+            }
         } elseif ($values['operation'] === 'financial-reports.export.create') {
             $safe = app(FinancialReportExportService::class)->result($actor, $request, $result);
             if (($safe['site_id'] ?? null) !== $values['site_id']) {

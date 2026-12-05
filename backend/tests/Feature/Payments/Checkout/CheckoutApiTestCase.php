@@ -10,9 +10,9 @@ use App\Models\Role;
 use App\Models\Site;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
 use Tests\Feature\Payments\Cash\CashTestCase;
 use Tests\Support\AuthenticatesApiDevice;
+use Tests\Support\TestSchemaLifecycle;
 
 abstract class CheckoutApiTestCase extends CashTestCase
 {
@@ -88,7 +88,7 @@ abstract class CheckoutApiTestCase extends CashTestCase
      */
     protected function rowHashes(?array $tables = null, bool $allowHttpUsage = false): array
     {
-        $tables ??= Schema::getTableListing(schemaQualified: false);
+        $tables ??= TestSchemaLifecycle::tableListing(DB::connection());
         sort($tables, SORT_STRING);
         $result = [];
         foreach ($tables as $table) {

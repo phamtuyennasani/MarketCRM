@@ -12,6 +12,7 @@ use App\Modules\Payments\Refunds\Actions\PostRefundPayout;
 use App\Modules\Payments\Refunds\Queries\RefundQuery;
 
 /** Real stock prefixes and commands; no presentation fixture substitutes the quantity source proof. */
+/** Manual-approval cases import historical LEGACY_MANUAL_SPLIT checkpoints; new returns use DEBT_FIRST. */
 class QuantityPresentationTest extends RefundsApiTestCase
 {
     public function test_fractional_source_quantity_is_exact_in_safe_http_preview_without_writes(): void
@@ -19,7 +20,7 @@ class QuantityPresentationTest extends RefundsApiTestCase
         $this->prepareCheckout();
         $checkout = $this->checkout();
         $sale = Sale::query()->whereKey($checkout['document_id'])->firstOrFail();
-        $resolution = $this->receiveReturn($sale, '5.125');
+        $resolution = $this->receiveHistoricalManualSplitReturn($sale, '5.125');
         $input = $this->returnApprovalInput($resolution, '125000', '80000');
         $this->authenticateApiDevice($this->actor);
         $expected = ['source_received_qty' => '5.125', 'sale_received_qty' => '5.125', 'sale_remaining_returnable_qty' => '4.875'];
@@ -38,10 +39,10 @@ class QuantityPresentationTest extends RefundsApiTestCase
     {
         $this->prepareCheckout();
         $sale = Sale::query()->whereKey($this->checkout()['document_id'])->firstOrFail();
-        $first = $this->receiveReturn($sale);
+        $first = $this->receiveHistoricalManualSplitReturn($sale);
         $this->approveReturn($this->returnApprovalInput($first));
         $manifest = $first->fresh()->approval_manifest;
-        $second = $this->receiveReturn($sale, '2', 'quantity-second-return');
+        $second = $this->receiveHistoricalManualSplitReturn($sale, '2', 'quantity-second-return');
         $this->authenticateApiDevice($this->actor);
         $before = $this->httpDigests();
         $firstQuantities = ['source_received_qty' => '5.000', 'sale_received_qty' => '5.000', 'sale_remaining_returnable_qty' => '5.000'];
@@ -62,7 +63,7 @@ class QuantityPresentationTest extends RefundsApiTestCase
         $checkout = $this->checkout();
         $receipt = PaymentReceipt::query()->whereKey($checkout['receipt_id'])->firstOrFail();
         $sale = Sale::query()->whereKey($checkout['document_id'])->firstOrFail();
-        $resolution = $this->receiveReturn($sale);
+        $resolution = $this->receiveHistoricalManualSplitReturn($sale);
         $approver = $this->refundActor(['payments.view', 'customers.view', 'sales.view', 'refund.approve']);
         $approver->update(['name' => 'Người duyệt tài chính chính xác']);
         $this->actor = $approver;

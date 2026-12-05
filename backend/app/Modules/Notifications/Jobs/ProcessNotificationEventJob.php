@@ -20,9 +20,10 @@ final class ProcessNotificationEventJob implements ShouldQueue
     use Queueable;
     use SerializesModels;
 
-    public bool $afterCommit = true;
-
-    public function __construct(public readonly string $eventId) {}
+    public function __construct(public readonly string $eventId)
+    {
+        $this->afterCommit();
+    }
 
     public function handle(DispatchNotificationEvent $dispatch): void
     {

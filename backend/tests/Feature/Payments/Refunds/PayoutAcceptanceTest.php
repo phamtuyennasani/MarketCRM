@@ -13,12 +13,13 @@ use App\Modules\Payments\Refunds\Actions\PostRefundPayout;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\DB;
 
+/** Manual-approval cases import historical LEGACY_MANUAL_SPLIT checkpoints; new returns use DEBT_FIRST. */
 final class PayoutAcceptanceTest extends RefundsCommandTestCase
 {
     public function test_cn62_pending_return_cannot_be_used_as_a_payable_then_one_full_delivery_settles_the_real_approved_obligation(): void
     {
         $this->prepareCheckout();
-        $resolution = $this->receiveReturn(Sale::query()->findOrFail($this->checkout()['document_id']), '*');
+        $resolution = $this->receiveHistoricalManualSplitReturn(Sale::query()->findOrFail($this->checkout()['document_id']), '*');
         $this->assertSame('PENDING_REVIEW', $resolution->status);
         $this->assertNull($resolution->refund_obligation_id);
         $before = $this->rowDigests();

@@ -47,7 +47,7 @@ final class CatalogController extends Controller
         );
     }
 
-    public function show(Request $request, string $kind, string $id): JsonResponse
+    public function show(Request $request, string $id, string $kind): JsonResponse
     {
         $actor = $this->scope->actor($request);
         $catalogKind = $this->kind($kind);
@@ -63,7 +63,7 @@ final class CatalogController extends Controller
         return $this->saveEntry($request, $kind);
     }
 
-    public function update(Request $request, string $kind, string $id): JsonResponse
+    public function update(Request $request, string $id, string $kind): JsonResponse
     {
         return $this->saveEntry($request, $kind, $id);
     }

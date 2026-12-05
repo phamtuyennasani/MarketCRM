@@ -62,7 +62,7 @@ final class BusinessAcceptanceTest extends CashMovementCommandTestCase
             $this->confirmCheckout($this->checkoutInput('750000', 'RETAIL', '10', '50000')));
         $this->assertSame(['500000', '250000'], [$sale['retained_amount'], $sale['change_amount']]);
         $this->collect('8500000', 'b17-literal-collection');
-        $resolution = $this->receiveReturn(Sale::query()->whereKey($sale['document_id'])->firstOrFail());
+        $resolution = $this->receiveHistoricalManualSplitReturn(Sale::query()->whereKey($sale['document_id'])->firstOrFail());
         $approved = $this->approveReturn([...$this->returnApprovalInput($resolution, '250000', '0', '500000', '0'),
             'recipient_reference' => 'Người mua lẻ giữ phiếu b17-literal-sale đã đối chiếu và xác nhận nhận hoàn.']);
         $obligation = RefundObligation::query()->whereKey($approved['refund_obligation_id'])->firstOrFail();
@@ -96,7 +96,7 @@ final class BusinessAcceptanceTest extends CashMovementCommandTestCase
     public function test_cn45_verified_nondelivery_then_real_counting_and_closed_guards_preserve_unpaid_obligation(): void
     {
         $this->prepareCheckout();
-        $resolution = $this->receiveReturn(Sale::query()->whereKey($this->checkout()['document_id'])->firstOrFail());
+        $resolution = $this->receiveHistoricalManualSplitReturn(Sale::query()->whereKey($this->checkout()['document_id'])->firstOrFail());
         $approved = $this->approveReturn($this->returnApprovalInput($resolution));
         $obligation = RefundObligation::query()->whereKey($approved['refund_obligation_id'])->firstOrFail();
         $intent = $this->createIntent($obligation);

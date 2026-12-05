@@ -592,6 +592,47 @@ final class FirebasePushAndBroadcastTest extends TestCase
         $this->assertFalse(app(SendPushDelivery::class)->send($delivery->id));
     }
 
+    public function test_generic_fcm_404_preserves_installation_and_can_be_retried_after_configuration_is_fixed(): void
+    {
+        $staff = User::factory()->create(['username' => 'staff.endpoint.a', 'password' => 'StrongPass123!']);
+        $staff->roles()->attach(Role::query()->where('code', 'staff')->firstOrFail()->id);
+        $staff->sites()->attach($this->siteA->id);
+        $this->loginMobileAndRegisterPush($staff, 'fcm-valid-token-404', 'android');
+
+        $this->actingAs($this->admin, 'web')->postJson('/api/office/v1/notifications/announcements', [
+            'scope_type' => 'SELECTED_USERS',
+            'user_ids' => [$staff->id],
+            'title' => 'Kiểm tra cấu hình endpoint',
+            'body' => 'Lỗi đường dẫn FCM không được thu hồi token thiết bị còn hợp lệ.',
+        ], ['Idempotency-Key' => 'endpoint-404-test'])->assertOk();
+
+        Http::fake([
+            'https://oauth2.googleapis.com/token' => Http::response(['access_token' => 'ya29.endpoint-token', 'expires_in' => 3600], 200),
+            'https://fcm.googleapis.com/v1/projects/marketcrm-firebase-test/messages:send' => Http::sequence()
+                ->push(['error' => ['code' => 404, 'status' => 'NOT_FOUND', 'message' => 'Requested endpoint was not found.']], 404)
+                ->push(['name' => 'projects/marketcrm-firebase-test/messages/recovered-endpoint'], 200),
+        ]);
+
+        $recovery = app(RecoverNotificationOutbox::class);
+        $recovery->run();
+        $installation = PushInstallation::query()->where('user_id', $staff->id)->sole();
+        $delivery = NotificationDelivery::query()->where('installation_id', $installation->id)->sole();
+        $this->assertNull($installation->revoked_at);
+        $this->assertSame(1, $installation->binding_version);
+        $this->assertSame('CONFIGURATION_ERROR', $delivery->status);
+        $this->assertSame('CONFIGURATION_ERROR', $delivery->error_code);
+        $recovery->run();
+        Http::assertSentCount(2);
+
+        $this->assertSame(1, $recovery->retryConfigurationFailures());
+        $recovery->run();
+        $this->assertSame('PROVIDER_ACCEPTED', $delivery->fresh()->status);
+        $this->assertNull($installation->fresh()->revoked_at);
+        $this->assertSame(1, $installation->fresh()->binding_version);
+        $this->assertSame(1, NotificationInbox::query()->where('user_id', $staff->id)->count());
+        Http::assertSentCount(3);
+    }
+
     private function loginMobileAndRegisterPush(User $user, string $fcmToken, string $platform): string
     {
         $login = $this->postJson('/api/v1/auth/login', [

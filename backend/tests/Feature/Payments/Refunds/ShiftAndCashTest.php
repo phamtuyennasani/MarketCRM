@@ -15,12 +15,13 @@ use App\Support\Clock\Clock;
 use Illuminate\Support\Facades\DB;
 
 /** Closed/counting states here are readiness fixtures; the real count/close transition is B17. */
+/** Manual-approval cases import historical LEGACY_MANUAL_SPLIT checkpoints; new returns use DEBT_FIRST. */
 final class ShiftAndCashTest extends RefundsCommandTestCase
 {
     private function obligation(): RefundObligation
     {
         $this->prepareCheckout();
-        $resolution = $this->receiveReturn(Sale::query()->findOrFail($this->checkout()['document_id']));
+        $resolution = $this->receiveHistoricalManualSplitReturn(Sale::query()->findOrFail($this->checkout()['document_id']));
         $result = $this->approveReturn($this->returnApprovalInput($resolution));
 
         return RefundObligation::query()->findOrFail($result['refund_obligation_id']);

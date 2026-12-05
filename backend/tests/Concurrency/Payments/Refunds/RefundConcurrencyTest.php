@@ -35,7 +35,7 @@ final class RefundConcurrencyTest extends RefundsCommandTestCase
     public function test_cn44_two_actual_payouts_compete_for_final_150000_and_lost_post_response_looks_up_one_immutable_result(): void
     {
         $this->prepareCheckout();
-        $resolution = $this->receiveReturn(Sale::query()->findOrFail($this->checkout()['document_id']), '*');
+        $resolution = $this->receiveHistoricalManualSplitReturn(Sale::query()->findOrFail($this->checkout()['document_id']), '*');
         $approved = $this->approveReturn($this->returnApprovalInput($resolution, '250000', '150000'));
         $obligation = RefundObligation::query()->findOrFail($approved['refund_obligation_id']);
         $first = $this->createIntent($obligation, '100000', 'cn44-first-intent');
@@ -84,7 +84,7 @@ final class RefundConcurrencyTest extends RefundsCommandTestCase
     public function test_cn41_two_distinct_keys_approve_one_return_once_without_duplicate_debt_obligation_or_outbox(): void
     {
         $this->prepareCheckout();
-        $resolution = $this->receiveReturn(Sale::query()->findOrFail($this->checkout()['document_id']));
+        $resolution = $this->receiveHistoricalManualSplitReturn(Sale::query()->findOrFail($this->checkout()['document_id']));
         $other = $this->competitor();
         $input = $this->returnApprovalInput($resolution);
         $a = [...$input, 'preview_token' => app(PreviewReturnResolution::class)->handle($this->actor, $input)['preview_token']];
@@ -190,7 +190,7 @@ final class RefundConcurrencyTest extends RefundsCommandTestCase
     public function test_return_approval_and_collection_reject_the_other_stale_debt_and_cash_preview(bool $approvalFirst): void
     {
         $this->prepareCheckout();
-        $resolution = $this->receiveReturn(Sale::query()->findOrFail($this->checkout()['document_id']));
+        $resolution = $this->receiveHistoricalManualSplitReturn(Sale::query()->findOrFail($this->checkout()['document_id']));
         $other = $this->competitor();
         $input = $this->returnApprovalInput($resolution);
         $approvalActor = $approvalFirst ? $this->actor : $other;

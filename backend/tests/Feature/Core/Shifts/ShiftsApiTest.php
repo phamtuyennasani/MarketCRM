@@ -35,7 +35,7 @@ class ShiftsApiTest extends ShiftsTestCase
     {
         $own = $this->readySite();
         $other = $this->readySite();
-        $manager = $this->actor(sites: [$own, $other]);
+        $manager = $this->actor(['identity.manage', 'periods.manage', 'shifts.view', 'shifts.open'], [$own, $other]);
         $period = $this->period($manager);
         $ownShift = app(OpenShift::class)->handle($manager, 'open-own', ['business_period_id' => $period->id, 'site_id' => $own->id]);
         $otherShift = app(OpenShift::class)->handle($manager, 'open-other', ['business_period_id' => $period->id, 'site_id' => $other->id]);
@@ -154,7 +154,7 @@ class ShiftsApiTest extends ShiftsTestCase
     {
         $own = $this->readySite();
         $other = $this->readySite();
-        $manager = $this->actor(sites: [$own, $other]);
+        $manager = $this->actor(['identity.manage', 'periods.manage', 'shifts.view', 'shifts.open'], [$own, $other]);
         $period = $this->period($manager);
         $first = app(OpenShift::class)->handle($manager, 'first', ['business_period_id' => $period->id, 'site_id' => $own->id]);
         $second = app(OpenShift::class)->handle($manager, 'second', ['business_period_id' => $period->id, 'site_id' => $other->id]);

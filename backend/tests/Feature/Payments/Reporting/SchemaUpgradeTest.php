@@ -47,7 +47,9 @@ final class SchemaUpgradeTest extends SchemaTestCase
             FinancialReportSchemaCheckpoint::remove();
             FinancialReportSchemaCheckpoint::restore($original);
         }
-        $this->assertSame(29, DB::table('migrations')->count());
+        // Restore the complete current stack, including the additive core and
+        // DEBT_FIRST migrations, while retaining the original M12 record below.
+        $this->assertSame(33, DB::table('migrations')->count());
         $this->assertSame($original, DB::table('migrations')->where('migration', self::M12)->get()->map(fn ($row): array => (array) $row)->all());
     }
 

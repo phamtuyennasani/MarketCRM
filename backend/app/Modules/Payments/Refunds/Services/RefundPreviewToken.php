@@ -10,7 +10,7 @@ use App\Support\Commands\CanonicalPayload;
 use App\Support\Errors\DomainError;
 use DateTimeZone;
 use Illuminate\Contracts\Encryption\DecryptException;
-use Illuminate\Contracts\Encryption\Encrypter;
+use Illuminate\Contracts\Encryption\StringEncrypter;
 use JsonException;
 
 /** Encrypted identities and hashes. Account and cash facts stay on the server. */
@@ -18,7 +18,7 @@ final class RefundPreviewToken
 {
     private const array KEYS = ['schema', 'purpose', 'actor', 'site', 'document', 'shift', 'input', 'source', 'context', 'plan', 'issued', 'expires'];
 
-    public function __construct(private Clock $clock, private CanonicalPayload $payloads, private Encrypter $encrypter) {}
+    public function __construct(private Clock $clock, private CanonicalPayload $payloads, private StringEncrypter $encrypter) {}
 
     /** @param array<string,mixed> $input
      * @param  array<string,mixed>  $context

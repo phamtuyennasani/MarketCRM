@@ -158,6 +158,42 @@ final class SingleSiteStaffTest extends TestCase
         $this->assertTrue($access->allows($staff, 'sales.view', $siteA->id));
     }
 
+    public function test_custom_stall_roles_require_one_site_and_legacy_assignments_cannot_write_at_multiple_sites(): void
+    {
+        $this->seed(PermissionSeeder::class);
+        $admin = $this->admin();
+        $siteA = Site::factory()->create(['is_active' => true]);
+        $siteB = Site::factory()->create(['is_active' => true]);
+        $access = app(Access::class);
+
+        foreach (['hold.release', 'shifts.close', 'cash.sources.confirm', 'cash.sessions.open', 'cash.sessions.fund', 'cash.handover', 'cash.remit'] as $index => $permission) {
+            $role = Role::factory()->create(['code' => 'stall-operator-'.$index]);
+            $role->permissions()->attach(Permission::query()->whereIn('code', [$permission, 'stock.view', 'shifts.view'])->pluck('id'));
+            try {
+                app(IdentityAdministration::class)->saveUser($admin, 'custom-stall-two-'.$index, [
+                    'name' => 'Nhân viên tác nghiệp '.$index, 'email' => 'operator'.$index.'@marketcrm.test',
+                    'password' => 'Strong-pass-1234', 'is_active' => true, 'role_ids' => [$role->id],
+                    'site_ids' => [$siteA->id, $siteB->id],
+                ]);
+                $this->fail($permission.' must require a single site for a custom non-admin role.');
+            } catch (ValidationException $error) {
+                $this->assertArrayHasKey('site_ids', $error->errors());
+            }
+
+            // Legacy rows can predate validation; every stall permission must also deny writes at runtime.
+            $legacy = User::factory()->create(['is_active' => true]);
+            $legacy->roles()->attach($role);
+            $legacy->sites()->attach([$siteA->id, $siteB->id]);
+            $this->assertFalse($access->allows($legacy, $permission, $siteA->id), $permission);
+            $this->assertFalse($access->allows($legacy, $permission, $siteB->id), $permission);
+            $this->assertTrue($access->allows($legacy, 'stock.view', $siteA->id));
+
+            $legacy->sites()->detach($siteB);
+            $this->assertTrue($access->allows($legacy, $permission, $siteA->id), $permission);
+            $this->assertFalse($access->allows($legacy, $permission, $siteB->id), $permission);
+        }
+    }
+
     private function admin(): User
     {
         $permission = Permission::query()->firstOrCreate(['code' => 'identity.manage'], ['name' => 'Quản trị', 'is_site_scoped' => false]);

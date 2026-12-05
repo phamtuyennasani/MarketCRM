@@ -1,9 +1,8 @@
 <?php
 
 use App\Models\User;
+use App\Modules\Inventory\Actions\PostAdminStockAdjustment;
 use App\Modules\Reporting\Queries\ReportQuery;
-use App\Modules\Transfers\Actions\DispatchTransfer;
-use App\Modules\Transfers\Actions\ReceiveTransfer;
 use App\Support\Clock\Clock;
 use App\Support\Database\TestDatabaseGuard;
 use Illuminate\Contracts\Console\Kernel;
@@ -19,7 +18,7 @@ try {
     $role = $argv[2];
     $parameters = $configuration['parameters'];
     if (! in_array($role, ['reader', 'writer'], true)
-        || ! in_array($parameters['scenario'], ['dispatch', 'receive'], true)) {
+        || $parameters['scenario'] !== 'admin_adjustment') {
         throw new RuntimeException('Invalid report snapshot worker intent.');
     }
     $app = require dirname(__DIR__, 4).'/bootstrap/app.php';
@@ -42,7 +41,7 @@ try {
         DB::listen(function (QueryExecuted $query) use ($worker, &$first, &$captured): void {
             $sql = strtolower($query->sql);
             // Pause after the old ledger aggregate was read, before the
-            // transfer and source-document queries belonging to the same report.
+            // source-document queries belonging to the same report.
             if (! $first || $query->connectionName !== 'mysql_report'
                 || ! str_contains($sql, 'stock_movements') || ! str_contains($sql, 'group by')) {
                 return;
@@ -54,7 +53,7 @@ try {
             $worker->signal('reader_captured');
             $worker->waitFor('writer_committed', 60);
         });
-        $report = app(ReportQuery::class)->read($actor, 'transfers', ['site_ids' => $parameters['site_ids'], 'include_costs' => false]);
+        $report = app(ReportQuery::class)->read($actor, 'stock', ['site_ids' => $parameters['site_ids'], 'include_costs' => false]);
         if ($captured === null) {
             throw new RuntimeException('Report did not reach the ledger snapshot barrier.');
         }
@@ -62,10 +61,9 @@ try {
             'report_transaction_level_after' => DB::connection('mysql_report')->transactionLevel()];
     } else {
         $worker->waitFor('reader_captured', 60);
-        $action = $parameters['scenario'] === 'dispatch' ? DispatchTransfer::class : ReceiveTransfer::class;
-        $result = app($action)->handle($actor, $parameters['transfer_id'], 'snapshot-'.$parameters['scenario'], $parameters['input']);
+        $result = app(PostAdminStockAdjustment::class)->handle($actor, 'snapshot-admin-adjustment', $parameters['input']);
         if (DB::transactionLevel() !== 0) {
-            throw new RuntimeException('Writer did not commit its transfer transaction.');
+            throw new RuntimeException('Writer did not commit its adjustment transaction.');
         }
         $worker->signal('writer_committed');
         $outcome = ['document_id' => $result['document_id']];

@@ -261,8 +261,13 @@ final class FcmHttpV1PushGateway implements PushGateway
             throw new PushFailure($fcmCode !== '' ? $fcmCode : 'CONFIGURATION_ERROR', $status);
         }
 
-        if ($status === 404 || $fcmCode === 'UNREGISTERED') {
+        if ($fcmCode === 'UNREGISTERED') {
             throw new PushFailure('UNREGISTERED', $status, invalidAddress: true);
+        }
+
+        if ($status === 404) {
+            // A missing project or endpoint does not prove the installation token is invalid.
+            throw new PushFailure('CONFIGURATION_ERROR', $status);
         }
 
         if ($status === 400 || $fcmCode === 'INVALID_ARGUMENT') {

@@ -14,8 +14,8 @@ use App\Modules\Receivables\Queries\ReconcileReceivablesQuery;
 use App\Modules\Sales\Actions\PostSale;
 use App\Modules\Sales\Actions\PreviewSale;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
 use Tests\Feature\Payments\Cash\CashTestCase;
+use Tests\Support\TestSchemaLifecycle;
 
 /** Committed action fixtures, shared with the actual-process concurrency tests. */
 abstract class CheckoutCommandTestCase extends CashTestCase
@@ -83,7 +83,7 @@ abstract class CheckoutCommandTestCase extends CashTestCase
     /** @param list<string>|null $tables @return array<string,array{count:int,sha256:string}> */
     protected function rowDigests(?array $tables = null): array
     {
-        $tables ??= Schema::getTableListing(schemaQualified: false);
+        $tables ??= TestSchemaLifecycle::tableListing(DB::connection());
         sort($tables, SORT_STRING);
         $result = [];
         foreach ($tables as $table) {

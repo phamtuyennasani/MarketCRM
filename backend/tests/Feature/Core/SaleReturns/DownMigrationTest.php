@@ -67,6 +67,10 @@ class DownMigrationTest extends TestCase
             throw new \LogicException('The dependent refund migration must support up and down.');
         }
         $refundDowngraded = false;
+        $debtFirstMigration = Schema::hasColumn('return_financial_resolutions', 'settlement_policy')
+            ? require database_path('migrations/payments/2026_12_04_030000_add_debt_first_return_settlement_support.php') : null;
+        $debtFirstDowngraded = false;
+        $migrationRecords = DB::table('migrations')->orderBy('id')->get()->all();
         $cashCloseRecords = CashCloseSchemaCheckpoint::removeEmpty();
         app(TestDatabaseGuard::class)->assertSafe();
         try {
@@ -76,6 +80,10 @@ class DownMigrationTest extends TestCase
             if ($refundMigration !== null) {
                 foreach (['return_financial_resolutions', 'refund_payout_intents', 'refund_payouts'] as $table) {
                     $this->assertSame(0, DB::table($table)->count());
+                }
+                if ($debtFirstMigration !== null) {
+                    $debtFirstMigration->down();
+                    $debtFirstDowngraded = true;
                 }
                 $refundMigration->down();
                 $refundDowngraded = true;
@@ -111,8 +119,12 @@ class DownMigrationTest extends TestCase
             if ($refundDowngraded && $refundMigration !== null) {
                 $refundMigration->up();
             }
+            if ($debtFirstDowngraded) {
+                $debtFirstMigration->up();
+            }
             CashCloseSchemaCheckpoint::restore($cashCloseRecords);
         }
+        $this->assertEquals($migrationRecords, DB::table('migrations')->orderBy('id')->get()->all());
         if ($refundMigration !== null) {
             $this->assertTrue(Schema::hasTable('return_financial_resolutions'));
             $foreign = DB::select("SELECT CONSTRAINT_NAME FROM information_schema.REFERENTIAL_CONSTRAINTS WHERE CONSTRAINT_SCHEMA = DATABASE() AND TABLE_NAME = 'return_financial_resolutions' AND REFERENCED_TABLE_NAME = 'sale_returns' AND CONSTRAINT_NAME = 'm10_fk01'");

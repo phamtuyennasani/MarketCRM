@@ -16,6 +16,7 @@ use App\Support\Errors\DomainError;
 use Illuminate\Support\Facades\DB;
 
 /** Actual B13/B14/B16 commands precede every persisted-history tamper vector. */
+/** Manual-approval cases import historical LEGACY_MANUAL_SPLIT checkpoints; new returns use DEBT_FIRST. */
 final class ReturnFinancialSourceProofTest extends RefundsCommandTestCase
 {
     private function registered(string $tendered = '250000'): ReturnFinancialResolution
@@ -23,7 +24,7 @@ final class ReturnFinancialSourceProofTest extends RefundsCommandTestCase
         $this->prepareCheckout();
         $sale = Sale::query()->findOrFail($this->checkout($tendered)['document_id']);
 
-        return $this->receiveReturn($sale);
+        return $this->receiveHistoricalManualSplitReturn($sale);
     }
 
     private function approved(): ReturnFinancialResolution
@@ -145,7 +146,7 @@ final class ReturnFinancialSourceProofTest extends RefundsCommandTestCase
     {
         $resolution = $this->approved();
         $sale = Sale::query()->findOrFail($resolution->sale_id);
-        $next = $this->receiveReturn($sale, '1', 'source-proof-second-return');
+        $next = $this->receiveHistoricalManualSplitReturn($sale, '1', 'source-proof-second-return');
         $this->approveReturn($this->returnApprovalInput($next, '25000', '15000', '125000', '75000'), 'source-proof-second-approval');
         $next->refresh();
         $this->assertCount(1, $next->approval_manifest['source']['prior_resolutions']);

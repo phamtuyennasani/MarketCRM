@@ -12,8 +12,8 @@ use App\Models\User;
 use App\Modules\Payments\CashClose\Actions\CreateCashHandover;
 use App\Modules\Payments\CashClose\Actions\SendCashHandover;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
 use Tests\Support\AuthenticatesApiDevice;
+use Tests\Support\TestSchemaLifecycle;
 
 abstract class CashCloseApiTestCase extends CashCloseCommandTestCase
 {
@@ -56,7 +56,7 @@ abstract class CashCloseApiTestCase extends CashCloseCommandTestCase
      */
     protected function httpDigests(): array
     {
-        $tables = Schema::getTableListing(schemaQualified: false);
+        $tables = TestSchemaLifecycle::tableListing(DB::connection());
         sort($tables, SORT_STRING);
         $result = [];
         foreach ($tables as $table) {

@@ -12,6 +12,7 @@ use App\Models\SaleReturnLine;
 use App\Models\User;
 use App\Modules\Identity\Access;
 use App\Modules\Sales\Attachments\SaleReturnAttachments;
+use App\Modules\Sales\Queries\SaleReturnFinancialStatus;
 use App\Modules\Sales\SalesAccess;
 
 final class SaleDocumentResource
@@ -40,6 +41,10 @@ final class SaleDocumentResource
             $result += ['total_qty' => $document->total_qty, 'total_original_amount' => $document->total_original_amount,
                 'total_effective_amount' => $document->total_effective_amount, 'price_reversal_delta' => $document->price_reversal_delta,
                 'financial_status' => $document->financial_status];
+            $effectiveStatus = app(SaleReturnFinancialStatus::class)->inSnapshot($actor, $document->id, $document->site_id);
+            if ($effectiveStatus !== null) {
+                $result['effective_financial_status'] = $effectiveStatus;
+            }
         } else {
             $result += ['affected_qty' => $document->affected_qty, 'total_revenue_delta' => $document->total_revenue_delta,
                 'base_void_amount' => $document->base_void_amount, 'effective_void_amount' => $document->effective_void_amount,

@@ -28,7 +28,8 @@ final class SchemaTest extends SchemaTestCase
         $this->reject(fn () => $this->artifact('pay_unknown'), 3819);
         $this->reject(fn () => $this->artifact('PAY_CASH'), 3819);
         $this->assertSame(12, DB::table('report_exports')->count());
-        $this->assertSame(29, DB::table('migrations')->count());
+        // Full current schema includes the additive core and DEBT_FIRST migrations.
+        $this->assertSame(33, DB::table('migrations')->count());
         $this->assertSame(1, DB::table('migrations')->where('migration', self::M12)->count());
         $checks = DB::select("SELECT ENFORCED AS enforced FROM information_schema.table_constraints WHERE CONSTRAINT_SCHEMA=DATABASE() AND TABLE_NAME='report_exports' AND CONSTRAINT_TYPE='CHECK'");
         $this->assertCount(2, $checks);

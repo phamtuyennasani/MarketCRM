@@ -32,13 +32,15 @@ class SchemaUpgradeTest extends TestCase
         // Explicit source checkpoint: full bootstrap, current core migrations only.
         // Future M09+ files do not change what the M08 upgrade test exercises.
         $this->artisan('migrate:fresh', ['--path' => [database_path('migrations/core')], '--realpath' => true, '--force' => true])->assertSuccessful();
-        $this->assertSame(23, DB::table('migrations')->count());
+        // Includes the three additive 04/12 core migrations, with no payment
+        // migration installed until the explicit M08 upgrade below.
+        $this->assertSame(26, DB::table('migrations')->count());
         $this->assertFalse(Schema::hasTable('customer_site_accounts'));
         $this->assertFalse(DB::table('migrations')->where('migration', self::MIGRATION)->exists());
         $customer = Customer::factory()->create();
         $sale = Sale::factory()->wholesale()->create(['customer_id' => $customer->id]);
         $this->assertSame('STOCK_ONLY', $sale->shift->operating_mode);
-        $tables = DB::connection()->getSchemaBuilder()->getTableListing(schemaQualified: false);
+        $tables = TestSchemaLifecycle::tableListing(DB::connection());
 
         return ['tables' => array_values(array_diff($tables, ['migrations'])), 'migrations' => DB::table('migrations')->orderBy('id')->get()->map(fn ($row) => (array) $row)->all(),
             'customer' => $customer->id, 'sale' => $sale->id];
@@ -50,7 +52,7 @@ class SchemaUpgradeTest extends TestCase
             '--path' => [database_path('migrations/payments/'.self::MIGRATION.'.php')],
             '--realpath' => true, '--force' => true,
         ])->assertSuccessful();
-        $this->assertSame(24, DB::table('migrations')->count());
+        $this->assertSame(27, DB::table('migrations')->count());
     }
 
     private function hashes(array $tables): array
@@ -106,14 +108,14 @@ class SchemaUpgradeTest extends TestCase
         $this->assertFalse(Schema::hasTable('cash_events'));
         $this->assertFalse(DB::table('migrations')->where('migration', self::MIGRATION)->exists());
         $this->assertSame($before, $this->hashes($baseline['tables']));
-        $partialTables = DB::connection()->getSchemaBuilder()->getTableListing(schemaQualified: false);
+        $partialTables = TestSchemaLifecycle::tableListing(DB::connection());
         try {
             $migration->up();
             $this->fail('A partial migration must not silently accept existing mismatched objects.');
         } catch (QueryException $error) {
             $this->assertSame(1061, (int) $error->errorInfo[1]);
         }
-        $this->assertSame($partialTables, DB::connection()->getSchemaBuilder()->getTableListing(schemaQualified: false));
+        $this->assertSame($partialTables, TestSchemaLifecycle::tableListing(DB::connection()));
         $this->assertSame($before, $this->hashes($baseline['tables']));
         $this->assertSame($baseline['migrations'], DB::table('migrations')->orderBy('id')->get()->map(fn ($row) => (array) $row)->all());
         // Fixture lifecycle invalidated above; its next guarded fresh is test cleanup,

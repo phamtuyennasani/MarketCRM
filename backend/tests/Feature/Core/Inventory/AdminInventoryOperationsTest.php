@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Core\Inventory;
 
+use App\Models\AdminStockAdjustment;
 use App\Models\Lot;
 use App\Models\LotSalePriceSuggestion;
 use App\Models\Product;
@@ -33,9 +34,12 @@ use Database\Seeders\PermissionSeeder;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Validation\ValidationException;
 use Tests\Feature\Core\Sales\SalesTestCase;
+use Tests\Support\AuthenticatesApiDevice;
 
 final class AdminInventoryOperationsTest extends SalesTestCase
 {
+    use AuthenticatesApiDevice;
+
     public function test_admin_direct_receipt_posts_without_open_shift_creates_lots_with_prices_and_blocks_staff_or_duplicate_delivery(): void
     {
         $this->seed(PermissionSeeder::class);
@@ -206,6 +210,8 @@ final class AdminInventoryOperationsTest extends SalesTestCase
         $this->assertSame('180.000', $doc['lines'][0]['qty_after']);
         $this->assertSame('180.000', $balance->fresh()->qty);
 
+        $baseline = ['expected_qty_before' => '180', 'expected_balance_version' => $balance->fresh()->version];
+
         // Replay does not double-subtract
         $replay = $adjust->handle($this->actor, 'adj-minus-20', [
             'site_id' => $this->site->id,
@@ -229,7 +235,7 @@ final class AdminInventoryOperationsTest extends SalesTestCase
         try {
             $adjust->handle($this->actor, 'adj-negative', [
                 'site_id' => $this->site->id, 'reason_text' => 'Trừ quá tồn', 'notes' => 'Thử trừ âm tồn',
-                'lines' => [['lot_id' => $this->lots[0]->id, 'condition' => 'SELLABLE', 'qty_delta' => '-200']],
+                'lines' => [['lot_id' => $this->lots[0]->id, 'condition' => 'SELLABLE', 'qty_delta' => '-200', ...$baseline]],
             ]);
             $this->fail('Negative stock adjustment must be rejected.');
         } catch (DomainError $error) {
@@ -240,7 +246,7 @@ final class AdminInventoryOperationsTest extends SalesTestCase
         try {
             $adjust->handle($this->actor, 'adj-plus-no-basis', [
                 'site_id' => $this->site->id, 'reason_text' => 'Tăng không căn cứ', 'notes' => 'Thử tăng không ghi nguồn',
-                'lines' => [['lot_id' => $this->lots[0]->id, 'condition' => 'SELLABLE', 'qty_delta' => '5']],
+                'lines' => [['lot_id' => $this->lots[0]->id, 'condition' => 'SELLABLE', 'qty_delta' => '5', ...$baseline]],
             ]);
             $this->fail('Positive adjustment without source_basis must be rejected.');
         } catch (ValidationException $error) {
@@ -256,6 +262,7 @@ final class AdminInventoryOperationsTest extends SalesTestCase
             'lines' => [[
                 'lot_id' => $this->lots[0]->id, 'condition' => 'SELLABLE',
                 'qty_delta' => '5', 'source_basis' => 'Biên bản đếm lại kho ngày 04/12/2026',
+                ...$baseline,
             ]],
         ]);
         $this->assertSame($doc['document_id'], $offset['reference_adjustment_id']);
@@ -272,7 +279,7 @@ final class AdminInventoryOperationsTest extends SalesTestCase
         try {
             $adjust->handle($this->actor, 'adj-cross-site', [
                 'site_id' => $siteB->id, 'reason_text' => 'Thử mượn lô sạp khác', 'notes' => 'Kiểm tra chặn chuyển lô chéo sạp',
-                'lines' => [['lot_id' => $this->lots[0]->id, 'condition' => 'SELLABLE', 'qty_delta' => '5', 'source_basis' => 'Không hợp lệ']],
+                'lines' => [['lot_id' => $this->lots[0]->id, 'condition' => 'SELLABLE', 'qty_delta' => '5', 'source_basis' => 'Không hợp lệ', 'expected_qty_before' => '0', 'expected_balance_version' => 0]],
             ]);
             $this->fail('Adjusting another site lot must fail.');
         } catch (ValidationException $error) {
@@ -284,7 +291,7 @@ final class AdminInventoryOperationsTest extends SalesTestCase
         try {
             $adjust->handle($this->actor, 'adj-while-counting', [
                 'site_id' => $this->site->id, 'reason_text' => 'Thử điều chỉnh khi kiểm kê', 'notes' => 'Đang kiểm kê',
-                'lines' => [['lot_id' => $this->lots[0]->id, 'condition' => 'SELLABLE', 'qty_delta' => '-1']],
+                'lines' => [['lot_id' => $this->lots[0]->id, 'condition' => 'SELLABLE', 'qty_delta' => '-1', 'expected_qty_before' => '185', 'expected_balance_version' => $balance->fresh()->version]],
             ]);
             $this->fail('Adjustment during COUNTING shift must fail.');
         } catch (DomainError $error) {
@@ -297,5 +304,99 @@ final class AdminInventoryOperationsTest extends SalesTestCase
         $detail = app(AdminStockAdjustmentQuery::class)->show($this->actor, $offset['document_id']);
         $this->assertSame($doc['document_id'], $detail['reference_adjustment_id']);
         $this->artisan('crm:reconcile-inventory')->assertSuccessful();
+    }
+
+    public function test_admin_adjustments_require_reviewed_quantity_and_version_and_reject_a_sale_after_review(): void
+    {
+        $this->stock(['200']);
+        $balance = StockBalance::query()->where('lot_id', $this->lots[0]->id)->sole();
+        $action = app(PostAdminStockAdjustment::class);
+        $payload = [
+            'site_id' => $this->site->id,
+            'reason_text' => 'Đối chiếu chênh lệch cân',
+            'notes' => 'Số cân được xác nhận trên mốc tồn đã đọc',
+            'lines' => [[
+                'lot_id' => $this->lots[0]->id,
+                'target_qty' => '180',
+                'expected_qty_before' => $balance->qty,
+                'expected_balance_version' => $balance->version,
+            ]],
+        ];
+
+        foreach (['expected_qty_before', 'expected_balance_version'] as $field) {
+            foreach (['missing', 'null'] as $case) {
+                $invalid = $payload;
+                if ($case === 'missing') {
+                    unset($invalid['lines'][0][$field]);
+                } else {
+                    $invalid['lines'][0][$field] = null;
+                }
+                try {
+                    $action->handle($this->actor, 'adjustment-'.$field.'-'.$case, $invalid);
+                    $this->fail('An adjustment without a complete reviewed baseline must be rejected.');
+                } catch (ValidationException $error) {
+                    $this->assertArrayHasKey('lines.0.'.$field, $error->errors());
+                }
+            }
+        }
+
+        $this->postSale($this->confirmed($this->input('10')), 'sale-after-adjustment-review');
+        $this->assertSame('190.000', $balance->fresh()->qty);
+        try {
+            $action->handle($this->actor, 'adjustment-stale-quantity', $payload);
+            $this->fail('A sale since review must invalidate the adjustment baseline.');
+        } catch (DomainError $error) {
+            $this->assertSame('STOCK_BALANCE_CHANGED', $error->errorCode);
+        }
+
+        // Matching the current quantity is insufficient when the reviewed version is stale.
+        $staleVersion = $payload;
+        $staleVersion['lines'][0]['expected_qty_before'] = '190';
+        try {
+            $action->handle($this->actor, 'adjustment-stale-version', $staleVersion);
+            $this->fail('The reviewed balance version must also match.');
+        } catch (DomainError $error) {
+            $this->assertSame('STOCK_BALANCE_VERSION_CONFLICT', $error->errorCode);
+        }
+        $this->assertSame(0, AdminStockAdjustment::query()->count());
+        $this->assertSame('190.000', $balance->fresh()->qty);
+
+        $reviewed = $payload;
+        $reviewed['lines'][0] = [...$reviewed['lines'][0],
+            'target_qty' => '170', 'expected_qty_before' => '190', 'expected_balance_version' => $balance->fresh()->version];
+        $posted = $action->handle($this->actor, 'adjustment-reviewed-again', $reviewed);
+        $this->assertSame('-20.000', $posted['lines'][0]['qty_delta']);
+        $this->assertSame('170.000', $balance->fresh()->qty);
+    }
+
+    public function test_lot_sale_price_history_cannot_reveal_another_sites_lot_through_an_authorized_site_filter(): void
+    {
+        $this->stock(['50']);
+        $otherSite = Site::factory()->create();
+        $this->actor->sites()->attach($otherSite);
+        $opening = app(SaveOpeningBalance::class)->handle($this->actor, 'foreign-price-lot-save', [
+            'site_id' => $otherSite->id, 'code' => 'FOREIGN-PRICE-LOT', 'opening_at' => '2026-12-01T16:00:00Z',
+            'count_confirmed' => true, 'counted_total_qty' => '5',
+            'lines' => [['lot_code' => 'SECRET-LOT-SITE-B', 'product_id' => $this->product->id,
+                'condition' => 'SELLABLE', 'qty' => '5', 'origin_received_at' => '2026-11-20T01:00:00Z']],
+        ]);
+        app(PostOpeningBalance::class)->handle($this->actor, 'foreign-price-lot-post', ['opening_balance_id' => $opening['document_id'], 'version' => 1]);
+        $foreignLot = Lot::query()->where('opening_balance_id', $opening['document_id'])->sole();
+        $reader = User::factory()->create();
+        $reader->roles()->attach(Role::query()->where('code', 'staff')->sole());
+        $reader->sites()->attach($this->site);
+
+        $this->actingAs($reader, 'web');
+        $this->getJson('/api/office/v1/lots/'.$foreignLot->id.'/sale-prices?site_id='.$this->site->id)
+            ->assertForbidden()->assertDontSee('SECRET-LOT-SITE-B');
+        $this->getJson('/api/office/v1/lots/'.$this->lots[0]->id.'/sale-prices?site_id='.$this->site->id)
+            ->assertOk()->assertJsonPath('data.lot_id', $this->lots[0]->id);
+
+        $this->app['auth']->guard('web')->logout();
+        $this->authenticateApiDevice($reader);
+        $this->getJson('/api/v1/lots/'.$foreignLot->id.'/sale-prices?site_id='.$this->site->id)
+            ->assertForbidden()->assertDontSee('SECRET-LOT-SITE-B');
+        $this->getJson('/api/v1/lots/'.$this->lots[0]->id.'/sale-prices?site_id='.$this->site->id)
+            ->assertOk()->assertJsonPath('data.lot_id', $this->lots[0]->id);
     }
 }

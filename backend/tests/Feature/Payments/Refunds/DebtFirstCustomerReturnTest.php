@@ -8,12 +8,14 @@ use App\Models\CashEvent;
 use App\Models\CashSession;
 use App\Models\Customer;
 use App\Models\CustomerSiteAccount;
+use App\Models\Permission;
 use App\Models\Product;
 use App\Models\Reason;
 use App\Models\ReceivableCutoverBatch;
 use App\Models\ReceivableEntry;
 use App\Models\RefundObligation;
 use App\Models\RefundPayout;
+use App\Models\RequestResult;
 use App\Models\ReturnFinancialResolution;
 use App\Models\Sale;
 use App\Models\Shift;
@@ -47,6 +49,7 @@ use App\Modules\Sales\Services\SaleCorrectionState;
 use App\Modules\Shifts\Actions\CloseShift;
 use App\Modules\Shifts\Actions\OpenShift;
 use App\Support\Clock\Clock;
+use App\Support\Commands\CanonicalPayload;
 use App\Support\Errors\DomainError;
 use App\Support\Http\PageParameters;
 
@@ -102,6 +105,8 @@ class DebtFirstCustomerReturnTest extends RefundsApiTestCase
 
         $this->assertSame('DEBT_FIRST', $result['settlement']['settlement_policy']);
         $this->assertSame('SETTLED', $result['settlement']['status']);
+        $this->assertSame('SETTLED', $result['effective_financial_status']);
+        $this->assertSame('PENDING_REVIEW', $result['financial_status']);
         $this->assertSame('200000', $result['settlement']['return_value']);
         $this->assertSame('300000', $result['settlement']['debt_before']);
         $this->assertSame('200000', $result['settlement']['debt_cancel_amount']);
@@ -127,6 +132,53 @@ class DebtFirstCustomerReturnTest extends RefundsApiTestCase
         $this->assertRefundResult($result, $replay);
         $this->assertSame($after, $this->rowDigests());
         $this->assertLedgersReconcile();
+    }
+
+    public function test_public_return_status_and_recovery_follow_actual_payout_without_changing_the_immutable_stock_result(): void
+    {
+        $this->prepareCheckout('0');
+        $sale = Sale::query()->findOrFail(app(PostSale::class)->handle($this->actor, 'status-retail-sale',
+            $this->confirmCheckout($this->checkoutInput('400000', 'RETAIL')))['document_id']);
+        $item = $sale->items()->orderBy('line_no')->firstOrFail();
+        $this->authenticateApiDevice($this->actor);
+        $input = ['site_id' => $this->site->id, 'expected_shift_id' => $this->shift, 'reason' => 'Trả hàng và chi thực tế từng phần',
+            'recipient_reference' => 'Người nhận riêng tư', 'lines' => [['sale_item_id' => $item->id, 'qty' => '5.000', 'disposition' => 'SELLABLE']]];
+        $preview = $this->postJson('/api/v1/sales/'.$sale->id.'/returns/preview', $input)->assertOk()->json('data');
+        $body = [...$input, 'preview_token' => $preview['preview_token']];
+        $posted = $this->postJson('/api/v1/sales/'.$sale->id.'/returns', $body, ['Idempotency-Key' => 'status-return'])
+            ->assertOk()->assertJsonPath('financial_status', 'PENDING_REVIEW')
+            ->assertJsonPath('effective_financial_status', 'APPROVED_PENDING_PAYOUT')->json();
+        $claim = RequestResult::query()->where('operation', 'sales.return.receive')->where('request_key', 'status-return')->sole();
+        $immutable = $claim->result_payload;
+        $this->assertArrayNotHasKey('effective_financial_status', $immutable);
+        $sameSettlement = fn (array $actual): bool => (new CanonicalPayload)->normalize($posted['settlement']) === (new CanonicalPayload)->normalize($actual);
+        $lookup = '/api/v1/request-results?operation=sales.return.receive&request_key=status-return&site_id='.$this->site->id;
+        $this->getJson($lookup)->assertOk()->assertJsonPath('settlement', $sameSettlement)
+            ->assertJsonPath('effective_financial_status', 'APPROVED_PENDING_PAYOUT');
+
+        $obligation = RefundObligation::query()->findOrFail($posted['settlement']['refund_obligation_id']);
+        $intent = $this->createIntent($obligation, '60000', 'status-intent', 'STATUS-CASH');
+        app(PostRefundPayout::class)->handle($this->actor, 'status-payout', $this->confirmationInput($intent, '60000'));
+        $this->getJson('/api/v1/returns?site_id='.$this->site->id.'&sale_id='.$sale->id)->assertOk()
+            ->assertJsonPath('data.0.financial_status', 'PENDING_REVIEW')->assertJsonPath('data.0.effective_financial_status', 'PARTIALLY_PAID');
+        $this->getJson('/api/v1/returns/'.$posted['document_id'])->assertOk()
+            ->assertJsonPath('data.effective_financial_status', 'PARTIALLY_PAID')
+            ->assertJsonPath('data.financial_resolution.effective_financial_status', 'PARTIALLY_PAID');
+        $this->getJson($lookup)->assertOk()->assertJsonPath('settlement', $sameSettlement)
+            ->assertJsonPath('effective_financial_status', 'PARTIALLY_PAID');
+        $this->postJson('/api/v1/sales/'.$sale->id.'/returns', $body, ['Idempotency-Key' => 'status-return'])
+            ->assertOk()->assertJsonPath('settlement', $sameSettlement)->assertJsonPath('effective_financial_status', 'PARTIALLY_PAID');
+        $this->assertRefundResult($immutable, $claim->fresh()->result_payload);
+
+        $this->actor->roles()->sole()->permissions()->detach(Permission::query()->where('code', 'customers.view')->sole());
+        $this->getJson($lookup)->assertOk()->assertJsonMissingPath('settlement.recipient_reference');
+        $this->postJson('/api/v1/sales/'.$sale->id.'/returns', $body, ['Idempotency-Key' => 'status-return'])
+            ->assertOk()->assertJsonMissingPath('settlement.recipient_reference')->assertJsonPath('effective_financial_status', 'PARTIALLY_PAID');
+        $this->assertRefundResult($immutable, $claim->fresh()->result_payload);
+        $this->actor->roles()->sole()->permissions()->detach(Permission::query()->where('code', 'payments.view')->sole());
+        $this->getJson($lookup)->assertForbidden();
+        $this->getJson('/api/v1/returns/'.$posted['document_id'])->assertOk()
+            ->assertJsonMissingPath('data.effective_financial_status')->assertJsonMissingPath('data.financial_resolution');
     }
 
     public function test_debt_equal_to_return_and_partial_debt_and_zero_debt_and_retail_cases_follow_exact_formula(): void

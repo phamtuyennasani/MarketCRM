@@ -2,58 +2,55 @@
 
 namespace Tests\Concurrency\Core\Reporting;
 
+use App\Models\StockBalance;
 use App\Models\StockMovement;
 use App\Modules\Reporting\Queries\ReportQuery;
-use PHPUnit\Framework\Attributes\DataProvider;
-use Tests\Feature\Core\Transfers\TransferTestCase;
+use Tests\Feature\Core\Sales\SalesTestCase;
 
-class ReportSnapshotConcurrencyTest extends TransferTestCase
+class ReportSnapshotConcurrencyTest extends SalesTestCase
 {
-    /** @return array<string,array{string}> */
-    public static function transferOperations(): array
+    public function test_one_report_keeps_its_snapshot_across_a_two_lot_adjustment_and_the_next_report_sees_the_complete_document(): void
     {
-        return ['dispatch pair' => ['dispatch'], 'receive pair' => ['receive']];
-    }
-
-    #[DataProvider('transferOperations')]
-    public function test_one_report_keeps_the_old_snapshot_across_a_real_transfer_commit_and_the_next_report_sees_the_complete_pair(string $scenario): void
-    {
-        $this->transferStock();
-        $transfer = $this->createTransfer();
-        if ($scenario === 'receive') {
-            $this->dispatchTransfer($transfer);
-        }
-        $input = $scenario === 'dispatch' ? $this->confirmedDispatch($transfer)
-            : $this->confirmedReceipt($transfer, $this->receiptInput($transfer, '12'));
+        $this->stock(['20', '30']);
         $movementsBefore = StockMovement::count();
-        $sites = [$this->site->id, $this->destination->id];
-        $outcomes = (new ReportSnapshotProcessHarness)->run(['scenario' => $scenario, 'actor_id' => $this->actor->id,
-            'transfer_id' => $transfer->id, 'site_ids' => $sites, 'input' => $input]);
+        $lines = [];
+        foreach ($this->lots as $index => $lot) {
+            $balance = StockBalance::query()->where('lot_id', $lot->id)->sole();
+            $lines[] = [
+                'lot_id' => $lot->id, 'condition' => 'SELLABLE', 'qty_delta' => $index === 0 ? '-5' : '5',
+                'expected_qty_before' => $balance->qty, 'expected_balance_version' => $balance->version,
+                'source_basis' => 'Đối chiếu lại chứng từ phân bổ cân trong cùng sạp.',
+            ];
+        }
+        $outcomes = (new ReportSnapshotProcessHarness)->run([
+            'scenario' => 'admin_adjustment', 'actor_id' => $this->actor->id, 'site_ids' => [$this->site->id],
+            'input' => ['site_id' => $this->site->id, 'reason_text' => 'Sửa phân bổ cân theo lô',
+                'notes' => 'Hai dòng được ghi nhận trong một chứng từ tại cùng sạp.', 'lines' => $lines],
+        ]);
         $this->assertNotSame($outcomes['reader']['pid'], $outcomes['writer']['pid']);
         $this->assertNotSame($outcomes['reader']['connection_id'], $outcomes['writer']['connection_id']);
         $this->assertNotSame($outcomes['reader']['captured']['connection_id'], $outcomes['writer']['connection_id']);
         $this->assertSame(1, $outcomes['reader']['captured']['transaction_level']);
         $this->assertSame(0, $outcomes['reader']['report_transaction_level_after']);
         foreach ($outcomes as $outcome) {
-
             $this->assertSame('READ-COMMITTED', $outcome['write_isolation']);
             $this->assertSame(0, $outcome['transaction_level_after']);
         }
-        $old = $outcomes['reader']['summary'];
-        $this->assertSame('20.000', $old['stock']['system_stock_qty']);
-        $this->assertSame($scenario === 'dispatch' ? '20.000' : '0.000', $old['stock']['sellable_qty']);
-        $this->assertSame($scenario === 'dispatch' ? '0.000' : '20.000', $old['stock']['transit_qty']);
-        $this->assertSame($scenario === 'dispatch' ? 0 : 1, $old['transfers']['transfers_count']);
-        $this->assertSame('0.000', $old['transfers']['accepted_qty']);
-        $this->assertSame($scenario === 'dispatch' ? '0.000' : '20.000', $old['transfers']['dispatched_qty']);
-        $fresh = app(ReportQuery::class)->read($this->actor, 'transfers', ['site_ids' => $sites, 'include_costs' => false]);
-        $this->assertSame('20.000', $fresh['summary']['stock']['system_stock_qty']);
-        $this->assertSame($scenario === 'dispatch' ? '0.000' : '12.000', $fresh['summary']['stock']['sellable_qty']);
-        $this->assertSame($scenario === 'dispatch' ? '20.000' : '8.000', $fresh['summary']['stock']['transit_qty']);
-        $this->assertSame(1, $fresh['summary']['transfers']['transfers_count']);
-        $this->assertSame('20.000', $fresh['summary']['transfers']['dispatched_qty']);
-        $this->assertSame($scenario === 'dispatch' ? '0.000' : '12.000', $fresh['summary']['transfers']['accepted_qty']);
-        $this->assertSame($scenario === 'dispatch' ? '20.000' : '8.000', $fresh['summary']['transfers']['transit_qty']);
+        $this->assertSame('50.000', $outcomes['reader']['summary']['stock']['system_stock_qty']);
+        $old = array_column($outcomes['reader']['rows'], null, 'key');
+        foreach ($old as $row) {
+            $this->assertSame($row['lot']['id'] === $this->lots[0]->id ? '20.000' : '30.000', $row['closing_qty']);
+            $this->assertNotContains('ADMIN_STOCK_ADJUSTMENT', array_column($row['source_refs'], 'type'));
+        }
+        $fresh = app(ReportQuery::class)->read($this->actor, 'stock', ['site_ids' => [$this->site->id], 'include_costs' => false]);
+        $this->assertSame('50.000', $fresh['summary']['stock']['system_stock_qty']);
+        $this->assertCount(2, $fresh['rows']);
+        foreach ($fresh['rows'] as $row) {
+            $this->assertSame($row['lot']['id'] === $this->lots[0]->id ? '15.000' : '35.000', $row['closing_qty']);
+            $refs = array_values(array_filter($row['source_refs'], fn (array $ref): bool => $ref['type'] === 'ADMIN_STOCK_ADJUSTMENT'));
+            $this->assertCount(1, $refs);
+            $this->assertSame($outcomes['writer']['document_id'], $refs[0]['id']);
+        }
         $this->assertSame($movementsBefore + 2, StockMovement::count());
         $this->artisan('crm:reconcile-inventory')->assertExitCode(0);
     }

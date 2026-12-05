@@ -8,15 +8,14 @@ use App\Support\Clock\Clock;
 use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
-use Tests\Feature\Core\TransferCompensations\TransferCompensationTestCase;
 use Tests\Unit\Shared\FrozenClock;
 
-class DashboardPerformanceTest extends TransferCompensationTestCase
+class DashboardPerformanceTest extends HistoricalTransferReportTestCase
 {
     public function test_dashboard_batches_excess_resolution_reads_without_changing_historical_quantities_or_site_scope(): void
     {
         Queue::fake();
-        $transfer = $this->compensationFixture(countCorrection: false, secondTransfer: true);
+        $transfer = $this->historicalTransferFixture(secondTransfer: true);
         $this->assertSame(2, TransferDiscrepancy::query()->where('type', 'EXCESS')->count());
         $before = app(Clock::class)->now();
         $capture = false;
@@ -35,9 +34,7 @@ class DashboardPerformanceTest extends TransferCompensationTestCase
         $this->assertCount(1, $resolutionQueries, 'Dashboard must resolve both excess declarations with one aggregate query.');
 
         app()->instance(Clock::class, new FrozenClock($before->modify('+1 minute')));
-        $case = $this->createCompensation($transfer, $this->compensationInput($transfer, '0.4', 'PERFORMANCE-PARTIAL'));
-        $this->confirmBoth($transfer, $case);
-        $this->resolveCompensation($transfer, $case);
+        $this->historicalCompensation($transfer, '0.400');
 
         foreach ([[$before->format('Y-m-d\TH:i:s.u\Z'), '2.000'],
             [app(Clock::class)->now()->format('Y-m-d\TH:i:s.u\Z'), '1.600']] as [$asOf, $expected]) {

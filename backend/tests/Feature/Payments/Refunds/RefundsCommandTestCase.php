@@ -8,6 +8,7 @@ use App\Models\RefundObligation;
 use App\Models\RefundPayoutIntent;
 use App\Models\ReturnFinancialResolution;
 use App\Models\Sale;
+use App\Modules\Payments\Contracts\SaleReturnFinancialBridge;
 use App\Modules\Payments\Refunds\Actions\ApproveReturnResolution;
 use App\Modules\Payments\Refunds\Actions\CreatePayoutIntent;
 use App\Modules\Payments\Refunds\Actions\PreviewRefundPayoutIntent;
@@ -16,6 +17,7 @@ use App\Modules\Sales\Actions\PreviewSaleReturn;
 use App\Modules\Sales\Actions\ReceiveSaleReturn;
 use App\Support\Commands\CanonicalPayload;
 use Tests\Feature\Payments\Corrections\CorrectionsCommandTestCase;
+use Tests\Support\Legacy\HistoricalManualSplitReturnFixture;
 
 /** Real stock/checkout/correction commands; no fabricated monetary decision or cash event. */
 abstract class RefundsCommandTestCase extends CorrectionsCommandTestCase
@@ -36,6 +38,33 @@ abstract class RefundsCommandTestCase extends CorrectionsCommandTestCase
         $result = app(ReceiveSaleReturn::class)->handle($this->actor, $sale->id, $key, $input);
 
         return ReturnFinancialResolution::query()->whereKey($result['financial_resolution_id'])->firstOrFail();
+    }
+
+    /** Seed imported pre-DEBT_FIRST history; current receiveReturn() always keeps the production policy. */
+    protected function receiveHistoricalManualSplitReturn(Sale $sale, string $quantity = '5', string $key = 'refund-return'): ReturnFinancialResolution
+    {
+        return $this->withHistoricalManualSplitReturnFixture(fn (): ReturnFinancialResolution => $this->receiveReturn($sale, $quantity, $key));
+    }
+
+    /** The historical bridge exists only while constructing the checkpoint and is restored even after a fault. */
+    protected function withHistoricalManualSplitReturnFixture(callable $seed): mixed
+    {
+        $abstract = SaleReturnFinancialBridge::class;
+        $binding = $this->app->getBindings()[$abstract] ?? null;
+        $wasShared = $this->app->isShared($abstract);
+        $current = $wasShared ? $this->app->make($abstract) : null;
+        $this->app->instance($abstract, $this->app->make(HistoricalManualSplitReturnFixture::class));
+        try {
+            return $seed();
+        } finally {
+            $this->app->forgetInstance($abstract);
+            if ($binding !== null) {
+                $this->app->bind($abstract, $binding['concrete'], $binding['shared']);
+            }
+            if ($wasShared) {
+                $this->app->instance($abstract, $current);
+            }
+        }
     }
 
     /** @return array<string,mixed> */

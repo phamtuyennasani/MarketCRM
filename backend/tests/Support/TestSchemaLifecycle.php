@@ -11,6 +11,19 @@ use LogicException;
 
 final class TestSchemaLifecycle
 {
+    /** Inventory belongs to this connection, even when its account can inspect other test schemas.
+     * @return list<string>
+     */
+    public static function tableListing(Connection $connection): array
+    {
+        $schema = $connection->getDatabaseName();
+        if (! is_string($schema) || $schema === '') {
+            throw new LogicException('Test table inventory requires an explicit current database.');
+        }
+
+        return $connection->getSchemaBuilder()->getTableListing(schema: $schema, schemaQualified: false);
+    }
+
     /** @template T @param Closure():T $operation @return T */
     public static function runDdl(string $identity, Closure $operation): mixed
     {

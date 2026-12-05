@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\EnsureActiveAccount;
 use App\Http\Middleware\EnsureAuthDevice;
+use App\Http\Middleware\PresentOfficeResourceUrls;
 use App\Http\Middleware\RequestContext;
 use App\Support\Http\ApiResponse;
 use Illuminate\Foundation\Application;
@@ -19,7 +20,7 @@ $application = Application::configure(basePath: dirname(__DIR__))
         channels: __DIR__.'/../routes/channels.php',
         health: '/up',
         then: function (): void {
-            Route::middleware(['web'])
+            Route::middleware(['web', PresentOfficeResourceUrls::class])
                 ->prefix('api/office/v1')
                 ->name('office.v1.')
                 ->group(__DIR__.'/../routes/office-api.php');

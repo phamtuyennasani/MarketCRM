@@ -238,7 +238,7 @@ class ShiftCommandsTest extends ShiftsTestCase
         $closed = $this->readySite();
         $skipped = $this->readySite();
         Site::factory()->create(['opening_status' => 'NOT_READY']);
-        $actor = $this->actor(sites: [$closed, $skipped]);
+        $actor = $this->actor(['identity.manage', 'periods.manage', 'shifts.view', 'shifts.open'], [$closed, $skipped]);
         $period = $this->period($actor);
         try {
             app(CloseBusinessPeriod::class)->handle($actor, 'close', ['business_period_id' => $period->id, 'version' => 2]);

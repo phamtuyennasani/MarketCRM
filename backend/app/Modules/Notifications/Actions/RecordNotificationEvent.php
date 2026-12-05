@@ -10,10 +10,12 @@ use App\Support\Commands\CanonicalPayload;
 use DateTimeImmutable;
 use DateTimeZone;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use LogicException;
+use Throwable;
 
 final class RecordNotificationEvent
 {
@@ -65,7 +67,15 @@ final class RecordNotificationEvent
         if ((bool) config('notifications.dispatch_after_commit', false)) {
             $eventId = $event->id;
             DB::afterCommit(static function () use ($eventId): void {
-                ProcessNotificationEventJob::dispatch($eventId);
+                try {
+                    ProcessNotificationEventJob::dispatch($eventId);
+                } catch (Throwable $error) {
+                    // The business transaction is committed; the outbox remains recoverable.
+                    Log::warning('notification.outbox.enqueue_failed', [
+                        'event_id' => $eventId,
+                        'error_code' => class_basename($error),
+                    ]);
+                }
             });
         }
 

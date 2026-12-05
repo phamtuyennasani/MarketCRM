@@ -44,6 +44,7 @@ use Tests\Support\Legacy\LegacyPaymentInformation;
 use Tests\Support\Legacy\LegacyReceiptGraphReader;
 use Tests\Support\Legacy\LegacySaleReturnFinancialBridge;
 use Tests\Support\Legacy\LegacyShiftModePolicy;
+use Tests\Support\TestSchemaLifecycle;
 use Tests\Unit\Shared\FrozenClock;
 
 require dirname(__DIR__, 3).'/vendor/autoload.php';
@@ -108,7 +109,7 @@ try {
             'snapshot_id' => $snapshot->id, 'fingerprint' => $snapshot->snapshot_fingerprint];
     }
     $tables = [];
-    foreach (Schema::getTableListing(schemaQualified: false) as $table) {
+    foreach (TestSchemaLifecycle::tableListing(DB::connection()) as $table) {
         if ($table === 'migrations') {
             continue;
         }

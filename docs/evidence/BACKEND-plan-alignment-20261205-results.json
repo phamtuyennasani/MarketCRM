@@ -1,0 +1,2020 @@
+{
+  "generated_at_utc": "2026-12-05T02:10:38.805112+00:00",
+  "base_revision": "a923f430d7c70c113205a64b052d7d6af972cf66",
+  "php_version": "8.4.27",
+  "mysql_version": "9.6.0",
+  "test_databases": [
+    "marketcrm_alignment_test",
+    "marketcrm_alignment_races_test"
+  ],
+  "native_foreign_keys": true,
+  "foreign_key_checks": 1,
+  "source_application_database_modified": false,
+  "unit": {
+    "tests": 1101,
+    "passed": 1101,
+    "assertions": 8989,
+    "single_clean_full_run": true,
+    "junit_sha256": "ac1c37118ffa586da36cb2b64ab51e5d1eb2a5c7093d2e3bfa91b382839f7748"
+  },
+  "core_and_payments": {
+    "strategy": "Latest terminal result for each current test ID across the broad scan and focused reruns; this is not one clean full-suite invocation.",
+    "expected_tests": 1314,
+    "passed_tests": 1314,
+    "missing_tests": [],
+    "non_passing_tests": {},
+    "all_case_statuses": "PASSED",
+    "inventory_file": "alignment-feature-inventory-final.xml",
+    "inventory_sha256": "be5459af67cb35d94cc9caad942c15733b846c5fb9c808c378d7a9982037becd",
+    "sorted_test_id_sha256": "00ae0e2e2ce2bcf03111c115eb55dcb3f8e45d64aac6c62eb6b0396c9d8cef77",
+    "runs": [
+      {
+        "progress_file": "alignment-core-payments-php84-progress.jsonl",
+        "sha256": "ef669bda55dfd7cfba9028c3321d370963b3912d9fefbf54d02916d563275600",
+        "run_finished": false,
+        "terminal_results": {
+          "PASSED": 1135,
+          "ERRORED": 16,
+          "FAILED": 8
+        }
+      },
+      {
+        "progress_file": "alignment-followup-php84-progress.jsonl",
+        "sha256": "b69b1563803097155889dd0cd7a156fce6fd2ea3d118a798ce6856f9f724b7ba",
+        "run_finished": true,
+        "terminal_results": {
+          "PASSED": 35,
+          "FAILED": 1
+        }
+      },
+      {
+        "progress_file": "alignment-feature-rerun-php84-progress.jsonl",
+        "sha256": "02ec84436095e5172d5e5ff6094c0f15206bbe08f99f57c1d03b241045a80b8c",
+        "run_finished": true,
+        "terminal_results": {
+          "PASSED": 31
+        }
+      },
+      {
+        "progress_file": "alignment-stock-proof-php84-progress.jsonl",
+        "sha256": "b7ac05be56c8e794027a38219c50f2ecc30b1af776db5e20e640dfccc31ec042",
+        "run_finished": true,
+        "terminal_results": {
+          "PASSED": 17
+        }
+      },
+      {
+        "progress_file": "alignment-feature-remaining-php84-progress.jsonl",
+        "sha256": "5cb7e4f79ba9b05600a26c3981e51b9645df98c6eb6a332023dcc430bd843f8c",
+        "run_finished": true,
+        "terminal_results": {
+          "PASSED": 96,
+          "FAILED": 1
+        }
+      },
+      {
+        "progress_file": "alignment-feature-tail-php84-progress.jsonl",
+        "sha256": "88b477a9fb7bbe511883c878f4cfe1887458c3437b942b9ff2fd5b34c6795516",
+        "run_finished": true,
+        "terminal_results": {
+          "PASSED": 38
+        }
+      },
+      {
+        "progress_file": "alignment-checkpoints-php84-progress.jsonl",
+        "sha256": "056b8e66686c7186f362a48cb090a316bc5ab6fb808f091b89f010db2415d3cf",
+        "run_finished": true,
+        "terminal_results": {
+          "PASSED": 5
+        }
+      }
+    ],
+    "passed_cases_by_class_and_source_run": {
+      "Tests\\Feature\\Core\\Bootstrap\\DatabaseFoundationTest": {
+        "test_all_application_tables_use_innodb_and_user_timestamps_have_microseconds": 0,
+        "test_application_loads_all_domain_migrations_without_duplicate_paths": 0,
+        "test_business_uuid_columns_match_and_framework_ids_keep_their_types": 0,
+        "test_guard_accepts_the_actual_isolated_test_database": 0,
+        "test_guard_rejects_database_outside_allowlist": 0,
+        "test_guard_rejects_local_environment_before_any_reset": 0,
+        "test_mysql_connection_and_reconnect_preserve_required_session_settings": 0,
+        "test_report_connection_has_separate_isolation_without_mutating_write_connection": 0,
+        "test_rollback_command_is_rejected_in_local_environment_without_changing_schema_or_rows": 0,
+        "test_session_user_foreign_key_rejects_unknown_user": 0,
+        "test_user_timestamps_round_trip_all_six_microsecond_digits": 0,
+        "test_wipe_command_cannot_bypass_guard_by_overriding_connection_to_dev_database": 0
+      },
+      "Tests\\Feature\\Core\\Bootstrap\\HealthTest": {
+        "test_api_health_is_public_and_exposes_only_status_and_request_id": 0,
+        "test_health_path_has_no_duplicate_api_prefix": 0,
+        "test_request_id_is_generated_by_server_instead_of_echoing_untrusted_input": 0
+      },
+      "Tests\\Feature\\Core\\Bootstrap\\PaymentsBoundaryTest": {
+        "test_unified_services_keep_legacy_stock_sale_customer_and_close_money_unknown": 0
+      },
+      "Tests\\Feature\\Core\\Bootstrap\\UnifiedDatabaseTest": {
+        "test_a_fresh_database_installs_every_module_in_one_migration_run": 0,
+        "test_an_operational_payment_stop_does_not_remove_schema_or_routes": 0,
+        "test_financial_services_always_use_the_application_implementations": 0
+      },
+      "Tests\\Feature\\Core\\Catalog\\CatalogActionTest": {
+        "test_catalog_model_cannot_be_deleted_and_inactive_customers_cannot_be_created_by_staff_at_inactive_site": 0,
+        "test_changed_payload_and_stale_version_do_not_overwrite_committed_catalog": 0,
+        "test_create_edit_deactivate_and_replay_preserve_original_result_and_history": 0,
+        "test_customer_replay_requires_current_read_permission_but_not_the_revoked_create_permission": 0,
+        "test_duplicate_code_is_field_error_and_never_creates_an_extra_request_or_audit": 0,
+        "test_exception_after_business_insert_rolls_back_catalog_request_and_audit": 0,
+        "test_global_catalog_replay_uses_current_assigned_read_scope_after_manage_is_revoked": 0,
+        "test_replay_rechecks_current_assignment_and_permission_before_returning_customer": 0
+      },
+      "Tests\\Feature\\Core\\Catalog\\CatalogApiTest": {
+        "test_ac29_shared_catalog_lookup_requires_permission_and_current_site_assignment#2e7384b808f099e9": 0,
+        "test_ac29_shared_catalog_lookup_requires_permission_and_current_site_assignment#3cde43c80a161323": 0,
+        "test_ac29_shared_catalog_lookup_requires_permission_and_current_site_assignment#942eaea029e4c8a1": 0,
+        "test_ac29_shared_catalog_lookup_requires_permission_and_current_site_assignment#c24953eae63f5b20": 0,
+        "test_ac30_resource_allowlist_excludes_future_cost_attributes_from_list_and_detail": 0,
+        "test_api_rejects_unsupported_price_field_wrong_unit_and_invalid_reason_type": 0,
+        "test_create_permission_alone_does_not_expose_other_customer_personal_data_in_warning": 0,
+        "test_customer_duplicate_phone_requires_explicit_confirmation_and_does_not_merge_records": 0,
+        "test_global_manage_permission_is_explicit_and_readonly_staff_cannot_write": 0,
+        "test_list_filters_and_pagination_use_actual_authorized_context": 0
+      },
+      "Tests\\Feature\\Core\\Catalog\\CatalogImageTest": {
+        "test_failed_image_database_write_removes_uncommitted_private_file_and_request_claim": 0,
+        "test_foreign_unattached_image_cannot_be_read_or_attached_even_by_another_catalog_manager": 0,
+        "test_private_image_upload_replays_once_and_current_product_site_permission_controls_reads": 0,
+        "test_upload_rejects_oversize_svg_and_staff_write_without_creating_private_files": 0
+      },
+      "Tests\\Feature\\Core\\Catalog\\IdempotencyKeyApiTest": {
+        "test_header_only_catalog_write_and_body_transport_replay_share_the_same_command": 0,
+        "test_header_only_multipart_attachment_replay_and_conflicting_keys_never_duplicate_private_files": 0,
+        "test_invalid_or_conflicting_catalog_keys_are_422_before_any_command_is_claimed": 0
+      },
+      "Tests\\Feature\\Core\\CostReminders\\DispatchTest": {
+        "test_a_price_posted_after_dispatch_but_before_provider_send_cancels_the_pending_push": 0,
+        "test_a_sold_out_lot_priced_at_zero_before_dispatch_creates_only_resolved_history_and_no_push_delivery": 0,
+        "test_current_cost_notification_and_operational_scope_is_rechecked_before_send_and_inbox_read#34beca9dd5ec22da": 0,
+        "test_current_cost_notification_and_operational_scope_is_rechecked_before_send_and_inbox_read#48b7af4c20ec005d": 0,
+        "test_current_cost_notification_and_operational_scope_is_rechecked_before_send_and_inbox_read#d24f283ae867682a": 0,
+        "test_current_cost_notification_and_operational_scope_is_rechecked_before_send_and_inbox_read#e3096b177d2d6680": 0,
+        "test_current_cost_notification_and_operational_scope_is_rechecked_before_send_and_inbox_read#f40032da1cf34d1f": 0,
+        "test_current_cost_notification_and_operational_scope_is_rechecked_before_send_and_inbox_read#fbe316ec1c1331ab": 0,
+        "test_pricing_part_of_a_digest_leaves_only_current_unknown_lots_and_sends_a_generic_payload_once": 0
+      },
+      "Tests\\Feature\\Core\\CostReminders\\MultiSiteRoutingTest": {
+        "test_digest_opens_the_authorized_site_with_an_overdue_lot_instead_of_the_first_empty_site": 0,
+        "test_pricing_the_first_site_before_opening_the_digest_routes_to_the_remaining_overdue_site_then_resolves_without_a_link": 0,
+        "test_rechecking_current_scope_never_opens_an_overdue_site_after_access_or_operation_is_revoked#7b32f92acd4b2337": 0,
+        "test_rechecking_current_scope_never_opens_an_overdue_site_after_access_or_operation_is_revoked#a873b51b1349c780": 0
+      },
+      "Tests\\Feature\\Core\\CostReminders\\ReminderTest": {
+        "test_a_digest_source_cannot_be_read_as_another_user_or_with_forged_scope_and_date": 0,
+        "test_ac08_a_sold_out_lot_remains_overdue_via_its_posted_origin_and_ledger": 0,
+        "test_nt08_saved_due_day_includes_235959_and_daily_dedupe_uses_vietnam_date_not_the_overnight_shift_label": 0,
+        "test_only_past_due_unknown_prices_are_eligible_and_a_known_zero_is_never_missing": 0,
+        "test_recipients_need_current_view_or_manage_cost_permission_and_notifications_in_the_relevant_site": 0
+      },
+      "Tests\\Feature\\Core\\CostReminders\\SchedulerTest": {
+        "test_a_delayed_old_day_delivery_expires_before_the_next_days_digest_can_send": 0,
+        "test_a_failure_after_the_daily_outbox_insert_rolls_back_the_day_claim_and_retry_creates_one_event": 0,
+        "test_later_scope_changes_reuse_the_daily_event_without_rewriting_its_scope_or_conflicting_with_the_content_hash": 0,
+        "test_real_console_schedule_and_queue_job_use_the_same_durable_daily_generator": 0
+      },
+      "Tests\\Feature\\Core\\Identity\\AccessTest": {
+        "test_current_database_permissions_override_stale_loaded_relations": 0,
+        "test_default_leader_and_staff_have_no_cost_hold_release_or_refund_permissions": 0,
+        "test_global_catalog_management_requires_explicit_global_permission": 0,
+        "test_inactive_site_keeps_authorized_history_but_active_site_list_and_account_are_filtered": 0,
+        "test_manager_has_no_implicit_permission_or_site_bypass": 0,
+        "test_unauthorized_action_throws_instead_of_only_hiding_ui": 0
+      },
+      "Tests\\Feature\\Core\\Identity\\AuthenticationTest": {
+        "test_api_login_rejects_array_email_with_validation_instead_of_server_error": 0,
+        "test_cookie_or_transient_sanctum_authentication_cannot_bypass_device_binding": 0,
+        "test_deactivation_revokes_all_tokens_devices_and_web_sessions": 0,
+        "test_direct_revoke_route_does_not_accept_another_users_device_id": 0,
+        "test_incorrect_or_inactive_login_is_generic_and_never_issues_device": 0,
+        "test_login_issues_server_device_and_real_bearer_token_with_allowlisted_data": 0,
+        "test_login_throttles_repeated_guesses": 0,
+        "test_logout_revokes_only_the_current_device_and_preserves_another_device": 0,
+        "test_password_reset_revokes_existing_api_devices_and_sessions": 0,
+        "test_raw_account_lock_is_detected_by_api_middleware_and_revokes_access": 0,
+        "test_revoked_expired_and_mismatched_devices_are_denied": 0,
+        "test_sites_and_permissions_are_filtered_to_current_active_assignments": 0,
+        "test_token_without_device_or_with_another_owner_is_denied": 0,
+        "test_username_login_normalizes_case_and_whitespace_and_preserves_generic_failures": 0,
+        "test_username_login_rejects_two_factor_accounts_and_throttles_canonical_variants": 0,
+        "test_username_login_requires_no_email_and_returns_the_account_username": 0,
+        "test_username_login_validates_identifier_type_and_rejects_ambiguous_identifiers": 0
+      },
+      "Tests\\Feature\\Core\\Identity\\DevelopmentSeederTest": {
+        "test_development_seed_refuses_production_even_if_password_is_configured": 0,
+        "test_development_seed_requires_explicit_password_before_writing_accounts": 0,
+        "test_seed_is_repeatable_and_assigns_manager_four_sites_and_each_staff_only_one": 0
+      },
+      "Tests\\Feature\\Core\\Identity\\IdentityAdministrationTest": {
+        "test_clearing_role_permissions_revokes_devices_without_granting_privilege_by_role_name": 0,
+        "test_create_and_update_site_replay_before_unique_and_stale_version_checks": 0,
+        "test_create_user_assigns_only_valid_ids_and_never_audits_password": 0,
+        "test_direct_action_rejects_unauthorized_actor_and_unknown_privilege_fields": 0,
+        "test_forged_permission_id_is_rejected_without_changing_role": 0,
+        "test_removing_site_assignment_revokes_existing_access_in_the_same_command": 0,
+        "test_replay_rechecks_current_permission_and_does_not_leak_saved_result": 0,
+        "test_self_deactivation_cannot_commit_a_result_the_actor_can_no_longer_authorize": 0,
+        "test_username_is_normalized_and_renamed_without_changing_the_password_or_legacy_updates": 0
+      },
+      "Tests\\Feature\\Core\\Identity\\IdentityTransactionTest": {
+        "test_listener_failure_rolls_back_password_change_and_every_revocation_without_outer_transaction": 0,
+        "test_revocation_joins_command_transaction_and_deadlock_retries_all_earlier_writes": 0,
+        "test_standalone_device_revocation_owns_one_atomic_transaction": 0
+      },
+      "Tests\\Feature\\Core\\Identity\\OfflineReadGrantTest": {
+        "test_invalid_server_ttl_rolls_back_login_instead_of_issuing_an_unbounded_grant": 0,
+        "test_lease_never_outlives_persisted_device_or_token_expiry#a321c7894e3d24cb": 0,
+        "test_lease_never_outlives_persisted_device_or_token_expiry#b4ee124fe640653a": 0,
+        "test_login_and_authenticated_me_issue_bounded_server_lease_without_trusting_client_clock": 0,
+        "test_refresh_uses_current_assignment_and_permissions_instead_of_loaded_relations": 0,
+        "test_revoked_device_cannot_renew_offline_lease": 0,
+        "test_zero_ttl_disables_offline_read_without_disabling_online_authentication": 0
+      },
+      "Tests\\Feature\\Core\\Identity\\SingleSiteStaffTest": {
+        "test_changing_staff_site_records_history_with_note_and_revokes_previous_access": 0,
+        "test_custom_stall_roles_require_one_site_and_legacy_assignments_cannot_write_at_multiple_sites": 0,
+        "test_runtime_access_denies_stall_writes_if_legacy_staff_has_multiple_active_sites": 0,
+        "test_staff_and_leader_require_exactly_one_active_site_and_cannot_bypass_via_role_stacking": 0
+      },
+      "Tests\\Feature\\Core\\Identity\\UsernameSchemaTest": {
+        "test_native_username_column_rejects_case_variant_duplicates_and_null_values": 0,
+        "test_retry_completes_an_existing_nullable_column_and_preserves_already_backfilled_names": 0,
+        "test_upgrade_backfills_normalized_collision_safe_usernames_and_preserves_every_legacy_field_and_assignment": 0
+      },
+      "Tests\\Feature\\Core\\Inventory\\AdminInventoryOperationsTest": {
+        "test_admin_adjustments_require_reviewed_quantity_and_version_and_reject_a_sale_after_review": 0,
+        "test_admin_direct_receipt_posts_without_open_shift_creates_lots_with_prices_and_blocks_staff_or_duplicate_delivery": 0,
+        "test_admin_independent_stock_adjustment_records_history_reports_separately_and_enforces_guards": 0,
+        "test_admin_plan_confirmation_prevents_flutter_double_receipt_on_same_plan": 0,
+        "test_lot_sale_price_history_cannot_reveal_another_sites_lot_through_an_authorized_site_filter": 0,
+        "test_lot_suggested_sale_price_updates_with_version_history_without_changing_posted_sales": 0
+      },
+      "Tests\\Feature\\Core\\Inventory\\ApiTest": {
+        "test_as_of_uses_utc_event_posted_time_not_opening_date_or_todays_balance": 0,
+        "test_availability_preserves_large_decimal_strings_and_splits_hold_from_sellable": 0,
+        "test_costs_and_supplier_fields_are_whitelisted_per_site_on_every_detail_projection": 0,
+        "test_drafts_are_private_to_opening_management_but_posted_documents_allow_site_stock_readers": 0,
+        "test_invalid_times_ranges_and_key_transport_return_422_and_device_revocation_returns_401": 0,
+        "test_market_permission_only_returns_product_and_site_quantities_without_lot_or_source_access": 0,
+        "test_report_rows_and_count_share_snapshot_when_current_balance_changes_between_queries": 0,
+        "test_save_update_read_and_post_are_separate_idempotent_api_commands": 0,
+        "test_shared_draft_never_reveals_metadata_from_an_unassigned_origin_even_with_destination_cost_permission": 0,
+        "test_zero_opening_requires_explicit_count_confirmation_and_has_no_zero_movements": 0
+      },
+      "Tests\\Feature\\Core\\Inventory\\DevelopmentOpeningSeederTest": {
+        "test_demo_opening_seeder_refuses_production_before_reading_or_writing_data": 0,
+        "test_demo_stock_uses_actions_reconciles_and_does_not_repeat_or_overwrite_after_posting": 0
+      },
+      "Tests\\Feature\\Core\\Inventory\\OpeningCatalogTest": {
+        "test_catalog_deactivated_after_save_prevents_post_and_rolls_back_the_whole_command#21df59fe6d58c9fa": 0,
+        "test_catalog_deactivated_after_save_prevents_post_and_rolls_back_the_whole_command#a82547080843398f": 0,
+        "test_new_lot_cannot_be_saved_with_an_inactive_catalog_entry#9121b180d72601e2": 0,
+        "test_new_lot_cannot_be_saved_with_an_inactive_catalog_entry#978f1588ea7ecd26": 0,
+        "test_shared_historical_opening_lot_remains_usable_after_its_catalog_entries_are_deactivated": 0,
+        "test_successful_post_replays_after_catalog_deactivation_with_current_read_permission": 0,
+        "test_successful_save_replays_after_catalog_deactivation_without_revalidating_new_work": 0
+      },
+      "Tests\\Feature\\Core\\Inventory\\OpeningDraftTest": {
+        "test_a_price_reader_can_keep_a_price_but_cannot_clear_change_or_remove_it": 0,
+        "test_current_site_assignment_is_required_for_direct_action_and_replay": 0,
+        "test_draft_persists_normalized_lines_and_progress_without_creating_lots_or_ledger": 0,
+        "test_invalid_calendar_future_and_out_of_database_range_instants_do_not_write": 0,
+        "test_one_lot_can_have_two_conditions_but_duplicate_condition_or_conflicting_metadata_is_rejected": 0,
+        "test_precision_zero_negative_and_float_quantities_fail_on_the_exact_line": 0,
+        "test_prices_need_separate_write_permission_and_cannot_be_silently_erased_by_a_reader_without_price_access": 0,
+        "test_replay_returns_original_version_before_stale_edit_checks_without_a_second_write": 0,
+        "test_stale_version_rolls_back_claim_and_keeps_saved_draft": 0,
+        "test_the_cost_due_date_requires_price_write_permission_even_while_the_price_is_unknown": 0,
+        "test_unknown_origin_requires_estimation_reason_and_known_origin_pins_fifo": 0,
+        "test_zero_opening_can_be_saved_explicitly_without_zero_quantity_lines": 0
+      },
+      "Tests\\Feature\\Core\\Inventory\\OpeningPostingTest": {
+        "test_error_after_movement_insert_rolls_back_source_lots_stock_result_and_readiness": 0,
+        "test_known_cost_and_original_date_are_snapshotted_once_for_both_conditions_of_one_lot": 0,
+        "test_post_records_exact_stock_and_readiness_atomically_without_requiring_a_shift": 0,
+        "test_post_replay_ignores_ready_state_and_new_key_cannot_post_the_same_source_twice": 0,
+        "test_replay_needs_current_read_permission_after_write_permission_is_revoked": 0,
+        "test_shared_lot_requires_current_access_to_its_original_site_and_denial_rolls_back": 0,
+        "test_two_sites_share_the_original_lot_and_fifo_without_creating_another_origin": 0,
+        "test_unconfirmed_or_mismatched_count_never_creates_lots_or_marks_site_ready": 0,
+        "test_zero_opening_posts_one_source_event_and_no_zero_movements_or_balances": 0
+      },
+      "Tests\\Feature\\Core\\Inventory\\PostingTest": {
+        "test_exception_after_first_movement_rolls_back_header_ledger_and_balances_together": 0,
+        "test_inexact_float_zero_or_overflow_quantity_never_creates_stock#794614d62ab3016c": 0,
+        "test_inexact_float_zero_or_overflow_quantity_never_creates_stock#7b5476de31e68c56": 0,
+        "test_inexact_float_zero_or_overflow_quantity_never_creates_stock#9740f97c8e756ca3": 0,
+        "test_inexact_float_zero_or_overflow_quantity_never_creates_stock#a35e081be20450c3": 0,
+        "test_inexact_float_zero_or_overflow_quantity_never_creates_stock#e8667b27e490fd2b": 0,
+        "test_movement_rejects_wrong_period_wrong_site_missing_shift_and_inactive_or_unready_site": 0,
+        "test_opening_records_exact_signed_ledger_balances_versions_and_microsecond_clock_atomically": 0,
+        "test_opening_shared_lot_at_second_site_requires_current_read_access_to_its_posted_origin": 0,
+        "test_opening_source_rejects_changed_quantities_missing_lines_wrong_location_and_unsupported_source": 0,
+        "test_overflow_and_negative_intermediate_balance_roll_back_the_entire_event": 0,
+        "test_posting_requires_callers_outer_transaction": 0,
+        "test_registered_test_source_supports_signed_exits_but_checks_shift_identity_and_nonnegative_balance": 0,
+        "test_reusing_source_with_another_key_or_reusing_event_key_is_rejected_without_replay": 0,
+        "test_source_authorization_and_actor_activity_are_rechecked_before_any_stock_is_written": 0,
+        "test_zero_opening_has_one_source_event_without_zero_movements_or_balances": 0
+      },
+      "Tests\\Feature\\Core\\Inventory\\ProductStockQueryTest": {
+        "test_all_lots_are_summed_before_group_pagination_and_detail_keeps_the_lots": 0,
+        "test_every_site_is_authorized_before_reading_or_summing_and_empty_scope_is_forbidden": 0,
+        "test_filters_apply_before_group_count_and_summary_without_lot_or_cost_metadata": 0,
+        "test_group_keys_separate_sites_and_product_ids_even_when_product_names_match": 0,
+        "test_group_rows_count_and_summary_share_one_snapshot_when_balance_changes": 0,
+        "test_historical_groups_use_posted_ledger_time_not_current_balances_and_exclude_transit": 0,
+        "test_sellable_hold_and_total_stay_exact_and_transit_is_not_on_site_stock": 0
+      },
+      "Tests\\Feature\\Core\\Inventory\\ReconcileInventoryTest": {
+        "test_matching_ledger_returns_success_and_preserves_the_original_data": 0,
+        "test_quantity_mismatch_returns_nonzero_with_key_and_exact_values_without_repairing_data": 0,
+        "test_read_exception_releases_snapshot_and_leaves_database_unchanged": 0,
+        "test_report_uses_read_only_repeatable_snapshot_while_default_connection_remains_read_committed": 0,
+        "test_union_detects_missing_rows_even_when_both_numeric_quantities_are_zero": 0
+      },
+      "Tests\\Feature\\Core\\Inventory\\SchemaTest": {
+        "test_event_key_source_and_movement_line_are_independently_unique": 0,
+        "test_mysql_metadata_has_enforced_checks_stored_opening_slot_exact_decimals_uuid_and_datetime6": 0,
+        "test_only_one_posted_opening_per_site_but_multiple_drafts_and_explicit_zero_are_valid": 0,
+        "test_opening_line_is_unique_by_lot_condition_positive_and_allows_unknown_cost": 0,
+        "test_opening_source_is_exclusive_and_cost_pointer_must_belong_to_its_own_lot": 0,
+        "test_same_opening_lot_can_be_shared_between_sites_but_each_balance_tuple_is_unique_and_nonnegative": 0,
+        "test_signed_movement_enforces_event_site_shift_period_and_location_composites": 0
+      },
+      "Tests\\Feature\\Core\\Inventory\\TransitBoundaryTest": {
+        "test_an_ordinary_source_cannot_use_transit_even_with_permission_and_a_matching_test_source_proof": 0,
+        "test_location_type_cannot_be_supplied_as_a_caller_bypass_and_site_type_is_derived_from_the_locked_location": 0
+      },
+      "Tests\\Feature\\Core\\Inventory\\TransitQueriesTest": {
+        "test_site_history_does_not_cancel_dispatch_with_transit_and_market_conserves_site_plus_transit_in_current_and_as_of_reads": 0
+      },
+      "Tests\\Feature\\Core\\Notifications\\FirebasePushAndBroadcastTest": {
+        "test_admin_broadcast_announcement_delivers_inbox_and_fcm_push_and_blocks_staff": 0,
+        "test_fcm_http_v1_gateway_signs_rs256_jwt_caches_oauth_token_and_maps_error_codes": 0,
+        "test_generic_fcm_404_preserves_installation_and_can_be_retried_after_configuration_is_fixed": 0,
+        "test_office_reverb_realtime_config_and_private_channel_auth_enforce_user_isolation": 0,
+        "test_posting_payment_receipt_notifies_site_managers_via_fcm_without_leaking_amounts_or_notifying_other_sites": 0,
+        "test_unregistered_fcm_response_auto_revokes_push_installation": 0
+      },
+      "Tests\\Feature\\Core\\Notifications\\InboxApiTest": {
+        "test_api_lists_detail_unread_and_read_all_only_through_a_server_watermark": 0,
+        "test_cursor_is_stable_across_new_events_bound_to_user_and_filters_and_rejects_tampering": 0,
+        "test_detail_resolves_current_source_and_never_returns_external_url_or_html": 0,
+        "test_other_owner_and_revoked_source_permission_are_denied_in_detail_count_and_read": 0,
+        "test_preferences_are_user_scoped_and_reject_unknown_categories": 0,
+        "test_user_without_any_notification_site_permission_cannot_list_count_or_change_preferences": 0
+      },
+      "Tests\\Feature\\Core\\Notifications\\InstallationTest": {
+        "test_another_device_cannot_take_over_and_rebind_requires_revoked_link_plus_ownership_secret": 0,
+        "test_api_registration_uses_authenticated_device_encrypts_fid_and_is_idempotent": 0,
+        "test_device_logout_and_account_revocation_are_atomic_with_installation_revocation": 0,
+        "test_duplicate_fid_cannot_override_another_installation": 0
+      },
+      "Tests\\Feature\\Core\\Notifications\\OutboxTest": {
+        "test_429_retry_after_5xx_and_timeout_retry_then_accept_without_duplicate_inbox": 0,
+        "test_completed_result_can_be_resolved_and_deliverable_without_marking_it_read": 0,
+        "test_configuration_failure_pauses_until_explicit_operator_recovery": 0,
+        "test_current_source_permission_preference_and_site_rights_are_checked_before_sending": 0,
+        "test_delivery_rechecks_event_validity_after_dispatch_even_if_actionable_state_is_unchanged": 0,
+        "test_enabled_dispatch_waits_for_commit_and_jobs_process_the_outbox_and_push": 0,
+        "test_enqueue_failure_after_commit_preserves_success_and_scheduler_recovery": 0,
+        "test_explicit_expiry_preserves_utc_instant_and_microseconds_from_another_timezone": 0,
+        "test_explicit_invalid_address_argument_revokes_installation": 0,
+        "test_lost_response_leaves_lease_then_recovery_can_repeat_push_but_not_inbox": 0,
+        "test_notification_audit_dates_use_datetime_with_six_digit_precision": 0,
+        "test_provider_acceptance_is_outside_transaction_has_generic_payload_and_never_marks_read": 0,
+        "test_record_requires_business_transaction": 0,
+        "test_recovery_creates_expired_inbox_history_but_never_late_push": 0,
+        "test_repeated_dispatch_does_not_allocate_another_inbox_sequence_or_delivery": 0,
+        "test_resolved_source_preserves_history_without_delivery": 0,
+        "test_retry_stops_at_ten_attempts": 0,
+        "test_rollback_has_no_outbox_and_same_committed_key_is_idempotent": 0,
+        "test_stale_provider_error_cannot_revoke_address_or_cancel_a_new_delivery_lease": 0,
+        "test_unregistered_revokes_address_but_payload_invalid_argument_does_not": 0
+      },
+      "Tests\\Feature\\Core\\Notifications\\RealStockSourceLifecycleTest": {
+        "test_nt02_real_purchasing_outbox_survives_process_death_after_commit_then_retry_and_lost_provider_response_without_reposting_stock": 0,
+        "test_nt06_pending_real_purchasing_delivery_cannot_cross_accounts_after_device_revocation_and_rebind#06d7b66a76e61d07": 0,
+        "test_nt06_pending_real_purchasing_delivery_cannot_cross_accounts_after_device_revocation_and_rebind#c0a00364abdd11f6": 0,
+        "test_nt07_two_api_devices_share_read_state_but_an_older_watermark_does_not_read_a_new_real_purchasing_event": 0,
+        "test_real_cost_reminder_retry_stops_after_a_zero_price_is_posted_without_altering_stock_or_automatically_reading_the_inbox": 0
+      },
+      "Tests\\Feature\\Core\\Office\\OfficeSpaApiTest": {
+        "test_catalog_detail_and_update_routes_bind_the_record_before_the_catalog_default": 2,
+        "test_office_csv_download_urls_support_cookie_access_recovery_and_mobile_replay_without_mutating_claims": 2,
+        "test_office_recovery_presents_all_stall_image_urls_for_cookie_access_without_weakening_image_policies": 2,
+        "test_office_spa_end_to_end_identity_catalog_inventory_purchasing_and_reports": 2,
+        "test_product_image_urls_follow_the_current_channel_on_upload_read_and_cross_channel_replay": 2,
+        "test_sanctum_spa_cookie_auth_password_rotation_deactivation_and_channel_isolation": 2,
+        "test_single_site_staff_cannot_access_admin_office_endpoints": 2
+      },
+      "Tests\\Feature\\Core\\Payments\\CutoverSurfaceTest": {
+        "test_stock_only_opening_remains_available_on_api_while_crm_denies_opening_actions": 0
+      },
+      "Tests\\Feature\\Core\\Purchasing\\GoodsReceiptsApiTest": {
+        "test_missing_wrong_key_and_client_supplied_business_fields_fail_without_receipt_or_ledger_writes": 0,
+        "test_only_plan_read_permission_does_not_allow_reading_actual_receipts_and_create_alone_cannot_commit_unreadable_results": 0,
+        "test_partial_and_follow_up_receipts_post_only_actual_quantities_and_do_not_promote_expected_cost_to_actual": 0,
+        "test_receipt_attachment_projection_uses_private_urls_and_never_returns_disk_or_path": 0,
+        "test_receipt_listing_applies_site_plan_shift_discrepancy_time_and_literal_search_filters_with_pagination": 0,
+        "test_receipt_readers_get_their_own_lot_projection_without_stock_access_or_supplier_and_cost_leaks": 0,
+        "test_receipt_replay_after_shift_counting_returns_original_result_and_a_new_stale_command_cannot_double_stock": 0
+      },
+      "Tests\\Feature\\Core\\Purchasing\\NotificationsTest": {
+        "test_business_rollback_removes_both_source_transition_and_real_outbox_event": 0,
+        "test_completion_targets_plan_readers_and_pushes_the_result_without_requiring_further_action": 0,
+        "test_discrepancy_targets_assigned_managers_with_receipt_read_permission_and_does_not_rely_on_write_permission_to_read": 0,
+        "test_dispatch_rechecks_assignments_and_does_not_add_receivers_who_joined_after_the_transition": 0,
+        "test_forged_event_reference_cannot_deliver_a_real_source_from_another_site": 0,
+        "test_producer_reloads_persisted_source_and_rejects_unpersisted_or_wrong_transition": 0,
+        "test_real_source_types_are_registered_and_producer_requires_business_transaction": 0,
+        "test_sent_event_snapshots_active_assigned_receivers_and_repeated_producer_preserves_that_snapshot": 0,
+        "test_sent_source_stays_actionable_only_while_sent_or_partial_and_old_version_remains_readable": 0,
+        "test_source_rejects_forged_sites_missing_documents_future_versions_and_extra_payload_without_leaking_notes_or_costs": 0
+      },
+      "Tests\\Feature\\Core\\Purchasing\\PurchasePlanCommandsTest": {
+        "test_cancel_checks_receipt_existence_even_if_status_is_inconsistent_and_close_checks_actual_remainder": 0,
+        "test_cancel_keeps_document_and_sent_metadata_with_mandatory_reason": 0,
+        "test_copy_creates_a_new_draft_resets_progress_and_dates_without_mutating_source_or_stock": 0,
+        "test_cost_reader_cannot_clear_change_or_remove_a_saved_price_but_can_change_quantity": 0,
+        "test_draft_normalizes_quantities_dates_null_and_zero_without_creating_stock": 0,
+        "test_duplicate_code_is_a_field_error_and_failed_result_authorization_rolls_back_the_draft": 0,
+        "test_inactive_catalog_blocks_new_drafts_and_sends_but_not_historical_replay": 0,
+        "test_invalid_quantities_dates_versions_duplicate_products_and_unknown_fields_are_rejected_at_their_field": 0,
+        "test_only_drafts_can_be_edited_and_stale_commands_leave_no_claim_or_changes": 0,
+        "test_partial_receipt_cannot_be_cancelled_and_close_short_preserves_received_and_expected_quantities": 0,
+        "test_replay_uses_current_read_permission_without_requiring_the_original_write_permission": 0,
+        "test_send_records_one_outbox_event_without_increasing_stock_and_replay_precedes_current_state": 0,
+        "test_wrong_site_cannot_modify_or_copy_a_plan_even_for_an_actor_assigned_to_both_sites": 0
+      },
+      "Tests\\Feature\\Core\\Purchasing\\PurchasePlansApiTest": {
+        "test_create_update_send_copy_cancel_and_close_short_use_real_commands_without_stock_writes": 0,
+        "test_detail_uses_one_snapshot_for_header_version_and_line_quantities_during_a_concurrent_receipt": 0,
+        "test_header_and_body_keys_replay_and_conflicting_payload_does_not_create_a_second_plan": 0,
+        "test_history_is_readable_after_site_deactivation_but_requires_a_current_device_and_read_permission": 0,
+        "test_key_transport_rejects_missing_query_only_or_mismatching_keys_before_creating_data": 0,
+        "test_listing_filters_are_allowlisted_and_preserve_pagination_and_literal_search": 0,
+        "test_plan_read_permission_does_not_follow_manage_or_other_site_assignments_implicitly": 0,
+        "test_receipt_reader_can_open_assigned_plans_without_supplier_or_cost_fields": 0,
+        "test_remaining_quantity_clamps_over_receipt_to_zero_and_decimal_prices_stay_strings": 0
+      },
+      "Tests\\Feature\\Core\\Purchasing\\ReceiptImagesTest": {
+        "test_conflicting_header_body_keys_and_invalid_site_type_do_not_upload_a_file": 0,
+        "test_failed_attachment_database_write_removes_private_file_and_rolls_back_claim_and_audit": 0,
+        "test_header_only_multipart_upload_replays_body_transport_without_duplicate_file_or_path_leak": 0,
+        "test_linked_image_uses_receipt_read_permission_instead_of_upload_ownership_and_never_crosses_sites": 0,
+        "test_oversize_svg_text_and_excessive_dimensions_are_rejected_without_file_claim_or_audit": 0,
+        "test_product_purpose_corrupt_cross_site_link_and_unsafe_or_missing_path_cannot_be_served": 0,
+        "test_unknown_site_and_client_storage_fields_fail_validation_before_claim_or_file_write": 0,
+        "test_unlinked_image_is_only_visible_to_current_owner_with_create_permission_at_its_actual_site": 0,
+        "test_upload_replay_after_linking_needs_current_read_access_but_does_not_require_create_permission_again": 0,
+        "test_upload_requires_active_actor_assignment_create_permission_and_active_site": 0
+      },
+      "Tests\\Feature\\Core\\Purchasing\\ReceiveGoodsTest": {
+        "test_96_of_100_adds_only_actual_stock_and_second_receipt_creates_a_separate_lot_then_completes": 0,
+        "test_a_multi_product_receipt_creates_one_new_lot_per_product_with_its_actual_stock_condition": 0,
+        "test_ac59_receiving_persists_net_12_350_kg_without_another_tare_deduction": 0,
+        "test_ac68_uses_actual_local_receipt_day_and_saves_cost_terms_without_rewriting_old_lots_after_configuration_changes": 0,
+        "test_changed_plan_or_counting_shift_preserves_current_state_and_rolls_back_new_request_claim": 0,
+        "test_current_read_permission_is_required_on_replay_but_removed_write_permission_does_not_block_a_committed_result": 0,
+        "test_draft_closed_and_cancelled_plans_cannot_be_received": 0,
+        "test_failure_after_lot_creation_rolls_back_receipt_lot_progress_stock_and_outbox_together": 0,
+        "test_failure_after_outbox_creation_also_rolls_back_the_ledger_and_the_same_key_can_be_retried": 0,
+        "test_hold_receipt_uses_its_own_stock_condition_and_different_plan_lines_are_rejected": 0,
+        "test_input_rejects_float_precision_zero_duplicate_sources_and_client_origin_or_product_fields": 0,
+        "test_optional_images_require_same_actor_purpose_site_and_unused_link_but_no_image_does_not_block_receiving": 0,
+        "test_over_receipt_requires_reason_and_records_exact_accepted_and_over_quantities_without_changing_the_plan": 0,
+        "test_replay_after_shift_closes_returns_original_receipt_and_stale_or_new_keys_do_not_duplicate_it": 0,
+        "test_zero_confirmed_price_differs_from_unknown_and_needs_separate_cost_write_permission": 0
+      },
+      "Tests\\Feature\\Core\\Purchasing\\RequestResultsApiTest": {
+        "test_all_five_plan_operations_return_original_public_results_after_later_state_changes_without_business_writes": 0,
+        "test_lookup_never_returns_a_source_from_a_different_site_or_a_mismatched_result_reference": 0,
+        "test_lookup_rejects_unregistered_operations_missing_fields_and_attempts_to_override_actor_or_model": 0,
+        "test_lookup_requires_current_plan_read_permission_even_for_the_original_actor": 0,
+        "test_lost_receive_response_can_be_looked_up_after_shift_changes_without_creating_another_receipt": 0,
+        "test_missing_result_is_indeterminate_and_an_uncompleted_owned_row_returns_retryable_in_progress": 0,
+        "test_other_actor_cannot_lookup_a_known_key_even_with_full_source_read_permission": 0,
+        "test_real_uploaded_image_lookup_returns_safe_metadata_and_a_current_private_route": 0,
+        "test_revoked_api_device_and_locked_account_cannot_continue_polling_owned_results": 0
+      },
+      "Tests\\Feature\\Core\\Purchasing\\SchemaTest": {
+        "test_a_receipt_line_has_one_lot_of_the_same_product_and_cannot_be_deleted_after_linkage": 0,
+        "test_draft_plans_do_not_create_stock_and_lines_preserve_unknown_cost_separately_from_zero": 0,
+        "test_mysql_schema_uses_uuid_exact_decimals_datetime6_enforced_checks_and_restrict_foreign_keys": 0,
+        "test_optional_attachments_and_suggested_sale_prices_keep_source_history": 0,
+        "test_plan_status_requires_coherent_actor_time_and_reason_metadata": 0,
+        "test_receipt_line_cannot_belong_to_another_plan_or_product_and_each_product_is_received_once_per_receipt": 0,
+        "test_receipt_must_use_the_plans_site_and_the_sites_actual_shift_and_period": 0,
+        "test_received_overage_is_exact_and_requires_a_nonempty_reason": 0
+      },
+      "Tests\\Feature\\Core\\Reporting\\CompensationReportTest": {
+        "test_compensation_flows_preserve_original_dispatch_and_do_not_double_add_the_state_cache#2b288cce42ee8a65": 0,
+        "test_compensation_flows_preserve_original_dispatch_and_do_not_double_add_the_state_cache#e056a8a8b3b731b0": 0
+      },
+      "Tests\\Feature\\Core\\Reporting\\CorrectedSalesReportTest": {
+        "test_ac60_void_is_a_separate_flow_and_removes_the_order_without_counting_a_customer_return": 0,
+        "test_price_correction_and_mixed_customer_return_reverse_cogs_then_expense_only_the_destroyed_fragment": 0
+      },
+      "Tests\\Feature\\Core\\Reporting\\DashboardPerformanceTest": {
+        "test_dashboard_batches_excess_resolution_reads_without_changing_historical_quantities_or_site_scope": 0
+      },
+      "Tests\\Feature\\Core\\Reporting\\ExportSchemaTest": {
+        "test_database_rejects_invalid_artifact_metadata#220891af10341cad": 0,
+        "test_database_rejects_invalid_artifact_metadata#2a8288e3c891421c": 0,
+        "test_database_rejects_invalid_artifact_metadata#674602a8c3b4e38e": 0,
+        "test_database_rejects_invalid_artifact_metadata#8ebb371719e215c7": 0,
+        "test_database_rejects_invalid_artifact_metadata#8fbab9765deac3a7": 0,
+        "test_database_rejects_invalid_artifact_metadata#a1e8d60e2c62050b": 0,
+        "test_database_rejects_invalid_artifact_metadata#b868189a9238f9a2": 0,
+        "test_database_rejects_invalid_artifact_metadata#c7b718d57473f2dd": 0,
+        "test_database_rejects_invalid_artifact_metadata#d1b5a18eb7f46330": 0,
+        "test_database_rejects_invalid_artifact_metadata#d38c115cb5e84284": 0,
+        "test_database_rejects_invalid_artifact_metadata#e9f6b6817da64e86": 0,
+        "test_database_rejects_invalid_artifact_metadata#ee12f7272f7c3a3f": 0,
+        "test_database_rejects_invalid_artifact_metadata#fc6096200b42d986": 0,
+        "test_empty_down_and_forward_restore_the_export_schema": 0,
+        "test_export_cannot_reference_a_missing_creator_or_site": 0,
+        "test_populated_rollback_refuses_before_removing_any_export": 0
+      },
+      "Tests\\Feature\\Core\\Reporting\\LotCostCommandsTest": {
+        "test_ac06_ac08_ac62_exhausted_pending_lot_can_sell_close_then_receive_price_without_rewriting_frozen_history": 0,
+        "test_invalid_costs_do_not_create_a_version_request_or_command_result#0d87cccd9f1c19bb": 0,
+        "test_invalid_costs_do_not_create_a_version_request_or_command_result#51cbaf4fdb9e9060": 0,
+        "test_invalid_costs_do_not_create_a_version_request_or_command_result#823778756bac6f1a": 0,
+        "test_invalid_costs_do_not_create_a_version_request_or_command_result#85e49157ce33a96e": 0,
+        "test_invalid_costs_do_not_create_a_version_request_or_command_result#af471274016b688c": 0,
+        "test_invalid_costs_do_not_create_a_version_request_or_command_result#bd81d3373877b639": 0,
+        "test_invalid_costs_do_not_create_a_version_request_or_command_result#cbd3daf849cad334": 0,
+        "test_replay_survives_version_change_but_enforces_current_read_permission_and_rejects_changed_payload": 0,
+        "test_scope_cannot_use_an_assigned_but_unrelated_site_or_invented_payload_fields": 0,
+        "test_zero_is_known_and_same_timestamp_uses_the_higher_cost_version": 0
+      },
+      "Tests\\Feature\\Core\\Reporting\\LotCostsUiApiTest": {
+        "test_bulk_has_independent_results_and_replays_successful_rows_without_duplicate_costs": 0,
+        "test_cost_list_metrics_and_supplier_filters_cannot_bypass_stock_or_supplier_rights": 0
+      },
+      "Tests\\Feature\\Core\\Reporting\\PeriodClosureReportTest": {
+        "test_ac66_late_site_keeps_its_old_period_while_another_sells_in_the_next_and_closure_excludes_skipped_and_unready_sites": 0
+      },
+      "Tests\\Feature\\Core\\Reporting\\ReportExportsTest": {
+        "test_api_returns_curated_metadata_and_binary_download_with_current_authentication": 0,
+        "test_corrupted_database_artifact_cannot_be_downloaded": 0,
+        "test_dashboard_export_rechecks_stock_permission_captured_in_its_artifact": 0,
+        "test_download_materializes_and_repairs_cache_from_the_durable_database_artifact": 0,
+        "test_export_freezes_all_rows_filters_versions_manifest_and_csv_in_one_commit": 0,
+        "test_export_has_owner_and_current_cost_permission_checks_even_when_private_file_exists": 0,
+        "test_fault_after_artifact_insert_rolls_back_snapshot_request_and_audit_together": 0,
+        "test_implicit_scope_replay_keeps_the_original_site_context_when_another_site_is_assigned": 0,
+        "test_quantity_export_without_cost_rights_omits_costs_and_versions_from_csv_and_public_snapshot": 0,
+        "test_replay_and_lookup_keep_the_original_snapshot_after_later_sales": 0
+      },
+      "Tests\\Feature\\Core\\Reporting\\ReportGoldenFlowTest": {
+        "test_golden_hundred_kg_matches_sales_returns_waste_and_hold_without_double_counting": 0
+      },
+      "Tests\\Feature\\Core\\Reporting\\ReportQueriesTest": {
+        "test_ac35_distinct_order_total_is_not_the_sum_of_product_rows_when_one_order_has_two_products_and_lots": 0,
+        "test_ac62_cost_as_of_restates_sold_out_lot_without_rewriting_closed_snapshot_or_revenue": 0,
+        "test_api_rejects_unsupported_filters_naive_times_and_non_sales_seller_filter": 0,
+        "test_costs_redact_completely_without_permission_but_sales_remain_available": 0,
+        "test_dashboard_customer_or_seller_filter_does_not_change_stock_and_sales_only_role_sees_no_stock": 0,
+        "test_exact_values_sum_before_half_up_rounding_and_large_amounts_are_decimal_strings": 0,
+        "test_explicit_unassigned_site_is_rejected_instead_of_leaking_its_status": 0,
+        "test_four_sites_open_at_different_times_and_midnight_does_not_change_the_period_ac57_ac58": 0,
+        "test_inventory_as_of_is_unchanged_after_later_sale_and_cost_cutoff_is_independent_ac36": 0,
+        "test_overnight_sales_share_one_business_period_instead_of_midnight_calendar_days_ac39": 0,
+        "test_report_connection_starts_an_immediate_read_only_snapshot_and_cleans_up_after_error": 0,
+        "test_zero_is_complete_and_fifo_two_lines_count_one_order_ac35": 0
+      },
+      "Tests\\Feature\\Core\\Reporting\\SourceDrilldownAccessTest": {
+        "test_stock_document_drilldowns_match_endpoint_access_before_and_after_shift_permission_is_revoked": 0
+      },
+      "Tests\\Feature\\Core\\Reporting\\ValuationDownMigrationTest": {
+        "test_empty_valuation_schema_can_downgrade_and_forward_without_losing_existing_stock_tables": 0
+      },
+      "Tests\\Feature\\Core\\Reporting\\ValuationJobsTest": {
+        "test_operator_retry_does_not_revive_terminal_work_for_a_superseded_price": 0,
+        "test_publish_fault_rolls_back_the_whole_run_and_recovery_retries_once#919d01a60be5b3d2": 0,
+        "test_publish_fault_rolls_back_the_whole_run_and_recovery_retries_once#bd2df91ece9275e2": 0,
+        "test_publish_fault_rolls_back_the_whole_run_and_recovery_retries_once#be2c240c9124e71a": 0,
+        "test_queue_dispatch_failure_keeps_committed_cost_and_recovery_requeues_the_durable_request": 0,
+        "test_rebuild_is_idempotent_frozen_to_its_data_marker_and_does_not_mutate_inventory_or_lot_business_version": 0,
+        "test_recovery_backfills_only_the_current_legacy_cost_and_can_recover_an_expired_running_request": 0,
+        "test_retry_limit_requires_explicit_operator_flag_and_preserves_attempt_history": 0
+      },
+      "Tests\\Feature\\Core\\Reporting\\ValuationSchemaTest": {
+        "test_current_run_pointer_cannot_publish_a_previous_price_version": 0,
+        "test_downgrade_refuses_durable_requests_before_dropping_any_table": 0,
+        "test_request_is_unique_per_exact_lot_cost_version_and_cannot_use_another_lot": 0,
+        "test_request_state_constraints_are_enforced#2fe0e33d410ccda0": 0,
+        "test_request_state_constraints_are_enforced#6235590b0fca3aaf": 0,
+        "test_request_state_constraints_are_enforced#790392906228523c": 0,
+        "test_request_state_constraints_are_enforced#993c87d545a39b01": 0,
+        "test_rows_bind_run_lot_movement_and_exact_decimal_arithmetic": 0,
+        "test_run_cost_snapshot_must_match_the_requested_immutable_price_and_totals_are_an_object": 0
+      },
+      "Tests\\Feature\\Core\\SaleReturns\\ApiTest": {
+        "test_count_revenue_projection_is_frozen_whitelisted_and_requires_current_sales_read": 0,
+        "test_filter_invalid_date_or_type_does_not_broaden_site_scope": 0,
+        "test_historical_inactive_site_stays_readable_without_opening_new_transactions": 0,
+        "test_oversized_mixed_fragments_return_business_conflict_without_overflow_or_writes": 0,
+        "test_preview_and_post_return_keep_original_sale_and_expose_safe_read_documents": 0,
+        "test_price_preview_requires_explicit_confirmation_to_post_and_read_shows_basis_separately": 0,
+        "test_read_requires_sales_site_assignment_and_hides_customer_cost_and_supplier_fields": 0,
+        "test_return_header_body_replay_and_lookup_use_current_read_after_write_permission_is_removed": 0,
+        "test_strict_keys_payload_types_and_conflicts_cannot_create_extra_returns": 0,
+        "test_void_uses_explicit_not_delivered_confirmation_and_derived_state_does_not_mutate_sale": 0
+      },
+      "Tests\\Feature\\Core\\SaleReturns\\CommandsTest": {
+        "test_ac40_return_after_actual_close_uses_current_shift_and_freezes_negative_net_without_mutating_old_snapshot": 0,
+        "test_ac43_return_to_hold_when_stock_is_zero_then_separate_waste_decreases_hold_exactly_once": 0,
+        "test_ac45_partial_return_blocks_full_void_and_caps_all_future_fragments": 0,
+        "test_ac53_two_rounded_lot_lines_return_in_parts_to_the_exact_original_group_amount": 0,
+        "test_ac60_void_restores_original_lots_once_and_derived_sales_excludes_void_without_rewriting_original_sale": 0,
+        "test_destroy_fragments_from_two_price_groups_of_same_lot_keep_their_distinct_waste_reasons_and_balance_chain": 0,
+        "test_expired_preview_is_rejected_for_a_new_command_and_a_price_preview_cannot_be_used_for_a_return": 0,
+        "test_failure_after_linked_waste_rolls_back_receipt_waste_history_ledger_audit_and_claim_then_same_key_can_retry": 0,
+        "test_individually_valid_fragments_cannot_overflow_the_quantity_sum_before_the_remaining_cap_is_checked": 0,
+        "test_mixed_dispositions_of_one_original_item_receive_then_destroy_only_the_destroy_fragment_atomically": 0,
+        "test_multiple_price_bases_apply_only_to_remaining_quantity_and_each_return_is_nonnegative_with_final_net_zero": 0,
+        "test_net_revenue_checks_its_final_amount_after_exact_signed_cancellation_instead_of_overflowing_an_intermediate_sum": 0,
+        "test_price_and_void_replays_keep_original_results_after_current_state_or_write_permission_has_changed": 0,
+        "test_price_preview_becomes_stale_when_the_last_remaining_quantity_is_returned": 0,
+        "test_price_source_is_in_frozen_revenue_manifest_even_without_stock_movement_and_counting_blocks_all_new_corrections": 0,
+        "test_return_permission_does_not_grant_price_or_destroy_permission": 0,
+        "test_return_replay_and_lookup_after_actual_close_expiry_and_revoked_write_permission_still_require_current_read": 0,
+        "test_separate_price_changes_cannot_overflow_the_effective_amount_of_the_whole_sale": 0,
+        "test_small_rounding_counterexample_does_not_create_a_negative_return": 0,
+        "test_stale_return_preview_after_reprice_never_silently_changes_money_and_leaves_no_claim": 0,
+        "test_strict_return_and_price_payloads_reject_frozen_money_float_unknown_keys_and_missing_explicit_confirmation": 0,
+        "test_void_after_price_reverses_effective_revenue_and_preserves_both_original_and_price_history": 0
+      },
+      "Tests\\Feature\\Core\\SaleReturns\\DownMigrationTest": {
+        "test_downgrade_removes_only_b08_waste_and_unbinds_images_without_deleting_earlier_waste_or_files": 0
+      },
+      "Tests\\Feature\\Core\\SaleReturns\\ImagesTest": {
+        "test_claim_rejects_another_owner_site_purpose_or_second_return_without_rebinding": 0,
+        "test_claim_rejects_wrong_manifest_and_finalized_source_and_duplicate_ids": 0,
+        "test_claim_requires_the_return_transaction_and_rolls_back_with_it": 0,
+        "test_failed_attachment_persistence_rolls_back_result_audit_and_private_file": 0,
+        "test_linked_image_uses_current_sales_read_acl_and_history_assignment_without_requiring_write_or_stock_access": 0,
+        "test_manifest_tampering_cross_site_and_storage_path_cannot_expose_an_image": 0,
+        "test_other_image_purpose_endpoints_and_revoked_api_device_cannot_open_the_return_file": 0,
+        "test_private_api_upload_without_stock_permissions_replays_once_and_web_and_api_stream_safe_images": 0,
+        "test_strict_upload_dto_mime_size_dimensions_and_idempotency_mismatch_write_nothing": 0,
+        "test_unlinked_image_requires_current_owner_return_and_view_permissions_and_active_site": 0,
+        "test_upload_replay_after_final_binding_uses_current_read_permission_without_return_permission": 0
+      },
+      "Tests\\Feature\\Core\\SaleReturns\\SchemaTest": {
+        "test_correction_parent_and_item_must_be_the_same_sale_not_only_same_type": 0,
+        "test_header_site_sale_shift_and_period_cannot_cross_scope": 0,
+        "test_headers_enforce_posted_version_money_approval_and_one_void_per_sale": 0,
+        "test_mixed_dispositions_of_one_item_are_distinct_and_preserve_conditions_and_money": 0,
+        "test_mysql_metadata_keeps_decimal_strings_uuid_datetime6_and_restrict_foreign_keys": 0,
+        "test_price_basis_chain_identity_versions_and_exact_remainder_are_enforced": 0,
+        "test_return_lines_cannot_cross_parent_sale_location_or_original_lot": 0,
+        "test_return_waste_preserves_each_fragment_and_normal_waste_retains_unique_buckets": 0,
+        "test_void_line_is_not_a_price_basis_and_cannot_be_referenced_as_one": 0
+      },
+      "Tests\\Feature\\Core\\SaleReturns\\StockSourcesTest": {
+        "test_destroy_cannot_spend_an_existing_hold_balance_without_the_actual_receipt_event_and_rolls_back_everything": 0,
+        "test_destroy_proof_rejects_a_different_reason_and_a_broken_current_balance_chain": 0,
+        "test_mixed_return_uses_exact_original_lot_and_receives_destroy_into_hold_before_linked_waste": 0,
+        "test_receipt_proof_rebuilds_money_and_cumulative_projection_instead_of_trusting_matching_forged_totals": 0,
+        "test_receipt_resolver_rejects_missing_extra_duplicate_wrong_quantity_condition_and_scope_movements": 0,
+        "test_same_lot_destroy_fragments_keep_separate_reasons_and_balance_chain_but_one_aggregated_movement": 0,
+        "test_void_source_rejects_price_correction_and_checks_original_quantities_and_effective_basis": 0
+      },
+      "Tests\\Feature\\Core\\Sales\\ApiTest": {
+        "test_header_and_body_replay_return_one_sale_after_shift_close_preview_expiry_and_write_revoke": 0,
+        "test_preview_returns_friendly_fifo_labels_and_exact_strings_without_reserving_or_posting": 0,
+        "test_read_and_write_require_current_site_assignment_and_real_device": 0,
+        "test_sale_projection_hides_customer_identifiers_without_customer_read_and_never_exposes_cost_or_supplier": 0,
+        "test_sales_list_filters_period_shift_kind_and_local_offset_with_stable_snapshot": 0,
+        "test_same_key_changed_payload_conflicts_and_header_body_mismatch_is_validation": 0,
+        "test_stale_fifo_returns_stock_changed_without_automatically_posting_the_new_allocation": 0,
+        "test_unknown_site_uuid_is_validation_for_preview_and_post_without_claim_audit_or_ledger_writes": 0,
+        "test_wholesale_missing_customer_decimal_float_and_invalid_calendar_return_422_without_sale": 0
+      },
+      "Tests\\Feature\\Core\\Sales\\PostSaleTest": {
+        "test_ac11_preview_reserves_nothing_and_post_sells_8_then_4_with_one_sale_and_exact_ledger": 0,
+        "test_ac15_ac50_replay_after_expiry_closed_shift_and_lost_create_right_returns_original_before_state_checks": 0,
+        "test_ac16_same_key_with_changed_cart_is_conflict_and_does_not_create_another_sale": 0,
+        "test_ac19_local_10_kg_cannot_sell_15_even_when_the_authorized_market_total_is_60": 0,
+        "test_ac52_rounding_uses_group_total_and_largest_fraction_then_fifo_for_a_tie": 0,
+        "test_changed_stock_requires_an_explicit_new_preview_even_when_enough_stock_remains": 0,
+        "test_client_cannot_override_fifo_money_actor_tare_or_decimal_precision": 0,
+        "test_confirmed_12_350_kg_is_net_and_zero_sale_price_is_valid": 0,
+        "test_failure_after_movement_rolls_back_sale_lines_stock_and_request_claim_then_same_key_can_retry": 0,
+        "test_preview_token_cannot_be_changed_shared_with_another_actor_or_used_after_expiry": 0,
+        "test_site_scope_does_not_borrow_from_other_sites_and_hold_is_not_sellable": 0,
+        "test_stock_source_cannot_post_a_different_quantity_than_the_immutable_sale": 0,
+        "test_two_prices_for_one_product_share_virtual_stock_and_keep_independent_groups": 0,
+        "test_wholesale_requires_an_active_wholesale_profile_and_retail_does_not_require_one": 0
+      },
+      "Tests\\Feature\\Core\\Sales\\SchemaTest": {
+        "test_fractional_exact_amount_and_residual_allocation_round_trip_and_sum_to_group": 0,
+        "test_items_cannot_cross_sale_group_product_or_lot_product_and_references_are_restricted": 0,
+        "test_mysql_metadata_enforces_exact_decimals_uuid_datetime6_checks_and_restrict_foreign_keys": 0,
+        "test_posted_sale_header_rejects_invalid_totals_states_versions_keys_and_duplicate_codes": 0,
+        "test_retail_allows_no_customer_and_zero_price_but_wholesale_requires_a_real_customer": 0,
+        "test_sale_global_line_numbers_are_unique_even_between_different_product_groups": 0,
+        "test_sale_site_shift_and_business_period_are_one_actual_composite_scope": 0,
+        "test_same_product_may_have_two_price_groups_but_group_numbers_and_confirmed_money_are_enforced": 0
+      },
+      "Tests\\Feature\\Core\\Shared\\CommandRunnerTest": {
+        "test_associative_key_order_is_canonical_but_list_order_and_decimal_strings_are_preserved": 0,
+        "test_audit_redacts_nested_secrets_and_personal_fields_but_retains_business_values": 0,
+        "test_audit_writer_rejects_writes_outside_business_transaction": 0,
+        "test_business_duplicate_key_propagates_and_is_not_treated_as_request_replay": 0,
+        "test_command_log_context_is_scoped_across_success_replay_and_failure": 0,
+        "test_connection_loss_is_not_automatically_retried_as_an_uncommitted_command": 0,
+        "test_float_payload_is_rejected_before_any_request_is_claimed": 0,
+        "test_handler_failure_rolls_back_business_audit_and_request_claim": 0,
+        "test_invalid_handler_result_rolls_back_business_changes_and_claim": 0,
+        "test_nested_transaction_is_rejected_to_preserve_whole_command_retry": 0,
+        "test_recorded_request_and_audit_use_injected_clock_with_utc_microseconds": 0,
+        "test_replay_checks_current_authorization_without_reexecuting_handler": 0,
+        "test_replay_denies_other_actor_and_scope_before_returning_result": 0,
+        "test_request_keys_are_case_sensitive_and_operation_scoped": 0,
+        "test_result_audit_and_business_write_commit_once_and_replay_before_business_checks": 0,
+        "test_result_authorization_failure_rolls_back_the_entire_new_command": 0,
+        "test_retry_is_bounded_to_three_attempts_and_does_not_leave_partial_data": 0,
+        "test_retry_starts_a_new_transaction_and_rolls_back_every_prior_write#75710126e8c26217": 0,
+        "test_retry_starts_a_new_transaction_and_rolls_back_every_prior_write#9838602e43917a2f": 0,
+        "test_same_key_with_changed_payload_is_a_conflict_without_another_write": 0
+      },
+      "Tests\\Feature\\Core\\Shared\\HttpContractTest": {
+        "test_api_error_envelope_does_not_depend_on_accept_header": 0,
+        "test_command_preserves_decimal_strings_and_server_context_overrides_result_metadata": 0,
+        "test_domain_conflict_has_safe_vietnamese_message_details_and_server_request_id": 0,
+        "test_empty_page_uses_defaults_and_injected_clock_without_optional_flags": 0,
+        "test_health_response_stays_minimal": 0,
+        "test_json_negotiation_covers_web_json_requests_and_preserves_normal_web_errors": 0,
+        "test_paginated_response_uses_authorized_filters_utc_microseconds_and_report_flags": 0,
+        "test_pagination_accepts_maximum_page_size_from_query_strings": 0,
+        "test_pagination_rejects_invalid_values_instead_of_coercing_them#47bc4e481babff44": 0,
+        "test_pagination_rejects_invalid_values_instead_of_coercing_them#4d41c773bdc0cb3e": 0,
+        "test_pagination_rejects_invalid_values_instead_of_coercing_them#5c6239cbb0d88144": 0,
+        "test_pagination_rejects_invalid_values_instead_of_coercing_them#600058ba15057e75": 0,
+        "test_pagination_rejects_invalid_values_instead_of_coercing_them#6004c5cce48c646a": 0,
+        "test_pagination_rejects_invalid_values_instead_of_coercing_them#a3de9ba84aa752ad": 0,
+        "test_pagination_rejects_invalid_values_instead_of_coercing_them#a9dead923e8c6a75": 0,
+        "test_pagination_rejects_invalid_values_instead_of_coercing_them#b246cf3ca30401f9": 0,
+        "test_pagination_rejects_invalid_values_instead_of_coercing_them#baefda71c4a2c60d": 0,
+        "test_pagination_rejects_invalid_values_instead_of_coercing_them#c427b9f74e5de498": 0,
+        "test_pagination_rejects_invalid_values_instead_of_coercing_them#ebf35514e03de176": 0,
+        "test_pagination_rejects_invalid_values_instead_of_coercing_them#ee63971d75f983d5": 0,
+        "test_pagination_rejects_invalid_values_instead_of_coercing_them#f1e3ce3c5f40d592": 0,
+        "test_rate_limit_preserves_retry_after_without_exposing_exception_text": 0,
+        "test_request_in_progress_keeps_lookup_fields_and_retry_header": 0,
+        "test_request_key_conflict_and_retry_exhaustion_keep_distinct_status_and_codes": 0,
+        "test_unexpected_database_error_does_not_expose_sql_bindings_or_stack_even_in_debug": 0,
+        "test_validation_authentication_authorization_and_not_found_use_one_error_envelope": 0
+      },
+      "Tests\\Feature\\Core\\Shared\\LoggingContractTest": {
+        "test_duplicate_key_exception_hides_phone_in_prefix_and_query_bindings": 0,
+        "test_log_sink_redacts_credentials_pii_and_sql_bindings_while_retaining_correlation": 0,
+        "test_placeholder_interpolation_and_nested_context_strings_cannot_reintroduce_secrets": 0,
+        "test_sensitive_context_values_are_redacted_before_placeholder_interpolation": 0
+      },
+      "Tests\\Feature\\Core\\Shifts\\OpeningResultLookupTest": {
+        "test_missing_and_pending_open_results_remain_indeterminate_and_private_to_the_owner": 1,
+        "test_stock_only_open_result_can_be_recovered_after_write_permission_is_lost_without_money_queries": 1,
+        "test_stock_open_rejects_financial_input_and_tampered_result_without_exposing_a_cash_sidecar": 1
+      },
+      "Tests\\Feature\\Core\\Shifts\\SchemaTest": {
+        "test_actual_mysql_generated_columns_uuid_collations_and_datetime_precision_match_contract": 0,
+        "test_calendar_lock_is_one_seeded_singleton_row_and_cannot_accept_another_slot": 0,
+        "test_live_period_label_is_unique_adjacent_dates_are_valid_and_cancelled_date_can_be_reused": 0,
+        "test_one_open_or_counting_shift_per_site_and_one_shift_per_period_even_after_closed": 0,
+        "test_period_active_slot_is_generated_and_unique_while_closing_can_coexist": 0,
+        "test_shift_requires_its_site_to_belong_to_the_same_period_snapshot": 0,
+        "test_skip_requires_reason_actor_time_and_period_site_cannot_be_duplicated": 0
+      },
+      "Tests\\Feature\\Core\\Shifts\\ShiftCommandsTest": {
+        "test_activation_cannot_go_backwards_even_when_no_period_is_active": 1,
+        "test_activation_moves_previous_to_closing_without_changing_its_open_shift": 1,
+        "test_cancelled_draft_allows_new_period_same_date_but_keeps_unique_code_and_audit": 1,
+        "test_close_requires_all_participating_sites_closed_or_skipped_and_ignores_not_operating": 1,
+        "test_create_snapshots_every_site_with_readiness_and_replays_before_duplicate_date_checks": 1,
+        "test_injected_failure_rolls_back_old_period_transition_new_period_audit_and_request": 1,
+        "test_one_site_period_cannot_reopen_even_after_closed_and_previous_active_shift_blocks_next_period": 1,
+        "test_open_rejects_unready_site_then_promotes_snapshot_after_readiness_under_same_locks": 1,
+        "test_open_replay_uses_current_read_permission_after_write_permission_is_removed": 1,
+        "test_open_requires_assignment_and_replay_denies_after_site_permission_is_removed": 1,
+        "test_period_label_cannot_hide_either_date_and_database_date_range_is_validated": 1,
+        "test_period_replay_uses_current_view_scope_and_skip_cannot_reveal_another_site": 1,
+        "test_responsible_person_must_be_active_and_assigned_to_the_site": 1,
+        "test_site_created_after_snapshot_can_join_active_period_when_ready": 1,
+        "test_skip_cannot_replace_existing_shift_or_repeat_with_a_new_key": 1,
+        "test_skip_records_reason_actor_microsecond_timestamp_and_prevents_opening": 1,
+        "test_version_and_input_allowlist_reject_changes_without_ledger_or_request_effects": 1
+      },
+      "Tests\\Feature\\Core\\Shifts\\ShiftsApiTest": {
+        "test_api_replay_checks_current_acl_and_actor_before_revealing_results": 1,
+        "test_business_period_and_open_endpoints_support_header_body_replay_and_real_device_auth": 1,
+        "test_catalog_style_transient_sanctum_and_revoked_device_cannot_access_shifts": 1,
+        "test_global_calendar_management_does_not_grant_site_shift_documents_or_actor_details": 2,
+        "test_header_validation_route_override_and_server_owned_fields_fail_422": 1,
+        "test_open_with_unknown_site_uuid_returns_validation_before_claim_audit_or_shift_writes": 1,
+        "test_shift_current_returns_null_and_pagination_filters_are_validated": 1,
+        "test_skip_with_unknown_site_uuid_returns_validation_before_claim_audit_or_participation_writes": 1,
+        "test_staff_list_detail_and_current_hide_other_sites_and_personal_data": 2
+      },
+      "Tests\\Feature\\Core\\StockCounts\\ApiTest": {
+        "test_condition_and_waste_endpoints_keep_friendly_labels_and_block_normal_commands_while_counting": 0,
+        "test_count_and_close_projections_hide_sales_sources_and_money_without_sales_read_and_preserve_frozen_labels": 0,
+        "test_current_stock_and_shift_read_and_site_assignment_are_all_required_even_for_global_calendar_manager": 0,
+        "test_http_count_lifecycle_requires_explicit_actuals_and_close_is_replayed_with_current_read_permission": 0,
+        "test_list_filters_normalize_timezone_and_reject_invalid_calendar_status_and_unknown_filters": 0,
+        "test_return_requires_reason_then_only_draft_can_cancel_without_stock_changes": 0,
+        "test_strict_keys_shift_path_unknown_fields_and_decimal_types_fail_without_claiming_a_count_write": 0,
+        "test_submit_approve_and_close_require_their_distinct_current_permissions": 0,
+        "test_zero_stock_count_and_close_return_empty_rows_without_zero_movements": 0
+      },
+      "Tests\\Feature\\Core\\StockCounts\\CommandsTest": {
+        "test_a_zero_stock_site_has_an_empty_valid_count_and_closes_without_a_stock_event": 0,
+        "test_ac31_recorded_waste_is_already_in_book_and_new_waste_and_residual_shortage_are_separate": 0,
+        "test_ac34_zero_ending_lot_with_shift_activity_is_in_cost_snapshot_and_close_posts_no_empty_event": 0,
+        "test_ac61_core_only_cancel_count_does_not_post_then_approved_shortage_closes_once_and_next_shift_opens": 0,
+        "test_an_unexpected_balance_change_is_detected_instead_of_posting_approved_delta_on_another_book": 0,
+        "test_approval_requires_complete_current_version_and_cannot_be_changed_before_close": 0,
+        "test_cancelled_cutoff_membership_and_totals_stay_frozen_when_same_clock_gets_another_sale": 0,
+        "test_close_replay_needs_current_read_but_not_current_close_permission_and_other_key_cannot_close_twice": 0,
+        "test_cost_metadata_uses_close_visibility_and_later_cost_update_does_not_rewrite_snapshot": 0,
+        "test_count_payload_cannot_inject_frozen_book_or_negative_waste_and_unknown_site_is_422_before_claim": 0,
+        "test_disabling_a_reason_after_approval_keeps_approved_history_closeable": 0,
+        "test_increase_requires_verified_known_lot_and_zero_net_adjustment_still_keeps_two_source_lines": 0,
+        "test_null_actual_is_incomplete_while_real_zero_can_be_submitted_and_closed": 0,
+        "test_rollback_after_snapshot_removes_both_ledger_groups_outbox_and_request_then_same_key_retries": 0,
+        "test_sale_replay_after_real_close_and_expired_preview_returns_old_sale_before_shift_guards": 0,
+        "test_submit_freezes_editing_and_only_a_reasoned_return_makes_it_draft_again": 0
+      },
+      "Tests\\Feature\\Core\\StockCounts\\HistoricalLotsTest": {
+        "test_exhausted_previous_shift_lot_is_excluded_from_the_next_count_and_cost_snapshot_but_unexpected_positive_stock_is_rejected": 0
+      },
+      "Tests\\Feature\\Core\\StockCounts\\InventoryImagesTest": {
+        "test_an_image_cannot_be_claimed_by_another_owner_site_purpose_or_second_document": 0,
+        "test_claim_is_transactional_and_same_source_can_be_retained_by_another_authorized_editor": 0,
+        "test_corrupt_binding_manifest_and_storage_paths_do_not_open_a_private_file": 0,
+        "test_failed_persistence_rolls_back_claim_audit_and_file": 0,
+        "test_invalid_bytes_dimensions_client_storage_metadata_and_key_conflicts_leave_no_file_or_claim": 0,
+        "test_linked_images_use_current_document_read_acl_instead_of_upload_ownership#181cd3559856946e": 0,
+        "test_linked_images_use_current_document_read_acl_instead_of_upload_ownership#1c5b45687bb3bab7": 0,
+        "test_linked_images_use_current_document_read_acl_instead_of_upload_ownership#697af18746360d7d": 0,
+        "test_private_upload_replays_once_and_each_api_and_web_route_enforces_its_own_purpose#4b4d182ac890981e": 0,
+        "test_private_upload_replays_once_and_each_api_and_web_route_enforces_its_own_purpose#8fca310dc5f1a510": 0,
+        "test_private_upload_replays_once_and_each_api_and_web_route_enforces_its_own_purpose#fcf15e4fd8a60b9c": 0,
+        "test_unlinked_image_requires_current_owner_create_permission_and_active_site": 0,
+        "test_upload_replay_after_binding_checks_read_permission_without_requiring_write_again": 0
+      },
+      "Tests\\Feature\\Core\\StockCounts\\NotificationsTest": {
+        "test_approved_result_stays_deliverable_after_posted_using_approved_version_and_never_writes_stock_or_marks_read": 0,
+        "test_closed_snapshot_result_is_deliverable_and_links_to_the_current_authorized_close_report": 0,
+        "test_current_acl_is_checked_at_dispatch_send_and_detail_and_late_assignees_receive_no_history": 0,
+        "test_producer_reloads_persisted_state_and_rejects_forged_model_attributes": 0,
+        "test_real_types_are_registered_and_producers_require_a_business_transaction": 0,
+        "test_returned_count_targets_only_the_sender_and_old_reminder_stops_after_resubmission": 0,
+        "test_rollback_removes_the_business_transition_and_outbox_together": 0,
+        "test_source_rejects_forged_scope_future_version_and_extra_fields_and_late_recovery_only_creates_history": 0,
+        "test_submitted_delivery_rechecks_the_exact_version_before_provider_io": 0,
+        "test_submitted_event_snapshots_only_assigned_approvers_and_repeated_producer_keeps_original_recipients": 0,
+        "test_submitted_reminder_is_resolved_before_dispatch_when_approval_has_already_completed": 0
+      },
+      "Tests\\Feature\\Core\\StockCounts\\SchemaTest": {
+        "test_adjustment_lines_are_nonzero_signed_and_positive_adjustments_require_verification": 0,
+        "test_attachment_binding_is_a_paired_allowlisted_private_source_reference": 0,
+        "test_close_snapshot_freezes_manifest_and_cost_status_without_exposing_cost_money": 0,
+        "test_count_derived_waste_and_adjustments_reference_one_count_with_matching_scope": 0,
+        "test_count_lines_enforce_reasons_positive_verification_balance_identity_and_exact_nonnegative_values": 0,
+        "test_frozen_count_allows_only_one_live_count_for_a_shift_and_keeps_cancelled_history": 0,
+        "test_generated_count_differences_distinguish_missing_actual_zero_and_new_waste": 0,
+        "test_mysql_metadata_keeps_all_ten_tables_uuid_ascii_bin_datetime6_exact_qty_and_restrict_references": 0,
+        "test_waste_and_condition_documents_preserve_mathematical_before_and_after_quantities": 0
+      },
+      "Tests\\Feature\\Core\\StockCounts\\StockMutationsTest": {
+        "test_ac31_previously_posted_waste_is_not_subtracted_again_when_counting_and_closing": 0,
+        "test_ac44_hold_and_release_keep_total_original_lot_fifo_and_only_sellable_stock_is_saleable": 0,
+        "test_both_commands_replay_after_closed_shift_and_revoked_write_right_with_current_read_permission": 0,
+        "test_client_cannot_supply_float_hidden_fields_duplicate_lots_unknown_sites_or_wrong_waste_reasons": 0,
+        "test_failure_after_stock_movement_rolls_back_both_legs_document_image_binding_and_claim_then_same_key_retries": 0,
+        "test_release_and_other_site_commands_require_the_exact_current_permission_and_assignment": 0,
+        "test_same_key_different_payload_conflicts_without_creating_another_document": 0,
+        "test_shortage_and_counting_roll_back_document_claim_audit_and_stock_for_both_commands": 0,
+        "test_source_resolver_rejects_missing_positive_condition_leg_even_for_a_valid_persisted_document": 0,
+        "test_waste_failure_after_ledger_rolls_back_every_write_and_retry_does_not_double_subtract": 0
+      },
+      "Tests\\Feature\\Core\\StockCounts\\TransferObservationsTest": {
+        "test_actual_only_legacy_input_and_a_phantom_positive_adjustment_are_rejected_atomically": 0,
+        "test_api_and_livewire_show_physical_exclusion_but_hide_transfer_source_ids_without_current_permission": 0,
+        "test_approval_fingerprint_covers_physical_inputs_and_the_close_rechecks_them": 0,
+        "test_changed_observation_source_or_frozen_exclusion_requires_a_new_count_instead_of_silent_recalculation": 0,
+        "test_draft_can_keep_incomplete_physical_count_but_submit_requires_raw_quantity_and_separation_confirmation": 0,
+        "test_observation_only_lot_is_in_the_count_at_book_zero_and_is_fully_excluded_from_recorded_stock": 0,
+        "test_physical_21_with_known_20_and_observed_1_closes_at_20_without_phantom_adjustment_and_freezes_the_observation": 0
+      },
+      "Tests\\Feature\\Core\\StockCounts\\ValidationBoundaryTest": {
+        "test_two_thousand_unicode_characters_persist_through_return_and_close_but_two_thousand_and_one_is_rejected_before_any_write": 0
+      },
+      "Tests\\Feature\\Core\\Transfers\\CommittedDatabaseResetTest": {
+        "test_a_real_command_commits_fixture_rows_without_an_outer_test_transaction": 0,
+        "test_the_next_test_has_no_prior_committed_documents_and_keeps_constraints_enabled": 0
+      },
+      "Tests\\Feature\\Core\\Transfers\\DownMigrationTest": {
+        "test_down_refuses_existing_transfer_history_before_any_ddl_or_deletion": 0,
+        "test_down_refuses_frozen_physical_observations_instead_of_silently_erasing_count_evidence": 0,
+        "test_empty_m07_down_up_preserves_existing_site_ledger_and_reinstates_its_original_scope": 0
+      },
+      "Tests\\Feature\\Core\\Transfers\\IndependentSitesTransferDisabledTest": {
+        "test_all_transfer_domain_actions_and_ledger_transit_events_are_blocked": 0,
+        "test_every_transfer_api_write_and_preview_endpoint_returns_410_and_writes_nothing": 0,
+        "test_historical_transfer_records_remain_readable_for_audit_and_reconciliation": 0,
+        "test_site_with_zero_stock_cannot_sell_from_another_sites_inventory_for_same_product": 0
+      },
+      "Tests\\Feature\\Core\\Transfers\\SchemaTest": {
+        "test_discrepancy_progress_links_and_transit_waste_enforce_exact_origin_and_shift": 0,
+        "test_m07_metadata_uses_decimal3_uuid_datetime6_and_restrict_keys": 0,
+        "test_one_weighing_has_distinct_sellable_hold_allocations_without_repeating_declared_quantity": 0,
+        "test_original_lines_and_receipts_cannot_cross_lot_product_destination_shift_period_or_business_reference": 0,
+        "test_physical_lot_is_count_site_scoped_and_confirmation_requires_a_valid_frozen_exclusion": 0,
+        "test_short_and_excess_use_typed_persisted_sources_and_inspection_needs_no_stock_event": 0,
+        "test_transfer_header_distinguishes_draft_dispatch_cancel_and_endpoint_shift_scope": 0,
+        "test_transit_has_no_fake_site_but_ledger_retains_responsible_shift_and_site_location_fk": 0
+      },
+      "Tests\\Feature\\Payments\\CashClose\\ApiTest": {
+        "test_actual_http_count_save_submit_return_and_stale_approval_keep_cutoff_frozen": 0,
+        "test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes#161fd60fe1ad154e": 0,
+        "test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes#66d7273daa707449": 0,
+        "test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes#a27ef74490980852": 0,
+        "test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes#b7dd8465c5aa1464": 0,
+        "test_http_count_adapter_rejects_untrusted_identity_money_and_versions_without_any_writes#e5a0cedac9710ed8": 0,
+        "test_no_count_is_materialized_by_get_and_unrelated_receiver_cannot_read_line_or_count": 0,
+        "test_receiver_only_http_partial_receipt_preserves_wallet_and_immutable_replay_and_hides_other_allocations": 0,
+        "test_recipient_only_remittance_partial_confirmation_uses_private_cash_token_and_no_cash_aggregate": 0
+      },
+      "Tests\\Feature\\Payments\\CashClose\\BoundaryCountWorkflowTest": {
+        "test_real_repeated_funding_and_remittance_allow_cumulative_totals_above_storage_bound": 0
+      },
+      "Tests\\Feature\\Payments\\CashClose\\BusinessAcceptanceTest": {
+        "test_cn17_sale_and_collection_replay_after_actual_paired_close_and_token_expiry_without_second_money_or_debt": 0,
+        "test_cn45_verified_nondelivery_then_real_counting_and_closed_guards_preserve_unpaid_obligation": 0,
+        "test_cn47_cn48_cn49_literal_cash_count_and_handover_do_not_subtract_change_or_allocation_twice": 0,
+        "test_cn63_partial_receipt_opens_only_actual_then_late_receipt_funds_once_and_preserves_original_count": 0
+      },
+      "Tests\\Feature\\Payments\\CashClose\\CountSafetyTest": {
+        "test_approved_unpaid_obligation_without_physical_intent_does_not_reduce_expected_or_block_counting": 0,
+        "test_cutoff_claim_and_approval_mutations_fail_strict_reader_without_writes#dc84a0b5ae8c6348": 0,
+        "test_cutoff_claim_and_approval_mutations_fail_strict_reader_without_writes#e4f1830937b3dab1": 0,
+        "test_cutoff_claim_and_approval_mutations_fail_strict_reader_without_writes#f16f3077a9b86713": 0,
+        "test_cutoff_claim_and_approval_mutations_fail_strict_reader_without_writes#fb4238728d6071f1": 0,
+        "test_nonzero_difference_cannot_submit_without_reason_and_later_correction_requires_return_to_draft": 0,
+        "test_prepared_collection_cannot_post_after_counting_or_change_any_cutoff_rows": 0,
+        "test_unknown_refund_blocks_begin_before_cutoff_with_total_rollback": 0
+      },
+      "Tests\\Feature\\Payments\\CashClose\\CountWorkflowTest": {
+        "test_cancel_returns_both_to_open_without_cash_counter_bump_and_new_begin_has_new_cutoff": 0,
+        "test_paired_count_and_close_preserve_financial_counters_and_expected_separate_from_actual": 0,
+        "test_real_variance_is_recorded_without_balancing_event_or_rewriting_expected": 0
+      },
+      "Tests\\Feature\\Payments\\CashClose\\CountingAccountMembershipTest": {
+        "test_native_customer_cannot_add_an_account_while_site_cutoff_is_frozen#0fbe3fb6f15e2a01": 0,
+        "test_native_customer_cannot_add_an_account_while_site_cutoff_is_frozen#ee698789cb957f40": 0
+      },
+      "Tests\\Feature\\Payments\\CashClose\\HandoverAtomicityTest": {
+        "test_actual_receipt_source_line_and_outbox_roll_back_together_then_same_key_retries_once#2ad8de614cf1cfc8": 0,
+        "test_actual_receipt_source_line_and_outbox_roll_back_together_then_same_key_retries_once#3d5886c425fb991f": 0,
+        "test_actual_receipt_source_line_and_outbox_roll_back_together_then_same_key_retries_once#5b8c8caf2b6b2f0b": 0,
+        "test_actual_receipt_source_line_and_outbox_roll_back_together_then_same_key_retries_once#8c29b949d427ac3d": 0
+      },
+      "Tests\\Feature\\Payments\\CashClose\\HandoverSourceProofTest": {
+        "test_corrupt_ancestor_cycle_is_rejected_before_recursive_origin_proof": 0,
+        "test_corrupt_original_receipt_claim_cannot_prove_an_unused_cash_source": 0,
+        "test_funding_historical_version_accounts_for_a_prior_applied_cash_correction": 0,
+        "test_funding_use_keeps_its_historical_result_after_a_later_cash_event": 0,
+        "test_manager_receipt_never_becomes_a_site_funding_source": 0,
+        "test_opening_use_has_full_original_claim_proof_and_source_is_consumed_once": 0,
+        "test_privileged_corruption_of_use_or_original_claim_is_detected_without_writes#0ef5cfa3ccc5effe": 0,
+        "test_privileged_corruption_of_use_or_original_claim_is_detected_without_writes#76c235402962683d": 0,
+        "test_privileged_corruption_of_use_or_original_claim_is_detected_without_writes#947241d97e9bc399": 0,
+        "test_privileged_corruption_of_use_or_original_claim_is_detected_without_writes#b64a83980767b69e": 0,
+        "test_privileged_corruption_of_use_or_original_claim_is_detected_without_writes#dff8dad975060109": 0,
+        "test_privileged_corruption_of_use_or_original_claim_is_detected_without_writes#e75d909f4ff77fbc": 0,
+        "test_target_scope_and_ancestor_self_cycle_are_rejected_before_funding": 0,
+        "test_unused_actual_receipt_proves_immutable_origin_and_reads_without_mutation": 0
+      },
+      "Tests\\Feature\\Payments\\CashClose\\HandoverWorkflowTest": {
+        "test_actual_partial_next_shift_receipts_only_create_actual_sources_and_replay_once": 0,
+        "test_retained_release_reserves_parent_and_rolls_up_actual_receipt_once": 0
+      },
+      "Tests\\Feature\\Payments\\CashClose\\MovementAtomicityTest": {
+        "test_failure_after_a_real_write_rolls_back_all_money_and_retries_the_same_key_once#2de2fce7f944daa8": 0,
+        "test_failure_after_a_real_write_rolls_back_all_money_and_retries_the_same_key_once#44496d3b17344691": 0,
+        "test_failure_after_a_real_write_rolls_back_all_money_and_retries_the_same_key_once#6a69687326482975": 0,
+        "test_failure_after_a_real_write_rolls_back_all_money_and_retries_the_same_key_once#908f6da04388ec02": 0,
+        "test_failure_after_a_real_write_rolls_back_all_money_and_retries_the_same_key_once#f24f755db425e5ad": 0
+      },
+      "Tests\\Feature\\Payments\\CashClose\\MovementWorkflowTest": {
+        "test_committed_reader_does_not_accept_historical_claim_tampering_or_arbitrary_pending_exemption": 0,
+        "test_only_exact_current_receiver_can_confirm_and_delegated_cancellation_uses_capability": 0,
+        "test_partial_receiver_confirmation_preserves_cash_until_actual_and_blocks_counting_while_uncertain": 0,
+        "test_refund_reservation_prevents_new_remittance_from_spending_the_same_money": 0,
+        "test_remittance_reservation_prevents_refund_from_spending_the_same_money": 0,
+        "test_verified_cancellation_by_giver_releases_without_cash_event_and_creator_result_remains_historical": 0
+      },
+      "Tests\\Feature\\Payments\\CashClose\\MultiSiteReadTest": {
+        "test_real_two_site_lists_paginate_together_preserve_party_privacy_and_keep_transaction_context": 2
+      },
+      "Tests\\Feature\\Payments\\CashClose\\NotificationsTest": {
+        "test_dispatch_rechecks_current_rights_and_does_not_expand_immutable_transition_recipients": 0,
+        "test_dispute_and_resolved_events_prove_typed_immutable_documents_and_emit_generic_no_money_messages": 0,
+        "test_failure_after_real_outbox_insert_rolls_back_receipt_source_claim_projection_and_notification_together": 0,
+        "test_real_sent_and_received_outbox_events_have_immutable_identity_and_current_scoped_access": 0
+      },
+      "Tests\\Feature\\Payments\\CashClose\\PairedCloseAtomicityTest": {
+        "test_real_stock_cash_snapshot_and_outbox_writes_roll_back_together#2df498c5ee4d19c1": 0,
+        "test_real_stock_cash_snapshot_and_outbox_writes_roll_back_together#5207ebb242ab7f86": 0,
+        "test_real_stock_cash_snapshot_and_outbox_writes_roll_back_together#a8be8c6bef6adc35": 0
+      },
+      "Tests\\Feature\\Payments\\CashClose\\QueryTest": {
+        "test_mixed_receipt_and_responsibility_history_pages_are_bounded_complete_and_keep_real_money_separate": 0
+      },
+      "Tests\\Feature\\Payments\\CashClose\\ReconciliationTest": {
+        "test_count_and_custody_without_an_eligible_source_are_reconciled_read_only#4219a783e5979682": 0,
+        "test_count_and_custody_without_an_eligible_source_are_reconciled_read_only#4b806705699d838e": 0,
+        "test_count_and_custody_without_an_eligible_source_are_reconciled_read_only#b6661b823024511d": 0
+      },
+      "Tests\\Feature\\Payments\\CashClose\\SchemaTest": {
+        "test_actual_remittance_event_requires_exact_typed_source_amount_and_recipient_actor": 0,
+        "test_cancellation_requires_explicit_nondelivery_and_has_no_cash_event": 0,
+        "test_clean_native_schema_accepts_a_paired_count_without_generated_fk_targets": 0,
+        "test_count_and_handover_require_the_exact_stock_cash_site_scope": 0,
+        "test_count_cutoff_and_posted_count_cannot_be_rewritten_through_models": 0,
+        "test_count_inputs_and_variance_approval_cannot_be_null_bypassed": 0,
+        "test_downgrade_refuses_draft_history_before_any_ddl": 0,
+        "test_handover_projection_equation_and_status_cannot_forge_full_acceptance": 0,
+        "test_manager_receipt_is_actual_custody_without_an_eligible_site_source": 0,
+        "test_movement_pending_cannot_contain_actual_cash_or_null_bypass_partial_confirmation": 0,
+        "test_one_live_cash_count_per_session_allows_a_new_count_only_after_cancellation": 0,
+        "test_only_actual_next_shift_receipt_can_form_a_typed_source_with_exact_money_parties_and_claim": 0,
+        "test_posted_count_requires_approved_facts_close_claim_and_the_matching_stock_snapshot": 0,
+        "test_receipt_and_responsibility_documents_and_terminal_movement_are_immutable": 0,
+        "test_retained_child_parent_must_be_root_retained_in_the_same_handover": 0,
+        "test_same_keeper_requires_explicit_recount_and_no_zero_receipt_or_receiver_impersonation": 0,
+        "test_sent_handover_identity_and_line_amount_are_immutable": 0
+      },
+      "Tests\\Feature\\Payments\\CashClose\\SchemaUpgradeTest": {
+        "test_empty_m11_down_restores_old_checks_and_preserves_existing_money_history": 2,
+        "test_legacy_closed_cash_session_is_not_given_a_fabricated_count_or_receipt_on_upgrade": 2,
+        "test_partial_first_create_failure_is_visible_and_is_not_mislabelled_as_backup_restore": 2,
+        "test_populated_m10_upgrade_preserves_all_old_columns_and_never_backfills_cash_decisions": 0
+      },
+      "Tests\\Feature\\Payments\\Cash\\AtomicityTest": {
+        "test_late_failure_rolls_back_use_event_projection_audit_and_request_then_retry_posts_once#4b3bcaca7b370afc": 0,
+        "test_late_failure_rolls_back_use_event_projection_audit_and_request_then_retry_posts_once#91ed62952d1d2079": 0,
+        "test_late_failure_rolls_back_use_event_projection_audit_and_request_then_retry_posts_once#ce19158a10226f2c": 0,
+        "test_late_failure_rolls_back_use_event_projection_audit_and_request_then_retry_posts_once#d708572c8c7898e2": 0
+      },
+      "Tests\\Feature\\Payments\\Cash\\CommandsTest": {
+        "test_cash_queries_require_current_point_permission_and_return_exact_strings": 0,
+        "test_confirm_source_replay_is_immutable_and_a_different_key_cannot_reuse_its_stable_code": 0,
+        "test_default_disabled_runtime_and_stale_session_version_cannot_consume_a_source": 0,
+        "test_explicit_zero_opening_records_a_tied_count_source_use_and_one_zero_event_without_stock_or_debt": 0,
+        "test_funding_has_one_event_one_use_and_replay_ignores_new_operational_state_but_checks_current_acl": 0,
+        "test_funding_overflow_rolls_back_source_use_event_and_request_without_rounding_a_large_balance": 0,
+        "test_manager_source_is_a_positive_actual_receipt_confirmed_by_the_receiver_and_can_remain_unused": 0,
+        "test_many_opening_sources_create_one_aggregate_event_and_header_is_not_added_twice": 0,
+        "test_opening_requires_an_explicit_count_and_exact_complete_confirmed_sources": 0,
+        "test_opening_result_replays_after_counting_begins_without_creating_another_zero_source": 0,
+        "test_revoking_only_cash_view_keeps_write_permission_but_blocks_new_claims_replay_and_root_result_lookup": 0,
+        "test_writer_requires_outer_transaction_and_rejects_unregistered_source_or_wrong_amount": 0,
+        "test_zero_count_cannot_reuse_a_completed_old_shift_opening_claim_as_its_creation_proof": 0
+      },
+      "Tests\\Feature\\Payments\\Cash\\ReconciliationTest": {
+        "test_cash_cli_reads_one_snapshot_and_reports_no_changes_with_confirmed_unused_source": 0,
+        "test_committed_posting_use_is_an_error_even_when_current_projection_matches_existing_events": 0,
+        "test_cross_table_invariants_are_checked_independently_of_a_valid_fk#15d0ea9642e13739": 0,
+        "test_cross_table_invariants_are_checked_independently_of_a_valid_fk#57f9d95a640abb94": 0,
+        "test_cross_table_invariants_are_checked_independently_of_a_valid_fk#8fdb435067a0e766": 0,
+        "test_equal_and_opposite_use_corruption_is_detected_despite_identical_event_and_projection_totals": 0
+      },
+      "Tests\\Feature\\Payments\\Checkout\\ApiTest": {
+        "test_cn57_checkout_rejects_missing_customer_or_client_receipt_sources_without_any_write#4d407e600834d82e": 2,
+        "test_cn57_checkout_rejects_missing_customer_or_client_receipt_sources_without_any_write#69e158b4eb3442fc": 2,
+        "test_cn57_checkout_rejects_missing_customer_or_client_receipt_sources_without_any_write#dacf84596eda81e7": 2,
+        "test_cn57_collection_rejects_missing_customer_or_client_sale_link_without_any_write#2f218f641d9bbf79": 2,
+        "test_cn57_collection_rejects_missing_customer_or_client_sale_link_without_any_write#93b7ee32a0bd3ada": 2,
+        "test_cn57_uninitialized_wholesale_account_returns_http_409_without_sale_stock_or_money_writes": 2,
+        "test_existing_sales_api_posts_partial_payment_with_the_original_two_lot_fifo": 2,
+        "test_inactive_wholesale_customer_can_pay_old_debt_but_cannot_preview_a_new_sale": 0,
+        "test_no_collection_returns_no_token_and_post_without_token_records_no_zero_money#393cb27126b4b4e2": 0,
+        "test_no_collection_returns_no_token_and_post_without_token_records_no_zero_money#bed37747e683d029": 0,
+        "test_original_partial_checkout_paid_credit_and_status_stay_frozen_after_aggregate_debt_is_fully_collected": 2,
+        "test_receipt_get_list_filters_and_scope_are_read_only_with_bounded_pagination": 0,
+        "test_receipt_profile_and_source_sale_links_follow_separate_current_permissions": 0,
+        "test_revoking_payment_read_blocks_get_preview_replay_and_lookup_even_when_write_remains": 0,
+        "test_staff_without_cash_view_can_checkout_and_collect_but_never_receives_cash_aggregates": 0,
+        "test_standalone_collection_reuses_header_or_body_key_and_rejects_changed_payload_without_collecting_twice": 0,
+        "test_standalone_partial_collection_changes_no_sale_revenue_quantity_stock_or_checkout_snapshot": 2,
+        "test_zero_payment_still_posts_a_known_unpaid_snapshot_and_credit_without_a_zero_receipt_or_cash_event": 2
+      },
+      "Tests\\Feature\\Payments\\Checkout\\BusinessOraclesTest": {
+        "test_cn08_cn09_repeated_standalone_payments_return_excess_and_leave_sales_and_stock_unchanged": 0,
+        "test_cn14_revenue_and_receipt_components_have_independent_literal_totals": 0,
+        "test_cn15_one_am_collection_uses_the_open_shift_period_instead_of_calendar_date": 0,
+        "test_cn17_checkout_replays_the_exact_original_result_after_closure_expiry_and_runtime_disable": 0,
+        "test_cn21_late_cost_revision_preserves_original_sale_receipts_debt_and_cash": 0,
+        "test_cn27_exact_preview_rejects_changed_debt_and_requires_confirmation_of_four_hundred_thousand_change": 0
+      },
+      "Tests\\Feature\\Payments\\Checkout\\CommandsTest": {
+        "test_checkout_posts_exact_split_once_with_original_fifo_and_one_snapshot#6a3d536fd5597f56": 0,
+        "test_checkout_posts_exact_split_once_with_original_fifo_and_one_snapshot#77ee3bbf2ada607a": 0,
+        "test_checkout_posts_exact_split_once_with_original_fifo_and_one_snapshot#7bc85249c9516c9e": 0,
+        "test_checkout_posts_exact_split_once_with_original_fifo_and_one_snapshot#7de043c7027a124e": 0,
+        "test_checkout_posts_exact_split_once_with_original_fifo_and_one_snapshot#917e069374e51153": 0,
+        "test_committed_collection_replays_after_token_expiry_closed_readiness_and_runtime_disabled": 0,
+        "test_fault_after_real_write_rolls_back_all_tables_and_retry_replay_posts_one_complete_graph#1b2ef33f9210bf60": 0,
+        "test_fault_after_real_write_rolls_back_all_tables_and_retry_replay_posts_one_complete_graph#1c1258e857587ed2": 0,
+        "test_fault_after_real_write_rolls_back_all_tables_and_retry_replay_posts_one_complete_graph#200a25da56e34801": 0,
+        "test_fault_after_real_write_rolls_back_all_tables_and_retry_replay_posts_one_complete_graph#78e5066096c142b5": 0,
+        "test_fault_after_real_write_rolls_back_all_tables_and_retry_replay_posts_one_complete_graph#7e895ec307659313": 0,
+        "test_fault_after_real_write_rolls_back_all_tables_and_retry_replay_posts_one_complete_graph#829012d0cff2c547": 0,
+        "test_fault_after_real_write_rolls_back_all_tables_and_retry_replay_posts_one_complete_graph#9f00e43c4e4fdff6": 0,
+        "test_fault_after_real_write_rolls_back_all_tables_and_retry_replay_posts_one_complete_graph#ad1d47417097583a": 0,
+        "test_fault_after_real_write_rolls_back_all_tables_and_retry_replay_posts_one_complete_graph#ce632682c0463725": 0,
+        "test_fault_after_real_write_rolls_back_all_tables_and_retry_replay_posts_one_complete_graph#eafe113fdd9dfc88": 0,
+        "test_fault_after_real_write_rolls_back_all_tables_and_retry_replay_posts_one_complete_graph#f35896276975d6b7": 0,
+        "test_fault_after_real_write_rolls_back_all_tables_and_retry_replay_posts_one_complete_graph#f88934a1c160de2c": 0,
+        "test_fault_after_real_write_rolls_back_all_tables_and_retry_replay_posts_one_complete_graph#f957a3bebc1f02f3": 0,
+        "test_genuine_debt_overflow_fails_before_any_source_or_ledger_write": 0,
+        "test_maximum_debt_does_not_reject_a_fully_paid_new_sale_due_to_unused_intermediate_sum": 0,
+        "test_no_collection_has_no_token_and_post_leaves_every_table_identical#98f738371a5e8d98": 0,
+        "test_no_collection_has_no_token_and_post_leaves_every_table_identical#dd70b62461b04e42": 0,
+        "test_standalone_collection_reduces_aggregate_debt_without_rewriting_partial_sale_or_stock": 0,
+        "test_wholesale_requires_ready_account_even_when_customer_tenders_the_full_sale_price": 0,
+        "test_zero_price_sale_still_has_snapshot_without_zero_components#a00b6e25de298b76": 0,
+        "test_zero_price_sale_still_has_snapshot_without_zero_components#c0a8f7bdcc9cd083": 0,
+        "test_zero_price_sale_still_has_snapshot_without_zero_components#e9d5af81e5bb0774": 0
+      },
+      "Tests\\Feature\\Payments\\Checkout\\QueryTest": {
+        "test_direct_receipt_reads_are_pure_and_do_not_initialize_any_missing_customer_account": 0,
+        "test_foreign_receipt_scope_is_authorized_before_fetching_money_components_or_snapshot": 0,
+        "test_history_read_does_not_require_current_operational_enable_or_active_site": 0
+      },
+      "Tests\\Feature\\Payments\\Checkout\\SchemaTest": {
+        "test_anonymous_retail_still_has_nonnullable_sale_site_shift_period_kind_and_session_fks": 0,
+        "test_collection_entry_requires_a_negative_delta_and_exact_receipt_account_and_source": 0,
+        "test_empty_m09_down_up_preserves_existing_m08_money_history_and_constraints": 0,
+        "test_finalized_models_and_components_cannot_be_mutated_or_deleted": 0,
+        "test_kind_account_customer_and_sale_links_reject_cross_scope_or_missing_required_members": 0,
+        "test_models_finalize_once_inside_a_transaction_without_mutating_receipt_or_snapshot_basis": 0,
+        "test_new_typed_legs_require_their_actual_parent_and_preserve_global_source_leg_uniqueness": 0,
+        "test_receipt_and_immutable_components_support_one_cash_event_in_the_immediate_fk_cycle": 0,
+        "test_receipt_history_blocks_downgrade_before_any_schema_statement": 0,
+        "test_reciprocal_backreferences_cannot_point_to_another_sources_event_or_entry": 0,
+        "test_retail_cannot_add_debt_component_or_fabricate_a_wholesale_context": 0,
+        "test_snapshot_amounts_and_version_counters_reject_inconsistent_credit_and_cash_legs": 0,
+        "test_snapshot_receipt_scope_cannot_be_bypassed_by_an_anonymous_retail_customer": 0,
+        "test_unpaid_sale_can_link_its_positive_credit_without_a_receipt_or_customer_cash_event": 0,
+        "test_zero_receipt_zero_component_and_zero_customer_cash_event_are_not_permitted": 0,
+        "test_zero_total_snapshot_still_blocks_downgrade_before_any_ddl": 0
+      },
+      "Tests\\Feature\\Payments\\Checkout\\SchemaUpgradeTest": {
+        "test_m08_money_and_core_history_survive_m09_without_synthetic_receipts_debt_or_backfill": 2,
+        "test_partial_m09_ddl_keeps_old_rows_and_does_not_record_or_blindly_retry_the_migration": 2
+      },
+      "Tests\\Feature\\Payments\\Checkout\\SiteIsolationTest": {
+        "test_cn10_checkout_returns_surplus_at_second_site_without_collecting_debt_at_first_site": 0
+      },
+      "Tests\\Feature\\Payments\\Checkout\\SourceIntegrityTest": {
+        "test_a_valid_hex_fingerprint_from_another_preview_does_not_prove_the_checkout": 0,
+        "test_committed_receipt_requires_its_original_completed_command#3f4a2614e20f9936": 0,
+        "test_committed_receipt_requires_its_original_completed_command#4b6d097c5040687c": 0,
+        "test_committed_receipt_requires_its_original_completed_command#92c348d51bcbb681": 0,
+        "test_direct_replay_does_not_return_a_result_that_disagrees_with_its_persisted_source#1614d782be10bec5": 0,
+        "test_direct_replay_does_not_return_a_result_that_disagrees_with_its_persisted_source#2c9ce2303fc6e3e6": 0,
+        "test_direct_replay_does_not_return_a_result_that_disagrees_with_its_persisted_source#322da2a319ba1d21": 0,
+        "test_direct_replay_does_not_return_a_result_that_disagrees_with_its_persisted_source#3d10e87732347657": 0,
+        "test_direct_replay_does_not_return_a_result_that_disagrees_with_its_persisted_source#973288119d72a954": 0,
+        "test_direct_replay_does_not_return_a_result_that_disagrees_with_its_persisted_source#c3365b6a3c996669": 0,
+        "test_direct_sale_replay_requires_the_result_to_belong_to_the_same_command": 0,
+        "test_internal_typed_writer_cannot_reuse_a_finalized_business_source#03f6f63f144037a3": 0,
+        "test_internal_typed_writer_cannot_reuse_a_finalized_business_source#3702f5c38eb5ca55": 0,
+        "test_internal_typed_writer_cannot_reuse_a_finalized_business_source#b2260ae18772bfd2": 0,
+        "test_nullable_retail_customer_cannot_drop_the_original_sale_customer#3ec96c2340c8bc77": 0,
+        "test_nullable_retail_customer_cannot_drop_the_original_sale_customer#6613f76fbe03bb89": 0,
+        "test_zero_delta_checkout_does_not_increment_exhausted_cash_or_account_counters": 0
+      },
+      "Tests\\Feature\\Payments\\Corrections\\AcceptanceTest": {
+        "test_cn59_pending_revision_keeps_original_partial_checkout_and_latest_approved_state_after_debt_is_collected": 0
+      },
+      "Tests\\Feature\\Payments\\Corrections\\ApiTest": {
+        "test_amount_preview_create_approval_and_original_create_replay_use_separate_immutable_results": 0,
+        "test_cn32_customer_correction_creates_unpaid_obligation_without_a_payout": 0,
+        "test_cn33_checkout_cannot_change_customer_in_preview_or_write": 0,
+        "test_reject_is_idempotent_without_changing_effective_receipt_or_ledger": 0,
+        "test_strict_route_adapter_and_evidence_policy_reject_invalid_payload_without_any_write#009f19610faffe2c": 0,
+        "test_strict_route_adapter_and_evidence_policy_reject_invalid_payload_without_any_write#5b75ff12fb0d4992": 0,
+        "test_strict_route_adapter_and_evidence_policy_reject_invalid_payload_without_any_write#7b6033fc852a5303": 0,
+        "test_strict_route_adapter_and_evidence_policy_reject_invalid_payload_without_any_write#7c760189e2991a29": 0,
+        "test_strict_route_adapter_and_evidence_policy_reject_invalid_payload_without_any_write#8624d63218d67928": 0,
+        "test_strict_route_adapter_and_evidence_policy_reject_invalid_payload_without_any_write#a7901809761d2897": 0
+      },
+      "Tests\\Feature\\Payments\\Corrections\\AtomicityTest": {
+        "test_fault_after_each_real_write_rolls_back_every_table_then_retry_and_replay_post_exactly_once#14eb517564d039a2": 0,
+        "test_fault_after_each_real_write_rolls_back_every_table_then_retry_and_replay_post_exactly_once#1b06aa827ba6e297": 0,
+        "test_fault_after_each_real_write_rolls_back_every_table_then_retry_and_replay_post_exactly_once#33aebf64792e57cb": 0,
+        "test_fault_after_each_real_write_rolls_back_every_table_then_retry_and_replay_post_exactly_once#40e0460c67ce3dff": 0,
+        "test_fault_after_each_real_write_rolls_back_every_table_then_retry_and_replay_post_exactly_once#4522d3166d7b6250": 0,
+        "test_fault_after_each_real_write_rolls_back_every_table_then_retry_and_replay_post_exactly_once#4b36a01d76a3dcb5": 0,
+        "test_fault_after_each_real_write_rolls_back_every_table_then_retry_and_replay_post_exactly_once#60e5dbafa3d26ee4": 0,
+        "test_fault_after_each_real_write_rolls_back_every_table_then_retry_and_replay_post_exactly_once#626127b861fc4c22": 0,
+        "test_fault_after_each_real_write_rolls_back_every_table_then_retry_and_replay_post_exactly_once#6b6d55d7dcf3c428": 0,
+        "test_fault_after_each_real_write_rolls_back_every_table_then_retry_and_replay_post_exactly_once#7788835eb1c76032": 0,
+        "test_fault_after_each_real_write_rolls_back_every_table_then_retry_and_replay_post_exactly_once#7e10d2a518ef2df6": 0,
+        "test_fault_after_each_real_write_rolls_back_every_table_then_retry_and_replay_post_exactly_once#8064854862ba609d": 0,
+        "test_fault_after_each_real_write_rolls_back_every_table_then_retry_and_replay_post_exactly_once#853a72e26de44953": 0,
+        "test_fault_after_each_real_write_rolls_back_every_table_then_retry_and_replay_post_exactly_once#8947c8ea408e4628": 0,
+        "test_fault_after_each_real_write_rolls_back_every_table_then_retry_and_replay_post_exactly_once#928e2a0e935f1593": 0,
+        "test_fault_after_each_real_write_rolls_back_every_table_then_retry_and_replay_post_exactly_once#a13419aa184a1dfa": 0,
+        "test_fault_after_each_real_write_rolls_back_every_table_then_retry_and_replay_post_exactly_once#af6a87991297cda7": 0,
+        "test_fault_after_each_real_write_rolls_back_every_table_then_retry_and_replay_post_exactly_once#b08eecf48018fa0a": 0,
+        "test_fault_after_each_real_write_rolls_back_every_table_then_retry_and_replay_post_exactly_once#b3fb9ea893202da8": 0,
+        "test_fault_after_each_real_write_rolls_back_every_table_then_retry_and_replay_post_exactly_once#e77ea77528a71fd2": 0,
+        "test_fault_after_each_real_write_rolls_back_every_table_then_retry_and_replay_post_exactly_once#eb5e9dbac22f2d2a": 0,
+        "test_fault_after_each_real_write_rolls_back_every_table_then_retry_and_replay_post_exactly_once#ee51402d7fdec9b5": 0
+      },
+      "Tests\\Feature\\Payments\\Corrections\\DecisionTest": {
+        "test_account_changes_after_approval_preview_require_explicit_new_review_before_recalculation": 0,
+        "test_anonymous_retail_excess_has_a_named_refund_obligation_without_creating_customer_debt_or_payout": 0,
+        "test_approval_of_a_request_from_an_old_shift_posts_debt_in_the_new_shift_without_rewriting_either_cash_projection": 0,
+        "test_checkout_amount_correction_preserves_sale_stock_and_original_checkout_snapshot": 0,
+        "test_checkout_cannot_reverse_debt_that_has_already_been_collected_or_attach_unverified_evidence_ids": 0,
+        "test_only_one_pending_request_can_extend_a_source_revision_and_another_stale_request_can_be_rejected": 0
+      },
+      "Tests\\Feature\\Payments\\Corrections\\NotificationsTest": {
+        "test_completed_request_history_survives_later_source_revisions_while_stale_requests_stop_reminding": 0,
+        "test_financial_notification_sources_always_register_without_database_queries": 0,
+        "test_producer_refuses_execution_outside_a_transaction": 0,
+        "test_real_outbox_insert_rolls_back_with_its_physical_workflow_and_retry_creates_one_event": 0,
+        "test_requested_snapshots_only_current_approvers_and_dedup_does_not_add_later_recipients": 0,
+        "test_result_requires_the_exact_decision_claim_owner_operation_and_document#59ee257f5fce8e01": 0,
+        "test_result_requires_the_exact_decision_claim_owner_operation_and_document#fe9317d1858f9973": 0,
+        "test_results_notify_requester_and_approvers_but_require_current_read_scope#b77d6be575cef311": 0,
+        "test_results_notify_requester_and_approvers_but_require_current_read_scope#d5782346803d9d2a": 0,
+        "test_source_claim_identity_and_exact_reference_are_required_after_commit#08611f01e8118ce1": 0,
+        "test_source_claim_identity_and_exact_reference_are_required_after_commit#a976033e49b7bdce": 0,
+        "test_source_claim_identity_and_exact_reference_are_required_after_commit#c0bf1405c04d9d3c": 0,
+        "test_source_claim_identity_and_exact_reference_are_required_after_commit#edee9389dc5ca9d0": 0,
+        "test_source_claim_identity_and_exact_reference_are_required_after_commit#f99df0822ba1ef10": 0,
+        "test_wrong_site_extra_fields_and_noninteger_transition_versions_cannot_resolve": 0
+      },
+      "Tests\\Feature\\Payments\\Corrections\\QueryTest": {
+        "test_customer_account_receipt_history_filters_current_segments_instead_of_assigning_full_receipt_to_the_header": 0,
+        "test_foreign_scope_checks_only_identity_before_reading_correction_or_receipt_money": 0,
+        "test_history_and_original_receipt_composition_survive_runtime_off_inactive_site_and_current_acl_revocation": 0,
+        "test_listing_is_bounded_strict_and_never_filters_by_an_unproven_customer_header": 0,
+        "test_partial_attribution_is_multiple_and_all_nested_customer_sale_cash_references_are_redacted": 0,
+        "test_query_rejects_corrupt_persisted_source_instead_of_displaying_unverified_money": 0,
+        "test_reading_an_uncorrected_receipt_is_pure_and_does_not_materialize_a_root": 0
+      },
+      "Tests\\Feature\\Payments\\Corrections\\ReviewRegressionTest": {
+        "test_current_scope_revoked_after_initial_acl_read_prevents_every_workflow_write#02dd457cb16971c6": 0,
+        "test_current_scope_revoked_after_initial_acl_read_prevents_every_workflow_write#a01be03eb99ebb3a": 0,
+        "test_current_scope_revoked_after_initial_acl_read_prevents_every_workflow_write#fe0fee8110af280a": 0,
+        "test_historical_claim_result_must_agree_with_its_original_workflow_operation#11da0ca5639b90ba": 0,
+        "test_historical_claim_result_must_agree_with_its_original_workflow_operation#6d6a7b49d1d7ae2d": 0,
+        "test_historical_claim_result_must_agree_with_its_original_workflow_operation#d7f47aa85aa8e52b": 0,
+        "test_named_retail_preview_requires_customer_read_scope_or_redacts_every_customer_reference#16aa83a1458fdf02": 0,
+        "test_named_retail_preview_requires_customer_read_scope_or_redacts_every_customer_reference#5ee67f99d7847c4b": 0
+      },
+      "Tests\\Feature\\Payments\\Corrections\\SchemaTest": {
+        "test_clean_schema_supports_regular_self_anchor_refund_entry_cycles_and_posted_only_tip": 2,
+        "test_closed_source_projection_can_be_omitted_but_zero_delta_must_never_bump_cash": 0,
+        "test_effects_require_nonzero_net_arithmetic_and_real_account_scope_and_counter_capacity": 0,
+        "test_empty_b15_down_up_preserves_all_existing_m09_rows_and_restores_checks_without_residual_indexes": 6,
+        "test_finalized_new_models_and_typed_entry_cannot_be_mutated_or_deleted": 0,
+        "test_later_full_revision_can_preserve_an_existing_refund_source_without_duplicate_obligation": 0,
+        "test_lazy_root_alone_blocks_downgrade_before_any_ddl": 0,
+        "test_lineage_requires_real_origin_parent_revision_and_current_correction_scope": 0,
+        "test_model_staging_can_attach_the_real_entry_and_finalize_a_segment_but_never_rewrite_them": 0,
+        "test_models_require_outer_transaction_preserve_request_and_finalize_only_once": 0,
+        "test_pending_rejected_and_posted_history_cannot_be_silently_downgraded": 0,
+        "test_pending_request_cannot_have_financial_effects_or_bypass_source_customer_sale_scope": 0,
+        "test_posted_marker_is_impossible_before_header_finalization_and_unique_for_each_source_revision": 0,
+        "test_posting_source_requires_complete_manifests_money_equations_and_exact_cash_projection": 0,
+        "test_refund_beneficiary_cannot_use_nullable_customer_escape_and_obligation_is_not_a_payout": 6,
+        "test_root_and_anchor_use_stable_ids_and_reject_wrong_receipt_site_or_origin": 0,
+        "test_typed_correction_entry_rejects_null_links_wrong_leg_reversal_and_cross_account": 0
+      },
+      "Tests\\Feature\\Payments\\Corrections\\SchemaUpgradeTest": {
+        "test_partial_b15_ddl_preserves_m09_history_and_cannot_be_recorded_or_blindly_retried": 2,
+        "test_populated_m09_upgrade_preserves_every_original_column_and_creates_no_synthetic_correction_or_refund": 2
+      },
+      "Tests\\Feature\\Payments\\Corrections\\SourceIntegrityTest": {
+        "test_cash_and_debt_projection_drift_are_detected_independently_of_valid_immutable_source": 0,
+        "test_partial_customer_then_amount_keeps_other_attribution_and_historical_refund_source": 0,
+        "test_reconciliation_checks_virtual_and_materialized_roots_without_writing_any_rows": 0,
+        "test_structurally_valid_source_tampering_is_detected_by_all_three_readonly_reconcilers#26d7cbae0d0bafa4": 0,
+        "test_structurally_valid_source_tampering_is_detected_by_all_three_readonly_reconcilers#413c722a688ccb36": 0,
+        "test_structurally_valid_source_tampering_is_detected_by_all_three_readonly_reconcilers#429dff942c664240": 0,
+        "test_structurally_valid_source_tampering_is_detected_by_all_three_readonly_reconcilers#5102c977595f0e1f": 0,
+        "test_structurally_valid_source_tampering_is_detected_by_all_three_readonly_reconcilers#980fc37eea89395d": 0,
+        "test_structurally_valid_source_tampering_is_detected_by_all_three_readonly_reconcilers#bc4504b1f9db65a5": 0,
+        "test_structurally_valid_source_tampering_is_detected_by_all_three_readonly_reconcilers#e771442a6bdebd70": 0,
+        "test_zero_repeated_zero_then_positive_uses_verified_ancestor_with_native_foreign_keys_on": 0
+      },
+      "Tests\\Feature\\Payments\\Corrections\\WorkflowTest": {
+        "test_customer_correction_uses_literal_cn31_cn32_balances_and_never_creates_a_cash_payout#9800245d827a36d3": 0,
+        "test_customer_correction_uses_literal_cn31_cn32_balances_and_never_creates_a_cash_payout#e450d9790348afec": 0,
+        "test_customer_correction_uses_literal_cn31_cn32_balances_and_never_creates_a_cash_payout#f76aa2280f0e53af": 0,
+        "test_open_amount_approval_posts_only_the_net_debt_and_one_cash_projection_delta": 0,
+        "test_request_and_rejection_are_workflow_only_and_create_replay_keeps_its_original_pending_result": 0
+      },
+      "Tests\\Feature\\Payments\\Cutover\\ApiTest": {
+        "test_cutover_read_permissions_site_isolation_and_profile_revocation_never_expose_private_account_facts": 0,
+        "test_freeze_candidate_uses_latest_business_period_when_close_timestamps_tie": 0,
+        "test_public_http_prepare_freeze_opening_zero_and_positive_activate_then_cash_open_consumes_actual_source_once": 0,
+        "test_public_zero_opening_has_new_zero_evidence_and_cash_sidecar_requires_current_cash_view": 0,
+        "test_route_owned_batch_strict_fields_and_stale_snapshot_or_versions_fail_without_writes": 0
+      },
+      "Tests\\Feature\\Payments\\Cutover\\AtomicityTest": {
+        "test_fault_after_both_metadata_writes_rolls_back_entire_transition_and_retry_uses_same_key#677484954fd67253": 0,
+        "test_fault_after_both_metadata_writes_rolls_back_entire_transition_and_retry_uses_same_key#80a79c9166cc6967": 0,
+        "test_fault_after_both_metadata_writes_rolls_back_entire_transition_and_retry_uses_same_key#c28a6d6af8344c28": 0
+      },
+      "Tests\\Feature\\Payments\\Cutover\\SourceIntegrityTest": {
+        "test_activation_requires_active_later_unused_period_and_does_not_initialize_unknown_customers": 0,
+        "test_freeze_proves_snapshot_children_and_completed_close_claim#008d7940af7dc9e3": 0,
+        "test_freeze_proves_snapshot_children_and_completed_close_claim#2301e6472dcd43ac": 0,
+        "test_freeze_proves_snapshot_children_and_completed_close_claim#29c11f6616294a45": 0,
+        "test_freeze_proves_snapshot_children_and_completed_close_claim#2c96567dfd69f5ae": 0,
+        "test_freeze_rejects_open_legacy_without_claim_or_setting_transition": 0,
+        "test_historical_prepare_and_freeze_claim_payloads_are_proven_after_activation": 0,
+        "test_latest_period_witness_rejects_an_older_close_even_when_every_timestamp_is_identical": 0
+      },
+      "Tests\\Feature\\Payments\\Cutover\\WorkflowTest": {
+        "test_actual_prepare_stock_close_freeze_explicit_opening_activate_and_public_cash_open": 0
+      },
+      "Tests\\Feature\\Payments\\Opening\\CustomerFinancialProvenanceTest": {
+        "test_active_metadata_with_unreleased_runtime_does_not_create_ready_zero": 0,
+        "test_active_native_create_observes_epoch_and_atomically_initializes_zero_without_opening_entry": 0,
+        "test_cn26_stock_only_sales_before_and_after_proposed_cutoff_stay_unknown_without_debt_backfill": 0,
+        "test_frozen_create_requires_explicit_opening_even_for_zero": 0,
+        "test_full_shift_mode_blocks_frozen_then_selects_cash_only_for_released_active_epoch": 0,
+        "test_global_create_and_unobserved_other_site_never_inherit_active_zero": 0,
+        "test_native_creation_fault_rolls_back_customer_proof_account_and_request_together": 0,
+        "test_preparing_create_does_not_become_ready_after_activation_or_customer_update": 0
+      },
+      "Tests\\Feature\\Payments\\Opening\\FinanceSurfacesTest": {
+        "test_cash_api_funding_and_result_lookup_never_double_add_opening_amount": 0,
+        "test_cn19_cn29_api_zero_opening_lookup_replay_and_current_scope_revocation": 0,
+        "test_full_api_unknown_get_and_missing_account_context_are_read_only_and_scoped": 0,
+        "test_full_public_shift_open_respects_freeze_and_requires_explicit_cash_opening_after_activation": 0
+      },
+      "Tests\\Feature\\Payments\\Opening\\OpeningReceivablesTest": {
+        "test_adjustments_are_signed_persisted_sources_cap_reductions_and_do_not_move_cash": 0,
+        "test_cn19_cn28_legacy_opening_including_zero_is_exactly_one_document_entry_and_ready_account#1bc0ab9e488e4e85": 0,
+        "test_cn19_cn28_legacy_opening_including_zero_is_exactly_one_document_entry_and_ready_account#a667e19d1964144f": 0,
+        "test_cn29_new_key_even_new_code_cannot_initialize_again_after_zero": 0,
+        "test_cross_site_write_is_denied_without_account_or_request_history": 0,
+        "test_direct_writer_requires_transaction_and_rejects_posted_or_unregistered_source": 0,
+        "test_fault_after_entry_projection_and_audit_rolls_back_then_same_key_posts_once": 0,
+        "test_legacy_shift_reopened_after_freeze_blocks_opening_and_preserves_ledger": 0,
+        "test_missing_account_and_explicit_not_initialized_are_unknown_until_verified": 0,
+        "test_opening_rejects_unfrozen_state_and_stale_final_basis_without_materializing_account": 0,
+        "test_opening_requires_exact_nonnegative_money_strings#2c85d8ab9dfc1e0c": 0,
+        "test_opening_requires_exact_nonnegative_money_strings#4bb87465a668a146": 0,
+        "test_opening_requires_exact_nonnegative_money_strings#4c2eef10d5a23e77": 0,
+        "test_opening_requires_exact_nonnegative_money_strings#5d207989f8cff923": 0,
+        "test_opening_requires_exact_nonnegative_money_strings#78bfffec64e1954d": 0,
+        "test_opening_requires_exact_nonnegative_money_strings#7f3e3878a39f4f78": 0,
+        "test_reconcile_detects_both_a_missing_semantic_leg_and_an_entry_whose_source_was_removed": 0,
+        "test_reconcile_detects_source_amount_mismatch_even_when_account_sum_still_matches": 0,
+        "test_replay_requires_current_read_scope_but_not_current_write_permission_or_legacy_shift_state": 0
+      },
+      "Tests\\Feature\\Payments\\Opening\\SchemaFoundationTest": {
+        "test_cash_mode_is_real_composite_fk_and_null_scope_cannot_bypass_it": 0,
+        "test_cutover_freeze_requires_complete_scope_and_activation_epoch_cannot_be_fabricated": 0,
+        "test_defaults_are_preparing_disabled_and_unknown_including_zero": 0,
+        "test_down_refuses_even_unknown_zero_account_before_any_ddl": 0,
+        "test_entry_source_identity_customer_scope_arithmetic_sequence_and_leg_are_physical_guards": 0,
+        "test_funding_event_links_only_its_typed_use_and_cannot_replace_the_opening_reference": 0,
+        "test_immediate_foreign_keys_allow_many_source_opening_without_double_count_and_reject_reuse": 0,
+        "test_models_reject_direct_mutation_of_ledger_and_deleting_zero_history": 0,
+        "test_native_ready_cannot_use_preparing_or_import_proof_as_an_active_new_customer": 0,
+        "test_native_zero_requires_matching_active_epoch_native_origin_and_customer_scope": 0,
+        "test_opening_zero_has_one_document_entry_and_ready_and_cannot_reopen_under_another_batch": 0,
+        "test_zero_opening_has_real_source_use_event_and_zero_funding_is_not_permitted": 0
+      },
+      "Tests\\Feature\\Payments\\Opening\\SchemaUpgradeTest": {
+        "test_core_fixture_upgrades_to_full_without_creating_legacy_debt_money_or_rewriting_core_rows": 2,
+        "test_partial_ddl_does_not_record_migration_or_blindly_skip_mismatched_schema_on_retry": 2
+      },
+      "Tests\\Feature\\Payments\\Refunds\\AcceptanceDecisionsTest": {
+        "test_cash_void_registers_a_real_decision_and_full_payment_settles_only_the_approved_obligation": 0,
+        "test_cn37_admin_can_prove_later_payment_without_automatically_allocating_the_collection_to_the_sale": 0,
+        "test_cn39_insufficient_current_debt_never_changes_the_confirmed_split_or_reduces_another_debt": 0,
+        "test_cn40_and_cn58_require_exact_confirmed_split_for_a_partial_return": 0,
+        "test_whole_return_preserves_unrelated_debt_and_checkout_collection#10ad1d04aa56f848": 0,
+        "test_whole_return_preserves_unrelated_debt_and_checkout_collection#13d06954f37c0375": 0,
+        "test_whole_return_preserves_unrelated_debt_and_checkout_collection#5b1755504a9670ae": 0,
+        "test_whole_return_preserves_unrelated_debt_and_checkout_collection#d9446d66f4ace620": 0
+      },
+      "Tests\\Feature\\Payments\\Refunds\\ApiTest": {
+        "test_actual_return_approval_reservation_and_partial_cash_confirmation_have_current_resources_and_immutable_replay": 0,
+        "test_b15_receipt_and_sale_show_current_partial_payout_without_mutating_original_creation_proof": 0,
+        "test_cancel_requires_physical_non_delivery_releases_reservation_once_and_blocks_later_confirmation": 0,
+        "test_intervening_real_collection_makes_approval_preview_stale_without_persisting_a_claim_or_decision": 0,
+        "test_payments_read_does_not_grant_customer_account_or_cash_details_and_same_customer_at_another_site_cannot_read": 0,
+        "test_strict_http_approval_adapter_rejects_path_claims_and_untrusted_facts_without_writes#157f93915993c20e": 0,
+        "test_strict_http_approval_adapter_rejects_path_claims_and_untrusted_facts_without_writes#a044a8d899ccc66c": 0,
+        "test_strict_http_approval_adapter_rejects_path_claims_and_untrusted_facts_without_writes#a0e537690ac69e77": 0,
+        "test_strict_http_approval_adapter_rejects_path_claims_and_untrusted_facts_without_writes#c7a7d9f8698cefd1": 0,
+        "test_strict_http_approval_adapter_rejects_path_claims_and_untrusted_facts_without_writes#d440a82cb0e33e26": 0,
+        "test_strict_http_approval_adapter_rejects_path_claims_and_untrusted_facts_without_writes#f68a40f488538bad": 0
+      },
+      "Tests\\Feature\\Payments\\Refunds\\ApprovalEvidenceTest": {
+        "test_captured_evidence_reproves_its_original_revision_after_a_later_approved_correction": 0,
+        "test_corrupted_posted_correction_claim_cannot_be_used_as_receipt_evidence": 0,
+        "test_evidence_from_another_customer_is_rejected_even_with_a_real_posted_receipt": 0,
+        "test_evidence_receipt_at_another_site_is_rejected_before_loading_its_financial_graph": 0,
+        "test_receipt_evidence_proves_current_revision_and_discovers_all_historical_accounts": 0
+      },
+      "Tests\\Feature\\Payments\\Refunds\\AtomicityTest": {
+        "test_fault_after_real_persisted_write_rolls_back_every_table_and_retry_commits_once#0538bd989b97d79a": 0,
+        "test_fault_after_real_persisted_write_rolls_back_every_table_and_retry_commits_once#167495cfaa791c51": 0,
+        "test_fault_after_real_persisted_write_rolls_back_every_table_and_retry_commits_once#1ba0b031c9f91f4d": 0,
+        "test_fault_after_real_persisted_write_rolls_back_every_table_and_retry_commits_once#206423c5a0d9de4b": 0,
+        "test_fault_after_real_persisted_write_rolls_back_every_table_and_retry_commits_once#27d65bf55e7e5749": 0,
+        "test_fault_after_real_persisted_write_rolls_back_every_table_and_retry_commits_once#33747b19f8c4bc51": 0,
+        "test_fault_after_real_persisted_write_rolls_back_every_table_and_retry_commits_once#33c3b69dc35977cf": 0,
+        "test_fault_after_real_persisted_write_rolls_back_every_table_and_retry_commits_once#3434a8d968f81b25": 0,
+        "test_fault_after_real_persisted_write_rolls_back_every_table_and_retry_commits_once#520d18359ceb521c": 0,
+        "test_fault_after_real_persisted_write_rolls_back_every_table_and_retry_commits_once#52752c725ed46fb3": 0,
+        "test_fault_after_real_persisted_write_rolls_back_every_table_and_retry_commits_once#548633419aa46d6a": 0,
+        "test_fault_after_real_persisted_write_rolls_back_every_table_and_retry_commits_once#5acc9ca1e9918696": 0,
+        "test_fault_after_real_persisted_write_rolls_back_every_table_and_retry_commits_once#64358cb80cdc5d93": 0,
+        "test_fault_after_real_persisted_write_rolls_back_every_table_and_retry_commits_once#72300961e9add45a": 0,
+        "test_fault_after_real_persisted_write_rolls_back_every_table_and_retry_commits_once#74e799e8327315aa": 0,
+        "test_fault_after_real_persisted_write_rolls_back_every_table_and_retry_commits_once#78ac1d597448fd17": 0,
+        "test_fault_after_real_persisted_write_rolls_back_every_table_and_retry_commits_once#79fb4c064a98d980": 0,
+        "test_fault_after_real_persisted_write_rolls_back_every_table_and_retry_commits_once#8b4016230f46718d": 0,
+        "test_fault_after_real_persisted_write_rolls_back_every_table_and_retry_commits_once#8b62df49ddc77df1": 0,
+        "test_fault_after_real_persisted_write_rolls_back_every_table_and_retry_commits_once#946b90df1431f85f": 0,
+        "test_fault_after_real_persisted_write_rolls_back_every_table_and_retry_commits_once#a9c7dd666ba50aac": 0,
+        "test_fault_after_real_persisted_write_rolls_back_every_table_and_retry_commits_once#b0f0d3ec8d57ef83": 0,
+        "test_fault_after_real_persisted_write_rolls_back_every_table_and_retry_commits_once#b7f64183fc67ae89": 0,
+        "test_fault_after_real_persisted_write_rolls_back_every_table_and_retry_commits_once#b8a67677bd4d4fe8": 0,
+        "test_fault_after_real_persisted_write_rolls_back_every_table_and_retry_commits_once#c36044dc9a73b170": 0,
+        "test_fault_after_real_persisted_write_rolls_back_every_table_and_retry_commits_once#c884a9ed908385b7": 0,
+        "test_fault_after_real_persisted_write_rolls_back_every_table_and_retry_commits_once#d5ef99eb8c1fa8b5": 0,
+        "test_fault_after_real_persisted_write_rolls_back_every_table_and_retry_commits_once#d9f21f71810e6aa6": 0,
+        "test_fault_after_real_persisted_write_rolls_back_every_table_and_retry_commits_once#dcb8701e3e743501": 0,
+        "test_fault_after_real_persisted_write_rolls_back_every_table_and_retry_commits_once#e3d5d2512eabe8f9": 0,
+        "test_fault_after_real_persisted_write_rolls_back_every_table_and_retry_commits_once#eb54576adae5bee6": 0,
+        "test_fault_after_real_persisted_write_rolls_back_every_table_and_retry_commits_once#eed7b27909282d8e": 0,
+        "test_fault_after_real_persisted_write_rolls_back_every_table_and_retry_commits_once#fca6a886792f1f42": 0
+      },
+      "Tests\\Feature\\Payments\\Refunds\\BusinessRulesTest": {
+        "test_all_credit_return_can_settle_only_debt_without_creating_an_obligation_or_cash_event": 0,
+        "test_collection_after_approval_preview_requires_new_review_and_rolls_back_the_new_claim": 0,
+        "test_partial_payout_requires_exact_non_delivery_facts_and_a_new_key_cannot_change_recorded_actual_cash": 0,
+        "test_pending_reservation_is_not_paid_and_cannot_be_silently_cancelled_or_overbooked": 0,
+        "test_zero_price_return_has_a_real_zero_resolution_without_empty_debt_or_payout_records": 0
+      },
+      "Tests\\Feature\\Payments\\Refunds\\DebtFirstCustomerReturnTest": {
+        "test_debt_equal_to_return_and_partial_debt_and_zero_debt_and_retail_cases_follow_exact_formula": 0,
+        "test_fully_paid_order_offsets_debt_from_other_orders_at_same_site_but_never_crosses_sites_and_profile_aggregates_cleanly": 0,
+        "test_partial_return_susu_when_debt_exceeds_return_cancels_debt_only_without_admin_approval_or_cash_obligation": 0,
+        "test_public_return_status_and_recovery_follow_actual_payout_without_changing_the_immutable_stock_result": 0,
+        "test_uninitialized_account_stale_debt_version_and_legacy_boundaries_are_enforced": 0
+      },
+      "Tests\\Feature\\Payments\\Refunds\\HistoricalManualSplitFixtureTest": {
+        "test_historical_checkpoint_does_not_change_current_policy_and_restores_binding_after_failure": 2
+      },
+      "Tests\\Feature\\Payments\\Refunds\\LegacyWorkflowTest": {
+        "test_cn64_return_of_a_legacy_sale_waits_for_typed_opening_and_exact_sale_evidence": 0,
+        "test_existing_stock_only_return_is_registered_explicitly_once_without_rewriting_stock_or_source_claim": 0,
+        "test_two_legacy_approvals_share_the_real_opening_ceiling_and_preserve_the_first_evidence_prefix": 0
+      },
+      "Tests\\Feature\\Payments\\Refunds\\NotificationsTest": {
+        "test_approval_remains_visible_to_creator_with_current_read_access_and_stops_the_request_reminder": 0,
+        "test_auto_registered_request_notifies_current_site_approvers_without_financial_payload": 0,
+        "test_available_identity_remains_creation_version_after_reservation_and_replay_preserves_recipients": 0,
+        "test_available_insert_fault_rolls_back_real_approval_money_history_and_outbox_then_same_key_can_retry": 0,
+        "test_b15_positive_obligation_produces_the_same_typed_available_event_without_rewriting_b15_history": 0,
+        "test_financial_notification_sources_always_register_without_database_queries": 0,
+        "test_producer_requires_its_owning_real_transaction": 0,
+        "test_revoked_site_or_payment_right_blocks_dispatch_and_wrong_reference_never_resolves": 0
+      },
+      "Tests\\Feature\\Payments\\Refunds\\PayoutAcceptanceTest": {
+        "test_cn62_pending_return_cannot_be_used_as_a_payable_then_one_full_delivery_settles_the_real_approved_obligation": 0
+      },
+      "Tests\\Feature\\Payments\\Refunds\\PermissionsAndHistoryTest": {
+        "test_only_the_actual_intent_cashier_can_post_and_later_history_rechecks_current_read_rights": 0,
+        "test_receiving_staff_cannot_approve_or_pay_and_other_site_assignment_never_authorizes_the_source": 0
+      },
+      "Tests\\Feature\\Payments\\Refunds\\PreparationTest": {
+        "test_expected_account_version_must_match_current_observation": 0,
+        "test_expected_payment_version_is_not_taken_from_confirmation_or_silently_refreshed": 0,
+        "test_known_payment_uses_verified_source_and_observed_account_without_allocating_old_debt_collections": 0,
+        "test_legacy_cancellation_requires_typed_opening_instead_of_using_current_debt_as_evidence": 0,
+        "test_legacy_debt_cancellation_proves_opening_command_and_freezes_evidence_identity": 0,
+        "test_legacy_paid_only_evidence_does_not_invent_an_opening_allocation": 0,
+        "test_persisted_opening_result_corruption_is_rejected_without_writes": 0
+      },
+      "Tests\\Feature\\Payments\\Refunds\\PreviewPresentationTest": {
+        "test_anonymous_reference_without_an_account_is_still_sensitive_after_profile_read_revocation": 0,
+        "test_intent_never_exposes_private_cash_or_plan_fields_even_with_cash_read_and_redacts_recipient_on_revoke": 0,
+        "test_resolution_uses_explicit_fields_and_rechecks_customer_and_sale_permissions_on_the_same_actor": 0
+      },
+      "Tests\\Feature\\Payments\\Refunds\\QuantityPresentationTest": {
+        "test_fractional_source_quantity_is_exact_in_safe_http_preview_without_writes": 0,
+        "test_later_real_return_changes_pending_preview_but_does_not_rewrite_approved_quantity_prefix": 0,
+        "test_selected_evidence_and_exact_creator_approver_cashier_are_traceable_and_current_permissions_redact_whole_sensitive_lists": 0
+      },
+      "Tests\\Feature\\Payments\\Refunds\\QueryTest": {
+        "test_cash_void_registration_context_and_original_sale_link_are_read_only_and_use_fixed_void_source": 0,
+        "test_foreign_scope_is_rejected_before_private_source_proof_and_bounded_history_does_not_hide_exact_intent_payout": 0,
+        "test_sale_readiness_exposes_cash_return_and_void_but_price_stays_stock_only_and_runtime_disable_blocks_new_writes": 0,
+        "test_sale_return_history_uses_current_financial_status_and_keeps_original_checkout_snapshot": 0
+      },
+      "Tests\\Feature\\Payments\\Refunds\\RefundCommandReviewTest": {
+        "test_new_key_admin_cancel_retry_requires_current_approve_while_same_key_history_requires_read_only": 0
+      },
+      "Tests\\Feature\\Payments\\Refunds\\ReturnFinancialSourceProofTest": {
+        "test_an_approved_decision_cannot_be_removed_from_the_next_approval_prefix": 0,
+        "test_approval_history_keeps_captured_account_facts_after_a_later_real_collection": 0,
+        "test_auto_create_result_cannot_silently_drop_its_exact_resolution_backlink": 0,
+        "test_captured_math_facts_are_reconstructed_instead_of_trusting_a_matching_stored_plan": 0,
+        "test_cash_auto_registration_proves_the_real_outer_stock_result_and_is_read_only": 0,
+        "test_committed_header_never_authorizes_the_staged_entry_adapter": 0,
+        "test_complete_approval_result_rejects_extra_private_fields": 0,
+        "test_creation_obligation_history_stays_identical_after_an_actual_partial_payout": 0,
+        "test_fully_credit_checkout_has_a_genuine_snapshot_without_a_receipt_and_can_cancel_return_debt": 0,
+        "test_original_preview_fingerprint_binds_the_complete_private_context": 0,
+        "test_scalar_captured_account_is_a_typed_integrity_rejection": 0,
+        "test_scalar_opening_evidence_is_a_typed_integrity_rejection": 0
+      },
+      "Tests\\Feature\\Payments\\Refunds\\ReturnStockSourceProofTest": {
+        "test_complete_prefix_proves_trailing_price_and_historical_prefix_survives_later_returns": 3,
+        "test_complete_prefix_rejects_corrupt_trailing_price_claim_without_rewriting_historical_registration": 3,
+        "test_cumulative_rounding_accepts_zero_value_fragments_and_preserves_the_total_original_amount": 3,
+        "test_each_old_price_and_return_claim_is_proved_in_the_historical_prefix": 3,
+        "test_forged_history_prefix_is_rejected_even_if_the_current_money_and_stock_match": 3,
+        "test_full_original_result_rejects_extra_financial_or_private_payload_fields": 3,
+        "test_historical_prefix_rejects_arbitrary_fingerprint_instead_of_accepting_a_supplied_snapshot": 3,
+        "test_historical_return_rebuilds_tied_time_price_chain_and_destroy_without_later_source_drift": 3,
+        "test_matching_forged_header_line_and_result_amounts_do_not_replace_cumulative_allocation": 3,
+        "test_original_sale_claim_and_outbound_stock_are_part_of_the_source_proof": 3,
+        "test_original_stock_movement_must_match_real_receipt_quantity": 3,
+        "test_pending_manual_register_claim_never_authorizes_an_uncommitted_original_stock_source": 3,
+        "test_same_item_older_real_price_basis_cannot_replace_the_exact_current_basis": 3,
+        "test_same_pending_outer_auto_claim_preserves_facts_and_every_other_read_rejects_it": 3,
+        "test_stock_event_key_is_bound_to_the_original_operation_request_and_source": 3,
+        "test_unbound_auto_financial_resolution_id_cannot_be_inserted_in_original_result": 3,
+        "test_void_rebuilds_full_original_quantity_and_effective_price_revenue": 3
+      },
+      "Tests\\Feature\\Payments\\Refunds\\SchemaTest": {
+        "test_approval_model_cannot_restate_the_registered_source_value": 4,
+        "test_cancel_requires_confirmed_not_delivered_and_releases_no_posted_cash": 4,
+        "test_downgrade_refuses_pending_history_before_any_ddl": 4,
+        "test_exact_confirmed_pairs_and_live_account_caps_cannot_be_null_bypassed": 4,
+        "test_legacy_opening_and_per_sale_caps_are_both_required_and_never_clamped": 4,
+        "test_legitimate_zero_value_settles_without_debt_entry_or_obligation_at_counter_limits": 4,
+        "test_models_prevent_source_rewrite_reopen_and_unversioned_obligation_change": 4,
+        "test_native_fk_targets_regular_columns_and_return_graph_is_structurally_valid": 4,
+        "test_obligation_model_rejects_paid_rollback_even_when_sql_row_equations_still_balance": 4,
+        "test_obligation_model_requires_one_projection_version_step": 4,
+        "test_partial_actual_requires_verified_undelivered_remainder_and_one_payout_per_intent": 4,
+        "test_pending_has_no_decision_and_return_void_links_are_exclusive_and_scoped": 4,
+        "test_pending_intent_cannot_change_cash_amount_owner_or_recipient_via_model": 4,
+        "test_return_debt_cancel_requires_exact_typed_scope_signed_amount_and_approver": 4,
+        "test_return_obligation_rejects_untyped_generic_and_wrong_beneficiary_links": 4,
+        "test_typed_payout_cash_event_rejects_null_source_wrong_amount_and_wrong_actor": 4
+      },
+      "Tests\\Feature\\Payments\\Refunds\\SchemaUpgradeTest": {
+        "test_empty_m10_down_preserves_existing_b15_obligation_and_restores_original_nullability_and_checks": 6,
+        "test_fault_before_second_create_is_observable_partial_ddl_and_never_claimed_as_restore_evidence": 6,
+        "test_populated_b15_upgrade_backfills_only_typed_correction_identity_without_rewriting_historical_manifest": 6
+      },
+      "Tests\\Feature\\Payments\\Refunds\\ShiftAndCashTest": {
+        "test_cn45_counting_cash_session_and_later_empty_cash_session_cannot_reserve_money": 4,
+        "test_cn45_counting_or_closed_shift_blocks_new_reservations_without_mutation": 4,
+        "test_cn53_cash_is_posted_in_the_delivery_shift_while_debt_stays_in_approval_shift_and_revenue_in_return_shift": 4
+      },
+      "Tests\\Feature\\Payments\\Refunds\\SourceIntegrityTest": {
+        "test_checkout_correction_requires_linked_reconciliation_after_return_debt_cancel_reserved_or_paid#2b6b2d7a56546574": 4,
+        "test_checkout_correction_requires_linked_reconciliation_after_return_debt_cancel_reserved_or_paid#f4dbd747a32dcce1": 4,
+        "test_checkout_correction_requires_linked_reconciliation_after_return_debt_cancel_reserved_or_paid#feea357f322a24be": 4,
+        "test_create_then_reject_correction_preserves_previously_paid_obligation_and_cash_history": 4,
+        "test_mutated_command_or_historical_cash_prefix_fails_reader_and_readonly_reconciliation#2a65edf6eaf16440": 4,
+        "test_mutated_command_or_historical_cash_prefix_fails_reader_and_readonly_reconciliation#62509b7e7f89174e": 4,
+        "test_mutated_command_or_historical_cash_prefix_fails_reader_and_readonly_reconciliation#7336fe643dd34d59": 4,
+        "test_mutated_command_or_historical_cash_prefix_fails_reader_and_readonly_reconciliation#82e84f0c02b13c09": 4,
+        "test_mutated_command_or_historical_cash_prefix_fails_reader_and_readonly_reconciliation#facb0c28cda29da5": 4,
+        "test_mutated_command_or_historical_cash_prefix_fails_reader_and_readonly_reconciliation#fdc274d394dff756": 4,
+        "test_verified_terminal_alias_keeps_creation_hash_and_financial_progression_unchanged": 4
+      },
+      "Tests\\Feature\\Payments\\Refunds\\StockDispositionTest": {
+        "test_cn42_cash_return_restocks_good_goods_destroys_damaged_goods_and_approves_sale_value_without_inventing_unknown_cost": 4
+      },
+      "Tests\\Feature\\Payments\\Refunds\\WorkflowTest": {
+        "test_correction_obligation_can_be_reserved_partially_paid_retried_and_cancelled_without_rewriting_b15_history": 4,
+        "test_received_return_settles_debt_first_atomically_and_preserves_cash_until_payout": 4
+      },
+      "Tests\\Feature\\Payments\\Reporting\\ApiTest": {
+        "test_http_export_and_lookup_replay_original_artifact_after_new_source_but_recheck_owner_and_current_rights": 4,
+        "test_http_handover_report_keeps_actual_acceptance_distinct_from_sent_and_unresolved": 4,
+        "test_http_rejects_unknown_or_wrong_family_and_incomplete_filters_without_any_write#165f7e65e360c1d3": 4,
+        "test_http_rejects_unknown_or_wrong_family_and_incomplete_filters_without_any_write#45bcbe0090108a8d": 4,
+        "test_http_rejects_unknown_or_wrong_family_and_incomplete_filters_without_any_write#493e7f4ed06300ce": 4,
+        "test_http_rejects_unknown_or_wrong_family_and_incomplete_filters_without_any_write#57a8b5cefac5ad8c": 4,
+        "test_http_rejects_unknown_or_wrong_family_and_incomplete_filters_without_any_write#9ef63c88f8f69560": 4,
+        "test_http_rejects_unknown_or_wrong_family_and_incomplete_filters_without_any_write#dc46916c0643027d": 4,
+        "test_http_stale_export_returns_409_without_claim_artifact_or_file_and_unknown_slug_is_404": 4,
+        "test_payment_reporter_without_profile_sales_or_cash_rights_gets_only_safe_money_and_cannot_expand_scope": 4,
+        "test_refund_report_redacts_the_actual_delivery_reference_without_profile_rights_but_preserves_reserved_money": 4,
+        "test_six_http_families_read_actual_collection_debt_and_cash_without_writing_business_history": 4
+      },
+      "Tests\\Feature\\Payments\\Reporting\\AuxiliaryFinancialReportsTest": {
+        "test_cn13_cn14_single_wholesale_receipt_splits_400000_sale_and_300000_old_debt_without_counting_1400000": 4,
+        "test_cn25_cn54_later_adjustment_850000_does_not_rewrite_1000000_or_800000_historical_debt": 4,
+        "test_cn30_cn52_postclose_amount_correction_explains_old_variance_without_rewriting_count_or_new_cash": 4,
+        "test_cn48_retail_tender_change_and_retained_have_one_cash_effect_without_double_subtracting_change": 4,
+        "test_cn61_open_amount_correction_replay_then_close_freezes_revision_two_and_applies_delta_once": 4
+      },
+      "Tests\\Feature\\Payments\\Reporting\\CashDateWindowTest": {
+        "test_a_later_receipt_selects_an_older_session_at_the_inclusive_start_but_not_the_exclusive_end": 4,
+        "test_an_applied_correction_selects_an_older_session_without_a_new_cash_event": 4,
+        "test_count_begin_and_close_select_an_older_session_without_a_new_cash_event": 4,
+        "test_count_cancellation_selects_an_older_session_and_uses_its_current_open_balance": 4,
+        "test_date_window_excludes_a_later_session_without_activity_in_the_window_at_a_common_later_as_of": 4
+      },
+      "Tests\\Feature\\Payments\\Reporting\\DebtWindowReadinessTest": {
+        "test_a_later_legacy_opening_does_not_turn_an_earlier_unknown_reporting_window_into_known_zero": 4,
+        "test_exclusive_window_end_requires_both_initialization_and_primary_completion#1e1683b26f8d0ad8": 4,
+        "test_exclusive_window_end_requires_both_initialization_and_primary_completion#33d0f306fe1162c4": 4,
+        "test_exclusive_window_end_requires_both_initialization_and_primary_completion#515c1cde16f27091": 4,
+        "test_exclusive_window_end_requires_both_initialization_and_primary_completion#65506e0a2b0f13cf": 4,
+        "test_exclusive_window_end_requires_both_initialization_and_primary_completion#e384098911ca6a6e": 4
+      },
+      "Tests\\Feature\\Payments\\Reporting\\ExportTest": {
+        "test_actual_artifact_fault_rolls_back_claim_audit_and_snapshot_together": 4,
+        "test_committed_lookup_and_direct_replay_reject_cross_artifact_claim_rebinding": 4,
+        "test_corrupted_durable_csv_is_rejected_even_when_cache_exists": 4,
+        "test_download_repairs_cache_and_replay_retains_old_snapshot_after_actual_collection": 4,
+        "test_metadata_download_and_replay_require_owner_and_current_saved_optional_cash_scope": 4,
+        "test_real_debt_report_exports_full_snapshot_with_one_durable_claim_and_no_file_before_download": 4,
+        "test_same_key_different_payload_conflicts_and_implicit_scope_replay_keeps_original_site": 4,
+        "test_six_export_kinds_capture_all_rows_with_same_query_fingerprint_after_real_checkout_and_collection": 4,
+        "test_stale_current_prefix_rejects_without_artifact_request_audit_or_file": 4,
+        "test_strict_fingerprint_and_unknown_filter_fail_before_any_claim": 4
+      },
+      "Tests\\Feature\\Payments\\Reporting\\FinancialDataTest": {
+        "test_as_of_waits_for_primary_completion_and_terminal_alias_never_changes_the_historical_marker": 4,
+        "test_customer_filter_uses_attribution_segments_for_receipt_and_signed_correction_activity": 4,
+        "test_historical_reader_still_rejects_corrupted_future_committed_claim_instead_of_hiding_it": 4,
+        "test_historical_refund_reservation_and_two_actual_payouts_do_not_rewrite_receipt_received_or_cash_at_prior_moment": 4,
+        "test_original_session_witness_selects_zero_effect_revision_and_excludes_same_clock_postclose_customer_correction": 4,
+        "test_original_without_posted_count_is_explicitly_unavailable_while_effective_retains_the_proven_receipt": 4,
+        "test_retained_child_historical_receipt_and_paper_resolution_conserve_root_without_double_counting": 4
+      },
+      "Tests\\Feature\\Payments\\Reporting\\GoldenReportsTest": {
+        "test_two_actual_shifts_match_independent_revenue_debt_refund_cash_custody_and_csv_oracles": 4
+      },
+      "Tests\\Feature\\Payments\\Reporting\\ReceivableDataTest": {
+        "test_cn11_one_customer_four_sites_uses_one_snapshot_and_counts_one_customer_four_ready_accounts": 4,
+        "test_cn25_common_historical_instant_reads_ledger_prefix_and_never_current_account_balance": 4,
+        "test_missing_account_is_unknown_instead_of_zero_and_read_creates_no_financial_state": 4
+      },
+      "Tests\\Feature\\Payments\\Reporting\\RefundReportPrivacyTest": {
+        "test_actual_payout_delivery_reference_is_customer_private_in_nested_http_report_and_durable_csv": 4
+      },
+      "Tests\\Feature\\Payments\\Reporting\\ReportQueryTest": {
+        "test_complete_report_fingerprint_is_identical_across_pages_and_export_capture": 4,
+        "test_explicit_foreign_site_is_denied_instead_of_silently_filtered_out": 4,
+        "test_original_receipt_hides_the_cash_count_reference_from_a_reader_without_cash_view": 4,
+        "test_payment_report_reader_without_customer_sales_or_cash_rights_gets_safe_metrics_only": 4,
+        "test_receiver_related_permission_does_not_grant_site_financial_reports": 4,
+        "test_revenue_receipt_and_debt_are_independent_literal_ledgers_in_one_real_checkout": 4,
+        "test_seller_filter_requires_sales_permission_in_addition_to_payment_report_permission": 4
+      },
+      "Tests\\Feature\\Payments\\Reporting\\RetailRefundReportsTest": {
+        "test_cn48_retail_change_then_actual_return_refund_is_subtracted_once_and_does_not_reclassify_original_receipt": 4
+      },
+      "Tests\\Feature\\Payments\\Reporting\\RevenueWindowTest": {
+        "test_business_window_and_command_completion_have_independent_time_bounds#25865513e245974f": 4,
+        "test_business_window_and_command_completion_have_independent_time_bounds#667021db33c5f879": 4
+      },
+      "Tests\\Feature\\Payments\\Reporting\\SchemaTest": {
+        "test_creator_and_site_keep_native_foreign_keys": 5,
+        "test_every_existing_values_and_file_guard_remains_native#0412b490762ffbdb": 5,
+        "test_every_existing_values_and_file_guard_remains_native#0c8ea9f9b8c3629e": 5,
+        "test_every_existing_values_and_file_guard_remains_native#18675726917d71e3": 5,
+        "test_every_existing_values_and_file_guard_remains_native#231a29a31e4177d1": 5,
+        "test_every_existing_values_and_file_guard_remains_native#2c809bb380e2e60a": 5,
+        "test_every_existing_values_and_file_guard_remains_native#34c2487aed87e6b5": 5,
+        "test_every_existing_values_and_file_guard_remains_native#4dee12d20ab4fd12": 5,
+        "test_every_existing_values_and_file_guard_remains_native#518299bef5a5d74f": 5,
+        "test_every_existing_values_and_file_guard_remains_native#5ae964a4bfa93a98": 5,
+        "test_every_existing_values_and_file_guard_remains_native#62535b3b4e73aac2": 5,
+        "test_every_existing_values_and_file_guard_remains_native#626a6e4077330a8b": 5,
+        "test_every_existing_values_and_file_guard_remains_native#a57be3c43d0d147c": 5,
+        "test_every_existing_values_and_file_guard_remains_native#cf424828a533e60b": 5,
+        "test_every_existing_values_and_file_guard_remains_native#e232f1952b11f61d": 5,
+        "test_every_existing_values_and_file_guard_remains_native#e2ca47b028a05e0e": 5,
+        "test_native_allowlist_contains_every_report_without_widening_the_kind_column": 5,
+        "test_rejected_atomic_check_replacement_preserves_original_check_and_rows": 5
+      },
+      "Tests\\Feature\\Payments\\Reporting\\SchemaUpgradeTest": {
+        "test_empty_m11_can_down_and_up_without_touching_independent_m12_or_its_artifacts": 5,
+        "test_fault_after_native_check_change_is_visible_without_claiming_it_is_dump_recovery": 5,
+        "test_financial_artifacts_block_down_before_first_ddl_without_changing_any_bytes#116c74c0e02c714b": 5,
+        "test_financial_artifacts_block_down_before_first_ddl_without_changing_any_bytes#291405365d4f52f4": 5,
+        "test_financial_artifacts_block_down_before_first_ddl_without_changing_any_bytes#877563ea078c4908": 5,
+        "test_financial_artifacts_block_down_before_first_ddl_without_changing_any_bytes#ab4853db214d8822": 5,
+        "test_financial_artifacts_block_down_before_first_ddl_without_changing_any_bytes#c611a198512a6ed7": 5,
+        "test_financial_artifacts_block_down_before_first_ddl_without_changing_any_bytes#d6faec565cdae817": 5,
+        "test_upgrade_and_down_keep_all_b11_bytes_columns_and_original_migration_rows": 5
+      },
+      "Tests\\Feature\\Payments\\Upgrade\\PublicHandoverOpeningTest": {
+        "test_two_actual_handover_receipts_and_manager_source_keep_one_canonical_public_opening_after_counting": 5
+      },
+      "Tests\\Feature\\Payments\\Upgrade\\PublicShiftOpeningTest": {
+        "test_cash_requires_explicit_opening_and_does_not_create_a_shift_or_claim_when_missing": 5,
+        "test_disabled_runtime_blocks_new_write_without_stock_fallback_but_preserves_authorized_replay": 5,
+        "test_fault_after_each_opening_boundary_rolls_back_shift_source_use_event_and_claim#0ee29eded23638ef": 5,
+        "test_fault_after_each_opening_boundary_rolls_back_shift_source_use_event_and_claim#31a9c97812263169": 5,
+        "test_fault_after_each_opening_boundary_rolls_back_shift_source_use_event_and_claim#8938dbf3de2c8acd": 5,
+        "test_public_multiple_source_set_and_uuid_case_are_canonical_before_claiming_the_key": 5,
+        "test_replay_and_lookup_require_cash_read_but_do_not_require_the_old_write_permission": 5,
+        "test_stock_only_full_site_rejects_cash_input_without_creating_financial_rows": 5,
+        "test_zero_public_open_creates_one_complete_cash_origin_and_replay_keeps_original_result": 5
+      },
+      "Tests\\Feature\\Payments\\Upgrade\\TwoSiteCutoverUpgradeTest": {
+        "test_actual_core_two_site_history_upgrades_then_public_cutover_and_financial_commands_replay_without_synthetic_debt": 5
+      }
+    }
+  },
+  "core_and_payments_concurrency": {
+    "strategy": "Latest terminal result for each current test ID across the broad scan and focused reruns; this is not one clean full-suite invocation.",
+    "expected_tests": 129,
+    "passed_tests": 129,
+    "missing_tests": [],
+    "non_passing_tests": {},
+    "all_case_statuses": "PASSED",
+    "inventory_file": "alignment-race-inventory.xml",
+    "inventory_sha256": "0cc99159fbd41d8744f749e8a86bb3503a8313184bc886fa1d3e384bf9c82117",
+    "sorted_test_id_sha256": "5833ff2552e9218ed85d770144c6bcfda45f0332a5251d216c8212d70237c8ce",
+    "runs": [
+      {
+        "progress_file": "alignment-concurrency-php84-progress.jsonl",
+        "sha256": "71060aed177396e9d85b044c070aec5d2fa413d0fb189bdd3812a52f96c919e9",
+        "run_finished": true,
+        "terminal_results": {
+          "PASSED": 109,
+          "ERRORED": 20
+        }
+      },
+      {
+        "progress_file": "alignment-concurrency-rerun-php84-progress.jsonl",
+        "sha256": "2565564fd1aa96c3f628ef061b0e1e50e4ef01bbf943202e24c6bb31e8288bcf",
+        "run_finished": true,
+        "terminal_results": {
+          "PASSED": 20
+        }
+      }
+    ],
+    "passed_cases_by_class_and_source_run": {
+      "Tests\\Concurrency\\Core\\Inventory\\OpeningConcurrencyTest": {
+        "test_open_shift_rejects_in_progress_site_then_waiting_opening_can_commit_cleanly": 0,
+        "test_open_shift_waits_for_opening_commit_and_reads_ready_state_under_the_same_site_lock": 0,
+        "test_same_key_waits_for_uncommitted_request_insert_then_replays_one_opening": 0,
+        "test_two_drafts_with_different_keys_cannot_both_post_the_same_site": 0
+      },
+      "Tests\\Concurrency\\Core\\Notifications\\NotificationConcurrencyTest": {
+        "test_process_dies_after_committed_event_lease_and_another_recovers_after_expiry": 0,
+        "test_two_real_workers_contend_on_delivery_lease_but_call_provider_once": 0,
+        "test_two_real_workers_contend_on_event_lease_and_create_one_inbox_delivery_sequence": 0
+      },
+      "Tests\\Concurrency\\Core\\Purchasing\\ReceiveGoodsConcurrencyTest": {
+        "test_different_keys_with_the_same_plan_version_recheck_after_wait_and_cannot_receive_96_twice": 0,
+        "test_receive_and_close_short_serialize_the_plan_without_erasing_received_quantities#28f54899fc530e66": 0,
+        "test_receive_and_close_short_serialize_the_plan_without_erasing_received_quantities#f238d31be315244d": 0,
+        "test_same_key_receiving_96_waits_for_commit_then_returns_the_same_receipt_without_duplicate_stock_or_outbox": 0,
+        "test_waiting_receipt_rechecks_counting_shift_after_site_lock_is_released_without_creating_partial_stock": 0
+      },
+      "Tests\\Concurrency\\Core\\Reporting\\LotValuationConcurrencyTest": {
+        "test_ac10_old_job_finishes_after_new_price_job_without_overwriting_current_publication": 0,
+        "test_expired_lease_is_reclaimed_and_the_old_worker_cannot_publish_after_its_replacement": 0,
+        "test_two_price_commands_lock_the_same_lot_and_only_one_expected_version_wins": 0,
+        "test_two_workers_rebuilding_one_request_have_one_live_lease_and_one_complete_run": 0
+      },
+      "Tests\\Concurrency\\Core\\Reporting\\ReportSnapshotConcurrencyTest": {
+        "test_one_report_keeps_its_snapshot_across_a_two_lot_adjustment_and_the_next_report_sees_the_complete_document": 0
+      },
+      "Tests\\Concurrency\\Core\\SaleReturns\\SaleReturnConcurrencyTest": {
+        "test_ac46_void_and_return_serialize_on_site_and_only_one_document_can_post#5443ab58ec753041": 1,
+        "test_ac46_void_and_return_serialize_on_site_and_only_one_document_can_post#650b2c3f5d3d95e6": 1,
+        "test_price_and_return_serialize_and_the_later_old_preview_cannot_change_money_silently#2439e9790ce1b8e8": 1,
+        "test_price_and_return_serialize_and_the_later_old_preview_cannot_change_money_silently#3feac948b5ed2a12": 1,
+        "test_price_without_stock_event_still_serializes_with_begin_and_has_one_frozen_revenue_basis#4c07219969d77c43": 1,
+        "test_price_without_stock_event_still_serializes_with_begin_and_has_one_frozen_revenue_basis#9e3c2db6974114a5": 1,
+        "test_return_and_begin_freeze_exact_stock_net_revenue_and_source_manifest_or_reject_new_return#97187edf5d592616": 1,
+        "test_return_and_begin_freeze_exact_stock_net_revenue_and_source_manifest_or_reject_new_return#9d6598e4f6695d20": 1,
+        "test_two_returns_compete_for_the_last_quantity_and_loser_leaves_no_claim_audit_or_ledger": 1
+      },
+      "Tests\\Concurrency\\Core\\Sales\\SaleConcurrencyTest": {
+        "test_ac67_sale_at_a_commits_while_two_openings_contend_at_b_then_b_and_explicit_zero_site_open_in_the_same_period": 1,
+        "test_incoming_older_lot_commits_before_waiting_sale_rebuilds_all_fifo_candidates": 1,
+        "test_sale_and_test_only_export_serialize_on_the_same_site_without_negative_stock#23eec9544c87474b": 1,
+        "test_sale_and_test_only_export_serialize_on_the_same_site_without_negative_stock#9e0bba8309b6677f": 1,
+        "test_same_key_waits_for_the_actual_commit_and_replays_one_sale_and_one_outflow": 1,
+        "test_two_actors_with_different_keys_cannot_both_sell_the_last_kg": 1
+      },
+      "Tests\\Concurrency\\Core\\Shared\\CommandConcurrencyTest": {
+        "test_competing_same_key_with_different_payload_is_rejected_after_first_commit": 0,
+        "test_process_can_lose_response_after_commit_then_replay_without_writing_again": 0,
+        "test_real_lock_timeout_rolls_back_the_earlier_write_before_retry": 0,
+        "test_real_mysql_deadlock_retries_whole_command_in_a_fresh_transaction": 0,
+        "test_two_processes_contend_on_same_key_and_replay_one_committed_result": 0
+      },
+      "Tests\\Concurrency\\Core\\Shifts\\ShiftConcurrencyTest": {
+        "test_competing_activation_cannot_move_calendar_backwards_after_newer_period_commits": 0,
+        "test_open_and_skip_contend_on_same_calendar_and_cannot_leave_shift_on_skipped_site": 0,
+        "test_two_real_connections_activating_same_draft_commit_one_transition": 0,
+        "test_two_real_connections_creating_same_live_date_return_one_period_and_domain_conflict": 0,
+        "test_two_real_connections_opening_site_period_commit_exactly_one_shift": 0
+      },
+      "Tests\\Concurrency\\Core\\StockCounts\\AttachmentClaimConcurrencyTest": {
+        "test_two_real_processes_cannot_bind_one_image_to_two_documents_and_losing_manifest_rolls_back": 0
+      },
+      "Tests\\Concurrency\\Core\\StockCounts\\StockCountConcurrencyTest": {
+        "test_actual_receiving_and_begin_capture_committed_incoming_stock_or_reject_receiving_in_counting#bde888813a110cab": 1,
+        "test_actual_receiving_and_begin_capture_committed_incoming_stock_or_reject_receiving_in_counting#c40c5477123f9271": 1,
+        "test_sale_and_begin_capture_one_serializable_book_and_frozen_source_manifest#b3e173148c56681a": 1,
+        "test_sale_and_begin_capture_one_serializable_book_and_frozen_source_manifest#edae74084d3a8f69": 1,
+        "test_two_close_keys_wait_on_one_site_and_create_one_snapshot_waste_adjustment_and_outbox": 1
+      },
+      "Tests\\Concurrency\\Payments\\CashClose\\MovementConcurrencyTest": {
+        "test_actual_site_fk_lock_upgrade_deadlock_retries_the_whole_movement_without_double_reservation": 0,
+        "test_collection_and_begin_count_capture_one_serial_cutoff_without_late_cash#5befa1f9adc75ac4": 0,
+        "test_collection_and_begin_count_capture_one_serial_cutoff_without_late_cash#6fb4e98c3da1a290": 0,
+        "test_count_begin_and_remittance_confirmation_keep_uncertain_money_outside_counting#3af0adb4f16eda26": 0,
+        "test_count_begin_and_remittance_confirmation_keep_uncertain_money_outside_counting#5002347a42364dcb": 0,
+        "test_duplicate_same_key_receiver_confirmation_replays_one_actual_cash_event": 0,
+        "test_pending_outgoing_and_count_begin_cannot_cross_the_same_cutoff#554c5b9d4c7936b9": 0,
+        "test_pending_outgoing_and_count_begin_cannot_cross_the_same_cutoff#6d3059635d57b984": 0,
+        "test_pending_outgoing_and_count_begin_cannot_cross_the_same_cutoff#7c2fa01a2dc0d8bf": 0,
+        "test_pending_outgoing_and_count_begin_cannot_cross_the_same_cutoff#8871ea89fceb662e": 0,
+        "test_receiver_actual_and_verified_cancel_have_one_terminal_outcome#233ff8cca9bf56e0": 0,
+        "test_receiver_actual_and_verified_cancel_have_one_terminal_outcome#2368a6843257d6c6": 0,
+        "test_recipient_permission_revocation_after_observed_site_wait_rolls_back_the_claim_and_money": 0,
+        "test_refund_and_remittance_compete_for_one_verified_union#a460098ddd9d4762": 0,
+        "test_refund_and_remittance_compete_for_one_verified_union#b1e27f79cf1a18d4": 0,
+        "test_same_actual_handover_source_funds_one_target_once_across_two_request_keys": 0,
+        "test_two_actual_handover_receipts_cannot_overaccept_the_same_sent_money": 0,
+        "test_two_pending_remittances_cannot_reserve_the_same_cash": 0,
+        "test_two_retained_releases_cannot_delegate_the_same_custody_twice": 0
+      },
+      "Tests\\Concurrency\\Payments\\Cash\\CashConcurrencyTest": {
+        "test_competing_funding_keys_do_not_duplicate_a_source_event_or_projection": 0,
+        "test_fund_waiting_for_opening_commit_cannot_reuse_the_opening_source": 0,
+        "test_funding_wins_before_a_new_open_and_the_active_old_shift_prevents_another_cash_session": 0,
+        "test_reconcile_keeps_sources_uses_events_and_projection_in_one_read_only_snapshot_during_funding": 0,
+        "test_two_opens_use_one_confirmed_source_once_and_create_one_complete_session": 0
+      },
+      "Tests\\Concurrency\\Payments\\Checkout\\CheckoutConcurrencyTest": {
+        "test_checkout_and_collection_cannot_silently_replace_confirmed_change#8511862da04211cf": 0,
+        "test_checkout_and_collection_cannot_silently_replace_confirmed_change#a6cd7d2db9b27715": 0,
+        "test_checkout_preview_keeps_account_session_stock_and_split_in_one_snapshot_across_collection_commit": 0,
+        "test_collection_waiting_for_site_lock_checks_cash_readiness_again_before_posting": 0,
+        "test_core_count_cannot_cross_the_money_mode_barrier_while_collection_uses_the_same_site_lock#980365b01e98e0d4": 0,
+        "test_core_count_cannot_cross_the_money_mode_barrier_while_collection_uses_the_same_site_lock#c91af7e8775df255": 0,
+        "test_real_site_fk_upgrade_deadlock_retries_the_entire_losing_command_then_rejects_its_stale_preview": 0,
+        "test_same_collection_key_waits_and_replays_exactly_one_receipt_cash_event_and_entry": 0,
+        "test_two_collectors_wait_on_actual_database_lock_then_reject_the_old_account_and_cash_preview": 0
+      },
+      "Tests\\Concurrency\\Payments\\Corrections\\CorrectionConcurrencyTest": {
+        "test_approval_and_rejection_have_one_terminal_outcome#309ac29a33dc6ad3": 0,
+        "test_approval_and_rejection_have_one_terminal_outcome#b756bb653944013f": 0,
+        "test_core_count_and_correction_share_site_barrier_and_never_cross_cash_mode#49857108f8e2b297": 0,
+        "test_core_count_and_correction_share_site_barrier_and_never_cross_cash_mode#88b3fd308b62f0e0": 0,
+        "test_correction_and_collection_cannot_post_the_other_account_cash_preview#ae93ad96dcb14d6e": 0,
+        "test_correction_and_collection_cannot_post_the_other_account_cash_preview#e333cbf971b089a9": 0,
+        "test_inverse_customer_swaps_lock_the_same_account_order_and_reject_old_balances": 0,
+        "test_observed_site_fk_upgrade_deadlock_retries_whole_approval_without_duplicate_money_or_obligation": 0,
+        "test_report_snapshot_keeps_prior_root_split_and_accounts_during_approval_commit": 0,
+        "test_same_approval_key_waits_then_replays_one_marker_effect_entry_and_notification": 0,
+        "test_two_same_base_approvals_have_one_tip_and_the_loser_leaves_no_claim_audit_or_outbox": 0,
+        "test_waiting_approval_rechecks_write_acl_and_site_runtime_after_actual_database_wait#610f6b26a36de9a4": 0,
+        "test_waiting_approval_rechecks_write_acl_and_site_runtime_after_actual_database_wait#8e266e61f9943f0f": 0
+      },
+      "Tests\\Concurrency\\Payments\\Cutover\\CutoverConcurrencyTest": {
+        "test_activate_and_public_cash_open_observe_mode_only_after_calendar_and_site#287c2c36cdb0f71f": 0,
+        "test_activate_and_public_cash_open_observe_mode_only_after_calendar_and_site#777af393d09c3036": 0,
+        "test_freeze_and_stock_open_have_one_serialized_winner#67810e1ed212d7ef": 0,
+        "test_freeze_and_stock_open_have_one_serialized_winner#f87324c34dbd330d": 0,
+        "test_permission_revocation_during_actual_site_wait_is_rechecked_and_rolls_back_claim": 0,
+        "test_real_native_fk_lock_upgrade_deadlock_retries_without_a_second_activation": 0,
+        "test_two_distinct_activation_keys_create_one_epoch_and_one_atomic_transition": 0
+      },
+      "Tests\\Concurrency\\Payments\\Opening\\OpeningConcurrencyTest": {
+        "test_cn29_competing_distinct_keys_create_one_opening_for_a_missing_account#118a8825356cd4dc": 0,
+        "test_cn29_competing_distinct_keys_create_one_opening_for_a_missing_account#c04204d31366cbc8": 0,
+        "test_competing_reductions_do_not_overdraw_or_append_an_unapproved_leg": 0,
+        "test_native_customer_same_command_has_one_epoch_proof_and_one_zero_account": 0,
+        "test_same_key_competitor_replays_one_opening_instead_of_adding_another_entry": 0
+      },
+      "Tests\\Concurrency\\Payments\\Refunds\\RefundConcurrencyTest": {
+        "test_cn41_two_distinct_keys_approve_one_return_once_without_duplicate_debt_obligation_or_outbox": 0,
+        "test_cn44_two_actual_payouts_compete_for_final_150000_and_lost_post_response_looks_up_one_immutable_result": 0,
+        "test_payout_and_begin_count_share_the_site_barrier_without_crossing_cash_close_guard#165302af4f7b2c45": 0,
+        "test_payout_and_begin_count_share_the_site_barrier_without_crossing_cash_close_guard#bd63f70b84f32df3": 0,
+        "test_post_and_cancel_have_one_physical_terminal_outcome#0933901e86446b58": 0,
+        "test_post_and_cancel_have_one_physical_terminal_outcome#43263f973a55464c": 0,
+        "test_real_site_fk_upgrade_deadlock_retries_the_whole_reservation_without_double_hold": 0,
+        "test_repeatable_read_obligation_snapshot_keeps_pre_handover_state_during_commit": 0,
+        "test_return_approval_and_collection_reject_the_other_stale_debt_and_cash_preview#2227fd3f98abdbb9": 0,
+        "test_return_approval_and_collection_reject_the_other_stale_debt_and_cash_preview#4ed1be56ea8eac42": 0,
+        "test_two_actual_posts_write_one_cash_event_and_return_one_immutable_result#6c1aaa2f2c584c3e": 0,
+        "test_two_actual_posts_write_one_cash_event_and_return_one_immutable_result#fd282355ec83f84e": 0,
+        "test_two_reservations_from_one_base_cannot_overbook_the_obligation": 0,
+        "test_waiting_reservation_rechecks_current_permission_and_runtime_after_observed_site_wait#10a84725773e76fc": 0,
+        "test_waiting_reservation_rechecks_current_permission_and_runtime_after_observed_site_wait#d3c52284412796dd": 0
+      },
+      "Tests\\Concurrency\\Payments\\Reporting\\FourSiteReportSnapshotTest": {
+        "test_cn11_one_customer_four_sites_remains_3500000_in_one_rr_while_actual_200000_collection_commits": 0
+      },
+      "Tests\\Concurrency\\Payments\\Reporting\\ReportSnapshotTest": {
+        "test_four_adapters_share_one_repeatable_read_while_actual_payout_commits_in_another_process": 0
+      },
+      "Tests\\Concurrency\\Payments\\Upgrade\\PublicOpeningConcurrencyTest": {
+        "test_funding_waiting_for_public_open_cannot_use_its_handover_source_again": 0,
+        "test_public_open_rechecks_current_admission_after_another_process_releases_the_site#7e2c82cd3171d46b": 0,
+        "test_public_open_rechecks_current_admission_after_another_process_releases_the_site#a81cc94d1d35c6a0": 0,
+        "test_public_open_rechecks_current_admission_after_another_process_releases_the_site#bc91240c1cfdbbf8": 0,
+        "test_same_public_opening_key_waits_for_commit_then_returns_the_original_session": 0,
+        "test_two_public_opens_consume_one_actual_handover_source_and_open_only_one_cash_session": 0
+      }
+    }
+  },
+  "openapi": {
+    "result": "passed",
+    "checks": [
+      "yaml_parse",
+      "local_references",
+      "unique_operation_ids",
+      "office_payload_envelopes",
+      "exact_api_route_coverage",
+      "offline_route_bootstrap"
+    ],
+    "scope": "Structural, Office payload envelope and route checks for both APIs; does not validate runtime values against every DTO field.",
+    "version": "0.20.0",
+    "specs": {
+      "mobile_v1": {
+        "version": "0.20.0",
+        "source_sha256": "9aa44d416ecb511121b761970e3200d8a6bd0921252508ced01afde56a9137a9",
+        "paths": 184,
+        "operations": 210,
+        "schemas": 604,
+        "references": 9456,
+        "registered_api_operations": 210,
+        "database_access": "blocked"
+      },
+      "office_v1": {
+        "version": "1.1.0",
+        "source_sha256": "90e9b72e5e191524cce0f12d75ed85b9d09b6cfbbe327275d1665d8a07b20cba",
+        "paths": 150,
+        "operations": 177,
+        "schemas": 52,
+        "references": 5380,
+        "registered_api_operations": 177,
+        "database_access": "blocked"
+      }
+    }
+  },
+  "static_checks": {
+    "pint": "passed",
+    "phpstan_errors": 0,
+    "office_openapi_generation_check": "passed",
+    "composer_platform_requirements": "passed"
+  },
+  "limits": [
+    "No Vue or Flutter acceptance",
+    "No real-device FCM/APNs or deployed-network WebSocket acceptance",
+    "No source database migration, seed, reset or backup",
+    "Initial feature scan aborted on an incompatible historical test adapter; final coverage is assembled from recorded test IDs and subsequent successful reruns"
+  ],
+  "temporary_test_environment_cleaned_up": true
+}

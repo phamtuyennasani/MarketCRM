@@ -9,8 +9,8 @@ use App\Models\Role;
 use App\Models\Site;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
 use Tests\Support\AuthenticatesApiDevice;
+use Tests\Support\TestSchemaLifecycle;
 
 abstract class CorrectionsApiTestCase extends CorrectionsCommandTestCase
 {
@@ -35,7 +35,7 @@ abstract class CorrectionsApiTestCase extends CorrectionsCommandTestCase
      */
     protected function httpDigests(): array
     {
-        $tables = Schema::getTableListing(schemaQualified: false);
+        $tables = TestSchemaLifecycle::tableListing(DB::connection());
         sort($tables, SORT_STRING);
         $result = [];
         foreach ($tables as $table) {

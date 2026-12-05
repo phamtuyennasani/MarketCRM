@@ -33,12 +33,14 @@ class SchemaUpgradeTest extends TestCase
         TestSchemaLifecycle::invalidate();
         $this->artisan('migrate:fresh', ['--path' => [database_path('migrations/core'), database_path('migrations/payments/'.self::M08.'.php')],
             '--realpath' => true, '--force' => true])->assertSuccessful();
-        $this->assertSame(24, DB::table('migrations')->count());
+        // Current core includes the three additive 04/12 migrations; only M08
+        // is installed from payments at this physical checkpoint.
+        $this->assertSame(27, DB::table('migrations')->count());
         $this->assertFalse(Schema::hasTable('payment_receipts'));
         $this->checkoutSchemaFixture();
         // A legacy STOCK_ONLY sale intentionally lacks settlement; M09 must not infer payment/debt.
         $legacy = Sale::factory()->create(['customer_id' => $this->customer->id, 'sale_kind' => 'WHOLESALE']);
-        $tables = DB::getSchemaBuilder()->getTableListing(schemaQualified: false);
+        $tables = TestSchemaLifecycle::tableListing(DB::connection());
         $columns = [];
         foreach ($tables as $table) {
             $columns[$table] = DB::getSchemaBuilder()->getColumnListing($table);
@@ -74,7 +76,7 @@ class SchemaUpgradeTest extends TestCase
         $this->artisan('migrate', ['--path' => [database_path('migrations/payments/'.self::M09.'.php')], '--realpath' => true, '--force' => true])->assertSuccessful();
         $this->assertSame($before, $this->oldColumnHashes($baseline['columns']));
         $this->assertSame($baseline['migration_rows'], DB::table('migrations')->where('migration', '<>', self::M09)->orderBy('id')->get()->map(fn ($row) => (array) $row)->all());
-        $this->assertSame(25, DB::table('migrations')->count());
+        $this->assertSame(28, DB::table('migrations')->count());
         foreach (['payment_receipts', 'receipt_components', 'sale_settlement_snapshots'] as $table) {
             $this->assertSame(0, DB::table($table)->count());
         }
@@ -110,7 +112,7 @@ class SchemaUpgradeTest extends TestCase
         $this->assertFalse(Schema::hasTable('receipt_components'));
         $this->assertFalse(DB::table('migrations')->where('migration', self::M09)->exists());
         $this->assertSame($before, $this->oldColumnHashes($baseline['columns']));
-        $partial = DB::getSchemaBuilder()->getTableListing(schemaQualified: false);
+        $partial = TestSchemaLifecycle::tableListing(DB::connection());
         app(TestDatabaseGuard::class)->assertSafe();
         TestSandboxLease::verifyOwned(DB::connection());
         try {
@@ -119,7 +121,7 @@ class SchemaUpgradeTest extends TestCase
         } catch (QueryException $error) {
             $this->assertSame(1061, (int) $error->errorInfo[1]);
         }
-        $this->assertSame($partial, DB::getSchemaBuilder()->getTableListing(schemaQualified: false));
+        $this->assertSame($partial, TestSchemaLifecycle::tableListing(DB::connection()));
         $this->assertSame($baseline['migration_rows'], DB::table('migrations')->orderBy('id')->get()->map(fn ($row) => (array) $row)->all());
         TestSchemaLifecycle::invalidate();
         // Subsequent test cleanup is not a claimed reviewed-backup recovery.

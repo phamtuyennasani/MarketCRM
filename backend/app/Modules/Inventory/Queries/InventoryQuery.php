@@ -43,7 +43,7 @@ final class InventoryQuery
             $data = [];
             foreach ($rows as $row) {
                 $lot = Lot::on('mysql_report')->with('product')->whereKey($row->lot_id)->firstOrFail();
-                $data[] = ['site_id' => $row->site_id, 'location_id' => $row->location_id, 'lot' => $this->lots->make($actor, $lot, $row->site_id, $filters['cost_as_of'] ?? null), 'condition' => $row->condition, 'qty' => self::quantity($row->qty), 'updated_at' => self::timestamp($row->updated_at)];
+                $data[] = ['site_id' => $row->site_id, 'location_id' => $row->location_id, 'lot' => $this->lots->make($actor, $lot, $row->site_id, $filters['cost_as_of'] ?? null), 'condition' => $row->condition, 'qty' => self::quantity($row->qty), 'balance_version' => isset($row->balance_version) ? (int) $row->balance_version : null, 'updated_at' => self::timestamp($row->updated_at)];
             }
 
             return ['data' => $data, 'total' => $rows->total()];
@@ -220,7 +220,7 @@ final class InventoryQuery
             }
             $lot = Lot::on('mysql_report')->with('product')->findOrFail($id);
 
-            return ['lot' => $this->lots->make($actor, $lot, $siteId), 'site_id' => $siteId, 'balances' => $db->table('stock_balances')->join('stock_locations', 'stock_locations.id', '=', 'stock_balances.location_id')->where('stock_locations.type', 'SITE')->where('stock_locations.site_id', $siteId)->where('lot_id', $id)->select(['condition', 'qty', 'stock_balances.updated_at'])->orderBy('condition')->get()->map(fn (stdClass $row) => ['condition' => $row->condition, 'qty' => self::quantity($row->qty), 'updated_at' => self::timestamp($row->updated_at)])->all()];
+            return ['lot' => $this->lots->make($actor, $lot, $siteId), 'site_id' => $siteId, 'balances' => $db->table('stock_balances')->join('stock_locations', 'stock_locations.id', '=', 'stock_balances.location_id')->where('stock_locations.type', 'SITE')->where('stock_locations.site_id', $siteId)->where('lot_id', $id)->select(['condition', 'qty', 'stock_balances.version as balance_version', 'stock_balances.updated_at'])->orderBy('condition')->get()->map(fn (stdClass $row) => ['condition' => $row->condition, 'qty' => self::quantity($row->qty), 'balance_version' => (int) $row->balance_version, 'updated_at' => self::timestamp($row->updated_at)])->all()];
         });
     }
 
@@ -237,7 +237,7 @@ final class InventoryQuery
 
         return $db->table('stock_balances as balances')->join('stock_locations as locations', 'locations.id', '=', 'balances.location_id')->join('lots', 'lots.id', '=', 'balances.lot_id')->where('locations.type', 'SITE')->whereIn('locations.site_id', $siteIds)
             ->when($filters['product_id'] ?? null, fn ($query, $id) => $query->where('lots.product_id', $id))->when($filters['lot_id'] ?? null, fn ($query, $id) => $query->where('balances.lot_id', $id))->when($filters['condition'] ?? null, fn ($query, $condition) => $query->where('balances.condition', $condition))
-            ->select(['locations.site_id', 'balances.location_id', 'balances.lot_id', 'balances.condition', 'balances.qty', 'balances.updated_at']);
+            ->select(['locations.site_id', 'balances.location_id', 'balances.lot_id', 'balances.condition', 'balances.qty', 'balances.version as balance_version', 'balances.updated_at']);
     }
 
     /**

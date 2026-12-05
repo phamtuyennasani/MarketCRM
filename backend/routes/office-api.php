@@ -160,7 +160,6 @@ Route::middleware(['auth:web', 'active'])->group(function (): void {
     Route::get('/shifts', [OperationsController::class, 'shifts'])->name('shifts.index');
     Route::get('/shifts/{shift}', [OperationsController::class, 'shift'])->whereUuid('shift')->name('shifts.show');
     Route::get('/shifts/{shift}/close-report', [OperationsController::class, 'closeReport'])->whereUuid('shift')->name('shifts.close-report');
-    Route::post('/shifts/{shift}/close', [OperationsController::class, 'closeShift'])->whereUuid('shift')->name('shifts.close');
 
     Route::get('/stock-counts', [OperationsController::class, 'stockCounts'])->name('stock-counts.index');
     Route::get('/stock-counts/{count}', [OperationsController::class, 'stockCount'])->whereUuid('count')->name('stock-counts.show');
@@ -196,7 +195,6 @@ Route::middleware(['auth:web', 'active'])->group(function (): void {
 
     // Cash Sessions, Sources, Counts, Handovers, Fund Movements (read + office approvals/confirmations only)
     Route::get('/cash-sources', [OperationsController::class, 'cashSources'])->name('cash.sources.index');
-    Route::post('/cash-sources', [OperationsController::class, 'confirmCashSource'])->name('cash.sources.confirm');
     Route::get('/cash-sources/{source}', [OperationsController::class, 'cashSource'])->whereUuid('source')->name('cash.sources.show');
     Route::get('/cash-sessions', [OperationsController::class, 'cashSessions'])->name('cash.sessions.index');
     Route::get('/cash-sessions/{session}', [OperationsController::class, 'cashSession'])->whereUuid('session')->name('cash.sessions.show');

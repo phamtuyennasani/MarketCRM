@@ -11,10 +11,14 @@ use App\Modules\Notifications\Actions\RecordNotificationEvent;
 use App\Modules\Notifications\Actions\RecoverNotificationOutbox;
 use App\Modules\Notifications\Actions\SendPushDelivery;
 use App\Modules\Notifications\Gateways\PushFailure;
+use App\Modules\Notifications\Jobs\ProcessNotificationEventJob;
+use App\Modules\Notifications\Jobs\SendPushDeliveryJob;
 use App\Modules\Notifications\NotificationInboxService;
 use App\Modules\Notifications\NotificationPreferences;
 use DateTimeImmutable;
+use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use LogicException;
 use RuntimeException;
@@ -38,6 +42,68 @@ class OutboxTest extends NotificationTestCase
     {
         $this->expectException(LogicException::class);
         app(RecordNotificationEvent::class)->record(hash('sha256', $this->runId), 'fixture.notification', 'purchase', ['id' => 'source', 'version' => 1], [$this->site->id]);
+    }
+
+    public function test_enabled_dispatch_waits_for_commit_and_jobs_process_the_outbox_and_push(): void
+    {
+        config(['notifications.dispatch_after_commit' => true, 'notifications.broadcast_realtime' => false]);
+        Bus::fake([ProcessNotificationEventJob::class, SendPushDeliveryJob::class]);
+        $this->install();
+
+        try {
+            DB::transaction(function (): void {
+                $this->record('queued-rollback');
+                Bus::assertNothingDispatched();
+                throw new RuntimeException('business rollback');
+            });
+        } catch (RuntimeException $error) {
+            $this->assertSame('business rollback', $error->getMessage());
+        }
+        Bus::assertNothingDispatched();
+        $this->assertFalse(NotificationEvent::query()->where('event_key', hash('sha256', $this->runId.'queued-rollback'))->exists());
+
+        $event = DB::transaction(function (): NotificationEvent {
+            $event = $this->record('queued-commit');
+            Bus::assertNothingDispatched();
+
+            return $event;
+        });
+        Bus::assertDispatchedTimes(ProcessNotificationEventJob::class, 1);
+        $process = Bus::dispatched(ProcessNotificationEventJob::class)->sole();
+        $this->assertSame($event->id, $process->eventId);
+        $this->assertTrue($process->afterCommit);
+        $this->assertSame('PENDING', $event->fresh()->status);
+        $this->assertSame(0, NotificationInbox::query()->where('event_id', $event->id)->count());
+
+        $process->handle(app(DispatchNotificationEvent::class));
+        Bus::assertDispatchedTimes(SendPushDeliveryJob::class, 1);
+        $push = Bus::dispatched(SendPushDeliveryJob::class)->sole();
+        $this->assertTrue($push->afterCommit);
+        $push->handle(app(SendPushDelivery::class));
+        $this->assertSame('DISPATCHED', $event->fresh()->status);
+        $this->assertSame('PROVIDER_ACCEPTED', NotificationDelivery::query()->findOrFail($push->deliveryId)->status);
+        $this->assertCount(1, $this->gateway->sent);
+    }
+
+    public function test_enqueue_failure_after_commit_preserves_success_and_scheduler_recovery(): void
+    {
+        config(['notifications.dispatch_after_commit' => true, 'notifications.broadcast_realtime' => false]);
+        $this->install();
+        Bus::shouldReceive('dispatch')->once()->andThrow(new RuntimeException('queue unavailable'));
+        Log::spy();
+
+        $event = $this->record('queue-unavailable');
+
+        $this->assertSame(0, DB::transactionLevel());
+        $this->assertSame('PENDING', $event->fresh()->status);
+        Log::shouldHaveReceived('warning')->once()->with('notification.outbox.enqueue_failed', [
+            'event_id' => $event->id,
+            'error_code' => 'RuntimeException',
+        ]);
+        $counts = app(RecoverNotificationOutbox::class)->run();
+        $this->assertSame(['events' => 1, 'deliveries' => 1, 'errors' => 0], $counts);
+        $this->assertSame('DISPATCHED', $event->fresh()->status);
+        $this->assertCount(1, $this->gateway->sent);
     }
 
     public function test_rollback_has_no_outbox_and_same_committed_key_is_idempotent(): void

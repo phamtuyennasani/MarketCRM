@@ -33,8 +33,8 @@ try {
         'return_then_begin' => ['RETURN', 'BEGIN'], 'begin_then_return' => ['BEGIN', 'RETURN'],
         'price_then_begin' => ['PRICE', 'BEGIN'], 'begin_then_price' => ['BEGIN', 'PRICE'],
     ];
-    if (! in_array($profile, ['core', 'full'], true) || ! isset($operations[$scenario]) || ! in_array($role, ['a', 'b'], true)) {
-        throw new RuntimeException('Invalid sale-return worker profile/scenario/role.');
+    if (! isset($operations[$scenario]) || ! in_array($role, ['a', 'b'], true)) {
+        throw new RuntimeException('Invalid sale-return worker scenario/role.');
     }
     $app = require dirname(__DIR__, 4).'/bootstrap/app.php';
     $app->loadEnvironmentFrom('.env.testing');

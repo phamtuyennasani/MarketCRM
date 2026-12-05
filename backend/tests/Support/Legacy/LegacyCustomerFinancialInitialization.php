@@ -5,6 +5,7 @@ namespace Tests\Support\Legacy;
 use App\Models\Customer;
 use App\Models\User;
 use App\Modules\Payments\Contracts\CustomerFinancialInitialization;
+use App\Modules\Payments\CustomerCreationFinancialContext;
 use App\Support\Commands\CommandContext;
 
 /** Core must not instantiate financial models or probe for financial tables. */

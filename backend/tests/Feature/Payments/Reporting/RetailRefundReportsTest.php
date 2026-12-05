@@ -18,7 +18,7 @@ final class RetailRefundReportsTest extends CashCloseCommandTestCase
         $this->prepareCheckout();
         $sale = app(PostSale::class)->handle($this->actor, 'b18-cn48-refund-sale', $this->confirmCheckout($this->checkoutInput('750000', 'RETAIL', '10', '50000')));
         $this->assertSame(['500000', '250000'], [$sale['retained_amount'], $sale['change_amount']]);
-        $resolution = $this->receiveReturn(Sale::query()->findOrFail($sale['document_id']), '5', 'b18-cn48-return');
+        $resolution = $this->receiveHistoricalManualSplitReturn(Sale::query()->findOrFail($sale['document_id']), '5', 'b18-cn48-return');
         $approved = $this->approveReturn([...$this->returnApprovalInput($resolution, '250000', '0', '500000', '0'),
             'recipient_reference' => 'Người mua lẻ xuất trình phiếu gốc nhận hoàn hai trăm năm mươi nghìn.'], 'b18-cn48-refund-approve');
         $obligation = RefundObligation::query()->findOrFail($approved['refund_obligation_id']);

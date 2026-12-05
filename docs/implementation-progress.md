@@ -1,5 +1,16 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Đồng bộ backend với plan và sửa lỗi hồi quy — 05/12/2026
+
+Đợt bảo trì từ `origin/main` revision `a923f43`, theo checklist ALIGN01–ALIGN08 và [biên bản kiểm chứng](evidence/BACKEND-plan-alignment-20261205.md). Các mốc dưới đây giữ kết quả lịch sử tại revision tương ứng; số route Office hiện hành là **177**, OpenAPI **1.1.0**, sau khi thu hồi hai lệnh tác nghiệp sai kênh.
+
+- Sửa job/queue sau commit, phục hồi outbox khi enqueue lỗi và phân biệt HTTP404 cấu hình FCM với token `UNREGISTERED`.
+- Siết ranh giới Office, quyền nhân viên một sạp và baseline điều chỉnh tồn; read API có `balance_version`, chặn lộ thông tin giá lô khác sạp.
+- Trả trạng thái tài chính hiện tại của phiếu trả qua POST/list/detail/recovery, giữ settlement/claim kho bất biến và kiểm quyền hiện tại cả khi replay; URL ảnh/CSV Office dùng đúng kênh cookie; sửa DTO mobile DEBT_FIRST và hợp đồng Office có schema cụ thể, filter tổng nhiều sạp, phân trang, cookie/CSRF.
+- Sửa route xem/cập nhật cả bốn danh mục Office và fixture/test lịch sử sau khi bỏ writer điều chuyển, đổi chính sách trả hàng; khôi phục đúng binding, policy/check/migration record và kiểm sớm interface adapter cũ. Giữ kiểm tra proof, transaction, báo cáo và concurrency hiện hành.
+- Hoàn thành **ALIGN 8/8**. PHP8.4.27: Unit **1.101/1.101 (8.989 assertions)**; inventory hiện hành có **1.314/1.314 Core/Payments** và **129/129 concurrency** đạt sau quét rộng, chạy tiếp và chạy lại các ca lỗi. Đây là kết quả tổng hợp theo từng mã test, không phải một lượt full-suite duy nhất đều xanh; [JSON bằng chứng](evidence/BACKEND-plan-alignment-20261205-results.json) ghi nguồn từng ca và các lượt lỗi ban đầu. PHPStan **0 lỗi**, Pint và OpenAPI **210/210 mobile + 177/177 Office** đạt.
+- Database nguồn không thay đổi, không tạo backup SQL hoặc dọn backup hiện hành. Checkout UI cũ chưa commit được giữ nguyên; đợt sửa dùng worktree sạch. Giữ baseline B210/278, RW13/46, Flutter0/68; chưa nghiệm thu Vue/Flutter hoặc FCM/WebSocket trên thiết bị/mạng triển khai.
+
 ## Mốc 8 backend: thông báo real-time CRM Web qua Laravel Reverb (`WebSocket` + Toast) & sự kiện `sale.posted` — 05/12/2026
 
 - **Cài đặt & cấu hình Laravel Reverb (WebSocket chính chủ Laravel):**

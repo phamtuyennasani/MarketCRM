@@ -33,6 +33,7 @@ use LogicException;
 use RuntimeException;
 
 /** Actual B08/B14/B15/B16 commands, typed source proof and transactional outbox; no delivery network. */
+/** Manual-approval cases import historical LEGACY_MANUAL_SPLIT checkpoints; new returns use DEBT_FIRST. */
 class NotificationsTest extends RefundsCommandTestCase
 {
     protected function setUp(): void
@@ -66,7 +67,7 @@ class NotificationsTest extends RefundsCommandTestCase
         $this->operator(['payments.view', 'notifications.view', 'refund.approve']);
         $this->operator(['payments.view', 'notifications.view', 'refund.approve', 'sales.view'], Site::factory()->create());
         $sale = Sale::query()->whereKey($this->checkout()['document_id'])->firstOrFail();
-        $resolution = $this->receiveReturn($sale);
+        $resolution = $this->receiveHistoricalManualSplitReturn($sale);
         $event = $this->event(RefundNotifications::REQUESTED, $resolution->id);
         $this->assertEqualsCanonicalizing([$this->actor->id, $admin->id], $event->recipient_ids);
         $this->assertNotContains($payer->id, $event->recipient_ids);
@@ -84,7 +85,7 @@ class NotificationsTest extends RefundsCommandTestCase
         $this->prepareCheckout();
         $creator = $this->actor;
         $sale = Sale::query()->whereKey($this->checkout()['document_id'])->firstOrFail();
-        $resolution = $this->receiveReturn($sale);
+        $resolution = $this->receiveHistoricalManualSplitReturn($sale);
         $requested = $this->event(RefundNotifications::REQUESTED, $resolution->id);
         $admin = $this->operator(['payments.view', 'notifications.view', 'refund.approve', 'sales.view', 'customers.view']);
         $this->revoke($creator, 'refund.approve');
@@ -104,7 +105,7 @@ class NotificationsTest extends RefundsCommandTestCase
         $this->prepareCheckout();
         $payer = $this->operator(['payments.view', 'notifications.view', 'refund.pay']);
         $sale = Sale::query()->whereKey($this->checkout()['document_id'])->firstOrFail();
-        $resolution = $this->receiveReturn($sale);
+        $resolution = $this->receiveHistoricalManualSplitReturn($sale);
         $input = $this->returnApprovalInput($resolution);
         $result = $this->approveReturn($input);
         $obligation = RefundObligation::query()->whereKey($result['refund_obligation_id'])->firstOrFail();
@@ -142,7 +143,7 @@ class NotificationsTest extends RefundsCommandTestCase
         $this->prepareCheckout();
         $payer = $this->operator(['payments.view', 'notifications.view', 'refund.pay']);
         $sale = Sale::query()->whereKey($this->checkout()['document_id'])->firstOrFail();
-        $resolution = $this->receiveReturn($sale);
+        $resolution = $this->receiveHistoricalManualSplitReturn($sale);
         $result = $this->approveReturn($this->returnApprovalInput($resolution));
         $event = $this->event(RefundNotifications::AVAILABLE, $result['refund_obligation_id']);
         $resolver = $this->resolver(RefundNotifications::AVAILABLE);
@@ -161,7 +162,7 @@ class NotificationsTest extends RefundsCommandTestCase
     {
         $this->prepareCheckout();
         $sale = Sale::query()->whereKey($this->checkout()['document_id'])->firstOrFail();
-        $resolution = $this->receiveReturn($sale);
+        $resolution = $this->receiveHistoricalManualSplitReturn($sale);
         $input = $this->returnApprovalInput($resolution);
         $preview = app(PreviewReturnResolution::class)->handle($this->actor, $input);
         $post = [...$input, 'preview_token' => $preview['preview_token']];
@@ -195,7 +196,7 @@ class NotificationsTest extends RefundsCommandTestCase
     {
         $this->prepareCheckout();
         $sale = Sale::query()->whereKey($this->checkout()['document_id'])->firstOrFail();
-        $resolution = $this->receiveReturn($sale);
+        $resolution = $this->receiveHistoricalManualSplitReturn($sale);
         $this->expectException(LogicException::class);
         app(RefundNotifications::class)->requested($resolution, new CommandContext($this->actor->id,
             RefundCommandResult::REGISTER, 'invalid-outside-owning-transaction', $this->site->id));

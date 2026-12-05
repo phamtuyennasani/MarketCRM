@@ -224,7 +224,7 @@ class SchemaTest extends TestCase
         $this->checkoutSchemaSnapshot(['sale_id' => $sale->id, 'sale_kind' => 'RETAIL', 'customer_id' => null, 'account_id' => null,
             'total_at_checkout' => '0', 'paid_at_checkout' => '0', 'debt_added_at_checkout' => '0', 'debt_before' => '0', 'debt_after' => '0',
             'account_version_before' => null, 'account_version_after' => null, 'status' => 'POSTED']);
-        $before = DB::getSchemaBuilder()->getTableListing(schemaQualified: false);
+        $before = TestSchemaLifecycle::tableListing(DB::connection());
         $this->assertDdlOwner();
         $migration = require database_path('migrations/payments/'.self::MIGRATION.'.php');
         try {
@@ -233,7 +233,7 @@ class SchemaTest extends TestCase
         } catch (\RuntimeException $error) {
             $this->assertStringContainsString('Refuse M09 downgrade', $error->getMessage());
         }
-        $this->assertSame($before, DB::getSchemaBuilder()->getTableListing(schemaQualified: false));
+        $this->assertSame($before, TestSchemaLifecycle::tableListing(DB::connection()));
         $this->assertTrue(Schema::hasColumn('cash_events', 'payment_receipt_id'));
     }
 

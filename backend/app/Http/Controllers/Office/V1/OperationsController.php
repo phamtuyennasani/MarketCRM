@@ -8,7 +8,6 @@ use App\Http\Controllers\Controller;
 use App\Models\BusinessPeriod;
 use App\Models\Shift;
 use App\Models\StockCount;
-use App\Modules\Cash\Actions\ConfirmCashSource;
 use App\Modules\Cash\Queries\CashQuery;
 use App\Modules\Inventory\Actions\ApproveStockCount;
 use App\Modules\Inventory\Actions\CancelStockCount;
@@ -42,7 +41,6 @@ use App\Modules\Receivables\Queries\CustomerAccountQuery;
 use App\Modules\Shifts\Actions\ActivateBusinessPeriod;
 use App\Modules\Shifts\Actions\CancelBusinessPeriod;
 use App\Modules\Shifts\Actions\CloseBusinessPeriod;
-use App\Modules\Shifts\Actions\CloseShift;
 use App\Modules\Shifts\Actions\CreateBusinessPeriod;
 use App\Modules\Shifts\Actions\SkipPeriodSite;
 use App\Modules\Shifts\PeriodPolicy;
@@ -147,15 +145,6 @@ final class OperationsController extends Controller
     public function closeReport(Request $request, string $shift, CloseReportQuery $query): JsonResponse
     {
         return response()->json(['data' => $query->show($this->scope->actor($request), $shift)]);
-    }
-
-    public function closeShift(Request $request, string $shift, CloseShift $close): JsonResponse
-    {
-        $actor = $this->scope->actor($request);
-        $key = IdempotencyKey::fromRequest($request);
-        $result = $close->handle($actor, $shift, $key, $this->scope->body($request));
-
-        return ApiResponse::command(new CommandContext($actor->id, 'shifts.close', $key, Shift::query()->findOrFail($shift)->site_id), $result);
     }
 
     // ─── Stock Counts (read + office approve/return/cancel only) ─────
@@ -373,15 +362,6 @@ final class OperationsController extends Controller
     public function cashSource(Request $request, string $source, CashQuery $query): JsonResponse
     {
         return response()->json(['data' => $query->source($this->scope->actor($request), $source)]);
-    }
-
-    public function confirmCashSource(Request $request, ConfirmCashSource $action): JsonResponse
-    {
-        $actor = $this->scope->actor($request);
-        $key = IdempotencyKey::fromRequest($request);
-        $result = $action->handle($actor, $key, $this->scope->body($request));
-
-        return ApiResponse::command(new CommandContext($actor->id, ConfirmCashSource::OPERATION, $key, $result['site_id']), $result);
     }
 
     public function cashSessions(Request $request, CashQuery $query): JsonResponse

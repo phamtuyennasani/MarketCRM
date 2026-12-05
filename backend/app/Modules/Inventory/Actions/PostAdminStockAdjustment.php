@@ -121,12 +121,12 @@ final class PostAdminStockAdjustment
                     $qtyBefore = Quantity::of($balance->qty ?? '0.000');
                     $versionBefore = $balance ? (int) $balance->version : 0;
 
-                    if ($line['expected_qty_before'] !== null && $qtyBefore->compareTo(Quantity::of($line['expected_qty_before'])) !== 0) {
+                    if ($qtyBefore->compareTo(Quantity::of($line['expected_qty_before'])) !== 0) {
                         throw new DomainError('STOCK_BALANCE_CHANGED', 'Tồn kho hiện tại đã thay đổi so với lúc xem. Vui lòng đọc lại trước khi xác nhận.', 409, [
                             'line_no' => $index + 1, 'current_qty' => $qtyBefore->toString(),
                         ]);
                     }
-                    if ($line['expected_balance_version'] !== null && $versionBefore !== $line['expected_balance_version']) {
+                    if ($versionBefore !== $line['expected_balance_version']) {
                         throw new DomainError('STOCK_BALANCE_VERSION_CONFLICT', 'Phiên bản tồn kho của lô đã thay đổi. Vui lòng đọc lại trước khi xác nhận.', 409, [
                             'line_no' => $index + 1, 'current_version' => $versionBefore,
                         ]);
@@ -265,16 +265,24 @@ final class PostAdminStockAdjustment
             if (! is_array($raw) || array_diff(array_keys($raw), ['lot_id', 'condition', 'qty_delta', 'target_qty', 'expected_qty_before', 'expected_balance_version', 'source_basis', 'notes']) !== []) {
                 throw ValidationException::withMessages(['lines.'.$index => 'Dòng điều chỉnh chứa trường không được phép.']);
             }
-            $line = Validator::make($raw, [
-                'lot_id' => ['required', 'uuid'],
-                'condition' => ['sometimes', Rule::in(['SELLABLE', 'HOLD'])],
-                'qty_delta' => ['nullable', 'string'],
-                'target_qty' => ['nullable', 'string'],
-                'expected_qty_before' => ['nullable', 'string'],
-                'expected_balance_version' => ['nullable', 'integer', 'min:0'],
-                'source_basis' => ['nullable', 'string', 'max:500'],
-                'notes' => ['nullable', 'string', 'max:1000'],
-            ])->validate();
+            try {
+                $line = Validator::make($raw, [
+                    'lot_id' => ['required', 'uuid'],
+                    'condition' => ['sometimes', Rule::in(['SELLABLE', 'HOLD'])],
+                    'qty_delta' => ['nullable', 'string'],
+                    'target_qty' => ['nullable', 'string'],
+                    'expected_qty_before' => ['required', 'string'],
+                    'expected_balance_version' => ['required', 'integer', 'min:0'],
+                    'source_basis' => ['nullable', 'string', 'max:500'],
+                    'notes' => ['nullable', 'string', 'max:1000'],
+                ])->validate();
+            } catch (ValidationException $error) {
+                $errors = [];
+                foreach ($error->errors() as $field => $messages) {
+                    $errors[$prefix.$field] = $messages;
+                }
+                throw ValidationException::withMessages($errors);
+            }
             $hasDelta = isset($line['qty_delta']) && $line['qty_delta'] !== '';
             $hasTarget = isset($line['target_qty']) && $line['target_qty'] !== '';
             if ($hasDelta === $hasTarget) {
@@ -288,8 +296,7 @@ final class PostAdminStockAdjustment
             $seen[$key] = true;
             $delta = $hasDelta ? $this->signedQty($line['qty_delta'], $prefix.'qty_delta') : null;
             $target = $hasTarget ? $this->nonNegativeQty($line['target_qty'], $prefix.'target_qty') : null;
-            $expectedBefore = isset($line['expected_qty_before']) && $line['expected_qty_before'] !== ''
-                ? $this->nonNegativeQty($line['expected_qty_before'], $prefix.'expected_qty_before') : null;
+            $expectedBefore = $this->nonNegativeQty($line['expected_qty_before'], $prefix.'expected_qty_before');
             $basis = isset($line['source_basis']) && trim($line['source_basis']) !== '' ? trim($line['source_basis']) : null;
             $lineNotes = isset($line['notes']) && trim($line['notes']) !== '' ? trim($line['notes']) : null;
             $lines[] = [
@@ -298,7 +305,7 @@ final class PostAdminStockAdjustment
                 'qty_delta' => $delta,
                 'target_qty' => $target,
                 'expected_qty_before' => $expectedBefore,
-                'expected_balance_version' => isset($line['expected_balance_version']) ? (int) $line['expected_balance_version'] : null,
+                'expected_balance_version' => (int) $line['expected_balance_version'],
                 'source_basis' => $basis,
                 'notes' => $lineNotes,
             ];

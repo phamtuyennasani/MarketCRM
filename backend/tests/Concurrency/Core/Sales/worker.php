@@ -31,10 +31,9 @@ try {
     $configuration = json_decode(file_get_contents($argv[1]), true, flags: JSON_THROW_ON_ERROR);
     $role = $argv[2];
     $scenario = $configuration['scenario'];
-    if (! in_array($profile, ['core', 'full'], true)
-        || ! in_array($scenario, ['same_key', 'last_quantity', 'export_then_sale', 'sale_then_export', 'older_arrival', 'sale_during_opening'], true)
+    if (! in_array($scenario, ['same_key', 'last_quantity', 'export_then_sale', 'sale_then_export', 'older_arrival', 'sale_during_opening'], true)
         || ! in_array($role, $scenario === 'sale_during_opening' ? ['a', 'b', 'c'] : ['a', 'b'], true)) {
-        throw new RuntimeException('Invalid Sales worker profile/scenario/role.');
+        throw new RuntimeException('Invalid Sales worker scenario/role.');
     }
     $app = require dirname(__DIR__, 4).'/bootstrap/app.php';
     $app->loadEnvironmentFrom('.env.testing');

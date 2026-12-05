@@ -20,6 +20,7 @@ use App\Support\Errors\DomainError;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 /** Acceptance decisions use real opening, checkout, stock receipt and financial commands. */
+/** Manual-approval cases import historical LEGACY_MANUAL_SPLIT checkpoints; new returns use DEBT_FIRST. */
 final class AcceptanceDecisionsTest extends RefundsCommandTestCase
 {
     /** @return iterable<string,array{string,string,string,string,string}> */
@@ -37,7 +38,7 @@ final class AcceptanceDecisionsTest extends RefundsCommandTestCase
     {
         $this->prepareCheckout($openingDebt);
         $sale = Sale::query()->findOrFail($this->checkout($tendered)['document_id']);
-        $resolution = $this->receiveReturn($sale, '*');
+        $resolution = $this->receiveHistoricalManualSplitReturn($sale, '*');
         $cashBefore = $this->rowDigests(['cash_sessions', 'cash_events']);
         $stockBefore = $this->rowDigests(['sale_returns', 'sale_return_lines', 'stock_events', 'stock_movements', 'stock_balances']);
         $account = $this->account();
@@ -64,7 +65,7 @@ final class AcceptanceDecisionsTest extends RefundsCommandTestCase
     public function test_cn40_and_cn58_require_exact_confirmed_split_for_a_partial_return(): void
     {
         $this->prepareCheckout();
-        $resolution = $this->receiveReturn(Sale::query()->findOrFail($this->checkout()['document_id']), '2.5');
+        $resolution = $this->receiveHistoricalManualSplitReturn(Sale::query()->findOrFail($this->checkout()['document_id']), '2.5');
         $input = $this->returnApprovalInput($resolution, '60000', '40000');
         $before = $this->rowDigests();
         $forged = [...$input, 'refund_amount' => '50000', 'debt_cancel_amount' => '50000'];
@@ -118,7 +119,7 @@ final class AcceptanceDecisionsTest extends RefundsCommandTestCase
         $this->prepareCheckout();
         $sale = Sale::query()->findOrFail($this->checkout()['document_id']);
         $collection = $this->collect('100000', 'acceptance-later-collection');
-        $resolution = $this->receiveReturn($sale, '*');
+        $resolution = $this->receiveHistoricalManualSplitReturn($sale, '*');
         $input = [...$this->returnApprovalInput($resolution, '350000', '50000', '350000', '50000'),
             'evidence_receipt_ids' => [$collection['receipt_id']],
             'evidence_note' => 'Admin đối chiếu phiếu thu sau mua và sổ khách, xác nhận riêng đơn này đã trả350000 còn50000.'];
@@ -137,7 +138,7 @@ final class AcceptanceDecisionsTest extends RefundsCommandTestCase
         $this->prepareCheckout('0');
         $sale = Sale::query()->findOrFail($this->checkout()['document_id']);
         $this->collect('50000', 'acceptance-reduce-current-debt');
-        $resolution = $this->receiveReturn($sale, '*');
+        $resolution = $this->receiveHistoricalManualSplitReturn($sale, '*');
         $before = $this->rowDigests();
         $this->domain('RETURN_DEBT_CONFLICT', fn () => app(PreviewReturnResolution::class)->handle($this->actor,
             $this->returnApprovalInput($resolution, '250000', '150000')));

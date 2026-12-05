@@ -9,13 +9,13 @@ use App\Support\Commands\CanonicalPayload;
 use App\Support\Errors\DomainError;
 use DateTimeZone;
 use Illuminate\Contracts\Encryption\DecryptException;
-use Illuminate\Contracts\Encryption\Encrypter;
+use Illuminate\Contracts\Encryption\StringEncrypter;
 use JsonException;
 
 /** Token carries identities and hashes only. Current cash facts never become public token fields. */
 final class CashMovementPreviewToken
 {
-    public function __construct(private Clock $clock, private CanonicalPayload $canonical, private Encrypter $encrypter) {}
+    public function __construct(private Clock $clock, private CanonicalPayload $canonical, private StringEncrypter $encrypter) {}
 
     /** @param array<string,mixed> $input
      * @param  array<string,mixed>  $context

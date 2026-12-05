@@ -23,7 +23,7 @@ final class SchemaUpgradeTest extends CashCloseSchemaTestCase
         $this->refundGraph();
         $this->approvedReturn();
         $columns = [];
-        foreach (Schema::getTableListing(schemaQualified: false) as $table) {
+        foreach (TestSchemaLifecycle::tableListing(DB::connection()) as $table) {
             $columns[$table] = Schema::getColumnListing($table);
         }
 

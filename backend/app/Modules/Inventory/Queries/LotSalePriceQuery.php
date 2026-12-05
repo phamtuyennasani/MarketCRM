@@ -9,6 +9,7 @@ use App\Models\LotSalePriceSuggestion;
 use App\Models\User;
 use App\Modules\Identity\Access;
 use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Database\Connection;
 
 final class LotSalePriceQuery
 {
@@ -28,7 +29,12 @@ final class LotSalePriceQuery
             throw new AuthorizationException('Bạn không có quyền xem giá bán dự kiến tại sạp này.');
         }
 
-        return $this->snapshots->run(function () use ($lotId, $siteId): array {
+        return $this->snapshots->run(function (Connection $db) use ($lotId, $siteId): array {
+            if (! $db->table('stock_movements')->where('location_type', 'SITE')->where('site_id', $siteId)->where('lot_id', $lotId)->exists()
+                && ! $db->table('stock_balances as b')->join('stock_locations as l', 'l.id', '=', 'b.location_id')
+                    ->where('l.type', 'SITE')->where('l.site_id', $siteId)->where('b.lot_id', $lotId)->exists()) {
+                throw new AuthorizationException('Lô không có lịch sử tại điểm trong quyền xem.');
+            }
             $lot = Lot::on('mysql_report')->with('product')->findOrFail($lotId);
             $rows = LotSalePriceSuggestion::on('mysql_report')
                 ->with('actor')

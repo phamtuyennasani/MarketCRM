@@ -30,7 +30,7 @@ trait UsesCommittedTransferDatabase
                 $this->app[Kernel::class]->setArtisan(null);
                 $connection = DB::connection();
                 TestSandboxLease::verifyOwned($connection);
-                CommittedTestSchemaState::markReady($identity, $connection->getSchemaBuilder()->getTableListing(schemaQualified: false), CommittedTestSchemaState::generation($identity));
+                CommittedTestSchemaState::markReady($identity, TestSchemaLifecycle::tableListing($connection), CommittedTestSchemaState::generation($identity));
                 RefreshDatabaseState::$migrated = true;
             }
             $this->clearCommittedTransferFixtures($identity);

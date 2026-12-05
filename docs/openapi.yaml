@@ -13964,6 +13964,12 @@ components:
           $ref: '#/components/schemas/InventoryCondition'
         qty:
           $ref: '#/components/schemas/Quantity'
+        balance_version:
+          type:
+          - integer
+          - 'null'
+          minimum: 1
+          description: Phiên bản tồn hiện tại để kiểm tra baseline khi điều chỉnh tồn; null khi truy vấn lịch sử bằng as_of.
         updated_at:
           anyOf:
           - *id009
@@ -13974,6 +13980,7 @@ components:
       - lot
       - condition
       - qty
+      - balance_version
       - updated_at
       additionalProperties: false
     StockAvailability:
@@ -14153,6 +14160,12 @@ components:
                 $ref: '#/components/schemas/InventoryCondition'
               qty:
                 $ref: '#/components/schemas/Quantity'
+              balance_version:
+                type:
+                - integer
+                - 'null'
+                minimum: 1
+                description: Phiên bản tồn hiện tại để kiểm tra baseline khi điều chỉnh tồn; null nếu dữ liệu là ảnh chụp lịch sử.
               updated_at:
                 anyOf:
                 - *id009
@@ -14160,6 +14173,7 @@ components:
             required:
             - condition
             - qty
+            - balance_version
             - updated_at
             additionalProperties: false
       required:
@@ -18397,6 +18411,14 @@ components:
           items: *id011
           maxItems: 10
           uniqueItems: true
+        expected_account_version:
+          type: [integer, 'null']
+          minimum: 1
+          description: Version công nợ hiện tại; khi đã đổi phải xem trước lại, không tự thay số cấn nợ.
+        recipient_reference:
+          type: [string, 'null']
+          maxLength: 191
+          description: Căn cứ người nhận tiền khi hoàn cho khách lẻ.
       required:
       - site_id
       - expected_shift_id
@@ -18434,6 +18456,13 @@ components:
         preview_token:
           type: string
           maxLength: 10000
+        expected_account_version:
+          type: [integer, 'null']
+          minimum: 1
+          description: account_version từ debt_first_settlement của bản xem trước; lỗi RETURN_ACCOUNT_CHANGED khi nợ đã đổi.
+        recipient_reference:
+          type: [string, 'null']
+          maxLength: 191
       required:
       - site_id
       - expected_shift_id
@@ -18686,7 +18715,7 @@ components:
     DebtFirstSettlementPreview:
       type: object
       properties:
-        policy:
+        settlement_policy:
           type: string
           enum:
           - DEBT_FIRST
@@ -18702,6 +18731,10 @@ components:
           $ref: '#/components/schemas/Money'
         requires_cash_payout:
           type: boolean
+        customer_id:
+          anyOf:
+          - $ref: '#/components/schemas/Uuid'
+          - type: 'null'
         account_id:
           anyOf:
           - $ref: '#/components/schemas/Uuid'
@@ -18711,23 +18744,61 @@ components:
           - type: integer
           - type: 'null'
         beneficiary_kind:
-          type: string
+          type: [string, 'null']
           enum:
           - CUSTOMER
-          - WALK_IN
+          - REFERENCE
+          - null
         recipient_reference:
           anyOf:
           - type: string
           - type: 'null'
       required:
-      - policy
+      - settlement_policy
       - return_value
       - debt_before
       - debt_cancel_amount
       - refund_amount
       - debt_after
       - requires_cash_payout
-      additionalProperties: true
+      additionalProperties: false
+    ReturnEffectiveFinancialStatus:
+      type: string
+      enum: [PENDING_REVIEW, APPROVED_PENDING_PAYOUT, PARTIALLY_PAID, SETTLED]
+      description: Trạng thái quyết toán/chi hiện tại đã kiểm chứng, chỉ trả khi có payments.view; financial_status gốc là snapshot kho bất biến.
+    DebtFirstSettlementResult:
+      type: object
+      description: Cách chia bất biến tại lúc nhận trả; status là trạng thái lúc ghi sổ, effective_financial_status bên ngoài là trạng thái hiện tại. recipient_reference có thể bị ẩn khi tra lại nếu mất customers.view.
+      properties:
+        settlement_policy:
+          const: DEBT_FIRST
+        status:
+          enum: [APPROVED_PENDING_PAYOUT, SETTLED]
+        return_value:
+          $ref: '#/components/schemas/Money'
+        debt_before:
+          $ref: '#/components/schemas/Money'
+        debt_cancel_amount:
+          $ref: '#/components/schemas/Money'
+        refund_amount:
+          $ref: '#/components/schemas/Money'
+        debt_after:
+          $ref: '#/components/schemas/Money'
+        debt_entry_id:
+          anyOf:
+          - $ref: '#/components/schemas/Uuid'
+          - type: 'null'
+        refund_obligation_id:
+          anyOf:
+          - $ref: '#/components/schemas/Uuid'
+          - type: 'null'
+        beneficiary_kind:
+          type: [string, 'null']
+          enum: [CUSTOMER, REFERENCE, null]
+        recipient_reference:
+          type: [string, 'null']
+      required: [settlement_policy, status, return_value, debt_before, debt_cancel_amount, refund_amount, debt_after, debt_entry_id, refund_obligation_id, beneficiary_kind]
+      additionalProperties: false
     SaleReturnPreview:
       type: object
       properties:
@@ -18874,6 +18945,8 @@ components:
         price_reversal_delta: *id086
         financial_status:
           const: PENDING_REVIEW
+        effective_financial_status:
+          $ref: '#/components/schemas/ReturnEffectiveFinancialStatus'
       required:
       - id
       - code
@@ -19188,6 +19261,8 @@ components:
           - PENDING_REVIEW
           - APPROVED_PENDING_PAYOUT
           - SETTLED
+        effective_financial_status:
+          $ref: '#/components/schemas/ReturnEffectiveFinancialStatus'
         financial_resolution:
           anyOf:
           - $ref: '#/components/schemas/ReturnFinancialResolution'
@@ -19458,6 +19533,8 @@ components:
         financial_status:
           const: PENDING_REVIEW
         stock_event_id: *id011
+        effective_financial_status:
+          $ref: '#/components/schemas/ReturnEffectiveFinancialStatus'
         waste_document_id:
           anyOf:
           - $ref: '#/components/schemas/Uuid'
@@ -19466,6 +19543,8 @@ components:
           anyOf:
           - $ref: '#/components/schemas/Uuid'
           - type: 'null'
+        settlement:
+          $ref: '#/components/schemas/DebtFirstSettlementResult'
         financial_resolution_id:
           $ref: '#/components/schemas/Uuid'
           description: Present only for cash RETURN/VOID; created atomically with stock/revenue. Legacy STOCK_ONLY history remains

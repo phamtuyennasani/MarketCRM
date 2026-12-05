@@ -1,6 +1,6 @@
 # Trả hàng: ưu tiên cấn nợ, phần dư hoàn tiền mặt
 
-**KH đã chốt ngày 04/12/2026:** khi khách trả hàng, giá trị hàng trả **ưu tiên cấn nợ; phần dư trả lại bằng tiền mặt**. Hệ thống lưu đầy đủ lịch sử để CRM quản lý. Quyết định này thay trạng thái CHO_KH_CHOT và mọi cách chia tiền theo phần đã trả/chưa trả của đơn hoặc F/C nhập thủ công trước đây. Đây là cập nhật plan, **chưa triển khai hoặc nghiệm thu runtime**.
+**KH đã chốt ngày 04/12/2026:** khi khách trả hàng, giá trị hàng trả **ưu tiên cấn nợ; phần dư trả lại bằng tiền mặt**. Hệ thống lưu đầy đủ lịch sử để CRM quản lý. Quyết định này thay trạng thái CHO_KH_CHOT và mọi cách chia tiền theo phần đã trả/chưa trả của đơn hoặc F/C nhập thủ công trước đây. Backend đã triển khai preview/ghi sổ `DEBT_FIRST`, lịch sử nợ–trả–phải hoàn và contract API. Vue/Flutter chưa xây dựng; nghiệm thu backend hiện hành theo checklist ALIGN và bằng chứng đúng revision, không suy thiết bị thật đã đạt.
 
 ## Quy tắc tài chính hiện hành
 
@@ -33,13 +33,13 @@ Dù đơn này từng thanh toán đủ, nếu khách vẫn nợ từ các lần
 
 Giữ yêu cầu người dùng đã nêu trước khi chờ KH: khách trả tại sạp, **không đợi Admin duyệt thường lệ**. Nhân viên có quyền thực hiện qua Flutter tại sạp bán gốc; Laravel kiểm actor/quyền/sạp/đơn/dòng/lượng, tính preview C/F và ghi sổ. CRM Vue dùng để quản lý, theo dõi và đối soát, không là POS hoặc nơi chi tiền mặt hộ sạp. Quyền sửa sai quản lý là luồng riêng có căn cứ, không tự cho phép sửa C/F đã ghi.
 
-Trình tự cần thiết kế/kiểm khi triển khai:
+Contract backend hiện hành; Vue/Flutter cần tích hợp và nghiệm thu theo trình tự:
 
 1. Chọn đơn gốc và đúng sản phẩm/kg nhận trả, lý do và tình trạng hàng; đọc lịch sử đã trả. Cách đưa hàng vào lô/tình trạng kho và chứng từ phải được đặc tả từ source, không mặc định mọi hàng nhận lại đều bán được.
 2. Laravel trả preview R, D trước, C, F, D sau, nguồn/phiên bản; Flutter hiển thị rõ **cấn nợ** và **tiền mặt phải trả**, không cho nhập tay cách chia.
 3. Xác nhận có mạng; kiểm lại nguồn/lượng/nợ/phiên bản/quyền, khóa và idempotency. Chứng từ trả, phần kho/doanh thu theo nguồn, bút ghi giảm nợ C và khoản phải hoàn F được ghi nhất quán, có liên kết và audit. Không tăng nợ âm, tạo tiền trả trước hay ghi tiền mặt cho C. C = 0 không tạo bút giảm nợ 0; F = 0 không sinh phiếu chi.
 4. **Phải hoàn khác đã hoàn:** chỉ lúc xác nhận thực giao tiền mới ghi phiếu chi/sự kiện quỹ và cộng số đã hoàn. Thiếu quỹ, mất phản hồi hoặc chưa giao tiền phải giữ phần còn phải hoàn/trạng thái chưa rõ phù hợp, không ghi đã chi hoặc bắt Admin duyệt lại phép chia thường lệ. Chi lặp hoặc retry không được trả tiền hai lần.
-5. CRM đọc được kết quả và chuỗi lịch sử từ đơn/phiếu trả/sổ nợ/phiếu chi. Sau khi ghi sổ không sửa/xóa đè; sai sót cần chứng từ sửa/đảo có lý do, quyền, liên kết và đối chiếu khoản tiền thực giao. Chốt chi tiết trạng thái/ngoại lệ/contract và ca thử trước khi code, không coi plan là nghiệm thu triển khai.
+5. CRM đọc được kết quả và chuỗi lịch sử từ đơn/phiếu trả/sổ nợ/phiếu chi. Sau khi ghi sổ không sửa/xóa đè; sai sót cần chứng từ sửa/đảo có lý do, quyền, liên kết và đối chiếu khoản tiền thực giao. Giữ contract trạng thái/ngoại lệ ở hai OpenAPI và kiểm ca thử đúng revision; không coi việc đồng bộ plan là nghiệm thu giao diện.
 
 ## Lịch sử bắt buộc để CRM quản lý
 
@@ -57,6 +57,6 @@ CRM cần danh sách và chi tiết trả/hoàn, lọc khách/sạp/thời gian/
 
 Bảo toàn schema/chứng từ/ledger/nghĩa vụ hoàn/phiếu chi cũ. Không tự áp công thức mới ngược vào hồ sơ đã ghi, tự duyệt/chi hồ sơ pending hoặc xóa số dư lịch sử. Phải audit dữ liệu, phân loại hồ sơ đã chốt/còn chờ và có phương án chuyển tiếp rõ trước rollout; lịch sử theo chính sách cũ cần chỉ rõ căn cứ, không gắn nhãn như đã xử lý theo quy tắc mới.
 
-Cần contract server và test mới cho D > R, D = R, 0 < D < R, D = 0, trả một phần/lũy kế, đơn đã thanh toán nhưng còn nợ khác tại cùng sạp, nợ khác sạp, phiên bản cũ, tài khoản chưa xác minh, đồng thời thu nợ/trả, retry/unknown và chi tiền thực tế. Không dùng test Admin/F-C thủ công cũ làm bằng chứng đã triển khai cấn nợ trước.
+Contract server hiện có và `DebtFirstCustomerReturnTest` phải được đối chiếu/chạy ở revision bàn giao cho D > R, D = R, 0 < D < R, D = 0, trả một phần/lũy kế, đơn đã thanh toán nhưng còn nợ khác tại cùng sạp, nợ khác sạp, phiên bản cũ, tài khoản chưa xác minh, đồng thời thu nợ/trả, retry/unknown và chi tiền thực tế. Không dùng test Admin/F-C thủ công cũ làm bằng chứng đã triển khai cấn nợ trước.
 
-Giữ B210/278, RW13/46, Flutter0/68, 149 dòng nghiệm thu và 18 mã rủi ro như baseline lịch sử; bổ sung ma trận nghiệm thu quy tắc mới riêng, chưa tick code. [Kiến trúc Laravel–Vue–Flutter](architecture-laravel-vue-flutter.md) giữ nguyên. Không mở lại điều chuyển giữa sạp hoặc trả NCC. [Tiến độ](implementation-progress.md); [nghiệm thu](acceptance.md).
+Giữ B210/278, RW13/46, Flutter0/68, 149 dòng nghiệm thu và 18 mã rủi ro như baseline lịch sử; theo dõi nghiệm thu quy tắc mới bằng checklist ALIGN riêng; không đổi tick baseline từ sửa tài liệu. [Kiến trúc Laravel–Vue–Flutter](architecture-laravel-vue-flutter.md) giữ nguyên. Không mở lại điều chuyển giữa sạp hoặc trả NCC. [Tiến độ](implementation-progress.md); [nghiệm thu](acceptance.md).

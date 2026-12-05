@@ -19,6 +19,7 @@ use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\DataProvider;
 use RuntimeException;
 
+/** Manual-approval cases import historical LEGACY_MANUAL_SPLIT checkpoints; new returns use DEBT_FIRST. */
 class AtomicityTest extends RefundsCommandTestCase
 {
     /** @return iterable<string,array{string,string,string,string|null}> */
@@ -66,7 +67,7 @@ class AtomicityTest extends RefundsCommandTestCase
             $input = $this->receiveReturnInput($sale);
             $call = fn (): array => app(ReceiveSaleReturn::class)->handle($this->actor, $sale->id, $requestKey, $input);
         } else {
-            $resolution = $this->receiveReturn($sale);
+            $resolution = $this->receiveHistoricalManualSplitReturn($sale);
             $input = $this->returnApprovalInput($resolution);
             $preview = app(PreviewReturnResolution::class)->handle($this->actor, $input);
             $input['preview_token'] = $preview['preview_token'];
