@@ -1,5 +1,11 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Rà soát thiết kế CRM trên Stitch — 05/12/2026
+
+Hoàn thành **STITCH01**: kiểm kê 20 frame CRM sáng/tối ban đầu, đối chiếu 30 nhóm chức năng với plan và Office API revision `a4f7abe`, đính kèm plan hiện hành và gửi lệnh sửa/bổ sung trực tiếp vào project Stitch do người dùng mở. [Ma trận và bằng chứng](evidence/STITCH-crm-functional-review-20261205.md) ghi các khoảng trống, ranh giới tác nghiệp và trạng thái từng đợt yêu cầu.
+
+Stitch đang xử lý đợt đầu; **STITCH02–03 còn mở** đến khi quan sát kết quả tạo màn và kiểm tra lại. Đây là thiết kế, chưa lập trình hoặc nghiệm thu Vue/Flutter. Giữ **B210/278, RW13/46, Flutter0/68, ALIGN8/8**; không đổi backend hoặc database nguồn, không tạo/dọn backup SQL.
+
 ## Đồng bộ checkout local với backend main — 05/12/2026
 
 Hoàn thành **LOCAL01** theo [biên bản](evidence/LOCAL-backend-sync-20261205.md). Thư mục `MarketCRM` đã fast-forward từ `5bfac45` lên backend `main` tại `80eb2bf`, sau khi bỏ 46 thay đổi UI chưa commit và xóa 108 file UI untracked theo yêu cầu. Dọn thêm draft Livewire/Blade, công cụ và hook browser/npm CI đã hết nguồn; xóa asset, dependency, compiled view và snapshot UI local theo allowlist, giữ phần backend cùng dữ liệu/backup/cấu hình riêng.

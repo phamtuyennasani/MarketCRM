@@ -80,6 +80,16 @@ Checklist này theo dõi riêng đợt bảo trì backend/contract hiện hành,
 
 Mốc môi trường này độc lập với **B 210/278**, **RW 13/46**, **Flutter 0/68** và **ALIGN 8/8**; không thay nghiệm thu client hoặc kết quả CI remote.
 
+### 0.1.4 Rà soát thiết kế CRM trên Stitch — 05/12/2026
+
+Checklist thiết kế riêng, không cộng vào B/RW/Flutter hoặc nghiệm thu client. [Ma trận và bằng chứng](docs/evidence/STITCH-crm-functional-review-20261205.md) đối chiếu plan hiện hành với Office API tại revision `a4f7abe`.
+
+- [x] **STITCH01** Kiểm kê 20 frame CRM ban đầu, đối chiếu 30 nhóm chức năng và ranh giới quản lý/tác nghiệp; gửi plan hiện hành cùng lệnh sửa/bổ sung cụ thể vào đúng project Stitch.
+- [ ] **STITCH02** Stitch đã tạo các nhóm màn còn thiếu và chỉnh các màn cũ theo brief, có bản sáng/tối; ghi inventory kết quả thực tế.
+- [ ] **STITCH03** Kiểm tra kết quả thiết kế theo ma trận, các điều kiện lệnh quản lý, trạng thái và tính nhất quán sáng/tối; xử lý sai/thiếu còn phát hiện.
+
+Stitch đang xử lý đợt đầu; chưa đánh dấu kết quả tạo màn hoặc xác nhận thiết kế đầy đủ. Vue/Flutter chưa triển khai; database nguồn không thay đổi.
+
 ### 0.2 Đường dẫn và bằng chứng
 
 Các đường dẫn dưới đây tính từ gốc repository. Phần “Tạo/sửa” nêu file hoặc thư mục chính cần triển khai, cho phép thêm file phụ trợ khi có chức năng cụ thể. Các file source/test chưa tồn tại là đầu ra phải viết ở bước tương ứng. Không tạo file test rỗng để đáp ứng tên đường dẫn.
