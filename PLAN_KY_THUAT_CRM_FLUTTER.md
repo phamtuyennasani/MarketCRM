@@ -89,6 +89,7 @@ Mốc môi trường này độc lập với **B 210/278**, **RW 13/46**, **Flut
 - [x] **UI-AUTH03** Quên mật khẩu và đặt lại qua email/token Laravel, thông báo chung không lộ tài khoản, xử lý lỗi/gửi lại/token không hợp lệ và mật khẩu xác nhận; lưu qua model để thu hồi phiên/token theo cơ chế hiện có, không thay schema.
 - [x] **UI-AUTH04** Build/typecheck, kiểm auth và hồi quy Office/mobile phù hợp; mở trang Vue thực để kiểm sáng/tối, responsive, bàn phím và trạng thái lỗi. Ghi kết quả từng phạm vi và phần còn chờ; xác minh database nguồn không thay đổi hoặc backup đúng `Agent.md` nếu có thay đổi.
 - [x] **UI-AUTH05** Checkbox dùng chung có tick động, hover/focus và vùng bấm rõ; hiệu ứng vào trang, form và chuyển màn giữ layout Inertia, hỗ trợ giảm chuyển động/forced colors. Liên kết hover đổi màu, không gạch chân. Build/typecheck và kiểm Chrome sáng/tối, bàn phím, iPad/điện thoại đạt theo [bằng chứng](docs/evidence/UI-AUTH-motion-20261205.md); không thay database.
+- [x] **UI-AUTH06** Trên mobile ≤760px, dùng ảnh bên trái PC làm nền mờ cho layout auth dùng chung, giữ form rõ và cuộn tự nhiên; hỗ trợ sáng/tối và ẩn nền trong forced colors. Build/typecheck, review source và phạm vi quan sát Chrome theo [bằng chứng](docs/evidence/UI-AUTH-mobile-background-20261205.md); không thay database.
 
 ### 0.2 Đường dẫn và bằng chứng
 

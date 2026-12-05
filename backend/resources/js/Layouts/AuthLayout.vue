@@ -18,6 +18,7 @@ function focusPageHeading(element: Element) {
 
 <template>
     <div class="auth-layout">
+        <div class="auth-backdrop" aria-hidden="true"><img src="/images/auth-market.webp" alt="" /></div>
         <aside class="auth-story" aria-label="Chợ Đầu Mối CRM">
             <img class="auth-story__image" src="/images/auth-market.webp" alt="Rau củ tươi tại chợ đầu mối lúc sáng sớm" fetchpriority="high" />
             <div class="auth-story__shade" />

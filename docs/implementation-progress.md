@@ -1,5 +1,11 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## UI-AUTH06 — nền ảnh mờ trên mobile — 05/12/2026
+
+Theo [bằng chứng](evidence/UI-AUTH-mobile-background-20261205.md), layout auth dùng lại ảnh chợ trên PC làm nền cố định dưới760px, blur12px và giảm opacity theo sáng/tối. Lớp ảnh trang trí không nhận tương tác, không chặn cuộn hoặc focus; vùng blur được clip riêng, forced colors ẩn ảnh. Chữ phụ mobile được tăng tương phản, không thêm animation filter hoặc dependency.
+
+`npm run check` và diff check đạt; review độc lập không phát hiện lỗi. Chrome quan sát login sáng375×667 hiển thị nền mờ, không tràn ngang; việc kiểm browser tiếp bị gián đoạn do Chrome chuyển sang tab khác, nên không tính sáng/tối/scroll/reset form đầy đủ là kết quả mới. Bản cuối được rà source và tính tương phản chữ phụ. Database nguồn không thay đổi, không backup/dọn SQL; giữ B210/278,RW13/46,Flutter0/68,ALIGN8/8.
+
 ## UI-AUTH05 — checkbox và hiệu ứng giao diện — 05/12/2026
 
 Hoàn thiện theo yêu cầu tiếp: bỏ toàn bộ gạch chân hover trên liên kết, dùng đổi màu cho `.text-link`. Rà `backend/resources` không còn rule underline/border-bottom cho hover; `npm run check` và diff check đạt. Chỉ sửa CSS, database không thay đổi.
