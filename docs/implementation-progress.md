@@ -1,5 +1,11 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## UI-AUTH08 — bộ icon chọn giao diện — 05/12/2026
+
+Theo [bằng chứng](evidence/UI-AUTH-theme-icons-20261205.md), thay dropdown bằng ba nút icon mặt trời, mặt trăng và màn hình. Chế độ đang chọn có nền/viền và icon fill, kèm tooltip, nhãn accessible và `aria-pressed`; giữ lưu lựa chọn và listener theme thiết bị. Nhóm icon không co nhỏ, header mobile tự xuống hàng khi thiếu chỗ.
+
+`npm run check`, diff check và review độc lập đạt. Chrome kiểm click sáng/tối, reload giữ tối, Tab + Space chọn theo thiết bị; quan sát đủ ba icon ở 375×667 và 320px, trả về desktop/sáng khi kết thúc. Chưa mô phỏng đổi theme OS hoặc forced colors trong lượt browser này; đã rà source. Database nguồn không thay đổi, không backup/dọn SQL; giữ B210/278, RW13/46, Flutter0/68, ALIGN8/8.
+
 ## UI-AUTH07 — toast kiểm tra biểu mẫu — 05/12/2026
 
 Bổ sung theo yêu cầu tiếp: toast tự tắt sau5giây, lỗi mới tính lại thời gian; hủy timer khi nhập lại/đóng/submit hợp lệ/unmount. Chỉ trả focus khi nó đang nằm trong toast, không cướp focus ô nhập. Build/typecheck, diff check và review đạt; Chrome quan sát toast hiện rồi tự gỡ, focus vẫn ở username. Database không thay đổi.

@@ -1,14 +1,21 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue';
-import { PhCaretDown, PhMoon, PhSun, PhDesktop } from '@phosphor-icons/vue';
+import { PhMoon, PhSun, PhDesktop } from '@phosphor-icons/vue';
 
-const preference = ref('system');
+type Theme = 'light' | 'dark' | 'system';
+const preference = ref<Theme>('system');
+const options = [
+    { value: 'light', label: 'Giao diện sáng', icon: PhSun },
+    { value: 'dark', label: 'Giao diện tối', icon: PhMoon },
+    { value: 'system', label: 'Theo giao diện thiết bị', icon: PhDesktop },
+] as const;
 let media: MediaQueryList | undefined;
 function applyTheme() {
     document.documentElement.dataset.theme = preference.value === 'system'
         ? (media?.matches ? 'dark' : 'light') : preference.value;
 }
-function updateTheme() {
+function updateTheme(value: Theme) {
+    preference.value = value;
     try { localStorage.setItem('marketcrm.theme', preference.value); } catch { /* Device storage may be disabled. */ }
     applyTheme();
 }
@@ -16,7 +23,7 @@ onMounted(() => {
     media = window.matchMedia('(prefers-color-scheme: dark)');
     try {
         const stored = localStorage.getItem('marketcrm.theme');
-        if (stored && ['light', 'dark', 'system'].includes(stored)) preference.value = stored;
+        if (stored === 'light' || stored === 'dark' || stored === 'system') preference.value = stored;
     } catch { /* Use the device theme. */ }
     applyTheme();
     media.addEventListener('change', applyTheme);
@@ -25,15 +32,10 @@ onUnmounted(() => media?.removeEventListener('change', applyTheme));
 </script>
 
 <template>
-    <label class="theme-select">
-        <PhSun v-if="preference === 'light'" :size="18" aria-hidden="true" />
-        <PhMoon v-else-if="preference === 'dark'" :size="18" aria-hidden="true" />
-        <PhDesktop v-else :size="18" aria-hidden="true" />
-        <select v-model="preference" aria-label="Giao diện" @change="updateTheme">
-            <option value="light">Sáng</option>
-            <option value="dark">Tối</option>
-            <option value="system">Theo thiết bị</option>
-        </select>
-        <PhCaretDown :size="12" aria-hidden="true" />
-    </label>
+    <div class="theme-select" role="group" aria-label="Giao diện">
+        <button v-for="option in options" :key="option.value" type="button" class="theme-select__button"
+            :aria-label="option.label" :title="option.label" :aria-pressed="preference === option.value" @click="updateTheme(option.value)">
+            <component :is="option.icon" :size="20" :weight="preference === option.value ? 'fill' : 'regular'" aria-hidden="true" />
+        </button>
+    </div>
 </template>
