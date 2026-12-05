@@ -4,6 +4,7 @@ import { Head, Link, useForm, usePage } from '@inertiajs/vue3';
 import { PhArrowLeft, PhArrowRight, PhCircleNotch, PhEnvelope, PhEnvelopeOpen } from '@phosphor-icons/vue';
 import AuthLayout from '../../Layouts/AuthLayout.vue';
 import FormNotice from '../../Components/FormNotice.vue';
+import ValidatedForm from '../../Components/ValidatedForm.vue';
 
 defineOptions({ layout: AuthLayout });
 const props = defineProps<{ status?: string | null }>();
@@ -33,10 +34,10 @@ function focusRequestEmail(element: Element) {
             <div v-if="!confirmation" key="request">
                 <div class="form-heading"><span class="form-symbol"><PhEnvelope :size="27" aria-hidden="true" /></span><h1 id="forgot-title">Quên mật khẩu?</h1><p>Nhập email của tài khoản. Chúng tôi sẽ gửi cho bạn liên kết để đặt lại mật khẩu.</p></div>
                 <FormNotice :message="page.props.errors.auth" />
-                <form @submit.prevent="submit" :aria-busy="form.processing">
+                <ValidatedForm @submit="submit" @validating="form.clearErrors()" @invalid="form.setError($event)" :aria-busy="form.processing">
                     <div class="field"><label for="email">Email tài khoản</label><div class="input-wrap" :class="{ 'input-wrap--error': form.errors.email }"><PhEnvelope :size="20" class="input-icon" aria-hidden="true" /><input id="email" v-model="form.email" type="email" name="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="tenban@congty.vn" maxlength="255" required :aria-invalid="!!form.errors.email" :aria-describedby="form.errors.email ? 'email-error' : undefined" /></div><p v-if="form.errors.email" id="email-error" class="field-error">{{ form.errors.email }}</p></div>
                     <button type="submit" class="button button--primary" :disabled="form.processing"><PhCircleNotch v-if="form.processing" class="spin" :size="20" aria-hidden="true" /><span>{{ form.processing ? 'Đang gửi yêu cầu…' : 'Gửi liên kết đặt lại' }}</span><PhArrowRight v-if="!form.processing" :size="20" aria-hidden="true" /></button>
-                </form>
+                </ValidatedForm>
                 <p class="form-support">Không nhớ email? <span>Liên hệ quản trị viên để được hỗ trợ.</span></p>
             </div>
             <div v-else key="confirmation" class="confirmation" role="status">

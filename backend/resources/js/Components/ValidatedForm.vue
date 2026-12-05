@@ -1,0 +1,71 @@
+<script setup lang="ts">
+import { nextTick, ref } from 'vue';
+import { PhWarningCircle, PhX } from '@phosphor-icons/vue';
+
+const emit = defineEmits<{
+    submit: [event: SubmitEvent];
+    validating: [];
+    invalid: [errors: Record<string, string>];
+}>();
+const notice = ref<{ message: string; sequence: number } | null>(null);
+let sequence = 0;
+let invalidField: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | undefined;
+
+function dismiss(event: MouseEvent) {
+    const restoreFocus = event.currentTarget === document.activeElement;
+    notice.value = null;
+    if (restoreFocus && invalidField?.isConnected) invalidField.focus();
+}
+
+function validationMessage(field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement) {
+    const label = field.labels?.[0]?.textContent?.trim() || 'thông tin này';
+    if (field.validity.valueMissing) return `Vui lòng nhập ${label.toLocaleLowerCase('vi')}.`;
+    if (field instanceof HTMLInputElement && field.type === 'email' && field.validity.typeMismatch) return 'Vui lòng nhập địa chỉ email hợp lệ.';
+    if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) {
+        if (field.validity.tooShort) return `${label} cần ít nhất ${field.minLength} ký tự.`;
+        if (field.validity.tooLong) return `${label} chỉ được tối đa ${field.maxLength} ký tự.`;
+    }
+    return `Vui lòng kiểm tra ${label.toLocaleLowerCase('vi')}.`;
+}
+
+async function submit(event: SubmitEvent) {
+    const element = event.currentTarget as HTMLFormElement;
+    emit('validating');
+    const errors: Record<string, string> = {};
+    let firstInvalid: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | undefined;
+    for (const field of element.elements) {
+        if (!(field instanceof HTMLInputElement || field instanceof HTMLSelectElement || field instanceof HTMLTextAreaElement)) continue;
+        if (!field.willValidate || field.validity.valid) continue;
+        firstInvalid ??= field;
+        if (field.name) errors[field.name] = validationMessage(field);
+    }
+    if (!firstInvalid) {
+        invalidField = undefined;
+        notice.value = null;
+        emit('submit', event);
+        return;
+    }
+    emit('invalid', errors);
+    invalidField = firstInvalid;
+    notice.value = { message: validationMessage(firstInvalid), sequence: ++sequence };
+    await nextTick();
+    firstInvalid.focus();
+}
+</script>
+
+<template>
+    <form novalidate @submit.prevent="submit" @input="notice = null">
+        <slot />
+        <Teleport to="body">
+            <div class="toast-region" role="alert" aria-atomic="true">
+                <Transition name="toast" mode="out-in">
+                    <div v-if="notice" :key="notice.sequence" class="validation-toast">
+                        <PhWarningCircle class="validation-toast__icon" :size="24" weight="fill" aria-hidden="true" />
+                        <div class="validation-toast__content"><p class="validation-toast__title">Kiểm tra thông tin</p><p>{{ notice.message }}</p></div>
+                        <button type="button" class="validation-toast__close" aria-label="Đóng thông báo" @click="dismiss"><PhX :size="18" weight="bold" aria-hidden="true" /></button>
+                    </div>
+                </Transition>
+            </div>
+        </Teleport>
+    </form>
+</template>

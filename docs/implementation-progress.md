@@ -1,5 +1,11 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## UI-AUTH07 — toast kiểm tra biểu mẫu — 05/12/2026
+
+Theo [bằng chứng](evidence/UI-AUTH-validation-toast-20261205.md), `ValidatedForm.vue` dùng chung cho login/forgot/reset: `novalidate` tắt bubble trình duyệt, kiểm constraint input trước khi phát submit, hiển thị một toast tiếng Việt cùng lỗi tại ô và focus ô đầu tiên. Giữ required/email/minlength/maxlength hiện có, không trim mật khẩu hoặc đổi kiểm tra Laravel. Toast có live region, nút đóng trả focus về ô lỗi, chuyển động opacity/transform và reduced motion; mobile input16px để tránh focus zoom.
+
+`npm run check`, diff check và review độc lập đạt. Chrome kiểm login rỗng, Enter khi chỉ có username, lặp lỗi, đóng/điều hướng; forgot rỗng/email sai đều hiện toast tiếng Việt và focus đúng, không còn bubble native sau hard reload. Quan sát theme tối và375×667; bản cuối bổ sung font16px/focus khi đóng được build và rà source, chưa kiểm lại browser do Chrome bị chuyển tab. Không gửi credential/reset email hoặc đổi database nguồn; không backup/dọn SQL. Giữ B210/278,RW13/46,Flutter0/68,ALIGN8/8.
+
 ## UI-AUTH06 — nền ảnh mờ trên mobile — 05/12/2026
 
 Theo [bằng chứng](evidence/UI-AUTH-mobile-background-20261205.md), layout auth dùng lại ảnh chợ trên PC làm nền cố định dưới760px, blur12px và giảm opacity theo sáng/tối. Lớp ảnh trang trí không nhận tương tác, không chặn cuộn hoặc focus; vùng blur được clip riêng, forced colors ẩn ảnh. Chữ phụ mobile được tăng tương phản, không thêm animation filter hoặc dependency.

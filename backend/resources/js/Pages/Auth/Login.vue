@@ -5,6 +5,7 @@ import AuthLayout from '../../Layouts/AuthLayout.vue';
 import FormNotice from '../../Components/FormNotice.vue';
 import PasswordInput from '../../Components/PasswordInput.vue';
 import FormCheckbox from '../../Components/FormCheckbox.vue';
+import ValidatedForm from '../../Components/ValidatedForm.vue';
 
 defineOptions({ layout: AuthLayout });
 defineProps<{ status?: string | null }>();
@@ -19,7 +20,7 @@ function submit() { form.post('/login', { onFinish: () => form.reset('password')
         <div class="form-heading"><p class="form-eyebrow">CHÀO MỪNG TRỞ LẠI</p><h1 id="login-title">Đăng nhập CRM</h1><p>Đăng nhập để theo dõi và quản lý hoạt động của chợ.</p></div>
         <FormNotice :message="status" tone="success" />
         <FormNotice :message="page.props.errors.auth" />
-        <form @submit.prevent="submit" :aria-busy="form.processing">
+        <ValidatedForm @submit="submit" @validating="form.clearErrors()" @invalid="form.setError($event)" :aria-busy="form.processing">
             <div class="field">
                 <label for="username">Tên đăng nhập</label>
                 <div class="input-wrap" :class="{ 'input-wrap--error': form.errors.username }">
@@ -35,7 +36,7 @@ function submit() { form.post('/login', { onFinish: () => form.reset('password')
             </div>
             <FormCheckbox v-model="form.remember" name="remember">Ghi nhớ đăng nhập</FormCheckbox>
             <button type="submit" class="button button--primary" :disabled="form.processing"><PhCircleNotch v-if="form.processing" class="spin" :size="20" aria-hidden="true" /><span>{{ form.processing ? 'Đang đăng nhập…' : 'Đăng nhập' }}</span><PhArrowRight v-if="!form.processing" :size="20" aria-hidden="true" /></button>
-        </form>
+        </ValidatedForm>
         <p class="form-support">Chưa có tài khoản? <span>Liên hệ quản trị viên để được cấp quyền.</span></p>
     </section>
 </template>
