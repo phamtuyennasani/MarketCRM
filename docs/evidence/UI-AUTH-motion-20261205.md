@@ -19,3 +19,7 @@ Working diff từ `58aac4a62199edb1c15f01bcf5f13331bc886ed3`. Theo yêu cầu l�
 Không nhập mật khẩu hoặc gửi yêu cầu reset/login vào database nguồn. Không chạy lại backend auth regression trong mốc chỉ sửa Vue/CSS; 34/619 ở [mốc auth trước](UI-AUTH-inertia-vue-20261205.md) là kết quả lịch sử riêng. Confirmation/gửi mail thật không được thao tác lại qua browser trong mốc này; đây không phải bộ browser automation hoặc bằng chứng CI remote. Không lưu ảnh/video trong repository.
 
 Không đổi Laravel route/controller, API, dependency, schema hoặc dữ liệu nguồn. Preview dùng file session/array cache; database nguồn không thay đổi, không tạo hoặc dọn SQL. UI-AUTH05 hoàn thành, giữ baseline B/RW/Flutter/ALIGN.
+
+## Hoàn thiện liên kết hover
+
+Working diff tiếp từ `56ca1b8dbe422558f8f3b26f2ffd0178667cea10`: bỏ `text-decoration: underline` và offset ở text-link, thêm `a:hover { text-decoration: none; }`; hover text-link đổi màu theo theme. Rà độc lập toàn bộ `backend/resources` xác nhận đây là cơ chế gạch chân duy nhất, không có border-bottom hoặc utility underline khác. `npm run check` và `git diff --check` đạt; không mở browser hoặc chạy backend regression cho chỉnh sửa CSS nhỏ này. Database không thay đổi, không backup/dọn SQL.
