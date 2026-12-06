@@ -4,6 +4,8 @@ Ngày kiểm: 07/12/2026. Base source: `5b617a6699e02d27c6527f8460a0ea9b3179a596
 
 **Chưa nghiệm thu frame đạt 100%.** Mốc này chốt phần triển khai chức năng và khung đã kiểm; các phần còn chờ vẫn giữ trong checklist. Không chốt cả cặp Sáng/Tối hoặc toàn bộ CRM.
 
+Các kết quả ở đây là trạng thái tại mốc nền. Đối chiếu ảnh attachment, chi tiết cảnh báo và control đã được bổ sung ở [ST-001-C](ST-001-light-controls-20261207.md); không diễn giải phần “còn chờ” lịch sử bên dưới là kết quả mới nhất.
+
 ## Mẫu chuẩn và phạm vi source
 
 Đọc trực tiếp [Stitch](https://stitch.google.com/projects/12100456644064816762), frame `CRM Admin · Dashboard toàn chợ`, node `node_8221554280129981611`, source `screens/crm-dashboard/CrmDashboard.html`. Lưu [typography/token/bố cục gốc](../design/stitch-ST-001-light.md); không dùng trang Reports WIP để thay thiết kế.

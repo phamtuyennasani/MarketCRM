@@ -23,7 +23,7 @@ final readonly class DashboardOperationalFacts
      */
     public function capture(Connection $db, array $filters, array $sections, array $stock): array
     {
-        $sellable = $stockByProduct = $heldLots = [];
+        $sellable = $stockByProduct = $heldLots = $heldSites = [];
         $held = $stockTotal = '0.000';
         foreach ($stock as $row) {
             if ($row['location_type'] !== 'SITE') {
@@ -38,6 +38,7 @@ final readonly class DashboardOperationalFacts
                 $held = ReportMath::add($held, $row['closing_qty']);
                 if (BigDecimal::of($row['closing_qty'])->isPositive()) {
                     $heldLots[$row['lot']['id']] = true;
+                    $heldSites[$row['site_id']] = $row['site_name'];
                 }
             }
         }
@@ -66,16 +67,51 @@ final readonly class DashboardOperationalFacts
         $stockReviews = $sections['stock_reviews'] ? $db->table('stock_counts')->whereIn('site_id', $filters['site_ids'])->where('status', 'SUBMITTED')->count() : null;
         $cashReviews = $sections['cash_reviews'] ? $db->table('cash_counts')->whereIn('site_id', $filters['site_ids'])->where('status', 'SUBMITTED')->count() : null;
         $reviewAvailable = $stockReviews !== null && $cashReviews !== null;
-        $cost = $sections['costs'] ? $this->pendingCosts($db, $filters) : ['available' => false, 'count' => null, 'overdue_count' => null, 'manifest' => []];
+        $cost = $sections['costs'] ? $this->pendingCosts($db, $filters)
+            : ['available' => false, 'count' => null, 'overdue_count' => null, 'overdue_lot_codes' => [], 'overdue_more_count' => null, 'manifest' => []];
+        asort($heldSites, SORT_NATURAL | SORT_FLAG_CASE);
 
         return ['sellable_by_site' => $sellable, 'stock_by_product' => $stockByProduct, 'stock_total' => $sections['stock'] ? $stockTotal : null,
             'shifts_by_site' => $shiftRows, 'site_totals' => $totals,
             'pending_costs' => $cost,
             'pending_reviews' => ['available' => $reviewAvailable, 'stock_available' => $stockReviews !== null, 'cash_available' => $cashReviews !== null,
                 'stock_count' => $stockReviews, 'cash_count' => $cashReviews, 'count' => $reviewAvailable ? $stockReviews + $cashReviews : null,
-                'basis' => 'CURRENT_STATE', 'period_basis' => 'ALL_PERIODS'],
+                'basis' => 'CURRENT_STATE', 'period_basis' => 'ALL_PERIODS',
+                'preview' => $reviewAvailable ? $this->reviewPreview($db, $filters['site_ids']) : null],
             'held_stock' => ['available' => $sections['stock'], 'qty' => $sections['stock'] ? $held : null,
-                'lot_count' => $sections['stock'] ? count($heldLots) : null]];
+                'lot_count' => $sections['stock'] ? count($heldLots) : null,
+                'site_names' => array_slice(array_values($heldSites), 0, 2), 'site_count' => $sections['stock'] ? count($heldSites) : null]];
+    }
+
+    /** Current submitted stock counts take priority, then current submitted cash counts. No draft is a pending review.
+     * @param  list<string>  $sites
+     * @return array{kind:string,site_name:string,product_name:?string,variance_qty:?string}|null
+     */
+    private function reviewPreview(Connection $db, array $sites): ?array
+    {
+        $count = $db->table('stock_counts as c')->join('sites as s', 's.id', '=', 'c.site_id')->whereIn('c.site_id', $sites)
+            ->where('c.status', 'SUBMITTED')->orderBy('c.submitted_at')->orderBy('c.id')->first(['c.id', 's.name as site_name']);
+        if ($count !== null) {
+            $variances = [];
+            foreach ($db->table('stock_count_lines as l')->join('products as p', 'p.id', '=', 'l.product_id')
+                ->where('l.stock_count_id', $count->id)->orderBy('l.line_no')->get(['l.product_id', 'p.name', 'l.adjustment_qty']) as $line) {
+                if ($line->adjustment_qty !== null) {
+                    $variances[$line->product_id] = ['name' => $line->name,
+                        'qty' => ReportMath::add($variances[$line->product_id]['qty'] ?? '0.000', $line->adjustment_qty)];
+                }
+            }
+            foreach ($variances as $variance) {
+                if (! BigDecimal::of($variance['qty'])->isZero()) {
+                    return ['kind' => 'STOCK', 'site_name' => $count->site_name, 'product_name' => $variance['name'], 'variance_qty' => $variance['qty']];
+                }
+            }
+
+            return ['kind' => 'STOCK', 'site_name' => $count->site_name, 'product_name' => null, 'variance_qty' => null];
+        }
+        $cash = $db->table('cash_counts as c')->join('sites as s', 's.id', '=', 'c.site_id')->whereIn('c.site_id', $sites)
+            ->where('c.status', 'SUBMITTED')->orderBy('c.submitted_at')->orderBy('c.id')->first(['s.name as site_name']);
+
+        return $cash === null ? null : ['kind' => 'CASH', 'site_name' => $cash->site_name, 'product_name' => null, 'variance_qty' => null];
     }
 
     /** Count all eligible lots, including sold-out lots still awaiting their first cost.
@@ -105,11 +141,12 @@ final readonly class DashboardOperationalFacts
                         ->whereColumn('m.lot_id', 'l.id')->whereIn('m.site_id', $sites)->where('e.posted_at', '<=', $sql);
                     $this->visibility->stockAt($s, $filters['as_of']);
                 });
-        })->orderBy('l.id')->limit(20001)->get(['l.id', 'l.cost_due_date', 'l.cost_due_timezone']);
+        })->orderBy('l.cost_due_date')->orderBy('l.lot_code')->orderBy('l.id')->limit(20001)->get(['l.id', 'l.lot_code', 'l.cost_due_date', 'l.cost_due_timezone']);
         FinancialReportWindow::limit($lots->count());
         $costs = $this->costs->select(array_values(array_map(fn ($l): string => $l->id, $lots->all())), $filters['as_of'], $db->getName(),
             fn ($query) => $this->visibility->costsAt($query, $filters['as_of']));
         $count = $overdue = 0;
+        $overdueCodes = [];
         foreach ($lots as $lot) {
             if ($costs[$lot->id]['cost_status'] !== 'PENDING') {
                 continue;
@@ -117,10 +154,14 @@ final readonly class DashboardOperationalFacts
             $count++;
             if ($lot->cost_due_date !== null && $time->setTimezone($lot->cost_due_timezone)->format('Y-m-d') > $lot->cost_due_date) {
                 $overdue++;
+                if (count($overdueCodes) < 2) {
+                    $overdueCodes[] = $lot->lot_code;
+                }
             }
         }
 
         return ['available' => true, 'count' => $count, 'overdue_count' => $overdue,
+            'overdue_lot_codes' => $overdueCodes, 'overdue_more_count' => $overdue - count($overdueCodes),
             'basis' => 'SAVED_COST_DUE_DATE', 'manifest' => array_values($costs)];
     }
 }

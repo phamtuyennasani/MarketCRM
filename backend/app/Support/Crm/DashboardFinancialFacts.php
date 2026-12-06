@@ -30,7 +30,7 @@ final readonly class DashboardFinancialFacts
      * @param  list<string>  $periods
      * @return array<string,mixed>
      */
-    public function capture(Connection $db, array $filters, array $periods): array
+    public function capture(Connection $db, array $filters, array $periods, bool $includeCustomerNames = false): array
     {
         $filters['mode'] = 'EFFECTIVE';
         $window = new FinancialReportWindow($db, $filters, $periods);
@@ -97,15 +97,39 @@ final readonly class DashboardFinancialFacts
         }
         try {
             $refund = $this->refunds->capture($db, $filters, $periods);
-            $outstandingCount = count(array_filter($refund['rows'], fn (array $row): bool => $row['row_type'] === 'OBLIGATION'
+            $unpaid = array_values(array_filter($refund['rows'], fn (array $row): bool => $row['row_type'] === 'OBLIGATION'
                 && BigInteger::of($row['remaining_amount'])->isPositive()));
-            $outstanding = ['available' => true, 'amount' => $refund['summary']['remaining_amount'], 'count' => $outstandingCount, 'period_basis' => 'ALL_PERIODS'];
+            usort($unpaid, fn (array $a, array $b): int => strcmp($a['occurred_at'], $b['occurred_at']) ?: strcmp($a['source_id'], $b['source_id']));
+            $returnDecisions = array_values(array_unique(array_column(array_filter($unpaid,
+                fn (array $row): bool => $row['source_type'] === 'RETURN'), 'decision_id')));
+            $decisionKinds = $returnDecisions === [] ? [] : $db->table('return_financial_resolutions')
+                ->whereIn('id', $returnDecisions)->whereIn('site_id', $filters['site_ids'])->pluck('source_kind', 'id')->all();
+            $returnOnly = $unpaid !== [];
+            foreach ($unpaid as $row) {
+                if ($row['source_type'] !== 'RETURN' || ($decisionKinds[$row['decision_id']] ?? null) !== 'RETURN') {
+                    $returnOnly = false;
+                }
+            }
+            $preview = null;
+            if ($unpaid !== []) {
+                $first = $unpaid[0];
+                // Window flow columns can be zero for an old obligation. These facts are its proven state at cutoff.
+                $state = $refund['manifest'][$first['source_id']]['current'];
+                $name = $includeCustomerNames && $first['customer_id'] !== null
+                    ? $db->table('customers')->where('id', $first['customer_id'])->value('name') : null;
+                $preview = ['source_type' => $first['source_type'], 'customer_name' => $name, 'customer_name_available' => $name !== null,
+                    'obligation_amount' => $state['approved_amount'], 'paid_amount' => $state['paid_amount'], 'remaining_amount' => $state['remaining_amount']];
+            }
+            $outstanding = ['available' => true, 'amount' => $refund['summary']['remaining_amount'], 'count' => count($unpaid),
+                'period_basis' => 'ALL_PERIODS', 'preview' => $preview,
+                'return_only' => $returnOnly];
             $refundManifest = $refund['manifest'];
         } catch (DomainError $error) {
             if ($error->errorCode !== 'FINANCIAL_REPORT_LIMIT_EXCEEDED') {
                 throw $error;
             }
-            $outstanding = ['available' => false, 'amount' => null, 'count' => null, 'period_basis' => 'ALL_PERIODS', 'unavailable_reason' => 'SOURCE_LIMIT_EXCEEDED'];
+            $outstanding = ['available' => false, 'amount' => null, 'count' => null, 'period_basis' => 'ALL_PERIODS',
+                'unavailable_reason' => 'SOURCE_LIMIT_EXCEEDED', 'preview' => null, 'return_only' => false];
             $refundManifest = [];
         }
         $selected = $periods !== [];

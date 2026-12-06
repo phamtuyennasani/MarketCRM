@@ -1,0 +1,304 @@
+{
+  "generated_at": "2026-12-06T19:32:07.229702+00:00",
+  "baseline": "5b617a6699e02d27c6527f8460a0ea9b3179a596",
+  "source_scope": "20 Dashboard foundation files only; unrelated WIP excluded",
+  "source_files_count": 20,
+  "all_source_hash_match": true,
+  "source_files_sha256": {
+    "resources/js/Pages/Crm/Dashboard.vue": "36b612ce53ec70e185615c5f79ba35eb1882f62ba3a2cf409e0817c1d041fcb3",
+    "resources/js/Components/Stitch/SearchSelect.vue": "b7b2e640b85dd30a11573d24634d4c2a075a330a17630acb4230e5c87ac2b22c",
+    "resources/js/crm/dashboard.ts": "ea43b4fbe2cfa9bae08a2c63f1646f08b93e179f982e23ac8075cff0ff7d8e86",
+    "resources/css/stitch-dashboard.css": "171189bf3d9a967076720aa390207cb7c87a2f62a23e33592c9f702f2f7fafda",
+    "package.json": "bc80a6404f0f7bfb484acf112e03f4ebed67c2bf1bba1da209ba649c9eba401a",
+    "package-lock.json": "089af740973e2d1f406a94f8a0a663cee1298e933fc7d3df1d4a57fb30ab74c1",
+    "app/Http/Controllers/Web/DashboardPageController.php": "1bf8019baa1a9074f530d32840efa0e84b15531747b311cd4d58341db8e481bb",
+    "app/Support/Crm/DashboardAccess.php": "f806b91be1456676f29f0f086d0ca7c891812301eb0e3df948d15abb0626b499",
+    "app/Support/Crm/DashboardCsv.php": "7c6a724c3672c04b67a66556971b252841700f7994adcfc9f85af7b07bcad705",
+    "app/Support/Crm/DashboardFilters.php": "76add26a6f4a2f020858ae66840a68821d38561addde56402710b22b9602a9ea",
+    "app/Support/Crm/DashboardFinancialFacts.php": "7945de752d3554c881e341dcd787e1024112b257d9927f342452656524d267da",
+    "app/Support/Crm/DashboardOperationalFacts.php": "dc9953eeace42b4303fede2e4faedac379eca7ce60b527c284ce7c53ba318d1b",
+    "app/Support/Crm/DashboardReadModel.php": "698fd50a00485589e054b6ef9b883f0f4ece6ed794d9e8c03658ba15ec9285a8",
+    "app/Support/Crm/DashboardSourceVisibility.php": "973ab24f142eba07e57a2f500dce240b37b8c39cd8e744758dcd6f3c8b965b89",
+    "app/Modules/Reporting/Services/SalesReportData.php": "240f45a97b7c0250cf49ee48d231a9b58b9b53bd87c80d45a389783c3208c7b1",
+    "app/Modules/Reporting/Services/StockReportData.php": "65131f02485c4ad84c2aa02c6d60a6ffe6f29f8a91cb01707f1583e3357e01bb",
+    "app/Modules/Reporting/Financial/Services/ReceiptReportData.php": "2b774414a0f8c452915d834fb202fe71620328fec391dcd1722c48db46285b60",
+    "app/Modules/Inventory/Services/LotCostSelector.php": "171b8c7288bd9bf4f4693e66b0f15f8a1ac7b5c581318cdd522af0d05c5286b9",
+    "tests/Feature/Payments/Reporting/DashboardPageTest.php": "9529f36192e4523b968cf5ddb746f5ee146a5c693dc2d85e03db9d6ea0be50a2",
+    "app/Http/Controllers/Web/AuthController.php": "8b14ca09911f11a3106d24a9e38ce659794c105594dbb0bf8392e3e130776852"
+  },
+  "copied_owned_files": [
+    "app/Support/Crm/DashboardAccess.php",
+    "app/Support/Crm/DashboardCsv.php",
+    "app/Support/Crm/DashboardFinancialFacts.php",
+    "app/Support/Crm/DashboardOperationalFacts.php",
+    "app/Support/Crm/DashboardReadModel.php",
+    "tests/Feature/Payments/Reporting/DashboardPageTest.php"
+  ],
+  "testing_env_matches_main_private_testing_env": true,
+  "source_env_copied": false,
+  "browser_database_used": false,
+  "runs": {
+    "final_source_csv": {
+      "tests": 5,
+      "assertions": 76,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "sha256": "89710930a453477e3a16c741835f5469e49d1d6ba382fcb53ef7924372f3bd25",
+      "targets": [
+        "test_refund_outstanding_alert_covers_older_periods_while_return_kpi_uses_selected_period",
+        "test_sales_only_user_gets_null_financial_and_stock_sections_and_foreign_site_is_denied",
+        "test_legacy_stock_only_sale_has_unavailable_cash_and_credit_instead_of_fake_zero",
+        "test_refund_alert_keeps_correction_and_mixed_sources_without_changing_amounts",
+        "test_csv_matches_displayed_snapshot_and_refuses_changed_source_without_writes"
+      ],
+      "artifact": "st001-alert-final-source-csv.xml"
+    },
+    "final_return_void": {
+      "tests": 2,
+      "assertions": 23,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "sha256": "5c7ce3d25d86681140e9b7b83a7120ac28a99f604fcb1535fb3d64b0b9329d94",
+      "targets": [
+        "test_refund_outstanding_alert_covers_older_periods_while_return_kpi_uses_selected_period",
+        "test_void_refund_is_not_classified_as_goods_return_even_when_source_group_is_return"
+      ],
+      "artifact": "st001-alert-final-void-classification.xml"
+    },
+    "earlier_previews": {
+      "tests": 3,
+      "assertions": 45,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "sha256": "d76895fcb01e75901469d5e02454130ed3c855d5534ec7b0c6ca25ca6a6b79fe",
+      "targets": [
+        "test_refund_outstanding_alert_covers_older_periods_while_return_kpi_uses_selected_period",
+        "test_legacy_stock_only_sale_has_unavailable_cash_and_credit_instead_of_fake_zero",
+        "test_csv_matches_displayed_snapshot_and_refuses_changed_source_without_writes"
+      ],
+      "artifact": "st001-alert-previews-targets.xml"
+    },
+    "earlier_ops_cost_access": {
+      "tests": 1,
+      "assertions": 22,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "sha256": "2b013b1e33052a7cd878722099fb6a1380f44171e3ce171fca3ed26112ffe68f",
+      "targets": [
+        "test_legacy_stock_only_sale_has_unavailable_cash_and_credit_instead_of_fake_zero"
+      ],
+      "artifact": "st001-alert-previews-cost-access.xml"
+    },
+    "clean_refinement": {
+      "tests": 2,
+      "assertions": 30,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "sha256": "6742cf625339e2b0a86946f831ba7716c0b86a01aed9536943cc1ae78f8b130b",
+      "targets": [
+        "test_refund_outstanding_alert_covers_older_periods_while_return_kpi_uses_selected_period",
+        "test_csv_matches_displayed_snapshot_and_refuses_changed_source_without_writes"
+      ],
+      "artifact": "st001-refinement-clean.xml"
+    }
+  },
+  "commands": {
+    "main_final_5": "rtk W:\\PhuocCho\\.runtime\\php84\\php.exe vendor/bin/phpunit tests/Feature/Payments/Reporting/DashboardPageTest.php --filter 'test_refund_outstanding_alert|test_legacy_stock_only_sale|test_refund_alert_keeps_correction|test_csv_matches_displayed_snapshot|test_sales_only_user_gets_null' --log-junit storage/logs/st001-alert-final-source-csv.xml",
+    "main_final_2": "rtk W:\\PhuocCho\\.runtime\\php84\\php.exe vendor/bin/phpunit tests/Feature/Payments/Reporting/DashboardPageTest.php --filter 'test_void_refund_is_not_classified|test_refund_outstanding_alert' --log-junit storage/logs/st001-alert-final-void-classification.xml",
+    "clean_2": "rtk W:\\PhuocCho\\.runtime\\php84\\php.exe vendor/bin/phpunit tests/Feature/Payments/Reporting/DashboardPageTest.php --filter 'test_csv_matches_displayed_snapshot|test_refund_outstanding_alert' --log-junit storage/logs/st001-refinement-clean.xml"
+  },
+  "static_checks": {
+    "phpstan": {
+      "result": "PASS",
+      "files": [
+        "app/Support/Crm/DashboardAccess.php",
+        "app/Support/Crm/DashboardCsv.php",
+        "app/Support/Crm/DashboardFinancialFacts.php",
+        "app/Support/Crm/DashboardOperationalFacts.php",
+        "app/Support/Crm/DashboardReadModel.php"
+      ],
+      "scope": "5 changed Dashboard app files, final code",
+      "evidence": "tool transcript; no separate log file"
+    },
+    "pint": {
+      "result": "PASS",
+      "files": [
+        "app/Support/Crm/DashboardAccess.php",
+        "app/Support/Crm/DashboardCsv.php",
+        "app/Support/Crm/DashboardFinancialFacts.php",
+        "app/Support/Crm/DashboardOperationalFacts.php",
+        "app/Support/Crm/DashboardReadModel.php",
+        "tests/Feature/Payments/Reporting/DashboardPageTest.php"
+      ],
+      "scope": "6 owned files formatted; final changes FinancialFacts + test checked again",
+      "evidence": "tool transcript; no separate log file"
+    }
+  },
+  "preflight": {
+    "status": "PASS",
+    "environment": "testing",
+    "driver": "mysql",
+    "configured_database": "marketcrm_test",
+    "actual_database": "marketcrm_test",
+    "guard": "App\\Support\\Database\\TestDatabaseGuard",
+    "guard_completed_before_phpunit": true,
+    "autoload_paths": {
+      "App\\Support\\Crm\\DashboardReadModel": "W:\\PhuocCho\\.runtime\\st001-checkout\\backend\\app\\Support\\Crm\\DashboardReadModel.php",
+      "Tests\\Feature\\Payments\\Reporting\\DashboardPageTest": "W:\\PhuocCho\\.runtime\\st001-checkout\\backend\\tests\\Feature\\Payments\\Reporting\\DashboardPageTest.php"
+    },
+    "writes": false
+  },
+  "status": "PASS",
+  "milestone_base": "fea101e0fecba026235f93209690960505720c2f",
+  "presentation_light_and_local_controls_verified": true,
+  "full_st001_workflows_and_theme_pair_complete": false,
+  "completed_pairs": 0,
+  "next_light_screen": "ST-002",
+  "images": [
+    {
+      "code": "ST001-SP-01",
+      "width": 48,
+      "height": 48,
+      "mime_type": "image/jpeg",
+      "bytes": 814,
+      "sha256": "c0fb17ff97794705ec089e4edc8b9ccbc60d16f54abb865e215c750849b0c354"
+    },
+    {
+      "code": "ST001-SP-02",
+      "width": 48,
+      "height": 48,
+      "mime_type": "image/jpeg",
+      "bytes": 886,
+      "sha256": "ec987f53cdc067518277d2385656672e0caf669fdb60f12355462b05eea5455a"
+    },
+    {
+      "code": "ST001-SP-03",
+      "width": 48,
+      "height": 48,
+      "mime_type": "image/jpeg",
+      "bytes": 829,
+      "sha256": "5181d452d982d1e3a1f3539e598224e551c8991a04d379388a131d543475b31d"
+    },
+    {
+      "code": "ST001-SP-04",
+      "width": 48,
+      "height": 48,
+      "mime_type": "image/jpeg",
+      "bytes": 939,
+      "sha256": "5b74fce6b091e493e5ffaf71ff29be098c72f7c6063255d411073c2353d4d737"
+    }
+  ],
+  "image_provenance": "Unchanged 48x48 JPEG screenshots of the approved rendered Stitch product frame; not original 512px source assets.",
+  "browser": {
+    "desktop_viewport": [
+      1280,
+      1024
+    ],
+    "mobile_viewport": [
+      390,
+      844
+    ],
+    "reference_project": "12100456644064816762",
+    "reference_node": "node_8221554280129981611",
+    "matching_rects_xywh": {
+      "main": [
+        256,
+        64,
+        1024,
+        960
+      ],
+      "heading": [
+        280,
+        88,
+        976,
+        70
+      ],
+      "filters": [
+        280,
+        174,
+        976,
+        65.33333587646484
+      ],
+      "kpis": [
+        280,
+        255.33334350585935,
+        976,
+        91.33333587646484
+      ],
+      "overview": [
+        280,
+        362.6666870117187,
+        976,
+        436.6666870117187
+      ],
+      "products": [
+        280,
+        815.3333740234375,
+        976,
+        154.6666717529297
+      ],
+      "first_nav": [
+        16,
+        98,
+        223.33334350585935,
+        40
+      ]
+    },
+    "date_width": 134,
+    "date_appearance": "none",
+    "images_loaded": 4,
+    "refund_outstanding_amount": "49000",
+    "refund_paid_amount": "0",
+    "positive_refund_domain_replay_added_rows": 0,
+    "real_api_cases": [
+      "date_before_period_resets_selection",
+      "date_validation_and_5s_toast",
+      "site_keyboard_choose_clear_escape",
+      "site_pagination",
+      "site_search_empty",
+      "private_attachment_images",
+      "positive_refund",
+      "real_csv_download",
+      "mobile_menu_focus_and_local_table_scroll",
+      "reduced_motion"
+    ],
+    "controlled_fault_cases": [
+      "lookup_page2_503_retry_stays_page2",
+      "data500_retry_single_banner_focus",
+      "export409_refresh_required",
+      "export403_vietnamese_toast",
+      "export_non_csv200_rejected",
+      "pending_export_pagination_abort",
+      "pending_data_A_to_B_abort"
+    ],
+    "fault_interceptions_removed": true,
+    "viewport_and_reduced_motion_overrides_reset": true,
+    "not_individually_browser_verified": [
+      "export401",
+      "export419",
+      "offline_variant",
+      "export_abort_on_unmount",
+      "every_permission_combination"
+    ]
+  },
+  "downloaded_csv": {
+    "bytes": 1976,
+    "sha256": "926f33d84e55227a506e35e13d189f31a484c6117fc020b69e36ee704abe829e",
+    "utf8_bom": true,
+    "rows": 33,
+    "http_status": 200,
+    "mime_type": "text/csv"
+  },
+  "source_database_changed": false,
+  "sql_backup_required": false,
+  "frontend_checks": {
+    "isolated_typecheck_and_vite": "PASS",
+    "log_sha256": "02b98533e5455401e9d53c8105b2645180dbd64e3a789fd13753323b58bafaaa",
+    "final_frontend_source_matches_isolated_checkout": true
+  }
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Feature\Payments\Reporting\DashboardPageTest" file="W:\PhuocCho\backend\tests\Feature\Payments\Reporting\DashboardPageTest.php" tests="1" assertions="22" errors="0" failures="0" skipped="0" time="114.452061">
+    <testcase name="test_legacy_stock_only_sale_has_unavailable_cash_and_credit_instead_of_fake_zero" file="W:\PhuocCho\backend\tests\Feature\Payments\Reporting\DashboardPageTest.php" line="191" class="Tests\Feature\Payments\Reporting\DashboardPageTest" classname="Tests.Feature.Payments.Reporting.DashboardPageTest" assertions="22" time="114.452061"/>
+  </testsuite>
+</testsuites>

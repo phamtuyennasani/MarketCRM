@@ -37,7 +37,9 @@ final class DashboardCsv
         $write(['Mã sạp', 'Tên sạp', 'Nhân viên phụ trách', 'Trạng thái ca hiện tại', 'Doanh thu bán ròng (đồng)', 'Thực thu ngay khi bán (đồng)', 'Tồn bán được (kg)']);
         foreach ($dashboard['sites']['data'] as $site) {
             $status = match ($site['shift']['status'] ?? null) {
-                'OPEN' => 'Đang mở', 'COUNTING' => 'Đang kiểm kê', 'CLOSED' => 'Đã đóng', default => $site['shift_available'] ? 'Chưa mở ca' : 'Chưa có quyền'
+                'OPEN' => 'Đang bán',
+                'COUNTING' => ($site['shift']['stock_count_status'] ?? null) === 'SUBMITTED' ? 'Chờ duyệt kiểm kê' : 'Đang kiểm kê',
+                'CLOSED' => 'Đã chốt ca', default => $site['shift_available'] ? 'Chưa mở ca' : 'Không có quyền xem'
             };
             $write([$site['code'], $site['name'], $site['shift']['responsible_user']['name'] ?? '', $status,
                 $site['net_sales_amount'] ?? 'Chưa có dữ liệu', $site['checkout_collected_amount'] ?? 'Chưa có dữ liệu', $site['sellable_qty'] ?? 'Chưa có dữ liệu']);
@@ -45,10 +47,20 @@ final class DashboardCsv
         $write([]);
         $write(['Cảnh báo', 'Số lượng', 'Chi tiết']);
         $alerts = $dashboard['alerts'];
-        $write(['Lô thiếu giá', $alerts['pending_costs']['count'], 'Quá hạn: '.($alerts['pending_costs']['overdue_count'] ?? 'Chưa có dữ liệu')]);
-        $write(['Biên bản chờ duyệt hiện tại', $alerts['pending_reviews']['count'], 'Kiểm kho: '.($alerts['pending_reviews']['stock_count'] ?? 'Chưa có dữ liệu').'; kiểm quỹ: '.($alerts['pending_reviews']['cash_count'] ?? 'Chưa có dữ liệu')]);
-        $write(['Hàng tạm giữ (kg)', $alerts['held_stock']['qty'], 'Số lô: '.($alerts['held_stock']['lot_count'] ?? 'Chưa có dữ liệu')]);
-        $write(['Tiền còn phải hoàn (đồng)', $alerts['refund_outstanding']['amount'], 'Số nghĩa vụ: '.($alerts['refund_outstanding']['count'] ?? 'Chưa có dữ liệu')]);
+        $codes = implode(', ', $alerts['pending_costs']['overdue_lot_codes']);
+        $more = $alerts['pending_costs']['overdue_more_count'] ?? 0;
+        $write(['Lô thiếu giá', $alerts['pending_costs']['count'], 'Quá hạn: '.($alerts['pending_costs']['overdue_count'] ?? 'Chưa có dữ liệu')
+            .($codes === '' ? '' : ' ('.$codes.($more > 0 ? '; và '.$more.' lô khác' : '').')')]);
+        $review = $alerts['pending_reviews']['preview'];
+        $reviewDetail = $review === null ? '' : '; '.$review['site_name'].($review['variance_qty'] === null ? '' : ' (Lệch '.$review['variance_qty'].' kg '.$review['product_name'].')');
+        $write(['Biên bản chờ duyệt hiện tại', $alerts['pending_reviews']['count'], 'Kiểm kho: '.($alerts['pending_reviews']['stock_count'] ?? 'Chưa có dữ liệu')
+            .'; kiểm quỹ: '.($alerts['pending_reviews']['cash_count'] ?? 'Chưa có dữ liệu').$reviewDetail]);
+        $write(['Hàng tạm giữ (kg)', $alerts['held_stock']['qty'], 'Số lô: '.($alerts['held_stock']['lot_count'] ?? 'Chưa có dữ liệu')
+            .'; sạp: '.implode(', ', $alerts['held_stock']['site_names']).'; tổng số sạp giữ hàng: '.($alerts['held_stock']['site_count'] ?? 'Chưa có dữ liệu')]);
+        $refund = $alerts['refund_outstanding']['preview'];
+        $refundDetail = $refund === null ? '' : '; '.($refund['customer_name'] ?? 'Khoản hoàn').' · Phải hoàn '.$refund['obligation_amount']
+            .'đ, đã chi '.$refund['paid_amount'].'đ, còn '.$refund['remaining_amount'].'đ';
+        $write(['Tiền còn phải hoàn (đồng)', $alerts['refund_outstanding']['amount'], 'Số nghĩa vụ: '.($alerts['refund_outstanding']['count'] ?? 'Chưa có dữ liệu').$refundDetail]);
         $write([]);
         $write(['Mặt hàng xem nhanh (tối đa 4)', 'Đã bán ròng (kg)', 'Tồn tại sạp (kg)']);
         foreach ($dashboard['products']['items'] as $product) {

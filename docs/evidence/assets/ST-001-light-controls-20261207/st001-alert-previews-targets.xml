@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Feature\Payments\Reporting\DashboardPageTest" file="W:\PhuocCho\backend\tests\Feature\Payments\Reporting\DashboardPageTest.php" tests="3" assertions="45" errors="0" failures="0" skipped="0" time="128.802333">
+    <testcase name="test_refund_outstanding_alert_covers_older_periods_while_return_kpi_uses_selected_period" file="W:\PhuocCho\backend\tests\Feature\Payments\Reporting\DashboardPageTest.php" line="126" class="Tests\Feature\Payments\Reporting\DashboardPageTest" classname="Tests.Feature.Payments.Reporting.DashboardPageTest" assertions="18" time="124.043798"/>
+    <testcase name="test_legacy_stock_only_sale_has_unavailable_cash_and_credit_instead_of_fake_zero" file="W:\PhuocCho\backend\tests\Feature\Payments\Reporting\DashboardPageTest.php" line="191" class="Tests\Feature\Payments\Reporting\DashboardPageTest" classname="Tests.Feature.Payments.Reporting.DashboardPageTest" assertions="18" time="2.311296"/>
+    <testcase name="test_csv_matches_displayed_snapshot_and_refuses_changed_source_without_writes" file="W:\PhuocCho\backend\tests\Feature\Payments\Reporting\DashboardPageTest.php" line="250" class="Tests\Feature\Payments\Reporting\DashboardPageTest" classname="Tests.Feature.Payments.Reporting.DashboardPageTest" assertions="9" time="2.447239"/>
+  </testsuite>
+</testsuites>

@@ -38,10 +38,12 @@ Theo yêu cầu mới nhất, thực hiện **từng màn một**, bản Sáng t
 - [x] Đọc trực tiếp HTML render, token và thông số frame Dashboard gốc; lưu [đặc tả trích mẫu](docs/design/stitch-ST-001-light.md).
 - [x] Dựng Dashboard Vue riêng, kết nối snapshot Laravel, 5 KPI tách bạch, sạp phân trang, đầu việc, mặt hàng và CSV có đối chiếu nguồn.
 - [x] Kiểm backend, build/typecheck trên checkout sạch và đối chiếu bố cục 1280×1024; kiểm tìm kiếm/chọn sạp bằng bàn phím và menu mobile 390×844. Xem [bằng chứng ST-001-A](docs/evidence/ST-001-light-foundation-20261207.md).
-- [ ] Chốt bản Sáng đạt 100%: còn đối chiếu trạng thái có ảnh attachment, các chi tiết/trạng thái được ghi trong bằng chứng và các màn đích hiện đang báo chưa hoàn thiện.
+- [x] Bổ sung chi tiết bốn cảnh báo theo backend/quyền; kiểm trạng thái có bốn ảnh attachment, lỗi ngày/tải lại, dropdown tải thêm lỗi, CSV stale/hủy, mobile và giảm chuyển động. Xem [bằng chứng ST-001-C](docs/evidence/ST-001-light-controls-20261207.md).
+- [x] Đối chiếu bản Sáng về hình thức và điều khiển tại trang: frame gốc1280×1024, bốn ảnh, cả bốn đầu việc có dữ liệu, CSV thật, bộ lọc, lỗi và khả năng truy cập. Phạm vi này hoàn tất để làm tiếp ST-002 Sáng; không đồng nghĩa các workflow màn đích đã xong.
+- [ ] Chốt ST-001 toàn phạm vi100%: nối và kiểm các màn đích khi đến lượt triển khai; bổ sung bản Tối và đủ bằng chứng trước khi tick cặp.
 - [ ] Triển khai và đối chiếu bản Tối sau đợt bản Sáng.
 
-**ST-001 vẫn `[ ]`; tiến độ nghiệm thu vẫn 0/89 cặp.** Chưa chuyển sang triển khai ST-002 ở mốc này.
+**ST-001 vẫn `[ ]`; tiến độ nghiệm thu vẫn 0/89 cặp.** Đã chốt phạm vi trình bày/control nội trang bản Sáng; màn tiếp theo theo thứ tự là ST-002 Sáng. Chưa triển khai ST-002 trong commit này.
 
 Các mốc chức năng đã có bằng chứng từ trước vẫn được giữ, nhưng không tự chuyển thành tick nghiệm thu giao diện 100%:
 

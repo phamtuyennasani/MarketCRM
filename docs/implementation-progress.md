@@ -1,12 +1,20 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## UI-STITCH02C — chi tiết và thao tác Dashboard Sáng — 07/12/2026
+
+Bổ sung bốn cảnh báo theo cùng snapshot: mã lô quá hạn, sạp/sản phẩm/chênh lệch kiểm kê, sạp giữ HOLD và nghĩa vụ hoàn còn phải chi. Tên khách cần `customers.view`; quyền giá khớp Office API. Phân loại RETURN/VOID/sửa phiếu thu đúng caption, không đổi hoặc bỏ khoản hoàn. CSV có cùng preview và trạng thái chờ duyệt; dữ liệu mới nằm trong fingerprint.
+
+Đã sửa reset kỳ khi đổi sạp/ngày, validation ngày/toast/focus, retry và focus lỗi tải, hủy export cũ, dropdown clear/tải thêm lỗi và vùng cuộn bảng bằng phím. Browser đạt các ca có ảnh thật qua attachment Office, dropdown trang2 lỗi/retry, snapshot409, data500/retry, hủy CSV bằng phân trang, mobile390×844 và reduced motion. Các ca fault injection UI được ghi riêng với bằng chứng backend trong [ST-001-C](evidence/ST-001-light-controls-20261207.md).
+
+Ảnh QA là screenshot48×48 từ frame Stitch đã duyệt, không phải file gốc512px; chỉ gắn bằng domain trong database browser. Bảy vùng bố cục1280×1024 khớp frame gốc, ô ngày sửa134px. **Đã chốt UI-STITCH02B về trình bày và điều khiển tại trang bản Sáng**; có khoản hoàn thật49.000đ và CSV tải thành công. Phân biệt các phụ thuộc màn đích với phần Dashboard này: các workflow đích và bản Tối vẫn pending, cặp ST-001 chưa tick100%, tổng vẫn0/89. Màn kế tiếp là ST-002 Sáng, chưa triển khai trong commit này. Database nguồn không thay đổi, không backup/dọn SQL. Giữ WIP khác ngoài mốc.
+
 ## UI-STITCH02A — nền Dashboard ST-001 bản Sáng — 07/12/2026
 
 Đã triển khai route `/crm/dashboard` và read model riêng, không kéo các trang Warehouse/Finance/Reports/System WIP vào mốc này. Lấy trực tiếp token/HTML đang render và kích thước từ [frame Stitch](design/stitch-ST-001-light.md), dùng font/icon đúng họ và các vùng giao diện riêng cho Dashboard. Bảy vùng đo chính tại 1280×1024 khớp khung gốc; đã kiểm tìm/chọn sạp bằng bàn phím, focus, menu mobile và không tràn ngang trang tại 390×844.
 
 Backend phân biệt doanh thu ròng, thu ngay lúc bán, nợ mới, thu nợ và cấn nợ trả hàng. Số tài chính/tồn theo cùng cutoff có kiểm command hoàn tất; ca/duyệt là trạng thái hiện tại có nhãn; dữ liệu thiếu quyền/chứng cứ trả null. CSV có fingerprint nguồn và 409 khi đổi dữ liệu, chỉ xuất trang đang xem cùng các tổng toàn phạm vi. Đã xử lý query quyền lặp theo dòng bán và lọc receipt đúng kỳ trước giới hạn lịch sử. Kiểm Dashboard10/97, hồi quy4/27, PHPStan12file/Pint và build/typecheck đạt; [bằng chứng và giới hạn](evidence/ST-001-light-foundation-20261207.md).
 
-**Chưa chốt ST-001 đạt 100%**: fixture mặt hàng chưa có attachment, vẫn dùng fallback; các màn đích chưa triển khai được báo rõ khi chọn. Tiếp tục hoàn thiện ST-001 Sáng, chưa chuyển ST-002; cặp Sáng/Tối vẫn `[ ]`, toàn bộ vẫn 0/89 cặp nghiệm thu. Mốc này chỉ tick công việc nền/chức năng; các tick B/RW/Flutter và UI-CRM02–06 giữ nguyên.
+**Tại mốc ST-001-A chưa chốt ST-001 đạt 100%**: lúc đó fixture mặt hàng chưa có attachment; phần kiểm ảnh và control được bổ sung ở ST-001-C phía trên. Các màn đích chưa triển khai được báo rõ khi chọn. Cặp Sáng/Tối vẫn `[ ]`, toàn bộ vẫn0/89 cặp nghiệm thu; các tick B/RW/Flutter và UI-CRM02–06 giữ nguyên.
 
 Chỉ tạo/kiểm dữ liệu trong `marketcrm_browser_test` và sandbox test, không ghi database nguồn; không backup hoặc dọn SQL. Khi chuẩn bị fixture phát hiện CloseShift dùng hai thời điểm `Clock::now()` khác nhau có thể khiến LegacySnapshotProof từ chối cutover; giữ nguyên snapshot cũ, dùng clock cố định trong fixture. Đây là vấn đề cần xử lý/kiểm lại ở ST-041/ST-042, chưa sửa writer hoặc nới kiểm chứng nguồn trong ST-001.
 

@@ -57,7 +57,7 @@ final readonly class DashboardReadModel
             $stock = $sections['stock'] ? $this->stock->capture($db, $sourceFilters,
                 fn (Builder $query) => $this->visibility->stockAt($query, $filters['as_of'])) : ['rows' => []];
             $operations = $this->operational->capture($db, $sourceFilters, $sections, $stock['rows']);
-            $finance = $sections['payments'] ? $this->financial->capture($db, $sourceFilters, $periods) : null;
+            $finance = $sections['payments'] ? $this->financial->capture($db, $sourceFilters, $periods, includeCustomerNames: $sections['customers']) : null;
             $salesBySite = [];
             foreach ($sales['rows'] as $row) {
                 $salesBySite[$row['site_id']] = ReportMath::add($salesBySite[$row['site_id']] ?? '0', $row['net_sales_amount'], 0);
@@ -92,7 +92,7 @@ final readonly class DashboardReadModel
                     'totals' => $operations['site_totals'], 'status_basis' => 'CURRENT_STATE'],
                 'alerts' => ['pending_costs' => $pendingCosts, 'pending_reviews' => $operations['pending_reviews'],
                     'held_stock' => $operations['held_stock'],
-                    'refund_outstanding' => $finance['refund_outstanding'] ?? ['available' => false, 'amount' => null, 'count' => null]],
+                    'refund_outstanding' => $finance['refund_outstanding'] ?? ['available' => false, 'amount' => null, 'count' => null, 'preview' => null, 'return_only' => false]],
                 'products' => $this->products($db, $sites, $sales, $operations, $sections, $periods !== []),
                 'scope' => ['site_ids' => $sites, 'stock_available' => $sections['stock'], 'payments_available' => $sections['payments'],
                     'stock_unavailable_reason' => $stockCoverage ? null : 'UNPROVEN_STOCK_CUTOFF'],

@@ -8,10 +8,10 @@ export type DashboardData = {
     kpis: { net_sales: DashboardMetric; checkout_collected: DashboardMetric; new_debt: DashboardMetric; debt_collected: DashboardMetric; return_debt_offset: DashboardMetric };
     sites: { data: DashboardSite[]; pagination: { page: number; last_page: number; total: number; per_page: number }; totals: { open_count: number | null; pending_stock_count: number | null; closed_count: number | null } };
     alerts: {
-        pending_costs: { available: boolean; count: number | null; overdue_count: number | null };
-        pending_reviews: { available: boolean; stock_count: number | null; cash_count: number | null; count: number | null };
-        held_stock: { available: boolean; qty: string | null; lot_count: number | null };
-        refund_outstanding: { available: boolean; amount: string | null; count: number | null };
+        pending_costs: { available: boolean; count: number | null; overdue_count: number | null; overdue_lot_codes: string[]; overdue_more_count: number | null };
+        pending_reviews: { available: boolean; stock_count: number | null; cash_count: number | null; count: number | null; preview: { kind: 'STOCK' | 'CASH'; site_name: string; product_name: string | null; variance_qty: string | null } | null };
+        held_stock: { available: boolean; qty: string | null; lot_count: number | null; site_names: string[]; site_count: number | null };
+        refund_outstanding: { available: boolean; amount: string | null; count: number | null; return_only: boolean; preview: { source_type: 'RETURN' | 'CORRECTION'; customer_name: string | null; customer_name_available: boolean; obligation_amount: string; paid_amount: string; remaining_amount: string } | null };
     };
     products: { available: boolean; totals: { sold_qty: string | null; stock_qty: string | null }; items: { id: string; code: string; name: string; image_url: string | null; sold_qty: string | null; stock_qty: string | null }[] };
     scope: { site_ids: string[]; stock_available: boolean; payments_available: boolean; stock_unavailable_reason?: string | null }; source_fingerprint: string;

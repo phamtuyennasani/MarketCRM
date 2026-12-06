@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Feature\Payments\Reporting\DashboardPageTest" file="W:\PhuocCho\backend\tests\Feature\Payments\Reporting\DashboardPageTest.php" tests="5" assertions="76" errors="0" failures="0" skipped="0" time="141.689320">
+    <testcase name="test_refund_outstanding_alert_covers_older_periods_while_return_kpi_uses_selected_period" file="W:\PhuocCho\backend\tests\Feature\Payments\Reporting\DashboardPageTest.php" line="128" class="Tests\Feature\Payments\Reporting\DashboardPageTest" classname="Tests.Feature.Payments.Reporting.DashboardPageTest" assertions="19" time="125.779079"/>
+    <testcase name="test_sales_only_user_gets_null_financial_and_stock_sections_and_foreign_site_is_denied" file="W:\PhuocCho\backend\tests\Feature\Payments\Reporting\DashboardPageTest.php" line="176" class="Tests\Feature\Payments\Reporting\DashboardPageTest" classname="Tests.Feature.Payments.Reporting.DashboardPageTest" assertions="14" time="2.345011"/>
+    <testcase name="test_legacy_stock_only_sale_has_unavailable_cash_and_credit_instead_of_fake_zero" file="W:\PhuocCho\backend\tests\Feature\Payments\Reporting\DashboardPageTest.php" line="195" class="Tests\Feature\Payments\Reporting\DashboardPageTest" classname="Tests.Feature.Payments.Reporting.DashboardPageTest" assertions="25" time="2.288939"/>
+    <testcase name="test_refund_alert_keeps_correction_and_mixed_sources_without_changing_amounts" file="W:\PhuocCho\backend\tests\Feature\Payments\Reporting\DashboardPageTest.php" line="243" class="Tests\Feature\Payments\Reporting\DashboardPageTest" classname="Tests.Feature.Payments.Reporting.DashboardPageTest" assertions="7" time="8.258819"/>
+    <testcase name="test_csv_matches_displayed_snapshot_and_refuses_changed_source_without_writes" file="W:\PhuocCho\backend\tests\Feature\Payments\Reporting\DashboardPageTest.php" line="282" class="Tests\Feature\Payments\Reporting\DashboardPageTest" classname="Tests.Feature.Payments.Reporting.DashboardPageTest" assertions="11" time="3.017472"/>
+  </testsuite>
+</testsuites>

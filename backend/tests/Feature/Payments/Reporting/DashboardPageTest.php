@@ -4,21 +4,32 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Payments\Reporting;
 
+use App\Models\Permission;
+use App\Models\RefundObligation;
+use App\Models\ReturnFinancialResolution;
 use App\Models\Sale;
 use App\Models\Site;
+use App\Modules\Inventory\Actions\ApproveStockCount;
+use App\Modules\Inventory\Actions\ChangeStockCondition;
 use App\Modules\Inventory\Actions\PostLotCostVersion;
 use App\Modules\Inventory\Actions\SubmitStockCount;
 use App\Modules\Inventory\Queries\ReadSnapshot;
+use App\Modules\Payments\Refunds\Actions\PostRefundPayout;
 use App\Modules\Reporting\Financial\Services\ReceiptReportData;
 use App\Modules\Reporting\Services\SalesReportData;
+use App\Modules\Sales\Actions\VoidSale;
+use App\Modules\Sales\Services\SaleCorrectionState;
 use App\Modules\Shifts\Actions\ActivateBusinessPeriod;
 use App\Modules\Shifts\Actions\CreateBusinessPeriod;
 use App\Support\Clock\Clock;
+use App\Support\Crm\DashboardCsv;
 use App\Support\Crm\DashboardFilters;
 use App\Support\Crm\DashboardReadModel;
 use DateTimeImmutable;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Connection;
 use Illuminate\Support\Facades\DB;
+use Inertia\Testing\AssertableInertia;
 use Tests\Feature\Payments\CashClose\CashCloseApiTestCase;
 use Tests\Unit\Shared\FrozenClock;
 
@@ -119,19 +130,50 @@ final class DashboardPageTest extends CashCloseApiTestCase
 
     public function test_refund_outstanding_alert_covers_older_periods_while_return_kpi_uses_selected_period(): void
     {
+        $this->customer->update(['name' => 'KH kiểm chứng riêng tư ST001']);
         $this->prepareCheckout();
         $this->at('2026-12-03T10:00:00Z');
         $sale = $this->checkout('1400000');
         $this->receiveReturn(Sale::query()->findOrFail($sale['document_id']));
+        $beforePayout = app(Clock::class)->now()->format('Y-m-d\TH:i:s.u\Z');
+        $this->at('2026-12-03T11:00:00Z');
+        $intent = $this->createIntent(RefundObligation::query()->sole(), '50000');
+        app(PostRefundPayout::class)->handle($this->actor, 'dashboard-preview-paid', $this->confirmationInput($intent, '50000'));
         $period = app(CreateBusinessPeriod::class)->handle($this->actor, 'dashboard-next-period', ['start_date' => '2026-12-04', 'end_date' => '2026-12-05']);
         app(ActivateBusinessPeriod::class)->handle($this->actor, 'dashboard-next-active', ['business_period_id' => $period['document_id'], 'version' => 1]);
         $this->at('2026-12-04T10:00:00Z');
         $data = $this->dashboard();
         $this->assertSame($period['document_id'], $data['selected_period']['id']);
         $this->assertSame('0', $data['kpis']['return_debt_offset']['amount']);
-        $this->assertSame('200000', $data['alerts']['refund_outstanding']['amount']);
+        $this->assertSame('150000', $data['alerts']['refund_outstanding']['amount']);
         $this->assertSame(1, $data['alerts']['refund_outstanding']['count']);
         $this->assertSame('ALL_PERIODS', $data['alerts']['refund_outstanding']['period_basis']);
+        $this->assertTrue($data['alerts']['refund_outstanding']['return_only']);
+        $this->assertSame(['source_type' => 'RETURN', 'customer_name' => $this->customer->name, 'customer_name_available' => true,
+            'obligation_amount' => '200000', 'paid_amount' => '50000', 'remaining_amount' => '150000'], $data['alerts']['refund_outstanding']['preview']);
+        $past = $this->dashboard(['as_of' => $beforePayout]);
+        $this->assertSame('0', $past['alerts']['refund_outstanding']['preview']['paid_amount']);
+        $this->assertSame('200000', $past['alerts']['refund_outstanding']['preview']['remaining_amount']);
+        foreach ([[], ['customers.manage']] as $extra) {
+            $reader = $this->cashActor(['reports.view', 'sales.view', 'payments.view', ...$extra]);
+            $masked = app(DashboardReadModel::class)->read($reader, app(DashboardFilters::class)->parse([]));
+            $this->assertNull($masked['alerts']['refund_outstanding']['preview']['customer_name']);
+            $this->assertFalse($masked['alerts']['refund_outstanding']['preview']['customer_name_available']);
+            $this->assertSame('50000', $masked['alerts']['refund_outstanding']['preview']['paid_amount']);
+            $this->assertStringNotContainsString($this->customer->name, json_encode($masked, JSON_THROW_ON_ERROR));
+        }
+        $viewer = $this->cashActor(['reports.view', 'sales.view', 'payments.view', 'customers.view']);
+        $viewerRole = $viewer->roles()->sole();
+        $permission = Permission::query()->where('code', 'customers.view')->sole();
+        $revoked = false;
+        DB::listen(function ($event) use ($viewerRole, $permission, &$revoked): void {
+            if (! $revoked && $event->connectionName === 'mysql_report' && str_contains($event->sql, 'from `customers`')) {
+                $revoked = true;
+                $viewerRole->permissions()->detach($permission);
+            }
+        });
+        $this->expectException(AuthorizationException::class);
+        app(DashboardReadModel::class)->read($viewer, app(DashboardFilters::class)->parse([]));
     }
 
     public function test_sales_only_user_gets_null_financial_and_stock_sections_and_foreign_site_is_denied(): void
@@ -146,6 +188,7 @@ final class DashboardPageTest extends CashCloseApiTestCase
             ->assertJsonPath('kpis.checkout_collected.amount', null)->assertJsonPath('kpis.new_debt.amount', null)
             ->assertJsonPath('alerts.held_stock.qty', null)->assertJsonPath('alerts.pending_costs.count', null)
             ->assertJsonPath('sites.data.0.shift', null)->assertJsonPath('products.totals.stock_qty', null);
+        $response->assertJsonPath('alerts.refund_outstanding.return_only', false);
         $foreign = Site::factory()->create();
         $this->getJson('/crm/dashboard/data?site_id='.$foreign->id)->assertForbidden();
         $this->actingAs($this->cashActor(['reports.view']), 'web');
@@ -154,7 +197,8 @@ final class DashboardPageTest extends CashCloseApiTestCase
 
     public function test_legacy_stock_only_sale_has_unavailable_cash_and_credit_instead_of_fake_zero(): void
     {
-        $this->stock(['3']);
+        $this->stock(['3', '2', '2']);
+        DB::table('lots')->whereIn('id', array_map(fn ($lot) => $lot->id, $this->lots))->update(['cost_due_date' => '2026-12-01']);
         $this->postSale($this->confirmed($this->input('1')));
         $data = $this->dashboard();
         $this->assertSame('15000', $data['kpis']['net_sales']['amount']);
@@ -163,15 +207,75 @@ final class DashboardPageTest extends CashCloseApiTestCase
         $this->assertNull($data['kpis']['new_debt']['purchase_count']);
         $this->assertSame('MISSING_SETTLEMENT_COVERAGE', $data['kpis']['new_debt']['unavailable_reason']);
         $this->assertNull($data['sites']['data'][0]['checkout_collected_amount']);
-        $count = $this->saveCount($this->beginCount());
+        $this->assertSame(['SALE-LOT-1', 'SALE-LOT-2'], $data['alerts']['pending_costs']['overdue_lot_codes']);
+        $this->assertSame(1, $data['alerts']['pending_costs']['overdue_more_count']);
+        $this->assertStringContainsString('Đang bán', app(DashboardCsv::class)->contents($data));
+        $beforeHold = $data['as_of'];
+        $this->at('2026-12-02T11:00:00Z');
+        app(ChangeStockCondition::class)->handle($this->actor, 'dashboard-preview-hold', ['site_id' => $this->site->id,
+            'expected_shift_id' => $this->shift, 'from_condition' => 'SELLABLE', 'to_condition' => 'HOLD',
+            'reason' => 'Tách lô để kiểm tra chất lượng', 'lines' => [['lot_id' => $this->lots[0]->id, 'qty' => '1']]]);
+        $held = $this->dashboard();
+        $this->assertSame([$this->site->name], $held['alerts']['held_stock']['site_names']);
+        $this->assertSame(1, $held['alerts']['held_stock']['site_count']);
+        $this->assertSame([], $this->dashboard(['as_of' => $beforeHold])['alerts']['held_stock']['site_names']);
+        $count = $this->saveCount($this->beginCount(), [$this->lots[0]->id.'|SELLABLE' => ['actual_qty' => '0.000']]);
         $draft = $this->dashboard();
         $this->assertSame(0, $draft['sites']['totals']['pending_stock_count']);
         $this->assertSame('DRAFT', $draft['sites']['data'][0]['shift']['stock_count_status']);
+        $this->assertNull($draft['alerts']['pending_reviews']['preview']);
+        $this->assertStringContainsString('Đang kiểm kê', app(DashboardCsv::class)->contents($draft));
         app(SubmitStockCount::class)->handle($this->actor, $count->id, 'dashboard-submit-count', ['version' => $count->version]);
         $submitted = $this->dashboard();
         $this->assertSame(1, $submitted['sites']['totals']['pending_stock_count']);
         $this->assertSame(1, $submitted['alerts']['pending_reviews']['stock_count']);
         $this->assertSame('SUBMITTED', $submitted['sites']['data'][0]['shift']['stock_count_status']);
+        $this->assertSame(['kind' => 'STOCK', 'site_name' => $this->site->name, 'product_name' => $this->product->name,
+            'variance_qty' => '-1.000'], $submitted['alerts']['pending_reviews']['preview']);
+        $this->assertStringContainsString('Chờ duyệt kiểm kê', app(DashboardCsv::class)->contents($submitted));
+        app(ApproveStockCount::class)->handle($this->actor, $count->id, 'dashboard-csv-approved', ['version' => $count->fresh()->version]);
+        $this->closeCount($count->fresh());
+        $this->assertStringContainsString('Đã chốt ca', app(DashboardCsv::class)->contents($this->dashboard()));
+        $manager = $this->cashActor(['reports.view', 'sales.view', 'costs.manage']);
+        $restricted = app(DashboardReadModel::class)->read($manager, app(DashboardFilters::class)->parse([]));
+        $this->assertFalse($restricted['alerts']['pending_costs']['available']);
+        $this->assertNull($restricted['alerts']['pending_costs']['count']);
+        $this->assertSame([], $restricted['alerts']['pending_costs']['overdue_lot_codes']);
+    }
+
+    public function test_refund_alert_keeps_correction_and_mixed_sources_without_changing_amounts(): void
+    {
+        $receipt = $this->prepareCorrectionReceipt('1000000', '300000', '100000');
+        $this->at('2026-12-03T10:00:00Z');
+        $this->approveCorrection($this->createCorrection($this->correctionCustomerInput($receipt)));
+        $correction = $this->dashboard()['alerts']['refund_outstanding'];
+        $this->assertFalse($correction['return_only']);
+        $this->assertSame('CORRECTION', $correction['preview']['source_type']);
+        $this->assertSame('200000', $correction['amount']);
+        $sale = $this->checkout('1400000', 'dashboard-mixed-refund-sale');
+        $this->receiveReturn(Sale::query()->findOrFail($sale['document_id']));
+        $mixed = $this->dashboard()['alerts']['refund_outstanding'];
+        $this->assertFalse($mixed['return_only']);
+        $this->assertSame(2, $mixed['count']);
+        $this->assertSame('400000', $mixed['amount']);
+    }
+
+    public function test_void_refund_is_not_classified_as_goods_return_even_when_source_group_is_return(): void
+    {
+        $this->prepareCheckout('0');
+        $this->at('2026-12-03T10:00:00Z');
+        $sale = Sale::query()->findOrFail($this->checkout('400000')['document_id']);
+        $void = app(VoidSale::class)->handle($this->actor, $sale->id, 'dashboard-void-refund', [
+            'site_id' => $this->site->id, 'expected_shift_id' => $this->shift,
+            'reason' => 'Hủy đơn nhập nhầm, hàng chưa giao', 'confirmed_not_delivered' => true,
+            'source_fingerprint' => app(SaleCorrectionState::class)->read($sale)['source_fingerprint']]);
+        $resolution = ReturnFinancialResolution::query()->findOrFail($void['financial_resolution_id']);
+        $this->approveReturn($this->returnApprovalInput($resolution, '400000', '0', '400000', '0'), 'dashboard-void-approve');
+        $alert = $this->dashboard()['alerts']['refund_outstanding'];
+        $this->assertSame('RETURN', $alert['preview']['source_type']);
+        $this->assertFalse($alert['return_only']);
+        $this->assertSame(1, $alert['count']);
+        $this->assertSame('400000', $alert['amount']);
     }
 
     public function test_site_selectors_are_searchable_paged_scoped_and_table_totals_cover_all_sites(): void
@@ -204,6 +308,8 @@ final class DashboardPageTest extends CashCloseApiTestCase
         DB::table('sites')->where('id', $this->site->id)->update(['name' => '=HYPERLINK("https://example.invalid")']);
         $this->actingAs($this->actor, 'web');
         $data = $this->getJson('/crm/dashboard/data')->assertOk()->json();
+        $this->assertFalse($data['alerts']['refund_outstanding']['return_only']);
+        $this->assertNull($data['alerts']['refund_outstanding']['preview']);
         $query = [...$data['filters'], 'expected_source_fingerprint' => $data['source_fingerprint']];
         $before = $this->httpDigests();
         $response = $this->get('/crm/dashboard/export?'.http_build_query($query))->assertOk()->assertHeader('Content-Type', 'text/csv; charset=UTF-8');
@@ -228,10 +334,10 @@ final class DashboardPageTest extends CashCloseApiTestCase
     public function test_home_uses_the_stitch_dashboard_only_for_the_report_and_sale_permission_intersection(): void
     {
         $this->actingAs($this->actor, 'web');
-        $this->get('/')->assertOk()->assertInertia(fn (\Inertia\Testing\AssertableInertia $page) => $page->component('Crm/Dashboard')->etc());
+        $this->get('/')->assertOk()->assertInertia(fn (AssertableInertia $page) => $page->component('Crm/Dashboard')->etc());
         foreach ([['reports.view'], ['sales.view']] as $permissions) {
             $this->actingAs($this->cashActor($permissions), 'web');
-            $this->get('/')->assertOk()->assertInertia(fn (\Inertia\Testing\AssertableInertia $page) => $page->component('Auth/Welcome')->etc());
+            $this->get('/')->assertOk()->assertInertia(fn (AssertableInertia $page) => $page->component('Auth/Welcome')->etc());
         }
     }
 

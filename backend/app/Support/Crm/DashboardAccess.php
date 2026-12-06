@@ -37,10 +37,12 @@ final readonly class DashboardAccess
         $all = fn (array $any): bool => collect($sites)->every(fn (string $id): bool => collect($any)->contains(fn (string $p): bool => $scope->allows($p, $id)));
 
         return ['payments' => $all(['payments.view']), 'stock' => $all(['stock.view']),
-            'costs' => $all(['costs.view', 'costs.manage']), 'shifts' => $all(['shifts.view']),
+            'costs' => $all(['costs.view']), 'shifts' => $all(['shifts.view']),
             'stock_reviews' => $all(['stock.view']) && $all(['shifts.view']),
             'cash_reviews' => $all(['cash.view']),
-            'catalog' => $all(['catalog.view', 'catalog.manage'])];
+            'catalog' => $all(['catalog.view', 'catalog.manage']),
+            // Refund recipient identity follows RefundQuery, which requires view even for catalog managers.
+            'customers' => $all(['customers.view'])];
     }
 
     /** Recheck current grants after the consistent data snapshot, before returning any section.
@@ -72,7 +74,7 @@ final readonly class DashboardAccess
             'lots' => [['stock.view']], 'stock-movements' => [['stock.view']], 'inventory' => [['stock.view']],
             'opening-balances' => [['stock.view'], ['opening-balances.manage']],
             'purchase-plans' => [['purchase-plans.view'], ['purchase-plans.manage']],
-            'goods-receipts' => [['goods-receipts.view'], ['goods-receipts.create']], 'lot-costs' => [['costs.view'], ['costs.manage']],
+            'goods-receipts' => [['goods-receipts.view'], ['goods-receipts.create']], 'lot-costs' => [['costs.view']],
             'stock-adjustments' => [['stock.view', 'shifts.view']], 'waste-documents' => [['stock.view', 'shifts.view']], 'condition-changes' => [['stock.view', 'shifts.view']],
             'sales' => [['sales.view']], 'returns' => [['sales.view']], 'sale-corrections' => [['sales.view']],
             'return-financial-resolutions' => [['payments.view']], 'refund-obligations' => [['payments.view']],

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Feature\Payments\Reporting\DashboardPageTest" file="W:\PhuocCho\.runtime\st001-checkout\backend\tests\Feature\Payments\Reporting\DashboardPageTest.php" tests="2" assertions="30" errors="0" failures="0" skipped="0" time="129.519498">
+    <testcase name="test_refund_outstanding_alert_covers_older_periods_while_return_kpi_uses_selected_period" file="W:\PhuocCho\.runtime\st001-checkout\backend\tests\Feature\Payments\Reporting\DashboardPageTest.php" line="131" class="Tests\Feature\Payments\Reporting\DashboardPageTest" classname="Tests.Feature.Payments.Reporting.DashboardPageTest" assertions="19" time="125.972176"/>
+    <testcase name="test_csv_matches_displayed_snapshot_and_refuses_changed_source_without_writes" file="W:\PhuocCho\.runtime\st001-checkout\backend\tests\Feature\Payments\Reporting\DashboardPageTest.php" line="303" class="Tests\Feature\Payments\Reporting\DashboardPageTest" classname="Tests.Feature.Payments.Reporting.DashboardPageTest" assertions="11" time="3.547322"/>
+  </testsuite>
+</testsuites>
