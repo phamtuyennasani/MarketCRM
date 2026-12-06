@@ -115,7 +115,12 @@ final class RequestResultLookup
             return app(OfficePeriodCreateResultLookup::class)->read($actor, $filters);
         }
 
-        return $this->lookup($actor, $filters, true);
+        $result = $this->lookup($actor, $filters, true);
+        if (in_array($result['operation'] ?? null, OfficeCashReviewResultAccess::OPERATIONS, true)) {
+            app(OfficeCashReviewResultAccess::class)->assertCurrent($actor, $result);
+        }
+
+        return $result;
     }
 
     /** @param array<string,mixed> $filters

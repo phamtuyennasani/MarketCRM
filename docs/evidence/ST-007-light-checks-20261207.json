@@ -1,0 +1,733 @@
+{
+  "baseline_commit": "352c83f5c0f5aceda740bc43634f82377d77010d",
+  "revision": "Implementation is identified by the final source hashes in this commit; no future commit or push is asserted.",
+  "status": "Light in-page functional milestone checked; whole-frame and light/dark pair certification remain pending.",
+  "source_sha256": {
+    "backend/app/Http/Controllers/Web/CashReviewController.php": "39095f90fd6e06270c19c557f79e9f0fff63bc86ae611716e6547c053c1fddbd",
+    "backend/app/Support/Crm/CashReviewCsv.php": "764cb656fb46eaac34f58a6a00ad3e369ed3dfc0b662788068b2768c4d4ec655",
+    "backend/app/Support/Crm/CashReviewAccess.php": "af14836aa4e60212355d8086aa7215091041b0c555f3715d889384ab13c35e63",
+    "backend/app/Support/Crm/CashReviewFilters.php": "adfae877bfb997a2c869168b7f67f86cc149a0d71c20059ad7e3622cd1de7841",
+    "backend/app/Support/Crm/CashReviewReadModel.php": "2a6d65235e864d0b89cb406c924b8050772f1be3009d3912fcb2ca44d9c39254",
+    "backend/app/Support/Crm/CashReviewSourceProof.php": "116953fd4e4a7af822c38702f7dab93ead24af043c0244f97c652a55bfdc9e0d",
+    "backend/app/Support/Commands/OfficeCashReviewResultAccess.php": "14073862067bcfbeda459b4d9b34cacbf1d933c74713c7b3648ff68a888bcd88",
+    "backend/app/Support/Commands/RequestResultLookup.php": "bd0c9a527ffb690c80c2e5ba483ebe0bb02dfd486653d2542710ed34d80d558d",
+    "backend/tests/Feature/Core/Office/CashReviewPageTest.php": "760f6a4647bcb6273371847547dc809a510dec3497cc2942eaa1c55612ef1036",
+    "backend/resources/js/Pages/Crm/CashReview.vue": "742031d80a8609bbdc28b9164d9f68df017866752ba5f8bea05227f12eb8f955",
+    "backend/resources/js/crm/cash-review.ts": "59391a45ca948f7a76762a65ded990060c9f8d8450aab0700784890c958c57f0",
+    "backend/resources/css/stitch-cash-review.css": "1e729938e2e0ea2366668d13e48b358424a4fd6c72aded4c004d809c0bcd042d",
+    "backend/resources/js/Layouts/StitchLayout.vue": "da12dfe636d03c8615bcd1dede6bbc099bee089df84aade7e4ad93911046f40f",
+    "backend/resources/css/stitch-dashboard.css": "d48ba3cc71afc8f1e1e33e629b7797e1ac2b48df896f9fcf909dcb152d2a6dae"
+  },
+  "source_git_lf_sha256": {
+    "backend/app/Http/Controllers/Web/CashReviewController.php": "39095f90fd6e06270c19c557f79e9f0fff63bc86ae611716e6547c053c1fddbd",
+    "backend/app/Support/Crm/CashReviewCsv.php": "764cb656fb46eaac34f58a6a00ad3e369ed3dfc0b662788068b2768c4d4ec655",
+    "backend/app/Support/Crm/CashReviewAccess.php": "af14836aa4e60212355d8086aa7215091041b0c555f3715d889384ab13c35e63",
+    "backend/app/Support/Crm/CashReviewFilters.php": "adfae877bfb997a2c869168b7f67f86cc149a0d71c20059ad7e3622cd1de7841",
+    "backend/app/Support/Crm/CashReviewReadModel.php": "2a6d65235e864d0b89cb406c924b8050772f1be3009d3912fcb2ca44d9c39254",
+    "backend/app/Support/Crm/CashReviewSourceProof.php": "116953fd4e4a7af822c38702f7dab93ead24af043c0244f97c652a55bfdc9e0d",
+    "backend/app/Support/Commands/OfficeCashReviewResultAccess.php": "14073862067bcfbeda459b4d9b34cacbf1d933c74713c7b3648ff68a888bcd88",
+    "backend/app/Support/Commands/RequestResultLookup.php": "bd0c9a527ffb690c80c2e5ba483ebe0bb02dfd486653d2542710ed34d80d558d",
+    "backend/tests/Feature/Core/Office/CashReviewPageTest.php": "760f6a4647bcb6273371847547dc809a510dec3497cc2942eaa1c55612ef1036",
+    "backend/resources/js/Pages/Crm/CashReview.vue": "8f9501963268ae92913f50a584cdd03f91602a29765ea221f52fcbb944349964",
+    "backend/resources/js/crm/cash-review.ts": "59391a45ca948f7a76762a65ded990060c9f8d8450aab0700784890c958c57f0",
+    "backend/resources/css/stitch-cash-review.css": "1e729938e2e0ea2366668d13e48b358424a4fd6c72aded4c004d809c0bcd042d",
+    "backend/resources/js/Layouts/StitchLayout.vue": "da12dfe636d03c8615bcd1dede6bbc099bee089df84aade7e4ad93911046f40f",
+    "backend/resources/css/stitch-dashboard.css": "d48ba3cc71afc8f1e1e33e629b7797e1ac2b48df896f9fcf909dcb152d2a6dae"
+  },
+  "scoped_web_sha256": "6777ee574643d5e8517e8594c28eb9275df04c3ad8b504b9c4405ba33be8a9df",
+  "source_reference": {
+    "project_url": "https://stitch.google.com/projects/12100456644064816762",
+    "node_id": "node_7816645071992686315",
+    "dark_node_id": "node_10140221143462602662",
+    "spec_path": "docs/design/stitch-ST-007-light.md",
+    "spec_sha256": "42c0ca262e556e3258f4d0f01334771af76959b01622222e1d26ca43f08f7f6b",
+    "measurements_path": "docs/evidence/ST-007-source-20261207.json",
+    "measurements_sha256": "f823a69d9ad8609191e0ab80058146d77e7357b51bd72321f259c49798093ec6"
+  },
+  "checks": {
+    "backend": {
+      "status": "PASS",
+      "distinct_cases": 9,
+      "distinct_passing_assertions": 365,
+      "runs": [
+        {
+          "label": "initial",
+          "tests": 9,
+          "passed": 8,
+          "errors": 0,
+          "failures": 1,
+          "assertions": 355,
+          "junit_sha256": "0fdadddcfd8984bcf54dfcc30608c0dd9395416f4d44dfbb968464106f1b62a5",
+          "stdout_sha256": "7237ef0d68d07871c3993c2c40037704c1020543a2f88e2c094be58842665497",
+          "stdout_format": "Captured RTK PHPUnit result output; JUnit contains per-case evidence, not a full raw console transcript.",
+          "junit": ".runtime/st007-checkout/backend/storage/logs/st007-cash-review-initial.xml",
+          "stdout": ".runtime/st007-checkout/backend/storage/logs/st007-cash-review-initial.stdout.log"
+        },
+        {
+          "label": "remittance-recovery-retry",
+          "tests": 1,
+          "passed": 1,
+          "errors": 0,
+          "failures": 0,
+          "assertions": 17,
+          "junit_sha256": "1d941dd60e120271726579bc642ce333fb4626253df9becca0f783937aa8381b",
+          "stdout_sha256": "f056bcc9594d88a9fab4ce132fe6013d79e38e427d6792f3f71a74789471351d",
+          "stdout_format": "Captured RTK PHPUnit result output; JUnit contains per-case evidence, not a full raw console transcript.",
+          "junit": ".runtime/st007-checkout/backend/storage/logs/st007-cash-review-remittance-recovery-retry.xml",
+          "stdout": ".runtime/st007-checkout/backend/storage/logs/st007-cash-review-remittance-recovery-retry.stdout.log"
+        }
+      ],
+      "case_results": {
+        "test_native_period_kpis_and_typed_receipts_preserve_mixed_checkout_grain_and_current_queue": {
+          "passed": true,
+          "assertions": 61
+        },
+        "test_sections_use_independent_read_grants_and_remittance_queue_contains_only_the_current_recipient": {
+          "passed": true,
+          "assertions": 145
+        },
+        "test_read_snapshot_is_coherent_and_fresh_grant_recheck_and_native_proof_reject_stale_or_corrupt_reads": {
+          "passed": true,
+          "assertions": 18
+        },
+        "test_office_return_requires_both_grants_reason_and_current_version_and_replays_one_immutable_result": {
+          "passed": true,
+          "assertions": 18
+        },
+        "test_office_approval_checks_native_cutoff_and_version_without_closing_or_balancing_the_cash_session": {
+          "passed": true,
+          "assertions": 15
+        },
+        "test_office_remittance_confirmation_binds_recipient_and_preview_and_posts_only_actual_money_once": {
+          "passed": true,
+          "assertions": 35
+        },
+        "test_count_recovery_returns_original_return_and_approval_after_close_but_rechecks_current_read_access": {
+          "passed": true,
+          "assertions": 20
+        },
+        "test_remittance_recovery_binds_actor_site_and_source_and_distinguishes_pending_from_completed_party_read_access": {
+          "passed": true,
+          "assertions": 17
+        },
+        "test_csv_exports_full_filtered_snapshot_from_page_two_with_safe_cells_masks_and_stale_or_revoked_rejection": {
+          "passed": true,
+          "assertions": 36
+        }
+      },
+      "initial_failure": "One test incorrectly expected pending remittance 403. Native cash.view OR cash.remit permits the actor-owned key: 202. Only that expectation changed; only that case was rerun.",
+      "failed_case_assertions_excluded": 7,
+      "nine_php_hashes_match_main_clean": true,
+      "eight_app_hashes_unchanged_between_runs": true,
+      "isolated_backend_paths": 10,
+      "route_delta": "One import and four CashReview GET routes over the committed baseline; unrelated WIP excluded.",
+      "guard": {
+        "environment": "testing",
+        "database": "marketcrm_test",
+        "completed_before_phpunit": true,
+        "autoload_files_inside_checkout": 14
+      },
+      "test_lint_pint": "PASS, owner executed",
+      "app_pint_phpstan": "PASS, eight app files, PHPStan level7 reported by root/warehouse"
+    },
+    "frontend": {
+      "isolated_typecheck_build": "PASS",
+      "five_current_hashes_match_freeze_main_clean_build": true,
+      "vite_manifest_sha256": "a93cc98938841ee8b11712b45467c52d6b133575b5bc513fdb488fc687653399",
+      "pure_contracts_and_sfc": {
+        "status": "PASS",
+        "observed_by": "root",
+        "scope": [
+          "input validation",
+          "strict ACK binding",
+          "same-intent preview token refresh",
+          "Vue SFC syntax"
+        ]
+      }
+    },
+    "browser_manual": {
+      "observed_by": "root on final five-file build",
+      "database": "marketcrm_browser_test",
+      "reader": {
+        "permissions": [
+          "payments.view",
+          "cash.view"
+        ],
+        "assigned_site": "ST001-A04",
+        "all_three_writer_controls_hidden": true,
+        "sale_customer_pointers_masked": true,
+        "customer_pii_limit": "Retail browser rows do not exercise an existing wholesale customer name; the backend ACL case has 145 passing assertions on a wholesale source."
+      },
+      "return_recovery": {
+        "status": "PASS",
+        "fault": "Request-stage before POST",
+        "reload_retry_disabled_until_lookup": true,
+        "lookup_404_then_explicit_retry_same_key": true
+      },
+      "approve_recovery": {
+        "status": "PASS",
+        "fault": "Response200 lost",
+        "reload_get_original_completed_result": true,
+        "no_automatic_repost": true
+      },
+      "confirm_recovery": {
+        "status": "PASS",
+        "fault": "Response200 lost",
+        "reload_get_original_completed_result": true,
+        "no_automatic_repost": true,
+        "unchecked_or_missing_reason_disables_confirm": true,
+        "native_preview_focus": "PASS"
+      },
+      "dialog_toast": {
+        "status": "PASS",
+        "optional_layout_prop_and_isolation_auto_fix": true,
+        "required_toast_visible_clickable": true,
+        "close_preserves_input_focus": true,
+        "background_regions_inert": true,
+        "skip_and_backdrop_checked": true
+      },
+      "kind_and_site": {
+        "status": "PASS",
+        "debt_kind_empty_kpi_stays_450000": true,
+        "all_kind_restored": true,
+        "site_search_A04_arrowdown_enter": "PASS"
+      },
+      "data_500_retry": {
+        "status": "PASS",
+        "retry_focus_main": true
+      },
+      "csv_409_retry": {
+        "status": "PASS",
+        "notice": true,
+        "focus_retry": true,
+        "export_disabled_until_success": true,
+        "retry_focus_main_export_enabled": true,
+        "native_amount_after_retry": "450000",
+        "queue_after_retry": 0
+      },
+      "mobile": {
+        "status": "PASS",
+        "viewport": [
+          390,
+          844
+        ],
+        "document_width": 375,
+        "no_document_horizontal_overflow": true,
+        "table_client_width": 308,
+        "table_scroll_width": 528,
+        "keyboard_arrowright_scroll": 40,
+        "menu_workspace_inert": true,
+        "focus_inside_sidebar": true,
+        "escape_restores_open_button_focus": true,
+        "reduced_motion": true,
+        "main_animation_seconds": 0
+      },
+      "temporary_overrides_cleared": true,
+      "full_native_actor_restored": true
+    },
+    "csv_downloads": [
+      {
+        "viewer": "full",
+        "download_filename": "doi-soat-quy-phieu-thu-2026-12-07.csv",
+        "sha256": "967cdd5f3b01322d09d2d5a690bf6081226559c94d522367be5970e9b663f11f",
+        "bytes": 3092,
+        "data_rows": 3,
+        "columns": 7,
+        "headers": [
+          "Mã phiếu",
+          "Thời điểm",
+          "Loại phiếu",
+          "Nội dung",
+          "Người lập",
+          "Sạp",
+          "Số tiền"
+        ],
+        "amounts": [
+          "200000",
+          "150000",
+          "100000"
+        ],
+        "bom_utf8": true,
+        "crlf": true,
+        "metadata_and_fingerprint_present": true,
+        "private_export_and_command_keys_absent": true
+      },
+      {
+        "viewer": "reader",
+        "download_filename": "doi-soat-quy-phieu-thu-2026-12-07 (1).csv",
+        "sha256": "a57799fcea734b411bc191767cd707b740a7fae61618cd44f0f575d73ad1279a",
+        "bytes": 3088,
+        "data_rows": 3,
+        "columns": 7,
+        "headers": [
+          "Mã phiếu",
+          "Thời điểm",
+          "Loại phiếu",
+          "Nội dung",
+          "Người lập",
+          "Sạp",
+          "Số tiền"
+        ],
+        "amounts": [
+          "200000",
+          "150000",
+          "100000"
+        ],
+        "bom_utf8": true,
+        "crlf": true,
+        "metadata_and_fingerprint_present": true,
+        "private_export_and_command_keys_absent": true
+      }
+    ]
+  },
+  "geometry": {
+    "viewport": [
+      1280,
+      1024
+    ],
+    "device_scale_factor": 1.5,
+    "method": "Root observed rendered DOM with the explicit source example DTO intercepted temporarily; no POST and no database data substitution. Normal native responses restored afterwards.",
+    "actual_rects": {
+      "main": [
+        256,
+        64,
+        1024,
+        960
+      ],
+      "heading_row": [
+        280,
+        88,
+        976,
+        70
+      ],
+      "heading": [
+        280,
+        88,
+        672,
+        30
+      ],
+      "description": [
+        280,
+        122,
+        672,
+        36
+      ],
+      "return_history_link": [
+        1008.1875,
+        114,
+        247.8125,
+        44
+      ],
+      "kpis": [
+        280,
+        174,
+        976,
+        125.33333587646484
+      ],
+      "kpi_1": [
+        280,
+        174,
+        232,
+        125.33333587646484
+      ],
+      "kpi_2": [
+        528,
+        174,
+        232,
+        125.33333587646484
+      ],
+      "kpi_3": [
+        776,
+        174,
+        232,
+        125.33333587646484
+      ],
+      "kpi_4": [
+        1024,
+        174,
+        232,
+        125.33333587646484
+      ],
+      "columns": [
+        280,
+        315.3333435058594,
+        976,
+        417.3333435058594
+      ],
+      "queue_column": [
+        280,
+        315.3333435058594,
+        397.3333435058594,
+        416.6666870117187
+      ],
+      "cash_count_card": [
+        280,
+        315.3333435058594,
+        397.3333435058594,
+        191.33334350585935
+      ],
+      "cash_count_header": [
+        296.66668701171875,
+        332,
+        364,
+        26
+      ],
+      "cash_count_article": [
+        296.66668701171875,
+        370,
+        364,
+        120
+      ],
+      "cash_count_content": [
+        309.3333435058594,
+        382.6666870117187,
+        338.66668701171875,
+        38
+      ],
+      "cash_count_actions": [
+        309.3333435058594,
+        428.6666870117187,
+        338.66668701171875,
+        48.66666793823242
+      ],
+      "cash_count_return_button": [
+        431.40625,
+        437.3333435058594,
+        71.125,
+        40
+      ],
+      "cash_count_approve_button": [
+        510.53125,
+        437.3333435058594,
+        137.46875,
+        40
+      ],
+      "remittance_card": [
+        280,
+        522.6666870117188,
+        397.3333435058594,
+        209.33334350585935
+      ],
+      "remittance_header": [
+        296.66668701171875,
+        539.3333740234375,
+        364,
+        26
+      ],
+      "remittance_article": [
+        296.66668701171875,
+        577.3333740234375,
+        364,
+        138
+      ],
+      "remittance_content": [
+        309.3333435058594,
+        590,
+        338.66668701171875,
+        56
+      ],
+      "remittance_actions": [
+        309.3333435058594,
+        654,
+        338.66668701171875,
+        48.66666793823242
+      ],
+      "remittance_confirm_button": [
+        468.0520935058594,
+        662.6666870117188,
+        179.9479217529297,
+        40
+      ],
+      "receipts_card": [
+        693.3333740234375,
+        315.3333435058594,
+        562.6666870117188,
+        417.3333435058594
+      ],
+      "receipts_header": [
+        710,
+        332,
+        529.3333740234375,
+        40
+      ],
+      "receipts_heading": [
+        710,
+        339,
+        279.32293701171875,
+        26
+      ],
+      "receipt_kind_control": [
+        1004.6875,
+        332,
+        127.32292175292967,
+        40
+      ],
+      "receipt_site_control": [
+        1140.010498046875,
+        332,
+        99.32292175292967,
+        40
+      ],
+      "receipts_table": [
+        710.6666870117188,
+        384.6666870117187,
+        528,
+        278
+      ],
+      "receipts_table_header": [
+        710.6666870117188,
+        384.6666870117187,
+        528,
+        32.333335876464844
+      ],
+      "receipt_row_1": [
+        710.6666870117188,
+        417,
+        528,
+        62.66666793823242
+      ],
+      "receipt_row_2": [
+        710.6666870117188,
+        479.6666870117187,
+        528,
+        100.66667175292967
+      ],
+      "receipt_row_3": [
+        710.6666870117188,
+        580.3333740234375,
+        528,
+        82.33333587646484
+      ],
+      "receipts_footer": [
+        710,
+        675.3333740234375,
+        529.3333740234375,
+        40.66666793823242
+      ]
+    },
+    "region_count": 36,
+    "regions_below_1e_6_css_px": 34,
+    "max_region_delta_css_px": 0.020812999999975546,
+    "region_deltas_css_px": {
+      "main": 0,
+      "heading_row": 0,
+      "heading": 0,
+      "description": 0,
+      "return_history_link": 0.0,
+      "kpis": 1.2353515899121703e-07,
+      "kpi_1": 1.2353515899121703e-07,
+      "kpi_2": 1.2353515899121703e-07,
+      "kpi_3": 1.2353515899121703e-07,
+      "kpi_4": 1.2353515899121703e-07,
+      "columns": 4.941406359648681e-07,
+      "queue_column": 4.941406359648681e-07,
+      "cash_count_card": 4.941406643865776e-07,
+      "cash_count_header": 1.1718725545506459e-08,
+      "cash_count_article": 1.1718725545506459e-08,
+      "cash_count_content": 4.941406359648681e-07,
+      "cash_count_actions": 4.941406359648681e-07,
+      "cash_count_return_button": 4.941406359648681e-07,
+      "cash_count_approve_button": 4.941406359648681e-07,
+      "remittance_card": 4.941406643865776e-07,
+      "remittance_header": 2.3437451091012917e-08,
+      "remittance_article": 2.3437451091012917e-08,
+      "remittance_content": 4.941406359648681e-07,
+      "remittance_actions": 4.941406359648681e-07,
+      "remittance_confirm_button": 4.941406359648681e-07,
+      "receipts_card": 4.941406359648681e-07,
+      "receipts_header": 2.3437451091012917e-08,
+      "receipts_heading": 1.1718725545506459e-08,
+      "receipt_kind_control": 0.020812999999975546,
+      "receipt_site_control": 0.010498046875,
+      "receipts_table": 1.1718725545506459e-08,
+      "receipts_table_header": 1.2353515899121703e-07,
+      "receipt_row_1": 6.176757949560852e-08,
+      "receipt_row_2": 2.470703321932888e-07,
+      "receipt_row_3": 1.2353515899121703e-07,
+      "receipts_footer": 6.176757949560852e-08
+    },
+    "table_column_deltas_css_px": [
+      0.0,
+      4.941406643865776e-07,
+      2.470703321932888e-07,
+      0.0
+    ],
+    "table_columns_below_1e_6_css_px": 4,
+    "fonts_status": "loaded",
+    "font_checks": [
+      true,
+      true,
+      true
+    ],
+    "selected_styles_verified": {
+      "history_background": "#ffffff",
+      "history_border": "#c1c8c1",
+      "history_gap": 4,
+      "h2_letter_spacing": -0.1,
+      "th_padding": 8,
+      "td_padding": [
+        12,
+        8
+      ],
+      "positive_amount_color": "#15803d",
+      "refund_negative_color": "#ba1a1a",
+      "refund_content_color": "#254b36"
+    },
+    "initial_differences_corrected_before_final": "History background/border/gap, H2 tracking, table padding and amount/refund/link colors.",
+    "full_frame_pixel_diff_certified": false
+  },
+  "native_browser": {
+    "initial": {
+      "current_sale": "450000",
+      "receipt_amounts": [
+        "100000",
+        "150000",
+        "200000"
+      ],
+      "queue_count": 2
+    },
+    "return": {
+      "before_status": "SUBMITTED",
+      "after_status": "DRAFT",
+      "before_version": 3,
+      "after_version": 4,
+      "expected_amount": "450000",
+      "counted_amount": "450000",
+      "difference_amount": "0",
+      "frozen_fields_unchanged": true,
+      "no_cash_event": true,
+      "native_source_verified": true
+    },
+    "approve": {
+      "before_status": "SUBMITTED",
+      "after_status": "APPROVED",
+      "before_version": 6,
+      "after_version": 7,
+      "expected_amount": "450000",
+      "counted_amount": "450000",
+      "difference_amount": "0",
+      "frozen_fields_unchanged": true,
+      "no_cash_event": true,
+      "native_source_verified": true
+    },
+    "confirm": {
+      "before_status": "PENDING_CONFIRMATION",
+      "after_status": "POSTED",
+      "before_version": 1,
+      "after_version": 2,
+      "requested_amount": "100000",
+      "actual_amount": "80000",
+      "undelivered_remainder": "20000",
+      "new_cash_event_count": 1,
+      "cash_signed_amount": "-80000",
+      "wallet_before": "590000",
+      "wallet_after": "510000",
+      "native_source_verified": true
+    },
+    "ui_phase_claim_audit_ownership_verified": true,
+    "fixture_resubmission": "After Return proof, native Save+Submit prepared v4->v6. This is separate field-fixture work, not a CRM writer.",
+    "proof_helper_financial_writes": false
+  },
+  "protected_tables": {
+    "core_count": 29,
+    "additional_count": 7,
+    "total": 36,
+    "names": [
+      "customers",
+      "customer_site_accounts",
+      "receivable_entries",
+      "opening_receivables",
+      "receivable_adjustments",
+      "payment_receipts",
+      "sale_settlement_snapshots",
+      "settlement_corrections",
+      "return_financial_resolutions",
+      "refund_obligations",
+      "receivable_cutover_batches",
+      "customer_financial_provenance",
+      "stock_events",
+      "stock_movements",
+      "stock_balances",
+      "sales",
+      "sale_items",
+      "sale_returns",
+      "stock_counts",
+      "stock_count_lines",
+      "shifts",
+      "shift_close_snapshots",
+      "cash_events",
+      "goods_receipts",
+      "goods_receipt_lines",
+      "request_results",
+      "audit_logs",
+      "business_periods",
+      "business_period_sites",
+      "cash_counts",
+      "cash_fund_movements",
+      "cash_sessions",
+      "refund_payouts",
+      "refund_payout_intents",
+      "sale_return_lines",
+      "receipt_components"
+    ],
+    "changed_global_tables": [
+      "cash_events",
+      "request_results",
+      "audit_logs",
+      "cash_counts",
+      "cash_fund_movements",
+      "cash_sessions"
+    ],
+    "changed_table_count": 6,
+    "preexisting_immutable_rows_preserved": true,
+    "new_cash_events": 1,
+    "new_claims": 5,
+    "new_audits": 10,
+    "includes_native_fixture_save_submit": true,
+    "global_after_first_retained": true,
+    "all_36_tables_unchanged_claim": false
+  },
+  "private_artifact_sha256": {
+    ".runtime/st007-backend-validation.json": "1e3f0dd41c0a17705261012b3733e8aba52b05cc7702baaa2115cca71ee25c0e",
+    ".runtime/st007-build-evidence.json": "1035b2c3c647c087be771f2110b621e99ad6cb9666e5d46e5190c42b12b867b2",
+    ".runtime/st007-frontend-manifest.json": "51f5da2858a053778ae664e18726666f6d00d442bf104cecbd92cf01adb77162",
+    ".runtime/st007-browser-geometry.json": "b298901bfdf97b90252a941ca79c3950d80032bcb03c49d91077018f00115664",
+    ".runtime/st007-browser-fixture-summary.json": "76015ab0a449d4a97658f80f73c93c8f8bb9b71b889ec03771192337bb46c386",
+    ".runtime/st007-browser-resubmit.json": "1980bc1ac82f66d8032c7adda9a3a041a166004dabcfdb22a2f2f4331af24382",
+    ".runtime/st007-browser-proof.php": "59b617eb8381ab23c5cd931c4fbd0fb4af33d008c22991a915166f8648e36468",
+    ".runtime/st007-browser-proof-all-before.json": "3c5df6e16259bf4067f86ae3d268766878c56414120165f144e485ad37816f48",
+    ".runtime/st007-browser-proof-all-after.json": "cb4d21d2e81d0fdca4e002c1e946c0b3b18e82afd10e2f88d184e7093cfb7e64",
+    ".runtime/st007-browser-proof-all-after-first.json": "f1c07953074fc0c80a3956e870708701495b387a0a1876427761256f2d79cede",
+    ".runtime/st007-browser-proof-return-before.json": "4b5a4c4bae6b675e81904877c296ef8b8bb0efa64d9a62b2377e5baf73426fa4",
+    ".runtime/st007-browser-proof-return-after.json": "1ba10f1a87cb3ce8c5a4dd1574a975cb40385bcc5de6c1cd2a01b8af4804bc9b",
+    ".runtime/st007-browser-proof-approve-before.json": "76987791eb2b3e55b44f250c6a83ee804603d1e2755c199a799cc3e0c87c9540",
+    ".runtime/st007-browser-proof-approve-after.json": "8e227f466cf6011b4661297d71b5cf6be598f4ab9e8e44e41f1b47f92172ee27",
+    ".runtime/st007-browser-proof-confirm-before.json": "7bc292f2a4e2f756eeea28015933e899a2238c10b9d6e25c492f757f11a51db7",
+    ".runtime/st007-browser-proof-confirm-after.json": "ca457f6a34a0f7f3dd215fda9726d1434f317a7a5c10239b1bf56a0d908f44b2"
+  },
+  "pending": {
+    "whole_light_frame_100_percent_certification": true,
+    "dark": true,
+    "light_dark_pair": true,
+    "independent_modal_source_certification": true,
+    "dependent_screens": [
+      "ST-014",
+      "ST-027 FIN05",
+      "ST-082 QA17"
+    ],
+    "production_scale": true
+  },
+  "limits": [
+    "36-region geometry and selected styles are not full-frame pixel-diff certification.",
+    "Companion ST027/QA17 panel source tokens were read directly and embedded; independent modal and full companion-page geometry are not certified.",
+    "Controlled visual DTO has no POST or database substitution and is not business or permission evidence.",
+    "Database active_slot uniqueness is preserved; no fabricated two-ACTIVE fixture is claimed.",
+    "The 20000-source guard is not a production-scale performance result.",
+    "Raw request keys, preview tokens, payloads, credentials and private export scopes are excluded from this public aggregate."
+  ],
+  "source_database_accessed": false,
+  "source_database_changed": false,
+  "sql_backup_skipped": true,
+  "complete_pairs": 0,
+  "total_pairs": 89
+}

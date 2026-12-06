@@ -9,6 +9,7 @@ use App\Http\Controllers\Web\BusinessPeriodsController;
 use App\Http\Controllers\Web\LotPricingPageController;
 use App\Http\Controllers\Web\ProductCatalogController;
 use App\Http\Controllers\Web\CustomerDebtController;
+use App\Http\Controllers\Web\CashReviewController;
 use App\Http\Controllers\Web\PurchasingPageController;
 use App\Http\Controllers\Web\InventoryPageController;
 use App\Http\Middleware\HandleInertiaRequests;
@@ -50,6 +51,10 @@ Route::middleware(HandleInertiaRequests::class)->group(function (): void {
         Route::get('/crm/customers/data', [CustomerDebtController::class, 'data'])->name('crm.customers.data');
         Route::get('/crm/customers/sites', [CustomerDebtController::class, 'sites'])->name('crm.customers.sites');
         Route::get('/crm/customers/export', [CustomerDebtController::class, 'export'])->name('crm.customers.export');
+        Route::get('/crm/payment-receipts', [CashReviewController::class, 'show'])->name('crm.payment-receipts');
+        Route::get('/crm/payment-receipts/data', [CashReviewController::class, 'data'])->name('crm.payment-receipts.data');
+        Route::get('/crm/payment-receipts/sites', [CashReviewController::class, 'sites'])->name('crm.payment-receipts.sites');
+        Route::get('/crm/payment-receipts/export', [CashReviewController::class, 'export'])->name('crm.payment-receipts.export');
         Route::get('/crm/inventory', [InventoryPageController::class, 'index'])->name('crm.inventory');
         Route::get('/crm/inventory/data', [InventoryPageController::class, 'data'])->name('crm.inventory.data');
         Route::get('/crm/inventory/sites', [InventoryPageController::class, 'sites'])->name('crm.inventory.sites');

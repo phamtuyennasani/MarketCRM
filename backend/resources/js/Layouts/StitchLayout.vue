@@ -24,8 +24,10 @@ const props = defineProps<{
     pendingCostCount?: number | null;
     mainId: string;
     shellVariant?: 'standard' | 'compact';
+    dialogOpen?: boolean;
 }>();
 const emit = defineEmits<{ export: [] }>();
+function keepDialogFocus(event: PointerEvent) { if (props.dialogOpen) event.preventDefault(); }
 const menuOpen = ref(false), isMobile = ref(false), menuTrigger = ref<HTMLButtonElement>(), navigation = ref<HTMLElement>(), sidebar = ref<HTMLElement>();
 let mobileQuery: MediaQueryList | undefined;
 const currentPendingCostCount = ref<number | null>(null);
@@ -76,7 +78,7 @@ const brandHref = computed(() => permitted.value.has('dashboard') ? '/crm/dashbo
     : menu.flatMap(group => group.items).find(item => item.key === props.activeKey)?.href ?? '/crm/' + props.activeKey);
 const groups = computed(() => menu.map(group => ({ ...group, items: group.items.filter(item => permitted.value.has(item.key)) })).filter(group => group.items.length));
 // Other destinations remain explicit placeholders until their Stitch screen is delivered.
-const delivered = new Set(['dashboard', 'purchase-plans', 'lot-costs', 'business-periods', 'inventory', 'sites', 'users', 'roles', 'products', 'suppliers', 'customers', 'reasons']);
+const delivered = new Set(['dashboard', 'purchase-plans', 'lot-costs', 'business-periods', 'inventory', 'sites', 'users', 'roles', 'products', 'suppliers', 'customers', 'payment-receipts', 'reasons']);
 const initials = computed(() => {
     const name = props.shellVariant === 'compact' ? props.user.name.split(' · ')[0] ?? props.user.name : props.user.name;
     return name.trim().split(/\s+/).slice(-2).map(value => value[0]).join('').toUpperCase();
@@ -122,9 +124,9 @@ onUnmounted(() => { mounted = false; cancelPendingCostCount(); mobileQuery?.remo
 </script>
 
 <template>
-    <div class="st-dashboard" :class="{ 'st-shell-compact': shellVariant === 'compact' }">
-        <a :href="'#' + mainId" class="st-skip">Đến nội dung chính</a>
-        <aside ref="sidebar" class="st-sidebar" :class="{ 'is-open': menuOpen }" :inert="isMobile && !menuOpen" :role="isMobile && menuOpen ? 'dialog' : undefined" :aria-modal="isMobile && menuOpen || undefined" aria-label="Điều hướng CRM" @keydown.esc="closeMenu" @keydown="trapMenu">
+    <div class="st-dashboard" :class="{ 'st-shell-compact': shellVariant === 'compact', 'st-dialog-open': dialogOpen }">
+        <a :href="'#' + mainId" class="st-skip" :inert="dialogOpen">Đến nội dung chính</a>
+        <aside ref="sidebar" class="st-sidebar" :class="{ 'is-open': menuOpen }" :inert="props.dialogOpen || isMobile && !menuOpen" :role="isMobile && menuOpen ? 'dialog' : undefined" :aria-modal="isMobile && menuOpen || undefined" aria-label="Điều hướng CRM" @keydown.esc="closeMenu" @keydown="trapMenu">
             <div class="st-sidebar-top">
                 <Link :href="brandHref" class="st-brand"><span class="st-brand-mark"><span class="st-icon" aria-hidden="true">storefront</span></span><span><strong class="st-brand-title">Chợ Đầu Mối CRM</strong><span class="st-brand-caption">Quản trị đa điểm bán</span></span></Link>
                 <nav id="st-dashboard-navigation" ref="navigation" class="st-nav" aria-label="Điều hướng CRM Admin">
@@ -145,11 +147,11 @@ onUnmounted(() => { mounted = false; cancelPendingCostCount(); mobileQuery?.remo
             </div>
             <button type="button" class="st-account" @click="planned('Tài khoản')"><span class="st-avatar" aria-hidden="true">{{ initials }}</span><span><strong>{{ user.name }}</strong><small>Quản trị trong phạm vi quyền</small></span></button>
         </aside>
-        <button v-if="menuOpen" type="button" class="st-menu-backdrop" aria-label="Đóng điều hướng" @click="closeMenu"></button>
-        <div class="st-workspace" :inert="isMobile && menuOpen">
+        <button v-if="menuOpen" type="button" class="st-menu-backdrop" :inert="dialogOpen" aria-label="Đóng điều hướng" @click="closeMenu"></button>
+        <div class="st-workspace" :inert="props.dialogOpen || isMobile && menuOpen">
             <header class="st-topbar"><span class="st-scope"><button ref="menuTrigger" type="button" class="st-menu-toggle st-icon-button" aria-label="Mở điều hướng" :aria-expanded="menuOpen" aria-controls="st-dashboard-navigation" @click="toggleMenu"><span class="st-icon" aria-hidden="true">menu</span></button><span class="st-icon st-scope-icon" aria-hidden="true">verified_user</span><span>Phạm vi quyền: Tất cả sạp được phân quyền</span></span><div class="st-topbar-tools"><span class="st-sync" role="status"><span class="st-icon" aria-hidden="true">{{ loading ? 'sync' : failure ? 'wifi_off' : 'wifi' }}</span>{{ loading ? 'Đang đồng bộ' : failure ? 'Chưa đồng bộ' : 'Đồng bộ trực tuyến' }}</span><button v-if="shellVariant !== 'compact'" type="button" class="st-btn" :disabled="loading || !!failure || exporting || exportDisabled" @click="emit('export')"><span class="st-icon" aria-hidden="true">download</span>{{ exporting ? 'Đang xuất…' : 'Xuất CSV' }}</button></div></header>
             <slot />
         </div>
-        <div class="st-toast-region" role="status" aria-atomic="true"><Transition name="st-pop"><div v-if="toast" :key="toast.sequence" class="st-toast" :class="{ 'st-toast--error': toast.kind === 'error' }"><span class="st-icon" aria-hidden="true">{{ toast.kind === 'error' ? 'error' : 'check_circle' }}</span><p>{{ toast.text }}</p><button type="button" class="st-icon-button" aria-label="Đóng thông báo" @click="clearToast"><span class="st-icon" aria-hidden="true">close</span></button></div></Transition></div>
+        <div class="st-toast-region" role="status" aria-atomic="true"><Transition name="st-pop"><div v-if="toast" :key="toast.sequence" class="st-toast" :class="{ 'st-toast--error': toast.kind === 'error' }"><span class="st-icon" aria-hidden="true">{{ toast.kind === 'error' ? 'error' : 'check_circle' }}</span><p>{{ toast.text }}</p><button type="button" class="st-icon-button" aria-label="Đóng thông báo" @pointerdown="keepDialogFocus" @click="clearToast"><span class="st-icon" aria-hidden="true">close</span></button></div></Transition></div>
     </div>
 </template>

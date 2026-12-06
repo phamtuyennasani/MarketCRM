@@ -29,7 +29,7 @@ Mỗi dòng checklist đại diện cho **một cặp Sáng + Tối**. Các form
 
 **Đã xác nhận đạt: 0/89 cặp, tương ứng 0/178 frame. Còn 89/89 cặp cần đối chiếu và hoàn thiện.**
 
-Hiện chưa chốt màn toàn phạm vi100%. ST-001, ST-002, ST-003, ST-004 và ST-005 đã chốt phần trình bày/control nội trang bản Sáng bằng đối chiếu trực tiếp Stitch và backend; bản Tối cùng các phần còn chờ vẫn theo dõi riêng bên dưới. ST-006 đã triển khai nền Sáng và kết nối công nợ, còn gate màu trạng thái/hạn mức nêu riêng bên dưới. Các màn WIP khác chưa được chốt. Không tick hoàn tất chỉ dựa trên phần code đã tạo.
+Hiện chưa chốt màn toàn phạm vi100%. ST-001, ST-002, ST-003, ST-004, ST-005 và ST-007 đã chốt phạm vi trình bày/control nội trang bản Sáng nêu trong bằng chứng; bản Tối cùng các phần còn chờ vẫn theo dõi riêng bên dưới. ST-006 đã triển khai nền Sáng và kết nối công nợ, còn gate màu trạng thái/hạn mức nêu riêng bên dưới. Các màn WIP khác chưa được chốt. Không tick hoàn tất chỉ dựa trên phần code đã tạo.
 
 ### Triển khai bản Sáng trước — ST-001
 
@@ -98,6 +98,17 @@ Theo yêu cầu mới nhất, thực hiện **từng màn một**, bản Sáng t
 - [ ] Triển khai/đối chiếu bản Tối và đủ toàn phạm vi trước tick cặp ST-006.
 
 **ST-006 vẫn `[ ]`; tổng vẫn 0/89 cặp.** Đã lưu mốc nền Sáng và tích hợp backend; gate nghiệm thu giữ mở. Tiếp theo ST-007 Sáng theo thứ tự plan, không coi build/test hoặc số đo bố cục là chứng nhận pixel 100%. Không backup/dọn SQL vì database nguồn không đổi.
+
+### ST-007 bản Sáng — Đối soát quỹ & Phiếu thu
+
+- [x] Đọc trực tiếp frame `node_7816645071992686315`, lưu [đặc tả](docs/design/stitch-ST-007-light.md), [36 vùng nguồn](docs/evidence/ST-007-source-20261207.json) và hai panel liên quan ST-027/QA17. Shell chuẩn 256/64, bốn KPI, hai card hàng chờ và bảng bốn cột/ba dòng, giữ đúng màu số thu/chi và control nguồn.
+- [x] Kết nối snapshot/proof native và quyền từng phần: phiếu EFFECTIVE một dòng/chứng từ, mixed không đếm trùng, chỉ actual RETURN payout là đã chi; nghĩa vụ còn phải hoàn và queue hiện tại tách khỏi kỳ ACTIVE của bảng. Thiếu dữ liệu giữ unavailable; CSV toàn kết quả lọc có HMAC và kiểm lại quyền cuối nhánh.
+- [x] Duyệt/trả sửa kiểm quỹ và xác nhận phiếu nộp đúng người nhận bằng Office API sẵn có. Lý do thật, số thực nhận/checkbox/preview, key và ý định bền qua reload; tra cứu trước retry, không tự POST. Phục hồi đã kiểm trực tiếp cả mất kết nối trước ghi và mất phản hồi sau ghi.
+- [x] QA 36 vùng 1280×1024: 34 vùng khớp tới 1e-6 px, hai control lọc lệch tối đa0,021 px; bốn cột khớp. Reader/native CSV, mobile 390/phím/focus/menu/reduced motion, required toast, rỗng/500/retry/CSV409 đạt. Backend 9 ca/365 assertion, static và clean frontend typecheck/build đạt theo [bằng chứng](docs/evidence/ST-007-light-20261207.md). Kiểm 36 bảng: trả/duyệt không ghi tiền hoặc đóng ca; nhận 80k trên phiếu 100k chỉ có một cash event −80k, giữ 20k chưa giao và toàn bộ ledger cũ.
+- [ ] Hoàn thiện/nối ST-014 lịch sử trả hàng, toàn trang ST-027/QA17 và nghiệm thu modal độc lập khi có đúng frame; việc dùng lại panel trong dialog không đóng các frame đó.
+- [ ] Triển khai/đối chiếu bản Tối và đủ toàn phạm vi trước tick cặp ST-007; số đo hình học không thay pixel-diff toàn frame hoặc chứng nhận quy mô production.
+
+**ST-007 vẫn `[ ]`; tổng vẫn 0/89 cặp.** Đã chốt phạm vi nội trang Sáng có bằng chứng; tiếp theo ST-008 Sáng. Database ứng dụng nguồn không truy cập/không đổi, không backup/dọn SQL.
 
 Các mốc chức năng đã có bằng chứng từ trước vẫn được giữ, nhưng không tự chuyển thành tick nghiệm thu giao diện 100%:
 

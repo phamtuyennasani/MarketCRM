@@ -38,6 +38,10 @@
     -webkit-font-smoothing: antialiased;
 }
 
+.st-dashboard.st-dialog-open {
+    isolation: auto;
+}
+
 .st-dashboard *,
 .st-dashboard *::before,
 .st-dashboard *::after {

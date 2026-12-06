@@ -1,5 +1,15 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## UI-STITCH08A — ST-007 Đối soát quỹ & Phiếu thu Sáng — 07/12/2026
+
+Đã chốt phạm vi nội trang Sáng theo [frame nguồn](design/stitch-ST-007-light.md): shell 256/64, bốn KPI, hai card kiểm quỹ/nộp tiền và bảng bốn cột/ba dòng. Phiếu thu EFFECTIVE và actual RETURN payout được chứng minh native tại snapshot; kỳ ACTIVE của bảng tách khỏi queue hiện tại và nghĩa vụ còn phải hoàn. Quyền từng phần, danh tính khách/đơn, CSV toàn kết quả/HMAC và kiểm lại quyền cuối nhánh được giữ chặt.
+
+Ba lệnh Office sẵn có đã nối đầy đủ. Browser đã thử return mất kết nối trước POST → reload → GET404 → gửi lại cùng key; approve và confirm mất phản hồi sau HTTP200 → reload → GET kết quả gốc. Kiểm quỹ450k giữ cutoff/số đếm, DRAFT v4 rồi native gửi lại SUBMITTED v6 và APPROVED v7, không đóng ca/ghi tiền. Phiếu100k nhận 80k, còn 20k chưa giao, một event −80k và quỹ 590k → 510k. Bằng chứng36 bảng xác nhận ledger cũ giữ nguyên.
+
+QA 36 vùng 1280×1024: 34 vùng khớp tới 1e-6 px, hai control lọc lệch tối đa0,021 px; bốn cột khớp. Đã sửa padding/màu/link đúng DOM nguồn; toast trong dialog hiển thị/đóng được và giữ focus input. Reader, hai CSV native 3 dòng/7 cột, mobile 390/menu/phím/focus/reduced motion, rỗng/500/retry/CSV409 đạt. Backend 9 ca/365 assertion qua hai lượt (lượt đầu8 ca đạt và một kỳ vọng pending sai; chỉ chạy lại ca đó), static và frontend typecheck/build biệt lập đạt. Xem [bằng chứng và giới hạn](evidence/ST-007-light-20261207.md).
+
+ST-014, toàn trang ST-027/QA17, modal độc lập và bản Tối còn chờ; không chứng nhận pixel-diff toàn frame hoặc quy mô production. Cặp ST-007 và các gate UI-CRM/Flutter giữ mở, tổng 0/89 cặp. Tiếp theo ST-008 Sáng. Database ứng dụng nguồn không truy cập/không đổi, không backup/dọn SQL; giữ WIP khác ngoài commit.
+
 ## UI-STITCH07A — ST-006 Khách sỉ & Công nợ Sáng — 07/12/2026
 
 Đã triển khai nền Sáng và kết nối backend theo [frame hiện tại](design/stitch-ST-006-light.md): shell 256/64, bốn KPI, danh sách WHOLESALE ba dòng, hồ sơ công nợ theo sạp, search/chọn khách/tra cứu sạp 20 dòng và CSV toàn kết quả. Danh mục chung khác quyền tài chính; chỉ đọc số tiền khi đủ quyền ở toàn phạm vi đã chọn, account chưa khởi tạo giữ null. Ledger được đối chiếu native tại một snapshot và kiểm lại quyền cuối nhánh. Kỳ phát sinh phải là ACTIVE duy nhất có participant trong quyền; không tự chọn kỳ không liên quan hoặc đoán chuỗi xen kỳ.
