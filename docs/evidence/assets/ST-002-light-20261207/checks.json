@@ -1,0 +1,403 @@
+{
+  "status": "PASS",
+  "generated_at": "2026-12-06T20:04:21.098027+00:00",
+  "baseline": "76e22c9a87e2162b6b686bb1466b193360997881",
+  "scope": "ST-002 light Purchasing adapter only; six new backend files, one new test, exactly four GET routes/import over baseline; old WIP excluded",
+  "visual_acceptance_assessed": true,
+  "source_files_sha256": {
+    "app/Http/Controllers/Web/PurchasingPageController.php": "3d7164283229347a5aa6bd4511bf1e98272e3c5f16af3ed30477441927d907b1",
+    "app/Support/Crm/PurchasingAccess.php": "1c2985b36608b0e614376112300b4dd86531ef80f632e3134a017fe44bc631e7",
+    "app/Support/Crm/PurchasingFilters.php": "8d962e9f33c86f32cc2b4213ff7dc27313a1a11cb50c5bdff2d143bb96d6005b",
+    "app/Support/Crm/PurchasingReadModel.php": "23d20607a9266b110626171bbb4c7e03ed564e7e3f4962ea07c83e3b1efe531f",
+    "app/Support/Crm/PurchasingReceiptProof.php": "b0218d665f16adfa3687712e42a961200ff59d07fc76164885a7df698248b785",
+    "app/Support/Crm/PurchasingCsv.php": "22f1065e7b20fec3e7e9dd4254539d32a8b880e3d0eecf0d789665c55792e5e5",
+    "tests/Feature/Core/Office/PurchasingPageTest.php": "9f81fe6ef81d483d05887e9e0817e37f93f41849710f09cda848a55070ba33f5",
+    "resources/js/Pages/Crm/Dashboard.vue": "4594da043a4f714f50db5f9316134f4f552e47e4474f8ebee65ede18ef6c1d32",
+    "resources/js/Layouts/StitchLayout.vue": "7aae12f6a10514d4a9054cd7992ab64ca81c81d4002f947d02a37a4bb6b00320",
+    "resources/js/Pages/Crm/PurchasePlans.vue": "78eb6c7b6cb5197522b4ba37e99cc557de65ca130e2fa8dbc915432d353f2379",
+    "resources/js/crm/purchasing.ts": "c2c1d78199945a58b2197e81e43b242f1c6b75e6ce13957261252303c0e5718a",
+    "resources/css/stitch-purchasing.css": "0eed350044054f187b22c70b5a5a3f5d575551e02b5e5f504e62023c80e4c072"
+  },
+  "main_clean_hash_match": true,
+  "eight_source_route_hashes_unchanged_during_clean_target": true,
+  "clean_backend_status_only_expected_eight_paths": true,
+  "isolated_web_sha256": "970d2747bc8ff09c281a622ac5af4e263ab47c22ced22dfc2762a8990ae48daa",
+  "routes": [
+    "        Route::get('/crm/purchase-plans', [PurchasingPageController::class, 'index'])->name('crm.purchase-plans');",
+    "        Route::get('/crm/purchase-plans/data', [PurchasingPageController::class, 'data'])->name('crm.purchase-plans.data');",
+    "        Route::get('/crm/purchase-plans/sites', [PurchasingPageController::class, 'sites'])->name('crm.purchase-plans.sites');",
+    "        Route::get('/crm/purchase-plans/export', [PurchasingPageController::class, 'export'])->name('crm.purchase-plans.export');"
+  ],
+  "preflight": {
+    "status": "PASS",
+    "environment": "testing",
+    "configured_database": "marketcrm_test",
+    "actual_database": "marketcrm_test",
+    "driver": "mysql",
+    "guard": "App\\Support\\Database\\TestDatabaseGuard",
+    "guard_completed_before_phpunit": true,
+    "autoload_paths": {
+      "App\\Http\\Controllers\\Web\\PurchasingPageController": "W:\\PhuocCho\\.runtime\\st002-checkout\\backend\\app\\Http\\Controllers\\Web\\PurchasingPageController.php",
+      "App\\Support\\Crm\\PurchasingAccess": "W:\\PhuocCho\\.runtime\\st002-checkout\\backend\\app\\Support\\Crm\\PurchasingAccess.php",
+      "App\\Support\\Crm\\PurchasingFilters": "W:\\PhuocCho\\.runtime\\st002-checkout\\backend\\app\\Support\\Crm\\PurchasingFilters.php",
+      "App\\Support\\Crm\\PurchasingReadModel": "W:\\PhuocCho\\.runtime\\st002-checkout\\backend\\app\\Support\\Crm\\PurchasingReadModel.php",
+      "App\\Support\\Crm\\PurchasingReceiptProof": "W:\\PhuocCho\\.runtime\\st002-checkout\\backend\\app\\Support\\Crm\\PurchasingReceiptProof.php",
+      "App\\Support\\Crm\\PurchasingCsv": "W:\\PhuocCho\\.runtime\\st002-checkout\\backend\\app\\Support\\Crm\\PurchasingCsv.php",
+      "Tests\\Feature\\Core\\Office\\PurchasingPageTest": "W:\\PhuocCho\\.runtime\\st002-checkout\\backend\\tests\\Feature\\Core\\Office\\PurchasingPageTest.php"
+    },
+    "writes": false
+  },
+  "private_test_env_matches_main_private_test_env": true,
+  "source_env_copied": false,
+  "browser_database_used_for_phpunit": false,
+  "source_database_accessed_by_this_verification": false,
+  "runs": {
+    "initial": {
+      "tests": 7,
+      "assertions": 178,
+      "errors": 1,
+      "failures": 0,
+      "skipped": 0,
+      "passed": 6,
+      "sha256": "547976873272805fecbd78b93795b84ead63dc5c7ece107162957bdf70c219a1",
+      "targets": [
+        "test_unified_rows_count_actual_receipts_once_and_summaries_cover_the_filtered_scope",
+        "test_search_is_literal_scoped_and_never_searches_hidden_supplier_or_receipt_fields",
+        "test_admission_intersects_office_and_domain_reads_and_planning_only_keeps_the_plan_projection",
+        "test_unproven_receipt_degrades_quantities_and_actual_kpis_instead_of_inventing_zero",
+        "test_rows_line_quantities_and_summaries_use_one_snapshot_during_an_actual_receipt",
+        "test_current_grant_revocation_during_snapshot_prevents_supplier_data_from_escaping",
+        "test_csv_matches_the_visible_page_and_filtered_summary_is_safe_readonly_and_rejects_stale_sources"
+      ],
+      "note": "Six cases passed; one fixture-only error from invalid percent character in native plan code. Before final compact-label-only change; preserved failed initial run.",
+      "artifact": "st002-purchasing-initial.xml"
+    },
+    "corrected_search": {
+      "tests": 1,
+      "assertions": 32,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "passed": 1,
+      "sha256": "24de4a6b59f7ec24defc4e7d99f3df58644651ec9d019c6d235043bd67de5277",
+      "targets": [
+        "test_search_is_literal_scoped_and_never_searches_hidden_supplier_or_receipt_fields"
+      ],
+      "note": "Only corrected failing fixture target rerun; seven distinct cases passed across these two runs, before final compact-label-only change.",
+      "artifact": "st002-purchasing-search.xml"
+    },
+    "clean_csv": {
+      "tests": 1,
+      "assertions": 19,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "passed": 1,
+      "sha256": "eca3d78e9ae9f678cedd975143f47763f96fa41f1d60513b84c6022e52a88214",
+      "targets": [
+        "test_csv_matches_the_visible_page_and_filtered_summary_is_safe_readonly_and_rejects_stale_sources"
+      ],
+      "note": "One broad actual CSV case against final frozen compact-label version in isolated baseline checkout; no expanded suite run.",
+      "artifact": "st002-clean-csv.xml"
+    }
+  },
+  "commands": {
+    "workdir_main": "W:\\PhuocCho\\backend",
+    "workdir_clean": "W:\\PhuocCho\\.runtime\\st002-checkout\\backend",
+    "initial": "rtk W:\\PhuocCho\\.runtime\\php84\\php.exe vendor/bin/phpunit tests/Feature/Core/Office/PurchasingPageTest.php --log-junit storage/logs/st002-purchasing-initial.xml",
+    "corrected_search": "rtk W:\\PhuocCho\\.runtime\\php84\\php.exe vendor/bin/phpunit tests/Feature/Core/Office/PurchasingPageTest.php --filter test_search_is_literal_scoped_and_never_searches_hidden_supplier_or_receipt_fields --log-junit storage/logs/st002-purchasing-search.xml",
+    "clean_csv": "rtk W:\\PhuocCho\\.runtime\\php84\\php.exe vendor/bin/phpunit tests/Feature/Core/Office/PurchasingPageTest.php --filter test_csv_matches_the_visible_page_and_filtered_summary_is_safe_readonly_and_rejects_stale_sources --log-junit storage/logs/st002-clean-csv.xml"
+  },
+  "static_checks": {
+    "test_php_lint": {
+      "status": "PASS",
+      "scope": [
+        "tests/Feature/Core/Office/PurchasingPageTest.php"
+      ],
+      "evidence": "tool transcript; no standalone log"
+    },
+    "test_pint": {
+      "status": "PASS",
+      "scope": [
+        "tests/Feature/Core/Office/PurchasingPageTest.php"
+      ],
+      "command": "rtk W:\\PhuocCho\\.runtime\\php84\\php.exe vendor/bin/pint --test tests/Feature/Core/Office/PurchasingPageTest.php",
+      "evidence": "tool transcript; no standalone log"
+    },
+    "backend_phpstan": {
+      "status": "PASS_BEFORE_FINAL_LABEL_ONLY_DELTA",
+      "level": 7,
+      "errors": 0,
+      "scope": [
+        "app/Http/Controllers/Web/PurchasingPageController.php",
+        "app/Support/Crm/PurchasingAccess.php",
+        "app/Support/Crm/PurchasingFilters.php",
+        "app/Support/Crm/PurchasingReadModel.php",
+        "app/Support/Crm/PurchasingReceiptProof.php",
+        "app/Support/Crm/PurchasingCsv.php"
+      ],
+      "runner": "warehouse agent",
+      "command": "rtk proxy php .runtime/st002-scoped-phpstan.php",
+      "environment": "Owner wrapper uses isolated browser environment, not source environment; this is static analysis, not the PHPUnit database target.",
+      "evidence": "W:\\PhuocCho\\.runtime\\st002-backend-final-hashes.json"
+    },
+    "backend_pint_lint": {
+      "status": "PASS",
+      "scope": [
+        "app/Http/Controllers/Web/PurchasingPageController.php",
+        "app/Support/Crm/PurchasingAccess.php",
+        "app/Support/Crm/PurchasingFilters.php",
+        "app/Support/Crm/PurchasingReadModel.php",
+        "app/Support/Crm/PurchasingReceiptProof.php",
+        "app/Support/Crm/PurchasingCsv.php"
+      ],
+      "runner": "warehouse agent",
+      "note": "Six-file scoped checks earlier; only changed final file PurchasingReadModel checked again after label-only delta.",
+      "final_commands": [
+        "rtk proxy php -l backend/app/Support/Crm/PurchasingReadModel.php",
+        "rtk proxy php backend/vendor/bin/pint --test backend/app/Support/Crm/PurchasingReadModel.php"
+      ],
+      "evidence": "W:\\PhuocCho\\.runtime\\st002-backend-final-hashes.json"
+    },
+    "final_human_quantity_labels": {
+      "status": "PASS",
+      "runner": "warehouse agent",
+      "cases": {
+        "4.000": "4",
+        "4.125": "4,125",
+        "4.100": "4,1",
+        "120.000": "120",
+        "0.000": "0"
+      },
+      "evidence": "W:\\PhuocCho\\.runtime\\st002-backend-final-hashes.json"
+    }
+  },
+  "frontend": {
+    "baseline": "76e22c9a87e2162b6b686bb1466b193360997881",
+    "files": {
+      "resources/js/Pages/Crm/Dashboard.vue": "4594da043a4f714f50db5f9316134f4f552e47e4474f8ebee65ede18ef6c1d32",
+      "resources/js/Layouts/StitchLayout.vue": "7aae12f6a10514d4a9054cd7992ab64ca81c81d4002f947d02a37a4bb6b00320",
+      "resources/js/Pages/Crm/PurchasePlans.vue": "78eb6c7b6cb5197522b4ba37e99cc557de65ca130e2fa8dbc915432d353f2379",
+      "resources/js/crm/purchasing.ts": "c2c1d78199945a58b2197e81e43b242f1c6b75e6ce13957261252303c0e5718a",
+      "resources/css/stitch-purchasing.css": "0eed350044054f187b22c70b5a5a3f5d575551e02b5e5f504e62023c80e4c072"
+    },
+    "source_match": true,
+    "copied_frontend_only": true,
+    "builds": [
+      {
+        "stage": "before badge fallback",
+        "exit_code": 0,
+        "log": "W:\\PhuocCho\\.runtime\\st002-clean-frontend-build-before-badge-20261207.log",
+        "files": {
+          "resources/js/Pages/Crm/Dashboard.vue": "4594da043a4f714f50db5f9316134f4f552e47e4474f8ebee65ede18ef6c1d32",
+          "resources/js/Layouts/StitchLayout.vue": "2f34fd3f3a2519842361dd94269be4d3161a6a14dcefd92479c5493adba55332",
+          "resources/js/Pages/Crm/PurchasePlans.vue": "e34154b7631fdaf433b1417616fe69d234aa908e17f4f4473e69025141560df2",
+          "resources/js/crm/purchasing.ts": "c2c1d78199945a58b2197e81e43b242f1c6b75e6ce13957261252303c0e5718a",
+          "resources/css/stitch-purchasing.css": "c51e08b57316152f1e9bbae0a63b6fb05f7c837492eddfd718257305391565f6"
+        }
+      },
+      {
+        "stage": "final with current badge fallback",
+        "exit_code": 0,
+        "log": "W:\\PhuocCho\\.runtime\\st002-clean-frontend-build-20261207.log",
+        "files": {
+          "resources/js/Pages/Crm/Dashboard.vue": "4594da043a4f714f50db5f9316134f4f552e47e4474f8ebee65ede18ef6c1d32",
+          "resources/js/Layouts/StitchLayout.vue": "7aae12f6a10514d4a9054cd7992ab64ca81c81d4002f947d02a37a4bb6b00320",
+          "resources/js/Pages/Crm/PurchasePlans.vue": "e34154b7631fdaf433b1417616fe69d234aa908e17f4f4473e69025141560df2",
+          "resources/js/crm/purchasing.ts": "c2c1d78199945a58b2197e81e43b242f1c6b75e6ce13957261252303c0e5718a",
+          "resources/css/stitch-purchasing.css": "c51e08b57316152f1e9bbae0a63b6fb05f7c837492eddfd718257305391565f6"
+        }
+      },
+      {
+        "stage": "final row-height and colgroup refinement",
+        "exit_code": 0,
+        "log": "W:\\PhuocCho\\.runtime\\st002-clean-frontend-layout-build-20261207.log",
+        "files": {
+          "resources/js/Pages/Crm/Dashboard.vue": "4594da043a4f714f50db5f9316134f4f552e47e4474f8ebee65ede18ef6c1d32",
+          "resources/js/Layouts/StitchLayout.vue": "7aae12f6a10514d4a9054cd7992ab64ca81c81d4002f947d02a37a4bb6b00320",
+          "resources/js/Pages/Crm/PurchasePlans.vue": "78eb6c7b6cb5197522b4ba37e99cc557de65ca130e2fa8dbc915432d353f2379",
+          "resources/js/crm/purchasing.ts": "c2c1d78199945a58b2197e81e43b242f1c6b75e6ce13957261252303c0e5718a",
+          "resources/css/stitch-purchasing.css": "ad4d0bccd22ebab6188fd6d33bd2e47c97214cd6190d6993b81eee59c4de3a69"
+        }
+      },
+      {
+        "stage": "final last-row subpixel CSS only",
+        "command": "npm run build",
+        "exit_code": 0,
+        "log": "W:\\PhuocCho\\.runtime\\st002-final-css-build-20261207.log",
+        "typecheck_reused_from": "W:\\PhuocCho\\.runtime\\st002-clean-frontend-layout-build-20261207.log",
+        "typecheck_files_unchanged": true,
+        "files": {
+          "resources/js/Pages/Crm/Dashboard.vue": "4594da043a4f714f50db5f9316134f4f552e47e4474f8ebee65ede18ef6c1d32",
+          "resources/js/Layouts/StitchLayout.vue": "7aae12f6a10514d4a9054cd7992ab64ca81c81d4002f947d02a37a4bb6b00320",
+          "resources/js/Pages/Crm/PurchasePlans.vue": "78eb6c7b6cb5197522b4ba37e99cc557de65ca130e2fa8dbc915432d353f2379",
+          "resources/js/crm/purchasing.ts": "c2c1d78199945a58b2197e81e43b242f1c6b75e6ce13957261252303c0e5718a",
+          "resources/css/stitch-purchasing.css": "0eed350044054f187b22c70b5a5a3f5d575551e02b5e5f504e62023c80e4c072"
+        }
+      }
+    ],
+    "qa_artifacts": {
+      "stage": "final last-row subpixel CSS only",
+      "files_copied": 103,
+      "manifest_sha256": "6f1d4df2b01dae0552757de1a989965aa7eb835d767b9202f5f61a1dea8414e4",
+      "all_asset_hash_match": true,
+      "public_hot_existed": true,
+      "public_hot_preserved": true,
+      "deleted_files": false
+    },
+    "qa_artifact_history": [
+      {
+        "files_copied": 103,
+        "manifest_sha256": "e3a4d89ab1ea940db0a27ae0553f0108d194b9008d0215b43644502a8d40d4fc",
+        "all_asset_hash_match": true,
+        "public_hot_existed": true,
+        "public_hot_preserved": true,
+        "deleted_files": false
+      },
+      {
+        "stage": "row-height and colgroup refinement",
+        "files_copied": 103,
+        "manifest_sha256": "4f123367dc88e1f76b818f5b6d166d3495aa3c80684da87068fff0844fcdb16e",
+        "all_asset_hash_match": true,
+        "public_hot_existed": true,
+        "public_hot_preserved": true,
+        "deleted_files": false
+      }
+    ],
+    "badge_source_contract": {
+      "explicit_prop_including_null_or_zero_wins": true,
+      "fallback_url": "/api/office/v1/lot-costs?status=PENDING&page=1&per_page=1",
+      "response_field": "pagination.total",
+      "failure_state": "unknown/null without toast",
+      "browser_qa_performed_by_this_agent": false
+    },
+    "route_patch_applied_at_frontend_build": false
+  },
+  "clean_routes_final_verified": true,
+  "presentation_and_local_controls_light_complete": true,
+  "full_workflows_and_light_dark_pair_complete": false,
+  "completed_pairs": 0,
+  "source_database_changed": false,
+  "sql_backup_required": false,
+  "browser_csv": [
+    {
+      "role": "full",
+      "bytes": 1538,
+      "sha256": "de04db1ad925ce5af55eceb7153f6027432292335c386257ce8234fad44c0266",
+      "utf8_bom": true,
+      "rows": 22,
+      "supplier_visible": true,
+      "delivery_visible": true,
+      "compact_shortage_label": true
+    },
+    {
+      "role": "plan_reader",
+      "bytes": 1664,
+      "sha256": "2d1718761bd8ae7a98e830a8b0b227661f2b1c1cf3d740c8589c04e7915e5f12",
+      "utf8_bom": true,
+      "rows": 22,
+      "supplier_visible": false,
+      "delivery_visible": false,
+      "compact_shortage_label": true
+    }
+  ],
+  "browser": {
+    "reference_node": "node_15445459965038870615",
+    "desktop_viewport": [
+      1280,
+      1024
+    ],
+    "mobile_viewport": [
+      390,
+      844
+    ],
+    "matching_rects_xywh": {
+      "main": [
+        256,
+        64,
+        1024,
+        960
+      ],
+      "heading": [
+        280,
+        88,
+        976,
+        70
+      ],
+      "kpis": [
+        280,
+        174,
+        976,
+        125.33333587646484
+      ],
+      "list": [
+        280,
+        315.3333435058594,
+        976,
+        494
+      ],
+      "filters": [
+        296.66668701171875,
+        332,
+        942.6666870117188,
+        40
+      ],
+      "table_wrap": [
+        296.66668701171875,
+        384,
+        942.6666870117188,
+        356
+      ],
+      "footer": [
+        296.66668701171875,
+        752,
+        942.6666870117188,
+        40.66666793823242
+      ]
+    },
+    "fixture_database": "marketcrm_browser_test",
+    "real_domain_fixture": {
+      "unified_rows": 5,
+      "drafts": 1,
+      "waiting": 1,
+      "waiting_qty": "120.000",
+      "confirmed": 2,
+      "office_direct": 1,
+      "office_plan": 1,
+      "field": 0,
+      "shortage_open": 1,
+      "shortage_qty": "4.000"
+    },
+    "real_cases": [
+      "pagination_4_then_1",
+      "shortage_filter",
+      "delivery_search",
+      "empty_search",
+      "keyboard_site_choose_focus",
+      "real_csv_full_and_reader",
+      "plan_only_login_and_privacy",
+      "hidden_supplier_and_delivery_search_no_membership_leak",
+      "mobile_menu_focus_inert_and_table_scroll",
+      "reduced_motion",
+      "dashboard_seven_rect_regression",
+      "dashboard_to_purchasing_link",
+      "dashboard_badge_prop_priority_no_office_counter_request"
+    ],
+    "controlled_fault_cases": [
+      "export409_single_banner_focus",
+      "data500_retry_focus",
+      "pending_export_search_abort"
+    ],
+    "fault_interceptions_removed": true,
+    "emulation_and_viewport_reset": true,
+    "manager_qa_session_restored": true,
+    "table_keyboard_scroll_delta": 40,
+    "not_individually_verified": [
+      "export401",
+      "export419",
+      "offline_variant",
+      "export_abort_on_unmount",
+      "all_permission_combinations"
+    ]
+  }
+}

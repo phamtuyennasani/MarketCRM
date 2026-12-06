@@ -29,7 +29,7 @@ Mỗi dòng checklist đại diện cho **một cặp Sáng + Tối**. Các form
 
 **Đã xác nhận đạt: 0/89 cặp, tương ứng 0/178 frame. Còn 89/89 cặp cần đối chiếu và hoàn thiện.**
 
-Hiện chưa có frame nào được chốt đủ tiêu chí 100%. ST-001 bản Sáng đã có bản Vue và backend riêng, đối chiếu khung/typography bằng thông số đo trực tiếp trong Stitch; phần còn chờ được ghi bên dưới. Các màn WIP khác vẫn chưa được chốt. Không tick hoàn tất chỉ dựa trên phần code đã tạo.
+Hiện chưa chốt màn toàn phạm vi100%. ST-001 và ST-002 đã chốt phần trình bày/control nội trang bản Sáng bằng đối chiếu trực tiếp Stitch và backend; bản Tối cùng các workflow màn đích vẫn theo dõi riêng bên dưới. Các màn WIP khác chưa được chốt. Không tick hoàn tất chỉ dựa trên phần code đã tạo.
 
 ### Triển khai bản Sáng trước — ST-001
 
@@ -43,7 +43,17 @@ Theo yêu cầu mới nhất, thực hiện **từng màn một**, bản Sáng t
 - [ ] Chốt ST-001 toàn phạm vi100%: nối và kiểm các màn đích khi đến lượt triển khai; bổ sung bản Tối và đủ bằng chứng trước khi tick cặp.
 - [ ] Triển khai và đối chiếu bản Tối sau đợt bản Sáng.
 
-**ST-001 vẫn `[ ]`; tiến độ nghiệm thu vẫn 0/89 cặp.** Đã chốt phạm vi trình bày/control nội trang bản Sáng; màn tiếp theo theo thứ tự là ST-002 Sáng. Chưa triển khai ST-002 trong commit này.
+**ST-001 vẫn `[ ]`; tiến độ nghiệm thu vẫn 0/89 cặp.** Đã chốt phạm vi trình bày/control nội trang bản Sáng; phần phụ thuộc và bản Tối chưa được coi hoàn thành.
+
+### ST-002 bản Sáng — Kế hoạch & Danh sách phiếu nhập
+
+- [x] Đọc đúng frame `node_15445459965038870615`, ghi [thông số thiết kế](docs/design/stitch-ST-002-light.md); giữ bốn KPI và một bảng chung, không dùng bố cục Warehouse WIP.
+- [x] Kết nối snapshot Laravel theo quyền, phân biệt kế hoạch và phiếu thực nhận, không đếm trùng kế hoạch tổng hợp của nhập trực tiếp; tìm kiếm/lọc/phân trang/CSV có fingerprint.
+- [x] QA bản Sáng1280×1024 khớp các vùng đo của Stitch, mobile390×844/bàn phím/reduced motion, lỗi/retry/hủy CSV, tài khoản chỉ đọc và CSV che dữ liệu; kiểm hồi quy shell Dashboard. Xem [bằng chứng ST-002](docs/evidence/ST-002-light-20261207.md).
+- [ ] Nối và kiểm workflow ST-009/ST-010/ST-011 khi đến lượt; các nút đích hiện báo đang hoàn thiện.
+- [ ] Triển khai/đối chiếu bản Tối và chốt đủ toàn phạm vi trước tick cặp ST-002.
+
+**ST-002 vẫn `[ ]`; tổng vẫn0/89 cặp.** Đã chốt trình bày/control tại trang bản Sáng; màn kế tiếp là ST-003 Sáng.
 
 Các mốc chức năng đã có bằng chứng từ trước vẫn được giữ, nhưng không tự chuyển thành tick nghiệm thu giao diện 100%:
 

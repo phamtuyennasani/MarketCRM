@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Feature\Core\Office\PurchasingPageTest" file="W:\PhuocCho\.runtime\st002-checkout\backend\tests\Feature\Core\Office\PurchasingPageTest.php" tests="1" assertions="19" errors="0" failures="0" skipped="0" time="282.805063">
+    <testcase name="test_csv_matches_the_visible_page_and_filtered_summary_is_safe_readonly_and_rejects_stale_sources" file="W:\PhuocCho\.runtime\st002-checkout\backend\tests\Feature\Core\Office\PurchasingPageTest.php" line="247" class="Tests\Feature\Core\Office\PurchasingPageTest" classname="Tests.Feature.Core.Office.PurchasingPageTest" assertions="19" time="282.805063"/>
+  </testsuite>
+</testsuites>

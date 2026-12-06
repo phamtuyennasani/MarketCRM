@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Feature\Core\Office\PurchasingPageTest" file="W:\PhuocCho\backend\tests\Feature\Core\Office\PurchasingPageTest.php" tests="1" assertions="32" errors="0" failures="0" skipped="0" time="277.106210">
+    <testcase name="test_search_is_literal_scoped_and_never_searches_hidden_supplier_or_receipt_fields" file="W:\PhuocCho\backend\tests\Feature\Core\Office\PurchasingPageTest.php" line="88" class="Tests\Feature\Core\Office\PurchasingPageTest" classname="Tests.Feature.Core.Office.PurchasingPageTest" assertions="32" time="277.106210"/>
+  </testsuite>
+</testsuites>

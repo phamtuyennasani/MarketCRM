@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Feature\Core\Office\PurchasingPageTest" file="W:\PhuocCho\backend\tests\Feature\Core\Office\PurchasingPageTest.php" tests="7" assertions="178" errors="1" failures="0" skipped="0" time="301.609204">
+    <testcase name="test_unified_rows_count_actual_receipts_once_and_summaries_cover_the_filtered_scope" file="W:\PhuocCho\backend\tests\Feature\Core\Office\PurchasingPageTest.php" line="33" class="Tests\Feature\Core\Office\PurchasingPageTest" classname="Tests.Feature.Core.Office.PurchasingPageTest" assertions="55" time="273.408115"/>
+    <testcase name="test_search_is_literal_scoped_and_never_searches_hidden_supplier_or_receipt_fields" file="W:\PhuocCho\backend\tests\Feature\Core\Office\PurchasingPageTest.php" line="88" class="Tests\Feature\Core\Office\PurchasingPageTest" classname="Tests.Feature.Core.Office.PurchasingPageTest" assertions="0" time="6.941733">
+      <error type="Illuminate\Validation\ValidationException">Tests\Feature\Core\Office\PurchasingPageTest::test_search_is_literal_scoped_and_never_searches_hidden_supplier_or_receipt_fields&#13;
+Illuminate\Validation\ValidationException: The code field format is invalid.
+&#13;
+W:\PhuocCho\backend\vendor\laravel\framework\src\Illuminate\Validation\Validator.php:625
+W:\PhuocCho\backend\app\Modules\Purchasing\Data\PurchasePlanData.php:30
+W:\PhuocCho\backend\app\Modules\Purchasing\PurchasePlanCommands.php:35
+W:\PhuocCho\backend\tests\Feature\Core\Office\PurchasingPageTest.php:303
+W:\PhuocCho\backend\tests\Feature\Core\Office\PurchasingPageTest.php:91</error>
+    </testcase>
+    <testcase name="test_admission_intersects_office_and_domain_reads_and_planning_only_keeps_the_plan_projection" file="W:\PhuocCho\backend\tests\Feature\Core\Office\PurchasingPageTest.php" line="126" class="Tests\Feature\Core\Office\PurchasingPageTest" classname="Tests.Feature.Core.Office.PurchasingPageTest" assertions="64" time="6.551491"/>
+    <testcase name="test_unproven_receipt_degrades_quantities_and_actual_kpis_instead_of_inventing_zero" file="W:\PhuocCho\backend\tests\Feature\Core\Office\PurchasingPageTest.php" line="166" class="Tests\Feature\Core\Office\PurchasingPageTest" classname="Tests.Feature.Core.Office.PurchasingPageTest" assertions="20" time="3.453270"/>
+    <testcase name="test_rows_line_quantities_and_summaries_use_one_snapshot_during_an_actual_receipt" file="W:\PhuocCho\backend\tests\Feature\Core\Office\PurchasingPageTest.php" line="197" class="Tests\Feature\Core\Office\PurchasingPageTest" classname="Tests.Feature.Core.Office.PurchasingPageTest" assertions="15" time="3.584964"/>
+    <testcase name="test_current_grant_revocation_during_snapshot_prevents_supplier_data_from_escaping" file="W:\PhuocCho\backend\tests\Feature\Core\Office\PurchasingPageTest.php" line="226" class="Tests\Feature\Core\Office\PurchasingPageTest" classname="Tests.Feature.Core.Office.PurchasingPageTest" assertions="6" time="3.387506"/>
+    <testcase name="test_csv_matches_the_visible_page_and_filtered_summary_is_safe_readonly_and_rejects_stale_sources" file="W:\PhuocCho\backend\tests\Feature\Core\Office\PurchasingPageTest.php" line="247" class="Tests\Feature\Core\Office\PurchasingPageTest" classname="Tests.Feature.Core.Office.PurchasingPageTest" assertions="18" time="4.282124"/>
+  </testsuite>
+</testsuites>

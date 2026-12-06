@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Http\Controllers\Web\AuthController;
 use App\Http\Controllers\Web\CrmPageController;
 use App\Http\Controllers\Web\DashboardPageController;
+use App\Http\Controllers\Web\PurchasingPageController;
 use App\Http\Controllers\Web\InventoryPageController;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Support\Crm\Screens;
@@ -27,6 +28,10 @@ Route::middleware(HandleInertiaRequests::class)->group(function (): void {
         Route::get('/crm/dashboard/sites', [DashboardPageController::class, 'sites'])->name('crm.dashboard.sites');
         Route::get('/crm/dashboard/periods', [DashboardPageController::class, 'periods'])->name('crm.dashboard.periods');
         Route::get('/crm/dashboard/export', [DashboardPageController::class, 'export'])->name('crm.dashboard.export');
+        Route::get('/crm/purchase-plans', [PurchasingPageController::class, 'index'])->name('crm.purchase-plans');
+        Route::get('/crm/purchase-plans/data', [PurchasingPageController::class, 'data'])->name('crm.purchase-plans.data');
+        Route::get('/crm/purchase-plans/sites', [PurchasingPageController::class, 'sites'])->name('crm.purchase-plans.sites');
+        Route::get('/crm/purchase-plans/export', [PurchasingPageController::class, 'export'])->name('crm.purchase-plans.export');
         Route::get('/crm/inventory', [InventoryPageController::class, 'index'])->name('crm.inventory');
         Route::get('/crm/inventory/data', [InventoryPageController::class, 'data'])->name('crm.inventory.data');
         Route::get('/crm/inventory/sites', [InventoryPageController::class, 'sites'])->name('crm.inventory.sites');

@@ -1,5 +1,15 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## UI-STITCH03A — ST-002 Kế hoạch & Danh sách phiếu nhập Sáng — 07/12/2026
+
+Đã chốt trình bày và control tại trang theo [frame Stitch đo trực tiếp](design/stitch-ST-002-light.md): bốn KPI, bảng chung bốn dòng/trang, tìm/lọc sạp/trạng thái và CSV. Tách `StitchLayout` dùng chung với Dashboard, giữ bảy rect Dashboard và nối link ST-002; quyền menu/logo không ép người chỉ đọc kế hoạch vào Dashboard403. Badge lô giá dùng counter Office hiện tại khi không có prop, luôn ưu tiên số cutoff Dashboard.
+
+Adapter Laravel chỉ đọc phân biệt plan, receipt theo kế hoạch và Admin direct dựa claim command/chứng cứ ledger; không nhân đôi kế hoạch tổng hợp. KPI tổng theo toàn bộ kết quả lọc, thông tin NCC/receipt và tìm kiếm được gate theo quyền; unknown giữ lịch sử/null thay vì0. CSV cùng snapshot/masking, stale409 và chống công thức. Không thêm schema/writer/field-only workflow.
+
+Browser đạt hình thức1280×1024 (cả khung bảng/footer), mobile390×844, phím/focus/reduced motion, tìm/phân trang/shortage, CSV thật và lỗi/hủy export; tài khoản chỉ có plan.view không thấy Dashboard/NCC/mã giao/KPI receipt, CSV cũng che đúng. Bảy ca backend đã đạt qua hai lượt (lượt đầu6/178, một fixture sai mã; sửa riêng target1/32), kiểm CSV biệt lập1/19, frontend typecheck/build và static checks đạt theo [bằng chứng đầy đủ](evidence/ST-002-light-20261207.md).
+
+Màn đích ST-009/ST-010/ST-011 và bản Tối còn chờ; ST-002 toàn phạm vi chưa tick, tổng0/89 cặp. Tiếp theo ST-003 Sáng. Giữ nguyên WIP cũ ngoài commit và các gate B/RW/Flutter/UI-CRM; chỉ dữ liệu test/browser thay đổi, database ứng dụng nguồn không đổi, không backup/dọn SQL.
+
 ## UI-STITCH02C — chi tiết và thao tác Dashboard Sáng — 07/12/2026
 
 Bổ sung bốn cảnh báo theo cùng snapshot: mã lô quá hạn, sạp/sản phẩm/chênh lệch kiểm kê, sạp giữ HOLD và nghĩa vụ hoàn còn phải chi. Tên khách cần `customers.view`; quyền giá khớp Office API. Phân loại RETURN/VOID/sửa phiếu thu đúng caption, không đổi hoặc bỏ khoản hoàn. CSV có cùng preview và trạng thái chờ duyệt; dữ liệu mới nằm trong fingerprint.
