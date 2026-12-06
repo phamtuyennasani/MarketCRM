@@ -7,6 +7,7 @@ use App\Http\Controllers\Web\CrmPageController;
 use App\Http\Controllers\Web\DashboardPageController;
 use App\Http\Controllers\Web\BusinessPeriodsController;
 use App\Http\Controllers\Web\LotPricingPageController;
+use App\Http\Controllers\Web\ProductCatalogController;
 use App\Http\Controllers\Web\PurchasingPageController;
 use App\Http\Controllers\Web\InventoryPageController;
 use App\Http\Middleware\HandleInertiaRequests;
@@ -41,6 +42,9 @@ Route::middleware(HandleInertiaRequests::class)->group(function (): void {
         Route::get('/crm/lot-costs/export', [LotPricingPageController::class, 'export'])->name('crm.lot-costs.export');
         Route::get('/crm/business-periods', [BusinessPeriodsController::class, 'show'])->name('crm.business-periods');
         Route::get('/crm/business-periods/data', [BusinessPeriodsController::class, 'data'])->name('crm.business-periods.data');
+        Route::get('/crm/products', [ProductCatalogController::class, 'show'])->name('crm.products');
+        Route::get('/crm/products/data', [ProductCatalogController::class, 'data'])->name('crm.products.data');
+        Route::get('/crm/products/export', [ProductCatalogController::class, 'export'])->name('crm.products.export');
         Route::get('/crm/inventory', [InventoryPageController::class, 'index'])->name('crm.inventory');
         Route::get('/crm/inventory/data', [InventoryPageController::class, 'data'])->name('crm.inventory.data');
         Route::get('/crm/inventory/sites', [InventoryPageController::class, 'sites'])->name('crm.inventory.sites');

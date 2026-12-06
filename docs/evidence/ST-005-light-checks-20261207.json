@@ -1,0 +1,402 @@
+{
+  "baseline_commit": "32192e3ced0684158955e6fbacae5e15017b6424",
+  "revision": "The commit containing this artifact",
+  "status": "PASS for documented light-page scope; no complete light/dark or pixel-diff certification",
+  "source_sha256": {
+    "backend/app/Http/Controllers/Web/ProductCatalogController.php": "ee10573d23c3b7593355de0eefa8ceb609c824f6f07cc7ee5e4f780e5843aa7c",
+    "backend/app/Support/Crm/ProductCatalogCsv.php": "b70b5e72fca4152df7c363296041d3a8feb8bc6ceded4dafe13b2436032d7c78",
+    "backend/app/Support/Crm/ProductCatalogAccess.php": "906223492e1c0479a56c4df5e3311fa54c9b42f2197e07704d1a0afd2561b1b3",
+    "backend/app/Support/Crm/ProductCatalogFilters.php": "abd38001614c2ab544eebfb2f315ac7abdc520a2d09ca28bcde5ddebe6f93f68",
+    "backend/app/Support/Crm/ProductCatalogReadModel.php": "9982de17c7040f0525d871dce362e783bb88ffd796997b1e6f225e86f30d70bc",
+    "backend/app/Support/Crm/ProductCatalogSourceProof.php": "57591e881d6239f7e654acf681bd0f932df81a8f9818fbf819d6041d99e2481b",
+    "backend/tests/Feature/Core/Office/ProductCatalogPageTest.php": "fc2e012bdbefc3ad5f74eedf52e5d97b5e9180146eb6bcbf6009b50fbb6c6b01",
+    "backend/resources/js/Pages/Crm/ProductCatalog.vue": "e96f7b4a2be38ebe0efd0f4a39966eba1b431024e58422529cee4af312e459ab",
+    "backend/resources/js/crm/product-catalog.ts": "2df2c43c46db4f60f1f4633078ff4ffc588f2b6009a95bb9f0abff5e2fb9c399",
+    "backend/resources/css/stitch-product-catalog.css": "81c96c947a3aa08c16cab2d1eb012ef108ccf42b5da7b77d25f56890b7c3b193"
+  },
+  "source_git_lf_sha256": {
+    "backend/app/Http/Controllers/Web/ProductCatalogController.php": "ee10573d23c3b7593355de0eefa8ceb609c824f6f07cc7ee5e4f780e5843aa7c",
+    "backend/app/Support/Crm/ProductCatalogCsv.php": "b70b5e72fca4152df7c363296041d3a8feb8bc6ceded4dafe13b2436032d7c78",
+    "backend/app/Support/Crm/ProductCatalogAccess.php": "906223492e1c0479a56c4df5e3311fa54c9b42f2197e07704d1a0afd2561b1b3",
+    "backend/app/Support/Crm/ProductCatalogFilters.php": "abd38001614c2ab544eebfb2f315ac7abdc520a2d09ca28bcde5ddebe6f93f68",
+    "backend/app/Support/Crm/ProductCatalogReadModel.php": "9982de17c7040f0525d871dce362e783bb88ffd796997b1e6f225e86f30d70bc",
+    "backend/app/Support/Crm/ProductCatalogSourceProof.php": "57591e881d6239f7e654acf681bd0f932df81a8f9818fbf819d6041d99e2481b",
+    "backend/tests/Feature/Core/Office/ProductCatalogPageTest.php": "fc2e012bdbefc3ad5f74eedf52e5d97b5e9180146eb6bcbf6009b50fbb6c6b01",
+    "backend/resources/js/Pages/Crm/ProductCatalog.vue": "e96f7b4a2be38ebe0efd0f4a39966eba1b431024e58422529cee4af312e459ab",
+    "backend/resources/js/crm/product-catalog.ts": "2df2c43c46db4f60f1f4633078ff4ffc588f2b6009a95bb9f0abff5e2fb9c399",
+    "backend/resources/css/stitch-product-catalog.css": "81c96c947a3aa08c16cab2d1eb012ef108ccf42b5da7b77d25f56890b7c3b193"
+  },
+  "scoped_web_sha256": "7bb58819582eb7ac9f285310edb4dae0c74cc8df05bd53a0acdd118e6adaa009",
+  "checks": {
+    "phpunit_cases": 6,
+    "assertions": 148,
+    "all_passed_initial_run": true,
+    "test_cases": [
+      {
+        "case": "Tests\\Feature\\Core\\Office\\ProductCatalogPageTest::test_shared_catalog_admits_global_manager_without_sites_and_scoped_reader_without_quantity_rights",
+        "assertions": 48
+      },
+      {
+        "case": "Tests\\Feature\\Core\\Office\\ProductCatalogPageTest::test_native_quantities_exclude_opening_adjustments_and_returns_from_receipts_and_apply_void_before_returns_to_sales",
+        "assertions": 20
+      },
+      {
+        "case": "Tests\\Feature\\Core\\Office\\ProductCatalogPageTest::test_literal_search_active_filter_and_four_row_pagination_do_not_change_whole_catalog_kpis",
+        "assertions": 30
+      },
+      {
+        "case": "Tests\\Feature\\Core\\Office\\ProductCatalogPageTest::test_catalog_rows_totals_and_fingerprint_share_one_snapshot_during_native_receipt_posting",
+        "assertions": 8
+      },
+      {
+        "case": "Tests\\Feature\\Core\\Office\\ProductCatalogPageTest::test_source_reads_recheck_current_quantity_grants_assignments_and_active_identity_before_emission",
+        "assertions": 9
+      },
+      {
+        "case": "Tests\\Feature\\Core\\Office\\ProductCatalogPageTest::test_csv_exports_all_filtered_products_with_safe_cells_masks_and_a_current_source_fingerprint_without_writes",
+        "assertions": 33
+      }
+    ],
+    "junit_path": ".runtime/st005-checkout/backend/storage/logs/st005-product-catalog-initial.xml",
+    "junit_sha256": "ff2955f505cf35b7220acf331b1eae21e2f07ba1986aa894f6158069d03c0ac2",
+    "rtk_summary_sha256": "c6fff7fa11eceabb0186fd3827797feb14a6d4c5209d018ea5ec80837c47e854",
+    "backend_validation_sha256": "7bed27f5c1e013201766d2b7991e0e37f15c74175fc2595045d880ec6de61502",
+    "php_static": "Scoped lint/Pint and final PHPStan level7 for all six app files PASS",
+    "frontend_typecheck_build": "PASS: three checked frontend files over isolated baseline",
+    "database_guard": "PHPUnit TestDatabaseGuard before migrations; explicit cold preflight also completed PASS. Cold preflight was launched before runner but its terminal result was collected after runner launch; see original backend artifact.",
+    "test_database": "marketcrm_test",
+    "browser_database": "marketcrm_browser_test"
+  },
+  "geometry": {
+    "method": "Read-only DOM rectangles and screenshot, equivalent display-only DTO with nonexistent product UUIDs; no product writes from the UI",
+    "viewport": {
+      "width": 1280,
+      "height": 1024,
+      "device_scale_factor": 1.5
+    },
+    "regions": {
+      "sidebar": [
+        0,
+        0,
+        256,
+        1024
+      ],
+      "header": [
+        256,
+        0,
+        1024,
+        64
+      ],
+      "main": [
+        256,
+        64,
+        1024,
+        960
+      ],
+      "heading": [
+        280,
+        88,
+        976,
+        70
+      ],
+      "h1": [
+        280,
+        88,
+        672,
+        30
+      ],
+      "add_button": [
+        1104.479248046875,
+        114,
+        151.52084350585938,
+        44
+      ],
+      "kpis": [
+        280,
+        174,
+        976,
+        107.33333587646484
+      ],
+      "kpi_active": [
+        280,
+        174,
+        232,
+        107.33333587646484
+      ],
+      "kpi_received": [
+        528,
+        174,
+        232,
+        107.33333587646484
+      ],
+      "kpi_sold": [
+        776,
+        174,
+        232,
+        107.33333587646484
+      ],
+      "kpi_waste": [
+        1024,
+        174,
+        232,
+        107.33333587646484
+      ],
+      "panel": [
+        280,
+        297.3333435058594,
+        976,
+        430
+      ],
+      "toolbar": [
+        296.66668701171875,
+        314,
+        942.6666870117188,
+        40
+      ],
+      "search": [
+        296.66668701171875,
+        314,
+        320,
+        40
+      ],
+      "active_filter": [
+        628.6666870117188,
+        314,
+        130.6666717529297,
+        40
+      ],
+      "detail_button": [
+        1083.65625,
+        314,
+        155.67709350585938,
+        40
+      ],
+      "table_wrap": [
+        296.66668701171875,
+        366,
+        942.6666870117188,
+        292
+      ],
+      "footer": [
+        296.66668701171875,
+        670,
+        942.6666870117188,
+        40.66666793823242
+      ]
+    },
+    "table_column_widths": [
+      242.4375,
+      160.86459350585938,
+      139.20834350585938,
+      135.59375,
+      121.95833587646484,
+      141.27084350585938
+    ],
+    "display_values": [
+      "4 sản phẩm",
+      "4.046,500 kg",
+      "2.185,500 kg",
+      "18,500 kg"
+    ],
+    "four_office_images_rendered": true,
+    "qa_images": "Four 48x48 product attachment PNGs previously captured from approved Stitch, displayed 40x40 here; not full-resolution source originals",
+    "source_geometry_match": true,
+    "complete_pixel_diff_certification": false,
+    "actual_minus_source_css_px": {
+      "sidebar": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "header": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "main": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "heading": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "h1": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "add_button": [
+        0.0,
+        0,
+        0.0,
+        0
+      ],
+      "kpis": [
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "kpi_active": [
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "kpi_received": [
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "kpi_sold": [
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "kpi_waste": [
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "panel": [
+        0,
+        0.0,
+        0,
+        0
+      ],
+      "toolbar": [
+        0.0,
+        0,
+        0.0,
+        0
+      ],
+      "search": [
+        0.0,
+        0,
+        0,
+        0
+      ],
+      "active_filter": [
+        0.0,
+        0,
+        0.0,
+        0
+      ],
+      "detail_button": [
+        0.0,
+        0,
+        0.0,
+        0
+      ],
+      "table_wrap": [
+        0.0,
+        0,
+        0.0,
+        0
+      ],
+      "footer": [
+        0.0,
+        0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "native_browser": {
+    "catalog": {
+      "products_total": 9,
+      "product_pages": 3,
+      "first_page_rows": 4,
+      "first_page_photos": 3
+    },
+    "active_products": 8,
+    "inactive_products": 1,
+    "received_qty": "271.000",
+    "sold_qty": "28.000",
+    "waste_qty": "0.000",
+    "normal_dto_has_no_private_export_metadata": true,
+    "reader_quantities_masked": true,
+    "whole_catalog_kpis_unchanged_by_search_and_inactive_filter": true,
+    "inactive_filter_rows": 1,
+    "search_QA_ST005_rows": 1,
+    "page2_focus_main": true,
+    "browser_csv_checks": {
+      "status": "PASS",
+      "full_export_from_ui_page": 2,
+      "reader_quantities_all_masked": true,
+      "full_row_sums_match_whole_catalog_metrics": true,
+      "same_shared_catalog_metadata_for_reader": true,
+      "csv_headers": [
+        "Mã sản phẩm",
+        "Sản phẩm",
+        "Tổng đã nhập (kg)",
+        "Tổng đã bán (kg)",
+        "Tổng hao hụt (kg)",
+        "Trạng thái"
+      ],
+      "exports": {
+        "full": {
+          "download_name": "san-pham-2026-12-07.csv",
+          "retained_path": ".runtime/st005-full-export.csv",
+          "sha256": "b50721199518a42784fa9446e3ba3cd1751423b9254ce286db5e2899b1e58cbb",
+          "bytes": 2206,
+          "product_rows": 9,
+          "columns": 6,
+          "utf8_bom": true,
+          "crlf": true,
+          "unique_products": true,
+          "snapshot_fingerprint_matches": true
+        },
+        "reader": {
+          "download_name": "san-pham-2026-12-07 (1).csv",
+          "retained_path": ".runtime/st005-reader-export.csv",
+          "sha256": "3d9a711b794cca82258faaafd7cf916e0ca4af6f847c7dd52086c1c9135b5a0b",
+          "bytes": 3317,
+          "product_rows": 9,
+          "columns": 6,
+          "utf8_bom": true,
+          "crlf": true,
+          "unique_products": true,
+          "snapshot_fingerprint_matches": true
+        }
+      },
+      "source_database_changed": false
+    },
+    "mobile_390x844_document_width": 390,
+    "mobile_table_keyboard_scroll_px": 40,
+    "menu_inert_focus_trap_escape": true,
+    "reduced_motion_main_animation": "0s",
+    "empty_500_retry_focus_main": true,
+    "controlled_csv409_focus_retry_and_disable_export": true,
+    "planned_ST020_one_toast_no_form": true,
+    "native_full_account_restored": true,
+    "fetch_media_viewport_overrides_cleared": true
+  },
+  "protected_tables": {
+    "count": 20,
+    "all_unchanged_after_fixture_baseline": true,
+    "before_sha256": "1560b282f48960e78fd4770dea7018f247921f4e119dfc1593f74ad5f3d90600",
+    "after_sha256": "14cd4cef4e8af2704b4f9b248f04aefabdffbbc3e4c5994736f3a54f35eda153",
+    "readonly_bundle_sha256": "a05a21aec55e83a7e64ce5be2c37ab61ae6db550fb1b2f94d6f5de5a4e26ceba"
+  },
+  "quantity_basis": "SOLD_AFTER_VOID_BEFORE_RETURNS",
+  "limits": [
+    "20,000 products / per-source rows guard returns explicit 422; no silent truncated or zero totals",
+    "Production scale and full-resolution product imagery not certified by QA fixtures",
+    "ST020 form/create/edit destination remains planned",
+    "Dark theme and complete light/dark pair remain pending"
+  ],
+  "source_database_changed": false,
+  "sql_backup_skipped": true
+}

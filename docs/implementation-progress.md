@@ -1,5 +1,13 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## UI-STITCH06A — ST-005 Quản lý sản phẩm Sáng — 07/12/2026
+
+Đã chốt phần trình bày/control nội trang theo [frame hiện tại](design/stitch-ST-005-light.md): shell chuẩn 256/64, bốn KPI, bảng bốn dòng/sáu cột, ảnh, tìm kiếm/trạng thái và CSV. Danh mục dùng chung một dòng/sản phẩm; lượng nhận/bán/hao hụt cần quyền và chứng cứ riêng. Bán sau hủy, trước khách trả; không cộng tồn đầu/điều chỉnh/điều chuyển vào nhập NCC hoặc đếm lặp hao hụt. KPI toàn danh mục, bảng/CSV theo bộ lọc, cùng snapshot và final grant recheck; fingerprint HMAC chặn CSV cũ.
+
+Đối chiếu 18 vùng và sáu cột 1280×1024 khớp nguồn, bốn attachment QA hiển thị 40 px, lượng giữ ba số lẻ. Browser native 9 sản phẩm/8 active/1 tạm ngưng, lượng 271/28/0 kg; CSV từ trang 2 đủ 9 dòng, reader che 27 ô lượng và không có Add/Edit. Mobile 390×844, bảng cuộn riêng bằng phím, menu/focus/Escape/reduced motion, rỗng/500/retry và CSV 409 đạt. 20 bảng giữ nguyên sau baseline fixture. Backend 6 ca/148 assertion đạt lần đầu; static và frontend typecheck/build biệt lập đạt; xem [bằng chứng/giới hạn](evidence/ST-005-light-20261207.md).
+
+ST-020 thêm/sửa/ảnh, bản Tối và toàn cặp còn chờ; không dùng mốc này để đóng UI-CRM/Flutter hoặc chứng nhận quy mô production. Guard 20.000 bản ghi trả 422 khi vượt, không xuất tổng cắt cụt. Tổng vẫn0/89 cặp; tiếp theo ST-006 Sáng. Database ứng dụng nguồn không đổi, không backup/dọn SQL. Giữ WIP khác ngoài commit.
+
 ## UI-STITCH05A — ST-004 Kỳ vận hành Sáng — 07/12/2026
 
 Đã chốt phạm vi trình bày/control nội trang Sáng theo [đúng frame hiện tại](design/stitch-ST-004-light.md): sidebar accordion 240 px/header 56 px, bảng kỳ 5 trạng thái, form tạo nháp một đêm và sạp tham gia. Snapshot đọc tối thiểu, phân trang5 kỳ/4 sạp và mẫu số theo participant đã lưu; reader chỉ thấy sạp được phân quyền. Không thêm bảng duyệt kiểm kê/CSV hoặc modal ngoài mẫu; thao tác kỳ thuộc ST-045/QA22b còn chờ.

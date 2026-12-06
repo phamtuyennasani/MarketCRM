@@ -1,0 +1,40 @@
+{
+  "project":"https://stitch.google.com/projects/12100456644064816762",
+  "node":"node_13399800429392200724",
+  "source":"screens/crm-san-pham-ton-kho/CrmSanPhamTonKho.html",
+  "date":"2026-12-07",
+  "method":"Read-only DOM/computed styles and screenshot at 100% of approved frame",
+  "viewport":{"width":1280,"height":1024},
+  "regions":{
+    "sidebar":[0,0,256,1024],
+    "header":[256,0,1024,64],
+    "main":[256,64,1024,960],
+    "heading":[280,88,976,70],
+    "h1":[280,88,672,30],
+    "add_button":[1104.479248046875,114,151.52084350585938,44],
+    "kpis":[280,174,976,107.33333587646484],
+    "kpi_active":[280,174,232,107.33333587646484],
+    "kpi_received":[528,174,232,107.33333587646484],
+    "kpi_sold":[776,174,232,107.33333587646484],
+    "kpi_waste":[1024,174,232,107.33333587646484],
+    "panel":[280,297.3333435058594,976,430],
+    "toolbar":[296.66668701171875,314,942.6666870117188,40],
+    "search":[296.66668701171875,314,320,40],
+    "active_filter":[628.6666870117188,314,130.6666717529297,40],
+    "detail_button":[1083.65625,314,155.67709350585938,40],
+    "table_wrap":[296.66668701171875,366,942.6666870117188,292],
+    "footer":[296.66668701171875,670,942.6666870117188,40.66666793823242]
+  },
+  "table_column_widths":[242.4375,160.86459350585938,139.20834350585938,135.59375,121.95833587646484,141.27084350585938],
+  "active_filter_icon":{"background_size":"18px 18px","background_position":"calc(100% - 8px) 50%"},
+  "fixture":{
+    "active_products":4,"received_qty":"4046.500","sold_qty":"2185.500","waste_qty":"18.500","rate_pct":"0.46",
+    "products":[
+      {"name":"Su su loại 1","code":"SP-SUSU-01","received_qty":"1438.000","sold_qty":"820.000","waste_qty":"5.500"},
+      {"name":"Cà rốt Đà Lạt","code":"SP-CAROT-02","received_qty":"1087.500","sold_qty":"595.500","waste_qty":"7.000"},
+      {"name":"Bắp cải trắng","code":"SP-BAPCAI-03","received_qty":"834.000","sold_qty":"440.000","waste_qty":"4.000"},
+      {"name":"Khoai tây vàng","code":"SP-KHOAI-04","received_qty":"687.000","sold_qty":"330.000","waste_qty":"2.000"}
+    ]
+  },
+  "certification":"Approved source observations only; implementation and complete light/dark acceptance are not established by this file."
+}

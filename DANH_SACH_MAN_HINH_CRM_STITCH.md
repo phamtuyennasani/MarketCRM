@@ -29,7 +29,7 @@ Mỗi dòng checklist đại diện cho **một cặp Sáng + Tối**. Các form
 
 **Đã xác nhận đạt: 0/89 cặp, tương ứng 0/178 frame. Còn 89/89 cặp cần đối chiếu và hoàn thiện.**
 
-Hiện chưa chốt màn toàn phạm vi100%. ST-001, ST-002, ST-003 và ST-004 đã chốt phần trình bày/control nội trang bản Sáng bằng đối chiếu trực tiếp Stitch và backend; bản Tối cùng các phần còn chờ vẫn theo dõi riêng bên dưới. Các màn WIP khác chưa được chốt. Không tick hoàn tất chỉ dựa trên phần code đã tạo.
+Hiện chưa chốt màn toàn phạm vi100%. ST-001, ST-002, ST-003, ST-004 và ST-005 đã chốt phần trình bày/control nội trang bản Sáng bằng đối chiếu trực tiếp Stitch và backend; bản Tối cùng các phần còn chờ vẫn theo dõi riêng bên dưới. Các màn WIP khác chưa được chốt. Không tick hoàn tất chỉ dựa trên phần code đã tạo.
 
 ### Triển khai bản Sáng trước — ST-001
 
@@ -74,7 +74,18 @@ Theo yêu cầu mới nhất, thực hiện **từng màn một**, bản Sáng t
 - [ ] Triển khai/đối chiếu ST-045/QA22b thao tác kỳ, chi tiết ca và workflow duyệt kiểm kê khi đến lượt; các liên kết đích hiện thông báo đang hoàn thiện.
 - [ ] Triển khai/đối chiếu bản Tối và đủ toàn phạm vi trước tick cặp ST-004.
 
-**ST-004 vẫn `[ ]`; tổng vẫn0/89 cặp.** Đã chốt phạm vi Sáng nêu trên; tiếp theo ST-005 Sáng. Database nguồn không đổi.
+**ST-004 vẫn `[ ]`; tổng vẫn0/89 cặp.** Đã chốt phạm vi Sáng nêu trên; ST-005 Sáng được thực hiện tiếp bên dưới. Database nguồn không đổi.
+
+### ST-005 bản Sáng — Quản lý sản phẩm
+
+- [x] Đọc đúng frame `node_13399800429392200724`, lưu [đặc tả](docs/design/stitch-ST-005-light.md) và [số đo nguồn](docs/evidence/ST-005-light-source-20261207.json); shell chuẩn 256/64, bốn KPI và bảng sáu cột, không tự thêm form ngoài frame.
+- [x] Kết nối danh mục chung một dòng/sản phẩm, lượng theo quyền và chứng cứ native; nhập NCC, bán sau hủy trước trả, hao hụt tại sạp không đếm trùng. Snapshot/grand KPI không lẫn tổng trang hoặc kết quả lọc; thiếu quyền/bằng chứng giữ null.
+- [x] Tìm kiếm/trạng thái/phân trang bốn dòng, ảnh Office riêng tư và CSV toàn bộ kết quả lọc có fingerprint; reader chỉ xem metadata, không lộ lượng hoặc quyền sửa.
+- [x] QA 18 vùng và sáu cột 1280×1024, bốn ảnh, số ba lẻ; native CSV 9 dòng từ trang 2 và CSV reader che 27 ô lượng, mobile/phím/focus/rỗng/500/retry/409/reduced motion. Backend 6/148, static và build/typecheck biệt lập đạt theo [bằng chứng](docs/evidence/ST-005-light-20261207.md). 20 bảng bảo vệ không đổi. Guard quy mô và ảnh QA được ghi rõ, không chứng nhận pixel-diff/production.
+- [ ] Triển khai/nối và kiểm ST-020 Chi tiết & Form Sản phẩm khi đến lượt; nút thêm/sửa/chi tiết hiện thông báo đang hoàn thiện.
+- [ ] Triển khai/đối chiếu bản Tối và đủ toàn phạm vi trước tick cặp ST-005.
+
+**ST-005 vẫn `[ ]`; tổng vẫn 0/89 cặp.** Đã chốt phạm vi Sáng nêu trên; tiếp theo ST-006 Sáng. Database nguồn không đổi.
 
 Các mốc chức năng đã có bằng chứng từ trước vẫn được giữ, nhưng không tự chuyển thành tick nghiệm thu giao diện 100%:
 
