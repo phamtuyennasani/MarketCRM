@@ -1,0 +1,13 @@
+# UI-CRM01 — nền màn quản lý và danh mục, 06–07/12/2026
+
+Từ `757def66ff22daceec607e5bf7b96f9740c9ae7e`, theo yêu cầu hoàn thành các màn CRM còn lại. Mốc này có bảy họ màn: sạp, nhân sự, vai trò, sản phẩm, NCC, khách và lý do; mỗi họ có list/detail/create/edit theo quyền. Không đóng các nhóm kho, tài chính, báo cáo hoặc nghiệm thu toàn CRM.
+
+- Dùng chung bảng semantic/cuộn cục bộ/phân trang, record sections, field renderer, lookup server có tìm kiếm/phân trang, chọn nhiều, toast5giây, loading/empty/error, dirty/unload guard, form stale và giữ nguyên requestkey/payload khi kết quả chưa rõ. Không thêm UI kit hoặc store/router.
+- Laravel whitelist screen và quyền create; navigation từ server, capabilities theo sạp hiện tại, lookup sạp được phân công và permission lookup20/trang. Các mutation vẫn qua Office API/session/CSRF và domain ACL/version hiện hành. Lựa chọn staff/leader giới hạn một sạp ở UI; server giữ kiểm tra cuối.
+- Chuyển màn/dropdown dùng opacity/transform; reduced-motion/forced-colors CSS; pointer-events tắt khi popup rời để tránh bấm nhầm mục đang đóng. Sửa blur dùng relatedTarget/frame có cleanup cho LookupSelect và SitePicker.
+- `npm run check` đạt bản cuối; PHPStan7 ba file PHP mới/chỉnh0lỗi, Pint và diff check đạt.
+- PHPUnit targeted `OfficeSpaApiTest::test_vue_management_pages_and_lookups_require_current_server_permissions`: **1/1,95assertions**, MySQL9.6 nativeFK, PHP8.4.27, `marketcrm_test`, JUnit `storage/logs/ui-crm01-final-20261206.xml`. Lượt trước thất bại vì class Screens được PHP nạp trước khi thêm hằng CREATE trong lúc chỉnh source; chạy lại sau khi dừng sửa PHP đạt. Không bỏ qua lỗi đầu.
+- Browser thực qua PHP/Laravel tại localhost18010 với `marketcrm_browser_test` biệt lập, đăng nhập tài khoản sandbox bằng session. Tạo sản phẩm UI-VUE-CUA-01, lưu, đọc detailversion1, sửa nhóm sản phẩm và đọc version2 đạt. Required trống có một toast/focus ô mã; lookup vai trò tìm/chọn bằng chuột/bàn phím, Escape và giới hạn sạp thứ hai có thông báo và giữ lựa chọn đầu. Form desktop và375×812 tối không tràn ngang; theme sáng/tối thực kiểm. Source layout/list/detail; zoom200%, reduced-motion/forced-colors media và toàn bộ CRUD kết hợp role chưa được mô phỏng trong mốc này.
+- Browser ban đầu phát hiện blur/popup rời nhận click; đã sửa và thực kiểm lại chuột/max1 như trên. Không chỉ dựa vào build để chốt hành vi.
+
+Chỉ migrate/seed database **browser test** từ22 lên33migrations,88 lên122bảng để thử session/CRUD thật. Không migrate/seed/ghi nghiệp vụ vào `marketcrm_dev`; không backup hoặc dọn SQL nguồn. Các fixture browser không là dữ liệu vận hành. Giữ ngoài commit việc xóa `.env.testing.example` có sẵn. Tiếp UI-CRM02; B/RW/Flutter lịch sử không tăng từ mốc này.

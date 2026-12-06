@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\Http\Middleware;
 
+use App\Models\User;
+use App\Modules\Identity\Access;
+use App\Support\Crm\Screens;
 use Closure;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
@@ -19,6 +22,7 @@ final class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'status' => fn () => $request->session()->get('status'),
+            'navigation' => fn () => $request->user() instanceof User ? app(Screens::class)->navigation($request->user(), app(Access::class)) : [],
         ];
     }
 

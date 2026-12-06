@@ -9,6 +9,7 @@ const input = ref<HTMLInputElement>(), trigger = ref<HTMLButtonElement>(), root 
 let request: AbortController | undefined;
 let timer: ReturnType<typeof setTimeout> | undefined;
 let generation = 0;
+let blurFrame = 0;
 async function load(append = false) {
     request?.abort();
     const current = ++generation;
@@ -38,9 +39,13 @@ function keydown(event: KeyboardEvent) {
     if (event.key === 'Enter' && event.target === input.value) { event.preventDefault(); choose(active.value < 0 ? null : sites.value[active.value] ?? null); }
 }
 watch(search, () => { request?.abort(); generation++; clearTimeout(timer); sites.value = []; active.value = -1; loading.value = true; timer = setTimeout(() => load(), 250); });
-function focusout() { nextTick(() => { if (!root.value?.contains(document.activeElement)) close(); }); }
+function focusout(event: FocusEvent) {
+    if (event.relatedTarget instanceof Node && root.value?.contains(event.relatedTarget)) return;
+    cancelAnimationFrame(blurFrame);
+    blurFrame = requestAnimationFrame(() => { if (!root.value?.contains(document.activeElement)) close(); });
+}
 function more() { page.value++; load(true); }
-onUnmounted(() => { clearTimeout(timer); request?.abort(); generation++; });
+onUnmounted(() => { clearTimeout(timer); cancelAnimationFrame(blurFrame); request?.abort(); generation++; });
 </script>
 
 <template>

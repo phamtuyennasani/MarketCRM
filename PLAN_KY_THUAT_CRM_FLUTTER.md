@@ -82,6 +82,17 @@ Mốc môi trường này độc lập với **B 210/278**, **RW 13/46**, **Flut
 
 ### 0.1.5 UI-STOCK — shell CRM và tra cứu tồn Vue, 06/12/2026
 
+#### UI-CRM — hoàn thiện các màn quản lý Vue theo yêu cầu tiếp 06/12/2026
+
+Giữ baseline B/RW/Flutter; theo dõi riêng các màn Vue hiện hành, không khôi phục điều chuyển, POS hoặc tài chính trả hàng thủ công.
+
+- [x] **UI-CRM01** Nền bảng/hồ sơ/form/lookup dùng chung; sạp, nhân sự/phân công, vai trò/quyền, sản phẩm, NCC, khách và lý do. Build/typecheck/PHPStan/Pint, server95assertions và browser session/CRUD sản phẩm/lookup một sạp đạt trong [phạm vi kiểm chứng](docs/evidence/UI-CRM01-foundation-20261207.md); kiểm rộng/media còn theo UI-CRM06.
+- [ ] **UI-CRM02** Kho và mua hàng: lô/lịch sử, tồn đầu, kế hoạch nhập, nhập Admin, giá vốn/giá gợi ý và điều chỉnh tồn có chứng từ; ảnh/private files, pending/stale/idempotency.
+- [ ] **UI-CRM03** Tra cứu đơn/thu/trả/hoàn, hồ sơ khách/sổ nợ, kỳ/ca, quỹ/kiểm đếm/bàn giao/nộp tiền và chuyển sổ; đủ liên kết chứng từ và lịch sử, phân biệt DEBT_FIRST/legacy.
+- [ ] **UI-CRM04** Biểu mẫu/quyết định quản lý còn được ma trận cho phép: nợ đầu/điều chỉnh nợ, sửa phiếu thu, duyệt kiểm kê/quỹ, xử lý chênh lệch/nộp tiền và kỳ/chuyển sổ; preview/version/request key, không mở thao tác tại sạp.
+- [ ] **UI-CRM05** Tổng quan, báo cáo đang áp dụng/bảng tương đương/export, thông báo/thiết lập thông báo/tài khoản, nhật ký và các trang lỗi; private links theo session.
+- [ ] **UI-CRM06** Nghiệm thu trên Vue/API thật và fixture biệt lập: build/typecheck/backend/security, responsive/theme/keyboard/focus/reduced motion, các trạng thái form/read/command; kiểm kê đủ màn theo contract, cập nhật tài liệu và push xác minh từng mốc.
+
 Người dùng giao tiếp tục UI/UX Vue theo yêu cầu dự án. Lát cắt đầu sau xác thực ánh xạ phần shell của VUE-03 và phần đọc tồn của VUE-04/RW06.01; không đóng cả pilot nhập/điều chỉnh kho. Giữ baseline **B210/278, RW13/46, Flutter0/68, ALIGN8/8**. [Contract và bằng chứng](docs/evidence/UI-STOCK-vue-20261206.md).
 
 - [x] **UI-STOCK01** Shell Vue dùng chung, trang chính, điều hướng theo quyền server, đăng xuất, theme, responsive và focus; giữ navigation chỉ tới màn đã có.

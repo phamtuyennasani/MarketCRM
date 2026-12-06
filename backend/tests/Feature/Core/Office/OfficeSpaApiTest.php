@@ -603,6 +603,28 @@ class OfficeSpaApiTest extends TestCase
         $this->getJson('/crm/inventory/sites')->assertForbidden();
     }
 
+    public function test_vue_management_pages_and_lookups_require_current_server_permissions(): void
+    {
+        $this->withoutVite();
+        $this->get('/crm/sites')->assertRedirect('/login');
+        $this->actingAs($this->admin, 'web');
+        foreach (['sites', 'users', 'roles', 'products', 'suppliers', 'customers', 'reasons'] as $screen) {
+            $this->get('/crm/'.$screen)->assertOk()->assertInertia(fn (Assert $page) => $page->component('Crm/Resource', false)->where('screen', $screen));
+            $this->get('/crm/'.$screen.'/create')->assertOk();
+        }
+        $this->getJson('/crm/lookups/sites?search=SAP-A')->assertOk()->assertJsonCount(1, 'data');
+        $this->getJson('/crm/lookups/permissions?search=identity.manage')->assertOk()->assertJsonCount(1, 'data');
+        $this->getJson('/crm/capabilities')->assertOk()->assertJsonFragment(['identity.manage']);
+        $this->get('/crm/does-not-exist')->assertNotFound();
+        $this->actingAs($this->staff, 'web');
+        $this->get('/crm/sites')->assertForbidden();
+        $this->get('/crm/users/create')->assertForbidden();
+        $this->getJson('/crm/lookups/permissions')->assertForbidden();
+        $this->getJson('/crm/lookups/sites')->assertOk()->assertJsonCount(1, 'data')->assertJsonPath('data.0.id', $this->siteA->id);
+        $response = $this->getJson('/crm/capabilities?site_id='.$this->siteB->id)->assertOk();
+        $this->assertNotContains('stock.view', $response->json('data'));
+    }
+
     private function loginOfficeAdmin(): void
     {
         $this->app['auth']->forgetGuards();

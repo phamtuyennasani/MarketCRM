@@ -3,8 +3,10 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\Web\AuthController;
+use App\Http\Controllers\Web\CrmPageController;
 use App\Http\Controllers\Web\InventoryPageController;
 use App\Http\Middleware\HandleInertiaRequests;
+use App\Support\Crm\Screens;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(HandleInertiaRequests::class)->group(function (): void {
@@ -22,6 +24,10 @@ Route::middleware(HandleInertiaRequests::class)->group(function (): void {
         Route::get('/crm/inventory', [InventoryPageController::class, 'index'])->name('crm.inventory');
         Route::get('/crm/inventory/data', [InventoryPageController::class, 'data'])->name('crm.inventory.data');
         Route::get('/crm/inventory/sites', [InventoryPageController::class, 'sites'])->name('crm.inventory.sites');
+        Route::get('/crm/capabilities', [CrmPageController::class, 'capabilities'])->name('crm.capabilities');
+        Route::get('/crm/lookups/sites', [CrmPageController::class, 'sites'])->name('crm.lookups.sites');
+        Route::get('/crm/lookups/permissions', [CrmPageController::class, 'permissions'])->name('crm.lookups.permissions');
+        Route::get('/crm/{screen}/{record?}', [CrmPageController::class, 'show'])->whereIn('screen', array_keys(Screens::PERMISSIONS))->where('record', 'create|[0-9a-fA-F-]{36}')->name('crm.resource');
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     });
 });

@@ -1,5 +1,11 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## UI-CRM01 — nền màn quản lý/danh mục — 07/12/2026
+
+Đã thêm list/detail/create/edit cho sạp, nhân sự, vai trò, sản phẩm, NCC, khách và lý do trên component dùng chung; navigation/quyền từ Laravel, lookup tìm kiếm/phân trang server và giới hạn staff/leader một sạp. Form có toast tiếng Việt, focus/lỗi accessible, loading, version/stale và replay nguyên request khi chưa rõ kết quả. Theo [bằng chứng](evidence/UI-CRM01-foundation-20261207.md), build/typecheck/PHPStan0/Pint đạt; server targeted1/1,95assertions; browser session/CSRF thật tạo/sửa sản phẩm version1→2, validation, lookup/chuột/Escape và form375px tối đạt. Media/zoom và kiểm rộng còn theo UI-CRM06. Đã sửa blur và pointer khi popup đóng sau lỗi browser quan sát được.
+
+Chỉ cập nhật schema/fixture database browser biệt lập; database nguồn không thay đổi nên không backup/dọn SQL. B/RW/Flutter giữ baseline; tiếp UI-CRM02, chưa hoàn tất toàn bộ CRM.
+
 ## UI-STOCK — shell CRM và tra cứu tồn Vue — 06/12/2026
 
 Hoàn thành **UI-STOCK01–04** theo [contract/bằng chứng](evidence/UI-STOCK-vue-20261206.md) và [18 kết quả backend](evidence/UI-STOCK-vue-20261206-results.json). Dùng tiếp Inertia3/Vue3/CSS xanh trầm: trang chính sau login, shell/navigation theo quyền server và tồn gộp sản phẩm/sạp. Mặc định tổng trong quyền, lọc sạp có tìm kiếm/phân trang server và trạng thái hàng, tổng/bán được/tạm giữ; URL giữ bộ lọc/trang, lượng định dạng từ chuỗi decimal. Có loading/rỗng/lỗi/403/hết phiên/thử lại, chống request cũ ghi đè; giữ auth/CSRF và kiểm quyền Laravel.

@@ -22,11 +22,16 @@ watch(notice, (value, _previous, onCleanup) => {
 function dismiss(event?: MouseEvent) {
     const restoreFocus = event ? event.currentTarget === document.activeElement : toastRegion.value?.contains(document.activeElement);
     notice.value = null;
-    if (restoreFocus && invalidField?.isConnected) invalidField.focus();
+    if (restoreFocus && invalidField?.isConnected) focusField(invalidField);
+}
+
+function focusField(field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement) {
+    const targetId = field.dataset.focusId;
+    (targetId ? document.getElementById(targetId) : field)?.focus();
 }
 
 function validationMessage(field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement) {
-    const label = field.labels?.[0]?.textContent?.trim() || 'thông tin này';
+    const label = (field.labels?.[0]?.textContent?.trim() || field.getAttribute('aria-label') || 'thông tin này').replace(/\s*\*$/, '');
     if (field.validity.valueMissing) return `Vui lòng nhập ${label.toLocaleLowerCase('vi')}.`;
     if (field instanceof HTMLInputElement && field.type === 'email' && field.validity.typeMismatch) return 'Vui lòng nhập địa chỉ email hợp lệ.';
     if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) {
@@ -59,7 +64,7 @@ async function submit(event: SubmitEvent) {
     invalidField = firstInvalid;
     notice.value = { message: validationMessage(firstInvalid), sequence: ++sequence };
     await nextTick();
-    firstInvalid.focus();
+    focusField(firstInvalid);
 }
 </script>
 
