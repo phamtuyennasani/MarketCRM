@@ -8,6 +8,7 @@ use App\Models\Attachment;
 use App\Models\GoodsReceipt;
 use App\Models\Lot;
 use App\Models\LotCostVersion;
+use App\Models\LotSalePriceSuggestion;
 use App\Models\PurchasePlan;
 use App\Models\RequestResult;
 use App\Models\Sale;
@@ -31,6 +32,7 @@ use App\Models\User;
 use App\Models\WasteDocument;
 use App\Modules\Identity\Access;
 use App\Modules\Inventory\Actions\PostLotCostVersion;
+use App\Modules\Inventory\Actions\PostLotSalePriceSuggestion;
 use App\Modules\Inventory\Attachments\InventoryAttachments;
 use App\Modules\Inventory\Services\LotCostAccess;
 use App\Modules\Inventory\StockCountAccess;
@@ -56,6 +58,7 @@ use App\Modules\Transfers\TransfersAccess;
 use App\Support\Errors\DomainError;
 use App\Support\Errors\RequestInProgress;
 use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -99,6 +102,23 @@ final class RequestResultLookup
      */
     public function handle(User $actor, array $filters): array
     {
+        return $this->lookup($actor, $filters, false);
+    }
+
+    /** Office recovery for the existing price writer; mobile admission is unchanged.
+     * @param  array<string,mixed>  $filters
+     * @return array<string,mixed>
+     */
+    public function handleOffice(User $actor, array $filters): array
+    {
+        return $this->lookup($actor, $filters, true);
+    }
+
+    /** @param array<string,mixed> $filters
+     * @return array<string,mixed>
+     */
+    private function lookup(User $actor, array $filters, bool $office): array
+    {
         foreach (array_keys($filters) as $field) {
             if (! in_array($field, ['operation', 'request_key', 'site_id'], true)) {
                 throw ValidationException::withMessages([$field => 'Trường tra cứu không được hỗ trợ.']);
@@ -108,7 +128,8 @@ final class RequestResultLookup
             'operation' => ['required', 'string', Rule::in([...self::PLAN_OPERATIONS, ...self::COUNT_OPERATIONS, ...array_keys(self::INVENTORY_IMAGE_OPERATIONS),
                 ...self::SALE_CORRECTION_OPERATIONS, ...self::TRANSFER_OPERATIONS,
                 'purchasing.goods-receipt.receive', StoreReceiptImage::OPERATION, PostSale::OPERATION, StoreSaleReturnImage::OPERATION, PostLotCostVersion::OPERATION, 'reports.export.create', 'shifts.open',
-                ...FinancialResultLookup::OPERATIONS, ...CutoverResultLookup::OPERATIONS, FinancialReportExportService::OPERATION])],
+                ...FinancialResultLookup::OPERATIONS, ...CutoverResultLookup::OPERATIONS, FinancialReportExportService::OPERATION,
+                ...($office ? [PostLotSalePriceSuggestion::OPERATION] : [])])],
             'request_key' => ['required', 'string', 'regex:/\A[\x21-\x7e]{1,128}\z/D'],
             'site_id' => ['required', 'uuid'],
         ])->validate();
@@ -145,6 +166,8 @@ final class RequestResultLookup
                 if (! $this->access->allows($actor, 'costs.manage', $values['site_id']) && ! $this->access->allows($actor, 'costs.view', $values['site_id'])) {
                     throw new AuthorizationException('Bạn không còn quyền giá nhập tại điểm này.');
                 }
+            } elseif ($values['operation'] === PostLotSalePriceSuggestion::OPERATION) {
+                $this->authorizeSalePriceResult($actor, $values['site_id']);
             } elseif (in_array($values['operation'], self::TRANSFER_OPERATIONS, true)) {
                 $this->transfers->viewSite($actor, $values['site_id']);
             } elseif (in_array($values['operation'], self::COUNT_OPERATIONS, true)) {
@@ -255,6 +278,22 @@ final class RequestResultLookup
             }
             app(LotCostAccess::class)->result($actor, $lot, $values['site_id']);
             $safe = array_intersect_key($result, array_flip(['document_id', 'type', 'lot_id', 'site_id', 'version', 'cost_version_id', 'cost_version', 'unit_cost', 'recorded_at', 'valuation_request_id', 'valuation_status']));
+        } elseif ($values['operation'] === PostLotSalePriceSuggestion::OPERATION) {
+            $this->authorizeSalePriceResult($actor, $values['site_id']);
+            $price = LotSalePriceSuggestion::query()->whereKey($reference)->where('site_id', $values['site_id'])
+                ->where('changed_by', $actor->id)->first();
+            if ($price === null || ! Lot::query()->whereKey($price->lot_id)->exists()
+                || ! $this->salePriceLotAtSite($price->lot_id, $values['site_id'])) {
+                throw $this->missing();
+            }
+            $safe = ['document_id' => $price->id, 'type' => 'LOT_SALE_PRICE_SUGGESTION', 'lot_id' => $price->lot_id,
+                'site_id' => $price->site_id, 'version' => $price->version, 'suggested_price' => $price->suggested_price,
+                'reason' => $price->reason, 'changed_by' => $price->changed_by,
+                'effective_at' => $price->effective_at->utc()->format('Y-m-d\TH:i:s.u\Z')];
+            if (app(CanonicalPayload::class)->hash($safe) !== app(CanonicalPayload::class)->hash($result)) {
+                throw $this->missing();
+            }
+            $this->authorizeSalePriceResult($actor, $values['site_id']);
         } elseif (in_array($values['operation'], self::TRANSFER_OPERATIONS, true)) {
             $safe = $this->transferResult($actor, $values['operation'], $values['site_id'], $reference, $result);
         } elseif ($values['operation'] === StoreSaleReturnImage::OPERATION) {
@@ -306,6 +345,27 @@ final class RequestResultLookup
         }
 
         return [...$safe, 'operation' => $values['operation'], 'request_key' => $values['request_key'], 'site_id' => $values['site_id']];
+    }
+
+    /** Match PostLotSalePriceSuggestion replay admission, including a writer whose read grant was not added. */
+    private function authorizeSalePriceResult(User $actor, string $siteId): void
+    {
+        if (! User::query()->whereKey($actor->id)->where('is_active', true)->exists()) {
+            throw new AuthorizationException('Tài khoản không hoạt động.');
+        }
+        foreach (['costs.view', 'costs.manage', 'purchase-plans.view', 'purchase-plans.manage', 'stock.view'] as $permission) {
+            if ($this->access->allows($actor, $permission, $siteId)) {
+                return;
+            }
+        }
+        throw new AuthorizationException('Bạn không có quyền xem giá bán dự kiến tại sạp này.');
+    }
+
+    private function salePriceLotAtSite(string $lotId, string $siteId): bool
+    {
+        return DB::table('stock_movements')->where('location_type', 'SITE')->where('site_id', $siteId)->where('lot_id', $lotId)->exists()
+            || DB::table('stock_balances as b')->join('stock_locations as l', 'l.id', '=', 'b.location_id')
+                ->where('l.type', 'SITE')->where('l.site_id', $siteId)->where('b.lot_id', $lotId)->exists();
     }
 
     private function authorizePendingFinancialExport(User $actor, string $siteId): void

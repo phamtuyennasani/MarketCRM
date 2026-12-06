@@ -90,7 +90,8 @@ final class AuthController extends Controller
 
     public function requestResult(Request $request, RequestResultLookup $lookup): JsonResponse
     {
-        return response()->json($lookup->handle($this->scope->actor($request), $request->query()));
+        return response()->json($lookup->handleOffice($this->scope->actor($request), $request->query()))
+            ->header('Cache-Control', 'private, no-store');
     }
 
     /** @return array<string, mixed> */

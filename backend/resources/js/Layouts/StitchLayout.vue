@@ -73,7 +73,7 @@ const brandHref = computed(() => permitted.value.has('dashboard') ? '/crm/dashbo
     : menu.flatMap(group => group.items).find(item => item.key === props.activeKey)?.href ?? '/crm/' + props.activeKey);
 const groups = computed(() => menu.map(group => ({ ...group, items: group.items.filter(item => permitted.value.has(item.key)) })).filter(group => group.items.length));
 // Other destinations remain explicit placeholders until their Stitch screen is delivered.
-const delivered = new Set(['dashboard', 'purchase-plans', 'inventory', 'sites', 'users', 'roles', 'products', 'suppliers', 'customers', 'reasons']);
+const delivered = new Set(['dashboard', 'purchase-plans', 'lot-costs', 'inventory', 'sites', 'users', 'roles', 'products', 'suppliers', 'customers', 'reasons']);
 const initials = computed(() => props.user.name.trim().split(/\s+/).slice(-2).map(value => value[0]).join('').toUpperCase());
 const pendingCostBadge = computed(() => props.pendingCostCount !== undefined ? props.pendingCostCount : currentPendingCostCount.value);
 

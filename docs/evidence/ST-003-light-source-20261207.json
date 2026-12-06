@@ -1,0 +1,62 @@
+{
+  "source": {
+    "project_url": "https://stitch.google.com/projects/12100456644064816762",
+    "title": "CRM Admin · Lô chờ giá & Tất cả lô",
+    "node_id": "node_11790908618843363945",
+    "source_uri": "screens/crm-lo-cho-gia/CrmLoChoGia.html",
+    "method": "Read-only rendered DOM, computed styles and visible screenshot through the selected Codex in-app browser",
+    "observed_on": "2026-12-07",
+    "viewport": [1280, 1024]
+  },
+  "rectangles": {
+    "main": [256, 64, 1024, 960],
+    "heading": [280, 88, 672, 30],
+    "description": [280, 122, 672, 36],
+    "review_button": [1080.895874, 114, 175.104172, 44],
+    "tabs": [280, 174, 280.072937, 49.333336],
+    "filters": [280, 239.333344, 976, 65.333336],
+    "site_select": [292.666687, 252, 108, 40],
+    "supplier_select": [412.666687, 252, 156, 40],
+    "include_sold_out": [580.666687, 264, 16, 16],
+    "editable_table_section": [280, 320.666687, 976, 166.666672],
+    "first_cost_input": [759.28125, 367, 128, 40],
+    "first_sale_input": [920.333374, 367, 128, 40],
+    "first_reason_input": [1072.333374, 367, 160, 40],
+    "history_section": [280, 503.333344, 976, 135.333344],
+    "history_heading": [296.666687, 520, 942.666687, 26],
+    "history_table": [297.333344, 554.666687, 941.333374, 66.666672]
+  },
+  "font_tokens": {
+    "h1": ["Plus Jakarta Sans", 24, 30, 700],
+    "h2": ["Plus Jakarta Sans", 20, 26, 700],
+    "body": ["Be Vietnam Pro", 13, 18, 400],
+    "product": ["Be Vietnam Pro", 15, 20, 600],
+    "label": ["Be Vietnam Pro", 12, 16, 600],
+    "number": ["Source Code Pro", 14, 20, 600],
+    "history_number": ["Source Code Pro", 12, 16, 500],
+    "review_icon": ["Material Symbols Outlined Variable", 15, 15, 600]
+  },
+  "radii_px": {
+    "sections_and_tab_group": 16,
+    "buttons_selects_inputs_and_inner_history": 12,
+    "checkbox": 12
+  },
+  "review_button_border_px": 0,
+  "colors": {
+    "surface_low": "#F3F4F0",
+    "surface_lowest": "#FFFFFF",
+    "on_surface": "#1A1C1A",
+    "on_surface_variant": "#414843",
+    "outline_variant": "#C1C8C1",
+    "primary": "#254B36",
+    "error": "#BA1A1A"
+  },
+  "placeholder_color": "#6B7280",
+  "tab_label_letter_spacing_px": 0.2,
+  "scope": {
+    "implementation_qa_complete": false,
+    "dark_qa_complete": false,
+    "pair_certified": false,
+    "note": "Source observation only. Demo values are not an oracle for live business totals. Main frame had no rendered review dialog; prototype confirmation interaction could not be verified because browser input rejected fractional iframe coordinates."
+  }
+}

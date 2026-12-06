@@ -1,0 +1,96 @@
+.st-lot-pricing .st-page-heading > :first-child { min-width: 0; width: 672px; max-width: 672px; }
+.st-lot-pricing .st-lot-review-button { min-height: 44px; width: 175.104px; padding: 8px 16px; border: 0; border-radius: 12px; }
+.st-lot-pricing .st-lot-review-button .st-icon { font-size: 15px; font-weight: 600; line-height: 15px; }
+.st-lot-pricing .st-lot-tabs { display: inline-flex; align-self: flex-start; align-items: center; gap: 4px; padding: 4px; border: 1px solid var(--st-border); border-radius: 16px; background: var(--st-low); }
+.st-lot-pricing .st-lot-tab { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 4px 12px; border: 0; border-radius: 12px; color: var(--st-muted); font-size: 12px; font-weight: 600; line-height: 16px; letter-spacing: .2px; white-space: nowrap; transition: background-color .16s ease, border-color .16s ease; }
+.st-lot-pricing .st-lot-tab:hover { background: var(--st-container); }
+.st-lot-pricing .st-lot-tab[aria-selected='true'] { border: 1px solid var(--st-border); color: var(--st-text); background: var(--st-white); }
+.st-lot-pricing .st-lot-tab-count { display: inline-flex; align-items: center; justify-content: center; height: 24px; min-width: 24px; padding: 0 4px; border-radius: 999px; background: var(--st-container); color: var(--st-muted); font-family: var(--st-mono-font); font-size: 12px; font-weight: 500; line-height: 16px; letter-spacing: normal; font-variant-numeric: tabular-nums; }
+.st-lot-pricing .st-lot-tab:first-child .st-lot-tab-count { background: var(--st-error-bg); color: #93000a; }
+.st-lot-pricing .st-lot-filters { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; padding: 12px; border: 1px solid var(--st-border); border-radius: 16px; background: var(--st-white); }
+.st-lot-pricing .st-lot-filter-fields { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.st-lot-pricing .st-lot-filters .st-select-trigger { border-radius: 12px; font-size: 13px; font-weight: 400; line-height: 18px; letter-spacing: normal; }
+.st-lot-pricing .st-lot-site .st-select-trigger { width: 108px; }
+.st-lot-pricing .st-lot-supplier .st-select-trigger { width: 156px; }
+.st-lot-pricing .st-lot-supplier-control { min-width: 0; min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.st-lot-pricing .st-lot-filters .st-select-trigger > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.st-lot-pricing .st-lot-check { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; line-height: 18px; white-space: nowrap; cursor: pointer; }
+.st-lot-pricing .st-lot-check input { appearance: none; position: relative; flex: 0 0 16px; width: 16px; height: 16px; border: 1px solid var(--st-border); border-radius: 12px; background: var(--st-white); cursor: pointer; }
+.st-lot-pricing .st-lot-check input:checked { border-color: var(--st-primary); background: var(--st-primary); }
+.st-lot-pricing .st-lot-check input:checked::after { content: ''; position: absolute; left: 4px; top: 1px; width: 5px; height: 8px; border: solid white; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.st-lot-pricing .st-lot-check input:disabled { cursor: default; opacity: .6; }
+.st-lot-pricing .st-lot-filter-summary { color: var(--st-error); font-family: var(--st-mono-font); font-size: 14px; font-weight: 600; line-height: 20px; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.st-lot-pricing .st-lot-table-wrap { min-width: 0; overflow-x: auto; border: 1px solid var(--st-border); border-radius: 16px; background: var(--st-white); overscroll-behavior-x: contain; scrollbar-width: none; }
+.st-lot-pricing .st-lot-table-wrap::-webkit-scrollbar { display: none; }
+.st-lot-pricing .st-lot-table { width: 100%; min-width: 974.666667px; border-collapse: collapse; table-layout: auto; text-align: left; }
+.st-lot-pricing .st-lot-table th { padding: 8px 12px; background: var(--st-low); color: var(--st-muted); font-size: 12px; font-weight: 600; line-height: 16px; white-space: nowrap; }
+.st-lot-pricing .st-lot-table thead { border-bottom: 1px solid var(--st-border); }
+.st-lot-pricing .st-lot-table tbody tr { height: 66.666667px; }
+.st-lot-pricing .st-lot-table tbody tr:last-child { height: 66.333333px; }
+.st-lot-pricing .st-lot-table tbody tr + tr { border-top: 1px solid var(--st-border); }
+.st-lot-pricing .st-lot-table td { padding: 12px; vertical-align: middle; }
+.st-lot-pricing .st-lot-code { display: block; font-family: var(--st-mono-font); font-size: 14px; font-weight: 600; line-height: 20px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.st-lot-pricing .st-lot-subline { display: block; margin-top: 4px; color: var(--st-muted); font-size: 13px; line-height: 18px; }
+.st-lot-pricing .st-lot-product { display: block; font-size: 15px; font-weight: 600; line-height: 20px; }
+.st-lot-pricing .st-lot-table th:nth-child(3), .st-lot-pricing .st-lot-table th:nth-child(4), .st-lot-pricing .st-lot-table th:nth-child(5) { text-align: right; }
+.st-lot-pricing .st-lot-table td.st-lot-quantity { font-family: var(--st-mono-font); font-size: 14px; font-weight: 600; line-height: 20px; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.st-lot-pricing .st-lot-product + .st-lot-subline { margin-top: 0; }
+.st-lot-pricing .st-lot-price, .st-lot-pricing .st-lot-reason { display: block; height: 40px; min-width: 0; padding: 8px; border: 1px solid var(--st-border); border-radius: 12px; background: var(--st-white); transition: border-color .16s ease, background-color .16s ease; }
+.st-lot-pricing .st-lot-price { width: 128px; margin-left: auto; font-family: var(--st-mono-font); font-size: 14px; font-weight: 600; line-height: 20px; text-align: right; font-variant-numeric: tabular-nums; }
+.st-lot-pricing .st-lot-price::placeholder, .st-lot-pricing .st-lot-reason::placeholder { color: #6b7280; opacity: 1; }
+.st-lot-pricing .st-lot-price.is-missing { border-color: var(--st-error); }
+.st-lot-pricing .st-lot-price.is-dirty { border-color: var(--st-primary); }
+.st-lot-pricing :is(.st-lot-price, .st-lot-reason)[aria-invalid='true'] { border-color: var(--st-error); }
+.st-lot-pricing .st-lot-price:disabled { color: var(--st-muted); background: var(--st-low); }
+.st-lot-pricing .st-lot-reason { width: 160px; background: var(--st-low); font-size: 13px; font-weight: 400; line-height: 18px; }
+.st-lot-pricing .st-lot-history { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 16px; border: 1px solid var(--st-border); border-radius: 16px; background: var(--st-white); }
+.st-lot-pricing .st-lot-history h2 { font-family: var(--st-heading-font); font-size: 20px; font-weight: 700; line-height: 26px; }
+.st-lot-pricing .st-lot-history-wrap { min-width: 0; overflow-x: auto; border: 1px solid var(--st-border); border-radius: 12px; overscroll-behavior-x: contain; scrollbar-width: none; }
+.st-lot-pricing .st-lot-history-table { width: 100%; min-width: 720px; border-collapse: collapse; text-align: left; }
+.st-lot-pricing .st-lot-history-table th { padding: 8px 12px; background: var(--st-low); color: var(--st-muted); font-size: 12px; font-weight: 600; line-height: 16px; white-space: nowrap; }
+.st-lot-pricing .st-lot-table th, .st-lot-pricing .st-lot-history-table th { letter-spacing: .2px; }
+.st-lot-pricing .st-lot-history-table thead { border-bottom: 1px solid var(--st-border); }
+.st-lot-pricing .st-lot-history-table td { padding: 8px 12px; font-size: 13px; line-height: 18px; }
+.st-lot-pricing .st-lot-history-table tbody tr + tr { border-top: 1px solid var(--st-border); }
+.st-lot-pricing .st-lot-history-table .st-lot-history-code, .st-lot-pricing .st-lot-history-table .st-lot-history-change { font-family: var(--st-mono-font); font-size: 12px; font-weight: 500; line-height: 16px; font-variant-numeric: tabular-nums; }
+.st-lot-pricing .st-lot-history-change { color: var(--st-primary); }
+.st-lot-pricing .st-lot-history-when, .st-lot-pricing .st-lot-history-code { white-space: nowrap; }
+.st-lot-pricing .st-lot-pagination { display: flex; align-items: center; justify-content: flex-end; gap: 8px; color: var(--st-muted); font-size: 12px; line-height: 16px; }
+.st-lot-pricing .st-lot-empty { padding: 24px 12px; color: var(--st-muted); font-size: 13px; line-height: 18px; text-align: center; }
+.st-lot-pricing .st-lot-review { width: min(880px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); margin: auto; padding: 24px; border: 1px solid var(--st-border); border-radius: 16px; color: var(--st-text); background: var(--st-white); font: inherit; overflow-y: auto; }
+.st-lot-pricing .st-lot-review[open] { display: flex; flex-direction: column; gap: 16px; animation: st-lot-dialog-enter .18s ease-out; }
+.st-lot-pricing .st-lot-review::backdrop { background: rgb(26 28 26 / .36); }
+.st-lot-pricing .st-lot-review h2 { font-family: var(--st-heading-font); font-size: 20px; font-weight: 700; line-height: 26px; }
+.st-lot-pricing .st-lot-review-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.st-lot-pricing .st-lot-review-note { color: var(--st-muted); font-size: 13px; line-height: 18px; }
+.st-lot-pricing .st-lot-review-table-wrap { min-width: 0; overflow-x: auto; border: 1px solid var(--st-border); border-radius: 12px; }
+.st-lot-pricing .st-lot-review-table { width: 100%; min-width: 660px; border-collapse: collapse; text-align: left; }
+.st-lot-pricing .st-lot-review-table th { padding: 8px 12px; color: var(--st-muted); background: var(--st-low); font-size: 12px; line-height: 16px; }
+.st-lot-pricing .st-lot-review-table td { padding: 12px; font-size: 13px; line-height: 18px; vertical-align: top; border-top: 1px solid var(--st-border); }
+.st-lot-pricing .st-lot-review-price { font-family: var(--st-mono-font); font-size: 12px; line-height: 16px; white-space: nowrap; }
+.st-lot-pricing .st-lot-review-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.st-lot-pricing .st-lot-result { margin-top: 4px; font-size: 12px; line-height: 16px; }
+.st-lot-pricing .st-lot-result--success { color: var(--st-success-ink); }
+.st-lot-pricing .st-lot-result--error, .st-lot-pricing .st-lot-result--unknown { color: var(--st-error); }
+@keyframes st-lot-dialog-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 1100px) {
+    .st-lot-pricing .st-page-heading { flex-direction: column; align-items: stretch; }
+    .st-lot-pricing .st-page-heading > :first-child { width: auto; max-width: none; }
+    .st-lot-pricing .st-lot-review-button { align-self: flex-start; }
+    .st-lot-pricing .st-lot-filters, .st-lot-pricing .st-lot-filter-fields { flex-wrap: wrap; }
+}
+@media (max-width: 600px) {
+    .st-lot-pricing .st-lot-filter-fields { width: 100%; }
+    .st-lot-pricing .st-lot-filter-summary { white-space: normal; text-align: left; }
+    .st-lot-pricing .st-lot-review { padding: 16px; max-height: calc(100dvh - 24px); }
+    .st-lot-pricing .st-lot-pagination { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .st-lot-pricing .st-lot-review[open] { animation: none; }
+    .st-lot-pricing :is(.st-lot-tab, .st-lot-price, .st-lot-reason) { transition: none; }
+}
+@media (forced-colors: active) {
+    .st-lot-pricing .st-lot-check input { appearance: auto; }
+    .st-lot-pricing .st-lot-check input::after { display: none; }
+    .st-lot-pricing .st-lot-tab[aria-selected='true'] { outline: 1px solid Highlight; outline-offset: -1px; }
+}

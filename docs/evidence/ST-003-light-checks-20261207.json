@@ -1,0 +1,706 @@
+{
+  "screen": "ST-003",
+  "theme": "light",
+  "observed_on": "2026-12-07",
+  "generated_at": "2026-12-06T21:03:04.644730+00:00",
+  "status": "PASS_SCOPED_CHECKS_WITH_VISUAL_LIMITS",
+  "baseline": "038f4b485fe97236cfff644b8cb3672071af62b0",
+  "generation": {
+    "database_access": false,
+    "browser_actions": false,
+    "new_tests_run": false,
+    "operation": "Parse existing JSON/XML/CSV and verify current file hashes only"
+  },
+  "backend": {
+    "tests": 8,
+    "assertions": 258,
+    "all_passed": true,
+    "current_ten_php_hashes_match_tested": true,
+    "source_sha256": {
+      "backend/app/Http/Controllers/Web/LotPricingPageController.php": "c94427226a832de1f84ec19fa44a4032cc2e0cf1fe57c105820c94eb96d63fb1",
+      "backend/app/Support/Crm/LotPricingAccess.php": "afe55fefc554aad058c4d50570af85c6a111ecb314fca76167cb3c08f8c66701",
+      "backend/app/Support/Crm/LotPricingFilters.php": "cabd02c6ce094cbf0e9f8a47831d7b655a75fb29e4508d3d9e6b971330814da7",
+      "backend/app/Support/Crm/LotPricingReadModel.php": "09dbc8a12b3c7319c1322f759a8ca162c830fa76460ee2a9d937f4149883e194",
+      "backend/app/Support/Crm/LotPricingSourceProof.php": "23d07693fecb0a2bfc2e29e2e64482817c106bad6db0e69a591d7156e81ed2dc",
+      "backend/app/Support/Crm/LotPricingCsv.php": "824e2d23d2ef22c65b991d68ebe83ac018473ca714d1b55b8b563511fc0efb91",
+      "backend/app/Support/Commands/RequestResultLookup.php": "e327b5c06ce31345b625cae6b04ab3e6911cbe5bb3dd1ed9d886ed2ce582ff90",
+      "backend/app/Http/Controllers/Office/V1/AuthController.php": "0d10b57a720690ba323daed0de188a7c412295932a964ee06a1cf6f811c061bc",
+      "backend/tests/Feature/Core/Office/LotPricingPageTest.php": "c93d8073dc6393857d9ab2df6434e824342e5cdbeb3fa3149e85ccc3953b1295",
+      "backend/tests/Feature/Core/Office/LotPricingRecoveryTest.php": "09bf43f4f15e1e711e396fcff0d980588c6b330fb3ea59f76d970e0e4fffc615"
+    },
+    "logs": {
+      "junit": {
+        "path": ".runtime/st003-checkout/backend/storage/logs/st003-lot-pricing-initial.xml",
+        "sha256": "0a2414c5bd7949c094bec4dc86b727337fb86f9b0f3117d81959f5f3902268ad",
+        "bytes": 3749
+      },
+      "stdout_summary": {
+        "path": ".runtime/st003-checkout/backend/storage/logs/st003-lot-pricing-initial.stdout.log",
+        "sha256": "b531c304e91f00afcf2adcb5841357dd26bc8c5d26661ab46431e0fa8dd06947",
+        "bytes": 97
+      },
+      "stdout_format": "Captured RTK PHPUnit summary, not a full PHPUnit console transcript."
+    },
+    "guarded_database": "marketcrm_test",
+    "static_check_scope": {
+      "new_tests_php_lint": {
+        "status": "PASS",
+        "scope": [
+          "LotPricingPageTest.php",
+          "LotPricingRecoveryTest.php"
+        ],
+        "evidence": "tool transcript"
+      },
+      "new_tests_pint": {
+        "status": "PASS",
+        "scope": [
+          "LotPricingPageTest.php",
+          "LotPricingRecoveryTest.php"
+        ],
+        "evidence": "tool transcript"
+      },
+      "adapter_lint_pint_phpstan": {
+        "status": "PASS",
+        "phpstan_level": 7,
+        "phpstan_errors": 0,
+        "scope": [
+          "app/Http/Controllers/Web/LotPricingPageController.php",
+          "app/Support/Crm/LotPricingAccess.php",
+          "app/Support/Crm/LotPricingFilters.php",
+          "app/Support/Crm/LotPricingReadModel.php",
+          "app/Support/Crm/LotPricingSourceProof.php",
+          "app/Support/Crm/LotPricingCsv.php"
+        ],
+        "owner": "warehouse agent",
+        "phpstan_command": "rtk proxy php .runtime/st003-scoped-phpstan.php",
+        "evidence": "owner tool transcript"
+      },
+      "lookup_pint_lint": {
+        "status": "PASS",
+        "scope": [
+          "app/Support/Commands/RequestResultLookup.php",
+          "app/Http/Controllers/Office/V1/AuthController.php"
+        ],
+        "owner": "root",
+        "evidence": "owner tool transcript; no final lookup PHPStan claim"
+      }
+    }
+  },
+  "frontend": {
+    "isolated_typecheck_build": "PASS",
+    "input_tests": "4/4 PASS",
+    "current_main_and_checkout_match_built_six_source_hashes": true,
+    "source_sha256": {
+      "backend/resources/js/Pages/Crm/LotPricing.vue": "8c726e6912078a95120f2326e4f8e3e5aa7921342517e305e7ec0f173a1687b4",
+      "backend/resources/js/crm/lot-pricing.ts": "ddf8537a511040dcc05575727725ca48330223aceb21058029885b04c0ecb173",
+      "backend/resources/css/stitch-lot-pricing.css": "1988d0b5a0ab486ef83d7f30a00362e44190941573e5d4541cf81b4f597ba287",
+      "backend/resources/js/Pages/Crm/Dashboard.vue": "c77c67b7a5563ae04d21e401476adcabec9d8a96e23c8b4d062bdc90edb449c6",
+      "backend/resources/js/Layouts/StitchLayout.vue": "953e859902915d8782d8fd3922ca6ef7cc833cf3e6ff1ee7f7d659cc0824f69c",
+      "backend/tests/Frontend/lot-pricing-input.test.mjs": "319f81cab56e53e54065f81cfb13ddf1e330fcf2416cd3f1e064bee5060915ea"
+    },
+    "built_manifest_sha256": "338d9d1d2582fb3a33df3c37076326832c28a65d7f4a4d515a99f04d50d91177",
+    "page_assets": [
+      {
+        "path": "backend/public/build/assets/LotPricing-LIyoFtGl.js",
+        "sha256": "d612fcda76131df910d816376059c2a6acd8a753274049c2aa19a92966769f1f",
+        "bytes": 31017
+      },
+      {
+        "path": "backend/public/build/assets/LotPricing-DhCHuH5u.css",
+        "sha256": "1e44ccc5d8cc20c05cae39a1cc400d6bbc2b933a82be2cb6da0ee0bc62a99223",
+        "bytes": 10415
+      }
+    ],
+    "user_vite_hot_file_preserved_reported": true
+  },
+  "native_csv": {
+    "full": {
+      "artifact": {
+        "path": ".runtime/st003-full-export.csv",
+        "sha256": "b5f808f61bd897395684f79e166b028d1902028847672754d3f77e4aa624a8dd",
+        "bytes": 5153
+      },
+      "bom": true,
+      "columns": 11,
+      "unique_lot_rows": 27,
+      "scope": "All filtered native lots; browser initiated export from public table page 2",
+      "page_2_context_basis": "Root manual browser observation; CSV itself proves full 27-row content",
+      "exact_cost_and_known_zero_same_row_verified": true
+    },
+    "reader": {
+      "artifact": {
+        "path": ".runtime/st003-reader-export.csv",
+        "sha256": "692f5fb06ccd4d1fbd6cb2c1937f7b20e7b9698c1ced598886462bbf4d72e011",
+        "bytes": 2019
+      },
+      "bom": true,
+      "columns": 11,
+      "unique_lot_rows": 5,
+      "scope": "costs.view-only reader, assigned site A02",
+      "supplier_and_stock_masks_verified": true,
+      "other_fixture_site_prefix_absent": true
+    }
+  },
+  "native_price_write_and_recovery": {
+    "database": "marketcrm_browser_test",
+    "native_cost_versions": 1,
+    "native_sale_suggestion_versions": 2,
+    "completed_owned_commands": 3,
+    "cost_exact": "14000.0001",
+    "known_zero_suggestion": "0.0000",
+    "lost_success_response_recovered_by_get_without_repost": true,
+    "no_duplicate_versions": true,
+    "sale_suggestion_did_not_bump_lot_version": true,
+    "command_keys_sha256": [
+      "469e56a0b88edd7aaf9b667d0a0ab1ca5d2ff509200374f9510e46aea7b6c2d8",
+      "b5b4715fd3d87eef36ffd183bc1bd61b897436920a5f0da40abe0f1abb7a20b6",
+      "359df179df4e843c1d1a0124f83a33bcc0f15a3669682ad46f8896f28bc61747"
+    ],
+    "source_database_changed": false
+  },
+  "protected_business_tables": {
+    "database": "marketcrm_browser_test",
+    "count": 14,
+    "before_after_counts_and_sha256_equal": true,
+    "tables": {
+      "stock_events": {
+        "count": 19,
+        "sha256": "94640a082ec66bef1eba684ee07cc73e1a4ffbac5461ecb93fa0d5f30c8a6759"
+      },
+      "stock_movements": {
+        "count": 56,
+        "sha256": "3c436bb48b940dacd89321df12b03b2e494d39d64d8db0ddc1207e76b4e9dd02"
+      },
+      "stock_balances": {
+        "count": 38,
+        "sha256": "15e15d9d44047be11d722ecd4b131f5b4dd39df5a0d2595c60f57cb0dca3a7bf"
+      },
+      "sales": {
+        "count": 2,
+        "sha256": "1b6f13b0fa94fc429ad84c047731ecaf41f06c7348e9be12dd63c636b0a085f9"
+      },
+      "sale_items": {
+        "count": 8,
+        "sha256": "dd718e145c55bda44ab7f070362f97e98fb751369c613a2014fcc342ed5ec583"
+      },
+      "sale_returns": {
+        "count": 2,
+        "sha256": "77b96cb35e5103d0e2b188fbd1b1dc0038e9ac43d799d0c8fe2aef831887a525"
+      },
+      "stock_counts": {
+        "count": 4,
+        "sha256": "ccdca9a33754390c1150468b26d6c2555b064dfc927c718073cc18640f838819"
+      },
+      "stock_count_lines": {
+        "count": 32,
+        "sha256": "4c0587f8428a5e82da903b105d00e7133e15b9c40ac50894bcc1175930c58cbe"
+      },
+      "shifts": {
+        "count": 10,
+        "sha256": "c1a9a2423375d0fb73ac18e87fed6a6e10b70e91f1710f036bca8c49ebd2a85e"
+      },
+      "shift_close_snapshots": {
+        "count": 3,
+        "sha256": "df48cbfd6341accdc6ce746a4d2019aa1de48273fd5ba96ac35947acb444a29a"
+      },
+      "receivable_entries": {
+        "count": 5,
+        "sha256": "ed408828bcb8450a502589d025d9547882487cdd742088d074c8931eb8025ab9"
+      },
+      "cash_events": {
+        "count": 3,
+        "sha256": "fb0e46b13564548bd0b0591d548775c8d612eeaf081e5916c2f5a928186901f1"
+      },
+      "goods_receipts": {
+        "count": 3,
+        "sha256": "cdb423daefebf370ce0f2cd3026d55cb7a3f0460e702920990a20a03778976cb"
+      },
+      "goods_receipt_lines": {
+        "count": 3,
+        "sha256": "fb3c2c8a3e9fb9ad6dda6d3590fa2d84417c2c7daefb370f426649ffb5c1aa62"
+      }
+    },
+    "scope": "Stock/sales/count/shift/receivable/cash/receipt tables; pricing changes are verified separately."
+  },
+  "manual_browser": {
+    "basis": "Root-executed browser observations supplied for this evidence task; generator does not rerun browser steps.",
+    "native_workflow": [
+      {
+        "check": "validation",
+        "observed": "Invalid native input produced one Vietnamese toast and focused the field."
+      },
+      {
+        "check": "review",
+        "observed": "Review displayed two separate cost/suggested-sale command legs."
+      },
+      {
+        "check": "partial_unknown",
+        "observed": "Cost committed; sale Request fault left a partial unknown state. Navigation restored it, GET lookup returned 404 indeterminate, and retry retained the same key and saved valid zero."
+      },
+      {
+        "check": "lost_success",
+        "observed": "Second SALE committed with its 200 response dropped; full reload restored and GET recovered success without another POST."
+      },
+      {
+        "check": "reader",
+        "observed": "costs.view-only reader at A02 saw no supplier/stock data or write controls."
+      },
+      {
+        "check": "downloads",
+        "observed": "Actual CSV downloads were opened and checked; bytes/content verified separately above."
+      }
+    ],
+    "responsive_and_keyboard": {
+      "viewport": [
+        390,
+        844
+      ],
+      "observed_page_width_px": 390,
+      "table_arrow_right_scroll_increment_px": 40,
+      "focus_loop": "PASS",
+      "escape_close": "PASS",
+      "prefers_reduced_motion_observed_animation": "none"
+    },
+    "response_and_empty_states": [
+      {
+        "check": "data_500_retry",
+        "observed": "Error/retry state displayed; successful retry restored main focus."
+      },
+      {
+        "check": "empty_dto",
+        "observed": "Controlled empty DTO rendered its empty state; this is a rendering check, not proof of empty business data."
+      },
+      {
+        "check": "stale_csv_409",
+        "observed": "Final browser retest passed: HTTP 409 displayed reload notice, disabled save/all price fields, focused retry; retry restored main focus and dedicated unknown-recovery link stayed available.",
+        "save_disabled": true,
+        "all_price_fields_disabled": true,
+        "focus": "retry",
+        "retry_restored_main_focus": true,
+        "dedicated_unknown_recovery_link_preserved": true,
+        "real_changed_source_http_409_also_covered_by_backend_test": true
+      }
+    ],
+    "native_navigation": [
+      {
+        "origin": "Dashboard alert",
+        "destination": "/crm/lot-costs?status=PENDING",
+        "observed": "PASS"
+      },
+      {
+        "origin": "ST-002 menu",
+        "destination": "/crm/lot-costs",
+        "observed": "PASS"
+      }
+    ],
+    "final_restored_native_state": {
+      "fixture_user": "st001.qa",
+      "pending_count": 25,
+      "all_count": 27,
+      "page_error": false,
+      "modal_open": false,
+      "temporary_fetch_media_viewport_overrides_cleared": true,
+      "basis": "Final root browser observation; not a fresh generator database read"
+    },
+    "controlled_visual_dto": {
+      "purpose": "Layout comparison only",
+      "lot_ids": "Synthetic, nonexistent",
+      "post_requests": 0,
+      "business_totals_oracle": false,
+      "separate_from_native_business_and_write_proof": true
+    }
+  },
+  "visual_geometry": {
+    "viewport": [
+      1280,
+      1024
+    ],
+    "scenario": "Controlled visual DTO matching source density; synthetic nonexistent lot identifiers; no POST",
+    "source_regions_available": 16,
+    "regions_compared": 12,
+    "source_rectangles": {
+      "main": [
+        256,
+        64,
+        1024,
+        960
+      ],
+      "heading": [
+        280,
+        88,
+        672,
+        30
+      ],
+      "description": [
+        280,
+        122,
+        672,
+        36
+      ],
+      "review_button": [
+        1080.895874,
+        114,
+        175.104172,
+        44
+      ],
+      "tabs": [
+        280,
+        174,
+        280.072937,
+        49.333336
+      ],
+      "filters": [
+        280,
+        239.333344,
+        976,
+        65.333336
+      ],
+      "site_select": [
+        292.666687,
+        252,
+        108,
+        40
+      ],
+      "supplier_select": [
+        412.666687,
+        252,
+        156,
+        40
+      ],
+      "include_sold_out": [
+        580.666687,
+        264,
+        16,
+        16
+      ],
+      "editable_table_section": [
+        280,
+        320.666687,
+        976,
+        166.666672
+      ],
+      "first_cost_input": [
+        759.28125,
+        367,
+        128,
+        40
+      ],
+      "first_sale_input": [
+        920.333374,
+        367,
+        128,
+        40
+      ],
+      "first_reason_input": [
+        1072.333374,
+        367,
+        160,
+        40
+      ],
+      "history_section": [
+        280,
+        503.333344,
+        976,
+        135.333344
+      ],
+      "history_heading": [
+        296.666687,
+        520,
+        942.666687,
+        26
+      ],
+      "history_table": [
+        297.333344,
+        554.666687,
+        941.333374,
+        66.666672
+      ]
+    },
+    "measurement_basis": "Retained root browser measurement artifact; numeric differences calculated by generator",
+    "review_button_width": {
+      "expected_px": 175.104172,
+      "actual_px": 175.09375,
+      "absolute_delta_px": 0.010422
+    },
+    "root_reported_history_header_x_delta_px": 0.24,
+    "pixel_100_certified": false,
+    "actual_rectangles": {
+      "heading": [
+        280,
+        88,
+        672,
+        30
+      ],
+      "description": [
+        280,
+        122,
+        672,
+        36
+      ],
+      "review_button": [
+        1080.90625,
+        114,
+        175.09375,
+        44
+      ],
+      "tabs": [
+        280,
+        174,
+        280.07293701171875,
+        49.33333587646485
+      ],
+      "filters": [
+        280,
+        239.33334350585935,
+        976,
+        65.33333587646484
+      ],
+      "editable_table_section": [
+        280,
+        320.66668701171875,
+        976,
+        166.6666717529297
+      ],
+      "first_cost_input": [
+        759.28125,
+        367,
+        128,
+        40
+      ],
+      "first_sale_input": [
+        920.3333740234376,
+        367,
+        128,
+        40
+      ],
+      "first_reason_input": [
+        1072.3333740234375,
+        367,
+        160,
+        40
+      ],
+      "history_section": [
+        280,
+        503.3333435058594,
+        976,
+        135.33334350585938
+      ],
+      "history_heading": [
+        296.66668701171875,
+        520,
+        942.6666870117188,
+        26
+      ],
+      "history_table": [
+        297.3333435058594,
+        554.6666870117188,
+        941.3333740234376,
+        66.66667175292969
+      ]
+    },
+    "source_regions_without_retained_actual_rectangle": [
+      "include_sold_out",
+      "main",
+      "site_select",
+      "supplier_select"
+    ],
+    "actual_minus_source_deltas_px": {
+      "heading": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "description": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "review_button": [
+        0.010376,
+        0.0,
+        -0.010422,
+        0.0
+      ],
+      "tabs": [
+        0.0,
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "filters": [
+        0.0,
+        -0.0,
+        0.0,
+        -0.0
+      ],
+      "editable_table_section": [
+        0.0,
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "first_cost_input": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "first_sale_input": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "first_reason_input": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "history_section": [
+        0.0,
+        -0.0,
+        0.0,
+        -0.0
+      ],
+      "history_heading": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "history_table": [
+        -0.0,
+        0.0,
+        0.0,
+        -0.0
+      ]
+    },
+    "actual_geometry_artifact": {
+      "path": ".runtime/st003-browser-geometry.json",
+      "sha256": "b4299ee93aa858fb76ee7481d6a9bce315a65bba6e6d0bcb7637b98316480718",
+      "bytes": 1433
+    },
+    "maximum_absolute_core_delta_css_px": 0.010422,
+    "comparison_tolerance_css_px": 0.25,
+    "compared_core_within_recorded_tolerance": true,
+    "maximum_observed_history_header_x_delta_css_px": 0.24,
+    "observed_fonts": {
+      "heading": [
+        24,
+        30,
+        700
+      ],
+      "description": [
+        13,
+        18,
+        400
+      ],
+      "price_input": [
+        14,
+        20,
+        600
+      ],
+      "history_heading": [
+        20,
+        26,
+        700
+      ]
+    },
+    "observed_placeholder_color": "#6B7280",
+    "history_header_letter_spacing_px": 0.2,
+    "final_functional_guard_does_not_change_healthy_layout_reported": true
+  },
+  "acceptance_limits": {
+    "dark_pending": true,
+    "pair_certified": false,
+    "pixel_100_certified": false,
+    "review_dialog_independently_stitch_frame_verified": false,
+    "note": "Measured subpixel residuals remain. Functional tests/build success and controlled layout observations do not certify a complete light/dark pair or every Stitch state."
+  },
+  "source_database_changed": false,
+  "evidence_references": [
+    {
+      "path": ".runtime/st003-backend-validation.json",
+      "sha256": "b6d82ad0ce06761cce9b6c6fc849abcc003a10d8fbe3f8942eaf10e9e3987129",
+      "bytes": 8555
+    },
+    {
+      "path": ".runtime/st003-checkout/backend/storage/logs/st003-lot-pricing-initial.xml",
+      "sha256": "0a2414c5bd7949c094bec4dc86b727337fb86f9b0f3117d81959f5f3902268ad",
+      "bytes": 3749
+    },
+    {
+      "path": ".runtime/st003-checkout/backend/storage/logs/st003-lot-pricing-initial.stdout.log",
+      "sha256": "b531c304e91f00afcf2adcb5841357dd26bc8c5d26661ab46431e0fa8dd06947",
+      "bytes": 97
+    },
+    {
+      "path": ".runtime/st003-build-evidence.json",
+      "sha256": "a9d3072f0c1d23cd60662037688a19955ce83a8302ce1af495ad9046d7013f14",
+      "bytes": 1376
+    },
+    {
+      "path": ".runtime/st003-frontend-manifest.json",
+      "sha256": "0ec7a1dc785e05fdcfc8cf6303c396659bf80ec5e461752810cea925bedd05bc",
+      "bytes": 895
+    },
+    {
+      "path": "backend/public/build/assets/LotPricing-LIyoFtGl.js",
+      "sha256": "d612fcda76131df910d816376059c2a6acd8a753274049c2aa19a92966769f1f",
+      "bytes": 31017
+    },
+    {
+      "path": "backend/public/build/assets/LotPricing-DhCHuH5u.css",
+      "sha256": "1e44ccc5d8cc20c05cae39a1cc400d6bbc2b933a82be2cb6da0ee0bc62a99223",
+      "bytes": 10415
+    },
+    {
+      "path": "backend/public/build/manifest.json",
+      "sha256": "338d9d1d2582fb3a33df3c37076326832c28a65d7f4a4d515a99f04d50d91177",
+      "bytes": 35713
+    },
+    {
+      "path": ".runtime/st003-csv-checks.json",
+      "sha256": "0416ca11f876a828a4b6b034ab7ca50902658fbc57d3433565098c73df708127",
+      "bytes": 1028
+    },
+    {
+      "path": ".runtime/st003-full-export.csv",
+      "sha256": "b5f808f61bd897395684f79e166b028d1902028847672754d3f77e4aa624a8dd",
+      "bytes": 5153
+    },
+    {
+      "path": ".runtime/st003-reader-export.csv",
+      "sha256": "692f5fb06ccd4d1fbd6cb2c1937f7b20e7b9698c1ced598886462bbf4d72e011",
+      "bytes": 2019
+    },
+    {
+      "path": ".runtime/st003-price-write-proof.json",
+      "sha256": "1dc9c9e4c924532527e92a7668040019b5f45d01cc20a2c6603b5df4f3429ad5",
+      "bytes": 680
+    },
+    {
+      "path": ".runtime/st003-browser-immutable-before.json",
+      "sha256": "05eb23713622d8117c621866d532259f42c6f090c7c1905cb83e26309fe26e3c",
+      "bytes": 1901
+    },
+    {
+      "path": ".runtime/st003-browser-immutable-after.json",
+      "sha256": "75c3917f46bf33f0020bf2c3b11af2c09b95573e7ea5f2689da4dcd035f66a2b",
+      "bytes": 2233
+    },
+    {
+      "path": "docs/evidence/ST-003-light-source-20261207.json",
+      "sha256": "d140cfa8f4f15c27f939bc4271783b38a1a12a9e90d4b1eec5009c4642443458",
+      "bytes": 2561
+    },
+    {
+      "path": ".runtime/st003-browser-geometry.json",
+      "sha256": "b4299ee93aa858fb76ee7481d6a9bce315a65bba6e6d0bcb7637b98316480718",
+      "bytes": 1433
+    }
+  ]
+}

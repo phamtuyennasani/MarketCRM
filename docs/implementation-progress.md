@@ -1,5 +1,15 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## UI-STITCH04A — ST-003 Lô chờ giá & Tất cả lô Sáng — 07/12/2026
+
+Đã chốt phạm vi trình bày/control nội trang Sáng theo [frame Stitch](design/stitch-ST-003-light.md): hai tab, lọc sạp/NCC/lô hết hàng, bảng sửa hai loại giá, lịch sử và CSV.12vùng đo ở1280×1024 khớp bố cục nguồn; đối chiếu nội dung tương đương bằng DTO hình thức tạm với ID lô không tồn tại, tách rõ khỏi kiểm nghiệp vụ native. Không đưa dữ liệu mẫu vào UI vận hành. Đã nối và kiểm link từ cảnh báo Dashboard và menu ST-002.
+
+Adapter Laravel dùng snapshot, phân quyền đọc/che lượng/NCC, chứng cứ giá ban đầu từ tồn đầu/phiếu nhập và lịch sử command. Lô nhiều sạp cũ không đếm trùng; giá vốn dùng chung lô, giá gợi ý có phiên bản theo sạp. CSV xuất toàn bộ lô lọc trong cùng snapshot, khác với các CSV Dashboard/ST-002 có phạm vi riêng. Office được bổ sung tra cứu command giá gợi ý với kiểm chủ sở hữu/nguồn/quyền hiện tại và kiểm lại cuối nhánh; PAT không mở operation mới.
+
+QA native đã ghi giá vốn14000.0001 và giá gợi ý0; thử mất mạng trước lệnh giá gợi ý, phục hồi/gửi lại cùng key; thử mất phản hồi200 sau ghi rồi tải lại/tra cứu thành công mà không POST lại. Chỉ sinh1phiên bản giá vốn,2phiên bản giá gợi ý và3claim hoàn tất;14bảng kho/bán/tiền/nợ/phiếu nhập/snapshot giữ fingerprint cũ. Kiểm CSV27lô từ trang2, CSV reader5lô che đúng, mobile390×844, focus/menu/cuộn bảng/phím/reduced motion, validation/rỗng/500/retry và409khóa ghi tới lúc đọc lại. Backend8ca/258assertion, Node4ca, static checks và typecheck/build checkout biệt lập đạt; xem [bằng chứng và giới hạn](evidence/ST-003-light-20261207.md).
+
+Chưa tick cặp ST-003: bản Tối còn chờ; modal xem lại chức năng dùng token chung nhưng chưa có frame modal độc lập để đối chiếu hình thức100%. Tổng nghiệm thu vẫn0/89cặp; tiếp theo ST-004 Sáng. Giữ WIP ngoài phạm vi và các gate B/RW/Flutter/UI-CRM. Database ứng dụng nguồn không đổi, không backup/dọn SQL.
+
 ## UI-STITCH03A — ST-002 Kế hoạch & Danh sách phiếu nhập Sáng — 07/12/2026
 
 Đã chốt trình bày và control tại trang theo [frame Stitch đo trực tiếp](design/stitch-ST-002-light.md): bốn KPI, bảng chung bốn dòng/trang, tìm/lọc sạp/trạng thái và CSV. Tách `StitchLayout` dùng chung với Dashboard, giữ bảy rect Dashboard và nối link ST-002; quyền menu/logo không ép người chỉ đọc kế hoạch vào Dashboard403. Badge lô giá dùng counter Office hiện tại khi không có prop, luôn ưu tiên số cutoff Dashboard.

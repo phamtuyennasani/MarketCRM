@@ -29,7 +29,7 @@ Mỗi dòng checklist đại diện cho **một cặp Sáng + Tối**. Các form
 
 **Đã xác nhận đạt: 0/89 cặp, tương ứng 0/178 frame. Còn 89/89 cặp cần đối chiếu và hoàn thiện.**
 
-Hiện chưa chốt màn toàn phạm vi100%. ST-001 và ST-002 đã chốt phần trình bày/control nội trang bản Sáng bằng đối chiếu trực tiếp Stitch và backend; bản Tối cùng các workflow màn đích vẫn theo dõi riêng bên dưới. Các màn WIP khác chưa được chốt. Không tick hoàn tất chỉ dựa trên phần code đã tạo.
+Hiện chưa chốt màn toàn phạm vi100%. ST-001, ST-002 và ST-003 đã chốt phần trình bày/control nội trang bản Sáng bằng đối chiếu trực tiếp Stitch và backend; bản Tối cùng các phần còn chờ vẫn theo dõi riêng bên dưới. Các màn WIP khác chưa được chốt. Không tick hoàn tất chỉ dựa trên phần code đã tạo.
 
 ### Triển khai bản Sáng trước — ST-001
 
@@ -53,7 +53,17 @@ Theo yêu cầu mới nhất, thực hiện **từng màn một**, bản Sáng t
 - [ ] Nối và kiểm workflow ST-009/ST-010/ST-011 khi đến lượt; các nút đích hiện báo đang hoàn thiện.
 - [ ] Triển khai/đối chiếu bản Tối và chốt đủ toàn phạm vi trước tick cặp ST-002.
 
-**ST-002 vẫn `[ ]`; tổng vẫn0/89 cặp.** Đã chốt trình bày/control tại trang bản Sáng; màn kế tiếp là ST-003 Sáng.
+**ST-002 vẫn `[ ]`; tổng vẫn0/89 cặp.** Đã chốt trình bày/control tại trang bản Sáng; ST-003 Sáng được thực hiện tiếp bên dưới.
+
+### ST-003 bản Sáng — Lô chờ giá & Tất cả lô
+
+- [x] Đọc trực tiếp đúng frame `node_11790908618843363945`, đo bố cục, typography, control và bo góc thực tế; lưu [đặc tả](docs/design/stitch-ST-003-light.md) và [số đo nguồn](docs/evidence/ST-003-light-source-20261207.json).
+- [x] Dựng đúng hai tab, bộ lọc, bảng sửa giá vốn/giá bán dự kiến và lịch sử bằng backend theo quyền; giữ giá0 khác giá thiếu và phiên bản riêng cho hai loại giá.
+- [x] Kiểm xem lại/lưu từng phần, kết quả chưa rõ, tải lại và tra cứu cùng mã yêu cầu; ba command native không nhân đôi phiên bản,14bảng kho/bán/tiền/nợ/phiếu nhập/snapshot giữ nguyên.
+- [x] QA trình bày/control nội trang Sáng:12vùng đối chiếu1280×1024, bộ giá VN, CSV đủ dòng/che quyền, tài khoản chỉ xem, mobile390×844, bàn phím/focus, lỗi/rỗng/retry/stale409 và reduced motion. Nối/kiểm liên kết từ Dashboard/ST-002. Xem [bằng chứng ST-003](docs/evidence/ST-003-light-20261207.md); modal xem lại dùng token chung, chưa có frame modal độc lập để chứng nhận hình thức100%.
+- [ ] Triển khai/đối chiếu bản Tối và đủ toàn phạm vi trước tick cặp ST-003.
+
+**ST-003 vẫn `[ ]`; tổng vẫn0/89 cặp.** Đã chốt trình bày/control nội trang Sáng theo phạm vi bằng chứng; bản Tối và nghiệm thu toàn phạm vi còn chờ. Màn kế tiếp là ST-004 Sáng.
 
 Các mốc chức năng đã có bằng chứng từ trước vẫn được giữ, nhưng không tự chuyển thành tick nghiệm thu giao diện 100%:
 
