@@ -1,0 +1,464 @@
+{
+  "baseline_commit": "ac08834e9157feeda688519d40b436a305c278fb",
+  "revision": "The commit containing this file",
+  "status": "PASS for documented light-page scope; no full light/dark certification",
+  "checks": {
+    "static_php": "Scoped lint/Pint/PHPStan level7 PASS",
+    "frontend_typecheck_build": "PASS",
+    "unique_phpunit_cases": 9,
+    "passing_case_assertions": 193,
+    "test_attempts": [
+      {
+        "label": "initial",
+        "junit": ".runtime/st004-checkout/backend/storage/logs/st004-business-periods-initial.xml",
+        "junit_sha256": "dc40661cb658edd2b8f01c08cb96d1dda790097093fa20b4cb1aced33e437b78",
+        "rtk_summary_sha256": "18a2e78a94f61962a7ebb3955b12fe4da3d4b429fb5cd9c3c7da2c60fd26af2c",
+        "cases": [
+          {
+            "case": "Tests\\Feature\\Core\\Office\\BusinessPeriodRequestResultTest::test_office_creates_one_global_draft_with_adjacent_dates_and_replays_without_field_permissions",
+            "assertions": 36,
+            "passed": true,
+            "issues": []
+          },
+          {
+            "case": "Tests\\Feature\\Core\\Office\\BusinessPeriodRequestResultTest::test_completed_recovery_keeps_original_draft_after_activation_and_scoped_read_survives_manage_loss",
+            "assertions": 15,
+            "passed": true,
+            "issues": []
+          },
+          {
+            "case": "Tests\\Feature\\Core\\Office\\BusinessPeriodRequestResultTest::test_recovery_requires_owned_global_claim_and_does_not_enable_the_mobile_operation",
+            "assertions": 13,
+            "passed": true,
+            "issues": []
+          },
+          {
+            "case": "Tests\\Feature\\Core\\Office\\BusinessPeriodRequestResultTest::test_malformed_results_and_audits_cannot_rebind_an_owned_key_to_another_period_or_escape_as_500",
+            "assertions": 36,
+            "passed": true,
+            "issues": []
+          },
+          {
+            "case": "Tests\\Feature\\Core\\Office\\BusinessPeriodRequestResultTest::test_pending_and_completed_recovery_recheck_live_management_and_identity_after_source_reads",
+            "assertions": 12,
+            "passed": true,
+            "issues": []
+          },
+          {
+            "case": "Tests\\Feature\\Core\\Office\\BusinessPeriodsPageTest::test_global_calendar_has_five_states_and_coherent_minimal_participant_progress_without_business_writes",
+            "assertions": 0,
+            "passed": false,
+            "issues": [
+              "error"
+            ]
+          },
+          {
+            "case": "Tests\\Feature\\Core\\Office\\BusinessPeriodsPageTest::test_scoped_reader_denominator_and_selection_reveal_only_assigned_participants_and_validate_queries",
+            "assertions": 0,
+            "passed": false,
+            "issues": [
+              "error"
+            ]
+          },
+          {
+            "case": "Tests\\Feature\\Core\\Office\\BusinessPeriodsPageTest::test_calendar_selection_and_period_statuses_use_one_snapshot_during_native_activation",
+            "assertions": 10,
+            "passed": true,
+            "issues": []
+          },
+          {
+            "case": "Tests\\Feature\\Core\\Office\\BusinessPeriodsPageTest::test_current_calendar_grants_and_account_state_are_rechecked_after_snapshot",
+            "assertions": 5,
+            "passed": true,
+            "issues": []
+          }
+        ]
+      },
+      {
+        "label": "fixture-retry",
+        "junit": ".runtime/st004-checkout/backend/storage/logs/st004-business-periods-fixture-retry.xml",
+        "junit_sha256": "b5ca5cd7ea76f555c5b31988f7476f7ba287fa81936634662b15e6f92e838c77",
+        "rtk_summary_sha256": "b3fcc6036e74b7aa125f08a14f59b02fe5b9cd34c7469ea438e49a85bf5a350d",
+        "cases": [
+          {
+            "case": "Tests\\Feature\\Core\\Office\\BusinessPeriodsPageTest::test_global_calendar_has_five_states_and_coherent_minimal_participant_progress_without_business_writes",
+            "assertions": 41,
+            "passed": true,
+            "issues": []
+          },
+          {
+            "case": "Tests\\Feature\\Core\\Office\\BusinessPeriodsPageTest::test_scoped_reader_denominator_and_selection_reveal_only_assigned_participants_and_validate_queries",
+            "assertions": 25,
+            "passed": true,
+            "issues": []
+          }
+        ]
+      }
+    ],
+    "fixture_retry_reason": "Initial two page fixtures lacked count-site StockLocation; fixture-only fix, no application source fix",
+    "guard_database": "marketcrm_test",
+    "browser_database": "marketcrm_browser_test",
+    "backend_validation_artifact_sha256": "7e5a30c162abc5ea57a50955f7754b151d1cff91778d3d1f786389caa1b22481"
+  },
+  "source_sha256": {
+    "backend/resources/js/Layouts/StitchLayout.vue": "7630bb4082b88ca5c7c2ff693e7cc67f563e7075908072551f88231d4338fd49",
+    "backend/resources/css/stitch-compact.css": "be95f5dcd934bf272c4b7054d3bef58d09927f5dd0dc15a839ca7ed059103f33",
+    "backend/resources/js/Pages/Crm/BusinessPeriods.vue": "6442998d616449821600e19571422f33114e899b94e867165d7d998b11d58a50",
+    "backend/resources/js/crm/business-periods.ts": "f53090677cc03d4b715506bef121cce47f14d8c25464e163b68b441fcd2d9682",
+    "backend/resources/css/stitch-business-periods.css": "c07b184b34ef854a465a15ca0b2782bd48266690593f6c58d357faed00b235c7",
+    "backend/app/Http/Controllers/Web/BusinessPeriodsController.php": "4751d412c0492dd63dab7875779b2c9526cc6f12071dea0ca78d777e5581c980",
+    "backend/app/Support/Crm/BusinessPeriodsAccess.php": "15cb37f24485bdc505208ce3d151b9a832ed789589e4f34bdd6403cbf3dc7b64",
+    "backend/app/Support/Crm/BusinessPeriodsFilters.php": "4a28834ed51607acf1f6cfca26af940b6e40d7f83f58527a2fc645c0ad9495af",
+    "backend/app/Support/Crm/BusinessPeriodsReadModel.php": "307f2456a7c3167a450d93e5f903338fd512e421e665edf8712b5d9312fdeb50",
+    "backend/app/Support/Commands/OfficePeriodCreateResultLookup.php": "47c831a821564cb1ffe680cdeb5cc7d7268df5a6348738956a1103c6786f5fe9",
+    "backend/app/Support/Commands/RequestResultLookup.php": "1a183a5469fbf996f021e85350a6a0fb54e4e2ab6c6f19d44833d90d3ae7c18b",
+    "backend/tests/Feature/Core/Office/BusinessPeriodsPageTest.php": "186618dea1fb0f1b2360153879fbee8b4b7679328646ade67dc39943b666f28c",
+    "backend/tests/Feature/Core/Office/BusinessPeriodRequestResultTest.php": "32bd8cdf8ebbd78d169072054015c64709f381b52d79525d3ae592f84f89f8f1"
+  },
+  "source_git_lf_sha256": {
+    "backend/resources/js/Layouts/StitchLayout.vue": "7630bb4082b88ca5c7c2ff693e7cc67f563e7075908072551f88231d4338fd49",
+    "backend/resources/css/stitch-compact.css": "be95f5dcd934bf272c4b7054d3bef58d09927f5dd0dc15a839ca7ed059103f33",
+    "backend/resources/js/Pages/Crm/BusinessPeriods.vue": "6442998d616449821600e19571422f33114e899b94e867165d7d998b11d58a50",
+    "backend/resources/js/crm/business-periods.ts": "f53090677cc03d4b715506bef121cce47f14d8c25464e163b68b441fcd2d9682",
+    "backend/resources/css/stitch-business-periods.css": "c07b184b34ef854a465a15ca0b2782bd48266690593f6c58d357faed00b235c7",
+    "backend/app/Http/Controllers/Web/BusinessPeriodsController.php": "4751d412c0492dd63dab7875779b2c9526cc6f12071dea0ca78d777e5581c980",
+    "backend/app/Support/Crm/BusinessPeriodsAccess.php": "15cb37f24485bdc505208ce3d151b9a832ed789589e4f34bdd6403cbf3dc7b64",
+    "backend/app/Support/Crm/BusinessPeriodsFilters.php": "4a28834ed51607acf1f6cfca26af940b6e40d7f83f58527a2fc645c0ad9495af",
+    "backend/app/Support/Crm/BusinessPeriodsReadModel.php": "307f2456a7c3167a450d93e5f903338fd512e421e665edf8712b5d9312fdeb50",
+    "backend/app/Support/Commands/OfficePeriodCreateResultLookup.php": "47c831a821564cb1ffe680cdeb5cc7d7268df5a6348738956a1103c6786f5fe9",
+    "backend/app/Support/Commands/RequestResultLookup.php": "1a183a5469fbf996f021e85350a6a0fb54e4e2ab6c6f19d44833d90d3ae7c18b",
+    "backend/tests/Feature/Core/Office/BusinessPeriodsPageTest.php": "186618dea1fb0f1b2360153879fbee8b4b7679328646ade67dc39943b666f28c",
+    "backend/tests/Feature/Core/Office/BusinessPeriodRequestResultTest.php": "32bd8cdf8ebbd78d169072054015c64709f381b52d79525d3ae592f84f89f8f1"
+  },
+  "scoped_web_sha256": "f6469d0b75f46ce97d5db5068601eb376a0c548ddd77193855a092d80b11f1e6",
+  "geometry": {
+    "method": "Read-only browser DOM comparison with controlled equivalent display-only DTO; nonexistent period/site UUIDs, no business writes against that DTO",
+    "viewport": {
+      "width": 1280,
+      "height": 1024,
+      "device_scale_factor": 1.5
+    },
+    "regions": {
+      "main": [
+        240,
+        56,
+        1040,
+        968
+      ],
+      "heading": [
+        264,
+        80,
+        992,
+        100
+      ],
+      "h1": [
+        264,
+        80,
+        696.8229370117188,
+        60
+      ],
+      "actions": [
+        976.8229370117188,
+        80,
+        279.1770935058594,
+        40
+      ],
+      "list": [
+        264,
+        196,
+        992,
+        272.66668701171875
+      ],
+      "list_heading": [
+        280.66668701171875,
+        212.6666717529297,
+        958.6666870117188,
+        24
+      ],
+      "bottom_grid": [
+        264,
+        484.6666870117187,
+        992,
+        332.66668701171875
+      ],
+      "form_heading": [
+        280.66668701171875,
+        501.3333435058594,
+        370.6666870117187,
+        20
+      ],
+      "start_input": [
+        280.66668701171875,
+        551.3333740234375,
+        181.33334350585935,
+        40
+      ],
+      "end_input": [
+        470,
+        551.3333740234375,
+        181.33334350585935,
+        40
+      ],
+      "label_input": [
+        280.66668701171875,
+        621.3333740234375,
+        181.33334350585935,
+        40
+      ],
+      "code_input": [
+        470,
+        621.3333740234375,
+        181.33334350585935,
+        40
+      ],
+      "save_button": [
+        536.6875,
+        760.6666870117188,
+        114.64583587646484,
+        40
+      ],
+      "participant_heading": [
+        700.6666870117188,
+        501.3333435058594,
+        321.47918701171875,
+        40
+      ]
+    },
+    "table_column_widths": [
+      246.25,
+      96.9375,
+      171.1979217529297,
+      241.55209350585935,
+      202.7291717529297
+    ],
+    "colors_match_source": true,
+    "restored_native_data": true,
+    "temporary_fetch_media_viewport_overrides_cleared": true,
+    "complete_pixel_diff_certification": false,
+    "region_deltas_from_source": {
+      "main": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "heading": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "h1": [
+        0,
+        0,
+        0.0,
+        0
+      ],
+      "actions": [
+        0.0,
+        0,
+        -0.0,
+        0
+      ],
+      "list": [
+        0,
+        0,
+        0,
+        0.0
+      ],
+      "list_heading": [
+        0.0,
+        -0.0,
+        0.0,
+        0
+      ],
+      "bottom_grid": [
+        0,
+        0.0,
+        0,
+        0.0
+      ],
+      "form_heading": [
+        0.0,
+        -0.0,
+        0.0,
+        0
+      ],
+      "start_input": [
+        0.0,
+        0.0,
+        -0.0,
+        0
+      ],
+      "end_input": [
+        0,
+        0.0,
+        -0.0,
+        0
+      ],
+      "label_input": [
+        0.0,
+        0.0,
+        -0.0,
+        0
+      ],
+      "code_input": [
+        0,
+        0.0,
+        -0.0,
+        0
+      ],
+      "save_button": [
+        0.0,
+        0.0,
+        -0.0,
+        0
+      ],
+      "participant_heading": [
+        0.0,
+        -0.0,
+        -0.135407,
+        0
+      ]
+    }
+  },
+  "native_browser_proof": {
+    "database": "marketcrm_browser_test",
+    "verified_at": "2026-12-06T21:31:18Z",
+    "actor_username": "st001.qa",
+    "native_draft_count": 3,
+    "complete_owned_global_create_claim_count": 3,
+    "original_baseline_preserved": true,
+    "all_14_protected_tables_unchanged": true,
+    "existing_period_claims_unchanged": true,
+    "new_period_claim_count": 3,
+    "readonly_recovery_no_writes": true,
+    "readonly_recovery_table_fingerprints": {
+      "business_periods": {
+        "count": 7,
+        "sha256": "8e8d962c960f1cc761c856bcb3b6f8f128a6c718bd0d47b088ade4ebdea53154"
+      },
+      "business_period_sites": {
+        "count": 68,
+        "sha256": "4b72de07df38c65c8c8bbda8ef30870e4e7fc212e4a91b097f05c46440fe372e"
+      },
+      "request_results": {
+        "count": 96,
+        "sha256": "a3b06e900643ad52f413330a42fdf119dc16f7f8ad882222600889174281f06c"
+      },
+      "audit_logs": {
+        "count": 195,
+        "sha256": "dfab561aa4aa8c995f29e3481720531e585ed09f9e9f73cb53ace21c4d4df664"
+      }
+    },
+    "periods": [
+      {
+        "code": "QA-ST004-NATIVE",
+        "period_id": "01a24d3f-c0b0-7153-b78b-5411b0c13a71",
+        "status": "DRAFT",
+        "version": 1,
+        "start_date": "2026-12-07",
+        "end_date": "2026-12-08",
+        "label": "07/12/2026 → 08/12/2026",
+        "date_and_label_correct": true,
+        "participant_count": 11,
+        "participant_shift_count": 0,
+        "claim_id": "01a24d3f-c072-7cb0-8f55-ea475ef4b093",
+        "request_key_sha256": "0ad48e5445ea288a6a300cbbff921bccbd8607dbe6815941a0a96a0c67f6cf4f",
+        "complete_global_owned_claim": true,
+        "audits": [
+          {
+            "id": "01a24d3f-c0ef-78b8-ba9c-b94a48c8b1a8",
+            "action": "shifts.period.created",
+            "request_key_sha256": "0ad48e5445ea288a6a300cbbff921bccbd8607dbe6815941a0a96a0c67f6cf4f"
+          },
+          {
+            "id": "01a24d3f-c0f3-7ad9-b89d-34d9d4382a39",
+            "action": "command.completed",
+            "request_key_sha256": "0ad48e5445ea288a6a300cbbff921bccbd8607dbe6815941a0a96a0c67f6cf4f"
+          }
+        ],
+        "readonly_recovery_original_draft_v1": true
+      },
+      {
+        "code": "QA-ST004-RECOVER",
+        "period_id": "01a24d40-2b08-73ce-8ba6-d30a969cf5b4",
+        "status": "DRAFT",
+        "version": 1,
+        "start_date": "2026-12-08",
+        "end_date": "2026-12-09",
+        "label": "08/12/2026 → 09/12/2026",
+        "date_and_label_correct": true,
+        "participant_count": 11,
+        "participant_shift_count": 0,
+        "claim_id": "01a24d40-2ac0-77ba-bb78-bdbd5fa37b03",
+        "request_key_sha256": "f2a267816fb7d798274f6d0be2efcb34e1327cad3abcbb8a1e87047e58e3f9ee",
+        "complete_global_owned_claim": true,
+        "audits": [
+          {
+            "id": "01a24d40-2b1a-7635-9dc1-261f4b8ef492",
+            "action": "shifts.period.created",
+            "request_key_sha256": "f2a267816fb7d798274f6d0be2efcb34e1327cad3abcbb8a1e87047e58e3f9ee"
+          },
+          {
+            "id": "01a24d40-2b1e-7018-a7a7-77befb60306c",
+            "action": "command.completed",
+            "request_key_sha256": "f2a267816fb7d798274f6d0be2efcb34e1327cad3abcbb8a1e87047e58e3f9ee"
+          }
+        ],
+        "readonly_recovery_original_draft_v1": true
+      },
+      {
+        "code": "QA-ST004-RETRY",
+        "period_id": "01a24d41-2319-7537-b63f-d8b841b05d66",
+        "status": "DRAFT",
+        "version": 1,
+        "start_date": "2026-12-09",
+        "end_date": "2026-12-10",
+        "label": "09/12/2026 → 10/12/2026",
+        "date_and_label_correct": true,
+        "participant_count": 11,
+        "participant_shift_count": 0,
+        "claim_id": "01a24d41-2307-7814-9953-4690a69d4a58",
+        "request_key_sha256": "a6030d4124c90ed294b400e2c6377834b878821d0d4d9988af91e7414d7923a0",
+        "complete_global_owned_claim": true,
+        "audits": [
+          {
+            "id": "01a24d41-2325-7da1-af0d-fc3f23c570eb",
+            "action": "shifts.period.created",
+            "request_key_sha256": "a6030d4124c90ed294b400e2c6377834b878821d0d4d9988af91e7414d7923a0"
+          },
+          {
+            "id": "01a24d41-232a-7635-9693-1996934ae929",
+            "action": "command.completed",
+            "request_key_sha256": "a6030d4124c90ed294b400e2c6377834b878821d0d4d9988af91e7414d7923a0"
+          }
+        ],
+        "readonly_recovery_original_draft_v1": true
+      }
+    ],
+    "source_database_accessed": false,
+    "source_database_changed": false
+  },
+  "browser_checks": {
+    "overnight_and_code_validation_one_toast_focus": true,
+    "lost_post_200_response_reload_get_without_repost": true,
+    "failed_before_post_reload_get_then_same_key_and_body": true,
+    "reader_only_assigned_A02_no_create_inputs": true,
+    "independent_pagination_focus_after_final_fix": true,
+    "loading_empty_500_retry": true,
+    "mobile_390x844_no_document_horizontal_overflow": true,
+    "menu_keyboard_escape_focus": true,
+    "reduced_motion_animation_0s": true,
+    "temporary_overrides_cleared": true
+  },
+  "source_database_changed": false,
+  "sql_backup_skipped_reason": "Only isolated test/browser database fixture and QA writes",
+  "remaining": [
+    "Dark frame",
+    "ST045/QA22b period actions",
+    "Shift detail destination",
+    "Count approval destination",
+    "Complete 100% light/dark acceptance"
+  ]
+}

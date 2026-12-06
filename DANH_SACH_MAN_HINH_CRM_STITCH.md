@@ -29,7 +29,7 @@ Mỗi dòng checklist đại diện cho **một cặp Sáng + Tối**. Các form
 
 **Đã xác nhận đạt: 0/89 cặp, tương ứng 0/178 frame. Còn 89/89 cặp cần đối chiếu và hoàn thiện.**
 
-Hiện chưa chốt màn toàn phạm vi100%. ST-001, ST-002 và ST-003 đã chốt phần trình bày/control nội trang bản Sáng bằng đối chiếu trực tiếp Stitch và backend; bản Tối cùng các phần còn chờ vẫn theo dõi riêng bên dưới. Các màn WIP khác chưa được chốt. Không tick hoàn tất chỉ dựa trên phần code đã tạo.
+Hiện chưa chốt màn toàn phạm vi100%. ST-001, ST-002, ST-003 và ST-004 đã chốt phần trình bày/control nội trang bản Sáng bằng đối chiếu trực tiếp Stitch và backend; bản Tối cùng các phần còn chờ vẫn theo dõi riêng bên dưới. Các màn WIP khác chưa được chốt. Không tick hoàn tất chỉ dựa trên phần code đã tạo.
 
 ### Triển khai bản Sáng trước — ST-001
 
@@ -63,7 +63,18 @@ Theo yêu cầu mới nhất, thực hiện **từng màn một**, bản Sáng t
 - [x] QA trình bày/control nội trang Sáng:12vùng đối chiếu1280×1024, bộ giá VN, CSV đủ dòng/che quyền, tài khoản chỉ xem, mobile390×844, bàn phím/focus, lỗi/rỗng/retry/stale409 và reduced motion. Nối/kiểm liên kết từ Dashboard/ST-002. Xem [bằng chứng ST-003](docs/evidence/ST-003-light-20261207.md); modal xem lại dùng token chung, chưa có frame modal độc lập để chứng nhận hình thức100%.
 - [ ] Triển khai/đối chiếu bản Tối và đủ toàn phạm vi trước tick cặp ST-003.
 
-**ST-003 vẫn `[ ]`; tổng vẫn0/89 cặp.** Đã chốt trình bày/control nội trang Sáng theo phạm vi bằng chứng; bản Tối và nghiệm thu toàn phạm vi còn chờ. Màn kế tiếp là ST-004 Sáng.
+**ST-003 vẫn `[ ]`; tổng vẫn0/89 cặp.** Đã chốt trình bày/control nội trang Sáng theo phạm vi bằng chứng; bản Tối và nghiệm thu toàn phạm vi còn chờ. ST-004 Sáng được thực hiện tiếp bên dưới.
+
+### ST-004 bản Sáng — Kỳ vận hành
+
+- [x] Đọc đúng frame `node_1697960533184082941`, lưu [đặc tả](docs/design/stitch-ST-004-light.md) và [số đo nguồn](docs/evidence/ST-004-light-source-20261207.json); sidebar accordion 240 px/header 56 px, không tự thêm bảng duyệt kiểm kê hoặc CSV ngoài frame hiện tại.
+- [x] Kết nối bảng 5 trạng thái, tạo nháp qua đêm và sạp tham gia; snapshot/phân trang theo quyền, mẫu số participant đã lưu, không lấy số sạp đang active thay lịch sử.
+- [x] Tạo nháp native với nhãn hai ngày chỉ đọc; giữ key/body qua reload, GET kết quả gốc và gửi lại an toàn. Ba kỳ DRAFT v1/ba claim, mỗi kỳ11 participant/0 ca;14 bảng bảo vệ không đổi.
+- [x] QA14 vùng1280×1024, màu/chữ/form, reader/mobile/phím/focus/reduced motion, rỗng/500/retry và hồi quy shell ST-002; backend9 ca/193 assertion cùng typecheck/build biệt lập đạt theo [bằng chứng](docs/evidence/ST-004-light-20261207.md). Đây là phạm vi trình bày/control nội trang Sáng, không phải chứng nhận pixel-diff toàn frame.
+- [ ] Triển khai/đối chiếu ST-045/QA22b thao tác kỳ, chi tiết ca và workflow duyệt kiểm kê khi đến lượt; các liên kết đích hiện thông báo đang hoàn thiện.
+- [ ] Triển khai/đối chiếu bản Tối và đủ toàn phạm vi trước tick cặp ST-004.
+
+**ST-004 vẫn `[ ]`; tổng vẫn0/89 cặp.** Đã chốt phạm vi Sáng nêu trên; tiếp theo ST-005 Sáng. Database nguồn không đổi.
 
 Các mốc chức năng đã có bằng chứng từ trước vẫn được giữ, nhưng không tự chuyển thành tick nghiệm thu giao diện 100%:
 

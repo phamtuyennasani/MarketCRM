@@ -1,5 +1,15 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## UI-STITCH05A — ST-004 Kỳ vận hành Sáng — 07/12/2026
+
+Đã chốt phạm vi trình bày/control nội trang Sáng theo [đúng frame hiện tại](design/stitch-ST-004-light.md): sidebar accordion 240 px/header 56 px, bảng kỳ 5 trạng thái, form tạo nháp một đêm và sạp tham gia. Snapshot đọc tối thiểu, phân trang5 kỳ/4 sạp và mẫu số theo participant đã lưu; reader chỉ thấy sạp được phân quyền. Không thêm bảng duyệt kiểm kê/CSV hoặc modal ngoài mẫu; thao tác kỳ thuộc ST-045/QA22b còn chờ.
+
+Native QA tạo3 kỳ DRAFT v1/3 claim, mỗi kỳ11 participant/0 ca. Đã kiểm mất phản hồi 200 sau ghi rồi reload/GET không POST lại; lỗi trước máy chủ rồi reload/GET/gửi lại cùng key/body không tạo trùng.14 bảng kho/bán/tiền/nợ/ca/phiếu nhập/snapshot và claim cũ giữ nguyên; GET recovery không ghi. Office global-create recovery ràng buộc actor/key/audit/kỳ và quyền hiện tại, không mở PAT.
+
+Đối chiếu14 vùng1280×1024, màu/chữ/form; reader/mobile/phím/focus, cuộn nội dung, loading/rỗng/500/retry/reduced motion và hồi quy shell ST-002 đạt. Backend9 ca/193 assertion qua hai lượt (7 ca đầu đạt; sửa fixture vị trí kho rồi2 ca đạt), static và frontend typecheck/build biệt lập đạt; xem [bằng chứng/giới hạn](evidence/ST-004-light-20261207.md).
+
+Chưa tick cặp ST-004: bản Tối và các workflow đích còn chờ; tổng 0/89 cặp. Tiếp theo ST-005 Sáng. Giữ WIP ngoài phạm vi và các gate B/RW/Flutter/UI-CRM. Database ứng dụng nguồn không đổi; không backup/dọn SQL.
+
 ## UI-STITCH04A — ST-003 Lô chờ giá & Tất cả lô Sáng — 07/12/2026
 
 Đã chốt phạm vi trình bày/control nội trang Sáng theo [frame Stitch](design/stitch-ST-003-light.md): hai tab, lọc sạp/NCC/lô hết hàng, bảng sửa hai loại giá, lịch sử và CSV.12vùng đo ở1280×1024 khớp bố cục nguồn; đối chiếu nội dung tương đương bằng DTO hình thức tạm với ID lô không tồn tại, tách rõ khỏi kiểm nghiệp vụ native. Không đưa dữ liệu mẫu vào UI vận hành. Đã nối và kiểm link từ cảnh báo Dashboard và menu ST-002.

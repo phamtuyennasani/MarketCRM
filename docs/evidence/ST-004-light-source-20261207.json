@@ -1,0 +1,37 @@
+{
+  "project": "https://stitch.google.com/projects/12100456644064816762",
+  "node": "node_1697960533184082941",
+  "source": "screens/crm-ky-ca/CrmKyCa.html",
+  "observed_at_local_date": "2026-12-07",
+  "method": "Direct read-only browser DOM, computed styles and screenshot of approved frame",
+  "viewport": {"width":1280,"height":1024},
+  "regions": {
+    "sidebar": [0,0,240,1024],
+    "header": [240,0,1040,56],
+    "main": [240,56,1040,968],
+    "heading": [264,80,992,100],
+    "h1": [264,80,696.822937,60],
+    "actions": [976.822937,80,279.177094,40],
+    "list": [264,196,992,272.666687],
+    "list_heading": [280.666687,212.666672,958.666687,24],
+    "bottom_grid": [264,484.666687,992,332.666687],
+    "form_heading": [280.666687,501.333344,370.666687,20],
+    "start_input": [280.666687,551.333374,181.333344,40],
+    "end_input": [470,551.333374,181.333344,40],
+    "label_input": [280.666687,621.333374,181.333344,40],
+    "code_input": [470,621.333374,181.333344,40],
+    "save_button": [536.6875,760.666687,114.645836,40],
+    "participant_heading": [700.666687,501.333344,321.614594,40]
+  },
+  "table_column_widths": [246.25,96.9375,171.208344,241.552094,202.71875],
+  "source_fixture": {
+    "dates": ["05/12/2026 → 06/12/2026","04/12/2026 → 05/12/2026","03/12/2026 → 04/12/2026","02/12/2026 → 03/12/2026","01/12/2026 → 02/12/2026"],
+    "codes": ["KY-0512","KY-0412","KY-0312","KY-0212","KY-0112"],
+    "statuses": ["DRAFT","ACTIVE","CLOSING","CLOSED","CANCELLED"],
+    "start_date": "2026-12-06",
+    "end_date": "2026-12-07",
+    "code": "KY-0612",
+    "selected_period_label": "04/12/2026 → 05/12/2026"
+  },
+  "certification": "Source measurements only; no claim of implementation or complete light/dark acceptance."
+}

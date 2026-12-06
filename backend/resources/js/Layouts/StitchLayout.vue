@@ -5,11 +5,13 @@ import { api, clearToast, notify, toast } from '../crm/api';
 import { object } from '../crm/types';
 import '@fontsource/plus-jakarta-sans/600.css';
 import '@fontsource/plus-jakarta-sans/700.css';
+import '@fontsource/source-code-pro/400.css';
 import '@fontsource/source-code-pro/500.css';
 import '@fontsource/source-code-pro/600.css';
 import '@fontsource/source-code-pro/700.css';
 import '@fontsource-variable/material-symbols-outlined';
 import '../../css/stitch-dashboard.css';
+import '../../css/stitch-compact.css';
 
 const props = defineProps<{
     user: { name: string; username?: string | null };
@@ -21,6 +23,7 @@ const props = defineProps<{
     exportDisabled: boolean;
     pendingCostCount?: number | null;
     mainId: string;
+    shellVariant?: 'standard' | 'compact';
 }>();
 const emit = defineEmits<{ export: [] }>();
 const menuOpen = ref(false), isMobile = ref(false), menuTrigger = ref<HTMLButtonElement>(), navigation = ref<HTMLElement>(), sidebar = ref<HTMLElement>();
@@ -73,8 +76,11 @@ const brandHref = computed(() => permitted.value.has('dashboard') ? '/crm/dashbo
     : menu.flatMap(group => group.items).find(item => item.key === props.activeKey)?.href ?? '/crm/' + props.activeKey);
 const groups = computed(() => menu.map(group => ({ ...group, items: group.items.filter(item => permitted.value.has(item.key)) })).filter(group => group.items.length));
 // Other destinations remain explicit placeholders until their Stitch screen is delivered.
-const delivered = new Set(['dashboard', 'purchase-plans', 'lot-costs', 'inventory', 'sites', 'users', 'roles', 'products', 'suppliers', 'customers', 'reasons']);
-const initials = computed(() => props.user.name.trim().split(/\s+/).slice(-2).map(value => value[0]).join('').toUpperCase());
+const delivered = new Set(['dashboard', 'purchase-plans', 'lot-costs', 'business-periods', 'inventory', 'sites', 'users', 'roles', 'products', 'suppliers', 'customers', 'reasons']);
+const initials = computed(() => {
+    const name = props.shellVariant === 'compact' ? props.user.name.split(' · ')[0] ?? props.user.name : props.user.name;
+    return name.trim().split(/\s+/).slice(-2).map(value => value[0]).join('').toUpperCase();
+});
 const pendingCostBadge = computed(() => props.pendingCostCount !== undefined ? props.pendingCostCount : currentPendingCostCount.value);
 
 function cancelPendingCostCount() { costRequest?.abort(); costRequest = undefined; costGeneration++; currentPendingCostCount.value = null; }
@@ -104,34 +110,44 @@ function closeMenu() { menuOpen.value = false; nextTick(() => menuTrigger.value?
 function mediaChanged() { isMobile.value = mobileQuery?.matches ?? false; if (!isMobile.value) menuOpen.value = false; }
 function trapMenu(event: KeyboardEvent) {
     if (!isMobile.value || !menuOpen.value || event.key !== 'Tab') return;
-    const controls = Array.from(sidebar.value?.querySelectorAll<HTMLElement>('a[href],button:not(:disabled)') ?? []);
+    const controls = Array.from(sidebar.value?.querySelectorAll<HTMLElement>('a[href],button:not(:disabled),summary') ?? [])
+        .filter(control => control.tagName === 'SUMMARY' || !control.closest('details:not([open])'));
     const first = controls[0], last = controls[controls.length - 1];
     if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
     else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
 }
-async function toggleMenu() { menuOpen.value = !menuOpen.value; if (menuOpen.value) { await nextTick(); navigation.value?.querySelector<HTMLElement>('a,button')?.focus(); } }
+async function toggleMenu() { menuOpen.value = !menuOpen.value; if (menuOpen.value) { await nextTick(); navigation.value?.querySelector<HTMLElement>('summary,a,button')?.focus(); } }
 onMounted(() => { mounted = true; mobileQuery = window.matchMedia('(max-width: 900px)'); mediaChanged(); mobileQuery.addEventListener('change', mediaChanged); loadPendingCostCount(); });
 onUnmounted(() => { mounted = false; cancelPendingCostCount(); mobileQuery?.removeEventListener('change', mediaChanged); clearToast(); });
 </script>
 
 <template>
-    <div class="st-dashboard">
+    <div class="st-dashboard" :class="{ 'st-shell-compact': shellVariant === 'compact' }">
         <a :href="'#' + mainId" class="st-skip">Đến nội dung chính</a>
         <aside ref="sidebar" class="st-sidebar" :class="{ 'is-open': menuOpen }" :inert="isMobile && !menuOpen" :role="isMobile && menuOpen ? 'dialog' : undefined" :aria-modal="isMobile && menuOpen || undefined" aria-label="Điều hướng CRM" @keydown.esc="closeMenu" @keydown="trapMenu">
             <div class="st-sidebar-top">
                 <Link :href="brandHref" class="st-brand"><span class="st-brand-mark"><span class="st-icon" aria-hidden="true">storefront</span></span><span><strong class="st-brand-title">Chợ Đầu Mối CRM</strong><span class="st-brand-caption">Quản trị đa điểm bán</span></span></Link>
                 <nav id="st-dashboard-navigation" ref="navigation" class="st-nav" aria-label="Điều hướng CRM Admin">
-                    <div v-for="group in groups" :key="group.label" class="st-nav-group"><span class="st-nav-label">{{ group.label }}</span><template v-for="item in group.items" :key="item.key">
+                    <template v-for="group in groups" :key="group.label">
+                    <details v-if="shellVariant === 'compact'" class="st-nav-disclosure" :open="group.items.some(item => item.key === activeKey)">
+                        <summary class="st-nav-summary"><span class="st-nav-label">{{ group.label }}</span><span class="st-icon" aria-hidden="true">expand_more</span></summary>
+                        <div class="st-nav-group"><template v-for="item in group.items" :key="item.key">
+                            <Link v-if="delivered.has(item.key)" :href="item.href ?? '/crm/' + item.key" class="st-nav-link" :aria-current="item.key === activeKey ? 'page' : undefined" @click="navigate(item)"><span><span class="st-icon" aria-hidden="true">{{ item.icon }}</span><span class="st-nav-text">{{ item.label }}</span></span><span v-if="item.key === 'lot-costs' && pendingCostBadge" class="st-nav-badge">{{ pendingCostBadge }}</span></Link>
+                            <button v-else type="button" class="st-nav-link" @click="navigate(item)"><span><span class="st-icon" aria-hidden="true">{{ item.icon }}</span><span class="st-nav-text">{{ item.label }}</span></span><span v-if="item.key === 'lot-costs' && pendingCostBadge" class="st-nav-badge">{{ pendingCostBadge }}</span></button>
+                        </template></div>
+                    </details>
+                    <div v-else class="st-nav-group"><span class="st-nav-label">{{ group.label }}</span><template v-for="item in group.items" :key="item.key">
                         <Link v-if="delivered.has(item.key)" :href="item.href ?? '/crm/' + item.key" class="st-nav-link" :aria-current="item.key === activeKey ? 'page' : undefined" @click="navigate(item)"><span><span class="st-icon" aria-hidden="true">{{ item.icon }}</span><span class="st-nav-text">{{ item.label }}</span></span><span v-if="item.key === 'lot-costs' && pendingCostBadge" class="st-nav-badge">{{ pendingCostBadge }}</span></Link>
                         <button v-else type="button" class="st-nav-link" @click="navigate(item)"><span><span class="st-icon" aria-hidden="true">{{ item.icon }}</span><span class="st-nav-text">{{ item.label }}</span></span><span v-if="item.key === 'lot-costs' && pendingCostBadge" class="st-nav-badge">{{ pendingCostBadge }}</span></button>
                     </template></div>
+                    </template>
                 </nav>
             </div>
             <button type="button" class="st-account" @click="planned('Tài khoản')"><span class="st-avatar" aria-hidden="true">{{ initials }}</span><span><strong>{{ user.name }}</strong><small>Quản trị trong phạm vi quyền</small></span></button>
         </aside>
         <button v-if="menuOpen" type="button" class="st-menu-backdrop" aria-label="Đóng điều hướng" @click="closeMenu"></button>
         <div class="st-workspace" :inert="isMobile && menuOpen">
-            <header class="st-topbar"><span class="st-scope"><button ref="menuTrigger" type="button" class="st-menu-toggle st-icon-button" aria-label="Mở điều hướng" :aria-expanded="menuOpen" aria-controls="st-dashboard-navigation" @click="toggleMenu"><span class="st-icon" aria-hidden="true">menu</span></button><span class="st-icon st-scope-icon" aria-hidden="true">verified_user</span><span>Phạm vi quyền: Tất cả sạp được phân quyền</span></span><div class="st-topbar-tools"><span class="st-sync" role="status"><span class="st-icon" aria-hidden="true">{{ loading ? 'sync' : failure ? 'wifi_off' : 'wifi' }}</span>{{ loading ? 'Đang đồng bộ' : failure ? 'Chưa đồng bộ' : 'Đồng bộ trực tuyến' }}</span><button type="button" class="st-btn" :disabled="loading || !!failure || exporting || exportDisabled" @click="emit('export')"><span class="st-icon" aria-hidden="true">download</span>{{ exporting ? 'Đang xuất…' : 'Xuất CSV' }}</button></div></header>
+            <header class="st-topbar"><span class="st-scope"><button ref="menuTrigger" type="button" class="st-menu-toggle st-icon-button" aria-label="Mở điều hướng" :aria-expanded="menuOpen" aria-controls="st-dashboard-navigation" @click="toggleMenu"><span class="st-icon" aria-hidden="true">menu</span></button><span class="st-icon st-scope-icon" aria-hidden="true">verified_user</span><span>Phạm vi quyền: Tất cả sạp được phân quyền</span></span><div class="st-topbar-tools"><span class="st-sync" role="status"><span class="st-icon" aria-hidden="true">{{ loading ? 'sync' : failure ? 'wifi_off' : 'wifi' }}</span>{{ loading ? 'Đang đồng bộ' : failure ? 'Chưa đồng bộ' : 'Đồng bộ trực tuyến' }}</span><button v-if="shellVariant !== 'compact'" type="button" class="st-btn" :disabled="loading || !!failure || exporting || exportDisabled" @click="emit('export')"><span class="st-icon" aria-hidden="true">download</span>{{ exporting ? 'Đang xuất…' : 'Xuất CSV' }}</button></div></header>
             <slot />
         </div>
         <div class="st-toast-region" role="status" aria-atomic="true"><Transition name="st-pop"><div v-if="toast" :key="toast.sequence" class="st-toast" :class="{ 'st-toast--error': toast.kind === 'error' }"><span class="st-icon" aria-hidden="true">{{ toast.kind === 'error' ? 'error' : 'check_circle' }}</span><p>{{ toast.text }}</p><button type="button" class="st-icon-button" aria-label="Đóng thông báo" @click="clearToast"><span class="st-icon" aria-hidden="true">close</span></button></div></Transition></div>

@@ -1,0 +1,33 @@
+/* ST-004 uses the approved 240px accordion navigation and 56px header. */
+.st-shell-compact { height: 100dvh; overflow: hidden; }
+.st-shell-compact .st-workspace { height: 100dvh; min-height: 0; overflow: hidden; }
+.st-shell-compact .st-main { min-height: 0; overflow-y: auto; overscroll-behavior-y: contain; }
+.st-shell-compact .st-sidebar { flex-basis: 240px; width: 240px; padding: 12px; overflow: hidden; }
+.st-shell-compact .st-sidebar-top { flex: 1; min-height: 0; overflow: hidden; gap: 12px; }
+.st-shell-compact .st-brand { flex-shrink: 0; gap: 8px; }
+.st-shell-compact .st-brand > span:last-child { min-width: 0; }
+.st-shell-compact .st-brand-title, .st-shell-compact .st-brand-caption { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st-shell-compact .st-brand-mark { flex-basis: 36px; width: 36px; height: 36px; }
+.st-shell-compact .st-brand-mark .st-icon { font-size: 15px; }
+.st-shell-compact .st-nav { flex: 1; min-height: 0; gap: 8px; padding-right: 4px; overflow-y: auto; }
+.st-shell-compact .st-nav-disclosure { min-width: 0; flex-shrink: 0; }
+.st-shell-compact .st-nav-summary { display: flex; align-items: center; justify-content: space-between; padding: 4px 8px; border-radius: 12px; color: var(--st-muted); cursor: pointer; list-style: none; user-select: none; }
+.st-shell-compact .st-nav-summary::-webkit-details-marker { display: none; }
+.st-shell-compact .st-nav-summary:hover { color: var(--st-text); background: var(--st-low); }
+.st-shell-compact .st-nav-summary:focus-visible { outline: 2px solid var(--st-primary); outline-offset: -2px; }
+.st-shell-compact .st-nav-label { padding: 0; text-transform: uppercase; letter-spacing: .55px; }
+.st-shell-compact .st-nav-summary > .st-icon { font-size: 13px; transition: transform .16s ease; }
+.st-shell-compact .st-nav-disclosure[open] > summary > .st-icon { transform: rotate(180deg); }
+.st-shell-compact .st-nav-group { margin-top: 4px; }
+.st-shell-compact .st-nav-link { padding-inline: 8px; }
+.st-shell-compact .st-account { flex-shrink: 0; margin-top: 8px; padding-top: 8px; min-width: 0; }
+.st-shell-compact .st-account > span:last-child { min-width: 0; }
+.st-shell-compact .st-account strong, .st-shell-compact .st-account small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st-shell-compact .st-topbar { height: 56px; }
+.st-shell-compact .st-scope-icon { color: var(--st-primary); }
+@media (max-width: 900px) {
+    .st-shell-compact .st-sidebar { flex-basis: auto; width: min(240px, calc(100vw - 48px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .st-shell-compact .st-nav-summary > .st-icon { transition: none; }
+}

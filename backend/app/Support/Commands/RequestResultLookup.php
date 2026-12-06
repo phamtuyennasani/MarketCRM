@@ -105,12 +105,16 @@ final class RequestResultLookup
         return $this->lookup($actor, $filters, false);
     }
 
-    /** Office recovery for the existing price writer; mobile admission is unchanged.
+    /** Office recovery for management writers; mobile admission is unchanged.
      * @param  array<string,mixed>  $filters
      * @return array<string,mixed>
      */
     public function handleOffice(User $actor, array $filters): array
     {
+        if (($filters['operation'] ?? null) === OfficePeriodCreateResultLookup::OPERATION) {
+            return app(OfficePeriodCreateResultLookup::class)->read($actor, $filters);
+        }
+
         return $this->lookup($actor, $filters, true);
     }
 
