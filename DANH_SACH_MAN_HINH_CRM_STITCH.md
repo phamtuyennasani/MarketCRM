@@ -29,7 +29,7 @@ Mỗi dòng checklist đại diện cho **một cặp Sáng + Tối**. Các form
 
 **Đã xác nhận đạt: 0/89 cặp, tương ứng 0/178 frame. Còn 89/89 cặp cần đối chiếu và hoàn thiện.**
 
-Hiện chưa chốt màn toàn phạm vi100%. ST-001, ST-002, ST-003, ST-004 và ST-005 đã chốt phần trình bày/control nội trang bản Sáng bằng đối chiếu trực tiếp Stitch và backend; bản Tối cùng các phần còn chờ vẫn theo dõi riêng bên dưới. Các màn WIP khác chưa được chốt. Không tick hoàn tất chỉ dựa trên phần code đã tạo.
+Hiện chưa chốt màn toàn phạm vi100%. ST-001, ST-002, ST-003, ST-004 và ST-005 đã chốt phần trình bày/control nội trang bản Sáng bằng đối chiếu trực tiếp Stitch và backend; bản Tối cùng các phần còn chờ vẫn theo dõi riêng bên dưới. ST-006 đã triển khai nền Sáng và kết nối công nợ, còn gate màu trạng thái/hạn mức nêu riêng bên dưới. Các màn WIP khác chưa được chốt. Không tick hoàn tất chỉ dựa trên phần code đã tạo.
 
 ### Triển khai bản Sáng trước — ST-001
 
@@ -85,7 +85,19 @@ Theo yêu cầu mới nhất, thực hiện **từng màn một**, bản Sáng t
 - [ ] Triển khai/nối và kiểm ST-020 Chi tiết & Form Sản phẩm khi đến lượt; nút thêm/sửa/chi tiết hiện thông báo đang hoàn thiện.
 - [ ] Triển khai/đối chiếu bản Tối và đủ toàn phạm vi trước tick cặp ST-005.
 
-**ST-005 vẫn `[ ]`; tổng vẫn 0/89 cặp.** Đã chốt phạm vi Sáng nêu trên; tiếp theo ST-006 Sáng. Database nguồn không đổi.
+**ST-005 vẫn `[ ]`; tổng vẫn 0/89 cặp.** Đã chốt phạm vi Sáng nêu trên; ST-006 Sáng được triển khai tiếp bên dưới. Database nguồn không đổi.
+
+### ST-006 bản Sáng — Khách sỉ & Công nợ
+
+- [x] Đọc đúng frame `node_9931807622039103933`, lưu [đặc tả](docs/design/stitch-ST-006-light.md) và [23 vùng nguồn](docs/evidence/ST-006-source-20261207.json); dựng hai card theo shell chuẩn 256/64, giữ cỡ chữ gốc.
+- [x] Kết nối danh mục WHOLESALE một dòng/khách, công nợ theo sạp từ ledger/proof native cùng snapshot; thiếu quyền hoặc tài khoản chưa khởi tạo giữ null. Không lấy sales trừ receipts hoặc trừ cấn nợ hai lần.
+- [x] Search/phân trang 3 dòng, chọn khách nội trang, tra cứu sạp 20 dòng và CSV đủ kết quả lọc có fingerprint/kiểm lại quyền; metadata reader không thấy số tiền, tài khoản hoặc nút thêm.
+- [x] QA 23 vùng ở1280×1024: 22 vùng khớp trong 1e-6 px, rộng bảng phải lệch 0,010437 px; phím/mobile 390, giảm chuyển động, chọn khách/500/rỗng/retry/CSV409 và hai CSVnative đạt. Backend 6 ca/214 assertion qua hai lượt, formatter 26 ca, static và build/typecheck biệt lập đạt theo [bằng chứng](docs/evidence/ST-006-light-20261207.md). 29 bảng giữ nguyên sau baseline fixture; database nguồn không đổi.
+- [ ] Đóng nghiệm thu hình thức Sáng 100%: màu dư nợ dòng khách thứ hai và số dư sạp đầu của mẫu còn cần khớp theo ngữ nghĩa trạng thái; backend chưa có hạn mức/risk policy nên không tự đặt ngưỡng. Hạn mức/tỷ lệ/cảnh báo native vẫn null; dữ liệu hạn mức của Stitch chỉ dùng đối chiếu trình bày.
+- [ ] Triển khai/nối và đối chiếu ST-019 Hồ sơ & Form Khách hàng khi đến lượt; nút thêm/hồ sơ hiện một thông báo đang hoàn thiện, không mở form chung.
+- [ ] Triển khai/đối chiếu bản Tối và đủ toàn phạm vi trước tick cặp ST-006.
+
+**ST-006 vẫn `[ ]`; tổng vẫn 0/89 cặp.** Đã lưu mốc nền Sáng và tích hợp backend; gate nghiệm thu giữ mở. Tiếp theo ST-007 Sáng theo thứ tự plan, không coi build/test hoặc số đo bố cục là chứng nhận pixel 100%. Không backup/dọn SQL vì database nguồn không đổi.
 
 Các mốc chức năng đã có bằng chứng từ trước vẫn được giữ, nhưng không tự chuyển thành tick nghiệm thu giao diện 100%:
 

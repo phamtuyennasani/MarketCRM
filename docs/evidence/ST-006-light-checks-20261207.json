@@ -1,0 +1,548 @@
+{
+  "baseline_commit": "253d5dd7c9561961b491da9f35bf2ecc2c86429f",
+  "revision": "The commit containing this artifact",
+  "status": "PASS for native integration, light layout and documented controls; full light/dark visual acceptance remains pending",
+  "source_sha256": {
+    "backend/app/Http/Controllers/Web/CustomerDebtController.php": "db9c57c7a3ab8307f8f35efc09a605ea647c07b1c10faadd903d7c29f6982411",
+    "backend/app/Support/Crm/CustomerDebtCsv.php": "254fad12f97ddc23be62a816fccab90a39e843f4ae954089b626e9659ad76758",
+    "backend/app/Support/Crm/CustomerDebtAccess.php": "a53ab2f0472bcc4541e273312d1493e4b40b552a4b5f61c487cc0671fb528043",
+    "backend/app/Support/Crm/CustomerDebtFilters.php": "c8d3daeabc298d29bc581873dc1cc5861f831627c2f64a902bf641fe05c5f7b7",
+    "backend/app/Support/Crm/CustomerDebtReadModel.php": "b9a297272300687a0eb49d073629e0f8046c8ff6818c63761a9efb887795f6f9",
+    "backend/app/Support/Crm/CustomerDebtSourceProof.php": "b6e58e5e8ea2c0c0a80ac77efcab00d0eb251e794ecc782c9b377039d381102e",
+    "backend/tests/Feature/Core/Office/CustomerDebtPageTest.php": "7664aa34b2df0ce8e9ffb814930321d9e11ddf4999162b90ade09a70ff52cda3",
+    "backend/resources/js/Pages/Crm/CustomerDebt.vue": "01e60405f2a3210540dfd6ed4672d4bfb78ccdcd946cd723f8b7ec440537de22",
+    "backend/resources/js/crm/customer-debt.ts": "2f5f2bac7c009c24dfeed2ecbeba8460bcdf7a19d952ac4c37ca1fb2dea13d8b",
+    "backend/resources/css/stitch-customer-debt.css": "0dcb318ff64991edc0b99a27c10440556858ffafa9722e76c77a64cc45d375df"
+  },
+  "source_git_lf_sha256": {
+    "backend/app/Http/Controllers/Web/CustomerDebtController.php": "db9c57c7a3ab8307f8f35efc09a605ea647c07b1c10faadd903d7c29f6982411",
+    "backend/app/Support/Crm/CustomerDebtCsv.php": "254fad12f97ddc23be62a816fccab90a39e843f4ae954089b626e9659ad76758",
+    "backend/app/Support/Crm/CustomerDebtAccess.php": "a53ab2f0472bcc4541e273312d1493e4b40b552a4b5f61c487cc0671fb528043",
+    "backend/app/Support/Crm/CustomerDebtFilters.php": "c8d3daeabc298d29bc581873dc1cc5861f831627c2f64a902bf641fe05c5f7b7",
+    "backend/app/Support/Crm/CustomerDebtReadModel.php": "b9a297272300687a0eb49d073629e0f8046c8ff6818c63761a9efb887795f6f9",
+    "backend/app/Support/Crm/CustomerDebtSourceProof.php": "b6e58e5e8ea2c0c0a80ac77efcab00d0eb251e794ecc782c9b377039d381102e",
+    "backend/tests/Feature/Core/Office/CustomerDebtPageTest.php": "7664aa34b2df0ce8e9ffb814930321d9e11ddf4999162b90ade09a70ff52cda3",
+    "backend/resources/js/Pages/Crm/CustomerDebt.vue": "ea52bcfbb2572134ff47882ef48347e8826cb1653ab89c18c71a6d529f84712e",
+    "backend/resources/js/crm/customer-debt.ts": "2f5f2bac7c009c24dfeed2ecbeba8460bcdf7a19d952ac4c37ca1fb2dea13d8b",
+    "backend/resources/css/stitch-customer-debt.css": "0dcb318ff64991edc0b99a27c10440556858ffafa9722e76c77a64cc45d375df"
+  },
+  "scoped_web_sha256": "a0fefb6e7614b04bc1d871ddd22ada869b8b62f4cbc2f67022fda2f93024594f",
+  "checks": {
+    "phpunit_distinct_cases": 6,
+    "distinct_assertions": 214,
+    "all_passed_initial_run": false,
+    "runs": [
+      {
+        "label": "initial",
+        "tests": 6,
+        "assertions": 184,
+        "passed": 5,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0,
+        "junit_sha256": "0de1f03b447917cb966071c8cf6a355d3e536964b998f8d8e649778c51c3ca28",
+        "stdout_sha256": "c9192933be8337b13885d77e94df5f03e83d5a1915e818d1cb3b738d2263ef18"
+      },
+      {
+        "label": "lookup-snapshot-retry",
+        "tests": 2,
+        "assertions": 79,
+        "passed": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "junit_sha256": "541868e37d7b23da8dd41831cc22336f92366d227dcfe84e0980a8869fc16e20",
+        "stdout_sha256": "c294d8316d46133c22300abf8801fea38a1f463ef01a4dfa9fdf8f19f5f5061e"
+      }
+    ],
+    "final_case_results": {
+      "Tests\\Feature\\Core\\Office\\CustomerDebtPageTest::test_shared_wholesale_metadata_has_independent_admission_and_financial_facts_require_both_permissions": {
+        "outcome": "passed",
+        "assertions": 54,
+        "junit": ".runtime/st006-checkout/backend/storage/logs/st006-customer-debt-initial.xml"
+      },
+      "Tests\\Feature\\Core\\Office\\CustomerDebtPageTest::test_native_ledger_sources_reconcile_signed_profile_amounts_and_distinguish_known_zero_from_unknown_sites": {
+        "outcome": "passed",
+        "assertions": 32,
+        "junit": ".runtime/st006-checkout/backend/storage/logs/st006-customer-debt-initial.xml"
+      },
+      "Tests\\Feature\\Core\\Office\\CustomerDebtPageTest::test_literal_customer_search_three_row_pagination_and_current_page_selection_keep_whole_catalog_kpis": {
+        "outcome": "passed",
+        "assertions": 49,
+        "junit": ".runtime/st006-checkout/backend/storage/logs/st006-customer-debt-lookup-snapshot-retry.xml"
+      },
+      "Tests\\Feature\\Core\\Office\\CustomerDebtPageTest::test_snapshot_keeps_native_collection_coherent_and_missing_or_unrelated_periods_mask_flows_without_erasing_debt": {
+        "outcome": "passed",
+        "assertions": 30,
+        "junit": ".runtime/st006-checkout/backend/storage/logs/st006-customer-debt-lookup-snapshot-retry.xml"
+      },
+      "Tests\\Feature\\Core\\Office\\CustomerDebtPageTest::test_live_financial_grants_and_identity_are_rechecked_and_corrupt_native_sources_fail_without_leaking_to_metadata_readers": {
+        "outcome": "passed",
+        "assertions": 15,
+        "junit": ".runtime/st006-checkout/backend/storage/logs/st006-customer-debt-initial.xml"
+      },
+      "Tests\\Feature\\Core\\Office\\CustomerDebtPageTest::test_csv_exports_the_full_filtered_catalog_with_unknown_masks_safe_cells_stale_rejection_and_no_business_writes": {
+        "outcome": "passed",
+        "assertions": 34,
+        "junit": ".runtime/st006-checkout/backend/storage/logs/st006-customer-debt-initial.xml"
+      }
+    },
+    "run_history": "Initial run: 5 passed (182 passed assertions) and one fixture failure (2 assertions). The snapshot fixture called preview inside an open report snapshot; the retry precomputes the native token before GET. Root also corrected the site lookup per_page=20 UI contract. Only snapshot and search/lookup rerun; initial artifacts retained. Unique final assertion count replaces the original search result and excludes the failed snapshot result.",
+    "backend_validation_sha256": "7f803136cbc2e8af7eed14809c52f98a38173c72961c3dc17a305bf3ebaa9fb3",
+    "php_static": "Scoped PHP lint/Pint and PHPStan level7 for six application files PASS; test lint/Pint PASS",
+    "frontend_typecheck_build": "PASS: final three frontend files over isolated baseline",
+    "pure_formatter_checks": 26,
+    "pure_formatter_log_sha256": "aa9a060f233500d511d80fb077ebc23f42f94999212050b9c5e2364f452937c4",
+    "explicit_database_guard_completed_before_each_runner": true,
+    "phpunit_database": "marketcrm_test",
+    "browser_database": "marketcrm_browser_test"
+  },
+  "geometry": {
+    "display_only_reference_measurement": true,
+    "native_financial_evidence": false,
+    "viewport": [
+      1280,
+      1024
+    ],
+    "dpr": 1.5,
+    "document_width": [
+      1280,
+      1280
+    ],
+    "fonts_loaded": [
+      true,
+      true,
+      true
+    ],
+    "motion_disabled_for_stable_measurement": true,
+    "rects": {
+      "add_button": [
+        1112.8958740234375,
+        114,
+        143.1041717529297,
+        44
+      ],
+      "columns": [
+        280,
+        297.3333435058594,
+        976,
+        370
+      ],
+      "customer_card": [
+        280,
+        297.3333435058594,
+        480,
+        353.3333435058594
+      ],
+      "customer_footer": [
+        296.66668701171875,
+        593.3333740234375,
+        446.6666870117187,
+        40.66666793823242
+      ],
+      "customer_table": [
+        297.3333435058594,
+        366.6666870117187,
+        445.3333435058594,
+        214
+      ],
+      "description": [
+        280,
+        122,
+        672,
+        36
+      ],
+      "heading": [
+        280,
+        88,
+        672,
+        30
+      ],
+      "heading_row": [
+        280,
+        88,
+        976,
+        70
+      ],
+      "kpi_1": [
+        280,
+        174,
+        232,
+        107.33333587646484
+      ],
+      "kpi_2": [
+        528,
+        174,
+        232,
+        107.33333587646484
+      ],
+      "kpi_3": [
+        776,
+        174,
+        232,
+        107.33333587646484
+      ],
+      "kpi_4": [
+        1024,
+        174,
+        232,
+        107.33333587646484
+      ],
+      "kpis": [
+        280,
+        174,
+        976,
+        107.33333587646484
+      ],
+      "main": [
+        256,
+        64,
+        1024,
+        960
+      ],
+      "profile_badge": [
+        1103.041748046875,
+        314,
+        136.2916717529297,
+        22
+      ],
+      "profile_card": [
+        776,
+        297.3333435058594,
+        480,
+        370
+      ],
+      "profile_footer": [
+        792.6666870117188,
+        624,
+        446.6666870117187,
+        26.666667938232425
+      ],
+      "profile_header": [
+        792.6666870117188,
+        314,
+        446.6666870117187,
+        108.66667175292967
+      ],
+      "profile_heading": [
+        792.6666870117188,
+        314,
+        302.375,
+        52
+      ],
+      "profile_meta": [
+        792.6666870117188,
+        370,
+        302.375,
+        40
+      ],
+      "profile_table": [
+        793.3333740234375,
+        435.3333435058594,
+        534.4479370117188,
+        176
+      ],
+      "search": [
+        296.66668701171875,
+        314,
+        336.66668701171875,
+        40
+      ],
+      "site_control": [
+        645.3333740234375,
+        314,
+        98,
+        40
+      ]
+    },
+    "customer_columns": [
+      202.9791717529297,
+      121.16667175292967,
+      121.1875
+    ],
+    "profile_columns": [
+      59.01041793823242,
+      95.20833587646484,
+      88.67708587646484,
+      95.20833587646484,
+      87.91667175292969,
+      108.42708587646484
+    ],
+    "final_refinement": {
+      "purchase_pair_second_site": "2,0tr / 0,8tr",
+      "credit_limit_text_color": "rgb(65, 72, 67)",
+      "zero_adjustment_color": "rgb(26, 28, 26)",
+      "total_balance_color": "rgb(105, 54, 29)"
+    },
+    "reference_payload_note": "Browser used the same visible Stitch sample values as the private reference file, with shorter explicit display-only semantics and a two-site scope. This is not a byte-identical replay or native backend proof.",
+    "pending_visual_variants": [
+      "Source second customer balance is tertiary; no moderate-risk policy is inferred",
+      "Source first site balance is error; native credit/severity policy is absent"
+    ],
+    "actual_minus_source_css_px": {
+      "add_button": [
+        0.0,
+        0,
+        -0.0,
+        0
+      ],
+      "columns": [
+        0,
+        -0.0,
+        0,
+        0
+      ],
+      "customer_card": [
+        0,
+        -0.0,
+        0,
+        -0.0
+      ],
+      "customer_footer": [
+        0.0,
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "customer_table": [
+        -0.0,
+        0.0,
+        -0.0,
+        0
+      ],
+      "description": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "heading": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "heading_row": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "kpi_1": [
+        0,
+        0,
+        0,
+        -0.0
+      ],
+      "kpi_2": [
+        0,
+        0,
+        0,
+        -0.0
+      ],
+      "kpi_3": [
+        0,
+        0,
+        0,
+        -0.0
+      ],
+      "kpi_4": [
+        0,
+        0,
+        0,
+        -0.0
+      ],
+      "kpis": [
+        0,
+        0,
+        0,
+        -0.0
+      ],
+      "main": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "profile_badge": [
+        0.0,
+        0,
+        -0.0,
+        0
+      ],
+      "profile_card": [
+        0,
+        -0.0,
+        0,
+        0
+      ],
+      "profile_footer": [
+        0.0,
+        0,
+        0.0,
+        -0.0
+      ],
+      "profile_header": [
+        0.0,
+        0,
+        0.0,
+        -0.0
+      ],
+      "profile_heading": [
+        0.0,
+        0,
+        0.0,
+        0
+      ],
+      "profile_meta": [
+        0.0,
+        0,
+        0.0,
+        0
+      ],
+      "profile_table": [
+        0.0,
+        -0.0,
+        -0.010437,
+        0
+      ],
+      "search": [
+        0.0,
+        0,
+        0.0,
+        0
+      ],
+      "site_control": [
+        0.0,
+        0,
+        0,
+        0
+      ]
+    },
+    "source_column_deltas_css_px": {
+      "customer_columns": [
+        -0.0,
+        -0.0,
+        0.0
+      ],
+      "profile_columns": [
+        -0.010418,
+        -0.0,
+        -0.010414,
+        -0.0,
+        -0.010414,
+        0.020836
+      ]
+    },
+    "exact_regions_within_1e_minus6": 22,
+    "measured_regions": 23,
+    "pixel_diff_certificate": false
+  },
+  "native_browser": {
+    "wholesale_customers": 3,
+    "ready_accounts": 1,
+    "full_scope_sites": 6,
+    "one_site_known_profile": {
+      "opening": "300000",
+      "purchase": "546000",
+      "paid_at_sale": "390000",
+      "collection": "-100000",
+      "return_adjustment": "-356000",
+      "current_debt": "0"
+    },
+    "unknown_accounts_and_whole_scope_totals_remain_null": true,
+    "identity_reader_financial_values_masked": true,
+    "identity_reader_no_add_and_brand_points_to_customers": true,
+    "browser_csv_checks": {
+      "status": "PASS",
+      "scope": "full_and_reader",
+      "csv_headers": [
+        "Mã khách",
+        "Khách sỉ",
+        "SĐT",
+        "Sạp trong phạm vi",
+        "Số dư hiện tại",
+        "Hạn mức",
+        "Trạng thái tài chính"
+      ],
+      "exports": {
+        "full": {
+          "download_name": "khach-si-cong-no-2026-12-07.csv",
+          "retained_path": ".runtime/st006-full-export.csv",
+          "sha256": "ad3d4cb0875b7b73619384481f986b4e8b13ffd8b69ca515fa8d601e328688f5",
+          "bytes": 2904,
+          "rows": 3,
+          "columns": 7,
+          "utf8_bom": true,
+          "crlf_only": true,
+          "all_filtered_rows_match_native": true,
+          "same_source_fingerprint": true,
+          "known_zero_and_unknowns_distinguished": true
+        },
+        "reader": {
+          "download_name": "khach-si-cong-no-2026-12-07 (1).csv",
+          "retained_path": ".runtime/st006-reader-export.csv",
+          "sha256": "faf711c4384170542ff89d27bb562fdfeae6d410b6a44d51f97f61d448cd798a",
+          "bytes": 2950,
+          "rows": 3,
+          "columns": 7,
+          "utf8_bom": true,
+          "crlf_only": true,
+          "all_filtered_rows_match_native": true,
+          "same_source_fingerprint": true,
+          "known_zero_and_unknowns_distinguished": true
+        }
+      },
+      "reader_download_pending": false,
+      "final_immutable_after_pending": false,
+      "guarded_csv_source_reads_29_tables_unchanged": true,
+      "baseline_retained": true,
+      "normal_dto_private_export_keys_absent": true,
+      "final_immutable_after": {
+        "path": ".runtime/st006-browser-immutable-after.json",
+        "sha256": "d64c05006c3fd236fcce3aaeda5466d8526a3948a262c4abd250c4135c62f48b",
+        "protected_table_count": 29,
+        "all_protected_tables_unchanged": true
+      },
+      "source_database_accessed": false,
+      "source_database_changed": false
+    },
+    "selection_focus_restored": true,
+    "search_and_site_lookup_actual_per_page20_verified": true,
+    "controlled_selection_500_clears_stale_and_focuses_retry": true,
+    "retry_focus_main": true,
+    "controlled_empty_state": true,
+    "controlled_csv409_focus_retry_and_disable_export": true,
+    "mobile_document_width": 390,
+    "mobile_viewport_width": 390,
+    "mobile_right_table_keyboard_scroll_px": 40,
+    "reduced_motion_main_animation": "0s",
+    "menu_workspace_inert_and_escape_returns_focus": true,
+    "planned_ST019_one_status_message_no_dialog": true,
+    "full_account_restored_and_reference_removed": true,
+    "fetch_media_viewport_overrides_cleared": true
+  },
+  "protected_tables": {
+    "count": 29,
+    "all_unchanged_after_fixture_baseline": true,
+    "before_sha256": "3aea784d8e0b1623c5e25882d83a08f9599cc15e85c80cd0ee9b5657f3b29144",
+    "after_sha256": "d64c05006c3fd236fcce3aaeda5466d8526a3948a262c4abd250c4135c62f48b",
+    "browser_bundle_sha256": "7d922fd3e9fb9023ddf756d0eb015b1ff965ed5c06d37636e539a467f1843f8e"
+  },
+  "pending": [
+    "Native credit-limit policy/fields are absent; limits, usage and warning counts remain null",
+    "Source second customer balance is tertiary; no moderate-risk policy is inferred",
+    "Source first site balance is error; native credit/severity policy is absent",
+    "ST019 full profile/form destination remains planned",
+    "Dark theme and complete light/dark pair remain pending"
+  ],
+  "limits": [
+    "20,000 metadata/customer-site/per-source guard; production volume not certified",
+    "Native schema permits only one global ACTIVE period; ambiguous-period branch was not exercised by bypassing that invariant",
+    "Profile horizontal scrolling improves the clipped source table and is documented separately"
+  ],
+  "source_database_accessed": false,
+  "source_database_changed": false,
+  "sql_backup_skipped": true,
+  "complete_pairs": 0
+}

@@ -1,5 +1,13 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## UI-STITCH07A — ST-006 Khách sỉ & Công nợ Sáng — 07/12/2026
+
+Đã triển khai nền Sáng và kết nối backend theo [frame hiện tại](design/stitch-ST-006-light.md): shell 256/64, bốn KPI, danh sách WHOLESALE ba dòng, hồ sơ công nợ theo sạp, search/chọn khách/tra cứu sạp 20 dòng và CSV toàn kết quả. Danh mục chung khác quyền tài chính; chỉ đọc số tiền khi đủ quyền ở toàn phạm vi đã chọn, account chưa khởi tạo giữ null. Ledger được đối chiếu native tại một snapshot và kiểm lại quyền cuối nhánh. Kỳ phát sinh phải là ACTIVE duy nhất có participant trong quyền; không tự chọn kỳ không liên quan hoặc đoán chuỗi xen kỳ.
+
+QA 23 vùng 1280×1024 sau khi đủ ba font:22 vùng khớp trong 1e-6 px, bảng phải rộng lệch 0,010437 px; ba cột trái khớp, sáu cột phải lệch tối đa khoảng 0,021 px. Có cuộn ngang/phím thay clipping nguồn. Native3 khách/1 account READY: sạp A01 có nợ đầu 300k + mua 546k − thu khi mua 390k − thu nợ 100k − cấn/điều chỉnh 356k = 0; các account khác unknown, tổng không cộng thiếu. Hai CSV3 dòng/7 cột phân biệt0/null và reader che tài chính. Mobile390, chọn khách/focus, rỗng/500/retry/409, menu/Escape và reduced motion đạt; 29 bảng giữ nguyên. Backend 6 ca/214 assertion qua hai lượt (giữ log lỗi fixture đầu và ca lookup được bổ sung), formatter 26 ca, static và frontend build/typecheck biệt lập đạt; xem [bằng chứng/giới hạn](evidence/ST-006-light-20261207.md).
+
+Chưa chứng nhận Sáng 100%: hai màu trạng thái của mẫu còn chờ ngữ nghĩa phù hợp; backend chưa có hạn mức/risk policy nên không tự đặt ngưỡng, limit/tỷ lệ/cảnh báo native vẫn null. ST-019 và bản Tối còn chờ. Tổng 0/89 cặp, các gate UI-CRM/Flutter giữ mở; tiếp theo ST-007 Sáng sau mốc này. Database ứng dụng nguồn không truy cập/không đổi, không backup/dọn SQL; giữ WIP khác ngoài commit.
+
 ## UI-STITCH06A — ST-005 Quản lý sản phẩm Sáng — 07/12/2026
 
 Đã chốt phần trình bày/control nội trang theo [frame hiện tại](design/stitch-ST-005-light.md): shell chuẩn 256/64, bốn KPI, bảng bốn dòng/sáu cột, ảnh, tìm kiếm/trạng thái và CSV. Danh mục dùng chung một dòng/sản phẩm; lượng nhận/bán/hao hụt cần quyền và chứng cứ riêng. Bán sau hủy, trước khách trả; không cộng tồn đầu/điều chỉnh/điều chuyển vào nhập NCC hoặc đếm lặp hao hụt. KPI toàn danh mục, bảng/CSV theo bộ lọc, cùng snapshot và final grant recheck; fingerprint HMAC chặn CSV cũ.

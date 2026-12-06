@@ -1,0 +1,91 @@
+.st-customer-debt .st-page-heading > :first-child { min-width: 0; width: 672px; max-width: 672px; }
+.st-customer-debt .st-debt-add { min-height: 44px; padding: 8px 16px; gap: 8px; border: 0; border-radius: 12px; }
+.st-customer-debt .st-debt-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; min-width: 0; }
+.st-customer-debt .st-debt-kpi { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 16px; border: 1px solid var(--st-border); border-radius: 16px; background: var(--st-white); }
+.st-customer-debt .st-debt-kpi-label { color: var(--st-muted); font-size: 12px; font-weight: 600; line-height: 16px; letter-spacing: .2px; }
+.st-customer-debt .st-debt-kpi-value { color: var(--st-text); font-family: var(--st-mono-font); font-size: 18px; font-weight: 700; line-height: 24px; letter-spacing: -.2px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.st-customer-debt .st-debt-kpi-value--debt { color: var(--st-tertiary); }
+.st-customer-debt .st-debt-kpi-value--repayment { color: var(--st-primary); }
+.st-customer-debt .st-debt-kpi-value--warning { color: var(--st-error); }
+.st-customer-debt .st-debt-kpi-caption { color: var(--st-muted); font-size: 13px; line-height: 18px; }
+.st-customer-debt .st-debt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 16px; min-width: 0; }
+.st-customer-debt .st-debt-card { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 16px; border: 1px solid var(--st-border); border-radius: 16px; background: var(--st-white); }
+.st-customer-debt .st-debt-filters { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.st-customer-debt .st-debt-search { position: relative; flex: 1 1 0; display: block; min-width: 0; }
+.st-customer-debt .st-debt-search .st-icon { position: absolute; top: 8px; left: 12px; pointer-events: none; color: var(--st-muted); font-size: 24px; }
+.st-customer-debt .st-debt-search input { appearance: none; display: block; width: 100%; height: 40px; min-width: 0; padding: 4px 12px 4px 44px; border: 1px solid var(--st-border); border-radius: 12px; color: var(--st-text); background: var(--st-low); font-size: 13px; line-height: 18px; transition: border-color .16s ease; }
+.st-customer-debt .st-debt-search input::placeholder { color: #6b7280; opacity: 1; }
+.st-customer-debt .st-debt-search input::-webkit-search-cancel-button { appearance: none; }
+.st-customer-debt .st-debt-site { flex: 0 0 98px; }
+.st-customer-debt .st-debt-site .st-select-trigger { width: 98px; min-width: 0; padding: 4px 12px; border-radius: 12px; color: var(--st-text); font-size: 12px; font-weight: 600; line-height: 16px; letter-spacing: .2px; }
+.st-customer-debt .st-debt-site .st-select-trigger > span:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st-customer-debt .st-debt-site .st-select-panel { min-width: 240px; }
+.st-customer-debt .st-debt-table-wrap { min-width: 0; overflow: hidden; border: 1px solid var(--st-border); border-radius: 12px; }
+.st-customer-debt .st-debt-table-scroll { min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+.st-customer-debt .st-debt-table-scroll::-webkit-scrollbar { display: none; }
+.st-customer-debt .st-debt-customers { width: 100%; min-width: 445.333333px; border-collapse: collapse; text-align: left; }
+.st-customer-debt .st-debt-customers th { padding: 8px 12px; border-bottom: 1px solid var(--st-border); color: var(--st-muted); background: var(--st-low); font-size: 12px; font-weight: 600; line-height: 16px; letter-spacing: .2px; white-space: nowrap; }
+.st-customer-debt .st-debt-customers th:not(:first-child) { text-align: right; }
+.st-customer-debt .st-debt-customers td { padding: 12px; }
+.st-customer-debt .st-debt-customers tbody tr + tr { border-top: 1px solid var(--st-border); }
+.st-customer-debt .st-debt-customers tr.is-selected { background: rgb(205 233 215 / .3); }
+.st-customer-debt .st-debt-customers tr:not(.is-selected):hover { background: var(--st-low); }
+.st-customer-debt .st-debt-customer-name { display: block; color: var(--st-text); font-family: var(--st-body-font); font-size: 15px; font-weight: 600; line-height: 20px; white-space: nowrap; }
+.st-customer-debt .st-debt-customer-name:hover { color: var(--st-primary); }
+.st-customer-debt .st-debt-customer-meta { display: block; color: var(--st-muted); font-family: var(--st-mono-font); font-size: 12px; font-weight: 500; line-height: 16px; white-space: nowrap; }
+.st-customer-debt .st-debt-customers td.st-debt-customer-amount { color: var(--st-text); font-family: var(--st-mono-font); font-size: 14px; font-weight: 600; line-height: 20px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.st-customer-debt .st-debt-customers td.st-debt-customer-amount.is-warning { color: var(--st-error); }
+.st-customer-debt .st-debt-customers td.st-debt-customer-amount:last-child { color: var(--st-muted); }
+.st-customer-debt .st-debt-list-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; padding-top: 8px; border-top: 1px solid var(--st-border); color: var(--st-muted); font-size: 13px; line-height: 18px; }
+.st-customer-debt .st-debt-pagination { display: flex; gap: 4px; }
+.st-customer-debt .st-debt-page-button { min-height: 32px; height: 32px; padding: 0 8px; border-radius: 12px; font-size: 11px; font-weight: 600; line-height: 14px; letter-spacing: .2px; }
+.st-customer-debt .st-debt-profile-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--st-border); }
+.st-customer-debt .st-debt-profile-heading > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.st-customer-debt .st-debt-profile-heading h2, .st-customer-debt .st-debt-profile-empty h2 { font-family: var(--st-heading-font); font-size: 20px; font-weight: 700; line-height: 26px; }
+.st-customer-debt .st-debt-profile-meta { color: var(--st-muted); font-family: var(--st-mono-font); font-size: 14px; font-weight: 600; line-height: 20px; font-variant-numeric: tabular-nums; }
+.st-customer-debt .st-debt-limit-badge { flex-shrink: 0; padding: 4px 8px; border-radius: 999px; color: var(--st-muted); background: var(--st-container); font-size: 11px; font-weight: 600; line-height: 14px; letter-spacing: .2px; white-space: nowrap; }
+.st-customer-debt .st-debt-limit-badge.is-warning { color: #93000a; background: var(--st-error-bg); }
+.st-customer-debt .st-debt-sites { width: 100%; min-width: 534.458333px; border-collapse: collapse; text-align: left; }
+.st-customer-debt .st-debt-sites th { padding: 8px; border-bottom: 1px solid var(--st-border); color: var(--st-muted); background: var(--st-low); font-family: var(--st-body-font); font-size: 11px; font-weight: 600; line-height: 14px; letter-spacing: .2px; }
+.st-customer-debt .st-debt-sites th:not(:first-child) { text-align: right; }
+.st-customer-debt .st-debt-sites td { padding: 8px; font-family: var(--st-mono-font); font-size: 12px; font-weight: 500; line-height: 16px; font-variant-numeric: tabular-nums; }
+.st-customer-debt .st-debt-sites tbody tr + tr, .st-customer-debt .st-debt-sites tfoot tr { border-top: 1px solid var(--st-border); }
+.st-customer-debt .st-debt-sites td:not(:first-child) { text-align: right; }
+.st-customer-debt .st-debt-sites td.st-debt-site-name { font-family: var(--st-body-font); font-size: 15px; font-weight: 600; line-height: 20px; }
+.st-customer-debt .st-debt-sites td.st-debt-site-balance { font-size: 14px; font-weight: 600; line-height: 20px; white-space: nowrap; }
+.st-customer-debt .st-debt-sites tfoot { background: var(--st-low); }
+.st-customer-debt .st-debt-sites tfoot td:first-child { font-family: var(--st-body-font); font-weight: 600; }
+.st-customer-debt .st-debt-sites tfoot td.st-debt-site-balance { color: var(--st-tertiary); }
+.st-customer-debt .st-debt-sites td.st-debt-flow-positive { color: var(--st-primary); }
+.st-customer-debt .st-debt-profile-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid var(--st-border); color: var(--st-muted); font-size: 13px; line-height: 18px; }
+.st-customer-debt .st-debt-profile-link { flex-shrink: 0; color: var(--st-primary); font-size: 12px; font-weight: 600; line-height: 16px; letter-spacing: .2px; white-space: nowrap; }
+.st-customer-debt .st-debt-profile-link:hover { color: var(--st-primary-container); }
+.st-customer-debt .st-debt-profile-empty { display: flex; flex-direction: column; gap: 12px; min-height: 120px; }
+.st-customer-debt .st-debt-profile-empty p { color: var(--st-muted); font-size: 13px; line-height: 18px; }
+.st-customer-debt .st-debt-customers td.st-debt-empty { padding: 24px 12px; color: var(--st-muted); font-size: 13px; line-height: 18px; text-align: center; }
+@media (max-width: 1100px) {
+    .st-customer-debt .st-page-heading { flex-wrap: wrap; align-items: flex-start; }
+    .st-customer-debt .st-page-heading > :first-child { width: auto; max-width: none; }
+}
+@media (max-width: 1050px) {
+    .st-customer-debt .st-debt-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 900px) {
+    .st-customer-debt .st-debt-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+    .st-customer-debt .st-debt-kpis { gap: 12px; }
+    .st-customer-debt .st-debt-kpi, .st-customer-debt .st-debt-card { padding: 12px; }
+    .st-customer-debt .st-debt-filters { flex-wrap: wrap; }
+    .st-customer-debt .st-debt-search { flex-basis: 100%; }
+    .st-customer-debt .st-debt-site .st-select-panel { min-width: min(240px, calc(100vw - 56px)); }
+    .st-customer-debt .st-debt-list-footer, .st-customer-debt .st-debt-profile-footer { flex-wrap: wrap; }
+    .st-customer-debt .st-debt-profile-heading { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .st-customer-debt .st-debt-search input { transition: none; }
+}
+@media (forced-colors: active) {
+    .st-customer-debt .st-debt-customers tr.is-selected { outline: 1px solid Highlight; outline-offset: -1px; }
+    .st-customer-debt .st-debt-limit-badge { border: 1px solid ButtonText; }
+}
