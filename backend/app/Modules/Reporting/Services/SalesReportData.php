@@ -34,7 +34,7 @@ final class SalesReportData
      * @param  list<string>|null  $periods
      * @return array{summary:array<string, int|string>,rows:list<array<string,mixed>>,cogs:array<string,string>,manifest:list<array<string,mixed>>}
      */
-    public function capture(User $actor, Connection $db, array $filters, ?array $periods, ?string $fromAt = null, ?string $committedAsOf = null): array
+    public function capture(User $actor, Connection $db, array $filters, ?array $periods, ?string $fromAt = null, ?string $committedAsOf = null, bool $includeSourceRefs = true): array
     {
         $rows = [];
         $orders = [];
@@ -59,7 +59,9 @@ final class SalesReportData
             $row['raw_sales_amount'] = ReportMath::add($row['raw_sales_amount'], $entry->line_amount, 0);
             $row['_orders'][$entry->sale_id] = true;
             $row['_cogs'][$entry->lot_id] = ReportMath::add($row['_cogs'][$entry->lot_id] ?? '0', $entry->qty);
-            $row['source_refs']['SALE|'.$entry->sale_id] = $this->sources->make($actor, 'SALE', $entry->sale_id, $entry->site_id, self::iso($entry->posted_at));
+            if ($includeSourceRefs) {
+                $row['source_refs']['SALE|'.$entry->sale_id] = $this->sources->make($actor, 'SALE', $entry->sale_id, $entry->site_id, self::iso($entry->posted_at));
+            }
             $rows[$key] = $row;
             $orders[$entry->sale_id] = true;
             $cogs[$entry->lot_id] = ReportMath::add($cogs[$entry->lot_id] ?? '0', $entry->qty);
@@ -89,7 +91,9 @@ final class SalesReportData
                 $row['_cogs'][$entry->lot_id] = ReportMath::add($row['_cogs'][$entry->lot_id] ?? '0', ReportMath::negate($entry->qty));
                 $cogs[$entry->lot_id] = ReportMath::add($cogs[$entry->lot_id] ?? '0', ReportMath::negate($entry->qty));
             }
-            $row['source_refs']['CORRECTION|'.$entry->sale_correction_id] = $this->sources->make($actor, 'SALE_CORRECTION', $entry->sale_correction_id, $entry->site_id, self::iso($entry->posted_at));
+            if ($includeSourceRefs) {
+                $row['source_refs']['CORRECTION|'.$entry->sale_correction_id] = $this->sources->make($actor, 'SALE_CORRECTION', $entry->sale_correction_id, $entry->site_id, self::iso($entry->posted_at));
+            }
             $rows[$row['key']] = $row;
             $manifest[] = ['type' => $entry->correction_type, 'id' => $entry->id, 'document_id' => $entry->sale_correction_id,
                 'lot_id' => $entry->lot_id, 'site_id' => $entry->site_id, 'business_period_id' => $entry->business_period_id,
@@ -118,7 +122,9 @@ final class SalesReportData
             $row['linked_return_delta'] = ReportMath::add($row['linked_return_delta'], $entry->linked_revenue_delta, 0);
             $row['_cogs'][$entry->lot_id] = ReportMath::add($row['_cogs'][$entry->lot_id] ?? '0', ReportMath::negate($entry->qty));
             $cogs[$entry->lot_id] = ReportMath::add($cogs[$entry->lot_id] ?? '0', ReportMath::negate($entry->qty));
-            $row['source_refs']['RETURN|'.$entry->sale_return_id] = $this->sources->make($actor, 'SALE_RETURN', $entry->sale_return_id, $entry->site_id, self::iso($entry->posted_at));
+            if ($includeSourceRefs) {
+                $row['source_refs']['RETURN|'.$entry->sale_return_id] = $this->sources->make($actor, 'SALE_RETURN', $entry->sale_return_id, $entry->site_id, self::iso($entry->posted_at));
+            }
             $rows[$row['key']] = $row;
             $manifest[] = ['type' => 'RETURN', 'id' => $entry->id, 'document_id' => $entry->sale_return_id,
                 'lot_id' => $entry->lot_id, 'site_id' => $entry->site_id, 'business_period_id' => $entry->business_period_id,

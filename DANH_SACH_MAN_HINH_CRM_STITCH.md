@@ -29,7 +29,19 @@ Mỗi dòng checklist đại diện cho **một cặp Sáng + Tối**. Các form
 
 **Đã xác nhận đạt: 0/89 cặp, tương ứng 0/178 frame. Còn 89/89 cặp cần đối chiếu và hoàn thiện.**
 
-Hiện chưa có bằng chứng nghiệm thu từng frame đủ để xác nhận khớp 100% theo yêu cầu này. Các thay đổi UI đang dở ở workspace còn có bố cục lệch mẫu và chưa được chốt. Vì vậy không tick hoàn tất chỉ dựa trên phần code đã tạo.
+Hiện chưa có frame nào được chốt đủ tiêu chí 100%. ST-001 bản Sáng đã có bản Vue và backend riêng, đối chiếu khung/typography bằng thông số đo trực tiếp trong Stitch; phần còn chờ được ghi bên dưới. Các màn WIP khác vẫn chưa được chốt. Không tick hoàn tất chỉ dựa trên phần code đã tạo.
+
+### Triển khai bản Sáng trước — ST-001
+
+Theo yêu cầu mới nhất, thực hiện **từng màn một**, bản Sáng trước. Các tick sau là công việc thành phần, không thay tick nghiệm thu một frame hoặc cặp Sáng/Tối.
+
+- [x] Đọc trực tiếp HTML render, token và thông số frame Dashboard gốc; lưu [đặc tả trích mẫu](docs/design/stitch-ST-001-light.md).
+- [x] Dựng Dashboard Vue riêng, kết nối snapshot Laravel, 5 KPI tách bạch, sạp phân trang, đầu việc, mặt hàng và CSV có đối chiếu nguồn.
+- [x] Kiểm backend, build/typecheck trên checkout sạch và đối chiếu bố cục 1280×1024; kiểm tìm kiếm/chọn sạp bằng bàn phím và menu mobile 390×844. Xem [bằng chứng ST-001-A](docs/evidence/ST-001-light-foundation-20261207.md).
+- [ ] Chốt bản Sáng đạt 100%: còn đối chiếu trạng thái có ảnh attachment, các chi tiết/trạng thái được ghi trong bằng chứng và các màn đích hiện đang báo chưa hoàn thiện.
+- [ ] Triển khai và đối chiếu bản Tối sau đợt bản Sáng.
+
+**ST-001 vẫn `[ ]`; tiến độ nghiệm thu vẫn 0/89 cặp.** Chưa chuyển sang triển khai ST-002 ở mốc này.
 
 Các mốc chức năng đã có bằng chứng từ trước vẫn được giữ, nhưng không tự chuyển thành tick nghiệm thu giao diện 100%:
 

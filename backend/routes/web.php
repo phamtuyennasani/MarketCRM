@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Http\Controllers\Web\AuthController;
 use App\Http\Controllers\Web\CrmPageController;
+use App\Http\Controllers\Web\DashboardPageController;
 use App\Http\Controllers\Web\InventoryPageController;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Support\Crm\Screens;
@@ -21,6 +22,11 @@ Route::middleware(HandleInertiaRequests::class)->group(function (): void {
 
     Route::middleware(['auth:web', 'active'])->group(function (): void {
         Route::get('/', [AuthController::class, 'welcome'])->name('home');
+        Route::get('/crm/dashboard', [DashboardPageController::class, 'index'])->name('crm.dashboard');
+        Route::get('/crm/dashboard/data', [DashboardPageController::class, 'data'])->name('crm.dashboard.data');
+        Route::get('/crm/dashboard/sites', [DashboardPageController::class, 'sites'])->name('crm.dashboard.sites');
+        Route::get('/crm/dashboard/periods', [DashboardPageController::class, 'periods'])->name('crm.dashboard.periods');
+        Route::get('/crm/dashboard/export', [DashboardPageController::class, 'export'])->name('crm.dashboard.export');
         Route::get('/crm/inventory', [InventoryPageController::class, 'index'])->name('crm.inventory');
         Route::get('/crm/inventory/data', [InventoryPageController::class, 'data'])->name('crm.inventory.data');
         Route::get('/crm/inventory/sites', [InventoryPageController::class, 'sites'])->name('crm.inventory.sites');

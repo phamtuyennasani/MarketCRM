@@ -98,9 +98,14 @@ final class AuthController extends Controller
         $user = $request->user();
         abort_unless($user instanceof User, 401);
 
+        $scope = $access->siteAccess($user, activeOnly: false);
+        if ($scope->sitesWith(['reports.view', 'sales.view'])->isNotEmpty()) {
+            return app(DashboardPageController::class)->index($request);
+        }
+
         return Inertia::render('Auth/Welcome', [
             'user' => $user->only(['name', 'username', 'email']),
-            'canViewStock' => $access->siteAccess($user, activeOnly: false)->sitesWith(['stock.view'])->isNotEmpty(),
+            'canViewStock' => $scope->sitesWith(['stock.view'])->isNotEmpty(),
         ]);
     }
 

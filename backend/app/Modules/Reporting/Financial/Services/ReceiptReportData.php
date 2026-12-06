@@ -11,14 +11,17 @@ final class ReceiptReportData
 {
     public function __construct(private RefundRows $rows, private ReportReceiptHistory $history) {}
 
-    /** @param array<string,mixed> $filters
+    /** ST-001 only needs receipt-origin period amounts. Full reports retain cross-period correction candidates.
+     * @param  array<string,mixed>  $filters
      * @param  list<string>|null  $periodIds
      * @return array{summary:array<string,mixed>,rows:list<array<string,mixed>>,manifest:array<string,mixed>}
      */
-    public function capture(Connection $db, array $filters, ?array $periodIds): array
+    public function capture(Connection $db, array $filters, ?array $periodIds, bool $originPeriodOnly = false): array
     {
         $window = new FinancialReportWindow($db, $filters, $periodIds);
-        $receipts = $this->rows->query($db->table('payment_receipts')->whereIn('site_id', $filters['site_ids'])->limit(20001));
+        $receipts = $this->rows->query($db->table('payment_receipts')->whereIn('site_id', $filters['site_ids'])
+            ->when($originPeriodOnly && $periodIds !== null, fn ($query) => $query->whereIn('business_period_id', $periodIds))
+            ->limit(20001));
         FinancialReportWindow::limit(count($receipts));
         $summary = array_fill_keys(['current_sale_amount', 'debt_collection_amount', 'historical_refund_amount', 'classified_received_amount', 'retained_amount',
             'correction_current_sale_delta', 'correction_debt_collection_delta', 'correction_refund_delta', 'correction_retained_delta'], '0');

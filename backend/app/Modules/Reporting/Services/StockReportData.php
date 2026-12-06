@@ -7,6 +7,7 @@ namespace App\Modules\Reporting\Services;
 use App\Models\User;
 use App\Support\Errors\DomainError;
 use Carbon\CarbonImmutable;
+use Closure;
 use Illuminate\Database\Connection;
 use Illuminate\Database\Query\Builder;
 
@@ -22,10 +23,13 @@ final class StockReportData
      * @param  array<string, mixed>  $filters
      * @return array{summary:array<string, mixed>,rows:list<array<string,mixed>>,inventory:array<string,string>,waste:array<string,string>}
      */
-    public function capture(Connection $db, array $filters): array
+    public function capture(Connection $db, array $filters, ?Closure $constrainEvents = null): array
     {
         $from = isset($filters['from_at']) ? self::sql($filters['from_at']) : '1000-01-01 00:00:00';
         $query = $this->base($db, $filters);
+        if ($constrainEvents !== null) {
+            $constrainEvents($query);
+        }
         $siteNames = $db->table('sites')->whereIn('id', $filters['site_ids'])->pluck('name', 'id');
         $groups = $query->select(['m.location_id', 'm.location_type', 'm.lot_id', 'm.condition', 'p.site_id', 'p.transfer_id',
             'l.product_id', 'l.lot_code', 'l.fifo_at', 'pr.code as product_code', 'pr.name as product_name', 'e.type as event_type'])

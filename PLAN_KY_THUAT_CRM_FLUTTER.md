@@ -85,6 +85,8 @@ Mốc môi trường này độc lập với **B 210/278**, **RW 13/46**, **Flut
 #### UI-STITCH — checklist theo thiết kế KH đã duyệt, 07/12/2026
 
 - [x] **UI-STITCH01** Lập [danh sách màn hình CRM](DANH_SACH_MAN_HINH_CRM_STITCH.md): 65 cặp CRM + 24 cặp QA = 89 cặp Sáng/Tối, tổng 178 frame. Ghi yêu cầu giống 100% thiết kế Stitch đã được KH duyệt, tiêu chí tick theo từng cặp và tách bằng chứng chức năng lịch sử khỏi nghiệm thu hình thức. Hiện chưa chốt cặp nào đạt 100%; không tick màn chỉ vì có code/build/test. Không thay baseline B/RW/Flutter hoặc tự đóng UI-CRM02–06.
+- [x] **UI-STITCH02A** Nền ST-001 bản Sáng: Vue riêng theo HTML/token/khung đo trực tiếp từ Stitch, snapshot Dashboard theo quyền và cutoff, 5 KPI, bảng sạp 4 dòng/trang, đầu việc, mặt hàng và CSV trang đang xem. Backend10/97, hồi quy4/27, PHPStan/Pint và build/typecheck đạt trong [bằng chứng](docs/evidence/ST-001-light-foundation-20261207.md). Đây là mốc chức năng và bố cục, **chưa phải nghiệm thu frame 100%**; database nguồn không thay đổi.
+- [ ] **UI-STITCH02B** Chốt ST-001 Sáng đạt 100%: đối chiếu ảnh attachment và các trạng thái/chi tiết còn ghi trong bằng chứng; cập nhật checklist theo theme. Giữ cặp ST-001 chưa tick đến khi đủ Sáng/Tối; không tự đóng UI-CRM05 hoặc chuyển màn tiếp theo khi chưa xử lý phần còn chờ.
 
 Các checkbox UI-AUTH/UI-STOCK/UI-CRM01 đã đóng bên dưới là mốc chức năng theo bằng chứng/revision cũ; trạng thái giống 100% thiết kế được theo dõi riêng ở checklist UI-STITCH. Các thay đổi UI đang dở chưa được nghiệm thu theo yêu cầu này.
 

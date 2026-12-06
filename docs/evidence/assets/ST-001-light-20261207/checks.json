@@ -1,0 +1,185 @@
+{
+  "date": "2026-12-07",
+  "milestone": "UI-STITCH02A / ST-001-A",
+  "baseline": "5b617a6699e02d27c6527f8460a0ea9b3179a596",
+  "source_files_sha256": {
+    "backend/resources/js/Pages/Crm/Dashboard.vue": "7ac7604abf1fffec8c8df65570d79164e5b6716417319030b0f2d75251929eed",
+    "backend/resources/js/Components/Stitch/SearchSelect.vue": "56535337131864a6b7e0acfdf74f0341de6bab409a0ee7b6872b83c10175d2dd",
+    "backend/resources/js/crm/dashboard.ts": "8593576c56fa5e1c382238dea8a910c3e44ba666a10351fd46f4baa9c45bcef6",
+    "backend/resources/css/stitch-dashboard.css": "b6c5e8534e94c58d6eee25042a411a324df0a38991b38f4434d741c8a5011f76",
+    "backend/package.json": "bc80a6404f0f7bfb484acf112e03f4ebed67c2bf1bba1da209ba649c9eba401a",
+    "backend/package-lock.json": "089af740973e2d1f406a94f8a0a663cee1298e933fc7d3df1d4a57fb30ab74c1",
+    "backend/app/Http/Controllers/Web/DashboardPageController.php": "1bf8019baa1a9074f530d32840efa0e84b15531747b311cd4d58341db8e481bb",
+    "backend/app/Support/Crm/DashboardAccess.php": "81d5ff1e9fca08d2a23a8652849ca7dcfb9c9c7c821ff1fd1226b833159738e8",
+    "backend/app/Support/Crm/DashboardCsv.php": "d988f09c795f01fe3211823028dd80a9a695cdd9d03f693774d68928eb086371",
+    "backend/app/Support/Crm/DashboardFilters.php": "76add26a6f4a2f020858ae66840a68821d38561addde56402710b22b9602a9ea",
+    "backend/app/Support/Crm/DashboardFinancialFacts.php": "6b282819354a3de67cdaae37efa2d914b9d2b58300c2179ffc0455ca1d9d69b8",
+    "backend/app/Support/Crm/DashboardOperationalFacts.php": "298fef71a1c961f338fa5b6da39c5ac0bf660d5e499eb83cc8ed34495d435a42",
+    "backend/app/Support/Crm/DashboardReadModel.php": "3ebad0e0435ab3aed5516cd4de6d15ca1fcc4e7da3c7d33a3a40ec6ec1f33a47",
+    "backend/app/Support/Crm/DashboardSourceVisibility.php": "973ab24f142eba07e57a2f500dce240b37b8c39cd8e744758dcd6f3c8b965b89",
+    "backend/app/Modules/Reporting/Services/SalesReportData.php": "240f45a97b7c0250cf49ee48d231a9b58b9b53bd87c80d45a389783c3208c7b1",
+    "backend/app/Modules/Reporting/Services/StockReportData.php": "65131f02485c4ad84c2aa02c6d60a6ffe6f29f8a91cb01707f1583e3357e01bb",
+    "backend/app/Modules/Reporting/Financial/Services/ReceiptReportData.php": "2b774414a0f8c452915d834fb202fe71620328fec391dcd1722c48db46285b60",
+    "backend/app/Modules/Inventory/Services/LotCostSelector.php": "171b8c7288bd9bf4f4693e66b0f15f8a1ac7b5c581318cdd522af0d05c5286b9",
+    "backend/tests/Feature/Payments/Reporting/DashboardPageTest.php": "ad9f0def12dac5416811b49dee18cdd89a4af136e3c40cad587aca55882b8584",
+    "backend/app/Http/Controllers/Web/AuthController.php": "8b14ca09911f11a3106d24a9e38ce659794c105594dbb0bf8392e3e130776852"
+  },
+  "clean_source_hash_match": true,
+  "dashboard_only_web_routes": 5,
+  "tests": {
+    "dashboard_contract": {
+      "tests": 10,
+      "assertions": 97,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "cases": [
+        "test_checkout_credit_collection_and_return_are_independent_and_reads_do_not_write",
+        "test_prior_cutoff_keeps_original_sales_stock_and_payment_facts_after_later_activity",
+        "test_stock_and_costs_wait_for_logical_command_completion_at_the_same_cutoff_as_sales",
+        "test_dashboard_receipt_candidate_period_is_applied_before_lifetime_limit_and_proof_reads",
+        "test_refund_outstanding_alert_covers_older_periods_while_return_kpi_uses_selected_period",
+        "test_sales_only_user_gets_null_financial_and_stock_sections_and_foreign_site_is_denied",
+        "test_legacy_stock_only_sale_has_unavailable_cash_and_credit_instead_of_fake_zero",
+        "test_site_selectors_are_searchable_paged_scoped_and_table_totals_cover_all_sites",
+        "test_csv_matches_displayed_snapshot_and_refuses_changed_source_without_writes",
+        "test_future_cutoff_is_rejected_and_no_period_means_unavailable_sales"
+      ],
+      "junit_sha256": "2925c9ccb8a635782841c39d506511aee35fec476259b5a8fac15c354f579a51"
+    },
+    "regression": {
+      "tests": 4,
+      "assertions": 27,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "cases": [
+        "test_stock_and_costs_wait_for_logical_command_completion_at_the_same_cutoff_as_sales",
+        "test_csv_matches_displayed_snapshot_and_refuses_changed_source_without_writes",
+        "test_zero_is_complete_and_fifo_two_lines_count_one_order_ac35",
+        "test_inventory_as_of_is_unchanged_after_later_sale_and_cost_cutoff_is_independent_ac36"
+      ],
+      "junit_sha256": "1afda634ba0529bb175c05ac352e789a5f418604ed42295a553ad5bdf089ef7f"
+    },
+    "clean_acl_csv": {
+      "tests": 2,
+      "assertions": 23,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "cases": [
+        "test_sales_only_user_gets_null_financial_and_stock_sections_and_foreign_site_is_denied",
+        "test_csv_matches_displayed_snapshot_and_refuses_changed_source_without_writes"
+      ],
+      "junit_sha256": "bfea3ebdc1646004d0d5a2fe1e18b38f0ac7dfd9886bb2f4e523bcdf82cdfae0"
+    },
+    "clean_home_entry": {
+      "tests": 1,
+      "assertions": 25,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "cases": [
+        "test_home_uses_the_stitch_dashboard_only_for_the_report_and_sale_permission_intersection"
+      ],
+      "junit_sha256": "8c43b0ba35c98a05db97f8aabd9a4aa2d120a8df3dbcef2110224ecbbad7788f"
+    }
+  },
+  "workspace_typecheck_build": "PASS",
+  "clean_typecheck_build": "PASS",
+  "phpstan_dashboard_app_files": {
+    "files": 12,
+    "errors": 0
+  },
+  "pint_dashboard_app_files": "PASS",
+  "phpstan_home_entry": {
+    "files": 1,
+    "errors": 0
+  },
+  "pint_home_entry": "PASS",
+  "exact_decimal_and_timezone_assertions": 7,
+  "browser": {
+    "source": "https://stitch.google.com/projects/12100456644064816762",
+    "frame": "CRM Admin · Dashboard toàn chợ",
+    "node": "node_8221554280129981611",
+    "source_document": "screens/crm-dashboard/CrmDashboard.html",
+    "app_origin": "http://127.0.0.1:18010",
+    "desktop_viewport": [
+      1280,
+      1024
+    ],
+    "observed_stitch_and_vue_rects_match": {
+      "main": [
+        256,
+        64,
+        1024,
+        960
+      ],
+      "heading": [
+        280,
+        88,
+        976,
+        70
+      ],
+      "filters": [
+        280,
+        174,
+        976,
+        65.33333587646484
+      ],
+      "kpis": [
+        280,
+        255.33334350585935,
+        976,
+        91.33333587646484
+      ],
+      "overview": [
+        280,
+        362.6666870117187,
+        976,
+        436.6666870117187
+      ],
+      "products": [
+        280,
+        815.3333740234375,
+        976,
+        154.6666717529297
+      ],
+      "first_nav_link": [
+        16,
+        98,
+        223.33334350585935,
+        40
+      ]
+    },
+    "site_search_arrowdown_enter_and_focus_restore": "PASS",
+    "mobile_viewport": [
+      390,
+      844
+    ],
+    "page_horizontal_overflow": false,
+    "mobile_menu_focus_wrap_inert_workspace_escape_restore": "PASS",
+    "reduced_motion_css_present": true,
+    "reduced_motion_browser_emulated": false,
+    "fixture_sites": 6,
+    "fixture_products": 4,
+    "fixture_kpis": [
+      "531000",
+      "390000",
+      "156000",
+      "100000",
+      "15000"
+    ],
+    "fixture_shifts": {
+      "open": 4,
+      "submitted_count": 1,
+      "closed": 1
+    },
+    "product_attachment_state": "FALLBACK; image-present comparison pending",
+    "visual_100_percent_certified": false
+  },
+  "screen_pairs_certified": 0,
+  "source_database_written": false,
+  "test_browser_databases_only": true,
+  "sql_backup_required": false
+}
