@@ -1,5 +1,13 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## UI-STITCH01 — danh sách và tiêu chí nghiệm thu màn hình — 07/12/2026
+
+Đã lập [DANH_SACH_MAN_HINH_CRM_STITCH.md](../DANH_SACH_MAN_HINH_CRM_STITCH.md) với đủ 65 cặp frame CRM và 24 cặp QA, tổng 89 cặp Sáng/Tối = 178 frame, theo lần đếm trực tiếp trên canvas Stitch. KH đã duyệt thiết kế và yêu cầu triển khai giống 100%; đã ghi thành quy định trong `Agent.md` và liên kết ở plan kỹ thuật.
+
+Checklist hoàn tất giao diện hiện **0/89 cặp đạt 100% được xác nhận**. Các mốc UI-AUTH/UI-STOCK/UI-CRM01 đã có bằng chứng chức năng vẫn giữ lịch sử, không tự chuyển thành nghiệm thu hình thức từng frame. Phần UI bổ sung trong working tree còn dở và lệch mẫu; hạng mục này chỉ chốt tài liệu, không chốt hoặc commit các thay đổi source đó.
+
+Kiểm chứng hạng mục tài liệu: kiểm đủ ST-001–ST-089, 65 tên CRM/24 tên QA không trùng, tổng frame và trạng thái checkbox khớp; kiểm liên kết nội bộ và diff. Không chạy lại test ứng dụng cho thay đổi tài liệu. Database ứng dụng nguồn không thay đổi bởi hạng mục này; không backup hoặc dọn SQL. Giữ B210/278, RW13/46, Flutter0/68 và các gate UI chưa hoàn tất.
+
 ## UI-CRM01 — nền màn quản lý/danh mục — 07/12/2026
 
 Đã thêm list/detail/create/edit cho sạp, nhân sự, vai trò, sản phẩm, NCC, khách và lý do trên component dùng chung; navigation/quyền từ Laravel, lookup tìm kiếm/phân trang server và giới hạn staff/leader một sạp. Form có toast tiếng Việt, focus/lỗi accessible, loading, version/stale và replay nguyên request khi chưa rõ kết quả. Theo [bằng chứng](evidence/UI-CRM01-foundation-20261207.md), build/typecheck/PHPStan0/Pint đạt; server targeted1/1,95assertions; browser session/CSRF thật tạo/sửa sản phẩm version1→2, validation, lookup/chuột/Escape và form375px tối đạt. Media/zoom và kiểm rộng còn theo UI-CRM06. Đã sửa blur và pointer khi popup đóng sau lỗi browser quan sát được.

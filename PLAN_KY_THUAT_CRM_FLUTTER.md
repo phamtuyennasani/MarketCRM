@@ -82,6 +82,12 @@ Mốc môi trường này độc lập với **B 210/278**, **RW 13/46**, **Flut
 
 ### 0.1.5 UI-STOCK — shell CRM và tra cứu tồn Vue, 06/12/2026
 
+#### UI-STITCH — checklist theo thiết kế KH đã duyệt, 07/12/2026
+
+- [x] **UI-STITCH01** Lập [danh sách màn hình CRM](DANH_SACH_MAN_HINH_CRM_STITCH.md): 65 cặp CRM + 24 cặp QA = 89 cặp Sáng/Tối, tổng 178 frame. Ghi yêu cầu giống 100% thiết kế Stitch đã được KH duyệt, tiêu chí tick theo từng cặp và tách bằng chứng chức năng lịch sử khỏi nghiệm thu hình thức. Hiện chưa chốt cặp nào đạt 100%; không tick màn chỉ vì có code/build/test. Không thay baseline B/RW/Flutter hoặc tự đóng UI-CRM02–06.
+
+Các checkbox UI-AUTH/UI-STOCK/UI-CRM01 đã đóng bên dưới là mốc chức năng theo bằng chứng/revision cũ; trạng thái giống 100% thiết kế được theo dõi riêng ở checklist UI-STITCH. Các thay đổi UI đang dở chưa được nghiệm thu theo yêu cầu này.
+
 #### UI-CRM — hoàn thiện các màn quản lý Vue theo yêu cầu tiếp 06/12/2026
 
 Giữ baseline B/RW/Flutter; theo dõi riêng các màn Vue hiện hành, không khôi phục điều chuyển, POS hoặc tài chính trả hàng thủ công.
