@@ -22,6 +22,7 @@ use Illuminate\Foundation\Testing\TestCase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Inertia\Testing\AssertableInertia as Assert;
 use Tests\Support\UsesCommittedTransferDatabase;
 
 class OfficeSpaApiTest extends TestCase
@@ -298,6 +299,18 @@ class OfficeSpaApiTest extends TestCase
             ->assertJsonPath('data.0.qty', '150.000')
             ->assertJsonPath('summary.qty', '150.000');
 
+        // The Vue adapter must preserve the Office query's SQL grouping and
+        // summary while adding names only for rows in the authorized scope.
+        $this->get('/crm/inventory')->assertOk()->assertHeader('Cache-Control', 'no-store, private')
+            ->assertInertia(fn (Assert $page) => $page->component('Inventory/Index', false)
+                ->where('filters.site_id', '')->where('canViewStock', true));
+        $this->getJson('/crm/inventory/data?per_page=1')->assertOk()
+            ->assertHeader('Cache-Control', 'no-store, private')
+            ->assertJsonPath('pagination.total', 1)->assertJsonPath('data.0.qty', '150.000')
+            ->assertJsonPath('data.0.site.name', 'Sạp A')->assertJsonPath('summary.qty', '150.000');
+        $this->getJson('/crm/inventory/data?condition=HOLD')->assertOk()->assertJsonPath('summary.sellable_qty', '0.000');
+        $this->getJson('/crm/inventory/data?page=0')->assertUnprocessable();
+
         // Update lot suggested sale price with versioned history.
         $this->postJson('/api/office/v1/lots/'.$lotId.'/sale-prices', [
             'site_id' => $this->siteA->id,
@@ -565,6 +578,29 @@ class OfficeSpaApiTest extends TestCase
             [$claim, $immutable] = $snapshots[$key];
             $this->assertSame($immutable, $claim->fresh()->result_payload);
         }
+    }
+
+    public function test_vue_inventory_lookups_and_data_enforce_current_scope(): void
+    {
+        $this->withoutVite();
+        $this->get('/crm/inventory')->assertRedirect('/login');
+        $this->getJson('/crm/inventory/data')->assertUnauthorized();
+        $this->actingAs($this->admin, 'web');
+        $this->getJson('/crm/inventory/sites?search=SAP-B')->assertOk()
+            ->assertHeader('Cache-Control', 'no-store, private')->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.id', $this->siteB->id);
+        $this->getJson('/crm/inventory/sites?search=no-match')->assertOk()->assertJsonCount(0, 'data');
+        $this->get('/crm/inventory?site_id='.$this->siteB->id)->assertOk()
+            ->assertInertia(fn (Assert $page) => $page->component('Inventory/Index', false)
+                ->where('selectedSite.name', 'Sạp B')->where('filters.site_id', $this->siteB->id));
+        $this->admin->sites()->detach($this->siteB);
+        $this->getJson('/crm/inventory/sites')->assertOk()->assertJsonCount(1, 'data');
+        $this->getJson('/crm/inventory/data?site_id='.$this->siteB->id)->assertForbidden();
+        $this->get('/crm/inventory?site_id='.$this->siteB->id)->assertForbidden();
+        $this->admin->roles()->detach();
+        $this->get('/')->assertOk()->assertInertia(fn (Assert $page) => $page->where('canViewStock', false));
+        $this->getJson('/crm/inventory/data')->assertForbidden();
+        $this->getJson('/crm/inventory/sites')->assertForbidden();
     }
 
     private function loginOfficeAdmin(): void

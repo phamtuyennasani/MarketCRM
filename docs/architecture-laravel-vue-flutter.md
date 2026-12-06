@@ -1,6 +1,6 @@
 # Kiến trúc đích: Laravel backend, Vue.js CRM, Flutter mobile
 
-Quyết định ngày 04/12/2026 của người dùng: **Backend Laravel · CRM Vue.js · App mobile Flutter**. Ngày **05/12/2026**, người dùng chọn **Laravel Inertia + Vue** và giao dựng trước màn đăng nhập, quên mật khẩu. Lát cắt xác thực dùng Inertia 3, Vue 3, Vite/TypeScript và CSS xanh trầm riêng theo Stitch; các màn nghiệp vụ CRM và client Flutter chưa triển khai. Backend giữ Office REST API, ràng buộc sạp độc lập, tác nghiệp Admin và trả hàng cấn nợ trước; UI legacy đã được thu hồi. Kết quả backend, nghiệm thu giao diện và thử thiết bị là ba phạm vi riêng. Theo dõi backend tại checklist `ALIGN`, frontend xác thực tại `UI-AUTH` trong [plan kỹ thuật](../PLAN_KY_THUAT_CRM_FLUTTER.md).
+Quyết định ngày 04/12/2026 của người dùng: **Backend Laravel · CRM Vue.js · App mobile Flutter**. Ngày **05/12/2026**, người dùng chọn **Laravel Inertia + Vue** và giao dựng trước màn đăng nhập, quên mật khẩu. Lát cắt xác thực dùng Inertia 3, Vue 3, Vite/TypeScript và CSS xanh trầm riêng theo Stitch; ngày06/12 bổ sung shell/trang chính/tra cứu tồn theo UI-STOCK, còn các module khác và client Flutter chưa triển khai. Backend giữ Office REST API, ràng buộc sạp độc lập, tác nghiệp Admin và trả hàng cấn nợ trước; UI legacy đã được thu hồi. Kết quả backend, nghiệm thu giao diện và thử thiết bị là ba phạm vi riêng. Theo dõi backend tại checklist `ALIGN`, frontend xác thực tại `UI-AUTH` trong [plan kỹ thuật](../PLAN_KY_THUAT_CRM_FLUTTER.md).
 
 ## Phân chia trách nhiệm đã chốt
 
@@ -28,7 +28,7 @@ Quyết định **hoàn thiện backend trước, xóa toàn bộ giao diện c�
 - **Xác thực CRM Vue:** session guard **`web` + CSRF**, đăng nhập bằng `username` + mật khẩu; khôi phục mật khẩu qua email/token của Laravel. Giữ kiểm active/2FA và thu hồi phiên khi đổi mật khẩu/quyền/sạp/khóa tài khoản; không cấp hoặc yêu cầu `AuthDevice` cho web. Luồng Inertia có validation và flash riêng, không đổi JSON contract của Office API.
 - **API hiện có:** giữ `/api/office/v1/*` (**177 operation**, Sanctum cookie/CSRF) và `/api/v1/*` (**210 operation**, PAT/`auth.device` cho Flutter). Triển khai auth UI không thêm lệnh nghiệp vụ, không nới quyền hoặc thay contract hai kênh.
 - **Thu hồi giao diện cũ:** tại mốc 04/12 đã xóa `app/Livewire/`, `resources/views|css|js/`, `routes/*-crm.php`, `routes/settings.php`, `app/Support/Crm/`, `app/Actions/Fortify/`, `tests/Browser/`, test UI cũ, script Dusk và gỡ các gói `livewire/livewire`, `livewire/flux`, `livewire/blaze`, `laravel/chisel`, `laravel/fortify`, `laravel/dusk` cùng package frontend cũ. Lát cắt auth ngày 05/12 tạo lại resources/package cho Inertia mới; không tái sử dụng UI hoặc writer legacy.
-- **Phạm vi triển khai hiện tại:** foundation và đăng nhập/quên mật khẩu/đặt lại mật khẩu; trang sau đăng nhập chỉ xác nhận phiên, chưa phải dashboard nghiệp vụ. Các module quản lý, deployment production và nghiệm thu toàn CRM còn chờ; kết quả build/test/browser được ghi riêng trong tiến độ và bằng chứng.
+- **Phạm vi triển khai hiện tại (06/12):** foundation, xác thực/khôi phục mật khẩu, shell CRM, trang chính và tồn gộp sản phẩm/sạp theo `UI-STOCK`. Các màn nhập/điều chỉnh kho, module quản lý khác, dashboard nghiệp vụ, deployment production và nghiệm thu toàn CRM còn chờ; kết quả build/test/browser và giới hạn fixture được ghi riêng trong tiến độ/bằng chứng.
 
 Hướng sáng, tinh gọn, xanh trầm theo Stitch được áp dụng cho auth mới; mẫu/tokens cũ chỉ là tham khảo, không phải source frontend được phục hồi.
 
@@ -51,7 +51,7 @@ Laravel đã có preview và ghi sổ `DEBT_FIRST`, khóa tài khoản/version/i
 | VUE-05 Chuyển module và nghiệm thu | Danh mục/quản lý/tra cứu/báo cáo, gồm lịch sử trả/cấn nợ/hoàn; component/API/browser/integration/accessibility/build và hồi quy phù hợp. Giữ dữ liệu/quyền/số liệu, lịch sử transfer chỉ đọc theo phương án riêng |
 | VUE-06 Rollout và chuyển tiếp | Giao diện/dependency legacy đã gỡ ở backend; chốt deployment Vue, URL liên kết chứng từ/private asset, fallback/rollback không reset database và kiểm không khôi phục writer cũ |
 
-Đây là kế hoạch chuyển tiếp giao diện. Backend có implementation cho các hợp đồng trên; yêu cầu ngày 05/12 chỉ giao triển khai lát cắt xác thực. Kiểm chứng `UI-AUTH` không đóng toàn bộ VUE-01–VUE-06 hoặc cho phép tự triển khai các module còn lại.
+Đây là kế hoạch chuyển tiếp giao diện. Ngày 06/12 người dùng giao tiếp tục UI/UX Vue theo yêu cầu dự án: sau `UI-AUTH`, triển khai `UI-STOCK` gồm shell CRM, trang chính và tra cứu tồn gộp theo sản phẩm/sạp. Dùng read model `InventoryQuery::productBalancesForSites`, quyền `stock.view`, session/CSRF hiện hành và bộ lọc cục bộ. Các route web `/crm/inventory`, `/crm/inventory/data`, `/crm/inventory/sites` không thay contract Office/mobile. Kiểm chứng từng lát cắt không đóng toàn bộ VUE-01–VUE-06; nhập/điều chỉnh kho, các module khác và production vẫn cần triển khai/kiểm chứng riêng.
 
 ## Baseline và bằng chứng
 

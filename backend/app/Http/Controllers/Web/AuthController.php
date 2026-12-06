@@ -7,6 +7,7 @@ namespace App\Http\Controllers\Web;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\Office\V1\AuthController as OfficeAuthController;
 use App\Models\User;
+use App\Modules\Identity\Access;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -92,13 +93,14 @@ final class AuthController extends Controller
         return to_route('login')->with('status', 'Mật khẩu đã được cập nhật. Bạn có thể đăng nhập bằng mật khẩu mới.');
     }
 
-    public function welcome(Request $request): Response
+    public function welcome(Request $request, Access $access): Response
     {
         $user = $request->user();
         abort_unless($user instanceof User, 401);
 
         return Inertia::render('Auth/Welcome', [
             'user' => $user->only(['name', 'username', 'email']),
+            'canViewStock' => $access->siteAccess($user, activeOnly: false)->sitesWith(['stock.view'])->isNotEmpty(),
         ]);
     }
 

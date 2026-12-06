@@ -4,6 +4,8 @@
 
 ## 0. Hướng triển khai Laravel và CRM Vue
 
+**Cập nhật 06/12/2026:** theo yêu cầu tiếp tục UI/UX, `UI-STOCK` đã thêm shell CRM, trang chính và tra cứu tồn gộp sản phẩm/sạp. Contract web và kết quả18/18 backend cùng browser fixture được ghi tại [bằng chứng](evidence/UI-STOCK-vue-20261206.md). Các câu về phạm vi chỉ xác thực ở mốc05/12 dưới đây là lịch sử; nhập/điều chỉnh kho và các module khác vẫn chưa có màn Vue, không suy hoàn tất cả VUE-04/RW06.01.
+
 ### 0.1 Ranh giới và hợp đồng
 
 Laravel là nguồn quyết định duy nhất cho quyền, trạng thái, số lượng, tiền, ghi chứng từ/ledger/balance/audit/outbox và kết quả lệnh. Vue dựng giao diện quản lý văn phòng; Flutter dựng tác nghiệp tại sạp. Client gửi ý định, hiển thị kết quả và giữ request key khi chưa rõ kết quả; không tự quyết định quyền, tính số ghi sổ hoặc bỏ guard để phù hợp UI.

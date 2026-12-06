@@ -1,6 +1,6 @@
 # MarketCRM — nguyên tắc thiết kế CRM Vue.js
 
-Cập nhật ngày 04/12/2026. Kiến trúc đích: **Laravel backend · Vue.js CRM · Flutter mobile** theo [tài liệu kiến trúc](docs/architecture-laravel-vue-flutter.md). Đây là yêu cầu và hướng review thiết kế mới, **chưa khóa hệ thiết kế Vue hoặc nghiệm thu màn Vue**.
+Cập nhật ngày 06/12/2026. Kiến trúc đích: **Laravel backend · Vue.js CRM · Flutter mobile** theo [tài liệu kiến trúc](docs/architecture-laravel-vue-flutter.md). Frontend hiện hành dùng Be Vietnam Pro, palette xanh trầm sáng/tối và CSS riêng từ `UI-AUTH`; `UI-STOCK` mở rộng thành shell và màn tra cứu tồn. Các nguyên tắc dưới đây tiếp tục dùng để review từng module; không coi một màn pilot là nghiệm thu toàn CRM.
 
 Hướng sáng, tinh gọn, xanh trầm từng được chọn cùng [năm prototype](docs/crm-ui-rebuild/prototypes/README.md), [review cũ](docs/evidence/CRM-office-design-review-20261204.md) và [DESIGN đề xuất cũ](docs/crm-ui-rebuild/prototypes/DESIGN.proposed.md) là tham khảo của đợt Livewire. Font, palette, tokens, density, breakpoint, dark/system và component Flux/Blade ở mốc đó cần được xác định/review lại cho Vue. Không tiếp tục source UI dở hoặc suy rằng tick RW cũ đã khóa thiết kế mới. [Plan UI hiện hành](PLAN_VIET_LAI_GIAO_DIEN_CRM.md) và [brief Vue](docs/crm-ui-rebuild/design-brief.md) mô tả bước tiếp theo.
 

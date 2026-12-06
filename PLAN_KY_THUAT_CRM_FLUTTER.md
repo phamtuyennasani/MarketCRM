@@ -80,6 +80,15 @@ Checklist này theo dõi riêng đợt bảo trì backend/contract hiện hành,
 
 Mốc môi trường này độc lập với **B 210/278**, **RW 13/46**, **Flutter 0/68** và **ALIGN 8/8**; không thay nghiệm thu client hoặc kết quả CI remote.
 
+### 0.1.5 UI-STOCK — shell CRM và tra cứu tồn Vue, 06/12/2026
+
+Người dùng giao tiếp tục UI/UX Vue theo yêu cầu dự án. Lát cắt đầu sau xác thực ánh xạ phần shell của VUE-03 và phần đọc tồn của VUE-04/RW06.01; không đóng cả pilot nhập/điều chỉnh kho. Giữ baseline **B210/278, RW13/46, Flutter0/68, ALIGN8/8**. [Contract và bằng chứng](docs/evidence/UI-STOCK-vue-20261206.md).
+
+- [x] **UI-STOCK01** Shell Vue dùng chung, trang chính, điều hướng theo quyền server, đăng xuất, theme, responsive và focus; giữ navigation chỉ tới màn đã có.
+- [x] **UI-STOCK02** Laravel web adapter đọc `InventoryQuery::productBalancesForSites`: tổng mặc định trong quyền, gộp trước phân trang, tổng/bán được/tạm giữ, tên sạp theo dữ liệu đã cấp quyền; bộ lọc URL và lookup sạp tìm kiếm/phân trang trên server.
+- [x] **UI-STOCK03** Kiểm adapter với session, guest, quyền/sạp hiện tại, thu hồi quyền, validation và tổng tồn; auth/Office18/18,577assertions trên MySQL test biệt lập đạt theo bằng chứng.
+- [x] **UI-STOCK04** Build/typecheck/PHPStan/Pint và browser assets Vue production thật với fixture sandbox: sáng/tối, laptop/iPad/mobile, bàn phím/focus, tải/rỗng/lỗi503/403/retry/phân trang/refresh đạt. Reduced motion/forced colors rà source, chưa mô phỏng; backend/browser end-to-end với session thật và production còn chờ, không suy toàn pilot đã đạt.
+
 ### 0.1.4 UI-AUTH — đăng nhập và khôi phục mật khẩu Inertia Vue, 05/12/2026
 
 Đây là lát cắt frontend được người dùng giao riêng sau khi duyệt thiết kế Stitch; không phải yêu cầu vẽ thêm trên Stitch. Giữ nguyên các số lịch sử **B 210/278**, **RW 13/46**, **Flutter 0/68** và **ALIGN 8/8**. Chỉ đánh dấu khi có kết quả kiểm chứng thực tế trong [tiến độ](docs/implementation-progress.md) và bằng chứng; hoàn thành auth không đồng nghĩa các màn quản lý CRM đã triển khai.

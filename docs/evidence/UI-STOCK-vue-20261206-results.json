@@ -1,0 +1,102 @@
+{
+  "source_base": "bddb1fa92a054d4176aa8a6609e06587a8d47bab",
+  "junit_sha256": "2363b3ba11383728bed20dba71ef1c11fe5ad6d89f64be261868be4d17e0b6f6",
+  "environment": {
+    "php": "8.4.27",
+    "mysql": "9.6.0",
+    "database": "marketcrm_test",
+    "port": 3306
+  },
+  "tests": [
+    {
+      "id": "Tests.Feature.Core.Web.InertiaAuthenticationTest::test_guests_receive_auth_pages_and_html_redirects_while_office_api_stays_json",
+      "assertions": 37,
+      "passed": true
+    },
+    {
+      "id": "Tests.Feature.Core.Web.InertiaAuthenticationTest::test_login_normalizes_username_uses_web_session_and_logout_clears_it",
+      "assertions": 32,
+      "passed": true
+    },
+    {
+      "id": "Tests.Feature.Core.Web.InertiaAuthenticationTest::test_invalid_locked_and_two_factor_logins_share_the_generic_error",
+      "assertions": 34,
+      "passed": true
+    },
+    {
+      "id": "Tests.Feature.Core.Web.InertiaAuthenticationTest::test_web_login_throttles_canonical_username_variants",
+      "assertions": 17,
+      "passed": true
+    },
+    {
+      "id": "Tests.Feature.Core.Web.InertiaAuthenticationTest::test_web_auth_posts_reject_missing_csrf_tokens_with_real_middleware",
+      "assertions": 20,
+      "passed": true
+    },
+    {
+      "id": "Tests.Feature.Core.Web.InertiaAuthenticationTest::test_forgot_password_sends_real_broker_notification_and_hides_account_existence",
+      "assertions": 23,
+      "passed": true
+    },
+    {
+      "id": "Tests.Feature.Core.Web.InertiaAuthenticationTest::test_forgot_password_validates_email_and_throttles_bulk_requests",
+      "assertions": 13,
+      "passed": true
+    },
+    {
+      "id": "Tests.Feature.Core.Web.InertiaAuthenticationTest::test_mail_failure_keeps_the_same_neutral_response_and_does_not_log_private_details",
+      "assertions": 7,
+      "passed": true
+    },
+    {
+      "id": "Tests.Feature.Core.Web.InertiaAuthenticationTest::test_password_reset_changes_password_consumes_token_and_revokes_old_access_without_login",
+      "assertions": 14,
+      "passed": true
+    },
+    {
+      "id": "Tests.Feature.Core.Web.InertiaAuthenticationTest::test_reset_rejects_expired_tokens_locked_accounts_and_mismatched_passwords",
+      "assertions": 10,
+      "passed": true
+    },
+    {
+      "id": "Tests.Feature.Core.Office.OfficeSpaApiTest::test_sanctum_spa_cookie_auth_password_rotation_deactivation_and_channel_isolation",
+      "assertions": 37,
+      "passed": true
+    },
+    {
+      "id": "Tests.Feature.Core.Office.OfficeSpaApiTest::test_single_site_staff_cannot_access_admin_office_endpoints",
+      "assertions": 6,
+      "passed": true
+    },
+    {
+      "id": "Tests.Feature.Core.Office.OfficeSpaApiTest::test_office_spa_end_to_end_identity_catalog_inventory_purchasing_and_reports",
+      "assertions": 105,
+      "passed": true
+    },
+    {
+      "id": "Tests.Feature.Core.Office.OfficeSpaApiTest::test_catalog_detail_and_update_routes_bind_the_record_before_the_catalog_default",
+      "assertions": 81,
+      "passed": true
+    },
+    {
+      "id": "Tests.Feature.Core.Office.OfficeSpaApiTest::test_product_image_urls_follow_the_current_channel_on_upload_read_and_cross_channel_replay",
+      "assertions": 27,
+      "passed": true
+    },
+    {
+      "id": "Tests.Feature.Core.Office.OfficeSpaApiTest::test_office_recovery_presents_all_stall_image_urls_for_cookie_access_without_weakening_image_policies",
+      "assertions": 49,
+      "passed": true
+    },
+    {
+      "id": "Tests.Feature.Core.Office.OfficeSpaApiTest::test_office_csv_download_urls_support_cookie_access_recovery_and_mobile_replay_without_mutating_claims",
+      "assertions": 28,
+      "passed": true
+    },
+    {
+      "id": "Tests.Feature.Core.Office.OfficeSpaApiTest::test_vue_inventory_lookups_and_data_enforce_current_scope",
+      "assertions": 37,
+      "passed": true
+    }
+  ]
+}

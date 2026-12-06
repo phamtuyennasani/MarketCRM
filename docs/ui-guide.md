@@ -1,5 +1,9 @@
 # Giao diện MarketCRM
 
+## Vue hiện hành — 06/12/2026
+
+Xác thực theo `UI-AUTH`; trang chính, shell và tra cứu tồn tại `/crm/inventory` theo [UI-STOCK](evidence/UI-STOCK-vue-20261206.md). Shell dùng Be Vietnam Pro, CSS xanh trầm sáng/tối, menu responsive và navigation theo quyền Laravel. Tồn gộp theo sản phẩm/sạp, tổng trước phân trang; lọc sạp có tìm kiếm server và trạng thái hàng tại trang, giữ URL khi tải lại. Không có sạp tác nghiệp trên header. Nhập/điều chỉnh kho, chi tiết lô và các module khác còn chờ; hướng dẫn baseline dưới đây không là bằng chứng Vue đã có.
+
 > **Plan đích đang được xác định lại:** [Laravel backend · Vue.js CRM · Flutter mobile](architecture-laravel-vue-flutter.md). [Plan UI](../PLAN_VIET_LAI_GIAO_DIEN_CRM.md) phải thiết kế lại theo Vue; source Livewire/Blade/Flux, RW13/46, UI16 và demo sáng/tinh gọn/xanh trầm chỉ là baseline/tham chiếu, chưa là Vue đã triển khai hoặc thiết kế đã nghiệm thu lại. Đợt hiện tại chỉ sửa tài liệu, không tự tiếp tục source UI đang dở. Đọc [ma trận kênh](crm-office-workflow.md) và [design brief](crm-ui-rebuild/design-brief.md).
 
 ## Phạm vi mới nhất: sạp độc lập

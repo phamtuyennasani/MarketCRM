@@ -1,5 +1,13 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## UI-STOCK — shell CRM và tra cứu tồn Vue — 06/12/2026
+
+Hoàn thành **UI-STOCK01–04** theo [contract/bằng chứng](evidence/UI-STOCK-vue-20261206.md) và [18 kết quả backend](evidence/UI-STOCK-vue-20261206-results.json). Dùng tiếp Inertia3/Vue3/CSS xanh trầm: trang chính sau login, shell/navigation theo quyền server và tồn gộp sản phẩm/sạp. Mặc định tổng trong quyền, lọc sạp có tìm kiếm/phân trang server và trạng thái hàng, tổng/bán được/tạm giữ; URL giữ bộ lọc/trang, lượng định dạng từ chuỗi decimal. Có loading/rỗng/lỗi/403/hết phiên/thử lại, chống request cũ ghi đè; giữ auth/CSRF và kiểm quyền Laravel.
+
+Build/typecheck, PHPStan0, Pint/diff check đạt; auth/Office **18/18,577assertions** trên PHP8.4.27/MySQL9.6 nativeFK database test biệt lập. Đồng bộ vendor local thiếu Inertia đúng lockfile, không nâng dependency. Browser Codex kiểm assets Vue thật với HTTP fixture sandbox: laptop1280×800/iPad768×1024/mobile375×812 sáng/tối, tìm/chọn sạp bằng bàn phím, focus, menu mobile/Escape, trạng thái rỗng, phân trang/reload/theme, lỗi503/403 và retry đạt. Tổng31dòng6.200kg không đổi ở trang2, lọcSAP-B còn3.000kg. Browser với session/backend thật, reduced-motion/forced-colors mô phỏng, zoom200%, production/CI còn chờ; không dùng fixture thay nghiệm thu dữ liệu nguồn.
+
+Database ứng dụng nguồn không thay đổi, không backup/dọn SQL. Giữ **B210/278,RW13/46,Flutter0/68,ALIGN8/8**; chỉ đóng lát cắt đọc tồn, chưa đóng cả RW06.01/VUE-04. Tiếp chi tiết lô/lịch sử, rồi pilot nhập kho/giá và điều chỉnh tồn theo quyền. Giữ ngoài commit việc xóa `.env.testing.example` có sẵn từ trước.
+
 ## UI-RULE01 — quy chuẩn giao diện cho agent — 05/12/2026
 
 Đã cập nhật mục Quy chuẩn giao diện CRM trong `Agent.md` theo yêu cầu: CRM có animation nhẹ và phản hồi tương tác; CSS đồng bộ input/textarea/checkbox/radio/switch/select/button cùng các trạng thái; select dữ liệu có ô tìm kiếm, danh sách lớn dùng API theo quyền. Nhóm vài lựa chọn cố định có thể dùng icon/radio đã CSS. Giữ ngữ nghĩa, bàn phím/focus, reduced motion, sáng/tối/mobile; ghi lại toast một thông báo tự tắt 5 giây và hover không gạch chân đã chốt.

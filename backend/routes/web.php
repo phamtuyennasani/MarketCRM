@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\Web\AuthController;
+use App\Http\Controllers\Web\InventoryPageController;
 use App\Http\Middleware\HandleInertiaRequests;
 use Illuminate\Support\Facades\Route;
 
@@ -18,6 +19,9 @@ Route::middleware(HandleInertiaRequests::class)->group(function (): void {
 
     Route::middleware(['auth:web', 'active'])->group(function (): void {
         Route::get('/', [AuthController::class, 'welcome'])->name('home');
+        Route::get('/crm/inventory', [InventoryPageController::class, 'index'])->name('crm.inventory');
+        Route::get('/crm/inventory/data', [InventoryPageController::class, 'data'])->name('crm.inventory.data');
+        Route::get('/crm/inventory/sites', [InventoryPageController::class, 'sites'])->name('crm.inventory.sites');
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     });
 });
