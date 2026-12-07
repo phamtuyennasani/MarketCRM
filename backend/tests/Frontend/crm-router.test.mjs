@@ -78,7 +78,7 @@ test('frontend routes resolve real URLs, context, browser history and missing sc
             assert.ok(header.includes('NCC theo mặt hàng') && header.includes('Dự kiến / Nhận') && header.includes('Chốt cước'));
             assert.ok(list.includes('Hiển thị 1–5 / 14'));
             assert.ok(list.includes('Vốn: Đã chốt (3/3)'));
-            assert.ok(list.includes('Bán: Chưa chốt (2/3)'));
+            assert.ok(list.includes('Bán: Chưa chốt (1/2)'));
             assert.ok(list.includes('aria-label="Trang 3"'));
             assert.ok(!list.includes('crm-purchase-kpi__icon'));
             await router.push('/purchase-plans/create');

@@ -1,5 +1,9 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Căn chỉnh nhóm Kế hoạch và phiếu nhập với Stitch — 08/12/2026
+
+Đọc mới đủ 7 frame Sáng qua Stitch MCP, nguồn/cache khớp và 7 UI/router đã có. Chỉnh fixture trang đầu đúng 5 phiếu, 2/2/3/2/2 mặt hàng/NCC; chi tiết PN-0312-01 đúng Su su 60/56 kg, Cà rốt 40/40 kg và tiến độ vốn/bán 1/2 · 2/2. Typecheck/build và 46 kiểm tra đạt; Chrome nhận bù→đủ, link chốt giá đúng mã, lọc/đóng thiếu giữ 96 kg, desktop hẹp và 9 ảnh gồm 2 cặp nguồn/CRM. [Checklist và giới hạn](evidence/purchase-stitch-alignment-20261208.md). Không tăng số màn hoặc chứng nhận 100%, không backend/API/DB.
+
 ## Phiếu thu và sửa sai theo Stitch MCP — 08/12/2026
 
 Thêm 6 frame ST-025/039/040/073/074/075 theo MCP mới: phiếu thu/chi, form sửa tiền/khách và ba biến thể xem lại/duyệt; nối router/sidebar/context. Giữ gốc/hiệu lực, snapshot/phiên bản và lý do; nghĩa vụ hoàn chưa thực chi, quỹ gốc đã chốt không sửa. Hai snapshot Cô Ba 3,1/1,3 triệu độc lập. Typecheck/build và 26 kiểm tra đạt; Chrome sáu cặp nguồn/CRM, 19 ảnh gồm lỗi/duyệt/kết quả/desktop 1267 px. Audit 49/91 source, 42 pending, 0 nghiệm thu toàn frame. [Checklist và giới hạn](evidence/receipts-ui-20261208.md). Link đích Sổ nợ/Quỹ còn chờ; không backend/API/DB.

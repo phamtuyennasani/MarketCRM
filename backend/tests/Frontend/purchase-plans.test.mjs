@@ -3,9 +3,15 @@ import assert from 'node:assert/strict';
 import { filterPurchasePlans, purchaseSummary, purchaseTotals, purchaseDetails, purchaseReceiptStatus, removePurchase, savePurchaseProduct, removePurchaseProduct, savePurchasePrices, buildPurchaseDraft, nextPurchaseCode, purchaseStatusLabel, purchaseStatusKey, closePurchaseShort, canEditPurchaseProducts, purchaseFreightProgress, publishPurchaseDraft } from '../../resources/js/ui/purchase-plans.ts';
 import { purchasePlans, purchaseProducts, purchaseSuppliers, purchaseSites } from '../../resources/js/ui/fixtures/purchase-plans.ts';
 
+const draftPlan = purchasePlans.find(row => row.code === 'KH-0512-06');
+const directPlan = purchasePlans.find(row => row.code === 'PN-0512-05');
+const partialPlan = purchasePlans.find(row => row.code === 'PN-0312-01');
+const waitingPlan = purchasePlans.find(row => row.code === 'PN-0512-04');
+const receivedPlan = purchasePlans.find(row => row.code === 'PN-0512-03');
+
 test('the complete fixture matches the four Stitch KPIs and first page', () => {
     assert.equal(purchasePlans.length, 14);
-    assert.deepEqual(purchasePlans.slice(0,4).map(row => row.code), ['KH-0512-06', 'PN-0512-05', 'PN-0312-01', 'PN-0512-04']);
+    assert.deepEqual(purchasePlans.slice(0,5).map(row => row.code), ['KH-0512-06', 'PN-0512-05', 'PN-0512-03', 'PN-0312-01', 'PN-0512-04']);
     assert.deepEqual(purchaseSummary(purchasePlans), { drafts: 2, waiting: 4, planned: 530000, confirmed: 7, direct: 2, field: 5, short: 1, shortCode: 'PN-0312-01', missing: 4000 });
 });
 
@@ -18,11 +24,11 @@ test('search handles Vietnamese accents, supplier names and delivery codes', () 
 });
 
 test('one plan contains multiple products and suppliers, quantities are summed by line', () => {
-    const row = purchasePlans[0];
-    assert.equal(row.lines.length, 3);
+    const row = draftPlan;
+    assert.equal(row.lines.length, 2);
     const totals = purchaseTotals(row);
-    assert.equal(totals.products, 3);
-    assert.equal(totals.suppliers.length, 3);
+    assert.equal(totals.products, 2);
+    assert.equal(totals.suppliers.length, 2);
     assert.equal(totals.planned, 180000);
     assert.equal(totals.received, null);
     const search = filterPurchasePlans(purchasePlans, row.lines[1].sku, 'all', 'all');
@@ -30,9 +36,9 @@ test('one plan contains multiple products and suppliers, quantities are summed b
 });
 
 test('excess in one product cannot cancel the shortage in another product', () => {
-    const row = { ...purchasePlans[2], lines: [
-        { ...purchasePlans[2].lines[0], planned: 10000, received: 12000 },
-        { ...purchasePlans[2].lines[1], planned: 10000, received: 8000 },
+    const row = { ...partialPlan, lines: [
+        { ...partialPlan.lines[0], planned: 10000, received: 12000 },
+        { ...partialPlan.lines[1], planned: 10000, received: 8000 },
     ] };
     assert.equal(purchaseTotals(row).received, 20000);
     assert.equal(purchaseTotals(row).missing, 2000);
@@ -40,25 +46,25 @@ test('excess in one product cannot cancel the shortage in another product', () =
 });
 
 test('sales and cost freight closure states are independent of inventory status', () => {
-    const partial = purchasePlans[2];
+    const partial = partialPlan;
     assert.equal(partial.salesFreightClosed, true);
     assert.equal(partial.costFreightClosed, false);
-    const waiting = purchasePlans[3];
+    const waiting = waitingPlan;
     assert.equal(waiting.status, 'waiting');
     assert.equal(waiting.salesFreightClosed, false);
     assert.equal(waiting.costFreightClosed, false);
 });
 
-test('details resolve the requested document and leave both price columns empty', () => {
+test('details resolve the requested document and preserve known versus missing prices', () => {
     const details = purchaseDetails(purchasePlans, 'PN-0512-05');
     assert.equal(details.plan.code, 'PN-0512-05');
-    assert.equal(details.items.length, 3);
-    assert.equal(details.suppliers.length, 3);
+    assert.equal(details.items.length, 2);
+    assert.equal(details.suppliers.length, 2);
     assert.equal(details.quantity, 150000);
     assert.equal(details.isPlanned, false);
     for (const line of details.items) {
-        assert.equal(line.purchasePrice, null);
-        assert.equal(line.salePrice, null);
+        assert.equal(line.purchasePrice, details.plan.lines.find(item => item.id === line.id).costPrice ?? null);
+        assert.equal(line.salePrice, details.plan.lines.find(item => item.id === line.id).salePrice ?? null);
         assert.equal(line.notes, '');
         assert.equal(line.supplierName, details.plan.lines.find(item => item.id === line.id).supplierName);
     }
@@ -88,11 +94,11 @@ test('combined filters and KPIs use the whole result, not the displayed page', (
 });
 
 test('all five business statuses have distinct labels, filters and edit rules', () => {
-    assert.equal(purchaseStatusLabel(purchasePlans[0]), 'Nháp - Chưa áp dụng');
-    assert.equal(purchaseStatusLabel(purchasePlans[1]), 'Admin nhập trực tiếp');
-    assert.equal(purchaseStatusLabel(purchasePlans[2]), 'Nhận thiếu 4,000 kg');
-    assert.equal(purchaseStatusLabel(purchasePlans[3]), 'Chờ sạp nhận');
-    assert.equal(purchaseStatusLabel(purchasePlans[9]), 'Đã nhận đủ');
+    assert.equal(purchaseStatusLabel(draftPlan), 'Nháp - Chưa áp dụng');
+    assert.equal(purchaseStatusLabel(directPlan), 'Admin nhập trực tiếp');
+    assert.equal(purchaseStatusLabel(partialPlan), 'Nhận thiếu 4,000 kg');
+    assert.equal(purchaseStatusLabel(waitingPlan), 'Chờ sạp nhận');
+    assert.equal(purchaseStatusLabel(receivedPlan), 'Đã nhận đủ');
     const counts = { draft: 2, direct: 2, short: 1, waiting: 4, received: 5 };
     for (const [key, count] of Object.entries(counts)) {
         const rows = filterPurchasePlans(purchasePlans, '', 'all', key);
@@ -100,7 +106,7 @@ test('all five business statuses have distinct labels, filters and edit rules', 
         assert.ok(rows.every(row => purchaseStatusKey(row) === key));
         assert.ok(rows.every(row => canEditPurchaseProducts(row) === ['draft', 'waiting'].includes(key)));
     }
-    const zeroDirect = { ...purchasePlans[1], lines: purchasePlans[1].lines.map(line => ({ ...line, received: 0 })) };
+    const zeroDirect = { ...directPlan, lines: directPlan.lines.map(line => ({ ...line, received: 0 })) };
     assert.equal(canEditPurchaseProducts(zeroDirect), false);
     assert.throws(() => removePurchase([zeroDirect], zeroDirect.code), /đã nhận hàng/);
 });
@@ -108,20 +114,20 @@ test('all five business statuses have distinct labels, filters and edit rules', 
 const productDraft = { productId: 'product-6', supplierId: 'supplier-2', quantity: '12,345', notes: '  Đóng bao riêng  ' };
 
 test('only an unreceived document can be deleted, including a waiting document', () => {
-    for (const index of [0, 3]) {
-        const rows = removePurchase(purchasePlans, purchasePlans[index].code);
+    for (const plan of [draftPlan, waitingPlan]) {
+        const rows = removePurchase(purchasePlans, plan.code);
         assert.equal(rows.length, 13);
-        assert.ok(!rows.some(row => row.code === purchasePlans[index].code));
+        assert.ok(!rows.some(row => row.code === plan.code));
     }
-    for (const index of [1, 2]) assert.throws(() => removePurchase(purchasePlans, purchasePlans[index].code), /đã nhận hàng/);
+    for (const plan of [directPlan, partialPlan]) assert.throws(() => removePurchase(purchasePlans, plan.code), /đã nhận hàng/);
     assert.equal(purchasePlans.length, 14);
 });
 
 test('unreceived products can be added, edited and removed without changing the source', () => {
-    const code = purchasePlans[0].code;
+    const code = draftPlan.code;
     const added = savePurchaseProduct(purchasePlans, code, productDraft, purchaseProducts, purchaseSuppliers);
     const plan = added.find(row => row.code === code);
-    assert.equal(plan.lines.length, 4);
+    assert.equal(plan.lines.length, 3);
     const line = plan.lines.at(-1);
     assert.equal(line.planned, 12345);
     assert.equal(line.received, null);
@@ -129,13 +135,12 @@ test('unreceived products can be added, edited and removed without changing the 
     assert.equal(line.supplierName, 'Vựa Đà Lạt Xanh');
     const edited = savePurchaseProduct(added, code, { ...productDraft, id: line.id, quantity: '10.001' }, purchaseProducts, purchaseSuppliers);
     assert.equal(edited.find(row => row.code === code).lines.at(-1).planned, 10001);
-    assert.equal(removePurchaseProduct(edited, code, line.id).find(row => row.code === code).lines.length, 3);
-    assert.equal(purchasePlans[0].lines.length, 3);
+    assert.equal(removePurchaseProduct(edited, code, line.id).find(row => row.code === code).lines.length, 2);
+    assert.equal(draftPlan.lines.length, 2);
 });
 
 test('received and partially received documents reject all structural product changes', () => {
-    for (const index of [1, 2]) {
-        const plan = purchasePlans[index];
+    for (const plan of [directPlan, partialPlan]) {
         assert.throws(() => savePurchaseProduct(purchasePlans, plan.code, productDraft, purchaseProducts, purchaseSuppliers), /chỉ được cập nhật giá/);
         assert.throws(() => savePurchaseProduct(purchasePlans, plan.code, { ...productDraft, id: plan.lines[0].id }, purchaseProducts, purchaseSuppliers), /chỉ được cập nhật giá/);
         assert.throws(() => removePurchaseProduct(purchasePlans, plan.code, plan.lines[0].id), /chỉ được cập nhật giá/);
@@ -143,7 +148,7 @@ test('received and partially received documents reject all structural product ch
 });
 
 test('price updates preserve quantities, products, suppliers, notes and freight states', () => {
-    const plan = purchasePlans[1];
+    const plan = receivedPlan;
     const drafts = plan.lines.map((line,index) => ({ id: line.id, cost: index === 0 ? '0' : index === 1 ? '12500,1234' : '', sale: '20000' }));
     const rows = savePurchasePrices(purchasePlans, plan.code, drafts);
     const saved = rows.find(row => row.code === plan.code);
@@ -156,19 +161,19 @@ test('price updates preserve quantities, products, suppliers, notes and freight 
     assert.equal(saved.salesFreightClosed, plan.salesFreightClosed);
     assert.equal(saved.costFreightClosed, plan.costFreightClosed);
     assert.equal(purchaseDetails(rows, plan.code).items[1].purchasePrice, '12500.1234');
-    assert.equal(purchasePlans[1].lines[0].costPrice, undefined);
+    assert.equal(receivedPlan.lines[0].costPrice, '9000.0000');
 });
 
 test('invalid values and stale line lists cannot partially mutate a document', () => {
-    const plan = purchasePlans[1];
+    const plan = receivedPlan;
     const drafts = plan.lines.map(line => ({ id: line.id, cost: '100', sale: '200' }));
     for (const value of ['-1', '1e6', '12.12345', '1,000,000']) {
         assert.throws(() => savePurchasePrices(purchasePlans, plan.code, drafts.map((line,index) => index === 2 ? { ...line, cost: value } : line)), /Giá phải/);
     }
     assert.throws(() => savePurchasePrices(purchasePlans, plan.code, drafts.slice(1)), /đã thay đổi/);
-    assert.throws(() => savePurchasePrices(purchasePlans, purchasePlans[0].code, []), /sau khi nhận hàng/);
-    for (const value of ['', '0', '-1', '1e3', '1.1234']) assert.throws(() => savePurchaseProduct(purchasePlans, purchasePlans[0].code, { ...productDraft, quantity: value }, purchaseProducts, purchaseSuppliers), /Số lượng/);
-    assert.equal(purchasePlans[1].lines[0].costPrice, undefined);
+    assert.throws(() => savePurchasePrices(purchasePlans, draftPlan.code, []), /sau khi nhận hàng/);
+    for (const value of ['', '0', '-1', '1e3', '1.1234']) assert.throws(() => savePurchaseProduct(purchasePlans, draftPlan.code, { ...productDraft, quantity: value }, purchaseProducts, purchaseSuppliers), /Số lượng/);
+    assert.equal(receivedPlan.lines[0].costPrice, '9000.0000');
 });
 
 const newDraft = { siteId: '2', deliveryDate: '2026-12-08', notes: '  Cổng A  ', lines: [
@@ -192,9 +197,9 @@ test('creating a multi-supplier document validates before changing state and pre
         assert.throws(() => buildPurchaseDraft(purchasePlans, { ...newDraft, ...change }, purchaseSites, purchaseProducts, purchaseSuppliers));
 });
 test('closing a shortage keeps received quantities and prices intact and cannot run twice', () => {
-    const original = purchasePlans[2];
+    const original = partialPlan;
     assert.throws(() => closePurchaseShort(purchasePlans, original.code, ' '));
-    assert.throws(() => closePurchaseShort(purchasePlans, purchasePlans[1].code, 'Không giao bù'));
+    assert.throws(() => closePurchaseShort(purchasePlans, directPlan.code, 'Không giao bù'));
     const rows = closePurchaseShort(purchasePlans, original.code, 'Không giao bù: đã đối soát.');
     const closed = rows.find(row => row.code === original.code);
     assert.equal(closed.shortClosed, true);
@@ -207,22 +212,22 @@ test('closing a shortage keeps received quantities and prices intact and cannot 
 });
 
 test('freight progress counts each product line and does not infer closure from prices', () => {
-    const direct = purchasePlans[1];
-    assert.deepEqual(purchaseFreightProgress(direct), { cost: { count: 3, total: 3, closed: true }, sales: { count: 2, total: 3, closed: false } });
-    const partial = purchasePlans[2];
-    assert.deepEqual(purchaseFreightProgress(partial), { cost: { count: 1, total: 3, closed: false }, sales: { count: 3, total: 3, closed: true } });
+    const direct = directPlan;
+    assert.deepEqual(purchaseFreightProgress(direct), { cost: { count: 2, total: 2, closed: true }, sales: { count: 1, total: 2, closed: false } });
+    const partial = partialPlan;
+    assert.deepEqual(purchaseFreightProgress(partial), { cost: { count: 1, total: 2, closed: false }, sales: { count: 2, total: 2, closed: true } });
     const noLines = { ...direct, lines: [] };
     assert.equal(purchaseFreightProgress(noLines).cost.closed, false);
     const legacy = { ...direct, lines: direct.lines.map(({ costFreightClosed, salesFreightClosed, ...line }) => line) };
-    assert.equal(purchaseFreightProgress(legacy).cost.count, 3);
+    assert.equal(purchaseFreightProgress(legacy).cost.count, 2);
     const changedPrices = savePurchasePrices(purchasePlans, direct.code, direct.lines.map(line => ({ id: line.id, cost: '123', sale: '456' })));
     assert.deepEqual(purchaseFreightProgress(changedPrices[1]), purchaseFreightProgress(direct));
-    const added = savePurchaseProduct(purchasePlans, purchasePlans[3].code, productDraft, purchaseProducts, purchaseSuppliers);
-    assert.equal(purchaseFreightProgress(added[3]).cost.total, 4);
-    assert.equal(purchaseFreightProgress(added[3]).cost.count, 0);
+    const added = savePurchaseProduct(purchasePlans, waitingPlan.code, productDraft, purchaseProducts, purchaseSuppliers);
+    assert.equal(purchaseFreightProgress(added.find(row => row.code === waitingPlan.code)).cost.total, 3);
+    assert.equal(purchaseFreightProgress(added.find(row => row.code === waitingPlan.code)).cost.count, 0);
 });
 test('publishing the existing draft keeps its code, suppliers, quantities and prices without receiving stock', () => {
-    const draft = purchasePlans[0];
+    const draft = draftPlan;
     const rows = publishPurchaseDraft(purchasePlans, draft.code);
     assert.equal(rows[0].code, draft.code);
     assert.equal(rows[0].status, 'waiting');

@@ -13,6 +13,11 @@ test('bulk pricing confirms the reviewed values once and dismisses review when r
     try {
         const { createCrmRouter } = await vite.ssrLoadModule('/resources/js/ui/router.ts');
         const state = await vite.ssrLoadModule('/resources/js/ui/purchase-review.ts');
+        // Exercise two pending rows in one document, independently of the
+        // approved example which has only one remaining price to close.
+        const source = state.purchaseRecords.value.find(row => row.code === 'PN-0512-05');
+        source.lines[0].salePrice = null;
+        source.lines[0].salesFreightClosed = false;
         const { default: Screen } = await vite.ssrLoadModule('/resources/js/ui/screens/PurchasePricing.vue');
         const router = createCrmRouter(createMemoryHistory());
         await router.push({ name: 'ST-003', query: { code: 'PN-0512-05' } });
@@ -120,7 +125,7 @@ test('purchase screens keep unreceived, empty and received states distinct and f
         await router.push('/purchase-plans/details/PN-0512-05');
         assert.match(await renderCurrent(), /Đã nhận đủ hàng trên phiếu/);
         await router.push('/purchase-plans');
-        state.purchaseRecords.value = state.purchaseRecords.value.filter(plan => plan.code === 'PN-0412-02');
+        state.purchaseRecords.value = state.purchaseRecords.value.filter(plan => plan.code === 'PN-0512-03');
         assert.match(await renderCurrent(), /Đã nhận đủ/);
         assert.doesNotMatch(await renderCurrent(), /Đã nhận hàng/);
 

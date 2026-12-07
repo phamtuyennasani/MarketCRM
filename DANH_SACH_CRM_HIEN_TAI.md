@@ -8,6 +8,8 @@ ST-022 đăng nhập không còn trên MCP hiện tại; không thêm lại vào
 
 ST-004/ST-087 hiện có cùng nội dung main trong HTML MCP, dùng chung component; ST-045 là bố cục thao tác riêng. Hai trạng thái Header có shell dùng chung nhưng vẫn chờ đối chiếu và triển khai frame riêng.
 
+Nhóm **Kế hoạch và phiếu nhập** đã có đủ 7 UI/router (ST-002/003/009/010/011/049/050). [Checklist và ảnh đối chiếu mới nhất](docs/evidence/purchase-stitch-alignment-20261208.md); giữ nghiệm thu toàn frame mở.
+
 | Mã | Tên | URL | Source | Nghiệm thu Sáng |
 | --- | --- | --- | --- | --- |
 | ST-001 | CRM Admin · Dashboard toàn chợ | `/dashboard` | Có | [ ] |

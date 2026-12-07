@@ -1,0 +1,103 @@
+{
+  "observedDate": "2026-12-08",
+  "projectId": "12100456644064816762",
+  "tools": [
+    "mcp__stitch__list_screens",
+    "mcp__stitch__get_screen",
+    "mcp__stitch__download_file"
+  ],
+  "normalization": "UTF-8 text trimEnd before SHA256",
+  "screens": [
+    {
+      "name": "projects/12100456644064816762/screens/node_15445459965038870615",
+      "title": "CRM Admin · Kế hoạch & Danh sách phiếu nhập",
+      "sha256Trimmed": "d23d0b9f3685992e5c8e0b9f7b676b9c78181728b2d86203282e3d4662b93c3e",
+      "chars": 49822,
+      "screenshotAvailable": false,
+      "id": "ST-002",
+      "storedSource": "docs/design/stitch-source/ST-002-purchase-complete-20261208.html",
+      "matchesStored": true,
+      "renderCache": "backend/public/stitch-reference/ST-002.html",
+      "renderCacheSha256Trimmed": "d23d0b9f3685992e5c8e0b9f7b676b9c78181728b2d86203282e3d4662b93c3e",
+      "renderCacheMatchesLive": true
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_7552872582893131139",
+      "title": "CRM Admin · Tạo phiếu nhập dự kiến",
+      "sha256Trimmed": "bb34ff4fce807731524cad09ffe0d1da277eeee55213e80954d2b0909c1ba094",
+      "chars": 42260,
+      "screenshotAvailable": false,
+      "id": "ST-009",
+      "storedSource": "docs/design/stitch-source/ST-009-group-20261208.html",
+      "matchesStored": true,
+      "renderCache": "backend/public/stitch-reference/ST-009.html",
+      "renderCacheSha256Trimmed": "bb34ff4fce807731524cad09ffe0d1da277eeee55213e80954d2b0909c1ba094",
+      "renderCacheMatchesLive": true
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_2878547557985552307",
+      "title": "CRM Admin · Chi tiết phiếu nhập & Đóng thiếu",
+      "sha256Trimmed": "34c4b03b4322c97a1f345a60ffe489b47dcc6962936f8b823aa4abe8794ed5b1",
+      "chars": 43022,
+      "screenshotAvailable": false,
+      "id": "ST-010",
+      "storedSource": "docs/design/stitch-source/ST-010-group-20261208.html",
+      "matchesStored": true,
+      "renderCache": "backend/public/stitch-reference/ST-010.html",
+      "renderCacheSha256Trimmed": "34c4b03b4322c97a1f345a60ffe489b47dcc6962936f8b823aa4abe8794ed5b1",
+      "renderCacheMatchesLive": true
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_7482627216950418255",
+      "title": "CRM Admin · Nhập kho trực tiếp",
+      "sha256Trimmed": "e3b8a1de11ed6241cc45e0ef1148b22c0d807d9c355c285f8799b7c57c162c69",
+      "chars": 1749000,
+      "screenshotAvailable": false,
+      "id": "ST-011",
+      "storedSource": "docs/design/stitch-source/ST-011-group-20261208.html",
+      "matchesStored": true,
+      "renderCache": "backend/public/stitch-reference/ST-011.html",
+      "renderCacheSha256Trimmed": "e3b8a1de11ed6241cc45e0ef1148b22c0d807d9c355c285f8799b7c57c162c69",
+      "renderCacheMatchesLive": true
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_17427723991389978215",
+      "title": "CRM · Nhận hàng theo kế hoạch (Form mở)",
+      "sha256Trimmed": "8408dbe3f8c48bcd2bf85ebf2f7161d9b3a3a834ad0b33d0d6c972552e1b3b66",
+      "chars": 40137,
+      "screenshotAvailable": false,
+      "id": "ST-049",
+      "storedSource": "docs/design/stitch-source/ST-049-group-20261208.html",
+      "matchesStored": true,
+      "renderCache": "backend/public/stitch-reference/ST-049.html",
+      "renderCacheSha256Trimmed": "8408dbe3f8c48bcd2bf85ebf2f7161d9b3a3a834ad0b33d0d6c972552e1b3b66",
+      "renderCacheMatchesLive": true
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_6890109769421790850",
+      "title": "CRM · Nhận hàng theo kế hoạch (Xem lại & Kết quả)",
+      "sha256Trimmed": "f347daac9aeab1088cd4d9eb17c7ecf0ac516faaa703f22baa26323ab5d38e02",
+      "chars": 36352,
+      "screenshotAvailable": false,
+      "id": "ST-050",
+      "storedSource": "docs/design/stitch-source/ST-050-group-20261208.html",
+      "matchesStored": true,
+      "renderCache": "backend/public/stitch-reference/ST-050.html",
+      "renderCacheSha256Trimmed": "f347daac9aeab1088cd4d9eb17c7ecf0ac516faaa703f22baa26323ab5d38e02",
+      "renderCacheMatchesLive": true
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_11790908618843363945",
+      "title": "CRM Admin · Lô chờ giá & Tất cả lô",
+      "sha256Trimmed": "73a067a0d9f2e484fd7d1b1a7061709b7718f6f3247d5533fa41a6f70fd38831",
+      "chars": 47725,
+      "screenshotAvailable": false,
+      "id": "ST-003",
+      "storedSource": "docs/design/stitch-source/ST-003-pricing-20261208.html",
+      "matchesStored": true,
+      "renderCache": "backend/public/stitch-reference/ST-003.html",
+      "renderCacheSha256Trimmed": "73a067a0d9f2e484fd7d1b1a7061709b7718f6f3247d5533fa41a6f70fd38831",
+      "renderCacheMatchesLive": true
+    }
+  ]
+}

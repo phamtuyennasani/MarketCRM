@@ -1,5 +1,7 @@
 # Nhóm Kế hoạch & Phiếu nhập — giao diện Sáng ngày 08/12/2026
 
+**Đối chiếu dữ liệu mẫu mới nhất:** Danh sách/chi tiết đã căn theo số mặt hàng/NCC và lượng/giá của ví dụ Stitch; 7 nguồn/cache vẫn khớp. 46 kiểm tra + typecheck/build đạt, thêm 2 cặp ảnh và kiểm Chrome nhận bù/đóng thiếu/desktop hẹp. [Checklist hiện hành](../evidence/purchase-stitch-alignment-20261208.md). Không thêm màn mới; nghiệm thu toàn frame vẫn mở.
+
 **Hoàn thiện hiện hành:** cả 7 nguồn mới qua MCP khớp và đủ 7 UI/router. Sửa lỗi giá12.000thành 12đ trên các điểm nhập giá; Chrome Direct2SP/2NCC→khóa cấu trúc→chốt giá→lịch sử/mở lại đúng giá;46 kiểm tra+typecheck/build đạt. [Checklist và ảnh mới](../evidence/purchase-remaining-20261208.md). Không thêm màn hoặc nâng nghiệm thu100%.
 
 **Rà các màn còn lại:** MCP mới vẫn đủ7 frame và nguồn khớp; cả 7đã có UI/router. Chỉnh tiêu đề panel Đóng thiếu20/26, kiểm luồng nhận bù→đủ và chốt giá đúng mã;44kiểm tra+typecheck/build đạt. [Checklist và ảnh mới](../evidence/purchase-group-review-20261208.md). Không tính thêm màn, nghiệm thu100% vẫn mở.

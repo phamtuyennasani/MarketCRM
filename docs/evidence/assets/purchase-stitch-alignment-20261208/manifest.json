@@ -1,0 +1,78 @@
+{
+  "observedDate": "2026-12-08",
+  "captureTool": "mcp__cua_repl.js native Chrome",
+  "images": [
+    {
+      "file": "ST-002-crm.png",
+      "width": 2560,
+      "height": 1409,
+      "bytes": 243000,
+      "sha256": "43926846da47396f277e0f14ce36275450e7ccde7741749a40381c84abc23fa1",
+      "kind": "native Chrome CRM UI-only"
+    },
+    {
+      "file": "ST-002-narrow.png",
+      "width": 1267,
+      "height": 1405,
+      "bytes": 179856,
+      "sha256": "41feacd96cb99dd2baf3af4ed5feef4687a905863bef0069a738958234fee1b0",
+      "kind": "native Chrome CRM UI-only"
+    },
+    {
+      "file": "ST-002-stitch-html.png",
+      "width": 2560,
+      "height": 1409,
+      "bytes": 244736,
+      "sha256": "6ed16760aa6bbcead5962bf08034d9a6c3bb9c2b9b30704415af5cbc9fa42d51",
+      "kind": "native Chrome rendering of exported Stitch HTML"
+    },
+    {
+      "file": "ST-003-document-context.png",
+      "width": 2560,
+      "height": 1409,
+      "bytes": 204730,
+      "sha256": "5d7379f2a2be367ddc82cc64b56102648cbafa333e00f29f856c6111d0413c7b",
+      "kind": "native Chrome CRM UI-only"
+    },
+    {
+      "file": "ST-009-narrow-before.png",
+      "width": 1267,
+      "height": 1405,
+      "bytes": 142792,
+      "sha256": "766c4f0c919e1c7d2c3c1a353702dd9112a1635e46591092323d24ae24c36aae",
+      "kind": "native Chrome CRM UI-only"
+    },
+    {
+      "file": "ST-010-crm.png",
+      "width": 2560,
+      "height": 1409,
+      "bytes": 239625,
+      "sha256": "6568d2699c4aadda00fb2f0573ec2013b297dc8846b52df2f3d9b369af9f40cd",
+      "kind": "native Chrome CRM UI-only"
+    },
+    {
+      "file": "ST-010-short-closed.png",
+      "width": 2560,
+      "height": 1409,
+      "bytes": 231177,
+      "sha256": "2c9e3a640fbc981efcf8c859e19526827a8da3bf4de80698c323ca203967de6f",
+      "kind": "native Chrome CRM UI-only"
+    },
+    {
+      "file": "ST-010-stitch-html.png",
+      "width": 2560,
+      "height": 1409,
+      "bytes": 234942,
+      "sha256": "fcbe20fbbf261459cfced4dc55f9df7fa59f0264046590dd7c7b91a531d3ba10",
+      "kind": "native Chrome rendering of exported Stitch HTML"
+    },
+    {
+      "file": "ST-050-received-result.png",
+      "width": 2560,
+      "height": 1409,
+      "bytes": 181078,
+      "sha256": "7b47cf3c48b7870148464629830b331e43ff8399d56c013201df97161046e8ee",
+      "kind": "native Chrome CRM UI-only"
+    }
+  ]
+}
