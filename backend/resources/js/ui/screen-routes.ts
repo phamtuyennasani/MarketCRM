@@ -29,17 +29,18 @@ const paths: Record<number, string> = {
     81: '/accounting-periods/wizard', 82: '/cash-deposits/confirm', 83: '/cash-deposits/cancel',
     84: '/handoffs/resolution', 85: '/opening-stock/wizard', 86: '/inventory/ledger',
     87: '/business-periods/review', 88: '/employees/form', 89: '/reports/states',
-    90: '/ui/header/search', 91: '/ui/header/notifications',
+    90: '/ui/header/search', 91: '/ui/header/notifications', 92: '/products/create',
 };
 export function screenPath(id: string) { return paths[Number(id.slice(3))] ?? '/not-found'; }
 export function screenNavigationId(id: string) {
     const number = Number(id.slice(3));
     if (number === 48 || number >= 52 && number <= 63 || number === 89) return 'ST-033';
     if ([9, 10, 49, 50].includes(number)) return 'ST-002';
-    if (number === 20) return 'ST-005';
+    if ([20, 92].includes(number)) return 'ST-005';
     if (number === 19) return 'ST-006';
     if ([46, 88].includes(number)) return 'ST-016';
     if (number === 47) return 'ST-023';
+    if ([45, 87].includes(number)) return 'ST-004';
     return id;
 }
 

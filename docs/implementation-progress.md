@@ -1,5 +1,11 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Nhóm Kỳ vận hành và kiểm kê lại MCP — 08/12/2026
+
+ST-004/ST-087 cùng bố cục danh sách/form nháp/participant dùng một component; ST-045 bốn card xác nhận theo source mới. Ngày ca lấy ngày bắt đầu; ngày kết thúc+1, mã/ngày trùng guard; kích hoạt chuyển kỳ trước Closing, hủy chỉ nháp, skip cần lý do/chưa mở ca, đóng kỳ khóa khi còn ca chưa hoàn tất. Không mở/chốt ca thay sạp. Router giữ kỳ/sạp; xem ca chỉ đọc; Inter/full width, library dates và searchable select. Build/typecheck +52test đạt; browser/cặp ảnh còn chờ. [Nguồn/giới hạn](design/business-periods-20261208.md).
+
+Audit trực tiếp244screen MCP:91CRM Sáng/89Tối, login ST-022 đã vắng khỏi catalog và modal sản phẩm mới được thêm ST-092. Source11route/91, pending80, nghiệm thu toàn frame0. [Danh sách có trạng thái](../DANH_SACH_CRM_HIEN_TAI.md); script kiểm component thật, không chỉ đếm meta.ready. Không API/DB, không backup SQL; WIP khác giữ nguyên.
+
 ## Bổ sung Chờ chốt giá trong nhóm phiếu nhập — 08/12/2026
 
 Source đã push main e9eada0. QA mới chưa lấy được ảnh: Chrome minimized, gọi launch_app rồi getApp vẫn minimized; browser connector chưa khả dụng trong chat. Đây là giới hạn kiểm chứng trình duyệt, không phải dấu nghiệm thu; source/checklist vẫn tách riêng.

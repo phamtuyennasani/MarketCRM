@@ -358,5 +358,9 @@ export const screens = [
     {
         "id": "ST-091",
         "label": "Header · Thông báo & Tạo mới"
+    },
+    {
+        "id": "ST-092",
+        "label": "Thêm sản phẩm mới (Modal)"
     }
 ] as const;

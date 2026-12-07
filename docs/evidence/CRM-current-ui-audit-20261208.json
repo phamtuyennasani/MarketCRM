@@ -1,0 +1,928 @@
+{
+  "observedDate": "2026-12-08",
+  "projectId": "12100456644064816762",
+  "scope": "Standalone Vue UI-only rewrite; light desktop. Excludes historical authentication screen ST-022.",
+  "counts": {
+    "project": 244,
+    "crmLight": 91,
+    "crmDark": 89,
+    "routes": 91,
+    "sourcePresent": 11,
+    "pendingImplementation": 80,
+    "visuallyAccepted": 0
+  },
+  "records": [
+    {
+      "id": "ST-001",
+      "label": "Dashboard toàn chợ",
+      "path": "/dashboard",
+      "stitch": "projects/12100456644064816762/screens/node_8221554280129981611",
+      "stitchTitle": "CRM Admin · Dashboard toàn chợ",
+      "component": "Dashboard",
+      "codeStatus": "source_present_pending_visual_QA",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-002",
+      "label": "Kế hoạch & Danh sách phiếu nhập",
+      "path": "/purchase-plans",
+      "stitch": "projects/12100456644064816762/screens/node_15445459965038870615",
+      "stitchTitle": "CRM Admin · Kế hoạch & Danh sách phiếu nhập",
+      "component": "PurchasePlans",
+      "codeStatus": "source_present_pending_visual_QA",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-003",
+      "label": "Chờ chốt giá phiếu nhập",
+      "path": "/lot-costs",
+      "stitch": "projects/12100456644064816762/screens/node_11790908618843363945",
+      "stitchTitle": "CRM Admin · Lô chờ giá & Tất cả lô",
+      "component": "PurchasePricing",
+      "codeStatus": "source_present_pending_visual_QA",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-004",
+      "label": "Kỳ vận hành & Duyệt kiểm kê",
+      "path": "/business-periods",
+      "stitch": "projects/12100456644064816762/screens/node_1697960533184082941",
+      "stitchTitle": "CRM Admin · Kỳ vận hành & Duyệt kiểm kê",
+      "component": "BusinessPeriods",
+      "codeStatus": "source_present_pending_visual_QA",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-005",
+      "label": "Quản lý sản phẩm",
+      "path": "/products",
+      "stitch": "projects/12100456644064816762/screens/node_13399800429392200724",
+      "stitchTitle": "CRM Admin · Quản lý sản phẩm",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-006",
+      "label": "Khách sỉ & Công nợ",
+      "path": "/customers",
+      "stitch": "projects/12100456644064816762/screens/node_9931807622039103933",
+      "stitchTitle": "CRM Admin · Khách sỉ & Công nợ",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-007",
+      "label": "Đối soát quỹ & Phiếu thu",
+      "path": "/cash-reconciliation",
+      "stitch": "projects/12100456644064816762/screens/node_7816645071992686315",
+      "stitchTitle": "CRM Admin · Đối soát quỹ & Phiếu thu",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-008",
+      "label": "Tồn kho toàn chợ",
+      "path": "/inventory",
+      "stitch": "projects/12100456644064816762/screens/node_13161139648518740960",
+      "stitchTitle": "CRM Admin · Tồn kho toàn chợ",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-009",
+      "label": "Tạo phiếu nhập",
+      "path": "/purchase-plans/create",
+      "stitch": "projects/12100456644064816762/screens/node_7552872582893131139",
+      "stitchTitle": "CRM Admin · Tạo phiếu nhập dự kiến",
+      "component": "PurchaseCreate",
+      "codeStatus": "source_present_pending_visual_QA",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-010",
+      "label": "Chi tiết phiếu nhập",
+      "path": "/purchase-plans/details/:code?",
+      "stitch": "projects/12100456644064816762/screens/node_2878547557985552307",
+      "stitchTitle": "CRM Admin · Chi tiết phiếu nhập & Đóng thiếu",
+      "component": "PurchaseDetails",
+      "codeStatus": "source_present_pending_visual_QA",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-011",
+      "label": "Nhập kho trực tiếp",
+      "path": "/goods-receipts/create",
+      "stitch": "projects/12100456644064816762/screens/node_7482627216950418255",
+      "stitchTitle": "CRM Admin · Nhập kho trực tiếp",
+      "component": "PurchaseDirect",
+      "codeStatus": "source_present_pending_visual_QA",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-012",
+      "label": "Điều chỉnh tồn",
+      "path": "/inventory/adjustments/create",
+      "stitch": "projects/12100456644064816762/screens/node_13052883942406886214",
+      "stitchTitle": "CRM Admin · Điều chỉnh tồn",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-013",
+      "label": "Lịch sử điều chỉnh tồn",
+      "path": "/inventory/adjustments",
+      "stitch": "projects/12100456644064816762/screens/node_5785618858674572727",
+      "stitchTitle": "CRM Admin · Lịch sử điều chỉnh tồn",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-014",
+      "label": "Trả hàng & Cấn nợ",
+      "path": "/returns",
+      "stitch": "projects/12100456644064816762/screens/node_5139677274564046650",
+      "stitchTitle": "CRM Admin · Trả hàng & Cấn nợ",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-015",
+      "label": "ADM01 Quản lý Sạp",
+      "path": "/sites",
+      "stitch": "projects/12100456644064816762/screens/node_10230593262711736773",
+      "stitchTitle": "CRM Admin · ADM01 Quản lý Sạp",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-016",
+      "label": "ADM02 Quản lý Nhân viên",
+      "path": "/employees",
+      "stitch": "projects/12100456644064816762/screens/node_18111355230430897674",
+      "stitchTitle": "CRM Admin · ADM02 Quản lý Nhân viên",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-017",
+      "label": "ADM03 Vai trò & Quyền",
+      "path": "/roles",
+      "stitch": "projects/12100456644064816762/screens/node_9428342281736177120",
+      "stitchTitle": "CRM Admin · ADM03 Vai trò & Quyền",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-018",
+      "label": "ADM04 Nhà cung cấp",
+      "path": "/suppliers",
+      "stitch": "projects/12100456644064816762/screens/node_10934556135964033396",
+      "stitchTitle": "CRM Admin · ADM04 Nhà cung cấp",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-019",
+      "label": "ADM05 Hồ sơ & Form Khách hàng",
+      "path": "/customers/details",
+      "stitch": "projects/12100456644064816762/screens/node_5727774692371034589",
+      "stitchTitle": "CRM Admin · ADM05 Hồ sơ & Form Khách hàng",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-020",
+      "label": "ADM06 Chi tiết & Form Sản phẩm",
+      "path": "/products/details",
+      "stitch": "projects/12100456644064816762/screens/node_15876595415482115278",
+      "stitchTitle": "CRM Admin · ADM06 Chi tiết & Form Sản phẩm",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-021",
+      "label": "ADM07 Danh mục Lý do",
+      "path": "/reasons",
+      "stitch": "projects/12100456644064816762/screens/node_14273875993984203629",
+      "stitchTitle": "CRM Admin · ADM07 Danh mục Lý do",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-023",
+      "label": "AUTH02 Tài khoản của tôi",
+      "path": "/account",
+      "stitch": "projects/12100456644064816762/screens/node_9746345810827392573",
+      "stitchTitle": "CRM Admin · AUTH02 Tài khoản của tôi",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-024",
+      "label": "FIN01 Đơn bán, Hủy & Sửa giá",
+      "path": "/sales",
+      "stitch": "projects/12100456644064816762/screens/node_13568559108569870504",
+      "stitchTitle": "CRM Admin · FIN01 Đơn bán, Hủy & Sửa giá",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-025",
+      "label": "FIN02 Phiếu thu & Sửa sai",
+      "path": "/receipts",
+      "stitch": "projects/12100456644064816762/screens/node_1158312786692407492",
+      "stitchTitle": "CRM Admin · FIN02 Phiếu thu & Sửa sai",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-026",
+      "label": "FIN04 Quỹ & Nguồn tiền",
+      "path": "/cash-funds",
+      "stitch": "projects/12100456644064816762/screens/node_3234960133533637012",
+      "stitchTitle": "CRM Admin · FIN04 Quỹ & Nguồn tiền",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-027",
+      "label": "FIN05 Duyệt kiểm quỹ",
+      "path": "/cash-counts",
+      "stitch": "projects/12100456644064816762/screens/node_18345072881579270091",
+      "stitchTitle": "CRM Admin · FIN05 Duyệt kiểm quỹ",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-028",
+      "label": "FIN06 Bàn giao & Trách nhiệm",
+      "path": "/handoffs",
+      "stitch": "projects/12100456644064816762/screens/node_3637687353004057757",
+      "stitchTitle": "CRM Admin · FIN06 Bàn giao & Trách nhiệm",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-029",
+      "label": "FIN07 Nộp tiền quản lý",
+      "path": "/cash-deposits",
+      "stitch": "projects/12100456644064816762/screens/node_6228186443999805411",
+      "stitchTitle": "CRM Admin · FIN07 Nộp tiền quản lý",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-030",
+      "label": "FIN08 Sổ nợ, Nợ đầu & Điều chỉnh",
+      "path": "/debt-ledger",
+      "stitch": "projects/12100456644064816762/screens/node_178131545341720884",
+      "stitchTitle": "CRM Admin · FIN08 Sổ nợ, Nợ đầu & Điều chỉnh",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-031",
+      "label": "FIN09 Chuyển sổ kỳ kế toán",
+      "path": "/accounting-periods",
+      "stitch": "projects/12100456644064816762/screens/node_15206697967428870410",
+      "stitchTitle": "CRM Admin · FIN09 Chuyển sổ kỳ kế toán",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-032",
+      "label": "INV01 Tồn đầu, Sổ kho & Lịch sử giữ hàng",
+      "path": "/opening-stock",
+      "stitch": "projects/12100456644064816762/screens/node_12698044466946957800",
+      "stitchTitle": "CRM Admin · INV01 Tồn đầu, Sổ kho & Lịch sử giữ hàng",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-033",
+      "label": "RPT01 Báo cáo & Xuất CSV",
+      "path": "/reports",
+      "stitch": "projects/12100456644064816762/screens/node_12698044466946960559",
+      "stitchTitle": "CRM Admin · RPT01 Báo cáo & Xuất CSV",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-034",
+      "label": "NTF01 Hộp thư thông báo",
+      "path": "/notifications",
+      "stitch": "projects/12100456644064816762/screens/node_14058771871437854852",
+      "stitchTitle": "CRM Admin · NTF01 Hộp thư thông báo",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-035",
+      "label": "NTF02 Tùy chọn thông báo đẩy",
+      "path": "/notifications/preferences",
+      "stitch": "projects/12100456644064816762/screens/node_14398692331186034717",
+      "stitchTitle": "CRM Admin · NTF02 Tùy chọn thông báo đẩy",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-036",
+      "label": "NTF03 Thông báo tổng Admin",
+      "path": "/broadcasts",
+      "stitch": "projects/12100456644064816762/screens/node_14357098399106596607",
+      "stitchTitle": "CRM Admin · NTF03 Thông báo tổng Admin",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-037",
+      "label": "NTF04 Trạng thái thông báo",
+      "path": "/notifications/status",
+      "stitch": "projects/12100456644064816762/screens/node_2558289485960427285",
+      "stitchTitle": "CRM Admin · NTF04 Trạng thái thông báo",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-038",
+      "label": "SYS01 Bộ trạng thái UI & Toast",
+      "path": "/ui-states",
+      "stitch": "projects/12100456644064816762/screens/node_5296588597251818668",
+      "stitchTitle": "CRM Admin · SYS01 Bộ trạng thái UI & Toast",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-039",
+      "label": "Sửa phiếu thu (Đổi khách hàng — đủ nợ)",
+      "path": "/receipts/corrections/customer",
+      "stitch": "projects/12100456644064816762/screens/node_16085487897964449407",
+      "stitchTitle": "CRM · Sửa phiếu thu (Đổi khách hàng — đủ nợ)",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-040",
+      "label": "Sửa phiếu thu (Đổi khách — vượt nợ sinh hoàn tiền)",
+      "path": "/receipts/corrections/customer-refund",
+      "stitch": "projects/12100456644064816762/screens/node_9310915964967339864",
+      "stitchTitle": "CRM · Sửa phiếu thu (Đổi khách — vượt nợ sinh hoàn tiền)",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-041",
+      "label": "Chuyển sang quản lý tiền · Bước 1: Chuẩn bị",
+      "path": "/accounting-periods/prepare",
+      "stitch": "projects/12100456644064816762/screens/node_11789959774666030166",
+      "stitchTitle": "CRM · Chuyển sang quản lý tiền · Bước 1: Chuẩn bị",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-042",
+      "label": "Chuyển sang quản lý tiền · Bước 2: Đóng băng cơ sở cũ",
+      "path": "/accounting-periods/freeze",
+      "stitch": "projects/12100456644064816762/screens/node_12082597743108823114",
+      "stitchTitle": "CRM · Chuyển sang quản lý tiền · Bước 2: Đóng băng cơ sở cũ",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-043",
+      "label": "Tồn đầu · Bước Xem lại & Xác nhận kiểm đếm",
+      "path": "/opening-stock/review",
+      "stitch": "projects/12100456644064816762/screens/node_16384211208877581232",
+      "stitchTitle": "CRM · Tồn đầu · Bước Xem lại & Xác nhận kiểm đếm",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-044",
+      "label": "Tồn đầu · Kết quả Đã ghi sổ",
+      "path": "/opening-stock/result",
+      "stitch": "projects/12100456644064816762/screens/node_2044099320678396186",
+      "stitchTitle": "CRM · Tồn đầu · Kết quả Đã ghi sổ",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-045",
+      "label": "Quản lý kỳ · Kích hoạt / Hủy / Bỏ qua sạp / Chặn đóng kỳ",
+      "path": "/business-periods/actions",
+      "stitch": "projects/12100456644064816762/screens/node_6228332497650553899",
+      "stitchTitle": "CRM · Quản lý kỳ · Kích hoạt / Hủy / Bỏ qua sạp / Chặn đóng kỳ",
+      "component": "BusinessPeriodActions",
+      "codeStatus": "source_present_pending_visual_QA",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-046",
+      "label": "Quản trị · Sửa tài khoản & Đổi sạp",
+      "path": "/employees/edit",
+      "stitch": "projects/12100456644064816762/screens/node_957044024903250549",
+      "stitchTitle": "CRM · Quản trị · Sửa tài khoản & Đổi sạp",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-047",
+      "label": "Tài khoản cá nhân · Đổi mật khẩu",
+      "path": "/account/password",
+      "stitch": "projects/12100456644064816762/screens/node_3967457583004747067",
+      "stitchTitle": "CRM · Tài khoản cá nhân · Đổi mật khẩu",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-048",
+      "label": "Báo cáo Vận hành chi tiết",
+      "path": "/reports/operations/details",
+      "stitch": "projects/12100456644064816762/screens/node_7316735334476009935",
+      "stitchTitle": "CRM · Báo cáo Vận hành chi tiết",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-049",
+      "label": "Nhận hàng theo kế hoạch (Form mở)",
+      "path": "/purchase-plans/receive",
+      "stitch": "projects/12100456644064816762/screens/node_17427723991389978215",
+      "stitchTitle": "CRM · Nhận hàng theo kế hoạch (Form mở)",
+      "component": "PurchaseReceive",
+      "codeStatus": "source_present_pending_visual_QA",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-050",
+      "label": "Nhận hàng theo kế hoạch (Xem lại & Kết quả)",
+      "path": "/purchase-plans/receive/review",
+      "stitch": "projects/12100456644064816762/screens/node_6890109769421790850",
+      "stitchTitle": "CRM · Nhận hàng theo kế hoạch (Xem lại & Kết quả)",
+      "component": "PurchaseReceiveReview",
+      "codeStatus": "source_present_pending_visual_QA",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-051",
+      "label": "Tồn đầu · Drawer Thêm/Sửa 1 dòng",
+      "path": "/opening-stock/line",
+      "stitch": "projects/12100456644064816762/screens/node_3312678564459157844",
+      "stitchTitle": "CRM · Tồn đầu · Drawer Thêm/Sửa 1 dòng",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-052",
+      "label": "Báo cáo Tài chính · Doanh thu",
+      "path": "/reports/finance/revenue",
+      "stitch": "projects/12100456644064816762/screens/node_10430649234317067939",
+      "stitchTitle": "CRM · Báo cáo Tài chính · Doanh thu",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-053",
+      "label": "Báo cáo Tài chính · Thực thu",
+      "path": "/reports/finance/receipts",
+      "stitch": "projects/12100456644064816762/screens/node_1194705818175699641",
+      "stitchTitle": "CRM · Báo cáo Tài chính · Thực thu",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-054",
+      "label": "Báo cáo Tài chính · Công nợ",
+      "path": "/reports/finance/debt",
+      "stitch": "projects/12100456644064816762/screens/node_3797389128715312587",
+      "stitchTitle": "CRM · Báo cáo Tài chính · Công nợ",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-055",
+      "label": "Báo cáo Tài chính · Quỹ tiền mặt",
+      "path": "/reports/finance/cash",
+      "stitch": "projects/12100456644064816762/screens/node_11456766064714470402",
+      "stitchTitle": "CRM · Báo cáo Tài chính · Quỹ tiền mặt",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-056",
+      "label": "Báo cáo Tài chính · Bàn giao - Người giữ tiền",
+      "path": "/reports/finance/handoffs",
+      "stitch": "projects/12100456644064816762/screens/node_9475812105066979051",
+      "stitchTitle": "CRM · Báo cáo Tài chính · Bàn giao - Người giữ tiền",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-057",
+      "label": "Báo cáo Vận hành · Tổng quan",
+      "path": "/reports/operations",
+      "stitch": "projects/12100456644064816762/screens/node_6509455543485770958",
+      "stitchTitle": "CRM · Báo cáo Vận hành · Tổng quan",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-058",
+      "label": "Báo cáo Vận hành · Bán hàng",
+      "path": "/reports/operations/sales",
+      "stitch": "projects/12100456644064816762/screens/node_13890729409223500069",
+      "stitchTitle": "CRM · Báo cáo Vận hành · Bán hàng",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-059",
+      "label": "Báo cáo Vận hành · Tồn kho",
+      "path": "/reports/operations/inventory",
+      "stitch": "projects/12100456644064816762/screens/node_4239313142711688702",
+      "stitchTitle": "CRM · Báo cáo Vận hành · Tồn kho",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-060",
+      "label": "Báo cáo Vận hành · Hao hụt",
+      "path": "/reports/operations/losses",
+      "stitch": "projects/12100456644064816762/screens/node_18205980387909141653",
+      "stitchTitle": "CRM · Báo cáo Vận hành · Hao hụt",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-061",
+      "label": "Báo cáo Vận hành · Điều chuyển cũ (Lịch sử)",
+      "path": "/reports/operations/legacy-transfers",
+      "stitch": "projects/12100456644064816762/screens/node_5748776245791468990",
+      "stitchTitle": "CRM · Báo cáo Vận hành · Điều chuyển cũ (Lịch sử)",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-062",
+      "label": "Báo cáo · Xuất CSV & Trạng thái Số liệu đã thay đổi",
+      "path": "/reports/export",
+      "stitch": "projects/12100456644064816762/screens/node_17427723991389977067",
+      "stitchTitle": "CRM · Báo cáo · Xuất CSV & Trạng thái Số liệu đã thay đổi",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-063",
+      "label": "Báo cáo · Bộ chọn thời gian 4 chế độ",
+      "path": "/reports/date-filter",
+      "stitch": "projects/12100456644064816762/screens/node_15989147914160490325",
+      "stitchTitle": "CRM · Báo cáo · Bộ chọn thời gian 4 chế độ",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-064",
+      "label": "Bàn giao · Hoạt động trong khoảng",
+      "path": "/handoffs/activity",
+      "stitch": "projects/12100456644064816762/screens/node_8801958132853709019",
+      "stitchTitle": "CRM · Bàn giao · Hoạt động trong khoảng",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-065",
+      "label": "Tồn kho · Chi tiết biến động lô",
+      "path": "/inventory/lots/movements",
+      "stitch": "projects/12100456644064816762/screens/node_2885219021806987353",
+      "stitchTitle": "CRM · Tồn kho · Chi tiết biến động lô",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-066",
+      "label": "QA01 · Thông báo tổng — Danh sách",
+      "path": "/broadcasts/list-preview",
+      "stitch": "projects/12100456644064816762/screens/node_7293016689528164286",
+      "stitchTitle": "QA01 · Thông báo tổng — Danh sách",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-067",
+      "label": "QA02 · Thông báo tổng — Soạn",
+      "path": "/broadcasts/create",
+      "stitch": "projects/12100456644064816762/screens/node_15431050628453163370",
+      "stitchTitle": "QA02 · Thông báo tổng — Soạn",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-068",
+      "label": "QA03 · Thông báo tổng — Xem lại và gửi",
+      "path": "/broadcasts/review",
+      "stitch": "projects/12100456644064816762/screens/node_12610564391662432560",
+      "stitchTitle": "QA03 · Thông báo tổng — Xem lại và gửi",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-069",
+      "label": "QA04 · Thông báo tổng — Chi tiết đã gửi",
+      "path": "/broadcasts/details",
+      "stitch": "projects/12100456644064816762/screens/node_9115870925308401290",
+      "stitchTitle": "QA04 · Thông báo tổng — Chi tiết đã gửi",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-070",
+      "label": "QA05 · Trạng thái thông báo — Admin",
+      "path": "/notifications/status/admin",
+      "stitch": "projects/12100456644064816762/screens/node_10139418076089382166",
+      "stitchTitle": "QA05 · Trạng thái thông báo — Admin",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-071",
+      "label": "QA06 · Tùy chọn push (8 công tắc)",
+      "path": "/notifications/preferences/preview",
+      "stitch": "projects/12100456644064816762/screens/node_1308618473174326631",
+      "stitchTitle": "QA06 · Tùy chọn push (8 công tắc)",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-072",
+      "label": "QA07 · Hộp thư — Chi tiết thông báo mở",
+      "path": "/notifications/details",
+      "stitch": "projects/12100456644064816762/screens/node_12637819864074657247",
+      "stitchTitle": "QA07 · Hộp thư — Chi tiết thông báo mở",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-073",
+      "label": "QA08 · Sửa phiếu thu — Form sửa số tiền",
+      "path": "/receipts/corrections/amount",
+      "stitch": "projects/12100456644064816762/screens/node_2826224618375592969",
+      "stitchTitle": "QA08 · Sửa phiếu thu — Form sửa số tiền",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-074",
+      "label": "QA09 · Sửa phiếu thu — Form sửa khách",
+      "path": "/receipts/corrections/customer/edit",
+      "stitch": "projects/12100456644064816762/screens/node_653231246190865260",
+      "stitchTitle": "QA09 · Sửa phiếu thu — Form sửa khách",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-075",
+      "label": "QA10 · Sửa phiếu thu — Preview & Chờ duyệt",
+      "path": "/receipts/corrections/review",
+      "stitch": "projects/12100456644064816762/screens/node_3536291000172413373",
+      "stitchTitle": "QA10 · Sửa phiếu thu — Preview & Chờ duyệt",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-076",
+      "label": "QA11 · Đảo toàn bộ đơn bán — Modal & Kết quả",
+      "path": "/sales/reversal",
+      "stitch": "projects/12100456644064816762/screens/node_10404728542152288434",
+      "stitchTitle": "QA11 · Đảo toàn bộ đơn bán — Modal & Kết quả",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-077",
+      "label": "QA12 · Sửa giá đơn cũ — Form & Preview",
+      "path": "/sales/price-correction",
+      "stitch": "projects/12100456644064816762/screens/node_7784998765703925270",
+      "stitchTitle": "QA12 · Sửa giá đơn cũ — Form & Preview",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-078",
+      "label": "QA13 · Hồ sơ cũ & Hủy đơn cần đối soát",
+      "path": "/sales/legacy-review",
+      "stitch": "projects/12100456644064816762/screens/node_9492244215134554483",
+      "stitchTitle": "QA13 · Hồ sơ cũ & Hủy đơn cần đối soát",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-079",
+      "label": "QA14 · Khởi tạo nợ đầu — Form & Xem lại",
+      "path": "/debt-ledger/opening",
+      "stitch": "projects/12100456644064816762/screens/node_5565440691600643072",
+      "stitchTitle": "QA14 · Khởi tạo nợ đầu — Form & Xem lại",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-080",
+      "label": "QA15 · Điều chỉnh công nợ — Drawer thật",
+      "path": "/debt-ledger/adjustments/create",
+      "stitch": "projects/12100456644064816762/screens/node_18337018814054855185",
+      "stitchTitle": "QA15 · Điều chỉnh công nợ — Drawer thật",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-081",
+      "label": "QA16 · Chuyển sang quản lý tiền (3 bước)",
+      "path": "/accounting-periods/wizard",
+      "stitch": "projects/12100456644064816762/screens/node_3273640068034285531",
+      "stitchTitle": "QA16 · Chuyển sang quản lý tiền (3 bước)",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-082",
+      "label": "QA17 · Xác nhận tiền nộp quản lý",
+      "path": "/cash-deposits/confirm",
+      "stitch": "projects/12100456644064816762/screens/node_10168082880511160734",
+      "stitchTitle": "QA17 · Xác nhận tiền nộp quản lý",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-083",
+      "label": "QA18 · Hủy phiếu nộp chưa giao — Modal",
+      "path": "/cash-deposits/cancel",
+      "stitch": "projects/12100456644064816762/screens/node_1274973610730613580",
+      "stitchTitle": "QA18 · Hủy phiếu nộp chưa giao — Modal",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-084",
+      "label": "QA19 · Bàn giao — Giải quyết trách nhiệm",
+      "path": "/handoffs/resolution",
+      "stitch": "projects/12100456644064816762/screens/node_12136614693498110885",
+      "stitchTitle": "QA19 · Bàn giao — Giải quyết trách nhiệm",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-085",
+      "label": "QA20 · Tồn đầu — Nháp, Xem lại & Ghi sổ",
+      "path": "/opening-stock/wizard",
+      "stitch": "projects/12100456644064816762/screens/node_1390214813664514531",
+      "stitchTitle": "QA20 · Tồn đầu — Nháp, Xem lại & Ghi sổ",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-086",
+      "label": "QA21 · Sổ kho & Lịch sử giữ hàng/hao hụt",
+      "path": "/inventory/ledger",
+      "stitch": "projects/12100456644064816762/screens/node_3760994148928297783",
+      "stitchTitle": "QA21 · Sổ kho & Lịch sử giữ hàng/hao hụt",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-087",
+      "label": "QA22 · Quản lý kỳ — Tabs mở & Modal",
+      "path": "/business-periods/review",
+      "stitch": "projects/12100456644064816762/screens/node_5085285215527432903",
+      "stitchTitle": "QA22 · Quản lý kỳ — Tabs mở & Modal",
+      "component": "BusinessPeriods",
+      "codeStatus": "source_present_pending_visual_QA",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-088",
+      "label": "QA23 · Nhân viên — Form tạo/sửa tài khoản",
+      "path": "/employees/form",
+      "stitch": "projects/12100456644064816762/screens/node_5520221232215178005",
+      "stitchTitle": "QA23 · Nhân viên — Form tạo/sửa tài khoản",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-089",
+      "label": "QA24 · Báo cáo tách bạch & Bộ trạng thái UI",
+      "path": "/reports/states",
+      "stitch": "projects/12100456644064816762/screens/node_694600682115149966",
+      "stitchTitle": "QA24 · Báo cáo tách bạch & Bộ trạng thái UI",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    },
+    {
+      "id": "ST-090",
+      "label": "Header · Tìm chức năng",
+      "path": "/ui/header/search",
+      "stitch": "projects/12100456644064816762/screens/node_13530947540850887066",
+      "stitchTitle": "CRM · Header · Tìm chức năng",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending",
+      "note": "Shared header exists; standalone frame still pending."
+    },
+    {
+      "id": "ST-091",
+      "label": "Header · Thông báo & Tạo mới",
+      "path": "/ui/header/notifications",
+      "stitch": "projects/12100456644064816762/screens/node_10612110748628649036",
+      "stitchTitle": "CRM · Header · Thông báo & Tạo mới",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending",
+      "note": "Shared header exists; standalone frame still pending."
+    },
+    {
+      "id": "ST-092",
+      "label": "Thêm sản phẩm mới (Modal)",
+      "path": "/products/create",
+      "stitch": "projects/12100456644064816762/screens/node_4188002858763045677",
+      "stitchTitle": "CRM Admin · Thêm sản phẩm mới (Modal)",
+      "component": "PendingScreen",
+      "codeStatus": "pending_implementation",
+      "acceptance": "pending"
+    }
+  ]
+}

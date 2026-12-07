@@ -1,0 +1,105 @@
+# Danh sách màn CRM Sáng — vòng frontend hiện tại
+
+Đối chiếu trực tiếp danh sách Stitch MCP ngày08/12/2026 với component thực tế của từng route Vue. “Có source” chỉ xác nhận component đã dựng; checkbox nghiệm thu vẫn để trống khi chưa đủ QA/ảnh đối chiếu.
+
+Toàn project **244 screen**; **91 CRM Sáng**, **89 CRM Tối**. Vòng UI-only có **11/91 route có source**, **80 chờ triển khai**, **0 nghiệm thu toàn frame**.
+
+ST-022 đăng nhập không còn trên MCP hiện tại; không thêm lại vào phạm vi. Frame mới **Thêm sản phẩm mới (Modal)** được đặt mã **ST-092** để giữ nguyên các mã cũ, URL dự kiến `/products/create`; đang chờ triển khai cùng ST-005/ST-020. Số mục hiện tại là91, thay mốc90 của kiểm kê trước.
+
+ST-004/ST-087 hiện có cùng nội dung main trong HTML MCP, dùng chung component; ST-045 là bố cục thao tác riêng. Hai trạng thái Header có shell dùng chung nhưng vẫn chờ đối chiếu và triển khai frame riêng.
+
+| Mã | Tên | URL | Source | Nghiệm thu Sáng |
+| --- | --- | --- | --- | --- |
+| ST-001 | CRM Admin · Dashboard toàn chợ | `/dashboard` | Có | [ ] |
+| ST-002 | CRM Admin · Kế hoạch & Danh sách phiếu nhập | `/purchase-plans` | Có | [ ] |
+| ST-003 | CRM Admin · Lô chờ giá & Tất cả lô | `/lot-costs` | Có | [ ] |
+| ST-004 | CRM Admin · Kỳ vận hành & Duyệt kiểm kê | `/business-periods` | Có | [ ] |
+| ST-005 | CRM Admin · Quản lý sản phẩm | `/products` | Chưa | [ ] |
+| ST-006 | CRM Admin · Khách sỉ & Công nợ | `/customers` | Chưa | [ ] |
+| ST-007 | CRM Admin · Đối soát quỹ & Phiếu thu | `/cash-reconciliation` | Chưa | [ ] |
+| ST-008 | CRM Admin · Tồn kho toàn chợ | `/inventory` | Chưa | [ ] |
+| ST-009 | CRM Admin · Tạo phiếu nhập dự kiến | `/purchase-plans/create` | Có | [ ] |
+| ST-010 | CRM Admin · Chi tiết phiếu nhập & Đóng thiếu | `/purchase-plans/details/:code?` | Có | [ ] |
+| ST-011 | CRM Admin · Nhập kho trực tiếp | `/goods-receipts/create` | Có | [ ] |
+| ST-012 | CRM Admin · Điều chỉnh tồn | `/inventory/adjustments/create` | Chưa | [ ] |
+| ST-013 | CRM Admin · Lịch sử điều chỉnh tồn | `/inventory/adjustments` | Chưa | [ ] |
+| ST-014 | CRM Admin · Trả hàng & Cấn nợ | `/returns` | Chưa | [ ] |
+| ST-015 | CRM Admin · ADM01 Quản lý Sạp | `/sites` | Chưa | [ ] |
+| ST-016 | CRM Admin · ADM02 Quản lý Nhân viên | `/employees` | Chưa | [ ] |
+| ST-017 | CRM Admin · ADM03 Vai trò & Quyền | `/roles` | Chưa | [ ] |
+| ST-018 | CRM Admin · ADM04 Nhà cung cấp | `/suppliers` | Chưa | [ ] |
+| ST-019 | CRM Admin · ADM05 Hồ sơ & Form Khách hàng | `/customers/details` | Chưa | [ ] |
+| ST-020 | CRM Admin · ADM06 Chi tiết & Form Sản phẩm | `/products/details` | Chưa | [ ] |
+| ST-021 | CRM Admin · ADM07 Danh mục Lý do | `/reasons` | Chưa | [ ] |
+| ST-023 | CRM Admin · AUTH02 Tài khoản của tôi | `/account` | Chưa | [ ] |
+| ST-024 | CRM Admin · FIN01 Đơn bán, Hủy & Sửa giá | `/sales` | Chưa | [ ] |
+| ST-025 | CRM Admin · FIN02 Phiếu thu & Sửa sai | `/receipts` | Chưa | [ ] |
+| ST-026 | CRM Admin · FIN04 Quỹ & Nguồn tiền | `/cash-funds` | Chưa | [ ] |
+| ST-027 | CRM Admin · FIN05 Duyệt kiểm quỹ | `/cash-counts` | Chưa | [ ] |
+| ST-028 | CRM Admin · FIN06 Bàn giao & Trách nhiệm | `/handoffs` | Chưa | [ ] |
+| ST-029 | CRM Admin · FIN07 Nộp tiền quản lý | `/cash-deposits` | Chưa | [ ] |
+| ST-030 | CRM Admin · FIN08 Sổ nợ, Nợ đầu & Điều chỉnh | `/debt-ledger` | Chưa | [ ] |
+| ST-031 | CRM Admin · FIN09 Chuyển sổ kỳ kế toán | `/accounting-periods` | Chưa | [ ] |
+| ST-032 | CRM Admin · INV01 Tồn đầu, Sổ kho & Lịch sử giữ hàng | `/opening-stock` | Chưa | [ ] |
+| ST-033 | CRM Admin · RPT01 Báo cáo & Xuất CSV | `/reports` | Chưa | [ ] |
+| ST-034 | CRM Admin · NTF01 Hộp thư thông báo | `/notifications` | Chưa | [ ] |
+| ST-035 | CRM Admin · NTF02 Tùy chọn thông báo đẩy | `/notifications/preferences` | Chưa | [ ] |
+| ST-036 | CRM Admin · NTF03 Thông báo tổng Admin | `/broadcasts` | Chưa | [ ] |
+| ST-037 | CRM Admin · NTF04 Trạng thái thông báo | `/notifications/status` | Chưa | [ ] |
+| ST-038 | CRM Admin · SYS01 Bộ trạng thái UI & Toast | `/ui-states` | Chưa | [ ] |
+| ST-039 | CRM · Sửa phiếu thu (Đổi khách hàng — đủ nợ) | `/receipts/corrections/customer` | Chưa | [ ] |
+| ST-040 | CRM · Sửa phiếu thu (Đổi khách — vượt nợ sinh hoàn tiền) | `/receipts/corrections/customer-refund` | Chưa | [ ] |
+| ST-041 | CRM · Chuyển sang quản lý tiền · Bước 1: Chuẩn bị | `/accounting-periods/prepare` | Chưa | [ ] |
+| ST-042 | CRM · Chuyển sang quản lý tiền · Bước 2: Đóng băng cơ sở cũ | `/accounting-periods/freeze` | Chưa | [ ] |
+| ST-043 | CRM · Tồn đầu · Bước Xem lại & Xác nhận kiểm đếm | `/opening-stock/review` | Chưa | [ ] |
+| ST-044 | CRM · Tồn đầu · Kết quả Đã ghi sổ | `/opening-stock/result` | Chưa | [ ] |
+| ST-045 | CRM · Quản lý kỳ · Kích hoạt / Hủy / Bỏ qua sạp / Chặn đóng kỳ | `/business-periods/actions` | Có | [ ] |
+| ST-046 | CRM · Quản trị · Sửa tài khoản & Đổi sạp | `/employees/edit` | Chưa | [ ] |
+| ST-047 | CRM · Tài khoản cá nhân · Đổi mật khẩu | `/account/password` | Chưa | [ ] |
+| ST-048 | CRM · Báo cáo Vận hành chi tiết | `/reports/operations/details` | Chưa | [ ] |
+| ST-049 | CRM · Nhận hàng theo kế hoạch (Form mở) | `/purchase-plans/receive` | Có | [ ] |
+| ST-050 | CRM · Nhận hàng theo kế hoạch (Xem lại & Kết quả) | `/purchase-plans/receive/review` | Có | [ ] |
+| ST-051 | CRM · Tồn đầu · Drawer Thêm/Sửa 1 dòng | `/opening-stock/line` | Chưa | [ ] |
+| ST-052 | CRM · Báo cáo Tài chính · Doanh thu | `/reports/finance/revenue` | Chưa | [ ] |
+| ST-053 | CRM · Báo cáo Tài chính · Thực thu | `/reports/finance/receipts` | Chưa | [ ] |
+| ST-054 | CRM · Báo cáo Tài chính · Công nợ | `/reports/finance/debt` | Chưa | [ ] |
+| ST-055 | CRM · Báo cáo Tài chính · Quỹ tiền mặt | `/reports/finance/cash` | Chưa | [ ] |
+| ST-056 | CRM · Báo cáo Tài chính · Bàn giao - Người giữ tiền | `/reports/finance/handoffs` | Chưa | [ ] |
+| ST-057 | CRM · Báo cáo Vận hành · Tổng quan | `/reports/operations` | Chưa | [ ] |
+| ST-058 | CRM · Báo cáo Vận hành · Bán hàng | `/reports/operations/sales` | Chưa | [ ] |
+| ST-059 | CRM · Báo cáo Vận hành · Tồn kho | `/reports/operations/inventory` | Chưa | [ ] |
+| ST-060 | CRM · Báo cáo Vận hành · Hao hụt | `/reports/operations/losses` | Chưa | [ ] |
+| ST-061 | CRM · Báo cáo Vận hành · Điều chuyển cũ (Lịch sử) | `/reports/operations/legacy-transfers` | Chưa | [ ] |
+| ST-062 | CRM · Báo cáo · Xuất CSV & Trạng thái Số liệu đã thay đổi | `/reports/export` | Chưa | [ ] |
+| ST-063 | CRM · Báo cáo · Bộ chọn thời gian 4 chế độ | `/reports/date-filter` | Chưa | [ ] |
+| ST-064 | CRM · Bàn giao · Hoạt động trong khoảng | `/handoffs/activity` | Chưa | [ ] |
+| ST-065 | CRM · Tồn kho · Chi tiết biến động lô | `/inventory/lots/movements` | Chưa | [ ] |
+| ST-066 | QA01 · Thông báo tổng — Danh sách | `/broadcasts/list-preview` | Chưa | [ ] |
+| ST-067 | QA02 · Thông báo tổng — Soạn | `/broadcasts/create` | Chưa | [ ] |
+| ST-068 | QA03 · Thông báo tổng — Xem lại và gửi | `/broadcasts/review` | Chưa | [ ] |
+| ST-069 | QA04 · Thông báo tổng — Chi tiết đã gửi | `/broadcasts/details` | Chưa | [ ] |
+| ST-070 | QA05 · Trạng thái thông báo — Admin | `/notifications/status/admin` | Chưa | [ ] |
+| ST-071 | QA06 · Tùy chọn push (8 công tắc) | `/notifications/preferences/preview` | Chưa | [ ] |
+| ST-072 | QA07 · Hộp thư — Chi tiết thông báo mở | `/notifications/details` | Chưa | [ ] |
+| ST-073 | QA08 · Sửa phiếu thu — Form sửa số tiền | `/receipts/corrections/amount` | Chưa | [ ] |
+| ST-074 | QA09 · Sửa phiếu thu — Form sửa khách | `/receipts/corrections/customer/edit` | Chưa | [ ] |
+| ST-075 | QA10 · Sửa phiếu thu — Preview & Chờ duyệt | `/receipts/corrections/review` | Chưa | [ ] |
+| ST-076 | QA11 · Đảo toàn bộ đơn bán — Modal & Kết quả | `/sales/reversal` | Chưa | [ ] |
+| ST-077 | QA12 · Sửa giá đơn cũ — Form & Preview | `/sales/price-correction` | Chưa | [ ] |
+| ST-078 | QA13 · Hồ sơ cũ & Hủy đơn cần đối soát | `/sales/legacy-review` | Chưa | [ ] |
+| ST-079 | QA14 · Khởi tạo nợ đầu — Form & Xem lại | `/debt-ledger/opening` | Chưa | [ ] |
+| ST-080 | QA15 · Điều chỉnh công nợ — Drawer thật | `/debt-ledger/adjustments/create` | Chưa | [ ] |
+| ST-081 | QA16 · Chuyển sang quản lý tiền (3 bước) | `/accounting-periods/wizard` | Chưa | [ ] |
+| ST-082 | QA17 · Xác nhận tiền nộp quản lý | `/cash-deposits/confirm` | Chưa | [ ] |
+| ST-083 | QA18 · Hủy phiếu nộp chưa giao — Modal | `/cash-deposits/cancel` | Chưa | [ ] |
+| ST-084 | QA19 · Bàn giao — Giải quyết trách nhiệm | `/handoffs/resolution` | Chưa | [ ] |
+| ST-085 | QA20 · Tồn đầu — Nháp, Xem lại & Ghi sổ | `/opening-stock/wizard` | Chưa | [ ] |
+| ST-086 | QA21 · Sổ kho & Lịch sử giữ hàng/hao hụt | `/inventory/ledger` | Chưa | [ ] |
+| ST-087 | QA22 · Quản lý kỳ — Tabs mở & Modal | `/business-periods/review` | Có | [ ] |
+| ST-088 | QA23 · Nhân viên — Form tạo/sửa tài khoản | `/employees/form` | Chưa | [ ] |
+| ST-089 | QA24 · Báo cáo tách bạch & Bộ trạng thái UI | `/reports/states` | Chưa | [ ] |
+| ST-090 | CRM · Header · Tìm chức năng | `/ui/header/search` | Chưa | [ ] |
+| ST-091 | CRM · Header · Thông báo & Tạo mới | `/ui/header/notifications` | Chưa | [ ] |
+| ST-092 | CRM Admin · Thêm sản phẩm mới (Modal) | `/products/create` | Chưa | [ ] |
+
+Kiểm kê máy đọc: [JSON](docs/evidence/CRM-current-ui-audit-20261208.json). Nguồn MCP: [catalog](docs/design/stitch-source/catalog-20261208.json). Chạy lại từ thư mục backend: `node scripts/audit-crm-screens.mjs`. Không kế thừa19tick QA revision Inertia cũ vào vòng UI-only.

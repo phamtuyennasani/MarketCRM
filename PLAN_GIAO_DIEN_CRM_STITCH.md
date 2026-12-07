@@ -1,5 +1,7 @@
 # Vòng viết lại giao diện CRM theo Stitch
 
+- [x] ST-004/ST-045/ST-087 có source nhóm kỳ theo MCP mới: danh sách năm trạng thái/form nháp/participant và bốn card xác nhận, nhãn ngày ca, guard và link router giữ kỳ/sạp. Build/typecheck +52test đạt. [Phạm vi](docs/design/business-periods-20261208.md); chưa tick nghiệm thu toàn màn. Kiểm kê hiện tại [11source/91frame Sáng](DANH_SACH_CRM_HIEN_TAI.md); còn80màn chưa triển khai, gồm modal sản phẩm mới ST-092.
+
 - [x] Nhóm phiếu nhập bổ sung ST-003 Chờ chốt giá theo nội dung MCP mới: lọc/chọn dòng/giá hàng loạt/lịch sử, nối sidebar và chi tiết đúng mã; build/typecheck +40test đạt. [Phạm vi](docs/design/purchase-pricing-20261208.md). Chưa tick nghiệm thu toàn màn trước browser/ảnh.
 
 Cập nhật 07/12/2026. Theo chỉ đạo mới: **giao diện trước, chưa nối backend**; sidebar/header dùng chung trước, rồi lần lượt từ ST-001. Đăng nhập/quên/đặt lại mật khẩu đã có, không làm lại. Bản Sáng desktop full width; Tối/mobile CRM làm sau.
@@ -40,7 +42,7 @@ Cập nhật 07/12/2026. Theo chỉ đạo mới: **giao diện trước, chưa 
 
 - [x] Nhóm Kế hoạch & Phiếu nhập: source đủ ST-009/010/011/049/050 theo MCP mới, form tạo/Direct chung, chi tiết5cột/lịch sử/đóng thiếu, nhận/xem lại/kết quả theo context;35test/build đạt. [Phạm vi](docs/design/purchase-group-20261208.md). Chưa tick toàn màn trước QA/ảnh đối chiếu.
 
-## Checklist vòng mới — 0/90 màn được chốt
+## Checklist vòng mới — 0/91 màn được chốt
 
 Các tick 19/90 trong checklist cũ là tiến độ của revision trước. Không chuyển chúng thành nghiệm thu vòng viết lại này. Danh sách sau giữ mã và thứ tự:
 
@@ -134,3 +136,5 @@ Các tick 19/90 trong checklist cũ là tiến độ của revision trước. Kh
 - [ ] ST-089 — QA24 · Báo cáo tách bạch & Bộ trạng thái UI
 - [ ] ST-090 — Header · Tìm chức năng
 - [ ] ST-091 — Header · Thông báo & Tạo mới
+
+- [ ] ST-092 — Thêm sản phẩm mới (Modal), frame mới trên MCP ngày08/12/2026; làm cùng ST-005/ST-020.

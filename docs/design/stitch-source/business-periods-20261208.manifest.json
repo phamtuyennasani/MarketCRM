@@ -1,0 +1,26 @@
+{
+  "ST-004": {
+    "node": "node_1697960533184082941",
+    "file": "docs/design/stitch-source/ST-004-periods-20261208.html",
+    "sha256": "622883229a43bb0be0845538d78d65ea3eac4fd3ddfef7fa412bf5b666589c3c",
+    "bytes": 41502,
+    "source": "Stitch MCP get_screen/download_file",
+    "screenshotAvailable": false
+  },
+  "ST-045": {
+    "node": "node_6228332497650553899",
+    "file": "docs/design/stitch-source/ST-045-periods-20261208.html",
+    "sha256": "382bc1542f1e006b8c1dfd49b48b2014cf6830637468f9078c674742035bc6ad",
+    "bytes": 39739,
+    "source": "Stitch MCP get_screen/download_file",
+    "screenshotAvailable": false
+  },
+  "ST-087": {
+    "node": "node_5085285215527432903",
+    "file": "docs/design/stitch-source/ST-087-periods-20261208.html",
+    "sha256": "e16e3d126a36a0eca29165fc5d0c36330cd547eb3b7a93f0aceb1e0b14f1c400",
+    "bytes": 41496,
+    "source": "Stitch MCP get_screen/download_file",
+    "screenshotAvailable": false
+  }
+}

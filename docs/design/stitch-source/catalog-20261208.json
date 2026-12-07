@@ -1,0 +1,1469 @@
+{
+  "projectId": "12100456644064816762",
+  "observedDate": "2026-12-08",
+  "tool": "mcp__stitch__list_screens",
+  "screens": [
+    {
+      "name": "projects/12100456644064816762/screens/node_10539574776582292244",
+      "title": "Trang công việc (Tổng quan ca)",
+      "deviceType": "MOBILE",
+      "htmlCode": "projects/12100456644064816762/files/node_10539574776582292244"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_17894579578013119450",
+      "title": "Bán hàng & Phân bổ FIFO",
+      "deviceType": "MOBILE",
+      "htmlCode": "projects/12100456644064816762/files/node_17894579578013119450"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_4893718876796988723",
+      "title": "Nhận hàng nhà cung cấp",
+      "deviceType": "MOBILE",
+      "htmlCode": "projects/12100456644064816762/files/node_4893718876796988723"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_3315731030321302054",
+      "title": "Kiểm kê & Chốt ca",
+      "deviceType": "MOBILE",
+      "htmlCode": "projects/12100456644064816762/files/node_3315731030321302054"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_15540770832041454333",
+      "title": "Trang công việc (iPad)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_15540770832041454333"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_15008202038729708773",
+      "title": "Bán hàng & Phân bổ FIFO (iPad 2 vùng)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_15008202038729708773"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_15232816416716803008",
+      "title": "Nhận hàng NCC (iPad 2 vùng)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_15232816416716803008"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_7922832072656076687",
+      "title": "Điều chuyển & Đối soát (iPad 2 vùng)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_7922832072656076687"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_10466895296655607749",
+      "title": "Tồn kho Sạp 1 (iPad)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_10466895296655607749"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_7263106779426040828",
+      "title": "Thu nợ & Chi hoàn (iPad 2 vùng)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_7263106779426040828"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_14424059821860482649",
+      "title": "Kiểm kê & Chốt ca (iPad 2 vùng)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_14424059821860482649"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_5208152210636631795",
+      "title": "Hộp thư thông báo & Push (iPad)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_5208152210636631795"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_4609438208348361716",
+      "title": "Bán hàng · Trạng thái Khách lẻ (iPad)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_4609438208348361716"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_4236520774694115433",
+      "title": "Hộp thoại Tạo khách sỉ & Cảnh báo trùng SĐT (iPad)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_4236520774694115433"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_5642079199979947764",
+      "title": "Bán hàng · Khách sỉ mua thiếu (iPad)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_5642079199979947764"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_8193763210148417802",
+      "title": "Danh sách khách sỉ (iPad 2 vùng)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_8193763210148417802"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_12880818087010634220",
+      "title": "Tạo phiếu chuyển đi (iPad 2 vùng)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_12880818087010634220"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_8186958198966220744",
+      "title": "Đăng nhập nhân viên (iPad)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_8186958198966220744"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_18390295233709787501",
+      "title": "Dashboard số liệu Sạp 1 (iPad)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_18390295233709787501"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_16692337863541509537",
+      "title": "Đăng nhập nhân viên (Mobile)",
+      "deviceType": "MOBILE",
+      "htmlCode": "projects/12100456644064816762/files/node_16692337863541509537"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_12636739904845827774",
+      "title": "Dashboard số liệu Sạp 1 (Mobile)",
+      "deviceType": "MOBILE",
+      "htmlCode": "projects/12100456644064816762/files/node_12636739904845827774"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_5872637771996855777",
+      "title": "Bán hàng · Khách sỉ mua thiếu (Mobile)",
+      "deviceType": "MOBILE",
+      "htmlCode": "projects/12100456644064816762/files/node_5872637771996855777"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_7573794972417907050",
+      "title": "Bán hàng · Khách lẻ (Mobile)",
+      "deviceType": "MOBILE",
+      "htmlCode": "projects/12100456644064816762/files/node_7573794972417907050"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_3490109423068552471",
+      "title": "Danh sách khách sỉ (Mobile)",
+      "deviceType": "MOBILE",
+      "htmlCode": "projects/12100456644064816762/files/node_3490109423068552471"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_7084187374141865355",
+      "title": "Tạo khách sỉ & Cảnh báo trùng SĐT (Mobile)",
+      "deviceType": "MOBILE",
+      "htmlCode": "projects/12100456644064816762/files/node_7084187374141865355"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_5805590037637970087",
+      "title": "Thu nợ & Biến động dư nợ (Mobile)",
+      "deviceType": "MOBILE",
+      "htmlCode": "projects/12100456644064816762/files/node_5805590037637970087"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_13772335592195862706",
+      "title": "Điều chuyển & Đối soát (Mobile)",
+      "deviceType": "MOBILE",
+      "htmlCode": "projects/12100456644064816762/files/node_13772335592195862706"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_17578009424488580209",
+      "title": "Tạo phiếu chuyển đi (Mobile)",
+      "deviceType": "MOBILE",
+      "htmlCode": "projects/12100456644064816762/files/node_17578009424488580209"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_3293630437437949435",
+      "title": "Tồn kho Sạp 1 (Mobile)",
+      "deviceType": "MOBILE",
+      "htmlCode": "projects/12100456644064816762/files/node_3293630437437949435"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_14432492468030737984",
+      "title": "Hộp thư thông báo & Push (Mobile)",
+      "deviceType": "MOBILE",
+      "htmlCode": "projects/12100456644064816762/files/node_14432492468030737984"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_12668355813498732454",
+      "title": "Cài đặt hệ thống (iPad)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_12668355813498732454"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_3789249768507137031",
+      "title": "Cài đặt hệ thống (Mobile)",
+      "deviceType": "MOBILE",
+      "htmlCode": "projects/12100456644064816762/files/node_3789249768507137031"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_3110668640773006482",
+      "title": "Đăng nhập nhân viên (Mobile · Dark)",
+      "deviceType": "MOBILE",
+      "htmlCode": "projects/12100456644064816762/files/node_3110668640773006482"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_5309564312912592923",
+      "title": "Trang công việc (Tổng quan ca · Dark)",
+      "deviceType": "MOBILE",
+      "htmlCode": "projects/12100456644064816762/files/node_5309564312912592923"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_10418993051058998782",
+      "title": "Dashboard số liệu Sạp 1 (Mobile · Dark)",
+      "deviceType": "MOBILE",
+      "htmlCode": "projects/12100456644064816762/files/node_10418993051058998782"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_11703097264655746331",
+      "title": "Bán hàng & Phân bổ FIFO (Dark)",
+      "deviceType": "MOBILE",
+      "htmlCode": "projects/12100456644064816762/files/node_11703097264655746331"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_922903001298924976",
+      "title": "Bán hàng · Khách sỉ mua thiếu (Mobile · Dark)",
+      "deviceType": "MOBILE",
+      "htmlCode": "projects/12100456644064816762/files/node_922903001298924976"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_7607711070938721462",
+      "title": "Bán hàng · Khách lẻ (Mobile · Dark)",
+      "deviceType": "MOBILE",
+      "htmlCode": "projects/12100456644064816762/files/node_7607711070938721462"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_15661833888422529760",
+      "title": "Danh sách khách sỉ (Mobile · Dark)",
+      "deviceType": "MOBILE",
+      "htmlCode": "projects/12100456644064816762/files/node_15661833888422529760"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_6564723893136054876",
+      "title": "Tạo khách sỉ & Cảnh báo trùng SĐT (Mobile · Dark)",
+      "deviceType": "MOBILE",
+      "htmlCode": "projects/12100456644064816762/files/node_6564723893136054876"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_8830660684398092010",
+      "title": "Thu nợ & Biến động dư nợ (Mobile · Dark)",
+      "deviceType": "MOBILE",
+      "htmlCode": "projects/12100456644064816762/files/node_8830660684398092010"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_13631263102469662181",
+      "title": "Nhận hàng nhà cung cấp (Dark)",
+      "deviceType": "MOBILE",
+      "htmlCode": "projects/12100456644064816762/files/node_13631263102469662181"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_5049446820907429810",
+      "title": "Điều chuyển & Đối soát (Mobile · Dark)",
+      "deviceType": "MOBILE",
+      "htmlCode": "projects/12100456644064816762/files/node_5049446820907429810"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_5726089952674099131",
+      "title": "Tạo phiếu chuyển đi (Mobile · Dark)",
+      "deviceType": "MOBILE",
+      "htmlCode": "projects/12100456644064816762/files/node_5726089952674099131"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_509014412359723669",
+      "title": "Tồn kho Sạp 1 (Mobile · Dark)",
+      "deviceType": "MOBILE",
+      "htmlCode": "projects/12100456644064816762/files/node_509014412359723669"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_17228602945110501225",
+      "title": "Kiểm kê & Chốt ca (Dark)",
+      "deviceType": "MOBILE",
+      "htmlCode": "projects/12100456644064816762/files/node_17228602945110501225"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_9388489650355370678",
+      "title": "Hộp thư thông báo & Push (Mobile · Dark)",
+      "deviceType": "MOBILE",
+      "htmlCode": "projects/12100456644064816762/files/node_9388489650355370678"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_2296198951901244246",
+      "title": "Cài đặt hệ thống (Mobile · Dark)",
+      "deviceType": "MOBILE",
+      "htmlCode": "projects/12100456644064816762/files/node_2296198951901244246"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_12795030303558367161",
+      "title": "Đăng nhập nhân viên (iPad · Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_12795030303558367161"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_1986200697461605299",
+      "title": "Trang công việc (iPad · Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_1986200697461605299"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_14985463909287570178",
+      "title": "Dashboard số liệu Sạp 1 (iPad · Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_14985463909287570178"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_13926932138972874953",
+      "title": "Bán hàng & Phân bổ FIFO (iPad · Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_13926932138972874953"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_6722824255596621144",
+      "title": "Bán hàng · Khách sỉ mua thiếu (iPad · Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_6722824255596621144"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_17393849919692952325",
+      "title": "Bán hàng · Khách lẻ (iPad · Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_17393849919692952325"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_4984422957649881491",
+      "title": "Danh sách khách sỉ (iPad · Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_4984422957649881491"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_430558589300781873",
+      "title": "Tạo khách sỉ & Cảnh báo trùng SĐT (iPad · Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_430558589300781873"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_9050917127828993389",
+      "title": "Thu nợ & Chi hoàn (iPad · Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_9050917127828993389"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_8848015208851588514",
+      "title": "Nhận hàng NCC (iPad · Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_8848015208851588514"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_5306457103093892445",
+      "title": "Điều chuyển & Đối soát (iPad · Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_5306457103093892445"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_15340329618558504630",
+      "title": "Tạo phiếu chuyển đi (iPad · Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_15340329618558504630"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_2513244860770921848",
+      "title": "Tồn kho Sạp 1 (iPad · Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_2513244860770921848"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_7690980236915194773",
+      "title": "Kiểm kê & Chốt ca (iPad · Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_7690980236915194773"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_13107725371511568113",
+      "title": "Hộp thư thông báo & Push (iPad · Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_13107725371511568113"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_13322224188038634464",
+      "title": "Cài đặt hệ thống (iPad · Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_13322224188038634464"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_8221554280129981611",
+      "title": "CRM Admin · Dashboard toàn chợ",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_8221554280129981611"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_15445459965038870615",
+      "title": "CRM Admin · Kế hoạch & Danh sách phiếu nhập",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_15445459965038870615"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_11790908618843363945",
+      "title": "CRM Admin · Lô chờ giá & Tất cả lô",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_11790908618843363945"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_1697960533184082941",
+      "title": "CRM Admin · Kỳ vận hành & Duyệt kiểm kê",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_1697960533184082941"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_13399800429392200724",
+      "title": "CRM Admin · Quản lý sản phẩm",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_13399800429392200724"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_9931807622039103933",
+      "title": "CRM Admin · Khách sỉ & Công nợ",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_9931807622039103933"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_7816645071992686315",
+      "title": "CRM Admin · Đối soát quỹ & Phiếu thu",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_7816645071992686315"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_13161139648518740960",
+      "title": "CRM Admin · Tồn kho toàn chợ",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_13161139648518740960"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_7552872582893131139",
+      "title": "CRM Admin · Tạo phiếu nhập dự kiến",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_7552872582893131139"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_222240264230610507",
+      "title": "CRM Admin · Dashboard toàn chợ (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_222240264230610507"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_15492458751971830334",
+      "title": "CRM Admin · Kế hoạch & Danh sách phiếu nhập (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_15492458751971830334"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_18103444459583826852",
+      "title": "CRM Admin · Tạo phiếu nhập dự kiến (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_18103444459583826852"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_4798402838146792424",
+      "title": "CRM Admin · Lô chờ giá & Tất cả lô (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_4798402838146792424"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_9550671285464306086",
+      "title": "CRM Admin · Kỳ vận hành & Duyệt kiểm kê (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_9550671285464306086"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_4597824126360937178",
+      "title": "CRM Admin · Quản lý sản phẩm (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_4597824126360937178"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_14989520545081171886",
+      "title": "CRM Admin · Khách sỉ & Công nợ (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_14989520545081171886"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_11405687295414852757",
+      "title": "CRM Admin · Tồn kho toàn chợ (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_11405687295414852757"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_10140221143462602662",
+      "title": "CRM Admin · Đối soát quỹ & Phiếu thu (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_10140221143462602662"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_17200508849238703683",
+      "title": "CRM Admin · Chi tiết phiếu nhập & Đóng thiếu (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_17200508849238703683"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_2878547557985552307",
+      "title": "CRM Admin · Chi tiết phiếu nhập & Đóng thiếu",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_2878547557985552307"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_7482627216950418255",
+      "title": "CRM Admin · Nhập kho trực tiếp",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_7482627216950418255"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_13052883942406886214",
+      "title": "CRM Admin · Điều chỉnh tồn",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_13052883942406886214"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_5785618858674572727",
+      "title": "CRM Admin · Lịch sử điều chỉnh tồn",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_5785618858674572727"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_5139677274564046650",
+      "title": "CRM Admin · Trả hàng & Cấn nợ",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_5139677274564046650"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_9485850610625411029",
+      "title": "CRM Admin · Nhập kho trực tiếp (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_9485850610625411029"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_2041472985761390798",
+      "title": "CRM Admin · Điều chỉnh tồn (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_2041472985761390798"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_4281760514669989323",
+      "title": "CRM Admin · Lịch sử điều chỉnh tồn (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_4281760514669989323"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_12321186156197973502",
+      "title": "CRM Admin · Trả hàng & Cấn nợ (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_12321186156197973502"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_10230593262711736773",
+      "title": "CRM Admin · ADM01 Quản lý Sạp",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_10230593262711736773"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_18111355230430897674",
+      "title": "CRM Admin · ADM02 Quản lý Nhân viên",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_18111355230430897674"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_9428342281736177120",
+      "title": "CRM Admin · ADM03 Vai trò & Quyền",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_9428342281736177120"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_10934556135964033396",
+      "title": "CRM Admin · ADM04 Nhà cung cấp",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_10934556135964033396"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_5727774692371034589",
+      "title": "CRM Admin · ADM05 Hồ sơ & Form Khách hàng",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_5727774692371034589"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_15876595415482115278",
+      "title": "CRM Admin · ADM06 Chi tiết & Form Sản phẩm",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_15876595415482115278"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_14273875993984203629",
+      "title": "CRM Admin · ADM07 Danh mục Lý do",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_14273875993984203629"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_9746345810827392573",
+      "title": "CRM Admin · AUTH02 Tài khoản của tôi",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_9746345810827392573"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_17261894792176389935",
+      "title": "CRM Admin · ADM01 Quản lý Sạp (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_17261894792176389935"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_2187474737269589353",
+      "title": "CRM Admin · ADM02 Quản lý Nhân viên (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_2187474737269589353"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_9653879187261927793",
+      "title": "CRM Admin · ADM03 Vai trò & Quyền (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_9653879187261927793"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_1782903539392867247",
+      "title": "CRM Admin · ADM04 Nhà cung cấp (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_1782903539392867247"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_6756915766742529071",
+      "title": "CRM Admin · ADM05 Hồ sơ & Form Khách hàng (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_6756915766742529071"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_14491085025783453972",
+      "title": "CRM Admin · ADM06 Chi tiết & Form Sản phẩm (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_14491085025783453972"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_6537163542844143682",
+      "title": "CRM Admin · ADM07 Danh mục Lý do (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_6537163542844143682"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_7073476648608539026",
+      "title": "CRM Admin · AUTH01 Đăng nhập CRM (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_7073476648608539026"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_5595511690472970024",
+      "title": "CRM Admin · AUTH02 Tài khoản của tôi (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_5595511690472970024"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_13568559108569870504",
+      "title": "CRM Admin · FIN01 Đơn bán, Hủy & Sửa giá",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_13568559108569870504"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_1158312786692407492",
+      "title": "CRM Admin · FIN02 Phiếu thu & Sửa sai",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_1158312786692407492"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_3234960133533637012",
+      "title": "CRM Admin · FIN04 Quỹ & Nguồn tiền",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_3234960133533637012"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_18345072881579270091",
+      "title": "CRM Admin · FIN05 Duyệt kiểm quỹ",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_18345072881579270091"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_3637687353004057757",
+      "title": "CRM Admin · FIN06 Bàn giao & Trách nhiệm",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_3637687353004057757"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_6228186443999805411",
+      "title": "CRM Admin · FIN07 Nộp tiền quản lý",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_6228186443999805411"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_178131545341720884",
+      "title": "CRM Admin · FIN08 Sổ nợ, Nợ đầu & Điều chỉnh",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_178131545341720884"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_15206697967428870410",
+      "title": "CRM Admin · FIN09 Chuyển sổ kỳ kế toán",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_15206697967428870410"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_12698044466946957800",
+      "title": "CRM Admin · INV01 Tồn đầu, Sổ kho & Lịch sử giữ hàng",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_12698044466946957800"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_12698044466946960559",
+      "title": "CRM Admin · RPT01 Báo cáo & Xuất CSV",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_12698044466946960559"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_14058771871437854852",
+      "title": "CRM Admin · NTF01 Hộp thư thông báo",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_14058771871437854852"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_14398692331186034717",
+      "title": "CRM Admin · NTF02 Tùy chọn thông báo đẩy",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_14398692331186034717"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_14357098399106596607",
+      "title": "CRM Admin · NTF03 Thông báo tổng Admin",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_14357098399106596607"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_2558289485960427285",
+      "title": "CRM Admin · NTF04 Trạng thái thông báo",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_2558289485960427285"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_5296588597251818668",
+      "title": "CRM Admin · SYS01 Bộ trạng thái UI & Toast",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_5296588597251818668"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_8304730623659263976",
+      "title": "CRM Admin · FIN01 Đơn bán, Hủy & Sửa giá (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_8304730623659263976"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_12378476562560925257",
+      "title": "CRM Admin · FIN02 Phiếu thu & Sửa sai (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_12378476562560925257"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_17970508062917703797",
+      "title": "CRM Admin · FIN04 Quỹ & Nguồn tiền (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_17970508062917703797"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_2558289485960426253",
+      "title": "CRM Admin · FIN05 Duyệt kiểm quỹ (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_2558289485960426253"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_3913544017866455094",
+      "title": "CRM Admin · FIN06 Bàn giao & Trách nhiệm (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_3913544017866455094"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_1501572228020074708",
+      "title": "CRM Admin · FIN07 Nộp tiền quản lý (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_1501572228020074708"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_6570876901515872086",
+      "title": "CRM Admin · FIN08 Sổ nợ, Nợ đầu & Điều chỉnh (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_6570876901515872086"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_627204985331816539",
+      "title": "CRM Admin · FIN09 Chuyển sổ kỳ kế toán (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_627204985331816539"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_1322734806705532267",
+      "title": "CRM Admin · INV01 Tồn đầu, Sổ kho & Lịch sử giữ hàng (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_1322734806705532267"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_15206697967428871859",
+      "title": "CRM Admin · RPT01 Báo cáo & Xuất CSV (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_15206697967428871859"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_15273619354475301435",
+      "title": "CRM Admin · NTF01 Hộp thư thông báo (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_15273619354475301435"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_6788193152786216017",
+      "title": "CRM Admin · NTF02 Tùy chọn thông báo đẩy (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_6788193152786216017"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_17086565026592383997",
+      "title": "CRM Admin · NTF03 Thông báo tổng Admin (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_17086565026592383997"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_8756262417093658514",
+      "title": "CRM Admin · NTF04 Trạng thái thông báo (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_8756262417093658514"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_1909439492343963280",
+      "title": "CRM Admin · SYS01 Bộ trạng thái UI & Toast (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_1909439492343963280"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_7293016689528164286",
+      "title": "QA01 · Thông báo tổng — Danh sách",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_7293016689528164286"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_12139100831618616769",
+      "title": "QA01 · Thông báo tổng — Danh sách (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_12139100831618616769"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_15431050628453163370",
+      "title": "QA02 · Thông báo tổng — Soạn",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_15431050628453163370"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_9324753100609278035",
+      "title": "QA02 · Thông báo tổng — Soạn (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_9324753100609278035"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_12610564391662432560",
+      "title": "QA03 · Thông báo tổng — Xem lại và gửi",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_12610564391662432560"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_13181303996881417166",
+      "title": "QA03 · Thông báo tổng — Xem lại và gửi (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_13181303996881417166"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_9115870925308401290",
+      "title": "QA04 · Thông báo tổng — Chi tiết đã gửi",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_9115870925308401290"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_7344655568315262941",
+      "title": "QA04 · Thông báo tổng — Chi tiết đã gửi (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_7344655568315262941"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_10139418076089382166",
+      "title": "QA05 · Trạng thái thông báo — Admin",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_10139418076089382166"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_13577839251399846667",
+      "title": "QA05 · Trạng thái thông báo — Admin (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_13577839251399846667"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_1308618473174326631",
+      "title": "QA06 · Tùy chọn push (8 công tắc)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_1308618473174326631"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_2693761922372735484",
+      "title": "QA06 · Tùy chọn push (8 công tắc) (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_2693761922372735484"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_12637819864074657247",
+      "title": "QA07 · Hộp thư — Chi tiết thông báo mở",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_12637819864074657247"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_206449914841256786",
+      "title": "QA07 · Hộp thư — Chi tiết thông báo mở (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_206449914841256786"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_2826224618375592969",
+      "title": "QA08 · Sửa phiếu thu — Form sửa số tiền",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_2826224618375592969"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_15020395219203024957",
+      "title": "QA08 · Sửa phiếu thu — Form sửa số tiền (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_15020395219203024957"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_653231246190865260",
+      "title": "QA09 · Sửa phiếu thu — Form sửa khách",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_653231246190865260"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_10652428309803709744",
+      "title": "QA09 · Sửa phiếu thu — Form sửa khách (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_10652428309803709744"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_3536291000172413373",
+      "title": "QA10 · Sửa phiếu thu — Preview & Chờ duyệt",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_3536291000172413373"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_3273640068034284504",
+      "title": "QA10 · Sửa phiếu thu — Preview & Chờ duyệt (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_3273640068034284504"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_10404728542152288434",
+      "title": "QA11 · Đảo toàn bộ đơn bán — Modal & Kết quả",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_10404728542152288434"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_485464821143217478",
+      "title": "QA11 · Đảo toàn bộ đơn bán — Modal & Kết quả (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_485464821143217478"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_7784998765703925270",
+      "title": "QA12 · Sửa giá đơn cũ — Form & Preview",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_7784998765703925270"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_6170385137664780915",
+      "title": "QA12 · Sửa giá đơn cũ — Form & Preview (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_6170385137664780915"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_9492244215134554483",
+      "title": "QA13 · Hồ sơ cũ & Hủy đơn cần đối soát",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_9492244215134554483"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_398063391675997388",
+      "title": "QA13 · Hồ sơ cũ & Hủy đơn cần đối soát (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_398063391675997388"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_5565440691600643072",
+      "title": "QA14 · Khởi tạo nợ đầu — Form & Xem lại",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_5565440691600643072"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_6179605602761243932",
+      "title": "QA14 · Khởi tạo nợ đầu — Form & Xem lại (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_6179605602761243932"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_18337018814054855185",
+      "title": "QA15 · Điều chỉnh công nợ — Drawer thật",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_18337018814054855185"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_4760735807018835052",
+      "title": "QA15 · Điều chỉnh công nợ — Drawer thật (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_4760735807018835052"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_3273640068034285531",
+      "title": "QA16 · Chuyển sang quản lý tiền (3 bước)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_3273640068034285531"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_18104768644006057497",
+      "title": "QA16 · Chuyển sang quản lý tiền (3 bước) (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_18104768644006057497"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_10168082880511160734",
+      "title": "QA17 · Xác nhận tiền nộp quản lý",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_10168082880511160734"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_10704452573477589433",
+      "title": "QA17 · Xác nhận tiền nộp quản lý (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_10704452573477589433"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_1274973610730613580",
+      "title": "QA18 · Hủy phiếu nộp chưa giao — Modal",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_1274973610730613580"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_18438677781450615042",
+      "title": "QA18 · Hủy phiếu nộp chưa giao — Modal (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_18438677781450615042"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_12136614693498110885",
+      "title": "QA19 · Bàn giao — Giải quyết trách nhiệm",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_12136614693498110885"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_12268983143670874597",
+      "title": "QA19 · Bàn giao — Giải quyết trách nhiệm (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_12268983143670874597"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_1390214813664514531",
+      "title": "QA20 · Tồn đầu — Nháp, Xem lại & Ghi sổ",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_1390214813664514531"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_7981367596003173386",
+      "title": "QA20 · Tồn đầu — Nháp, Xem lại & Ghi sổ (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_7981367596003173386"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_3760994148928297783",
+      "title": "QA21 · Sổ kho & Lịch sử giữ hàng/hao hụt",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_3760994148928297783"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_17446085709348804848",
+      "title": "QA21 · Sổ kho & Lịch sử giữ hàng/hao hụt (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_17446085709348804848"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_5085285215527432903",
+      "title": "QA22 · Quản lý kỳ — Tabs mở & Modal",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_5085285215527432903"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_14679481731646436963",
+      "title": "QA22 · Quản lý kỳ — Tabs mở & Modal (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_14679481731646436963"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_5520221232215178005",
+      "title": "QA23 · Nhân viên — Form tạo/sửa tài khoản",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_5520221232215178005"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_2648246568213327430",
+      "title": "QA23 · Nhân viên — Form tạo/sửa tài khoản (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_2648246568213327430"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_694600682115149966",
+      "title": "QA24 · Báo cáo tách bạch & Bộ trạng thái UI",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_694600682115149966"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_5451181281958844824",
+      "title": "QA24 · Báo cáo tách bạch & Bộ trạng thái UI (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_5451181281958844824"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_16085487897964449407",
+      "title": "CRM · Sửa phiếu thu (Đổi khách hàng — đủ nợ)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_16085487897964449407"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_3377606266190227970",
+      "title": "CRM · Sửa phiếu thu (Đổi khách hàng — đủ nợ) (Tối)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_3377606266190227970"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_9310915964967339864",
+      "title": "CRM · Sửa phiếu thu (Đổi khách — vượt nợ sinh hoàn tiền)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_9310915964967339864"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_3975415707148782966",
+      "title": "CRM · Sửa phiếu thu (Đổi khách — vượt nợ sinh hoàn tiền) (Tối)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_3975415707148782966"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_11789959774666030166",
+      "title": "CRM · Chuyển sang quản lý tiền · Bước 1: Chuẩn bị",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_11789959774666030166"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_3916263860913086351",
+      "title": "CRM · Chuyển sang quản lý tiền · Bước 1: Chuẩn bị (Tối)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_3916263860913086351"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_12082597743108823114",
+      "title": "CRM · Chuyển sang quản lý tiền · Bước 2: Đóng băng cơ sở cũ",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_12082597743108823114"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_17604756116145379728",
+      "title": "CRM · Chuyển sang quản lý tiền · Bước 2: Đóng băng cơ sở cũ (Tối)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_17604756116145379728"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_16384211208877581232",
+      "title": "CRM · Tồn đầu · Bước Xem lại & Xác nhận kiểm đếm",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_16384211208877581232"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_3975415707148779631",
+      "title": "CRM · Tồn đầu · Bước Xem lại & Xác nhận kiểm đếm (Tối)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_3975415707148779631"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_2044099320678396186",
+      "title": "CRM · Tồn đầu · Kết quả Đã ghi sổ",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_2044099320678396186"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_8506632563084335447",
+      "title": "CRM · Tồn đầu · Kết quả Đã ghi sổ (Tối)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_8506632563084335447"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_6228332497650553899",
+      "title": "CRM · Quản lý kỳ · Kích hoạt / Hủy / Bỏ qua sạp / Chặn đóng kỳ",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_6228332497650553899"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_12394684323502083043",
+      "title": "CRM · Quản lý kỳ · Kích hoạt / Hủy / Bỏ qua sạp / Chặn đóng kỳ (Tối)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_12394684323502083043"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_957044024903250549",
+      "title": "CRM · Quản trị · Sửa tài khoản & Đổi sạp",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_957044024903250549"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_227323858405147244",
+      "title": "CRM · Quản trị · Sửa tài khoản & Đổi sạp (Tối)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_227323858405147244"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_3967457583004747067",
+      "title": "CRM · Tài khoản cá nhân · Đổi mật khẩu",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_3967457583004747067"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_7439145208511302233",
+      "title": "CRM · Tài khoản cá nhân · Đổi mật khẩu (Tối)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_7439145208511302233"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_7316735334476009935",
+      "title": "CRM · Báo cáo Vận hành chi tiết",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_7316735334476009935"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_2044099320678398792",
+      "title": "CRM · Báo cáo Vận hành chi tiết (Tối)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_2044099320678398792"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_17427723991389978215",
+      "title": "CRM · Nhận hàng theo kế hoạch (Form mở)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_17427723991389978215"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_12947571613828727936",
+      "title": "CRM · Nhận hàng theo kế hoạch (Form mở) (Tối)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_12947571613828727936"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_6890109769421790850",
+      "title": "CRM · Nhận hàng theo kế hoạch (Xem lại & Kết quả)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_6890109769421790850"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_3276319876254905208",
+      "title": "CRM · Nhận hàng theo kế hoạch (Xem lại & Kết quả) (Tối)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_3276319876254905208"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_3312678564459157844",
+      "title": "CRM · Tồn đầu · Drawer Thêm/Sửa 1 dòng",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_3312678564459157844"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_3079188255768930074",
+      "title": "CRM · Tồn đầu · Drawer Thêm/Sửa 1 dòng (Tối)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_3079188255768930074"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_10430649234317067939",
+      "title": "CRM · Báo cáo Tài chính · Doanh thu",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_10430649234317067939"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_8926434662896231363",
+      "title": "CRM · Báo cáo Tài chính · Doanh thu (Tối)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_8926434662896231363"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_1194705818175699641",
+      "title": "CRM · Báo cáo Tài chính · Thực thu",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_1194705818175699641"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_654424045869711892",
+      "title": "CRM · Báo cáo Tài chính · Thực thu (Tối)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_654424045869711892"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_3797389128715312587",
+      "title": "CRM · Báo cáo Tài chính · Công nợ",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_3797389128715312587"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_14174259944038932839",
+      "title": "CRM · Báo cáo Tài chính · Công nợ (Tối)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_14174259944038932839"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_11456766064714470402",
+      "title": "CRM · Báo cáo Tài chính · Quỹ tiền mặt",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_11456766064714470402"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_8663975208778661476",
+      "title": "CRM · Báo cáo Tài chính · Quỹ tiền mặt (Tối)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_8663975208778661476"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_9475812105066979051",
+      "title": "CRM · Báo cáo Tài chính · Bàn giao - Người giữ tiền",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_9475812105066979051"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_11456766064714472865",
+      "title": "CRM · Báo cáo Tài chính · Bàn giao - Người giữ tiền (Tối)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_11456766064714472865"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_6509455543485770958",
+      "title": "CRM · Báo cáo Vận hành · Tổng quan",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_6509455543485770958"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_1682938952760392863",
+      "title": "CRM · Báo cáo Vận hành · Tổng quan (Tối)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_1682938952760392863"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_13890729409223500069",
+      "title": "CRM · Báo cáo Vận hành · Bán hàng",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_13890729409223500069"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_7046184915218267136",
+      "title": "CRM · Báo cáo Vận hành · Bán hàng (Tối)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_7046184915218267136"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_4239313142711688702",
+      "title": "CRM · Báo cáo Vận hành · Tồn kho",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_4239313142711688702"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_1114854710022629890",
+      "title": "CRM · Báo cáo Vận hành · Tồn kho (Tối)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_1114854710022629890"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_18205980387909141653",
+      "title": "CRM · Báo cáo Vận hành · Hao hụt",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_18205980387909141653"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_16380144067174231833",
+      "title": "CRM · Báo cáo Vận hành · Hao hụt (Tối)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_16380144067174231833"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_5748776245791468990",
+      "title": "CRM · Báo cáo Vận hành · Điều chuyển cũ (Lịch sử)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_5748776245791468990"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_715812750405646896",
+      "title": "CRM · Báo cáo Vận hành · Điều chuyển cũ (Lịch sử) (Tối)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_715812750405646896"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_17427723991389977067",
+      "title": "CRM · Báo cáo · Xuất CSV & Trạng thái Số liệu đã thay đổi",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_17427723991389977067"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_4822344198101494565",
+      "title": "CRM · Báo cáo · Xuất CSV & Trạng thái Số liệu đã thay đổi (Tối)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_4822344198101494565"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_15989147914160490325",
+      "title": "CRM · Báo cáo · Bộ chọn thời gian 4 chế độ",
+      "htmlCode": "projects/12100456644064816762/files/node_15989147914160490325"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_13874599993460232445",
+      "title": "CRM · Báo cáo · Bộ chọn thời gian 4 chế độ (Dark)",
+      "htmlCode": "projects/12100456644064816762/files/node_13874599993460232445"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_8801958132853709019",
+      "title": "CRM · Bàn giao · Hoạt động trong khoảng",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_8801958132853709019"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_1590610406228087043",
+      "title": "CRM · Bàn giao · Hoạt động trong khoảng (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_1590610406228087043"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_2885219021806987353",
+      "title": "CRM · Tồn kho · Chi tiết biến động lô",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_2885219021806987353"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_15774152365621424822",
+      "title": "CRM · Tồn kho · Chi tiết biến động lô (Dark)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_15774152365621424822"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_13530947540850887066",
+      "title": "CRM · Header · Tìm chức năng",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_13530947540850887066"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_10612110748628649036",
+      "title": "CRM · Header · Thông báo & Tạo mới",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_10612110748628649036"
+    },
+    {
+      "name": "projects/12100456644064816762/screens/node_4188002858763045677",
+      "title": "CRM Admin · Thêm sản phẩm mới (Modal)",
+      "deviceType": "DESKTOP",
+      "htmlCode": "projects/12100456644064816762/files/node_4188002858763045677"
+    }
+  ]
+}

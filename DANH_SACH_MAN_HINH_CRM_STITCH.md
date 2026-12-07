@@ -1,5 +1,7 @@
 # Danh sách và checklist màn hình CRM theo Stitch
 
+**Vòng UI-only hiện tại:** xem [danh sách kiểm kê mới](DANH_SACH_CRM_HIEN_TAI.md) ngày08/12/2026:91frame Sáng trong phạm vi,11route có source,80chờ triển khai, chưa chốt toàn frame. Các tick bên dưới là bằng chứng revision cũ, không phải nghiệm thu vòng viết lại.
+
 Cập nhật ngày **07/12/2026**.
 
 **KH đã duyệt thiết kế Stitch. Yêu cầu triển khai: giống 100% thiết kế đã duyệt.** Đây là mẫu chuẩn để thực hiện và nghiệm thu, không phải ảnh tham khảo để tự thiết kế lại.

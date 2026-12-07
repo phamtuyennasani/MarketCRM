@@ -15,8 +15,8 @@ test('frontend routes resolve real URLs, context, browser history and missing sc
         const router = createCrmRouter(createMemoryHistory());
         await t.test('every catalog screen has a unique named URL', () => {
             const records = router.getRoutes().filter(route => route.meta.screenId);
-            assert.equal(records.length, 90);
-            assert.equal(new Set(records.map(route => route.path)).size, 90);
+            assert.equal(records.length, 91);
+            assert.equal(new Set(records.map(route => route.path)).size, 91);
             for (const route of records) {
                 const resolved = router.resolve({ name: route.name });
                 assert.ok(resolved.path.startsWith('/'));
@@ -147,7 +147,7 @@ test('direct entry and reload URLs receive the frontend HTML without a backend',
         http.listen(0, '127.0.0.1');
         await once(http, 'listening');
         const base = `http://127.0.0.1:${http.address().port}`;
-        for (const path of ['/dashboard', '/purchase-plans', '/purchase-plans/create', '/goods-receipts/create', '/purchase-plans/receive', '/purchase-plans/receive/review', '/purchase-plans/details/PN-0312-01?action=close-short', '/no-such-screen']) {
+        for (const path of ['/dashboard', '/purchase-plans', '/purchase-plans/create', '/goods-receipts/create', '/purchase-plans/receive', '/purchase-plans/receive/review', '/purchase-plans/details/PN-0312-01?action=close-short', '/lot-costs', '/business-periods', '/business-periods/actions?period=KY-0312', '/business-periods/review?period=KY-0312&site=2', '/no-such-screen']) {
             const response = await fetch(base + path, { headers: { Accept: 'text/html' } });
             assert.equal(response.status, 200, path);
             assert.match(await response.text(), /resources\/js\/ui\/main.ts/);
