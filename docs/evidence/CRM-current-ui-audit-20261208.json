@@ -7,8 +7,8 @@
     "crmLight": 91,
     "crmDark": 89,
     "routes": 91,
-    "sourcePresent": 53,
-    "pendingImplementation": 38,
+    "sourcePresent": 56,
+    "pendingImplementation": 35,
     "visuallyAccepted": 0
   },
   "records": [
@@ -274,12 +274,12 @@
     },
     {
       "id": "ST-028",
-      "label": "FIN06 Bàn giao & Trách nhiệm",
+      "label": "Bàn giao ca tại sạp",
       "path": "/handoffs",
       "stitch": "projects/12100456644064816762/screens/node_3637687353004057757",
       "stitchTitle": "CRM Admin · FIN06 Bàn giao & Trách nhiệm",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "Handoffs",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -638,8 +638,8 @@
       "path": "/handoffs/activity",
       "stitch": "projects/12100456644064816762/screens/node_8801958132853709019",
       "stitchTitle": "CRM · Bàn giao · Hoạt động trong khoảng",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "HandoffActivity",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -834,12 +834,12 @@
     },
     {
       "id": "ST-084",
-      "label": "QA19 · Bàn giao — Giải quyết trách nhiệm",
+      "label": "Giải quyết trách nhiệm bàn giao",
       "path": "/handoffs/resolution",
       "stitch": "projects/12100456644064816762/screens/node_12136614693498110885",
       "stitchTitle": "QA19 · Bàn giao — Giải quyết trách nhiệm",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "HandoffResolution",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {

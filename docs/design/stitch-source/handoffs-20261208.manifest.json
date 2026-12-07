@@ -1,0 +1,47 @@
+{
+  "observedDate": "2026-12-08",
+  "projectId": "12100456644064816762",
+  "tools": [
+    "mcp__stitch__list_screens",
+    "mcp__stitch__get_screen",
+    "mcp__stitch__download_file"
+  ],
+  "catalogCount": 244,
+  "catalogNameTitleSha256": "8f780ceca138eaf4adb6c358bab7a14181409560463cf7808642dc26fe2610e7",
+  "normalization": "UTF-8 trimEnd for source HTML; JSON sorted by name for catalog",
+  "screens": [
+    {
+      "id": "ST-028",
+      "name": "projects/12100456644064816762/screens/node_3637687353004057757",
+      "title": "CRM Admin · FIN06 Bàn giao & Trách nhiệm",
+      "sha256Trimmed": "35f22a5092d03389918e2685de6bc1e3946ef724822d1514c2947a345114df47",
+      "chars": 42512,
+      "storedSource": "docs/design/stitch-source/ST-028-handoffs-20261208.html",
+      "renderCache": "backend/public/stitch-reference/ST-028.html",
+      "screenshotAvailable": false,
+      "storedAndCacheMatchLive": true
+    },
+    {
+      "id": "ST-064",
+      "name": "projects/12100456644064816762/screens/node_8801958132853709019",
+      "title": "CRM · Bàn giao · Hoạt động trong khoảng",
+      "sha256Trimmed": "c84080fbed9bfb5a6bdf7607d7dc1bb57a8fb750e06a2eac71897d2b736346a9",
+      "chars": 46430,
+      "storedSource": "docs/design/stitch-source/ST-064-handoffs-20261208.html",
+      "renderCache": "backend/public/stitch-reference/ST-064.html",
+      "screenshotAvailable": false,
+      "storedAndCacheMatchLive": true
+    },
+    {
+      "id": "ST-084",
+      "name": "projects/12100456644064816762/screens/node_12136614693498110885",
+      "title": "QA19 · Bàn giao — Giải quyết trách nhiệm",
+      "sha256Trimmed": "c66c575411380777bc6c56b110bab35b3dbba05243fe960f15ac494e1921cb36",
+      "chars": 44539,
+      "storedSource": "docs/design/stitch-source/ST-084-handoffs-20261208.html",
+      "renderCache": "backend/public/stitch-reference/ST-084.html",
+      "screenshotAvailable": false,
+      "storedAndCacheMatchLive": true
+    }
+  ]
+}

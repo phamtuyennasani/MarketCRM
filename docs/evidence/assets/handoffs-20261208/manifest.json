@@ -1,0 +1,124 @@
+{
+  "capture": "Native Chrome via cua_repl. Source images render unmodified HTML downloaded through Stitch MCP; no Stitch screenshot asset was available.",
+  "images": [
+    {
+      "file": "ST-028-crm.png",
+      "width": 2560,
+      "height": 1409,
+      "bytes": 207053,
+      "sha256": "88801dadff03debbbf5f30081885418880f244db35eb858c048795c3046bf30d"
+    },
+    {
+      "file": "ST-028-linked-receipt.png",
+      "width": 2560,
+      "height": 1409,
+      "bytes": 204350,
+      "sha256": "9ee631a76a9401293e75ff72b0665182b844bcd590a9b4f955180490f5b5e12f"
+    },
+    {
+      "file": "ST-028-stitch-html.png",
+      "width": 2560,
+      "height": 1409,
+      "bytes": 192152,
+      "sha256": "69aee4565e6e1dee03421b8816963557dfab519b05cf1d343cfad0b3f033a419"
+    },
+    {
+      "file": "ST-064-before-polish.png",
+      "width": 2560,
+      "height": 1409,
+      "bytes": 302708,
+      "sha256": "79ebdc665deae7d030345056c9f02d8ea50b0562d4fe162479a4c2e4117d03ef"
+    },
+    {
+      "file": "ST-064-calendar.png",
+      "width": 2560,
+      "height": 1409,
+      "bytes": 303212,
+      "sha256": "c7be4cb90d25328d5b902dded95d406ca8c6979c49537b89f77a0cd4d83bbd93"
+    },
+    {
+      "file": "ST-064-crm.png",
+      "width": 2560,
+      "height": 1409,
+      "bytes": 305927,
+      "sha256": "92429f71407d847aab1674b71a00370668818cbbc60fd4f066ec4be10fc64b01"
+    },
+    {
+      "file": "ST-064-cutoff-0930.png",
+      "width": 2560,
+      "height": 1409,
+      "bytes": 295288,
+      "sha256": "a226c7640d64ce69d7cc57122b116247c5db18f6028a95cac3adffe2cd4c2f85"
+    },
+    {
+      "file": "ST-064-narrow.png",
+      "width": 1267,
+      "height": 1405,
+      "bytes": 239523,
+      "sha256": "a70c21985fd65ba4d04ee4d19e728885fd4d55e8200787a08426eb6f0a49b379"
+    },
+    {
+      "file": "ST-064-stitch-html.png",
+      "width": 2560,
+      "height": 1409,
+      "bytes": 303272,
+      "sha256": "ee1b6fb662942d47cbb32dd4ac159038c756093e57cf7fbc2638c385e67ae328"
+    },
+    {
+      "file": "ST-084-before-polish.png",
+      "width": 2560,
+      "height": 1409,
+      "bytes": 275869,
+      "sha256": "398eb3ad83cda308f2a3515572612dba54951c55472af703fba5d1271bfe6628"
+    },
+    {
+      "file": "ST-084-complete-result.png",
+      "width": 2560,
+      "height": 1409,
+      "bytes": 281699,
+      "sha256": "f12000ed859caf06b7bb4a0ceb1ce87ed147dc10d193a6d823d7b916f3803520"
+    },
+    {
+      "file": "ST-084-crm.png",
+      "width": 2560,
+      "height": 1409,
+      "bytes": 273943,
+      "sha256": "9cde09ef9e79d28a9811f9c36c51fe8a7ccee5d436c28fb39764b26f8dada341"
+    },
+    {
+      "file": "ST-084-narrow-form.png",
+      "width": 1267,
+      "height": 1405,
+      "bytes": 214575,
+      "sha256": "aa290e552ea7ad4e248d60eef56e729d75f10644e25de3812b8dd2459e0c24b3"
+    },
+    {
+      "file": "ST-084-narrow.png",
+      "width": 1267,
+      "height": 1405,
+      "bytes": 219016,
+      "sha256": "f72998576ec0f07360f5b3979b70dd5fc5339ab953438920c92d8a56794a1626"
+    },
+    {
+      "file": "ST-084-partial-result.png",
+      "width": 2560,
+      "height": 1409,
+      "bytes": 297633,
+      "sha256": "850f02b8b4a2409d8a913395ec9dffffc69f22dcf746c3f29a16c4f80514dab0"
+    },
+    {
+      "file": "ST-084-review.png",
+      "width": 2560,
+      "height": 1409,
+      "bytes": 258162,
+      "sha256": "16c6a70371c1408dbeb417541d9e6c8c4a6173d4c18d449563ce7236e3c94f56"
+    },
+    {
+      "file": "ST-084-stitch-html.png",
+      "width": 2560,
+      "height": 1409,
+      "bytes": 264417,
+      "sha256": "c6de1320a61b011be913763093445a0bd93c9be0d9e0627002e4f25fde2b8bbd"
+    }
+  ]
+}

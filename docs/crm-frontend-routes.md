@@ -1,5 +1,7 @@
 # URL và điều hướng CRM frontend
 
+Bàn giao `/handoffs` giữ `site/code/event/asof`; `/handoffs/resolution` giữ mã/sạp, active sidebar Bàn giao ca; `/handoffs/activity` active Báo cáo, giữ `site/mode/cutoff/from/to/firstDay/lastDay/basis/page`. Link gốc/chứng từ giữ đúng mốc lịch sử chỉ đọc. Bàn giao phát sinh trong khoảng chuyển đúng ST-056, các báo cáo/CSV còn chờ. [Checklist3màn](evidence/handoffs-ui-20261208.md).
+
 Chốt giá `/lot-costs` giữ `code/tab/site/supplier/missing` trong URL; Back/Forward/Reload khôi phục phạm vi, số đếm và lịch sử cùng phiếu/sạp/NCC. Xem tất cả phiếu chỉ bỏ `code`, đổi phạm vi đóng review đang mở. [Checklist nhóm 7 màn](evidence/purchase-routing-20261208.md).
 
 **Cập nhật 08/12:** ST-026/030/079/080 đã có Quỹ tiền, Sổ nợ, form nợ đầu và drawer điều chỉnh thật ở frontend. URL/context giữ nguồn Phiếu thu, form con active sidebar Sổ nợ. [Checklist/router và ảnh](evidence/debt-funds-ui-20261208.md).

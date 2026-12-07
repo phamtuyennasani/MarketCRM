@@ -1,5 +1,9 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Bàn giao và trách nhiệm theo Stitch MCP — 08/12/2026
+
+Thêm3frame ST-028/064/084 theo Stitch MCP: lịch sử bàn giao, hoạt động trong khoảng và giải quyết trách nhiệm. Nối sidebar/router/chứng từ/mốc dữ liệu; quy trách nhiệm một phần hoặc toàn phần không tăng thực nhận/quỹ/nợ. Lịch và báo cáo giữ cutoff, ngày ca theo metadata, nguồn cũ không cộng đôi. Typecheck/build và37kiểm tra đạt; Chrome3cặp nguồn/CRM,17ảnh gồm kết quả, lịch và desktop hẹp. Audit56/91source,35pending,0nghiệm thu toàn frame. [Checklist và giới hạn](evidence/handoffs-ui-20261208.md). Chưa nối backend/API/DB; ST-056và nhóm báo cáo/xuất CSV làm tiếp.
+
 ## Hoàn thiện nhóm Kế hoạch và phiếu nhập — 08/12/2026
 
 Rà mới đủ 7 frame Sáng qua Stitch MCP, nguồn/cache khớp và cả nhóm đã có UI/router. Hoàn thiện ST-003: số đếm và lịch sử cùng phạm vi phiếu/sạp/NCC; bộ lọc/tab lưu URL, Back/Reload giữ đúng, đổi phạm vi đóng review ngay. Typecheck/build và47kiểm tra đạt; Chrome kiểm các màn, nhận bù4kg→đủ, 8ảnh gồm3cặp nguồn/CRM. [Checklist và giới hạn](evidence/purchase-routing-20261208.md). Không cộng màn mới hoặc chứng nhận100%; không backend/API/DB.
