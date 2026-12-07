@@ -1,12 +1,40 @@
 import type { PurchasePlan } from '../purchase-plans';
 
+export const purchaseProducts = [
+    { id: 'product-1', label: 'Su su loại 1', sku: 'RAU-001' },
+    { id: 'product-2', label: 'Cà rốt Đà Lạt', sku: 'RAU-002' },
+    { id: 'product-3', label: 'Bắp cải trắng', sku: 'RAU-003' },
+    { id: 'product-4', label: 'Khoai tây vàng', sku: 'CU-001' },
+    { id: 'product-5', label: 'Cải thảo Đà Lạt', sku: 'RAU-004' },
+    { id: 'product-6', label: 'Hành tây tím', sku: 'CU-002' },
+];
+export const purchaseSuppliers = [
+    { id: 'supplier-1', label: 'HTX Rau Sạch Lâm Đồng' },
+    { id: 'supplier-2', label: 'Vựa Đà Lạt Xanh' },
+    { id: 'supplier-3', label: 'Nông trại Đức Trọng' },
+];
+
 // Local review fixture. Quantities are integer grams; no inventory is written.
-export const purchasePlans: PurchasePlan[] = [
+type Seed = Omit<PurchasePlan, 'lines' | 'salesFreightClosed' | 'costFreightClosed'> & { supplier: string; planned: number; received: number | null };
+const seedRows: Seed[] = [
     { code: 'KH-0512-06', detail: 'Kế hoạch nháp · 05/12', supplier: 'HTX Rau Sạch Lâm Đồng', siteId: '2', siteLabel: 'Sạp 2 · Khu A', planned: 180000, received: null, status: 'draft' },
     { code: 'PN-0512-05', detail: 'Lần giao: LG-0512-A2', supplier: 'Vựa Đà Lạt Xanh', siteId: '1', siteLabel: 'Sạp 1 · Khu A', planned: 150000, received: 150000, status: 'confirmed', direct: true },
     { code: 'PN-0312-01', detail: 'Lần giao: LG-0312-A1', supplier: 'Vựa Đà Lạt Xanh', siteId: '1', siteLabel: 'Sạp 1 · Khu A', planned: 100000, received: 96000, status: 'short' },
     { code: 'PN-0512-04', detail: 'Lần giao: LG-0512-B1', supplier: 'Nông trại Đức Trọng', siteId: '3', siteLabel: 'Sạp 3 · Khu B', planned: 120000, received: 0, status: 'waiting' },
     { code: 'KH-0512-07', detail: 'Kế hoạch nháp · 05/12', supplier: 'Nông trại Đức Trọng', siteId: '3', siteLabel: 'Sạp 3 · Khu B', planned: 90000, received: null, status: 'draft' },
-    ...[150000, 130000, 130000].map((planned,index): PurchasePlan => ({ code: `PN-0512-${String(8 + index).padStart(2, '0')}`, detail: `Lần giao: LG-0512-C${index + 1}`, supplier: ['HTX Rau Sạch Lâm Đồng', 'Vựa Đà Lạt Xanh', 'Nông trại Đức Trọng'][index]!, siteId: String(index + 2), siteLabel: ['Sạp 2 · Khu A', 'Sạp 3 · Khu B', 'Sạp 4 · Khu C'][index]!, planned, received: 0, status: 'waiting' })),
-    ...[100000, 85000, 110000, 145000, 90000, 125000].map((planned,index): PurchasePlan => ({ code: `PN-0412-${String(index + 1).padStart(2, '0')}`, detail: `Lần giao: LG-0412-${index + 1}`, supplier: index % 2 ? 'Nông trại Đức Trọng' : 'HTX Rau Sạch Lâm Đồng', siteId: String(index % 4 + 1), siteLabel: ['Sạp 1 · Khu A', 'Sạp 2 · Khu A', 'Sạp 3 · Khu B', 'Sạp 4 · Khu C'][index % 4]!, planned, received: planned, status: 'confirmed', direct: index === 0 })),
+    ...[150000, 130000, 130000].map((planned,index): Seed => ({ code: `PN-0512-${String(8 + index).padStart(2, '0')}`, detail: `Lần giao: LG-0512-C${index + 1}`, supplier: ['HTX Rau Sạch Lâm Đồng', 'Vựa Đà Lạt Xanh', 'Nông trại Đức Trọng'][index]!, siteId: String(index + 2), siteLabel: ['Sạp 2 · Khu A', 'Sạp 3 · Khu B', 'Sạp 4 · Khu C'][index]!, planned, received: 0, status: 'waiting' })),
+    ...[100000, 85000, 110000, 145000, 90000, 125000].map((planned,index): Seed => ({ code: `PN-0412-${String(index + 1).padStart(2, '0')}`, detail: `Lần giao: LG-0412-${index + 1}`, supplier: index % 2 ? 'Nông trại Đức Trọng' : 'HTX Rau Sạch Lâm Đồng', siteId: String(index % 4 + 1), siteLabel: ['Sạp 1 · Khu A', 'Sạp 2 · Khu A', 'Sạp 3 · Khu B', 'Sạp 4 · Khu C'][index % 4]!, planned, received: planned, status: 'confirmed', direct: index === 0 })),
 ];
+
+const freightStates = [[false, false], [true, true], [true, false], [false, true], [false, false], [true, false], [false, true], [false, false], [true, true], [true, true], [true, false], [false, true], [true, true], [true, true]] as const;
+export const purchasePlans: PurchasePlan[] = seedRows.map(({ supplier, planned, received, ...row },index) => {
+    const firstSupplier = purchaseSuppliers.find(item => item.label === supplier)!;
+    const quantities = [Math.floor(planned * 40 / 100), Math.floor(planned * 35 / 100)];
+    quantities.push(planned - quantities[0]! - quantities[1]!);
+    return { ...row, salesFreightClosed: freightStates[index]![0], costFreightClosed: freightStates[index]![1], lines: quantities.map((quantity,line) => {
+        const product = purchaseProducts[(index + line) % purchaseProducts.length]!;
+        const vendor = line === 0 ? firstSupplier : purchaseSuppliers[(purchaseSuppliers.indexOf(firstSupplier) + line) % purchaseSuppliers.length]!;
+        const actual = received === null ? null : received === 0 ? 0 : quantity - (line === 1 ? planned - received : 0);
+        return { id: `${row.code}-${line}`, productId: product.id, productName: product.label, sku: product.sku, supplierId: vendor.id, supplierName: vendor.label, planned: quantity, received: actual };
+    }) };
+});

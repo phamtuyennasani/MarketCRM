@@ -4,22 +4,23 @@ import { screenLocation } from '../screen-routes';
 import { computed, ref, watch } from 'vue';
 import UiSelect from '../components/UiSelect.vue';
 import { purchasePlans } from '../fixtures/purchase-plans';
-import { filterPurchasePlans, purchaseSummary, type PurchasePlan } from '../purchase-plans';
+import { filterPurchasePlans, purchaseSummary, purchaseTotals, type PurchasePlan } from '../purchase-plans';
 
+const expanded = ref('');
 const query = ref(''), siteId = ref('all'), status = ref('all'), page = ref(1);
 const siteOptions = [{ id: 'all', label: 'Tất cả sạp trong quyền' }, ...['Sạp 1 · Khu A', 'Sạp 2 · Khu A', 'Sạp 3 · Khu B', 'Sạp 4 · Khu C'].map((label,index) => ({ id: String(index + 1), label }))];
 const statuses = [{ id: 'all', label: 'Tất cả trạng thái' }, { id: 'draft', label: 'Kế hoạch nháp (Chưa tăng tồn)' }, { id: 'waiting', label: 'Chờ sạp nhận' }, { id: 'confirmed', label: 'Đã xác nhận tăng tồn' }, { id: 'short', label: 'Nhận thiếu' }];
 const filtered = computed(() => filterPurchasePlans(purchasePlans, query.value, siteId.value, status.value));
 const summary = computed(() => purchaseSummary(filtered.value));
 const pages = computed(() => Math.max(1, Math.ceil(filtered.value.length / 4)));
-const rows = computed(() => filtered.value.slice((page.value - 1) * 4, page.value * 4));
+const rows = computed(() => filtered.value.slice((page.value - 1) * 4, page.value * 4).map(row => ({ ...row, totals: purchaseTotals(row) })));
 const range = computed(() => filtered.value.length ? `${(page.value - 1) * 4 + 1}–${Math.min(page.value * 4, filtered.value.length)}` : '0');
 const quantity = (grams: number) => new Intl.NumberFormat('vi-VN', { minimumFractionDigits: 3, maximumFractionDigits: 3 }).format(grams / 1000);
-watch([query, siteId, status], () => { page.value = 1; });
+watch([query, siteId, status], () => { page.value = 1; expanded.value = ''; });
 function badge(row: PurchasePlan) {
     if (row.status === 'draft') return 'Nháp · Chưa tăng tồn';
     if (row.status === 'waiting') return 'Chờ sạp nhận';
-    if (row.status === 'short') return `Nhận thiếu ${new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 3 }).format((row.planned - (row.received ?? 0)) / 1000)} kg`;
+    if (row.status === 'short') return `Nhận thiếu ${new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 3 }).format(purchaseTotals(row).missing / 1000)} kg`;
     return row.direct ? 'Admin nhập trực tiếp · Đã tăng tồn' : 'Sạp nhận · Đã tăng tồn';
 }
 function action(row: PurchasePlan) { return row.status === 'draft' ? 'Sửa / Phát hành' : row.status === 'short' ? 'Đóng thiếu' : 'Xem chi tiết'; }
@@ -55,10 +56,43 @@ function action(row: PurchasePlan) { return row.status === 'draft' ? 'Sửa / Ph
         </section>
         <section aria-label="Danh sách kế hoạch và phiếu nhập" class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-md dash-reveal dash-delay-2">
             <div class="crm-purchases__filters"><div class="crm-purchases__controls"><label class="crm-purchases__search"><span class="material-symbols-outlined" aria-hidden="true">search</span><input v-model="query" type="search" aria-label="Tìm mã phiếu, mã lần giao hoặc nhà cung cấp" placeholder="Tìm mã phiếu, mã lần giao, NCC..." maxlength="120" /></label><UiSelect id="purchase-site" v-model="siteId" label="Sạp nhận" :options="siteOptions" search-placeholder="Tìm sạp hoặc khu…" /><UiSelect id="purchase-status" v-model="status" label="Trạng thái phiếu" :options="statuses" search-placeholder="Tìm trạng thái…" /></div><span class="font-body text-body-md text-on-surface-variant whitespace-nowrap" aria-live="polite">Hiển thị {{ rows.length }} / {{ filtered.length }} phiếu</span></div>
-            <div class="crm-purchases__table-scroll" role="region" aria-label="Bảng phiếu nhập, có thể cuộn ngang" tabindex="0"><table class="crm-purchases__table"><thead><tr><th scope="col">Mã phiếu &amp; Lần giao</th><th scope="col">Nhà cung cấp</th><th scope="col">Sạp nhận</th><th scope="col" class="crm-purchases__numeric">Dự kiến / Thực nhận</th><th scope="col">Trạng thái tồn</th><th scope="col" class="crm-purchases__numeric">Thao tác</th></tr></thead><tbody>
-                <tr v-for="row in rows" :key="row.code"><th scope="row"><div class="flex flex-col"><span class="font-mono text-mono-md text-on-surface tabular-nums">{{ row.code }}</span><span class="font-body text-body-md text-on-surface-variant">{{ row.detail }}</span></div></th><td class="crm-purchases__supplier">{{ row.supplier }}</td><td>{{ row.siteLabel }}</td><td class="crm-purchases__numeric font-mono text-mono-md tabular-nums" :class="row.status === 'short' ? 'text-error' : row.status === 'draft' ? 'text-on-surface-variant' : 'text-on-surface'">{{ quantity(row.planned) }} / {{ row.received === null ? '—' : `${quantity(row.received)} kg` }}</td><td><span class="crm-purchases__badge" :class="`crm-purchases__badge--${row.status}`">{{ badge(row) }}</span></td><td class="crm-purchases__numeric"><RouterLink class="crm-purchases__row-button" :aria-label="`${action(row)} ${row.code}`" :to="row.status === 'draft' ? { name: 'ST-009', query: { code: row.code } } : { name: 'ST-010', params: { code: row.code }, query: row.status === 'short' ? { action: 'close-short' } : {} }"><span class="material-symbols-outlined text-body-md" aria-hidden="true">{{ row.status === 'draft' ? 'publish' : row.status === 'short' ? 'warning' : 'visibility' }}</span>{{ action(row) }}</RouterLink></td></tr>
-                <tr v-if="!rows.length"><td colspan="6" class="crm-purchases__empty"><p role="status">Không tìm thấy phiếu phù hợp với bộ lọc.</p><button type="button" class="crm-purchases__row-button" @click="query = ''; siteId = 'all'; status = 'all'">Xóa bộ lọc</button></td></tr>
-            </tbody></table></div>
+            <div class="crm-purchases__table-scroll" role="region" aria-label="Bảng phiếu nhập, có thể cuộn ngang" tabindex="0">
+                <table class="crm-purchases__table">
+                    <thead><tr>
+                        <th scope="col">Mã phiếu &amp; Lần giao</th>
+                        <th scope="col">Sạp nhận</th>
+                        <th scope="col" class="crm-purchases__numeric">Dự kiến / Thực nhận</th>
+                        <th scope="col">Trạng thái</th>
+                        <th scope="col">Chốt cước bán</th>
+                        <th scope="col">Chốt cước vốn</th>
+                        <th scope="col" class="crm-purchases__numeric">Thao tác</th>
+                    </tr></thead>
+                    <tbody>
+                        <template v-for="row in rows" :key="row.code">
+                            <tr>
+                                <th scope="row"><div class="flex flex-col"><span class="font-mono text-mono-md text-on-surface tabular-nums">{{ row.code }}</span><span class="font-body text-body-md text-on-surface-variant">{{ row.detail }}</span></div></th>
+                                <td>{{ row.siteLabel }}</td>
+                                <td class="crm-purchases__numeric font-mono text-mono-md tabular-nums" :class="row.status === 'short' ? 'text-error' : row.status === 'draft' ? 'text-on-surface-variant' : 'text-on-surface'">{{ quantity(row.totals.planned) }} / {{ row.totals.received === null ? '—' : `${quantity(row.totals.received!)} kg` }}</td>
+                                <td><span class="crm-purchases__badge" :class="`crm-purchases__badge--${row.status}`">{{ badge(row) }}</span></td>
+                                <td><span class="crm-purchases__freight" :class="{ 'is-closed': row.salesFreightClosed }"><span class="material-symbols-outlined" aria-hidden="true">{{ row.salesFreightClosed ? 'check_circle' : 'schedule' }}</span>{{ row.salesFreightClosed ? 'Đã chốt' : 'Chưa chốt' }}</span></td>
+                                <td><span class="crm-purchases__freight" :class="{ 'is-closed': row.costFreightClosed }"><span class="material-symbols-outlined" aria-hidden="true">{{ row.costFreightClosed ? 'check_circle' : 'schedule' }}</span>{{ row.costFreightClosed ? 'Đã chốt' : 'Chưa chốt' }}</span></td>
+                                <td class="crm-purchases__numeric"><div class="crm-purchases__row-actions">
+                                    <button type="button" class="crm-purchases__line-toggle" :aria-expanded="expanded === row.code" :aria-controls="`lines-${row.code}`" @click="expanded = expanded === row.code ? '' : row.code"><span class="material-symbols-outlined" aria-hidden="true">{{ expanded === row.code ? 'expand_less' : 'expand_more' }}</span>{{ expanded === row.code ? 'Thu gọn' : 'Dòng hàng' }}</button>
+                                    <RouterLink class="crm-purchases__row-button" :aria-label="`${action(row)} ${row.code}`" :to="row.status === 'draft' ? { name: 'ST-009', query: { code: row.code } } : { name: 'ST-010', params: { code: row.code }, query: row.status === 'short' ? { action: 'close-short' } : {} }"><span class="material-symbols-outlined text-body-md" aria-hidden="true">{{ row.status === 'draft' ? 'publish' : row.status === 'short' ? 'warning' : 'visibility' }}</span>{{ action(row) }}</RouterLink>
+                                </div></td>
+                            </tr>
+                            <tr v-if="expanded === row.code" :id="`lines-${row.code}`" class="crm-purchases__detail-row"><td colspan="7">
+                                <div class="crm-purchase-lines"><p class="crm-purchase-lines__heading">Dòng hàng của {{ row.code }} · {{ row.totals.products }} sản phẩm · {{ row.totals.suppliers.length }} nhà cung cấp</p>
+                                    <table><thead><tr><th scope="col">Sản phẩm</th><th scope="col">Nhà cung cấp</th><th scope="col">Dự kiến (kg)</th><th scope="col">Thực nhận (kg)</th></tr></thead>
+                                        <tbody><tr v-for="line in row.lines" :key="line.id"><th scope="row">{{ line.productName }}<small>{{ line.sku }}</small></th><td>{{ line.supplierName }}</td><td>{{ quantity(line.planned) }}</td><td>{{ line.received === null ? '—' : quantity(line.received) }}</td></tr></tbody>
+                                    </table>
+                                </div>
+                            </td></tr>
+                        </template>
+                        <tr v-if="!rows.length"><td colspan="7" class="crm-purchases__empty"><p role="status">Không tìm thấy phiếu phù hợp với bộ lọc.</p><button type="button" class="crm-purchases__row-button" @click="query = ''; siteId = 'all'; status = 'all'">Xóa bộ lọc</button></td></tr>
+                    </tbody>
+                </table>
+            </div>
             <footer class="pt-sm border-t border-outline-variant flex items-center justify-between gap-sm"><span class="font-body text-body-md text-on-surface-variant" aria-live="polite">Hiển thị {{ range }} / {{ filtered.length }} kế hoạch &amp; phiếu nhập</span><nav class="flex items-center gap-xs" aria-label="Phân trang phiếu nhập"><button type="button" class="crm-purchases__page-button" :disabled="page === 1" @click="page--"><span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_left</span>Trước</button><button type="button" class="crm-purchases__page-button" :disabled="page >= pages" @click="page++">Sau<span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_right</span></button></nav></footer>
         </section>
     </main>

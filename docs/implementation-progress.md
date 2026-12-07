@@ -1,5 +1,13 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## ST-002 — bảng bảy cột, nhiều nhà cung cấp và KPI gọn — 07/12/2026
+
+KH chỉnh tiếp sau bản KPI nổi bật: giảm hai lần về số24px/icon26px/min-height116px, giữ các màu trạng thái. Bản34px đã được quan sát Chrome và có ảnh trước đó; không dùng ảnh đó chứng nhận kích thước cuối. Lượt quan sát bản gọn bị người dùng nhấn Escape.
+
+Yêu cầu mới: phiếu có nhiều sản phẩm từ nhiều NCC. Refactor fixture thành dòng sản phẩm/NCC/gram dự kiến/thực nhận, tổng hợp từ dòng; không giữ một NCC đại diện trên đầu phiếu. Sau đó KH chốt bảng chính chỉ gồm **Mã phiếu & Lần giao — Sạp nhận — Dự kiến/Thực nhận — Trạng thái — Chốt cước bán — Chốt cước vốn — Thao tác**. Hai cột cước là badge Đã chốt/Chưa chốt theo câu trả lời KH, độc lập với tồn kho; không tự đổi nghĩa thành giá bán/vốn. Nút Dòng hàng nằm trong Thao tác, mở bảng con sản phẩm/NCC/số lượng. Tìm kiếm tra cả các dòng bị thu gọn; KPI dựa toàn kết quả lọc, số thiếu không bù giữa các sản phẩm. [Quy tắc/thiết kế cập nhật](design/ST-002-multi-supplier.md).
+
+Build/typecheck và 6 test ST-002 đạt (bộ KPI14phiếu giữ nguyên, tìm không dấu/NCC/SKU, lọc, nhiều NCC, bảo toàn tổng, thiếu theo dòng, hai trạng thái cước). Chưa triển khai form tạo nhiều NCC hoặc gọi writer native, chưa nghiệm thu toàn ST-002; backend/API/database không đổi, không backup SQL. Các WIP khác giữ nguyên. Chỉ tick tiến độ source, không chuyển tick lịch sử sang nghiệm thu vòng mới.
+
 ## Làm nổi bật bốn KPI ST-002 — 07/12/2026
 
 Theo ảnh/yêu cầu KH, bốn KPI cũ thiếu phân cấp do số nhỏ và nhẹ gần giống mô tả. Giữ bốn cột giãn theo desktop, Inter, nhãn và số liệu theo bộ lọc; đổi riêng hình thức: số34px/700 và đơn vị13px/500 cùng baseline, header13px/600 với icon36px nền nhẹ, viền trên3px màu trạng thái, caption12px và nhấn lượng kg. Nháp xanh xám, Chờ nhận hổ phách, Xác nhận xanh lá, Nhận thiếu đỏ trên nền ấm nhạt; shadow xanh rất nhẹ. Dùng Material Symbols đang có, không thêm dependency, ảnh hoặc font khác. Card là thông tin, không giả tương tác click/hover.
