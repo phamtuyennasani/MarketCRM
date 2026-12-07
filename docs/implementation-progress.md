@@ -6,7 +6,7 @@ KH chốt tiếp: bỏ Sửa/Phát hành/Đóng thiếu khỏi danh sách. Phi�
 
 Thêm state bộ nhớ dùng chung cho danh sách/chi tiết; thao tác thành công cập nhật số dòng/tổng/KPI, xóa phiếu cap lại trang. Các reducer bất biến kiểm trạng thái ngay trước lệnh, chặn cả xóa/sửa khi nhận một phần và cập nhật giá khi chưa nhận, kiểm toàn bộ giá trước khi đổi state. Form lỗi dùng toast đơn/focus/viền/aria, không bubble native. Chỉ mô phỏng UI, reload khôi phục fixture; không API/network writer, không sửa backend/schema/database và không backup SQL. Các WIP khác giữ nguyên.
 
-Build/typecheck và 22 test (14 dữ liệu/guard, 8 routing/dev HTML/render) đạt ở checkpoint. Test xác nhận thêm/sửa/xóa chưa nhận, khóa phiếu đã/nhận một phần, giá0/null/4lẻ/âm/exponent, không đổi các trường ngoài giá, không cập nhật dở khi lỗi/stale và render đúng control theo hai trạng thái. Chưa có đủ browser/cặp ảnh để nghiệm thu toàn ST-002/ST-010.
+Build/typecheck và 22 test (14 dữ liệu/guard, 8 routing/dev HTML/render) đạt ở checkpoint. Test xác nhận thêm/sửa/xóa chưa nhận, khóa phiếu đã/nhận một phần, giá0/null/4lẻ/âm/exponent, không đổi các trường ngoài giá, không cập nhật dở khi lỗi/stale và render đúng control theo hai trạng thái. Đã kiểm tra trực tiếp Chrome: danh sách chỉ có nút xóa ở phiếu chưa nhận; mở chi tiết chưa nhận thấy Thêm/Sửa/Xóa và mở được form thêm; mở phiếu đã nhận thấy sáu ô giá, không có thao tác cấu trúc và nút Lưu giá đang khóa khi chưa đổi dữ liệu. [Ảnh phiếu đã nhận](evidence/assets/purchase-receipt-actions-20261207/received-detail.jpg). Đây là kiểm tra hiển thị/mở form; các lệnh lưu/xóa được kiểm bằng test, chưa nghiệm thu thao tác toàn màn/cặp ảnh Stitch–CRM toàn ST-002/ST-010.
 
 ## Bỏ bung Dòng hàng, mở chi tiết sáu cột và hai trạng thái — 07/12/2026
 
