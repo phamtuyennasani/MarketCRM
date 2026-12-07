@@ -5,6 +5,8 @@ import { createServer } from 'vite';
 import { createMemoryHistory } from 'vue-router';
 import { createServer as createHttpServer } from 'node:http';
 import { once } from 'node:events';
+import { createSSRApp } from 'vue';
+import { renderToString } from '@vue/server-renderer';
 
 test('frontend routes resolve real URLs, context, browser history and missing screens', async t => {
     const server = await createServer({ configFile: fileURLToPath(new URL('../../vite.ui.config.ts', import.meta.url)), server: { middlewareMode: true, hmr: false }, logLevel: 'error' });
@@ -51,6 +53,22 @@ test('frontend routes resolve real URLs, context, browser history and missing sc
             await router.push('/no-such-screen');
             assert.equal(router.currentRoute.value.name, 'not-found');
             assert.equal(router.currentRoute.value.meta.ready, false);
+        });
+        await t.test('received UI has only price inputs while unreceived UI has product actions', async () => {
+            const renderCurrent = () => renderToString(createSSRApp(router.currentRoute.value.matched.at(-1).components.default).use(router));
+            await router.push('/purchase-plans');
+            const list = await renderCurrent();
+            assert.ok(list.includes('Xóa phiếu KH-0512-06'));
+            assert.ok(!list.includes('Xóa phiếu PN-0512-05'));
+            assert.ok(!list.includes('Sửa / Phát hành') && !list.includes('Đóng thiếu'));
+            await router.push('/purchase-plans/details/KH-0512-06');
+            const draft = await renderCurrent();
+            assert.ok(draft.includes('crm-purchase-product-actions'));
+            assert.ok(!draft.includes('crm-purchase-price-field'));
+            await router.push('/purchase-plans/details/PN-0512-05');
+            const received = await renderCurrent();
+            assert.ok(received.includes('crm-purchase-price-field'));
+            assert.ok(!received.includes('crm-purchase-product-actions'));
         });
     } finally { await server.close(); }
 });

@@ -5,7 +5,7 @@ import { searchText, type LocalOption } from '../state';
 const props = withDefaults(defineProps<{
     id: string; label: string; modelValue: string; options: LocalOption[];
     icon?: string; placeholder?: string; searchPlaceholder?: string;
-    disabled?: boolean; loading?: boolean; error?: string;
+    disabled?: boolean; loading?: boolean; error?: string; invalid?: boolean; describedBy?: string;
 }>(), { placeholder: 'Chọn…', searchPlaceholder: 'Tìm tên hoặc mã…' });
 const emit = defineEmits<{ 'update:modelValue': [value: string]; retry: [] }>();
 const root = ref<HTMLElement>(), trigger = ref<HTMLButtonElement>(), input = ref<HTMLInputElement>();
@@ -46,8 +46,8 @@ watch(() => props.disabled, disabled => { if (disabled) close(); });
 </script>
 
 <template>
-    <div ref="root" class="ui-select" @keydown="key" @focusout="blur">
-        <button :id="id" ref="trigger" type="button" class="ui-select__trigger" :disabled="disabled" :aria-label="`${label}: ${selected?.label ?? placeholder}`" aria-haspopup="listbox" :aria-expanded="opened" :aria-controls="`${id}-list`" @click="opened ? close() : open()">
+    <div ref="root" class="ui-select" :class="{ 'is-invalid': invalid }" @keydown="key" @focusout="blur">
+        <button :id="id" ref="trigger" type="button" class="ui-select__trigger" :disabled="disabled" :aria-label="`${label}: ${selected?.label ?? placeholder}`" :aria-invalid="invalid || undefined" :aria-describedby="describedBy" aria-haspopup="listbox" :aria-expanded="opened" :aria-controls="`${id}-list`" @click="opened ? close() : open()">
             <span v-if="icon" class="material-symbols-outlined ui-select__icon" aria-hidden="true">{{ icon }}</span>
             <span class="ui-select__value">{{ selected?.label ?? placeholder }}</span>
             <span class="material-symbols-outlined ui-select__chevron" aria-hidden="true">expand_more</span>

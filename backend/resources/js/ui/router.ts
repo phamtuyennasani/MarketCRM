@@ -12,7 +12,7 @@ export const routes: RouteRecordRaw[] = [
     ...screenRoutes.map(screen => ({
         path: screen.path, name: screen.id,
         component: screen.id === 'ST-001' ? Dashboard : screen.id === 'ST-002' ? PurchasePlans : screen.id === 'ST-010' ? PurchaseDetails : PendingScreen,
-        meta: { screenId: screen.id, navigationId: screenNavigationId(screen.id), title: screen.label, ready: ['ST-001', 'ST-002', 'ST-010'].includes(screen.id) },
+        meta: { screenId: screen.id, navigationId: screenNavigationId(screen.id), title: screen.id === 'ST-010' ? 'Chi tiết phiếu nhập' : screen.label, ready: ['ST-001', 'ST-002', 'ST-010'].includes(screen.id) },
     })),
     { path: '/:pathMatch(.*)*', name: 'not-found', component: PendingScreen, meta: { title: 'Không tìm thấy màn hình', ready: false } },
 ];

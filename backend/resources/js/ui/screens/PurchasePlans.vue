@@ -1,25 +1,36 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router';
 import { screenLocation } from '../screen-routes';
-import { computed, ref, watch } from 'vue';
+import { computed, nextTick, ref, watch } from 'vue';
 import UiSelect from '../components/UiSelect.vue';
-import { purchasePlans } from '../fixtures/purchase-plans';
+import UiDialog from '../components/UiDialog.vue';
+import { purchaseRecords, deletePurchaseReview } from '../purchase-review';
+import { notify } from '../state';
 import { filterPurchasePlans, purchaseSummary, purchaseTotals, purchaseReceiptStatus, type PurchasePlan } from '../purchase-plans';
 
 const query = ref(''), siteId = ref('all'), status = ref('all'), page = ref(1);
 const siteOptions = [{ id: 'all', label: 'Tất cả sạp trong quyền' }, ...['Sạp 1 · Khu A', 'Sạp 2 · Khu A', 'Sạp 3 · Khu B', 'Sạp 4 · Khu C'].map((label,index) => ({ id: String(index + 1), label }))];
 const statuses = [{ id: 'all', label: 'Tất cả trạng thái' }, { id: 'new', label: 'Mới tạo' }, { id: 'received', label: 'Đã nhận hàng' }];
-const filtered = computed(() => filterPurchasePlans(purchasePlans, query.value, siteId.value, status.value));
+const filtered = computed(() => filterPurchasePlans(purchaseRecords.value, query.value, siteId.value, status.value));
 const summary = computed(() => purchaseSummary(filtered.value));
 const pages = computed(() => Math.max(1, Math.ceil(filtered.value.length / 4)));
 const rows = computed(() => filtered.value.slice((page.value - 1) * 4, page.value * 4).map(row => ({ ...row, totals: purchaseTotals(row) })));
 const range = computed(() => filtered.value.length ? `${(page.value - 1) * 4 + 1}–${Math.min(page.value * 4, filtered.value.length)}` : '0');
 const quantity = (grams: number) => new Intl.NumberFormat('vi-VN', { minimumFractionDigits: 3, maximumFractionDigits: 3 }).format(grams / 1000);
 watch([query, siteId, status], () => { page.value = 1; });
+watch(pages, count => { page.value = Math.min(page.value, count); });
+const deleteCode = ref('');
+async function deletePlan() {
+    try {
+        deletePurchaseReview(deleteCode.value);
+        deleteCode.value = '';
+        notify('Đã xóa phiếu trong phiên minh họa.');
+        await nextTick(); document.getElementById('crm-main')?.focus();
+    } catch (error) { notify(error instanceof Error ? error.message : 'Không thể xóa phiếu.', 'error'); deleteCode.value = ''; }
+}
 function badge(row: PurchasePlan) {
     return purchaseReceiptStatus(row) === 'received' ? 'Đã nhận hàng' : 'Mới tạo';
 }
-function action(row: PurchasePlan) { return row.status === 'draft' ? 'Sửa / Phát hành' : row.status === 'short' ? 'Đóng thiếu' : 'Xem chi tiết'; }
 </script>
 
 <template>
@@ -73,7 +84,7 @@ function action(row: PurchasePlan) { return row.status === 'draft' ? 'Sửa / Ph
                                 <td><span class="crm-purchases__freight" :class="{ 'is-closed': row.costFreightClosed }"><span class="material-symbols-outlined" aria-hidden="true">{{ row.costFreightClosed ? 'check_circle' : 'schedule' }}</span>{{ row.costFreightClosed ? 'Đã chốt' : 'Chưa chốt' }}</span></td>
                                 <td class="crm-purchases__numeric"><div class="crm-purchases__row-actions">
                                     <RouterLink class="crm-purchases__row-button" :aria-label="`Xem chi tiết ${row.code}`" :to="{ name: 'ST-010', params: { code: row.code } }"><span class="material-symbols-outlined text-body-md" aria-hidden="true">visibility</span>Xem chi tiết</RouterLink>
-                                    <RouterLink v-if="row.status === 'draft' || row.status === 'short'" class="crm-purchases__row-button" :aria-label="`${action(row)} ${row.code}`" :to="row.status === 'draft' ? { name: 'ST-009', query: { code: row.code } } : { name: 'ST-010', params: { code: row.code }, query: row.status === 'short' ? { action: 'close-short' } : {} }"><span class="material-symbols-outlined text-body-md" aria-hidden="true">{{ row.status === 'draft' ? 'publish' : row.status === 'short' ? 'warning' : 'visibility' }}</span>{{ action(row) }}</RouterLink>
+                                    <button v-if="purchaseReceiptStatus(row) === 'new'" type="button" class="crm-purchases__row-button crm-purchase-danger" :aria-label="`Xóa phiếu ${row.code}`" @click="deleteCode = row.code"><span class="material-symbols-outlined text-body-md" aria-hidden="true">delete</span>Xóa phiếu</button>
                                 </div></td>
                             </tr>
                         <tr v-if="!rows.length"><td colspan="7" class="crm-purchases__empty"><p role="status">Không tìm thấy phiếu phù hợp với bộ lọc.</p><button type="button" class="crm-purchases__row-button" @click="query = ''; siteId = 'all'; status = 'all'">Xóa bộ lọc</button></td></tr>
@@ -82,5 +93,9 @@ function action(row: PurchasePlan) { return row.status === 'draft' ? 'Sửa / Ph
             </div>
             <footer class="pt-sm border-t border-outline-variant flex items-center justify-between gap-sm"><span class="font-body text-body-md text-on-surface-variant" aria-live="polite">Hiển thị {{ range }} / {{ filtered.length }} kế hoạch &amp; phiếu nhập</span><nav class="flex items-center gap-xs" aria-label="Phân trang phiếu nhập"><button type="button" class="crm-purchases__page-button" :disabled="page === 1" @click="page--"><span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_left</span>Trước</button><button type="button" class="crm-purchases__page-button" :disabled="page >= pages" @click="page++">Sau<span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_right</span></button></nav></footer>
         </section>
+        <UiDialog :open="!!deleteCode" title="Xóa phiếu nhập" @close="deleteCode = ''">
+            <p class="ui-dialog__message">Xóa phiếu <strong>{{ deleteCode }}</strong>? Các sản phẩm trong phiếu cũng sẽ được bỏ.</p>
+            <div class="crm-purchase-dialog-actions"><button type="button" class="crm-purchases__row-button" @click="deleteCode = ''">Giữ lại</button><button type="button" class="crm-purchases__row-button crm-purchase-danger" @click="deletePlan">Xóa phiếu</button></div>
+        </UiDialog>
     </main>
 </template>

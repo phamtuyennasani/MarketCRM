@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { filterPurchasePlans, purchaseSummary, purchaseTotals, purchaseDetails, purchaseReceiptStatus } from '../../resources/js/ui/purchase-plans.ts';
-import { purchasePlans } from '../../resources/js/ui/fixtures/purchase-plans.ts';
+import { filterPurchasePlans, purchaseSummary, purchaseTotals, purchaseDetails, purchaseReceiptStatus, removePurchase, savePurchaseProduct, removePurchaseProduct, savePurchasePrices } from '../../resources/js/ui/purchase-plans.ts';
+import { purchasePlans, purchaseProducts, purchaseSuppliers } from '../../resources/js/ui/fixtures/purchase-plans.ts';
 
 test('the complete fixture matches the four Stitch KPIs and first page', () => {
     assert.equal(purchasePlans.length, 14);
@@ -94,4 +94,70 @@ test('display status and filters expose only newly created or received documents
     assert.equal(purchaseReceiptStatus(purchasePlans[3]), 'new');
     assert.equal(filterPurchasePlans(purchasePlans, '', 'all', 'new').length, 6);
     assert.equal(filterPurchasePlans(purchasePlans, '', 'all', 'received').length, 8);
+});
+
+const productDraft = { productId: 'product-6', supplierId: 'supplier-2', quantity: '12,345', notes: '  Đóng bao riêng  ' };
+
+test('only an unreceived document can be deleted, including a waiting document', () => {
+    for (const index of [0, 3]) {
+        const rows = removePurchase(purchasePlans, purchasePlans[index].code);
+        assert.equal(rows.length, 13);
+        assert.ok(!rows.some(row => row.code === purchasePlans[index].code));
+    }
+    for (const index of [1, 2]) assert.throws(() => removePurchase(purchasePlans, purchasePlans[index].code), /đã nhận hàng/);
+    assert.equal(purchasePlans.length, 14);
+});
+
+test('unreceived products can be added, edited and removed without changing the source', () => {
+    const code = purchasePlans[0].code;
+    const added = savePurchaseProduct(purchasePlans, code, productDraft, purchaseProducts, purchaseSuppliers);
+    const plan = added.find(row => row.code === code);
+    assert.equal(plan.lines.length, 4);
+    const line = plan.lines.at(-1);
+    assert.equal(line.planned, 12345);
+    assert.equal(line.received, null);
+    assert.equal(line.notes, 'Đóng bao riêng');
+    assert.equal(line.supplierName, 'Vựa Đà Lạt Xanh');
+    const edited = savePurchaseProduct(added, code, { ...productDraft, id: line.id, quantity: '10.001' }, purchaseProducts, purchaseSuppliers);
+    assert.equal(edited.find(row => row.code === code).lines.at(-1).planned, 10001);
+    assert.equal(removePurchaseProduct(edited, code, line.id).find(row => row.code === code).lines.length, 3);
+    assert.equal(purchasePlans[0].lines.length, 3);
+});
+
+test('received and partially received documents reject all structural product changes', () => {
+    for (const index of [1, 2]) {
+        const plan = purchasePlans[index];
+        assert.throws(() => savePurchaseProduct(purchasePlans, plan.code, productDraft, purchaseProducts, purchaseSuppliers), /chỉ được cập nhật giá/);
+        assert.throws(() => savePurchaseProduct(purchasePlans, plan.code, { ...productDraft, id: plan.lines[0].id }, purchaseProducts, purchaseSuppliers), /chỉ được cập nhật giá/);
+        assert.throws(() => removePurchaseProduct(purchasePlans, plan.code, plan.lines[0].id), /chỉ được cập nhật giá/);
+    }
+});
+
+test('price updates preserve quantities, products, suppliers, notes and freight states', () => {
+    const plan = purchasePlans[1];
+    const drafts = plan.lines.map((line,index) => ({ id: line.id, cost: index === 0 ? '0' : index === 1 ? '12500,1234' : '', sale: '20000' }));
+    const rows = savePurchasePrices(purchasePlans, plan.code, drafts);
+    const saved = rows.find(row => row.code === plan.code);
+    assert.equal(saved.lines[0].costPrice, '0.0000');
+    assert.equal(saved.lines[1].costPrice, '12500.1234');
+    assert.equal(saved.lines[2].costPrice, null);
+    assert.equal(saved.lines[0].salePrice, '20000.0000');
+    const withoutPrices = ({ costPrice, salePrice, ...line }) => line;
+    assert.deepEqual(saved.lines.map(withoutPrices), plan.lines.map(withoutPrices));
+    assert.equal(saved.salesFreightClosed, plan.salesFreightClosed);
+    assert.equal(saved.costFreightClosed, plan.costFreightClosed);
+    assert.equal(purchaseDetails(rows, plan.code).items[1].purchasePrice, '12500.1234');
+    assert.equal(purchasePlans[1].lines[0].costPrice, undefined);
+});
+
+test('invalid values and stale line lists cannot partially mutate a document', () => {
+    const plan = purchasePlans[1];
+    const drafts = plan.lines.map(line => ({ id: line.id, cost: '100', sale: '200' }));
+    for (const value of ['-1', '1e6', '12.12345', '1,000,000']) {
+        assert.throws(() => savePurchasePrices(purchasePlans, plan.code, drafts.map((line,index) => index === 2 ? { ...line, cost: value } : line)), /Giá phải/);
+    }
+    assert.throws(() => savePurchasePrices(purchasePlans, plan.code, drafts.slice(1)), /đã thay đổi/);
+    assert.throws(() => savePurchasePrices(purchasePlans, purchasePlans[0].code, []), /sau khi nhận hàng/);
+    for (const value of ['', '0', '-1', '1e3', '1.1234']) assert.throws(() => savePurchaseProduct(purchasePlans, purchasePlans[0].code, { ...productDraft, quantity: value }, purchaseProducts, purchaseSuppliers), /Số lượng/);
+    assert.equal(purchasePlans[1].lines[0].costPrice, undefined);
 });

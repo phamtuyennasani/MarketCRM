@@ -12,11 +12,11 @@ KH cập nhật 07/12/2026 sau khi xem giao diện: một phiếu nhập chứa 
 | Trạng thái | Mới tạo / Đã nhận hàng |
 | Chốt cước bán | Đã chốt / Chưa chốt |
 | Chốt cước vốn | Đã chốt / Chưa chốt |
-| Thao tác | Xem chi tiết và lệnh sửa/phát hành/đóng thiếu hiện có |
+| Thao tác | Xem chi tiết; chỉ phiếu chưa nhận có Xóa phiếu |
 
 KH đã trả lời rõ hai cột cước chỉ hiển thị **Đã chốt / Chưa chốt**, không phải số tiền hoặc nút chốt. Giữ đúng từ “cước” theo yêu cầu, không suy thành chốt giá bán/giá vốn. Hai trạng thái độc lập với nhau và với tình trạng nhập hàng; fixture khai báo rõ từng trạng thái, không suy từ confirmed/short.
 
-KH cập nhật tiếp: bỏ nút Dòng hàng và bảng bung trong danh sách. Xem chi tiết mở route `/purchase-plans/details/:code`, có sáu cột **Tên sản phẩm — Số lượng nhập — Nhà cung cấp — Giá nhập — Giá bán — Ghi chú**. Hai cột giá để trống, không tự lấy từ trạng thái chốt cước hoặc giả số0. Tìm kiếm vẫn tra được mã phiếu, lần giao, sản phẩm/SKU và NCC dù không hiện NCC trên bảng chính. Bảng chính/empty giữ đúng bảy cột.
+KH cập nhật tiếp: bỏ nút Dòng hàng và bảng bung trong danh sách. Xem chi tiết mở route `/purchase-plans/details/:code`, có sáu cột **Tên sản phẩm — Số lượng nhập — Nhà cung cấp — Giá vốn — Giá bán — Ghi chú**. Hai giá khởi đầu trống, chỉ phiếu đã nhận được cập nhật giá; không tự lấy từ trạng thái chốt cước hoặc giả số0. Phiếu chưa nhận được thêm/sửa/xóa sản phẩm; xem [quy tắc chi tiết](ST-010-purchase-details-ui.md). Tìm kiếm vẫn tra được mã phiếu, lần giao, sản phẩm/SKU và NCC dù không hiện NCC trên bảng chính. Bảng chính/empty giữ đúng bảy cột.
 
 Trạng thái hiển thị và bộ lọc chỉ còn Mới tạo/Đã nhận hàng. Fixture chưa nhận (nháp/chờ với received null/0) hiển thị Mới tạo; đã có lượng thực nhận dương, gồm nhận thiếu, hiển thị Đã nhận hàng. Các số dự kiến/thực nhận và KPI thiếu vẫn giữ riêng, không dùng hai nhãn này để làm mất thông tin lượng thiếu. Trạng thái chốt cước bán/vốn không đổi theo hai nhãn nhận hàng.
 
