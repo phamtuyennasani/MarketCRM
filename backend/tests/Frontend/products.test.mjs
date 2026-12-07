@@ -1,0 +1,57 @@
+import test, { after } from 'node:test';
+import assert from 'node:assert/strict';
+import { createServer } from 'vite';
+import { fileURLToPath } from 'node:url';
+const vite = await createServer({ configFile: fileURLToPath(new URL('../../vite.ui.config.ts', import.meta.url)), server: { middlewareMode: true, hmr: false }, logLevel: 'error' });
+after(() => vite.close());
+const { blankProduct, createProduct, filterProducts, productDraft, productSummary, saveProduct, validateProductImageMeta, validateProductImageBytes, validateProductImageDimensions } = await vite.ssrLoadModule('/resources/js/ui/products.ts');
+const { products, productSuppliers } = await vite.ssrLoadModule('/resources/js/ui/fixtures/products.ts');
+const draft = () => ({ ...blankProduct(), code: 'sp-test-01', name: 'Rau thử nghiệm', defaultSupplierId: 'supplier-2' });
+test('global product totals match all catalog data and do not become filtered page totals', () => {
+    assert.deepEqual(productSummary(products), { active: 4, received: 4046500, sold: 2185500, lost: 18500 });
+    assert.equal(filterProducts(products, 'ca rot')[0].id, 'product-2');
+    assert.equal(filterProducts(products, '', 'inactive').length, 2);
+    assert.equal(filterProducts(products, '', 'all', 'Rau ăn lá').length, 2);
+    assert.deepEqual(productSummary(products), { active: 4, received: 4046500, sold: 2185500, lost: 18500 });
+    assert.equal(filterProducts([{ ...products[0], category: 'all' }], '', 'all', 'all').length, 1);
+    assert.equal(filterProducts(products, 'not-found').length, 0);
+});
+test('create requires supplier and unique code, generates stable ID, starts with no stock or prices', () => {
+    const before = structuredClone(products), result = createProduct(before, draft(), productSuppliers);
+    assert.equal(result.product.code, 'SP-TEST-01');
+    assert.equal(result.product.unit, 'kg');
+    assert.equal(result.product.received, 0); assert.equal(result.product.sold, 0); assert.equal(result.product.lost, 0);
+    assert.equal(result.product.defaultSupplierId, 'supplier-2');
+    assert.equal('costPrice' in result.product, false); assert.equal('salePrice' in result.product, false);
+    assert.deepEqual(before, products);
+    assert.equal(productSummary(result.rows).active, 5);
+    const second = createProduct(result.rows, { ...draft(), code: 'SP-TEST-02', active: false }, productSuppliers);
+    assert.notEqual(result.product.id, second.product.id);
+    assert.equal(productSummary(second.rows).active, 5);
+    for (const invalid of [{ ...draft(), defaultSupplierId: '' }, { ...draft(), defaultSupplierId: 'unknown' }, { ...draft(), name: ' ' }, { ...draft(), name: 'x'.repeat(161) }, { ...draft(), code: 'rau-004' }, { ...draft(), code: 'SP TEST' }, { ...draft(), category: 'x'.repeat(101) }, { ...draft(), image: 'javascript:alert(1)' }]) assert.throws(() => createProduct(before, invalid, productSuppliers));
+});
+test('edit preserves immutable product identity, quantities and supplier while archiving and clearing optional fields', () => {
+    const before = structuredClone(products), original = before[1];
+    const result = saveProduct(before, original.id, original.version, { ...productDraft(original), name: 'Cà rốt loại 2', code: 'SP-CAROT-NEW', category: ' ', active: false, image: null }, productSuppliers);
+    const saved = result.find(row => row.id === original.id);
+    assert.equal(saved.code, 'SP-CAROT-NEW'); assert.equal(saved.category, null); assert.equal(saved.active, false);
+    assert.equal(saved.defaultSupplierId, original.defaultSupplierId); assert.equal(saved.image, null); assert.equal(saved.imageName, '');
+    for (const key of ['id', 'unit', 'received', 'sold', 'lost']) assert.equal(saved[key], original[key]);
+    assert.equal(saved.version, 2);
+    assert.deepEqual(before, products);
+    assert.throws(() => saveProduct(result, original.id, 1, productDraft(original), productSuppliers));
+    assert.throws(() => saveProduct(before, 'missing', 1, productDraft(original), productSuppliers));
+    assert.throws(() => saveProduct(before, original.id, 1, { ...productDraft(original), code: products[0].code.toLowerCase() }, productSuppliers));
+    assert.deepEqual(productSummary(result), { ...productSummary(before), active: 3 });
+});
+test('image upload checks type, maximum size, file signature and decoded pixel dimensions', () => {
+    for (const type of ['image/jpeg', 'image/png', 'image/webp']) validateProductImageMeta(type, 2 * 1024 * 1024);
+    for (const [type, size] of [['image/svg+xml', 100], ['image/jpeg', 0], ['image/jpeg', 2 * 1024 * 1024 + 1]]) assert.throws(() => validateProductImageMeta(type, size));
+    validateProductImageBytes('image/jpeg', new Uint8Array([255, 216, 255, 224]));
+    validateProductImageBytes('image/png', new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]));
+    validateProductImageBytes('image/webp', new TextEncoder().encode('RIFF1234WEBP'));
+    assert.throws(() => validateProductImageBytes('image/png', new Uint8Array([255, 216, 255])));
+    assert.throws(() => validateProductImageBytes('image/webp', new TextEncoder().encode('<svg>')));
+    validateProductImageDimensions(6000, 6000);
+    assert.throws(() => validateProductImageDimensions(6001, 1)); assert.throws(() => validateProductImageDimensions(0, 1));
+});

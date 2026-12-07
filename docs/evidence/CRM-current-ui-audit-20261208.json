@@ -7,8 +7,8 @@
     "crmLight": 91,
     "crmDark": 89,
     "routes": 91,
-    "sourcePresent": 11,
-    "pendingImplementation": 80,
+    "sourcePresent": 14,
+    "pendingImplementation": 77,
     "visuallyAccepted": 0
   },
   "records": [
@@ -58,8 +58,8 @@
       "path": "/products",
       "stitch": "projects/12100456644064816762/screens/node_13399800429392200724",
       "stitchTitle": "CRM Admin · Quản lý sản phẩm",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "ProductCatalog",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -204,12 +204,12 @@
     },
     {
       "id": "ST-020",
-      "label": "ADM06 Chi tiết & Form Sản phẩm",
-      "path": "/products/details",
+      "label": "Chi tiết sản phẩm",
+      "path": "/products/details/:id?",
       "stitch": "projects/12100456644064816762/screens/node_15876595415482115278",
       "stitchTitle": "CRM Admin · ADM06 Chi tiết & Form Sản phẩm",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "ProductDetails",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -916,12 +916,12 @@
     },
     {
       "id": "ST-092",
-      "label": "Thêm sản phẩm mới (Modal)",
+      "label": "Thêm sản phẩm",
       "path": "/products/create",
       "stitch": "projects/12100456644064816762/screens/node_4188002858763045677",
       "stitchTitle": "CRM Admin · Thêm sản phẩm mới (Modal)",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "ProductCatalog",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     }
   ]

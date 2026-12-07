@@ -1,0 +1,26 @@
+{
+  "ST-005": {
+    "node": "node_13399800429392200724",
+    "file": "docs/design/stitch-source/ST-005-products-20261208.html",
+    "bytes": 3376244,
+    "sha256": "a38648b2d3b35699fee92d186180508bfced652897f7ebb2bc01e6a5d06b5a8c",
+    "source": "Stitch MCP get_screen/download_file",
+    "screenshotAvailable": false
+  },
+  "ST-020": {
+    "node": "node_15876595415482115278",
+    "file": "docs/design/stitch-source/ST-020-products-20261208.html",
+    "bytes": 873520,
+    "sha256": "d92999819573193e39392cacd7a34468410834d1c4d1a6ebe5807175ea98ad7f",
+    "source": "Stitch MCP get_screen/download_file",
+    "screenshotAvailable": false
+  },
+  "ST-092": {
+    "node": "node_4188002858763045677",
+    "file": "docs/design/stitch-source/ST-092-products-20261208.html",
+    "bytes": 3376247,
+    "sha256": "d02b97ce5c0e6a593a837c961a420116f485efdfd9fbb00bbab2b1f5f56f068e",
+    "source": "Stitch MCP get_screen/download_file",
+    "screenshotAvailable": false
+  }
+}

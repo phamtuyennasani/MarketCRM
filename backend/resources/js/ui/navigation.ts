@@ -49,7 +49,7 @@ export const demoUser: CrmUser = { name: 'Chú Tư', role: 'Chủ chợ', initia
 export const quickActions: NavigationItem[] = [
     { id: 'ST-009', label: 'Lập kế hoạch nhập', icon: 'receipt_long' },
     { id: 'ST-011', label: 'Nhập kho trực tiếp', icon: 'add_business' },
-    { id: 'ST-005', label: 'Thêm sản phẩm', icon: 'category' },
+    { id: 'ST-092', label: 'Thêm sản phẩm', icon: 'category' },
 ];
 export const demoNotifications: CrmNotification[] = [
     { id: 'costs', title: '4 lô thiếu giá vốn cần nhập', description: 'Sạp 1 & Sạp 2 · Có 2 lô quá hạn xử lý', time: '5 phút trước', group: 'Kho & Nhập hàng', icon: 'receipt_long', tone: 'warning', screenId: 'ST-003', unread: true },

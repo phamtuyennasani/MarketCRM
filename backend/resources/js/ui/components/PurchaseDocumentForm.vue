@@ -4,9 +4,10 @@ import { RouterLink, useRouter } from 'vue-router';
 import DateField from './DateField.vue';
 import UiSelect from './UiSelect.vue';
 import UiDialog from './UiDialog.vue';
-import susuImage from '../assets/st001-product-1.jpeg';
-import carrotImage from '../assets/st001-product-2.jpeg';
-import { purchaseProducts, purchaseSites, purchaseSuppliers } from '../fixtures/purchase-plans';
+import { purchaseSites } from '../fixtures/purchase-plans';
+import { productSuppliers as purchaseSuppliers } from '../fixtures/products';
+import { productRecords, productOptions, activeProductOptions } from '../product-review';
+import { productImageUrl } from '../product-images';
 import { buildPurchaseDraft, purchaseDateLabel, purchaseTotals, purchasePriceInputIsValid, type PurchaseLineDraft, type PurchasePlan } from '../purchase-plans';
 import { buildDirectReceipt, duplicateDelivery, priceLabel, quantityLabel } from '../purchase-flow';
 import { createPurchaseReview, purchaseReceipts, purchaseRecords, readyPurchaseSites } from '../purchase-review';
@@ -23,11 +24,10 @@ const error = ref(''), errorField = ref(''), preview = ref<PurchasePlan | null>(
 const dateValue = computed(() => date.value ? `${date.value.getFullYear()}-${String(date.value.getMonth() + 1).padStart(2, '0')}-${String(date.value.getDate()).padStart(2, '0')}` : '');
 const title = computed(() => props.direct ? 'Nhập kho trực tiếp' : 'Lập kế hoạch nhập hàng mới');
 const siteOptions = computed(() => purchaseSites.map(site => ({ ...site, disabled: !!props.direct && !readyPurchaseSites.includes(site.id), label: props.direct ? site.label + (site.id === '3' ? ' (Đang kiểm kê · Khóa)' : site.id === '4' ? ' (Chưa sẵn sàng · Khóa)' : ' (Sẵn sàng)') : site.label })));
-const productOptions = purchaseProducts.map(product => ({ ...product, keywords: product.sku }));
 const duplicate = computed(() => props.direct ? duplicateDelivery(purchaseRecords.value, purchaseReceipts.value, reference.value) : undefined);
 const total = computed(() => lines.value.reduce((sum, line) => { const value = line.quantity.trim().replace(',', '.'); return sum + (/^\d{1,9}(?:\.\d{1,3})?$/.test(value) ? Math.round(Number(value) * 1000) : 0); }, 0));
 const counts = computed(() => ({ products: new Set(lines.value.filter(line => line.productId).map(line => line.productId)).size, suppliers: new Set(lines.value.filter(line => line.supplierId).map(line => line.supplierId)).size }));
-const imageFor = (id: string) => id === 'product-1' ? susuImage : id === 'product-2' ? carrotImage : undefined;
+const imageFor = (id: string) => productImageUrl(productRecords.value.find(product => product.id === id)?.image ?? null);
 function addLine() {
     if (lines.value.length >= 200) { notify('Mỗi phiếu tối đa 200 dòng sản phẩm.', 'error'); return; }
     const line = emptyLine(); lines.value.push(line); nextTick(() => document.getElementById(`doc-supplier-${line.key}`)?.focus());
@@ -48,7 +48,7 @@ function prepare(status: 'draft' | 'waiting') {
     if (!props.direct && reference.value.split('·').length > 2) throw new Error('Mã phiếu / mã lần giao chỉ gồm tối đa hai mã, ngăn cách bằng dấu ·.');
     const [code, deliveryRef] = reference.value.split('·').map(value => value.trim());
     const draft = { siteId: siteId.value, deliveryDate: dateValue.value, notes: notes.value, lines: lines.value, code, deliveryRef };
-    return props.direct ? buildDirectReceipt(purchaseRecords.value, purchaseReceipts.value, { ...draft, deliveryRef: reference.value.trim() }, purchaseSites, purchaseProducts, purchaseSuppliers, readyPurchaseSites) : buildPurchaseDraft(purchaseRecords.value, draft, purchaseSites, purchaseProducts, purchaseSuppliers, status);
+    return props.direct ? buildDirectReceipt(purchaseRecords.value, purchaseReceipts.value, { ...draft, deliveryRef: reference.value.trim() }, purchaseSites, activeProductOptions.value, purchaseSuppliers, readyPurchaseSites) : buildPurchaseDraft(purchaseRecords.value, draft, purchaseSites, activeProductOptions.value, purchaseSuppliers, status);
 }
 async function submit(publish: boolean) {
     if (saving.value || duplicate.value) return;

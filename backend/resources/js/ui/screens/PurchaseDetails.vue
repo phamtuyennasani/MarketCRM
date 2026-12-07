@@ -3,7 +3,8 @@ import { computed, nextTick, ref, watch } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
 import UiDialog from '../components/UiDialog.vue';
 import UiSelect from '../components/UiSelect.vue';
-import { purchaseProducts, purchaseSuppliers } from '../fixtures/purchase-plans';
+import { productSuppliers as purchaseSuppliers } from '../fixtures/products';
+import { productOptions } from '../product-review';
 import { purchaseRecords, saveProductReview, deleteProductReview, savePricesReview, closePurchaseReview, publishPurchaseReview, purchaseReceipts } from '../purchase-review';
 import { purchaseDetails, canEditPurchaseProducts, purchaseStatusLabel, purchaseStatusKey, purchasePriceInputIsValid, purchaseFreightProgress, purchaseDateLabel, type PurchaseLineDraft } from '../purchase-plans';
 import { canReceivePurchase, deliveryReference, priceLabel } from '../purchase-flow';
@@ -46,7 +47,6 @@ async function closeShort() {
     }
 }
 const priceErrorText = ref(''), productError = ref(''), productErrorField = ref('');
-const productOptions = purchaseProducts.map(product => ({ ...product, keywords: product.sku }));
 const inputPrice = (value: string | null | undefined) => value ? value.replace('.', ',') : '';
 function syncPrices() {
     prices.value = Object.fromEntries((details.value?.items ?? []).map(line => [line.id, { cost: inputPrice(line.purchasePrice), sale: inputPrice(line.salePrice) }]));

@@ -1,5 +1,7 @@
 import { ref, shallowRef, toRaw } from 'vue';
-import { purchasePlans, purchaseProducts, purchaseSuppliers } from './fixtures/purchase-plans';
+import { purchasePlans } from './fixtures/purchase-plans';
+import { productSuppliers } from './fixtures/products';
+import { activeProductOptions, productOptions } from './product-review';
 import { removePurchase, savePurchaseProduct, removePurchaseProduct, savePurchasePrices, closePurchaseShort, publishPurchaseDraft, type PurchasePlan, type PurchaseLineDraft, type PurchasePriceDraft } from './purchase-plans';
 import { applyReceiptReview, deliveryReference, duplicateDelivery, type ReceiptEvent, type ReceiptForm, type ReceiptReview, buildReceiptReview } from './purchase-flow';
 import { closePurchasePrices, type PricingDraft, type PricingHistory } from './purchase-pricing';
@@ -43,7 +45,11 @@ export function createPurchaseReview(plan: PurchasePlan) {
     });
 }
 export function deletePurchaseReview(code: string) { purchaseRecords.value = removePurchase(purchaseRecords.value, code); }
-export function saveProductReview(code: string, draft: PurchaseLineDraft) { purchaseRecords.value = savePurchaseProduct(purchaseRecords.value, code, draft, purchaseProducts, purchaseSuppliers); }
+export function saveProductReview(code: string, draft: PurchaseLineDraft) {
+    const current = purchaseRecords.value.find(row => row.code === code)?.lines.find(line => line.id === draft.id);
+    const retained = current?.productId === draft.productId ? productOptions.value.filter(product => product.id === draft.productId && product.disabled) : [];
+    purchaseRecords.value = savePurchaseProduct(purchaseRecords.value, code, draft, [...activeProductOptions.value, ...retained], productSuppliers);
+}
 export function deleteProductReview(code: string, id: string) { purchaseRecords.value = removePurchaseProduct(purchaseRecords.value, code, id); }
 export function savePricesReview(code: string, drafts: PurchasePriceDraft[]) { purchaseRecords.value = savePurchasePrices(purchaseRecords.value, code, drafts); }
 export function closePurchaseReview(code: string, reason: string) { purchaseRecords.value = closePurchaseShort(purchaseRecords.value, code, reason); }

@@ -1,0 +1,105 @@
+/* Approved Stitch ST-005, ST-020 and ST-092. Inter for all text and numbers. */
+.crm-ui .product-catalog { min-width: 0; color: #161d18; font-family: Inter, sans-serif; }
+.crm-ui .pc-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.crm-ui .pc-heading > div:first-child { flex: 1; min-width: 0; }
+.crm-ui .pc-heading h1 { font: 700 24px/30px Inter, sans-serif; letter-spacing: -.2px; }
+.crm-ui .pc-heading p { margin-top: 4px; color: #3d4941; font: 400 13px/18px Inter, sans-serif; text-wrap: pretty; }
+.crm-ui .pc-heading-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.crm-ui .pc-heading > .pw-button { flex-shrink: 0; }
+.crm-ui .pc-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.crm-ui .pc-kpis article { display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid #bfcbc2; border-radius: 16px; background: #fff; }
+.crm-ui .pc-kpis article > span { font: 600 12px/16px Inter, sans-serif; color: #3d4941; letter-spacing: .2px; }
+.crm-ui .pc-kpis strong { font: 700 18px/24px Inter, sans-serif; font-variant-numeric: tabular-nums; }
+.crm-ui .pc-kpis p { font: 400 13px/18px Inter, sans-serif; color: #3d4941; }
+.crm-ui .pc-primary { color: #0f5132; }
+.crm-ui .pc-secondary { color: #0d6a5f; }
+.crm-ui .pc-error { color: #ba1a1a; }
+.crm-ui .pc-card { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 16px; border: 1px solid #bfcbc2; border-radius: 16px; background: #fff; }
+.crm-ui .pc-card h2 { font: 600 15px/20px Inter, sans-serif; }
+.crm-ui .pc-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.crm-ui .pc-toolbar > div { display: flex; flex: 1; align-items: center; gap: 12px; min-width: 0; }
+.crm-ui .pc-search { display: flex; position: relative; flex: 0 1 400px; min-width: 240px; }
+.crm-ui .pc-search > span { position: absolute; left: 12px; top: 8px; color: #3d4941; pointer-events: none; font-size: 24px; }
+.crm-ui .pc-search input { width: 100%; min-height: 40px; padding: 4px 12px 4px 44px; border: 1px solid #bfcbc2; border-radius: 12px; background: #e8f0eb; font: 400 13px/18px Inter, sans-serif; }
+.crm-ui .pc-toolbar .ui-select { flex: 0 1 220px; min-width: 170px; }
+.crm-ui .pc-toolbar .ui-select__trigger { min-height: 40px; font-size: 12px; }
+.crm-ui :is(.pc-table-wrap, .pc-detail-table-wrap) { min-width: 0; overflow: auto; scrollbar-width: thin; }
+.crm-ui .pc-table-wrap { border: 1px solid #bfcbc2; border-radius: 12px; }
+.crm-ui .pc-table { width: 100%; border-collapse: collapse; text-align: left; font: 400 13px/18px Inter, sans-serif; }
+.crm-ui .pc-catalog-table { min-width: 860px; }
+.crm-ui .pc-table :is(th, td) { padding: 12px; border-bottom: 1px solid #bfcbc2; }
+.crm-ui .pc-table thead { background: #cbefe673; color: #0f5132; }
+.crm-ui .pc-table thead th { padding: 8px 12px; font: 600 12px/16px Inter, sans-serif; letter-spacing: .2px; white-space: nowrap; }
+.crm-ui .pc-table tbody tr:last-child > * { border-bottom: 0; }
+.crm-ui .pc-table .pc-numeric { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.crm-ui .pc-catalog-table td.pc-numeric { font-size: 14px; line-height: 20px; font-weight: 600; }
+.crm-ui .pc-product-cell { display: inline-flex; align-items: center; gap: 12px; color: #161d18; }
+.crm-ui .pc-product-cell :is(img, .pc-thumb) { width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; object-fit: cover; }
+.crm-ui .pc-thumb { display: flex; align-items: center; justify-content: center; background: #e8f0eb; color: #66746a; }
+.crm-ui .pc-product-cell strong { display: block; font: 600 15px/20px Inter, sans-serif; }
+.crm-ui .pc-product-cell small { display: block; margin-top: 2px; color: #3d4941; font: 500 12px/16px Inter, sans-serif; }
+.crm-ui .pc-badge { display: inline-flex; padding: 4px 8px; border-radius: 99px; background: #e0eae3; color: #3d4941; font: 600 11px/14px Inter, sans-serif; letter-spacing: .2px; white-space: nowrap; }
+.crm-ui .pc-badge--active { background: #dcfce7; color: #14532d; }
+.crm-ui .pc-catalog-table .pc-edit-button { min-height: 36px; padding: 4px 12px; background: #e8f0eb; }
+.crm-ui .pc-pagination { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 8px; border-top: 1px solid #bfcbc2; color: #3d4941; font: 400 13px/18px Inter, sans-serif; }
+.crm-ui .pc-pagination > div { display: flex; gap: 4px; }
+.crm-ui .pc-pagination .pw-button { min-height: 32px; padding: 4px 8px; font-size: 11px; }
+.crm-ui .pc-highlight { background: #e8f0eb99; }
+.crm-ui .pc-empty { padding: 28px 16px !important; text-align: center; color: #66746a; font: 400 13px/20px Inter, sans-serif; }
+.crm-ui .pc-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.crm-ui .pc-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.crm-ui .pc-field > label { font: 600 12px/16px Inter, sans-serif; letter-spacing: .2px; }
+.crm-ui .pc-field > label span { color: #ba1a1a; }
+.crm-ui .pc-input { width: 100%; min-width: 0; min-height: 40px; padding: 8px; border: 1px solid #bfcbc2; border-radius: 12px; background: #fff; color: #161d18; font: 400 13px/18px Inter, sans-serif; transition: border-color 150ms ease, box-shadow 150ms ease; }
+.crm-ui .pc-input[readonly] { background: #e0eae3; color: #3d4941; }
+.crm-ui .pc-field .ui-select__trigger { min-height: 40px; font-size: 13px; font-weight: 400; background: #fff; padding: 8px; }
+.crm-ui .pc-input::placeholder, .crm-ui .pc-search input::placeholder { color: #66746a; opacity: 1; }
+.crm-ui .pc-image-field { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; padding: 12px; border: 1px dashed #bfcbc2; border-radius: 16px; background: #e8f0eb; }
+.crm-ui .pc-image-info { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.crm-ui .pc-image-info > div:last-child { min-width: 0; }
+.crm-ui .pc-image-preview { display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; flex-shrink: 0; border: 1px solid #bfcbc2; border-radius: 16px; background: #fff; overflow: hidden; color: #3d4941; }
+.crm-ui .pc-image-preview img { width: 100%; height: 100%; object-fit: cover; }
+.crm-ui .pc-image-preview > span { font-size: 28px; }
+.crm-ui .pc-image-info strong { display: block; overflow: hidden; text-overflow: ellipsis; font: 600 12px/16px Inter, sans-serif; }
+.crm-ui .pc-image-info :is(p, small) { margin-top: 4px; color: #3d4941; font: 400 13px/18px Inter, sans-serif; }
+.crm-ui .pc-image-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; flex-shrink: 0; }
+.crm-ui .pc-image-actions .pw-button { min-height: 36px; padding: 4px 8px; }
+.crm-ui .pc-image-field--editable { border-style: solid; border-radius: 12px; flex-wrap: wrap; }
+.crm-ui .pc-button--danger { border-color: transparent; background: #ffdad6; color: #93000a; }
+.crm-ui .pc-button--danger:hover:not(:disabled) { background: #ffb4ab; }
+.crm-ui .pc-create-dialog { width: min(576px, calc(100vw - 48px)); border-radius: 20px; }
+.crm-ui .pc-create-dialog::backdrop { background: #161d1866; backdrop-filter: blur(1px); }
+.crm-ui .pc-create-dialog .ui-dialog__content { padding: 0; }
+.crm-ui .pc-create-dialog .ui-dialog__content > header { padding: 12px 16px; border-bottom: 1px solid #bfcbc2; margin: 0; }
+.crm-ui .pc-modal-heading { display: flex; align-items: center; gap: 8px; }
+.crm-ui .pc-modal-icon { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex-shrink: 0; border-radius: 16px; background: #1b6b46; color: #d1fae5; font-size: 20px; }
+.crm-ui .pc-create-dialog h2 { font: 600 18px/24px Inter, sans-serif; }
+.crm-ui .pc-modal-heading p { color: #3d4941; font: 400 13px/18px Inter, sans-serif; }
+.crm-ui .pc-create-form { display: flex; flex-direction: column; gap: 12px; padding: 16px; }
+.crm-ui .pc-create-form :is(.pc-input, .ui-select__trigger) { background: #e8f0eb; }
+.crm-ui .pc-create-form .ui-select__panel { z-index: 10; max-width: 100%; }
+.crm-ui :is(.pc-create-form, .pc-edit-form) footer { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 8px; padding-top: 12px; border-top: 1px solid #bfcbc2; }
+.crm-ui :is(.pc-create-form, .pc-edit-form) footer .pw-button { min-height: 40px; }
+.crm-ui .pc-details-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 16px; }
+.crm-ui .pc-detail-toolbar { display: flex; align-items: center; gap: 8px; }
+.crm-ui .pc-detail-toolbar > * { flex: 1; min-width: 0; }
+.crm-ui .pc-detail-toolbar .ui-select__trigger { min-height: 40px; padding: 8px; background: #fff; font-size: 13px; }
+.crm-ui .pc-detail-table { min-width: 500px; }
+.crm-ui .pc-detail-table :is(th, td) { padding: 8px; font-size: 13px; font-weight: 400; }
+.crm-ui .pc-detail-table thead { color: #3d4941; background: transparent; }
+.crm-ui .pc-detail-table thead th { font: 600 11px/14px Inter, sans-serif; }
+.crm-ui .pc-detail-table a { color: #161d18; }
+.crm-ui .pc-detail-table strong { font-weight: 600; }
+.crm-ui .pc-notice { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 8px 12px; border: 1px solid #bfcbc2; border-radius: 12px; background: #ffdad640; font: 400 13px/18px Inter, sans-serif; }
+.crm-ui .pc-notice > p { flex: 1; min-width: 240px; }
+.crm-ui .pc-notice--stale { border-color: #ba1a1a; }
+.crm-ui .pc-edit-form .pc-field > label { color: #3d4941; font-size: 11px; line-height: 14px; }
+.crm-ui .pc-selection-empty { align-items: center; justify-content: center; min-height: 300px; text-align: center; color: #66746a; }
+.crm-ui .pc-selection-empty > span { font-size: 40px; }
+.crm-ui .pc-selection-empty p { font: 400 13px/20px Inter, sans-serif; }
+.crm-ui .product-catalog a:hover { text-decoration: none; }
+.crm-ui .product-catalog [aria-invalid='true'], .crm-ui .pc-create-dialog [aria-invalid='true'] { border-color: #ba1a1a; }
+.crm-ui :is(.product-catalog, .pc-create-dialog) :is(a, button, input):focus-visible { outline: 2px solid #0f5132; outline-offset: 3px; }
+.crm-ui :is(.pc-input, .pc-search input):focus { border-color: #0f5132; box-shadow: 0 0 0 3px #0f513215; }
+.crm-ui .pc-demo { color: #66746a; font: 400 12px/18px Inter, sans-serif; }
+@media (prefers-reduced-motion: reduce) { .crm-ui .pc-input { transition: none; } }

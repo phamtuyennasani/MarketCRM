@@ -1,0 +1,26 @@
+[
+  {
+    "index": 1,
+    "file": "backend/resources/js/ui/assets/st001-product-1.jpeg",
+    "sha256": "b982bed3d5950767efece8f5035244a9b07080a200258151a60c15a05bd24555",
+    "bytes": 653809
+  },
+  {
+    "index": 2,
+    "file": "backend/resources/js/ui/assets/st001-product-2.jpeg",
+    "sha256": "ad0abec3a5447b5e3350ecfa5e2941416c5708f2cafe25676410eb859b6789a5",
+    "bytes": 625524
+  },
+  {
+    "index": 3,
+    "file": "backend/resources/js/ui/assets/st001-product-3.jpeg",
+    "sha256": "d3f437476cbb1bef8d4f8d975ced2b1114fc07c4ff963c7a82c1760d6594d166",
+    "bytes": 574893
+  },
+  {
+    "index": 4,
+    "file": "backend/resources/js/ui/assets/st001-product-4.jpeg",
+    "sha256": "4c5b3f3142ba6af51d6395956d105eada7e3107cf62eade726ade8ee3ff37c8d",
+    "bytes": 637620
+  }
+]

@@ -1,5 +1,9 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Nhóm sản phẩm theo MCP mới — 08/12/2026
+
+ST-005 danh sách/KPI, ST-020 form chi tiết, ST-092 modal thêm theo frame mới; native dialog/ảnh/các trường đúng source, Inter/full width, select search, code/name/category/kgreadonly/status, local image MIME/header/decode/dims/size. Bốn ảnh SHA trùng asset nên tái dùng nguyên byte. Mock create/update/archive/version, không hard delete hoặc thêm giá lô. Catalog dùng chung với selector phiếu nhập, inactive không thêm mới, giữ snapshot đã nhận. Route /products, /products/details/:id?, /products/create; headerquickcreate mở modal thật. Build/typecheck +62test đạt, audit14source/91 (77pending); browser/ảnh/fullframe còn chờ. [Nguồn/giới hạn](design/products-20261208.md). Không backend/API/DB/SQL, giữ WIP khác.
+
 ## Browser QA nhóm kỳ vận hành — 08/12/2026
 
 Chrome mới truy cập được, đã kiểm mock tạo/kích hoạt/hủy/bỏ qua/đóng, lỗi ngày và lý do, searchable dropdown Down/Enter, readonly ca; desktop1280/rộng,3cặp ảnh nguồn HTML Stitch/CRM. Sau QA sửa nhãn đã đóng/readonly/date/breadcrumb; build/typecheck mới và17router/render rồi6period-render đạt. [Bằng chứng/mốc ảnh/giới hạn](evidence/business-periods-ui-20261208.md). Lượt chụp lại batch cuối lỗi công cụ/reset runtime, giữ ảnh thực đã xem, không tuyên bố100%. Không API/DB/SQL, WIP khác giữ nguyên.

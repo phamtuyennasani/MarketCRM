@@ -2,9 +2,9 @@
 
 Đối chiếu trực tiếp danh sách Stitch MCP ngày08/12/2026 với component thực tế của từng route Vue. “Có source” chỉ xác nhận component đã dựng; checkbox nghiệm thu vẫn để trống khi chưa đủ QA/ảnh đối chiếu.
 
-Toàn project **244 screen**; **91 CRM Sáng**, **89 CRM Tối**. Vòng UI-only có **11/91 route có source**, **80 chờ triển khai**, **0 nghiệm thu toàn frame**.
+Toàn project **244 screen**; **91 CRM Sáng**, **89 CRM Tối**. Vòng UI-only có **14/91 route có source**, **77 chờ triển khai**, **0 nghiệm thu toàn frame**.
 
-ST-022 đăng nhập không còn trên MCP hiện tại; không thêm lại vào phạm vi. Frame mới **Thêm sản phẩm mới (Modal)** được đặt mã **ST-092** để giữ nguyên các mã cũ, URL dự kiến `/products/create`; đang chờ triển khai cùng ST-005/ST-020. Số mục hiện tại là91, thay mốc90 của kiểm kê trước.
+ST-022 đăng nhập không còn trên MCP hiện tại; không thêm lại vào phạm vi. Frame mới **Thêm sản phẩm mới (Modal)** được đặt mã **ST-092** để giữ nguyên các mã cũ, URL `/products/create`, được theo dõi cùng nhóm ST-005/ST-020 theo trạng thái source trong bảng. Số mục hiện tại là91, thay mốc90 của kiểm kê trước.
 
 ST-004/ST-087 hiện có cùng nội dung main trong HTML MCP, dùng chung component; ST-045 là bố cục thao tác riêng. Hai trạng thái Header có shell dùng chung nhưng vẫn chờ đối chiếu và triển khai frame riêng.
 
@@ -14,7 +14,7 @@ ST-004/ST-087 hiện có cùng nội dung main trong HTML MCP, dùng chung compo
 | ST-002 | CRM Admin · Kế hoạch & Danh sách phiếu nhập | `/purchase-plans` | Có | [ ] |
 | ST-003 | CRM Admin · Lô chờ giá & Tất cả lô | `/lot-costs` | Có | [ ] |
 | ST-004 | CRM Admin · Kỳ vận hành & Duyệt kiểm kê | `/business-periods` | Có | [ ] |
-| ST-005 | CRM Admin · Quản lý sản phẩm | `/products` | Chưa | [ ] |
+| ST-005 | CRM Admin · Quản lý sản phẩm | `/products` | Có | [ ] |
 | ST-006 | CRM Admin · Khách sỉ & Công nợ | `/customers` | Chưa | [ ] |
 | ST-007 | CRM Admin · Đối soát quỹ & Phiếu thu | `/cash-reconciliation` | Chưa | [ ] |
 | ST-008 | CRM Admin · Tồn kho toàn chợ | `/inventory` | Chưa | [ ] |
@@ -29,7 +29,7 @@ ST-004/ST-087 hiện có cùng nội dung main trong HTML MCP, dùng chung compo
 | ST-017 | CRM Admin · ADM03 Vai trò & Quyền | `/roles` | Chưa | [ ] |
 | ST-018 | CRM Admin · ADM04 Nhà cung cấp | `/suppliers` | Chưa | [ ] |
 | ST-019 | CRM Admin · ADM05 Hồ sơ & Form Khách hàng | `/customers/details` | Chưa | [ ] |
-| ST-020 | CRM Admin · ADM06 Chi tiết & Form Sản phẩm | `/products/details` | Chưa | [ ] |
+| ST-020 | CRM Admin · ADM06 Chi tiết & Form Sản phẩm | `/products/details/:id?` | Có | [ ] |
 | ST-021 | CRM Admin · ADM07 Danh mục Lý do | `/reasons` | Chưa | [ ] |
 | ST-023 | CRM Admin · AUTH02 Tài khoản của tôi | `/account` | Chưa | [ ] |
 | ST-024 | CRM Admin · FIN01 Đơn bán, Hủy & Sửa giá | `/sales` | Chưa | [ ] |
@@ -100,6 +100,6 @@ ST-004/ST-087 hiện có cùng nội dung main trong HTML MCP, dùng chung compo
 | ST-089 | QA24 · Báo cáo tách bạch & Bộ trạng thái UI | `/reports/states` | Chưa | [ ] |
 | ST-090 | CRM · Header · Tìm chức năng | `/ui/header/search` | Chưa | [ ] |
 | ST-091 | CRM · Header · Thông báo & Tạo mới | `/ui/header/notifications` | Chưa | [ ] |
-| ST-092 | CRM Admin · Thêm sản phẩm mới (Modal) | `/products/create` | Chưa | [ ] |
+| ST-092 | CRM Admin · Thêm sản phẩm mới (Modal) | `/products/create` | Có | [ ] |
 
 Kiểm kê máy đọc: [JSON](docs/evidence/CRM-current-ui-audit-20261208.json). Nguồn MCP: [catalog](docs/design/stitch-source/catalog-20261208.json). Chạy lại từ thư mục backend: `node scripts/audit-crm-screens.mjs`. Không kế thừa19tick QA revision Inertia cũ vào vòng UI-only.

@@ -18,6 +18,7 @@ import '../../css/crm-ui/purchase-list.css';
 import '../../css/crm-ui/purchase-workflow.css';
 import '../../css/crm-ui/purchase-pricing.css';
 import '../../css/crm-ui/business-periods.css';
+import '../../css/crm-ui/products.css';
 import '../../css/crm-ui/date-range.css';
 import App from './App.vue';
 import { createCrmRouter } from './router';
