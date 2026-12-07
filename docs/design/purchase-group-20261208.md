@@ -1,6 +1,8 @@
 # Nhóm Kế hoạch & Phiếu nhập — giao diện Sáng ngày 08/12/2026
 
-**Rà các màn còn lại:** MCP mới vẫn đủ7frame và nguồn khớp; cả7đã có UI/router. Chỉnh tiêu đề panel Đóng thiếu20/26, kiểm luồng nhận bù→đủ và chốt giá đúng mã;44kiểm tra+typecheck/build đạt. [Checklist và ảnh mới](../evidence/purchase-group-review-20261208.md). Không tính thêm màn, nghiệm thu100% vẫn mở.
+**Hoàn thiện hiện hành:** cả 7 nguồn mới qua MCP khớp và đủ 7 UI/router. Sửa lỗi giá12.000thành 12đ trên các điểm nhập giá; Chrome Direct2SP/2NCC→khóa cấu trúc→chốt giá→lịch sử/mở lại đúng giá;46 kiểm tra+typecheck/build đạt. [Checklist và ảnh mới](../evidence/purchase-remaining-20261208.md). Không thêm màn hoặc nâng nghiệm thu100%.
+
+**Rà các màn còn lại:** MCP mới vẫn đủ7 frame và nguồn khớp; cả 7đã có UI/router. Chỉnh tiêu đề panel Đóng thiếu20/26, kiểm luồng nhận bù→đủ và chốt giá đúng mã;44kiểm tra+typecheck/build đạt. [Checklist và ảnh mới](../evidence/purchase-group-review-20261208.md). Không tính thêm màn, nghiệm thu100% vẫn mở.
 
 **Đối chiếu tiếp:** cả7nguồn MCP mới vẫn khớp bản lưu; chỉnh token typography form tạo/nhập trực tiếp và chi tiết,44kiểm tra+typecheck/build đạt và2cặp ảnh mới. [Checklist/ảnh](../evidence/purchase-recheck-20261208.md). Không có màn mới còn thiếu trong nhóm; nghiệm thu toàn frame vẫn mở.
 

@@ -8,9 +8,10 @@ import { purchaseSites } from '../fixtures/purchase-plans';
 import { productSuppliers as purchaseSuppliers } from '../fixtures/products';
 import { productRecords, productOptions, activeProductOptions } from '../product-review';
 import { productImageUrl } from '../product-images';
-import { buildPurchaseDraft, purchaseDateLabel, purchaseTotals, purchasePriceInputIsValid, type PurchaseLineDraft, type PurchasePlan } from '../purchase-plans';
+import { buildPurchaseDraft, purchaseDateLabel, purchaseTotals, type PurchaseLineDraft, type PurchasePlan } from '../purchase-plans';
 import { buildDirectReceipt, duplicateDelivery, priceLabel, quantityLabel } from '../purchase-flow';
 import { createPurchaseReview, purchaseReceipts, purchaseRecords, readyPurchaseSites } from '../purchase-review';
+import { purchasePriceInputIsValid, purchasePriceToDraft, purchasePriceHelp } from '../purchase-price-input';
 import { notify } from '../state';
 
 const props = defineProps<{ direct?: boolean }>();
@@ -47,7 +48,10 @@ function prepare(status: 'draft' | 'waiting') {
     if (!reference.value.trim()) throw new Error(props.direct ? 'Vui lòng nhập mã lần giao.' : 'Vui lòng nhập mã phiếu / mã lần giao.');
     if (!props.direct && reference.value.split('·').length > 2) throw new Error('Mã phiếu / mã lần giao chỉ gồm tối đa hai mã, ngăn cách bằng dấu ·.');
     const [code, deliveryRef] = reference.value.split('·').map(value => value.trim());
-    const draft = { siteId: siteId.value, deliveryDate: dateValue.value, notes: notes.value, lines: lines.value, code, deliveryRef };
+    const draft = { siteId: siteId.value, deliveryDate: dateValue.value, notes: notes.value, lines: lines.value.map((line, index) => {
+        try { return { ...line, cost: purchasePriceToDraft(line.cost), sale: purchasePriceToDraft(line.sale) }; }
+        catch (value) { throw new Error(`Dòng ${index + 1}: ${value instanceof Error ? value.message : 'Giá không hợp lệ.'}`); }
+    }), code, deliveryRef };
     return props.direct ? buildDirectReceipt(purchaseRecords.value, purchaseReceipts.value, { ...draft, deliveryRef: reference.value.trim() }, purchaseSites, activeProductOptions.value, purchaseSuppliers, readyPurchaseSites) : buildPurchaseDraft(purchaseRecords.value, draft, purchaseSites, activeProductOptions.value, purchaseSuppliers, status);
 }
 async function submit(publish: boolean) {
@@ -83,15 +87,15 @@ async function save(plan: PurchasePlan) {
                     <div class="pw-field"><label for="doc-site">Sạp nhận{{ direct ? ' (Sẵn sàng & không kiểm kê)' : '' }} <span aria-hidden="true">*</span></label><UiSelect :floating="true" id="doc-site" v-model="siteId" label="Sạp nhận" :options="siteOptions" :invalid="errorField === 'doc-site'" :described-by="error ? 'doc-error' : undefined" placeholder="Chọn sạp nhận" search-placeholder="Tìm sạp hoặc khu…" /></div>
                     <div class="pw-field"><label for="doc-date">Ngày giao{{ direct ? ' (tham chiếu)' : '' }} <span aria-hidden="true">*</span></label><DateField id="doc-date" v-model="date" label="Ngày giao" :invalid="errorField === 'doc-date'" :described-by="error ? 'doc-error' : undefined" /><small v-if="direct">Thời điểm vào kho &amp; FIFO tính lúc xác nhận.</small></div>
                 </div>
-                <div class="pw-products-heading"><div><h2>{{ direct ? 'Danh sách sản phẩm nhập trực tiếp' : 'Danh sách sản phẩm trong phiếu' }}</h2><p>Giá vốn và giá bán có thể để trống khi tạo phiếu để nhập bổ sung sau.</p></div><button id="doc-add" type="button" class="pw-button pw-button--small" @click="addLine"><span class="material-symbols-outlined" aria-hidden="true">add</span>{{ direct ? 'Thêm dòng sản phẩm' : 'Thêm sản phẩm' }}</button></div>
+                <div class="pw-products-heading"><div><h2>{{ direct ? 'Danh sách sản phẩm nhập trực tiếp' : 'Danh sách sản phẩm trong phiếu' }}</h2><p>Giá vốn và giá bán có thể để trống khi tạo phiếu để nhập bổ sung sau.</p><p id="doc-price-help">{{ purchasePriceHelp }}</p></div><button id="doc-add" type="button" class="pw-button pw-button--small" @click="addLine"><span class="material-symbols-outlined" aria-hidden="true">add</span>{{ direct ? 'Thêm dòng sản phẩm' : 'Thêm sản phẩm' }}</button></div>
                 <div class="pw-table-scroll" role="region" aria-label="Danh sách sản phẩm, có thể cuộn ngang" tabindex="0">
                     <table class="pw-table pw-editor-table"><thead><tr><th scope="col">Nhà cung cấp *</th><th scope="col">Sản phẩm *</th><th scope="col" class="pw-numeric">Số lượng giao (kg) *</th><th scope="col" class="pw-numeric">Giá vốn</th><th scope="col" class="pw-numeric">Giá bán</th><th scope="col">Ghi chú</th><th scope="col" class="pw-center">Xóa</th></tr></thead>
                         <tbody><tr v-for="(line, index) in lines" :key="line.key">
                             <td><UiSelect :floating="true" :id="`doc-supplier-${line.key}`" v-model="line.supplierId" :label="`Nhà cung cấp dòng ${index + 1}`" :options="purchaseSuppliers" :invalid="errorField === `doc-supplier-${line.key}`" :described-by="error ? 'doc-error' : undefined" placeholder="Chọn nhà cung cấp" /></td>
                             <td><div class="pw-product-picker"><img v-if="direct && imageFor(line.productId)" :src="imageFor(line.productId)" alt="" width="32" height="32" /><UiSelect :floating="true" :id="`doc-product-${line.key}`" v-model="line.productId" :label="`Sản phẩm dòng ${index + 1}`" :options="productOptions" :invalid="errorField === `doc-product-${line.key}`" :described-by="error ? 'doc-error' : undefined" placeholder="Chọn sản phẩm" search-placeholder="Tìm sản phẩm hoặc mã…" /></div></td>
                             <td><input :id="`doc-quantity-${line.key}`" v-model="line.quantity" class="pw-input pw-input--numeric" type="text" inputmode="decimal" maxlength="13" :aria-label="`Số lượng giao dòng ${index + 1} (kg)`" :aria-invalid="errorField === `doc-quantity-${line.key}` || undefined" :aria-describedby="error ? 'doc-error' : undefined" placeholder="0" /></td>
-                            <td><input :id="`doc-cost-${line.key}`" v-model="line.cost" class="pw-input pw-input--numeric" type="text" inputmode="decimal" maxlength="19" :aria-label="`Giá vốn dòng ${index + 1}`" :aria-invalid="errorField === `doc-cost-${line.key}` || undefined" :aria-describedby="error ? 'doc-error' : undefined" /></td>
-                            <td><input :id="`doc-sale-${line.key}`" v-model="line.sale" class="pw-input pw-input--numeric" type="text" inputmode="decimal" maxlength="19" :aria-label="`Giá bán dòng ${index + 1}`" :aria-invalid="errorField === `doc-sale-${line.key}` || undefined" :aria-describedby="error ? 'doc-error' : undefined" /></td>
+                            <td><input :id="`doc-cost-${line.key}`" v-model="line.cost" class="pw-input pw-input--numeric" type="text" inputmode="decimal" maxlength="23" :aria-label="`Giá vốn dòng ${index + 1}`" :title="purchasePriceHelp" :aria-invalid="errorField === `doc-cost-${line.key}` || undefined" :aria-describedby="error ? 'doc-error doc-price-help' : 'doc-price-help'" /></td>
+                            <td><input :id="`doc-sale-${line.key}`" v-model="line.sale" class="pw-input pw-input--numeric" type="text" inputmode="decimal" maxlength="23" :aria-label="`Giá bán dòng ${index + 1}`" :title="purchasePriceHelp" :aria-invalid="errorField === `doc-sale-${line.key}` || undefined" :aria-describedby="error ? 'doc-error doc-price-help' : 'doc-price-help'" /></td>
                             <td><input v-model="line.notes" class="pw-input" type="text" maxlength="1000" :aria-label="`Ghi chú dòng ${index + 1}`" placeholder="Ghi chú dòng…" /></td>
                             <td class="pw-center"><button type="button" class="pw-delete" :aria-label="`Xóa sản phẩm dòng ${index + 1}`" @click="removeLine(line.key)"><span class="material-symbols-outlined" aria-hidden="true">delete</span></button></td>
                         </tr><tr v-if="!lines.length"><td colspan="7" class="pw-empty">Phiếu chưa có sản phẩm. Bấm Thêm sản phẩm để bắt đầu.</td></tr></tbody>

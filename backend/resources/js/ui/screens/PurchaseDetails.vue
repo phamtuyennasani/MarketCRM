@@ -6,8 +6,9 @@ import UiSelect from '../components/UiSelect.vue';
 import { productSuppliers as purchaseSuppliers } from '../fixtures/products';
 import { productOptions } from '../product-review';
 import { purchaseRecords, saveProductReview, deleteProductReview, savePricesReview, closePurchaseReview, publishPurchaseReview, purchaseReceipts } from '../purchase-review';
-import { purchaseDetails, canEditPurchaseProducts, purchaseStatusLabel, purchaseStatusKey, purchasePriceInputIsValid, purchaseFreightProgress, purchaseDateLabel, type PurchaseLineDraft } from '../purchase-plans';
+import { purchaseDetails, canEditPurchaseProducts, purchaseStatusLabel, purchaseStatusKey, purchaseFreightProgress, purchaseDateLabel, type PurchaseLineDraft } from '../purchase-plans';
 import { canReceivePurchase, deliveryReference, priceLabel } from '../purchase-flow';
+import { purchasePriceInputIsValid, purchasePriceToDraft, purchasePriceToInput, purchasePriceHelp } from '../purchase-price-input';
 import { notify } from '../state';
 
 const route = useRoute();
@@ -55,7 +56,7 @@ async function closeShort() {
     }
 }
 const priceErrorText = ref(''), productError = ref(''), productErrorField = ref('');
-const inputPrice = (value: string | null | undefined) => value ? value.replace('.', ',') : '';
+const inputPrice = purchasePriceToInput;
 function syncPrices() {
     prices.value = Object.fromEntries((details.value?.items ?? []).map(line => [line.id, { cost: inputPrice(line.purchasePrice), sale: inputPrice(line.salePrice) }]));
     priceError.value = false;
@@ -99,12 +100,12 @@ async function deleteProduct() {
 }
 async function savePrices() {
     try {
-        savePricesReview(code.value, (details.value?.items ?? []).map(line => ({ id: line.id, cost: prices.value[line.id]?.cost ?? '', sale: prices.value[line.id]?.sale ?? '' })));
+        savePricesReview(code.value, (details.value?.items ?? []).map(line => ({ id: line.id, cost: purchasePriceToDraft(prices.value[line.id]?.cost ?? ''), sale: purchasePriceToDraft(prices.value[line.id]?.sale ?? '') })));
         priceError.value = false; editingPrices.value = false;
         notify('Đã cập nhật giá bán và giá vốn trong phiên minh họa.');
     } catch (error) {
         priceError.value = true; priceErrorText.value = errorMessage(error); notify(priceErrorText.value, 'error');
-        await nextTick(); document.querySelector<HTMLInputElement>('.pw-detail-price-form input:invalid')?.focus();
+        await nextTick(); document.querySelector<HTMLInputElement>('.pw-detail-price-form input[aria-invalid="true"]')?.focus();
     }
 }
 </script>
@@ -129,10 +130,10 @@ async function savePrices() {
                                 <tr v-for="line in details.items" :key="line.id">
                                     <th scope="row"><strong>{{ line.productName }}</strong><small>{{ line.supplierName }} · {{ line.sku }}</small><small v-if="line.notes" class="pw-line-notes">{{ line.notes }}</small><div v-if="!received" class="crm-purchase-product-actions"><button type="button" :aria-label="`Sửa ${line.productName}`" @click="editProduct(line.id)"><span class="material-symbols-outlined" aria-hidden="true">edit</span>Sửa</button><button type="button" class="crm-purchase-danger-text" :aria-label="`Xóa ${line.productName}`" @click="askDelete(line.id)"><span class="material-symbols-outlined" aria-hidden="true">delete</span>Xóa</button></div></th>
                                     <td class="pw-numeric">{{ quantity(line.planned) }} kg</td><td class="pw-numeric pw-green">{{ quantity(line.received) }}<template v-if="line.received !== null"> kg</template></td><td class="pw-numeric" :class="{ 'pw-red': Math.max(0, line.planned - (line.received ?? 0)) > 0 && received }">{{ quantity(Math.max(0, line.planned - (line.received ?? 0))) }} kg</td>
-                                    <td class="pw-numeric"><div v-if="editingPrices && received && prices[line.id]" class="pw-price-stack"><label>Vốn<input :id="`price-${line.id}-cost`" v-model="prices[line.id]!.cost" class="pw-input pw-input--numeric" type="text" inputmode="decimal" pattern="[0-9]{1,14}([.,][0-9]{1,4})?" maxlength="19" :aria-invalid="priceError && !purchasePriceInputIsValid(prices[line.id]!.cost) || undefined" :aria-describedby="priceError ? 'purchase-price-error' : undefined" :aria-label="`Giá vốn ${line.productName}`" /></label><label>Bán<input :id="`price-${line.id}-sale`" v-model="prices[line.id]!.sale" class="pw-input pw-input--numeric" type="text" inputmode="decimal" pattern="[0-9]{1,14}([.,][0-9]{1,4})?" maxlength="19" :aria-invalid="priceError && !purchasePriceInputIsValid(prices[line.id]!.sale) || undefined" :aria-describedby="priceError ? 'purchase-price-error' : undefined" :aria-label="`Giá bán ${line.productName}`" /></label></div><div v-else class="pw-price-readonly"><span :class="line.purchasePrice === null ? 'pw-muted' : 'pw-green'">Vốn: {{ line.purchasePrice === null ? '—' : priceLabel(line.purchasePrice) }}</span><span :class="line.salePrice === null ? 'pw-muted' : 'pw-green'">Bán: {{ line.salePrice === null ? '—' : priceLabel(line.salePrice) }}</span></div></td>
+                                    <td class="pw-numeric"><div v-if="editingPrices && received && prices[line.id]" class="pw-price-stack"><label>Vốn<input :id="`price-${line.id}-cost`" v-model="prices[line.id]!.cost" class="pw-input pw-input--numeric" type="text" inputmode="decimal" maxlength="23" :title="purchasePriceHelp" :aria-invalid="priceError && !purchasePriceInputIsValid(prices[line.id]!.cost) || undefined" :aria-describedby="priceError ? 'purchase-price-error' : undefined" :aria-label="`Giá vốn ${line.productName}`" /></label><label>Bán<input :id="`price-${line.id}-sale`" v-model="prices[line.id]!.sale" class="pw-input pw-input--numeric" type="text" inputmode="decimal" maxlength="23" :title="purchasePriceHelp" :aria-invalid="priceError && !purchasePriceInputIsValid(prices[line.id]!.sale) || undefined" :aria-describedby="priceError ? 'purchase-price-error' : undefined" :aria-label="`Giá bán ${line.productName}`" /></label></div><div v-else class="pw-price-readonly"><span :class="line.purchasePrice === null ? 'pw-muted' : 'pw-green'">Vốn: {{ line.purchasePrice === null ? '—' : priceLabel(line.purchasePrice) }}</span><span :class="line.salePrice === null ? 'pw-muted' : 'pw-green'">Bán: {{ line.salePrice === null ? '—' : priceLabel(line.salePrice) }}</span></div></td>
                                 </tr><tr v-if="!details.items.length"><td colspan="5" class="pw-empty">Phiếu chưa có sản phẩm. Bấm Thêm sản phẩm để nhập hàng.</td></tr>
                             </tbody></table></div>
-                            <footer v-if="editingPrices && received" class="pw-form-footer"><p>Giá đồng/kg. Có thể để trống, giá 0 vẫn hợp lệ.</p><div><button type="button" class="pw-button" @click="cancelPrices">Hủy thay đổi</button><button type="submit" class="pw-button pw-button--primary" :disabled="!priceDirty">Lưu giá</button></div></footer>
+                            <footer v-if="editingPrices && received" class="pw-form-footer"><p>Giá đồng/kg. Có thể để trống, giá 0 vẫn hợp lệ.<br />{{ purchasePriceHelp }}</p><div><button type="button" class="pw-button" @click="cancelPrices">Hủy thay đổi</button><button type="submit" class="pw-button pw-button--primary" :disabled="!priceDirty">Lưu giá</button></div></footer>
                         </form>
                         <p v-if="details.plan.notes" class="pw-muted">Ghi chú: {{ details.plan.notes }}</p>
                     </section>

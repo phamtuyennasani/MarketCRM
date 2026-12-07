@@ -1,0 +1,86 @@
+{
+  "capture": "Native Chrome via CUA. Source photos render HTML exported by Stitch MCP; dimensions describe the window, not the viewport.",
+  "images": [
+    {
+      "file": "ST-003-closed-result.png",
+      "sha256": "61b8a3e1a2e3960e0f44c9fe40aeafb1ae58db97287b4391117db55dc5ab46ed",
+      "bytes": 214785,
+      "windowSize": [
+        2560,
+        1409
+      ]
+    },
+    {
+      "file": "ST-003-crm.png",
+      "sha256": "d3f8b72c03d5754b6756113940d80b9a6ade6c06d6079785afebf6b18aedf539",
+      "bytes": 235285,
+      "windowSize": [
+        2560,
+        1409
+      ]
+    },
+    {
+      "file": "ST-003-review-correct-prices.png",
+      "sha256": "96513b5be9d640b79ac4a3929c8e6f97341d880315b96ba1e1c6339a7e4567da",
+      "bytes": 217064,
+      "windowSize": [
+        2560,
+        1409
+      ]
+    },
+    {
+      "file": "ST-003-stitch-html.png",
+      "sha256": "265cbc89bd825d650717ad7e3a9a3e6765d268952603d7072519e9179aac580a",
+      "bytes": 236671,
+      "windowSize": [
+        2560,
+        1409
+      ]
+    },
+    {
+      "file": "ST-010-direct-result.png",
+      "sha256": "b157c0495a4f84d501d60151582f7d3a0f95b49d2b2d3d5b63a9d380f91aa998",
+      "bytes": 217447,
+      "windowSize": [
+        2560,
+        1409
+      ]
+    },
+    {
+      "file": "ST-010-reopen-prices.png",
+      "sha256": "97dd6136fb73eb48f38a335f486ace9040fc25c9d8fbf0728eedf8912f457faf",
+      "bytes": 226663,
+      "windowSize": [
+        2560,
+        1409
+      ]
+    },
+    {
+      "file": "ST-011-crm.png",
+      "sha256": "783e17f016124f05dd46326ef003b7e8bda7fd50c64058706fbcabb59a39687a",
+      "bytes": 195665,
+      "windowSize": [
+        2560,
+        1409
+      ]
+    },
+    {
+      "file": "ST-011-multisupplier-before-price-fix.png",
+      "sha256": "357fb5a5f33817fc2c1e7fbd6f9e9488ecad93511f9209aabe541b2e25ec81e5",
+      "bytes": 208382,
+      "windowSize": [
+        2560,
+        1409
+      ]
+    },
+    {
+      "file": "ST-011-stitch-html.png",
+      "sha256": "78754af880dc05deb92b5b2dc995c2db7e04158424e9c373576061781482e2eb",
+      "bytes": 224817,
+      "windowSize": [
+        2560,
+        1409
+      ]
+    }
+  ]
+}

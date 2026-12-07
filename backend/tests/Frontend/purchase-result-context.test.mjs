@@ -22,13 +22,16 @@ test('bulk pricing confirms the reviewed values once and dismisses review when r
         app.mount({});
         const row = context.visible.value[0];
         context.toggle(row.key);
-        Object.assign(context.drafts.value[row.key], { cost: '8000', sale: '12000', notes: 'Reviewed price' });
+        Object.assign(context.drafts.value[row.key], { cost: '8.000,1234', sale: '12.000', notes: 'Reviewed price' });
         await context.review();
         assert.equal(context.reviewLines.value[0].productName, row.line.productName);
         assert.equal(context.reviewLines.value[0].supplierName, row.line.supplierName);
+        assert.equal(context.reviewLines.value[0].cost, '8000,1234');
+        assert.equal(context.reviewLines.value[0].sale, '12000,0000');
         context.drafts.value[row.key].sale = '99999';
         context.save();
         assert.equal(state.purchasePricingHistory.value[0].sale, '12000.0000', 'confirmation applies precisely the values shown in review');
+        assert.equal(state.purchasePricingHistory.value[0].cost, '8000.1234');
         const count = state.purchasePricingHistory.value.length;
         context.save();
         assert.equal(state.purchasePricingHistory.value.length, count);

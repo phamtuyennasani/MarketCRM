@@ -1,5 +1,9 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Hoàn thiện nhóm Kế hoạch và phiếu nhập — 08/12/2026
+
+Đã đọc mới MCP đủ 7 frame Sáng của nhóm Kế hoạch/Phiếu nhập, nguồn khớp và đủ 7 UI/router; không cộng màn mới. Hoàn thiện cách nhập giá Việt Nam trên tạo/Direct/nhận/chi tiết/chốt giá để 12.000 không thành 12đ; giữ chuỗi 4 số lẻ, blank/0, snapshot xem lại. Chrome nhập 2 SP/2 NCC, 20 kg→chi tiết khóa cấu trúc→chốt giá→lịch sử/mở lại đúng 12.000,1234đ. Typecheck/build và 46 kiểm tra đạt;2 cặp nguồn/CRM và ảnh kết quả. [Checklist/ảnh/giới hạn](evidence/purchase-remaining-20261208.md). Chưa chứng nhận100% toàn frame, không backend/API/DB.
+
 ## Đơn bán, trả hàng và sửa sai theo Stitch MCP — 08/12/2026
 
 Triển khai5frame ST-014/024/076/077/078 theo HTML mới và router thật: danh sách/KPI/chi tiết FIFO, trả tự động chỉ xem/snapshot nợ, lịch sử chia thủ công, đảo đơn, sửa giá đơn ca kho cũ và đối soát hủy. Guard snapshot/phạm vi/điều kiện nghiệp vụ; bản xem lại cố định, giữ giá gốc và lịch sử, nghĩa vụ hoàn không tự ghi thực chi; thiếu tiền đã thu để trống và chặn duyệt. Sửa shell để query lọc/tab không lấy focus về main. Typecheck/build đạt,14sales/shell và11router đạt; Chrome tìm/lọc/lịch, các form lỗi→review→kết quả, keyboard gõ từng phím/tab mũi tên và desktop1267px;19ảnh gồm5cặp nguồn/CRM. [Checklist, ảnh và giới hạn](evidence/sales-ui-20261208.md). Audit43source/91,48pending,0nghiệm thu toàn frame. Không backend/API/DB/SQL; WIP khác giữ ngoài commit.

@@ -4,6 +4,7 @@ import { RouterLink, useRoute, useRouter } from 'vue-router';
 import UiSelect from '../components/UiSelect.vue';
 import { purchaseRecords, purchaseReceipts, prepareReceiptReview, receiptReview, readyPurchaseSites } from '../purchase-review';
 import { canReceivePurchase, duplicateDelivery, parseReceiptQuantity, quantityLabel, deliveryReference, ReceiptInputError, type ReceiptInput, type ReceiptCondition } from '../purchase-flow';
+import { purchasePriceToDraft, purchasePriceToInput, purchasePriceHelp } from '../purchase-price-input';
 import { notify } from '../state';
 
 const route = useRoute(), router = useRouter();
@@ -22,7 +23,7 @@ watch(() => plan.value?.code, () => {
     const saved = receiptReview.value?.planCode === code.value && receiptReview.value.snapshot === JSON.stringify(plan.value) ? receiptReview.value : null;
     inputs.value = (plan.value?.lines ?? []).map(line => {
         const old = saved?.lines.find(input => input.id === line.id);
-        return { id: line.id, selected: saved ? !!old : remaining(line.id) > 0, quantity: old ? String(old.quantity / 1000).replace('.', ',') : String(remaining(line.id) / 1000).replace('.', ','), condition: old?.condition ?? 'SELLABLE', cost: old?.costPrice?.replace('.', ',') ?? '' };
+        return { id: line.id, selected: saved ? !!old : remaining(line.id) > 0, quantity: old ? String(old.quantity / 1000).replace('.', ',') : String(remaining(line.id) / 1000).replace('.', ','), condition: old?.condition ?? 'SELLABLE', cost: purchasePriceToInput(old?.costPrice) };
     });
     reference.value = saved?.deliveryRef ?? ''; notes.value = saved?.notes ?? ''; excessReason.value = saved?.excessReason ?? ''; error.value = ''; errorField.value = ''; picker.value = code.value;
 }, { immediate: true });
@@ -30,7 +31,11 @@ async function choosePlan(value: string) { picker.value = value; await router.re
 async function review() {
     if (!allowed.value || duplicate.value || !plan.value) return;
     try {
-        prepareReceiptReview(code.value, { deliveryRef: reference.value, notes: notes.value, excessReason: excessReason.value, lines: inputs.value });
+        prepareReceiptReview(code.value, { deliveryRef: reference.value, notes: notes.value, excessReason: excessReason.value, lines: inputs.value.map(input => {
+            if (!input.selected) return input;
+            try { return { ...input, cost: purchasePriceToDraft(input.cost) }; }
+            catch (value) { throw new ReceiptInputError(value instanceof Error ? value.message : 'Giá không hợp lệ.', `receive-cost-${input.id}`); }
+        }) });
         await router.push({ name: 'ST-050', query: { code: code.value } });
     } catch (value) {
         error.value = value instanceof Error ? value.message : 'Không thể xem lại lần nhận.';
@@ -67,10 +72,11 @@ async function review() {
                                 <td class="pw-numeric">{{ quantityLabel(line.planned) }} kg</td><td class="pw-numeric">{{ quantityLabel(line.received ?? 0) }} kg</td><td class="pw-numeric pw-green">{{ quantityLabel(remaining(line.id)) }} kg</td>
                                 <td class="pw-numeric"><input :id="`receive-quantity-${line.id}`" v-model="inputs[index]!.quantity" class="pw-input pw-input--numeric" type="text" inputmode="decimal" maxlength="13" :aria-label="`Kg thực nhận ${line.productName}`" :aria-invalid="errorField === `receive-quantity-${line.id}` || undefined" :aria-describedby="error ? 'receive-error' : undefined" :disabled="!allowed || !inputs[index]?.selected" /></td>
                                 <td><UiSelect :floating="true" :id="`receive-condition-${line.id}`" :model-value="inputs[index]!.condition" :options="conditions" :label="`Tình trạng ${line.productName}`" :invalid="errorField === `receive-condition-${line.id}`" :described-by="error ? 'receive-error' : undefined" :disabled="!allowed || !inputs[index]?.selected" @update:model-value="inputs[index]!.condition = $event as ReceiptCondition" /></td>
-                                <td class="pw-numeric"><input :id="`receive-cost-${line.id}`" v-model="inputs[index]!.cost" :aria-invalid="errorField === `receive-cost-${line.id}` || undefined" :aria-describedby="error ? 'receive-error' : undefined" class="pw-input pw-input--numeric" type="text" inputmode="decimal" maxlength="19" :aria-label="`Giá vốn ${line.productName}`" placeholder="Chờ giá" :disabled="!allowed || !inputs[index]?.selected" /></td>
+                                <td class="pw-numeric"><input :id="`receive-cost-${line.id}`" v-model="inputs[index]!.cost" :aria-invalid="errorField === `receive-cost-${line.id}` || undefined" :aria-describedby="error ? 'receive-error' : undefined" class="pw-input pw-input--numeric" type="text" inputmode="decimal" maxlength="23" :title="purchasePriceHelp" :aria-label="`Giá vốn ${line.productName}`" placeholder="Chờ giá" :disabled="!allowed || !inputs[index]?.selected" /></td>
                             </tr></tbody>
                         </table>
                     </div>
+                    <p class="pw-demo-note">{{ purchasePriceHelp }}</p>
                     <div v-if="excess > 0" class="pw-field pw-excess"><label for="receive-excess">Giải trình chênh lệch nhận thừa {{ quantityLabel(excess) }} kg *</label><input id="receive-excess" v-model="excessReason" class="pw-input" type="text" maxlength="1000" :aria-invalid="errorField === 'receive-excess' || undefined" :aria-describedby="error ? 'receive-error' : undefined" placeholder="Lý do và thỏa thuận với nhà cung cấp…" /></div>
                     <div class="pw-field"><label for="receive-notes">Ghi chú lần nhận</label><input id="receive-notes" v-model="notes" class="pw-input" type="text" maxlength="1000" :disabled="!allowed" /></div>
                     <footer class="pw-form-footer"><p>{{ inputs.filter(input => input.selected).length }} dòng được chọn</p><div><RouterLink class="pw-button" :to="{ name: 'ST-010', params: { code: plan.code } }">Hủy</RouterLink><button type="submit" class="pw-button pw-button--primary" :disabled="!allowed || !!duplicate">Xem lại trước khi ghi sổ<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></button></div></footer>
