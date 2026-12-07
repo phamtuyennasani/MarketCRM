@@ -27,6 +27,7 @@ Cập nhật 07/12/2026. Theo chỉ đạo mới: **giao diện trước, chưa 
 - [x] Theo KH cập nhật: dùng Vue Router và URL gốc `/dashboard`, `/purchase-plans` (thay hash ở checkpoint trước); toàn bộ link chuyển màn dùng route, các màn chưa dựng có trang chờ riêng. [90 URL dự kiến](docs/crm-frontend-routes.md), không đồng nghĩa 90 màn đã làm.
 - [x] KH yêu cầu làm nổi bật bốn KPI ST-002: số lớn/đậm, icon/viền màu trạng thái và nền nhẹ, giữ Inter/bố cục bốn cột/dữ liệu bộ lọc. Đây là điều chỉnh hình thức được KH yêu cầu sau frame Stitch; chưa nghiệm thu toàn màn.
 - [x] KH cập nhật danh sách phiếu đúng bảy cột, hai trạng thái chốt cước Đã/Chưa chốt; nhiều sản phẩm/NCC nằm trong dòng chi tiết, không thêm cột NCC/sản phẩm ở bảng chính. KPI thu nhỏ24px/icon26px/min116px theo phản hồi. [Chi tiết](docs/design/ST-002-multi-supplier.md); chưa tick nghiệm thu toàn màn.
+- [x] Theo KH chốt tiếp, bỏ Dòng hàng; mở trang chi tiết sáu cột qua router, hai giá trống, đúng code phiếu. Trạng thái hiển thị/lọc còn Mới tạo/Đã nhận hàng; chưa nghiệm thu toàn ST-002/ST-010 hoặc nối backend.
 - [ ] Chốt browser QA đầy đủ cho sidebar/header, lịch và chuyển chế độ mới nhất; các lượt trước bị dừng bởi Computer Use.
 - [ ] Có đủ ảnh đối chiếu mới cho toàn ST-001; chưa tuyên bố 100% frame hoặc đã nối backend.
 

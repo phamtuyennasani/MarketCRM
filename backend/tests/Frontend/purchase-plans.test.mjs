@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { filterPurchasePlans, purchaseSummary, purchaseTotals } from '../../resources/js/ui/purchase-plans.ts';
+import { filterPurchasePlans, purchaseSummary, purchaseTotals, purchaseDetails, purchaseReceiptStatus } from '../../resources/js/ui/purchase-plans.ts';
 import { purchasePlans } from '../../resources/js/ui/fixtures/purchase-plans.ts';
 
 test('the complete fixture matches the four Stitch KPIs and first page', () => {
@@ -49,13 +49,49 @@ test('sales and cost freight closure states are independent of inventory status'
     assert.equal(waiting.costFreightClosed, true);
 });
 
+test('details resolve the requested document and leave both price columns empty', () => {
+    const details = purchaseDetails(purchasePlans, 'PN-0512-05');
+    assert.equal(details.plan.code, 'PN-0512-05');
+    assert.equal(details.items.length, 3);
+    assert.equal(details.suppliers.length, 3);
+    assert.equal(details.quantity, 150000);
+    assert.equal(details.isPlanned, false);
+    for (const line of details.items) {
+        assert.equal(line.purchasePrice, null);
+        assert.equal(line.salePrice, null);
+        assert.equal(line.notes, '');
+        assert.equal(line.supplierName, details.plan.lines.find(item => item.id === line.id).supplierName);
+    }
+    assert.equal(purchaseDetails(purchasePlans, 'unknown'), null);
+    assert.equal(purchaseDetails(purchasePlans, ''), null);
+});
+
+test('detail quantities distinguish planned documents from actual receipts', () => {
+    assert.equal(purchaseDetails(purchasePlans, 'KH-0512-06').quantity, 180000);
+    const waiting = purchaseDetails(purchasePlans, 'PN-0512-04');
+    assert.equal(waiting.isPlanned, true);
+    assert.equal(waiting.quantity, 120000);
+    const partial = purchaseDetails(purchasePlans, 'PN-0312-01');
+    assert.equal(partial.isPlanned, false);
+    assert.equal(partial.quantity, 96000);
+});
+
 test('combined filters and KPIs use the whole result, not the displayed page', () => {
-    const rows = filterPurchasePlans(purchasePlans, '', 'all', 'confirmed');
-    assert.equal(rows.length, 7);
+    const rows = filterPurchasePlans(purchasePlans, '', 'all', 'received');
+    assert.equal(rows.length, 8);
     assert.equal(purchaseSummary(rows).confirmed, 7);
-    assert.equal(rows.slice(4,8).length, 3);
-    const siteRows = filterPurchasePlans(purchasePlans, 'da lat', '1', 'short');
+    assert.equal(rows.slice(4,8).length, 4);
+    const siteRows = filterPurchasePlans(purchasePlans, 'PN-0312-01', '1', 'received');
     assert.equal(siteRows.length, 1);
     assert.equal(purchaseSummary(siteRows).missing, 4000);
     assert.deepEqual(filterPurchasePlans(purchasePlans, 'khong co du lieu', 'all', 'all'), []);
+});
+
+test('display status and filters expose only newly created or received documents', () => {
+    assert.equal(purchaseReceiptStatus(purchasePlans[0]), 'new');
+    assert.equal(purchaseReceiptStatus(purchasePlans[1]), 'received');
+    assert.equal(purchaseReceiptStatus(purchasePlans[2]), 'received');
+    assert.equal(purchaseReceiptStatus(purchasePlans[3]), 'new');
+    assert.equal(filterPurchasePlans(purchasePlans, '', 'all', 'new').length, 6);
+    assert.equal(filterPurchasePlans(purchasePlans, '', 'all', 'received').length, 8);
 });

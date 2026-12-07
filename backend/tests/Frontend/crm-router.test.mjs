@@ -35,7 +35,7 @@ test('frontend routes resolve real URLs, context, browser history and missing sc
             await router.push({ name: 'ST-010', params: { code: 'PN-0312-01' }, query: { action: 'close-short' } });
             assert.equal(router.currentRoute.value.fullPath, '/purchase-plans/details/PN-0312-01?action=close-short');
             assert.equal(router.currentRoute.value.meta.navigationId, 'ST-002');
-            assert.equal(router.currentRoute.value.meta.ready, false);
+            assert.equal(router.currentRoute.value.meta.ready, true);
         });
         await t.test('Back and Forward restore the route and document context', async () => {
             const moved = () => new Promise(resolve => { const remove = router.afterEach(() => { remove(); resolve(); }); });

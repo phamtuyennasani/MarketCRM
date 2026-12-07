@@ -4,24 +4,20 @@ import { screenLocation } from '../screen-routes';
 import { computed, ref, watch } from 'vue';
 import UiSelect from '../components/UiSelect.vue';
 import { purchasePlans } from '../fixtures/purchase-plans';
-import { filterPurchasePlans, purchaseSummary, purchaseTotals, type PurchasePlan } from '../purchase-plans';
+import { filterPurchasePlans, purchaseSummary, purchaseTotals, purchaseReceiptStatus, type PurchasePlan } from '../purchase-plans';
 
-const expanded = ref('');
 const query = ref(''), siteId = ref('all'), status = ref('all'), page = ref(1);
 const siteOptions = [{ id: 'all', label: 'Tất cả sạp trong quyền' }, ...['Sạp 1 · Khu A', 'Sạp 2 · Khu A', 'Sạp 3 · Khu B', 'Sạp 4 · Khu C'].map((label,index) => ({ id: String(index + 1), label }))];
-const statuses = [{ id: 'all', label: 'Tất cả trạng thái' }, { id: 'draft', label: 'Kế hoạch nháp (Chưa tăng tồn)' }, { id: 'waiting', label: 'Chờ sạp nhận' }, { id: 'confirmed', label: 'Đã xác nhận tăng tồn' }, { id: 'short', label: 'Nhận thiếu' }];
+const statuses = [{ id: 'all', label: 'Tất cả trạng thái' }, { id: 'new', label: 'Mới tạo' }, { id: 'received', label: 'Đã nhận hàng' }];
 const filtered = computed(() => filterPurchasePlans(purchasePlans, query.value, siteId.value, status.value));
 const summary = computed(() => purchaseSummary(filtered.value));
 const pages = computed(() => Math.max(1, Math.ceil(filtered.value.length / 4)));
 const rows = computed(() => filtered.value.slice((page.value - 1) * 4, page.value * 4).map(row => ({ ...row, totals: purchaseTotals(row) })));
 const range = computed(() => filtered.value.length ? `${(page.value - 1) * 4 + 1}–${Math.min(page.value * 4, filtered.value.length)}` : '0');
 const quantity = (grams: number) => new Intl.NumberFormat('vi-VN', { minimumFractionDigits: 3, maximumFractionDigits: 3 }).format(grams / 1000);
-watch([query, siteId, status], () => { page.value = 1; expanded.value = ''; });
+watch([query, siteId, status], () => { page.value = 1; });
 function badge(row: PurchasePlan) {
-    if (row.status === 'draft') return 'Nháp · Chưa tăng tồn';
-    if (row.status === 'waiting') return 'Chờ sạp nhận';
-    if (row.status === 'short') return `Nhận thiếu ${new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 3 }).format(purchaseTotals(row).missing / 1000)} kg`;
-    return row.direct ? 'Admin nhập trực tiếp · Đã tăng tồn' : 'Sạp nhận · Đã tăng tồn';
+    return purchaseReceiptStatus(row) === 'received' ? 'Đã nhận hàng' : 'Mới tạo';
 }
 function action(row: PurchasePlan) { return row.status === 'draft' ? 'Sửa / Phát hành' : row.status === 'short' ? 'Đóng thiếu' : 'Xem chi tiết'; }
 </script>
@@ -68,27 +64,18 @@ function action(row: PurchasePlan) { return row.status === 'draft' ? 'Sửa / Ph
                         <th scope="col" class="crm-purchases__numeric">Thao tác</th>
                     </tr></thead>
                     <tbody>
-                        <template v-for="row in rows" :key="row.code">
-                            <tr>
+                            <tr v-for="row in rows" :key="row.code">
                                 <th scope="row"><div class="flex flex-col"><span class="font-mono text-mono-md text-on-surface tabular-nums">{{ row.code }}</span><span class="font-body text-body-md text-on-surface-variant">{{ row.detail }}</span></div></th>
                                 <td>{{ row.siteLabel }}</td>
                                 <td class="crm-purchases__numeric font-mono text-mono-md tabular-nums" :class="row.status === 'short' ? 'text-error' : row.status === 'draft' ? 'text-on-surface-variant' : 'text-on-surface'">{{ quantity(row.totals.planned) }} / {{ row.totals.received === null ? '—' : `${quantity(row.totals.received!)} kg` }}</td>
-                                <td><span class="crm-purchases__badge" :class="`crm-purchases__badge--${row.status}`">{{ badge(row) }}</span></td>
+                                <td><span class="crm-purchases__badge" :class="`crm-purchases__badge--${purchaseReceiptStatus(row)}`">{{ badge(row) }}</span></td>
                                 <td><span class="crm-purchases__freight" :class="{ 'is-closed': row.salesFreightClosed }"><span class="material-symbols-outlined" aria-hidden="true">{{ row.salesFreightClosed ? 'check_circle' : 'schedule' }}</span>{{ row.salesFreightClosed ? 'Đã chốt' : 'Chưa chốt' }}</span></td>
                                 <td><span class="crm-purchases__freight" :class="{ 'is-closed': row.costFreightClosed }"><span class="material-symbols-outlined" aria-hidden="true">{{ row.costFreightClosed ? 'check_circle' : 'schedule' }}</span>{{ row.costFreightClosed ? 'Đã chốt' : 'Chưa chốt' }}</span></td>
                                 <td class="crm-purchases__numeric"><div class="crm-purchases__row-actions">
-                                    <button type="button" class="crm-purchases__line-toggle" :aria-expanded="expanded === row.code" :aria-controls="`lines-${row.code}`" @click="expanded = expanded === row.code ? '' : row.code"><span class="material-symbols-outlined" aria-hidden="true">{{ expanded === row.code ? 'expand_less' : 'expand_more' }}</span>{{ expanded === row.code ? 'Thu gọn' : 'Dòng hàng' }}</button>
-                                    <RouterLink class="crm-purchases__row-button" :aria-label="`${action(row)} ${row.code}`" :to="row.status === 'draft' ? { name: 'ST-009', query: { code: row.code } } : { name: 'ST-010', params: { code: row.code }, query: row.status === 'short' ? { action: 'close-short' } : {} }"><span class="material-symbols-outlined text-body-md" aria-hidden="true">{{ row.status === 'draft' ? 'publish' : row.status === 'short' ? 'warning' : 'visibility' }}</span>{{ action(row) }}</RouterLink>
+                                    <RouterLink class="crm-purchases__row-button" :aria-label="`Xem chi tiết ${row.code}`" :to="{ name: 'ST-010', params: { code: row.code } }"><span class="material-symbols-outlined text-body-md" aria-hidden="true">visibility</span>Xem chi tiết</RouterLink>
+                                    <RouterLink v-if="row.status === 'draft' || row.status === 'short'" class="crm-purchases__row-button" :aria-label="`${action(row)} ${row.code}`" :to="row.status === 'draft' ? { name: 'ST-009', query: { code: row.code } } : { name: 'ST-010', params: { code: row.code }, query: row.status === 'short' ? { action: 'close-short' } : {} }"><span class="material-symbols-outlined text-body-md" aria-hidden="true">{{ row.status === 'draft' ? 'publish' : row.status === 'short' ? 'warning' : 'visibility' }}</span>{{ action(row) }}</RouterLink>
                                 </div></td>
                             </tr>
-                            <tr v-if="expanded === row.code" :id="`lines-${row.code}`" class="crm-purchases__detail-row"><td colspan="7">
-                                <div class="crm-purchase-lines"><p class="crm-purchase-lines__heading">Dòng hàng của {{ row.code }} · {{ row.totals.products }} sản phẩm · {{ row.totals.suppliers.length }} nhà cung cấp</p>
-                                    <table><thead><tr><th scope="col">Sản phẩm</th><th scope="col">Nhà cung cấp</th><th scope="col">Dự kiến (kg)</th><th scope="col">Thực nhận (kg)</th></tr></thead>
-                                        <tbody><tr v-for="line in row.lines" :key="line.id"><th scope="row">{{ line.productName }}<small>{{ line.sku }}</small></th><td>{{ line.supplierName }}</td><td>{{ quantity(line.planned) }}</td><td>{{ line.received === null ? '—' : quantity(line.received) }}</td></tr></tbody>
-                                    </table>
-                                </div>
-                            </td></tr>
-                        </template>
                         <tr v-if="!rows.length"><td colspan="7" class="crm-purchases__empty"><p role="status">Không tìm thấy phiếu phù hợp với bộ lọc.</p><button type="button" class="crm-purchases__row-button" @click="query = ''; siteId = 'all'; status = 'all'">Xóa bộ lọc</button></td></tr>
                     </tbody>
                 </table>

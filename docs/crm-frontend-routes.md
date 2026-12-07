@@ -4,7 +4,7 @@ Quyết định KH 07/12/2026: URL trực tiếp ở gốc, **không có tiền 
 
 Dashboard: `/dashboard`; kế hoạch & phiếu nhập: `/purchase-plans`. Tất cả mục sidebar, logo, breadcrumb home, tìm chức năng, tạo mới, thông báo, tài khoản và link chuyển màn từ Dashboard/ST-002 dùng RouterLink hoặc router.push. Link thật hỗ trợ mở tab mới; Back/Forward, active sidebar, breadcrumb và title theo route. Các hành động tại chỗ như xuất CSV/lọc/chuyển chế độ/cuộn đến hàng đợi giữ là thao tác tại trang.
 
-Mỗi route dưới đây có tên ổn định theo mã ST. ST-001/ST-002 có source giao diện đang review; các route còn lại mở trang đang hoàn thiện với tiêu đề tương ứng. **Có route không có nghĩa màn đã được triển khai/nghiệm thu.** Đăng nhập/quên/đặt lại mật khẩu không thuộc router review này.
+Mỗi route dưới đây có tên ổn định theo mã ST. ST-001/ST-002 và phần đọc chi tiết ST-010 có source giao diện đang review; các route còn lại mở trang đang hoàn thiện với tiêu đề tương ứng. **Có route không có nghĩa màn đã được triển khai/nghiệm thu.** Workflow tạo/phát hành/đóng thiếu chưa được chứng nhận bởi trang đọc chi tiết. Đăng nhập/quên/đặt lại mật khẩu không thuộc router review này.
 
 Chi tiết phiếu: `/purchase-plans/details/PN-0312-01?action=close-short`; sửa nháp: `/purchase-plans/create?code=KH-0512-06`. Mã và thao tác là ngữ cảnh frontend, không phát sinh request ghi hoặc xử lý nghiệp vụ. Route chi tiết giữ sidebar Kế hoạch & Phiếu nhập active. Các trang báo cáo con giữ nhóm Báo cáo active.
 

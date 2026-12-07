@@ -1,5 +1,13 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Bỏ bung Dòng hàng, mở chi tiết sáu cột và hai trạng thái — 07/12/2026
+
+KH yêu cầu bỏ nút Dòng hàng ở bảng chính. Đã gỡ nút/state/bảng con/CSS tương ứng; giữ đúng bảy cột và hai badge chốt cước. Mọi phiếu, gồm nháp, có link Xem chi tiết thật đến `/purchase-plans/details/:code`; giữ lệnh sửa/đóng thiếu hiện có theo phạm vi cũ. Trang PurchaseDetails mới đọc đúng phiếu, hiển thị sáu cột **Tên sản phẩm — Số lượng nhập — Nhà cung cấp — Giá nhập — Giá bán — Ghi chú**. Giá nhập/bán để trống, null khác0; không suy từ hai cột cước. Có thông tin sạp/tham chiếu, tổng lượng, link về danh sách và trạng thái code thiếu/không tìm thấy. Số lượng trên phiếu mới tạo dùng dự kiến, phiếu đã nhận dùng thực nhận, caption phân biệt rõ. [Đặc tả](design/ST-010-purchase-details-ui.md).
+
+KH chốt tiếp Trạng thái chỉ gồm **Mới tạo / Đã nhận hàng**. Áp dụng cả badge ở danh sách/chi tiết và bộ lọc, không còn bốn nhãn cũ trong control này. Fixture chưa nhận là Mới tạo; đã nhận dương, kể cả nhận thiếu, là Đã nhận hàng. Giữ lượng thiếu và các KPI độc lập, không đổi cước hoặc dữ liệu tồn. Trang chi tiết chỉ đọc UI; form tạo nhiều NCC/nhập giá/ghi chú/chốt/đóng thiếu chưa nối backend hoặc chứng nhận hoàn tất.
+
+Build/typecheck và 16 test dữ liệu/routing đạt, gồm đúng code, giữ nhà cung cấp từng dòng, giá null, số lượng theo loại phiếu, hai trạng thái/lọc và Back/Forward. Chưa có đủ ảnh đối chiếu/browser toàn ST-010. Không truy cập/thay đổi backend/API/database, không backup SQL; các WIP khác giữ nguyên.
+
 ## ST-002 — bảng bảy cột, nhiều nhà cung cấp và KPI gọn — 07/12/2026
 
 KH chỉnh tiếp sau bản KPI nổi bật: giảm hai lần về số24px/icon26px/min-height116px, giữ các màu trạng thái. Bản34px đã được quan sát Chrome và có ảnh trước đó; không dùng ảnh đó chứng nhận kích thước cuối. Lượt quan sát bản gọn bị người dùng nhấn Escape.

@@ -1,5 +1,7 @@
 # Kế hoạch kỹ thuật triển khai CRM và Flutter
 
+- [x] **UI-PURCHASE-DETAIL08 — 07/12/2026:** bỏ Dòng hàng/bảng bung trong ST-002; mỗi phiếu mở ST-010 read-only theo code với sáu cột KH yêu cầu, giá nhập/bán trống. Trạng thái danh sách/chi tiết/lọc còn Mới tạo/Đã nhận hàng. Source UI-only; không tick workflow ghi/close-short hoặc toàn màn. [Thiết kế](docs/design/ST-010-purchase-details-ui.md).
+
 - [x] **UI-ST002-LIST07 — 07/12/2026:** theo KH, bảng chính đúng bảy cột (Mã/Lần giao, Sạp, Dự kiến/Thực nhận, Trạng thái, Chốt cước bán, Chốt cước vốn, Thao tác); cước là Đã chốt/Chưa chốt. Dữ liệu dòng hỗ trợ nhiều sản phẩm/NCC, tìm kiếm/chi tiết dòng, không đặt NCC đại diện cả phiếu. KPI gọn24px/icon26px/min116px. Build/typecheck + 6 test ST-002 đạt; chỉ source UI, chưa nghiệm thu toàn màn hoặc nối backend. [Thiết kế cập nhật](docs/design/ST-002-multi-supplier.md).
 
 - [x] **UI-ST002-KPI — 07/12/2026:** theo yêu cầu KH làm nổi bật bốn KPI: số Inter34px/700, đơn vị nhỏ, icon nền màu/viền trên theo trạng thái, caption tách cấp, nhấn đỏ nhẹ Nhận thiếu. Giữ bốn cột full width và giá trị theo bộ lọc. Typecheck/build đạt; chưa nghiệm thu toàn ST-002.

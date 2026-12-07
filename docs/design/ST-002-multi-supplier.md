@@ -9,14 +9,16 @@ KH cập nhật 07/12/2026 sau khi xem giao diện: một phiếu nhập chứa 
 | Mã phiếu & Lần giao | Mã phiếu và tham chiếu kế hoạch/lần giao |
 | Sạp nhận | Sạp của phiếu |
 | Dự kiến / Thực nhận | Tổng kg các dòng; chưa nhận không biến thành số 0 |
-| Trạng thái | Nháp, chờ nhận, đã tăng tồn hoặc nhận thiếu |
+| Trạng thái | Mới tạo / Đã nhận hàng |
 | Chốt cước bán | Đã chốt / Chưa chốt |
 | Chốt cước vốn | Đã chốt / Chưa chốt |
-| Thao tác | Dòng hàng và lệnh sửa/phát hành/xem/đóng thiếu hiện có |
+| Thao tác | Xem chi tiết và lệnh sửa/phát hành/đóng thiếu hiện có |
 
 KH đã trả lời rõ hai cột cước chỉ hiển thị **Đã chốt / Chưa chốt**, không phải số tiền hoặc nút chốt. Giữ đúng từ “cước” theo yêu cầu, không suy thành chốt giá bán/giá vốn. Hai trạng thái độc lập với nhau và với tình trạng nhập hàng; fixture khai báo rõ từng trạng thái, không suy từ confirmed/short.
 
-Không có cột sản phẩm hoặc nhà cung cấp trong bảng chính. Nút Dòng hàng thuộc cột Thao tác mở chi tiết tại dòng: sản phẩm/SKU, nhà cung cấp, kg dự kiến, kg thực nhận; có tổng số sản phẩm và số NCC. Tìm kiếm vẫn tra được mã phiếu, lần giao, sản phẩm/SKU và NCC dù không hiện NCC trên bảng chính. Header/empty/detail colspan đều theo bảy cột.
+KH cập nhật tiếp: bỏ nút Dòng hàng và bảng bung trong danh sách. Xem chi tiết mở route `/purchase-plans/details/:code`, có sáu cột **Tên sản phẩm — Số lượng nhập — Nhà cung cấp — Giá nhập — Giá bán — Ghi chú**. Hai cột giá để trống, không tự lấy từ trạng thái chốt cước hoặc giả số0. Tìm kiếm vẫn tra được mã phiếu, lần giao, sản phẩm/SKU và NCC dù không hiện NCC trên bảng chính. Bảng chính/empty giữ đúng bảy cột.
+
+Trạng thái hiển thị và bộ lọc chỉ còn Mới tạo/Đã nhận hàng. Fixture chưa nhận (nháp/chờ với received null/0) hiển thị Mới tạo; đã có lượng thực nhận dương, gồm nhận thiếu, hiển thị Đã nhận hàng. Các số dự kiến/thực nhận và KPI thiếu vẫn giữ riêng, không dùng hai nhãn này để làm mất thông tin lượng thiếu. Trạng thái chốt cước bán/vốn không đổi theo hai nhãn nhận hàng.
 
 Số lượng minh họa lưu gram nguyên, hiển thị kg ba số lẻ. Dư thiếu tính trên từng dòng rồi cộng, không để nhận thừa sản phẩm này bù thiếu sản phẩm khác. KPI dùng toàn kết quả lọc, không riêng trang. Tất cả dữ liệu là fixture; form tạo phiếu mới và các màn đích tiếp tục theo thứ tự triển khai, chưa được chứng nhận đã hỗ trợ ghi nhiều NCC. Giai đoạn nối backend phải rà contract đầu phiếu/dòng, lô/FIFO và tham chiếu giao hàng theo NCC; hạng mục này không sửa API/schema hoặc ghi dữ liệu.
 
