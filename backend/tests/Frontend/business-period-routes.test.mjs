@@ -53,6 +53,9 @@ test('period routes render Stitch layouts and keep document/site context', async
                 const ready = await render('/business-periods/actions?period=KY-0412');
                 assert.ok(ready.includes('Sẵn sàng đóng') && ready.includes('Xác nhận Đóng kỳ'));
                 periodRecords.value = closeBusinessPeriod(periodRecords.value, 'KY-0412', 2);
+                const closedActions = await render('/business-periods/actions?period=KY-0412');
+                assert.ok(closedActions.includes('4. Đã đóng kỳ'));
+                assert.ok(!closedActions.includes('Còn sạp chưa chốt ca'));
                 const html = await render('/business-periods/review?period=KY-0412');
                 assert.ok(html.includes('3/3 sạp hoàn tất') && html.includes('Lý do: Sửa quầy'));
             } finally { periodRecords.value = old; }

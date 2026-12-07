@@ -1,5 +1,9 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Browser QA nhóm kỳ vận hành — 08/12/2026
+
+Chrome mới truy cập được, đã kiểm mock tạo/kích hoạt/hủy/bỏ qua/đóng, lỗi ngày và lý do, searchable dropdown Down/Enter, readonly ca; desktop1280/rộng,3cặp ảnh nguồn HTML Stitch/CRM. Sau QA sửa nhãn đã đóng/readonly/date/breadcrumb; build/typecheck mới và17router/render rồi6period-render đạt. [Bằng chứng/mốc ảnh/giới hạn](evidence/business-periods-ui-20261208.md). Lượt chụp lại batch cuối lỗi công cụ/reset runtime, giữ ảnh thực đã xem, không tuyên bố100%. Không API/DB/SQL, WIP khác giữ nguyên.
+
 ## Nhóm Kỳ vận hành và kiểm kê lại MCP — 08/12/2026
 
 ST-004/ST-087 cùng bố cục danh sách/form nháp/participant dùng một component; ST-045 bốn card xác nhận theo source mới. Ngày ca lấy ngày bắt đầu; ngày kết thúc+1, mã/ngày trùng guard; kích hoạt chuyển kỳ trước Closing, hủy chỉ nháp, skip cần lý do/chưa mở ca, đóng kỳ khóa khi còn ca chưa hoàn tất. Không mở/chốt ca thay sạp. Router giữ kỳ/sạp; xem ca chỉ đọc; Inter/full width, library dates và searchable select. Build/typecheck +52test đạt; browser/cặp ảnh còn chờ. [Nguồn/giới hạn](design/business-periods-20261208.md).

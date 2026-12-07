@@ -13,10 +13,13 @@ ST-004 và ST-087 có cùng nội dung main: danh sách năm trạng thái, form
 - [x] Sidebar/Dashboard đã có link ST-004 nay mở component thật. ST-045/ST-087 giữ sidebar ST-004 active. Mã kỳ/sạp qua query; unknown không tự mở kỳ khác. Link Xem ca mở panel chỉ đọc, không href# hoặc fake writer.
 - [x] Inter/desktop full width, CSS theo token hiện tại, form5/12–roster7/12, bốn card thao tác; focus/disabled/error/entry motion/reduced motion, select sạp tìm kiếm/portal. DateField dùng label theo ngữ cảnh thay aria/placeholder Ngày giao cố định.
 - [x] Typecheck/build và52test liên quan đạt (12ca kiểm period/list/context/guard,40ca purchase/router liên quan); entry474,15kB, lazy load các màn mới. Audit component/router đối chiếu live MCP đạt.
-- [ ] Browser tương tác, đối chiếu ảnh nguồn/CRM và nghiệm thu toàn frame còn chờ. Không chép tick revision Inertia cũ vào vòng mới.
+- [x] Browser thực kiểm mock tạo/kích hoạt/hủy/skip/close, ngày sai/đúng, select tìm kiếm/bàn phím và desktop1280/rộng; có3cặp ảnh nguồn/CRM. [Bằng chứng/mốc ảnh](../evidence/business-periods-ui-20261208.md).
+- [ ] Nghiệm thu100% toàn frame/mọi trạng thái và keyboard/focus/reduced-motion trực tiếp còn chờ; không chép tick revision Inertia cũ vào vòng mới.
 
 Route chính /business-periods; thao tác /business-periods/actions?period=KY-0412; xem kỳ/ca /business-periods/review?period=KY-0312&site=3. Query chọn đúng kỳ; khi vào trang thao tác không query, mỗi card hiển thị rõ kỳ fixture tương ứng theo bố cục nguồn. Sau một hành động trong phiên, danh sách/participant/trạng thái nút cùng cập nhật. Mất state khi refresh về fixture; không giả lưu server hoặc backend result.
 
 Không gọi Office API/DB, không nối quyền/writer thật, không mở/chốt ca, nhập số cân kiểm kê hoặc xác nhận quỹ. Đây là mock hành vi giao diện. Dashboard còn nhãn hàng đợi Duyệt kiểm kê theo source cũ, trong khi MCP ST-004 hiện không có nội dung duyệt; không dùng việc có route kỳ để chứng nhận luồng duyệt đó đã hoàn thành. Database nguồn không đổi, không backup SQL.
 
 Kiểm kê lại MCP:244screen,91CRM Sáng/89Tối. Login ST-022 không còn trong live catalog; frame mới Thêm sản phẩm mới (Modal) được gắn ST-092 /products/create để làm cùng nhóm sản phẩm. [Danh sách hiện tại](../../DANH_SACH_CRM_HIEN_TAI.md) có11route source/80chờ triển khai, chưa nghiệm thu toàn frame nào của vòng mới.
+
+Sau browser QA: card kỳ Đã đóng/Đã hủy/Nháp có nhãn rõ theo trạng thái, không báo Còn sạp chưa chốt sau hoàn tất; card kích hoạt/hủy chỉ mô tả hành động khi đúng Nháp. DateField formatdd/MM/yyyy và breadcrumb bỏ nhãn QA. Build/typecheck mới đạt,17router/render rồi6period-render đạt sau sửa.

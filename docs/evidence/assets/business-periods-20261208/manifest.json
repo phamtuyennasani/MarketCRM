@@ -1,0 +1,78 @@
+{
+  "observedDate": "2026-12-08",
+  "images": [
+    {
+      "file": "docs/evidence/assets/business-periods-20261208/ST-004-created-active.jpg",
+      "width": 2543,
+      "height": 1405,
+      "bytes": 239239,
+      "sha256": "8f8afdbb40f8f0143cc87c8e609dedced4f579e8bfda04bd7199626f8ad4b5e2",
+      "source": "Computer Use native Chrome screenshot; Vue UI-only"
+    },
+    {
+      "file": "docs/evidence/assets/business-periods-20261208/ST-004-crm.jpg",
+      "width": 2543,
+      "height": 1405,
+      "bytes": 221245,
+      "sha256": "c3e22c1a961c662f9d25c411b15a89720244bbbd9f155a0a4440b8ed06cdcffb",
+      "source": "Computer Use native Chrome screenshot; Vue UI-only"
+    },
+    {
+      "file": "docs/evidence/assets/business-periods-20261208/ST-004-stitch-html.jpg",
+      "width": 2543,
+      "height": 1405,
+      "bytes": 227009,
+      "sha256": "a4549e7c2f2ac636618e227215c748d4511ccf5657cb43e2dbc26c30b548c8eb",
+      "source": "Computer Use native Chrome screenshot; MCP HTML render"
+    },
+    {
+      "file": "docs/evidence/assets/business-periods-20261208/ST-045-closed.jpg",
+      "width": 2543,
+      "height": 1405,
+      "bytes": 192027,
+      "sha256": "cf940e318babd0da9ee37b9ad002a01911640a17b2db57e47f94388f4948a836",
+      "source": "Computer Use native Chrome screenshot; Vue UI-only"
+    },
+    {
+      "file": "docs/evidence/assets/business-periods-20261208/ST-045-crm.jpg",
+      "width": 2543,
+      "height": 1405,
+      "bytes": 204021,
+      "sha256": "c0eeed916051c9857469839a6b9d2cecb9a78b0d3948638565023f5f8cb6b6cb",
+      "source": "Computer Use native Chrome screenshot; Vue UI-only"
+    },
+    {
+      "file": "docs/evidence/assets/business-periods-20261208/ST-045-stitch-html.jpg",
+      "width": 2543,
+      "height": 1405,
+      "bytes": 192922,
+      "sha256": "12d92e2bff84fb781707895790d0f64ce15fd4a367b4bc0bc7149fc7c3810310",
+      "source": "Computer Use native Chrome screenshot; MCP HTML render"
+    },
+    {
+      "file": "docs/evidence/assets/business-periods-20261208/ST-087-crm-narrow.jpg",
+      "width": 1280,
+      "height": 1409,
+      "bytes": 194941,
+      "sha256": "a211e77271121e6015835d5219a9f96faa529adbd77453d260c91f7faa9494e9",
+      "source": "Computer Use native Chrome screenshot; Vue UI-only"
+    },
+    {
+      "file": "docs/evidence/assets/business-periods-20261208/ST-087-crm-readonly.jpg",
+      "width": 2543,
+      "height": 1405,
+      "bytes": 246707,
+      "sha256": "d9015e6486c94aa65e3b8b0df33a2479feab7ead5b34898fa651404fa75942aa",
+      "source": "Computer Use native Chrome screenshot; Vue UI-only"
+    },
+    {
+      "file": "docs/evidence/assets/business-periods-20261208/ST-087-stitch-html.jpg",
+      "width": 2543,
+      "height": 1405,
+      "bytes": 226499,
+      "sha256": "196b698ab2e6fe4cf8973dac0fc43f589802a9ef8678d001ef931f62775c2712",
+      "source": "Computer Use native Chrome screenshot; MCP HTML render"
+    }
+  ],
+  "fullFrameAcceptance": false
+}

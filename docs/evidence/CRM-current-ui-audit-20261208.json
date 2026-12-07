@@ -44,7 +44,7 @@
     },
     {
       "id": "ST-004",
-      "label": "Kỳ vận hành & Duyệt kiểm kê",
+      "label": "Quản lý kỳ vận hành",
       "path": "/business-periods",
       "stitch": "projects/12100456644064816762/screens/node_1697960533184082941",
       "stitchTitle": "CRM Admin · Kỳ vận hành & Duyệt kiểm kê",
@@ -444,7 +444,7 @@
     },
     {
       "id": "ST-045",
-      "label": "Quản lý kỳ · Kích hoạt / Hủy / Bỏ qua sạp / Chặn đóng kỳ",
+      "label": "Thao tác kỳ vận hành",
       "path": "/business-periods/actions",
       "stitch": "projects/12100456644064816762/screens/node_6228332497650553899",
       "stitchTitle": "CRM · Quản lý kỳ · Kích hoạt / Hủy / Bỏ qua sạp / Chặn đóng kỳ",
@@ -864,7 +864,7 @@
     },
     {
       "id": "ST-087",
-      "label": "QA22 · Quản lý kỳ — Tabs mở & Modal",
+      "label": "Chi tiết kỳ vận hành",
       "path": "/business-periods/review",
       "stitch": "projects/12100456644064816762/screens/node_5085285215527432903",
       "stitchTitle": "QA22 · Quản lý kỳ — Tabs mở & Modal",

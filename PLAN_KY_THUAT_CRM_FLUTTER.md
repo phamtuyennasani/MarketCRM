@@ -1,5 +1,7 @@
 # Kế hoạch kỹ thuật triển khai CRM và Flutter
 
+- [x] **UI-PERIOD-QA16 — 08/12/2026:** browser mock tạo/kích hoạt/hủy/skip/close; lịch sai/đúng/select bàn phím; desktop1280/rộng,3cặp ảnh MCP HTML–CRM và ảnh sau hoàn tất. Sửa nhãn readonly/đã đóng, format ngày và breadcrumb; build/typecheck mới,17router/render rồi6period-render đạt. Chưa chứng nhận100% mọi trạng thái/focus/reduced motion. [Bằng chứng](docs/evidence/business-periods-ui-20261208.md).
+
 - [x] **UI-PERIOD-GROUP15 — 08/12/2026:** ST-004/ST-087 danh sách kỳ/form nháp/participant, ST-045 bốn card thao tác theo MCP mới; nhãn ngày ca, date+1ngày/mã/trùng lịch, guard mock activate/cancel/skip/close/version, context router chỉ đọc. Build/typecheck +52test đạt, audit91frame Sáng↔91route (11source/80pending). Browser/ảnh toàn frame còn chờ. [Chi tiết](docs/design/business-periods-20261208.md).
 
 - [x] **UI-PURCHASE-PRICING14 — 08/12/2026:** nhóm Kế hoạch/Phiếu nhập thêm ST-003 Chờ chốt giá theo HTML MCP mới, bảng gom sản phẩm/giá hàng loạt/lịch sử, chọn và lọc, xác nhận/snapshot, nối sidebar/chi tiết. Build/typecheck +40test đạt. Source5frame nhóm tải lại SHA trùng; browser/cặp ảnh còn chờ. [Đặc tả](docs/design/purchase-pricing-20261208.md).

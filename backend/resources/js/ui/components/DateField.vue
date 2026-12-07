@@ -6,7 +6,7 @@ import { vi } from 'date-fns/locale';
 defineProps<{ id: string; label: string; modelValue: Date | null; invalid?: boolean; describedBy?: string }>();
 const emit = defineEmits<{ 'update:modelValue': [value: Date] }>();
 const trigger = ref<HTMLButtonElement>(), opened = ref(false);
-const format = (date: Date) => new Intl.DateTimeFormat('vi-VN').format(date);
+const format = (date: Date) => new Intl.DateTimeFormat('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' }).format(date);
 function update(value: ModelValue) {
     if (value instanceof Date && !Number.isNaN(value.getTime())) emit('update:modelValue', value);
 }
