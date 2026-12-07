@@ -25,6 +25,7 @@ export const navigation: NavigationGroup[] = [
         { id: 'ST-006', label: 'Khách sỉ & Công nợ', icon: 'group' },
         { id: 'ST-030', label: 'Sổ nợ & Đối soát nợ', icon: 'menu_book' },
         { id: 'ST-025', label: 'Phiếu thu & Chi hoàn', icon: 'payments' },
+        { id: 'ST-007', label: 'Đối soát quỹ & Phiếu thu', icon: 'balance' },
         { id: 'ST-014', label: 'Trả hàng & Cấn nợ', icon: 'assignment_return' },
         { id: 'ST-026', label: 'Quỹ tiền & Nguồn tiền', icon: 'account_balance_wallet' },
         { id: 'ST-027', label: 'Duyệt kiểm quỹ', icon: 'fact_check' },

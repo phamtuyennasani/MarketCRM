@@ -1,5 +1,7 @@
 # Kế hoạch kỹ thuật triển khai CRM và Flutter
 
+- [x] **UI-CASH-GROUP21 — 08/12/2026:** đối chiếu MCP5frame ST-007/027/029/082/083; KPI/tra cứu, duyệt kiểm quỹ, nhận/hủy tiền nộp theo context, guard quyền/sạp/người nhận/ca/snapshot và trạng thái phiên. Nối sidebar/router; không sửa quỹ/ghi sổ. Build/typecheck+25kiểm tra đạt, Chrome lọc/rỗng/trả đếm lại/nhận thiếu/hủy/readonly và16ảnh gồm5cặp nguồn/CRM. Audit21source/91,70pending; nghiệm thu100% còn mở. [Bằng chứng](docs/evidence/cash-ui-20261208.md).
+
 - [x] **UI-PURCHASE-FOLLOWUP20 — 08/12/2026:** tải lại cả7nguồn MCP, không có frame/route còn thiếu trong nhóm. Kiểm Chrome thêm/sửa/xóa dòng nháp, phát hành, Direct thành công và chốt2dòng; bổ sung dialog xem lại giá từng dòng, lưu đúng giá đã xem, đóng context khi đổi phiếu/bộ lọc. Build/typecheck và31kiểm tra phiếu nhập đạt; thêm4ảnh. [Bằng chứng/phạm vi](docs/evidence/purchase-followup-20261208.md). Không nâng nghiệm thu100%, không backend/API/DB.
 
 - [x] **UI-CUSTOMER-GROUP19 — 08/12/2026:** đọc MCP ST-006/ST-019, dựng danh sách/KPI/profile/sổ nợ chỉ đọc và form tạo/sửa/trùng SĐT, null khác0, guard unique/duplicate/version và metadata-only; nối `/customers` và `/customers/details/:id?` vào sidebar/router. Build/typecheck+23kiểm tra đạt,12customer chạy lại sau sửa; Chrome tìm/lọc sạp/duplicate/tạo/sửa/Hủy,2cặp ảnh vàdesktop1280. Audit16source/91,75pending, không nâng nghiệm thu100%. [Bằng chứng](docs/evidence/customers-ui-20261208.md).

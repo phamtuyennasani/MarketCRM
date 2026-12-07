@@ -7,8 +7,8 @@
     "crmLight": 91,
     "crmDark": 89,
     "routes": 91,
-    "sourcePresent": 16,
-    "pendingImplementation": 75,
+    "sourcePresent": 21,
+    "pendingImplementation": 70,
     "visuallyAccepted": 0
   },
   "records": [
@@ -78,8 +78,8 @@
       "path": "/cash-reconciliation",
       "stitch": "projects/12100456644064816762/screens/node_7816645071992686315",
       "stitchTitle": "CRM Admin · Đối soát quỹ & Phiếu thu",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "CashReconciliation",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -264,12 +264,12 @@
     },
     {
       "id": "ST-027",
-      "label": "FIN05 Duyệt kiểm quỹ",
+      "label": "Duyệt kiểm quỹ",
       "path": "/cash-counts",
       "stitch": "projects/12100456644064816762/screens/node_18345072881579270091",
       "stitchTitle": "CRM Admin · FIN05 Duyệt kiểm quỹ",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "CashCounts",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -284,12 +284,12 @@
     },
     {
       "id": "ST-029",
-      "label": "FIN07 Nộp tiền quản lý",
+      "label": "Xác nhận tiền nộp",
       "path": "/cash-deposits",
       "stitch": "projects/12100456644064816762/screens/node_6228186443999805411",
       "stitchTitle": "CRM Admin · FIN07 Nộp tiền quản lý",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "CashDeposits",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -814,22 +814,22 @@
     },
     {
       "id": "ST-082",
-      "label": "QA17 · Xác nhận tiền nộp quản lý",
+      "label": "Xác nhận tiền nộp",
       "path": "/cash-deposits/confirm",
       "stitch": "projects/12100456644064816762/screens/node_10168082880511160734",
       "stitchTitle": "QA17 · Xác nhận tiền nộp quản lý",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "CashDeposits",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
       "id": "ST-083",
-      "label": "QA18 · Hủy phiếu nộp chưa giao — Modal",
+      "label": "Hủy phiếu nộp chưa giao",
       "path": "/cash-deposits/cancel",
       "stitch": "projects/12100456644064816762/screens/node_1274973610730613580",
       "stitchTitle": "QA18 · Hủy phiếu nộp chưa giao — Modal",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "CashDepositCancel",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {

@@ -54,6 +54,8 @@ Cập nhật 07/12/2026. Theo chỉ đạo mới: **giao diện trước, chưa 
 
 ## Checklist vòng mới — 0/91 màn được chốt
 
+- [x] Source nhóm quỹ ST-007/027/029/082/083, sidebar/router/context và guard mô phỏng theo MCP mới; build/typecheck+25kiểm tra,16ảnh gồm5cặp nguồn/CRM. [Bằng chứng](docs/evidence/cash-ui-20261208.md). Toàn vòng21source/91,70pending; các dòng nghiệm thu toàn frame bên dưới tiếp tục mở.
+
 Các tick 19/90 trong checklist cũ là tiến độ của revision trước. Không chuyển chúng thành nghiệm thu vòng viết lại này. Danh sách sau giữ mã và thứ tự:
 
 - [ ] ST-001 — Dashboard toàn chợ

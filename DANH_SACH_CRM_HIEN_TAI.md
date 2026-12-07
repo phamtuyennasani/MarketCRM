@@ -2,7 +2,7 @@
 
 Đối chiếu trực tiếp danh sách Stitch MCP ngày08/12/2026 với component thực tế của từng route Vue. “Có source” chỉ xác nhận component đã dựng; checkbox nghiệm thu vẫn để trống khi chưa đủ QA/ảnh đối chiếu.
 
-Toàn project **244 screen**; **91 CRM Sáng**, **89 CRM Tối**. Vòng UI-only có **16/91 route có source**, **75 chờ triển khai**, **0 nghiệm thu toàn frame**.
+Toàn project **244 screen**; **91 CRM Sáng**, **89 CRM Tối**. Vòng UI-only có **21/91 route có source**, **70 chờ triển khai**, **0 nghiệm thu toàn frame**.
 
 ST-022 đăng nhập không còn trên MCP hiện tại; không thêm lại vào phạm vi. Frame mới **Thêm sản phẩm mới (Modal)** được đặt mã **ST-092** để giữ nguyên các mã cũ, URL `/products/create`, được theo dõi cùng nhóm ST-005/ST-020 theo trạng thái source trong bảng. Số mục hiện tại là91, thay mốc90 của kiểm kê trước.
 
@@ -16,7 +16,7 @@ ST-004/ST-087 hiện có cùng nội dung main trong HTML MCP, dùng chung compo
 | ST-004 | CRM Admin · Kỳ vận hành & Duyệt kiểm kê | `/business-periods` | Có | [ ] |
 | ST-005 | CRM Admin · Quản lý sản phẩm | `/products` | Có | [ ] |
 | ST-006 | CRM Admin · Khách sỉ & Công nợ | `/customers` | Có | [ ] |
-| ST-007 | CRM Admin · Đối soát quỹ & Phiếu thu | `/cash-reconciliation` | Chưa | [ ] |
+| ST-007 | CRM Admin · Đối soát quỹ & Phiếu thu | `/cash-reconciliation` | Có | [ ] |
 | ST-008 | CRM Admin · Tồn kho toàn chợ | `/inventory` | Chưa | [ ] |
 | ST-009 | CRM Admin · Tạo phiếu nhập dự kiến | `/purchase-plans/create` | Có | [ ] |
 | ST-010 | CRM Admin · Chi tiết phiếu nhập & Đóng thiếu | `/purchase-plans/details/:code?` | Có | [ ] |
@@ -35,9 +35,9 @@ ST-004/ST-087 hiện có cùng nội dung main trong HTML MCP, dùng chung compo
 | ST-024 | CRM Admin · FIN01 Đơn bán, Hủy & Sửa giá | `/sales` | Chưa | [ ] |
 | ST-025 | CRM Admin · FIN02 Phiếu thu & Sửa sai | `/receipts` | Chưa | [ ] |
 | ST-026 | CRM Admin · FIN04 Quỹ & Nguồn tiền | `/cash-funds` | Chưa | [ ] |
-| ST-027 | CRM Admin · FIN05 Duyệt kiểm quỹ | `/cash-counts` | Chưa | [ ] |
+| ST-027 | CRM Admin · FIN05 Duyệt kiểm quỹ | `/cash-counts` | Có | [ ] |
 | ST-028 | CRM Admin · FIN06 Bàn giao & Trách nhiệm | `/handoffs` | Chưa | [ ] |
-| ST-029 | CRM Admin · FIN07 Nộp tiền quản lý | `/cash-deposits` | Chưa | [ ] |
+| ST-029 | CRM Admin · FIN07 Nộp tiền quản lý | `/cash-deposits` | Có | [ ] |
 | ST-030 | CRM Admin · FIN08 Sổ nợ, Nợ đầu & Điều chỉnh | `/debt-ledger` | Chưa | [ ] |
 | ST-031 | CRM Admin · FIN09 Chuyển sổ kỳ kế toán | `/accounting-periods` | Chưa | [ ] |
 | ST-032 | CRM Admin · INV01 Tồn đầu, Sổ kho & Lịch sử giữ hàng | `/opening-stock` | Chưa | [ ] |
@@ -90,8 +90,8 @@ ST-004/ST-087 hiện có cùng nội dung main trong HTML MCP, dùng chung compo
 | ST-079 | QA14 · Khởi tạo nợ đầu — Form & Xem lại | `/debt-ledger/opening` | Chưa | [ ] |
 | ST-080 | QA15 · Điều chỉnh công nợ — Drawer thật | `/debt-ledger/adjustments/create` | Chưa | [ ] |
 | ST-081 | QA16 · Chuyển sang quản lý tiền (3 bước) | `/accounting-periods/wizard` | Chưa | [ ] |
-| ST-082 | QA17 · Xác nhận tiền nộp quản lý | `/cash-deposits/confirm` | Chưa | [ ] |
-| ST-083 | QA18 · Hủy phiếu nộp chưa giao — Modal | `/cash-deposits/cancel` | Chưa | [ ] |
+| ST-082 | QA17 · Xác nhận tiền nộp quản lý | `/cash-deposits/confirm` | Có | [ ] |
+| ST-083 | QA18 · Hủy phiếu nộp chưa giao — Modal | `/cash-deposits/cancel` | Có | [ ] |
 | ST-084 | QA19 · Bàn giao — Giải quyết trách nhiệm | `/handoffs/resolution` | Chưa | [ ] |
 | ST-085 | QA20 · Tồn đầu — Nháp, Xem lại & Ghi sổ | `/opening-stock/wizard` | Chưa | [ ] |
 | ST-086 | QA21 · Sổ kho & Lịch sử giữ hàng/hao hụt | `/inventory/ledger` | Chưa | [ ] |

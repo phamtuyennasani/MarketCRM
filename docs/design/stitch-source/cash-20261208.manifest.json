@@ -1,0 +1,42 @@
+{
+  "project": "12100456644064816762",
+  "screens": [
+    {
+      "id": "ST-007",
+      "node": "node_7816645071992686315",
+      "file": "ST-007-cash-20261208.html",
+      "sha256": "dfb7c534fc6b8698d22f7106d76375d0ebfe39ebf830e863c48a4cb13d3b3e3e",
+      "live_mcp_matches_ignoring_terminal_newline": true
+    },
+    {
+      "id": "ST-027",
+      "node": "node_18345072881579270091",
+      "file": "ST-027-cash-20261208.html",
+      "sha256": "20694d6028b64628969f0155683d18b53b9e2d78dab66d51fb6025120b5794f3",
+      "live_mcp_matches_ignoring_terminal_newline": true
+    },
+    {
+      "id": "ST-029",
+      "node": "node_6228186443999805411",
+      "file": "ST-029-cash-20261208.html",
+      "sha256": "5fa658fb58ce457ee6ad72f7b49e50557373c73de68a9378c5f6a065a4548fa5",
+      "live_mcp_matches_ignoring_terminal_newline": true
+    },
+    {
+      "id": "ST-082",
+      "node": "node_10168082880511160734",
+      "file": "ST-082-cash-20261208.html",
+      "sha256": "f5f6a07ad97ae126b3c82852a2f4e2f6415140957fcf4b40f414f4924d4b30f8",
+      "live_mcp_matches_ignoring_terminal_newline": true
+    },
+    {
+      "id": "ST-083",
+      "node": "node_1274973610730613580",
+      "file": "ST-083-cash-20261208.html",
+      "sha256": "e32afd243decd56934607451f570b5b8256e1284cc784f0d9f5cc1c21edbd958",
+      "live_mcp_matches_ignoring_terminal_newline": true
+    }
+  ],
+  "ST029_ST082_main_identical": true,
+  "screenshot": "MCP screenshot empty; compare using rendered exported HTML."
+}

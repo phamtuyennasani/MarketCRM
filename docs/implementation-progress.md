@@ -1,5 +1,9 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Đối soát quỹ và phiếu nộp theo MCP — 08/12/2026
+
+Triển khai ST-007/027/029/082/083 theo5nguồn MCP Sáng: KPI/tra cứu/queue, kiểm quỹ chỉ đọc mệnh giá và duyệt/trả/hủy, nhận tiền đúng người nhận với xác minh phần chưa giao, hủy phiếu giữ chứng từ. ST-029/082 main giống nhau dùng chung component; nối5router và sidebar đúng mục. Source mẫu chênh nhau thì lấy chi tiết mệnh giá đúng8,6/8,65triệu và pending tính từ state. Build/typecheck+25kiểm tra đạt; Chrome lọc/rỗng/trả đếm lại/nhận thiếu/readonly/hủy/1280,16ảnh gồm5cặp Stitch HTML/CRM. [Bằng chứng và giới hạn](evidence/cash-ui-20261208.md). Audit21source/91,70chờ; không nâng nghiệm thu100%, ST-014/026 còn chờ. Không backend/API/DB/SQL, giữ WIP khác.
+
 ## Bổ sung các nhánh nhóm Kế hoạch và phiếu nhập — 08/12/2026
 
 Đọc MCP và tải lại7nguồn Sáng, đều trùng bản lưu: nhóm đã đủ7component/route. Kiểm trực tiếp thêm/sửa/xóa sản phẩm nháp, phát hành, nhập trực tiếp25,5kg giữ hai giá trống/khóa cấu trúc, chốt hai dòng riêng. Bổ sung dialog xem lại giá theo từng sản phẩm/NCC/phiếu/sạp; lưu chính giá đã xem, hủy context khi đổi phiếu hoặc bộ lọc. Build/typecheck+31kiểm tra phiếu nhập đạt, thêm4ảnh và manifest. [Checklist/ảnh/giới hạn](evidence/purchase-followup-20261208.md). Không nâng nghiệm thu100%, không API/backend/DB/SQL; giữ WIP khác.
