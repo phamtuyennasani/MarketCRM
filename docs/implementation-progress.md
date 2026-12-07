@@ -1,5 +1,9 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Tồn đầu và sổ kho theo MCP — 08/12/2026
+
+Thêm6frame ST-032/043/044/051/085/086, cùng component cho hai main nháp giống nhau. Form nhiều lô/SELLABLE-HOLD/giá trống và0/FIFO ước tính, kiểm đếm riêng/khóa lệch/sạp rỗng0kg, post phiên chỉ đọc và sổ theo ngày/mốc. Nối router/sidebar/context; sổ vận hành đối soát fixture Inventory, bootstrap tồn đầu xem theo chứng từ riêng để không cộng lẫn mã lô khác sạp. Lịch sử HOLD/hàng trả/hao hụt giữ đúng loại và nguồn. Build/typecheck+27kiểm tra đạt,6route/render chạy lại sau chỉnh cuối; Chrome hủy dòng/duplicate disabled/lịch/kiểm đếm1250vs1200/sạp rỗng/select bàn phím/rỗng và17ảnh gồm6cặp nguồn/CRM. [Checklist và giới hạn](evidence/opening-ui-20261208.md). Audit31source/91,60pending; desktop hẹp/100%toàn frame còn mở. Không backend/API/DB/SQL, giữ WIP khác.
+
 ## Kiểm lại phần còn thiếu nhóm Kế hoạch và phiếu nhập — 08/12/2026
 
 MCP hiện đủ7frame Sáng và7router đã có source; cả7HTML tải lại khớp bản lưu, không có màn mới để thêm. Hoàn thiện nhãn Đã nhận đủ, card nháp/chờ nhận/rỗng và lỗi giá vốn focus đúng ô theo ID dòng. Build/typecheck+44kiểm tra đạt. Chrome sửa phiếu chờ nhận, giá−1 bị chặn/0đ hợp lệ, xem lại chưa báo thành công, nhận nốt4kg→đủ100kg và khóa cấu trúc; danh sách/KPI cập nhật đúng. Thêm5ảnh; [checklist và bằng chứng](evidence/purchase-final-20261208.md), liên kết7cặp Stitch/CRM trước. Không nâng số màn đã làm hoặc nghiệm thu100%, không backend/API/DB/SQL; WIP tồn đầu/sản phẩm/Inertia giữ nguyên.
