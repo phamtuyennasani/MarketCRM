@@ -1,5 +1,19 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## UI-STITCH19A — ST-018 ADM04 Nhà cung cấp Sáng — 07/12/2026
+
+Chốt **scoped Light desktop implementation**, không nghiệm thu toàn cặp100%. Theo [nguồn](design/stitch-ST-018-light.md) `node_10934556135964033396`/[40 vùng](evidence/ST-018-source-20261207.json): shell240/56, danh sách3cột/form7field/Lưu-Hủy trực tiếp, không Review/KPI/CSV/công nợ hoặc thanh toán NCC. Native suppliers.manage kể cả0phân công/assignedread suppliers.view; search literal code/name/contact/phone/page20/chọn UUID độc lập. Readonly prepare/nativehash/GET recovery originalACK8-entry11, journal actor/body/key bất biến; không đổi Office writer/schema/quy tắc phone thành của khách hàng.
+
+Native browser2commit/4writerrequest được quan sát riêng: CREATE lost200→GET originalACK8/v1; EDIT Requestabort trước backend→GET404→DTOreadonly không CTA/Save/retry→managerDTOphục hồi→manualmatchingprepare+samekey/body byte-identical→v2 INACTIVE/nullphone-contact-notes. Readonly/synthetic403 không phải DB permission revocation. Native409 formversion1/current2 giữ cả7draft, khóa fieldset/Save/Hủyfreshv2. Create/update hai NCC khác nhau, không claim browser originalACK sau sửa muộn cùng record; backendcase kiểm sauv3. Global Network buffer bị cắt, không suy zero-writer toàn phiên; chỉ bounded range141–153 không truncated/0writer.
+
+Proof75protectedprojection: thêm đúng1supplier/2request_result/4audit, đổi fixtureNCCv2; oldother/userbusiness giữ nguyên. Auth remember_token/updated_at loại riêng, remember tokens không đổi/sessions2→2/devices0→0/tokens0→0, không claim raw75field. Exact-source C QA copy/helper11hash giữ freeze/privatebrowserguard sau W max30/max180 và coldI/O; không coi workaround hoặc thời gian máy là latency/scaleproduction.
+
+Final1280 có37/40boxexact; ba TH max0,322922px giữ nguyên sau inlineanchor/font700loaded nên giả thuyết button/font bị loại. WideGET-only1366/1920/2560 không tràn document/table, form531/808/1128px/code≤320/phone≤260/status320, tên-liênhệ giãn; đủmaxlength7field, phoneCDP32 dù proxyche10. Enter chọn/focusform; dirtyaria-disabled bị driver từ chối, không chứng nhận clickhandlerdispatch. Required một toaststatus/focuscode/5044ms; dirty403/GET500 che0form/0row/noCTA/Retryfocus. Native restore/Fetchcleared/0pending/0recovery/clean/screenshot bàn giao đã kiểm.
+
+Backendinitial **10case/316assertion** (8mới304+2native12),PHPUnit447375ms/runner450868ms,guardactual2testconns/Stan6level7/Pint7 PASS. Pure10nhóm/83assertion và actualSFC9nhóm/201assertion riêng; strictTS/SFC/CSS/full vue-tsc137331ms/Vite53964ms PASS; assets `Suppliers-CVbyswmc.js`/`Suppliers-DYcAunVy.css`. [Bằng chứng](evidence/ST-018-light-20261207.md)/[checks](evidence/ST-018-light-checks-20261207.json).
+
+**UI-STITCH19A [x] scoped Light;19B/masterST-018 [ ],tổng0/89cặp.** Tối `node_1782903539392867247`,whole-frame pixel100/baTHresidual,full UNKNOWN document reload và production20.000 giữ mở. Hai reloadmethod bị beforeunload auto-dismiss/không Document mới; SFCmockrestore không substitute. Không mobile CRM hoặc tự đóng B/RW/Flutter/UI-CRM. Tiếp **ST-019 Sáng — ADM05 Hồ sơ & Form Khách hàng**.35WIP/3Warehouse routes/38OfficeSpa ngoài phạm vi; sourceDBkhôngtruycập/khôngđổi/noSQLbackup.
+
 ## UI-STITCH18A — ST-017 ADM03 Vai trò & Quyền Sáng — 07/12/2026
 
 Đã chốt phần nội trang Sáng theo [nguồn](design/stitch-ST-017-light.md) `node_9428342281736177120`/[49 vùng](evidence/ST-017-source-20261207.json): shell240/56, metadata4 cột, form tạo/sửa role, ma trận55 quyền/4 nhóm2×2 theo thứ tự12/17/9/17 và dialog xem lại. Global identity.manage kể cả0 phân công; picker20/chọn đúng UUID, snapshot/freshACL, tên/scope/count thật và quyền lạ ở nhóm trung tính. Ba transfer writer retired bị khóa nhưng giữ selection; không thêm permission CRUD, xóa/trạng thái role, gán user hoặc mở lại điều chuyển.

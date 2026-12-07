@@ -1,0 +1,455 @@
+{
+  "screen": "ST-018 CRM Admin · ADM04 Nhà cung cấp",
+  "project": "12100456644064816762",
+  "light_node": "node_10934556135964033396",
+  "dark_node": "node_1782903539392867247",
+  "html_bytes": 35421,
+  "html_sha256": "52b7ed0cf3c9d6a7783cb8829ec5f68b52c83a45b7c33e1775ad21181ed49377",
+  "method": "Read-only CUA DOM measurement of unchanged original MCP HTML on18018; screenshot visually inspected. Source evidence only, not implementation acceptance.",
+  "viewport": [
+    1280,
+    1024
+  ],
+  "device_pixel_ratio": 1.0000000298023224,
+  "fonts_loaded": true,
+  "scroll_top": 0,
+  "rect_order": [
+    "x",
+    "y",
+    "width",
+    "height"
+  ],
+  "regions": [
+    [
+      "main",
+      240,
+      56,
+      1040,
+      968
+    ],
+    [
+      "heading",
+      264,
+      80,
+      992,
+      70
+    ],
+    [
+      "title",
+      264,
+      80,
+      768,
+      30
+    ],
+    [
+      "description",
+      264,
+      114,
+      768,
+      36
+    ],
+    [
+      "create",
+      1093.354248,
+      80,
+      162.645844,
+      40
+    ],
+    [
+      "conflict-strip",
+      264,
+      166,
+      992,
+      53.333336
+    ],
+    [
+      "conflict-text",
+      276.666687,
+      174.666672,
+      706.645874,
+      36
+    ],
+    [
+      "archive-badge",
+      995.3125,
+      181.666672,
+      248.020844,
+      22
+    ],
+    [
+      "columns",
+      264,
+      235.333344,
+      992,
+      460
+    ],
+    [
+      "list",
+      264,
+      235.333344,
+      488,
+      220.666672
+    ],
+    [
+      "list-filters",
+      280.666687,
+      252,
+      454.666687,
+      40
+    ],
+    [
+      "search",
+      280.666687,
+      252,
+      256,
+      40
+    ],
+    [
+      "filter",
+      650,
+      252,
+      85.333336,
+      40
+    ],
+    [
+      "table",
+      280.666687,
+      304,
+      454.666687,
+      135.333344
+    ],
+    [
+      "table-head",
+      280.666687,
+      304,
+      454.666687,
+      30.333334
+    ],
+    [
+      "table-column-1",
+      280.666687,
+      304,
+      198.604172,
+      30.333334
+    ],
+    [
+      "table-column-2",
+      479.270844,
+      304,
+      166.010422,
+      30.333334
+    ],
+    [
+      "table-column-3",
+      645.28125,
+      304,
+      90.052086,
+      30.333334
+    ],
+    [
+      "row-1",
+      280.666687,
+      334.333344,
+      454.666687,
+      52.666668
+    ],
+    [
+      "row-2",
+      280.666687,
+      387,
+      454.666687,
+      52.333336
+    ],
+    [
+      "form",
+      768,
+      235.333344,
+      488,
+      460
+    ],
+    [
+      "form-title",
+      784.666687,
+      252,
+      454.666687,
+      20
+    ],
+    [
+      "form-pairs",
+      784.666687,
+      284,
+      454.666687,
+      128
+    ],
+    [
+      "field-1",
+      784.666687,
+      284,
+      221.333344,
+      58
+    ],
+    [
+      "control-1",
+      784.666687,
+      302,
+      221.333344,
+      40
+    ],
+    [
+      "field-2",
+      1018,
+      284,
+      221.333344,
+      58
+    ],
+    [
+      "control-2",
+      1018,
+      302,
+      221.333344,
+      40
+    ],
+    [
+      "field-3",
+      784.666687,
+      354,
+      221.333344,
+      58
+    ],
+    [
+      "control-3",
+      784.666687,
+      372,
+      221.333344,
+      40
+    ],
+    [
+      "field-4",
+      1018,
+      354,
+      221.333344,
+      58
+    ],
+    [
+      "control-4",
+      1018,
+      372,
+      221.333344,
+      40
+    ],
+    [
+      "field-5",
+      784.666687,
+      424,
+      454.666687,
+      58
+    ],
+    [
+      "control-5",
+      784.666687,
+      442,
+      454.666687,
+      40
+    ],
+    [
+      "field-6",
+      784.666687,
+      494,
+      454.666687,
+      58
+    ],
+    [
+      "control-6",
+      784.666687,
+      512,
+      454.666687,
+      40
+    ],
+    [
+      "field-7",
+      784.666687,
+      564,
+      454.666687,
+      58
+    ],
+    [
+      "control-7",
+      784.666687,
+      582,
+      454.666687,
+      40
+    ],
+    [
+      "footer",
+      784.666687,
+      634,
+      454.666687,
+      44.666668
+    ],
+    [
+      "footer-button-1",
+      1097,
+      638.666687,
+      48.916668,
+      40
+    ],
+    [
+      "footer-button-2",
+      1153.916748,
+      638.666687,
+      85.416672,
+      40
+    ]
+  ],
+  "region_count": 40,
+  "main_client_scroll": [
+    1040,
+    1040,
+    968
+  ],
+  "typography": {
+    "h1": [
+      "Plus Jakarta Sans",
+      24,
+      30,
+      700,
+      -0.2
+    ],
+    "body": [
+      "Be Vietnam Pro",
+      13,
+      18,
+      400
+    ],
+    "h2": [
+      "Be Vietnam Pro",
+      15,
+      20,
+      600
+    ],
+    "label": [
+      "Be Vietnam Pro",
+      11,
+      14,
+      600,
+      0.2
+    ],
+    "table_head": [
+      "Be Vietnam Pro",
+      11,
+      14,
+      700,
+      0.2
+    ],
+    "mono": [
+      "Source Code Pro",
+      12,
+      16,
+      500
+    ],
+    "button": [
+      "Be Vietnam Pro",
+      12,
+      16,
+      600,
+      0.2
+    ],
+    "badge": [
+      "Be Vietnam Pro",
+      11,
+      14,
+      600,
+      0.2
+    ]
+  },
+  "tokens": {
+    "shell_sidebar": 240,
+    "shell_topbar": 56,
+    "page_padding": 24,
+    "main_gap": 16,
+    "columns_gap": 16,
+    "panel_padding": 16,
+    "panel_gap": 12,
+    "field_gap": 4,
+    "panel_radius": 16,
+    "control_radius": 12,
+    "control_min_height": 40,
+    "surface": "#F9FAF6",
+    "card": "#FFFFFF",
+    "text": "#1A1C1A",
+    "muted": "#414843",
+    "outline": "#C1C8C1",
+    "primary": "#254B36",
+    "selected_row": "rgba(243,244,240,0.6)",
+    "strip_background": "rgba(255,218,214,0.25)",
+    "active_background": "#DCFCE7",
+    "active_text": "#14532D",
+    "search_source_width": 256,
+    "table_layout": "auto"
+  },
+  "select": {
+    "appearance": "none",
+    "arrow_stroke": "#6b7280",
+    "arrow_size": [
+      19.5,
+      19.5
+    ],
+    "arrow_position": "calc(100% - 8px) 50%",
+    "arrow_path": "M6 8l4 4 4-4",
+    "arrow_viewbox": "0 0 20 20",
+    "arrow_stroke_width": 1.5,
+    "padding": 8
+  },
+  "filter_options": [
+    "Tất cả",
+    "Hoạt động"
+  ],
+  "status_options": [
+    "Hoạt động",
+    "Ngừng hoạt động"
+  ],
+  "fields": [
+    "code",
+    "name",
+    "phone",
+    "contact",
+    "address",
+    "notes",
+    "is_active"
+  ],
+  "source_rows": [
+    {
+      "code": "NCC-DLX",
+      "name": "Vựa Đà Lạt Xanh",
+      "contact": "Anh Tuấn",
+      "phone_display": "0912 345 678",
+      "is_active": true
+    },
+    {
+      "code": "NCC-HTXLD",
+      "name": "HTX Lâm Đồng",
+      "contact": "Chị Nga",
+      "phone_display": "(Chưa có SĐT)",
+      "is_active": true
+    }
+  ],
+  "source_form": {
+    "code": "NCC-DLX",
+    "name": "Vựa Đà Lạt Xanh",
+    "phone": "0912345678",
+    "contact": "Anh Tuấn (Chủ vựa)",
+    "address": "QL20, Đức Trọng, Lâm Đồng",
+    "notes": "Giao xe tải lúc 03:30 sáng tại cổng B.",
+    "is_active": true
+  },
+  "source_data_note": "Prototype table contact/phone formatting differs from its form. Implementation must use one actual supplier record, not hard-code inconsistent prototype values.",
+  "source_badge_note": "Active table badge is inline and wraps at the reference width; no nowrap is present in the original markup.",
+  "excluded_observations": [
+    "Initial tab creation timeout was not source QA. A later diagnostic emitted a literal regionCount42 unrelated to DOM; the complete observed region array contains40 and is authoritative."
+  ],
+  "scope": "Light desktop source only. Two panels/list3columns/form7fields. No supplier debt/payment/delete/mobile or whole-frame acceptance.",
+  "cleanup": {
+    "viewport_override_reset": true,
+    "source_tab_unmarked": true
+  }
+}

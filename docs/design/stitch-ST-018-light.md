@@ -1,0 +1,19 @@
+# ST-018 Sáng — ADM04 Nhà cung cấp
+
+Nguồn đã duyệt: [Stitch](https://stitch.google.com/projects/12100456644064816762), Sáng `node_10934556135964033396`, Tối `node_1782903539392867247`. HTML Sáng35421bytes, SHA256 `52b7ed0cf3c9d6a7783cb8829ec5f68b52c83a45b7c33e1775ad21181ed49377`; [40 vùng nguồn](../evidence/ST-018-source-20261207.json) được đo trực tiếp ở1280×1024, font đã tải và screenshot đã xem. Đây là đặc tả nguồn, chưa phải nghiệm thu triển khai.
+
+Giữ shell240/56, main padding24/gap16, tiêu đề24/30 Jakarta700 và mô tả13/18 Be Vietnam Pro. Nút thêm NCC ở đầu trang, dải giải thích chống ghi đè và lưu trữ bằng trạng thái, rồi hai panel bằng nhau. Tại1280, main không có scrollbar dọc, nội dung rộng992, panel488 và gap16. Panel trái gồm tìm mã/tên/người liên hệ, lọc trạng thái và bảng ba cột Mã & Tên NCC/Người liên hệ/Trạng thái. Không thêm KPI, công nợ hoặc thanh toán NCC.
+
+Panel phải có tiêu đề Chi tiết & Sửa Nhà cung cấp; bảy trường mã/tên, điện thoại/người liên hệ theo hai cột rồi địa chỉ, ghi chú và trạng thái riêng. Footer có Hủy/Lưu NCC, không có modal Xem lại. Padding16/gap12, control cao tối thiểu40, radius12/panel16; mã và điện thoại dùng Source Code Pro12/16/500. Nhãn11/14/600, tiêu đề panel15/20/600, th11/14/700 theo style thực. Select có chevron riêng; badge trạng thái inline có thể wrap tại frame nguồn.
+
+Nội dung dùng toàn bộ bề rộng desktop sau sidebar/padding. Các trường tên/người liên hệ/địa chỉ và cột tên nhận phần giãn; mã/điện thoại/trạng thái có giới hạn hợp lý, không kéo mọi ô dài bằng nhau. Bảng và bản nhập dài phải wrap hoặc cuộn cục bộ, không làm tràn document. CRM chưa làm hoặc QA mobile.
+
+Danh sách và chi tiết dùng dữ liệu thật; không tự chọn bản ghi đầu. Mẫu Stitch có contact/định dạng điện thoại trên bảng khác form; triển khai dùng cùng một bản ghi thật, không hard-code hai giá trị mâu thuẫn. Danh sách phân trang20 qua API, tìm kiếm literal Unicode mã/tên/contact/phone; chi tiết UUID không phụ thuộc trang/lọc hiện tại. Chỉ quản lý có quyền toàn cục suppliers.manage mới được tạo/sửa, kể cả0 phân công. Người có suppliers.view tại sạp được phân công được đọc danh mục chung, gồm sạp ngừng hoạt động để xem lịch sử; không biến NCC thành danh mục riêng theo sạp. Snapshot và kiểm lại ACL trước trả dữ liệu.
+
+Writer native giữ nguyên POST/PUT `/api/office/v1/suppliers`, operation `catalog.suppliers.save`. Gửi đầy đủ `code,name,phone,address,contact,notes,is_active`, sửa thêm version; không có site_id trong lệnh giao diện. Code ASCII chuyển uppercase, tối đa40; tên200; phone tùy chọn32; address500/contact200/notes5000. Địa chỉ và ghi chú không gộp. Trạng thái dùng is_active, không xóa cứng. Không thêm xử lý trùng số điện thoại của Khách hàng vào NCC.
+
+Prepare chỉ đọc đóng băng toàn bộ body/hash/key; hash phải đúng native `{site_id:null,payload:{id,fields,version,confirm_duplicate_phone:false}}`. ACK có8 trường, gồm snapshot entry11 trường nguyên bản. Recovery chỉ đọc theo claim đúng actor/globalNULL/hash và hai audit; dựng input từ original result.entry, vì audit đã che phone/address. Không dựng ACK gốc từ supplier hiện tại. Timestamp native có thể khác nhau ở microsecond, không yêu cầu ACKposted_at bằng claimposted_at.
+
+Khi kết quả chưa rõ, khóa ngữ cảnh/bản nhập và tra cứu trước.202 giữ chờ;404 cho phép người dùng retry cùng key/body sau prepare lại và còn manage.422 lần đầu là từ chối xác định;422 sau retry giữ unknown. `CATALOG_VERSION_CONFLICT` lấy version ở `details.current.version`; retry unknown chỉ kết thúc khi current.id đúng đích và version nguyên hợp lệ lớn hơn version gửi, giữ lại bản nhập đóng băng. Không tự replay khi reload, không tự đổi key. Lỗi401/403/419 phải che dữ liệu cũ, invalidate callback và giữ journal unknown. Mất manage nhưng còn đọc có thể tra kết quả, không retry writer.
+
+ST-018 đang triển khai. Các gate bản Sáng, browser/native/desktop và checklist chỉ được tick sau kiểm chứng tương ứng; master/cặp Sáng-Tối vẫn mở.

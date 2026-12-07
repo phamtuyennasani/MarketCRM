@@ -1,0 +1,548 @@
+{
+  "schema": 1,
+  "status": "PASS_SCOPED_LIGHT_IMPLEMENTATION_WHOLE_FRAME_AND_FULL_UNKNOWN_RELOAD_OPEN",
+  "screen": "ST-018 · CRM Admin · ADM04 Nhà cung cấp · Sáng",
+  "date": "2026-12-07",
+  "base_commit": "5f22bdcde957906cdb03c3bcbaf3b001e88b0857",
+  "source": {
+    "project": "12100456644064816762",
+    "light": "node_10934556135964033396",
+    "dark": "node_1782903539392867247",
+    "html_bytes": 35421,
+    "html_sha256": "52b7ed0cf3c9d6a7783cb8829ec5f68b52c83a45b7c33e1775ad21181ed49377",
+    "source_evidence": "docs/evidence/ST-018-source-20261207.json",
+    "design": "docs/design/stitch-ST-018-light.md"
+  },
+  "source_sha256_raw": {
+    "backend/app/Support/Crm/SupplierManagementAccess.php": "b0c37c266e0e09c7fd6de07eab9a6fc4a54b66408840a793c01f5bca8b6f56ed",
+    "backend/app/Support/Crm/SupplierManagementFilters.php": "5560fe61de18bda3a4f2827e7dc3f2e327a662bdef0b862d76ae4efcdb93c27d",
+    "backend/app/Support/Crm/SupplierManagementReadModel.php": "3f2d183fa981670013a865a70f64a7191d4b2a2f4817e32f95ceebc4d02d5cb7",
+    "backend/app/Support/Crm/SupplierSaveIntent.php": "63158d157b019e74ae1c476654456dc4abb4fe11b2ed5934125230b4851ed6bd",
+    "backend/app/Support/Crm/SupplierSaveResultLookup.php": "e9ae14fad3777a4d076d8321eb9fed23c0307237b282559b46a3e9a4620c7956",
+    "backend/app/Http/Controllers/Web/SupplierManagementController.php": "1607a2b21780891af314c356efc4232a723f8658345ba6b0577d73ba1ad31e93",
+    "backend/tests/Feature/Core/Web/SupplierManagementPageTest.php": "b2d52e8a0f9dbd6989cc3208b0a737d56afc1b6e94fc92165495e78118628d8e",
+    "backend/resources/js/Pages/Crm/Suppliers.vue": "eccbcf8e129899cbce72e23820df5cb2e0b6dbc5d39ccc0c8794a228457aaedd",
+    "backend/resources/js/crm/supplier-management.ts": "bab9fef81af17fada42e30b213e2eaffc6b73d00ef615d5daf167d1e91f49e7a",
+    "backend/resources/js/crm/supplier-save-intent.ts": "4b22982d19488e4750064916f21a72d72fba3dcdc0f1950012357519fc677496",
+    "backend/resources/css/stitch-suppliers.css": "a22bc2f5d112e6a4d394e13db0505aa86237d436236149ba42a4e83fc5840c22"
+  },
+  "source_sha256_git_lf": {
+    "backend/app/Support/Crm/SupplierManagementAccess.php": "b0c37c266e0e09c7fd6de07eab9a6fc4a54b66408840a793c01f5bca8b6f56ed",
+    "backend/app/Support/Crm/SupplierManagementFilters.php": "5560fe61de18bda3a4f2827e7dc3f2e327a662bdef0b862d76ae4efcdb93c27d",
+    "backend/app/Support/Crm/SupplierManagementReadModel.php": "3f2d183fa981670013a865a70f64a7191d4b2a2f4817e32f95ceebc4d02d5cb7",
+    "backend/app/Support/Crm/SupplierSaveIntent.php": "63158d157b019e74ae1c476654456dc4abb4fe11b2ed5934125230b4851ed6bd",
+    "backend/app/Support/Crm/SupplierSaveResultLookup.php": "e9ae14fad3777a4d076d8321eb9fed23c0307237b282559b46a3e9a4620c7956",
+    "backend/app/Http/Controllers/Web/SupplierManagementController.php": "1607a2b21780891af314c356efc4232a723f8658345ba6b0577d73ba1ad31e93",
+    "backend/tests/Feature/Core/Web/SupplierManagementPageTest.php": "b2d52e8a0f9dbd6989cc3208b0a737d56afc1b6e94fc92165495e78118628d8e",
+    "backend/resources/js/Pages/Crm/Suppliers.vue": "be912a3349875c148524b7ba769290f83f1994fc8beefc65eb932fa9a78f4314",
+    "backend/resources/js/crm/supplier-management.ts": "bab9fef81af17fada42e30b213e2eaffc6b73d00ef615d5daf167d1e91f49e7a",
+    "backend/resources/js/crm/supplier-save-intent.ts": "4b22982d19488e4750064916f21a72d72fba3dcdc0f1950012357519fc677496",
+    "backend/resources/css/stitch-suppliers.css": "d5b4c60f8309c35d71cc779a8d84cdd99957bfcf89c5938e9e5a9622f242af40"
+  },
+  "clean_route_sha256": "61bffa253b3bc000fbb3728976a9ec5802a18af161982a2b8df9584a9b9f935b",
+  "scoped_route_lines": 6,
+  "backend": {
+    "status": "PASS",
+    "unique_cases": 10,
+    "unique_assertions": 316,
+    "initial_attempt_passed": true,
+    "new_cases": 8,
+    "new_assertions": 304,
+    "unchanged_native_cases": 2,
+    "unchanged_native_assertions": 12,
+    "phpunit_duration_ms": 447375,
+    "orchestrator_duration_ms": 450868,
+    "guarded_databases": {
+      "mysql": "marketcrm_test",
+      "mysql_report": "marketcrm_test"
+    },
+    "explicit_guard_before_phpunit": true,
+    "isolated_autoload_paths": 9,
+    "source_environment_read": false,
+    "source_database_accessed": false,
+    "browser_database_accessed": false,
+    "all_seven_source_hashes_unchanged": true,
+    "native_baselines_unchanged": true,
+    "cases": [
+      {
+        "class": "Tests\\Feature\\Core\\Catalog\\CatalogActionTest",
+        "name": "test_create_edit_deactivate_and_replay_preserve_original_result_and_history",
+        "outcome": "passed",
+        "assertions": 10
+      },
+      {
+        "class": "Tests\\Feature\\Core\\Catalog\\CatalogActionTest",
+        "name": "test_global_catalog_replay_uses_current_assigned_read_scope_after_manage_is_revoked",
+        "outcome": "passed",
+        "assertions": 2
+      },
+      {
+        "class": "Tests\\Feature\\Core\\Web\\SupplierManagementPageTest",
+        "name": "test_manager_without_assignments_and_assigned_readers_use_the_same_shared_catalog_without_extra_admin_grants",
+        "outcome": "passed",
+        "assertions": 69
+      },
+      {
+        "class": "Tests\\Feature\\Core\\Web\\SupplierManagementPageTest",
+        "name": "test_literal_unicode_contact_phone_search_strict_filters_and_exact_selection_outside_the_current_page",
+        "outcome": "passed",
+        "assertions": 43
+      },
+      {
+        "class": "Tests\\Feature\\Core\\Web\\SupplierManagementPageTest",
+        "name": "test_prepare_is_readonly_and_normalizes_all_seven_fields_without_replacing_native_unique_or_version_validation",
+        "outcome": "passed",
+        "assertions": 40
+      },
+      {
+        "class": "Tests\\Feature\\Core\\Web\\SupplierManagementPageTest",
+        "name": "test_native_cookie_create_update_replay_status_full_replacement_and_conflicts_preserve_only_catalog_state",
+        "outcome": "passed",
+        "assertions": 56
+      },
+      {
+        "class": "Tests\\Feature\\Core\\Web\\SupplierManagementPageTest",
+        "name": "test_original_pii_entry_and_native_hash_recover_both_original_acks_after_later_edits",
+        "outcome": "passed",
+        "assertions": 32
+      },
+      {
+        "class": "Tests\\Feature\\Core\\Web\\SupplierManagementPageTest",
+        "name": "test_recovery_requires_owned_global_claim_exact_two_safe_audits_and_keeps_pending_missing_conflict_distinct_without_pii",
+        "outcome": "passed",
+        "assertions": 29
+      },
+      {
+        "class": "Tests\\Feature\\Core\\Web\\SupplierManagementPageTest",
+        "name": "test_result_read_survives_manage_revocation_only_with_current_native_assigned_read_permission",
+        "outcome": "passed",
+        "assertions": 16
+      },
+      {
+        "class": "Tests\\Feature\\Core\\Web\\SupplierManagementPageTest",
+        "name": "test_snapshot_and_final_fresh_authorization_cover_supplier_metadata_and_every_result_state",
+        "outcome": "passed",
+        "assertions": 19
+      }
+    ],
+    "junit": {
+      "path": ".runtime/st018-checkout/backend/storage/logs/st018-suppliers-initial.xml",
+      "sha256": "179c46750f433ae58a1b9f9ecac8d46d0d98ae9cb33d038d33db5fccb9a29904"
+    },
+    "stdout": {
+      "path": ".runtime/st018-checkout/backend/storage/logs/st018-suppliers-initial.stdout.log",
+      "sha256": "d005e8408183116fb9a019f509b8ee5ccc740ffca2bc1c0aff26b1fe1ca4c39c"
+    },
+    "test_lease_released": true
+  },
+  "static": {
+    "phpstan": {
+      "status": "PASS",
+      "app_files": 6,
+      "level": 7,
+      "errors": 0
+    },
+    "pint": {
+      "status": "PASS",
+      "app_and_test_files": 7
+    }
+  },
+  "frontend": {
+    "status": "PASS",
+    "pure_helpers": {
+      "groups": 10,
+      "assertions": 83,
+      "status": "PASS"
+    },
+    "helper_strict_types": "PASS",
+    "sfc_script_template": "PASS",
+    "css_parse": "PASS",
+    "actual_sfc": {
+      "status": "PASS",
+      "groups": 9,
+      "assertions": 201,
+      "method": "Compiled actual SFC/helpers with Vue state renderer and controllable mock API ignoring aborts",
+      "browser_proof": false,
+      "full_document_reload_proof": false
+    },
+    "refinements": {
+      "inline_row_link": true,
+      "geometry_improvement_from_anchor": false,
+      "create_CTA_fresh_DTO_only": true,
+      "before_row_link_and_before_error_CTA_artifacts_preserved": true
+    },
+    "final_freeze_sha256": "4fd4955741a69826bf6acc509aebf7430d7ab20781c6ac30207da553038403a7",
+    "full_typecheck": {
+      "status": "PASS",
+      "command": "vue-tsc --noEmit",
+      "duration_ms": 137331
+    },
+    "full_build": {
+      "status": "PASS",
+      "command": "vite build",
+      "duration_ms": 53964
+    },
+    "final_assets": [
+      "Suppliers-CVbyswmc.js",
+      "Suppliers-DYcAunVy.css"
+    ],
+    "unchanged_shared_layout_sha256": "d87d6b4f0c57f747247142fc632bfc010444d744bfba21a165265a9bbbb7cec1",
+    "user_vite_hot_file_preserved": true,
+    "retired_partial_build": {
+      "exit_code": 1,
+      "reason": "Required CTA source correction; obsolete build retired with logs preserved",
+      "test_assertion_failure": false
+    }
+  },
+  "geometry": {
+    "status": "MEASURED_WITH_OPEN_RESIDUAL",
+    "viewport": [
+      1280,
+      1024
+    ],
+    "regions": 40,
+    "exact_regions": 37,
+    "max_delta_css_px": 0.322922,
+    "residual_regions": [
+      "th-identity",
+      "th-contact",
+      "th-status"
+    ],
+    "source_column_rects": [
+      [
+        280.666687,
+        304,
+        198.604172,
+        30.333334
+      ],
+      [
+        479.270844,
+        304,
+        166.010422,
+        30.333334
+      ],
+      [
+        645.28125,
+        304,
+        90.052086,
+        30.333334
+      ]
+    ],
+    "actual_column_rects": [
+      [
+        280.666687,
+        304,
+        198.28125,
+        30.333334
+      ],
+      [
+        478.947937,
+        304,
+        166.208344,
+        30.333334
+      ],
+      [
+        645.15625,
+        304,
+        90.177086,
+        30.333334
+      ]
+    ],
+    "fonts_loaded": true,
+    "font_weight": 700,
+    "anchor_display": "inline",
+    "screenshot_visually_inspected": true,
+    "button_and_missing_font_hypotheses_disproved": true,
+    "whole_frame_pixel_certified": false,
+    "source_fixture": "GET-only presentation; source table/form phone-contact inconsistency retained only for geometric comparison; not native business facts"
+  },
+  "desktop_longdata": {
+    "status": "PASS",
+    "scope": "GET-only presentation; no native writes",
+    "widths": [
+      1366,
+      1920,
+      2560
+    ],
+    "height": 1024,
+    "document_horizontal_overflow": [
+      0,
+      0,
+      0
+    ],
+    "table_horizontal_overflow": [
+      0,
+      0,
+      0
+    ],
+    "form_widths": [
+      531,
+      808,
+      1128
+    ],
+    "code_widths": [
+      199.0625,
+      309.864594,
+      320
+    ],
+    "name_contact_widths": [
+      286.604187,
+      452.802094,
+      762.666687
+    ],
+    "phone_widths": [
+      199.0625,
+      260,
+      260
+    ],
+    "address_notes_widths": [
+      497.666687,
+      774.666687,
+      1094.666748
+    ],
+    "status_widths": [
+      320,
+      320,
+      320
+    ],
+    "long_data_lengths": {
+      "code": 40,
+      "name": 200,
+      "phone": 32,
+      "contact": 200,
+      "address": 500,
+      "notes": 5000
+    },
+    "phone_length_observation": "Read-only DOM proxy masked length10; CDP Runtime.evaluate independently observed actual32",
+    "reduced_motion_observed": true,
+    "alerts": [
+      0,
+      0,
+      0
+    ],
+    "busy": [
+      false,
+      false,
+      false
+    ],
+    "screenshot_visually_inspected": true,
+    "mobile_work_performed": false,
+    "reduced_motion_viewports": [
+      [
+        2560,
+        1024
+      ]
+    ]
+  },
+  "native_browser": {
+    "status": "PASS_SCOPED_NATIVE_WORKFLOWS_FULL_UNKNOWN_RELOAD_OPEN",
+    "completed_commits": 2,
+    "individually_observed_writer_requests": 4,
+    "beforebackend_aborted_updates": 1,
+    "native_conflicts": 1,
+    "history_limit": "Global Network history start truncated; four specific writer requests individually observed. Only bounded readonly range141–153 is certified nontruncated/zero writers.",
+    "create": {
+      "version": 1,
+      "status": "ACTIVE",
+      "response_failed_after_commit": true,
+      "lookup_original_ack8_structurally_equal": true,
+      "entry_fields": 11
+    },
+    "update": {
+      "version": 2,
+      "status": "INACTIVE",
+      "request_aborted_before_backend": true,
+      "native_lookup404": true,
+      "manual_matching_prepare": true,
+      "retry_same_key": true,
+      "retry_byte_identical_body": true,
+      "phone_contact_notes_null": true
+    },
+    "browser_create_and_update_are_different_suppliers": true,
+    "browser_original_ack_after_later_edit_same_supplier_proven": false,
+    "original_ack_after_later_same_supplier_edit": "Covered by focused backend case after later version3; not claimed from the two browser records",
+    "conflict": {
+      "code": "CATALOG_VERSION_CONFLICT",
+      "request_version": 1,
+      "current_version": 2,
+      "strict_current_target_matched": true,
+      "all_seven_draft_fields_preserved": true,
+      "fieldset_and_save_disabled": true,
+      "cancel_loaded_native_v2": true
+    },
+    "readonly_dom": {
+      "scope": "GET DTO managefalse override and synthetic lookup403, not database permission revocation",
+      "create_CTA": false,
+      "save_button": false,
+      "retry_writer": false,
+      "lookup_enabled": true,
+      "fieldset_disabled": true,
+      "bounded_network_range": [
+        141,
+        153
+      ],
+      "capture_truncated": false,
+      "native_writer_requests_in_range": 0
+    },
+    "auth403_dom": {
+      "forms": 0,
+      "rows": 0,
+      "create_CTA": false,
+      "dirty": false,
+      "retry_focused": true,
+      "native_writes": 0
+    },
+    "data500_dom": {
+      "forms": 0,
+      "rows": 0,
+      "create_CTA": false,
+      "retry_focused": true
+    },
+    "validation": {
+      "visual_toasts": 1,
+      "live_role": "status",
+      "invalid_fields": [
+        "code",
+        "name"
+      ],
+      "focused_field": "code",
+      "auto_closed_ms": 5044,
+      "native_writes": 0
+    },
+    "row_keyboard": {
+      "Enter_selected": true,
+      "form_title_focused": true,
+      "dirty_aria_disabled_links": 4,
+      "click_driver_refused_aria_disabled": true,
+      "dirty_draft_preserved": true,
+      "dirty_handler_dispatch_certified": false
+    },
+    "full_unknown_document_reload": {
+      "status": "OPEN",
+      "verified": false,
+      "methods_attempted": [
+        "CDP Page.reload",
+        "tab.reload"
+      ],
+      "beforeunload_auto_dismissed": true,
+      "new_Document_request_or_frame_observed": false,
+      "forced_handler_removal": false,
+      "actual_sfc_is_substitute": false
+    },
+    "final": {
+      "native_restore_verified": true,
+      "recovery_panel": false,
+      "journal_pending": false,
+      "dirty": false,
+      "busy": false,
+      "fetch_patterns_cleared": true,
+      "presentation_overrides_remaining": false,
+      "screenshot_visually_inspected": true,
+      "tab_mark": "deliverable"
+    }
+  },
+  "database_comparison": {
+    "status": "PASS",
+    "protected_tables": 75,
+    "completed_ui_writes": 2,
+    "actual_guard": {
+      "mysql": "marketcrm_browser_test",
+      "mysql_report": "marketcrm_browser_test"
+    },
+    "allowed_appends": {
+      "suppliers": 1,
+      "request_results": 2,
+      "audit_logs": 4
+    },
+    "changed_old_supplier": {
+      "count": 1,
+      "final_version": 2,
+      "is_active": false,
+      "phone_contact_notes_null": true
+    },
+    "all_other_old_protected_projections_unchanged": true,
+    "all_users_business_projections_unchanged": true,
+    "users_remember_tokens_unchanged": true,
+    "excluded_auth_fields": [
+      "remember_token",
+      "updated_at"
+    ],
+    "auth_rows_fully_fingerprinted": false,
+    "auth_counts": {
+      "before": {
+        "sessions": 2,
+        "auth_devices": 0,
+        "personal_access_tokens": 0
+      },
+      "after": {
+        "sessions": 2,
+        "auth_devices": 0,
+        "personal_access_tokens": 0
+      }
+    },
+    "native_original_ack_pair": {
+      "create_version": 1,
+      "update_version": 2,
+      "different_suppliers": true
+    },
+    "original_claim_hashes_and_observed_native_bodies_verified": true,
+    "original_http_ack_fields": 8,
+    "entry_fields": 11,
+    "proof_sha256": "26df0288bdb8ae4b302c775610f6c807b87836f63b5a8a90005ef9a5f220bd0e",
+    "before_sha256": "dc840cb07845f2b5767c3d3f52adee7a5d4fb05c13a31fc9d5c52fd4ab3afba1",
+    "after_sha256": "b1cbaf3d293bd7f9245b50cf1c403115c9bae68dfd62690eac4b3aa61d2eaac5",
+    "intents_sha256": "d5f48191f091d4bf4b53f3ddf12b20804e4ee807ddbc3b1ba207d56a0d1a434d",
+    "after_helper_readonly": true,
+    "source_database_accessed": false,
+    "source_database_changed": false,
+    "test_database_accessed": false
+  },
+  "qa_runtime": {
+    "private_exact_source_C_copy": true,
+    "all_eleven_source_freezes_C_W_equal": true,
+    "helper_byte_identical": true,
+    "pinned_private_browser_database": true,
+    "execution_provenance": ".runtime/st018-browser-after-C-execution.json",
+    "private_ignored_router_execution_limit_seconds": 180,
+    "application_PHP_changed_for_QA": false,
+    "prior_W_runtime_timeout_observed": true,
+    "causation_from_memory_or_disk_proven": false,
+    "production_latency_or_scale_certified": false
+  },
+  "scope_integrity": {
+    "unrelated_raw_WIP_preserved": 35,
+    "Warehouse_route_lines_left_out": 3,
+    "OfficeSpa_WIP_lines_left_out": 38,
+    "native_writers_unchanged": true,
+    "source_database_accessed": false,
+    "source_database_changed": false,
+    "SQL_backup_or_cleanup": false
+  },
+  "acceptance": {
+    "UI-STITCH19A": true,
+    "UI-STITCH19B": false,
+    "master_ST018": false,
+    "master_pairs_completed": 0,
+    "master_pairs_total": 89,
+    "scope": "Light desktop implementation only; does not certify the full approved Light/Dark frame pair",
+    "whole_frame_pixel_100": false,
+    "full_unknown_document_reload_verified": false,
+    "production_20000_certified": false,
+    "dark_verified": false,
+    "mobile_scope": false,
+    "other_B_RW_Flutter_UI_CRM_gates_closed": false
+  },
+  "next": "ST-019 Sáng · ADM05 Hồ sơ & Form Khách hàng",
+  "artifact_sha256": {
+    ".runtime/st018-backend-validation.json": "22baa32395f5406f7e68b12b956095e6f1dbb46679899e04a6c7aa76b0959b35",
+    ".runtime/st018-frontend-freeze.json": "4fd4955741a69826bf6acc509aebf7430d7ab20781c6ac30207da553038403a7",
+    ".runtime/st018-frontend-check.json": "85ad80770dcaf070ccf97ab97851f4d52cdbf1101783a63d9444b2ddd75ede02",
+    ".runtime/st018-auth-state-check.json": "2b3714c4d65bbfe5e33ab7adbb1a14b84a073fb5f939fc45059ffc858d5783f6",
+    ".runtime/st018-build-evidence.json": "070bbbc5b3d37148a269d6b28ba151d9d0696c5739ae2664d780ef4566d9ccac",
+    ".runtime/st018-direct-check-status.json": "50290c88064953327a594a821e123658e3461028931d2863403cbb3b1b3e972d",
+    ".runtime/st018-latest-observed-desktop.json": "b9f6b1c65cee4896c4782910a4745eb1ef42b82ccf10a0bec2bb6c8e8c95cc76",
+    ".runtime/st018-native-ui-progress.json": "e080d2ffd23e17ac1d34aec68e90438a01b521e174d68bc2bdad01d5601be716",
+    ".runtime/st018-browser-final-proof.json": "26df0288bdb8ae4b302c775610f6c807b87836f63b5a8a90005ef9a5f220bd0e",
+    ".runtime/st018-browser-after-C-execution.json": "69132063ca1ddbe23b6112bfd3d78430ca7b37268c1674b1519732fa5f974a09"
+  }
+}
