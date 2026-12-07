@@ -1,0 +1,1042 @@
+{
+  "screen": "ST-014",
+  "scope": "Bản Sáng desktop: lịch sử chỉ đọc và trình bày/control nội trang; chưa nghiệm thu100% toàn frame/cặp Sáng-Tối",
+  "base_commit": "5650d0d873aa8a7166fd1b177b43f8f69d38af64",
+  "stitch": {
+    "project": "12100456644064816762",
+    "light_node": "node_5139677274564046650",
+    "dark_node": "node_12321186156197973502",
+    "html_sha256": "86d8fd76aaba06063b1cc89c1c66b91493038f775249823ddd2e0127205c8a56",
+    "reference_frame": [
+      1280,
+      1024
+    ],
+    "screenshot_available_from_mcp": false,
+    "rendered_original_html_visually_inspected": true
+  },
+  "backend": {
+    "result": "PASS",
+    "clean_checkout": true,
+    "source_env_copied": false,
+    "guard_actual_connections": {
+      "mysql": "marketcrm_test",
+      "mysql_report": "marketcrm_test"
+    },
+    "unique_passed_cases": 10,
+    "unique_passed_assertions": 313,
+    "focused_cases": 8,
+    "focused_assertions": 243,
+    "st006_regression_assertions": 49,
+    "native_workflow_assertions": 21,
+    "initial": {
+      "tests": 10,
+      "passed": 2,
+      "failed": 8,
+      "raw_assertions": 129
+    },
+    "fixture_retry": {
+      "tests": 8,
+      "passed": 8,
+      "failed": 0,
+      "assertions": 243
+    },
+    "fixture_retry_reason": "Test-only Clock/Carbon alignment for Eloquent created_at vs read cutoff; concurrent native payout runs in its own guarded child process instead of nesting ReadSnapshot. No app changes or weakened expectations.",
+    "seven_app_hashes_unchanged_across_trials": true,
+    "junit_sha256": [
+      "e74c276177a8a96d2a8bd7e2aa094fb5848008f8d2e109f44483452281b6372a",
+      "1c2a0bcfe4d5afac3f9325eab116ac5b7c9fb3c4f8280a7ab1f8d75ed6155be9"
+    ],
+    "phpstan_level": 7,
+    "phpstan_files": 7,
+    "phpstan_errors": 0,
+    "pint_app7_and_test2": "PASS",
+    "scoped_route_lines": 5,
+    "clean_routes_sha256": "8211301aebaf37912d0b65249ebadc208eced63f7fbfa39d5ee61b2c7ffc1d93",
+    "nine_php_main_clean_hashes_match": true
+  },
+  "frontend": {
+    "result": "PASS",
+    "clean_full_npm_check_and_build": true,
+    "scoped_helper_groups": 8,
+    "sfc_css_ts_get_only_checks": "PASS",
+    "page_asset": "assets/ReturnReview-DmS5pvuC.js",
+    "css": [
+      "assets/ReturnReview-DCKXDOFm.css"
+    ],
+    "manifest_sha256": "c7137ef122fe10b5fbe950ba6f4350c3e7ee46f3da9cfa99067239cbffc1a29e",
+    "four_frontend_main_clean_hashes_match": true,
+    "public_hot_preserved": true,
+    "final_text_patch": "Một câu empty-state trung tính cho thiếu dữ liệu hoặc quyền; exact-byte comparison xác minh chỉ câu đó đổi; final clean check/build và browser native đã kiểm lại."
+  },
+  "validated_source_sha256": {
+    "backend/app/Support/Crm/ReturnReviewAccess.php": "60f79b985a13d6d99f92b6c2286d83b8fcb9ebdda22ffd6db19eddb68bbf6cf5",
+    "backend/app/Support/Crm/ReturnReviewFilters.php": "f850f8374f03b64b7d373e88c72b6dece6bb3700b7bc251684bab9c5c68a4dd0",
+    "backend/app/Support/Crm/ReturnReviewReadModel.php": "2e7582bc883b2e48c315ddf94c54d1072b49d13830d7f6de72149231bded4980",
+    "backend/app/Support/Crm/ReturnReviewSourceProof.php": "16cfd81b7c62baad686606dfbe7d293a652aabe00ef38af3251b97daedcdff99",
+    "backend/app/Support/Crm/ReturnReviewCsv.php": "475a74dfd96e2635179a24f39c460f42088e351aa5388f5e851e788e61c1894b",
+    "backend/app/Http/Controllers/Web/ReturnReviewController.php": "644c2737aed6cf780ff51004544b6cfac2c735c2ef2538b91f90238bfd4ed77c",
+    "backend/app/Support/Crm/CustomerDebtReadModel.php": "6ce6104e0efdf9cd36c67c90b590d20af9240edf0ce7a7e78b9ddf2bd9cdffb8",
+    "backend/tests/Feature/Core/Web/ReturnReviewPageTest.php": "bb5850aef657f9b9f913fdb80032bd773032e528c755221ebe1c25e3fc7aed0c",
+    "backend/tests/Feature/Core/Office/CustomerDebtPageTest.php": "339efa40187f938f06344f87d588c477e0549f4b61134f334262fe01a97ff0d4",
+    "backend/resources/js/Pages/Crm/ReturnReview.vue": "8d88ef1b78112f1757cd82d856b2ecad0b8a09b5be7d0c8f977d95f3943c052a",
+    "backend/resources/js/crm/return-review.ts": "544b732773d7ad0f77eb96a6972813d531fd5c13bdcfad764eb263fcda5372c7",
+    "backend/resources/css/stitch-return-review.css": "f1cd81996d597d6c22c29f8ce003dedeb74ce6025fb367af1308eb40113ccdd9",
+    "backend/resources/js/Layouts/StitchLayout.vue": "d87d6b4f0c57f747247142fc632bfc010444d744bfba21a165265a9bbbb7cec1"
+  },
+  "validated_source_git_lf_sha256": {
+    "backend/app/Support/Crm/ReturnReviewAccess.php": "60f79b985a13d6d99f92b6c2286d83b8fcb9ebdda22ffd6db19eddb68bbf6cf5",
+    "backend/app/Support/Crm/ReturnReviewFilters.php": "f850f8374f03b64b7d373e88c72b6dece6bb3700b7bc251684bab9c5c68a4dd0",
+    "backend/app/Support/Crm/ReturnReviewReadModel.php": "2e7582bc883b2e48c315ddf94c54d1072b49d13830d7f6de72149231bded4980",
+    "backend/app/Support/Crm/ReturnReviewSourceProof.php": "16cfd81b7c62baad686606dfbe7d293a652aabe00ef38af3251b97daedcdff99",
+    "backend/app/Support/Crm/ReturnReviewCsv.php": "475a74dfd96e2635179a24f39c460f42088e351aa5388f5e851e788e61c1894b",
+    "backend/app/Http/Controllers/Web/ReturnReviewController.php": "644c2737aed6cf780ff51004544b6cfac2c735c2ef2538b91f90238bfd4ed77c",
+    "backend/app/Support/Crm/CustomerDebtReadModel.php": "6ce6104e0efdf9cd36c67c90b590d20af9240edf0ce7a7e78b9ddf2bd9cdffb8",
+    "backend/tests/Feature/Core/Web/ReturnReviewPageTest.php": "bb5850aef657f9b9f913fdb80032bd773032e528c755221ebe1c25e3fc7aed0c",
+    "backend/tests/Feature/Core/Office/CustomerDebtPageTest.php": "339efa40187f938f06344f87d588c477e0549f4b61134f334262fe01a97ff0d4",
+    "backend/resources/js/Pages/Crm/ReturnReview.vue": "2fcfa97821ac0b96d534c3a165d6bba855ce174806fd1204e3804c78d49885be",
+    "backend/resources/js/crm/return-review.ts": "544b732773d7ad0f77eb96a6972813d531fd5c13bdcfad764eb263fcda5372c7",
+    "backend/resources/css/stitch-return-review.css": "7d6539cb0dd0f4fbf40c372d1939fafb0ade568d33e6bb324d5a9b34de4711e1",
+    "backend/resources/js/Layouts/StitchLayout.vue": "d87d6b4f0c57f747247142fc632bfc010444d744bfba21a165265a9bbbb7cec1"
+  },
+  "source_hash_note": "Raw SHA xác minh main/clean từng byte; Git index chuẩn hóa CRLF sang LF theo cấu hình repository, dùng bộ Git-LF riêng khi đối chiếu staged commit.",
+  "geometry": {
+    "scope": "CSS rectangle comparison only; no whole-frame pixel, color, dark, native-data or workflow certification",
+    "prototype_get_only": true,
+    "native_business_proof_separate": true,
+    "measured_before_final_neutral_empty_state_sentence_patch": true,
+    "comparison": {
+      "coordinate_order": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "sign": "observed minus source",
+      "tolerance_css_px": 0.001,
+      "source_regions": 43,
+      "matched_within_tolerance": 38,
+      "outside_tolerance": 5,
+      "exact_numeric_zero_regions": 7,
+      "any_numeric_nonzero_regions": 36,
+      "max_absolute_region_delta_css_px": 46.22915698828132,
+      "source_expected_rect_precision": "Six fractional digits in source JSON; residuals below 0.001 include reference serialization rounding."
+    },
+    "outside_tolerance": [
+      {
+        "source_region": "detail-title",
+        "observed_region": "detail-title",
+        "selector": "[data-return-region=\"detail-title\"]",
+        "source_css_rect": [
+          710,
+          255.333344,
+          409.552094,
+          26
+        ],
+        "observed_css_rect": [
+          710,
+          255.33334350585935,
+          363.3229370117187,
+          26
+        ],
+        "delta_observed_minus_source": {
+          "x": 0,
+          "y": -4.941406643865776e-07,
+          "width": -46.22915698828132,
+          "height": 0
+        },
+        "max_absolute_delta_css_px": 46.22915698828132,
+        "within_0_001_css_px": false,
+        "exact_numeric_zero": false
+      },
+      {
+        "source_region": "detail-facts",
+        "observed_region": "detail-facts",
+        "selector": "[data-return-region=\"detail-facts\"]",
+        "source_css_rect": [
+          710,
+          285.333344,
+          409.552094,
+          18
+        ],
+        "observed_css_rect": [
+          710,
+          285.3333435058594,
+          363.3229370117187,
+          18
+        ],
+        "delta_observed_minus_source": {
+          "x": 0,
+          "y": -4.941406359648681e-07,
+          "width": -46.22915698828132,
+          "height": 0
+        },
+        "max_absolute_delta_css_px": 46.22915698828132,
+        "within_0_001_css_px": false,
+        "exact_numeric_zero": false
+      },
+      {
+        "source_region": "tab-void",
+        "observed_region": "tab-void",
+        "selector": "[data-return-region=\"tab-void\"]",
+        "source_css_rect": [
+          650.0625,
+          174,
+          176.447922,
+          40
+        ],
+        "observed_css_rect": [
+          650.0625,
+          174,
+          176.59375,
+          40
+        ],
+        "delta_observed_minus_source": {
+          "x": 0.0,
+          "y": 0,
+          "width": 0.14582799999999452,
+          "height": 0
+        },
+        "max_absolute_delta_css_px": 0.14582799999999452,
+        "within_0_001_css_px": false,
+        "exact_numeric_zero": false
+      },
+      {
+        "source_region": "list-title",
+        "observed_region": "list-title",
+        "selector": "[data-return-region=\"list-title\"]",
+        "source_css_rect": [
+          296.666687,
+          260.333344,
+          153.375,
+          26
+        ],
+        "observed_css_rect": [
+          296.66668701171875,
+          260.3333435058594,
+          153.3854217529297,
+          26
+        ],
+        "delta_observed_minus_source": {
+          "x": 1.1718725545506459e-08,
+          "y": -4.941406359648681e-07,
+          "width": 0.0104217529296875,
+          "height": 0
+        },
+        "max_absolute_delta_css_px": 0.0104217529296875,
+        "within_0_001_css_px": false,
+        "exact_numeric_zero": false
+      },
+      {
+        "source_region": "site",
+        "observed_region": "site",
+        "selector": "[data-return-region=\"site\"]",
+        "source_css_rect": [
+          569.333374,
+          255.333344,
+          91.333336,
+          36
+        ],
+        "observed_css_rect": [
+          569.34375,
+          255.33334350585935,
+          91.32292175292967,
+          36
+        ],
+        "delta_observed_minus_source": {
+          "x": 0.010375999999951091,
+          "y": -4.941406643865776e-07,
+          "width": -0.010414247070329452,
+          "height": 0
+        },
+        "max_absolute_delta_css_px": 0.010414247070329452,
+        "within_0_001_css_px": false,
+        "exact_numeric_zero": false
+      }
+    ],
+    "payout_columns": {
+      "matched_within_tolerance": 0,
+      "total": 4,
+      "max_absolute_width_delta_css_px": 13.197922247070323,
+      "columns": [
+        {
+          "column": 1,
+          "source_width_css_px": 74.104172,
+          "observed_width_css_px": 77.04167175292969,
+          "delta_observed_minus_source_css_px": 2.937499752929682,
+          "within_0_001_css_px": false
+        },
+        {
+          "column": 2,
+          "source_width_css_px": 124.552086,
+          "observed_width_css_px": 134.33334350585938,
+          "delta_observed_minus_source_css_px": 9.781257505859372,
+          "within_0_001_css_px": false
+        },
+        {
+          "column": 3,
+          "source_width_css_px": 250.989594,
+          "observed_width_css_px": 237.7916717529297,
+          "delta_observed_minus_source_css_px": -13.197922247070323,
+          "within_0_001_css_px": false
+        },
+        {
+          "column": 4,
+          "source_width_css_px": 78.354172,
+          "observed_width_css_px": 78.83333587646484,
+          "delta_observed_minus_source_css_px": 0.47916387646483827,
+          "within_0_001_css_px": false
+        }
+      ],
+      "interpretation": "Intrinsic auto-table columns depend on permitted payout text; source photo/deposit language is not native evidence."
+    },
+    "viewport": [
+      1280,
+      1024
+    ],
+    "fonts_loaded": {
+      "Plus Jakarta Sans 700": true,
+      "Be Vietnam Pro 400": true,
+      "Source Code Pro 700": true
+    },
+    "known_text_differences": [
+      "Không bịa ảnh biên nhận hoặc xác nhận tiền cọc khi native chưa có chứng cứ.",
+      "Prototype bỏ quantities để tránh phần giải thích prefix; width tiêu đề/facts ngắn hơn nguồn46.229157px; dữ liệu native giữ caption lũy kế tại hồ sơ.",
+      "Ba control/chữ có sai số dưới0.146px; số đo hình học không là pixel-diff toàn frame."
+    ],
+    "observed_regions": [
+      [
+        "main",
+        256,
+        64,
+        1024,
+        960
+      ],
+      [
+        "heading",
+        280,
+        88,
+        976,
+        70
+      ],
+      [
+        "heading-text",
+        280,
+        88,
+        765.90625,
+        70
+      ],
+      [
+        "title",
+        280,
+        88,
+        765.90625,
+        30
+      ],
+      [
+        "description",
+        280,
+        122,
+        765.90625,
+        36
+      ],
+      [
+        "cash-link",
+        1061.90625,
+        118,
+        194.09375,
+        40
+      ],
+      [
+        "tabs",
+        280,
+        174,
+        976,
+        48.66666793823242
+      ],
+      [
+        "tab-all",
+        280,
+        174,
+        160,
+        40
+      ],
+      [
+        "tab-legacy",
+        448,
+        174,
+        194.0625,
+        40
+      ],
+      [
+        "tab-void",
+        650.0625,
+        174,
+        176.59375,
+        40
+      ],
+      [
+        "columns",
+        280,
+        238.6666717529297,
+        976,
+        526.6666870117188
+      ],
+      [
+        "list-card",
+        280,
+        238.6666717529297,
+        397.3333435058594,
+        323.3333435058594
+      ],
+      [
+        "list-header",
+        296.66668701171875,
+        255.33334350585935,
+        364,
+        36
+      ],
+      [
+        "list-title",
+        296.66668701171875,
+        260.3333435058594,
+        153.3854217529297,
+        26
+      ],
+      [
+        "site",
+        569.34375,
+        255.33334350585935,
+        91.32292175292967,
+        36
+      ],
+      [
+        "records",
+        296.66668701171875,
+        303.3333435058594,
+        364,
+        242
+      ],
+      [
+        "record-1",
+        296.66668701171875,
+        303.3333435058594,
+        364,
+        69.33333587646484
+      ],
+      [
+        "record-2",
+        296.66668701171875,
+        380.6666870117187,
+        364,
+        69.33333587646484
+      ],
+      [
+        "record-3",
+        296.66668701171875,
+        458,
+        364,
+        87.33333587646484
+      ],
+      [
+        "detail-card",
+        693.3333740234375,
+        238.6666717529297,
+        562.6666870117188,
+        526.6666870117188
+      ],
+      [
+        "detail-header",
+        710,
+        255.33334350585935,
+        529.3333740234375,
+        60.66666793823242
+      ],
+      [
+        "detail-title",
+        710,
+        255.33334350585935,
+        363.3229370117187,
+        26
+      ],
+      [
+        "detail-facts",
+        710,
+        285.3333435058594,
+        363.3229370117187,
+        18
+      ],
+      [
+        "detail-status",
+        1156.65625,
+        255.33334350585935,
+        82.67708587646484,
+        22
+      ],
+      [
+        "metrics",
+        710,
+        328,
+        529.3333740234375,
+        132.6666717529297
+      ],
+      [
+        "metric-R",
+        710,
+        328,
+        126.33333587646484,
+        69.33333587646484
+      ],
+      [
+        "metric-D",
+        844.3333740234375,
+        328,
+        126.33333587646484,
+        69.33333587646484
+      ],
+      [
+        "metric-C",
+        978.6666870117188,
+        328,
+        126.33333587646484,
+        69.33333587646484
+      ],
+      [
+        "metric-debt-after",
+        1113,
+        328,
+        126.33333587646484,
+        69.33333587646484
+      ],
+      [
+        "metric-F",
+        710,
+        405.3333435058594,
+        126.33333587646484,
+        55.33333587646485
+      ],
+      [
+        "metric-paid",
+        844.3333740234375,
+        405.3333435058594,
+        126.33333587646484,
+        55.33333587646485
+      ],
+      [
+        "metric-remaining",
+        978.6666870117188,
+        405.3333435058594,
+        260.66668701171875,
+        55.33333587646485
+      ],
+      [
+        "payout-section",
+        710,
+        472.6666870117187,
+        529.3333740234375,
+        122
+      ],
+      [
+        "payout-title",
+        710,
+        472.6666870117187,
+        529.3333740234375,
+        20
+      ],
+      [
+        "payout-table",
+        710.6666870117188,
+        497.3333435058594,
+        528,
+        96.66667175292967
+      ],
+      [
+        "payout-head",
+        710.6666870117188,
+        497.3333435058594,
+        528,
+        44.33333587646485
+      ],
+      [
+        "payout-row-1",
+        710.6666870117188,
+        541.6666870117188,
+        528,
+        52.33333587646485
+      ],
+      [
+        "void-callout",
+        710,
+        606.6666870117188,
+        529.3333740234375,
+        85.33333587646484
+      ],
+      [
+        "void-title",
+        722.6666870117188,
+        619.3333740234375,
+        394.2708435058594,
+        20
+      ],
+      [
+        "void-caption",
+        722.6666870117188,
+        643.3333740234375,
+        394.2708435058594,
+        36
+      ],
+      [
+        "open-sale",
+        1128.9375,
+        631.3333740234375,
+        97.72917175292967,
+        36
+      ],
+      [
+        "detail-footer",
+        710,
+        704,
+        529.3333740234375,
+        44.66666793823242
+      ],
+      [
+        "footer-note",
+        710,
+        712.6666870117188,
+        393.75,
+        36
+      ],
+      [
+        "ledger-link",
+        1111.75,
+        722.6666870117188,
+        127.58333587646484,
+        16
+      ]
+    ]
+  },
+  "desktop_stress": {
+    "scope": "GET-only presentation; không ghi dữ liệu mock vào DB",
+    "viewports": [
+      1366,
+      1920,
+      2560
+    ],
+    "document_client_and_scroll_widths": [
+      [
+        1351,
+        1351
+      ],
+      [
+        1905,
+        1905
+      ],
+      [
+        2560,
+        2560
+      ]
+    ],
+    "main_widths_css_px": [
+      1094.666748046875,
+      1648.666748046875,
+      2304
+    ],
+    "list_widths_css_px": [
+      426.7708435058594,
+      657.6041870117188,
+      930.6666870117188
+    ],
+    "detail_widths_css_px": [
+      603.8958740234375,
+      927.0521240234376,
+      1309.3333740234375
+    ],
+    "site_control_widths_css_px": [
+      163.9166717529297,
+      230.39584350585935,
+      240
+    ],
+    "large_money": "999.999.999.999.999.999đ",
+    "all_seven_amount_ranges_single_line": true,
+    "metrics_scroll_width_css_px": 2035,
+    "only_local_overflow": true,
+    "long_names_and_codes_wrap": true,
+    "crm_mobile_work_or_qa": false
+  },
+  "native_browser": {
+    "database": "marketcrm_browser_test",
+    "full_actor_tabs": {
+      "all": 4,
+      "legacy": 1,
+      "void": 1
+    },
+    "pagination": "3 hồ sơ/trang; đã kiểm trang1/2 và2/2",
+    "debt_first": {
+      "R": "390000",
+      "D": "341000",
+      "C": "341000",
+      "F": "49000",
+      "debt_after": "0",
+      "paid": "20000",
+      "remaining": "29000",
+      "reserved": "10000",
+      "available": "19000"
+    },
+    "zero_cash_obligation_case": "F0 được chứng minh, paid0/remaining0; không cần nghĩa vụ giả",
+    "stock_only": "R2500 được chứng minh, D/C/F/paid/remaining để trống; không coi thiếu resolution là thiếu quyền hay bằng0",
+    "void": "SaleCorrection VOID native PENDING_REVIEW; khoản chưa duyệt không giảF0/paid0",
+    "all_original_return_and_void_lines_visible": true,
+    "original_sale_context_readonly": true,
+    "context_close_restores_trigger_focus": true,
+    "financial_audit_metadata_visible_without_sales": true,
+    "ledger_link_exact_site_and_customer_verified": true,
+    "three_reader_combinations_ui_and_domain_pass": true,
+    "reader_masks": {
+      "sales_only": "R/source/lines/original sale có; policy/finance/customer/cash không có; tabs3/0/0",
+      "payments_only": "R/C/F/paid/remaining có; D/customer/source/sale/qty/cash context và delivery reference không có; tabs3/0/1",
+      "payments_customers_no_sales_no_cash": "D341000/customer/recipient delivery reference có; source/sale/qty/cash context không có; tabs3/0/1"
+    },
+    "native_permissions": "customers.view kiểm recipient/delivery_reference; cash.view kiểm phiên quỹ/sự kiện tiền/ca/kỳ",
+    "search_and_escape_focus": "PASS",
+    "arrow_key_tab_navigation": "PASS",
+    "empty_groups_before_fixture": "PASS",
+    "read_500_and_export_409": "Một alert, xóa hàng/tiền cũ, khóaCSV, focusThử lại; retry native thành công, focusmain",
+    "reduced_motion_animation_and_transition": "0s",
+    "overrides_cleared": true,
+    "full_actor_restored": true,
+    "final_native_screen_visually_verified": true,
+    "final_neutral_empty_state_text_verified": true,
+    "crm_business_writers_exposed": false
+  },
+  "native_csv": {
+    "status": "PASS",
+    "sha256": "f30a479745f869d32fc5fc9469040a0f8feca2c85db05f1af470a7475c592882",
+    "bytes": 5184,
+    "columns": 33,
+    "data_rows": 12,
+    "metadata_rows": 5,
+    "typed_rows": {
+      "CASE": 4,
+      "LINE": 7,
+      "PAYOUT": 1
+    },
+    "export_started_on_list_page": 2,
+    "visible_cases_on_page": 1,
+    "all_filtered_cases_exported": true,
+    "all_lines_and_actual_payouts_exported": true,
+    "original_immutable_financial": {
+      "R": "390000",
+      "D": "341000",
+      "C": "341000",
+      "F": "49000",
+      "debt_after": "0",
+      "paid": "20000",
+      "remaining": "29000",
+      "status": "PARTIALLY_PAID"
+    },
+    "stock_only_unknown_financial_fields_blank": true,
+    "pending_intent_not_paid": true,
+    "utf8_bom": true,
+    "crlf": true,
+    "source_database_accessed": false
+  },
+  "native_fixture_preparation": {
+    "public_domain_actions_only": true,
+    "browser_sandbox_only": true,
+    "native_commands": 7,
+    "actual_payouts": 1,
+    "reserved_intents_not_paid": true,
+    "old_immutable_rows_preserved": true,
+    "before_ui_business_table_proof_count": 68,
+    "historical_manual_split_fixture_bridge_used": false,
+    "application_database_source_changed": false
+  },
+  "ui_readonly_proof": {
+    "result": "PASS",
+    "protected_tables": 66,
+    "all_table_counts_and_canonical_row_hashes_unchanged": true,
+    "baseline_sha256": "a1b5055fa123417399a845eade2d52933a27417596a5014aae155151b452fbb3",
+    "final_sha256": "3a3c0e9a5614a9482359a3f872e9138d6b86d8346d67e34b0c6243c7501d86d5",
+    "table_digests": {
+      "customers": {
+        "count": 3,
+        "sha256": "ac922a03e6ec0bf4ce84a79653d48e562ac016a95caf2c95210030eae2d4679f"
+      },
+      "customer_site_accounts": {
+        "count": 1,
+        "sha256": "badcdabf2be0d0e4239fcb914b565878130906453d924f9a47d71a3857929aa8"
+      },
+      "receivable_entries": {
+        "count": 5,
+        "sha256": "e3b2264d671ab6a0334917e236bcf0f658a2271613f0782ece4853204fdf4fbf"
+      },
+      "opening_receivables": {
+        "count": 1,
+        "sha256": "a53b80fc42063e98d24e808730def4f760695866fd7c8e3de65e886b402ebc70"
+      },
+      "receivable_adjustments": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "payment_receipts": {
+        "count": 6,
+        "sha256": "63951cbaeb083f60f551408b81e2e847cb7e526f4bfdf8a54b30bcd8bf099b32"
+      },
+      "sale_settlement_snapshots": {
+        "count": 6,
+        "sha256": "c13ccad1a84045f3731db0d9e7a22834b12fd8e70415567adc88f892c61607e5"
+      },
+      "settlement_corrections": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "return_financial_resolutions": {
+        "count": 3,
+        "sha256": "e20dad40dfdbf092f3744ad52a8dbdf73579ef075d78ffd336ffc8fba61b2443"
+      },
+      "refund_obligations": {
+        "count": 1,
+        "sha256": "ca61d1aefff7b96e2d5cea67584534c006d53d1c130f2edcdad94c445b07768c"
+      },
+      "receivable_cutover_batches": {
+        "count": 2,
+        "sha256": "2eb37bc65c7b73a0a356b62c97dc584fab97af7fac5f6c583227e2a9d722eed9"
+      },
+      "customer_financial_provenance": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "stock_events": {
+        "count": 34,
+        "sha256": "058162c322ed0b84cbe2da6060c82cfef1d1959a0f9e6daa2f30f991fb1b5949"
+      },
+      "stock_movements": {
+        "count": 73,
+        "sha256": "6b48c5687d60ae305dc9a533677f5e1d9458f9f3f735662c99be4b0c4df08c19"
+      },
+      "stock_balances": {
+        "count": 45,
+        "sha256": "5c6b677b05cce751c95a9cf18894f33e57f58fa34e0c62fa5391b38068da33e7"
+      },
+      "sales": {
+        "count": 7,
+        "sha256": "206383413323cc207910a17c5fd52b87e1418c5675cd5bd2be711aebc9f793c0"
+      },
+      "sale_items": {
+        "count": 13,
+        "sha256": "d1b1d1a1f2124e5f2baab4888550a37853e52fb80b2ca6c2246ca5f45078d492"
+      },
+      "sale_returns": {
+        "count": 3,
+        "sha256": "5bd3911470bd6e65efd9b6bc3ebe406b3db0f1ba8adb081a45439d758624692a"
+      },
+      "stock_counts": {
+        "count": 5,
+        "sha256": "cc1bdd0eabf6fa813c258995c69453ebde30a89b452ec76efd9af71df0a80e26"
+      },
+      "stock_count_lines": {
+        "count": 40,
+        "sha256": "a7f921bcf851ae385849dea62d912e1f4da6bd71b54d95a574cf2857af752d4d"
+      },
+      "shifts": {
+        "count": 11,
+        "sha256": "1d74bee5f719081b6dbbc549ab5768236a60471669eab094dbe813415526a2fd"
+      },
+      "shift_close_snapshots": {
+        "count": 3,
+        "sha256": "5d12a094a0b20cd1d15aa990eaee7ed19b6b8f5592b503d2256cabb6e7220129"
+      },
+      "cash_events": {
+        "count": 10,
+        "sha256": "329ff2c4766726569d4723bce0fbe43765a8c7303c7379d2c27c4b7024dc6ee9"
+      },
+      "goods_receipts": {
+        "count": 8,
+        "sha256": "6117f85b319e32d87f541441eb638e19b5cda2658c3ff81dd4bdbc9ec16ee1ab"
+      },
+      "goods_receipt_lines": {
+        "count": 9,
+        "sha256": "cba99bbdd7f59d74fa2f87963a73773facee1f728ee7719dae045a36b5e63694"
+      },
+      "request_results": {
+        "count": 135,
+        "sha256": "40c3f00f6c3fb8097c8415f2985a82e5993f291195cb6fa29cd10ac7f2f69bf4"
+      },
+      "audit_logs": {
+        "count": 274,
+        "sha256": "68fccb9b9a2763d6a80bd5d0d97475fda0d692af5dacfbfe9bf4ab3ae222cf9a"
+      },
+      "business_periods": {
+        "count": 7,
+        "sha256": "ab08ee2f756cc8dbf4d96424074cd85c05f0fd53d389b02683f9be04de12e0f1"
+      },
+      "business_period_sites": {
+        "count": 68,
+        "sha256": "3f9f79a83995a2d32c3391e5cf2f9bf664a3480ec30f8c8b00f38ec6d1f34eb6"
+      },
+      "cash_counts": {
+        "count": 1,
+        "sha256": "7e9138aa604862152eb80b6637d25e63276426bb067e39d211f78c21d95a11f9"
+      },
+      "cash_fund_movements": {
+        "count": 1,
+        "sha256": "16c4a6c6991f4f5cb4bf7e6af37d1af01c43796c8660b8b075d077b716e5bb8b"
+      },
+      "cash_sessions": {
+        "count": 2,
+        "sha256": "793ae7d7a02d1850bfd01cd65749d6b22d326722ade3ef1f54031c98dab46b29"
+      },
+      "refund_payouts": {
+        "count": 1,
+        "sha256": "5f15793e81b74d7f7253b4d69efd256099d5edef18b9c7b3aa3eed99959e759c"
+      },
+      "refund_payout_intents": {
+        "count": 2,
+        "sha256": "7a7fc40eaff6a9b82fff5eff97dfd4fc34d3ff5c28057acc768a3029ae398388"
+      },
+      "sale_return_lines": {
+        "count": 6,
+        "sha256": "bf02cb2e27612b9b71994350bb3faec89ddfd3f30977a47bb93357b5d592a615"
+      },
+      "receipt_components": {
+        "count": 6,
+        "sha256": "42c8e59b0f2e81f30baa95f05a18ff98790073f55abe559b945dd1c6d82b5a20"
+      },
+      "products": {
+        "count": 10,
+        "sha256": "9b8e328f46e0073c178b158eed6d90eb280bcf246e23681b23f6c8b79b2b9d89"
+      },
+      "sites": {
+        "count": 11,
+        "sha256": "91b60c6e23a2ddafa13675e0edc298f95a8da46bc744ccac523b76b33857bf41"
+      },
+      "stock_locations": {
+        "count": 9,
+        "sha256": "0086198d7d9fc58f7bfb56f3af2ba1f7f49448d557bd3beb2269797e263aeded"
+      },
+      "lots": {
+        "count": 35,
+        "sha256": "40ad2a2865339b2b1c569b259f981704277b78dec2476609e8f19e0c1e6bd478"
+      },
+      "opening_balances": {
+        "count": 8,
+        "sha256": "a1a7c3d1d768d5d6f030d5833cf96e163771854e894782feabc7bee847d8d2ce"
+      },
+      "opening_balance_lines": {
+        "count": 32,
+        "sha256": "39e56665c128b924b4b920f96dd8290d2d0aa8761654d37251c2f0d22a679af1"
+      },
+      "admin_stock_adjustments": {
+        "count": 3,
+        "sha256": "adb59d530c95fa565f334ba521f8f0036b68ad32c4c9718646f8d7072136a0a2"
+      },
+      "admin_stock_adjustment_lines": {
+        "count": 4,
+        "sha256": "7d8d97ed7dde40ddfc357c0395911924cb46e237a64d7cb287c071669a50b6b2"
+      },
+      "stock_condition_changes": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "stock_condition_change_lines": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "waste_documents": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "waste_document_lines": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "lot_cost_versions": {
+        "count": 14,
+        "sha256": "a352199a7211ce34a735c3b539d2c70acd20d114b37723b02437a399a341a12a"
+      },
+      "lot_sale_price_suggestions": {
+        "count": 4,
+        "sha256": "507c95d81cc302e9f747c4fd65fd88dbd5f1838613833df9ff1f52e33b0d509e"
+      },
+      "suppliers": {
+        "count": 2,
+        "sha256": "13251d793be069d6eaf5667ba8837ca379c0a19328e2798198efac251cc84601"
+      },
+      "purchase_plans": {
+        "count": 13,
+        "sha256": "84f77849dd0f45ce733def8d266ea3a478b2035e99e686c5d0e1a7fa28e0df1f"
+      },
+      "purchase_plan_lines": {
+        "count": 15,
+        "sha256": "42f8a764ed159be7099e653335a079dc2f18761ee5dd11cac46a772201d009f5"
+      },
+      "attachments": {
+        "count": 4,
+        "sha256": "a4e6e54c38e7ad8586b9f579e884191d2ff90a7cf108c812856969f1a30a7cef"
+      },
+      "site_payment_settings": {
+        "count": 2,
+        "sha256": "1cbad706c1d1cf6e9671b994d733dcea9e405074c880bd534a173277901520ec"
+      },
+      "cash_sources": {
+        "count": 2,
+        "sha256": "2d3da3647c7172fd8eb9853a3af885f84803b0222db5de33381ca6d133f42b10"
+      },
+      "cash_source_uses": {
+        "count": 2,
+        "sha256": "0fb5c5108cb8ec7beeaab879003a489ac28674e416d3523adf1e49290b4bcf5d"
+      },
+      "sale_groups": {
+        "count": 13,
+        "sha256": "087001b49c0f211e5478a3d62a5471f390ea9fa90fd3a2e1ef5c934b1164297b"
+      },
+      "notification_events": {
+        "count": 34,
+        "sha256": "b119553df4f06430de33decf96043dd54841a6090002e3eeec45736255f3e786"
+      },
+      "notification_inbox": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "notification_deliveries": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "notification_cursors": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "notification_preferences": {
+        "count": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "lot_valuation_requests": {
+        "count": 14,
+        "sha256": "82d941fb2a2528bc914d1afcbd6c8b8774b4820f544b440954daf0c7e7c2b5bd"
+      },
+      "lot_valuation_runs": {
+        "count": 12,
+        "sha256": "f92f642123e25493bb9f9e859680477d4c1a2feebe958ba429d91c8c464ff050"
+      },
+      "lot_valuation_rows": {
+        "count": 12,
+        "sha256": "080f153739967bd905e1658577bdb460db02387f782c0d304e8d1c3ede7c56a3"
+      }
+    }
+  },
+  "preserved_work": {
+    "unrelated_file_hashes": 35,
+    "unstaged_warehouse_route_lines": 3,
+    "unstaged_office_spa_test_lines": 38
+  },
+  "open_gates": [
+    "Bản Tối",
+    "Whole-frame pixel-diff100% và các sai số hình học/chữ đã ghi",
+    "ST-019 sổ cái đầy đủ/ST-024 toàn màn đơn bán",
+    "Chứng nhận guard20.000 ở quy mô production"
+  ],
+  "master_pairs_complete": 0,
+  "master_pairs_total": 89,
+  "source_database_accessed": false,
+  "source_database_changed": false,
+  "sql_backup_or_cleanup_performed": false
+}

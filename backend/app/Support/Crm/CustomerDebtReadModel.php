@@ -65,6 +65,15 @@ final readonly class CustomerDebtReadModel
             $total = (clone $query)->count();
             $last = max(1, (int) ceil($total / 3));
             $page = min($filters['page'], $last);
+            if ($filters['customer_id'] !== null) {
+                $target = (clone $query)->where('id', $filters['customer_id'])->first(['id', 'code']);
+                abort_if($target === null, 404);
+                // A link from a return must open this customer's profile, even
+                // when a different customer occupies the requested list page.
+                $preceding = (clone $query)->where(static fn (Builder $q): Builder => $q->where('code', '<', $target->code)
+                    ->orWhere(static fn (Builder $same): Builder => $same->where('code', $target->code)->where('id', '<', $target->id)))->count();
+                $page = intdiv($preceding, 3) + 1;
+            }
             $rows = (clone $query)->offset(($page - 1) * 3)->limit(3)->get($columns)->map($project)->all();
             $selected = $rows[0] ?? null;
             foreach ($rows as $row) {

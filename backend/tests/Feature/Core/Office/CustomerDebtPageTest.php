@@ -149,8 +149,9 @@ final class CustomerDebtPageTest extends CheckoutCommandTestCase
         $this->assertSame(['page' => 1, 'last_page' => 2, 'total' => 6, 'per_page' => 3], $all['customers']['pagination']);
         $this->assertSame(['CUS-01', 'CUS-02', 'CUS-03'], array_column($all['customers']['rows'], 'code'));
         $second = $this->data(['page' => 2, 'customer_id' => $this->customer->id]);
-        $this->assertSame(['CUS-04', 'CUS-05', 'CUS-06'], array_column($second['customers']['rows'], 'code'));
-        $this->assertSame($second['customers']['rows'][0]['id'], $second['selected_customer_id']);
+        $this->assertSame(1, $second['customers']['pagination']['page']);
+        $this->assertSame(['CUS-01', 'CUS-02', 'CUS-03'], array_column($second['customers']['rows'], 'code'));
+        $this->assertSame($this->customer->id, $second['selected_customer_id']);
         $this->assertSame($second['selected_customer_id'], $second['profile']['customer']['id']);
         $this->assertSame($all['source_fingerprint'], $second['source_fingerprint']);
         $selected = $this->data(['customer_id' => $all['customers']['rows'][1]['id']]);
@@ -177,7 +178,7 @@ final class CustomerDebtPageTest extends CheckoutCommandTestCase
         $this->getJson('/crm/customers/sites?per_page=21')->assertUnprocessable();
         $options = $this->getJson('/crm/customers/sites')->assertOk()->json('data');
         $this->assertSame([$this->site->id], array_column($options, 'id'));
-        $this->assertSame($all['customers']['rows'][0]['id'], $this->data(['customer_id' => (string) Str::uuid()])['selected_customer_id']);
+        $this->getJson('/crm/customers/data?customer_id='.(string) Str::uuid())->assertNotFound();
     }
 
     public function test_snapshot_keeps_native_collection_coherent_and_missing_or_unrelated_periods_mask_flows_without_erasing_debt(): void

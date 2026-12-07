@@ -1,5 +1,13 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## UI-STITCH15A — ST-014 Trả hàng & Cấn nợ Sáng — 07/12/2026
+
+ST-014 Sáng — Trả hàng & Cấn nợ: Vue riêng5/7/ba nhóm/3hồ sơ mỗi trang, bảy KPI và đủ dòng trả/hủy/đơn/phiếu chi; snapshot/proof bất biến/freshACL, quyền sales/payments/customer/cash độc lập, CSV33cột mọi kết quả và HMAC. Native R390.000/D341.000/C341.000/F49.000, paid20.000/rem29.000, reserved10.000 không thành đã chi; VOID pending/stock-only/F0 giữ đúng unknown/zero. Link ST-006 đúng khách/sạp tự tới trang có khách, ngữ cảnh đơn gốc chỉ đọc. Browser3reader/nhóm/phân trang/search/Escape/Arrow/CSV/trạng thái500-409/retryfocus/reduced0s đạt,66bảng không đổi sau UI.38/43vùng trong0,001CSSpx; hai width title/facts lệch46,229157 do prototype thiếu caption, ba vùng nhỏ dưới0,146 và payoutcols tối đa13,197923; không pixel100%. Desktop1366/1920/2560 fullwidth, tên/cột/control/số lớn co giãn và cuộn cục bộ hợp lý, không mobile CRM. PHPUnit10distinct/313 qua initial2PASS+8fixturefail rồi chỉ retry8PASS,7app giữ nguyên; PHPStan7app mức7/Pint/helper8/fullnpmcheck+build cuối đạt,13hash main/clean khớp, asset ReturnReview-DmS5pvuC.js.35WIP/3route/38Office test giữ nguyên; database nguồn không truy cập/không đổi, không backup SQL.
+
+Đã phân biệt tham chiếu giao tiền/định danh người nhận thuộc customers.view với liên kết phiên quỹ/sự kiện tiền/ca/kỳ thuộc cash.view theo đúng native. Bản cuối sửa một câu empty-state để không khẳng định thiếu quyền khi hồ sơ stock-only chưa có resolution; fullcheck/build và browser native đã kiểm lại.
+
+[Bằng chứng](evidence/ST-014-light-20261207.md)/[checks](evidence/ST-014-light-checks-20261207.json). UI-STITCH15A `[x]` theo scoped Sáng;15B/masterST-014 `[ ]`,0/89cặp. Bản Tối, whole-frame pixel-diff/các sai số ghi trong checks, ST-019/ST-024 và productionbound giữ mở. Không tự đóng B/RW/Flutter/UI-CRM. Tiếp theo ST-015 Sáng theo plan/backend; database nguồn không truy cập/không đổi, không SQL backup/dọn bản cũ.
+
 ## UI-STITCH14A — ST-013 Lịch sử điều chỉnh tồn Sáng — 07/12/2026
 
 Đã triển khai lịch sử theo [đặc tả Stitch](design/stitch-ST-013-light.md): hai thẻ6/6, sạp có tìm kiếm/loại, hai chứng từ mỗi trang và mọi dòng lô/sản phẩm, số trước–chênh–sau nguyên bản, lý do/căn cứ/người lập/thời điểm và quan hệ phiếu. stock.view theo phân công đủ đọc cả inactive/staff; source đối chiếu result/audit/event/movement gốc trong một ReadSnapshot, không so với balance hiện tại hoặc quyền hiện tại của creator. Lọc giảm/tăng theo bất kỳ dòng, giữ phiếu hỗn hợp net0; CSV mọi kết quả/mọi dòng26cột/BOM/CRLF/chống công thức/HMAC và fresh ACL.

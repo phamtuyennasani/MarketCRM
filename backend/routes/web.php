@@ -16,6 +16,7 @@ use App\Http\Controllers\Web\PlanDetailController;
 use App\Http\Controllers\Web\DirectReceiptCreateController;
 use App\Http\Controllers\Web\StockAdjustmentCreateController;
 use App\Http\Controllers\Web\StockAdjustmentHistoryController;
+use App\Http\Controllers\Web\ReturnReviewController;
 use App\Http\Controllers\Web\LotPricingFocusController;
 use App\Http\Controllers\Web\InventoryPageController;
 use App\Http\Controllers\Web\InventoryStockController;
@@ -60,6 +61,10 @@ Route::middleware(HandleInertiaRequests::class)->group(function (): void {
         Route::get('/crm/stock-adjustments/data', [StockAdjustmentHistoryController::class, 'data'])->name('crm.stock-adjustments.data');
         Route::get('/crm/stock-adjustments/sites', [StockAdjustmentHistoryController::class, 'sites'])->name('crm.stock-adjustments.sites');
         Route::get('/crm/stock-adjustments/export', [StockAdjustmentHistoryController::class, 'export'])->name('crm.stock-adjustments.export');
+        Route::get('/crm/returns', [ReturnReviewController::class, 'show'])->name('crm.returns');
+        Route::get('/crm/returns/data', [ReturnReviewController::class, 'data'])->name('crm.returns.data');
+        Route::get('/crm/returns/sites', [ReturnReviewController::class, 'sites'])->name('crm.returns.sites');
+        Route::get('/crm/returns/export', [ReturnReviewController::class, 'export'])->name('crm.returns.export');
         Route::get('/crm/goods-receipts/{receipt}', [PlanDetailController::class, 'receipt'])->whereUuid('receipt')->name('crm.goods-receipts.show');
         Route::get('/crm/goods-receipts/{receipt}/stitch-data', [PlanDetailController::class, 'receiptData'])->whereUuid('receipt')->name('crm.goods-receipts.stitch-data');
         Route::get('/crm/lot-costs', [LotPricingPageController::class, 'index'])->name('crm.lot-costs');

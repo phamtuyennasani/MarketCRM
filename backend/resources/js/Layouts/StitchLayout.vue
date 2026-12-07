@@ -89,7 +89,7 @@ function destination(item: NavItem) {
 function isDelivered(item: NavItem) { return delivered.has(item.key) || item.key === 'goods-receipts' && directReceiptHref.value !== null || item.key === 'stock-adjustments' && stockAdjustmentHref.value !== null; }
 const groups = computed(() => menu.map(group => ({ ...group, items: group.items.filter(item => permitted.value.has(item.key)) })).filter(group => group.items.length));
 // Other destinations remain explicit placeholders until their Stitch screen is delivered.
-const delivered = new Set(['dashboard', 'purchase-plans', 'lot-costs', 'business-periods', 'inventory', 'stock-movements', 'sites', 'users', 'roles', 'products', 'suppliers', 'customers', 'payment-receipts', 'reasons']);
+const delivered = new Set(['dashboard', 'purchase-plans', 'lot-costs', 'business-periods', 'inventory', 'stock-movements', 'returns', 'sites', 'users', 'roles', 'products', 'suppliers', 'customers', 'payment-receipts', 'reasons']);
 const initials = computed(() => {
     const name = props.shellVariant === 'compact' ? props.user.name.split(' · ')[0] ?? props.user.name : props.user.name;
     return name.trim().split(/\s+/).slice(-2).map(value => value[0]).join('').toUpperCase();
