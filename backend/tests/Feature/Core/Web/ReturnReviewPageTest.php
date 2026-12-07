@@ -226,7 +226,7 @@ final class ReturnReviewPageTest extends RefundsCommandTestCase
         $this->assertNull($manageOnly['customer_ledger_url']);
     }
 
-    public function test_filters_and_selection_are_server_driven_and_customer_ledger_links_locate_the_exact_later_page(): void
+    public function test_filters_and_selection_are_server_driven_and_customer_profile_links_preserve_exact_record_and_site_scope(): void
     {
         $fixture = $this->debtFirstFixture();
         foreach (['AA-01', 'AA-02', 'AA-03'] as $code) {
@@ -235,11 +235,15 @@ final class ReturnReviewPageTest extends RefundsCommandTestCase
         $this->actingAs($this->actor, 'web');
         $case = $this->detail($fixture['resolution']->id);
         $this->assertIsString($case['customer_ledger_url']);
+        $this->assertSame('/crm/customers/'.$this->customer->id, parse_url($case['customer_ledger_url'], PHP_URL_PATH));
         parse_str((string) parse_url($case['customer_ledger_url'], PHP_URL_QUERY), $params);
         $this->assertSame($this->site->id, $params['site_id']);
-        $this->assertSame($this->customer->id, $params['customer_id']);
         $this->get($case['customer_ledger_url'])->assertOk()->assertInertia(fn (AssertableInertia $page) => $page
-            ->component('Crm/CustomerDebt')->where('initialFilters.customer_id', $this->customer->id));
+            ->component('Crm/CustomerProfile')->where('initialFilters.customer_id', $this->customer->id)
+            ->where('initialFilters.site_id', $this->site->id));
+        $params['customer_id'] = $this->customer->id;
+        $this->getJson('/crm/customers/profile-data?'.http_build_query($params))->assertOk()
+            ->assertJsonPath('customer.id', $this->customer->id)->assertJsonPath('customer.type', 'WHOLESALE');
         $this->getJson('/crm/customers/data?'.http_build_query($params))->assertOk()->assertJsonPath('customers.pagination.page', 2)
             ->assertJsonPath('selected_customer_id', $this->customer->id)->assertJsonPath('profile.customer.id', $this->customer->id);
         $this->getJson('/crm/customers/data?'.http_build_query([...$params, 'search' => 'AA-01']))->assertNotFound();
@@ -253,6 +257,11 @@ final class ReturnReviewPageTest extends RefundsCommandTestCase
                 ->assertOk()->assertJsonCount(1, 'data')->assertJsonPath('data.0.id', $this->site->id);
         }
         $this->getJson('/crm/returns/sites?per_page=21')->assertUnprocessable();
+        $this->customer->forceFill(['type' => 'RETAIL'])->save();
+        $retail = $this->detail($fixture['resolution']->id);
+        $this->assertSame($case['customer_ledger_url'], $retail['customer_ledger_url']);
+        $this->getJson('/crm/customers/profile-data?'.http_build_query($params))->assertOk()
+            ->assertJsonPath('customer.id', $this->customer->id)->assertJsonPath('customer.type', 'RETAIL');
     }
 
     public function test_current_payout_uses_one_snapshot_and_all_section_grants_are_rechecked_on_primary_before_response(): void

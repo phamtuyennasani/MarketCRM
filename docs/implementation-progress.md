@@ -1,5 +1,17 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## UI-STITCH20A — ST-019 ADM05 Hồ sơ & Form Khách hàng Sáng — 07/12/2026
+
+Chốt scoped Light desktop implementation theo [nguồn51vùng](evidence/ST-019-source-20261207.json): shell240/72, hai panel/7field, Inter/Source Code Pro đúng token, font nguyên byte/OFL. NativeglobalNULL metadata create/update không tự mở account/ledger; customers.manage hoặc assignedcustomers.view xem metadata, tài chính đòi customers.view+payments.view từng sạp. READY0/unknown/NO_PERMISSION/knownsubtotal không trộn; một snapshot/proof/finalACL, ledger20dòng. ST006 Add/profile và ST014 links đã nối code/tests tới đúng ST019 UUID+site, kể cả RETAIL; không claim click live riêng CTA ST006.
+
+Native UI2commit: duplicatefalse409 rồi explicittrue/create lost200→GET originalACK8/v1; update Requestabort→GET404→matchingprepare/cùngkey+bytebody→v2 RETAILinactive/phone-addressNULL. Native409 giữ7draft/Hủyfresh. Proof75protectedprojection thêm1customer/2claim/4audit và đổi fixtureA; oldother/userbusiness/remembertokens giữ nguyên, auth-only exclusions không bị gọi là mọi rawfield bất biến. Requiredtoast/focus/rồi vắng đã thấy nhưng chưa đo chính xác5s; readonlyDTO/synthetic403 là mô phỏng, không nativeDBrevocation.
+
+Final1280 geometry48/51trong0,001CSSpx; form478,666687/warning133,333344 và9ô bảng khớp. Confirmwidth−21,875px do nhãn update; debt-title/total khoảng20,052124px do “Đã xác minh” khi sạp unknown. Wide1366/1920/2560 longGET/CDP code40/name200/phone32/address500/notes5000 không tràn document/table, input40px nằm trong field, codecap320/phone-type-statuscap260/nút dài2-2-1hàng. Dirtynav/EnterCancel/CtrlK/Escape/collapse/reducednone-0s đạt. Bàn giao nativeA-v2 sạch journal/override/media/viewport; ảnh full1920CDPclip xuất inline, không claim filePNG local.
+
+Backendinitial14/496/351802ms (mới8/392+Catalog2/11+Provenance2/19+ReturnReview2/74),guard10App/bothactualtestDB/Stan7/Pint9 PASS. Sửa đúng1nhãn lỗi sau lượt đầu, giữ artifacts và scopedlint/Pint1, không rerun nghiệp vụ vì chữ. Helper12/66+actualSFC12/215/strictTS-SFC-CSS/fulltypecheck18092ms/Vite2313ms PASS; assets `CustomerProfile-B20cxCJS.js`/`CustomerProfile-BFdVfhmC.css`. [Bằng chứng](evidence/ST-019-light-20261207.md)/[checks](evidence/ST-019-light-checks-20261207.json).
+
+**20A[x] scopedLight;20B/masterST-019[ ],0/89cặp.** Tối, whole-frame/pixel-diff/3residual, fullUNKNOWNdocumentreload và production20.000 còn mở. Tab.reload bị beforeunload dismiss tạo0Document, không suy từ actualSFC. Không mở mobile hoặc đóng B/RW/UI-CRM/Flutter. Tiếp **ST-020 Sáng — ADM06 Chi tiết & Form Sản phẩm**.35WIP/3Warehouse routes/38OfficeSpa giữ ngoài phạm vi; sourceDBkhôngtruycập/khôngđổi/noSQLbackup.
+
 ## UI-STITCH19A — ST-018 ADM04 Nhà cung cấp Sáng — 07/12/2026
 
 Chốt **scoped Light desktop implementation**, không nghiệm thu toàn cặp100%. Theo [nguồn](design/stitch-ST-018-light.md) `node_10934556135964033396`/[40 vùng](evidence/ST-018-source-20261207.json): shell240/56, danh sách3cột/form7field/Lưu-Hủy trực tiếp, không Review/KPI/CSV/công nợ hoặc thanh toán NCC. Native suppliers.manage kể cả0phân công/assignedread suppliers.view; search literal code/name/contact/phone/page20/chọn UUID độc lập. Readonly prepare/nativehash/GET recovery originalACK8-entry11, journal actor/body/key bất biến; không đổi Office writer/schema/quy tắc phone thành của khách hàng.
@@ -165,6 +177,8 @@ ST-014, toàn trang ST-027/QA17, modal độc lập và bản Tối còn chờ; 
 QA 23 vùng 1280×1024 sau khi đủ ba font:22 vùng khớp trong 1e-6 px, bảng phải rộng lệch 0,010437 px; ba cột trái khớp, sáu cột phải lệch tối đa khoảng 0,021 px. Có cuộn ngang/phím thay clipping nguồn. Native3 khách/1 account READY: sạp A01 có nợ đầu 300k + mua 546k − thu khi mua 390k − thu nợ 100k − cấn/điều chỉnh 356k = 0; các account khác unknown, tổng không cộng thiếu. Hai CSV3 dòng/7 cột phân biệt0/null và reader che tài chính. Mobile390, chọn khách/focus, rỗng/500/retry/409, menu/Escape và reduced motion đạt; 29 bảng giữ nguyên. Backend 6 ca/214 assertion qua hai lượt (giữ log lỗi fixture đầu và ca lookup được bổ sung), formatter 26 ca, static và frontend build/typecheck biệt lập đạt; xem [bằng chứng/giới hạn](evidence/ST-006-light-20261207.md).
 
 Chưa chứng nhận Sáng 100%: hai màu trạng thái của mẫu còn chờ ngữ nghĩa phù hợp; backend chưa có hạn mức/risk policy nên không tự đặt ngưỡng, limit/tỷ lệ/cảnh báo native vẫn null. ST-019 và bản Tối còn chờ. Tổng 0/89 cặp, các gate UI-CRM/Flutter giữ mở; tiếp theo ST-007 Sáng sau mốc này. Database ứng dụng nguồn không truy cập/không đổi, không backup/dọn SQL; giữ WIP khác ngoài commit.
+
+Đính chính phụ thuộc mốc ST-006 ở trên: ST-019 nay đã có scoped20A và liên kết theo code/tests; các số QA/màu trạng thái/hạn mức/bản Tối của ST-006 giữ nguyên lịch sử và gate. Xem [mốc mới](evidence/ST-019-light-20261207.md).
 
 ## UI-STITCH06A — ST-005 Quản lý sản phẩm Sáng — 07/12/2026
 

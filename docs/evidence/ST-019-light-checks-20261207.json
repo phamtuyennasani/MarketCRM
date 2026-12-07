@@ -1,0 +1,645 @@
+{
+  "status": "PASS_SCOPED_LIGHT_IMPLEMENTATION_WHOLE_FRAME_AND_FULL_UNKNOWN_RELOAD_OPEN",
+  "milestone": "ST-019 light / CustomerProfile",
+  "recorded_at": "2026-12-07T12:16:43.636923+00:00",
+  "base_commit": "2767da3c1dfab132314a9b30d84e0a5ab92c52b5",
+  "source": {
+    "project": "12100456644064816762",
+    "light": "node_5727774692371034589",
+    "dark_reference_only": "node_6756915766742529071",
+    "html_bytes": 39166,
+    "html_sha256": "a123e773de08c47e565edf8c5f9f4d628488adf9589ad1b94bc8bc1ab14debf5",
+    "viewport": [
+      1280,
+      1024
+    ],
+    "region_count": 51,
+    "source_fonts_loaded": true,
+    "source_font_families": {
+      "Inter": [
+        400,
+        500,
+        600,
+        700
+      ],
+      "Source Code Pro": [
+        500,
+        600,
+        700
+      ],
+      "Material Symbols Outlined": "100 700 variable"
+    },
+    "source_screenshot_visually_inspected": true,
+    "source_json_sha256": "830d220a0d3ff46a1d2d3d3b1ea4d80c6d100b9316b5759ee3a994281077c106"
+  },
+  "backend": {
+    "status": "PASS",
+    "unique_cases": 14,
+    "unique_assertions": 496,
+    "duration_ms": 351802,
+    "initial_attempt_passed": true,
+    "groups": {
+      "CustomerProfilePageTest": {
+        "cases": 8,
+        "assertions": 392
+      },
+      "CatalogActionTest": {
+        "cases": 2,
+        "assertions": 11
+      },
+      "CustomerFinancialProvenanceTest": {
+        "cases": 2,
+        "assertions": 19
+      },
+      "ReturnReviewPageTest": {
+        "cases": 2,
+        "assertions": 74
+      }
+    },
+    "App_autoload_classes_before_database": 10,
+    "actual_databases": {
+      "mysql": "marketcrm_test",
+      "mysql_report": "marketcrm_test"
+    },
+    "pint_files": 9,
+    "phpstan_app_files": 7,
+    "phpstan_level": 7,
+    "source_hashes_unchanged_during_run": true,
+    "after_initial_copy_correction": {
+      "only_file": "backend/app/Support/Crm/CustomerProfileSaveIntent.php",
+      "old_sha256": "9a1580ed791fa016749b88b7cc623dc0a8a035ab83afd0720cae7b023845e2e7",
+      "new_sha256": "95748d6b2c2b518fbabdc287578e32b5c7e25b12095e81b4d9e688b66be63aea",
+      "occurrences": 1,
+      "php_lint_file1": "PASS",
+      "pint_test_file1": "PASS",
+      "business_tests_rerun": false
+    },
+    "lease_final_status": "RELEASED",
+    "lease_final_artifact": ".runtime/st019-test-lease-final.json",
+    "lease_final_sha256": "227306100fdc3c106c3b59f1ea2c88026fe50e1b7eca3a5a3042df14293e8edd",
+    "initial_lease_snapshot_note": "The initial validation JSON preserves ACTIVE at capture time; the separate final artifact proves RELEASED.",
+    "validated_revision_note": "Initial9PHP frozen revision; one later error-label-only change has scoped lint/Pint1 and no repeated business tests."
+  },
+  "frontend": {
+    "helper_groups": 12,
+    "helper_assertions": 66,
+    "actual_SFC_groups": 12,
+    "actual_SFC_assertions": 215,
+    "strict_TS_and_SFC_CSS_static_scope": "strict two helpers + actual three SFC script/template compile + scoped CSS parse",
+    "recorded_build_status": "PASS",
+    "recorded_build_mode": "Final Vite build; full vue-tsc from generation4 reused with unchanged script behavior and verified CSS/template-literal-only deltas",
+    "stages": [
+      {
+        "stage": "typecheck",
+        "exit_code": 0,
+        "duration_ms": 18092
+      },
+      {
+        "stage": "build",
+        "exit_code": 0,
+        "duration_ms": 2313
+      }
+    ],
+    "recorded_assets": {
+      "js": "assets/CustomerProfile-B20cxCJS.js",
+      "css": [
+        "assets/CustomerProfile-BFdVfhmC.css"
+      ]
+    },
+    "recorded_asset_manifest_sha256": "b8cda43fdce232b624545ec2f6b48c004dc8d16383d2bd6c9e76099b3d30a871",
+    "recorded_build_scope_sha256": "16b4167b8e90c8af4e748709e934e9f1a3019e0fcd42bced44877f67f7071b0c",
+    "matches_current_source_scope": true,
+    "final_generation6_or_later_repin_required": false
+  },
+  "geometry": {
+    "status": "PASS_SCOPED_GEOMETRY_SEMANTIC_RESIDUALS_RETAINED",
+    "source_regions": 51,
+    "observed_regions": 51,
+    "tolerance_CSS_px": 0.001,
+    "matching_regions": 48,
+    "exact_regions_at_recorded_tolerance": 48,
+    "differences": {
+      "confirm": {
+        "source": [
+          505.052094,
+          595.333374,
+          215.885422,
+          36
+        ],
+        "app": [
+          505.052094,
+          595.333374,
+          194.010422,
+          36
+        ],
+        "max_delta": 21.875
+      },
+      "debt-title": {
+        "source": [
+          784.666687,
+          198.666672,
+          299.9375,
+          40
+        ],
+        "app": [
+          784.666687,
+          198.666672,
+          279.885437,
+          40
+        ],
+        "max_delta": 20.052062999999976
+      },
+      "total": {
+        "source": [
+          1084.604248,
+          198.666672,
+          154.729172,
+          40
+        ],
+        "app": [
+          1064.552124,
+          198.666672,
+          174.78125,
+          40
+        ],
+        "max_delta": 20.05212400000005
+      }
+    },
+    "maximum_delta_CSS_px": 21.875,
+    "semantic_residuals": [
+      "confirm uses update label 'Xác nhận khác người để lưu' instead of create label",
+      "total uses 'Đã xác minh' because one site is unknown; debt-title flex width changes accordingly"
+    ],
+    "source_presentation_not_native_financial_evidence": true,
+    "form_height": 478.666687,
+    "warning_height": 133.333344,
+    "nine_table_cell_regions_match": true,
+    "fonts_loaded": true,
+    "observed_styles": {
+      "title": {
+        "font": "Inter, sans-serif",
+        "size": "24px",
+        "line": "30px",
+        "weight": "700",
+        "color": "rgb(22, 29, 24)"
+      },
+      "input": {
+        "font": "Inter, sans-serif",
+        "size": "13px",
+        "line": "18px",
+        "padding": "8px",
+        "radius": "12px",
+        "border": "rgb(191, 203, 194)"
+      },
+      "mono": {
+        "font": "\"Source Code Pro\", monospace",
+        "size": "12px",
+        "weight": "500",
+        "line": "16px"
+      },
+      "confirm": {
+        "size": "11px",
+        "line": "14px",
+        "weight": "600",
+        "padding": "4px 12px",
+        "radius": "12px",
+        "bg": "rgb(15, 81, 50)"
+      },
+      "debt": {
+        "radius": "16px",
+        "padding": "16px",
+        "bg": "rgb(255, 255, 255)"
+      }
+    },
+    "screenshot_visually_inspected": true,
+    "whole_frame_pixel_diff_done": false,
+    "source_json_sha256": "830d220a0d3ff46a1d2d3d3b1ea4d80c6d100b9316b5759ee3a994281077c106",
+    "app_observed_sha256": "b0be3ed440e667d4b6f4eda272a176b72d2a2a040896b650c3bcd4d716b2f145",
+    "comparison_sha256": "712551fd2fdbf8e8c843ba13c24a6a939a30dadc99df474ba164c128afbe020c"
+  },
+  "desktop_longdata": {
+    "status": "PASS_SCOPED_PRESENTATION_ONLY",
+    "desktop_full_width": true,
+    "CRM_mobile_in_scope": false,
+    "viewports": [
+      {
+        "width": 1366,
+        "doc_width": 1366,
+        "main_width": 1126,
+        "grid_width": 1078,
+        "form_width": 531,
+        "fields": {
+          "code": 199.0625,
+          "name": 286.604187,
+          "phone": 199.0625,
+          "type": 260,
+          "address": 311.489594,
+          "status": 174.177094,
+          "notes": 497.666687
+        },
+        "all_input_heights": 40,
+        "inputs_within_fields": true,
+        "table_client": 498,
+        "table_scroll": 498,
+        "warning_client": 496,
+        "warning_scroll": 496,
+        "long_buttons_inside": true,
+        "long_button_heights": [
+          37.333336,
+          36
+        ],
+        "long_buttons_rows": 2
+      },
+      {
+        "width": 1920,
+        "doc_width": 1920,
+        "main_width": 1680,
+        "grid_width": 1632,
+        "form_width": 808,
+        "fields": {
+          "code": 309.864594,
+          "name": 452.802094,
+          "phone": 260,
+          "type": 260,
+          "address": 502.666687,
+          "status": 260,
+          "notes": 774.666687
+        },
+        "all_input_heights": 40,
+        "inputs_within_fields": true,
+        "table_client": 775,
+        "table_scroll": 775,
+        "warning_client": 773,
+        "warning_scroll": 773,
+        "long_buttons_inside": true,
+        "long_button_heights": [
+          36,
+          36
+        ],
+        "long_buttons_rows": 2
+      },
+      {
+        "width": 2560,
+        "doc_width": 2560,
+        "main_width": 2320,
+        "grid_width": 2272,
+        "form_width": 1128,
+        "fields": {
+          "code": 320,
+          "name": 762.666687,
+          "phone": 260,
+          "type": 260,
+          "address": 822.666687,
+          "status": 260,
+          "notes": 1094.666748
+        },
+        "all_input_heights": 40,
+        "inputs_within_fields": true,
+        "table_client": 1095,
+        "table_scroll": 1095,
+        "warning_client": 1093,
+        "warning_scroll": 1093,
+        "long_buttons_inside": true,
+        "long_button_heights": [
+          36,
+          36
+        ],
+        "long_buttons_rows": 1
+      }
+    ],
+    "field_length_observed_CDP": {
+      "code": 40,
+      "name": 200,
+      "phone": 32,
+      "address": 500,
+      "notes": 5000
+    },
+    "code_cap_px": 320,
+    "phone_type_status_cap_px": 260,
+    "long_button_wrap_rows": [
+      2,
+      2,
+      1
+    ],
+    "no_document_horizontal_overflow": true,
+    "all_inputs_contained": true,
+    "no_table_horizontal_overflow": true,
+    "reduced_motion": {
+      "main_animation": "none",
+      "button_transition": "0s",
+      "header_transition": "0s",
+      "media_reset": true
+    },
+    "financial_demo_writes": 0
+  },
+  "browser_native": {
+    "status": "PASS_RECORDED_NATIVE_CASES_FULL_DOCUMENT_UNKNOWN_RELOAD_OPEN",
+    "native_completed_writes": 2,
+    "flows": {
+      "initial_duplicate_409_count": 2,
+      "choose_existing_exact_uuid": true,
+      "confirm_creates_new_key_and_true_flag": true,
+      "create_native_200_then_response_failed": true,
+      "create_get_recovery_status": 200,
+      "create_recovery_flag": "1",
+      "create_version": 1,
+      "update_request_aborted_before_backend": true,
+      "update_get_missing_status": 404,
+      "update_recovery_flag": "0",
+      "manual_retry_same_key": true,
+      "manual_retry_byte_identical_body": true,
+      "update_native_status": 200,
+      "update_version": 2,
+      "update_type": "RETAIL",
+      "update_active": false,
+      "update_phone": null,
+      "update_address": null,
+      "native_stale_status": 409,
+      "stale_version_sent": 1,
+      "stale_preserved_all_seven_fields": true,
+      "stale_save_disabled": true,
+      "cancel_loaded_fresh_v2": true
+    },
+    "verified_original_ACK8_and_observed_body": [
+      {
+        "mode": "create",
+        "status": "ACTIVE",
+        "version": 1,
+        "site_id": null,
+        "original_http_ack_field_count": 8,
+        "original_entry_field_count": 11,
+        "input_hash_verified": true,
+        "original_ack_matches_owned_native_claim": true,
+        "matches_observed_full_native_body": true,
+        "captured_original_ack_matches_typed_native_ack8": true,
+        "captured_raw_json_matches_frozen_body": true
+      },
+      {
+        "mode": "update",
+        "status": "INACTIVE",
+        "version": 2,
+        "site_id": null,
+        "original_http_ack_field_count": 8,
+        "original_entry_field_count": 11,
+        "input_hash_verified": true,
+        "original_ack_matches_owned_native_claim": true,
+        "matches_observed_full_native_body": true,
+        "captured_original_ack_matches_typed_native_ack8": true,
+        "captured_raw_json_matches_frozen_body": true
+      }
+    ],
+    "synthetic_only": {
+      "readonly_DTO_disables_all_fields_and_removes_create_save": true,
+      "database_grants_revoked": false,
+      "403_masks_profile_debt_and_inputs": true,
+      "403_retry_keyboard_Enter_native_restores": true,
+      "geometry_source_presentation_ledger": true,
+      "presentation_409_requests_stopped_before_backend": 3,
+      "financial_demo_writes": 0
+    },
+    "interaction": {
+      "required_toast_focus_code": true,
+      "required_toast_absent_on_later_observation": true,
+      "toast_exact_5s_measured": false,
+      "dirty_sidebar_navigation_prevented": true,
+      "cancel_Enter_restores_baseline": true,
+      "Ctrl_K_search_filtered_customers": true,
+      "Escape_returns_focus_search": true,
+      "sidebar_collapse_main_1280_no_overflow": true,
+      "editing_draft_clears_duplicate": true
+    },
+    "unknown_document_reload": {
+      "attempted": "tab.reload",
+      "document_requests": 0,
+      "outcome": "beforeunload automatically dismissed; live full document reload proof remains open"
+    },
+    "native_database_permission_revocation_tested_in_browser": false,
+    "required_toast_exact_5s_measured": false,
+    "cleanup": {
+      "native_data_reloaded": true,
+      "type": "RETAIL",
+      "active": false,
+      "journal": null,
+      "duplicate": false,
+      "recovery": false,
+      "save_footer": false,
+      "fonts": "loaded",
+      "assets": [
+        "CustomerProfile-B20cxCJS.js",
+        "CustomerProfile-BFdVfhmC.css"
+      ],
+      "fetch_patterns_cleared": true,
+      "viewport_reset": true,
+      "deliverable_marked": true,
+      "full_1920_screenshot_CDP_clip_emitted_inline": true
+    },
+    "screenshot": {
+      "method": "Full1920 Page.captureScreenshot CDP clip emitted inline and inspected",
+      "local_image_file": null
+    }
+  },
+  "database_comparison": {
+    "status": "PASS",
+    "protected_tables": 75,
+    "actual_databases": {
+      "mysql": "marketcrm_browser_test",
+      "mysql_report": "marketcrm_browser_test"
+    },
+    "completed_ui_writes": 2,
+    "verified_appended_counts": {
+      "audit_logs": 4,
+      "customers": 1,
+      "request_results": 2
+    },
+    "expected_existing_customer_update": "Fixture A only: native version2 RETAIL inactive; nullable phone/address cleared",
+    "all_other_old_protected_projections_unchanged": true,
+    "all_users_business_projections_unchanged": true,
+    "users_remember_tokens_unchanged": true,
+    "users_auth_only_fields_excluded": [
+      "remember_token",
+      "updated_at"
+    ],
+    "auth_observed_counts": {
+      "before": {
+        "sessions": 2,
+        "auth_devices": 0,
+        "personal_access_tokens": 0
+      },
+      "after": {
+        "sessions": 2,
+        "auth_devices": 0,
+        "personal_access_tokens": 0
+      }
+    },
+    "auth_rows_fully_fingerprinted": false,
+    "all75_raw_fields_unchanged_claimed": false,
+    "fixture_preparation_before_baseline_separate_from_ui_writes": true,
+    "native_global_UI_create_financial_auto_initialization": false,
+    "business_mutations_by_after_helper": false,
+    "before_sha256": "1fe3d4c9726196a1591e4c51738c828351f53433f706c680a2a32b7153a433d4",
+    "after_sha256": "4cf72c7fa83a655d4b0da3579bc9d9b0a23babe031d78ec04657224580057e15",
+    "final_proof_sha256": "d3c4744a336d90f367ca4cc697186784f619836f262400d44f500a527f3abdb1",
+    "captured_native_body_and_ACK_comparisons_verified": true,
+    "source_database_accessed": false,
+    "source_database_changed": false,
+    "SQL_backup_needed": false
+  },
+  "contracts": {
+    "writer_operation": "catalog.customers.save",
+    "writer_site_id": null,
+    "native_fields": [
+      "code",
+      "name",
+      "phone",
+      "address",
+      "notes",
+      "type",
+      "is_active"
+    ],
+    "explicit_boolean_consent_field": "confirm_duplicate_phone",
+    "create_body_fields": 8,
+    "update_body_fields": 9,
+    "readonly_prepare": "POST /crm/customers/save-intent",
+    "readonly_recovery": "GET /crm/customers/save-result; explicit confirm_duplicate_phone=0|1",
+    "recovery_ACK_fields": 8,
+    "original_entry_fields": 11,
+    "evidence": "Owned original claim/hash plus exact saved/completed redacted audits and inclusive Clock order; original full entry is never replaced by current metadata.",
+    "financial_initialization_from_UI": false,
+    "metadata_admission": "global customers.manage OR customers.view at any assigned site, including inactive history",
+    "debt_admission": "customers.view AND payments.view independently at each assigned site",
+    "unknown_is_zero": false,
+    "known_subtotal_is_complete_total": false,
+    "ledger_page_size": 20,
+    "source_limit": 20000,
+    "native_validation_notes": {
+      "type": [
+        "WHOLESALE",
+        "RETAIL"
+      ],
+      "phone_max_characters": 32,
+      "phone_ten_digit_rule": false,
+      "update_version_range": [
+        1,
+        4294967295
+      ]
+    }
+  },
+  "scope_snapshot_status": "FINAL_SOURCE26_AND_RECORDED_BUILD_PINS_MATCH",
+  "scope_freeze_sha256": "16b4167b8e90c8af4e748709e934e9f1a3019e0fcd42bced44877f67f7071b0c",
+  "source_sha256_raw": {
+    "backend/app/Support/Crm/CustomerProfileAccess.php": "a6d4ba9ecf221478b762da5411b46215dc0c240ec67a422b5aee1fa3b663a58c",
+    "backend/app/Support/Crm/CustomerProfileFilters.php": "573be34a09140b650f1508fb0cf17e93f4437e617de04620deb58d11f94dd740",
+    "backend/app/Support/Crm/CustomerProfileReadModel.php": "c0c911ae466769fc178cd3bb325e0c6cabe1d2c2325dca55fd63331b513ba5aa",
+    "backend/app/Support/Crm/CustomerProfileSaveIntent.php": "95748d6b2c2b518fbabdc287578e32b5c7e25b12095e81b4d9e688b66be63aea",
+    "backend/app/Support/Crm/CustomerProfileSaveResultLookup.php": "36b4d9c037f1f4e806298ee2b77bb3918f2dddd8746b992ebce60021f49eca9a",
+    "backend/app/Http/Controllers/Web/CustomerProfileController.php": "0af6545c8542b534c436ab37f9f88f758057091b21693896a91bd714c24ecd82",
+    "backend/app/Http/Controllers/Web/ReturnReviewController.php": "6104e76bb3430764bf2436323bacc1b9f7931d55e3ee5ee22a69e4490111a6aa",
+    "backend/tests/Feature/Core/Web/CustomerProfilePageTest.php": "4c8f5d3d7533c4ab3c944657e23148c0a8c001fb6c8e35e8666160a4109609e9",
+    "backend/tests/Feature/Core/Web/ReturnReviewPageTest.php": "207293f1685ec89f6dcee8b41bbcedb7ccf4bd8ce29123f55d73325aa4084f3a",
+    "backend/resources/js/Pages/Crm/CustomerProfile.vue": "fabefef638df75862de7107f76ae5f89da8befc0d2432a9d2ac1b90c80c5d1c2",
+    "backend/resources/js/Layouts/CustomerProfileLayout.vue": "92eb1f2e8ee84f8beb689912d8116269190bc5846e8c8990d6e7ab62995b8b8a",
+    "backend/resources/js/crm/customer-profile.ts": "fd0fab18f539a9848cbd3098dcde75248fe6f3b119f1be6a8537ddd4a594d312",
+    "backend/resources/js/crm/customer-profile-save-intent.ts": "d74c355b2ab78bd17ccbf276fc7540b1d6e7ded4bb874929f85aee71dcf9e580",
+    "backend/resources/css/stitch-customer-profile.css": "cb5ddc13716573e569cdbd7fe7409dd5f8acea076d0783b9266fc2ee81045101",
+    "backend/resources/js/Pages/Crm/CustomerDebt.vue": "53ca628a47210b9c00cd53aefe954151f25a1928829e9ffe08c266b802fc53b2",
+    "backend/resources/js/Layouts/StitchLayout.vue": "b43951728a3c1c0246a3f69ce1b34bd52f7847cb4564537eecf5c86a93a11834",
+    "backend/resources/css/stitch-profile-fonts.css": "e06f80efdc8e1313a2e7a3b42424272240905278c67639d2880e0298030ee6a7",
+    "backend/resources/fonts/inter/OFL.txt": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57",
+    "backend/resources/fonts/inter/inter-cyrillic-ext.woff2": "ca157063339ac4ad418f214f3abfed119b0798ab4d377386ce5c9e5a7a435ebd",
+    "backend/resources/fonts/inter/inter-cyrillic.woff2": "71d5ee93cc1e9f1d520a3a8b66456de18c7879d8df09d57fcd2eaff75fef0075",
+    "backend/resources/fonts/inter/inter-greek-ext.woff2": "6e9e020a25f9b56d418f2c085b1d3c09725a4da23fe693a5b463064606732190",
+    "backend/resources/fonts/inter/inter-greek.woff2": "1be3448e292fbf05ffe176fe1e43f135013d50b1e7d324ad1a558f623d3bb6f6",
+    "backend/resources/fonts/inter/inter-latin-ext.woff2": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956",
+    "backend/resources/fonts/inter/inter-latin.woff2": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+    "backend/resources/fonts/inter/inter-vietnamese.woff2": "5c66f9e07e90c6d4ac4922cc68d60de26c17b1858e677fb5e603fce3952b3ff2",
+    "backend/resources/fonts/inter/source.json": "1a3002dad8402d9540f94143e8c700ee6578f295208ac5c229ce7e6f04e3275d"
+  },
+  "source_sha256_git_lf": {
+    "backend/app/Support/Crm/CustomerProfileAccess.php": "a6d4ba9ecf221478b762da5411b46215dc0c240ec67a422b5aee1fa3b663a58c",
+    "backend/app/Support/Crm/CustomerProfileFilters.php": "573be34a09140b650f1508fb0cf17e93f4437e617de04620deb58d11f94dd740",
+    "backend/app/Support/Crm/CustomerProfileReadModel.php": "c0c911ae466769fc178cd3bb325e0c6cabe1d2c2325dca55fd63331b513ba5aa",
+    "backend/app/Support/Crm/CustomerProfileSaveIntent.php": "95748d6b2c2b518fbabdc287578e32b5c7e25b12095e81b4d9e688b66be63aea",
+    "backend/app/Support/Crm/CustomerProfileSaveResultLookup.php": "36b4d9c037f1f4e806298ee2b77bb3918f2dddd8746b992ebce60021f49eca9a",
+    "backend/app/Http/Controllers/Web/CustomerProfileController.php": "0af6545c8542b534c436ab37f9f88f758057091b21693896a91bd714c24ecd82",
+    "backend/app/Http/Controllers/Web/ReturnReviewController.php": "6104e76bb3430764bf2436323bacc1b9f7931d55e3ee5ee22a69e4490111a6aa",
+    "backend/tests/Feature/Core/Web/CustomerProfilePageTest.php": "4c8f5d3d7533c4ab3c944657e23148c0a8c001fb6c8e35e8666160a4109609e9",
+    "backend/tests/Feature/Core/Web/ReturnReviewPageTest.php": "207293f1685ec89f6dcee8b41bbcedb7ccf4bd8ce29123f55d73325aa4084f3a",
+    "backend/resources/js/Pages/Crm/CustomerProfile.vue": "c10c369fec7af02294996131002aa1c10817f64b0ee393764e540a2b7b8aaa07",
+    "backend/resources/js/Layouts/CustomerProfileLayout.vue": "92eb1f2e8ee84f8beb689912d8116269190bc5846e8c8990d6e7ab62995b8b8a",
+    "backend/resources/js/crm/customer-profile.ts": "fd0fab18f539a9848cbd3098dcde75248fe6f3b119f1be6a8537ddd4a594d312",
+    "backend/resources/js/crm/customer-profile-save-intent.ts": "d74c355b2ab78bd17ccbf276fc7540b1d6e7ded4bb874929f85aee71dcf9e580",
+    "backend/resources/css/stitch-customer-profile.css": "cb5ddc13716573e569cdbd7fe7409dd5f8acea076d0783b9266fc2ee81045101",
+    "backend/resources/js/Pages/Crm/CustomerDebt.vue": "7160d83f8fe2384c81d37b04fb8a8b310541d23ca13a726d53bb6a39bf545194",
+    "backend/resources/js/Layouts/StitchLayout.vue": "b43951728a3c1c0246a3f69ce1b34bd52f7847cb4564537eecf5c86a93a11834",
+    "backend/resources/css/stitch-profile-fonts.css": "8b06444a991bc01b395d5667acde3d9422563214caeda7171ba0060458a0bfe6",
+    "backend/resources/fonts/inter/OFL.txt": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57",
+    "backend/resources/fonts/inter/inter-cyrillic-ext.woff2": "ca157063339ac4ad418f214f3abfed119b0798ab4d377386ce5c9e5a7a435ebd",
+    "backend/resources/fonts/inter/inter-cyrillic.woff2": "71d5ee93cc1e9f1d520a3a8b66456de18c7879d8df09d57fcd2eaff75fef0075",
+    "backend/resources/fonts/inter/inter-greek-ext.woff2": "6e9e020a25f9b56d418f2c085b1d3c09725a4da23fe693a5b463064606732190",
+    "backend/resources/fonts/inter/inter-greek.woff2": "1be3448e292fbf05ffe176fe1e43f135013d50b1e7d324ad1a558f623d3bb6f6",
+    "backend/resources/fonts/inter/inter-latin-ext.woff2": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956",
+    "backend/resources/fonts/inter/inter-latin.woff2": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+    "backend/resources/fonts/inter/inter-vietnamese.woff2": "5c66f9e07e90c6d4ac4922cc68d60de26c17b1858e677fb5e603fce3952b3ff2",
+    "backend/resources/fonts/inter/source.json": "813be2311d5e263657aaaed88b3e865e783d0b0b8601d1844c3a5ed488b14192"
+  },
+  "binary_files": [
+    "backend/resources/fonts/inter/inter-cyrillic-ext.woff2",
+    "backend/resources/fonts/inter/inter-cyrillic.woff2",
+    "backend/resources/fonts/inter/inter-greek-ext.woff2",
+    "backend/resources/fonts/inter/inter-greek.woff2",
+    "backend/resources/fonts/inter/inter-latin-ext.woff2",
+    "backend/resources/fonts/inter/inter-latin.woff2",
+    "backend/resources/fonts/inter/inter-vietnamese.woff2"
+  ],
+  "binary_index_bytes": "RAW: never text newline conversion",
+  "clean_route_sha256": "e430bb423a119316336f18f98c5cb7885abec842714f8be535639fdad7e9f69d",
+  "scoped_route_lines": 5,
+  "font_provenance": {
+    "path": "backend/resources/fonts/inter/source.json",
+    "sha256": "1a3002dad8402d9540f94143e8c700ee6578f295208ac5c229ce7e6f04e3275d",
+    "family": "Inter",
+    "weights": [
+      400,
+      500,
+      600,
+      700
+    ],
+    "subsets": 7,
+    "font_bytes_unmodified": true,
+    "license": "SIL Open Font License; OFL.txt retained",
+    "dependencies_changed": false
+  },
+  "private_artifact_sha256": {
+    ".runtime/st019-backend-validation.json": "acc44753fc6ba46a1e8c3a3bcdc8a29175d7cbd2711f2f9a2b14d481c5fe2d5a",
+    ".runtime/st019-static-validation-initial.json": "cd78bd487623c123542239015df3424f55659887d44554553ea04acf0d46905f",
+    ".runtime/st019-clean-guard.json": "ef9f6ef974d452d76310533dac3ae3de6b1a0d4999289add693fe36c7006769e",
+    ".runtime/st019-post-validation-copy-correction.json": "52792bc147cd17480d3ba79363bd62f512664f498ea7b52118a72acb0074963b",
+    ".runtime/st019-test-lease-final.json": "227306100fdc3c106c3b59f1ea2c88026fe50e1b7eca3a5a3042df14293e8edd",
+    ".runtime/st019-frontend-freeze.json": "8c5f1608324782f52025f30ec0822b302f8dd57b7eca7e15b1359280259b2d06",
+    ".runtime/st019-build-evidence.json": "3bb4802d14cc1163ca998f463e4f372e5a20ee7e3c763326cb78ea1639c8ec44",
+    "docs/evidence/ST-019-source-20261207.json": "830d220a0d3ff46a1d2d3d3b1ea4d80c6d100b9316b5759ee3a994281077c106",
+    "backend/resources/fonts/inter/source.json": "1a3002dad8402d9540f94143e8c700ee6578f295208ac5c229ce7e6f04e3275d",
+    ".runtime/st019-app-observed.json": "b0be3ed440e667d4b6f4eda272a176b72d2a2a040896b650c3bcd4d716b2f145",
+    ".runtime/st019-geometry-comparison.json": "712551fd2fdbf8e8c843ba13c24a6a939a30dadc99df474ba164c128afbe020c",
+    ".runtime/st019-browser-ui-observations.json": "eb91158125f2d89408b25a80f65c29fa283d934c699e8f6fcd8b4875e6dbd84e",
+    ".runtime/st019-browser-final-proof.json": "d3c4744a336d90f367ca4cc697186784f619836f262400d44f500a527f3abdb1"
+  },
+  "acceptance": {
+    "UI-STITCH20A": true,
+    "UI-STITCH20B": false,
+    "master_ST019": false,
+    "master_pairs_completed": 0,
+    "master_pairs_total": 89,
+    "scope": "Light desktop implementation only; whole frame and full document UNKNOWN reload remain open",
+    "broader_B_RW_UI_CRM_Flutter_mobile_gates_changed": false
+  },
+  "remaining_gates": [
+    "Dark frame node_6756915766742529071 and whole-pair acceptance.",
+    "Whole-frame pixel diff; three explicit semantic width residuals are retained.",
+    "Full document UNKNOWN reload: attempted reload produced zero Document requests after beforeunload dismissal.",
+    "Production-volume certification for20,000-source caps.",
+    "No claim of browser native DB permission revocation or exactly measured5-second toast."
+  ],
+  "scoped_light_implementation_pass": true,
+  "whole_pair_accepted": false
+}

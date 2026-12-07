@@ -44,9 +44,9 @@ final class ReturnReviewController extends Controller
         $decorate = static function (array $case): array {
             $case['customer_ledger_url'] = null;
             if ($case['financial_available'] && $case['customer_available'] && $case['customer'] !== null
-                && (($case['customer']['type'] ?? $case['customer_kind'] ?? null) === 'WHOLESALE')) {
-                $case['customer_ledger_url'] = '/crm/customers?'.http_build_query([
-                    'site_id' => $case['site']['id'], 'customer_id' => $case['customer']['id']]);
+                && in_array($case['customer']['type'] ?? $case['customer_kind'] ?? null, ['WHOLESALE', 'RETAIL'], true)) {
+                $case['customer_ledger_url'] = '/crm/customers/'.$case['customer']['id'].'?'.http_build_query([
+                    'site_id' => $case['site']['id']]);
             }
 
             return $case;

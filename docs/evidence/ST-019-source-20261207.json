@@ -1,0 +1,439 @@
+{
+  "status": "SOURCE_ONLY_OBSERVED_NOT_PRODUCT_ACCEPTANCE",
+  "project": "12100456644064816762",
+  "light": "node_5727774692371034589",
+  "dark": "node_6756915766742529071",
+  "html_bytes": 39166,
+  "html_sha256": "a123e773de08c47e565edf8c5f9f4d628488adf9589ad1b94bc8bc1ab14debf5",
+  "viewport": [
+    1280,
+    1024
+  ],
+  "document": [
+    1280,
+    1280
+  ],
+  "main": {
+    "client": 1040,
+    "scroll": 1040,
+    "height": 952,
+    "scrollHeight": 952
+  },
+  "font_families_loaded": {
+    "Inter": [
+      400,
+      500,
+      600,
+      700
+    ],
+    "Source Code Pro": [
+      500,
+      600,
+      700
+    ],
+    "Material Symbols Outlined": "100 700 variable"
+  },
+  "fonts_loaded": true,
+  "region_count": 51,
+  "regions": {
+    "main": [
+      240,
+      72,
+      1040,
+      952
+    ],
+    "heading": [
+      264,
+      96,
+      992,
+      70
+    ],
+    "h1": [
+      264,
+      96,
+      831.53125,
+      30
+    ],
+    "description": [
+      264,
+      130,
+      831.53125,
+      36
+    ],
+    "create": [
+      1111.53125,
+      96,
+      144.46875,
+      40
+    ],
+    "grid": [
+      264,
+      182,
+      992,
+      478.666687
+    ],
+    "form": [
+      264,
+      182,
+      488,
+      478.666687
+    ],
+    "form-title": [
+      280.666687,
+      198.666672,
+      454.666687,
+      20
+    ],
+    "identity-grid": [
+      280.666687,
+      230.666672,
+      454.666687,
+      128
+    ],
+    "address-grid": [
+      280.666687,
+      370.666687,
+      454.666687,
+      58
+    ],
+    "warning": [
+      280.666687,
+      510.666687,
+      454.666687,
+      133.333344
+    ],
+    "warning-title": [
+      293.333344,
+      523.333374,
+      429.333344,
+      20
+    ],
+    "warning-copy": [
+      293.333344,
+      551.333374,
+      429.333344,
+      36
+    ],
+    "warning-actions": [
+      293.333344,
+      595.333374,
+      429.333344,
+      36
+    ],
+    "choose": [
+      293.333344,
+      595.333374,
+      203.71875,
+      36
+    ],
+    "confirm": [
+      505.052094,
+      595.333374,
+      215.885422,
+      36
+    ],
+    "debt-panel": [
+      768,
+      182,
+      488,
+      230
+    ],
+    "debt-header": [
+      784.666687,
+      198.666672,
+      454.666687,
+      40
+    ],
+    "debt-title": [
+      784.666687,
+      198.666672,
+      299.9375,
+      40
+    ],
+    "total": [
+      1084.604248,
+      198.666672,
+      154.729172,
+      40
+    ],
+    "site-grid": [
+      784.666687,
+      250.666672,
+      454.666687,
+      57.333336
+    ],
+    "site-1": [
+      784.666687,
+      250.666672,
+      146.21875,
+      57.333336
+    ],
+    "site-2": [
+      938.885437,
+      250.666672,
+      146.21875,
+      57.333336
+    ],
+    "site-3": [
+      1093.104248,
+      250.666672,
+      146.21875,
+      57.333336
+    ],
+    "table": [
+      784.666687,
+      320,
+      454.666687,
+      75.333336
+    ],
+    "thead": [
+      784.666687,
+      320,
+      454.666687,
+      22.333334
+    ],
+    "th-document": [
+      784.666687,
+      320,
+      127.229172,
+      22.333334
+    ],
+    "th-type": [
+      911.895874,
+      320,
+      180.229172,
+      22.333334
+    ],
+    "th-amount": [
+      1092.125,
+      320,
+      147.208344,
+      22.333334
+    ],
+    "ledger-row-1": [
+      784.666687,
+      342.333344,
+      454.666687,
+      26.666668
+    ],
+    "ledger-row-2": [
+      784.666687,
+      369,
+      454.666687,
+      26.333334
+    ],
+    "code": [
+      280.666687,
+      248.666672,
+      221.333344,
+      40
+    ],
+    "code-field": [
+      280.666687,
+      230.666672,
+      221.333344,
+      58
+    ],
+    "name": [
+      514,
+      248.666672,
+      221.333344,
+      40
+    ],
+    "name-field": [
+      514,
+      230.666672,
+      221.333344,
+      58
+    ],
+    "phone": [
+      280.666687,
+      318.666687,
+      221.333344,
+      40
+    ],
+    "phone-field": [
+      280.666687,
+      300.666687,
+      221.333344,
+      58
+    ],
+    "type": [
+      514,
+      318.666687,
+      221.333344,
+      40
+    ],
+    "type-field": [
+      514,
+      300.666687,
+      221.333344,
+      58
+    ],
+    "address": [
+      280.666687,
+      388.666687,
+      221.333344,
+      40
+    ],
+    "address-field": [
+      280.666687,
+      370.666687,
+      221.333344,
+      58
+    ],
+    "status": [
+      514,
+      388.666687,
+      221.333344,
+      40
+    ],
+    "status-field": [
+      514,
+      370.666687,
+      221.333344,
+      58
+    ],
+    "notes": [
+      280.666687,
+      458.666687,
+      454.666687,
+      40
+    ],
+    "notes-field": [
+      280.666687,
+      440.666687,
+      454.666687,
+      58
+    ],
+    "ledger-1-cell-1": [
+      784.666687,
+      342.333344,
+      127.229172,
+      26.666668
+    ],
+    "ledger-1-cell-2": [
+      911.895874,
+      342.333344,
+      180.229172,
+      26.666668
+    ],
+    "ledger-1-cell-3": [
+      1092.125,
+      342.333344,
+      147.208344,
+      26.666668
+    ],
+    "ledger-2-cell-1": [
+      784.666687,
+      369,
+      127.229172,
+      26.333334
+    ],
+    "ledger-2-cell-2": [
+      911.895874,
+      369,
+      180.229172,
+      26.333334
+    ],
+    "ledger-2-cell-3": [
+      1092.125,
+      369,
+      147.208344,
+      26.333334
+    ]
+  },
+  "measurement": "Actual source DOM/CSS via CDP Runtime.evaluate after document.fonts.ready; numbers recorded to6 decimals; screenshot visually inspected. No source DOM edits. Temporary viewport reset.",
+  "styles": {
+    "h1": {
+      "family": "Inter",
+      "size": 24,
+      "weight": 700,
+      "line": 30,
+      "letter_spacing": -0.2
+    },
+    "body": {
+      "family": "Inter",
+      "size": 13,
+      "weight": 400,
+      "line": 18
+    },
+    "title": {
+      "family": "Inter",
+      "size": 15,
+      "weight": 600,
+      "line": 20
+    },
+    "label": {
+      "family": "Inter",
+      "size": 11,
+      "weight": 600,
+      "line": 14
+    },
+    "th": {
+      "family": "Inter",
+      "size": 11,
+      "weight": 700,
+      "line": 14
+    },
+    "mono_input": {
+      "family": "Source Code Pro",
+      "size": 12,
+      "weight": 500,
+      "line": 16
+    },
+    "total": {
+      "family": "Source Code Pro",
+      "size": 14,
+      "weight": 700,
+      "line": 20
+    },
+    "create": {
+      "size": 12,
+      "weight": 600,
+      "line": 16,
+      "height": 40,
+      "radius": 12,
+      "padding": "4px 16px"
+    },
+    "warning_buttons": {
+      "size": 11,
+      "weight": 600,
+      "line": 14,
+      "height": 36,
+      "radius": 12,
+      "padding": "4px 12px"
+    },
+    "warning": {
+      "padding": 12,
+      "gap": 8,
+      "radius": 12,
+      "background": "rgba(255,218,214,0.25)",
+      "border": "#BA1A1A"
+    }
+  },
+  "palette": {
+    "primary": "#0F5132",
+    "surface": "#F2F6F3",
+    "low": "#E8F0EB",
+    "white": "#FFFFFF",
+    "text": "#161D18",
+    "muted": "#3D4941",
+    "border": "#BFCBC2",
+    "error": "#BA1A1A"
+  },
+  "shell": {
+    "sidebar_width": 240,
+    "topbar_height": 72,
+    "source_header": "breadcrumb/search/create/theme/notification/user; counts are illustrative, not native facts"
+  },
+  "source_gaps": [
+    "No normal Save/Huy affordance in prototype; runtime conditional dirty footer parent-authorized.",
+    "Example total beside uninitialized site is a known subtotal, not proven complete total.",
+    "Duplicate warning/button label depicts create; runtime warning and labels conditional on native outcome/mode."
+  ],
+  "screenshot_visually_inspected": true,
+  "viewport_reset": true,
+  "application_or_database_accessed": false,
+  "font_provenance": "../../backend/resources/fonts/inter/source.json"
+}

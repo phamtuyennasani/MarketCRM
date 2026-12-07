@@ -9,6 +9,7 @@ use App\Http\Controllers\Web\BusinessPeriodsController;
 use App\Http\Controllers\Web\LotPricingPageController;
 use App\Http\Controllers\Web\ProductCatalogController;
 use App\Http\Controllers\Web\CustomerDebtController;
+use App\Http\Controllers\Web\CustomerProfileController;
 use App\Http\Controllers\Web\CashReviewController;
 use App\Http\Controllers\Web\PurchasingPageController;
 use App\Http\Controllers\Web\PurchasePlanCreateController;
@@ -111,6 +112,10 @@ Route::middleware(HandleInertiaRequests::class)->group(function (): void {
         Route::get('/crm/customers/data', [CustomerDebtController::class, 'data'])->name('crm.customers.data');
         Route::get('/crm/customers/sites', [CustomerDebtController::class, 'sites'])->name('crm.customers.sites');
         Route::get('/crm/customers/export', [CustomerDebtController::class, 'export'])->name('crm.customers.export');
+        Route::get('/crm/customers/profile-data', [CustomerProfileController::class, 'data'])->name('crm.customers.profile-data');
+        Route::post('/crm/customers/save-intent', [CustomerProfileController::class, 'prepare'])->name('crm.customers.save-intent');
+        Route::get('/crm/customers/save-result', [CustomerProfileController::class, 'recover'])->name('crm.customers.save-result');
+        Route::get('/crm/customers/{record}', [CustomerProfileController::class, 'show'])->where('record', 'create|[0-9a-fA-F-]{36}')->name('crm.customers.record');
         Route::get('/crm/payment-receipts', [CashReviewController::class, 'show'])->name('crm.payment-receipts');
         Route::get('/crm/payment-receipts/data', [CashReviewController::class, 'data'])->name('crm.payment-receipts.data');
         Route::get('/crm/payment-receipts/sites', [CashReviewController::class, 'sites'])->name('crm.payment-receipts.sites');
