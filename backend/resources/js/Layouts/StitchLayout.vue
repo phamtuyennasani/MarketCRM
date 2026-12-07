@@ -16,6 +16,7 @@ import '../../css/stitch-compact.css';
 const props = defineProps<{
     user: { name: string; username?: string | null };
     activeKey: string;
+    activeHref?: string;
     navigationKeys: string[];
     loading: boolean;
     failure: string;
@@ -75,7 +76,8 @@ const menu: { label: string; items: NavItem[] }[] = [
 ];
 const permitted = computed(() => new Set(['account', props.activeKey, ...props.navigationKeys]));
 const brandHref = computed(() => permitted.value.has('dashboard') ? '/crm/dashboard'
-    : menu.flatMap(group => group.items).find(item => item.key === props.activeKey)?.href ?? '/crm/' + props.activeKey);
+    : props.activeHref ?? menu.flatMap(group => group.items).find(item => item.key === props.activeKey)?.href ?? '/crm/' + props.activeKey);
+function destination(item: NavItem) { return item.key === props.activeKey && props.activeHref ? props.activeHref : item.href ?? '/crm/' + item.key; }
 const groups = computed(() => menu.map(group => ({ ...group, items: group.items.filter(item => permitted.value.has(item.key)) })).filter(group => group.items.length));
 // Other destinations remain explicit placeholders until their Stitch screen is delivered.
 const delivered = new Set(['dashboard', 'purchase-plans', 'lot-costs', 'business-periods', 'inventory', 'sites', 'users', 'roles', 'products', 'suppliers', 'customers', 'payment-receipts', 'reasons']);
@@ -148,12 +150,12 @@ onUnmounted(() => { mounted = false; cancelMenuFocus(); cancelPendingCostCount()
                     <details v-if="shellVariant === 'compact'" class="st-nav-disclosure" :open="group.items.some(item => item.key === activeKey)">
                         <summary class="st-nav-summary"><span class="st-nav-label">{{ group.label }}</span><span class="st-icon" aria-hidden="true">expand_more</span></summary>
                         <div class="st-nav-group"><template v-for="item in group.items" :key="item.key">
-                            <Link v-if="delivered.has(item.key)" :href="item.href ?? '/crm/' + item.key" class="st-nav-link" :aria-current="item.key === activeKey ? 'page' : undefined" @click="navigate(item)"><span><span class="st-icon" aria-hidden="true">{{ item.icon }}</span><span class="st-nav-text">{{ item.label }}</span></span><span v-if="item.key === 'lot-costs' && pendingCostBadge" class="st-nav-badge">{{ pendingCostBadge }}</span></Link>
+                            <Link v-if="delivered.has(item.key)" :href="destination(item)" class="st-nav-link" :aria-current="item.key === activeKey ? 'page' : undefined" @click="navigate(item)"><span><span class="st-icon" aria-hidden="true">{{ item.icon }}</span><span class="st-nav-text">{{ item.label }}</span></span><span v-if="item.key === 'lot-costs' && pendingCostBadge" class="st-nav-badge">{{ pendingCostBadge }}</span></Link>
                             <button v-else type="button" class="st-nav-link" @click="navigate(item)"><span><span class="st-icon" aria-hidden="true">{{ item.icon }}</span><span class="st-nav-text">{{ item.label }}</span></span><span v-if="item.key === 'lot-costs' && pendingCostBadge" class="st-nav-badge">{{ pendingCostBadge }}</span></button>
                         </template></div>
                     </details>
                     <div v-else class="st-nav-group"><span class="st-nav-label">{{ group.label }}</span><template v-for="item in group.items" :key="item.key">
-                        <Link v-if="delivered.has(item.key)" :href="item.href ?? '/crm/' + item.key" class="st-nav-link" :aria-current="item.key === activeKey ? 'page' : undefined" @click="navigate(item)"><span><span class="st-icon" aria-hidden="true">{{ item.icon }}</span><span class="st-nav-text">{{ item.label }}</span></span><span v-if="item.key === 'lot-costs' && pendingCostBadge" class="st-nav-badge">{{ pendingCostBadge }}</span></Link>
+                        <Link v-if="delivered.has(item.key)" :href="destination(item)" class="st-nav-link" :aria-current="item.key === activeKey ? 'page' : undefined" @click="navigate(item)"><span><span class="st-icon" aria-hidden="true">{{ item.icon }}</span><span class="st-nav-text">{{ item.label }}</span></span><span v-if="item.key === 'lot-costs' && pendingCostBadge" class="st-nav-badge">{{ pendingCostBadge }}</span></Link>
                         <button v-else type="button" class="st-nav-link" @click="navigate(item)"><span><span class="st-icon" aria-hidden="true">{{ item.icon }}</span><span class="st-nav-text">{{ item.label }}</span></span><span v-if="item.key === 'lot-costs' && pendingCostBadge" class="st-nav-badge">{{ pendingCostBadge }}</span></button>
                     </template></div>
                     </template>

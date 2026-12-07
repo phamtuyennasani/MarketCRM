@@ -111,7 +111,7 @@ final readonly class PurchasingReadModel
                     'raw_status' => $plan->status, 'display_status' => $proven ? $status : 'UNKNOWN',
                     'label' => self::label($plan->status, $proven ? $remaining : null).($proven ? '' : ' · Chưa đủ bằng chứng'),
                     'shortage_open' => $plan->status === 'PARTIAL' && $proven && $remainingPositive,
-                    'permissions' => $permissions, 'detail_url' => null,
+                    'permissions' => $permissions, 'detail_url' => '/crm/purchase-plans/'.$plan->id,
                     'detail_api_url' => '/api/office/v1/purchase-plans/'.$plan->id];
                 if ($canReceipts && $direct !== null && $planReceipts->count() === 1) {
                     $status = 'CONFIRMED';
@@ -122,6 +122,7 @@ final readonly class PurchasingReadModel
                         'display_status' => 'CONFIRMED', 'label' => 'Admin nhập trực tiếp · Đã tăng tồn', 'shortage_open' => false,
                         'permissions' => ['view' => true, 'edit' => false, 'publish' => false, 'close_short' => false,
                             'receive' => false, 'suppliers_view' => $permissions['suppliers_view']],
+                        'detail_url' => '/crm/goods-receipts/'.$direct->id,
                         'detail_api_url' => '/api/office/v1/goods-receipts/'.$direct->id];
                 }
                 if ($filters['status'] !== 'ALL' && $status !== $filters['status']) {

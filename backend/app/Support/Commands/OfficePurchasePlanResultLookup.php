@@ -19,10 +19,10 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
-/** Office-only historical save/send results; never executes or continues a command. */
+/** Office-only historical save/send/close-short results; never executes or continues a command. */
 final readonly class OfficePurchasePlanResultLookup
 {
-    public const array OPERATIONS = ['purchasing.purchase-plan.save', 'purchasing.purchase-plan.send'];
+    public const array OPERATIONS = ['purchasing.purchase-plan.save', 'purchasing.purchase-plan.send', 'purchasing.purchase-plan.close-short'];
 
     public function __construct(private PurchasingAccess $reads, private ReadSnapshot $snapshot, private CanonicalPayload $canonical) {}
 
@@ -59,7 +59,7 @@ final readonly class OfficePurchasePlanResultLookup
             }
             $audits = AuditLog::on($db->getName())->where('actor_user_id', $actor->id)->where('site_id', $values['site_id'])
                 ->where('operation', $values['operation'])->where('request_key', $values['request_key'])->limit(3)->get();
-            $action = $values['operation'] === self::OPERATIONS[0] ? 'purchasing.purchase-plan.saved' : self::OPERATIONS[1];
+            $action = $values['operation'] === self::OPERATIONS[0] ? 'purchasing.purchase-plan.saved' : $values['operation'];
             $business = $audits->where('action', $action);
             $completed = $audits->where('action', 'command.completed');
             if ($audits->count() !== 2 || $business->count() !== 1 || $completed->count() !== 1) {
@@ -77,8 +77,13 @@ final readonly class OfficePurchasePlanResultLookup
                 if ($saved->getAttribute('before_data') !== [] || $plan->created_by !== $actor->id) {
                     return null;
                 }
-            } elseif (! $this->matches($saved->getAttribute('before_data'), ['document_id' => $plan->id, 'status' => 'DRAFT', 'version' => $safe['version'] - 1])) {
-                return null;
+            } else {
+                $before = $saved->getAttribute('before_data');
+                $allowedBefore = $values['operation'] === self::OPERATIONS[2] ? ['SENT', 'PARTIAL'] : ['DRAFT'];
+                if (! is_array($before) || ! in_array($before['status'] ?? null, $allowedBefore, true)
+                    || ! $this->matches($before, ['document_id' => $plan->id, 'status' => $before['status'], 'version' => $safe['version'] - 1])) {
+                    return null;
+                }
             }
 
             return ['pending' => false, 'result' => $safe];
@@ -111,8 +116,10 @@ final readonly class OfficePurchasePlanResultLookup
         if (! is_array($value) || count($value) !== 3 || ! is_string($reference) || ! Str::isUuid($reference)
             || ($value['document_id'] ?? null) !== $reference || ! is_int($value['version'] ?? null)
             || $value['version'] < 1 || $value['version'] > 4294967295
-            || ($value['status'] ?? null) !== ($operation === self::OPERATIONS[0] ? 'DRAFT' : 'SENT')
-            || ($operation === self::OPERATIONS[1] && $value['version'] < 2)) {
+            || ($value['status'] ?? null) !== match ($operation) {
+                self::OPERATIONS[0] => 'DRAFT', self::OPERATIONS[1] => 'SENT', default => 'CLOSED_SHORT'
+            }
+            || ($operation !== self::OPERATIONS[0] && $value['version'] < 2)) {
             return null;
         }
 

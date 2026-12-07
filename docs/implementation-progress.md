@@ -1,5 +1,19 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## UI-STITCH11A — ST-010 Chi tiết phiếu nhập & Đóng thiếu Sáng — 07/12/2026
+
+Đã chốt phạm vi nội trang Sáng theo [đặc tả nguồn](design/stitch-ST-010-light.md) và [58 vùng trích mẫu](evidence/ST-010-source-20261207.json): shell256/64, bốn KPI, vùng bảng/lịch sử chiếm7/12 grid bên trái và panel đóng thiếu5/12 bên phải. Lượt cuối1280×1024/DPR1,5 có58/58 vùng DOM sai số0, đủ ba font. Đã sửa khoảng trắng H1, số tabular, tiền tố **Lô** và màu chữ primary của nút chờ. Đây là đối chiếu hình học/token, chưa là pixel-diff toàn frame.
+
+Snapshot đọc kế hoạch/phiếu nhận/lô/chứng cứ native, tính remaining bằng tổng phần dương từng dòng, không để overage bù thiếu dòng khác. Reader chỉ `purchase-plans.view` thấy đúng100/96/4, NCC/lịch sử/lô/giá/action bị ẩn thay vì giả0; nút quay về danh sách chỉ mở khi có quyền ST-002 thực. Phiếu thực nhận liên kết mở riêng có96kg thực nhận, dự kiến/còn thiếu—, không form ghi. Dòng ST-002 **Xem chi tiết** đã tới ST-010 thật. CTA giá vốn dùng URL server focus đúng lô PENDING tại ST-003 trang2, input được focus/rỗng, không có ghi giá.
+
+Writer duy nhất là close-short với một reason kết hợp lý do/căn cứ≤1.000 ký tự. Fixture native100/96/4, PARTIALv3: cắt Request→reload không autoPOST→GET404 mới cho retry đúng key/body; retry bị cắt ResponseHTTP200 sau ghi→reload/GET lấy original `CLOSED_SHORT`v4, không POST thêm và vẫn giữ4kg thiếu. Required lý do/căn cứ focus đúng trường và không POST; **Giữ trạng thái chờ giao bù** thông báo đúng chưa lưu quyết định/không POST, **Nhận hàng theo kế hoạch** còn là toast ST-011 chưa triển khai. Typed Office recovery kiểm result/audit gốc/quyền hiện tại, không tái dựng original input hash, không mở PAT thêm.
+
+Mobile390 có client375/scroll375, bảng308/528 cuộn riêng; mã native dài thật và hai CTA xếp dọc rộng342,666px. Menu được hit-test/bấm thật, focus mở/trap/brand/account/Escape; reduced motion0s và data500/retry về focus main đạt. Backend12 ca/472 assertion duy nhất:8 mới312,2 hồi quyST-00983,1 PAT23,1 danh sách cũ54; Pint9 tệp, PHPStan mức7 trên7 app, helper7/SFC và isolated frontend typecheck/build đạt theo [bằng chứng](evidence/ST-010-light-20261207.md). Revision nguồn `3a557b0cdf9f7fb6735d118622e513a98893e1d9`; asset cuối `PlanDetail-y9nz7OKd.js`.
+
+Đối chiếu63 bảng browser chỉ có kế hoạch fixture được cập nhật qua close-short,1 request result và2 audit mới; mọi dòng cũ khác, stock/cash/sales/receipts không đổi. Database ứng dụng nguồn không truy cập/không đổi, không backup/dọn SQL. Các mốc trước giữ nguyên ý nghĩa lịch sử; trạng thái workflow ST-002 hiện đã bao gồm tạo mớiST-009 và chi tiết/đóng thiếuST-010 trong phạm vi Sáng, còn các đích khác theo gate riêng.
+
+Gate toàn phạm vi mở: pixel-diff toàn frame, bản Tối, ST-011/cancel/copy/edit và chứng nhận guard20.000 ở quy mô production. **UI-STITCH11A đã tick,11B chưa tick; masterST-010 vẫn `[ ]`, tổng0/89 cặp**. Giữ B210/278, RW13/46, Flutter0/68 và các gate UI-CRM; tiếp ST-011 Sáng theo plan.
+
 ## UI-STITCH10A — ST-009 Tạo phiếu nhập dự kiến Sáng — 07/12/2026
 
 Đã dựng form create theo [Stitch nguồn](design/stitch-ST-009-light.md): shell256/64, bốn trường đầu phiếu, native select, bảng kg/giá vốn tùy chọn, ghi chú/footer; link tạo từ ST-002 và header quay lại.43/43 vùng DOM1280×1024 khớp, font loaded; đã sửa trạng thái nền điều hướng và header mobile che nút menu từ ảnh/hit-test thật. Desktop không đổi sau sửa mobile;390px không tràn trang, bảng cuộn riêng, pointer/phím/focus/menu/reduced motion đạt.

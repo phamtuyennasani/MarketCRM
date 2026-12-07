@@ -63,7 +63,7 @@ final class PurchasingPageTest extends SalesTestCase
         $this->assertTrue($partial['shortage_open']);
         $this->assertTrue($rows->contains('raw_status', 'CANCELLED'));
         foreach ($rows as $row) {
-            $this->assertNull($row['detail_url']);
+            $this->assertSame('/crm/'.($row['kind'] === 'PLAN' ? 'purchase-plans/' : 'goods-receipts/').$row['id'], $row['detail_url']);
             $this->assertStringStartsWith('/api/office/v1/', $row['detail_api_url']);
         }
         $short = $this->data(['status' => 'SHORT']);

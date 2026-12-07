@@ -1,0 +1,402 @@
+{
+  "status": "PASS_WITH_OPEN_DESIGN_GATES",
+  "recorded_at": "2026-12-07T01:41:16.356808+00:00",
+  "base_commit": "3a557b0cdf9f7fb6735d118622e513a98893e1d9",
+  "source": {
+    "url": "https://stitch.google.com/projects/12100456644064816762",
+    "light_node": "node_2878547557985552307",
+    "dark_node": "node_17200508849238703683"
+  },
+  "geometry": {
+    "viewport": [
+      1280,
+      1024
+    ],
+    "dpr": 1.5,
+    "fonts_loaded": true,
+    "font_checks": [
+      true,
+      true,
+      true
+    ],
+    "regions": 58,
+    "exact_region_count": 58,
+    "max_absolute_css_px_delta": 0,
+    "per_region_max_delta": {
+      "actions": 0,
+      "close_h2": 0,
+      "close_header": 0,
+      "close_help": 0,
+      "close_status": 0,
+      "confirm": 0,
+      "cost_action": 0,
+      "description": 0,
+      "detail_card": 0,
+      "detail_h2": 0,
+      "evidence": 0,
+      "evidence_field": 0,
+      "footer": 0,
+      "form": 0,
+      "grid": 0,
+      "h1": 0,
+      "heading": 0,
+      "heading_text": 0,
+      "heading_title": 0,
+      "history_actual": 0,
+      "history_card": 0,
+      "history_count": 0,
+      "history_date": 0,
+      "history_entry": 0,
+      "history_entry_header": 0,
+      "history_h2": 0,
+      "history_header": 0,
+      "history_notes": 0,
+      "history_receipt": 0,
+      "kpi1": 0,
+      "kpi1_caption": 0,
+      "kpi1_label": 0,
+      "kpi1_value": 0,
+      "kpi2": 0,
+      "kpi2_caption": 0,
+      "kpi2_label": 0,
+      "kpi2_value": 0,
+      "kpi3": 0,
+      "kpi3_caption": 0,
+      "kpi3_label": 0,
+      "kpi3_value": 0,
+      "kpi4": 0,
+      "kpi4_caption": 0,
+      "kpi4_label": 0,
+      "kpi4_value": 0,
+      "kpis": 0,
+      "left": 0,
+      "main": 0,
+      "reason": 0,
+      "reason_field": 0,
+      "receive": 0,
+      "right": 0,
+      "row": 0,
+      "status": 0,
+      "table": 0,
+      "table_wrap": 0,
+      "thead": 0,
+      "wait": 0
+    },
+    "column_widths": [
+      136.125,
+      141.625,
+      130.61459350585938,
+      119.63542175292967
+    ],
+    "method": "Read rendered source DOM/computed styles through CUA. Compared all 58 native-page rectangles using a source-sample GET DTO; repeated after final mobile CSS build. All values exactly matched. Presentation GET was intercepted, close POST blocked, then patterns cleared and native data restored.",
+    "whole_frame_pixel_diff": false,
+    "paint_checks": [
+      "H1 explicit space and source-only tabular-nums",
+      "History receipt code + literal Lô + actual lot code",
+      "Wait button primary rgb(37,75,54)",
+      "Transparent active navigation",
+      "Three fonts loaded, four source table column widths exact"
+    ]
+  },
+  "native_browser": {
+    "fixture": {
+      "code": "ST010-UI-PLAN-01",
+      "planned_qty": "100.000",
+      "received_qty": "96.000",
+      "remaining_qty": "4.000",
+      "initial_status": "PARTIAL",
+      "initial_version": 3,
+      "final_status": "CLOSED_SHORT",
+      "final_version": 4
+    },
+    "close_recovery": {
+      "request_stage": "Initial POST deliberately failed before server write; reload retained frozen command, replay disabled until native GET404 REQUEST_RESULT_NOT_FOUND.",
+      "response_stage": "Explicit retry kept original key and byte-identical body. Server HTTP200 observed, then response deliberately failed. Reload and explicit GET200 recovered original CLOSED_SHORT v4 without a further POST.",
+      "native_body_fields": [
+        "site_id",
+        "version",
+        "reason"
+      ],
+      "combined_reason_mapping": "choice label + newline + Căn cứ: + trimmed evidence; one native reason field, max1000 Unicode characters",
+      "no_auto_post_after_reload": true,
+      "remaining_after_close": "4.000",
+      "received_after_close": "96.000",
+      "focus_after_completion": "st-detail-main",
+      "proof_limit": "Typed original scalar result plus owned native audit provenance and current rights; original canonical input hash is not reconstructed."
+    },
+    "minimal_reader": {
+      "permissions": [
+        "purchase-plans.view"
+      ],
+      "planned_qty": "100.000",
+      "received_qty": "96.000",
+      "remaining_qty": "4.000",
+      "supplier_masked": true,
+      "history_available": false,
+      "receipt_total": null,
+      "history_rows": 0,
+      "lot_code_absent": true,
+      "cost_action_absent": true,
+      "close_form_absent": true,
+      "received_caption_neutral": true
+    },
+    "actual_receipt": {
+      "kind": "RECEIPT",
+      "plan_linked": true,
+      "planned_qty": null,
+      "received_qty": "96.000",
+      "remaining_qty": null,
+      "close_form_absent": true
+    },
+    "cost_focus": {
+      "native_link": true,
+      "page": 2,
+      "correct_pending_lot_input_focused": true,
+      "input_value": "",
+      "price_write": false
+    },
+    "mobile": {
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1.5,
+      "document_client_width": 375,
+      "document_scroll_width": 375,
+      "table_client_width": 308,
+      "table_scroll_width": 528,
+      "keyboard_horizontal_scroll": 40,
+      "two_native_long_code_ctas_stacked": true,
+      "cta_width": 342.66668701171875,
+      "menu_pointer_hit": true,
+      "menu_pointer_open": true,
+      "brand_account_tab_loop": true,
+      "escape_restores_menu": true,
+      "main_inert_while_menu_open": true,
+      "reduced_motion_transition": "0s"
+    },
+    "ui_checks": [
+      "Required choice and evidence focus without POST",
+      "Wait-for-delivery truthful toast, no writer or state change",
+      "Receive-plan CTA explicitly planned ST011 toast, no writer",
+      "Data500 shows retry and no close form; native retry focuses main",
+      "ST002 actual filtered row opens native ST010 detail",
+      "Linked actual receipt read-only with unknown expected/remainder shown as em dash"
+    ],
+    "final_actor_restored": true,
+    "interceptions_cleared": true,
+    "media_and_viewport_overrides_cleared": true,
+    "source_stitch_unmodified": true
+  },
+  "integrity": {
+    "database": "marketcrm_browser_test",
+    "guarded_connections": [
+      "mysql",
+      "mysql_report"
+    ],
+    "actual_identity_checked": true,
+    "protected_tables": 63,
+    "changed_tables": [
+      "request_results",
+      "audit_logs",
+      "purchase_plans"
+    ],
+    "only_fixture_plan_updated": true,
+    "other_old_rows_unchanged": true,
+    "appended_rows": {
+      "request_results": 1,
+      "audit_logs": 2
+    },
+    "stock_cash_sales_receipts_unchanged": true,
+    "baseline_sha256": "e20a9e5e10a5699958c2a7434edf0d1be9b8f966d9fededf641ca1791ba5fdce",
+    "final_snapshot_sha256": "cf80324b007f3edf901cbb25819c071be1de895f7899c5fe8a638fa12cd7a385"
+  },
+  "backend_tests": {
+    "database": "marketcrm_test",
+    "preflight_actual_databases": {
+      "mysql": "marketcrm_test",
+      "mysql_report": "marketcrm_test"
+    },
+    "autoload_clean_checkout": true,
+    "exclusive_lease_released": true,
+    "initial_attempt_passed": true,
+    "failures": 0,
+    "errors": 0,
+    "reruns": 0,
+    "focused_cases": 8,
+    "focused_assertions": 312,
+    "st009_recovery_cases": 2,
+    "st009_recovery_assertions": 83,
+    "native_pat_regression_cases": 1,
+    "native_pat_regression_assertions": 23,
+    "list_link_regression_cases": 1,
+    "list_link_regression_assertions": 54,
+    "unique_cases": 12,
+    "unique_passed_assertions": 472,
+    "case_results": [
+      {
+        "name": "Tests\\Feature\\Core\\Office\\PlanDetailPageTest::test_plan_detail_proves_native_receipts_and_clamps_each_line_without_offsetting_shortage",
+        "assertions": 51,
+        "outcome": "passed"
+      },
+      {
+        "name": "Tests\\Feature\\Core\\Office\\PlanDetailPageTest::test_minimal_plan_read_preserves_proven_quantities_while_masking_history_supplier_and_costs",
+        "assertions": 73,
+        "outcome": "passed"
+      },
+      {
+        "name": "Tests\\Feature\\Core\\Office\\PlanDetailPageTest::test_receipt_routes_are_actual_only_and_read_only_for_standalone_and_plan_linked_receipts",
+        "assertions": 64,
+        "outcome": "passed"
+      },
+      {
+        "name": "Tests\\Feature\\Core\\Office\\PlanDetailPageTest::test_snapshot_and_final_primary_grants_keep_plan_receipts_and_private_masks_coherent",
+        "assertions": 18,
+        "outcome": "passed"
+      },
+      {
+        "name": "Tests\\Feature\\Core\\Office\\PlanDetailPageTest::test_native_office_close_requires_reason_version_and_idempotency_without_inventory_changes",
+        "assertions": 36,
+        "outcome": "passed"
+      },
+      {
+        "name": "Tests\\Feature\\Core\\Office\\PlanDetailPageTest::test_typed_office_close_recovery_requires_owned_current_read_and_rechecks_pending_and_completed_results",
+        "assertions": 17,
+        "outcome": "passed"
+      },
+      {
+        "name": "Tests\\Feature\\Core\\Office\\PlanDetailPageTest::test_unproven_receipt_quantities_and_malformed_close_claim_or_audit_never_escape_as_valid_facts",
+        "assertions": 37,
+        "outcome": "passed"
+      },
+      {
+        "name": "Tests\\Feature\\Core\\Office\\PlanDetailPageTest::test_exact_lot_cost_link_resolves_page_and_fragment_with_current_rights_without_writing_prices",
+        "assertions": 16,
+        "outcome": "passed"
+      },
+      {
+        "name": "Tests\\Feature\\Core\\Office\\PurchasePlanCreatePageTest::test_office_recovery_returns_original_draft_and_sent_results_after_later_state_and_write_grant_loss",
+        "assertions": 35,
+        "outcome": "passed"
+      },
+      {
+        "name": "Tests\\Feature\\Core\\Office\\PurchasePlanCreatePageTest::test_typed_office_recovery_rejects_malformed_claims_audits_and_coherent_wrong_plan_binding",
+        "assertions": 48,
+        "outcome": "passed"
+      },
+      {
+        "name": "Tests\\Feature\\Core\\Office\\PurchasingPageTest::test_unified_rows_count_actual_receipts_once_and_summaries_cover_the_filtered_scope",
+        "assertions": 54,
+        "outcome": "passed"
+      },
+      {
+        "name": "Tests\\Feature\\Core\\Purchasing\\RequestResultsApiTest::test_all_five_plan_operations_return_original_public_results_after_later_state_changes_without_business_writes",
+        "assertions": 23,
+        "outcome": "passed"
+      }
+    ],
+    "junit_sha256": "aee470b9ab6ecd16d4621f1bf21d2784cb17621876202833cc41918ff472436a",
+    "stdout_sha256": "052b301e2cdd98a78dde77c665c2573123950329398217207cc29a1a82945361"
+  },
+  "verification": {
+    "pint_nine_scoped_php": "PASS",
+    "phpstan_seven_app_files_level7": "PASS, 0 errors",
+    "frontend_helper_groups": 7,
+    "sfc_syntax": "PASS",
+    "css_syntax": "PASS",
+    "isolated_vue_typecheck": "PASS",
+    "isolated_vite_build": "PASS",
+    "final_page_asset": "assets/PlanDetail-y9nz7OKd.js",
+    "user_vite_hot_file_preserved": true,
+    "unrelated_wip_excluded": true,
+    "native_close_payload_and_pat_unchanged": true
+  },
+  "source_hashes": {
+    "backend/app/Http/Controllers/Web/PlanDetailController.php": {
+      "raw_sha256": "1ada09d790b1be1dc0c7b44fc426d025b8c475e5f3e4076e02ea622ddf71b41c",
+      "canonical_lf_sha256": "1ada09d790b1be1dc0c7b44fc426d025b8c475e5f3e4076e02ea622ddf71b41c"
+    },
+    "backend/app/Http/Controllers/Web/LotPricingFocusController.php": {
+      "raw_sha256": "13de9dbc1f55f2daa87f0c58a77c457d0f9872b95de2d58dd40faa1e975c19f3",
+      "canonical_lf_sha256": "13de9dbc1f55f2daa87f0c58a77c457d0f9872b95de2d58dd40faa1e975c19f3"
+    },
+    "backend/app/Support/Crm/PlanDetailAccess.php": {
+      "raw_sha256": "317339eb67638aca824a60cd00dc3fbd886ced5151f3e63fa5f0eedb47f9ef68",
+      "canonical_lf_sha256": "317339eb67638aca824a60cd00dc3fbd886ced5151f3e63fa5f0eedb47f9ef68"
+    },
+    "backend/app/Support/Crm/PlanDetailReadModel.php": {
+      "raw_sha256": "920a23a8c96e4a9ba385c9273328ef04fbee5535415118be8f9fba3f7051335d",
+      "canonical_lf_sha256": "920a23a8c96e4a9ba385c9273328ef04fbee5535415118be8f9fba3f7051335d"
+    },
+    "backend/app/Support/Crm/PlanDetailSource.php": {
+      "raw_sha256": "6e2225a4ffe95952819f2c6aed99d77fa48d6ad291d03784a1243e2dc4ec4148",
+      "canonical_lf_sha256": "6e2225a4ffe95952819f2c6aed99d77fa48d6ad291d03784a1243e2dc4ec4148"
+    },
+    "backend/app/Support/Commands/OfficePurchasePlanResultLookup.php": {
+      "raw_sha256": "5d3578f9da1a87db203da7e38ec6b1071a0481553fd3972378482cabbfe317b6",
+      "canonical_lf_sha256": "5d3578f9da1a87db203da7e38ec6b1071a0481553fd3972378482cabbfe317b6"
+    },
+    "backend/app/Support/Crm/PurchasingReadModel.php": {
+      "raw_sha256": "38b66182ae855315d5efe63bfbfc89afa2dc59ed1c0ace3bb6fa45e54b07cded",
+      "canonical_lf_sha256": "38b66182ae855315d5efe63bfbfc89afa2dc59ed1c0ace3bb6fa45e54b07cded"
+    },
+    "backend/tests/Feature/Core/Office/PlanDetailPageTest.php": {
+      "raw_sha256": "ea9fc96ea2066a712987533bb094720ccb6d78d0b25bf4400f8da034d8a02514",
+      "canonical_lf_sha256": "ea9fc96ea2066a712987533bb094720ccb6d78d0b25bf4400f8da034d8a02514"
+    },
+    "backend/tests/Feature/Core/Office/PurchasingPageTest.php": {
+      "raw_sha256": "d56b9018ba587f5f799922e698e35e770df01ed724a7b557a694508ee52afc73",
+      "canonical_lf_sha256": "d56b9018ba587f5f799922e698e35e770df01ed724a7b557a694508ee52afc73"
+    },
+    "backend/resources/js/Pages/Crm/PlanDetail.vue": {
+      "raw_sha256": "946559c2dd001f0ffbfc48c577e73448c2e10d625e2bc8a0aab7152a1efe509a",
+      "canonical_lf_sha256": "946559c2dd001f0ffbfc48c577e73448c2e10d625e2bc8a0aab7152a1efe509a"
+    },
+    "backend/resources/js/crm/plan-detail.ts": {
+      "raw_sha256": "067c39d88f66c769b1b7c851de024056e94980f38e861740ea8eb328d06cbd77",
+      "canonical_lf_sha256": "067c39d88f66c769b1b7c851de024056e94980f38e861740ea8eb328d06cbd77"
+    },
+    "backend/resources/css/stitch-plan-detail.css": {
+      "raw_sha256": "589456a07d340bdd7e298c3ebe8bbda71abf637d8c4e66eeb967578919cd3411",
+      "canonical_lf_sha256": "589456a07d340bdd7e298c3ebe8bbda71abf637d8c4e66eeb967578919cd3411"
+    },
+    "backend/resources/js/Layouts/StitchLayout.vue": {
+      "raw_sha256": "bb6bd2a036d58ec907f85120e251b37dc921cbc8fdd3818a35020efdbff3d4df",
+      "canonical_lf_sha256": "bb6bd2a036d58ec907f85120e251b37dc921cbc8fdd3818a35020efdbff3d4df"
+    },
+    "backend/resources/js/Pages/Crm/PurchasePlans.vue": {
+      "raw_sha256": "1e0cf3ba667c2b40b68343f26a5e3ff7ee051ae0fadde4cae7e74057e7f8d1f5",
+      "canonical_lf_sha256": "1e0cf3ba667c2b40b68343f26a5e3ff7ee051ae0fadde4cae7e74057e7f8d1f5"
+    },
+    "backend/resources/js/Pages/Crm/PlanCreate.vue": {
+      "raw_sha256": "dc87c1e30349e9b7b4b4b0a9f5fb5795185f914d5e26d3aa3d1e8746be162070",
+      "canonical_lf_sha256": "1459894765e96feec50ea74d56c1e34149cb248d10e3aa1e7c61ce89feaf0d56"
+    },
+    "backend/resources/js/Pages/Crm/LotPricing.vue": {
+      "raw_sha256": "083aabb8eb21f26a6700ac5194c6a9073f5571cff27cb21bb0ca3fb6f5bddd8c",
+      "canonical_lf_sha256": "083aabb8eb21f26a6700ac5194c6a9073f5571cff27cb21bb0ca3fb6f5bddd8c"
+    }
+  },
+  "shared_scope": {
+    "backend/routes/web.php": {
+      "canonical_lf_sha256": "811ccc5baed19e02eec44fe3a03060b45291885ac6c75bbe8a368ddde1a3b744",
+      "inserted_imports": 2,
+      "inserted_get_routes": 5,
+      "unrelated_working_lines_excluded": 3
+    },
+    "backend/tests/Feature/Core/Office/OfficeSpaApiTest.php": "Unrelated38-line WIP excluded, not tested or staged by this milestone"
+  },
+  "remaining_gates": [
+    "Whole-frame pixel diff and customer visual acceptance",
+    "Dark frame",
+    "ST011 receive-plan destination",
+    "Existing-plan editing/copy/cancel workflows",
+    "Production-scale validation beyond bounded20000-source guard"
+  ],
+  "complete_design_pairs": 0,
+  "total_design_pairs": 89,
+  "master_st010_checked": false,
+  "source_database_accessed": false,
+  "source_database_changed": false,
+  "sql_backup_required": false
+}

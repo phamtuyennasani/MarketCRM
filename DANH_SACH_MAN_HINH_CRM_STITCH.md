@@ -29,7 +29,7 @@ Mỗi dòng checklist đại diện cho **một cặp Sáng + Tối**. Các form
 
 **Đã xác nhận đạt: 0/89 cặp, tương ứng 0/178 frame. Còn 89/89 cặp cần đối chiếu và hoàn thiện.**
 
-Hiện chưa chốt màn toàn phạm vi100%. ST-001, ST-002, ST-003, ST-004, ST-005, ST-007 và ST-008 đã chốt phạm vi trình bày/control nội trang bản Sáng nêu trong bằng chứng; bản Tối cùng các phần còn chờ vẫn theo dõi riêng bên dưới. ST-006 đã triển khai nền Sáng và kết nối công nợ, còn gate màu trạng thái/hạn mức nêu riêng bên dưới. ST-009 đã triển khai/kiểm nền Sáng/create, còn mapping mã và các gate toàn phạm vi nêu bên dưới. Các màn WIP khác chưa được chốt. Không tick hoàn tất chỉ dựa trên phần code đã tạo.
+Hiện chưa chốt màn toàn phạm vi100%. ST-001, ST-002, ST-003, ST-004, ST-005, ST-007, ST-008 và ST-010 đã chốt phạm vi trình bày/control nội trang bản Sáng nêu trong bằng chứng; bản Tối cùng các phần còn chờ vẫn theo dõi riêng bên dưới. ST-006 đã triển khai nền Sáng và kết nối công nợ, còn gate màu trạng thái/hạn mức nêu riêng bên dưới. ST-009 đã triển khai/kiểm nền Sáng/create, còn mapping mã và các gate toàn phạm vi nêu bên dưới. Các màn WIP khác chưa được chốt. Không tick hoàn tất chỉ dựa trên phần code đã tạo.
 
 ### Triển khai bản Sáng trước — ST-001
 
@@ -50,7 +50,7 @@ Theo yêu cầu mới nhất, thực hiện **từng màn một**, bản Sáng t
 - [x] Đọc đúng frame `node_15445459965038870615`, ghi [thông số thiết kế](docs/design/stitch-ST-002-light.md); giữ bốn KPI và một bảng chung, không dùng bố cục Warehouse WIP.
 - [x] Kết nối snapshot Laravel theo quyền, phân biệt kế hoạch và phiếu thực nhận, không đếm trùng kế hoạch tổng hợp của nhập trực tiếp; tìm kiếm/lọc/phân trang/CSV có fingerprint.
 - [x] QA bản Sáng1280×1024 khớp các vùng đo của Stitch, mobile390×844/bàn phím/reduced motion, lỗi/retry/hủy CSV, tài khoản chỉ đọc và CSV che dữ liệu; kiểm hồi quy shell Dashboard. Xem [bằng chứng ST-002](docs/evidence/ST-002-light-20261207.md).
-- [ ] Hoàn tất workflow ST-009/ST-010/ST-011: tạo mới ST-009 đã nối/kiểm theo bằng chứng riêng; sửa/phát hành phiếu cũ và các màn ST-010/ST-011 còn chờ, nút đích chưa làm vẫn báo đang hoàn thiện.
+- [ ] Hoàn tất toàn bộ workflow đích: tạo mới ST-009 và chi tiết/đóng thiếu ST-010 đã nối, kiểm bằng native theo phạm vi Sáng riêng; **Xem chi tiết** từ dòng thật ST-002 đã mở ST-010. Sửa/phát hành phiếu cũ, cancel/copy/edit và ST-011 còn chờ; nút nhận chưa có màn đích vẫn thông báo đang hoàn thiện.
 - [ ] Triển khai/đối chiếu bản Tối và chốt đủ toàn phạm vi trước tick cặp ST-002.
 
 **ST-002 vẫn `[ ]`; tổng vẫn0/89 cặp.** Đã chốt trình bày/control tại trang bản Sáng; ST-003 Sáng được thực hiện tiếp bên dưới.
@@ -130,6 +130,17 @@ Theo yêu cầu mới nhất, thực hiện **từng màn một**, bản Sáng t
 - [ ] Chốt toàn phạm vi100%: mẫu có hai mã trong khi native chỉ có một mã; hiện header dùng đúng mã thật. Chưa có pixel-diff toàn frame, bản Tối/modal độc lập/sửa-copy/ST-010/màn nhập trực tiếp và kiểm tải production còn chờ. Không tick cặp bằng số đo hoặc test chức năng.
 
 **ST-009 vẫn `[ ]`; tổng vẫn0/89 cặp.** Đã hoàn thành nền Sáng/create theo phạm vi có bằng chứng; tiếp ST-010 Sáng. Không backup/dọn SQL vì database nguồn không đổi.
+
+### ST-010 bản Sáng — Chi tiết phiếu nhập & Đóng thiếu
+
+- [x] Đọc đúng frame `node_2878547557985552307`, lưu [đặc tả](docs/design/stitch-ST-010-light.md) và [58 vùng nguồn](docs/evidence/ST-010-source-20261207.json). Shell256/64, bốn KPI, bảng/lịch sử bên trái và form đóng thiếu bên phải; chữ, số tabular, tiền tố lô và nút chờ đúng nguồn. Đối chiếu58/58 vùng DOM1280×1024/DPR1,5 sai số0 ở lượt cuối, đủ ba font; không suy thành chứng nhận pixel-diff toàn frame.
+- [x] Snapshot/chứng cứ native tính phần thiếu theo từng dòng, nhận vượt mặt hàng này không bù thiếu mặt hàng khác; supplier/history/giá có mask riêng. Reader chỉ `purchase-plans.view` vẫn thấy100/96/4 nhưng không lộ NCC/lịch sử/lô/giá/action, không biến dữ liệu thiếu quyền thành0. Phiếu thực nhận liên kết mở riêng chỉ có96 thực nhận, dự kiến/còn thiếu là— và không có form đóng.
+- [x] Đóng thiếu native với một `reason` kết hợp lý do/căn cứ≤1.000 ký tự; journal theo actor/document/key/body. UI kiểm cắt Request→reload không autoPOST→GET404→retry đúng key/body, rồi cắt ResponseHTTP200→reload/GET phục hồi `CLOSED_SHORT`v4 không POST thêm, giữ4kg thiếu. Wait và required không POST; nhận ST-011 chỉ thông báo đang hoàn thiện.
+- [x] Nối **Xem chi tiết** từ ST-002; link giá vốn server focus đúng lô PENDING tại ST-003 trang2/input rỗng được focus, không ghi giá. QA mobile390/client375/scroll375, bảng308/528 cuộn riêng, mã native dài/hai CTA xếp rộng342,666px; menu chuột/phím/focus trap/brand/account/Escape, lỗi500/retry focus main và reduced motion0s đạt theo [bằng chứng](docs/evidence/ST-010-light-20261207.md).
+- [x] Backend12 ca/472 assertion duy nhất (8 mới312 +2 ST-00983 +1 PAT23 +1 danh sách cũ54), Pint9 tệp/PHPStan mức7 trên7 tệp app, helper7/SFC và isolated typecheck/build đạt.63 bảng chỉ cập nhật kế hoạch fixture qua close-short, thêm1 request result/2 audit; mọi dòng cũ khác và kho/quỹ/bán/phiếu nhận giữ nguyên. Database nguồn không truy cập/không đổi, không backup/dọn SQL.
+- [ ] Chốt toàn phạm vi100%: pixel-diff toàn frame và bản Tối chưa làm; ST-011/cancel/copy/edit ngoài phạm vi. Guard20.000 nguồn chưa phải chứng nhận quy mô production; typed recovery chứng minh original result/audit/quyền hiện tại, không tái dựng original input hash.
+
+**ST-010 vẫn `[ ]`; tổng vẫn0/89 cặp.** Đã chốt phạm vi nội trang Sáng có bằng chứng; tiếp theo ST-011 Sáng theo plan, không tự đóng các gate UI-CRM/Flutter.
 
 Các mốc chức năng đã có bằng chứng từ trước vẫn được giữ, nhưng không tự chuyển thành tick nghiệm thu giao diện 100%:
 

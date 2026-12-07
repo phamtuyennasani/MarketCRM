@@ -26,6 +26,7 @@ const reviewDialog = ref<HTMLDialogElement>(), reviewHeading = ref<HTMLElement>(
 const reviewOpen = ref(false), saving = ref(false), changes = ref<LotPriceChange[]>([]), restored = ref(false), storageWarning = ref('');
 const reviewValidation = ref('');
 let request: AbortController | undefined, generation = 0, exportRequest: AbortController | undefined, exportGeneration = 0, mounted = false;
+let requestedCostFocus: string | null = null;
 let storageWorks = true;
 const owner = props.user.id ?? props.user.username ?? '';
 const storageKey = owner ? 'crm:lot-pricing:v1:' + encodeURIComponent(owner) : '';
@@ -80,6 +81,13 @@ async function load() {
         page.value = result.rows.pagination.page; historyPage.value = result.history.pagination.page;
     } catch (error) { if (current === generation && !controller.signal.aborted) failure.value = failed(error); }
     finally { if (current === generation) loading.value = false; }
+    if (current !== generation || !mounted || failure.value || !requestedCostFocus) return;
+    const targetId = requestedCostFocus; requestedCostFocus = null;
+    await nextTick();
+    if (current !== generation || !mounted || controller.signal.aborted || locked.value || reviewOpen.value) return;
+    const input = document.getElementById(targetId);
+    if (input instanceof HTMLInputElement && !input.disabled) { input.focus({ preventScroll: true }); input.scrollIntoView({ block: 'center', behavior: 'auto' }); }
+    else notify('Danh sách hoặc quyền nhập giá đã thay đổi. Mở lại lô từ phiếu nhập để đối chiếu.');
 }
 function applyFilters() { if (locked.value) return; page.value = 1; historyPage.value = 1; load(); }
 function siteChosen(option: DashboardOption | null) { selectedSite.value = option; supplierId.value = ''; selectedSupplier.value = null; applyFilters(); }
@@ -250,7 +258,7 @@ async function exportCsv() {
     } catch (error) { if (current === exportGeneration && !controller.signal.aborted) notify(failed(error)); }
     finally { if (current === exportGeneration) { exporting.value = false; exportRequest = undefined; } }
 }
-onMounted(() => { mounted = true; restore(); load(); window.addEventListener('beforeunload', beforeUnload); });
+onMounted(() => { mounted = true; requestedCostFocus = /^#lot-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}-cost$/.test(window.location.hash) ? window.location.hash.slice(1) : null; restore(); load(); window.addEventListener('beforeunload', beforeUnload); });
 onUnmounted(() => { mounted = false; request?.abort(); generation++; cancelExport(); persist(); stopNavigation(); window.removeEventListener('beforeunload', beforeUnload); });
 </script>
 

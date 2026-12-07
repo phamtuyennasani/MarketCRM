@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Head, Link } from '@inertiajs/vue3';
+import { Head, Link, router } from '@inertiajs/vue3';
 import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue';
 import StitchLayout from '../../Layouts/StitchLayout.vue';
 import SearchSelect from '../../Components/Stitch/SearchSelect.vue';
@@ -94,7 +94,11 @@ function rowAction(row: PurchasingRow) {
     if (row.shortage_open && row.permissions.close_short) return 'Đóng thiếu';
     return 'Xem chi tiết';
 }
-function openRow(row: PurchasingRow) { planned(row.raw_status === 'DRAFT' && (row.permissions.edit || row.permissions.publish) ? 'Tạo phiếu nhập dự kiến' : 'Chi tiết phiếu nhập & Đóng thiếu'); }
+function openRow(row: PurchasingRow) {
+    if (row.raw_status === 'DRAFT' && (row.permissions.edit || row.permissions.publish)) { planned('Tạo phiếu nhập dự kiến'); return; }
+    const prefix = row.kind === 'PLAN' ? '/crm/purchase-plans/' : '/crm/goods-receipts/';
+    if (row.detail_url === prefix + row.id && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(row.id)) router.visit(row.detail_url);
+}
 async function exportCsv() {
     if (!data.value || exporting.value || loading.value || failure.value) return;
     const snapshot = data.value, current = ++exportGeneration, controller = new AbortController();
