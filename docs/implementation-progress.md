@@ -1,5 +1,9 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Khách sỉ và hồ sơ khách hàng theo MCP — 08/12/2026
+
+Thêm ST-006 danh sách/KPI/bảng nợ từng sạp và ST-019 form hồ sơ/cảnh báo trùng số/sổ nợ chỉ đọc, bám hai layout Stitch mới. Router chọn đúng khách/sạp, sidebar active; tạo/sửa metadata trong phiên, không thu nợ/sửa hạn mức/ghi công nợ. Fixture18khách đối soát đúng48,65triệu; null khác0; trùng SĐT có chọn hồ sơ cũ hoặc xác nhận khác người, version guard giữ dữ liệu. Build/typecheck+23kiểm tra đạt;12customer chạy lại sau chỉnh cuối. Browser tìm không dấu/lọc sạp/link/required/duplicate/tạo/sửa/Hủy;2cặp ảnh và1280px. [Checklist/ảnh/giới hạn](evidence/customers-ui-20261208.md). Audit16source/91,75pending; nghiệm thu toàn frame vẫn mở. Không backend/API/DB/SQL, giữ WIP khác.
+
 ## Hoàn thiện nhóm Kế hoạch và phiếu nhập — 08/12/2026
 
 Đã đối chiếu MCP lại ST-002/003/009/010/011/049/050, đủ giao diện và router trong nhóm, có bảy cặp ảnh nguồn HTML Stitch/CRM. Browser kiểm required, nhận một phần tới kết quả, chặn trùng mã, đóng thiếu giữ dự kiến/thực nhận, desktop1280/rộng. Chỉnh tỷ lệ panel2:1, bảng nhận căn phải và chia cột, tiêu đề; kết quả chỉ theo review/phiếu hiện tại; toast trên native dialog và phát sau điều hướng. Build/typecheck đạt,64 kiểm tra cũ +1 regression mới đạt qua hai lượt. [Checklist/ảnh/giới hạn](evidence/purchase-complete-20261208.md). Chưa nâng nghiệm thu toàn frame lên100%; không backend/API/DB/SQL, giữ WIP khác.

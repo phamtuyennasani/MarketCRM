@@ -1,0 +1,68 @@
+{
+  "source": "Native Chrome via Computer Use; source screenshots render Stitch MCP HTML",
+  "images": [
+    {
+      "file": "ST-006-crm.jpg",
+      "bytes": 229754,
+      "size": [
+        2560,
+        1409
+      ],
+      "sha256": "c58f0948527948c458775eedc779bffbfe5aaea8edcfbd814d9a0d8c68527033"
+    },
+    {
+      "file": "ST-006-site-filter.jpg",
+      "bytes": 215983,
+      "size": [
+        2560,
+        1409
+      ],
+      "sha256": "1325bed9032bccb17cb0eb90af0ee6da56ecf0037b4b978ca6d19cd23669f21f"
+    },
+    {
+      "file": "ST-006-stitch-html.jpg",
+      "bytes": 225131,
+      "size": [
+        2560,
+        1409
+      ],
+      "sha256": "551b5ab5a715cfa601ef456fc1aac39195c68346d907ad235ee9e74590ea36b4"
+    },
+    {
+      "file": "ST-019-created.jpg",
+      "bytes": 219665,
+      "size": [
+        2560,
+        1409
+      ],
+      "sha256": "1b309195bd90d7443e999f74d78093c8fd7c264fa90c08e386b5b06e41614aa9"
+    },
+    {
+      "file": "ST-019-crm.jpg",
+      "bytes": 227643,
+      "size": [
+        2560,
+        1409
+      ],
+      "sha256": "242d6d1f833dd4a074c0f18dfdbb602f65fcd77dd19328a94f48a1d086130e47"
+    },
+    {
+      "file": "ST-019-desktop-1280.jpg",
+      "bytes": 187862,
+      "size": [
+        1281,
+        1410
+      ],
+      "sha256": "98d23cffb8835f868bd6d16b2745e1f53fcd25eff210268cb9b19b336197b375"
+    },
+    {
+      "file": "ST-019-stitch-html.jpg",
+      "bytes": 199064,
+      "size": [
+        2560,
+        1409
+      ],
+      "sha256": "7104b1b45b41573b7b13e4a468603f9940d8337ede5baf5a8eb3363c3ba2c337"
+    }
+  ]
+}

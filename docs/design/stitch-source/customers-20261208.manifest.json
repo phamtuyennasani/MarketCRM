@@ -1,0 +1,18 @@
+{
+  "project": "12100456644064816762",
+  "screens": [
+    {
+      "id": "ST-006",
+      "node": "node_9931807622039103933",
+      "file": "ST-006-customers-20261208.html",
+      "sha256": "d1413cc4ffc039e64d63ade5aa08e846741c93801617e2dd2a313ed1a08c651d"
+    },
+    {
+      "id": "ST-019",
+      "node": "node_5727774692371034589",
+      "file": "ST-019-customers-20261208.html",
+      "sha256": "8800c3b10b663a3f63781bf8a0a3ffdad8b8f675613b870e93ebbd9378a5dbef"
+    }
+  ],
+  "screenshot": "MCP screenshot is empty; comparison images render exported HTML."
+}

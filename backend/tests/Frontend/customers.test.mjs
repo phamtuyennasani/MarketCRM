@@ -1,0 +1,84 @@
+import test, { after } from 'node:test';
+import assert from 'node:assert/strict';
+import { createServer } from 'vite';
+import { fileURLToPath } from 'node:url';
+const vite = await createServer({ configFile: fileURLToPath(new URL('../../vite.ui.config.ts', import.meta.url)), server: { middlewareMode: true, hmr: false }, logLevel: 'error' });
+after(() => vite.close());
+const domain = await vite.ssrLoadModule('/resources/js/ui/customers.ts');
+const { customers, customerAccounts, customerMovements } = await vite.ssrLoadModule('/resources/js/ui/fixtures/customers.ts');
+const { customerOverview, customerDebt, accountBalance, filterCustomers, createCustomer, saveCustomer, customerDraft, customerDuplicateKey, customerDuplicates, blankCustomer, nearCustomerLimit } = domain;
+const newDraft = () => ({ ...blankCustomer(), code: 'kh-new', name: 'Bếp mới' });
+
+test('the complete customer fixture reconciles all four Stitch KPIs and selected customer totals', () => {
+    assert.equal(customers.length, 18);
+    assert.equal(new Set(customers.map(row => row.id)).size, 18);
+    assert.equal(new Set(customers.map(row => row.code)).size, 18);
+    assert.deepEqual(customerOverview(customers, customerAccounts), { balance: 48650000, owing: 18, credit: 8650000, collected: 6400000, returnOffset: 150000, creditOrders: 11, nearLimit: 2 });
+    const debt = customerDebt(customerAccounts, 'customer-1');
+    assert.equal(debt.balance, 14200000);
+    assert.equal(debt.opening + debt.purchases - debt.paidAtSale - debt.collected - debt.returnOffset + debt.adjustment, debt.balance);
+    assert.equal(customerDebt(customerAccounts, 'customer-1', '1').balance, 9000000);
+    assert.equal(customerDebt(customerAccounts, 'customer-1', '2').balance, 5200000);
+});
+test('uninitialized debt stays distinct from zero, and site totals cannot borrow another site balance', () => {
+    assert.equal(domain.customerShortMoney(3200000), '3,2tr');
+    assert.equal(domain.customerShortMoney(145001), '145.001đ', 'compact display must not round a non-exact tenth of a million');
+    assert.equal(customerDebt(customerAccounts, 'customer-108', '2').balance, 0);
+    assert.equal(customerDebt(customerAccounts, 'customer-108', '3').balance, null);
+    assert.equal(customerDebt(customerAccounts, 'UNKNOWN').balance, null);
+    const account = { customerId: 'test', siteId: '1', initialized: true, opening: 100, purchases: 10, paidAtSale: 5, collected: 5, returnOffset: 10, adjustment: -20, creditOrders: 1 };
+    assert.equal(accountBalance(account), 70);
+    assert.equal(accountBalance({ customerId: 'test', siteId: '2', initialized: false }), null);
+    assert.ok(nearCustomerLimit({ ...customers[0], creditLimit: 0 }, customerAccounts));
+    assert.equal(nearCustomerLimit({ ...customers[0], creditLimit: null }, customerAccounts), false);
+});
+test('Vietnamese name/code/phone search and site scope keep inactive debt records visible', () => {
+    assert.equal(filterCustomers(customers, customerAccounts, 'binh duong')[0].id, 'customer-1');
+    assert.equal(filterCustomers(customers, customerAccounts, '+84 918 452 810')[0].id, 'customer-1');
+    assert.equal(filterCustomers(customers, customerAccounts, 'KH-0108')[0].id, 'customer-108');
+    assert.equal(filterCustomers(customers, customerAccounts, 'Bình Dương', '3').length, 0);
+    assert.equal(filterCustomers([{ ...customers[0], active: false }], customerAccounts).length, 1);
+    assert.equal(filterCustomers([{ ...customers[0], kind: 'retail' }], customerAccounts).length, 1, 'changing classification must not hide existing debt');
+    assert.equal(filterCustomers([{ ...customers[0], kind: 'retail' }], []).length, 0);
+    assert.equal(customerOverview(customers.map(row => ({ ...row, kind: 'retail', active: false })), customerAccounts).balance, 48650000, 'profile status/type cannot erase balances from overview');
+});
+test('creating a profile requires identity, unique code, valid optional contact and cannot initialize debt or set credit limit', () => {
+    assert.throws(() => createCustomer(customers, blankCustomer()), /mã khách hàng/);
+    assert.throws(() => createCustomer(customers, { ...newDraft(), name: ' ' }), /tên khách hàng/);
+    assert.throws(() => createCustomer(customers, { ...newDraft(), code: 'kh-0001' }), /đã tồn tại/);
+    assert.throws(() => createCustomer(customers, { ...newDraft(), phone: 'abc123' }), /không hợp lệ/);
+    const saved = createCustomer(customers, { ...newDraft(), creditLimit: 999999, balance: 100 });
+    assert.equal(saved.code, 'KH-NEW');
+    assert.equal(saved.phone, '');
+    assert.equal(saved.creditLimit, null);
+    assert.equal('balance' in saved, false);
+    assert.equal(customerDebt(customerAccounts, saved.id).balance, null);
+    assert.notEqual(createCustomer([...customers, saved], { ...newDraft(), code: 'KH-NEXT' }).id, saved.id);
+});
+test('duplicate phones require an explicit current decision, normalize +84, and never merge identities or debts', () => {
+    const draft = { ...newDraft(), phone: '+84 908 112 233' };
+    const key = customerDuplicateKey(customers, draft.phone);
+    assert.equal(customerDuplicates(customers, draft.phone)[0].id, 'customer-42');
+    assert.throws(() => createCustomer(customers, draft), /khác người/);
+    const result = createCustomer(customers, draft, key);
+    assert.notEqual(result.id, 'customer-42');
+    assert.equal(customerDebt(customerAccounts, result.id).balance, null);
+    assert.equal(customerDebt(customerAccounts, 'customer-42').balance, 2400000);
+    const updated = saveCustomer([...customers, result], result.id, result.version, { ...customerDraft(result), notes: 'Ghi chú mới' });
+    assert.equal(updated.find(row => row.id === result.id).notes, 'Ghi chú mới', 'retaining an already-saved phone does not ask the same identity decision again');
+    assert.throws(() => createCustomer(customers.map(row => row.id === 'customer-42' ? { ...row, version: 2 } : row), draft, key), /khác người/);
+    assert.throws(() => createCustomer(customers, { ...draft, phone: customers[0].phone }, key), /khác người/);
+    assert.equal(customerDuplicateKey(customers, customers[0].phone, customers[0].id), '');
+});
+test('profile edits retain identity, credit limit and every readonly account/movement; stale edits fail atomically', () => {
+    const before = JSON.stringify([customers, customerAccounts, customerMovements]);
+    const original = customers[0];
+    const rows = saveCustomer(customers, original.id, original.version, { ...customerDraft(original), name: 'Tên đã sửa', active: false, creditLimit: 0, balance: 0 });
+    assert.equal(rows[0].id, original.id);
+    assert.equal(rows[0].name, 'Tên đã sửa');
+    assert.equal(rows[0].active, false);
+    assert.equal(rows[0].creditLimit, 15000000);
+    assert.equal(rows[0].version, 2);
+    assert.throws(() => saveCustomer(rows, original.id, 1, customerDraft(original)), /đã thay đổi/);
+    assert.equal(JSON.stringify([customers, customerAccounts, customerMovements]), before);
+});

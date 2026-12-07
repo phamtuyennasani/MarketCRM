@@ -2,7 +2,7 @@
 
 Đối chiếu trực tiếp danh sách Stitch MCP ngày08/12/2026 với component thực tế của từng route Vue. “Có source” chỉ xác nhận component đã dựng; checkbox nghiệm thu vẫn để trống khi chưa đủ QA/ảnh đối chiếu.
 
-Toàn project **244 screen**; **91 CRM Sáng**, **89 CRM Tối**. Vòng UI-only có **14/91 route có source**, **77 chờ triển khai**, **0 nghiệm thu toàn frame**.
+Toàn project **244 screen**; **91 CRM Sáng**, **89 CRM Tối**. Vòng UI-only có **16/91 route có source**, **75 chờ triển khai**, **0 nghiệm thu toàn frame**.
 
 ST-022 đăng nhập không còn trên MCP hiện tại; không thêm lại vào phạm vi. Frame mới **Thêm sản phẩm mới (Modal)** được đặt mã **ST-092** để giữ nguyên các mã cũ, URL `/products/create`, được theo dõi cùng nhóm ST-005/ST-020 theo trạng thái source trong bảng. Số mục hiện tại là91, thay mốc90 của kiểm kê trước.
 
@@ -15,7 +15,7 @@ ST-004/ST-087 hiện có cùng nội dung main trong HTML MCP, dùng chung compo
 | ST-003 | CRM Admin · Lô chờ giá & Tất cả lô | `/lot-costs` | Có | [ ] |
 | ST-004 | CRM Admin · Kỳ vận hành & Duyệt kiểm kê | `/business-periods` | Có | [ ] |
 | ST-005 | CRM Admin · Quản lý sản phẩm | `/products` | Có | [ ] |
-| ST-006 | CRM Admin · Khách sỉ & Công nợ | `/customers` | Chưa | [ ] |
+| ST-006 | CRM Admin · Khách sỉ & Công nợ | `/customers` | Có | [ ] |
 | ST-007 | CRM Admin · Đối soát quỹ & Phiếu thu | `/cash-reconciliation` | Chưa | [ ] |
 | ST-008 | CRM Admin · Tồn kho toàn chợ | `/inventory` | Chưa | [ ] |
 | ST-009 | CRM Admin · Tạo phiếu nhập dự kiến | `/purchase-plans/create` | Có | [ ] |
@@ -28,7 +28,7 @@ ST-004/ST-087 hiện có cùng nội dung main trong HTML MCP, dùng chung compo
 | ST-016 | CRM Admin · ADM02 Quản lý Nhân viên | `/employees` | Chưa | [ ] |
 | ST-017 | CRM Admin · ADM03 Vai trò & Quyền | `/roles` | Chưa | [ ] |
 | ST-018 | CRM Admin · ADM04 Nhà cung cấp | `/suppliers` | Chưa | [ ] |
-| ST-019 | CRM Admin · ADM05 Hồ sơ & Form Khách hàng | `/customers/details` | Chưa | [ ] |
+| ST-019 | CRM Admin · ADM05 Hồ sơ & Form Khách hàng | `/customers/details/:id?` | Có | [ ] |
 | ST-020 | CRM Admin · ADM06 Chi tiết & Form Sản phẩm | `/products/details/:id?` | Có | [ ] |
 | ST-021 | CRM Admin · ADM07 Danh mục Lý do | `/reasons` | Chưa | [ ] |
 | ST-023 | CRM Admin · AUTH02 Tài khoản của tôi | `/account` | Chưa | [ ] |

@@ -1,0 +1,90 @@
+/* ST-006/ST-019 · Customer profiles and read-only debt · Stitch MCP 08/12/2026. */
+.crm-ui .customer-ui { color: #161d18; font-family: Inter, sans-serif; }
+.crm-ui .cu-heading { display: flex; align-items: start; justify-content: space-between; gap: 16px; }
+.crm-ui .cu-heading > div:first-child { flex: 1; min-width: 0; }
+.crm-ui .cu-heading h1 { font: 700 24px/30px Inter, sans-serif; letter-spacing: -.2px; }
+.crm-ui .cu-heading p { margin-top: 4px; color: #3d4941; font: 400 13px/18px Inter, sans-serif; text-wrap: pretty; }
+.crm-ui .cu-heading > .pw-button { align-self: flex-end; }
+.crm-ui .cu-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.crm-ui .customer-ui .pw-button--primary.pw-button--small { background: #0f5132; border-color: #0f5132; color: #fff; }
+.crm-ui .customer-ui .pw-button--primary.pw-button--small:hover:not(:disabled) { background: #1b6b46; }
+.crm-ui .cu-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.crm-ui .cu-kpis article { display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid #bfcbc2; border-radius: 16px; background: #fff; }
+.crm-ui .cu-kpis h2 { color: #3d4941; font: 600 12px/16px Inter, sans-serif; letter-spacing: .2px; }
+.crm-ui .cu-kpis strong { font: 700 18px/24px Inter, sans-serif; font-variant-numeric: tabular-nums; }
+.crm-ui .cu-kpis p { color: #3d4941; font: 400 13px/18px Inter, sans-serif; }
+.crm-ui .cu-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 16px; }
+.crm-ui .cu-card { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 16px; border: 1px solid #bfcbc2; border-radius: 16px; background: #fff; }
+.crm-ui .cu-card h2 { font: 600 18px/24px Inter, sans-serif; }
+.crm-ui .cu-card p { font: 400 13px/18px Inter, sans-serif; }
+.crm-ui .cu-toolbar { display: flex; align-items: center; gap: 12px; }
+.crm-ui .cu-search { display: flex; align-items: center; position: relative; flex: 1; min-width: 0; }
+.crm-ui .cu-search > span { position: absolute; left: 12px; color: #3d4941; font-size: 20px; pointer-events: none; }
+.crm-ui .cu-search input { width: 100%; min-width: 0; min-height: 40px; padding: 8px 12px 8px 40px; border: 1px solid #bfcbc2; border-radius: 12px; background: #e8f0eb; color: #161d18; font: 400 13px/18px Inter, sans-serif; }
+.crm-ui .cu-toolbar > .ui-select { flex: 0 1 208px; min-width: 160px; }
+.crm-ui .cu-table-wrap { width: 100%; overflow-x: auto; border: 1px solid #bfcbc2; border-radius: 12px; scrollbar-width: thin; }
+.crm-ui .cu-table { width: 100%; border-collapse: collapse; text-align: left; }
+.crm-ui .cu-table thead { background: #cbefe673; color: #0f5132; }
+.crm-ui .cu-table thead th { padding: 8px; font: 600 12px/16px Inter, sans-serif; white-space: nowrap; }
+.crm-ui .cu-table tbody :is(th, td), .crm-ui .cu-table tfoot :is(th, td) { padding: 12px 8px; border-top: 1px solid #bfcbc2; vertical-align: middle; font: 400 13px/18px Inter, sans-serif; }
+.crm-ui .cu-table strong { display: block; font: 600 15px/20px Inter, sans-serif; }
+.crm-ui .cu-table small { display: block; margin-top: 2px; color: #3d4941; font: 400 12px/18px Inter, sans-serif; }
+.crm-ui .cu-table .cu-number { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.crm-ui .cu-table tfoot { background: #f2f6f3; }
+.crm-ui .cu-table tfoot :is(th, td) { font-weight: 600; }
+.crm-ui .cu-customer-table { min-width: 480px; }
+.crm-ui .cu-customer-table th:first-child { width: 50%; }
+.crm-ui .cu-customer-table tbody th { text-align: left; }
+.crm-ui .cu-customer-table a { display: inline-block; color: #161d18; }
+.crm-ui .cu-customer-table a:hover { color: #0f5132; }
+.crm-ui .cu-customer-table .cu-selected { background: #cbefe64d; }
+.crm-ui .cu-account-table { min-width: 600px; }
+.crm-ui .cu-account-table tbody th { font-weight: 600; }
+.crm-ui .cu-account-table :is(td, th) { padding-block: 8px; }
+.crm-ui .cu-table.cu-account-table :is(tbody, tfoot) :is(td, th) { padding: 8px; }
+.crm-ui .cu-account-table tbody :is(td, th), .crm-ui .cu-account-table tfoot :is(td, th) { font-size: 12px; }
+.crm-ui .cu-profile-heading { display: flex; align-items: start; justify-content: space-between; gap: 8px; padding-bottom: 16px; border-bottom: 1px solid #bfcbc2; }
+.crm-ui .cu-profile-heading p { margin-top: 4px; color: #3d4941; font-variant-numeric: tabular-nums; }
+.crm-ui .cu-profile-heading h2 { font-size: 20px; line-height: 26px; }
+.crm-ui .cu-badge { display: inline-flex; align-items: center; width: fit-content; padding: 4px 8px; border-radius: 999px; background: #e8f0eb; font: 600 11px/16px Inter, sans-serif; white-space: nowrap; }
+.crm-ui .cu-badge--danger { flex-shrink: 0; background: #ffdad6; color: #93000a; }
+.crm-ui .cu-badge--uninitialized { background: #e7cfc2; color: #3d1f0b; }
+.crm-ui .cu-list-footer, .crm-ui .cu-profile-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-top: 8px; border-top: 1px solid #bfcbc2; }
+.crm-ui .cu-list-footer p, .crm-ui .cu-profile-footer p { color: #3d4941; }
+.crm-ui .cu-list-footer nav { display: flex; gap: 4px; }
+.crm-ui .cu-list-footer .pw-button { min-height: 32px; padding: 4px 8px; font-size: 11px; }
+.crm-ui .cu-profile-footer a { color: #0f5132; font: 600 12px/16px Inter, sans-serif; white-space: nowrap; }
+.crm-ui .cu-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.crm-ui .cu-field { display: flex; flex-direction: column; min-width: 0; gap: 4px; }
+.crm-ui .cu-field label { color: #3d4941; font: 600 11px/16px Inter, sans-serif; letter-spacing: .2px; }
+.crm-ui .cu-input { width: 100%; min-width: 0; min-height: 40px; padding: 8px; border: 1px solid #bfcbc2; border-radius: 12px; background: #fff; color: #161d18; font: 400 13px/18px Inter, sans-serif; transition: border-color 150ms ease, box-shadow 150ms ease; }
+.crm-ui .cu-field .ui-select__trigger { min-height: 40px; padding: 8px; background: #fff; font-size: 13px; font-weight: 400; }
+.crm-ui .customer-ui [aria-invalid='true'] { border-color: #ba1a1a; }
+.crm-ui .customer-ui [aria-invalid='true']:focus-visible { outline-color: #ba1a1a; box-shadow: 0 0 0 3px #ba1a1a1a; }
+.crm-ui .cu-duplicate { display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid #ba1a1a; border-radius: 12px; background: #ffdad640; }
+.crm-ui .cu-duplicate h3 { color: #ba1a1a; font: 600 15px/20px Inter, sans-serif; }
+.crm-ui .cu-duplicate--confirmed { border-color: #bfcbc2; background: #e8f0eb; }
+.crm-ui .cu-duplicate--confirmed h3 { color: #0f5132; }
+.crm-ui .cu-form-footer { display: flex; justify-content: flex-end; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid #bfcbc2; }
+.crm-ui .cu-ledger > header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.crm-ui .cu-ledger > header strong { font: 700 15px/20px Inter, sans-serif; font-variant-numeric: tabular-nums; }
+.crm-ui .cu-ledger h2, .crm-ui .cu-form > h2 { font-size: 15px; line-height: 20px; }
+.crm-ui .cu-debt-sites { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.crm-ui .cu-debt-sites article { display: flex; flex-direction: column; gap: 4px; padding: 8px; border: 1px solid #bfcbc2; border-radius: 12px; background: #e8f0eb; }
+.crm-ui .cu-debt-sites h3 { color: #3d4941; font: 600 11px/16px Inter, sans-serif; }
+.crm-ui .cu-debt-sites strong { font: 600 14px/20px Inter, sans-serif; font-variant-numeric: tabular-nums; }
+.crm-ui .cu-movement-wrap { border: 0; border-radius: 0; }
+.crm-ui .cu-movement-table { min-width: 420px; }
+.crm-ui .cu-movement-table thead { color: #3d4941; background: #fff; }
+.crm-ui .cu-movement-table :is(td, th) { padding-block: 8px; }
+.crm-ui .cu-notice { display: flex; align-items: center; gap: 8px; justify-content: space-between; padding: 12px; border: 1px solid #bfcbc2; border-radius: 12px; background: #fef3c766; }
+.crm-ui .cu-empty { padding: 28px 16px !important; text-align: center !important; color: #3d4941; }
+.crm-ui .cu-empty h2 { margin-bottom: 8px; }
+.crm-ui .cu-empty > .material-symbols-outlined { font-size: 32px; margin-bottom: 8px; }
+.crm-ui .cu-red { color: #ba1a1a; }
+.crm-ui .cu-green { color: #0f5132; }
+.crm-ui .cu-debt { color: #7b3418; }
+.crm-ui .cu-muted { color: #3d4941; }
+.crm-ui .cu-demo { color: #66746a; font: 400 11px/16px Inter, sans-serif; }
+@media (max-width: 1390px) { .crm-ui .cu-split { grid-template-columns: minmax(0, 1fr); } .crm-ui .cu-heading { flex-wrap: wrap; } .crm-ui .cu-heading > div:first-child { flex-basis: 680px; } }
+@media (prefers-reduced-motion: reduce) { .crm-ui .cu-input { transition: none; } }

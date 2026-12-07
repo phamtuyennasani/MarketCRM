@@ -5,7 +5,7 @@ const paths: Record<number, string> = {
     5: '/products', 6: '/customers', 7: '/cash-reconciliation', 8: '/inventory',
     9: '/purchase-plans/create', 10: '/purchase-plans/details/:code?', 11: '/goods-receipts/create',
     12: '/inventory/adjustments/create', 13: '/inventory/adjustments', 14: '/returns',
-    15: '/sites', 16: '/employees', 17: '/roles', 18: '/suppliers', 19: '/customers/details',
+    15: '/sites', 16: '/employees', 17: '/roles', 18: '/suppliers', 19: '/customers/details/:id?',
     20: '/products/details/:id?', 21: '/reasons', 23: '/account', 24: '/sales', 25: '/receipts',
     26: '/cash-funds', 27: '/cash-counts', 28: '/handoffs', 29: '/cash-deposits',
     30: '/debt-ledger', 31: '/accounting-periods', 32: '/opening-stock', 33: '/reports',
