@@ -1,0 +1,85 @@
+/* ST-002 · Stitch MCP node_15445459965038870615, refreshed 08/12/2026.
+   Keep this revision scoped: the create/detail pages use purchase-plans.css. */
+.crm-ui .st-purchase-list__heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.crm-ui .st-purchase-list > .st-purchase-list__heading > div:first-child { flex: 1 1 480px; min-width: 0; }
+.crm-ui .st-purchase-list__heading h1 { color: #161d18; font: 700 24px/30px Inter, sans-serif; letter-spacing: -.2px; }
+.crm-ui .st-purchase-list__heading p { margin-top: 4px; color: #3d4941; font: 400 13px/18px Inter, sans-serif; text-wrap: pretty; }
+.crm-ui .st-purchase-list__heading-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.crm-ui .st-purchase-list__button { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 44px; padding: 8px 12px; border: 1px solid #bfcbc2; border-radius: 12px; background: #fff; color: #0f5132; font: 600 12px/16px Inter, sans-serif; letter-spacing: .2px; white-space: nowrap; transition: background-color 150ms ease, transform 150ms ease; }
+.crm-ui .st-purchase-list__button .material-symbols-outlined { font-size: 15px; }
+.crm-ui .st-purchase-list__button:hover { background: #e8f0eb; }
+.crm-ui .st-purchase-list__button--primary { padding-inline: 16px; border-color: #0f5132; background: #0f5132; color: #fff; }
+.crm-ui .st-purchase-list__button--primary:hover { background: #1b6b46; }
+.crm-ui .st-purchase-list__button:active, .crm-ui .st-purchase-list__row-button:active { transform: translateY(1px); }
+
+.crm-ui .st-purchase-list__kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; gap: 16px; }
+.crm-ui .st-purchase-list__kpis article { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 16px; border: 1px solid #bfcbc2; border-radius: 16px; background: #fff; }
+.crm-ui .st-purchase-list__kpis h2 { color: #3d4941; font: 600 12px/16px Inter, sans-serif; letter-spacing: .2px; }
+.crm-ui .st-purchase-list__kpis p { font: 700 18px/24px Inter, sans-serif; letter-spacing: -.2px; font-variant-numeric: tabular-nums; }
+.crm-ui .st-purchase-list__muted { color: #3d4941; }
+.crm-ui .st-purchase-list__warning { color: #b45309; }
+.crm-ui .st-purchase-list__green { color: #0f5132; }
+.crm-ui .st-purchase-list__red { color: #ba1a1a; }
+
+.crm-ui .st-purchase-list__card { display: flex; flex-direction: column; gap: 12px; padding: 16px; border: 1px solid #bfcbc2; border-radius: 16px; background: #fff; }
+.crm-ui .st-purchase-list__filters { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.crm-ui .st-purchase-list__controls { display: flex; flex: 1; flex-wrap: wrap; align-items: center; gap: 12px; min-width: 0; }
+.crm-ui .st-purchase-list__search { position: relative; display: flex; align-items: center; flex: 0 1 288px; min-width: 240px; }
+.crm-ui .st-purchase-list__search .material-symbols-outlined { position: absolute; left: 12px; color: #3d4941; font-size: 24px; pointer-events: none; }
+.crm-ui .st-purchase-list__search input { width: 100%; min-height: 40px; padding: 4px 12px 4px 44px; border: 1px solid #bfcbc2; border-radius: 12px; color: #161d18; background: #e8f0eb; font: 400 13px/18px Inter, sans-serif; }
+.crm-ui .st-purchase-list__controls .ui-select { flex: 0 1 216px; min-width: 180px; }
+.crm-ui .st-purchase-list__controls .ui-select:last-child { flex-basis: 208px; }
+.crm-ui .st-purchase-list__controls .ui-select__trigger { padding-inline: 12px; }
+.crm-ui .st-purchase-list__count { color: #3d4941; font: 400 13px/18px Inter, sans-serif; white-space: nowrap; }
+
+.crm-ui .st-purchase-list__table-scroll { width: 100%; overflow-x: auto; border: 1px solid #bfcbc2; border-radius: 12px; scrollbar-width: thin; }
+.crm-ui .st-purchase-list__table { width: 100%; min-width: 1100px; table-layout: fixed; text-align: left; }
+.crm-ui .st-purchase-list__col-code { width: 16%; }
+.crm-ui .st-purchase-list__col-suppliers { width: 19%; }
+.crm-ui .st-purchase-list__col-site { width: 10%; }
+.crm-ui .st-purchase-list__col-quantity { width: 12%; }
+.crm-ui .st-purchase-list__col-freight { width: 14%; }
+.crm-ui .st-purchase-list__col-status { width: 13%; }
+.crm-ui .st-purchase-list__col-actions { width: 16%; }
+.crm-ui .st-purchase-list__table thead { background: #cbefe673; color: #0f5132; }
+.crm-ui .st-purchase-list__table thead th { padding: 8px 6px; font: 600 12px/16px Inter, sans-serif; letter-spacing: .2px; white-space: nowrap; }
+.crm-ui .st-purchase-list__table tbody :is(th, td) { padding: 12px 6px; border-top: 1px solid #bfcbc2; color: #161d18; vertical-align: middle; font: 400 13px/18px Inter, sans-serif; white-space: nowrap; }
+.crm-ui .st-purchase-list__table .st-purchase-list__numeric { text-align: right; }
+.crm-ui .st-purchase-list__table .st-purchase-list__quantity { font: 600 14px/20px Inter, sans-serif; font-variant-numeric: tabular-nums; }
+.crm-ui .st-purchase-list__table .st-purchase-list__red { color: #ba1a1a; }
+.crm-ui .st-purchase-list__table .st-purchase-list__muted { color: #3d4941; }
+.crm-ui .st-purchase-list__table tbody tr:hover { background: #f7faf7; }
+.crm-ui .st-purchase-list__code { display: inline-block; color: #161d18; font: 600 14px/20px Inter, sans-serif; font-variant-numeric: tabular-nums; }
+.crm-ui .st-purchase-list__code:hover { color: #0f5132; }
+.crm-ui .st-purchase-list__secondary { display: block; color: #3d4941; font: 400 12px/18px Inter, sans-serif; }
+.crm-ui .st-purchase-list__supplier-count { display: block; font: 600 15px/20px Inter, sans-serif; }
+.crm-ui .st-purchase-list__supplier-names { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.crm-ui .st-purchase-list__freight { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.crm-ui .st-purchase-list__freight-badge { padding: 2px 8px; border-radius: 12px; color: #3d4941; background: #d8e4dc; font: 600 11px/14px Inter, sans-serif; letter-spacing: .2px; }
+.crm-ui .st-purchase-list__freight-badge.is-closed { color: #14532d; background: #dcfce7; }
+.crm-ui .st-purchase-list__freight-badge.is-pending { color: #78350f; background: #fef3c7; }
+.crm-ui .st-purchase-list__status { display: inline-block; padding: 4px 8px; border-radius: 999px; font: 600 11px/14px Inter, sans-serif; letter-spacing: .2px; }
+.crm-ui .st-purchase-list__status--draft { color: #3d4941; background: #d8e4dc; }
+.crm-ui .st-purchase-list__status--direct { color: #0b4f47; background: #cbefe6; }
+.crm-ui .st-purchase-list__status--received { color: #14532d; background: #dcfce7; }
+.crm-ui .st-purchase-list__status--waiting { color: #78350f; background: #fef3c7; }
+.crm-ui .st-purchase-list__status--short { color: #93000a; background: #ffdad6; }
+.crm-ui .st-purchase-list__closed-note { display: block; margin-top: 4px; color: #3d4941; font: 400 11px/14px Inter, sans-serif; }
+.crm-ui .st-purchase-list__row-actions { display: flex; justify-content: flex-end; align-items: center; gap: 4px; }
+.crm-ui .st-purchase-list__row-button { display: inline-flex; justify-content: center; align-items: center; gap: 4px; min-height: 36px; padding: 4px 8px; border: 1px solid #bfcbc2; border-radius: 12px; background: #e8f0eb; color: #0f5132; font: 600 11px/14px Inter, sans-serif; letter-spacing: .2px; white-space: nowrap; transition: background-color 150ms ease, transform 150ms ease; }
+.crm-ui .st-purchase-list__row-button .material-symbols-outlined { font-size: 13px; }
+.crm-ui .st-purchase-list__row-button:hover { background: #e0eae3; }
+.crm-ui .st-purchase-list__delete { display: inline-flex; justify-content: center; align-items: center; flex: 0 0 28px; min-height: 36px; border-radius: 8px; color: #66746a; background: transparent; }
+.crm-ui .st-purchase-list__delete .material-symbols-outlined { font-size: 16px; }
+.crm-ui .st-purchase-list__delete:hover { color: #ba1a1a; background: #fff0ed; }
+.crm-ui .st-purchase-list__table .st-purchase-list__empty { padding: 32px 16px; text-align: center; }
+.crm-ui .st-purchase-list__empty button { margin-top: 12px; }
+
+.crm-ui .st-purchase-list__footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid #bfcbc2; color: #3d4941; font: 400 13px/18px Inter, sans-serif; }
+.crm-ui .st-purchase-list__footer nav { display: flex; align-items: center; gap: 4px; }
+.crm-ui .st-purchase-list__footer button { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 32px; padding-inline: 8px; border: 1px solid #bfcbc2; border-radius: 12px; background: #e8f0eb; color: #161d18; font: 600 11px/14px Inter, sans-serif; transition: background-color 150ms ease; }
+.crm-ui .st-purchase-list__footer button .material-symbols-outlined { font-size: 13px; }
+.crm-ui .st-purchase-list__footer button:hover:not(:disabled) { background: #e0eae3; }
+.crm-ui .st-purchase-list__footer button[aria-current='page'] { border-color: #0f5132; background: #0f5132; color: #fff; }
+.crm-ui .st-purchase-list__footer button:disabled { color: #3d4941; opacity: .55; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { .crm-ui .st-purchase-list :is(button, a) { transition: none; transform: none; } }

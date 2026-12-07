@@ -1,105 +1,138 @@
 <script setup lang="ts">
-import { RouterLink } from 'vue-router';
-import { screenLocation } from '../screen-routes';
 import { computed, nextTick, ref, watch } from 'vue';
+import { RouterLink } from 'vue-router';
 import UiSelect from '../components/UiSelect.vue';
 import UiDialog from '../components/UiDialog.vue';
 import { purchaseRecords, deletePurchaseReview } from '../purchase-review';
 import { purchaseSites } from '../fixtures/purchase-plans';
 import { notify } from '../state';
-import { filterPurchasePlans, purchaseSummary, purchaseTotals, canEditPurchaseProducts, purchaseStatusLabel, purchaseStatusKey, purchaseDateLabel, type PurchasePlan } from '../purchase-plans';
+import { filterPurchasePlans, purchaseSummary, purchaseTotals, purchaseFreightProgress, canEditPurchaseProducts, purchaseStatusLabel, purchaseStatusKey, type PurchasePlan } from '../purchase-plans';
 
-const query = ref(''), siteId = ref('all'), status = ref('all'), page = ref(1);
+const pageSize = 5;
+const query = ref(''), siteId = ref('all'), status = ref('all'), page = ref(1), deleteCode = ref('');
 const siteOptions = [{ id: 'all', label: 'Tất cả sạp trong quyền' }, ...purchaseSites];
-const statuses = [{ id: 'all', label: 'Tất cả trạng thái' }, { id: 'draft', label: 'Nháp - Chưa áp dụng' }, { id: 'direct', label: 'Admin nhập trực tiếp' }, { id: 'short', label: 'Nhận thiếu' }, { id: 'waiting', label: 'Chờ sạp nhận' }, { id: 'received', label: 'Đã nhận đủ' }];
+const statuses = [
+    { id: 'all', label: 'Tất cả trạng thái' },
+    { id: 'draft', label: 'Nháp - Chưa áp dụng' },
+    { id: 'waiting', label: 'Chờ sạp nhận' },
+    { id: 'received', label: 'Đã nhận đủ' },
+    { id: 'direct', label: 'Admin nhập trực tiếp' },
+    { id: 'short', label: 'Nhận thiếu' },
+];
 const filtered = computed(() => filterPurchasePlans(purchaseRecords.value, query.value, siteId.value, status.value));
 const summary = computed(() => purchaseSummary(filtered.value));
-const pages = computed(() => Math.max(1, Math.ceil(filtered.value.length / 4)));
-const rows = computed(() => filtered.value.slice((page.value - 1) * 4, page.value * 4).map(row => ({ ...row, totals: purchaseTotals(row) })));
-const range = computed(() => filtered.value.length ? `${(page.value - 1) * 4 + 1}–${Math.min(page.value * 4, filtered.value.length)}` : '0');
-const quantity = (grams: number) => new Intl.NumberFormat('vi-VN', { minimumFractionDigits: 3, maximumFractionDigits: 3 }).format(grams / 1000);
+const pages = computed(() => Math.max(1, Math.ceil(filtered.value.length / pageSize)));
+const rows = computed(() => filtered.value.slice((page.value - 1) * pageSize, page.value * pageSize).map(row => ({
+    ...row, totals: purchaseTotals(row), freight: purchaseFreightProgress(row),
+})));
+const range = computed(() => filtered.value.length ? `${(page.value - 1) * pageSize + 1}–${Math.min(page.value * pageSize, filtered.value.length)}` : '0');
+const quantity = (grams: number) => new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 3 }).format(grams / 1000);
+function suppliersLabel(names: string[]) {
+    const short = names.map(name => name.replace(/^HTX Rau Sạch /, 'HTX ').replace(/^Vựa /, '').replace(/^Nông trại /, ''));
+    return short.slice(0, 2).join(', ') + (short.length > 2 ? '…' : '');
+}
+function visibleStatus(row: PurchasePlan) {
+    if (row.status === 'draft') return 'Nháp';
+    if (purchaseStatusKey(row) === 'received') return 'Đã nhận hàng';
+    if (row.status === 'short') return `Nhận thiếu ${quantity(purchaseTotals(row).missing)} kg`;
+    return purchaseStatusLabel(row);
+}
 watch([query, siteId, status], () => { page.value = 1; });
 watch(pages, count => { page.value = Math.min(page.value, count); });
-const deleteCode = ref('');
+function resetFilters() { query.value = ''; siteId.value = 'all'; status.value = 'all'; }
 async function deletePlan() {
     try {
-        deletePurchaseReview(deleteCode.value);
-        deleteCode.value = '';
+        deletePurchaseReview(deleteCode.value); deleteCode.value = '';
         notify('Đã xóa phiếu trong phiên minh họa.');
         await nextTick(); document.getElementById('crm-main')?.focus();
-    } catch (error) { notify(error instanceof Error ? error.message : 'Không thể xóa phiếu.', 'error'); deleteCode.value = ''; }
-}
-function badge(row: PurchasePlan) {
-    return purchaseStatusLabel(row);
+    } catch (error) {
+        notify(error instanceof Error ? error.message : 'Không thể xóa phiếu.', 'error'); deleteCode.value = '';
+    }
 }
 </script>
 
 <template>
-    <main id="crm-main" tabindex="-1" class="flex-1 p-xl flex flex-col gap-lg ui-main crm-purchases">
-        <div class="crm-purchases__heading dash-reveal">
-            <div class="flex flex-col gap-xs min-w-0 flex-1"><h1 class="font-headline text-headline-lg text-on-surface">Kế hoạch &amp; Danh sách phiếu nhập</h1><p class="font-body text-body-md text-on-surface-variant">Phân biệt rõ kế hoạch nháp (chưa tăng tồn) với phiếu nhập đã xác nhận (mới tăng tồn FIFO). Admin có thể lập kế hoạch chờ sạp nhận hoặc nhập kho trực tiếp không cần mở ca.</p></div>
-            <div class="crm-purchases__actions"><RouterLink class="crm-purchases__button" :to="screenLocation('ST-011')"><span class="material-symbols-outlined text-title-md" aria-hidden="true">add_business</span>Nhập kho trực tiếp (Admin)</RouterLink><RouterLink class="crm-purchases__button crm-purchases__button--primary" :to="screenLocation('ST-009')"><span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>Lập kế hoạch nhập</RouterLink></div>
+    <main id="crm-main" tabindex="-1" class="flex-1 p-xl flex flex-col gap-lg ui-main st-purchase-list">
+        <div class="st-purchase-list__heading dash-reveal">
+            <div>
+                <h1>Kế hoạch &amp; Danh sách phiếu nhập</h1>
+                <p>Mỗi phiếu gồm nhiều sản phẩm thuộc các nhà cung cấp khác nhau. Theo dõi tiến độ nhận hàng của sạp và tình trạng chốt cước vốn / cước bán của từng phiếu.</p>
+            </div>
+            <div class="st-purchase-list__heading-actions">
+                <RouterLink class="st-purchase-list__button" :to="{ name: 'ST-011' }"><span class="material-symbols-outlined" aria-hidden="true">add_business</span>Nhập kho trực tiếp (Admin)</RouterLink>
+                <RouterLink class="st-purchase-list__button st-purchase-list__button--primary" :to="{ name: 'ST-009' }"><span class="material-symbols-outlined" aria-hidden="true">add</span>Lập kế hoạch nhập</RouterLink>
+            </div>
         </div>
-        <section aria-label="Tổng hợp phiếu nhập" class="crm-purchase-kpis dash-reveal dash-delay-1">
-            <article class="crm-purchase-kpi crm-purchase-kpi--draft" aria-labelledby="purchase-kpi-drafts">
-                <div class="crm-purchase-kpi__heading"><h2 id="purchase-kpi-drafts">Kế hoạch nháp</h2><span class="crm-purchase-kpi__icon material-symbols-outlined" aria-hidden="true">draft</span></div>
-                <p class="crm-purchase-kpi__value"><strong>{{ summary.drafts }}</strong><span>nháp</span></p>
-                <p class="crm-purchase-kpi__caption">Chưa phát hành · Chưa tăng tồn</p>
-            </article>
-            <article class="crm-purchase-kpi crm-purchase-kpi--waiting" aria-labelledby="purchase-kpi-waiting">
-                <div class="crm-purchase-kpi__heading"><h2 id="purchase-kpi-waiting">Chờ sạp nhận</h2><span class="crm-purchase-kpi__icon material-symbols-outlined" aria-hidden="true">pending_actions</span></div>
-                <p class="crm-purchase-kpi__value"><strong>{{ summary.waiting }}</strong><span>phiếu</span></p>
-                <p class="crm-purchase-kpi__caption">Dự kiến <b>{{ quantity(summary.planned) }} kg</b></p>
-            </article>
-            <article class="crm-purchase-kpi crm-purchase-kpi--confirmed" aria-labelledby="purchase-kpi-confirmed">
-                <div class="crm-purchase-kpi__heading"><h2 id="purchase-kpi-confirmed">Đã xác nhận tăng tồn</h2><span class="crm-purchase-kpi__icon material-symbols-outlined" aria-hidden="true">inventory_2</span></div>
-                <p class="crm-purchase-kpi__value"><strong>{{ summary.confirmed }}</strong><span>phiếu</span></p>
-                <p class="crm-purchase-kpi__caption">{{ summary.field }} sạp nhận + {{ summary.direct }} Admin nhập trực tiếp</p>
-            </article>
-            <article class="crm-purchase-kpi crm-purchase-kpi--short" aria-labelledby="purchase-kpi-short">
-                <div class="crm-purchase-kpi__heading"><h2 id="purchase-kpi-short">Nhận thiếu cần đóng</h2><span class="crm-purchase-kpi__icon material-symbols-outlined" aria-hidden="true">assignment_late</span></div>
-                <p class="crm-purchase-kpi__value"><strong>{{ summary.short }}</strong><span>phiếu</span></p>
-                <p class="crm-purchase-kpi__caption"><template v-if="summary.short">{{ summary.shortCode }}{{ summary.short > 1 ? ' và phiếu khác' : '' }} thiếu <b>{{ quantity(summary.missing) }} kg</b></template><template v-else>Không có phiếu nhận thiếu cần đóng</template></p>
-            </article>
+
+        <section class="st-purchase-list__kpis dash-reveal dash-delay-1" aria-label="Tổng hợp phiếu nhập">
+            <article><h2>Kế hoạch nháp</h2><p class="st-purchase-list__muted">{{ summary.drafts }} nháp</p></article>
+            <article><h2>Chờ sạp nhận</h2><p class="st-purchase-list__warning">{{ summary.waiting }} phiếu</p></article>
+            <article><h2>Đã nhận &amp; Nhập trực tiếp</h2><p class="st-purchase-list__green">{{ summary.confirmed }} phiếu</p></article>
+            <article><h2>Nhận thiếu cần đóng</h2><p class="st-purchase-list__red">{{ summary.short }} phiếu</p></article>
         </section>
-        <section aria-label="Danh sách kế hoạch và phiếu nhập" class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-md dash-reveal dash-delay-2">
-            <div class="crm-purchases__filters"><div class="crm-purchases__controls"><label class="crm-purchases__search"><span class="material-symbols-outlined" aria-hidden="true">search</span><input v-model="query" type="search" aria-label="Tìm mã phiếu, mã lần giao hoặc nhà cung cấp" placeholder="Tìm mã phiếu, mã lần giao, NCC..." maxlength="120" /></label><UiSelect id="purchase-site" v-model="siteId" label="Sạp nhận" :options="siteOptions" search-placeholder="Tìm sạp hoặc khu…" /><UiSelect id="purchase-status" v-model="status" label="Trạng thái phiếu" :options="statuses" search-placeholder="Tìm trạng thái…" /></div><span class="font-body text-body-md text-on-surface-variant whitespace-nowrap" aria-live="polite">Hiển thị {{ rows.length }} / {{ filtered.length }} phiếu</span></div>
-            <div class="crm-purchases__table-scroll" role="region" aria-label="Bảng phiếu nhập, có thể cuộn ngang" tabindex="0">
-                <table class="crm-purchases__table crm-purchase-list-table">
-<colgroup><col class="purchase-col-code" /><col class="purchase-col-date" /><col class="purchase-col-site" /><col class="purchase-col-quantity" /><col class="purchase-col-quantity" /><col class="purchase-col-status" /><col class="purchase-col-freight" /><col class="purchase-col-freight" /><col class="purchase-col-actions" /></colgroup>
+
+        <section class="st-purchase-list__card dash-reveal dash-delay-2" aria-label="Danh sách kế hoạch và phiếu nhập">
+            <div class="st-purchase-list__filters">
+                <div class="st-purchase-list__controls">
+                    <label class="st-purchase-list__search"><span class="material-symbols-outlined" aria-hidden="true">search</span><input v-model="query" type="search" aria-label="Tìm mã phiếu, mã lần giao hoặc nhà cung cấp" placeholder="Tìm mã phiếu, mã lần giao, NCC..." maxlength="120" /></label>
+                    <UiSelect id="purchase-site" v-model="siteId" label="Sạp nhận" :options="siteOptions" search-placeholder="Tìm sạp hoặc khu…" />
+                    <UiSelect id="purchase-status" v-model="status" label="Trạng thái phiếu" :options="statuses" search-placeholder="Tìm trạng thái…" />
+                </div>
+                <span class="st-purchase-list__count" aria-live="polite">Hiển thị {{ rows.length }} / {{ filtered.length }} phiếu</span>
+            </div>
+
+            <div class="st-purchase-list__table-scroll" role="region" aria-label="Bảng phiếu nhập, có thể cuộn ngang" tabindex="0">
+                <table class="st-purchase-list__table">
+                    <colgroup><col class="st-purchase-list__col-code" /><col class="st-purchase-list__col-suppliers" /><col class="st-purchase-list__col-site" /><col class="st-purchase-list__col-quantity" /><col class="st-purchase-list__col-freight" /><col class="st-purchase-list__col-status" /><col class="st-purchase-list__col-actions" /></colgroup>
                     <thead><tr>
-                        <th scope="col">Mã phiếu</th><th scope="col">Ngày giao</th>
+                        <th scope="col">Mã phiếu &amp; Lần giao</th>
+                        <th scope="col">NCC theo mặt hàng</th>
                         <th scope="col">Sạp nhận</th>
-                        <th scope="col" class="crm-purchases__numeric">Dự kiến <span class="purchase-unit">(kg)</span></th><th scope="col" class="crm-purchases__numeric">Thực nhận <span class="purchase-unit">(kg)</span></th>
-                        <th scope="col" class="purchase-cell-center">Trạng thái</th>
-                        <th scope="col" class="purchase-cell-center">Chốt cước bán</th>
-                        <th scope="col" class="purchase-cell-center">Chốt cước vốn</th>
-                        <th scope="col" class="crm-purchases__numeric">Thao tác</th>
+                        <th scope="col" class="st-purchase-list__numeric">Dự kiến / Nhận</th>
+                        <th scope="col">Chốt cước</th>
+                        <th scope="col">Trạng thái phiếu</th>
+                        <th scope="col" class="st-purchase-list__numeric">Thao tác</th>
                     </tr></thead>
                     <tbody>
-                            <tr v-for="row in rows" :key="row.code">
-                                <th scope="row"><RouterLink class="purchase-code-link" :to="{ name: 'ST-010', params: { code: row.code } }">{{ row.code }}</RouterLink></th>
-<td class="purchase-date-cell"><time :datetime="row.deliveryDate">{{ purchaseDateLabel(row.deliveryDate) }}</time></td>
-                                <td>{{ row.siteLabel }}</td>
-                                <td class="crm-purchases__numeric purchase-quantity-cell">{{ quantity(row.totals.planned) }}</td>
-<td class="crm-purchases__numeric purchase-quantity-cell" :class="{ 'text-error': row.status === 'short' }">{{ row.totals.received === null ? '—' : quantity(row.totals.received) }}</td>
-                                <td class="purchase-cell-center"><span class="crm-purchases__badge" :class="`crm-purchases__badge--${purchaseStatusKey(row)}`">{{ badge(row) }}</span><small v-if="row.shortClosed" class="purchase-short-closed">Đã đóng thiếu</small></td>
-                                <td class="purchase-cell-center"><span class="crm-purchases__freight" :class="{ 'is-closed': row.salesFreightClosed }"><span class="material-symbols-outlined" aria-hidden="true">{{ row.salesFreightClosed ? 'check_circle' : 'schedule' }}</span>{{ row.salesFreightClosed ? 'Đã chốt' : 'Chưa chốt' }}</span></td>
-                                <td class="purchase-cell-center"><span class="crm-purchases__freight" :class="{ 'is-closed': row.costFreightClosed }"><span class="material-symbols-outlined" aria-hidden="true">{{ row.costFreightClosed ? 'check_circle' : 'schedule' }}</span>{{ row.costFreightClosed ? 'Đã chốt' : 'Chưa chốt' }}</span></td>
-                                <td class="crm-purchases__numeric"><div class="crm-purchases__row-actions">
-                                    <RouterLink class="crm-purchases__row-button" :aria-label="`Xem chi tiết ${row.code}`" :to="{ name: 'ST-010', params: { code: row.code } }"><span class="material-symbols-outlined text-body-md" aria-hidden="true">visibility</span>Xem chi tiết</RouterLink><RouterLink v-if="row.status === 'short' && !row.shortClosed" class="crm-purchases__row-button purchase-short-action" :to="{ name: 'ST-010', params: { code: row.code }, query: { action: 'close-short' } }"><span class="material-symbols-outlined" aria-hidden="true">assignment_turned_in</span>Đóng thiếu</RouterLink>
-                                    <button v-if="canEditPurchaseProducts(row)" type="button" class="crm-purchases__row-button crm-purchase-danger" :aria-label="`Xóa phiếu ${row.code}`" @click="deleteCode = row.code"><span class="material-symbols-outlined text-body-md" aria-hidden="true">delete</span>Xóa phiếu</button>
-                                </div></td>
-                            </tr>
-                        <tr v-if="!rows.length"><td colspan="9" class="crm-purchases__empty"><p role="status">Không tìm thấy phiếu phù hợp với bộ lọc.</p><button type="button" class="crm-purchases__row-button" @click="query = ''; siteId = 'all'; status = 'all'">Xóa bộ lọc</button></td></tr>
+                        <tr v-for="row in rows" :key="row.code">
+                            <th scope="row">
+                                <RouterLink class="st-purchase-list__code" :to="{ name: 'ST-010', params: { code: row.code } }">{{ row.code }}</RouterLink>
+                                <span class="st-purchase-list__secondary">{{ row.detail }}</span>
+                            </th>
+                            <td><strong class="st-purchase-list__supplier-count">{{ row.totals.suppliers.length }} NCC · {{ row.totals.products }} mặt hàng</strong><span class="st-purchase-list__secondary st-purchase-list__supplier-names" :title="row.totals.suppliers.join(', ')">{{ suppliersLabel(row.totals.suppliers) }}</span></td>
+                            <td>{{ row.siteLabel }}</td>
+                            <td class="st-purchase-list__numeric st-purchase-list__quantity" :class="{ 'st-purchase-list__red': row.status === 'short', 'st-purchase-list__muted': row.status === 'draft' }">{{ quantity(row.totals.planned) }} / {{ row.totals.received === null ? '—' : quantity(row.totals.received) }}<template v-if="row.totals.received !== null"> kg</template></td>
+                            <td><div class="st-purchase-list__freight">
+                                <span class="st-purchase-list__freight-badge" :class="{ 'is-closed': row.freight.cost.closed, 'is-pending': row.freight.cost.count > 0 && !row.freight.cost.closed }">Vốn: {{ row.freight.cost.closed ? 'Đã chốt' : 'Chưa chốt' }} ({{ row.freight.cost.count }}/{{ row.freight.cost.total }})</span>
+                                <span class="st-purchase-list__freight-badge" :class="{ 'is-closed': row.freight.sales.closed, 'is-pending': row.freight.sales.count > 0 && !row.freight.sales.closed }">Bán: {{ row.freight.sales.closed ? 'Đã chốt' : 'Chưa chốt' }} ({{ row.freight.sales.count }}/{{ row.freight.sales.total }})</span>
+                            </div></td>
+                            <td><span class="st-purchase-list__status" :class="`st-purchase-list__status--${purchaseStatusKey(row)}`" :title="purchaseStatusLabel(row)">{{ visibleStatus(row) }}</span><small v-if="row.shortClosed" class="st-purchase-list__closed-note">Đã đóng thiếu</small></td>
+                            <td><div class="st-purchase-list__row-actions">
+                                <RouterLink v-if="row.status === 'draft'" class="st-purchase-list__row-button" :aria-label="`Sửa hoặc phát hành ${row.code}`" :to="{ name: 'ST-010', params: { code: row.code }, query: { action: 'edit' } }"><span class="material-symbols-outlined" aria-hidden="true">publish</span>Sửa / Phát hành</RouterLink>
+                                <RouterLink v-else-if="row.status === 'short' && !row.shortClosed" class="st-purchase-list__row-button" :aria-label="`Đóng thiếu ${row.code}`" :to="{ name: 'ST-010', params: { code: row.code }, query: { action: 'close-short' } }"><span class="material-symbols-outlined" aria-hidden="true">warning</span>Đóng thiếu</RouterLink>
+                                <RouterLink v-else class="st-purchase-list__row-button" :aria-label="`Xem chi tiết ${row.code}`" :to="{ name: 'ST-010', params: { code: row.code } }"><span class="material-symbols-outlined" aria-hidden="true">visibility</span>Xem chi tiết</RouterLink>
+                                <button v-if="canEditPurchaseProducts(row)" type="button" class="st-purchase-list__delete" :aria-label="`Xóa phiếu ${row.code}`" title="Xóa phiếu chưa nhận hàng" @click="deleteCode = row.code"><span class="material-symbols-outlined" aria-hidden="true">delete</span></button>
+                            </div></td>
+                        </tr>
+                        <tr v-if="!rows.length"><td colspan="7" class="st-purchase-list__empty"><p role="status">Không tìm thấy phiếu phù hợp với bộ lọc.</p><button type="button" class="st-purchase-list__row-button" @click="resetFilters">Xóa bộ lọc</button></td></tr>
                     </tbody>
                 </table>
             </div>
-            <footer class="pt-sm border-t border-outline-variant flex items-center justify-between gap-sm"><span class="font-body text-body-md text-on-surface-variant" aria-live="polite">Hiển thị {{ range }} / {{ filtered.length }} kế hoạch &amp; phiếu nhập</span><nav class="flex items-center gap-xs" aria-label="Phân trang phiếu nhập"><button type="button" class="crm-purchases__page-button" :disabled="page === 1" @click="page--"><span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_left</span>Trước</button><button type="button" class="crm-purchases__page-button" :disabled="page >= pages" @click="page++">Sau<span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_right</span></button></nav></footer>
+
+            <footer class="st-purchase-list__footer">
+                <span aria-live="polite">Hiển thị {{ range }} / {{ filtered.length }} kế hoạch &amp; phiếu nhập</span>
+                <nav aria-label="Phân trang phiếu nhập">
+                    <button type="button" :disabled="page === 1" aria-label="Trang trước" @click="page--"><span class="material-symbols-outlined" aria-hidden="true">chevron_left</span></button>
+                    <button v-for="number in pages" :key="number" type="button" :aria-label="`Trang ${number}`" :aria-current="page === number ? 'page' : undefined" @click="page = number">{{ number }}</button>
+                    <button type="button" :disabled="page >= pages" aria-label="Trang sau" @click="page++"><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></button>
+                </nav>
+            </footer>
         </section>
+
         <UiDialog :open="!!deleteCode" title="Xóa phiếu nhập" @close="deleteCode = ''">
             <p class="ui-dialog__message">Xóa phiếu <strong>{{ deleteCode }}</strong>? Các sản phẩm trong phiếu cũng sẽ được bỏ.</p>
             <div class="crm-purchase-dialog-actions"><button type="button" class="crm-purchases__row-button" @click="deleteCode = ''">Giữ lại</button><button type="button" class="crm-purchases__row-button crm-purchase-danger" @click="deletePlan">Xóa phiếu</button></div>
         </UiDialog>
     </main>
 </template>
+

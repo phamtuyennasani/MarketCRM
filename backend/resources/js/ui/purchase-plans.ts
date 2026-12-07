@@ -1,5 +1,5 @@
 export type PurchaseStatus = 'draft' | 'waiting' | 'confirmed' | 'short';
-export type PurchaseLine = { id: string; productId: string; productName: string; sku: string; supplierId: string; supplierName: string; planned: number; received: number | null; notes?: string; costPrice?: string | null; salePrice?: string | null };
+export type PurchaseLine = { id: string; productId: string; productName: string; sku: string; supplierId: string; supplierName: string; planned: number; received: number | null; notes?: string; costPrice?: string | null; salePrice?: string | null; salesFreightClosed?: boolean; costFreightClosed?: boolean };
 export type PurchasePlan = {
     code: string; detail: string; deliveryDate: string; siteId: string; siteLabel: string;
     lines: PurchaseLine[]; status: PurchaseStatus; direct?: boolean; notes?: string;
@@ -24,6 +24,22 @@ export function purchaseReceiptStatus(row: PurchasePlan): 'new' | 'received' {
     return row.lines.some(line => (line.received ?? 0) > 0) ? 'received' : 'new';
 }
 export function canEditPurchaseProducts(row: PurchasePlan) { return (row.status === 'draft' || row.status === 'waiting') && purchaseReceiptStatus(row) === 'new'; }
+
+export function purchaseFreightProgress(row: PurchasePlan) {
+    const total = row.lines.length;
+    const progress = (key: 'costFreightClosed' | 'salesFreightClosed') => {
+        const count = row.lines.filter(line => line[key] ?? row[key]).length;
+        return { count, total, closed: total > 0 && count === total };
+    };
+    return { cost: progress('costFreightClosed'), sales: progress('salesFreightClosed') };
+}
+
+export function publishPurchaseDraft(rows: readonly PurchasePlan[], code: string): PurchasePlan[] {
+    const plan = requirePurchase(rows, code);
+    if (plan.status !== 'draft' || !canEditPurchaseProducts(plan)) throw new Error('Chỉ phát hành phiếu nháp chưa nhận hàng.');
+    if (!plan.lines.length) throw new Error('Vui lòng thêm ít nhất một sản phẩm trước khi phát hành.');
+    return rows.map(row => row.code === code ? { ...row, status: 'waiting', detail: 'Chờ sạp nhận' } : row);
+}
 
 export function purchaseTotals(row: PurchasePlan) {
     return {
@@ -115,6 +131,8 @@ export function savePurchaseProduct(rows: readonly PurchasePlan[], code: string,
     const line: PurchaseLine = {
         ...old, id: old?.id ?? `${code}-new-${suffix}`, productId: product.id, productName: product.label, sku: product.sku,
         supplierId: supplier.id, supplierName: supplier.label, planned: grams, received: old?.received ?? null, notes: draft.notes.trim(),
+        salesFreightClosed: old ? old.salesFreightClosed ?? plan.salesFreightClosed : false,
+        costFreightClosed: old ? old.costFreightClosed ?? plan.costFreightClosed : false,
     };
     const lines = old ? plan.lines.map(item => item.id === old.id ? line : item) : [...plan.lines, line];
     return rows.map(row => row.code === code ? { ...row, lines } : row);

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { filterPurchasePlans, purchaseSummary, purchaseTotals, purchaseDetails, purchaseReceiptStatus, removePurchase, savePurchaseProduct, removePurchaseProduct, savePurchasePrices, buildPurchaseDraft, nextPurchaseCode, purchaseStatusLabel, purchaseStatusKey, closePurchaseShort, canEditPurchaseProducts } from '../../resources/js/ui/purchase-plans.ts';
+import { filterPurchasePlans, purchaseSummary, purchaseTotals, purchaseDetails, purchaseReceiptStatus, removePurchase, savePurchaseProduct, removePurchaseProduct, savePurchasePrices, buildPurchaseDraft, nextPurchaseCode, purchaseStatusLabel, purchaseStatusKey, closePurchaseShort, canEditPurchaseProducts, purchaseFreightProgress, publishPurchaseDraft } from '../../resources/js/ui/purchase-plans.ts';
 import { purchasePlans, purchaseProducts, purchaseSuppliers, purchaseSites } from '../../resources/js/ui/fixtures/purchase-plans.ts';
 
 test('the complete fixture matches the four Stitch KPIs and first page', () => {
@@ -46,7 +46,7 @@ test('sales and cost freight closure states are independent of inventory status'
     const waiting = purchasePlans[3];
     assert.equal(waiting.status, 'waiting');
     assert.equal(waiting.salesFreightClosed, false);
-    assert.equal(waiting.costFreightClosed, true);
+    assert.equal(waiting.costFreightClosed, false);
 });
 
 test('details resolve the requested document and leave both price columns empty', () => {
@@ -204,4 +204,33 @@ test('closing a shortage keeps received quantities and prices intact and cannot 
     assert.equal(purchaseSummary(rows).short, 0);
     assert.throws(() => closePurchaseShort(rows, original.code, 'Lần hai'));
     assert.equal(original.shortClosed, undefined);
+});
+
+test('freight progress counts each product line and does not infer closure from prices', () => {
+    const direct = purchasePlans[1];
+    assert.deepEqual(purchaseFreightProgress(direct), { cost: { count: 3, total: 3, closed: true }, sales: { count: 2, total: 3, closed: false } });
+    const partial = purchasePlans[2];
+    assert.deepEqual(purchaseFreightProgress(partial), { cost: { count: 1, total: 3, closed: false }, sales: { count: 3, total: 3, closed: true } });
+    const noLines = { ...direct, lines: [] };
+    assert.equal(purchaseFreightProgress(noLines).cost.closed, false);
+    const legacy = { ...direct, lines: direct.lines.map(({ costFreightClosed, salesFreightClosed, ...line }) => line) };
+    assert.equal(purchaseFreightProgress(legacy).cost.count, 3);
+    const changedPrices = savePurchasePrices(purchasePlans, direct.code, direct.lines.map(line => ({ id: line.id, cost: '123', sale: '456' })));
+    assert.deepEqual(purchaseFreightProgress(changedPrices[1]), purchaseFreightProgress(direct));
+    const added = savePurchaseProduct(purchasePlans, purchasePlans[3].code, productDraft, purchaseProducts, purchaseSuppliers);
+    assert.equal(purchaseFreightProgress(added[3]).cost.total, 4);
+    assert.equal(purchaseFreightProgress(added[3]).cost.count, 0);
+});
+test('publishing the existing draft keeps its code, suppliers, quantities and prices without receiving stock', () => {
+    const draft = purchasePlans[0];
+    const rows = publishPurchaseDraft(purchasePlans, draft.code);
+    assert.equal(rows[0].code, draft.code);
+    assert.equal(rows[0].status, 'waiting');
+    assert.deepEqual(rows[0].lines, draft.lines);
+    assert.equal(purchaseTotals(rows[0]).received, null);
+    assert.equal(canEditPurchaseProducts(rows[0]), true);
+    assert.equal(draft.status, 'draft');
+    assert.throws(() => publishPurchaseDraft(rows, draft.code));
+    for (const row of purchasePlans.filter(row => row.status !== 'draft')) assert.throws(() => publishPurchaseDraft(purchasePlans, row.code));
+    assert.throws(() => publishPurchaseDraft([{ ...draft, lines: [] }], draft.code), /ít nhất một sản phẩm/);
 });

@@ -4,7 +4,7 @@ import { RouterLink, useRoute } from 'vue-router';
 import UiDialog from '../components/UiDialog.vue';
 import UiSelect from '../components/UiSelect.vue';
 import { purchaseProducts, purchaseSuppliers } from '../fixtures/purchase-plans';
-import { purchaseRecords, saveProductReview, deleteProductReview, savePricesReview, closePurchaseReview } from '../purchase-review';
+import { purchaseRecords, saveProductReview, deleteProductReview, savePricesReview, closePurchaseReview, publishPurchaseReview } from '../purchase-review';
 import { purchaseDetails, canEditPurchaseProducts, purchaseStatusLabel, purchaseStatusKey, purchasePriceInputIsValid, purchaseDateLabel, type PurchaseLineDraft } from '../purchase-plans';
 import { notify } from '../state';
 
@@ -13,7 +13,7 @@ const code = computed(() => String(route.params.code ?? ''));
 const details = computed(() => purchaseDetails(purchaseRecords.value, code.value));
 const received = computed(() => !!details.value && !canEditPurchaseProducts(details.value.plan));
 const quantity = (grams: number | null) => grams === null ? '—' : new Intl.NumberFormat('vi-VN', { minimumFractionDigits: 3, maximumFractionDigits: 3 }).format(grams / 1000);
-const modal = ref<'' | 'product' | 'delete'>('');
+const modal = ref<'' | 'product' | 'delete' | 'publish'>('');
 const draft = ref<PurchaseLineDraft>({ productId: '', supplierId: '', quantity: '', notes: '' });
 const deletingId = ref('');
 const deletingName = computed(() => details.value?.items.find(line => line.id === deletingId.value)?.productName ?? '');
@@ -56,6 +56,10 @@ function editProduct(id?: string) {
     productError.value = ''; productErrorField.value = '';
 }
 function errorMessage(error: unknown) { return error instanceof Error ? error.message : 'Không thể cập nhật phiếu.'; }
+function publish() {
+    try { publishPurchaseReview(code.value); modal.value = ''; notify('Đã phát hành phiếu chờ sạp nhận trong phiên minh họa.'); }
+    catch (error) { notify(errorMessage(error), 'error'); modal.value = ''; }
+}
 async function saveProduct() {
     try {
         saveProductReview(code.value, draft.value);
@@ -94,7 +98,7 @@ async function savePrices() {
     <main id="crm-main" tabindex="-1" class="flex-1 p-xl flex flex-col gap-lg ui-main crm-purchase-detail">
         <div class="crm-purchases__heading dash-reveal">
             <div class="flex flex-col gap-xs"><h1 class="font-headline text-headline-lg text-on-surface">Chi tiết phiếu nhập<template v-if="details"> · {{ details.plan.code }}</template></h1><p class="font-body text-body-md text-on-surface-variant">{{ !details ? 'Thông tin phiếu và danh sách sản phẩm.' : received ? 'Phiếu đã nhận hàng. Chỉ được cập nhật giá bán và giá vốn.' : 'Phiếu chưa nhận hàng. Có thể thêm, sửa và xóa sản phẩm.' }}</p></div>
-            <RouterLink :to="{ name: 'ST-002' }" class="crm-purchases__button"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>Danh sách phiếu nhập</RouterLink>
+            <div class="crm-purchases__actions"><RouterLink :to="{ name: 'ST-002' }" class="crm-purchases__button"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>Danh sách phiếu nhập</RouterLink><button v-if="details?.plan.status === 'draft'" type="button" class="crm-purchases__button crm-purchases__button--primary" @click="modal = 'publish'"><span class="material-symbols-outlined" aria-hidden="true">send</span>Phát hành chờ sạp nhận</button></div>
         </div>
         <template v-if="details">
             <section class="purchase-detail-kpis dash-reveal dash-delay-1" aria-label="Tiến độ phiếu nhập">
@@ -138,8 +142,9 @@ async function savePrices() {
             </aside></div>
         </template>
         <section v-else class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg" role="status"><p class="font-body text-body-md text-on-surface-variant">{{ route.params.code ? 'Không tìm thấy phiếu nhập này trong dữ liệu đang xem.' : 'Chọn một phiếu từ danh sách để xem chi tiết.' }}</p></section>
-        <UiDialog :open="!!modal" :title="modal === 'delete' ? 'Xóa sản phẩm' : draft.id ? 'Sửa sản phẩm' : 'Thêm sản phẩm'" @close="modal = ''">
-            <template v-if="modal === 'delete'"><p class="ui-dialog__message">Xóa <strong>{{ deletingName }}</strong> khỏi phiếu?</p><div class="crm-purchase-dialog-actions"><button type="button" class="crm-purchases__row-button" @click="modal = ''">Giữ lại</button><button type="button" class="crm-purchases__row-button crm-purchase-danger" @click="deleteProduct">Xóa sản phẩm</button></div></template>
+        <UiDialog :open="!!modal" :title="modal === 'publish' ? 'Phát hành phiếu nhập' : modal === 'delete' ? 'Xóa sản phẩm' : draft.id ? 'Sửa sản phẩm' : 'Thêm sản phẩm'" @close="modal = ''">
+            <template v-if="modal === 'publish' && details"><p class="ui-dialog__message">Phát hành phiếu <strong>{{ details.plan.code }}</strong> cho {{ details.plan.siteLabel }}?<br />Ngày giao {{ purchaseDateLabel(details.plan.deliveryDate) }} · {{ details.products }} sản phẩm · {{ quantity(details.planned) }} kg.</p><div class="crm-purchase-dialog-actions"><button type="button" class="crm-purchases__button" @click="modal = ''">Quay lại sửa</button><button type="button" class="crm-purchases__button crm-purchases__button--primary" @click="publish">Phát hành chờ sạp nhận</button></div></template>
+            <template v-else-if="modal === 'delete'"><p class="ui-dialog__message">Xóa <strong>{{ deletingName }}</strong> khỏi phiếu?</p><div class="crm-purchase-dialog-actions"><button type="button" class="crm-purchases__row-button" @click="modal = ''">Giữ lại</button><button type="button" class="crm-purchases__row-button crm-purchase-danger" @click="deleteProduct">Xóa sản phẩm</button></div></template>
             <form v-else class="crm-purchase-product-form" novalidate @submit.prevent="saveProduct">
                 <p v-if="productError" id="purchase-product-error" class="crm-purchase-visually-hidden">{{ productError }}</p>
                 <div><label for="line-product">Sản phẩm <span aria-hidden="true">*</span></label><UiSelect :invalid="productErrorField === 'line-product'" :described-by="productError ? 'purchase-product-error' : undefined" id="line-product" v-model="draft.productId" label="Sản phẩm" :options="productOptions" search-placeholder="Tìm tên hoặc mã sản phẩm…" /></div>

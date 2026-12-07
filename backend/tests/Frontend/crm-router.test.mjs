@@ -60,10 +60,15 @@ test('frontend routes resolve real URLs, context, browser history and missing sc
             const list = await renderCurrent();
             assert.ok(list.includes('Xóa phiếu KH-0512-06'));
             assert.ok(!list.includes('Xóa phiếu PN-0512-05'));
-            assert.ok(!list.includes('Sửa / Phát hành') && list.includes('Đóng thiếu'));
+            assert.ok(list.includes('Sửa / Phát hành') && list.includes('Đóng thiếu'));
             const header = list.match(/<thead>([\s\S]*?)<\/thead>/)[1];
-            assert.equal((header.match(/scope="col"/g) ?? []).length, 9);
-            assert.ok(header.includes('Ngày giao'));
+            assert.equal((header.match(/scope="col"/g) ?? []).length, 7);
+            assert.ok(header.includes('NCC theo mặt hàng') && header.includes('Dự kiến / Nhận') && header.includes('Chốt cước'));
+            assert.ok(list.includes('Hiển thị 1–5 / 14'));
+            assert.ok(list.includes('Vốn: Đã chốt (3/3)'));
+            assert.ok(list.includes('Bán: Chưa chốt (2/3)'));
+            assert.ok(list.includes('aria-label="Trang 3"'));
+            assert.ok(!list.includes('crm-purchase-kpi__icon'));
             await router.push('/purchase-plans/create');
             assert.equal(router.currentRoute.value.meta.ready, true);
             const create = await renderCurrent();
@@ -72,11 +77,13 @@ test('frontend routes resolve real URLs, context, browser history and missing sc
             await router.push('/purchase-plans/details/KH-0512-06');
             const draft = await renderCurrent();
             assert.ok(draft.includes('crm-purchase-product-actions'));
+            assert.ok(draft.includes('Phát hành chờ sạp nhận'));
             assert.ok(!draft.includes('crm-purchase-price-field'));
             await router.push('/purchase-plans/details/PN-0512-05');
             const received = await renderCurrent();
             assert.ok(received.includes('crm-purchase-price-field'));
             assert.ok(!received.includes('crm-purchase-product-actions'));
+            assert.ok(!received.includes('Phát hành chờ sạp nhận'));
         });
     } finally { await server.close(); }
 });

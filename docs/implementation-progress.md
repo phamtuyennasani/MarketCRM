@@ -1,5 +1,11 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Làm lại ST-002 theo frame Stitch mới — 08/12/2026
+
+Đọc lại get_screen/download_file của node15445459965038870615 và lưu HTML nguồn. Dựng lại giao diện bằng CSS scoped riêng: KPI trắng phẳng/số18, bảy cột NCC theo mặt hàng, Dự kiến/Nhận và cước hai dòng có n/N, badge theo nguồn, năm phiếu/trang và nút số. Nút Nháp mở đúng chi tiết có xác nhận phát hành mock, không tạo phiếu mới; giữ xóa Nháp/Chờ nhận bằng icon xác nhận và khóa cấu trúc ở các trạng thái đã nhận. Cước dựa cờ dòng, tách khỏi hai giá. Fixture giữ14phiếu/KPI2-4-7-1 và lượng cũ; không giả dữ liệu3dòng là2/2. [Đặc tả/nguồn và khác biệt](design/stitch-ST-002-refresh-20261208.md).
+
+Build/typecheck và test liên quan đạt; browser/cặp ảnh chưa chốt ở checkpoint này. Chỉ state phiên/frontend, không gọi backend/API/database nên không backup SQL. WIP ngoài phạm vi giữ nguyên.
+
 ## Tạo/chi tiết phiếu, chín cột và năm trạng thái — 08/12/2026
 
 Đọc lại ST-009/ST-010 trực tiếp Stitch MCP và lưu HTML nguyên bản. Triển khai route tạo phiếu thật, form nhiều sản phẩm/NCC theo dòng, lịch thư viện, lượng/ghi chú, tổng, lưu nháp và xem lại phát hành vào state phiên. Chi tiết có tiến độ, ngày giao, bảng sáu cột và form Đóng thiếu theo KH mới nhất. Danh sách tách Mã/Ngày giao và Dự kiến/Thực nhận, status/cước căn giữa, select arrow phải. Năm trạng thái được lọc riêng, chỉ Nháp/Chờ sạp nhận được xóa/sửa cấu trúc; Direct/Đã đủ/Nhận thiếu khóa cấu trúc. Đóng thiếu mock không đổi lượng/giá/cước và không chạy lần hai; giá nháp giữ khi đóng thiếu. [Đặc tả](design/purchase-ui-20261208.md).

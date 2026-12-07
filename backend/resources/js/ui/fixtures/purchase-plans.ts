@@ -27,7 +27,7 @@ const seedRows: Seed[] = [
     ...[100000, 85000, 110000, 145000, 90000, 125000].map((planned,index): Seed => ({ code: `PN-0412-${String(index + 1).padStart(2, '0')}`, detail: `Lần giao: LG-0412-${index + 1}`, supplier: index % 2 ? 'Nông trại Đức Trọng' : 'HTX Rau Sạch Lâm Đồng', siteId: String(index % 4 + 1), siteLabel: ['Sạp 1 · Khu A', 'Sạp 2 · Khu A', 'Sạp 3 · Khu B', 'Sạp 4 · Khu C'][index % 4]!, planned, received: planned, status: 'confirmed', direct: index === 0 })),
 ];
 
-const freightStates = [[false, false], [true, true], [true, false], [false, true], [false, false], [true, false], [false, true], [false, false], [true, true], [true, true], [true, false], [false, true], [true, true], [true, true]] as const;
+const freightStates = [[false, false], [false, true], [true, false], [false, false], [false, false], [true, false], [false, true], [false, false], [true, true], [true, true], [true, false], [false, true], [true, true], [true, true]] as const;
 export const purchasePlans: PurchasePlan[] = seedRows.map(({ supplier, planned, received, ...row },index) => {
     const firstSupplier = purchaseSuppliers.find(item => item.label === supplier)!;
     const quantities = [Math.floor(planned * 40 / 100), Math.floor(planned * 35 / 100)];
@@ -37,6 +37,6 @@ export const purchasePlans: PurchasePlan[] = seedRows.map(({ supplier, planned, 
         const product = purchaseProducts[(index + line) % purchaseProducts.length]!;
         const vendor = line === 0 ? firstSupplier : purchaseSuppliers[(purchaseSuppliers.indexOf(firstSupplier) + line) % purchaseSuppliers.length]!;
         const actual = received === null ? null : received === 0 ? 0 : quantity - (line === 1 ? planned - received : 0);
-        return { id: `${row.code}-${line}`, productId: product.id, productName: product.label, sku: product.sku, supplierId: vendor.id, supplierName: vendor.label, planned: quantity, received: actual };
+        return { id: `${row.code}-${line}`, productId: product.id, productName: product.label, sku: product.sku, supplierId: vendor.id, supplierName: vendor.label, planned: quantity, received: actual, salesFreightClosed: index === 1 ? line < 2 : freightStates[index]![0], costFreightClosed: index === 2 ? line === 0 : freightStates[index]![1] };
     }) };
 });
