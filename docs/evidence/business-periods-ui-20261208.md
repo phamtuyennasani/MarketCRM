@@ -14,7 +14,7 @@ Source checkpoint2dd850f; sau QA sửa nhãn readonly/đã đóng, format ngày2
 
 ST-004/ST-087 main nguồn giống nhau, component chung, context kỳ/sạp làm thay đổi roster/panel chỉ đọc. Nhãn ngày ca/Inter/shell mở nhóm Kho theo KH ưu tiên hơn text/mono/shell cũ của source. Mẫu số lấy dữ liệu participant nên active3/4 thay con số minh họa3/5 không khớp bốn dòng nguồn.
 
-Ảnh ba cặp ban đầu được chụp trước thay format ngày2chữ số/breadcrumb; ảnh1280px và ảnh hoàn tất đã thể hiện bản sửa mới. Đợt chụp lại đồng loạt cuối báo `input_required did not complete within 10 MRTR rounds`; lần đọc tiếp theo runtime đã mất biến periodQA sau thời gian chờ dài. Không coi batch chụp cuối là thành công hoặc thay các file bằng ảnh chưa xem.
+Ảnh ST-004 đã được chụp lại với format ngày2chữ số/breadcrumb mới và kiểm tra từ file sau khi runtime ngắt; ảnh ST-045/ST-087 rộng ban đầu có trước thay nhãn nhỏ, còn ảnh1280px và ảnh hoàn tất đã thể hiện bản sửa. Đợt chụp lại đồng loạt cuối chỉ hoàn tất ST-004 rồi báo `input_required did not complete within 10 MRTR rounds`; lần đọc tiếp theo runtime đã mất biến periodQA sau thời gian chờ dài. Không coi toàn batch là thành công. ST-004 có chuyển động entry ở mốc chụp, không dùng ảnh này để khẳng định pixel100%.
 
 ## Đã thực kiểm
 
