@@ -1,0 +1,26 @@
+[
+  {
+    "file": "ST-009-crm.png",
+    "width": 2543,
+    "height": 1405,
+    "sha256": "0ecddae1634bc1cb30d9b4f9114e08f98f7273f4c4cd02a9896524291657bb41"
+  },
+  {
+    "file": "ST-009-stitch-html.png",
+    "width": 2543,
+    "height": 1405,
+    "sha256": "32460523babf39707c32bf3baee79e8227cd6e3db8426d998721cbc3c5466a60"
+  },
+  {
+    "file": "ST-010-crm.png",
+    "width": 2543,
+    "height": 1405,
+    "sha256": "e0c6e55f18616571f149d86f1ab4ae38698bf042109904bede4f5db886177c8a"
+  },
+  {
+    "file": "ST-010-stitch-html.png",
+    "width": 2543,
+    "height": 1405,
+    "sha256": "6163f24e4d393c0d6d0a278be10fedc932b98d041c2fdb590bb6364f6d8b48aa"
+  }
+]

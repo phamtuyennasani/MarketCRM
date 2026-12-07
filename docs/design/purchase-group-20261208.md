@@ -1,5 +1,7 @@
 # Nhóm Kế hoạch & Phiếu nhập — giao diện Sáng ngày 08/12/2026
 
+**Đối chiếu tiếp:** cả7nguồn MCP mới vẫn khớp bản lưu; chỉnh token typography form tạo/nhập trực tiếp và chi tiết,44kiểm tra+typecheck/build đạt và2cặp ảnh mới. [Checklist/ảnh](../evidence/purchase-recheck-20261208.md). Không có màn mới còn thiếu trong nhóm; nghiệm thu toàn frame vẫn mở.
+
 **Kiểm lại yêu cầu làm các màn còn lại:** MCP hiện vẫn đủ bảy frame Sáng và cả bảy đã có component/router. Lần rà tiếp theo hoàn thiện trạng thái nháp/chờ nhận/đủ và lỗi ô giá vốn; build/typecheck +44kiểm tra, Chrome nhận đủ và5ảnh. Xem [checklist hiện hành](../evidence/purchase-final-20261208.md). Các giới hạn nghiệm thu toàn frame vẫn giữ mở.
 
 **Cập nhật mới nhất:** đã kiểm trực tiếp cả bảy màn trong nhóm và có bảy cặp ảnh nguồn MCP HTML/CRM tại [bằng chứng đối chiếu](../evidence/purchase-complete-20261208.md). Các dòng browser còn chờ bên dưới là lịch sử checkpoint trước; xem bằng chứng mới để biết phạm vi thực kiểm và phần nghiệm thu còn mở.

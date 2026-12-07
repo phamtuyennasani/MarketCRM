@@ -1,0 +1,49 @@
+{
+  "project": "12100456644064816762",
+  "checked": "2026-12-08",
+  "normalization": "UTF-8, trailing whitespace removed",
+  "screens": [
+    {
+      "screen": "ST-002",
+      "sha256": "d23d0b9f3685992e5c8e0b9f7b676b9c78181728b2d86203282e3d4662b93c3e",
+      "file": "docs/design/stitch-source/ST-002-purchase-complete-20261208.html",
+      "matches": true
+    },
+    {
+      "screen": "ST-009",
+      "sha256": "bb34ff4fce807731524cad09ffe0d1da277eeee55213e80954d2b0909c1ba094",
+      "file": "docs/design/stitch-source/ST-009-group-20261208.html",
+      "matches": true
+    },
+    {
+      "screen": "ST-010",
+      "sha256": "34c4b03b4322c97a1f345a60ffe489b47dcc6962936f8b823aa4abe8794ed5b1",
+      "file": "docs/design/stitch-source/ST-010-group-20261208.html",
+      "matches": true
+    },
+    {
+      "screen": "ST-011",
+      "sha256": "e3b8a1de11ed6241cc45e0ef1148b22c0d807d9c355c285f8799b7c57c162c69",
+      "file": "docs/design/stitch-source/ST-011-group-20261208.html",
+      "matches": true
+    },
+    {
+      "screen": "ST-049",
+      "sha256": "8408dbe3f8c48bcd2bf85ebf2f7161d9b3a3a834ad0b33d0d6c972552e1b3b66",
+      "file": "docs/design/stitch-source/ST-049-group-20261208.html",
+      "matches": true
+    },
+    {
+      "screen": "ST-050",
+      "sha256": "f347daac9aeab1088cd4d9eb17c7ecf0ac516faaa703f22baa26323ab5d38e02",
+      "file": "docs/design/stitch-source/ST-050-group-20261208.html",
+      "matches": true
+    },
+    {
+      "screen": "ST-003",
+      "sha256": "73a067a0d9f2e484fd7d1b1a7061709b7718f6f3247d5533fa41a6f70fd38831",
+      "file": "docs/design/stitch-source/ST-003-pricing-20261208.html",
+      "matches": true
+    }
+  ]
+}

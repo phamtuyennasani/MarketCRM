@@ -1,5 +1,7 @@
 # Kế hoạch kỹ thuật triển khai CRM và Flutter
 
+- [x] **UI-PURCHASE-RECHECK25 — 08/12/2026:** MCP mới xác nhận cả7nguồn trong nhóm vẫn khớp và7router đã có; chỉnh typography form tạo/nhập trực tiếp và tiêu đề chi tiết đúng token Stitch. Typecheck/build và44kiểm tra đạt; Chrome mở từ danh sách, chi tiết đúng mã và2cặp ảnh sau chỉnh. [Checklist/ảnh](docs/evidence/purchase-recheck-20261208.md). Không tính màn mới, nghiệm thu100% vẫn mở; không backend/API/DB.
+
 - [x] **UI-OPENING-GROUP24 — 08/12/2026:** thêm6frame ST-032/043/044/051/085/086 theo MCP, danh sách nháp nhiều dòng/form lô/xác nhận kiểm đếm/kết quả chỉ đọc/sổ kho và lịch sử. Router/sidebar giữ chứng từ; guard lô+tình trạng, FIFO, null/0, lệch số đếm, sạp rỗng0kg và chống ghi lặp trong phiên. Build/typecheck+27kiểm tra đạt,6opening-route chạy lại sau chỉnh cuối; Chrome và17ảnh gồm6cặp nguồn/CRM. Audit31source/91,60pending; desktop hẹp/100%toàn frame còn mở. [Bằng chứng](docs/evidence/opening-ui-20261208.md). Không backend/API/DB.
 
 - [x] **UI-PURCHASE-STATE23 — 08/12/2026:** kiểm lại MCP đủ7frame/route trong nhóm, nguồn không đổi; hoàn thiện nhãn Đã nhận đủ, card nháp/chờ nhận/rỗng và focus/viền lỗi đúng ô giá vốn khi nhận. Build/typecheck+44kiểm tra đạt; Chrome sửa phiếu chờ nhận và nhận nốt4kg→đủ100kg, khóa cấu trúc/cập nhật KPI đúng; thêm5ảnh. [Checklist/ảnh/phạm vi](docs/evidence/purchase-final-20261208.md). Không tính thành màn mới, chưa nâng nghiệm thu100%; không backend/API/DB.

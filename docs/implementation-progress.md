@@ -1,5 +1,9 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Đối chiếu lại nhóm Kế hoạch và phiếu nhập — 08/12/2026
+
+Đọc mới MCP đủ7frame Sáng, SHA256 nội dung khớp nguồn hiện có sau bỏ whitespace cuối; không có màn/route mới còn thiếu trong nhóm. Chỉnh title-md15/20 ở form tạo/nhập trực tiếp và headline-md20/26 ở chi tiết theo token Stitch. Typecheck/build+44kiểm tra đạt; Chrome mở từ danh sách→tạo và chi tiết đúng mã,2cặp ảnh nguồn HTML/CRM sau chỉnh. [Checklist, ảnh và giới hạn](evidence/purchase-recheck-20261208.md). Không nâng nghiệm thu100%, không nối API/backend/DB, giữ WIP khác ngoài commit.
+
 ## Tồn đầu và sổ kho theo MCP — 08/12/2026
 
 Thêm6frame ST-032/043/044/051/085/086, cùng component cho hai main nháp giống nhau. Form nhiều lô/SELLABLE-HOLD/giá trống và0/FIFO ước tính, kiểm đếm riêng/khóa lệch/sạp rỗng0kg, post phiên chỉ đọc và sổ theo ngày/mốc. Nối router/sidebar/context; sổ vận hành đối soát fixture Inventory, bootstrap tồn đầu xem theo chứng từ riêng để không cộng lẫn mã lô khác sạp. Lịch sử HOLD/hàng trả/hao hụt giữ đúng loại và nguồn. Build/typecheck+27kiểm tra đạt,6route/render chạy lại sau chỉnh cuối; Chrome hủy dòng/duplicate disabled/lịch/kiểm đếm1250vs1200/sạp rỗng/select bàn phím/rỗng và17ảnh gồm6cặp nguồn/CRM. [Checklist và giới hạn](evidence/opening-ui-20261208.md). Audit31source/91,60pending; desktop hẹp/100%toàn frame còn mở. Không backend/API/DB/SQL, giữ WIP khác.

@@ -12,6 +12,9 @@
 .crm-ui .pw-card p { font: 400 13px/18px Inter, sans-serif; }
 .crm-ui .pw-card form { display: flex; flex-direction: column; gap: 16px; }
 .crm-ui .pw-editor { padding: 24px; }
+.crm-ui .pw-editor .pw-products-heading h2 { font: 600 15px/20px Inter, sans-serif; }
+.crm-ui .pw-editor .pw-products-heading p { margin-top: 0; }
+.crm-ui :is(.pw-detail-main, .pw-short-card) h2 { font: 700 20px/26px Inter, sans-serif; letter-spacing: -.1px; }
 .crm-ui .pw-editor-header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid #bfcbc2; }
 .crm-ui .pw-editor-header strong { font: 700 18px/24px Inter, sans-serif; font-variant-numeric: tabular-nums; }
 .crm-ui .pw-meta { display: grid; gap: 12px; align-items: start; }
