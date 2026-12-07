@@ -79,10 +79,10 @@ final class StockAdjustmentCreatePageTest extends SalesTestCase
         $this->assertSame($before, $this->businessState());
         $this->actingAs($this->reader(['stock.view']), 'web');
         $this->get('/crm/inventory')->assertOk()->assertInertia(fn (AssertableInertia $page) => $page->where('stockAdjustmentCreateUrl', null));
-        $this->get('/crm/stock-adjustments/create')->assertForbidden();
+        $this->get('/crm/stock-adjustments/create')->assertRedirect('/crm/stock-adjustments');
         $staff = $this->reader(['inventory.adjust', 'stock.view']);
         $staff->roles()->attach(Role::query()->where('code', 'staff')->sole());
-        $this->actingAs($staff, 'web')->get('/crm/stock-adjustments/create')->assertForbidden();
+        $this->actingAs($staff, 'web')->get('/crm/stock-adjustments/create')->assertRedirect('/crm/stock-adjustments');
     }
 
     public function test_paged_product_and_reason_lookups_are_literal_site_related_and_do_not_require_catalog_rights(): void
@@ -267,7 +267,7 @@ final class StockAdjustmentCreatePageTest extends SalesTestCase
         $this->assertSame('10.125', $posted['lines'][0]['qty_before']);
         $this->assertSame('9.000', $posted['lines'][0]['qty_after']);
         $this->postJson('/api/office/v1/stock-adjustments', $body, ['Idempotency-Key' => 'st012-original'])->assertOk()->assertExactJson($posted);
-        $this->get('/crm/stock-adjustments/create')->assertForbidden();
+        $this->get('/crm/stock-adjustments/create')->assertRedirect('/crm/stock-adjustments');
         $this->getJson($this->resultUrl('missing-key'))->assertNotFound();
         $this->actingAs($this->reader(['stock.view']), 'web')->getJson($this->resultUrl('st012-original'))->assertNotFound();
         $this->assertSame($before, $this->businessState());

@@ -1,5 +1,17 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## UI-STITCH14A — ST-013 Lịch sử điều chỉnh tồn Sáng — 07/12/2026
+
+Đã triển khai lịch sử theo [đặc tả Stitch](design/stitch-ST-013-light.md): hai thẻ6/6, sạp có tìm kiếm/loại, hai chứng từ mỗi trang và mọi dòng lô/sản phẩm, số trước–chênh–sau nguyên bản, lý do/căn cứ/người lập/thời điểm và quan hệ phiếu. stock.view theo phân công đủ đọc cả inactive/staff; source đối chiếu result/audit/event/movement gốc trong một ReadSnapshot, không so với balance hiện tại hoặc quyền hiện tại của creator. Lọc giảm/tăng theo bất kỳ dòng, giữ phiếu hỗn hợp net0; CSV mọi kết quả/mọi dòng26cột/BOM/CRLF/chống công thức/HMAC và fresh ACL.
+
+ST-012 lập phiếu tham chiếu bằng FK cùng sạp đã xác minh, số/version hiện tại và phân bổ mới; schema1 không FK còn đọc được. ST-008 từ lịch sử hiển thị event/dòng gốc riêng với tồn hiện tại; các nút lịch sử đã nối thật. Native UI phiếu mới19/+0,125/19,125, response200 bị cắt rồi role fixture mất write cònstock.view: reload trang tạo về lịch sử, GET strictACK phục hồi cùng owner/key/body, không POST lại; focus đúng phiếu, reload không còn journalnotice. Quan hệ về phiếu cũ tự chuyển trang2 và vẫn22,5/−4,5/18. Đã khép gap403 qua reload nêu ở mốc13A cũ, giữ quyền nativePOST không đổi; khôi phục role fixture đúng hai quyền.
+
+Proof66 bảng trước phiếu: chỉ đọc/lọc/CSV không đổi. Sau phiếu UI thêm1doc/1line/1event/1movement/1result/2audit, đúng1balance cũ đổi19→19,125/version+1; phiếu gốc và mọi dòng cũ khác/cash/sales/notifications giữ nguyên. Proof66 sau toàn bộ QA nguồn/số lớn/lỗi/cleanup không có ghi thêm. Source database không truy cập/không đổi, không backup/dọn SQL.
+
+26/28 vùng1280×1024/DPR1.5 sau font tải khớp trong0,001CSSpx; detail_h2/detail_meta rộng294,875 thay294,416687, lệch0,458313. Màu chênh lệch đỏ và filter98/148,667 đã sửa/kiểm lại. Chưa whole-frame pixel100%. Bài GET-only số/mã mẫu tách biệt nghiệp vụ native. Native desktop1366/1920/2560 không tràn, thẻ523/800/1120, site241,667→320, loại240. Số cực lớn/mã60/tên180 ký tự: tên xuống dòng, số nowrap trong ô, bảng488/563 rồi765/765 và1085/1085, summary488/552 rồi tự lấp thẻ; không POST dữ liệu trình bày. Reader/search/Escape/CSV/500/retryfocus/reduced0s/cleanup đạt; trả fullactor/native3phiếu tại1747px, không override còn lại. Không QA mobile/Tối.
+
+PHPUnit11/288 sạch ngay lượt đầu (8mới199+2ST-01272+1native17); guardactualmysql/mysql_report marketcrm_test và18hash app/frontend sạch khớp. PHPStan8app mức7/Pint/helper5+8/fullnpmcheck và CSS build cuối đạt; asset StockAdjustmentHistory-CXcMOCug.js. Giữ35WIP/3route/38Office test ngoài phạm vi. [Bằng chứng](evidence/ST-013-light-20261207.md)/[checks](evidence/ST-013-light-checks-20261207.json). UI-STITCH14A `[x]` theo scoped Sáng;14B/masterST-013 `[ ]`,0/89 cặp; pixel-diff/Tối/productionbound và B/RW/Flutter/UI-CRM giữ mở.
+
 ## UI-STITCH13A — ST-012 Điều chỉnh tồn Admin Sáng — 07/12/2026
 
 Đã triển khai form theo [đặc tả](design/stitch-ST-012-light.md) và [72 vùng nguồn](evidence/ST-012-source-20261207.json): Stitch MCP `node_13052883942406886214`, HTML SHA256 `4c5885ee64862c7b038f1bba668e4744c1377ca877451cd54959b1f80ff53c9b`. Form bên trái7/12, bảng phân bổ bên phải5/12, một sản phẩm/tình trạng; TARGET hoặc DELTA là ý định tổng của UI được phân bổ thủ công thành qty_delta từng lô. Product/reason có tìm kiếm; snapshot đọc đầy đủ lô liên quan SITE, đối chiếu cả khóa0 cache/ledger trước khi cho0/version0 ở tình trạng chưa có khóa. Mọi phân bổ tăng cần căn cứ dù tổng giảm/bằng0; không chuyển sạp hay đổi tình trạng bằng writer này.

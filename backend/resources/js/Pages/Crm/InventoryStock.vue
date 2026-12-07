@@ -9,7 +9,9 @@ import { object, type Option } from '../../crm/types';
 import type { InventoryStockData, InventoryStockFilters, InventoryStockLotRow, InventoryStockRow } from '../../crm/inventory-stock';
 import '../../../css/stitch-inventory-stock.css';
 
-const props = defineProps<{ user: { id?: string; name: string; username?: string | null }; navigationKeys?: string[]; initialFilters?: Partial<InventoryStockFilters>; canAdjustStock?: boolean; initialAttention?: 'SELLABLE' | 'HOLD' | null }>();
+const props = defineProps<{ user: { id?: string; name: string; username?: string | null }; navigationKeys?: string[]; initialFilters?: Partial<InventoryStockFilters>; canAdjustStock?: boolean; initialAttention?: 'SELLABLE' | 'HOLD' | null;
+    linkedAdjustment?: { id: string; code: string; site_id: string; site: { name: string }; stock_event_id: string; posted_at: string;
+        lines: { id: string; line_no: number; lot_code: string; product: { name: string }; condition: string; qty_before: string; qty_delta: string; qty_after: string }[] } | null }>();
 const inertia = usePage();
 const stockAdjustmentHref = computed(() => inertia.props.stockAdjustmentCreateUrl === '/crm/stock-adjustments/create' ? '/crm/stock-adjustments/create' : null);
 const data = ref<InventoryStockData | null>(null), loading = ref(true), failure = ref(''), exporting = ref(false), selecting = ref(false);
@@ -61,7 +63,7 @@ async function pageTo(value: number) {
     if (current !== generation || !mounted) return; await nextTick(); if (failure.value) retryButton.value?.focus(); else main.value?.focus();
 }
 async function retry() { resetDetail(); const work = load(), current = generation; await work; if (current !== generation || !mounted) return; await nextTick(); if (failure.value) retryButton.value?.focus(); else main.value?.focus(); }
-function plannedHistory() { notify('Màn Lịch sử điều chỉnh tồn đang được hoàn thiện theo thiết kế Stitch.', 'success'); }
+function plannedHistory() { router.visit('/crm/stock-adjustments' + (siteId.value ? '?' + queryString({ site_id: siteId.value }) : '')); }
 function openAdjustment() {
     if (!canAdjust.value || loading.value || failure.value || !stockAdjustmentHref.value) return;
     const params: Record<string, string> = {};
@@ -122,6 +124,12 @@ onUnmounted(() => { mounted = false; request?.abort(); generation++; cancelExpor
                 <article ref="holdKpi" class="st-stock-kpi" tabindex="-1"><span class="st-stock-kpi-label">Tạm giữ (HOLD)</span><strong class="st-stock-kpi-value st-stock-kpi-value--hold">{{ quantityWithUnit(data?.summary.hold_qty) }}</strong><span class="st-stock-kpi-caption">{{ data ? `${countLabel(data.summary.hold_lot_count)} lô chờ kiểm tra · Xử lý qua Điều chỉnh tồn` : unavailable() }}</span></article>
             </section>
             <div v-if="failure" class="st-notice" role="alert">{{ failure }} <button ref="retryButton" type="button" class="st-inline-link" @click="retry">Thử lại</button></div>
+            <section v-if="linkedAdjustment" id="st-stock-linked-adjustment" class="st-stock-card st-stock-linked" aria-labelledby="st-stock-linked-title">
+                <header class="st-stock-detail-heading"><h2 id="st-stock-linked-title">Sổ kho liên kết · {{ linkedAdjustment.code }}</h2><Link class="st-stock-detail-action" :href="'/crm/stock-adjustments?' + queryString({ site_id: linkedAdjustment.site_id, selected_id: linkedAdjustment.id })">Về chứng từ →</Link></header>
+                <p class="st-stock-linked-caption">{{ linkedAdjustment.site.name }} · Ghi sổ {{ timestamp(linkedAdjustment.posted_at) }}. Số trước và sau tại thời điểm ghi chứng từ này.</p>
+                <p class="st-stock-linked-event">Sự kiện kho: {{ linkedAdjustment.stock_event_id }}</p>
+                <div class="st-stock-table-wrap"><div class="st-stock-table-scroll" tabindex="0" role="region" aria-label="Dòng sổ kho gốc của chứng từ điều chỉnh"><table class="st-stock-linked-table"><thead><tr><th scope="col">Lô &amp; Sản phẩm</th><th scope="col">Tình trạng</th><th scope="col" class="st-stock-number">Tồn trước</th><th scope="col" class="st-stock-number">Biến động</th><th scope="col" class="st-stock-number">Tồn sau</th></tr></thead><tbody><tr v-for="line in linkedAdjustment.lines" :key="line.id"><td><span class="st-stock-product-name">{{ line.product.name }}</span><br /><span class="st-stock-lot-code">{{ line.lot_code }}</span></td><td>{{ line.condition }}</td><td class="st-stock-number st-stock-quantity">{{ quantityWithUnit(line.qty_before) }}</td><td class="st-stock-number st-stock-quantity">{{ quantityWithUnit(line.qty_delta) }}</td><td class="st-stock-number st-stock-quantity">{{ quantityWithUnit(line.qty_after) }}</td></tr></tbody></table></div></div>
+            </section>
             <p id="st-stock-basis" class="st-sr-only">{{ snapshotTitle }} {{ data?.semantics.lot_count }} {{ data?.semantics.detail }}</p>
             <section class="st-stock-card" aria-labelledby="st-stock-list-title">
                 <header class="st-stock-list-heading"><h2 id="st-stock-list-title">Tồn kho theo Sản phẩm + Sạp</h2><div class="st-stock-filters"><SearchSelect id="st-stock-product" v-model="productId" class="st-stock-product-filter" label="sản phẩm" endpoint="/crm/inventory/stitch-products" placeholder="Tất cả sản phẩm" :initial="selectedProduct" allow-clear @chosen="productChosen" /><SearchSelect id="st-stock-site" v-model="siteId" class="st-stock-site-filter" label="sạp" endpoint="/crm/inventory/stitch-sites" placeholder="Tất cả sạp trong quyền" :initial="selectedSite" allow-clear @chosen="siteChosen" /></div></header>

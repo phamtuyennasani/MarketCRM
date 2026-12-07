@@ -6,9 +6,13 @@ namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\Office\V1\OfficeSiteScope;
+use App\Support\Crm\StockAdjustmentCreateAccess;
 use App\Support\Crm\StockAdjustmentCreateReadModel;
+use App\Support\Crm\StockAdjustmentHistoryAccess;
+use App\Support\Crm\StockAdjustmentHistoryReadModel;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
@@ -20,10 +24,28 @@ final class StockAdjustmentCreateController extends Controller
 {
     public function __construct(private readonly OfficeSiteScope $office, private readonly StockAdjustmentCreateReadModel $stock) {}
 
-    public function show(Request $request): Response
+    public function show(Request $request, StockAdjustmentCreateAccess $writer, StockAdjustmentHistoryAccess $reader,
+        StockAdjustmentHistoryReadModel $history): Response|RedirectResponse
     {
         $values = $this->query($request, 'show');
         $actor = $this->office->actor($request);
+        // A reader can resolve an already submitted, actor-owned command from
+        // history even after write access is revoked. Never broaden the writer.
+        if (! $writer->canEnter($actor)) {
+            $scope = $reader->scope($actor, $values['site_id'] ?? null);
+            $reader->assertCurrent($actor, $scope);
+
+            return redirect('/crm/stock-adjustments'.(isset($values['site_id']) ? '?'.http_build_query(['site_id' => $values['site_id']]) : ''));
+        }
+        $reference = null;
+        if (isset($values['reference_adjustment_id'])) {
+            $parent = $history->detail($actor, $values['reference_adjustment_id']);
+            if (isset($values['site_id']) && $values['site_id'] !== $parent['site_id']) {
+                throw ValidationException::withMessages(['reference_adjustment_id' => 'Phiếu tham chiếu phải thuộc đúng sạp điều chỉnh.']);
+            }
+            $values['site_id'] = $parent['site_id'];
+            $reference = ['id' => $parent['id'], 'code' => $parent['code'], 'site_id' => $parent['site_id']];
+        }
         try {
             $page = $this->stock->page($actor, ['site_id' => $values['site_id'] ?? null, 'product_id' => $values['product_id'] ?? null,
                 'condition' => $values['condition'] ?? 'SELLABLE', 'lot_id' => $values['lot_id'] ?? null]);
@@ -31,7 +53,8 @@ final class StockAdjustmentCreateController extends Controller
             abort(403, $error->getMessage());
         }
 
-        return Inertia::render('Crm/StockAdjustment', ['user' => $actor->only(['id', 'name', 'username']), ...$page]);
+        return Inertia::render('Crm/StockAdjustment', ['user' => $actor->only(['id', 'name', 'username']),
+            'referenceAdjustment' => $reference, ...$page]);
     }
 
     public function options(Request $request): JsonResponse
@@ -76,7 +99,7 @@ final class StockAdjustmentCreateController extends Controller
     private function query(Request $request, string $kind): array
     {
         $allowed = match ($kind) {
-            'show' => ['site_id', 'product_id', 'condition', 'lot_id'],
+            'show' => ['site_id', 'product_id', 'condition', 'lot_id', 'reference_adjustment_id'],
             'options' => ['site_id', 'product_id'],
             'snapshot' => ['site_id', 'product_id', 'condition'],
             default => ['site_id', 'search', 'page', 'per_page'],
@@ -95,6 +118,7 @@ final class StockAdjustmentCreateController extends Controller
         }
         if ($kind === 'show') {
             $rules['lot_id'] = ['nullable', 'uuid'];
+            $rules['reference_adjustment_id'] = ['nullable', 'uuid'];
         }
         if (in_array($kind, ['products', 'reasons'], true)) {
             $rules += ['search' => ['nullable', 'string', 'max:100'], 'page' => ['nullable', 'integer', 'min:1', 'max:1000000'],
@@ -104,7 +128,7 @@ final class StockAdjustmentCreateController extends Controller
         if (isset($values['lot_id']) && ! isset($values['product_id'])) {
             throw ValidationException::withMessages(['product_id' => 'Cần chọn sản phẩm của lô trước khi điều chỉnh.']);
         }
-        foreach (['site_id', 'product_id', 'lot_id'] as $field) {
+        foreach (['site_id', 'product_id', 'lot_id', 'reference_adjustment_id'] as $field) {
             if (isset($values[$field])) {
                 $values[$field] = strtolower($values[$field]);
             }

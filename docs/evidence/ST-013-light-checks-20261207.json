@@ -1,0 +1,1239 @@
+{
+  "backend": {
+    "status": "PASS",
+    "artifact": {
+      "path": ".runtime/st013-backend-validation.json",
+      "sha256": "f545c09d9fa838b85c83d0bc183557bc03f1158477bc0d748ddb00fa8dec9b12"
+    },
+    "initial_attempt_passed": true,
+    "focused": {
+      "distinct_passed": 8,
+      "passed_assertions": 199
+    },
+    "selected_st012_reader_redirect_regressions": {
+      "distinct_passed": 2,
+      "passed_assertions": 72
+    },
+    "selected_native_history_regression": {
+      "distinct_passed": 1,
+      "passed_assertions": 17
+    },
+    "distinct_passed": 11,
+    "passed_assertions": 288,
+    "runs": [
+      {
+        "junit": ".runtime/st013-checkout/backend/storage/logs/st013-history-initial.xml",
+        "junit_sha256": "e4a368fafac7e0da594782dc0c65c0981dcad8414bcf928337b631fa6c745f9c",
+        "stdout": ".runtime/st013-checkout/backend/storage/logs/st013-history-initial.stdout.log",
+        "stdout_sha256": "5f0d8c9c85b5e5719e0e5bcae5edb8e6aac48ea8b6359446e69d7c35384b159a",
+        "source_manifest": ".runtime/st013-backend-before-initial.json",
+        "source_manifest_sha256": "0c0638ea71f71cf37a706c42298e9323d51ab4dacdf3835ba652f29e92456519",
+        "tests": 11,
+        "passed": 11,
+        "failures": 0,
+        "errors": 0,
+        "raw_assertions_including_failed_attempts": 288
+      }
+    ],
+    "test_lease_released": true,
+    "current_main_clean_hashes_match": true,
+    "mismatches": [],
+    "source_sha256": {
+      "backend/app/Support/Crm/StockAdjustmentHistoryAccess.php": "9b32453acfbda2d7dfadcbb3fdbfc3f7ddd82b7d37245d7afc9d446c67885b77",
+      "backend/app/Support/Crm/StockAdjustmentHistoryFilters.php": "492846ae9bef10976da3f308fa2edb320e02f2f3740acd9b19a154c1e37ee3c3",
+      "backend/app/Support/Crm/StockAdjustmentHistoryReadModel.php": "e9d2bae6ac57e3225f79e03e614fe451b2a3e9e4dc90761b9236e7deef478ec8",
+      "backend/app/Support/Crm/StockAdjustmentHistorySource.php": "4f4681145e311a8bd598602f81c567c9d73c772526ccdc2f7334c99d05180533",
+      "backend/app/Support/Crm/StockAdjustmentHistoryCsv.php": "417afe5dbf0d226b5ad59e0f8438429df294c252d8227b9a0e9b0dbf73f00a1e",
+      "backend/app/Http/Controllers/Web/StockAdjustmentHistoryController.php": "09e45b6d61ebf1ee06a401e9b61c4e7cd59d5d6977664ebd9b0d12fa85c256b1",
+      "backend/app/Http/Controllers/Web/StockAdjustmentCreateController.php": "4f74ca039d5cfa62c0118f921d8e4b80589f9aa836ec0fba127e5399181575e4",
+      "backend/app/Http/Controllers/Web/InventoryStockController.php": "c3c6ab2716d757cddbe2d942c25aaec163f897acca89e4414471d1a1a25f647d",
+      "backend/tests/Feature/Core/Web/StockAdjustmentHistoryPageTest.php": "7b82c7e75ad0f625965f5c33badee9fe3623de6eea1e35354070359ede34df32",
+      "backend/tests/Feature/Core/Office/StockAdjustmentCreatePageTest.php": "b26ae67c6501d025fa689eae0d955fb4e2a538019d4524928434a088ad3fdfc6"
+    },
+    "source_git_lf_sha256": {
+      "backend/app/Support/Crm/StockAdjustmentHistoryAccess.php": "9b32453acfbda2d7dfadcbb3fdbfc3f7ddd82b7d37245d7afc9d446c67885b77",
+      "backend/app/Support/Crm/StockAdjustmentHistoryFilters.php": "492846ae9bef10976da3f308fa2edb320e02f2f3740acd9b19a154c1e37ee3c3",
+      "backend/app/Support/Crm/StockAdjustmentHistoryReadModel.php": "e9d2bae6ac57e3225f79e03e614fe451b2a3e9e4dc90761b9236e7deef478ec8",
+      "backend/app/Support/Crm/StockAdjustmentHistorySource.php": "4f4681145e311a8bd598602f81c567c9d73c772526ccdc2f7334c99d05180533",
+      "backend/app/Support/Crm/StockAdjustmentHistoryCsv.php": "0200f8c7af2722e8e3d92022ddb3228073b12b8b5bb849fb4d3f68a9e1cc1e9a",
+      "backend/app/Http/Controllers/Web/StockAdjustmentHistoryController.php": "09e45b6d61ebf1ee06a401e9b61c4e7cd59d5d6977664ebd9b0d12fa85c256b1",
+      "backend/app/Http/Controllers/Web/StockAdjustmentCreateController.php": "4f74ca039d5cfa62c0118f921d8e4b80589f9aa836ec0fba127e5399181575e4",
+      "backend/app/Http/Controllers/Web/InventoryStockController.php": "c3c6ab2716d757cddbe2d942c25aaec163f897acca89e4414471d1a1a25f647d",
+      "backend/tests/Feature/Core/Web/StockAdjustmentHistoryPageTest.php": "eb5454cd00525487f1f5a5b1dd3376b4da0263fbef8342c6d638261e0b54f0b0",
+      "backend/tests/Feature/Core/Office/StockAdjustmentCreatePageTest.php": "b26ae67c6501d025fa689eae0d955fb4e2a538019d4524928434a088ad3fdfc6"
+    },
+    "guard": {
+      "environment": "testing",
+      "actual_databases": {
+        "mysql": "marketcrm_test",
+        "mysql_report": "marketcrm_test"
+      },
+      "local_autoload_classes": 12,
+      "completed_before_phpunit": true
+    }
+  },
+  "frontend_build": {
+    "artifact": {
+      "path": ".runtime/st013-build-evidence.json",
+      "sha256": "9504cde407d0cafad0a03dc5aea377b9aa2faf403b31d6f2d3d3e3dc15b0dd1a"
+    },
+    "source_manifest": {
+      "path": ".runtime/st013-frontend-manifest.json",
+      "sha256": "de9427fedd82fc7762aa5a6377ca00fe6cae5ce015a03bd188e14f58b7fd1387"
+    },
+    "status_at_read": "PASS",
+    "final_status": "PASS_AT_FINAL_READ",
+    "read_at": "2026-12-07T03:44:43.819802+00:00",
+    "final_reread_required": false,
+    "sources": [
+      {
+        "path": "backend/resources/js/Pages/Crm/StockAdjustmentHistory.vue",
+        "manifest_sha256": "1b58cd00772d4e78b4f7308e88823ed84d68dac80819389d2db20001effbe157",
+        "main_sha256": "1b58cd00772d4e78b4f7308e88823ed84d68dac80819389d2db20001effbe157",
+        "clean_sha256": "1b58cd00772d4e78b4f7308e88823ed84d68dac80819389d2db20001effbe157",
+        "matches_manifest_and_clean": true,
+        "build_manifest_agrees": true
+      },
+      {
+        "path": "backend/resources/js/crm/stock-adjustment-history.ts",
+        "manifest_sha256": "5b87e432a24f80419d6dbb1c4e923dba7f2f303c4dda806de3dfa501f57f3677",
+        "main_sha256": "5b87e432a24f80419d6dbb1c4e923dba7f2f303c4dda806de3dfa501f57f3677",
+        "clean_sha256": "5b87e432a24f80419d6dbb1c4e923dba7f2f303c4dda806de3dfa501f57f3677",
+        "matches_manifest_and_clean": true,
+        "build_manifest_agrees": true
+      },
+      {
+        "path": "backend/resources/css/stitch-stock-adjustment-history.css",
+        "manifest_sha256": "d19bbc04837f67b473e25e0422f27e417c3b0da8a37d36989d7c9b424740de2b",
+        "main_sha256": "d19bbc04837f67b473e25e0422f27e417c3b0da8a37d36989d7c9b424740de2b",
+        "clean_sha256": "d19bbc04837f67b473e25e0422f27e417c3b0da8a37d36989d7c9b424740de2b",
+        "matches_manifest_and_clean": true,
+        "build_manifest_agrees": true
+      },
+      {
+        "path": "backend/resources/js/Pages/Crm/StockAdjustment.vue",
+        "manifest_sha256": "008b6456e86311c8baa46c337313fc5e18aeed005f52a916fa9c4fd85b6fb72e",
+        "main_sha256": "008b6456e86311c8baa46c337313fc5e18aeed005f52a916fa9c4fd85b6fb72e",
+        "clean_sha256": "008b6456e86311c8baa46c337313fc5e18aeed005f52a916fa9c4fd85b6fb72e",
+        "matches_manifest_and_clean": true,
+        "build_manifest_agrees": true
+      },
+      {
+        "path": "backend/resources/js/crm/stock-adjustment.ts",
+        "manifest_sha256": "9213d0a8ac3a8bddda3bc0ee01d469a0806044408d8f5415a65b88931218459f",
+        "main_sha256": "9213d0a8ac3a8bddda3bc0ee01d469a0806044408d8f5415a65b88931218459f",
+        "clean_sha256": "9213d0a8ac3a8bddda3bc0ee01d469a0806044408d8f5415a65b88931218459f",
+        "matches_manifest_and_clean": true,
+        "build_manifest_agrees": true
+      },
+      {
+        "path": "backend/resources/js/Pages/Crm/InventoryStock.vue",
+        "manifest_sha256": "9fda64e5775eb8f872d878fde0214a20a1db26b0ffa769a8f15b504eac3d5a58",
+        "main_sha256": "9fda64e5775eb8f872d878fde0214a20a1db26b0ffa769a8f15b504eac3d5a58",
+        "clean_sha256": "9fda64e5775eb8f872d878fde0214a20a1db26b0ffa769a8f15b504eac3d5a58",
+        "matches_manifest_and_clean": true,
+        "build_manifest_agrees": true
+      },
+      {
+        "path": "backend/resources/js/Layouts/StitchLayout.vue",
+        "manifest_sha256": "9353450b858382c982a6e75f0ae6732e08c79e73892d624c1090563b3d1666c1",
+        "main_sha256": "9353450b858382c982a6e75f0ae6732e08c79e73892d624c1090563b3d1666c1",
+        "clean_sha256": "9353450b858382c982a6e75f0ae6732e08c79e73892d624c1090563b3d1666c1",
+        "matches_manifest_and_clean": true,
+        "build_manifest_agrees": true
+      },
+      {
+        "path": "backend/resources/css/stitch-inventory-stock.css",
+        "manifest_sha256": "1f829d9a7291eb6841b8bd560590a480a8f369f977cc69d23655b305bcb8111a",
+        "main_sha256": "1f829d9a7291eb6841b8bd560590a480a8f369f977cc69d23655b305bcb8111a",
+        "clean_sha256": "1f829d9a7291eb6841b8bd560590a480a8f369f977cc69d23655b305bcb8111a",
+        "matches_manifest_and_clean": true,
+        "build_manifest_agrees": true
+      }
+    ],
+    "page_assets_at_read": {
+      "file": "assets/StockAdjustmentHistory-CXcMOCug.js",
+      "name": "StockAdjustmentHistory",
+      "src": "resources/js/Pages/Crm/StockAdjustmentHistory.vue",
+      "isDynamicEntry": true,
+      "imports": [
+        "resources/js/app.ts",
+        "_dashboard-CsjyQbOd.js",
+        "_SearchSelect-BX3Q48tU.js",
+        "_api-DJC2rbUa.js",
+        "_stock-adjustment-BqfR_yGA.js",
+        "_plan-create-Co39ABV9.js"
+      ],
+      "css": [
+        "assets/StockAdjustmentHistory-DGKIXyU7.css"
+      ]
+    },
+    "public_manifest_sha256_at_read": "3330c42cc6f5524e5bc3e84f20b1c97d50af6c79f969e9feccb08516cb7f541a",
+    "user_vite_hot_file_preserved": true,
+    "note": "Final full typecheck had passed; Vue/TypeScript sources remained unchanged for the final CSS-only product-wrap build. All eight final sources and both published asset manifests were reread and matched. Root verified the final native browser window and controlled extreme GET layout.",
+    "main_and_clean_published_manifest_match": true,
+    "page_js_css_exist_in_main_and_clean": true
+  },
+  "native_csv": {
+    "artifact": {
+      "path": ".runtime/st013-native-csv.json",
+      "sha256": "384fa848e0200549053505150e8592bfd7924fbfb36d4d5a9eaabd82d80080ce"
+    },
+    "status": "PASS",
+    "native_download": true,
+    "sha256": "8da1673a70ba442fd00fed7b8f1ed33c28e9a1f12dec296edbb0d8deda4985e9",
+    "documents": 2,
+    "allocation_rows": 3,
+    "columns": 26,
+    "bom_crlf": true,
+    "negative_text_cells_excel_safe": true,
+    "phase": "Native download before the referenced UI posting; two documents, three allocation rows. It is not a CSV of the controlled source-equivalent GET fixture or of the later three-document state."
+  },
+  "readonly_browser_baseline": {
+    "artifact": {
+      "path": ".runtime/st013-browser-readonly.json",
+      "sha256": "77bac30918c48a32efceef7bcc689c2a1cafd74f7af54213a53747c00db55706"
+    },
+    "status": "PASS",
+    "captured_at": "2026-12-07T03:37:22Z",
+    "protected_table_count": 66,
+    "all_business_tables_unchanged": true,
+    "phase": "After read-only list/detail/CSV QA and before the reference UI command."
+  },
+  "reference_ui_writer": {
+    "browser_observations_basis": "Root executed native browser QA; aggregation performs no browser or database action.",
+    "response_http_status": 200,
+    "response_aborted_after_native_commit": true,
+    "request_key_sha256": "7d7f3446e4625d00c541c69b02964dd804cf7e97b24e6c324cc71896c49cd805",
+    "raw_request_key_omitted": true,
+    "document": {
+      "id": "01a24e94-ef57-772b-b697-50abf9c704b0",
+      "code": "DC-20261207-02DEC7405A5E",
+      "status": "POSTED",
+      "version": 1,
+      "posted_at": "2026-12-07T03:38:33.175182Z",
+      "reference_adjustment_id": "01a24e79-26d1-7d43-b4b0-b36b45591618"
+    },
+    "allocation": {
+      "condition": "HOLD",
+      "qty_before": "19.000",
+      "qty_delta": "0.125",
+      "qty_after": "19.125",
+      "balance_version_before": 3
+    },
+    "recovery": {
+      "same_actor_kept_only_stock_view": true,
+      "create_get_redirected_to_history": true,
+      "typed_get_strict_original_ack_fields": 12,
+      "recovery_post_requests": 0,
+      "subsequent_reload_notice_absent": true,
+      "parent_relation_action_selected_page": 2,
+      "parent_original_qty_before": "22.500",
+      "parent_original_qty_delta": "-4.500",
+      "parent_original_qty_after": "18.000"
+    }
+  },
+  "browser_after": {
+    "artifact": {
+      "path": ".runtime/st013-browser-after.json",
+      "sha256": "6eb380d98b00ad573bfd8727a34d8c55403fb5fb5f145554d1c1cc5757c6ebdb"
+    },
+    "status": "PASS",
+    "captured_at": "2026-12-07T03:39:12Z",
+    "protected_table_count": 66,
+    "appended_rows": {
+      "admin_stock_adjustment_lines": 1,
+      "admin_stock_adjustments": 1,
+      "audit_logs": 2,
+      "request_results": 1,
+      "stock_events": 1,
+      "stock_movements": 1
+    },
+    "changed_old_rows": [
+      {
+        "table": "stock_balances",
+        "id": "01a24e64-cf1f-7d5c-ae33-e4e2284c37e5"
+      }
+    ],
+    "parent_immutable": true,
+    "all_other_old_rows_unchanged": true,
+    "role_fixture_restoration": {
+      "artifact": {
+        "path": ".runtime/st013-reader-recovery-role.json",
+        "sha256": "dcabd2e8ebfb8958258fda86883841b7ea951fb466731e12dfc276b4cef27b4d"
+      },
+      "restored": true,
+      "original_grants": [
+        "inventory.adjust",
+        "stock.view"
+      ],
+      "private_identity_ids_omitted": true
+    }
+  },
+  "desktop_native_observations": {
+    "basis": "Root actual native browser measurements, no new measurement performed by aggregator.",
+    "viewports": [
+      {
+        "width": 1366,
+        "document_client_width": 1366,
+        "document_scroll_width": 1366,
+        "each_card_width": 523,
+        "site_trigger_width": 241.6667,
+        "kind_trigger_width": 240,
+        "table_overflow_local_only": true,
+        "detail_allocation_table_scroll_width": 620
+      },
+      {
+        "width": 1920,
+        "document_client_width": 1920,
+        "document_scroll_width": 1920,
+        "each_card_width": 800,
+        "site_trigger_width": 320,
+        "kind_trigger_width": 240,
+        "table_overflow_local_only": false
+      },
+      {
+        "width": 2560,
+        "document_client_width": 2560,
+        "document_scroll_width": 2560,
+        "each_card_width": 1120,
+        "site_trigger_width": 320,
+        "kind_trigger_width": 240,
+        "table_overflow_local_only": false
+      }
+    ],
+    "final_native_window": {
+      "viewport_width": 1747,
+      "document_client_width": 1747,
+      "document_scroll_width": 1747,
+      "full_actor_restored": true,
+      "native_documents": 3,
+      "selected_document": "01a24e94-ef57-772b-b697-50abf9c704b0",
+      "all_fetch_media_viewport_overrides_cleared": true,
+      "basis": "Root verified native browser on final CSS and published assets."
+    }
+  },
+  "controlled_visual_get_observations": {
+    "basis": "Root source-equivalent GET substitution after fonts loaded; no POST and no native CSV proof from this fixture.",
+    "principal_regions": 28,
+    "within_0_001_css_px": 26,
+    "residuals": [
+      {
+        "region": "detail_h2",
+        "implementation_width": 294.875,
+        "source_width": 294.416687,
+        "delta_css_px": 0.458313
+      },
+      {
+        "region": "detail_meta",
+        "implementation_width": 294.875,
+        "source_width": 294.416687,
+        "delta_css_px": 0.458313
+      }
+    ],
+    "delta_color": {
+      "initial_specificity_bug": "Black text from base CSS specificity was found and fixed.",
+      "verified_final_rgb": [
+        186,
+        26,
+        26
+      ]
+    },
+    "source_control_geometry": {
+      "site_width": 98,
+      "kind_width": 148.667,
+      "kind_x": 402.667
+    },
+    "whole_frame_pixel_certified": false,
+    "light_dark_pair_certified": false,
+    "controlled_fingerprint_valid_for_native_export": false,
+    "final_css_1280_source_geometry_retained": true
+  },
+  "errors_and_motion_observations": {
+    "basis": "Root browser observations.",
+    "snapshot_or_list_500": {
+      "old_rows_remaining": 0,
+      "summary_absent": true,
+      "csv_disabled": true
+    },
+    "clear_override_retry": {
+      "native_kind": "increase",
+      "filtered_documents": 2,
+      "all_documents": 3,
+      "focus": "main"
+    },
+    "prefers_reduced_motion": {
+      "animation_duration": "0s",
+      "transition_duration": "0s"
+    },
+    "all_fetch_media_viewport_overrides_cleared": true
+  },
+  "unrelated_wip": {
+    "artifact": {
+      "path": ".runtime/st013-wip-before.json",
+      "sha256": "69dccba493c8cf190787a356dad0af2e3d9fe5fc66ac4513a6c52207e6d3257d"
+    },
+    "file_count": 35,
+    "all_raw_hashes_unchanged": true,
+    "mismatches": [],
+    "owned_route_lines_removed_to_recover_prior": 5,
+    "prior_route_raw_sha256": "62c135f5bd999e588f5cc60614d21ec90edbae7cc4eec0d6337b606d9b26ce9d",
+    "expected_prior_route_raw_sha256": "62c135f5bd999e588f5cc60614d21ec90edbae7cc4eec0d6337b606d9b26ce9d",
+    "prior_route_recovered_exactly": true,
+    "clean_scoped_route_sha256": "50fba45682e5d3c54b634cfb21b9629eb33068ca418ed142b043f96a5c91c6ad",
+    "main_minus_three_warehouse_wip_matches_clean_route": true,
+    "final_reread_at": "2026-12-07T03:44:43.819802+00:00"
+  },
+  "controlled_extreme_get_observations": {
+    "basis": "Root measured a fonts-loaded GET-only fixture on final CSS; no POST and no native CSV proof from mocked values.",
+    "unbroken_product_characters": 180,
+    "product_overflow_wrap": "anywhere on min-width1281px only",
+    "earlier_local_list_table_scroll_width": 2187,
+    "numeric_text_width": 226.802,
+    "numeric_text_contained_in_both_cells": true,
+    "document_overflow": false,
+    "viewports": [
+      {
+        "width": 1366,
+        "each_card_width": 523,
+        "site_trigger_width": 241.6667,
+        "kind_trigger_width": 240,
+        "list_table_client_width": 488,
+        "list_table_scroll_width": 563,
+        "summary_client_width": 488,
+        "summary_scroll_width": 552,
+        "numeric_cell_width": 242.802
+      },
+      {
+        "width": 1920,
+        "each_card_width": 800,
+        "site_trigger_width": 320,
+        "kind_trigger_width": 240,
+        "list_table_client_width": 765,
+        "list_table_scroll_width": 765,
+        "summary_client_width": 765,
+        "summary_scroll_width": 765,
+        "numeric_cell_width": 242.813
+      },
+      {
+        "width": 2560,
+        "each_card_width": 1120,
+        "site_trigger_width": 320,
+        "kind_trigger_width": 240,
+        "list_table_client_width": 1085,
+        "list_table_scroll_width": 1085,
+        "summary_client_width": 1085,
+        "summary_scroll_width": 1085,
+        "numeric_cell_width": 271.344
+      }
+    ],
+    "local_scroll_at_1366_does_not_extend_document": true
+  },
+  "source_sha256": {
+    "backend/app/Support/Crm/StockAdjustmentHistoryAccess.php": "9b32453acfbda2d7dfadcbb3fdbfc3f7ddd82b7d37245d7afc9d446c67885b77",
+    "backend/app/Support/Crm/StockAdjustmentHistoryFilters.php": "492846ae9bef10976da3f308fa2edb320e02f2f3740acd9b19a154c1e37ee3c3",
+    "backend/app/Support/Crm/StockAdjustmentHistoryReadModel.php": "e9d2bae6ac57e3225f79e03e614fe451b2a3e9e4dc90761b9236e7deef478ec8",
+    "backend/app/Support/Crm/StockAdjustmentHistorySource.php": "4f4681145e311a8bd598602f81c567c9d73c772526ccdc2f7334c99d05180533",
+    "backend/app/Support/Crm/StockAdjustmentHistoryCsv.php": "417afe5dbf0d226b5ad59e0f8438429df294c252d8227b9a0e9b0dbf73f00a1e",
+    "backend/app/Http/Controllers/Web/StockAdjustmentHistoryController.php": "09e45b6d61ebf1ee06a401e9b61c4e7cd59d5d6977664ebd9b0d12fa85c256b1",
+    "backend/app/Http/Controllers/Web/StockAdjustmentCreateController.php": "4f74ca039d5cfa62c0118f921d8e4b80589f9aa836ec0fba127e5399181575e4",
+    "backend/app/Http/Controllers/Web/InventoryStockController.php": "c3c6ab2716d757cddbe2d942c25aaec163f897acca89e4414471d1a1a25f647d",
+    "backend/tests/Feature/Core/Web/StockAdjustmentHistoryPageTest.php": "7b82c7e75ad0f625965f5c33badee9fe3623de6eea1e35354070359ede34df32",
+    "backend/tests/Feature/Core/Office/StockAdjustmentCreatePageTest.php": "b26ae67c6501d025fa689eae0d955fb4e2a538019d4524928434a088ad3fdfc6",
+    "backend/resources/js/Pages/Crm/StockAdjustmentHistory.vue": "1b58cd00772d4e78b4f7308e88823ed84d68dac80819389d2db20001effbe157",
+    "backend/resources/js/crm/stock-adjustment-history.ts": "5b87e432a24f80419d6dbb1c4e923dba7f2f303c4dda806de3dfa501f57f3677",
+    "backend/resources/css/stitch-stock-adjustment-history.css": "d19bbc04837f67b473e25e0422f27e417c3b0da8a37d36989d7c9b424740de2b",
+    "backend/resources/js/Pages/Crm/StockAdjustment.vue": "008b6456e86311c8baa46c337313fc5e18aeed005f52a916fa9c4fd85b6fb72e",
+    "backend/resources/js/crm/stock-adjustment.ts": "9213d0a8ac3a8bddda3bc0ee01d469a0806044408d8f5415a65b88931218459f",
+    "backend/resources/js/Pages/Crm/InventoryStock.vue": "9fda64e5775eb8f872d878fde0214a20a1db26b0ffa769a8f15b504eac3d5a58",
+    "backend/resources/js/Layouts/StitchLayout.vue": "9353450b858382c982a6e75f0ae6732e08c79e73892d624c1090563b3d1666c1",
+    "backend/resources/css/stitch-inventory-stock.css": "1f829d9a7291eb6841b8bd560590a480a8f369f977cc69d23655b305bcb8111a"
+  },
+  "source_git_lf_sha256": {
+    "backend/app/Support/Crm/StockAdjustmentHistoryAccess.php": "9b32453acfbda2d7dfadcbb3fdbfc3f7ddd82b7d37245d7afc9d446c67885b77",
+    "backend/app/Support/Crm/StockAdjustmentHistoryFilters.php": "492846ae9bef10976da3f308fa2edb320e02f2f3740acd9b19a154c1e37ee3c3",
+    "backend/app/Support/Crm/StockAdjustmentHistoryReadModel.php": "e9d2bae6ac57e3225f79e03e614fe451b2a3e9e4dc90761b9236e7deef478ec8",
+    "backend/app/Support/Crm/StockAdjustmentHistorySource.php": "4f4681145e311a8bd598602f81c567c9d73c772526ccdc2f7334c99d05180533",
+    "backend/app/Support/Crm/StockAdjustmentHistoryCsv.php": "417afe5dbf0d226b5ad59e0f8438429df294c252d8227b9a0e9b0dbf73f00a1e",
+    "backend/app/Http/Controllers/Web/StockAdjustmentHistoryController.php": "09e45b6d61ebf1ee06a401e9b61c4e7cd59d5d6977664ebd9b0d12fa85c256b1",
+    "backend/app/Http/Controllers/Web/StockAdjustmentCreateController.php": "4f74ca039d5cfa62c0118f921d8e4b80589f9aa836ec0fba127e5399181575e4",
+    "backend/app/Http/Controllers/Web/InventoryStockController.php": "c3c6ab2716d757cddbe2d942c25aaec163f897acca89e4414471d1a1a25f647d",
+    "backend/tests/Feature/Core/Web/StockAdjustmentHistoryPageTest.php": "7b82c7e75ad0f625965f5c33badee9fe3623de6eea1e35354070359ede34df32",
+    "backend/tests/Feature/Core/Office/StockAdjustmentCreatePageTest.php": "b26ae67c6501d025fa689eae0d955fb4e2a538019d4524928434a088ad3fdfc6",
+    "backend/resources/js/Pages/Crm/StockAdjustmentHistory.vue": "8302ebbda79bcf05b2debb2ad59ff9c316de905a132c44518c3c2a6031ba9d47",
+    "backend/resources/js/crm/stock-adjustment-history.ts": "5b87e432a24f80419d6dbb1c4e923dba7f2f303c4dda806de3dfa501f57f3677",
+    "backend/resources/css/stitch-stock-adjustment-history.css": "d19bbc04837f67b473e25e0422f27e417c3b0da8a37d36989d7c9b424740de2b",
+    "backend/resources/js/Pages/Crm/StockAdjustment.vue": "50f2ccb28b2ef9408d7e080950ae4c419d427af5e0bf7cdb8e35d8db4bdc800c",
+    "backend/resources/js/crm/stock-adjustment.ts": "a437d1c7f6329997f47ef11eee4335331d9bef129467726ac1ee4636f9b3329c",
+    "backend/resources/js/Pages/Crm/InventoryStock.vue": "9fda64e5775eb8f872d878fde0214a20a1db26b0ffa769a8f15b504eac3d5a58",
+    "backend/resources/js/Layouts/StitchLayout.vue": "9353450b858382c982a6e75f0ae6732e08c79e73892d624c1090563b3d1666c1",
+    "backend/resources/css/stitch-inventory-stock.css": "1f829d9a7291eb6841b8bd560590a480a8f369f977cc69d23655b305bcb8111a"
+  },
+  "source_count": 18,
+  "limits": [
+    "No full-frame pixel-diff or dark-frame certification.",
+    "The 20,000-source guard is not production-scale load certification.",
+    "Native history proves original posting and creator-owned evidence, not the original header input hash."
+  ],
+  "status": "PASS_SCOPED_LIGHT_DESKTOP",
+  "generated_at": "2026-12-07T03:46:47.904906+00:00",
+  "baseline": "9f0faa5078672c46c46a4a7f97cf82f61244b2c5",
+  "milestone": "ST-013 light",
+  "source": {
+    "source": "Stitch MCP get_screen/download_file",
+    "project": "12100456644064816762",
+    "light_node": "node_5785618858674572727",
+    "dark_node": "node_4281760514669989323",
+    "html_sha256": "244eeee8f0eb6e77414755201c03359e9b58038b6ffeff947d6cf01bc943ab2d",
+    "reference": {
+      "width": 1280,
+      "height": 1024,
+      "device_scale_factor": 1.5,
+      "rendered_original_html": true,
+      "mcp_screenshot_supplied": false
+    },
+    "units": "CSS px; original browser DOM after loaded fonts; these are source observations, not implementation pass claims",
+    "regions": {
+      "main": [
+        256,
+        64,
+        1024,
+        960
+      ],
+      "heading": [
+        280,
+        88,
+        976,
+        70
+      ],
+      "heading_text": [
+        280,
+        88,
+        672,
+        70
+      ],
+      "h1": [
+        280,
+        88,
+        672,
+        30
+      ],
+      "description": [
+        280,
+        122,
+        672,
+        36
+      ],
+      "create": [
+        1052.354248,
+        114,
+        203.645844,
+        44
+      ],
+      "grid": [
+        280,
+        174,
+        976,
+        307.333344
+      ],
+      "list_card": [
+        280,
+        174,
+        480,
+        294.666687
+      ],
+      "filters": [
+        296.666687,
+        190.666672,
+        446.666687,
+        40
+      ],
+      "site": [
+        296.666687,
+        190.666672,
+        98,
+        40
+      ],
+      "kind": [
+        402.666687,
+        190.666672,
+        148.666672,
+        40
+      ],
+      "list_table_wrap": [
+        296.666687,
+        242.666672,
+        446.666687,
+        156.666672
+      ],
+      "list_table": [
+        297.333344,
+        243.333344,
+        445.333344,
+        155.333344
+      ],
+      "list_thead": [
+        297.333344,
+        243.333344,
+        445.333344,
+        30.333334
+      ],
+      "row1": [
+        297.333344,
+        273.666687,
+        445.333344,
+        62.666668
+      ],
+      "row2": [
+        297.333344,
+        336.333344,
+        445.333344,
+        62.333336
+      ],
+      "list_footer": [
+        296.666687,
+        411.333344,
+        446.666687,
+        40.666668
+      ],
+      "detail_card": [
+        776,
+        174,
+        480,
+        307.333344
+      ],
+      "detail_heading": [
+        792.666687,
+        190.666672,
+        446.666687,
+        60.666668
+      ],
+      "detail_h2": [
+        792.666687,
+        190.666672,
+        294.416687,
+        26
+      ],
+      "detail_meta": [
+        792.666687,
+        220.666672,
+        294.416687,
+        18
+      ],
+      "locked_badge": [
+        1099.510498,
+        190.666672,
+        139.822922,
+        22
+      ],
+      "summary": [
+        792.666687,
+        263.333344,
+        446.666687,
+        59.333336
+      ],
+      "reason": [
+        792.666687,
+        334.666687,
+        446.666687,
+        73.333336
+      ],
+      "reason_text": [
+        792.666687,
+        354.666687,
+        446.666687,
+        53.333336
+      ],
+      "detail_footer": [
+        792.666687,
+        420,
+        446.666687,
+        44.666668
+      ],
+      "ledger": [
+        792.666687,
+        438.666687,
+        167.875,
+        16
+      ],
+      "reference_action": [
+        1016.96875,
+        428.666687,
+        222.364594,
+        36
+      ]
+    },
+    "tokens": {
+      "surface": "#f9faf6",
+      "white": "#ffffff",
+      "low": "#f3f4f0",
+      "high": "#e8e8e5",
+      "text": "#1a1c1a",
+      "muted": "#414843",
+      "border": "#c1c8c1",
+      "primary": "#254b36",
+      "error": "#ba1a1a",
+      "positive": "#15803d",
+      "selected": "rgba(205,233,215,0.3)",
+      "card_radius": 16,
+      "control_radius": 12,
+      "gap": 16,
+      "card_padding": 16
+    },
+    "fonts": {
+      "h1": "Plus Jakarta Sans 700 24/30",
+      "h2": "Plus Jakarta Sans 700 20/26",
+      "body": "Be Vietnam Pro 400 13/18",
+      "product": "Be Vietnam Pro 600 15/20",
+      "label": "Be Vietnam Pro 600 12/16",
+      "small_label": "Be Vietnam Pro 600 11/14",
+      "code_quantity": "Source Code Pro 600 14/20",
+      "lot": "Source Code Pro 500 12/16"
+    },
+    "scope": "Light desktop source; production main/controls must resize reasonably across desktop, no mobile in current scope. Full light/dark 100% acceptance is separate."
+  },
+  "source_region_comparison": {
+    "fonts_loaded": true,
+    "rounding_decimals": 6,
+    "regions": 28,
+    "within_0_001_css_px": 26,
+    "remaining": [
+      "detail_h2/detail_meta width +0.458313 CSS px"
+    ],
+    "checks": [
+      {
+        "region": "main",
+        "source": [
+          256,
+          64,
+          1024,
+          960
+        ],
+        "actual_rounded_6dp": [
+          256,
+          64,
+          1024,
+          960
+        ],
+        "max_absolute_delta": 0,
+        "within_0_001_css_px": true
+      },
+      {
+        "region": "heading",
+        "source": [
+          280,
+          88,
+          976,
+          70
+        ],
+        "actual_rounded_6dp": [
+          280,
+          88,
+          976,
+          70
+        ],
+        "max_absolute_delta": 0,
+        "within_0_001_css_px": true
+      },
+      {
+        "region": "heading_text",
+        "source": [
+          280,
+          88,
+          672,
+          70
+        ],
+        "actual_rounded_6dp": [
+          280,
+          88,
+          672,
+          70
+        ],
+        "max_absolute_delta": 0,
+        "within_0_001_css_px": true
+      },
+      {
+        "region": "h1",
+        "source": [
+          280,
+          88,
+          672,
+          30
+        ],
+        "actual_rounded_6dp": [
+          280,
+          88,
+          672,
+          30
+        ],
+        "max_absolute_delta": 0,
+        "within_0_001_css_px": true
+      },
+      {
+        "region": "description",
+        "source": [
+          280,
+          122,
+          672,
+          36
+        ],
+        "actual_rounded_6dp": [
+          280,
+          122,
+          672,
+          36
+        ],
+        "max_absolute_delta": 0,
+        "within_0_001_css_px": true
+      },
+      {
+        "region": "create",
+        "source": [
+          1052.354248,
+          114,
+          203.645844,
+          44
+        ],
+        "actual_rounded_6dp": [
+          1052.354248,
+          114,
+          203.645844,
+          44
+        ],
+        "max_absolute_delta": 0.0,
+        "within_0_001_css_px": true
+      },
+      {
+        "region": "grid",
+        "source": [
+          280,
+          174,
+          976,
+          307.333344
+        ],
+        "actual_rounded_6dp": [
+          280,
+          174,
+          976,
+          307.333344
+        ],
+        "max_absolute_delta": 0,
+        "within_0_001_css_px": true
+      },
+      {
+        "region": "list_card",
+        "source": [
+          280,
+          174,
+          480,
+          294.666687
+        ],
+        "actual_rounded_6dp": [
+          280,
+          174,
+          480,
+          294.666687
+        ],
+        "max_absolute_delta": 0,
+        "within_0_001_css_px": true
+      },
+      {
+        "region": "filters",
+        "source": [
+          296.666687,
+          190.666672,
+          446.666687,
+          40
+        ],
+        "actual_rounded_6dp": [
+          296.666687,
+          190.666672,
+          446.666687,
+          40
+        ],
+        "max_absolute_delta": 0.0,
+        "within_0_001_css_px": true
+      },
+      {
+        "region": "site",
+        "source": [
+          296.666687,
+          190.666672,
+          98,
+          40
+        ],
+        "actual_rounded_6dp": [
+          296.666687,
+          190.666672,
+          98,
+          40
+        ],
+        "max_absolute_delta": 0.0,
+        "within_0_001_css_px": true
+      },
+      {
+        "region": "kind",
+        "source": [
+          402.666687,
+          190.666672,
+          148.666672,
+          40
+        ],
+        "actual_rounded_6dp": [
+          402.666687,
+          190.666672,
+          148.666672,
+          40
+        ],
+        "max_absolute_delta": 0.0,
+        "within_0_001_css_px": true
+      },
+      {
+        "region": "list_table_wrap",
+        "source": [
+          296.666687,
+          242.666672,
+          446.666687,
+          156.666672
+        ],
+        "actual_rounded_6dp": [
+          296.666687,
+          242.666672,
+          446.666687,
+          156.666672
+        ],
+        "max_absolute_delta": 0.0,
+        "within_0_001_css_px": true
+      },
+      {
+        "region": "list_table",
+        "source": [
+          297.333344,
+          243.333344,
+          445.333344,
+          155.333344
+        ],
+        "actual_rounded_6dp": [
+          297.333344,
+          243.333344,
+          445.333344,
+          155.333344
+        ],
+        "max_absolute_delta": 0.0,
+        "within_0_001_css_px": true
+      },
+      {
+        "region": "list_thead",
+        "source": [
+          297.333344,
+          243.333344,
+          445.333344,
+          30.333334
+        ],
+        "actual_rounded_6dp": [
+          297.333344,
+          243.333344,
+          445.333344,
+          30.333334
+        ],
+        "max_absolute_delta": 0.0,
+        "within_0_001_css_px": true
+      },
+      {
+        "region": "row1",
+        "source": [
+          297.333344,
+          273.666687,
+          445.333344,
+          62.666668
+        ],
+        "actual_rounded_6dp": [
+          297.333344,
+          273.666687,
+          445.333344,
+          62.666668
+        ],
+        "max_absolute_delta": 0.0,
+        "within_0_001_css_px": true
+      },
+      {
+        "region": "row2",
+        "source": [
+          297.333344,
+          336.333344,
+          445.333344,
+          62.333336
+        ],
+        "actual_rounded_6dp": [
+          297.333344,
+          336.333344,
+          445.333344,
+          62.333336
+        ],
+        "max_absolute_delta": 0.0,
+        "within_0_001_css_px": true
+      },
+      {
+        "region": "list_footer",
+        "source": [
+          296.666687,
+          411.333344,
+          446.666687,
+          40.666668
+        ],
+        "actual_rounded_6dp": [
+          296.666687,
+          411.333344,
+          446.666687,
+          40.666668
+        ],
+        "max_absolute_delta": 0.0,
+        "within_0_001_css_px": true
+      },
+      {
+        "region": "detail_card",
+        "source": [
+          776,
+          174,
+          480,
+          307.333344
+        ],
+        "actual_rounded_6dp": [
+          776,
+          174,
+          480,
+          307.333344
+        ],
+        "max_absolute_delta": 0,
+        "within_0_001_css_px": true
+      },
+      {
+        "region": "detail_heading",
+        "source": [
+          792.666687,
+          190.666672,
+          446.666687,
+          60.666668
+        ],
+        "actual_rounded_6dp": [
+          792.666687,
+          190.666672,
+          446.666687,
+          60.666668
+        ],
+        "max_absolute_delta": 0.0,
+        "within_0_001_css_px": true
+      },
+      {
+        "region": "detail_h2",
+        "source": [
+          792.666687,
+          190.666672,
+          294.416687,
+          26
+        ],
+        "actual_rounded_6dp": [
+          792.666687,
+          190.666672,
+          294.875,
+          26
+        ],
+        "max_absolute_delta": 0.458313,
+        "within_0_001_css_px": false
+      },
+      {
+        "region": "detail_meta",
+        "source": [
+          792.666687,
+          220.666672,
+          294.416687,
+          18
+        ],
+        "actual_rounded_6dp": [
+          792.666687,
+          220.666672,
+          294.875,
+          18
+        ],
+        "max_absolute_delta": 0.458313,
+        "within_0_001_css_px": false
+      },
+      {
+        "region": "locked_badge",
+        "source": [
+          1099.510498,
+          190.666672,
+          139.822922,
+          22
+        ],
+        "actual_rounded_6dp": [
+          1099.510498,
+          190.666672,
+          139.822922,
+          22
+        ],
+        "max_absolute_delta": 0.0,
+        "within_0_001_css_px": true
+      },
+      {
+        "region": "summary",
+        "source": [
+          792.666687,
+          263.333344,
+          446.666687,
+          59.333336
+        ],
+        "actual_rounded_6dp": [
+          792.666687,
+          263.333344,
+          446.666687,
+          59.333336
+        ],
+        "max_absolute_delta": 0.0,
+        "within_0_001_css_px": true
+      },
+      {
+        "region": "reason",
+        "source": [
+          792.666687,
+          334.666687,
+          446.666687,
+          73.333336
+        ],
+        "actual_rounded_6dp": [
+          792.666687,
+          334.666687,
+          446.666687,
+          73.333336
+        ],
+        "max_absolute_delta": 0.0,
+        "within_0_001_css_px": true
+      },
+      {
+        "region": "reason_text",
+        "source": [
+          792.666687,
+          354.666687,
+          446.666687,
+          53.333336
+        ],
+        "actual_rounded_6dp": [
+          792.666687,
+          354.666687,
+          446.666687,
+          53.333336
+        ],
+        "max_absolute_delta": 0.0,
+        "within_0_001_css_px": true
+      },
+      {
+        "region": "detail_footer",
+        "source": [
+          792.666687,
+          420,
+          446.666687,
+          44.666668
+        ],
+        "actual_rounded_6dp": [
+          792.666687,
+          420,
+          446.666687,
+          44.666668
+        ],
+        "max_absolute_delta": 0.0,
+        "within_0_001_css_px": true
+      },
+      {
+        "region": "ledger",
+        "source": [
+          792.666687,
+          438.666687,
+          167.875,
+          16
+        ],
+        "actual_rounded_6dp": [
+          792.666687,
+          438.666687,
+          167.875,
+          16
+        ],
+        "max_absolute_delta": 0.0,
+        "within_0_001_css_px": true
+      },
+      {
+        "region": "reference_action",
+        "source": [
+          1016.96875,
+          428.666687,
+          222.364594,
+          36
+        ],
+        "actual_rounded_6dp": [
+          1016.96875,
+          428.666687,
+          222.364594,
+          36
+        ],
+        "max_absolute_delta": 0.0,
+        "within_0_001_css_px": true
+      }
+    ],
+    "whole_frame_pixel_diff": false,
+    "delta_color_after_fix": "rgb(186, 26, 26)",
+    "source_equivalent_fixture": "GET only; never POST; native ledger proof recorded separately"
+  },
+  "final_readonly_proof": {
+    "status": "PASS",
+    "tables": 66,
+    "unchanged_since_native_reference_post": true,
+    "artifact_sha256": "be808d0a8c4a70e9aa1cc4242a7d5e6a39c8e8514eade884909cc1c825accfa4"
+  },
+  "final_build": {
+    "isolated_typecheck_build": "PASS",
+    "frontend_source_hashes": {
+      "backend/resources/js/Pages/Crm/StockAdjustmentHistory.vue": "1b58cd00772d4e78b4f7308e88823ed84d68dac80819389d2db20001effbe157",
+      "backend/resources/js/crm/stock-adjustment-history.ts": "5b87e432a24f80419d6dbb1c4e923dba7f2f303c4dda806de3dfa501f57f3677",
+      "backend/resources/css/stitch-stock-adjustment-history.css": "d19bbc04837f67b473e25e0422f27e417c3b0da8a37d36989d7c9b424740de2b",
+      "backend/resources/js/Pages/Crm/StockAdjustment.vue": "008b6456e86311c8baa46c337313fc5e18aeed005f52a916fa9c4fd85b6fb72e",
+      "backend/resources/js/crm/stock-adjustment.ts": "9213d0a8ac3a8bddda3bc0ee01d469a0806044408d8f5415a65b88931218459f",
+      "backend/resources/js/Pages/Crm/InventoryStock.vue": "9fda64e5775eb8f872d878fde0214a20a1db26b0ffa769a8f15b504eac3d5a58",
+      "backend/resources/js/Layouts/StitchLayout.vue": "9353450b858382c982a6e75f0ae6732e08c79e73892d624c1090563b3d1666c1",
+      "backend/resources/css/stitch-inventory-stock.css": "1f829d9a7291eb6841b8bd560590a480a8f369f977cc69d23655b305bcb8111a"
+    },
+    "page_assets": {
+      "file": "assets/StockAdjustmentHistory-CXcMOCug.js",
+      "name": "StockAdjustmentHistory",
+      "src": "resources/js/Pages/Crm/StockAdjustmentHistory.vue",
+      "isDynamicEntry": true,
+      "imports": [
+        "resources/js/app.ts",
+        "_dashboard-CsjyQbOd.js",
+        "_SearchSelect-BX3Q48tU.js",
+        "_api-DJC2rbUa.js",
+        "_stock-adjustment-BqfR_yGA.js",
+        "_plan-create-Co39ABV9.js"
+      ],
+      "css": [
+        "assets/StockAdjustmentHistory-DGKIXyU7.css"
+      ]
+    },
+    "manifest_sha256": "3330c42cc6f5524e5bc3e84f20b1c97d50af6c79f969e9feccb08516cb7f541a",
+    "user_vite_hot_file_preserved": true,
+    "source_database_changed": false
+  },
+  "scope": {
+    "desktop_full_width_and_sensible_internal_sizing": true,
+    "mobile_work_or_qa": false,
+    "dark_qa": false,
+    "source_database_accessed": false,
+    "source_database_changed": false,
+    "sql_backup_or_cleanup": false
+  },
+  "acceptance": {
+    "UI_STITCH14A_scoped_light": true,
+    "UI_STITCH14B_complete_pair": false,
+    "master_ST013_complete": false,
+    "complete_pairs": 0,
+    "total_pairs": 89
+  }
+}

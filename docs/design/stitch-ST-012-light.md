@@ -1,5 +1,7 @@
 # ST-012 Sáng · Điều chỉnh tồn Admin
 
+**Bổ sung tại mốc ST-013 Sáng:** nút lịch sử đã điều hướng thật; ST-012 nhận `reference_adjustment_id` cùng sạp đã xác minh và chuyển FK vào phiếu mới, không tự đảo số cũ. Schema1 journal không FK vẫn tương thích. Khi mất quyền ghi nhưng còn stock.view, full reload trang tạo chuyển sang lịch sử để GET phục hồi cùng owner/key/body; đã kiểm native mất response200 rồi thu hồi write, không POST lại. Thay thế giới hạn403 ở mốc ST-012 cũ bằng [bằng chứng ST-013](../evidence/ST-013-light-20261207.md); các số kiểm cũ phía dưới vẫn là lịch sử tại revision đó.
+
 Nguồn thiết kế là màn **CRM Admin · Điều chỉnh tồn**, Stitch `node_13052883942406886214` thuộc [project 12100456644064816762](https://stitch.google.com/projects/12100456644064816762). Node Tối `node_2041472985761390798` nằm ngoài hạng mục này. HTML gốc SHA-256 `4c5885ee64862c7b038f1bba668e4744c1377ca877451cd54959b1f80ff53c9b`, font và 72 vùng nguồn được ghi trong [ST-012-source-20261207.json](../evidence/ST-012-source-20261207.json). Các số đo đó mô tả nguồn, không phải kết quả QA của bản triển khai.
 
 ## Bố cục và token nguồn

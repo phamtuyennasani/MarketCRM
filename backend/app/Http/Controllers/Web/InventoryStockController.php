@@ -11,6 +11,7 @@ use App\Support\Crm\InventoryStockAccess;
 use App\Support\Crm\InventoryStockCsv;
 use App\Support\Crm\InventoryStockFilters;
 use App\Support\Crm\InventoryStockReadModel;
+use App\Support\Crm\StockAdjustmentHistoryReadModel;
 use App\Support\Errors\DomainError;
 use App\Support\Http\ApiResponse;
 use Illuminate\Database\Connection;
@@ -27,24 +28,28 @@ final class InventoryStockController extends Controller
     public function __construct(private OfficeSiteScope $office, private InventoryStockAccess $access,
         private InventoryStockFilters $filters, private InventoryStockReadModel $stock) {}
 
-    public function show(Request $request, ReadSnapshot $snapshots): Response
+    public function show(Request $request, ReadSnapshot $snapshots, StockAdjustmentHistoryReadModel $history): Response
     {
         $actor = $this->office->actor($request);
         $attention = $request->validate(['condition' => ['nullable', Rule::in(['SELLABLE', 'HOLD'])]])['condition'] ?? null;
         $query = $request->query();
-        unset($query['condition']);
+        $linkedId = $request->validate(['linked_adjustment_id' => ['nullable', 'uuid']])['linked_adjustment_id'] ?? null;
+        unset($query['condition'], $query['linked_adjustment_id']);
         $filters = $this->filters->parse($query);
         // Preserve admission for the existing page URL. The new private data
         // adapter separately masks out-of-scope detail and filter targets.
         $admission = $this->access->scope($actor);
         abort_unless($filters['site_id'] === null || in_array($filters['site_id'], $admission['all_site_ids'], true), 403);
         $scope = $this->access->scope($actor, $filters['site_id']);
+        $linked = $linkedId === null ? null : $history->detail($actor, strtolower($linkedId));
+        abort_if($linked !== null && $filters['site_id'] !== null && $linked['site_id'] !== $filters['site_id'], 404);
         $selected = $filters['site_id'] === null ? null : $snapshots->run(fn (Connection $db): ?object => $db->table('sites')
             ->whereIn('id', $scope['site_ids'])->where('id', $filters['site_id'])->first(['id', 'code', 'name']));
         $this->access->assertCurrent($actor, $scope);
 
         return Inertia::render('Crm/InventoryStock', ['user' => $actor->only(['id', 'name', 'username']), 'canViewStock' => true,
             'initialFilters' => $filters, 'initialAttention' => $attention,
+            'linkedAdjustment' => $linked,
             'initialSiteOption' => $selected === null ? null : ['id' => $selected->id, 'label' => $selected->code.' · '.$selected->name],
             'selectedSite' => $selected === null ? null : (array) $selected,
             'filters' => ['site_id' => $filters['site_id'] ?? '', 'condition' => $attention ?? '', 'page' => $filters['page']],

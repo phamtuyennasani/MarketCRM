@@ -1,5 +1,7 @@
 # ST-008 Sáng — Tồn kho toàn chợ
 
+**Bổ sung tại mốc ST-013 Sáng:** nút lịch sử đã tới `/crm/stock-adjustments` giữ bộ lọc sạp. Khi mở từ phiếu lịch sử, `linked_adjustment_id` được xác minh cùng quyền/sạp và trình bày event cùng tất cả dòng kho gốc trong khối riêng; số tồn hiện tại vẫn đọc riêng. Đã kiểm phiếu gốc22,5/−4,5/18 sau khi balance hiện tại đã đổi; không gọi latest movement hiện tại là movement gốc. Xem [bằng chứng ST-013](../evidence/ST-013-light-20261207.md); các số đo/QA ST-008 cũ dưới đây giữ nguyên theo revision lịch sử.
+
 Nguồn KH duyệt: [Stitch](https://stitch.google.com/projects/12100456644064816762), frame **CRM Admin · Tồn kho toàn chợ**, node `node_13161139648518740960`, `screens/crm-ton-kho/CrmTonKho.html`. Đọc trực tiếp DOM render/computed styles ngày 07/12/2026, viewport nội dung 1280×1024, DPR1,5. Bản Tối `node_11405687295414852757` chưa triển khai/QA. Tài liệu này ghi mẫu nguồn, không chứng nhận hoàn tất.
 
 ## Nội dung và control
