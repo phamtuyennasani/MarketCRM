@@ -84,11 +84,11 @@ Mốc môi trường này độc lập với **B 210/278**, **RW 13/46**, **Flut
 
 #### UI-STITCH — checklist theo thiết kế KH đã duyệt, 07/12/2026
 
-**Cách đánh dấu hiện hành:** theo yêu cầu KH ngày 07/12/2026, checklist chính theo dõi bản Sáng; bản Tối làm sau và không chặn tick Sáng. [Checklist màn hình](DANH_SACH_MAN_HINH_CRM_STITCH.md) hiện **20/91 Sáng** (A **20/65**, B **0/24**, C **0/2**); Tối theo dõi riêng **0/89**. Các gate hình thức, workflow, phục hồi và production còn mở vẫn giữ trong bằng chứng, không tự đóng B/RW/UI-CRM/Flutter.
+**Cách đánh dấu hiện hành:** theo yêu cầu KH ngày 07/12/2026, checklist chính theo dõi bản Sáng; bản Tối làm sau và không chặn tick Sáng. [Checklist màn hình](DANH_SACH_MAN_HINH_CRM_STITCH.md) hiện **19/90 Sáng trong phạm vi** (A **19/64**, B **0/24**, C **0/2**); Tối theo dõi riêng **0/88**, sau khi loại đăng nhập đã hoàn tất. Kiểm kê Stitch gốc vẫn là 91 Sáng/89 Tối. Các gate hình thức, workflow, phục hồi và production còn mở vẫn giữ trong bằng chứng, không tự đóng B/RW/UI-CRM/Flutter.
 
 - [x] **UI-STITCH-INVENTORY** Kiểm kê mới trực tiếp bằng Stitch MCP: 91 frame Sáng, 89 frame Tối trong 244 screen toàn project; thêm ST-090/ST-091 cho hai trạng thái Header. Lập [danh sách Tên – checklist](DANH_SACH_MAN_HINH_CRM_SANG_STITCH.md) và [bằng chứng kiểm kê](docs/evidence/CRM-light-inventory-20261207.json).
 - [x] **UI-STITCH-LIGHT-TRACK** Đồng bộ quy tắc và tick 19 màn Sáng đã có bằng chứng (ST-001–005, ST-007–008, ST-010–021); ST-006/ST-009 còn gate Sáng nên giữ trống. Không dùng bản Tối chưa làm để bỏ tick Sáng.
-- [x] **UI-STITCH23A** ST-022 — Đăng nhập CRM: giữ giao diện hiện có theo yêu cầu KH, bỏ qua triển khai lại. Đây là mốc chấp nhận hiện trạng, không phải lượt code hoặc đối chiếu Stitch mới. Tiếp theo ST-023 Sáng — Tài khoản của tôi.
+- [x] **UI-STITCH23A** Đăng nhập ST-022 và quên mật khẩu đã hoàn tất, loại khỏi checklist làm tiếp theo yêu cầu KH. Quên mật khẩu không có dòng riêng trong kiểm kê 91 frame CRM, nên checklist còn 90 mục. Giữ nguyên mã ST; không làm lại hai giao diện này. Tiếp theo ST-023 Sáng — Tài khoản của tôi.
 - [ ] **UI-STITCH-DARK** Thực hiện và đối chiếu các frame Tối sau đợt Sáng; theo dõi riêng, không đổi trạng thái Sáng đã chốt.
 
 <details>

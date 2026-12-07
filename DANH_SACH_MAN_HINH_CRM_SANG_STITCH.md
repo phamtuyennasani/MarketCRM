@@ -1,10 +1,10 @@
 # Danh sách màn hình CRM Sáng — Stitch
 
-Cập nhật **07/12/2026**, kiểm kê trực tiếp bằng Stitch MCP: **91 màn/frame Sáng** = 65 màn CRM + 24 màn QA + 2 trạng thái Header. Bản Tối làm sau.
+Cập nhật **07/12/2026**, kiểm kê trực tiếp bằng Stitch MCP: **91 màn/frame Sáng trên Stitch**. Checklist hiện còn **90 mục trong phạm vi** = 64 màn CRM + 24 màn QA + 2 trạng thái Header, sau khi loại đăng nhập đã hoàn tất. Bản Tối làm sau.
 
-`[x]` = đã chốt phạm vi Sáng có bằng chứng hoặc được KH yêu cầu giữ giao diện hiện có; `[ ]` = chưa chốt. Hiện **20/91** được tích: 19 màn có QA và màn đăng nhập được giữ nguyên. ST-006/ST-009 đã có nền nhưng còn phần chưa chốt.
+`[x]` = đã chốt phạm vi Sáng có bằng chứng; `[ ]` = chưa chốt. Hiện **19/90** được tích, đều có bằng chứng QA. ST-006/ST-009 đã có nền nhưng còn phần chưa chốt.
 
-## A. 65 màn CRM
+## A. 64 màn CRM trong phạm vi
 
 - [x] ST-001 — Dashboard toàn chợ
 - [x] ST-002 — Kế hoạch & Danh sách phiếu nhập
@@ -27,7 +27,6 @@ Cập nhật **07/12/2026**, kiểm kê trực tiếp bằng Stitch MCP: **91 m�
 - [x] ST-019 — ADM05 Hồ sơ & Form Khách hàng
 - [x] ST-020 — ADM06 Chi tiết & Form Sản phẩm
 - [x] ST-021 — ADM07 Danh mục Lý do
-- [x] ST-022 — AUTH01 Đăng nhập CRM
 - [ ] ST-023 — AUTH02 Tài khoản của tôi
 - [ ] ST-024 — FIN01 Đơn bán, Hủy & Sửa giá
 - [ ] ST-025 — FIN02 Phiếu thu & Sửa sai
@@ -104,6 +103,6 @@ Cập nhật **07/12/2026**, kiểm kê trực tiếp bằng Stitch MCP: **91 m�
 - [ ] ST-090 — Header · Tìm chức năng
 - [ ] ST-091 — Header · Thông báo & Tạo mới
 
-ST-022 giữ giao diện đăng nhập hiện có theo yêu cầu KH; không coi là một lượt đối chiếu Stitch mới. Hai frame Header mới chưa có bản Tối trong kết quả MCP hiện tại.
+Đăng nhập (ST-022) và quên mật khẩu đã làm xong, được loại khỏi checklist theo yêu cầu KH. Quên mật khẩu không có dòng riêng trong kiểm kê 91 frame CRM Sáng, nên không trừ thêm một mục. Giữ nguyên mã ST của các mục còn lại. Hai frame Header mới chưa có bản Tối trong kết quả MCP hiện tại.
 
 [Chi tiết bằng chứng và phần còn mở](DANH_SACH_MAN_HINH_CRM_STITCH.md) · [Dữ liệu kiểm kê MCP](docs/evidence/CRM-light-inventory-20261207.json) · [Dự án Stitch](https://stitch.google.com/projects/12100456644064816762)

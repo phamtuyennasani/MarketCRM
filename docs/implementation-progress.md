@@ -1,5 +1,11 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Loại đăng nhập và quên mật khẩu đã hoàn tất — 07/12/2026
+
+Theo yêu cầu KH, bỏ đăng nhập ST-022 khỏi cả hai checklist làm tiếp và không thêm quên mật khẩu thành đầu việc mới. Quên mật khẩu không có dòng riêng trong kiểm kê 91 frame CRM Sáng. Phạm vi hiện tại: **90 mục Sáng, 19 đã tích, 71 chưa chốt** (A 19/64, B 0/24, C 0/2); Tối làm sau với 88 frame trong phạm vi. Kiểm kê Stitch gốc 91 Sáng/89 Tối và bằng chứng cũ giữ nguyên. Không đánh lại mã ST; mục tiếp theo vẫn ST-023 — Tài khoản của tôi.
+
+Chỉ cập nhật 5 tài liệu, không sửa ứng dụng hoặc database, không tạo/dọn backup SQL. Các tổng ở các mốc cũ bên dưới là lịch sử trước khi loại nhóm xác thực đã hoàn tất.
+
 ## Cập nhật checklist bản Sáng trước, bản Tối làm sau — 07/12/2026
 
 Kiểm kê mới trực tiếp bằng Stitch MCP có **91 frame CRM Sáng và 89 frame Tối**, tổng 180 frame CRM/QA trong 244 screen toàn project. Có thêm ST-090/ST-091 cho hai trạng thái Header; hai frame này chưa có bản Tối. Đã lập [danh sách Tên – checklist](../DANH_SACH_MAN_HINH_CRM_SANG_STITCH.md) và [bằng chứng MCP](evidence/CRM-light-inventory-20261207.json).

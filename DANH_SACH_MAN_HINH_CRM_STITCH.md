@@ -25,7 +25,7 @@ Mỗi dòng ở mục A/B/C theo dõi **một màn hoặc trạng thái bản S�
 
 Theo yêu cầu mới nhất ngày **07/12/2026**: “check list hết, vì giao diện tối làm sau”. Checkbox chính ở mục A/B/C chỉ theo dõi tiến độ **bản Sáng**; bản Tối làm trong đợt riêng.
 
-- `[x]`: đã triển khai và kiểm tra phạm vi bản Sáng được ghi trong bằng chứng, hoặc giao diện hiện có được KH xác nhận giữ nguyên. Không chờ bản Tối mới tick Sáng.
+- `[x]`: đã triển khai và kiểm tra phạm vi bản Sáng được ghi trong bằng chứng, Không chờ bản Tối mới tick Sáng.
 - `[ ]`: chưa triển khai/chưa kiểm đủ phạm vi Sáng hoặc còn phần chưa chốt. ST-006 và ST-009 đã có nền nhưng vẫn giữ trống vì các gate riêng của bản Sáng.
 - Thiết kế Stitch đã duyệt vẫn là chuẩn: giữ bố cục, typography, màu, spacing và control; dùng dữ liệu Laravel theo quyền. Không tự thêm nghiệp vụ hoặc số liệu mẫu vào vận hành.
 - CRM hiện chỉ desktop: trang, bảng, form và phần tử bên trong giãn hợp lý theo viewport; không đóng khung theo chiều rộng frame và không mở việc mobile.
@@ -36,16 +36,16 @@ Theo yêu cầu mới nhất ngày **07/12/2026**: “check list hết, vì giao
 
 | Nhóm | Đã tích bản Sáng | Phần còn lại |
 |---|---:|---|
-| A — 65 màn và biến thể CRM | **20/65** | 2 màn đã có nền còn gate; 43 màn chưa chốt theo frame riêng |
+| A — 64 màn CRM trong phạm vi | **19/64** | 2 màn đã có nền còn gate; 43 màn chưa chốt theo frame riêng |
 | B — 24 màn QA bổ sung | **0/24** | 24 màn chưa chốt theo frame riêng |
 | C — 2 trạng thái Header bổ sung | **0/2** | 2 frame chưa chốt riêng |
-| **Tổng bản Sáng** | **20/91** | **71 màn còn lại** |
+| **Tổng bản Sáng trong phạm vi** | **19/90** | **71 màn còn lại** |
 
-Trong 20 màn được tích: **19 màn đã triển khai và có QA** (ST-001–005, ST-007–008, ST-010–021); **ST-022** giữ giao diện đăng nhập hiện có theo yêu cầu KH, không triển khai lại và không cộng thành một lượt QA Stitch mới. ST-006 và ST-009 giữ `[ ]`. Tiếp theo **ST-023 Sáng — Tài khoản của tôi**.
+Đã tích **19 màn Sáng có QA** (ST-001–005, ST-007–008, ST-010–021). **Đăng nhập ST-022 và quên mật khẩu đã hoàn tất, loại khỏi checklist theo yêu cầu KH.** Quên mật khẩu không có dòng riêng trong kiểm kê 91 frame CRM Sáng; vì vậy phạm vi còn **90 mục**, không phải 89. ST-006/ST-009 vẫn chưa chốt. Giữ nguyên mã ST; tiếp theo **ST-023 Sáng — Tài khoản của tôi**.
 
 **130 frame nhóm A** là tổng thiết kế Sáng/Tối của 65 màn cũ. Tổng hiện tại có **180 frame CRM/QA**: 91 Sáng, 89 Tối; đây là số lượng thiết kế, không phải số frame đã hoàn thành.
 
-## A. 65 màn và biến thể CRM — 130 frame
+## A. 64 màn CRM trong phạm vi — đã loại đăng nhập
 
 - [x] **ST-001 — CRM Admin · Dashboard toàn chợ** — [Bằng chứng bản Sáng](docs/evidence/ST-001-light-controls-20261207.md).
 - [x] **ST-002 — CRM Admin · Kế hoạch & Danh sách phiếu nhập** — [Bằng chứng bản Sáng](docs/evidence/ST-002-light-20261207.md).
@@ -68,7 +68,6 @@ Trong 20 màn được tích: **19 màn đã triển khai và có QA** (ST-001�
 - [x] **ST-019 — CRM Admin · ADM05 Hồ sơ & Form Khách hàng** — [Bằng chứng bản Sáng](docs/evidence/ST-019-light-20261207.md).
 - [x] **ST-020 — CRM Admin · ADM06 Chi tiết & Form Sản phẩm** — [Bằng chứng bản Sáng](docs/evidence/ST-020-light-20261207.md).
 - [x] **ST-021 — CRM Admin · ADM07 Danh mục Lý do** — [Bằng chứng bản Sáng](docs/evidence/ST-021-light-20261207.md).
-- [x] **ST-022 — CRM Admin · AUTH01 Đăng nhập CRM** — Giữ giao diện đăng nhập hiện có theo yêu cầu KH; không làm lại hoặc coi là một lượt đối chiếu Stitch mới.
 - [ ] **ST-023 — CRM Admin · AUTH02 Tài khoản của tôi** — Màn tiếp theo của đợt bản Sáng.
 - [ ] **ST-024 — CRM Admin · FIN01 Đơn bán, Hủy & Sửa giá**
 - [ ] **ST-025 — CRM Admin · FIN02 Phiếu thu & Sửa sai**
@@ -147,13 +146,13 @@ Trong 20 màn được tích: **19 màn đã triển khai và có QA** (ST-001�
 
 ## Bản Tối — làm sau
 
-**Bản Tối: 0/89 frame hiện có được chốt trong đợt đối chiếu Stitch.** Hai trạng thái Header bổ sung chưa có frame Tối trong kết quả MCP hiện tại. Giao diện Tối hoặc theme cũ đã có không tự được tính là đã đối chiếu đúng frame mới.
+**Bản Tối trong phạm vi: 0/88 frame** sau khi loại đăng nhập đã hoàn tất; kiểm kê gốc vẫn có 89 frame Tối. Hai trạng thái Header bổ sung chưa có frame Tối trong kết quả MCP hiện tại. Giao diện Tối hoặc theme cũ đã có không tự được tính là đã đối chiếu đúng frame mới.
 
-- [ ] Triển khai và đối chiếu riêng 89 frame bản Tối sau đợt bản Sáng. Khi làm đến từng màn, ghi bằng chứng và tiến độ Tối riêng; không đổi lại tick Sáng đã hoàn tất.
+- [ ] Triển khai và đối chiếu riêng 88 frame bản Tối trong phạm vi sau đợt bản Sáng. Khi làm đến từng màn, ghi bằng chứng và tiến độ Tối riêng; không đổi lại tick Sáng đã hoàn tất.
 
 ## Bằng chứng và các gate còn mở
 
-Các dòng Sáng đã tích ở mục A liên kết tới bằng chứng tương ứng. Đăng nhập ST-022 là trường hợp KH yêu cầu giữ giao diện hiện có; xem [bằng chứng chức năng UI-AUTH](docs/evidence/UI-AUTH-inertia-vue-20261205.md).
+Các dòng Sáng đã tích ở mục A liên kết tới bằng chứng tương ứng. Đăng nhập/quên mật khẩu đã hoàn tất và được loại khỏi phạm vi làm tiếp; giữ [bằng chứng chức năng UI-AUTH](docs/evidence/UI-AUTH-inertia-vue-20261205.md).
 
 Nhật ký dưới đây giữ nguyên số đo, kết quả kiểm thử, revision và các gate còn mở. Những câu “master vẫn `[ ]`”, “0/89 cặp” hoặc yêu cầu đủ hai theme là **cách ghi tại mốc lịch sử trước khi tách checklist Sáng/Tối**; trạng thái hiện hành nằm ở mục A/B/C phía trên. Không sửa bằng chứng cũ thành một lượt nghiệm thu mới.
 
