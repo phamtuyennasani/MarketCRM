@@ -2,7 +2,7 @@
 
 Đối chiếu trực tiếp danh sách Stitch MCP ngày08/12/2026 với component thực tế của từng route Vue. “Có source” chỉ xác nhận component đã dựng; checkbox nghiệm thu vẫn để trống khi chưa đủ QA/ảnh đối chiếu.
 
-Toàn project **244 screen**; **91 CRM Sáng**, **89 CRM Tối**. Vòng UI-only có **31/91 route có source**, **60 chờ triển khai**, **0 nghiệm thu toàn frame**.
+Toàn project **244 screen**; **91 CRM Sáng**, **89 CRM Tối**. Vòng UI-only có **38/91 route có source**, **53 chờ triển khai**, **0 nghiệm thu toàn frame**.
 
 ST-022 đăng nhập không còn trên MCP hiện tại; không thêm lại vào phạm vi. Frame mới **Thêm sản phẩm mới (Modal)** được đặt mã **ST-092** để giữ nguyên các mã cũ, URL `/products/create`, được theo dõi cùng nhóm ST-005/ST-020 theo trạng thái source trong bảng. Số mục hiện tại là91, thay mốc90 của kiểm kê trước.
 
@@ -24,13 +24,13 @@ ST-004/ST-087 hiện có cùng nội dung main trong HTML MCP, dùng chung compo
 | ST-012 | CRM Admin · Điều chỉnh tồn | `/inventory/adjustments/create` | Có | [ ] |
 | ST-013 | CRM Admin · Lịch sử điều chỉnh tồn | `/inventory/adjustments` | Có | [ ] |
 | ST-014 | CRM Admin · Trả hàng & Cấn nợ | `/returns` | Chưa | [ ] |
-| ST-015 | CRM Admin · ADM01 Quản lý Sạp | `/sites` | Chưa | [ ] |
-| ST-016 | CRM Admin · ADM02 Quản lý Nhân viên | `/employees` | Chưa | [ ] |
-| ST-017 | CRM Admin · ADM03 Vai trò & Quyền | `/roles` | Chưa | [ ] |
-| ST-018 | CRM Admin · ADM04 Nhà cung cấp | `/suppliers` | Chưa | [ ] |
+| ST-015 | CRM Admin · ADM01 Quản lý Sạp | `/sites` | Có | [ ] |
+| ST-016 | CRM Admin · ADM02 Quản lý Nhân viên | `/employees` | Có | [ ] |
+| ST-017 | CRM Admin · ADM03 Vai trò & Quyền | `/roles` | Có | [ ] |
+| ST-018 | CRM Admin · ADM04 Nhà cung cấp | `/suppliers` | Có | [ ] |
 | ST-019 | CRM Admin · ADM05 Hồ sơ & Form Khách hàng | `/customers/details/:id?` | Có | [ ] |
 | ST-020 | CRM Admin · ADM06 Chi tiết & Form Sản phẩm | `/products/details/:id?` | Có | [ ] |
-| ST-021 | CRM Admin · ADM07 Danh mục Lý do | `/reasons` | Chưa | [ ] |
+| ST-021 | CRM Admin · ADM07 Danh mục Lý do | `/reasons` | Có | [ ] |
 | ST-023 | CRM Admin · AUTH02 Tài khoản của tôi | `/account` | Chưa | [ ] |
 | ST-024 | CRM Admin · FIN01 Đơn bán, Hủy & Sửa giá | `/sales` | Chưa | [ ] |
 | ST-025 | CRM Admin · FIN02 Phiếu thu & Sửa sai | `/receipts` | Chưa | [ ] |
@@ -54,7 +54,7 @@ ST-004/ST-087 hiện có cùng nội dung main trong HTML MCP, dùng chung compo
 | ST-043 | CRM · Tồn đầu · Bước Xem lại & Xác nhận kiểm đếm | `/opening-stock/review` | Có | [ ] |
 | ST-044 | CRM · Tồn đầu · Kết quả Đã ghi sổ | `/opening-stock/result` | Có | [ ] |
 | ST-045 | CRM · Quản lý kỳ · Kích hoạt / Hủy / Bỏ qua sạp / Chặn đóng kỳ | `/business-periods/actions` | Có | [ ] |
-| ST-046 | CRM · Quản trị · Sửa tài khoản & Đổi sạp | `/employees/edit` | Chưa | [ ] |
+| ST-046 | CRM · Quản trị · Sửa tài khoản & Đổi sạp | `/employees/edit` | Có | [ ] |
 | ST-047 | CRM · Tài khoản cá nhân · Đổi mật khẩu | `/account/password` | Chưa | [ ] |
 | ST-048 | CRM · Báo cáo Vận hành chi tiết | `/reports/operations/details` | Chưa | [ ] |
 | ST-049 | CRM · Nhận hàng theo kế hoạch (Form mở) | `/purchase-plans/receive` | Có | [ ] |
@@ -96,7 +96,7 @@ ST-004/ST-087 hiện có cùng nội dung main trong HTML MCP, dùng chung compo
 | ST-085 | QA20 · Tồn đầu — Nháp, Xem lại & Ghi sổ | `/opening-stock/wizard` | Có | [ ] |
 | ST-086 | QA21 · Sổ kho & Lịch sử giữ hàng/hao hụt | `/inventory/ledger` | Có | [ ] |
 | ST-087 | QA22 · Quản lý kỳ — Tabs mở & Modal | `/business-periods/review` | Có | [ ] |
-| ST-088 | QA23 · Nhân viên — Form tạo/sửa tài khoản | `/employees/form` | Chưa | [ ] |
+| ST-088 | QA23 · Nhân viên — Form tạo/sửa tài khoản | `/employees/form` | Có | [ ] |
 | ST-089 | QA24 · Báo cáo tách bạch & Bộ trạng thái UI | `/reports/states` | Chưa | [ ] |
 | ST-090 | CRM · Header · Tìm chức năng | `/ui/header/search` | Chưa | [ ] |
 | ST-091 | CRM · Header · Thông báo & Tạo mới | `/ui/header/notifications` | Chưa | [ ] |

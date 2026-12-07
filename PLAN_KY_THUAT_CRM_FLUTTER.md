@@ -1,5 +1,7 @@
 # Kế hoạch kỹ thuật triển khai CRM và Flutter
 
+- [x] **UI-ADMIN-GROUP26 — 08/12/2026:** thêm7frame ST-015/016/017/018/021/046/088 theo MCP;5component chính và router/sidebar, form danh mục/nhân viên, lịch sử đổi sạp,55quyền và review. Guard snapshot/unique/một sạp/password và READY theo tồn đầu; chỉ state phiên. Typecheck/build+28kiểm tra đạt,11admin chạy lại sau chỉnh cuối; Chrome7cặp ảnh và QA quyền/đổi sạp/email/NCC/desktop1267px. Audit38source/91,53pending; chưa nghiệm thu100%. [Checklist/ảnh](docs/evidence/admin-ui-20261208.md). Không backend/API/DB.
+
 - [x] **UI-PURCHASE-RECHECK25 — 08/12/2026:** MCP mới xác nhận cả7nguồn trong nhóm vẫn khớp và7router đã có; chỉnh typography form tạo/nhập trực tiếp và tiêu đề chi tiết đúng token Stitch. Typecheck/build và44kiểm tra đạt; Chrome mở từ danh sách, chi tiết đúng mã và2cặp ảnh sau chỉnh. [Checklist/ảnh](docs/evidence/purchase-recheck-20261208.md). Không tính màn mới, nghiệm thu100% vẫn mở; không backend/API/DB.
 
 - [x] **UI-OPENING-GROUP24 — 08/12/2026:** thêm6frame ST-032/043/044/051/085/086 theo MCP, danh sách nháp nhiều dòng/form lô/xác nhận kiểm đếm/kết quả chỉ đọc/sổ kho và lịch sử. Router/sidebar giữ chứng từ; guard lô+tình trạng, FIFO, null/0, lệch số đếm, sạp rỗng0kg và chống ghi lặp trong phiên. Build/typecheck+27kiểm tra đạt,6opening-route chạy lại sau chỉnh cuối; Chrome và17ảnh gồm6cặp nguồn/CRM. Audit31source/91,60pending; desktop hẹp/100%toàn frame còn mở. [Bằng chứng](docs/evidence/opening-ui-20261208.md). Không backend/API/DB.

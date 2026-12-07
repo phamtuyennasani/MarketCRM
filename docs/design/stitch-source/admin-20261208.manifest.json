@@ -1,0 +1,62 @@
+{
+  "project": "12100456644064816762",
+  "checked": "2026-12-08",
+  "screens": [
+    {
+      "code": "ST-015",
+      "screen": "projects/12100456644064816762/screens/node_10230593262711736773",
+      "title": "CRM Admin · ADM01 Quản lý Sạp",
+      "file": "docs/design/stitch-source/ST-015-admin-20261208.html",
+      "sha256": "411be0b4ba1190af85c599fcc0f59dd235644cda6e01d904d9fb59c7f3966620",
+      "live_mcp_matches_ignoring_terminal_whitespace": true
+    },
+    {
+      "code": "ST-016",
+      "screen": "projects/12100456644064816762/screens/node_18111355230430897674",
+      "title": "CRM Admin · ADM02 Quản lý Nhân viên",
+      "file": "docs/design/stitch-source/ST-016-admin-20261208.html",
+      "sha256": "a68e6e30da7a3906081d794eb1a26a33cfe624480d4da140f49da715d13fb298",
+      "live_mcp_matches_ignoring_terminal_whitespace": true
+    },
+    {
+      "code": "ST-017",
+      "screen": "projects/12100456644064816762/screens/node_9428342281736177120",
+      "title": "CRM Admin · ADM03 Vai trò & Quyền",
+      "file": "docs/design/stitch-source/ST-017-admin-20261208.html",
+      "sha256": "7a7a81100e2fe1e387bc279e8baf512828aef4329e70b35f1c595376e38f4a5a",
+      "live_mcp_matches_ignoring_terminal_whitespace": true
+    },
+    {
+      "code": "ST-018",
+      "screen": "projects/12100456644064816762/screens/node_10934556135964033396",
+      "title": "CRM Admin · ADM04 Nhà cung cấp",
+      "file": "docs/design/stitch-source/ST-018-admin-20261208.html",
+      "sha256": "0ddbec9492f3542f596f09845ea11933e72b41b72cf6bfd47592ea40e4ac0d94",
+      "live_mcp_matches_ignoring_terminal_whitespace": true
+    },
+    {
+      "code": "ST-021",
+      "screen": "projects/12100456644064816762/screens/node_14273875993984203629",
+      "title": "CRM Admin · ADM07 Danh mục Lý do",
+      "file": "docs/design/stitch-source/ST-021-admin-20261208.html",
+      "sha256": "72cf1e012e884609fa2bb6d9a960b86bb3995a695675884f8816d95fd79d810d",
+      "live_mcp_matches_ignoring_terminal_whitespace": true
+    },
+    {
+      "code": "ST-046",
+      "screen": "projects/12100456644064816762/screens/node_957044024903250549",
+      "title": "CRM · Quản trị · Sửa tài khoản & Đổi sạp",
+      "file": "docs/design/stitch-source/ST-046-admin-20261208.html",
+      "sha256": "d6f2aad8372068500b7eb3a2d88c2e169b509ff4b9a0c4ceb3bfcb54956057a6",
+      "live_mcp_matches_ignoring_terminal_whitespace": true
+    },
+    {
+      "code": "ST-088",
+      "screen": "projects/12100456644064816762/screens/node_5520221232215178005",
+      "title": "QA23 · Nhân viên — Form tạo/sửa tài khoản",
+      "file": "docs/design/stitch-source/ST-088-admin-20261208.html",
+      "sha256": "20c99088bbb9b4b5b3aa3d515ae849b9a2159836001c0dbd4eb0f5d33da9e468",
+      "live_mcp_matches_ignoring_terminal_whitespace": true
+    }
+  ]
+}

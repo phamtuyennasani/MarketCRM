@@ -7,8 +7,8 @@
     "crmLight": 91,
     "crmDark": 89,
     "routes": 91,
-    "sourcePresent": 31,
-    "pendingImplementation": 60,
+    "sourcePresent": 38,
+    "pendingImplementation": 53,
     "visuallyAccepted": 0
   },
   "records": [
@@ -154,42 +154,42 @@
     },
     {
       "id": "ST-015",
-      "label": "ADM01 Quản lý Sạp",
+      "label": "Quản trị Sạp",
       "path": "/sites",
       "stitch": "projects/12100456644064816762/screens/node_10230593262711736773",
       "stitchTitle": "CRM Admin · ADM01 Quản lý Sạp",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "AdminSites",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
       "id": "ST-016",
-      "label": "ADM02 Quản lý Nhân viên",
+      "label": "Sửa tài khoản & Đổi sạp",
       "path": "/employees",
       "stitch": "projects/12100456644064816762/screens/node_18111355230430897674",
       "stitchTitle": "CRM Admin · ADM02 Quản lý Nhân viên",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "AdminEmployees",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
       "id": "ST-017",
-      "label": "ADM03 Vai trò & Quyền",
+      "label": "Vai trò & Phân quyền",
       "path": "/roles",
       "stitch": "projects/12100456644064816762/screens/node_9428342281736177120",
       "stitchTitle": "CRM Admin · ADM03 Vai trò & Quyền",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "AdminRoles",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
       "id": "ST-018",
-      "label": "ADM04 Nhà cung cấp",
+      "label": "Nhà cung cấp",
       "path": "/suppliers",
       "stitch": "projects/12100456644064816762/screens/node_10934556135964033396",
       "stitchTitle": "CRM Admin · ADM04 Nhà cung cấp",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "AdminSuppliers",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -214,12 +214,12 @@
     },
     {
       "id": "ST-021",
-      "label": "ADM07 Danh mục Lý do",
+      "label": "Danh mục Lý do",
       "path": "/reasons",
       "stitch": "projects/12100456644064816762/screens/node_14273875993984203629",
       "stitchTitle": "CRM Admin · ADM07 Danh mục Lý do",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "AdminReasons",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -454,12 +454,12 @@
     },
     {
       "id": "ST-046",
-      "label": "Quản trị · Sửa tài khoản & Đổi sạp",
+      "label": "Sửa tài khoản & Đổi sạp",
       "path": "/employees/edit",
       "stitch": "projects/12100456644064816762/screens/node_957044024903250549",
       "stitchTitle": "CRM · Quản trị · Sửa tài khoản & Đổi sạp",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "AdminEmployees",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -874,12 +874,12 @@
     },
     {
       "id": "ST-088",
-      "label": "QA23 · Nhân viên — Form tạo/sửa tài khoản",
+      "label": "Tạo tài khoản nhân viên",
       "path": "/employees/form",
       "stitch": "projects/12100456644064816762/screens/node_5520221232215178005",
       "stitchTitle": "QA23 · Nhân viên — Form tạo/sửa tài khoản",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "AdminEmployees",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {

@@ -1,5 +1,9 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Quản trị theo Stitch MCP — 08/12/2026
+
+Thêm7frame ST-015/016/017/018/021/046/088: danh mục Sạp/NCC/Lý do đúng panel, form tạo/sửa nhân viên và lịch sử đổi sạp, ma trận55quyền/4nhóm và review. Main016/046giống nhau; sidebar/URL/query giữ đúng bản ghi. Guard snapshot/unique/một sạp/mật khẩu, không hard delete hoặc bật READY tay; mở đúng nháp tồn đầu. Chỉ mô phỏng phiên, không tạo tài khoản/quyền thật. Typecheck/build+28kiểm tra đạt,11admin chạy lại; Chrome7cặp ảnh, đổi quyền/đổi sạp/email sai/NCC thiếu phone và desktop1267px. [Bằng chứng/giới hạn](evidence/admin-ui-20261208.md). Audit38source/91,53pending,0nghiệm thu toàn frame. Không backend/API/DB/SQL; WIP khác giữ nguyên.
+
 ## Đối chiếu lại nhóm Kế hoạch và phiếu nhập — 08/12/2026
 
 Đọc mới MCP đủ7frame Sáng, SHA256 nội dung khớp nguồn hiện có sau bỏ whitespace cuối; không có màn/route mới còn thiếu trong nhóm. Chỉnh title-md15/20 ở form tạo/nhập trực tiếp và headline-md20/26 ở chi tiết theo token Stitch. Typecheck/build+44kiểm tra đạt; Chrome mở từ danh sách→tạo và chi tiết đúng mã,2cặp ảnh nguồn HTML/CRM sau chỉnh. [Checklist, ảnh và giới hạn](evidence/purchase-recheck-20261208.md). Không nâng nghiệm thu100%, không nối API/backend/DB, giữ WIP khác ngoài commit.
