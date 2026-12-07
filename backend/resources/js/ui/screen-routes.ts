@@ -38,6 +38,7 @@ export function screenNavigationId(id: string) {
     if ([9, 10, 49, 50].includes(number)) return 'ST-002';
     if ([20, 92].includes(number)) return 'ST-005';
     if ([82, 83].includes(number)) return 'ST-029';
+    if (number === 65) return 'ST-008';
     if (number === 19) return 'ST-006';
     if ([46, 88].includes(number)) return 'ST-016';
     if (number === 47) return 'ST-023';

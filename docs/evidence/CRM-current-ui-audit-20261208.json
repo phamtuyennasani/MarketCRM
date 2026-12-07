@@ -7,8 +7,8 @@
     "crmLight": 91,
     "crmDark": 89,
     "routes": 91,
-    "sourcePresent": 21,
-    "pendingImplementation": 70,
+    "sourcePresent": 25,
+    "pendingImplementation": 66,
     "visuallyAccepted": 0
   },
   "records": [
@@ -88,8 +88,8 @@
       "path": "/inventory",
       "stitch": "projects/12100456644064816762/screens/node_13161139648518740960",
       "stitchTitle": "CRM Admin · Tồn kho toàn chợ",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "Inventory",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -128,8 +128,8 @@
       "path": "/inventory/adjustments/create",
       "stitch": "projects/12100456644064816762/screens/node_13052883942406886214",
       "stitchTitle": "CRM Admin · Điều chỉnh tồn",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "InventoryAdjustment",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -138,8 +138,8 @@
       "path": "/inventory/adjustments",
       "stitch": "projects/12100456644064816762/screens/node_5785618858674572727",
       "stitchTitle": "CRM Admin · Lịch sử điều chỉnh tồn",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "InventoryAdjustmentHistory",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -644,12 +644,12 @@
     },
     {
       "id": "ST-065",
-      "label": "Tồn kho · Chi tiết biến động lô",
+      "label": "Chi tiết biến động lô",
       "path": "/inventory/lots/movements",
       "stitch": "projects/12100456644064816762/screens/node_2885219021806987353",
       "stitchTitle": "CRM · Tồn kho · Chi tiết biến động lô",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "InventoryLotMovements",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {

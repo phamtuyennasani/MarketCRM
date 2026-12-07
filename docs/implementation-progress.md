@@ -1,5 +1,9 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Tồn kho và điều chỉnh tồn theo MCP — 08/12/2026
+
+Thêm ST-008/012/013/065 từ4nguồn MCP: tổng quan3KPI/bảng7cột/FIFO, form phân bổ7:5, lịch sử6:6 giữ chứng từ gốc và14nhóm biến động. Router/sidebar/query chọn đúng lô/phiếu, tìm kiếm/filter/rỗng/phân trang; snapshot/phân bổ/tồn không âm/lý do/căn cứ/ngăn lặp trong phiên minh họa. Dùng17lô thực thay14cứng không khớp mẫu; tổng1.797,5kg, SELLABLE1.760/HOLD37,5. Build/typecheck+24kiểm tra đạt,13inventory chạy lại sau chỉnh CSS/template cuối. Chrome giảm22,5→18 rồi bù18→22,5 có căn cứ/reference, lọc/rỗng/khóa sạp kiểm kê/1280;13ảnh gồm4cặp nguồn/CRM. [Chi tiết/giới hạn](evidence/inventory-ui-20261208.md). Audit25source/91,66pending; chưa chốt100%, không backend/API/DB/SQL, giữ WIP khác.
+
 ## Đối soát quỹ và phiếu nộp theo MCP — 08/12/2026
 
 Triển khai ST-007/027/029/082/083 theo5nguồn MCP Sáng: KPI/tra cứu/queue, kiểm quỹ chỉ đọc mệnh giá và duyệt/trả/hủy, nhận tiền đúng người nhận với xác minh phần chưa giao, hủy phiếu giữ chứng từ. ST-029/082 main giống nhau dùng chung component; nối5router và sidebar đúng mục. Source mẫu chênh nhau thì lấy chi tiết mệnh giá đúng8,6/8,65triệu và pending tính từ state. Build/typecheck+25kiểm tra đạt; Chrome lọc/rỗng/trả đếm lại/nhận thiếu/readonly/hủy/1280,16ảnh gồm5cặp Stitch HTML/CRM. [Bằng chứng và giới hạn](evidence/cash-ui-20261208.md). Audit21source/91,70chờ; không nâng nghiệm thu100%, ST-014/026 còn chờ. Không backend/API/DB/SQL, giữ WIP khác.

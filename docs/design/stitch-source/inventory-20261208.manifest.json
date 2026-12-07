@@ -1,0 +1,33 @@
+{
+  "project": "12100456644064816762",
+  "retrievedVia": "Stitch MCP get_screen + download_file, 08/12/2026",
+  "screenshot": "MCP screenshot assets empty. Source images render the exported HTML in Chrome.",
+  "screens": [
+    {
+      "id": "ST-008",
+      "screen": "projects/12100456644064816762/screens/node_13161139648518740960",
+      "file": "ST-008-inventory-20261208.html",
+      "sha256": "7307bee956a809b9bb3b38b3da49208f4fbc3b1fcc76f8638a388165d0d936b3"
+    },
+    {
+      "id": "ST-012",
+      "screen": "projects/12100456644064816762/screens/node_13052883942406886214",
+      "file": "ST-012-inventory-20261208.html",
+      "sha256": "445d4b086fc0d1a2f1d03a30106a9b1c58c98c9ee101b5870a54d98e1d9510eb"
+    },
+    {
+      "id": "ST-013",
+      "screen": "projects/12100456644064816762/screens/node_5785618858674572727",
+      "file": "ST-013-inventory-20261208.html",
+      "sha256": "fd97d277edc5b9ec07f9bda02c367f85abe152f82c2f46637aacdeb77a70674f"
+    },
+    {
+      "id": "ST-065",
+      "screen": "projects/12100456644064816762/screens/node_2885219021806987353",
+      "file": "ST-065-inventory-20261208.html",
+      "sha256": "557a6f83530f2f93e237aa4e5e45e7419491711c68164d94a81bbfbee2ee808e",
+      "exportedSha256BeforeBlankLineNormalization": "6768bdd778178775ed9f0cea04ba5e8e11305c36e358a558ec263be657d29429",
+      "normalization": "Removed indentation on otherwise blank lines only; HTML markup and text unchanged."
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 Đối chiếu trực tiếp danh sách Stitch MCP ngày08/12/2026 với component thực tế của từng route Vue. “Có source” chỉ xác nhận component đã dựng; checkbox nghiệm thu vẫn để trống khi chưa đủ QA/ảnh đối chiếu.
 
-Toàn project **244 screen**; **91 CRM Sáng**, **89 CRM Tối**. Vòng UI-only có **21/91 route có source**, **70 chờ triển khai**, **0 nghiệm thu toàn frame**.
+Toàn project **244 screen**; **91 CRM Sáng**, **89 CRM Tối**. Vòng UI-only có **25/91 route có source**, **66 chờ triển khai**, **0 nghiệm thu toàn frame**.
 
 ST-022 đăng nhập không còn trên MCP hiện tại; không thêm lại vào phạm vi. Frame mới **Thêm sản phẩm mới (Modal)** được đặt mã **ST-092** để giữ nguyên các mã cũ, URL `/products/create`, được theo dõi cùng nhóm ST-005/ST-020 theo trạng thái source trong bảng. Số mục hiện tại là91, thay mốc90 của kiểm kê trước.
 
@@ -17,12 +17,12 @@ ST-004/ST-087 hiện có cùng nội dung main trong HTML MCP, dùng chung compo
 | ST-005 | CRM Admin · Quản lý sản phẩm | `/products` | Có | [ ] |
 | ST-006 | CRM Admin · Khách sỉ & Công nợ | `/customers` | Có | [ ] |
 | ST-007 | CRM Admin · Đối soát quỹ & Phiếu thu | `/cash-reconciliation` | Có | [ ] |
-| ST-008 | CRM Admin · Tồn kho toàn chợ | `/inventory` | Chưa | [ ] |
+| ST-008 | CRM Admin · Tồn kho toàn chợ | `/inventory` | Có | [ ] |
 | ST-009 | CRM Admin · Tạo phiếu nhập dự kiến | `/purchase-plans/create` | Có | [ ] |
 | ST-010 | CRM Admin · Chi tiết phiếu nhập & Đóng thiếu | `/purchase-plans/details/:code?` | Có | [ ] |
 | ST-011 | CRM Admin · Nhập kho trực tiếp | `/goods-receipts/create` | Có | [ ] |
-| ST-012 | CRM Admin · Điều chỉnh tồn | `/inventory/adjustments/create` | Chưa | [ ] |
-| ST-013 | CRM Admin · Lịch sử điều chỉnh tồn | `/inventory/adjustments` | Chưa | [ ] |
+| ST-012 | CRM Admin · Điều chỉnh tồn | `/inventory/adjustments/create` | Có | [ ] |
+| ST-013 | CRM Admin · Lịch sử điều chỉnh tồn | `/inventory/adjustments` | Có | [ ] |
 | ST-014 | CRM Admin · Trả hàng & Cấn nợ | `/returns` | Chưa | [ ] |
 | ST-015 | CRM Admin · ADM01 Quản lý Sạp | `/sites` | Chưa | [ ] |
 | ST-016 | CRM Admin · ADM02 Quản lý Nhân viên | `/employees` | Chưa | [ ] |
@@ -73,7 +73,7 @@ ST-004/ST-087 hiện có cùng nội dung main trong HTML MCP, dùng chung compo
 | ST-062 | CRM · Báo cáo · Xuất CSV & Trạng thái Số liệu đã thay đổi | `/reports/export` | Chưa | [ ] |
 | ST-063 | CRM · Báo cáo · Bộ chọn thời gian 4 chế độ | `/reports/date-filter` | Chưa | [ ] |
 | ST-064 | CRM · Bàn giao · Hoạt động trong khoảng | `/handoffs/activity` | Chưa | [ ] |
-| ST-065 | CRM · Tồn kho · Chi tiết biến động lô | `/inventory/lots/movements` | Chưa | [ ] |
+| ST-065 | CRM · Tồn kho · Chi tiết biến động lô | `/inventory/lots/movements` | Có | [ ] |
 | ST-066 | QA01 · Thông báo tổng — Danh sách | `/broadcasts/list-preview` | Chưa | [ ] |
 | ST-067 | QA02 · Thông báo tổng — Soạn | `/broadcasts/create` | Chưa | [ ] |
 | ST-068 | QA03 · Thông báo tổng — Xem lại và gửi | `/broadcasts/review` | Chưa | [ ] |
