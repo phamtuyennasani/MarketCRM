@@ -1,5 +1,9 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Bổ sung Chờ chốt giá trong nhóm phiếu nhập — 08/12/2026
+
+ST-003 theo HTML MCP mới, gom sản phẩm đã nhận từ phiếu để nhập/chốt hai giá hàng loạt; hai tab/bộ lọc/table/history theo nguồn, Inter/full width. Có select tìm kiếm/portal, checkbox dòng, dialog/toast/focus, batch atomic/snapshot/replay, giữ số lượng/sản phẩm/NCC. Nối `/lot-costs` từ sidebar và chi tiết qua querycode; danh sách/chi tiết phản ánh cờ chốt theo dòng. Build/typecheck +40test đạt; source5frame còn lại đọc mới SHA trùng. Browser/cặp ảnh chưa đủ để chốt100%. [Phạm vi](design/purchase-pricing-20261208.md). Không API/DB, không backup SQL, giữ WIP ngoài phạm vi.
+
 ## Nhóm Kế hoạch & Phiếu nhập — 08/12/2026
 
 KH giao làm các màn còn lại trong nhóm; đọc lại5frame MCP ST-009/010/011/049/050, lưu nguồn. Form chung bố cục mới3trường/NCC trước sản phẩm/giá tùy chọn/tổng và xem lại; chi tiết4KPI/bảng5cột/lịch sử/panel đóng thiếu, giá Xem–Sửa–Lưu/Hủy. Thêm Direct chống trùng/khóa sạp fixture, nhận theo kế hoạch/SELLABLE-HOLD/giải trình thừa và trang xem lại-kết quả có context router. Snapshot/stale/duplicate/replay kiểm trong state phiên; không hiện thành công trước xác nhận, không cộng đôi, code thiếu không tự mở phiếu khác. [Đặc tả + nguồn + giới hạn](design/purchase-group-20261208.md).

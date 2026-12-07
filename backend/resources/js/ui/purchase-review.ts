@@ -2,6 +2,14 @@ import { ref, shallowRef, toRaw } from 'vue';
 import { purchasePlans, purchaseProducts, purchaseSuppliers } from './fixtures/purchase-plans';
 import { removePurchase, savePurchaseProduct, removePurchaseProduct, savePurchasePrices, closePurchaseShort, publishPurchaseDraft, type PurchasePlan, type PurchaseLineDraft, type PurchasePriceDraft } from './purchase-plans';
 import { applyReceiptReview, deliveryReference, duplicateDelivery, type ReceiptEvent, type ReceiptForm, type ReceiptReview, buildReceiptReview } from './purchase-flow';
+import { closePurchasePrices, type PricingDraft, type PricingHistory } from './purchase-pricing';
+
+export const purchasePricingHistory = ref<PricingHistory[]>([]);
+export function closePricesReview(drafts: readonly PricingDraft[]) {
+    const result = closePurchasePrices(purchaseRecords.value, drafts, new Date().toISOString());
+    purchaseRecords.value = result.rows;
+    purchasePricingHistory.value = [...result.history, ...purchasePricingHistory.value];
+}
 
 export const readyPurchaseSites = ['1', '2', '5', '6'];
 export const receiptReview = shallowRef<ReceiptReview | null>(null);

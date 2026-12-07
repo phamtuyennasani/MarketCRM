@@ -1,0 +1,10 @@
+{
+  "screen": "ST-003",
+  "node": "node_11790908618843363945",
+  "file": "docs/design/stitch-source/ST-003-pricing-20261208.html",
+  "sha256": "1a1fed33e592c0bf52485fb452fed9e2aff62c672dc5ad1a50c904249c8fd5fa",
+  "bytes": 48665,
+  "capturedAt": "2026-12-08",
+  "mechanism": "Stitch MCP get_screen/download_file",
+  "screenshotAvailable": false
+}

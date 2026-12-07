@@ -34,3 +34,8 @@ Form tạo/Direct có giá tùy chọn theo frame mới, mặc định rỗng. C
 
 Chỉ tick source ở plan vòng mới, chưa tick5màn khi thiếu browser/cặp ảnh. Backend/DB không thay đổi nên không backup SQL; WIP khác giữ nguyên.
 
+
+## Bổ sung ST-003 trong nhóm
+
+- [x] Chờ chốt giá phiếu nhập theo HTML MCP mới, nối từ chi tiết và sidebar; [đặc tả/checklist](purchase-pricing-20261208.md). Build/typecheck +40test đạt. Năm frame nhóm tải lại từ MCP ngày08/12 có SHA256 trùng source đã lưu.
+- [ ] Cặp ảnh và browser QA đầy đủ của nhóm vẫn cần hoàn thiện, không tự nâng tick source thành nghiệm thu.

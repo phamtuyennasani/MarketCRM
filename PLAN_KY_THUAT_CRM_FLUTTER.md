@@ -1,5 +1,7 @@
 # Kế hoạch kỹ thuật triển khai CRM và Flutter
 
+- [x] **UI-PURCHASE-PRICING14 — 08/12/2026:** nhóm Kế hoạch/Phiếu nhập thêm ST-003 Chờ chốt giá theo HTML MCP mới, bảng gom sản phẩm/giá hàng loạt/lịch sử, chọn và lọc, xác nhận/snapshot, nối sidebar/chi tiết. Build/typecheck +40test đạt. Source5frame nhóm tải lại SHA trùng; browser/cặp ảnh còn chờ. [Đặc tả](docs/design/purchase-pricing-20261208.md).
+
 - [x] **UI-PURCHASE-GROUP13 — 08/12/2026:** đọc lại5frame ST-009/010/011/049/050 từ MCP, cập nhật tạo/chi tiết và thêm Direct/nhận/xem lại-kết quả. Form chung, mã/NCC theo dòng/giá tùy chọn, chống trùng, giải trình thừa, snapshot và xác nhận mock không cộng đôi; router/context/history. Build/typecheck +35test đạt. Browser/cặp ảnh/fullframe còn chờ. [Đặc tả](docs/design/purchase-group-20261208.md).
 
 - [x] **UI-ST002-SPACING12 — 08/12/2026:** theo ảnh KH, tăng khoảng cách giữa cột Dự kiến/Nhận và Chốt cước thành44px qua padding hai phía, nới cột cước16%, giữ canh header/body. Chỉ CSS; browser sau chỉnh chưa chốt.

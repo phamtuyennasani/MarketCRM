@@ -13,7 +13,7 @@ export const navigation: NavigationGroup[] = [
     { label: 'Kho & Nhập hàng', initiallyExpanded: true, items: [
         { id: 'ST-002', label: 'Kế hoạch & Phiếu nhập', icon: 'receipt_long' },
         { id: 'ST-011', label: 'Nhập kho trực tiếp', icon: 'add_business' },
-        { id: 'ST-003', label: 'Lô chờ giá & Tất cả lô', icon: 'price_change', badge: 4 },
+        { id: 'ST-003', label: 'Chờ chốt giá', icon: 'price_change' },
         { id: 'ST-005', label: 'Quản lý sản phẩm', icon: 'category' },
         { id: 'ST-008', label: 'Tồn kho toàn chợ', icon: 'inventory_2' },
         { id: 'ST-032', label: 'Tồn đầu sổ kho', icon: 'inventory' },

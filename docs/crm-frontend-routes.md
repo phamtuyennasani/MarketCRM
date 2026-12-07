@@ -4,7 +4,7 @@ Quyết định KH 07/12/2026: URL trực tiếp ở gốc, **không có tiền 
 
 Dashboard: `/dashboard`; kế hoạch & phiếu nhập: `/purchase-plans`. Tất cả mục sidebar, logo, breadcrumb home, tìm chức năng, tạo mới, thông báo, tài khoản và link chuyển màn từ Dashboard/ST-002 dùng RouterLink hoặc router.push. Link thật hỗ trợ mở tab mới; Back/Forward, active sidebar, breadcrumb và title theo route. Các hành động tại chỗ như xuất CSV/lọc/chuyển chế độ/cuộn đến hàng đợi giữ là thao tác tại trang.
 
-Mỗi route có tên ổn định theo mã ST. ST-001, ST-002, ST-009, ST-010, ST-011, ST-049 và ST-050 hiện có source frontend đang review; các route khác mở trang chờ riêng. Có source/route không đồng nghĩa đã nghiệm thu. Tạo, Direct, nhận, đóng thiếu và kết quả chỉ là state phiên minh họa, không gọi backend/API. Đăng nhập/quên/đặt lại mật khẩu không thuộc router review này.
+Mỗi route có tên ổn định theo mã ST. ST-001, ST-002, ST-003, ST-009, ST-010, ST-011, ST-049 và ST-050 hiện có source frontend đang review; các route khác mở trang chờ riêng. Có source/route không đồng nghĩa đã nghiệm thu. Tạo, Direct, nhận, đóng thiếu và kết quả chỉ là state phiên minh họa, không gọi backend/API. Đăng nhập/quên/đặt lại mật khẩu không thuộc router review này.
 
 Chi tiết /purchase-plans/details/PN-0312-01?action=close-short; sửa/phát hành nháp mở đúng chi tiết theo code; nhận /purchase-plans/receive?code=…, xem lại /purchase-plans/receive/review?code=…. Mã/thao tác là context frontend, không phải request ghi native. Chi tiết/nhận/xem lại giữ sidebar Kế hoạch & Phiếu nhập active; Nhập trực tiếp giữ mục riêng.
 
@@ -16,7 +16,7 @@ Chi tiết /purchase-plans/details/PN-0312-01?action=close-short; sửa/phát h�
 |---|---|---|
 | ST-001 | Dashboard toàn chợ | `/dashboard` |
 | ST-002 | Kế hoạch & Danh sách phiếu nhập | `/purchase-plans` |
-| ST-003 | Lô chờ giá & Tất cả lô | `/lot-costs` |
+| ST-003 | Chờ chốt giá phiếu nhập | `/lot-costs` |
 | ST-004 | Kỳ vận hành & Duyệt kiểm kê | `/business-periods` |
 | ST-005 | Quản lý sản phẩm | `/products` |
 | ST-006 | Khách sỉ & Công nợ | `/customers` |
@@ -104,3 +104,5 @@ Chi tiết /purchase-plans/details/PN-0312-01?action=close-short; sửa/phát h�
 | ST-089 | QA24 · Báo cáo tách bạch & Bộ trạng thái UI | `/reports/states` |
 | ST-090 | Header · Tìm chức năng | `/ui/header/search` |
 | ST-091 | Header · Thông báo & Tạo mới | `/ui/header/notifications` |
+
+ST-003 đọc HTML MCP mới ngày08/12: nội dung Chờ chốt giá phiếu nhập, giữ URL `/lot-costs`. Từ chi tiết dùng `/lot-costs?code=…`; lọc đúng phiếu và có link bỏ phạm vi. Sidebar mở màn thật, không trang chờ.

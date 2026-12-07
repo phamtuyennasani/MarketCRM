@@ -1,5 +1,7 @@
 # Vòng viết lại giao diện CRM theo Stitch
 
+- [x] Nhóm phiếu nhập bổ sung ST-003 Chờ chốt giá theo nội dung MCP mới: lọc/chọn dòng/giá hàng loạt/lịch sử, nối sidebar và chi tiết đúng mã; build/typecheck +40test đạt. [Phạm vi](docs/design/purchase-pricing-20261208.md). Chưa tick nghiệm thu toàn màn trước browser/ảnh.
+
 Cập nhật 07/12/2026. Theo chỉ đạo mới: **giao diện trước, chưa nối backend**; sidebar/header dùng chung trước, rồi lần lượt từ ST-001. Đăng nhập/quên/đặt lại mật khẩu đã có, không làm lại. Bản Sáng desktop full width; Tối/mobile CRM làm sau.
 
 ## Yêu cầu đã chốt

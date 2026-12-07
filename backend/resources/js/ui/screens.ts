@@ -9,7 +9,7 @@ export const screens = [
     },
     {
         "id": "ST-003",
-        "label": "Lô chờ giá & Tất cả lô"
+        "label": "Chờ chốt giá phiếu nhập"
     },
     {
         "id": "ST-004",

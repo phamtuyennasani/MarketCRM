@@ -39,6 +39,18 @@ test('frontend routes resolve real URLs, context, browser history and missing sc
             assert.equal(router.currentRoute.value.meta.navigationId, 'ST-002');
             assert.equal(router.currentRoute.value.meta.ready, true);
         });
+        await t.test('bulk pricing route renders received lines, search filters and document links', async () => {
+            const pricingRouter = createCrmRouter(createMemoryHistory());
+            await pricingRouter.push('/lot-costs?code=PN-0312-01');
+            assert.equal(pricingRouter.currentRoute.value.name, 'ST-003');
+            assert.equal(pricingRouter.currentRoute.value.meta.ready, true);
+            const html = await renderToString(createSSRApp(pricingRouter.currentRoute.value.matched.at(-1).components.default).use(pricingRouter));
+            assert.ok(html.includes('Chờ chốt giá phiếu nhập'));
+            assert.ok(html.includes('Chọn tất cả dòng đang hiển thị'));
+            assert.ok(html.includes('pricing-supplier') && html.includes('pricing-site'));
+            assert.ok(html.includes('/purchase-plans/details/PN-0312-01'));
+            assert.ok(!html.includes('KH-0512-06'));
+        });
         await t.test('Back and Forward restore the route and document context', async () => {
             const moved = () => new Promise(resolve => { const remove = router.afterEach(() => { remove(); resolve(); }); });
             const back = moved(); router.back(); await back;
