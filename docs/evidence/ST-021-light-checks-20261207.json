@@ -1,0 +1,315 @@
+{
+  "status": "PASS_SCOPED_LIGHT_IMPLEMENTATION_FULL_PAIR_OPEN",
+  "milestone": "ST-021 Sáng — ADM07 Danh mục Lý do",
+  "recorded_at": "2026-12-07T14:16:40.037865+00:00",
+  "base_commit": "d8afdd6bbe5541a87f1f342c0bcbc1c0c4aabd6b",
+  "source": {
+    "project": "12100456644064816762",
+    "light": "node_14273875993984203629",
+    "dark": "node_6537163542844143682",
+    "html_bytes": 37578,
+    "html_sha256": "699598bb9214aa266137c06f5c940d704bf654ebbdafc9c1645d62064b0f7a95",
+    "viewport": [
+      1440,
+      1024
+    ],
+    "region_count": 49
+  },
+  "backend": {
+    "status": "PASS",
+    "cases": 10,
+    "assertions": 317,
+    "case_groups": {
+      "new": 8,
+      "native": 2
+    },
+    "assertion_groups": {
+      "new": 302,
+      "native": 15
+    },
+    "duration_ms": 121538,
+    "first_native_attempt_passed": false,
+    "pint_files": 7,
+    "phpstan_app_files": 6,
+    "phpstan_level": 7,
+    "App_classes_guarded": 10,
+    "actual_databases": {
+      "mysql": "marketcrm_test",
+      "mysql_report": "marketcrm_test"
+    },
+    "lease_status": "RELEASED"
+  },
+  "backend_initial_trial": {
+    "status": "FAIL",
+    "executed_cases": 10,
+    "passed_cases": 9,
+    "total_assertions": 315,
+    "passed_case_assertions": 302,
+    "Pint_PHPStan": "PASS",
+    "cause": "The test-only query hook used site_user instead of the actual user_sites pivot table.",
+    "resolution": "Corrected the test hook literal and reran the exact ten cases as gen3; all six application PHP files stayed unchanged.",
+    "initial_artifacts_preserved": true
+  },
+  "gen2_setup_failure": {
+    "status": "FAIL",
+    "stage": "live-process-lease",
+    "error_class": "FileExistsError",
+    "PHP_guard_or_PHPUnit_started": false,
+    "separate_from_native_test_results": true,
+    "cause": "An exclusive runtime evidence filename still reused the initial backend-before path. Gen3 uses distinct lease/before/log/freeze/result names.",
+    "artifacts_preserved": true
+  },
+  "frontend": {
+    "status": "PASS",
+    "helper_groups": 9,
+    "helper_assertions": 63,
+    "actual_SFC_scenarios": 14,
+    "actual_SFC_assertions": 166,
+    "stages": [
+      {
+        "stage": "typecheck",
+        "exit_code": 0,
+        "duration_ms": 8637
+      },
+      {
+        "stage": "build",
+        "exit_code": 0,
+        "duration_ms": 1965
+      }
+    ],
+    "assets": {
+      "file": "assets/ReasonCatalog-1ZfCc9UI.js",
+      "name": "ReasonCatalog",
+      "src": "resources/js/Pages/Crm/ReasonCatalog.vue",
+      "isDynamicEntry": true,
+      "imports": [
+        "resources/js/app.ts",
+        "_StitchLayout-ChU6WYPI.js",
+        "_api-B0Tr8pRU.js"
+      ],
+      "css": [
+        "assets/ReasonCatalog-CHMrqepM.css",
+        "assets/stitch-profile-fonts-P73A7LH4.css"
+      ],
+      "assets": [
+        "assets/inter-cyrillic-ext-BOeWTOD4.woff2",
+        "assets/inter-cyrillic-DqGufNeO.woff2",
+        "assets/inter-greek-ext-DlzME5K_.woff2",
+        "assets/inter-greek-CkhJZR-_.woff2",
+        "assets/inter-vietnamese-CBcvBZtf.woff2",
+        "assets/inter-latin-ext-DO1Apj_S.woff2",
+        "assets/inter-latin-Dx4kXJAl.woff2"
+      ]
+    },
+    "vite_manifest_sha256": "895e337b59b7ed7f9af80b94e303a4518dc1d86a8219848fb56b056a2adc50b3",
+    "initial_static_trial": {
+      "status": "TWO_TYPESCRIPT_NARROWING_ERRORS_FIXED",
+      "detail": "Aliasing a narrowed scope Record lost array member types. Captured validated arrays in local consts without casts; no application/test/DB execution. Final strict and scoped vue-tsc PASS."
+    },
+    "public_hot_preserved": true
+  },
+  "geometry": {
+    "source_regions": 49,
+    "observed_regions": 49,
+    "matching_within_0_001": 49,
+    "tolerance_css_px": 0.001,
+    "max_delta_css_px": 0,
+    "differences": [],
+    "viewport": [
+      1440,
+      1024
+    ],
+    "dpr": 1.5,
+    "fonts_loaded": true,
+    "screenshot_visually_inspected": true,
+    "presentation_only": true,
+    "whole_frame_pixel_diff_done": false
+  },
+  "desktop": {
+    "CRM_mobile_in_scope": false,
+    "viewports": [
+      {
+        "viewport": [
+          1366,
+          1024
+        ],
+        "document": [
+          1366,
+          1366
+        ],
+        "inputs_contained": true,
+        "number_or_label_overlap": false
+      },
+      {
+        "viewport": [
+          1920,
+          1024
+        ],
+        "document": [
+          1920,
+          1920
+        ],
+        "inputs_contained": true,
+        "number_or_label_overlap": false
+      },
+      {
+        "viewport": [
+          2560,
+          1024
+        ],
+        "document": [
+          2560,
+          2560
+        ],
+        "inputs_contained": true,
+        "number_or_label_overlap": false
+      }
+    ]
+  },
+  "interactions": {
+    "required_validation": {
+      "status": "PASS"
+    },
+    "cancel": {
+      "status": "PASS"
+    },
+    "dirty_navigation": {
+      "status": "PASS"
+    },
+    "keyboard": {
+      "status": "PASS"
+    },
+    "read_error_mask_retry": {
+      "status": "PASS"
+    },
+    "auth_mask_retry": {
+      "status": "PASS"
+    },
+    "reduced_motion": {
+      "status": "PASS"
+    }
+  },
+  "unknown_full_document_reload": {
+    "status": "OPEN",
+    "new_document_requests": 0,
+    "restored_locked_before_manual_lookup": false,
+    "no_automatic_writer": true
+  },
+  "cleanup": {
+    "fetch_patterns_empty": true,
+    "media_overrides_empty": true,
+    "viewport_reset": true,
+    "presentation_cleared": true,
+    "native_data_restored": true,
+    "full_actor_restored": true,
+    "pending_journal_cleared": true
+  },
+  "native_browser": {
+    "committed_commands": 2,
+    "workflow": [
+      "Tạo Lý do WASTE đang sử dụng, phiên bản 1.",
+      "Cập nhật cùng Lý do sang ADJUSTMENT và ngừng sử dụng, phiên bản 2."
+    ],
+    "original_result_proof": "ACK8 và entry8 gốc được đối chiếu với claim/hash và hai audit native; không thay bằng dữ liệu hiện tại.",
+    "final_continuity": "Native browser proof được giữ sau sửa CSS và hook test. Sáu file PHP ứng dụng không đổi; gen3 kiểm tra lại đủ bảy file PHP với hook đã sửa.",
+    "actual_observation_artifact_sha256": "46fffb48755bdef73dbaa870514cf3b138e2b3cd84e16aee0441e7845d1db62c"
+  },
+  "database_comparison": {
+    "status": "PASS",
+    "protected_tables": 76,
+    "appended_counts": {
+      "audit_logs": 4,
+      "reasons": 1,
+      "request_results": 2
+    },
+    "private_files_added": 0,
+    "all_other_old_protected_projections_unchanged": true,
+    "all_old_private_files_unchanged": true,
+    "users_auth_only_fields_excluded": [
+      "remember_token",
+      "updated_at"
+    ],
+    "users_remember_tokens_unchanged": true,
+    "auth_rows_fully_fingerprinted": false,
+    "after_helper_business_mutations": false
+  },
+  "source_sha256_raw": {
+    "backend/app/Support/Crm/ReasonCatalogAccess.php": "172aeaf85bec750fabda882f4a8f487418bf75727a610b2b5992f4ce0664729f",
+    "backend/app/Support/Crm/ReasonCatalogFilters.php": "162f95b29f8b92f472ab61c1201085d4f3adcc9de2ca2a75335e5e5e84900921",
+    "backend/app/Support/Crm/ReasonCatalogReadModel.php": "431d0afd555603819da8ad39c32de73e371ce1a20b6f2338992b7393938c586b",
+    "backend/app/Http/Controllers/Web/ReasonCatalogController.php": "039d905bdfd4b52cf6438ed081ed2c2ad6284eaffa7ff593a00176e06fe450f6",
+    "backend/app/Support/Crm/ReasonCatalogSaveIntent.php": "e565c0ca52e1422646f291758125da55296f7d17d9b8f8173dc09117231b9ffd",
+    "backend/app/Support/Crm/ReasonCatalogSaveResultLookup.php": "beb568b7d67a6cc193a92f5d2b02ee240716d3aa3d2691434913f1403a70254c",
+    "backend/tests/Feature/Core/Web/ReasonCatalogPageTest.php": "bab26067ebb67cc99911a3f9a924ab59f0b1e8f370d9f9826cb8fc5316ae6985",
+    "backend/resources/js/Pages/Crm/ReasonCatalog.vue": "101e2324c85900884382e23d75c132d3c2fbe3f8e948f6f53068cfcad6d1ac34",
+    "backend/resources/js/Layouts/ReasonCatalogLayout.vue": "3ad9f6ac6983891c8de6460983cdfa3423e643decc818b2ea16992b15afdd0fd",
+    "backend/resources/js/crm/reason-catalog.ts": "4aec7f07c2b1b607a30c1f7eb9ce1cd52bce8d793d618bd5525c7d2bdffa34f7",
+    "backend/resources/js/crm/reason-catalog-intent.ts": "61f94982f7ea4aa22f73cb0b6d3d5b67d0f8b833c49bb193e7bb854e601e82b4",
+    "backend/resources/css/stitch-reason-catalog.css": "0e8c702bbdf8d021c3c5527beeb648fc0e6d34277046001fc654b0b7fc0f2724"
+  },
+  "source_sha256_git_lf": {
+    "backend/app/Support/Crm/ReasonCatalogAccess.php": "172aeaf85bec750fabda882f4a8f487418bf75727a610b2b5992f4ce0664729f",
+    "backend/app/Support/Crm/ReasonCatalogFilters.php": "162f95b29f8b92f472ab61c1201085d4f3adcc9de2ca2a75335e5e5e84900921",
+    "backend/app/Support/Crm/ReasonCatalogReadModel.php": "431d0afd555603819da8ad39c32de73e371ce1a20b6f2338992b7393938c586b",
+    "backend/app/Http/Controllers/Web/ReasonCatalogController.php": "039d905bdfd4b52cf6438ed081ed2c2ad6284eaffa7ff593a00176e06fe450f6",
+    "backend/app/Support/Crm/ReasonCatalogSaveIntent.php": "e565c0ca52e1422646f291758125da55296f7d17d9b8f8173dc09117231b9ffd",
+    "backend/app/Support/Crm/ReasonCatalogSaveResultLookup.php": "beb568b7d67a6cc193a92f5d2b02ee240716d3aa3d2691434913f1403a70254c",
+    "backend/tests/Feature/Core/Web/ReasonCatalogPageTest.php": "bab26067ebb67cc99911a3f9a924ab59f0b1e8f370d9f9826cb8fc5316ae6985",
+    "backend/resources/js/Pages/Crm/ReasonCatalog.vue": "101e2324c85900884382e23d75c132d3c2fbe3f8e948f6f53068cfcad6d1ac34",
+    "backend/resources/js/Layouts/ReasonCatalogLayout.vue": "3ad9f6ac6983891c8de6460983cdfa3423e643decc818b2ea16992b15afdd0fd",
+    "backend/resources/js/crm/reason-catalog.ts": "4aec7f07c2b1b607a30c1f7eb9ce1cd52bce8d793d618bd5525c7d2bdffa34f7",
+    "backend/resources/js/crm/reason-catalog-intent.ts": "61f94982f7ea4aa22f73cb0b6d3d5b67d0f8b833c49bb193e7bb854e601e82b4",
+    "backend/resources/css/stitch-reason-catalog.css": "0e8c702bbdf8d021c3c5527beeb648fc0e6d34277046001fc654b0b7fc0f2724"
+  },
+  "scope_freeze_sha256": "6cbca23d996f0c9ecfb61b662e55b94e1f23ae02887ef69be05c034167c3a935",
+  "clean_route_sha256": "d4f6a9d7a474aaa30d82456d8f95e2ae9bec3ac91f25d29f182429f7b1da8e56",
+  "scoped_route_lines": 6,
+  "private_artifact_sha256": {
+    ".runtime/st021-scope-freeze.json": "6cbca23d996f0c9ecfb61b662e55b94e1f23ae02887ef69be05c034167c3a935",
+    ".runtime/st021-browser-final-proof.json": "f5ebb7b5df73f8b6a3640f22acb074963a3591ac9bab9659f4b6f864efdd5caf",
+    ".runtime/st021-browser-ui-intents.json": "5ace8941deb808710c72060b62890a0d224a12bb5e43de78b382e1262a3ad937",
+    ".runtime/st021-backend-validation-gen3-summary.json": "94f1973f2c3c2f493d05bc9217a391f0d4a66b3076c6d1200b0c7107e5373e4e",
+    ".runtime/st021-static-validation-gen3.json": "cb09b9ce293dbea4e9e35ca9acbaa7c5d8a6b590378936b4e214eecdcbc6002f",
+    ".runtime/st021-test-lease-final-gen3.json": "75a3dc1137471e56c26a607d082a1d215cd6de72c82c64d01915556a49289679",
+    ".runtime/st021-backend-validation.json": "c6390e1ad60c7ebba918c4c3a8011ffcd7130da526f33eb5a6298e4d1bac07a8",
+    ".runtime/st021-static-validation-initial.json": "09a8f57bf7d002b83ed4b3503fa93712a167ceeb984a545a1aa3e2413e591561",
+    ".runtime/st021-validation-terminal-failure-gen2.json": "cd7c5558e7daa535658bbe908d7d169cf78eeca529c7313ecdc744adbdaaad49",
+    ".runtime/st021-frontend-freeze.json": "74aeaf7fc1ba2eef430124868867d8aad6b340c9a2bae436e21fe34c604e4d8d",
+    ".runtime/st021-helper-check.json": "497d62663cd8db496307f34902ee459260d2dbc3e29b5bea4136534f22d6950c",
+    ".runtime/st021-state-check.json": "8ec6dc2ae7087c265b03708f5907981600fb4f241b8b91b2c3eb21edc75ea95f",
+    ".runtime/st021-frontend-final-typography-report.json": "8d17446655cee845a5c2552d1e420c0045204ecb7c0be19b7050385f826caf40",
+    ".runtime/st021-browser-ui-observations.json": "46fffb48755bdef73dbaa870514cf3b138e2b3cd84e16aee0441e7845d1db62c",
+    "docs/design/stitch-ST-021-light.md": "d97a05a172dd651736a221c7a2fd56ee1ab27043521e08698df061c931ef3dac",
+    "docs/evidence/ST-021-source-20261207.json": "6e83bfabd635640783127b58f5ea9383ae38e1bd123f342107a66dc415924793"
+  },
+  "acceptance": {
+    "UI-STITCH22A": true,
+    "UI-STITCH22B": false,
+    "master_ST021": false,
+    "master_pairs_completed": 0,
+    "master_pairs_total": 89,
+    "whole_frame_pixel_diff_done": false,
+    "Dark_accepted": false,
+    "production_scale_certified": false,
+    "CRM_mobile_in_scope": false,
+    "broader_B_RW_UI_CRM_Flutter_gates_changed": false
+  },
+  "remaining_gates": [
+    "Bản Tối node_6537163542844143682.",
+    "Đối chiếu whole-frame/pixel-diff và toàn bộ cặp frame.",
+    "Chứng nhận quy mô production cho giới hạn 20.000 bản ghi.",
+    "Reload toàn tài liệu khi UNKNOWN chưa được chứng minh bằng Document request mới."
+  ],
+  "source_database_accessed": false,
+  "source_database_changed": false,
+  "SQL_backup_created": false,
+  "unrelated_WIP_preserved": 35,
+  "Warehouse_route_WIP_lines_preserved": 3,
+  "OfficeSpa_WIP_lines_preserved": 38,
+  "intended_commit_scope": {
+    "source_files": 12,
+    "documentation_files": 7,
+    "route_files": 1,
+    "total_files": 20
+  }
+}

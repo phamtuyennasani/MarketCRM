@@ -1,5 +1,13 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## UI-STITCH22A — ST-021 ADM07 Danh mục Lý do Sáng — 07/12/2026
+
+Đã chốt phạm vi Sáng desktop: danh mục dùng chung với bốn trường code/name/type/is_active, hai loại WASTE/ADJUSTMENT, hai dòng mỗi trang và lựa chọn hồ sơ độc lập. Không thêm bộ lọc, trường nghiệp vụ hoặc writer ngoài native. Quyền và snapshot được kiểm tra lại khi trả dữ liệu.
+
+Browser tạo một Lý do WASTE đang sử dụng v1 rồi đổi sang ADJUSTMENT/ngừng sử dụng v2. Proof 76 bảng chỉ tăng một Lý do, hai claim và bốn audit; dòng cũ khác, file riêng và remember token giữ nguyên trong phạm vi đối chiếu. Backend 10 ca/317 assertion, Pint 7/PHPStan 6 mức 7; helper 9/63, SFC 14/166 và full frontend check/build đều đạt.
+
+Browser đối chiếu 49/49 vùng trong sai số 0,001 CSS px, kiểm tra desktop rộng và tương tác theo [bằng chứng](evidence/ST-021-light-20261207.md)/[checks](evidence/ST-021-light-checks-20261207.json). Reload toàn tài liệu khi UNKNOWN vẫn còn mở; kiểm tra state SFC không thay thế bằng chứng browser. UI-STITCH22A [x]; 22B và master ST-021 [ ], tổng 0/89. Bản Tối, whole-frame/pixel-diff và production chưa chốt. Database nguồn không đổi, không backup SQL; 35 WIP/3 route Warehouse/38 dòng OfficeSpa được giữ ngoài phạm vi. Tiếp ST-022 Sáng — AUTH01 Đăng nhập CRM.
+
 ## UI-STITCH21A — ST-020 ADM06 Chi tiết & Form Sản phẩm Sáng — 07/12/2026
 
 Chốt scopedLight desktop implementation theo [source54](evidence/ST-020-source-20261207.json), shell240/72/Inter/list4cột-page2/categorylookup20 và form6field/kgreadonly/ảnh64/Lưu-Hủy. Globalcatalogmanage hoặc assignedcatalogview/snapshot/finalexactACL, không auto-first. ST005 Add/Details/Edit nối create/manage/UUID; không thêm giá/tồn/NCC/notes/description/KPI/CSV vào form.

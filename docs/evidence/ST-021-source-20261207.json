@@ -1,0 +1,437 @@
+{
+  "status": "SOURCE_ONLY_OBSERVED_NOT_PRODUCT_ACCEPTANCE",
+  "project": "12100456644064816762",
+  "light": "node_14273875993984203629",
+  "dark": "node_6537163542844143682",
+  "catalog_count_observed": 244,
+  "html_bytes": 37578,
+  "html_sha256": "699598bb9214aa266137c06f5c940d704bf654ebbdafc9c1645d62064b0f7a95",
+  "viewport": [
+    1440,
+    1024
+  ],
+  "document": [
+    1440,
+    1440
+  ],
+  "region_count": 49,
+  "regions": {
+    "main": [
+      240,
+      72,
+      1200,
+      952
+    ],
+    "header": [
+      240,
+      0,
+      1200,
+      72
+    ],
+    "sidebar": [
+      0,
+      0,
+      240,
+      1024
+    ],
+    "heading": [
+      264,
+      96,
+      1152,
+      52
+    ],
+    "h1": [
+      264,
+      96,
+      1020.677124,
+      30
+    ],
+    "description": [
+      264,
+      130,
+      1020.677124,
+      18
+    ],
+    "add": [
+      1300.677124,
+      96,
+      115.322922,
+      40
+    ],
+    "notice": [
+      264,
+      164,
+      1152,
+      39.333336
+    ],
+    "notice_copy": [
+      276.666687,
+      174.666672,
+      798.989624,
+      18
+    ],
+    "archive_badge": [
+      1159.625,
+      172.666672,
+      243.708344,
+      22
+    ],
+    "grid": [
+      264,
+      219.333344,
+      1152,
+      390
+    ],
+    "list": [
+      264,
+      219.333344,
+      665.333374,
+      132.666672
+    ],
+    "table": [
+      280.666687,
+      236,
+      632,
+      99.333336
+    ],
+    "thead": [
+      280.666687,
+      236,
+      632,
+      30.333334
+    ],
+    "th_1": [
+      280.666687,
+      236,
+      70.96875,
+      30.333334
+    ],
+    "th_2": [
+      351.635437,
+      236,
+      237.09375,
+      30.333334
+    ],
+    "th_3": [
+      588.729187,
+      236,
+      217.4375,
+      30.333334
+    ],
+    "th_4": [
+      806.166687,
+      236,
+      106.5,
+      30.333334
+    ],
+    "row_1": [
+      280.666687,
+      266.333344,
+      632,
+      34.666668
+    ],
+    "row_2": [
+      280.666687,
+      301,
+      632,
+      34.333336
+    ],
+    "row_1_cell_1": [
+      280.666687,
+      266.333344,
+      70.96875,
+      34.666668
+    ],
+    "row_1_cell_2": [
+      351.635437,
+      266.333344,
+      237.09375,
+      34.666668
+    ],
+    "row_1_cell_3": [
+      588.729187,
+      266.333344,
+      217.4375,
+      34.666668
+    ],
+    "row_1_cell_4": [
+      806.166687,
+      266.333344,
+      106.5,
+      34.666668
+    ],
+    "row_2_cell_1": [
+      280.666687,
+      301,
+      70.96875,
+      34.333336
+    ],
+    "row_2_cell_2": [
+      351.635437,
+      301,
+      237.09375,
+      34.333336
+    ],
+    "row_2_cell_3": [
+      588.729187,
+      301,
+      217.4375,
+      34.333336
+    ],
+    "row_2_cell_4": [
+      806.166687,
+      301,
+      106.5,
+      34.333336
+    ],
+    "row_1_type_pill": [
+      596.729187,
+      273.333344,
+      110.708336,
+      21.333334
+    ],
+    "row_1_active_pill": [
+      814.166687,
+      273.333344,
+      72.84375,
+      21.333334
+    ],
+    "row_2_type_pill": [
+      596.729187,
+      308,
+      165.40625,
+      21.333334
+    ],
+    "row_2_active_pill": [
+      814.166687,
+      308,
+      72.84375,
+      21.333334
+    ],
+    "form": [
+      945.333374,
+      219.333344,
+      470.666687,
+      390
+    ],
+    "form_title": [
+      962,
+      236,
+      437.333344,
+      20
+    ],
+    "code_field": [
+      962,
+      268,
+      437.333344,
+      58
+    ],
+    "code_label": [
+      962,
+      268,
+      437.333344,
+      14
+    ],
+    "code": [
+      962,
+      286,
+      437.333344,
+      40
+    ],
+    "name_field": [
+      962,
+      338,
+      437.333344,
+      58
+    ],
+    "name_label": [
+      962,
+      338,
+      437.333344,
+      14
+    ],
+    "name": [
+      962,
+      356,
+      437.333344,
+      40
+    ],
+    "type_field": [
+      962,
+      408,
+      437.333344,
+      58
+    ],
+    "type_label": [
+      962,
+      408,
+      437.333344,
+      14
+    ],
+    "type": [
+      962,
+      426,
+      437.333344,
+      40
+    ],
+    "is_active_field": [
+      962,
+      478,
+      437.333344,
+      58
+    ],
+    "is_active_label": [
+      962,
+      478,
+      437.333344,
+      14
+    ],
+    "is_active": [
+      962,
+      496,
+      437.333344,
+      40
+    ],
+    "footer": [
+      962,
+      548,
+      437.333344,
+      44.666668
+    ],
+    "cancel": [
+      1221.208374,
+      552.666687,
+      66.291672,
+      40
+    ],
+    "save": [
+      1295.5,
+      552.666687,
+      103.833336,
+      40
+    ]
+  },
+  "method": "Actual CUA DOM rects after CDP document.fonts.ready on unchanged MCP HTML; rounded six decimals. 47 body regions plus header/sidebar. Full1440 CSSclip JPEG emitted inline and visually inspected, no localJPEG claimed.",
+  "font_status": "loaded",
+  "font_checks": {
+    "Inter700_24px": true,
+    "SourceCodePro500_12px": true
+  },
+  "typography": {
+    "h1": "Inter700 24/30 letter-0.2",
+    "body": "Inter400 13/18",
+    "title": "Inter600 15/20",
+    "label": "Inter600 11/14 letter0.2",
+    "th": "Inter700 11/14 letter0.2",
+    "code": "Source Code Pro500 12/16",
+    "pills": "Inter600 11/14 letter0.2 padding4/8",
+    "save": "Inter600 12/16 letter0.2 padding4/16"
+  },
+  "tokens": {
+    "primary": "#0F5132",
+    "primary_container": "#1B6B46",
+    "surface": "#F2F6F3",
+    "low": "#E8F0EB",
+    "container": "#E0EAE3",
+    "text": "#161D18",
+    "muted": "#3D4941",
+    "border": "#BFCBC2",
+    "waste_container": "#FFDAD6",
+    "on_waste": "#93000A",
+    "adjustment_container": "#CBEFE6",
+    "on_adjustment": "#0B4F47",
+    "active_container": "#DCFCE7",
+    "on_active": "#14532D"
+  },
+  "controls": {
+    "input_height": 40,
+    "input_padding": 8,
+    "input_radius": 12,
+    "select_padding": [
+      8,
+      40,
+      8,
+      8
+    ],
+    "card_radius": 16,
+    "card_padding": 16,
+    "card_gap": 12,
+    "footer_gap": 8,
+    "grid_gap": 16,
+    "border_computed_at_reference": 0.666667
+  },
+  "structure": {
+    "grid_tracks": 12,
+    "list_span": 7,
+    "form_span": 5,
+    "columns": [
+      "Ma",
+      "Ten ly do",
+      "Loai",
+      "Trang thai"
+    ],
+    "rows": 2,
+    "fields": [
+      "code",
+      "name",
+      "type",
+      "is_active"
+    ],
+    "no_body_search_or_filter": true,
+    "no_KPI_CSV_image": true,
+    "type_enum": [
+      "WASTE",
+      "ADJUSTMENT"
+    ],
+    "no_delete": true,
+    "source_header_badge3_and_role_are_examples_not_live_counts": true
+  },
+  "secondary1280": {
+    "viewport": [
+      1280,
+      1024
+    ],
+    "document": [
+      1280,
+      1280
+    ],
+    "main": [
+      240,
+      72,
+      1040,
+      952
+    ],
+    "grid": [
+      264,
+      233.333344,
+      992,
+      390
+    ],
+    "list": [
+      264,
+      233.333344,
+      572,
+      132.666672
+    ],
+    "form": [
+      852,
+      233.333344,
+      404,
+      390
+    ],
+    "table": [
+      280.666687,
+      250,
+      538.666687,
+      99.333336
+    ],
+    "column_widths": [
+      60.479168,
+      202.072922,
+      185.322922,
+      90.791672
+    ]
+  },
+  "temporary_metrics_cleared": true,
+  "application_acceptance": false
+}

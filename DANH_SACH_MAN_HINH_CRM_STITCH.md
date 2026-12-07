@@ -31,7 +31,7 @@ Mỗi dòng checklist đại diện cho **một cặp Sáng + Tối**. Các form
 
 **Đã xác nhận đạt: 0/89 cặp, tương ứng 0/178 frame. Còn 89/89 cặp cần đối chiếu và hoàn thiện.**
 
-Hiện chưa chốt màn toàn phạm vi100%. ST-001, ST-002, ST-003, ST-004, ST-005, ST-007, ST-008, ST-010, ST-011, ST-012, ST-013, ST-014, ST-015, ST-016, ST-017, ST-018, ST-019 và ST-020 đã chốt phạm vi trình bày/control nội trang bản Sáng nêu trong bằng chứng; bản Tối cùng các phần còn chờ vẫn theo dõi riêng bên dưới. ST-011 có thêm QA co giãn thành phần desktop/wrap ASCII và build/smoke cuối; bài wrap dùng dữ liệu trình bày GET riêng, không thay bằng chứng nghiệp vụ native. ST-012 có ghi sổ/phục hồi native, proof66 bảng và QA desktop/số lớn; bài số lớn chỉ override GET, không POST. ST-006 đã triển khai nền Sáng và kết nối công nợ, còn gate màu trạng thái/hạn mức nêu riêng bên dưới. ST-009 đã triển khai/kiểm nền Sáng/create, còn mapping mã và các gate toàn phạm vi nêu bên dưới. Các màn WIP khác chưa được chốt. Không tick hoàn tất chỉ dựa trên phần code đã tạo.
+Hiện chưa chốt màn toàn phạm vi100%. ST-001, ST-002, ST-003, ST-004, ST-005, ST-007, ST-008, ST-010, ST-011, ST-012, ST-013, ST-014, ST-015, ST-016, ST-017, ST-018, ST-019, ST-020 và ST-021 đã chốt phạm vi trình bày/control nội trang bản Sáng nêu trong bằng chứng; bản Tối cùng các phần còn chờ vẫn theo dõi riêng bên dưới. ST-011 có thêm QA co giãn thành phần desktop/wrap ASCII và build/smoke cuối; bài wrap dùng dữ liệu trình bày GET riêng, không thay bằng chứng nghiệp vụ native. ST-012 có ghi sổ/phục hồi native, proof66 bảng và QA desktop/số lớn; bài số lớn chỉ override GET, không POST. ST-006 đã triển khai nền Sáng và kết nối công nợ, còn gate màu trạng thái/hạn mức nêu riêng bên dưới. ST-009 đã triển khai/kiểm nền Sáng/create, còn mapping mã và các gate toàn phạm vi nêu bên dưới. Các màn WIP khác chưa được chốt. Không tick hoàn tất chỉ dựa trên phần code đã tạo.
 
 ### Triển khai bản Sáng trước — ST-001
 
@@ -244,6 +244,13 @@ Theo yêu cầu mới nhất, thực hiện **từng màn một**, bản Sáng t
 - [x] Proof75protectedprojection+privatefile chỉ thêm1Product/1Attachment/4claim/8audit/1file, oldother/privatefile giữ nguyên; auth-only exclusions rõ. Backend20/573firstnative (15mới510+5native63),guard14/Pint11/Stan9level7; initialStan2prePHPUnit0 được giữ/fixrawgetAttribute. Helper11/73+actualSFC15/215/fulltypecheck8138ms/Vite2371ms, assets `ProductManagement-D97S7DAU.js`/`ProductManagement-wCjZDQpb.css` PASS.
 - [x] Actualgeometry53/54trong0,001CSSpx, filterX+0,5/width−0,5px giữ rõ;1280form/imagekhớp, full1440CDPscreenshot xem/fontsloaded. LongGET1366/1920/2560 code40/name200/category100 nooverflow/input40/caps320-160-260; GET-only layout không nativebusinessproof. Requiredtoast/focus/rồivắng, không claim exact5s.
 - [ ] Gate toàn phạm vi: Tối, whole-frame/pixel-diff/filter0,5px, UNKNOWN full-documentreload0Document và production20.000. **UI-STITCH21A [x] scopedLight;21B/masterST-020 [ ],tổng0/89cặp.** [Bằng chứng](docs/evidence/ST-020-light-20261207.md)/[checks](docs/evidence/ST-020-light-checks-20261207.json). Không đóng B/RW/UI-CRM/Flutter/mobile; tiếp ST-021 Sáng — ADM07 Danh mục Lý do. SourceDBkhôngtruycập/khôngđổi/noSQLbackup;35WIP/3routes/38OfficeSpa giữ ngoài phạm vi.
+
+### ST-021 bản Sáng — ADM07 Danh mục Lý do
+
+- [x] UI-STITCH22A: triển khai Sáng desktop theo source 49 vùng, bảng hai dòng và form bốn trường native. Quyền đọc/quản lý, snapshot và kiểm tra scope cuối được giữ đúng hợp đồng.
+- [x] Browser thực hiện tạo WASTE đang sử dụng v1 và cập nhật ADJUSTMENT ngừng sử dụng v2. Proof 76 bảng chỉ tăng một Lý do, hai claim, bốn audit; không thêm file hay thay đổi dòng nghiệp vụ cũ khác.
+- [x] Backend 10/317, Pint 7/PHPStan 6 mức 7; helper 9/63, SFC 14/166 và full check/build đạt. Browser đo 49/49 vùng trong sai số 0,001 CSS px; kiểm tra desktop rộng và tương tác được ghi riêng trong bằng chứng.
+- [ ] UI-STITCH22B: bản Tối, whole-frame/pixel-diff và chứng nhận production còn mở. Reload toàn tài liệu khi UNKNOWN vẫn còn mở; kiểm tra state SFC không thay thế bằng chứng browser. Master ST-021 vẫn [ ], tổng 0/89. [Bằng chứng](docs/evidence/ST-021-light-20261207.md) / [checks](docs/evidence/ST-021-light-checks-20261207.json). Tiếp ST-022 Sáng — AUTH01 Đăng nhập CRM.
 
 Các mốc chức năng đã có bằng chứng từ trước vẫn được giữ, nhưng không tự chuyển thành tick nghiệm thu giao diện 100%:
 
