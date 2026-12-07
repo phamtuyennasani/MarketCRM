@@ -111,6 +111,9 @@ final class RequestResultLookup
      */
     public function handleOffice(User $actor, array $filters): array
     {
+        if (($filters['operation'] ?? null) === OfficeDirectReceiptResultLookup::OPERATION) {
+            return app(OfficeDirectReceiptResultLookup::class)->read($actor, $filters);
+        }
         if (($filters['operation'] ?? null) === OfficePeriodCreateResultLookup::OPERATION) {
             return app(OfficePeriodCreateResultLookup::class)->read($actor, $filters);
         }

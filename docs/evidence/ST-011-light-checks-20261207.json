@@ -1,0 +1,991 @@
+{
+  "status": "PASS_WITH_OPEN_DESIGN_GATES",
+  "recorded_at": "2026-12-07T02:33:29.200472+00:00",
+  "base_commit": "83e759f31b61bebfcecddeff5592262bb048a217",
+  "scope": "ST-011 light direct receipt only; desktop full available width. CRM mobile deferred by user. Planned receive is ST-049/ST-050.",
+  "source": {
+    "source": "https://stitch.google.com/projects/12100456644064816762",
+    "title": "CRM Admin · Nhập kho trực tiếp",
+    "light_node": "node_7482627216950418255",
+    "dark_node": "node_9485850610625411029",
+    "mcp_screen_name": "projects/12100456644064816762/screens/node_7482627216950418255",
+    "mcp_file_name": "projects/12100456644064816762/files/node_7482627216950418255",
+    "mcp_html_sha256": "9552c85c50c242dfc1bed3eb28ef9c1bcbe82992f16a3edaac527a78cb2fe075",
+    "mcp_screenshot_available": false
+  },
+  "mcp_inventory": {
+    "project_screens": 242,
+    "crm_qa_pairs_in_master": 89,
+    "light_titles_matched": 89,
+    "source_mutated": false,
+    "note": "Project screens include other work; 242 is not the CRM screen count."
+  },
+  "geometry": {
+    "viewport": [
+      1280,
+      1024
+    ],
+    "dpr": 1.5,
+    "fonts_loaded": true,
+    "font_checks": [
+      true,
+      true,
+      true
+    ],
+    "regions": 72,
+    "exact_region_count": 69,
+    "max_absolute_css_px_delta": 0.45831298828125,
+    "per_region_max_delta": {
+      "add": 0,
+      "badge": 0,
+      "card": 0,
+      "condition_th": 0,
+      "confirm": 0,
+      "cost_th": 0,
+      "date": 0,
+      "date_field": 0,
+      "date_help": 0,
+      "date_label": 0,
+      "delivery": 0,
+      "delivery_error": 0,
+      "delivery_field": 0,
+      "delivery_label": 0,
+      "description": 0,
+      "duplicate": 0,
+      "duplicate_content": 0,
+      "duplicate_icon": 0,
+      "duplicate_link": 0,
+      "duplicate_text": 0,
+      "fields": 0,
+      "footer": 0,
+      "footer_help": 0.45831298828125,
+      "footer_text": 0.45831298828125,
+      "footer_title": 0.45831298828125,
+      "h1": 0,
+      "heading": 0,
+      "heading_text": 0,
+      "lines": 0,
+      "lines_header": 0,
+      "lines_help": 0,
+      "lines_title": 0,
+      "main": 0,
+      "notes": 0,
+      "notes_field": 0,
+      "notes_label": 0,
+      "product_th": 0,
+      "qty_th": 0,
+      "row1": 0,
+      "row1_condition": 0,
+      "row1_condition_td": 0,
+      "row1_cost": 0,
+      "row1_cost_td": 0,
+      "row1_image": 0,
+      "row1_product": 0,
+      "row1_product_td": 0,
+      "row1_qty": 0,
+      "row1_qty_td": 0,
+      "row1_sale": 0,
+      "row1_sale_td": 0,
+      "row2": 0,
+      "row2_condition": 0,
+      "row2_condition_td": 0,
+      "row2_cost": 0,
+      "row2_cost_td": 0,
+      "row2_image": 0,
+      "row2_product": 0,
+      "row2_product_td": 0,
+      "row2_qty": 0,
+      "row2_qty_td": 0,
+      "row2_sale": 0,
+      "row2_sale_td": 0,
+      "sale_th": 0,
+      "site": 0,
+      "site_field": 0,
+      "site_label": 0,
+      "supplier": 0,
+      "supplier_field": 0,
+      "supplier_label": 0,
+      "table": 0,
+      "table_wrap": 0,
+      "thead": 0
+    },
+    "remaining_delta": "Three footer text widths only; x/y/height unchanged.",
+    "five_column_widths": [
+      237.1666717529297,
+      171.5625,
+      128.89584350585938,
+      211.9375,
+      191.77084350585935
+    ],
+    "five_columns_exact": true,
+    "method": "Native option/delivery GET presentation values selected to reproduce approved blocked-duplicate state. Direct POST blocked during design comparison. Original unchanged MCP HTML rendered at localhost reference.",
+    "pixel_diff_full_frame": false,
+    "light_dark_pair_certified": false,
+    "supplemental_desktop_rule": "Final CSS desktop rules start at min-width1281px; removing that one block reproduces the former13cd276d CSS exactly. The1280 source comparison remains the recorded baseline; browser also rechecked product120/qty112 at1280 with rule inactive."
+  },
+  "desktop_full_width": [
+    {
+      "viewport": 1440,
+      "document_client": 1440,
+      "document_scroll": 1440,
+      "sidebar_width": 256,
+      "main_x": 256,
+      "main_width": 1184,
+      "card_x": 280,
+      "card_width": 1136,
+      "fields_width": 1102.666748,
+      "table_width": 1101.333374
+    },
+    {
+      "viewport": 1920,
+      "document_client": 1920,
+      "document_scroll": 1920,
+      "sidebar_width": 256,
+      "main_x": 256,
+      "main_width": 1664,
+      "card_x": 280,
+      "card_width": 1616,
+      "fields_width": 1582.666748,
+      "table_width": 1581.333374
+    },
+    {
+      "viewport": 2560,
+      "document_client": 2560,
+      "document_scroll": 2560,
+      "sidebar_width": 256,
+      "main_x": 256,
+      "main_width": 2304,
+      "card_x": 280,
+      "card_width": 2256,
+      "fields_width": 2222.666748,
+      "table_width": 2221.333496
+    }
+  ],
+  "mobile": {
+    "requested": false,
+    "implemented_this_milestone": false,
+    "qa_performed_this_milestone": false,
+    "basis": "User: CRM ko cần làm mobile ở thời điểm này."
+  },
+  "backend": {
+    "tests": 9,
+    "assertions": 288,
+    "focused": {
+      "distinct_passed": 8,
+      "passed_assertions": 273
+    },
+    "native_admin_action_regression": {
+      "distinct_passed": 1,
+      "passed_assertions": 15
+    },
+    "initial_attempt_passed": true,
+    "failed_or_error_cases": 0,
+    "retries": 0,
+    "actual_test_databases": {
+      "mysql": "marketcrm_test",
+      "mysql_report": "marketcrm_test"
+    },
+    "source_database_accessed": false,
+    "junit_sha256": "5f78571b2e6ea18f41f20384e884138be968d6201a833ff84fac7f4262655a4a",
+    "stdout_sha256": "43d8d9f6677023a26fa9d182ab344df1a7e714666b308f3a381bc09fd4e20347",
+    "pint_files": 7,
+    "pint": "PASS",
+    "phpstan_level": 7,
+    "phpstan_app_files": 6,
+    "phpstan_errors": 0,
+    "pat_writer_added": false,
+    "pat_direct_recovery_supported": false
+  },
+  "frontend": {
+    "pure_helper_groups": 7,
+    "helper_semantics_vue_sfc_template_css_syntax": "PASS",
+    "typecheck": "PASS after root integration paginator/name collision fixed",
+    "final_build": "PASS; final subsequent change CSS only, JS/TS unchanged since successful npm check",
+    "page_asset": "assets/DirectReceipt-C0694esp.js",
+    "page_css": [
+      "assets/DirectReceipt-CBCUFYWx.css"
+    ],
+    "build_manifest_sha256": "85e0ee1b1ad13673e8ae0abb97a0ed20e1b5cbc887f99711ba15af963d334863",
+    "user_vite_hot_preserved": true,
+    "independent_readonly_audit": "PASS all14 source hashes, clean route, JUnit/log/build manifests match"
+  },
+  "browser": {
+    "transport": "CUA browser against pinned isolated browser database",
+    "native_database": "marketcrm_browser_test",
+    "native_receipt_id": "01a24e47-ce99-73a1-a215-b7428c0947c9",
+    "native_receipt_code": "NH-20261207-65E9BB7E90CE",
+    "native_receipt_status": "POSTED",
+    "native_receipt_channel": "OFFICE",
+    "native_receipt_version": 1,
+    "total_qty": "200.000",
+    "sellable_qty": "120.000",
+    "hold_qty": "80.000",
+    "reference_date": "2026-12-05",
+    "actual_posted_at": "2026-12-07T02:14:18.517810Z",
+    "shift_id": null,
+    "business_period_id": null,
+    "first_cost": null,
+    "second_cost": "0.0000",
+    "first_suggested_sale_price": "15000.0000",
+    "second_suggested_sale_price": null,
+    "checks": [
+      "Native duplicate links actual existing receipt and disables confirmation; no POST.",
+      "Required supplier and duplicate-product errors focus invalid controls; no POST.",
+      "Enter opens fresh client-intent review without POST; heading focus, Tab loop, Escape focus return, inert main.",
+      "Fail before write: retained unknown journal; reload never auto-POSTs; explicit exact native GET404 unlocks retry.",
+      "Retry same key and byte-identical body: native HTTP200 observed, then response deliberately dropped.",
+      "Reload locked; explicit native GET200 strict18-field ACK recovers original receipt, no extra POST.",
+      "Result link opens actual ST010 receipt read-only, 200kg/twoFIFO lots/no close-short form.",
+      "Options500 disables write; retry restores native choices and main focus.",
+      "Delivery500 is unknown, never false absence; confirmation disabled and no false existing-receipt link.",
+      "Desktop reduced-motion animation and input transition zero seconds.",
+      "Minimal five-grant actor needs no catalog/cost read gate; cost disabled, sale enabled, no image disclosure; 1.234kg/sale0/nullcost review only, no POST; full actor restored.",
+      "Current final native create page verified; temporary network/media/viewport overrides cleared."
+    ],
+    "entry_navigation_limit": "Three deterministic entry navigations were invoked; final tool output truncated, so only the final native create-page destination is asserted here.",
+    "read_only_postcheck": {
+      "protected_tables": 66,
+      "all_old_rows_unchanged": true,
+      "cash_sales_notifications_unchanged": true,
+      "appended_rows": {
+        "stock_events": 1,
+        "stock_movements": 2,
+        "stock_balances": 2,
+        "goods_receipts": 1,
+        "goods_receipt_lines": 2,
+        "request_results": 1,
+        "audit_logs": 2,
+        "lots": 2,
+        "lot_cost_versions": 1,
+        "lot_sale_price_suggestions": 1,
+        "purchase_plans": 1,
+        "purchase_plan_lines": 2,
+        "lot_valuation_requests": 1
+      },
+      "before_sha256": "0b2a815a03b78013ea1ec3eb23505cd18e122e95cfb68c9140d7f448d1d8d476",
+      "initial_after_sha256": "8a11575347b72c32bef951acc79ff9d7638b5dbe7204e970272b300804cdceaf",
+      "final_after_sha256": "b829aa119d08500e11d761d415f5cf04df5a82572329f8c4b4a67dc6f2adf33d",
+      "tables": {
+        "customers": {
+          "before_count": 3,
+          "after_count": 3,
+          "before_sha256": "ac922a03e6ec0bf4ce84a79653d48e562ac016a95caf2c95210030eae2d4679f",
+          "after_sha256": "ac922a03e6ec0bf4ce84a79653d48e562ac016a95caf2c95210030eae2d4679f"
+        },
+        "customer_site_accounts": {
+          "before_count": 1,
+          "after_count": 1,
+          "before_sha256": "badcdabf2be0d0e4239fcb914b565878130906453d924f9a47d71a3857929aa8",
+          "after_sha256": "badcdabf2be0d0e4239fcb914b565878130906453d924f9a47d71a3857929aa8"
+        },
+        "receivable_entries": {
+          "before_count": 5,
+          "after_count": 5,
+          "before_sha256": "e3b2264d671ab6a0334917e236bcf0f658a2271613f0782ece4853204fdf4fbf",
+          "after_sha256": "e3b2264d671ab6a0334917e236bcf0f658a2271613f0782ece4853204fdf4fbf"
+        },
+        "opening_receivables": {
+          "before_count": 1,
+          "after_count": 1,
+          "before_sha256": "a53b80fc42063e98d24e808730def4f760695866fd7c8e3de65e886b402ebc70",
+          "after_sha256": "a53b80fc42063e98d24e808730def4f760695866fd7c8e3de65e886b402ebc70"
+        },
+        "receivable_adjustments": {
+          "before_count": 0,
+          "after_count": 0,
+          "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "payment_receipts": {
+          "before_count": 5,
+          "after_count": 5,
+          "before_sha256": "3357f6b070dada14f5e48cf3c0d4e06805545277ada5c530d6137b7aeba7f172",
+          "after_sha256": "3357f6b070dada14f5e48cf3c0d4e06805545277ada5c530d6137b7aeba7f172"
+        },
+        "sale_settlement_snapshots": {
+          "before_count": 5,
+          "after_count": 5,
+          "before_sha256": "221134a738178d0ad63255f35dc30e0284e85e0abbf55f569620ebe786a582b8",
+          "after_sha256": "221134a738178d0ad63255f35dc30e0284e85e0abbf55f569620ebe786a582b8"
+        },
+        "settlement_corrections": {
+          "before_count": 0,
+          "after_count": 0,
+          "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "return_financial_resolutions": {
+          "before_count": 2,
+          "after_count": 2,
+          "before_sha256": "17874bb43ceeb9507a0ed4a86e0b38022012b8fa0a5db34e125bda7f75eddb8e",
+          "after_sha256": "17874bb43ceeb9507a0ed4a86e0b38022012b8fa0a5db34e125bda7f75eddb8e"
+        },
+        "refund_obligations": {
+          "before_count": 1,
+          "after_count": 1,
+          "before_sha256": "253ade7516011fba956d3f1989138e13b02fb4f4fcce07c70d34242d31160d41",
+          "after_sha256": "253ade7516011fba956d3f1989138e13b02fb4f4fcce07c70d34242d31160d41"
+        },
+        "receivable_cutover_batches": {
+          "before_count": 2,
+          "after_count": 2,
+          "before_sha256": "2eb37bc65c7b73a0a356b62c97dc584fab97af7fac5f6c583227e2a9d722eed9",
+          "after_sha256": "2eb37bc65c7b73a0a356b62c97dc584fab97af7fac5f6c583227e2a9d722eed9"
+        },
+        "customer_financial_provenance": {
+          "before_count": 0,
+          "after_count": 0,
+          "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "stock_events": {
+          "before_count": 24,
+          "after_count": 25,
+          "before_sha256": "68b559d94d256bbc8f1496c482fdeb6a334274c26ecf1988340a37d3bea382c0",
+          "after_sha256": "3173be2c1168b0d90066dd3c37e93b8dd6e60382333739e1e60e7dc635a81112"
+        },
+        "stock_movements": {
+          "before_count": 61,
+          "after_count": 63,
+          "before_sha256": "06f00a093c164f454d97eff090164c6fa7ba159e3b02ac62c58e229884c7e95c",
+          "after_sha256": "01dfa08e1c24699e94d2707d7f6cb98412c734326054942d0cd6b4947a835cfa"
+        },
+        "stock_balances": {
+          "before_count": 40,
+          "after_count": 42,
+          "before_sha256": "a85872d0f57ce9106debe07d52ce064518a81cf7b19c0b7d583310ca801041e8",
+          "after_sha256": "f8ad4d9a9368710d7a3aadc1db8ba590a479c23e552dac6fea6a13a14e345a85"
+        },
+        "sales": {
+          "before_count": 5,
+          "after_count": 5,
+          "before_sha256": "fdd46ad01cf32f56a3d565cf229d290aff8acacf1c157239ef11e9b23c86990b",
+          "after_sha256": "fdd46ad01cf32f56a3d565cf229d290aff8acacf1c157239ef11e9b23c86990b"
+        },
+        "sale_items": {
+          "before_count": 11,
+          "after_count": 11,
+          "before_sha256": "06b94e940b294a687b094b11badb2b13855bd4509db7f22b9921b2a49c555efb",
+          "after_sha256": "06b94e940b294a687b094b11badb2b13855bd4509db7f22b9921b2a49c555efb"
+        },
+        "sale_returns": {
+          "before_count": 2,
+          "after_count": 2,
+          "before_sha256": "8a70ebf1b67ec4716873eae861a3097ee77fb574b5e9cd5056d68658d4f45f00",
+          "after_sha256": "8a70ebf1b67ec4716873eae861a3097ee77fb574b5e9cd5056d68658d4f45f00"
+        },
+        "stock_counts": {
+          "before_count": 5,
+          "after_count": 5,
+          "before_sha256": "cc1bdd0eabf6fa813c258995c69453ebde30a89b452ec76efd9af71df0a80e26",
+          "after_sha256": "cc1bdd0eabf6fa813c258995c69453ebde30a89b452ec76efd9af71df0a80e26"
+        },
+        "stock_count_lines": {
+          "before_count": 40,
+          "after_count": 40,
+          "before_sha256": "a7f921bcf851ae385849dea62d912e1f4da6bd71b54d95a574cf2857af752d4d",
+          "after_sha256": "a7f921bcf851ae385849dea62d912e1f4da6bd71b54d95a574cf2857af752d4d"
+        },
+        "shifts": {
+          "before_count": 11,
+          "after_count": 11,
+          "before_sha256": "1d74bee5f719081b6dbbc549ab5768236a60471669eab094dbe813415526a2fd",
+          "after_sha256": "1d74bee5f719081b6dbbc549ab5768236a60471669eab094dbe813415526a2fd"
+        },
+        "shift_close_snapshots": {
+          "before_count": 3,
+          "after_count": 3,
+          "before_sha256": "5d12a094a0b20cd1d15aa990eaee7ed19b6b8f5592b503d2256cabb6e7220129",
+          "after_sha256": "5d12a094a0b20cd1d15aa990eaee7ed19b6b8f5592b503d2256cabb6e7220129"
+        },
+        "cash_events": {
+          "before_count": 8,
+          "after_count": 8,
+          "before_sha256": "e776161092cb37dbd22a89364310a3852c0e7a1f03a25d22565c5d84c867a16d",
+          "after_sha256": "e776161092cb37dbd22a89364310a3852c0e7a1f03a25d22565c5d84c867a16d"
+        },
+        "goods_receipts": {
+          "before_count": 5,
+          "after_count": 6,
+          "before_sha256": "cdbe9af6b2d98b3781bdaf37af215322b186dbf351eaf955c80001c419199b33",
+          "after_sha256": "0e73f0c9fc60e0938f020a4b54c21214c25209034126c92abc3881fe59af9773"
+        },
+        "goods_receipt_lines": {
+          "before_count": 5,
+          "after_count": 7,
+          "before_sha256": "4814cbd9e45fa2c0294bc7fc0153c207703f85c214c5e169c1f0bcd18b80a164",
+          "after_sha256": "a6e24eb4bfbf73afbbe4a615e9c54955d2cdd64a82fa239ff2a84391391a58cd"
+        },
+        "request_results": {
+          "before_count": 122,
+          "after_count": 123,
+          "before_sha256": "d2d829244cc48ce7a81cafa064e422236b81b2ad96c7ba0a1bcfac60fdf902b1",
+          "after_sha256": "98f1456a71204c5447bf3018fe1abb86369f70ec776dca6fa09816b3fdf57c2a"
+        },
+        "audit_logs": {
+          "before_count": 248,
+          "after_count": 250,
+          "before_sha256": "721ee9591fd7f28e9c4c01d17e15a8e6fa639d32a638d827719a80a93a34f679",
+          "after_sha256": "1f7885a5bd42b391bff157111a32f5c43e3b93b40d5e59b950575989f2e68750"
+        },
+        "business_periods": {
+          "before_count": 7,
+          "after_count": 7,
+          "before_sha256": "ab08ee2f756cc8dbf4d96424074cd85c05f0fd53d389b02683f9be04de12e0f1",
+          "after_sha256": "ab08ee2f756cc8dbf4d96424074cd85c05f0fd53d389b02683f9be04de12e0f1"
+        },
+        "business_period_sites": {
+          "before_count": 68,
+          "after_count": 68,
+          "before_sha256": "3f9f79a83995a2d32c3391e5cf2f9bf664a3480ec30f8c8b00f38ec6d1f34eb6",
+          "after_sha256": "3f9f79a83995a2d32c3391e5cf2f9bf664a3480ec30f8c8b00f38ec6d1f34eb6"
+        },
+        "cash_counts": {
+          "before_count": 1,
+          "after_count": 1,
+          "before_sha256": "7e9138aa604862152eb80b6637d25e63276426bb067e39d211f78c21d95a11f9",
+          "after_sha256": "7e9138aa604862152eb80b6637d25e63276426bb067e39d211f78c21d95a11f9"
+        },
+        "cash_fund_movements": {
+          "before_count": 1,
+          "after_count": 1,
+          "before_sha256": "16c4a6c6991f4f5cb4bf7e6af37d1af01c43796c8660b8b075d077b716e5bb8b",
+          "after_sha256": "16c4a6c6991f4f5cb4bf7e6af37d1af01c43796c8660b8b075d077b716e5bb8b"
+        },
+        "cash_sessions": {
+          "before_count": 2,
+          "after_count": 2,
+          "before_sha256": "36e313f8897697578eb650ca7e1f47f27c1342e9ce025c677636c09851a62c7e",
+          "after_sha256": "36e313f8897697578eb650ca7e1f47f27c1342e9ce025c677636c09851a62c7e"
+        },
+        "refund_payouts": {
+          "before_count": 0,
+          "after_count": 0,
+          "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "refund_payout_intents": {
+          "before_count": 0,
+          "after_count": 0,
+          "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "sale_return_lines": {
+          "before_count": 5,
+          "after_count": 5,
+          "before_sha256": "6f45f9100c7be7b1485d39bb012ebb1d0136adf0a9351936d213d4a108f39ea6",
+          "after_sha256": "6f45f9100c7be7b1485d39bb012ebb1d0136adf0a9351936d213d4a108f39ea6"
+        },
+        "receipt_components": {
+          "before_count": 5,
+          "after_count": 5,
+          "before_sha256": "8035baadff56cb11edd092c660bc8bad32a0fdb4f40b1e787556068f6e0ebd75",
+          "after_sha256": "8035baadff56cb11edd092c660bc8bad32a0fdb4f40b1e787556068f6e0ebd75"
+        },
+        "products": {
+          "before_count": 9,
+          "after_count": 9,
+          "before_sha256": "9f66384ab9a30b707b3a98526ac272114ce1d5b894e04995c4c5533b4cee660f",
+          "after_sha256": "9f66384ab9a30b707b3a98526ac272114ce1d5b894e04995c4c5533b4cee660f"
+        },
+        "sites": {
+          "before_count": 11,
+          "after_count": 11,
+          "before_sha256": "91b60c6e23a2ddafa13675e0edc298f95a8da46bc744ccac523b76b33857bf41",
+          "after_sha256": "91b60c6e23a2ddafa13675e0edc298f95a8da46bc744ccac523b76b33857bf41"
+        },
+        "stock_locations": {
+          "before_count": 9,
+          "after_count": 9,
+          "before_sha256": "0086198d7d9fc58f7bfb56f3af2ba1f7f49448d557bd3beb2269797e263aeded",
+          "after_sha256": "0086198d7d9fc58f7bfb56f3af2ba1f7f49448d557bd3beb2269797e263aeded"
+        },
+        "lots": {
+          "before_count": 31,
+          "after_count": 33,
+          "before_sha256": "e30921271629eefb63d4efa1b2c5366c13646b456586328f991db2611aa611f2",
+          "after_sha256": "cd857016285fc9f79a02fdb5f98186eee85cb04aad4d2f4e6f7f731a42a2123a"
+        },
+        "opening_balances": {
+          "before_count": 8,
+          "after_count": 8,
+          "before_sha256": "a1a7c3d1d768d5d6f030d5833cf96e163771854e894782feabc7bee847d8d2ce",
+          "after_sha256": "a1a7c3d1d768d5d6f030d5833cf96e163771854e894782feabc7bee847d8d2ce"
+        },
+        "opening_balance_lines": {
+          "before_count": 32,
+          "after_count": 32,
+          "before_sha256": "39e56665c128b924b4b920f96dd8290d2d0aa8761654d37251c2f0d22a679af1",
+          "after_sha256": "39e56665c128b924b4b920f96dd8290d2d0aa8761654d37251c2f0d22a679af1"
+        },
+        "admin_stock_adjustments": {
+          "before_count": 0,
+          "after_count": 0,
+          "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "admin_stock_adjustment_lines": {
+          "before_count": 0,
+          "after_count": 0,
+          "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "stock_condition_changes": {
+          "before_count": 0,
+          "after_count": 0,
+          "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "stock_condition_change_lines": {
+          "before_count": 0,
+          "after_count": 0,
+          "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "waste_documents": {
+          "before_count": 0,
+          "after_count": 0,
+          "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "waste_document_lines": {
+          "before_count": 0,
+          "after_count": 0,
+          "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "lot_cost_versions": {
+          "before_count": 13,
+          "after_count": 14,
+          "before_sha256": "094d90f8c2eba0ffc2b8f582a3320473a367e34676d5191290829b8f9ae13b32",
+          "after_sha256": "a352199a7211ce34a735c3b539d2c70acd20d114b37723b02437a399a341a12a"
+        },
+        "lot_sale_price_suggestions": {
+          "before_count": 3,
+          "after_count": 4,
+          "before_sha256": "eb2c9447aac0fab8422526d251deb154d0423eae9e37f47705b637fcd627bd87",
+          "after_sha256": "507c95d81cc302e9f747c4fd65fd88dbd5f1838613833df9ff1f52e33b0d509e"
+        },
+        "suppliers": {
+          "before_count": 2,
+          "after_count": 2,
+          "before_sha256": "13251d793be069d6eaf5667ba8837ca379c0a19328e2798198efac251cc84601",
+          "after_sha256": "13251d793be069d6eaf5667ba8837ca379c0a19328e2798198efac251cc84601"
+        },
+        "purchase_plans": {
+          "before_count": 10,
+          "after_count": 11,
+          "before_sha256": "9cd577f8ba2544856c0e1d5e3bb7c7d1df06d18920b6e07fafc833f050b80464",
+          "after_sha256": "045540bdd2299041cb921e9ee226a7b38ab310ba717a917c4ba1e6935a570c0e"
+        },
+        "purchase_plan_lines": {
+          "before_count": 11,
+          "after_count": 13,
+          "before_sha256": "9b860730ef2e9a850eedcc02095c67a5f84cf56c9f20cf6695185fbd4bf84827",
+          "after_sha256": "e537c1f1ed57988f73c20f8fe83efa422ea71451dc27b226a0642736bd5a8a6a"
+        },
+        "attachments": {
+          "before_count": 4,
+          "after_count": 4,
+          "before_sha256": "a4e6e54c38e7ad8586b9f579e884191d2ff90a7cf108c812856969f1a30a7cef",
+          "after_sha256": "a4e6e54c38e7ad8586b9f579e884191d2ff90a7cf108c812856969f1a30a7cef"
+        },
+        "site_payment_settings": {
+          "before_count": 2,
+          "after_count": 2,
+          "before_sha256": "1cbad706c1d1cf6e9671b994d733dcea9e405074c880bd534a173277901520ec",
+          "after_sha256": "1cbad706c1d1cf6e9671b994d733dcea9e405074c880bd534a173277901520ec"
+        },
+        "cash_sources": {
+          "before_count": 2,
+          "after_count": 2,
+          "before_sha256": "2d3da3647c7172fd8eb9853a3af885f84803b0222db5de33381ca6d133f42b10",
+          "after_sha256": "2d3da3647c7172fd8eb9853a3af885f84803b0222db5de33381ca6d133f42b10"
+        },
+        "cash_source_uses": {
+          "before_count": 2,
+          "after_count": 2,
+          "before_sha256": "0fb5c5108cb8ec7beeaab879003a489ac28674e416d3523adf1e49290b4bcf5d",
+          "after_sha256": "0fb5c5108cb8ec7beeaab879003a489ac28674e416d3523adf1e49290b4bcf5d"
+        },
+        "sale_groups": {
+          "before_count": 11,
+          "after_count": 11,
+          "before_sha256": "406e15056f584bab5adc7eb5c0ca401240da70f0fd383d93e7cea88e5c7fbdec",
+          "after_sha256": "406e15056f584bab5adc7eb5c0ca401240da70f0fd383d93e7cea88e5c7fbdec"
+        },
+        "notification_events": {
+          "before_count": 31,
+          "after_count": 31,
+          "before_sha256": "09be9c1ec0db3acb68201e341b76a7e94534c41d0300c5bbecb1c2689d789556",
+          "after_sha256": "09be9c1ec0db3acb68201e341b76a7e94534c41d0300c5bbecb1c2689d789556"
+        },
+        "notification_inbox": {
+          "before_count": 0,
+          "after_count": 0,
+          "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "notification_deliveries": {
+          "before_count": 0,
+          "after_count": 0,
+          "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "notification_cursors": {
+          "before_count": 0,
+          "after_count": 0,
+          "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "notification_preferences": {
+          "before_count": 0,
+          "after_count": 0,
+          "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "lot_valuation_requests": {
+          "before_count": 13,
+          "after_count": 14,
+          "before_sha256": "647a459d7b339be0cc42f6507ee8442e125d0458412e77bd6a4d0fc684a7b283",
+          "after_sha256": "82d941fb2a2528bc914d1afcbd6c8b8774b4820f544b440954daf0c7e7c2b5bd"
+        },
+        "lot_valuation_runs": {
+          "before_count": 12,
+          "after_count": 12,
+          "before_sha256": "f92f642123e25493bb9f9e859680477d4c1a2feebe958ba429d91c8c464ff050",
+          "after_sha256": "f92f642123e25493bb9f9e859680477d4c1a2feebe958ba429d91c8c464ff050"
+        },
+        "lot_valuation_rows": {
+          "before_count": 12,
+          "after_count": 12,
+          "before_sha256": "080f153739967bd905e1658577bdb460db02387f782c0d304e8d1c3ede7c56a3",
+          "after_sha256": "080f153739967bd905e1658577bdb460db02387f782c0d304e8d1c3ede7c56a3"
+        }
+      },
+      "valuation": "One KNOWN0 durable request PENDING; no appended runs/rows. Valuation completion not claimed."
+    }
+  },
+  "source_hashes": {
+    "backend/app/Http/Controllers/Web/DirectReceiptCreateController.php": {
+      "raw_sha256": "2f93f957690d62f100a1d853dbc889f0888d90b0ec3f1e8bb5d40cc714d3f35f",
+      "canonical_lf_sha256": "2f93f957690d62f100a1d853dbc889f0888d90b0ec3f1e8bb5d40cc714d3f35f"
+    },
+    "backend/app/Support/Crm/DirectReceiptCreateAccess.php": {
+      "raw_sha256": "a14d3884e5ae2eae95f3f5d1e305ff9263994300a54daed1d2d894f851d6c584",
+      "canonical_lf_sha256": "a14d3884e5ae2eae95f3f5d1e305ff9263994300a54daed1d2d894f851d6c584"
+    },
+    "backend/app/Support/Crm/DirectReceiptCreateReadModel.php": {
+      "raw_sha256": "f1695825dc6526ebd4e6c2353dd10c694469740f48de0afcff8f8e54f837a8ad",
+      "canonical_lf_sha256": "f1695825dc6526ebd4e6c2353dd10c694469740f48de0afcff8f8e54f837a8ad"
+    },
+    "backend/app/Support/Commands/OfficeDirectReceiptResultLookup.php": {
+      "raw_sha256": "e202ffe3acab22ace3cd85e516efe884e3c73e435f42fe5f94b83d057213eaf8",
+      "canonical_lf_sha256": "e202ffe3acab22ace3cd85e516efe884e3c73e435f42fe5f94b83d057213eaf8"
+    },
+    "backend/app/Http/Middleware/HandleInertiaRequests.php": {
+      "raw_sha256": "3faf2a6514f9b2a1a4cea6ebd5a64597cbd504ca3bdddb51a6fe6dbb5ff6f8be",
+      "canonical_lf_sha256": "3faf2a6514f9b2a1a4cea6ebd5a64597cbd504ca3bdddb51a6fe6dbb5ff6f8be"
+    },
+    "backend/app/Support/Commands/RequestResultLookup.php": {
+      "raw_sha256": "3632bbe6c9dbedcdece82bfde99e286651732f32ceff5e55d6bf84799fb841ba",
+      "canonical_lf_sha256": "3632bbe6c9dbedcdece82bfde99e286651732f32ceff5e55d6bf84799fb841ba"
+    },
+    "backend/tests/Feature/Core/Office/DirectReceiptCreatePageTest.php": {
+      "raw_sha256": "225a122d8c66be264e7f93cfdd49443c268e15a1c8ab6250f223f4d79281586d",
+      "canonical_lf_sha256": "225a122d8c66be264e7f93cfdd49443c268e15a1c8ab6250f223f4d79281586d"
+    },
+    "backend/resources/js/Pages/Crm/DirectReceipt.vue": {
+      "raw_sha256": "05090378b41e95be63a8a9bb7dce1232abe0bbd594237055466d48094020326a",
+      "canonical_lf_sha256": "2e4e60cc9318bd0f57fd76195ee713486daa0a6295dade4828fb7c5d119a8ee3"
+    },
+    "backend/resources/js/crm/direct-receipt.ts": {
+      "raw_sha256": "98b61cb110498e8fcdc8a36df7bee2eede3424fd99e917f5bb0d65cad7a67126",
+      "canonical_lf_sha256": "98b61cb110498e8fcdc8a36df7bee2eede3424fd99e917f5bb0d65cad7a67126"
+    },
+    "backend/resources/css/stitch-direct-receipt.css": {
+      "raw_sha256": "0c8a6704e2bf1db0c64570839f73a07454c96d348b86a0b8ade08af20e1e295b",
+      "canonical_lf_sha256": "0c8a6704e2bf1db0c64570839f73a07454c96d348b86a0b8ade08af20e1e295b"
+    },
+    "backend/resources/js/Layouts/StitchLayout.vue": {
+      "raw_sha256": "c1d27f4d643632b9dd5104d3f3285aca70f4c56d4432066ca768abcc97f2c05c",
+      "canonical_lf_sha256": "c1d27f4d643632b9dd5104d3f3285aca70f4c56d4432066ca768abcc97f2c05c"
+    },
+    "backend/resources/js/Pages/Crm/Dashboard.vue": {
+      "raw_sha256": "65c19af7a93a180e30bcb153ea29f36c37b371847bf6c59213854a65413d2033",
+      "canonical_lf_sha256": "65c19af7a93a180e30bcb153ea29f36c37b371847bf6c59213854a65413d2033"
+    },
+    "backend/resources/js/Pages/Crm/PurchasePlans.vue": {
+      "raw_sha256": "4ca5888978eaf2d1fa68a923eeef1aab94bd3fa56e3953e54fd9d3c90e7b200f",
+      "canonical_lf_sha256": "4ca5888978eaf2d1fa68a923eeef1aab94bd3fa56e3953e54fd9d3c90e7b200f"
+    },
+    "backend/resources/js/Pages/Crm/PlanCreate.vue": {
+      "raw_sha256": "94de45042e15e6ffa33dba329bb3e5e3ae25ded50302ef583f6c81ae1cd19a9c",
+      "canonical_lf_sha256": "94de45042e15e6ffa33dba329bb3e5e3ae25ded50302ef583f6c81ae1cd19a9c"
+    }
+  },
+  "shared_scope": {
+    "backend/routes/web.php": {
+      "canonical_lf_sha256": "22f376680e0c00e30cd1d84cfe32597b4e535b47cfd94eb9f254623e72400a39",
+      "scoped_insertions": 4,
+      "unrelated_unstaged_insertions": 3
+    }
+  },
+  "source_database_accessed": false,
+  "source_database_changed": false,
+  "sql_backup_created": false,
+  "open_gates": [
+    "Dark frame and complete89-pair acceptance",
+    "Full-frame pixel comparison; three subpixel footer widths remain",
+    "Independent approved review-modal frame comparison",
+    "Production-scale20,000-source certification",
+    "Pending valuation execution",
+    "Planned receive ST-049/ST-050"
+  ],
+  "master_completed_pairs": 0,
+  "master_st011_checked": false,
+  "historical_mapping_correction": "Earlier ST010 annotations/toast called planned receive ST011. Historical proof remains unchanged; authoritative ST011 is direct receipt and planned receive ST049/ST050.",
+  "desktop_element_sizing": {
+    "status": "PASS",
+    "basis": "Latest user instruction: full-width elements must have reasonable sizes rather than copy every fixed frame width.",
+    "header_weights": [
+      1.2,
+      1.3,
+      0.9,
+      1
+    ],
+    "table_percentages": [
+      30,
+      18,
+      16,
+      18,
+      18
+    ],
+    "control_order": [
+      "product",
+      "qty",
+      "condition",
+      "cost",
+      "sale"
+    ],
+    "header_order": [
+      "supplier",
+      "site",
+      "date",
+      "delivery_ref"
+    ],
+    "numeric_caps_css_px": {
+      "qty": 200,
+      "condition": 184,
+      "cost": 256,
+      "sale": 256,
+      "date": 320,
+      "delivery_ref": 400
+    },
+    "measurements": [
+      {
+        "viewport": 1366,
+        "document_scroll": 1366,
+        "main_width": 1110,
+        "card_width": 1062,
+        "header_widths": [
+          270.71875,
+          293.29168701171875,
+          203.0416717529297,
+          225.6041717529297
+        ],
+        "column_widths": [
+          308.19793701171875,
+          184.9166717529297,
+          164.36459350585938,
+          184.9166717529297,
+          184.9375
+        ],
+        "control_widths": [
+          240.1979217529297,
+          160.9166717529297,
+          140.36459350585938,
+          160.9166717529297,
+          160.9375
+        ],
+        "table_client": 1027,
+        "table_scroll": 1027,
+        "confirm_width": 240.7916717529297,
+        "all_controls_inside_columns": true,
+        "duplicate_blocked": true
+      },
+      {
+        "viewport": 1440,
+        "document_scroll": 1440,
+        "main_width": 1184,
+        "card_width": 1136,
+        "header_widths": [
+          290.90625,
+          315.1458435058594,
+          218.1875,
+          242.4166717529297
+        ],
+        "column_widths": [
+          330.3958435058594,
+          198.23959350585935,
+          176.20834350585938,
+          198.23959350585935,
+          198.25
+        ],
+        "control_widths": [
+          262.3958435058594,
+          174.23959350585938,
+          152.20834350585938,
+          174.23959350585938,
+          174.25
+        ],
+        "table_client": 1101,
+        "table_scroll": 1101,
+        "confirm_width": 240.7916717529297,
+        "all_controls_inside_columns": true,
+        "duplicate_blocked": true
+      },
+      {
+        "viewport": 1600,
+        "document_scroll": 1600,
+        "main_width": 1344,
+        "card_width": 1296,
+        "header_widths": [
+          334.54168701171875,
+          362.4270935058594,
+          250.90625,
+          278.79168701171875
+        ],
+        "column_widths": [
+          378.3958435058594,
+          227.03125,
+          201.8125,
+          227.03125,
+          227.0625
+        ],
+        "control_widths": [
+          310.3958435058594,
+          200,
+          177.8125,
+          203.03125,
+          203.0625
+        ],
+        "table_client": 1261,
+        "table_scroll": 1261,
+        "confirm_width": 240.7916717529297,
+        "all_controls_inside_columns": true,
+        "duplicate_blocked": true
+      },
+      {
+        "viewport": 1920,
+        "document_scroll": 1920,
+        "main_width": 1664,
+        "card_width": 1616,
+        "header_widths": [
+          421.8125,
+          456.96875,
+          316.3645935058594,
+          351.51043701171875
+        ],
+        "column_widths": [
+          474.3958435058594,
+          284.63543701171875,
+          253.0104217529297,
+          284.63543701171875,
+          284.65625
+        ],
+        "control_widths": [
+          406.3958435058594,
+          200,
+          184,
+          256,
+          256
+        ],
+        "table_client": 1581,
+        "table_scroll": 1581,
+        "confirm_width": 240.7916717529297,
+        "all_controls_inside_columns": true,
+        "duplicate_blocked": true
+      },
+      {
+        "viewport": 2560,
+        "document_scroll": 2560,
+        "main_width": 2304,
+        "card_width": 2256,
+        "header_widths": [
+          596.3541870117188,
+          646.0625,
+          320,
+          400
+        ],
+        "column_widths": [
+          666.3958740234375,
+          399.8333435058594,
+          355.40625,
+          399.8333435058594,
+          399.8645935058594
+        ],
+        "control_widths": [
+          598.3958740234375,
+          200,
+          184,
+          256,
+          256
+        ],
+        "table_client": 2221,
+        "table_scroll": 2221,
+        "confirm_width": 240.7916717529297,
+        "all_controls_inside_columns": true,
+        "duplicate_blocked": true
+      }
+    ],
+    "screenshots_inspected": [
+      1440,
+      1920
+    ],
+    "before_at1920": {
+      "columns": [
+        398.4166870117187,
+        288.2083435058594,
+        216.53125,
+        356.03125,
+        322.1458435058594
+      ],
+      "controls": [
+        120,
+        112,
+        76,
+        144,
+        128
+      ]
+    },
+    "long_ascii_wrap": {
+      "status": "PASS",
+      "ascii_characters": 120,
+      "viewports": [
+        1366,
+        1920,
+        2560
+      ],
+      "method": "GET duplicate presentation response only fulfilled in CUA; no matching native duplicate fixture and no POST/business mutation.",
+      "footer_title_height": 80,
+      "footer_title_scroll_within_client": true,
+      "footer_text_before_confirm": true,
+      "warning_text_scroll_within_client": true,
+      "warning_text_before_link": true,
+      "document_scroll_equals_viewport": true,
+      "confirm_disabled": true
+    },
+    "final_native_asset_css": "assets/DirectReceipt-CBCUFYWx.css",
+    "cleanup": {
+      "fetch_patterns_cleared": true,
+      "viewport_cleared": true,
+      "native_page_reloaded": true,
+      "supplier_enabled": true,
+      "duplicate_banner_count": 0,
+      "delivery_ref_empty": true
+    },
+    "no_additional_post": true,
+    "mobile_qa": false
+  }
+}

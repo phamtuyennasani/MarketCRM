@@ -13,6 +13,7 @@ use App\Http\Controllers\Web\CashReviewController;
 use App\Http\Controllers\Web\PurchasingPageController;
 use App\Http\Controllers\Web\PurchasePlanCreateController;
 use App\Http\Controllers\Web\PlanDetailController;
+use App\Http\Controllers\Web\DirectReceiptCreateController;
 use App\Http\Controllers\Web\LotPricingFocusController;
 use App\Http\Controllers\Web\InventoryPageController;
 use App\Http\Controllers\Web\InventoryStockController;
@@ -45,6 +46,9 @@ Route::middleware(HandleInertiaRequests::class)->group(function (): void {
         Route::get('/crm/purchase-plans/create/options', [PurchasePlanCreateController::class, 'options'])->name('crm.purchase-plans.create.options');
         Route::get('/crm/purchase-plans/{plan}', [PlanDetailController::class, 'plan'])->whereUuid('plan')->name('crm.purchase-plans.show');
         Route::get('/crm/purchase-plans/{plan}/stitch-data', [PlanDetailController::class, 'planData'])->whereUuid('plan')->name('crm.purchase-plans.stitch-data');
+        Route::get('/crm/goods-receipts/create', [DirectReceiptCreateController::class, 'show'])->name('crm.goods-receipts.create');
+        Route::get('/crm/goods-receipts/create/options', [DirectReceiptCreateController::class, 'options'])->name('crm.goods-receipts.create.options');
+        Route::get('/crm/goods-receipts/create/delivery', [DirectReceiptCreateController::class, 'delivery'])->name('crm.goods-receipts.create.delivery');
         Route::get('/crm/goods-receipts/{receipt}', [PlanDetailController::class, 'receipt'])->whereUuid('receipt')->name('crm.goods-receipts.show');
         Route::get('/crm/goods-receipts/{receipt}/stitch-data', [PlanDetailController::class, 'receiptData'])->whereUuid('receipt')->name('crm.goods-receipts.stitch-data');
         Route::get('/crm/lot-costs', [LotPricingPageController::class, 'index'])->name('crm.lot-costs');

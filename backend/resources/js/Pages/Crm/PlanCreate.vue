@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Head, Link, router } from '@inertiajs/vue3';
+import { Head, Link, router, usePage } from '@inertiajs/vue3';
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import StitchLayout from '../../Layouts/StitchLayout.vue';
 import { ApiError, api, clearToast, message, notify, queryString } from '../../crm/api';
@@ -15,6 +15,8 @@ const draft = ref<PlanCreateDraft>(emptyDraft()), options = ref<PlanCreateOption
 const loading = ref(true), failure = ref(''), saving = ref(false), checking = ref(false), errors = ref<Record<string, string>>({});
 const storageWarning = ref(''), recoveryBlocked = ref(false), reviewMode = ref<'create' | 'send' | null>(null), reviewPayload = ref<Readonly<PlanCreatePayload> | null>(null), reviewContext = ref<Readonly<PlanCreateContext> | null>(null);
 const main = ref<HTMLElement>(), retryButton = ref<HTMLButtonElement>(), recoveryHeading = ref<HTMLElement>(), storageError = ref<HTMLElement>(), resultHeading = ref<HTMLElement>(), dialogPanel = ref<HTMLElement>(), dialogPending = ref<HTMLElement>();
+const page = usePage();
+const directReceiptHref = computed(() => page.props.directReceiptCreateUrl === '/crm/goods-receipts/create' ? '/crm/goods-receipts/create' : null);
 const owner = props.user.id, storageKey = 'crm:plan-create:v1:' + encodeURIComponent(owner);
 const identityMismatch = computed(() => props.user.id !== owner), identityNotice = ref<HTMLElement>();
 let mounted = false, storageWorks = true, optionsRequest: AbortController | undefined, optionsGeneration = 0, lookupRequest: AbortController | undefined, lookupGeneration = 0, reviewTrigger: HTMLElement | null = null;
@@ -138,7 +140,7 @@ async function lookup() {
 }
 function retryCommand() { if (!identityMismatch.value && pending.value?.state === 'unknown' && pending.value.lookup_checked) post(); }
 function newPlan() { if (identityMismatch.value || !workflow.value?.saved || pending.value || busy.value || recoveryBlocked.value) return; workflow.value = null; persist(); draft.value = emptyDraft(); errors.value = {}; reviewMode.value = null; loadOptions(); nextTick(() => main.value?.focus()); }
-function directReceipt() { notify('Màn Nhập kho trực tiếp đang được hoàn thiện theo thiết kế Stitch.', 'success'); }
+function directReceipt() { if (directReceiptHref.value && !busy.value && !pending.value && !recoveryBlocked.value && !identityMismatch.value) router.visit(directReceiptHref.value); }
 function reviewProduct(index: number) { return shownReviewContext.value?.products[index]?.label ?? 'Sản phẩm đã chọn'; }
 function reviewTotal() { const value = shownReviewPayload.value; return value ? decimal(planQuantityTotal(value.lines.map(line => ({ planned_qty: planNumberInput(line.planned_qty, 3) }))), 3) : '—'; }
 function reviewKey(event: KeyboardEvent) {
@@ -158,7 +160,7 @@ onUnmounted(() => { mounted = false; optionsRequest?.abort(); optionsGeneration+
     <StitchLayout class="st-plan-create" :user="user" :navigation-keys="navigationKeys ?? []" active-key="purchase-plans" :loading="loading" :failure="failure" :exporting="false" :export-disabled="true" :dialog-open="reviewMode !== null" main-id="st-plan-main">
         <template #topbar-action><Link href="/crm/purchase-plans" class="st-btn"><span class="st-icon" aria-hidden="true">arrow_back</span>Danh sách phiếu nhập</Link></template>
         <main id="st-plan-main" ref="main" class="st-main" tabindex="-1" :aria-busy="loading || saving" :inert="reviewMode !== null" data-plan-region="main">
-            <div class="st-page-heading" data-plan-region="heading"><div><h1 data-plan-region="h1">Lập kế hoạch nhập hàng mới</h1><p class="st-page-description" data-plan-region="description">Kế hoạch nháp chưa làm tăng tồn kho. Tồn kho chỉ tăng khi sạp kiểm nhận thực tế hoặc khi Admin xác nhận Nhập kho trực tiếp.</p></div><button type="button" class="st-btn st-plan-direct" data-plan-region="direct_receipt" @click="directReceipt"><span class="st-icon" aria-hidden="true">add_business</span>Chuyển sang Nhập kho trực tiếp</button></div>
+            <div class="st-page-heading" data-plan-region="heading"><div><h1 data-plan-region="h1">Lập kế hoạch nhập hàng mới</h1><p class="st-page-description" data-plan-region="description">Kế hoạch nháp chưa làm tăng tồn kho. Tồn kho chỉ tăng khi sạp kiểm nhận thực tế hoặc khi Admin xác nhận Nhập kho trực tiếp.</p></div><button type="button" class="st-btn st-plan-direct" data-plan-region="direct_receipt" :disabled="!directReceiptHref || busy || !!pending || recoveryBlocked || identityMismatch" @click="directReceipt"><span class="st-icon" aria-hidden="true">add_business</span>Chuyển sang Nhập kho trực tiếp</button></div>
             <p v-if="identityMismatch" ref="identityNotice" class="st-notice" role="alert" tabindex="-1">Tài khoản trên trang đã thay đổi. Tải lại trang để tiếp tục; yêu cầu cũ được giữ nguyên.</p><div v-if="failure && !identityMismatch" class="st-notice" role="alert">{{ failure }} <button ref="retryButton" type="button" class="st-inline-link" @click="retryOptions">Thử lại</button></div>
             <p v-if="storageWarning && !pending" ref="storageError" class="st-notice" role="alert" tabindex="-1">{{ storageWarning }}</p>
             <section v-if="pending && !reviewMode && !identityMismatch" class="st-plan-recovery" aria-labelledby="st-plan-recovery-title"><div><h2 id="st-plan-recovery-title" ref="recoveryHeading" tabindex="-1">{{ saving ? 'Đang xử lý yêu cầu…' : checking ? 'Đang tra cứu kết quả…' : 'Yêu cầu chưa rõ kết quả' }}</h2><p>{{ pending.operation === planSaveOperation ? 'Lưu kế hoạch nháp' : 'Phát hành chờ sạp nhận' }} · {{ workflow?.payload.code }} · {{ workflow?.context.site_label }}</p><p v-if="pending.failure" role="status">{{ pending.failure }}</p><p v-if="storageWarning" role="alert">{{ storageWarning }}</p></div><div v-if="pending.state === 'unknown'" class="st-plan-recovery-actions"><button type="button" class="st-btn" :disabled="busy" @click="lookup">Tra cứu kết quả</button><button type="button" class="st-btn st-btn--primary" :disabled="busy || !pending.lookup_checked" @click="retryCommand">Gửi lại cùng yêu cầu</button></div></section>

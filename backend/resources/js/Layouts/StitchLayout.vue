@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Link } from '@inertiajs/vue3';
+import { Link, usePage } from '@inertiajs/vue3';
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import { api, clearToast, notify, toast } from '../crm/api';
 import { object } from '../crm/types';
@@ -28,6 +28,8 @@ const props = defineProps<{
     dialogOpen?: boolean;
 }>();
 const emit = defineEmits<{ export: [] }>();
+const page = usePage();
+const directReceiptHref = computed(() => page.props.directReceiptCreateUrl === '/crm/goods-receipts/create' ? '/crm/goods-receipts/create' : null);
 function keepOverlayFocus(event: PointerEvent) { if (props.dialogOpen || isMobile.value && menuOpen.value) event.preventDefault(); }
 const menuOpen = ref(false), isMobile = ref(false), menuTrigger = ref<HTMLButtonElement>(), navigation = ref<HTMLElement>(), sidebar = ref<HTMLElement>();
 let mobileQuery: MediaQueryList | undefined;
@@ -77,7 +79,8 @@ const menu: { label: string; items: NavItem[] }[] = [
 const permitted = computed(() => new Set(['account', props.activeKey, ...props.navigationKeys]));
 const brandHref = computed(() => permitted.value.has('dashboard') ? '/crm/dashboard'
     : props.activeHref ?? menu.flatMap(group => group.items).find(item => item.key === props.activeKey)?.href ?? '/crm/' + props.activeKey);
-function destination(item: NavItem) { return item.key === props.activeKey && props.activeHref ? props.activeHref : item.href ?? '/crm/' + item.key; }
+function destination(item: NavItem) { return item.key === props.activeKey && props.activeHref ? props.activeHref : item.key === 'goods-receipts' ? directReceiptHref.value! : item.href ?? '/crm/' + item.key; }
+function isDelivered(item: NavItem) { return delivered.has(item.key) || item.key === 'goods-receipts' && directReceiptHref.value !== null; }
 const groups = computed(() => menu.map(group => ({ ...group, items: group.items.filter(item => permitted.value.has(item.key)) })).filter(group => group.items.length));
 // Other destinations remain explicit placeholders until their Stitch screen is delivered.
 const delivered = new Set(['dashboard', 'purchase-plans', 'lot-costs', 'business-periods', 'inventory', 'sites', 'users', 'roles', 'products', 'suppliers', 'customers', 'payment-receipts', 'reasons']);
@@ -107,7 +110,7 @@ watch([() => props.pendingCostCount, () => props.navigationKeys, () => props.act
 
 function planned(label: string) { notify(`Màn ${label} đang được hoàn thiện theo thiết kế Stitch.`, 'success'); }
 function navigate(item: NavItem) {
-    if (!delivered.has(item.key)) { if (isMobile.value) closeMenu(); planned(item.label); }
+    if (!isDelivered(item)) { if (isMobile.value) closeMenu(); planned(item.label); }
     else { cancelMenuFocus(); menuOpen.value = false; }
 }
 function cancelMenuFocus() { if (menuFocusFrame !== undefined) cancelAnimationFrame(menuFocusFrame); menuFocusFrame = undefined; }
@@ -150,12 +153,12 @@ onUnmounted(() => { mounted = false; cancelMenuFocus(); cancelPendingCostCount()
                     <details v-if="shellVariant === 'compact'" class="st-nav-disclosure" :open="group.items.some(item => item.key === activeKey)">
                         <summary class="st-nav-summary"><span class="st-nav-label">{{ group.label }}</span><span class="st-icon" aria-hidden="true">expand_more</span></summary>
                         <div class="st-nav-group"><template v-for="item in group.items" :key="item.key">
-                            <Link v-if="delivered.has(item.key)" :href="destination(item)" class="st-nav-link" :aria-current="item.key === activeKey ? 'page' : undefined" @click="navigate(item)"><span><span class="st-icon" aria-hidden="true">{{ item.icon }}</span><span class="st-nav-text">{{ item.label }}</span></span><span v-if="item.key === 'lot-costs' && pendingCostBadge" class="st-nav-badge">{{ pendingCostBadge }}</span></Link>
+                            <Link v-if="isDelivered(item)" :href="destination(item)" class="st-nav-link" :aria-current="item.key === activeKey ? 'page' : undefined" @click="navigate(item)"><span><span class="st-icon" aria-hidden="true">{{ item.icon }}</span><span class="st-nav-text">{{ item.label }}</span></span><span v-if="item.key === 'lot-costs' && pendingCostBadge" class="st-nav-badge">{{ pendingCostBadge }}</span></Link>
                             <button v-else type="button" class="st-nav-link" @click="navigate(item)"><span><span class="st-icon" aria-hidden="true">{{ item.icon }}</span><span class="st-nav-text">{{ item.label }}</span></span><span v-if="item.key === 'lot-costs' && pendingCostBadge" class="st-nav-badge">{{ pendingCostBadge }}</span></button>
                         </template></div>
                     </details>
                     <div v-else class="st-nav-group"><span class="st-nav-label">{{ group.label }}</span><template v-for="item in group.items" :key="item.key">
-                        <Link v-if="delivered.has(item.key)" :href="destination(item)" class="st-nav-link" :aria-current="item.key === activeKey ? 'page' : undefined" @click="navigate(item)"><span><span class="st-icon" aria-hidden="true">{{ item.icon }}</span><span class="st-nav-text">{{ item.label }}</span></span><span v-if="item.key === 'lot-costs' && pendingCostBadge" class="st-nav-badge">{{ pendingCostBadge }}</span></Link>
+                        <Link v-if="isDelivered(item)" :href="destination(item)" class="st-nav-link" :aria-current="item.key === activeKey ? 'page' : undefined" @click="navigate(item)"><span><span class="st-icon" aria-hidden="true">{{ item.icon }}</span><span class="st-nav-text">{{ item.label }}</span></span><span v-if="item.key === 'lot-costs' && pendingCostBadge" class="st-nav-badge">{{ pendingCostBadge }}</span></Link>
                         <button v-else type="button" class="st-nav-link" @click="navigate(item)"><span><span class="st-icon" aria-hidden="true">{{ item.icon }}</span><span class="st-nav-text">{{ item.label }}</span></span><span v-if="item.key === 'lot-costs' && pendingCostBadge" class="st-nav-badge">{{ pendingCostBadge }}</span></button>
                     </template></div>
                     </template>
