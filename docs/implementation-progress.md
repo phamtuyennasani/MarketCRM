@@ -1,5 +1,15 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Vòng UI mới ST-002 — source giao diện trước — 07/12/2026
+
+Theo yêu cầu tiếp tục màn sau Dashboard, dựng `ui/screens/PurchasePlans.vue` và fixture riêng, chưa gọi backend. Đọc trực tiếp Stitch MCP node `node_15445459965038870615` hiện 1440×1024, lưu [HTML nguồn](design/stitch-source/ST-002.html). Đây là revision thiết kế mới với shell sidebar240/header72/Inter, khác hồ sơ QA1280/sidebar256/font cũ; không dùng bằng chứng cũ nghiệm thu vòng mới.
+
+Giữ H1, mô tả, hai CTA, bốn KPI và bảng chung sáu cột/bốn dòng mỗi trang. Fixture14phiếu cho đúng 2nháp, 4chờ/530kg, 7xác nhận (5sạp +2trực tiếp), 1thiếu/4kg và bốn dòng mẫu đầu. Các KPI dùng toàn kết quả lọc, không riêng trang; tìm mã/lần giao/NCC có bỏ dấu, select Sạp/trạng thái có tìm kiếm, phân trang reset khi lọc, rỗng có xóa lọc. Số cân lưu gram nguyên, hiển thị3lẻ; Inter cả chữ và số theo KH. Cột giãn theo desktop và cuộn bảng cục bộ khi cần.
+
+App mới thực sự chuyển ST-001/ST-002, breadcrumb/active sidebar và hash/back/forward cập nhật. Nút tạo/sửa/phát hành/chi tiết/đóng thiếu trỏ thông báo màn đích ST-009/010/011 đang hoàn thiện; không giả giao dịch hoặc chứng nhận các workflow đó. Không thêm CSV ngoài frame mới.
+
+Typecheck/build và 25 test node đạt ở checkpoint (3ca ST-002 +22 Dashboard), kiểm KPI/fixture, tìm không dấu, lọc kết hợp và tổng trên toàn kết quả. Chuẩn bị HTML tham chiếu từ MCP ở server local để chụp đối chiếu; browser và cặp ảnh mới chưa xác nhận, giữ ST-002 vòng mới chưa nghiệm thu. Backend/API/database không truy cập/thay đổi, không backup SQL. Giữ các WIP khác nguyên trạng.
+
 ## Cấu phần thực thu theo từng sạp — 07/12/2026
 
 Theo KH, tách box Thực thu thành component CashComposition có **Tổng hợp / Theo sạp**. Tổng hợp giữ thanh tỷ trọng và hai khoản thu; Theo sạp hiển thị bảng thu bán/thu nợ/tổng thực thu/chi hoàn, sáu sạp fixture và tổng cộng. Cả hai dùng chung khoảng ngày ca inclusive và bộ lọc Sạp trên Dashboard. Tổng thực thu = thu bán + thu nợ, chi hoàn riêng, không trừ vào tổng; nhãn vẫn phân biệt tổng thu với số dư quỹ. Bỏ diễn giải hồ sơ hoàn tĩnh khỏi footer vì không còn đúng cho mọi khoảng/sạp.

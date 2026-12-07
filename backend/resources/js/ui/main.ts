@@ -13,6 +13,7 @@ import '../../css/crm-ui/foundation.css';
 import '../../css/crm-ui/stitch-utilities.css';
 import '../../css/crm-ui/shell.css';
 import '../../css/crm-ui/dashboard.css';
+import '../../css/crm-ui/purchase-plans.css';
 import '../../css/crm-ui/date-range.css';
 import App from './App.vue';
 
