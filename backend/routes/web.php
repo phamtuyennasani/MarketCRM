@@ -11,6 +11,7 @@ use App\Http\Controllers\Web\ProductCatalogController;
 use App\Http\Controllers\Web\CustomerDebtController;
 use App\Http\Controllers\Web\CashReviewController;
 use App\Http\Controllers\Web\PurchasingPageController;
+use App\Http\Controllers\Web\PurchasePlanCreateController;
 use App\Http\Controllers\Web\InventoryPageController;
 use App\Http\Controllers\Web\InventoryStockController;
 use App\Http\Middleware\HandleInertiaRequests;
@@ -38,6 +39,8 @@ Route::middleware(HandleInertiaRequests::class)->group(function (): void {
         Route::get('/crm/purchase-plans/data', [PurchasingPageController::class, 'data'])->name('crm.purchase-plans.data');
         Route::get('/crm/purchase-plans/sites', [PurchasingPageController::class, 'sites'])->name('crm.purchase-plans.sites');
         Route::get('/crm/purchase-plans/export', [PurchasingPageController::class, 'export'])->name('crm.purchase-plans.export');
+        Route::get('/crm/purchase-plans/create', [PurchasePlanCreateController::class, 'show'])->name('crm.purchase-plans.create');
+        Route::get('/crm/purchase-plans/create/options', [PurchasePlanCreateController::class, 'options'])->name('crm.purchase-plans.create.options');
         Route::get('/crm/lot-costs', [LotPricingPageController::class, 'index'])->name('crm.lot-costs');
         Route::get('/crm/lot-costs/data', [LotPricingPageController::class, 'data'])->name('crm.lot-costs.data');
         Route::get('/crm/lot-costs/sites', [LotPricingPageController::class, 'sites'])->name('crm.lot-costs.sites');

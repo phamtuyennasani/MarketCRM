@@ -1,5 +1,15 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## UI-STITCH10A — ST-009 Tạo phiếu nhập dự kiến Sáng — 07/12/2026
+
+Đã dựng form create theo [Stitch nguồn](design/stitch-ST-009-light.md): shell256/64, bốn trường đầu phiếu, native select, bảng kg/giá vốn tùy chọn, ghi chú/footer; link tạo từ ST-002 và header quay lại.43/43 vùng DOM1280×1024 khớp, font loaded; đã sửa trạng thái nền điều hướng và header mobile che nút menu từ ảnh/hit-test thật. Desktop không đổi sau sửa mobile;390px không tràn trang, bảng cuộn riêng, pointer/phím/focus/menu/reduced motion đạt.
+
+Options đủ danh mục active trong guard với giao quyền native theo sạp, không ép catalog/ca OPEN/tài chính READY. Save/send dùng hai command Office sẵn có, key/body cố định và journal theo actor; Enter chỉ mở review. Save mất mạng trước ghi→reload/GET404/retry giữ nguyên yêu cầu; Send bị cắt phản hồiHTTP200 sau ghi→reload/GET phục hồi đúngSENTv2, không autoPOST hoặc tự gửi. Actor tối thiểu ba quyền vẫn lưu1.234kg, không catalog/cost, giá trống khác0. Options500/retry, required/trùng sản phẩm và review Tab/Escape đạt.
+
+Backend9 ca/404 assertion duy nhất (7 mới377 +2 PAT27), Pint6/PHPStan7 trên5 app/helper/SFC/clean frontend typecheck-build đạt theo [bằng chứng](evidence/ST-009-light-20261207.md). Lỗi fixture `is_active` lượt đầu giữ log, chỉ chạy lại ca ảnh hưởng, không sửa app.63 bảng browser: thêm2 kế hoạch/3 dòng/3 kết quả/6 audit/1 notification event; mọi dòng cũ/tồn/quỹ/bán/phiếu nhận giữ nguyên. Database nguồn không truy cập/không đổi, không backup/dọn SQL; WIP khác giữ nguyên ngoài commit.
+
+Gate toàn phạm vi vẫn mở: hai mã mẫu/một mã native, chưa pixel-diff toàn frame, Tối/modal độc lập/sửa-copy/màn đích/production scale. Typed Office recovery kiểm result/audit gốc, không tái dựng input hash; PAT không đổi. **ST-009 vẫn chưa tick, tổng0/89**; tiếp ST-010 Sáng theo plan.
+
 ## UI-STITCH09A — ST-008 Tồn kho toàn chợ Sáng — 07/12/2026
 
 Đã chốt phạm vi nội trang Sáng theo [frame nguồn](design/stitch-ST-008-light.md): shell 256/64, ba KPI, bảng sản phẩm × sạp bốn dòng và phần lô FIFO ngay dưới. Adapter riêng giữ contract API cũ, đối chiếu mọi khóa SITE cache/ledger trong một snapshot, đếm distinct(sạp,lô), giữ SELLABLE/HOLD và lịch sử SITE hợp lệ. Không cộng TRANSIT, thêm giá/ảnh hoặc đoán ngày nhận từ FIFO ước tính. Chọn sản phẩm/sạp/chi tiết và CSV đủ kết quả lọc có fingerprint/kiểm quyền cuối; lệnh điều chỉnh chưa được mở ngoài màn đích.

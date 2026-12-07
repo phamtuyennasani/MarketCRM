@@ -114,6 +114,9 @@ final class RequestResultLookup
         if (($filters['operation'] ?? null) === OfficePeriodCreateResultLookup::OPERATION) {
             return app(OfficePeriodCreateResultLookup::class)->read($actor, $filters);
         }
+        if (in_array($filters['operation'] ?? null, OfficePurchasePlanResultLookup::OPERATIONS, true)) {
+            return app(OfficePurchasePlanResultLookup::class)->read($actor, $filters);
+        }
 
         $result = $this->lookup($actor, $filters, true);
         if (in_array($result['operation'] ?? null, OfficeCashReviewResultAccess::OPERATIONS, true)) {

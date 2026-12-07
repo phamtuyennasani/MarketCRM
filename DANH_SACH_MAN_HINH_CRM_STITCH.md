@@ -29,7 +29,7 @@ Mỗi dòng checklist đại diện cho **một cặp Sáng + Tối**. Các form
 
 **Đã xác nhận đạt: 0/89 cặp, tương ứng 0/178 frame. Còn 89/89 cặp cần đối chiếu và hoàn thiện.**
 
-Hiện chưa chốt màn toàn phạm vi100%. ST-001, ST-002, ST-003, ST-004, ST-005, ST-007 và ST-008 đã chốt phạm vi trình bày/control nội trang bản Sáng nêu trong bằng chứng; bản Tối cùng các phần còn chờ vẫn theo dõi riêng bên dưới. ST-006 đã triển khai nền Sáng và kết nối công nợ, còn gate màu trạng thái/hạn mức nêu riêng bên dưới. Các màn WIP khác chưa được chốt. Không tick hoàn tất chỉ dựa trên phần code đã tạo.
+Hiện chưa chốt màn toàn phạm vi100%. ST-001, ST-002, ST-003, ST-004, ST-005, ST-007 và ST-008 đã chốt phạm vi trình bày/control nội trang bản Sáng nêu trong bằng chứng; bản Tối cùng các phần còn chờ vẫn theo dõi riêng bên dưới. ST-006 đã triển khai nền Sáng và kết nối công nợ, còn gate màu trạng thái/hạn mức nêu riêng bên dưới. ST-009 đã triển khai/kiểm nền Sáng/create, còn mapping mã và các gate toàn phạm vi nêu bên dưới. Các màn WIP khác chưa được chốt. Không tick hoàn tất chỉ dựa trên phần code đã tạo.
 
 ### Triển khai bản Sáng trước — ST-001
 
@@ -50,7 +50,7 @@ Theo yêu cầu mới nhất, thực hiện **từng màn một**, bản Sáng t
 - [x] Đọc đúng frame `node_15445459965038870615`, ghi [thông số thiết kế](docs/design/stitch-ST-002-light.md); giữ bốn KPI và một bảng chung, không dùng bố cục Warehouse WIP.
 - [x] Kết nối snapshot Laravel theo quyền, phân biệt kế hoạch và phiếu thực nhận, không đếm trùng kế hoạch tổng hợp của nhập trực tiếp; tìm kiếm/lọc/phân trang/CSV có fingerprint.
 - [x] QA bản Sáng1280×1024 khớp các vùng đo của Stitch, mobile390×844/bàn phím/reduced motion, lỗi/retry/hủy CSV, tài khoản chỉ đọc và CSV che dữ liệu; kiểm hồi quy shell Dashboard. Xem [bằng chứng ST-002](docs/evidence/ST-002-light-20261207.md).
-- [ ] Nối và kiểm workflow ST-009/ST-010/ST-011 khi đến lượt; các nút đích hiện báo đang hoàn thiện.
+- [ ] Hoàn tất workflow ST-009/ST-010/ST-011: tạo mới ST-009 đã nối/kiểm theo bằng chứng riêng; sửa/phát hành phiếu cũ và các màn ST-010/ST-011 còn chờ, nút đích chưa làm vẫn báo đang hoàn thiện.
 - [ ] Triển khai/đối chiếu bản Tối và chốt đủ toàn phạm vi trước tick cặp ST-002.
 
 **ST-002 vẫn `[ ]`; tổng vẫn0/89 cặp.** Đã chốt trình bày/control tại trang bản Sáng; ST-003 Sáng được thực hiện tiếp bên dưới.
@@ -120,6 +120,16 @@ Theo yêu cầu mới nhất, thực hiện **từng màn một**, bản Sáng t
 - [ ] Nối/đối chiếu ST-012 Điều chỉnh tồn Admin, ST-013 Lịch sử điều chỉnh và bản Tối khi đến lượt; không dùng phần lô nội trang để đóng các màn đích hoặc tick cặp Sáng/Tối.
 
 **ST-008 vẫn `[ ]`; tổng vẫn 0/89 cặp.** Đã chốt phạm vi nội trang Sáng có bằng chứng; tiếp theo ST-009 Sáng. Database ứng dụng nguồn không truy cập/không đổi, không backup/dọn SQL.
+
+### ST-009 bản Sáng — Tạo phiếu nhập dự kiến
+
+- [x] Đọc trực tiếp frame `node_7552872582893131139`, lưu [đặc tả](docs/design/stitch-ST-009-light.md) và [43 vùng nguồn](docs/evidence/ST-009-source-20261207.json). Form bốn cột, native select, bảng sản phẩm/kg/giá vốn, ghi chú/footer và trạng thái điều hướng theo nguồn; không thay bằng Warehouse CRUD WIP.
+- [x] Nối nút tạo từ ST-002, chooser native theo quyền sạp/active, decimal3/4 lẻ/null khác0; không ép quyền catalog, ca OPEN hoặc tài chính READY ngoài writer native. Lưu nháp và gửi tách biệt, journal cố định theo actor/key/body; mất phản hồi phải tra cứu trước retry, không tự POST hoặc tự gửi sau khôi phục.
+- [x] QA43/43 vùng1280×1024 khớp số DOM, fonts loaded; Enter/review/Tab/Escape, required/trùng sản phẩm, options500/retry, mobile390/cuộn bảng/menu bấm thật/focus/reduced motion đạt. Save cắt Request/reload/GET404/retry giữ nguyên yêu cầu; Send cắt ResponseHTTP200/reload/GET phục hồi SENTv2; actor ba quyền lưu được không catalog/cost. Backend9 ca/404 assertion, static/helper và isolated typecheck/build đạt theo [bằng chứng](docs/evidence/ST-009-light-20261207.md).
+- [x] Đối chiếu63 bảng: chỉ thêm2 kế hoạch/3 dòng/3 kết quả/6 audit/1 sự kiện thông báo; mọi dòng cũ, tồn/quỹ/bán/phiếu nhận giữ nguyên. Database nguồn không truy cập/không đổi.
+- [ ] Chốt toàn phạm vi100%: mẫu có hai mã trong khi native chỉ có một mã; hiện header dùng đúng mã thật. Chưa có pixel-diff toàn frame, bản Tối/modal độc lập/sửa-copy/ST-010/màn nhập trực tiếp và kiểm tải production còn chờ. Không tick cặp bằng số đo hoặc test chức năng.
+
+**ST-009 vẫn `[ ]`; tổng vẫn0/89 cặp.** Đã hoàn thành nền Sáng/create theo phạm vi có bằng chứng; tiếp ST-010 Sáng. Không backup/dọn SQL vì database nguồn không đổi.
 
 Các mốc chức năng đã có bằng chứng từ trước vẫn được giữ, nhưng không tự chuyển thành tick nghiệm thu giao diện 100%:
 

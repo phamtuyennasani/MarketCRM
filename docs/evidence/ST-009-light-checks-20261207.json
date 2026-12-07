@@ -1,0 +1,238 @@
+{
+  "status": "PASS_WITH_OPEN_DESIGN_GATES",
+  "recorded_at": "2026-12-07T01:05:40.050587+00:00",
+  "base_commit": "0200780909da3ea574b5628d87e2574b26fcf3a9",
+  "source": {
+    "url": "https://stitch.google.com/projects/12100456644064816762",
+    "light_node": "node_7552872582893131139",
+    "dark_node": "node_18103444459583826852"
+  },
+  "geometry": {
+    "viewport": [
+      1280,
+      1024
+    ],
+    "dpr": 1.5,
+    "fonts_loaded": true,
+    "font_checks": [
+      true,
+      true,
+      true
+    ],
+    "regions": 43,
+    "exact_region_count": 43,
+    "max_absolute_css_px_delta": 0,
+    "per_region_max_delta": {
+      "main": 0,
+      "heading": 0,
+      "h1": 0,
+      "description": 0,
+      "direct_receipt": 0,
+      "card": 0,
+      "card_header": 0,
+      "code": 0,
+      "draft_badge": 0,
+      "unique_badge": 0,
+      "form": 0,
+      "fields": 0,
+      "supplier_field": 0,
+      "supplier": 0,
+      "site_field": 0,
+      "site": 0,
+      "date_field": 0,
+      "date": 0,
+      "delivery_code_field": 0,
+      "delivery_code": 0,
+      "lines": 0,
+      "add": 0,
+      "table": 0,
+      "thead": 0,
+      "product_th": 0,
+      "qty_th": 0,
+      "cost_th": 0,
+      "delete_th": 0,
+      "row": 0,
+      "product_td": 0,
+      "product": 0,
+      "qty_td": 0,
+      "qty": 0,
+      "cost_td": 0,
+      "cost": 0,
+      "delete_td": 0,
+      "delete": 0,
+      "notes_field": 0,
+      "notes": 0,
+      "footer": 0,
+      "total": 0,
+      "save": 0,
+      "review": 0
+    },
+    "method": "Source and native form DOM rectangles were read through CUA and compared, including the final build. Final 43-region equality against the original native/source-matched measurement was also computed in CUA.",
+    "presentation_fixture": "Actual native supplier/site/product choices, with source date/10-character code/100,000 kg/notes filled through visible controls; no fixture POST.",
+    "whole_frame_pixel_diff": false,
+    "paint_checks": [
+      "Original fonts/tokens/native selects/table alignment/delete control",
+      "Source ST009 nav has transparent parent item; per-page CSS corrected the inherited active fill",
+      "No status badge overlaps mobile menu after narrowing the online indicator"
+    ]
+  },
+  "native_browser": {
+    "full_role": {
+      "code": "ST009-UI-NATIVE-01",
+      "lines": [
+        {
+          "qty": "100.000",
+          "expected_cost": null
+        },
+        {
+          "qty": "2.500",
+          "expected_cost": "0.0000"
+        }
+      ],
+      "save": "Request-stage network failure, reload locks replay; native GET404 REQUEST_RESULT_NOT_FOUND; explicit retry kept original key and byte-identical body; DRAFT v1.",
+      "send": "Separate explicit review/confirm with a different key and body site_id/version1. HTTP200 response deliberately failed after commit; reload+GET restored original SENT v2 without another POST.",
+      "no_auto_send_after_save": true,
+      "no_auto_post_after_reload": true
+    },
+    "minimal_role": {
+      "permissions": [
+        "purchase-plans.manage",
+        "purchase-plans.view",
+        "suppliers.view"
+      ],
+      "code": "ST009-UI-MINIMAL-01",
+      "site": "ST001-A03",
+      "qty": "1.234",
+      "expected_cost": null,
+      "final_status": "DRAFT",
+      "version": 1,
+      "catalog_permission_required": false,
+      "cost_control_disabled": true,
+      "native_back_link": true
+    },
+    "ui_checks": [
+      "Required supplier focus without POST",
+      "Duplicate product focus without POST",
+      "Enter opens review without POST; explicit save and publish are separate",
+      "Review Shift+Tab/Tab loop and Escape restores trigger",
+      "Options500 locks both writers, retry returns native products and main focus",
+      "Direct-receipt destination emits one planned-screen toast",
+      "Mobile390 document375/table client308 scroll696; ArrowRight scroll40",
+      "Mobile pointer hit-test reaches menu; pointer opens, two-frame focus enters sidebar, brand/account Tab loop, Escape restores menu trigger",
+      "Reduced-motion transition0s"
+    ],
+    "final_actor_restored": true,
+    "interceptions_cleared": true,
+    "media_and_viewport_overrides_cleared": true
+  },
+  "integrity": {
+    "database": "marketcrm_browser_test",
+    "guarded_connections": [
+      "mysql",
+      "mysql_report"
+    ],
+    "protected_tables": 63,
+    "changed_tables": [
+      "request_results",
+      "audit_logs",
+      "purchase_plans",
+      "purchase_plan_lines",
+      "notification_events"
+    ],
+    "all_old_rows_unchanged": true,
+    "appended_rows": {
+      "purchase_plans": 2,
+      "purchase_plan_lines": 3,
+      "request_results": 3,
+      "audit_logs": 6,
+      "notification_events": 1
+    },
+    "stock_cash_sales_receipts_unchanged": true,
+    "baseline_sha256": "838e2c14f8fa7838e1b6e1d30330a2b8714f530cdaf9d03e70a028063276d981"
+  },
+  "backend_tests": {
+    "database": "marketcrm_test",
+    "preflight_actual_databases": {
+      "mysql": "marketcrm_test",
+      "mysql_report": "marketcrm_test"
+    },
+    "focused_cases": 7,
+    "focused_assertions": 377,
+    "native_pat_regression_cases": 2,
+    "native_pat_regression_assertions": 27,
+    "unique_cases": 9,
+    "unique_passed_assertions": 404,
+    "history": "Initial7: six passed/333 assertions, one fixture failure/34. User.update ignored guarded is_active. Test-only forceFill/save+DB assertion fixed the fixture; only that case reran and passed44. Five app files unchanged. Two selected PAT recovery regressions passed27. Initial artifacts retained; failed assertions excluded from final unique total."
+  },
+  "verification": {
+    "pint_six_scoped_php": "PASS",
+    "phpstan_five_app_files_level7": "PASS, 0 errors",
+    "frontend_helper_groups": 8,
+    "sfc_syntax": "PASS",
+    "isolated_vue_typecheck": "PASS",
+    "isolated_vite_build": "PASS",
+    "final_page_asset": "assets/PlanCreate-mflJRjKl.js",
+    "user_vite_hot_file_preserved": true,
+    "native_command_payloads_and_pat_unchanged": true,
+    "only_typed_office_save_send_recovery_hardened": true
+  },
+  "source_hashes": {
+    "backend/app/Http/Controllers/Web/PurchasePlanCreateController.php": {
+      "raw_sha256": "b6da9dbfed2b13fe1a3f2d6976ca24ca7aea7160bbaa1972f1618af05a696cf1",
+      "canonical_lf_sha256": "b6da9dbfed2b13fe1a3f2d6976ca24ca7aea7160bbaa1972f1618af05a696cf1"
+    },
+    "backend/app/Support/Crm/PurchasePlanCreateAccess.php": {
+      "raw_sha256": "a6210566da973da093404ce9b6539db848cff58c685b4ccf3d7898446633a68d",
+      "canonical_lf_sha256": "a6210566da973da093404ce9b6539db848cff58c685b4ccf3d7898446633a68d"
+    },
+    "backend/app/Support/Crm/PurchasePlanCreateReadModel.php": {
+      "raw_sha256": "2e9d99f0dd29cc63b75f8e9c61c6613dba4020b26d0ac677f07163e6038bf2db",
+      "canonical_lf_sha256": "2e9d99f0dd29cc63b75f8e9c61c6613dba4020b26d0ac677f07163e6038bf2db"
+    },
+    "backend/app/Support/Commands/OfficePurchasePlanResultLookup.php": {
+      "raw_sha256": "9df6f7ae31df558e0b5254721e532c3127bc5d225582537373af1436a8679ae0",
+      "canonical_lf_sha256": "9df6f7ae31df558e0b5254721e532c3127bc5d225582537373af1436a8679ae0"
+    },
+    "backend/app/Support/Commands/RequestResultLookup.php": {
+      "raw_sha256": "cbd857a2815562d75564d33aab03c7af4c28fb9c00fef47d960b50c194940686",
+      "canonical_lf_sha256": "cbd857a2815562d75564d33aab03c7af4c28fb9c00fef47d960b50c194940686"
+    },
+    "backend/tests/Feature/Core/Office/PurchasePlanCreatePageTest.php": {
+      "raw_sha256": "cd706cdc749ed3f3739c4b7aa635def284552a243a35412a460021d2e0ce6381",
+      "canonical_lf_sha256": "cd706cdc749ed3f3739c4b7aa635def284552a243a35412a460021d2e0ce6381"
+    },
+    "backend/resources/js/Pages/Crm/PlanCreate.vue": {
+      "raw_sha256": "ac6a16b8188a8467258724a90258ea4be358d6ba663708c649b4ac62741d1bca",
+      "canonical_lf_sha256": "aea83bbfc4f57ee4e9f72f4a69addeebd1af84511a9c8f40b4bb269c71121bab"
+    },
+    "backend/resources/js/crm/plan-create.ts": {
+      "raw_sha256": "b7071a185dc28f4d813822df7b6db422026ebefc70c4c848a4b1788b4f9dee28",
+      "canonical_lf_sha256": "b7071a185dc28f4d813822df7b6db422026ebefc70c4c848a4b1788b4f9dee28"
+    },
+    "backend/resources/css/stitch-plan-create.css": {
+      "raw_sha256": "c1a6e1ae718a103531ee6d3d52703f0d00522ab70aca63e3cbdfbe420abdd03d",
+      "canonical_lf_sha256": "c1a6e1ae718a103531ee6d3d52703f0d00522ab70aca63e3cbdfbe420abdd03d"
+    },
+    "backend/resources/js/Layouts/StitchLayout.vue": {
+      "raw_sha256": "4a269cbc76c8e78dc3a9a1bd2da85978377197d171b39634b577ab9285ed7fcd",
+      "canonical_lf_sha256": "4a269cbc76c8e78dc3a9a1bd2da85978377197d171b39634b577ab9285ed7fcd"
+    },
+    "backend/resources/js/Pages/Crm/PurchasePlans.vue": {
+      "raw_sha256": "f58b636bf9bd4a85504bf865ecad666495a67c7f64c2e3338db7a04cb4a91885",
+      "canonical_lf_sha256": "f58b636bf9bd4a85504bf865ecad666495a67c7f64c2e3338db7a04cb4a91885"
+    }
+  },
+  "isolated_scoped_web_sha256": "61e72d4fd54c055007358507394dccad36d84507baf65988b8d0490711c2d4f9",
+  "limitations": [
+    "Native has one supplied unique code; the source shows an additional separate header code. Header uses the actual native code; no fake auto-number or second persisted code.",
+    "Review uses the frozen client payload plus original scalar ACK; typed historical lookup binds result/audits/current read rights, not reconstructed original save-input hash.",
+    "Create-only; editing/copying existing plans, ST010, the direct-receipt destination, independent modal acceptance and Dark remain open.",
+    "43 exact DOM regions and paint observations do not certify a full-frame pixel diff or production load at the 20,000-option bound."
+  ],
+  "source_database_accessed": false,
+  "source_database_changed": false,
+  "sql_backup_required": false,
+  "pair_complete": false,
+  "completed_pairs": 0,
+  "total_pairs": 89
+}

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Head } from '@inertiajs/vue3';
+import { Head, Link } from '@inertiajs/vue3';
 import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue';
 import StitchLayout from '../../Layouts/StitchLayout.vue';
 import SearchSelect from '../../Components/Stitch/SearchSelect.vue';
@@ -128,7 +128,7 @@ onUnmounted(() => { clearTimeout(searchTimer); request?.abort(); generation++; c
         <main id="purchasing-main" ref="main" class="st-main" tabindex="-1" :aria-busy="loading">
             <div class="st-page-heading">
                 <div><h1>Kế hoạch &amp; Danh sách phiếu nhập</h1><p class="st-page-description">Phân biệt rõ kế hoạch nháp (chưa tăng tồn) với phiếu nhập đã xác nhận (mới tăng tồn FIFO). Admin có thể lập kế hoạch chờ sạp nhận hoặc nhập kho trực tiếp không cần mở ca.</p></div>
-                <div class="st-page-actions"><button v-if="canCreateDirectReceipt" type="button" class="st-btn st-btn--tall" @click="planned('Nhập kho trực tiếp')"><span class="st-icon" aria-hidden="true">add_business</span>Nhập kho trực tiếp (Admin)</button><button v-if="canCreatePlan" type="button" class="st-btn st-btn--primary" @click="planned('Tạo phiếu nhập dự kiến')"><span class="st-icon" aria-hidden="true">add</span>Lập kế hoạch nhập</button></div>
+                <div class="st-page-actions"><button v-if="canCreateDirectReceipt" type="button" class="st-btn st-btn--tall" @click="planned('Nhập kho trực tiếp')"><span class="st-icon" aria-hidden="true">add_business</span>Nhập kho trực tiếp (Admin)</button><Link v-if="canCreatePlan" href="/crm/purchase-plans/create" class="st-btn st-btn--primary"><span class="st-icon" aria-hidden="true">add</span>Lập kế hoạch nhập</Link></div>
             </div>
             <section class="st-purchase-kpis" aria-label="Tổng hợp phiếu nhập" :title="snapshotTitle"><article v-for="item in kpis" :key="item.label" class="st-purchase-kpi" :class="item.tone ? 'st-purchase-kpi--' + item.tone : undefined"><span class="st-purchase-kpi-label">{{ item.label }}</span><span class="st-purchase-kpi-value">{{ loading ? '—' : item.value }}</span><span class="st-purchase-kpi-caption">{{ item.caption }}</span></article></section>
             <div v-if="failure" class="st-notice" role="alert">{{ failure }} <button ref="retryButton" type="button" class="st-inline-link" @click="retry">Thử lại</button></div>
