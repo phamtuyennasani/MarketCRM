@@ -1,5 +1,9 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Bổ sung các nhánh nhóm Kế hoạch và phiếu nhập — 08/12/2026
+
+Đọc MCP và tải lại7nguồn Sáng, đều trùng bản lưu: nhóm đã đủ7component/route. Kiểm trực tiếp thêm/sửa/xóa sản phẩm nháp, phát hành, nhập trực tiếp25,5kg giữ hai giá trống/khóa cấu trúc, chốt hai dòng riêng. Bổ sung dialog xem lại giá theo từng sản phẩm/NCC/phiếu/sạp; lưu chính giá đã xem, hủy context khi đổi phiếu hoặc bộ lọc. Build/typecheck+31kiểm tra phiếu nhập đạt, thêm4ảnh và manifest. [Checklist/ảnh/giới hạn](evidence/purchase-followup-20261208.md). Không nâng nghiệm thu100%, không API/backend/DB/SQL; giữ WIP khác.
+
 ## Khách sỉ và hồ sơ khách hàng theo MCP — 08/12/2026
 
 Thêm ST-006 danh sách/KPI/bảng nợ từng sạp và ST-019 form hồ sơ/cảnh báo trùng số/sổ nợ chỉ đọc, bám hai layout Stitch mới. Router chọn đúng khách/sạp, sidebar active; tạo/sửa metadata trong phiên, không thu nợ/sửa hạn mức/ghi công nợ. Fixture18khách đối soát đúng48,65triệu; null khác0; trùng SĐT có chọn hồ sơ cũ hoặc xác nhận khác người, version guard giữ dữ liệu. Build/typecheck+23kiểm tra đạt;12customer chạy lại sau chỉnh cuối. Browser tìm không dấu/lọc sạp/link/required/duplicate/tạo/sửa/Hủy;2cặp ảnh và1280px. [Checklist/ảnh/giới hạn](evidence/customers-ui-20261208.md). Audit16source/91,75pending; nghiệm thu toàn frame vẫn mở. Không backend/API/DB/SQL, giữ WIP khác.

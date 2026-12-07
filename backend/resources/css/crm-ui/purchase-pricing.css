@@ -31,6 +31,9 @@
 .crm-ui .pp-col-notes { width: 16%; }
 .crm-ui .pp-table .pw-input { min-height: 40px; padding: 8px; }
 .crm-ui .pp-price--missing { border-color: #ba1a1a; }
+.crm-ui .pp-review-prices { display: grid; gap: 4px; flex-shrink: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.crm-ui .pp-review-prices span { display: flex; justify-content: space-between; gap: 16px; color: #3d4941; }
+.crm-ui .pp-review-prices b { color: #0f5132; }
 .crm-ui .pp-note { background: #e8f0eb; }
 .crm-ui .pp-history { padding: 16px; gap: 8px; }
 .crm-ui .pp-history h2 { font-size: 20px; line-height: 26px; }

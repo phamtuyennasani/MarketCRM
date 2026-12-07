@@ -1,5 +1,7 @@
 # Kế hoạch kỹ thuật triển khai CRM và Flutter
 
+- [x] **UI-PURCHASE-FOLLOWUP20 — 08/12/2026:** tải lại cả7nguồn MCP, không có frame/route còn thiếu trong nhóm. Kiểm Chrome thêm/sửa/xóa dòng nháp, phát hành, Direct thành công và chốt2dòng; bổ sung dialog xem lại giá từng dòng, lưu đúng giá đã xem, đóng context khi đổi phiếu/bộ lọc. Build/typecheck và31kiểm tra phiếu nhập đạt; thêm4ảnh. [Bằng chứng/phạm vi](docs/evidence/purchase-followup-20261208.md). Không nâng nghiệm thu100%, không backend/API/DB.
+
 - [x] **UI-CUSTOMER-GROUP19 — 08/12/2026:** đọc MCP ST-006/ST-019, dựng danh sách/KPI/profile/sổ nợ chỉ đọc và form tạo/sửa/trùng SĐT, null khác0, guard unique/duplicate/version và metadata-only; nối `/customers` và `/customers/details/:id?` vào sidebar/router. Build/typecheck+23kiểm tra đạt,12customer chạy lại sau sửa; Chrome tìm/lọc sạp/duplicate/tạo/sửa/Hủy,2cặp ảnh vàdesktop1280. Audit16source/91,75pending, không nâng nghiệm thu100%. [Bằng chứng](docs/evidence/customers-ui-20261208.md).
 
 - [x] **UI-PURCHASE-QA18 — 08/12/2026:** đối chiếu lại bảy nguồn MCP và chụp bảy cặp Stitch HTML/CRM; kiểm URL/CTA, required, nhận một phần/xem lại/kết quả, trùng lần giao, đóng thiếu giữ lượng, desktop1280/rộng. Chỉnh bảng nhận/panel đóng thiếu/tiêu đề/focus lỗi, toast trên native dialog và sau điều hướng; kết quả ST-050 gắn đúng review/phiếu. Build/typecheck +64 kiểm tra cũ và1 regression mới đạt qua hai lượt. Checklist triển khai nhóm đã cập nhật, nghiệm thu100% toàn frame còn mở. [Bằng chứng](docs/evidence/purchase-complete-20261208.md).

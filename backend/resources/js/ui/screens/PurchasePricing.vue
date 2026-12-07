@@ -14,6 +14,8 @@ const route = useRoute();
 const tab = ref<'pending' | 'closed'>('pending'), site = ref('all'), supplier = ref('all'), missing = ref('all');
 const planFilter = computed(() => typeof route.query.code === 'string' ? route.query.code : '');
 const drafts = ref<Record<string, PricingDraft>>({}), selected = ref(new Set<string>()), errorKey = ref(''), errorField = ref(''), confirm = ref(false);
+type ReviewLine = PricingDraft & { productName: string; supplierName: string; siteLabel: string; quantity: number };
+const reviewLines = ref<ReviewLine[]>([]);
 const rows = computed(() => purchasePricingLines(purchaseRecords.value));
 const pending = computed(() => rows.value.filter(row => !row.closed));
 const closed = computed(() => rows.value.filter(row => row.closed));
@@ -26,6 +28,8 @@ const summary = computed(() => ({ plans: new Set(visible.value.map(row => row.pl
 const siteOptions = [{ id: 'all', label: 'Tất cả sạp' }, ...purchaseSites];
 const supplierOptions = [{ id: 'all', label: 'Tất cả nhà cung cấp' }, ...purchaseSuppliers];
 const missingOptions = [{ id: 'all', label: 'Thiếu Vốn hoặc Bán / Chờ chốt' }, { id: 'cost', label: 'Chỉ thiếu Giá vốn' }, { id: 'sale', label: 'Chỉ thiếu Giá bán' }, { id: 'both', label: 'Thiếu cả Vốn & Bán' }];
+function dismissReview() { confirm.value = false; reviewLines.value = []; }
+watch([planFilter, tab, site, supplier, missing], dismissReview, { flush: 'sync' });
 watch(rows, values => {
     for (const row of values) {
         const previous = drafts.value[row.key];
@@ -49,11 +53,13 @@ async function review() {
         }
     }
     if (!chosen.value.length) { notify('Vui lòng chọn dòng sản phẩm để chốt giá.', 'error'); return; }
+    reviewLines.value = chosen.value.map(row => ({ ...drafts.value[row.key]!, productName: row.line.productName, supplierName: row.line.supplierName, siteLabel: row.plan.siteLabel, quantity: row.line.received! }));
     confirm.value = true;
 }
 function save() {
-    try { const count = chosen.value.length; closePricesReview(chosen.value.map(row => ({ ...drafts.value[row.key]! }))); confirm.value = false; notify(`Đã chốt giá ${count} dòng trong phiên minh họa.`); }
-    catch (error) { confirm.value = false; notify(error instanceof Error ? error.message : 'Không thể chốt giá.', 'error'); }
+    if (!confirm.value || !reviewLines.value.length) return;
+    try { const count = reviewLines.value.length; closePricesReview(reviewLines.value); dismissReview(); notify(`Đã chốt giá ${count} dòng trong phiên minh họa.`); }
+    catch (error) { dismissReview(); notify(error instanceof Error ? error.message : 'Không thể chốt giá.', 'error'); }
 }
 const status = (row: typeof rows.value[number]) => row.closed ? 'Đã chốt đủ giá' : row.missingCost && row.missingSale ? 'Thiếu cả 2 giá' : row.missingCost ? 'Thiếu giá vốn' : row.missingSale ? 'Thiếu giá bán' : 'Chờ chốt giá';
 const timeLabel = (value: string) => new Intl.DateTimeFormat('vi-VN', { timeZone: 'Asia/Bangkok', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date(value));
@@ -73,6 +79,6 @@ const timeLabel = (value: string) => new Intl.DateTimeFormat('vi-VN', { timeZone
         </tbody></table></div></section>
         <section class="pw-card pp-history dash-reveal dash-delay-3" aria-label="Lịch sử chốt giá phiếu nhập"><h2>Lịch sử chốt giá gần đây</h2><div class="pp-table-card pw-table-scroll" role="region" aria-label="Lịch sử chốt giá, có thể cuộn ngang" tabindex="0"><table class="pw-table"><thead><tr><th scope="col">Thời điểm &amp; Người chốt</th><th scope="col">Phiếu nhập · Sản phẩm</th><th scope="col">Giá đã chốt</th><th scope="col">Ghi chú</th></tr></thead><tbody><tr v-for="(event, index) in purchasePricingHistory.filter(event => !planFilter || event.code === planFilter)" :key="index"><td>{{ timeLabel(event.createdAt) }} · Chú Tư (Admin)</td><td><RouterLink :to="{ name: 'ST-010', params: { code: event.code } }">{{ event.code }}</RouterLink> · {{ event.productName }}</td><td class="pw-green">Giá vốn: {{ priceLabel(event.cost) }}/kg · Giá bán: {{ priceLabel(event.sale) }}/kg</td><td>{{ event.notes || '—' }}</td></tr><tr v-if="!purchasePricingHistory.some(event => !planFilter || event.code === planFilter)"><td colspan="4" class="pp-empty">Chưa có lần chốt giá trong phiên minh họa.</td></tr></tbody></table></div></section>
         <p class="pw-demo-note">Phiên giao diện minh họa · Chưa ghi dữ liệu vào hệ thống.</p>
-        <UiDialog :open="confirm" title="Xác nhận chốt giá hàng loạt" @close="confirm = false"><p class="ui-dialog__message">Chốt đủ giá vốn và giá bán cho <strong>{{ chosen.length }} dòng sản phẩm</strong> đang chọn. Số lượng và thông tin sản phẩm trên phiếu được giữ nguyên.</p><div class="crm-purchase-dialog-actions"><button class="pw-button" type="button" @click="confirm = false">Quay lại</button><button class="pw-button pw-button--primary" type="button" @click="save">Xác nhận chốt giá</button></div></UiDialog>
+        <UiDialog :open="confirm" title="Xác nhận chốt giá hàng loạt" @close="dismissReview"><p class="ui-dialog__message">Chốt đủ giá vốn và giá bán cho <strong>{{ reviewLines.length }} dòng sản phẩm</strong> đang chọn. Số lượng và thông tin sản phẩm trên phiếu được giữ nguyên.</p><div class="pw-review-lines"><article v-for="line in reviewLines" :key="line.code + ':' + line.id"><div><strong>{{ line.productName }}</strong><small>{{ line.code }} · {{ line.siteLabel }}</small><small>{{ line.supplierName }} · {{ quantityLabel(line.quantity) }} kg</small><small v-if="line.notes">{{ line.notes }}</small></div><div class="pp-review-prices"><span>Vốn <b>{{ priceLabel(line.cost.replace(',', '.')) }}/kg</b></span><span>Bán <b>{{ priceLabel(line.sale.replace(',', '.')) }}/kg</b></span></div></article></div><div class="crm-purchase-dialog-actions"><button class="pw-button" type="button" @click="dismissReview">Quay lại</button><button class="pw-button pw-button--primary" type="button" :disabled="!reviewLines.length" @click="save">Xác nhận chốt giá</button></div></UiDialog>
     </main>
 </template>

@@ -50,6 +50,8 @@ Cập nhật 07/12/2026. Theo chỉ đạo mới: **giao diện trước, chưa 
 
 - [x] Nhóm Kế hoạch & Phiếu nhập: source đủ ST-009/010/011/049/050 theo MCP mới, form tạo/Direct chung, chi tiết5cột/lịch sử/đóng thiếu, nhận/xem lại/kết quả theo context;35test/build đạt. [Phạm vi](docs/design/purchase-group-20261208.md). Chưa tick toàn màn trước QA/ảnh đối chiếu.
 
+- [x] 08/12/2026 — kiểm bổ sung nhóm Kế hoạch & Phiếu nhập: MCP7nguồn không đổi, route đủ7màn; Chrome thêm/sửa/xóa/phát hành nháp, Direct thành công, chốt hàng loạt. Dialog xem lại giá từng dòng và context guard đã bổ sung; build/typecheck+31kiểm tra đạt. [Bằng chứng](docs/evidence/purchase-followup-20261208.md). Nghiệm thu toàn frame tiếp tục mở.
+
 ## Checklist vòng mới — 0/91 màn được chốt
 
 Các tick 19/90 trong checklist cũ là tiến độ của revision trước. Không chuyển chúng thành nghiệm thu vòng viết lại này. Danh sách sau giữ mã và thứ tự:

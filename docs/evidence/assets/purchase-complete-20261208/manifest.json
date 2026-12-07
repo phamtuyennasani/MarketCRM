@@ -144,6 +144,42 @@
         2543,
         1405
       ]
+    },
+    {
+      "file": "ST-010-draft-products.jpg",
+      "sha256": "e23b176ecb3b325b31e32aed5b5f9d670d9942bef0daac995cb8f1eeed08d266",
+      "bytes": 221637,
+      "size": [
+        2560,
+        1409
+      ]
+    },
+    {
+      "file": "ST-003-bulk-closed.jpg",
+      "sha256": "212ce0384e5f62e461f1bd355971530a5398f0ed1087a78d48ce04aff762d4e1",
+      "bytes": 221507,
+      "size": [
+        2560,
+        1409
+      ]
+    },
+    {
+      "file": "ST-011-direct-created.jpg",
+      "sha256": "5003b7f393c0ba2a522723acb6261cf30f501e28b6eb52f7707446e0977b10fa",
+      "bytes": 207189,
+      "size": [
+        2560,
+        1409
+      ]
+    },
+    {
+      "file": "ST-003-price-review.jpg",
+      "sha256": "085b8d97695048ef90243a0d55100a406e1a8f871c80a242258e1d5cd7064b7f",
+      "bytes": 223194,
+      "size": [
+        2560,
+        1409
+      ]
     }
   ]
 }
