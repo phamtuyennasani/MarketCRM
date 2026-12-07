@@ -1,5 +1,7 @@
 # Vòng viết lại giao diện CRM theo Stitch
 
+- [x] **UI-OPENING-GROUP24 — 08/12/2026:** thêm6frame ST-032/043/044/051/085/086 theo MCP, danh sách nháp nhiều dòng/form lô/xác nhận kiểm đếm/kết quả chỉ đọc/sổ kho và lịch sử. Router/sidebar giữ chứng từ; guard lô+tình trạng, FIFO, null/0, lệch số đếm, sạp rỗng0kg và chống ghi lặp trong phiên. Build/typecheck+27kiểm tra đạt,6opening-route chạy lại sau chỉnh cuối; Chrome và17ảnh gồm6cặp nguồn/CRM. Audit31source/91,60pending; desktop hẹp/100%toàn frame còn mở. [Bằng chứng](docs/evidence/opening-ui-20261208.md). Không backend/API/DB.
+
 - [x] **UI-PURCHASE-STATE23 — 08/12/2026:** kiểm lại MCP đủ7frame/route trong nhóm, nguồn không đổi; hoàn thiện nhãn Đã nhận đủ, card nháp/chờ nhận/rỗng và focus/viền lỗi đúng ô giá vốn khi nhận. Build/typecheck+44kiểm tra đạt; Chrome sửa phiếu chờ nhận và nhận nốt4kg→đủ100kg, khóa cấu trúc/cập nhật KPI đúng; thêm5ảnh. [Checklist/ảnh/phạm vi](docs/evidence/purchase-final-20261208.md). Không tính thành màn mới, chưa nâng nghiệm thu100%; không backend/API/DB.
 
 - [x] **UI-CUSTOMER-GROUP19 — 08/12/2026:** ST-006/ST-019 theo MCP: danh sách/KPI/công nợ theo sạp, form/duplicate chọn khách cũ hoặc xác nhận khác người, sổ chỉ đọc, router đúng khách/sạp. Build/typecheck,23 kiểm tra và12 nhóm khách chạy lại; Chrome và2cặp ảnh+1280px. Kiểm kê16/91source,75pending; nghiệm thu toàn frame còn mở. [Checklist và ảnh](docs/evidence/customers-ui-20261208.md).

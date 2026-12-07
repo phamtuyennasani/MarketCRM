@@ -7,8 +7,8 @@
     "crmLight": 91,
     "crmDark": 89,
     "routes": 91,
-    "sourcePresent": 25,
-    "pendingImplementation": 66,
+    "sourcePresent": 31,
+    "pendingImplementation": 60,
     "visuallyAccepted": 0
   },
   "records": [
@@ -314,12 +314,12 @@
     },
     {
       "id": "ST-032",
-      "label": "INV01 Tồn đầu, Sổ kho & Lịch sử giữ hàng",
+      "label": "Tồn đầu sổ kho",
       "path": "/opening-stock",
       "stitch": "projects/12100456644064816762/screens/node_12698044466946957800",
       "stitchTitle": "CRM Admin · INV01 Tồn đầu, Sổ kho & Lịch sử giữ hàng",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "OpeningStock",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -424,22 +424,22 @@
     },
     {
       "id": "ST-043",
-      "label": "Tồn đầu · Bước Xem lại & Xác nhận kiểm đếm",
+      "label": "Xem lại tồn đầu",
       "path": "/opening-stock/review",
       "stitch": "projects/12100456644064816762/screens/node_16384211208877581232",
       "stitchTitle": "CRM · Tồn đầu · Bước Xem lại & Xác nhận kiểm đếm",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "OpeningReview",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
       "id": "ST-044",
-      "label": "Tồn đầu · Kết quả Đã ghi sổ",
+      "label": "Kết quả tồn đầu",
       "path": "/opening-stock/result",
       "stitch": "projects/12100456644064816762/screens/node_2044099320678396186",
       "stitchTitle": "CRM · Tồn đầu · Kết quả Đã ghi sổ",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "OpeningResult",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -504,12 +504,12 @@
     },
     {
       "id": "ST-051",
-      "label": "Tồn đầu · Drawer Thêm/Sửa 1 dòng",
+      "label": "Thêm / Sửa dòng tồn đầu",
       "path": "/opening-stock/line",
       "stitch": "projects/12100456644064816762/screens/node_3312678564459157844",
       "stitchTitle": "CRM · Tồn đầu · Drawer Thêm/Sửa 1 dòng",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "OpeningLine",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -844,22 +844,22 @@
     },
     {
       "id": "ST-085",
-      "label": "QA20 · Tồn đầu — Nháp, Xem lại & Ghi sổ",
+      "label": "Tồn đầu sổ kho",
       "path": "/opening-stock/wizard",
       "stitch": "projects/12100456644064816762/screens/node_1390214813664514531",
       "stitchTitle": "QA20 · Tồn đầu — Nháp, Xem lại & Ghi sổ",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "OpeningStock",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
       "id": "ST-086",
-      "label": "QA21 · Sổ kho & Lịch sử giữ hàng/hao hụt",
+      "label": "Sổ kho và lịch sử",
       "path": "/inventory/ledger",
       "stitch": "projects/12100456644064816762/screens/node_3760994148928297783",
       "stitchTitle": "QA21 · Sổ kho & Lịch sử giữ hàng/hao hụt",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "InventoryLedger",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {

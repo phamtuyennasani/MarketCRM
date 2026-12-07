@@ -1,0 +1,70 @@
+{
+  "project": "12100456644064816762",
+  "checked": "2026-12-08",
+  "sameMain": [
+    "ST-032",
+    "ST-085"
+  ],
+  "screens": [
+    {
+      "screen": "ST-032",
+      "title": "CRM Admin · INV01 Tồn đầu, Sổ kho & Lịch sử giữ hàng",
+      "stitch": "projects/12100456644064816762/screens/node_12698044466946957800",
+      "file": "docs/design/stitch-source/ST-032-opening-20261208.html",
+      "sha256": "58ae43fd062af870aba7ae959f449722f8f4e19174d99b1085796b973aae37a6",
+      "mcpUtf8Sha256": "cdae501787b0197797444bb5891eac3cfd53600b5d4ca195e61cd34265bf8222",
+      "liveMcpMatchIgnoringTerminalNewline": true,
+      "screenshotAssetAvailable": false
+    },
+    {
+      "screen": "ST-043",
+      "title": "CRM · Tồn đầu · Bước Xem lại & Xác nhận kiểm đếm",
+      "stitch": "projects/12100456644064816762/screens/node_16384211208877581232",
+      "file": "docs/design/stitch-source/ST-043-opening-20261208.html",
+      "sha256": "200dc90ca23cb0fdae52ba13a4b5d66109f0119db3000aa0987ab9eee1df45e4",
+      "mcpUtf8Sha256": "91f2d5794b3784c4717f987eadc4a8839de57d295d879622ee56d37d41919c3b",
+      "liveMcpMatchIgnoringTerminalNewline": true,
+      "screenshotAssetAvailable": false
+    },
+    {
+      "screen": "ST-044",
+      "title": "CRM · Tồn đầu · Kết quả Đã ghi sổ",
+      "stitch": "projects/12100456644064816762/screens/node_2044099320678396186",
+      "file": "docs/design/stitch-source/ST-044-opening-20261208.html",
+      "sha256": "c6bb08e3821597ab2e64663606fd775b74f4275d4798d2d63f4e7031f7747342",
+      "mcpUtf8Sha256": "6003f057cc80990511075422be4939e3da3170e2cb0df2ef14fe4d03be84f103",
+      "liveMcpMatchIgnoringTerminalNewline": true,
+      "screenshotAssetAvailable": false
+    },
+    {
+      "screen": "ST-051",
+      "title": "CRM · Tồn đầu · Drawer Thêm/Sửa 1 dòng",
+      "stitch": "projects/12100456644064816762/screens/node_3312678564459157844",
+      "file": "docs/design/stitch-source/ST-051-opening-20261208.html",
+      "sha256": "21b0f3f9afa3c01a66801be62544753675807cbe7ba32a1472e3592655d3a427",
+      "mcpUtf8Sha256": "3df96f5a6771d31b23f212b466639b8ef12d7afd26e046c5e7cde891d1b5aa50",
+      "liveMcpMatchIgnoringTerminalNewline": true,
+      "screenshotAssetAvailable": false
+    },
+    {
+      "screen": "ST-085",
+      "title": "QA20 · Tồn đầu — Nháp, Xem lại & Ghi sổ",
+      "stitch": "projects/12100456644064816762/screens/node_1390214813664514531",
+      "file": "docs/design/stitch-source/ST-085-opening-20261208.html",
+      "sha256": "b01d3a27ef113f5095867cc3b7a24b17ffcd301e42e2b5726ce3e429ac5e20a9",
+      "mcpUtf8Sha256": "f501c3b0162dc6883eb26f823829c776cdb20d5ac2c4ddb9bc37e7308d036f6a",
+      "liveMcpMatchIgnoringTerminalNewline": true,
+      "screenshotAssetAvailable": false
+    },
+    {
+      "screen": "ST-086",
+      "title": "QA21 · Sổ kho & Lịch sử giữ hàng/hao hụt",
+      "stitch": "projects/12100456644064816762/screens/node_3760994148928297783",
+      "file": "docs/design/stitch-source/ST-086-opening-20261208.html",
+      "sha256": "70f828a7678b8fbf655d06712480ecd6e3ee0c0447bcc0a6966be731af206557",
+      "mcpUtf8Sha256": "dd117b07c126fe36758ed1f222cb1930c6730ac4a2463904bbf302ecd2389b06",
+      "liveMcpMatchIgnoringTerminalNewline": true,
+      "screenshotAssetAvailable": false
+    }
+  ]
+}
