@@ -302,7 +302,7 @@ class OfficeSpaApiTest extends TestCase
         // The Vue adapter must preserve the Office query's SQL grouping and
         // summary while adding names only for rows in the authorized scope.
         $this->get('/crm/inventory')->assertOk()->assertHeader('Cache-Control', 'no-store, private')
-            ->assertInertia(fn (Assert $page) => $page->component('Inventory/Index', false)
+            ->assertInertia(fn (Assert $page) => $page->component('Crm/InventoryStock', false)
                 ->where('filters.site_id', '')->where('canViewStock', true));
         $this->getJson('/crm/inventory/data?per_page=1')->assertOk()
             ->assertHeader('Cache-Control', 'no-store, private')
@@ -591,7 +591,7 @@ class OfficeSpaApiTest extends TestCase
             ->assertJsonPath('data.0.id', $this->siteB->id);
         $this->getJson('/crm/inventory/sites?search=no-match')->assertOk()->assertJsonCount(0, 'data');
         $this->get('/crm/inventory?site_id='.$this->siteB->id)->assertOk()
-            ->assertInertia(fn (Assert $page) => $page->component('Inventory/Index', false)
+            ->assertInertia(fn (Assert $page) => $page->component('Crm/InventoryStock', false)
                 ->where('selectedSite.name', 'Sạp B')->where('filters.site_id', $this->siteB->id));
         $this->admin->sites()->detach($this->siteB);
         $this->getJson('/crm/inventory/sites')->assertOk()->assertJsonCount(1, 'data');

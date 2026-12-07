@@ -29,7 +29,7 @@ Mỗi dòng checklist đại diện cho **một cặp Sáng + Tối**. Các form
 
 **Đã xác nhận đạt: 0/89 cặp, tương ứng 0/178 frame. Còn 89/89 cặp cần đối chiếu và hoàn thiện.**
 
-Hiện chưa chốt màn toàn phạm vi100%. ST-001, ST-002, ST-003, ST-004, ST-005 và ST-007 đã chốt phạm vi trình bày/control nội trang bản Sáng nêu trong bằng chứng; bản Tối cùng các phần còn chờ vẫn theo dõi riêng bên dưới. ST-006 đã triển khai nền Sáng và kết nối công nợ, còn gate màu trạng thái/hạn mức nêu riêng bên dưới. Các màn WIP khác chưa được chốt. Không tick hoàn tất chỉ dựa trên phần code đã tạo.
+Hiện chưa chốt màn toàn phạm vi100%. ST-001, ST-002, ST-003, ST-004, ST-005, ST-007 và ST-008 đã chốt phạm vi trình bày/control nội trang bản Sáng nêu trong bằng chứng; bản Tối cùng các phần còn chờ vẫn theo dõi riêng bên dưới. ST-006 đã triển khai nền Sáng và kết nối công nợ, còn gate màu trạng thái/hạn mức nêu riêng bên dưới. Các màn WIP khác chưa được chốt. Không tick hoàn tất chỉ dựa trên phần code đã tạo.
 
 ### Triển khai bản Sáng trước — ST-001
 
@@ -109,6 +109,17 @@ Theo yêu cầu mới nhất, thực hiện **từng màn một**, bản Sáng t
 - [ ] Triển khai/đối chiếu bản Tối và đủ toàn phạm vi trước tick cặp ST-007; số đo hình học không thay pixel-diff toàn frame hoặc chứng nhận quy mô production.
 
 **ST-007 vẫn `[ ]`; tổng vẫn 0/89 cặp.** Đã chốt phạm vi nội trang Sáng có bằng chứng; tiếp theo ST-008 Sáng. Database ứng dụng nguồn không truy cập/không đổi, không backup/dọn SQL.
+
+### ST-008 bản Sáng — Tồn kho toàn chợ
+
+- [x] Đọc trực tiếp frame `node_13161139648518740960`, lưu [đặc tả](docs/design/stitch-ST-008-light.md) và [35 vùng nguồn](docs/evidence/ST-008-source-20261207.json). Shell 256/64, ba KPI, bảng bảy cột/bốn dòng và chi tiết lô năm cột ngay dưới; không thay bằng trang CRUD hoặc thêm ảnh/giá/TRANSIT ngoài mẫu.
+- [x] Kết nối tồn SITE theo sản phẩm × sạp, đối chiếu đủ cache với ledger kể cả khóa 0/missing; đếm distinct(sạp,lô), giữ cả SELLABLE/HOLD và hiển thị mọi dòng lô dương theo FIFO native. Metadata/ngày nhận/biến động gần nhất cùng snapshot; thiếu ngày nhận giữ trống, không thay bằng FIFO ước tính. Quyền `stock.view` theo sạp, capability điều chỉnh theo native; đọc không sinh ghi sổ.
+- [x] Chọn sản phẩm/sạp qua tìm kiếm tiếng Việt và phân trang API 20 dòng, chọn chi tiết/focus, phân trang bốn dòng và CSV toàn bộ kết quả lọc có HMAC/kiểm lại quyền. Giữ API web cũ; liên kết Dashboard `condition=HOLD` đưa focus/thông báo rõ, không lọc ẩn hoặc làm SELLABLE thành 0 giả.
+- [x] QA 35 vùng 1280×1024: 29 vùng khớp tới 1e-6 px, sáu vùng heading/actions còn sai số tối đa 0,198 px; 12 cột hai bảng khớp. CSV thật từ trang hai đủ 24 dòng/4.557kg, reader bốn dòng/842kg; ba dòng chi tiết thật không bị cắt theo hai dòng mẫu. Mobile 390, vòng Tab/Escape, focus menu sau transition, reduced motion, lỗi 500/retry/CSV409 đạt. Backend 8 ca/318 assertion qua hai lượt, static và build/typecheck biệt lập đạt theo [bằng chứng](docs/evidence/ST-008-light-20261207.md); 58 bảng bảo vệ không đổi.
+- [ ] Khớp toàn frame Sáng 100%: xử lý sai số chữ heading/actions còn lại và đối chiếu đầy đủ; chưa có pixel-diff toàn frame hoặc chứng nhận quy mô production.
+- [ ] Nối/đối chiếu ST-012 Điều chỉnh tồn Admin, ST-013 Lịch sử điều chỉnh và bản Tối khi đến lượt; không dùng phần lô nội trang để đóng các màn đích hoặc tick cặp Sáng/Tối.
+
+**ST-008 vẫn `[ ]`; tổng vẫn 0/89 cặp.** Đã chốt phạm vi nội trang Sáng có bằng chứng; tiếp theo ST-009 Sáng. Database ứng dụng nguồn không truy cập/không đổi, không backup/dọn SQL.
 
 Các mốc chức năng đã có bằng chứng từ trước vẫn được giữ, nhưng không tự chuyển thành tick nghiệm thu giao diện 100%:
 

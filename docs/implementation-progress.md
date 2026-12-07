@@ -1,5 +1,15 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## UI-STITCH09A — ST-008 Tồn kho toàn chợ Sáng — 07/12/2026
+
+Đã chốt phạm vi nội trang Sáng theo [frame nguồn](design/stitch-ST-008-light.md): shell 256/64, ba KPI, bảng sản phẩm × sạp bốn dòng và phần lô FIFO ngay dưới. Adapter riêng giữ contract API cũ, đối chiếu mọi khóa SITE cache/ledger trong một snapshot, đếm distinct(sạp,lô), giữ SELLABLE/HOLD và lịch sử SITE hợp lệ. Không cộng TRANSIT, thêm giá/ảnh hoặc đoán ngày nhận từ FIFO ước tính. Chọn sản phẩm/sạp/chi tiết và CSV đủ kết quả lọc có fingerprint/kiểm quyền cuối; lệnh điều chỉnh chưa được mở ngoài màn đích.
+
+Native browser có tổng 4.557kg = 4.521 SELLABLE + 36 HOLD, 27 lô/24 dòng/6 trang; CSV từ trang hai đủ 24 dòng/bảy cột. Reader chỉ `stock.view` tại A02: 842kg = 836 + 6, CSV bốn dòng, lookup một sạp và không thấy lệnh điều chỉnh. Chi tiết Bắp cải A02 có ba dòng/hai tình trạng, cùng lô không đếm đôi; không cắt hai dòng theo mẫu. Dashboard HOLD cũ chỉ focus/thông báo rõ, vẫn hiện đầy đủ lượng của cả hai tình trạng.
+
+Đã đối chiếu 35 vùng/12 cột ở 1280×1024: 29 vùng khớp tới 1e-6 px, sáu vùng heading/actions còn sai số chữ tối đa 0,198 px. Màu, badge và căn cột được đọc trực tiếp; vòng Tab/Escape và focus menu mobile đã sửa sau khi phát hiện focus rơi về body lúc transition. Reader, mobile 390, cuộn bảng bằng phím, reduced motion, 500/retry/CSV409 đạt. Backend 8 ca/318 assertion gồm sáu ca mới và hai ca adapter cũ; lỗi Unicode SQL3988 ở lượt đầu đã sửa và chỉ chạy lại ca lookup, giữ log ban đầu. Static và frontend typecheck/build biệt lập đạt theo [bằng chứng](evidence/ST-008-light-20261207.md); 58 bảng bảo vệ giữ nguyên sau QA.
+
+Chưa chứng nhận toàn frame/cặp 100%, ST-012/ST-013, bản Tối và quy mô production còn chờ. Tổng 0/89 cặp và các gate UI-CRM/Flutter giữ mở; tiếp theo ST-009 Sáng. Database ứng dụng nguồn không truy cập/không đổi, không backup/dọn SQL; giữ nguyên WIP khác ngoài commit.
+
 ## UI-STITCH08A — ST-007 Đối soát quỹ & Phiếu thu Sáng — 07/12/2026
 
 Đã chốt phạm vi nội trang Sáng theo [frame nguồn](design/stitch-ST-007-light.md): shell 256/64, bốn KPI, hai card kiểm quỹ/nộp tiền và bảng bốn cột/ba dòng. Phiếu thu EFFECTIVE và actual RETURN payout được chứng minh native tại snapshot; kỳ ACTIVE của bảng tách khỏi queue hiện tại và nghĩa vụ còn phải hoàn. Quyền từng phần, danh tính khách/đơn, CSV toàn kết quả/HMAC và kiểm lại quyền cuối nhánh được giữ chặt.

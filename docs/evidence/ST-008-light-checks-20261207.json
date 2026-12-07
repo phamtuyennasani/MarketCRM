@@ -1,0 +1,763 @@
+{
+  "baseline_commit": "8e8577e2364bafdedc59a6e8935c26ffa0c33f3c",
+  "revision": "Implementation is identified by the delivered source hashes and scoped blobs in this commit; no future commit or push is asserted.",
+  "status": "Light in-page functional milestone checked; whole-frame and light/dark pair certification remain pending.",
+  "source_sha256": {
+    "backend/app/Http/Controllers/Web/InventoryStockController.php": "84d83b39bcaccc50572e1240c21d80c639112580ce29a6666315546a2156fb05",
+    "backend/app/Support/Crm/InventoryStockAccess.php": "393b8d98bb9a9910b84bb95892791fb8ff174d43f30889aae52d9087006cfa69",
+    "backend/app/Support/Crm/InventoryStockFilters.php": "4b08985856f83c2aed2afa788b9e350af20496daf0c71a311e5b2eec71c63f33",
+    "backend/app/Support/Crm/InventoryStockCsv.php": "05001873452d4e1cfa7f1c41c015395de433f9b437f4ea47d9db4eeaa71acce0",
+    "backend/app/Support/Crm/InventoryStockReadModel.php": "ce3b0046acb476aa0ffbcbd358cd13850feb79bd766ec150729607e40ee9e85b",
+    "backend/app/Support/Crm/InventoryStockSource.php": "d8ca69c46312a0ee7b96818dcec35407aef2b96c82301eab84416bbf3e79aaed",
+    "backend/tests/Feature/Core/Office/InventoryStockPageTest.php": "4a424241db3ffea1b0df174c1f8466ee5bb5b2903bd9e7fbfd2bfb3befdafe31",
+    "backend/resources/js/Pages/Crm/InventoryStock.vue": "66a550f172b937b7ef389bc9484d30e30675d204d5df0442945351e0b386ba41",
+    "backend/resources/js/crm/inventory-stock.ts": "f70b6559a4ebbe0efd958705bf1516070281edc85fc102c14cf5e0a63eb6f5fc",
+    "backend/resources/css/stitch-inventory-stock.css": "140fd7239946523fc949c2ba372473e2377eea98356e2312127fe40d4b43df3b",
+    "backend/resources/js/Layouts/StitchLayout.vue": "488d72490711617f3d4668f6bd76d5706a018420122a08148ce4226753e2856c"
+  },
+  "source_git_lf_sha256": {
+    "backend/app/Http/Controllers/Web/InventoryStockController.php": "84d83b39bcaccc50572e1240c21d80c639112580ce29a6666315546a2156fb05",
+    "backend/app/Support/Crm/InventoryStockAccess.php": "393b8d98bb9a9910b84bb95892791fb8ff174d43f30889aae52d9087006cfa69",
+    "backend/app/Support/Crm/InventoryStockFilters.php": "4b08985856f83c2aed2afa788b9e350af20496daf0c71a311e5b2eec71c63f33",
+    "backend/app/Support/Crm/InventoryStockCsv.php": "05001873452d4e1cfa7f1c41c015395de433f9b437f4ea47d9db4eeaa71acce0",
+    "backend/app/Support/Crm/InventoryStockReadModel.php": "ce3b0046acb476aa0ffbcbd358cd13850feb79bd766ec150729607e40ee9e85b",
+    "backend/app/Support/Crm/InventoryStockSource.php": "d8ca69c46312a0ee7b96818dcec35407aef2b96c82301eab84416bbf3e79aaed",
+    "backend/tests/Feature/Core/Office/InventoryStockPageTest.php": "4a424241db3ffea1b0df174c1f8466ee5bb5b2903bd9e7fbfd2bfb3befdafe31",
+    "backend/resources/js/Pages/Crm/InventoryStock.vue": "03f7615ebcb24d9a46672a2ec7691210566568d373def406bac3df86299e8997",
+    "backend/resources/js/crm/inventory-stock.ts": "f70b6559a4ebbe0efd958705bf1516070281edc85fc102c14cf5e0a63eb6f5fc",
+    "backend/resources/css/stitch-inventory-stock.css": "140fd7239946523fc949c2ba372473e2377eea98356e2312127fe40d4b43df3b",
+    "backend/resources/js/Layouts/StitchLayout.vue": "488d72490711617f3d4668f6bd76d5706a018420122a08148ce4226753e2856c"
+  },
+  "scoped_web_sha256": "9a017ad03eea905f72462c7891ab567ed08670bf773a37daa32c059c1b89a640",
+  "scoped_web_git_lf_sha256": "9a017ad03eea905f72462c7891ab567ed08670bf773a37daa32c059c1b89a640",
+  "scoped_existing_test_path": "backend/tests/Feature/Core/Office/OfficeSpaApiTest.php",
+  "scoped_existing_test_sha256": "fde73cee973ea1c71472b52a4691c17f4491383592dc66cbd751819585873c4d",
+  "scoped_existing_test_git_lf_sha256": "fde73cee973ea1c71472b52a4691c17f4491383592dc66cbd751819585873c4d",
+  "scoped_existing_test_scope": "Committed 8e8577e blob with exactly two Inventory/Index -> Crm/InventoryStock component-string replacements. The working file has 38 unrelated WIP added lines; its whole-file SHA is not a delivered source hash.",
+  "source_reference": {
+    "project_url": "https://stitch.google.com/projects/12100456644064816762",
+    "node_id": "node_13161139648518740960",
+    "dark_node_id": "node_11405687295414852757",
+    "spec_path": "docs/design/stitch-ST-008-light.md",
+    "spec_sha256": "09d32aadb45c0fdcd632ba8162faa43ac14100479e7b286582d0d3074edffa37",
+    "measurements_path": "docs/evidence/ST-008-source-20261207.json",
+    "measurements_sha256": "8fc7bb9ac380ffb011504e561b2390a9b9f8366f1c43ae60ab75af27558362db"
+  },
+  "checks": {
+    "backend": {
+      "status": "PASS",
+      "distinct_cases": 8,
+      "distinct_passing_assertions": 318,
+      "new_cases": 6,
+      "new_assertions": 176,
+      "affected_legacy_cases": 2,
+      "affected_legacy_assertions": 142,
+      "legacy_methods": {
+        "Tests\\Feature\\Core\\Office\\OfficeSpaApiTest::test_office_spa_end_to_end_identity_catalog_inventory_purchasing_and_reports": {
+          "passed": true,
+          "assertions": 105
+        },
+        "Tests\\Feature\\Core\\Office\\OfficeSpaApiTest::test_vue_inventory_lookups_and_data_enforce_current_scope": {
+          "passed": true,
+          "assertions": 37
+        }
+      },
+      "case_results": {
+        "Tests\\Feature\\Core\\Office\\InventoryStockPageTest::test_native_site_product_grains_positive_distinct_lots_and_fifo_detail_preserve_quantity_and_latest_movement_meaning": {
+          "passed": true,
+          "assertions": 36
+        },
+        "Tests\\Feature\\Core\\Office\\InventoryStockPageTest::test_filters_lookups_and_four_row_selection_use_authorized_balance_membership_and_literal_search": {
+          "passed": true,
+          "assertions": 42
+        },
+        "Tests\\Feature\\Core\\Office\\InventoryStockPageTest::test_page_and_details_need_current_stock_scope_but_historical_inactive_sites_remain_readable_without_catalog_or_cost_grants": {
+          "passed": true,
+          "assertions": 29
+        },
+        "Tests\\Feature\\Core\\Office\\InventoryStockPageTest::test_snapshot_keeps_rows_details_summary_and_fingerprint_coherent_and_final_scope_identity_revocations_fail_closed": {
+          "passed": true,
+          "assertions": 15
+        },
+        "Tests\\Feature\\Core\\Office\\InventoryStockPageTest::test_cache_ledger_drift_missing_positive_cache_and_false_positive_zero_cache_return_source_conflict_only_inside_scope": {
+          "passed": true,
+          "assertions": 13
+        },
+        "Tests\\Feature\\Core\\Office\\InventoryStockPageTest::test_csv_uses_all_filtered_groups_from_page_two_with_hmac_snapshot_safe_cells_and_live_permission_stale_rejection": {
+          "passed": true,
+          "assertions": 41
+        },
+        "Tests\\Feature\\Core\\Office\\OfficeSpaApiTest::test_office_spa_end_to_end_identity_catalog_inventory_purchasing_and_reports": {
+          "passed": true,
+          "assertions": 105
+        },
+        "Tests\\Feature\\Core\\Office\\OfficeSpaApiTest::test_vue_inventory_lookups_and_data_enforce_current_scope": {
+          "passed": true,
+          "assertions": 37
+        }
+      },
+      "runs": [
+        {
+          "label": "initial",
+          "tests": 8,
+          "passed": 7,
+          "errors": 0,
+          "failures": 1,
+          "assertions": 308,
+          "junit_sha256": "997faff5dca19d2dd8ee11c8776eb044e2141e09173a555b1731a01a8d93b33b",
+          "stdout_sha256": "3f11be8504f39afc028e762a371d9c0a012515baf26a8ec78f88d838aac31c32",
+          "stdout_format": "Captured RTK PHPUnit result output; per-case detail is in JUnit, not a full raw console transcript.",
+          "junit": ".runtime/st008-checkout/backend/storage/logs/st008-inventory-initial.xml",
+          "stdout": ".runtime/st008-checkout/backend/storage/logs/st008-inventory-initial.stdout.log"
+        },
+        {
+          "label": "unicode-lookup-retry",
+          "tests": 1,
+          "passed": 1,
+          "errors": 0,
+          "failures": 0,
+          "assertions": 42,
+          "junit_sha256": "90c92ef95e17f611d87725bdbf7395d17e5d8637f8e50a7cc0ba06665dcf29e9",
+          "stdout_sha256": "3867e2e644e8abbf48c2e01befc842fc4b573f40277e880296ccb912a4eed4b5",
+          "stdout_format": "Captured RTK PHPUnit result output; per-case detail is in JUnit, not a full raw console transcript.",
+          "junit": ".runtime/st008-checkout/backend/storage/logs/st008-inventory-unicode-lookup-retry.xml",
+          "stdout": ".runtime/st008-checkout/backend/storage/logs/st008-inventory-unicode-lookup-retry.stdout.log"
+        }
+      ],
+      "initial_failure": "One real application defect: MySQL3988 when Unicode name search entered an ASCII code LIKE branch. Root converted code to utf8mb4, preserving literal wildcard escaping. Only the failed lookup case was rerun, adding a Unicode site-name regression.",
+      "initial_passed_cases": 7,
+      "initial_passing_assertions": 276,
+      "failed_case_assertions_excluded": 32,
+      "retry_passed_cases": 1,
+      "retry_assertions": 42,
+      "seven_main_clean_php_hashes_match": true,
+      "isolated_backend_paths": 9,
+      "routes": "Only index rewiring plus four new GET routes; legacy data/sites contracts retained.",
+      "guard": {
+        "environment": "testing",
+        "actual_databases": {
+          "mysql": "marketcrm_test",
+          "mysql_report": "marketcrm_test"
+        },
+        "completed_before_each_phpunit": true,
+        "local_autoload_classes": 12
+      },
+      "lint": "Eight scoped clean PHP files PASS initially; changed Controller/test checked after Unicode fix.",
+      "pint": "New test and scoped legacy test PASS; six app files PASS reported by root/warehouse.",
+      "phpstan": "Level7 six app files PASS reported by root/warehouse; test owner did not run a broad static suite."
+    },
+    "frontend": {
+      "isolated_typecheck_build": "PASS",
+      "four_current_files_match_main_clean_build": true,
+      "vite_manifest_sha256": "cee7a5d8e086840246e439cf77239839bc0fda104a22a42106731b7ca6b0c27a",
+      "main_source_and_inventory_css_unchanged_after_geometry": true,
+      "final_shared_layout_mobile_focus_verified": true,
+      "shared_layout_fix": {
+        "observed_by": "root",
+        "actual_bug": "nextTick focus was lost to body during menu visibility transition.",
+        "changes": [
+          "Two requestAnimationFrame focus scheduling with cancel/cleanup",
+          "Skip link inert during menu",
+          "Complete Tab loop",
+          "Toast dismissal preserves overlay focus",
+          "Guard after nextTick prevents scheduling after unmount, fast close or dialog opening."
+        ],
+        "final_browser_recheck": "PASS on latest four-file InventoryStock-kEG7tPoO build: menu Dashboard focus, skip inert, focused Escape restores opener/expanded false."
+      },
+      "page_asset": "assets/InventoryStock-kEG7tPoO.js",
+      "independent_cleanup_race_review": "PASS, finance agent reviewed latest guard.",
+      "user_vite_hot_file_preserved": true
+    },
+    "browser_manual": {
+      "observed_by": "root on final four-file build",
+      "database": "marketcrm_browser_test",
+      "native_pagination": {
+        "status": "PASS",
+        "groups": 24,
+        "pages": 6,
+        "rows_per_page": 4,
+        "page_two_export_rows": 24
+      },
+      "reader": {
+        "permissions": [
+          "stock.view"
+        ],
+        "assigned_site": "ST001-A02",
+        "site_lookup_only_assigned_site": true,
+        "adjust_controls_absent_in_header_rows_detail": true
+      },
+      "selected_reader_detail": {
+        "product": "Bắp cải trắng",
+        "site": "ST001-A02",
+        "positive_condition_rows": 3,
+        "distinct_physical_lots": 2,
+        "first_physical_lot_has_hold_and_sellable": true,
+        "all_positive_rows_shown": true,
+        "fifo_latest_labels_origin_dates_checked": true,
+        "evidence_scope": "Root manual selected-row observation; saved reader DTO uses the initial default selection."
+      },
+      "unicode_selectors": {
+        "status": "PASS",
+        "product_query": "Cà rốt",
+        "site_query": "Khu A",
+        "keyboard_arrowdown_enter": true,
+        "carrot_A02_qty": "145.000",
+        "carrot_A02_hold_qty": "0.000"
+      },
+      "legacy_hold_attention": {
+        "status": "PASS",
+        "show_only_condition": "HOLD",
+        "focus_hold_kpi": true,
+        "vietnamese_toast_seconds": 5,
+        "hidden_condition_filter": false,
+        "native_totals": {
+          "qty": "842.000",
+          "sellable_qty": "836.000",
+          "hold_qty": "6.000"
+        }
+      },
+      "data_500_retry": {
+        "status": "PASS",
+        "during_row_change": true,
+        "old_rows_detail_kpis_cleared": true,
+        "focus_retry": true,
+        "export_disabled": true,
+        "after_retry_main_focus": true,
+        "restored_native_qty": "842.000"
+      },
+      "csv_409_retry": {
+        "status": "PASS",
+        "notice": true,
+        "focus_retry": true,
+        "export_disabled": true,
+        "after_retry_main_focus_native_restored": true
+      },
+      "mobile": {
+        "status": "PASS",
+        "viewport": [
+          390,
+          844
+        ],
+        "document_width": 375,
+        "no_document_horizontal_overflow": true,
+        "both_tables_client_width": 308,
+        "both_tables_scroll_width": 941,
+        "detail_arrowright_scroll": 40,
+        "initial_focus_dashboard_inside_sidebar": true,
+        "workspace_and_skip_inert": true,
+        "shift_tab_brand_to_account": true,
+        "tab_account_to_brand": true,
+        "actual_focused_escape_restores_open_button": true,
+        "reduced_motion": true,
+        "main_animation_seconds": 0
+      },
+      "session_switch": {
+        "scope": "Sandbox automation only",
+        "full_to_reader": "CDP deletion of only marketcrm-session on 127.0.0.1; manager Stitch shell has no Logout until the account destination.",
+        "reader_logout": "Existing actual UI",
+        "other_cookies_or_storage_cleared": false
+      },
+      "temporary_fetch_media_viewport_overrides_cleared": true,
+      "full_st001_qa_restored": true
+    },
+    "csv_downloads": [
+      {
+        "viewer": "full",
+        "download_filename": "ton-kho-theo-sap-2026-12-07.csv",
+        "sha256": "24aa7d86f723a630c0dcf838a2dfe9c6d6cf8a93eb4795500976782df934cfd2",
+        "bytes": 3278,
+        "data_rows": 24,
+        "columns": 7,
+        "headers": [
+          "Mã sản phẩm",
+          "Sản phẩm",
+          "Sạp",
+          "Số lô tồn",
+          "SELLABLE (kg)",
+          "HOLD (kg)",
+          "Tổng tồn tại sạp (kg)"
+        ],
+        "exact_decimal_totals": {
+          "sellable_qty": "4521.000",
+          "hold_qty": "36.000",
+          "qty": "4557.000"
+        },
+        "lot_count_sum": 27,
+        "bom_utf8": true,
+        "crlf": true,
+        "metadata_fingerprint_matches_native_dto": true,
+        "private_keys_absent": true,
+        "scope_site_count": 6
+      },
+      {
+        "viewer": "reader",
+        "download_filename": "ton-kho-theo-sap-2026-12-07 (1).csv",
+        "sha256": "ee7d228d38dc9e2481f87ab3cdf0095da56a043b8d1f3c890efcf5a83ebba2da",
+        "bytes": 1749,
+        "data_rows": 4,
+        "columns": 7,
+        "headers": [
+          "Mã sản phẩm",
+          "Sản phẩm",
+          "Sạp",
+          "Số lô tồn",
+          "SELLABLE (kg)",
+          "HOLD (kg)",
+          "Tổng tồn tại sạp (kg)"
+        ],
+        "exact_decimal_totals": {
+          "sellable_qty": "836.000",
+          "hold_qty": "6.000",
+          "qty": "842.000"
+        },
+        "lot_count_sum": 6,
+        "bom_utf8": true,
+        "crlf": true,
+        "metadata_fingerprint_matches_native_dto": true,
+        "private_keys_absent": true,
+        "scope_site_count": 1
+      }
+    ]
+  },
+  "geometry": {
+    "viewport": [
+      1280,
+      1024
+    ],
+    "device_pixel_ratio": 1.5,
+    "method": "Root rendered-DOM comparison with a temporary source-example DTO, no POST or database substitution. All 35 regions and 12 columns inspected; native data restored afterwards. Main source/CSS unchanged by later shared menu-focus fix.",
+    "actual_rects": {
+      "main": [
+        256,
+        64,
+        1024,
+        960
+      ],
+      "heading_row": [
+        280,
+        88,
+        976,
+        70
+      ],
+      "heading_text": [
+        280,
+        88,
+        616.6041870117188,
+        70
+      ],
+      "heading": [
+        280,
+        88,
+        616.6041870117188,
+        30
+      ],
+      "description": [
+        280,
+        122,
+        616.6041870117188,
+        36
+      ],
+      "heading_actions": [
+        912.6041870117188,
+        114,
+        343.3958435058594,
+        44
+      ],
+      "history_link": [
+        912.6041870117188,
+        114,
+        153.96875,
+        44
+      ],
+      "adjustment_link": [
+        1074.572998046875,
+        114,
+        181.42709350585935,
+        44
+      ],
+      "kpis": [
+        280,
+        174,
+        976,
+        107.33333587646484
+      ],
+      "kpi_1": [
+        280,
+        174,
+        314.66668701171875,
+        107.33333587646484
+      ],
+      "kpi_2": [
+        610.6666870117188,
+        174,
+        314.66668701171875,
+        107.33333587646484
+      ],
+      "kpi_3": [
+        941.3333740234376,
+        174,
+        314.66668701171875,
+        107.33333587646484
+      ],
+      "stock_card": [
+        280,
+        297.3333435058594,
+        976,
+        366
+      ],
+      "stock_header": [
+        296.66668701171875,
+        314,
+        942.6666870117188,
+        40
+      ],
+      "stock_heading": [
+        296.66668701171875,
+        321,
+        279.2083435058594,
+        26
+      ],
+      "stock_filters": [
+        930,
+        314,
+        309.3333435058594,
+        40
+      ],
+      "product_control": [
+        930,
+        314,
+        128.6666717529297,
+        40
+      ],
+      "site_control": [
+        1070.666748046875,
+        314,
+        168.6666717529297,
+        40
+      ],
+      "stock_table_wrapper": [
+        296.66668701171875,
+        366,
+        942.6666870117188,
+        228
+      ],
+      "stock_table": [
+        297.3333435058594,
+        366.6666870117187,
+        941.3333740234376,
+        226.6666717529297
+      ],
+      "stock_table_header": [
+        297.3333435058594,
+        366.6666870117187,
+        941.3333740234376,
+        32.333335876464844
+      ],
+      "stock_row_1": [
+        297.3333435058594,
+        399,
+        941.3333740234376,
+        48.66666793823242
+      ],
+      "stock_row_2": [
+        297.3333435058594,
+        447.6666870117187,
+        941.3333740234376,
+        48.66666793823242
+      ],
+      "stock_row_3": [
+        297.3333435058594,
+        496.3333435058594,
+        941.3333740234376,
+        48.66666793823242
+      ],
+      "stock_row_4": [
+        297.3333435058594,
+        545,
+        941.3333740234376,
+        48.33333587646485
+      ],
+      "stock_footer": [
+        296.66668701171875,
+        606,
+        942.6666870117188,
+        40.66666793823242
+      ],
+      "detail_card": [
+        280,
+        679.3333740234375,
+        976,
+        202
+      ],
+      "detail_header": [
+        296.66668701171875,
+        696,
+        942.6666870117188,
+        26
+      ],
+      "detail_heading": [
+        296.66668701171875,
+        696,
+        416.6458435058594,
+        26
+      ],
+      "detail_adjustment_link": [
+        1048.2396240234375,
+        701,
+        191.09375,
+        16
+      ],
+      "detail_table_wrapper": [
+        296.66668701171875,
+        734,
+        942.6666870117188,
+        130.6666717529297
+      ],
+      "detail_table": [
+        297.3333435058594,
+        734.6666870117188,
+        941.3333740234376,
+        129.33334350585938
+      ],
+      "detail_table_header": [
+        297.3333435058594,
+        734.6666870117188,
+        941.3333740234376,
+        32.333335876464844
+      ],
+      "detail_row_1": [
+        297.3333435058594,
+        767,
+        941.3333740234376,
+        48.66666793823242
+      ],
+      "detail_row_2": [
+        297.3333435058594,
+        815.6666870117188,
+        941.3333740234376,
+        48.33333587646485
+      ]
+    },
+    "region_count": 35,
+    "regions_below_1e_6_css_px": 29,
+    "region_deltas_css_px": {
+      "main": 0,
+      "heading_row": 0,
+      "heading_text": 0.1979369882812989,
+      "heading": 0.1979369882812989,
+      "description": 0.1979369882812989,
+      "heading_actions": 0.1979369882812989,
+      "history_link": 0.1979369882812989,
+      "adjustment_link": 0.1979215058593411,
+      "kpis": 1.2353515899121703e-07,
+      "kpi_1": 1.2353515899121703e-07,
+      "kpi_2": 1.2353515899121703e-07,
+      "kpi_3": 1.2353515899121703e-07,
+      "stock_card": 4.941406359648681e-07,
+      "stock_header": 1.1718725545506459e-08,
+      "stock_heading": 4.941406359648681e-07,
+      "stock_filters": 4.941406359648681e-07,
+      "product_control": 2.4707031798243406e-07,
+      "site_control": 2.4707031798243406e-07,
+      "stock_table_wrapper": 1.1718725545506459e-08,
+      "stock_table": 4.941406359648681e-07,
+      "stock_table_header": 4.941406359648681e-07,
+      "stock_row_1": 4.941406359648681e-07,
+      "stock_row_2": 4.941406359648681e-07,
+      "stock_row_3": 4.941406359648681e-07,
+      "stock_row_4": 4.941406359648681e-07,
+      "stock_footer": 6.176757949560852e-08,
+      "detail_card": 2.3437451091012917e-08,
+      "detail_header": 1.1718725545506459e-08,
+      "detail_heading": 4.941406359648681e-07,
+      "detail_adjustment_link": 2.3437451091012917e-08,
+      "detail_table_wrapper": 2.4707031798243406e-07,
+      "detail_table": 4.941406359648681e-07,
+      "detail_table_header": 4.941406359648681e-07,
+      "detail_row_1": 4.941406359648681e-07,
+      "detail_row_2": 4.941406359648681e-07
+    },
+    "max_region_delta_css_px": 0.1979369882812989,
+    "retained_heading_action_region_count": 6,
+    "span_wrap_did_not_remove_small_text_width_delta": true,
+    "fixed_width_compensation_added": false,
+    "stock_column_deltas_css_px": [
+      2.4707031798243406e-07,
+      2.4707031798243406e-07,
+      1.2353515899121703e-07,
+      0.0,
+      0.0,
+      2.4707031798243406e-07,
+      0.0
+    ],
+    "detail_column_deltas_css_px": [
+      2.4707031798243406e-07,
+      0.0,
+      0.0,
+      0.0,
+      1.1718725545506459e-08
+    ],
+    "columns_below_1e_6_css_px": 12,
+    "max_column_delta_css_px": 2.4707031798243406e-07,
+    "fonts_status": "loaded",
+    "font_checks": [
+      true,
+      true,
+      true
+    ],
+    "selected_styles_verified": {
+      "column_alignments": [
+        "left",
+        "left",
+        "center",
+        "right",
+        "right",
+        "right",
+        "right"
+      ],
+      "site_color": "#1a1c1a",
+      "sellable_color": "#254b36",
+      "hold_quantity_color": "#69361d",
+      "hold_badge_background": "#854d31",
+      "hold_badge_color": "#ffc8b0",
+      "sellable_badge_background": "#cde9d7",
+      "sellable_badge_color": "#516a5c"
+    },
+    "full_frame_pixel_diff_certified": false
+  },
+  "native_browser": {
+    "basis": "CURRENT_SITE_STOCK",
+    "full_summary": {
+      "qty": "4557.000",
+      "sellable_qty": "4521.000",
+      "hold_qty": "36.000",
+      "lot_count": 27,
+      "hold_lot_count": 6
+    },
+    "full_groups": 24,
+    "full_pages": 6,
+    "reader_summary": {
+      "qty": "842.000",
+      "sellable_qty": "836.000",
+      "hold_qty": "6.000",
+      "lot_count": 6,
+      "hold_lot_count": 1
+    },
+    "reader_groups": 4,
+    "proof": "Complete current SITE cache/ledger reconciliation in one read snapshot; SITE history preserved, TRANSIT excluded.",
+    "native_read_helper_checks": {
+      "positive_group_totals": true,
+      "fifo_and_origin_dates": true,
+      "latest_movement_scope": true,
+      "normal_dto_private_keys_absent": true,
+      "stock_or_financial_fixture_writes": false
+    },
+    "typed_command_completion_or_historical_as_of_claim": false
+  },
+  "protected_tables": {
+    "count": 58,
+    "names": [
+      "customers",
+      "customer_site_accounts",
+      "receivable_entries",
+      "opening_receivables",
+      "receivable_adjustments",
+      "payment_receipts",
+      "sale_settlement_snapshots",
+      "settlement_corrections",
+      "return_financial_resolutions",
+      "refund_obligations",
+      "receivable_cutover_batches",
+      "customer_financial_provenance",
+      "stock_events",
+      "stock_movements",
+      "stock_balances",
+      "sales",
+      "sale_items",
+      "sale_returns",
+      "stock_counts",
+      "stock_count_lines",
+      "shifts",
+      "shift_close_snapshots",
+      "cash_events",
+      "goods_receipts",
+      "goods_receipt_lines",
+      "request_results",
+      "audit_logs",
+      "business_periods",
+      "business_period_sites",
+      "cash_counts",
+      "cash_fund_movements",
+      "cash_sessions",
+      "refund_payouts",
+      "refund_payout_intents",
+      "sale_return_lines",
+      "receipt_components",
+      "products",
+      "sites",
+      "stock_locations",
+      "lots",
+      "opening_balances",
+      "opening_balance_lines",
+      "admin_stock_adjustments",
+      "admin_stock_adjustment_lines",
+      "stock_condition_changes",
+      "stock_condition_change_lines",
+      "waste_documents",
+      "waste_document_lines",
+      "lot_cost_versions",
+      "lot_sale_price_suggestions",
+      "suppliers",
+      "purchase_plans",
+      "purchase_plan_lines",
+      "attachments",
+      "site_payment_settings",
+      "cash_sources",
+      "cash_source_uses",
+      "sale_groups"
+    ],
+    "before_sha256": "5816c038b37768b34fc8403c21fc536f333b4d51507928a8c146f1e567bd1a40",
+    "after_sha256": "cbec491a95a1f7ff99f856522b93e3695d79164c3a817d140957c4861ecefd4b",
+    "all_protected_tables_unchanged": true,
+    "changed_tables": [],
+    "reader_identity_prepared_before_baseline": true,
+    "source_database_accessed": false
+  },
+  "private_artifact_sha256": {
+    ".runtime/st008-backend-validation.json": "db8b9f0626dab609004cefce5b463487d6e3f26746286d273881db7e2a12dc88",
+    ".runtime/st008-build-evidence.json": "fceb8964a0a3093505121737ad170ff2c452441736edf9171d8cedf1dfc6b518",
+    ".runtime/st008-frontend-manifest.json": "eff467ec39f422be4d912e2074f9836e765a3a152b45998d82f16eb5f4f33658",
+    ".runtime/st008-browser-geometry.json": "12aac43070db93cff66bfc1a036b1c793e773ac7026b1d4ed722c52cfc35a0e4",
+    ".runtime/st008-browser-inventory.json": "08af01f1e910edd687453aa99cb5948b0e5e9971227df0a146b16275b6cc8723",
+    ".runtime/st008-browser-reader.json": "94cf90755d4f1d48cdc2e3782b3ad5c74e24bc18aa95cf6b1310f1a5099ac496",
+    ".runtime/st008-browser-data.json": "642ec5de4f93d3413aa82122d9353dadefcfb07d54c9ea6726c5e2142e797673",
+    ".runtime/st008-browser-reader-data.json": "11f4e40a4df51a2eb03880ace9b2db77df73b56b2073c5a46d91fddfe195bf9e",
+    ".runtime/st008-browser-immutable-before.json": "5816c038b37768b34fc8403c21fc536f333b4d51507928a8c146f1e567bd1a40",
+    ".runtime/st008-browser-immutable-after.json": "cbec491a95a1f7ff99f856522b93e3695d79164c3a817d140957c4861ecefd4b",
+    ".runtime/st008-browser-proof.php": "2587d6d5208011d5005617f8b7adb80158b4fa7ca3d06c8548fb0b38a73439bc"
+  },
+  "pending": {
+    "whole_light_frame_100_percent_certification": true,
+    "dark": true,
+    "light_dark_pair": true,
+    "dependent_screens": [
+      "ST-012",
+      "ST-013"
+    ],
+    "production_scale": true
+  },
+  "limits": [
+    "35-region geometry and selected colors are not full-frame pixel-diff certification.",
+    "Six heading/action rectangles retain up to about 0.198 CSS pixel text-width displacement.",
+    "The source sample displays three lots but only two detail rows; native detail remains complete rather than being cropped to match.",
+    "Controlled visual DTO has no POST or database substitution and is separate from native quantity/permission evidence.",
+    "Current SITE cache/ledger reconciliation is not typed command-completion proof or historical as_of UI.",
+    "The 20000-source guard is not production-scale load verification.",
+    "Raw keys, tokens, credentials, private export scopes and source/customer payloads are not copied into this aggregate."
+  ],
+  "source_database_accessed": false,
+  "source_database_changed": false,
+  "sql_backup_skipped": true,
+  "complete_pairs": 0,
+  "total_pairs": 89
+}

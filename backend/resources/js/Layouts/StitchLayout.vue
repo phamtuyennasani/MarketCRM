@@ -27,11 +27,11 @@ const props = defineProps<{
     dialogOpen?: boolean;
 }>();
 const emit = defineEmits<{ export: [] }>();
-function keepDialogFocus(event: PointerEvent) { if (props.dialogOpen) event.preventDefault(); }
+function keepOverlayFocus(event: PointerEvent) { if (props.dialogOpen || isMobile.value && menuOpen.value) event.preventDefault(); }
 const menuOpen = ref(false), isMobile = ref(false), menuTrigger = ref<HTMLButtonElement>(), navigation = ref<HTMLElement>(), sidebar = ref<HTMLElement>();
 let mobileQuery: MediaQueryList | undefined;
 const currentPendingCostCount = ref<number | null>(null);
-let costRequest: AbortController | undefined, costGeneration = 0, mounted = false;
+let costRequest: AbortController | undefined, costGeneration = 0, mounted = false, menuFocusFrame: number | undefined;
 
 type NavItem = { key: string; label: string; icon: string; href?: string };
 const menu: { label: string; items: NavItem[] }[] = [
@@ -106,26 +106,40 @@ watch([() => props.pendingCostCount, () => props.navigationKeys, () => props.act
 function planned(label: string) { notify(`Màn ${label} đang được hoàn thiện theo thiết kế Stitch.`, 'success'); }
 function navigate(item: NavItem) {
     if (!delivered.has(item.key)) { if (isMobile.value) closeMenu(); planned(item.label); }
-    else menuOpen.value = false;
+    else { cancelMenuFocus(); menuOpen.value = false; }
 }
-function closeMenu() { menuOpen.value = false; nextTick(() => menuTrigger.value?.focus()); }
-function mediaChanged() { isMobile.value = mobileQuery?.matches ?? false; if (!isMobile.value) menuOpen.value = false; }
+function cancelMenuFocus() { if (menuFocusFrame !== undefined) cancelAnimationFrame(menuFocusFrame); menuFocusFrame = undefined; }
+function closeMenu() { if (!menuOpen.value) return; cancelMenuFocus(); menuOpen.value = false; nextTick(() => { if (mounted) menuTrigger.value?.focus(); }); }
+function mediaChanged() { isMobile.value = mobileQuery?.matches ?? false; if (!isMobile.value) { cancelMenuFocus(); menuOpen.value = false; } }
 function trapMenu(event: KeyboardEvent) {
     if (!isMobile.value || !menuOpen.value || event.key !== 'Tab') return;
     const controls = Array.from(sidebar.value?.querySelectorAll<HTMLElement>('a[href],button:not(:disabled),summary') ?? [])
         .filter(control => control.tagName === 'SUMMARY' || !control.closest('details:not([open])'));
     const first = controls[0], last = controls[controls.length - 1];
-    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
-    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+    const outside = !controls.includes(document.activeElement as HTMLElement);
+    if (event.shiftKey && (document.activeElement === first || outside)) { event.preventDefault(); last?.focus(); }
+    else if (!event.shiftKey && (document.activeElement === last || outside)) { event.preventDefault(); first?.focus(); }
 }
-async function toggleMenu() { menuOpen.value = !menuOpen.value; if (menuOpen.value) { await nextTick(); navigation.value?.querySelector<HTMLElement>('summary,a,button')?.focus(); } }
+async function toggleMenu() {
+    if (menuOpen.value) { closeMenu(); return; }
+    menuOpen.value = true; await nextTick(); cancelMenuFocus();
+    if (!mounted || !isMobile.value || !menuOpen.value || props.dialogOpen) return;
+    // Visibility transitions and inert focus repair settle at the paint boundary.
+    // Focus after that boundary, and cancel both frames if the menu closes.
+    menuFocusFrame = requestAnimationFrame(() => {
+        menuFocusFrame = requestAnimationFrame(() => {
+            menuFocusFrame = undefined;
+            if (mounted && isMobile.value && menuOpen.value && !props.dialogOpen) navigation.value?.querySelector<HTMLElement>('summary,a,button')?.focus({ preventScroll: true });
+        });
+    });
+}
 onMounted(() => { mounted = true; mobileQuery = window.matchMedia('(max-width: 900px)'); mediaChanged(); mobileQuery.addEventListener('change', mediaChanged); loadPendingCostCount(); });
-onUnmounted(() => { mounted = false; cancelPendingCostCount(); mobileQuery?.removeEventListener('change', mediaChanged); clearToast(); });
+onUnmounted(() => { mounted = false; cancelMenuFocus(); cancelPendingCostCount(); mobileQuery?.removeEventListener('change', mediaChanged); clearToast(); });
 </script>
 
 <template>
     <div class="st-dashboard" :class="{ 'st-shell-compact': shellVariant === 'compact', 'st-dialog-open': dialogOpen }">
-        <a :href="'#' + mainId" class="st-skip" :inert="dialogOpen">Đến nội dung chính</a>
+        <a :href="'#' + mainId" class="st-skip" :inert="dialogOpen || isMobile && menuOpen">Đến nội dung chính</a>
         <aside ref="sidebar" class="st-sidebar" :class="{ 'is-open': menuOpen }" :inert="props.dialogOpen || isMobile && !menuOpen" :role="isMobile && menuOpen ? 'dialog' : undefined" :aria-modal="isMobile && menuOpen || undefined" aria-label="Điều hướng CRM" @keydown.esc="closeMenu" @keydown="trapMenu">
             <div class="st-sidebar-top">
                 <Link :href="brandHref" class="st-brand"><span class="st-brand-mark"><span class="st-icon" aria-hidden="true">storefront</span></span><span><strong class="st-brand-title">Chợ Đầu Mối CRM</strong><span class="st-brand-caption">Quản trị đa điểm bán</span></span></Link>
@@ -152,6 +166,6 @@ onUnmounted(() => { mounted = false; cancelPendingCostCount(); mobileQuery?.remo
             <header class="st-topbar"><span class="st-scope"><button ref="menuTrigger" type="button" class="st-menu-toggle st-icon-button" aria-label="Mở điều hướng" :aria-expanded="menuOpen" aria-controls="st-dashboard-navigation" @click="toggleMenu"><span class="st-icon" aria-hidden="true">menu</span></button><span class="st-icon st-scope-icon" aria-hidden="true">verified_user</span><span>Phạm vi quyền: Tất cả sạp được phân quyền</span></span><div class="st-topbar-tools"><span class="st-sync" role="status"><span class="st-icon" aria-hidden="true">{{ loading ? 'sync' : failure ? 'wifi_off' : 'wifi' }}</span>{{ loading ? 'Đang đồng bộ' : failure ? 'Chưa đồng bộ' : 'Đồng bộ trực tuyến' }}</span><button v-if="shellVariant !== 'compact'" type="button" class="st-btn" :disabled="loading || !!failure || exporting || exportDisabled" @click="emit('export')"><span class="st-icon" aria-hidden="true">download</span>{{ exporting ? 'Đang xuất…' : 'Xuất CSV' }}</button></div></header>
             <slot />
         </div>
-        <div class="st-toast-region" role="status" aria-atomic="true"><Transition name="st-pop"><div v-if="toast" :key="toast.sequence" class="st-toast" :class="{ 'st-toast--error': toast.kind === 'error' }"><span class="st-icon" aria-hidden="true">{{ toast.kind === 'error' ? 'error' : 'check_circle' }}</span><p>{{ toast.text }}</p><button type="button" class="st-icon-button" aria-label="Đóng thông báo" @pointerdown="keepDialogFocus" @click="clearToast"><span class="st-icon" aria-hidden="true">close</span></button></div></Transition></div>
+        <div class="st-toast-region" role="status" aria-atomic="true"><Transition name="st-pop"><div v-if="toast" :key="toast.sequence" class="st-toast" :class="{ 'st-toast--error': toast.kind === 'error' }"><span class="st-icon" aria-hidden="true">{{ toast.kind === 'error' ? 'error' : 'check_circle' }}</span><p>{{ toast.text }}</p><button type="button" class="st-icon-button" aria-label="Đóng thông báo" @pointerdown="keepOverlayFocus" @click="clearToast"><span class="st-icon" aria-hidden="true">close</span></button></div></Transition></div>
     </div>
 </template>

@@ -1,0 +1,142 @@
+{
+  "project_url": "https://stitch.google.com/projects/12100456644064816762",
+  "node_id": "node_13161139648518740960",
+  "title": "CRM Admin · Tồn kho toàn chợ",
+  "theme": "light",
+  "observed_date": "2026-12-07",
+  "viewport": [1280, 1024],
+  "device_pixel_ratio": 1.5,
+  "source_html": "screens/crm-ton-kho/CrmTonKho.html",
+  "source_spec": "docs/design/stitch-ST-008-light.md",
+  "method": "Structured transcription of the verified live rendered frame DOM/computed-style observations recorded in the source specification and the root agent's subsequent source-computed refinements; this artifact adds no browser observations.",
+  "rect_order": ["x", "y", "width", "height"],
+  "rect_unit": "CSS pixel",
+  "rects": {
+    "main": [256, 64, 1024, 960],
+    "heading_row": [280, 88, 976, 70],
+    "heading_text": [280, 88, 616.802124, 70],
+    "heading": [280, 88, 616.802124, 30],
+    "description": [280, 122, 616.802124, 36],
+    "heading_actions": [912.802124, 114, 343.197937, 44],
+    "history_link": [912.802124, 114, 153.96875, 44],
+    "adjustment_link": [1074.770874, 114, 181.229172, 44],
+    "kpis": [280, 174, 976, 107.333336],
+    "kpi_1": [280, 174, 314.666687, 107.333336],
+    "kpi_2": [610.666687, 174, 314.666687, 107.333336],
+    "kpi_3": [941.333374, 174, 314.666687, 107.333336],
+    "stock_card": [280, 297.333344, 976, 366],
+    "stock_header": [296.666687, 314, 942.666687, 40],
+    "stock_heading": [296.666687, 321, 279.208344, 26],
+    "stock_filters": [930, 314, 309.333344, 40],
+    "product_control": [930, 314, 128.666672, 40],
+    "site_control": [1070.666748, 314, 168.666672, 40],
+    "stock_table_wrapper": [296.666687, 366, 942.666687, 228],
+    "stock_table": [297.333344, 366.666687, 941.333374, 226.666672],
+    "stock_table_header": [297.333344, 366.666687, 941.333374, 32.333336],
+    "stock_row_1": [297.333344, 399, 941.333374, 48.666668],
+    "stock_row_2": [297.333344, 447.666687, 941.333374, 48.666668],
+    "stock_row_3": [297.333344, 496.333344, 941.333374, 48.666668],
+    "stock_row_4": [297.333344, 545, 941.333374, 48.333336],
+    "stock_footer": [296.666687, 606, 942.666687, 40.666668],
+    "detail_card": [280, 679.333374, 976, 202],
+    "detail_header": [296.666687, 696, 942.666687, 26],
+    "detail_heading": [296.666687, 696, 416.645844, 26],
+    "detail_adjustment_link": [1048.239624, 701, 191.09375, 16],
+    "detail_table_wrapper": [296.666687, 734, 942.666687, 130.666672],
+    "detail_table": [297.333344, 734.666687, 941.333374, 129.333344],
+    "detail_table_header": [297.333344, 734.666687, 941.333374, 32.333336],
+    "detail_row_1": [297.333344, 767, 941.333374, 48.666668],
+    "detail_row_2": [297.333344, 815.666687, 941.333374, 48.333336]
+  },
+  "stock_columns": [165.104172, 130.510422, 95.083336, 131.03125, 120.84375, 151.916672, 146.84375],
+  "detail_columns": [185.197922, 133.46875, 138.75, 150.15625, 333.760437],
+  "styles": {
+    "shell": { "sidebar_width": 256, "header_height": 64 },
+    "main": { "padding": 24, "gap": 16 },
+    "heading_row": { "gap": 16, "text_max_width": 672, "text_gap": 4, "text_layout": "Flex content shrinks naturally to leave room for the two actions." },
+    "heading_actions": { "gap": 8 },
+    "history_link": { "background": "#ffffff", "border_color": "#c1c8c1", "padding_y": 8, "padding_x": 12, "min_height": 44, "radius": 12, "gap": 4, "icon_size": 15 },
+    "adjustment_link": { "background": "#254b36", "color": "#ffffff", "padding_y": 8, "padding_x": 16, "min_height": 44, "radius": 12, "gap": 4, "icon_size": 15 },
+    "kpi_grid": { "columns": 3, "gap": 16 },
+    "kpi": { "background": "#ffffff", "border_color": "#c1c8c1", "radius": 16, "padding": 16, "gap": 8 },
+    "card": { "background": "#ffffff", "border_color": "#c1c8c1", "radius": 16, "padding": 16, "gap": 12 },
+    "border": { "width_css": 1, "width_computed_at_dpr_1_5": 0.666667 },
+    "table": { "wrapper_border_color": "#c1c8c1", "wrapper_radius": 12, "header_background": "#f3f4f0", "header_padding_y": 8, "header_padding_x": 12, "cell_padding": 12, "border_collapse": "collapse", "divider_width_css": 1, "main_cells_nowrap": true, "main_column_3_header_and_cell_alignment": "center", "main_column_7_header_and_cell_alignment": "right", "main_site_color": "#1a1c1a", "badge_link_cell_strut": { "font_size": 16, "line_height": 24 } },
+    "detail_header": { "gap": 8 },
+    "detail_quantity": { "sellable_color": "#254b36", "hold_color": "#69361d" },
+    "colors": { "text": "#1a1c1a", "muted": "#414843", "primary": "#254b36", "tertiary": "#69361d" },
+    "hold_quantity": { "zero_color": "#414843", "positive_color": "#69361d" },
+    "lot_count_badge": { "background": "#cde9d7", "color": "#516a5c", "radius": 9999, "padding_y": 4, "padding_x": 8, "font_family": "Source Code Pro", "font_weight": 500, "font_size": 12, "line_height": 16 },
+    "sellable_badge": { "background": "#cde9d7", "color": "#516a5c", "radius": 9999, "padding_y": 4, "padding_x": 8, "font_family": "Be Vietnam Pro", "font_weight": 600, "font_size": 11, "line_height": 14, "letter_spacing": 0.2 },
+    "hold_badge": { "background": "#854d31", "color": "#ffc8b0", "radius": 9999, "padding_y": 4, "padding_x": 8, "font_family": "Be Vietnam Pro", "font_weight": 600, "font_size": 11, "line_height": 14, "letter_spacing": 0.2, "note": "Fresh source computed colors. The badge text does not use the main-table positive-HOLD quantity color." },
+    "footer": { "padding_top": 8, "border_top": true },
+    "pagination_button": { "height": 32, "padding_y": 0, "padding_x": 8, "gap": 4, "radius": 12, "font_size": 11, "line_height": 14 },
+    "typography": {
+      "h1": { "font_family": "Plus Jakarta Sans", "weight": 700, "size": 24, "line_height": 30, "letter_spacing": -0.2 },
+      "h2": { "font_family": "Plus Jakarta Sans", "weight": 700, "size": 20, "line_height": 26, "letter_spacing": -0.1 },
+      "body": { "font_family": "Be Vietnam Pro", "weight": 400, "size": 13, "line_height": 18 },
+      "title": { "font_family": "Be Vietnam Pro", "weight": 600, "size": 15, "line_height": 20 },
+      "label": { "font_family": "Be Vietnam Pro", "weight": 600, "size": 12, "line_height": 16, "letter_spacing": 0.2 },
+      "label_small": { "font_family": "Be Vietnam Pro", "weight": 600, "size": 11, "line_height": 14, "letter_spacing": 0.2 },
+      "kpi_amount": { "font_family": "Source Code Pro", "weight": 700, "size": 18, "line_height": 24, "letter_spacing": -0.2 },
+      "quantity_and_lot_code": { "font_family": "Source Code Pro", "weight": 600, "size": 14, "line_height": 20 },
+      "date_and_lot_count": { "font_family": "Source Code Pro", "weight": 500, "size": 12, "line_height": 16 }
+    }
+  },
+  "source_content": {
+    "heading": "Tồn kho toàn chợ theo Sạp & Lô FIFO",
+    "description": "Theo dõi tồn kho độc lập tại từng sạp (một dòng sản phẩm + sạp), phân tách SELLABLE / HOLD và tra cứu chi tiết lô FIFO, sổ kho. Giá chỉ quản lý tại Lô nhập.",
+    "heading_links": [
+      { "icon": "history", "label": "Lịch sử điều chỉnh", "destination_screen": "ST-013" },
+      { "icon": "tune", "label": "Điều chỉnh tồn Admin", "destination_screen": "ST-012" }
+    ],
+    "kpis": [
+      { "label": "Tổng tồn toàn chợ", "sample_value": "1.797,500 kg", "sample_caption": "Đang nằm tại 14 lô FIFO độc lập theo sạp" },
+      { "label": "Bán được (SELLABLE)", "sample_value": "1.760,000 kg", "sample_caption": "Sẵn sàng xuất bán tại từng sạp riêng biệt" },
+      { "label": "Tạm giữ (HOLD)", "sample_value": "37,500 kg", "sample_caption": "2 lô chờ kiểm tra · Xử lý qua Điều chỉnh tồn" }
+    ],
+    "stocks": {
+      "heading": "Tồn kho theo Sản phẩm + Sạp",
+      "filter_placeholders": ["Tất cả sản phẩm", "Tất cả sạp trong quyền"],
+      "columns": ["Sản phẩm", "Sạp", "Số lô tồn", "SELLABLE", "HOLD", "Tổng tồn tại sạp", "Chi tiết"],
+      "rows_per_page": 4,
+      "sample_rows": [
+        { "product": "Su su loại 1", "site": "Sạp 1 · Khu A", "lot_count": "2 lô", "sellable": "202,500 kg", "hold": "0,000 kg", "qty": "202,500 kg", "action": "Xem lô & sổ kho" },
+        { "product": "Cà rốt Đà Lạt", "site": "Sạp 2 · Khu A", "lot_count": "3 lô", "sellable": "240,000 kg", "hold": "22,500 kg", "qty": "262,500 kg", "action": "Xem lô & sổ kho" },
+        { "product": "Bắp cải trắng", "site": "Sạp 3 · Khu B", "lot_count": "2 lô", "sellable": "144,000 kg", "hold": "0,000 kg", "qty": "144,000 kg", "action": "Xem lô & sổ kho" },
+        { "product": "Khoai tây vàng", "site": "Sạp 4 · Khu C", "lot_count": "2 lô", "sellable": "210,000 kg", "hold": "15,000 kg", "qty": "225,000 kg", "action": "Xem lô & sổ kho" }
+      ],
+      "sample_footer": "Hiển thị 1–4 / 12 dòng tồn sản phẩm + sạp",
+      "pagination_labels": ["Trước", "Sau"]
+    },
+    "detail": {
+      "sample_heading": "Chi tiết lô FIFO · Cà rốt Đà Lạt (Sạp 2 · Khu A)",
+      "adjustment_link": { "label": "Mở Điều chỉnh tồn cho lô này →", "destination_screen": "ST-012" },
+      "columns": ["Mã lô FIFO", "Ngày nhập", "Trạng thái", "Tồn còn lại", "Sổ kho gần nhất"],
+      "sample_rows": [
+        { "lot_code": "CR-041226-001", "received_date": "04/12/2026", "condition": "SELLABLE", "qty": "140,000 kg", "latest_movement": "Xuất bán 60,000 kg · 05/12 06:20" },
+        { "lot_code": "CR-041226-002", "received_date": "04/12/2026", "condition": "HOLD", "qty": "22,500 kg", "latest_movement": "Trả hàng nhập HOLD · 05/12 05:10" }
+      ]
+    },
+    "no_extra_main_controls_or_columns": ["Text search box", "Condition filter", "As-of selector", "Images", "Prices", "TRANSIT"]
+  },
+  "source_sample_inconsistency": {
+    "description": "The Cà rốt sample lists 3 lots in its stock row but draws only 2 lot-detail rows. The sample quantities and count are visual source content, not an internally reconciled operational dataset.",
+    "operational_rule": "Never cap native detail at 2 rows, fabricate a missing lot or alter native counts to reproduce the sample. Render every positive lot × condition row for the selected product/site, ordered by FIFO.",
+    "selection_rule": "Native default is the first row of the current page. Source-reference comparison selects the Cà rốt row explicitly; the operational UI must not hardcode the second sample row as its default."
+  },
+  "sample_data_policy": "All products, sites, codes, quantities, counts, dates and movement labels above are recorded only as approved Stitch visual examples. They are not seed data or a claim about production stock.",
+  "implementation_boundaries": {
+    "interaction": "Row selection updates the full-width inline lot detail while retaining the stock list/KPIs/scope. It is not a modal or a generic detail page.",
+    "quantity_and_scope": "Use exact three-decimal strings and authorized SITE stock. Distinct site/lot counts must not double-count a lot with both SELLABLE and HOLD. Do not substitute global market permissions or add TRANSIT to site totals.",
+    "unknown_receipt_date": "Keep an unknown original receipt date unavailable. A FIFO ordering timestamp or estimated FIFO date is not an original receipt date.",
+    "responsive": "Preserve readable text and main-table nowrap with local keyboard horizontal scrolling instead of document overflow.",
+    "dependent_screens": ["ST-012", "ST-013"],
+    "adjustment_action": "Adjustment links are permission-gated dependent destinations; ST-008 does not itself add an inventory writer.",
+    "legacy_hold_attention": "The legacy Dashboard condition=HOLD link may request attention and focus on the HOLD KPI. It must not create a hidden filter or zero out the SELLABLE quantity.",
+    "dark_node_id": "node_11405687295414852757",
+    "dark_verified": false
+  },
+  "candidate_validation_note": "This file records the approved source only. Candidate typecheck/build results and browser comparisons belong to separate implementation evidence; no candidate pixel-match result is asserted here.",
+  "status": "Source measurements and content only; not a certificate of full pixel parity, completed dependent workflows, light/dark pair completion or production-data correctness."
+}
