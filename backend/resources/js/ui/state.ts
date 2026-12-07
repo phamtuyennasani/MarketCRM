@@ -14,7 +14,7 @@ export function notify(message: string, tone: 'success' | 'error' = 'success') {
     toastTimer = setTimeout(dismissToast, 5000);
 }
 
-export type LocalOption = { id: string; label: string; keywords?: string };
+export type LocalOption = { id: string; label: string; keywords?: string; disabled?: boolean };
 export function searchText(value: string) {
     return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLocaleLowerCase('vi').trim();
 }

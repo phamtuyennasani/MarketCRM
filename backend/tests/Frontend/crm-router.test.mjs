@@ -54,7 +54,7 @@ test('frontend routes resolve real URLs, context, browser history and missing sc
             assert.equal(router.currentRoute.value.name, 'not-found');
             assert.equal(router.currentRoute.value.meta.ready, false);
         });
-        await t.test('received UI has only price inputs while unreceived UI has product actions', async () => {
+        await t.test('received UI exposes price editing while unreceived UI exposes product actions', async () => {
             const renderCurrent = () => renderToString(createSSRApp(router.currentRoute.value.matched.at(-1).components.default).use(router));
             await router.push('/purchase-plans');
             const list = await renderCurrent();
@@ -78,12 +78,52 @@ test('frontend routes resolve real URLs, context, browser history and missing sc
             const draft = await renderCurrent();
             assert.ok(draft.includes('crm-purchase-product-actions'));
             assert.ok(draft.includes('Phát hành chờ sạp nhận'));
-            assert.ok(!draft.includes('crm-purchase-price-field'));
+            assert.ok(!draft.includes('Cập nhật giá vốn / giá bán'));
             await router.push('/purchase-plans/details/PN-0512-05');
             const received = await renderCurrent();
-            assert.ok(received.includes('crm-purchase-price-field'));
+            assert.ok(received.includes('Cập nhật giá vốn / giá bán'));
             assert.ok(!received.includes('crm-purchase-product-actions'));
             assert.ok(!received.includes('Phát hành chờ sạp nhận'));
+        });
+        await t.test('purchase group routes render real forms, explicit empty states and receipt result only after confirmation', async () => {
+            const renderCurrent = () => renderToString(createSSRApp(router.currentRoute.value.matched.at(-1).components.default).use(router));
+            await router.push('/goods-receipts/create');
+            assert.equal(router.currentRoute.value.meta.ready, true);
+            const direct = await renderCurrent();
+            assert.ok(direct.includes('Biểu mẫu nhập kho trực tiếp') && direct.includes('Mã lần giao'));
+            await router.push('/purchase-plans/receive');
+            assert.equal(router.currentRoute.value.meta.ready, true);
+            assert.ok((await renderCurrent()).includes('Chọn kế hoạch cần nhận'));
+            await router.push('/purchase-plans/receive?code=missing');
+            assert.ok((await renderCurrent()).includes('Không tìm thấy phiếu nhập'));
+            await router.push('/purchase-plans/receive?code=PN-0312-01');
+            const receive = await renderCurrent();
+            assert.ok(receive.includes('Kg thực nhận Su su') || receive.includes('Kg thực nhận'));
+            assert.ok(receive.includes('Xem lại trước khi ghi sổ'));
+            await router.push('/purchase-plans/receive/review?code=PN-0312-01');
+            assert.equal(router.currentRoute.value.meta.ready, true);
+            assert.ok((await renderCurrent()).includes('Chưa có lần nhận để xem lại'));
+        });
+        await t.test('receipt review route carries the exact document and never displays an early success', async () => {
+            const state = await server.ssrLoadModule('/resources/js/ui/purchase-review.ts');
+            const oldRows = state.purchaseRecords.value, oldEvents = state.purchaseReceipts.value, oldReview = state.receiptReview.value;
+            const renderCurrent = () => renderToString(createSSRApp(router.currentRoute.value.matched.at(-1).components.default).use(router));
+            try {
+                const plan = oldRows.find(row => row.status === 'waiting' && row.siteId === '2');
+                state.prepareReceiptReview(plan.code, { deliveryRef: 'LG-SSR-REVIEW', notes: 'Nhận từng phần', excessReason: '', lines: plan.lines.map((line, index) => ({ id: line.id, selected: index === 0, quantity: '1', condition: 'HOLD', cost: '' })) });
+                await router.push({ name: 'ST-050', query: { code: plan.code } });
+                const before = await renderCurrent();
+                assert.ok(before.includes(plan.code) && before.includes('LG-SSR-REVIEW'));
+                assert.ok(before.includes('Chưa ghi sổ'));
+                assert.ok(!before.includes('PTN-DEMO-'));
+                const result = state.confirmReceiptReview(state.receiptReview.value);
+                const after = await renderCurrent();
+                assert.ok(after.includes(result.code));
+                assert.ok(after.includes('Đã xác nhận · Mô phỏng'));
+                assert.equal(state.purchaseRecords.value.find(row => row.code === plan.code).lines[0].received, 1000);
+            } finally {
+                state.purchaseRecords.value = oldRows; state.purchaseReceipts.value = oldEvents; state.receiptReview.value = oldReview;
+            }
         });
     } finally { await server.close(); }
 });
@@ -95,7 +135,7 @@ test('direct entry and reload URLs receive the frontend HTML without a backend',
         http.listen(0, '127.0.0.1');
         await once(http, 'listening');
         const base = `http://127.0.0.1:${http.address().port}`;
-        for (const path of ['/dashboard', '/purchase-plans', '/purchase-plans/create', '/purchase-plans/details/PN-0312-01?action=close-short', '/no-such-screen']) {
+        for (const path of ['/dashboard', '/purchase-plans', '/purchase-plans/create', '/goods-receipts/create', '/purchase-plans/receive', '/purchase-plans/receive/review', '/purchase-plans/details/PN-0312-01?action=close-short', '/no-such-screen']) {
             const response = await fetch(base + path, { headers: { Accept: 'text/html' } });
             assert.equal(response.status, 200, path);
             assert.match(await response.text(), /resources\/js\/ui\/main.ts/);

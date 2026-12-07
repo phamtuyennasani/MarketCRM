@@ -15,6 +15,7 @@ import '../../css/crm-ui/shell.css';
 import '../../css/crm-ui/dashboard.css';
 import '../../css/crm-ui/purchase-plans.css';
 import '../../css/crm-ui/purchase-list.css';
+import '../../css/crm-ui/purchase-workflow.css';
 import '../../css/crm-ui/date-range.css';
 import App from './App.vue';
 import { createCrmRouter } from './router';

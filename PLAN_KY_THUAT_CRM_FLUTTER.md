@@ -1,5 +1,7 @@
 # Kế hoạch kỹ thuật triển khai CRM và Flutter
 
+- [x] **UI-PURCHASE-GROUP13 — 08/12/2026:** đọc lại5frame ST-009/010/011/049/050 từ MCP, cập nhật tạo/chi tiết và thêm Direct/nhận/xem lại-kết quả. Form chung, mã/NCC theo dòng/giá tùy chọn, chống trùng, giải trình thừa, snapshot và xác nhận mock không cộng đôi; router/context/history. Build/typecheck +35test đạt. Browser/cặp ảnh/fullframe còn chờ. [Đặc tả](docs/design/purchase-group-20261208.md).
+
 - [x] **UI-ST002-SPACING12 — 08/12/2026:** theo ảnh KH, tăng khoảng cách giữa cột Dự kiến/Nhận và Chốt cước thành44px qua padding hai phía, nới cột cước16%, giữ canh header/body. Chỉ CSS; browser sau chỉnh chưa chốt.
 
 - [x] **UI-ST002-STITCH11 — 08/12/2026:** lấy lại frame ST-002 qua MCP, dựng KPI phẳng/bảy cột mới/NCC theo mặt hàng/tiến độ cước từng dòng, 5 phiếu và số trang. Giữ5 trạng thái/quyền xóa-sửa-đóng thiếu, nối Sửa/Phát hành đúng phiếu mock; build/typecheck/test dữ liệu-router-render đạt. Chưa tick toàn màn trước browser/cặp ảnh. [Nguồn/khác biệt có chủ ý](docs/design/stitch-ST-002-refresh-20261208.md).

@@ -33,15 +33,16 @@ const activeId = computed(() => opened.value && results.value[active.value] ? `$
 async function open(last = false) {
     if (props.disabled) return;
     opened.value = true; query.value = '';
-    active.value = Math.max(0, results.value.findIndex(option => option.id === props.modelValue));
-    if (last) active.value = results.value.length - 1;
+    active.value = results.value.findIndex(option => option.id === props.modelValue && !option.disabled);
+    if (active.value < 0) active.value = results.value.findIndex(option => !option.disabled);
+    if (last) active.value = results.value.reduce((index, option, position) => option.disabled ? index : position, -1);
     await nextTick(); place(); input.value?.focus();
 }
 function close(restore = false) {
     opened.value = false;
     if (restore) nextTick(() => trigger.value?.focus());
 }
-function choose(option: LocalOption) { emit('update:modelValue', option.id); close(true); }
+function choose(option: LocalOption) { if (option.disabled) return; emit('update:modelValue', option.id); close(true); }
 function key(event: KeyboardEvent) {
     if (event.key === 'Escape' && opened.value) { event.preventDefault(); event.stopPropagation(); close(true); return; }
     if (!['ArrowDown', 'ArrowUp', 'Home', 'End', 'Enter'].includes(event.key)) return;
@@ -52,13 +53,14 @@ function key(event: KeyboardEvent) {
     }
     event.preventDefault();
     if (event.key === 'Enter') { const option = results.value[active.value]; if (option && !props.loading && !props.error) choose(option); return; }
-    if (event.key === 'Home') active.value = 0;
-    else if (event.key === 'End') active.value = results.value.length - 1;
-    else active.value = Math.max(0, Math.min(results.value.length - 1, active.value + (event.key === 'ArrowDown' ? 1 : -1)));
+    const enabled = results.value.flatMap((option, index) => option.disabled ? [] : [index]);
+    if (event.key === 'Home') active.value = enabled[0] ?? -1;
+    else if (event.key === 'End') active.value = enabled.at(-1) ?? -1;
+    else active.value = enabled[Math.max(0, Math.min(enabled.length - 1, enabled.indexOf(active.value) + (event.key === 'ArrowDown' ? 1 : -1)))] ?? -1;
     nextTick(() => panel.value?.querySelector(`#${activeId.value}`)?.scrollIntoView({ block: 'nearest' }));
 }
 function blur(event: FocusEvent) { if (!(event.relatedTarget instanceof Node && (root.value?.contains(event.relatedTarget) || panel.value?.contains(event.relatedTarget)))) close(); }
-watch(query, () => { active.value = results.value.length ? 0 : -1; });
+watch(query, () => { active.value = results.value.findIndex(option => !option.disabled); });
 watch(() => props.disabled, disabled => { if (disabled) close(); });
 watch(opened, value => { if (props.floating) listen(value); });
 onUnmounted(() => { if (props.floating) listen(false); });
@@ -82,7 +84,7 @@ onUnmounted(() => { if (props.floating) listen(false); });
                 </div>
                 <div :id="`${id}-list`" class="ui-select__list" role="listbox" :aria-label="label" :aria-busy="loading">
                     <template v-if="!loading && !error">
-                        <button v-for="(option,index) in results" :id="`${id}-option-${index}`" :key="option.id" type="button" role="option" tabindex="-1" class="ui-select__option" :class="{ 'is-active': index === active }" :aria-selected="option.id === modelValue" @pointerdown.prevent @click="choose(option)">
+                        <button v-for="(option,index) in results" :id="`${id}-option-${index}`" :key="option.id" type="button" role="option" tabindex="-1" class="ui-select__option" :disabled="option.disabled" :aria-disabled="option.disabled || undefined" :class="{ 'is-active': index === active }" :aria-selected="option.id === modelValue" @pointerdown.prevent @click="choose(option)">
                             <span>{{ option.label }}</span><span v-if="option.id === modelValue" class="material-symbols-outlined" aria-hidden="true">check</span>
                         </button>
                     </template>

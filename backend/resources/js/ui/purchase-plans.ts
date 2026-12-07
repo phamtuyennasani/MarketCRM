@@ -1,7 +1,7 @@
 export type PurchaseStatus = 'draft' | 'waiting' | 'confirmed' | 'short';
 export type PurchaseLine = { id: string; productId: string; productName: string; sku: string; supplierId: string; supplierName: string; planned: number; received: number | null; notes?: string; costPrice?: string | null; salePrice?: string | null; salesFreightClosed?: boolean; costFreightClosed?: boolean };
 export type PurchasePlan = {
-    code: string; detail: string; deliveryDate: string; siteId: string; siteLabel: string;
+    code: string; detail: string; deliveryDate: string; deliveryRef?: string; siteId: string; siteLabel: string;
     lines: PurchaseLine[]; status: PurchaseStatus; direct?: boolean; notes?: string;
     salesFreightClosed: boolean; costFreightClosed: boolean; shortClosed?: boolean; shortReason?: string;
 };
@@ -66,17 +66,17 @@ export function purchaseDetails(rows: readonly PurchasePlan[], code: string) {
     };
 }
 
-export type PurchaseLineDraft = { id?: string; productId: string; supplierId: string; quantity: string; notes: string };
+export type PurchaseLineDraft = { id?: string; productId: string; supplierId: string; quantity: string; notes: string; cost?: string; sale?: string };
 export type PurchasePriceDraft = { id: string; cost: string; sale: string };
-export type PurchaseDraft = { siteId: string; deliveryDate: string; notes: string; lines: PurchaseLineDraft[] };
+export type PurchaseDraft = { siteId: string; deliveryDate: string; notes: string; lines: PurchaseLineDraft[]; code?: string; deliveryRef?: string };
 
 export function purchaseDateLabel(value: string) {
     const [year, month, day] = value.split('-');
     return `${day}/${month}/${year}`;
 }
 
-export function nextPurchaseCode(rows: readonly PurchasePlan[], date: string) {
-    const prefix = `KH-${date.slice(8, 10)}${date.slice(5, 7)}-`;
+export function nextPurchaseCode(rows: readonly PurchasePlan[], date: string, kind = 'KH') {
+    const prefix = `${kind}-${date.slice(8, 10)}${date.slice(5, 7)}-`;
     let number = 1;
     while (rows.some(row => row.code === `${prefix}${String(number).padStart(2, '0')}`)) number++;
     return `${prefix}${String(number).padStart(2, '0')}`;
@@ -89,15 +89,24 @@ export function buildPurchaseDraft(rows: readonly PurchasePlan[], draft: Purchas
     if (!/^\d{4}-\d{2}-\d{2}$/.test(draft.deliveryDate) || Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== draft.deliveryDate) throw new Error('Vui lòng chọn ngày giao hợp lệ.');
     if (draft.notes.length > 1000) throw new Error('Ghi chú phiếu tối đa 1.000 ký tự.');
     if (!draft.lines.length || draft.lines.length > 200) throw new Error('Phiếu cần từ 1 đến 200 dòng sản phẩm.');
-    let plan: PurchasePlan = { code: nextPurchaseCode(rows, draft.deliveryDate), detail: status === 'draft' ? 'Kế hoạch nháp' : 'Chờ sạp nhận', deliveryDate: draft.deliveryDate, siteId: site.id, siteLabel: site.label, status, notes: draft.notes.trim(), lines: [], salesFreightClosed: false, costFreightClosed: false };
+    const code = draft.code?.trim().toUpperCase() || nextPurchaseCode(rows, draft.deliveryDate);
+    if (!/^[A-Z0-9][A-Z0-9_-]{0,79}$/.test(code)) throw new Error('Mã phiếu tối đa 80 ký tự, chỉ gồm chữ, số, gạch ngang hoặc gạch dưới.');
+    if (rows.some(row => row.code.toUpperCase() === code)) throw new Error('Mã phiếu đã tồn tại.');
+    const deliveryRef = draft.deliveryRef?.trim().toUpperCase() || '';
+    if (deliveryRef && !/^[A-Z0-9][A-Z0-9_-]{0,79}$/.test(deliveryRef)) throw new Error('Mã lần giao không hợp lệ, tối đa 80 ký tự.');
+    let plan: PurchasePlan = { code, deliveryRef, detail: deliveryRef ? `Lần giao: ${deliveryRef}` : status === 'draft' ? 'Kế hoạch nháp' : 'Chờ sạp nhận', deliveryDate: draft.deliveryDate, siteId: site.id, siteLabel: site.label, status, notes: draft.notes.trim(), lines: [], salesFreightClosed: false, costFreightClosed: false };
     for (const [index, line] of draft.lines.entries()) {
-        try { plan = savePurchaseProduct([plan], plan.code, { ...line, id: undefined }, products, suppliers)[0]!; }
+        try {
+            plan = savePurchaseProduct([plan], plan.code, { ...line, id: undefined }, products, suppliers)[0]!;
+            const saved = plan.lines.at(-1)!;
+            saved.costPrice = parsePurchasePrice(line.cost ?? ''); saved.salePrice = parsePurchasePrice(line.sale ?? '');
+        }
         catch (error) { throw new Error(`Dòng ${index + 1}: ${error instanceof Error ? error.message : 'Dữ liệu không hợp lệ.'}`); }
     }
     return plan;
 }
-type ProductOption = { id: string; label: string; sku: string };
-type SupplierOption = { id: string; label: string };
+export type ProductOption = { id: string; label: string; sku: string };
+export type SupplierOption = { id: string; label: string };
 
 function requirePurchase(rows: readonly PurchasePlan[], code: string) {
     const plan = rows.find(row => row.code === code);
@@ -144,7 +153,7 @@ export function removePurchaseProduct(rows: readonly PurchasePlan[], code: strin
     return rows.map(row => row.code === code ? { ...row, lines: row.lines.filter(line => line.id !== lineId) } : row);
 }
 export function purchasePriceInputIsValid(value: string) { return !value.trim() || /^\d{1,14}(?:[.,]\d{1,4})?$/.test(value.trim()); }
-function parsePurchasePrice(value: string) {
+export function parsePurchasePrice(value: string) {
     const trimmed = value.trim();
     if (!trimmed) return null;
     if (!purchasePriceInputIsValid(value)) throw new Error('Giá phải là số không âm, tối đa 4 số lẻ.');

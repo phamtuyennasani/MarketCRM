@@ -36,6 +36,8 @@ Cập nhật 07/12/2026. Theo chỉ đạo mới: **giao diện trước, chưa 
 
 - [x] ST-002 làm lại theo frame mới ngày08/12 qua MCP: KPI phẳng, NCC theo mặt hàng, gộp cước có tiến độ từng dòng, bảy cột/5phiếu/số trang; giữ ma trận thao tác KH. [Đặc tả](docs/design/stitch-ST-002-refresh-20261208.md). Source/build/test đạt; chưa chốt nghiệm thu toàn màn.
 
+- [x] Nhóm Kế hoạch & Phiếu nhập: source đủ ST-009/010/011/049/050 theo MCP mới, form tạo/Direct chung, chi tiết5cột/lịch sử/đóng thiếu, nhận/xem lại/kết quả theo context;35test/build đạt. [Phạm vi](docs/design/purchase-group-20261208.md). Chưa tick toàn màn trước QA/ảnh đối chiếu.
+
 ## Checklist vòng mới — 0/90 màn được chốt
 
 Các tick 19/90 trong checklist cũ là tiến độ của revision trước. Không chuyển chúng thành nghiệm thu vòng viết lại này. Danh sách sau giữ mã và thứ tự:
