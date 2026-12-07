@@ -1,5 +1,7 @@
 # Kế hoạch kỹ thuật triển khai CRM và Flutter
 
+- [x] **UI-PURCHASE-QA18 — 08/12/2026:** đối chiếu lại bảy nguồn MCP và chụp bảy cặp Stitch HTML/CRM; kiểm URL/CTA, required, nhận một phần/xem lại/kết quả, trùng lần giao, đóng thiếu giữ lượng, desktop1280/rộng. Chỉnh bảng nhận/panel đóng thiếu/tiêu đề/focus lỗi, toast trên native dialog và sau điều hướng; kết quả ST-050 gắn đúng review/phiếu. Build/typecheck +64 kiểm tra cũ và1 regression mới đạt qua hai lượt. Checklist triển khai nhóm đã cập nhật, nghiệm thu100% toàn frame còn mở. [Bằng chứng](docs/evidence/purchase-complete-20261208.md).
+
 - [x] **UI-PRODUCT-GROUP17 — 08/12/2026:** ST-005 danh sách/KPI; ST-020 form chi tiết; ST-092 modal thêm mới theo MCP, ảnh đúng SHA, chọn/upload preview local, required/trùng/stale và trạng thái. Catalog nối bộ chọn phiếu nhập, giữ snapshot đã nhận; router/quick create dùng URL thật. Build/typecheck +62test đạt, audit14source/91; browser/cặp ảnh/fullframe còn chờ. [Chi tiết](docs/design/products-20261208.md).
 
 - [x] **UI-PERIOD-QA16 — 08/12/2026:** browser mock tạo/kích hoạt/hủy/skip/close; lịch sai/đúng/select bàn phím; desktop1280/rộng,3cặp ảnh MCP HTML–CRM và ảnh sau hoàn tất. Sửa nhãn readonly/đã đóng, format ngày và breadcrumb; build/typecheck mới,17router/render rồi6period-render đạt. Chưa chứng nhận100% mọi trạng thái/focus/reduced motion. [Bằng chứng](docs/evidence/business-periods-ui-20261208.md).

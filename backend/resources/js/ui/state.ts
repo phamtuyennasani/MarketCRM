@@ -1,4 +1,9 @@
-import { readonly, ref } from 'vue';
+import { readonly, ref, shallowRef } from 'vue';
+
+export const dialogHost = shallowRef<HTMLDialogElement | null>(null);
+let dialogStack: HTMLDialogElement[] = [];
+export function registerDialog(dialog: HTMLDialogElement) { dialogStack = [...dialogStack.filter(item => item !== dialog), dialog]; dialogHost.value = dialog; }
+export function unregisterDialog(dialog: HTMLDialogElement) { dialogStack = dialogStack.filter(item => item !== dialog && item.isConnected && item.open); dialogHost.value = dialogStack.at(-1) ?? null; }
 
 const currentToast = ref<{ message: string; tone: 'success' | 'error'; id: number } | null>(null);
 let toastTimer: ReturnType<typeof setTimeout> | undefined;

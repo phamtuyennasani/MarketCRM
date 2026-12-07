@@ -1,5 +1,7 @@
 # Vòng viết lại giao diện CRM theo Stitch
 
+- [x] **Nhóm Kế hoạch và phiếu nhập — QA18, 08/12/2026:** đủ bảy màn ST-002/003/009/010/011/049/050 và router; đối chiếu lại MCP, bảy cặp ảnh, kiểm nhận một phần/kết quả/trùng mã/đóng thiếu/desktop1280. Chỉnh bố cục và context kết quả, toast chung; build/typecheck +64 kiểm tra cũ và1 regression mới đạt qua hai lượt. [Checklist và ảnh](docs/evidence/purchase-complete-20261208.md); chưa chứng nhận100% mọi trạng thái toàn frame.
+
 - [x] Nhóm sản phẩm ST-005/ST-020/ST-092 có source theo MCP mới, modal đúng route/ảnh/header, form kg/category/state và lookup phiếu nhập dùng chung. Build/typecheck +62test đạt; [phạm vi](docs/design/products-20261208.md). [Kiểm kê](DANH_SACH_CRM_HIEN_TAI.md):14source/91,77chờ triển khai; chưa tick toàn màn trước browser/ảnh.
 
 - [x] **UI-PERIOD-QA16 — 08/12/2026:** browser mock tạo/kích hoạt/hủy/skip/close; lịch sai/đúng/select bàn phím; desktop1280/rộng,3cặp ảnh MCP HTML–CRM và ảnh sau hoàn tất. Sửa nhãn readonly/đã đóng, format ngày và breadcrumb; build/typecheck mới,17router/render rồi6period-render đạt. Chưa chứng nhận100% mọi trạng thái/focus/reduced motion. [Bằng chứng](docs/evidence/business-periods-ui-20261208.md).

@@ -60,8 +60,8 @@ async function save(plan: PurchasePlan) {
     saving.value = true;
     try {
         createPurchaseReview(plan); preview.value = null;
-        notify(props.direct ? 'Đã xác nhận nhập trực tiếp trong phiên mô phỏng.' : plan.status === 'draft' ? 'Đã lưu phiếu nháp trong phiên mô phỏng.' : 'Đã phát hành phiếu chờ nhận trong phiên mô phỏng.');
         await router.push({ name: 'ST-010', params: { code: plan.code } });
+        notify(props.direct ? 'Đã xác nhận nhập trực tiếp trong phiên mô phỏng.' : plan.status === 'draft' ? 'Đã lưu phiếu nháp trong phiên mô phỏng.' : 'Đã phát hành phiếu chờ nhận trong phiên mô phỏng.');
     } catch (value) { preview.value = null; await showError(value); }
     finally { saving.value = false; }
 }

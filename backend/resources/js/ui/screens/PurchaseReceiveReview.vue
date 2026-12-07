@@ -1,22 +1,21 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
 import { receiptReview, purchaseReceipts, purchaseRecords, confirmReceiptReview } from '../purchase-review';
-import { quantityLabel, priceLabel, type ReceiptEvent } from '../purchase-flow';
+import { quantityLabel, priceLabel } from '../purchase-flow';
 import { purchaseTotals } from '../purchase-plans';
 import { notify } from '../state';
 const route = useRoute();
 const code = computed(() => String(route.query.code ?? ''));
 const current = computed(() => receiptReview.value?.planCode === code.value ? receiptReview.value : null);
-const result = ref<ReceiptEvent | null>(null);
-const existing = computed(() => current.value ? purchaseReceipts.value.find(event => event.id === current.value!.id) : undefined);
-const posted = computed(() => result.value ?? existing.value);
+const posted = computed(() => current.value ? purchaseReceipts.value.find(event => event.id === current.value!.id && event.planCode === code.value) : undefined);
 const plan = computed(() => purchaseRecords.value.find(row => row.code === code.value));
 const busy = ref(false), error = ref('');
+watch(() => current.value?.id, () => { error.value = ''; });
 function confirm() {
     if (!current.value || posted.value || busy.value) return;
     busy.value = true;
-    try { result.value = confirmReceiptReview(current.value); error.value = ''; notify('Đã xác nhận lần nhận trong phiên minh họa.'); }
+    try { confirmReceiptReview(current.value); error.value = ''; notify('Đã xác nhận lần nhận trong phiên minh họa.'); }
     catch (value) { error.value = value instanceof Error ? value.message : 'Không thể xác nhận lần nhận.'; notify(error.value, 'error'); }
     finally { busy.value = false; }
 }

@@ -1,5 +1,9 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Hoàn thiện nhóm Kế hoạch và phiếu nhập — 08/12/2026
+
+Đã đối chiếu MCP lại ST-002/003/009/010/011/049/050, đủ giao diện và router trong nhóm, có bảy cặp ảnh nguồn HTML Stitch/CRM. Browser kiểm required, nhận một phần tới kết quả, chặn trùng mã, đóng thiếu giữ dự kiến/thực nhận, desktop1280/rộng. Chỉnh tỷ lệ panel2:1, bảng nhận căn phải và chia cột, tiêu đề; kết quả chỉ theo review/phiếu hiện tại; toast trên native dialog và phát sau điều hướng. Build/typecheck đạt,64 kiểm tra cũ +1 regression mới đạt qua hai lượt. [Checklist/ảnh/giới hạn](evidence/purchase-complete-20261208.md). Chưa nâng nghiệm thu toàn frame lên100%; không backend/API/DB/SQL, giữ WIP khác.
+
 ## Nhóm sản phẩm theo MCP mới — 08/12/2026
 
 ST-005 danh sách/KPI, ST-020 form chi tiết, ST-092 modal thêm theo frame mới; native dialog/ảnh/các trường đúng source, Inter/full width, select search, code/name/category/kgreadonly/status, local image MIME/header/decode/dims/size. Bốn ảnh SHA trùng asset nên tái dùng nguyên byte. Mock create/update/archive/version, không hard delete hoặc thêm giá lô. Catalog dùng chung với selector phiếu nhập, inactive không thêm mới, giữ snapshot đã nhận. Route /products, /products/details/:id?, /products/create; headerquickcreate mở modal thật. Build/typecheck +62test đạt, audit14source/91 (77pending); browser/ảnh/fullframe còn chờ. [Nguồn/giới hạn](design/products-20261208.md). Không backend/API/DB/SQL, giữ WIP khác.

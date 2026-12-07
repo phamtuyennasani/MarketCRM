@@ -2,7 +2,8 @@
 import { computed, nextTick, onUnmounted, watch } from 'vue';
 import { RouterView, useRoute } from 'vue-router';
 import CrmShell from './components/CrmShell.vue';
-import { dismissToast, toast } from './state';
+import UiToastRegion from './components/UiToastRegion.vue';
+import { dismissToast } from './state';
 import { screens } from './screens';
 import { navigation, demoUser, demoNotifications, quickActions } from './navigation';
 
@@ -31,8 +32,6 @@ function skipToMain() { document.getElementById('crm-main')?.focus(); }
     <div class="crm-ui">
         <a href="#crm-main" class="ui-skip" @click.prevent="skipToMain">Đến nội dung chính</a>
         <CrmShell :active-id="activeId" :user="demoUser" :groups="navigation" :breadcrumbs="breadcrumbs" :functions="functions" :notifications="demoNotifications" :quick-actions="quickActions"><RouterView /></CrmShell>
-        <div class="ui-toast-region" aria-live="polite" aria-atomic="true">
-            <Transition name="ui-pop"><div v-if="toast" :key="toast.id" class="ui-toast" :class="`ui-toast--${toast.tone}`"><span class="material-symbols-outlined" aria-hidden="true">{{ toast.tone === 'error' ? 'error' : 'check_circle' }}</span><p>{{ toast.message }}</p><button type="button" class="ui-icon-button" aria-label="Đóng thông báo" @click="dismissToast"><span class="material-symbols-outlined" aria-hidden="true">close</span></button></div></Transition>
-        </div>
+        <UiToastRegion />
     </div>
 </template>

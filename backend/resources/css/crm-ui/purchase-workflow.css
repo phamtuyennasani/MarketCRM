@@ -99,7 +99,7 @@
 .crm-ui .pw-detail-kpis strong { font: 700 18px/24px Inter, sans-serif; font-variant-numeric: tabular-nums; }
 .crm-ui .pw-detail-kpis p { color: #3d4941; font: 400 13px/18px Inter, sans-serif; }
 .crm-ui .pw-detail-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
-.crm-ui .pw-detail-grid.has-shortage { grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); }
+.crm-ui .pw-detail-grid.has-shortage { grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr); }
 .crm-ui .pw-detail-main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .crm-ui .pw-detail-table { min-width: 700px; }
 .crm-ui .pw-detail-table thead th:first-child { width: 34%; }
@@ -123,7 +123,15 @@
 .crm-ui .pw-checkbox:checked { border-color: #0f5132; background: #0f5132; }
 .crm-ui .pw-checkbox:checked::after { content: ''; width: 8px; height: 4px; border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: translateY(-1px) rotate(-45deg); }
 .crm-ui .pw-checkbox:disabled { opacity: .5; cursor: not-allowed; }
-.crm-ui .pw-receive-table { min-width: 1300px; }
+.crm-ui .pw-receive-table { min-width: 1300px; table-layout: fixed; }
+.crm-ui .pw-receive-table thead th:nth-child(1) { width: 4%; }
+.crm-ui .pw-receive-table thead th:nth-child(2) { width: 25%; }
+.crm-ui .pw-receive-table thead th:nth-child(3), .crm-ui .pw-receive-table thead th:nth-child(4), .crm-ui .pw-receive-table thead th:nth-child(5) { width: 9%; }
+.crm-ui .pw-receive-table thead th:nth-child(6) { width: 13%; }
+.crm-ui .pw-receive-table thead th:nth-child(7) { width: 17%; }
+.crm-ui .pw-receive-table thead th:nth-child(8) { width: 14%; }
+.crm-ui .pw-receive-table .pw-numeric > .pw-input { margin-left: auto; }
+.crm-ui .purchase-workflow [aria-invalid='true']:focus-visible, .crm-ui .purchase-workflow [aria-invalid='true']:focus { outline-color: #ba1a1a; box-shadow: 0 0 0 3px #ba1a1a1a; }
 .crm-ui .pw-receive-table .pw-input { max-width: 140px; min-height: 36px; padding: 4px 8px; }
 .crm-ui .pw-receive-table .ui-select { min-width: 180px; }
 .crm-ui .pw-receive-table .ui-select__trigger { min-height: 36px; background: #fff; }

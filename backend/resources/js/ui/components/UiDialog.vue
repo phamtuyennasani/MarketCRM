@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, nextTick, onUnmounted, ref, watch } from 'vue';
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
+import { registerDialog, unregisterDialog } from '../state';
 
 const props = defineProps<{ open: boolean; title: string; id?: string }>();
 const titleId = computed(() => `${props.id ?? 'ui-dialog'}-title`);
@@ -9,10 +10,10 @@ let previous: HTMLElement | null = null;
 watch(() => props.open, async value => {
     if (typeof document === 'undefined') return;
     await nextTick();
-    if (value && !dialog.value?.open) { previous = document.activeElement as HTMLElement; dialog.value?.showModal(); }
-    else if (!value && dialog.value?.open) { dialog.value.close(); previous?.focus(); }
+    if (value && dialog.value && !dialog.value.open) { previous = document.activeElement as HTMLElement; dialog.value.showModal(); registerDialog(dialog.value); }
+    else if (!value && dialog.value?.open) { dialog.value.close(); unregisterDialog(dialog.value); previous?.focus(); }
 }, { immediate: true });
-onUnmounted(() => { if (dialog.value?.open) dialog.value.close(); previous?.focus(); });
+onBeforeUnmount(() => { if (dialog.value) { if (dialog.value.open) dialog.value.close(); unregisterDialog(dialog.value); } previous?.focus(); });
 </script>
 
 <template>

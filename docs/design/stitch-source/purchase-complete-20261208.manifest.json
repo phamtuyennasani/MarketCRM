@@ -1,0 +1,47 @@
+{
+  "project": "12100456644064816762",
+  "screens": [
+    {
+      "screen": "ST-002",
+      "file": "docs/design/stitch-source/ST-002-purchase-complete-20261208.html",
+      "sha256": "49ec7d23c255e0e92eadc3532979c2f765c3b195a596a73cbc75cc3a31623a4a",
+      "live_mcp_matches_ignoring_terminal_newline": true
+    },
+    {
+      "screen": "ST-003",
+      "file": "docs/design/stitch-source/ST-003-pricing-20261208.html",
+      "sha256": "1a1fed33e592c0bf52485fb452fed9e2aff62c672dc5ad1a50c904249c8fd5fa",
+      "live_mcp_matches_ignoring_terminal_newline": true
+    },
+    {
+      "screen": "ST-009",
+      "file": "docs/design/stitch-source/ST-009-group-20261208.html",
+      "sha256": "82ceabe9ecf468d72d359d888bc4fbc54be1488576fe1695cb318c0efa552342",
+      "live_mcp_matches_ignoring_terminal_newline": true
+    },
+    {
+      "screen": "ST-010",
+      "file": "docs/design/stitch-source/ST-010-group-20261208.html",
+      "sha256": "d202c48c7c63b183b0cae0c4be18b76162f25ddf0df8233dfed9542517651124",
+      "live_mcp_matches_ignoring_terminal_newline": true
+    },
+    {
+      "screen": "ST-011",
+      "file": "docs/design/stitch-source/ST-011-group-20261208.html",
+      "sha256": "1f405b1e636cfbf177659d136e987dbba2dc922b550fddd4867eb771eceba524",
+      "live_mcp_matches_ignoring_terminal_newline": true
+    },
+    {
+      "screen": "ST-049",
+      "file": "docs/design/stitch-source/ST-049-group-20261208.html",
+      "sha256": "42d18983b303ae470f1c9e2ba2a8a7d6034230549cdbb6e40e173e6c024d1674",
+      "live_mcp_matches_ignoring_terminal_newline": true
+    },
+    {
+      "screen": "ST-050",
+      "file": "docs/design/stitch-source/ST-050-group-20261208.html",
+      "sha256": "53bf6ee243f1ef1436a26bffc3e36fdb5ff10a5ce0b585879d669aec17a51172",
+      "live_mcp_matches_ignoring_terminal_newline": true
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "source": "Native Chrome via CUA; source images render HTML exported by Stitch MCP",
+  "images": [
+    {
+      "file": "ST-002-crm.jpg",
+      "sha256": "ae428082ea713dc50e2e21adfdb998c0d0d83f594587a466cd04a433f5ae48c7",
+      "bytes": 238100,
+      "size": [
+        2543,
+        1405
+      ]
+    },
+    {
+      "file": "ST-002-stitch-html.jpg",
+      "sha256": "05eae1a50d0848ff7e8baa8615bbd16a5ab6777e23830c8ce70634cde6393764",
+      "bytes": 238483,
+      "size": [
+        2543,
+        1405
+      ]
+    },
+    {
+      "file": "ST-003-crm.jpg",
+      "sha256": "3544523b614c4ed35b74e0f0aae5cbb26e1f158539e90788f812f11c44d198ef",
+      "bytes": 221263,
+      "size": [
+        2543,
+        1405
+      ]
+    },
+    {
+      "file": "ST-003-stitch-html.jpg",
+      "sha256": "aabe32f1ddf4f5f90b46f71b6d9d108178556a8895efc1136c0458128f1bd607",
+      "bytes": 226358,
+      "size": [
+        2543,
+        1405
+      ]
+    },
+    {
+      "file": "ST-009-crm.jpg",
+      "sha256": "f20c103ed323ce7ebd719c0993bc81ee13957b2c10a32629a432ef5727877f90",
+      "bytes": 187373,
+      "size": [
+        2543,
+        1405
+      ]
+    },
+    {
+      "file": "ST-009-stitch-html.jpg",
+      "sha256": "df526fde27feca02eeef49b4b0deffc4cc6a3656c034c3745ebed07122ebd57c",
+      "bytes": 192242,
+      "size": [
+        2543,
+        1405
+      ]
+    },
+    {
+      "file": "ST-010-closed-short.jpg",
+      "sha256": "15d9ad64120c31e0fc0450e23ad56ced751fc9f592ee00d19ea22725ccfefb55",
+      "bytes": 237916,
+      "size": [
+        2543,
+        1405
+      ]
+    },
+    {
+      "file": "ST-010-crm.jpg",
+      "sha256": "e721f97677554c7c3c81666e0bb6e188d750ed1304bb4f385d7877bbd60afde1",
+      "bytes": 240422,
+      "size": [
+        2543,
+        1405
+      ]
+    },
+    {
+      "file": "ST-010-desktop-narrow.jpg",
+      "sha256": "abb54df21c60e0e74ab076da327c670763d22f8fc702337e1a9457d384caa648",
+      "bytes": 189715,
+      "size": [
+        1280,
+        1409
+      ]
+    },
+    {
+      "file": "ST-010-stitch-html.jpg",
+      "sha256": "c6aec591e8a72be3424ca69db258eb1bdb32ca1c901aa345544346f7ac4c7942",
+      "bytes": 228327,
+      "size": [
+        2543,
+        1405
+      ]
+    },
+    {
+      "file": "ST-011-crm.jpg",
+      "sha256": "2373be0f996432c3c127f4303bc3c38c5a1f05c1a05a67a0c8252c8b7acfe56c",
+      "bytes": 215892,
+      "size": [
+        2543,
+        1405
+      ]
+    },
+    {
+      "file": "ST-011-stitch-html.jpg",
+      "sha256": "d8245e6569380fd8f8964f8f46f013b0b8c571b18291c501b19281e2d4c0a445",
+      "bytes": 224615,
+      "size": [
+        2543,
+        1405
+      ]
+    },
+    {
+      "file": "ST-049-crm.jpg",
+      "sha256": "7f7b73d2616561be05831faeb3b6c1ab2fe42ccc3c479841af04c44c89eb4995",
+      "bytes": 216104,
+      "size": [
+        2543,
+        1405
+      ]
+    },
+    {
+      "file": "ST-049-stitch-html.jpg",
+      "sha256": "56a34cdd050d43c9c42d68b5b2c157e961cd00ca4bc22937ff57211a0d5ee5a9",
+      "bytes": 228740,
+      "size": [
+        2543,
+        1405
+      ]
+    },
+    {
+      "file": "ST-050-crm.jpg",
+      "sha256": "dcd409ed520bae03f00c63ea741caf32ef15767a0e6d9b7a33657aac02a97753",
+      "bytes": 188015,
+      "size": [
+        2543,
+        1405
+      ]
+    },
+    {
+      "file": "ST-050-stitch-html.jpg",
+      "sha256": "754150952dab5c92054be0d46448bbfdf12caf8274a2a50232464b4b78f4f727",
+      "bytes": 187228,
+      "size": [
+        2543,
+        1405
+      ]
+    }
+  ]
+}
