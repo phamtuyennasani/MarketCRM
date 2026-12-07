@@ -1,0 +1,1112 @@
+{
+  "schema": 1,
+  "screen": "ST-017 · ADM03 Vai trò & Quyền",
+  "date": "2026-12-07",
+  "base_commit": "eefffac85b74f5150d181afacca41616d2f9bc9e",
+  "scope": "UI-STITCH18A: light interior desktop, explicit role selection, native create/edit and full permission matrix. No dark/mobile/master acceptance or permission/user-assignment writer.",
+  "project": "12100456644064816762",
+  "light_node": "node_9428342281736177120",
+  "dark_node": "node_9653879187261927793",
+  "source_html_bytes": 70919,
+  "source_html_sha256": "900fb27114efcbaf4a6fee69ed6e41ff801e04384e426bfb9789d2b9d04ea2be",
+  "source_sha256_raw": {
+    "backend/app/Support/Crm/RoleManagementAccess.php": "59e4e9ce42f6492e5539fdf86eefe63ae52f974b7a6576e7837ac236aa7c4c2c",
+    "backend/app/Support/Crm/RoleManagementFilters.php": "4deaafed3137c52fa63a23a7331364f26d7fcbcfea18183ebc3310f4a56ca2da",
+    "backend/app/Support/Crm/RoleManagementReadModel.php": "d722b8141bdd0855d062e8f085f97dc59e3c2cb1bf3667e4082cdfb8f569a810",
+    "backend/app/Support/Crm/RoleSaveIntent.php": "9324553b934e545cd985d1352ac2e21fcb773700577f9e32da301deeaed7e3a1",
+    "backend/app/Support/Crm/RoleSaveResultLookup.php": "b2021cf9c37a41e1075efd0128258506b5855c3ff538e07a4348a27694488a21",
+    "backend/app/Http/Controllers/Web/RoleManagementController.php": "5917105c3065e673bc1652b1f590c2fcbb6b279068a89490b4f917dbf9b909d5",
+    "backend/tests/Feature/Core/Web/RoleManagementPageTest.php": "0a49ebe0f1e5a3192d52a0fe8f67227241f16840c65072d084e7029fdf22e2b6",
+    "backend/resources/js/Pages/Crm/Roles.vue": "ce3521cac9d5eade0688495f7e452692bf423e5a8d50bdfef9a8bfec02d70adc",
+    "backend/resources/js/crm/role-management.ts": "bdba79f28e9e52058295bea1f173da811219cbb8c77714974fe63fdcb0ca7386",
+    "backend/resources/js/crm/role-save-intent.ts": "8601629ba389b6f54209cd9d10dd54ad46f8d6e3dd3be3cc125dc201bd44a3aa",
+    "backend/resources/css/stitch-roles.css": "a7f252d8b55e13b621917f9a245c6aae56c775d90daa0cf68a3a77c4241403e6"
+  },
+  "source_sha256_git_lf": {
+    "backend/app/Support/Crm/RoleManagementAccess.php": "59e4e9ce42f6492e5539fdf86eefe63ae52f974b7a6576e7837ac236aa7c4c2c",
+    "backend/app/Support/Crm/RoleManagementFilters.php": "4deaafed3137c52fa63a23a7331364f26d7fcbcfea18183ebc3310f4a56ca2da",
+    "backend/app/Support/Crm/RoleManagementReadModel.php": "d722b8141bdd0855d062e8f085f97dc59e3c2cb1bf3667e4082cdfb8f569a810",
+    "backend/app/Support/Crm/RoleSaveIntent.php": "9324553b934e545cd985d1352ac2e21fcb773700577f9e32da301deeaed7e3a1",
+    "backend/app/Support/Crm/RoleSaveResultLookup.php": "b2021cf9c37a41e1075efd0128258506b5855c3ff538e07a4348a27694488a21",
+    "backend/app/Http/Controllers/Web/RoleManagementController.php": "5917105c3065e673bc1652b1f590c2fcbb6b279068a89490b4f917dbf9b909d5",
+    "backend/tests/Feature/Core/Web/RoleManagementPageTest.php": "0a49ebe0f1e5a3192d52a0fe8f67227241f16840c65072d084e7029fdf22e2b6",
+    "backend/resources/js/Pages/Crm/Roles.vue": "ce3521cac9d5eade0688495f7e452692bf423e5a8d50bdfef9a8bfec02d70adc",
+    "backend/resources/js/crm/role-management.ts": "bdba79f28e9e52058295bea1f173da811219cbb8c77714974fe63fdcb0ca7386",
+    "backend/resources/js/crm/role-save-intent.ts": "8601629ba389b6f54209cd9d10dd54ad46f8d6e3dd3be3cc125dc201bd44a3aa",
+    "backend/resources/css/stitch-roles.css": "a7f252d8b55e13b621917f9a245c6aae56c775d90daa0cf68a3a77c4241403e6"
+  },
+  "clean_route_sha256": "177a4b6467716bc95fd24a5e5092cf49b9a53af6c2ee4fc522fdc9a1d460b9df",
+  "scoped_route_lines": 7,
+  "backend": {
+    "status": "PASS",
+    "unique_cases": 10,
+    "unique_assertions": 574,
+    "new_cases": 8,
+    "new_assertions": 568,
+    "native_baseline_cases": 2,
+    "native_baseline_assertions": 6,
+    "first_attempt_passed": true,
+    "retries": 0,
+    "duration_ms": 410211,
+    "actual_databases": {
+      "mysql": "marketcrm_test",
+      "mysql_report": "marketcrm_test"
+    },
+    "isolated_autoload_classes": 9,
+    "clean_checkout_source_environment_copied": false,
+    "seven_main_clean_hashes_match": true,
+    "phpstan": {
+      "scope": "six new app files",
+      "level": 7,
+      "errors": 0
+    },
+    "pint": "six app and one new test PASS",
+    "source_database_accessed": false
+  },
+  "frontend": {
+    "typecheck_build": "PASS",
+    "helper_groups": 10,
+    "strict_ts_sfc_css": "PASS",
+    "source_main_clean_hashes_match": true,
+    "assets": {
+      "file": "assets/Roles-5x09Ql9n.js",
+      "name": "Roles",
+      "src": "resources/js/Pages/Crm/Roles.vue",
+      "isDynamicEntry": true,
+      "imports": [
+        "resources/js/app.ts",
+        "_StitchLayout-CFSXU4n-.js",
+        "_SearchSelect-DHzCaall.js",
+        "_api-DmoXbezh.js"
+      ],
+      "css": [
+        "assets/Roles-BT27Dk8z.css"
+      ]
+    },
+    "layout_unchanged_sha256": "d87d6b4f0c57f747247142fc632bfc010444d744bfba21a165265a9bbbb7cec1",
+    "user_public_hot_preserved": true
+  },
+  "actual_sfc_private_probe": {
+    "status": "PASS",
+    "method": "Actual compileScript + TypeScript transpile, in-memory defineExpose, Vue createRenderer mounted lifecycle and actual helpers. Controllable API promises deliberately ignore AbortSignal. Concurrent-read case invokes actual load() through test-only in-memory exposure.",
+    "source_sha256": "ce3521cac9d5eade0688495f7e452692bf423e5a8d50bdfef9a8bfec02d70adc",
+    "helper_sha256": {
+      "role-management.ts": "bdba79f28e9e52058295bea1f173da811219cbb8c77714974fe63fdcb0ca7386",
+      "role-save-intent.ts": "8601629ba389b6f54209cd9d10dd54ad46f8d6e3dd3be3cc125dc201bd44a3aa"
+    },
+    "harness_sha256": "de85211a6d995dbcaae681ec16c79ab5ef1f319b496fa933daa30e4fe98f664c",
+    "scenarios": [
+      {
+        "name": "dirty_prepare_403_can_retry_read",
+        "status": "PASS",
+        "assertions": 15
+      },
+      {
+        "name": "concurrent_data_403_ignores_late_prepare_200",
+        "status": "PASS",
+        "assertions": 12
+      },
+      {
+        "name": "auth_epoch_quarantines_late_native_ack_even_after_access_restored",
+        "status": "PASS",
+        "assertions": 17
+      },
+      {
+        "name": "late_lookup_ack_is_ignored_then_fresh_lookup_recovers",
+        "status": "PASS",
+        "assertions": 15
+      },
+      {
+        "name": "retry_422_retains_unknown_intent",
+        "status": "PASS",
+        "assertions": 12
+      },
+      {
+        "name": "retry_update_strictly_advanced_version_is_terminal_and_preserves_draft",
+        "status": "PASS",
+        "assertions": 18
+      },
+      {
+        "name": "retry_unproven_version_conflicts_preserve_future_unknown_intent",
+        "status": "PASS",
+        "assertions": 64
+      }
+    ],
+    "assertions": 153,
+    "exclusions": [
+      "No browser/DOM or full-document reload certification",
+      "No HTTP server/database",
+      "No product test flags or source edits",
+      "No native write: all API outcomes mocked"
+    ]
+  },
+  "geometry": {
+    "viewport": [
+      1280,
+      1024
+    ],
+    "regions": [
+      [
+        "main",
+        240,
+        56,
+        1040,
+        968
+      ],
+      [
+        "heading",
+        264,
+        80,
+        976.666687,
+        70
+      ],
+      [
+        "title",
+        264,
+        80,
+        768,
+        30
+      ],
+      [
+        "description",
+        264,
+        114,
+        768,
+        36
+      ],
+      [
+        "create",
+        1104.9375,
+        80,
+        135.729172,
+        40
+      ],
+      [
+        "form",
+        264,
+        166,
+        976.666687,
+        1036
+      ],
+      [
+        "metadata",
+        280.666687,
+        182.666672,
+        943.333374,
+        58
+      ],
+      [
+        "code-field",
+        280.666687,
+        182.666672,
+        226.833344,
+        58
+      ],
+      [
+        "code-control",
+        280.666687,
+        200.666672,
+        226.833344,
+        40
+      ],
+      [
+        "name-field",
+        519.5,
+        182.666672,
+        226.833344,
+        58
+      ],
+      [
+        "name-control",
+        519.5,
+        200.666672,
+        226.833344,
+        40
+      ],
+      [
+        "members",
+        758.333374,
+        203.333344,
+        226.833344,
+        37.333336
+      ],
+      [
+        "selected",
+        997.166687,
+        204.666672,
+        226.833344,
+        36
+      ],
+      [
+        "matrix",
+        280.666687,
+        252.666672,
+        943.333374,
+        872
+      ],
+      [
+        "group-1",
+        280.666687,
+        252.666672,
+        465.666687,
+        430
+      ],
+      [
+        "group-title-1",
+        289.333344,
+        261.333344,
+        448.333344,
+        24.666668
+      ],
+      [
+        "group-list-1",
+        289.333344,
+        290,
+        448.333344,
+        384
+      ],
+      [
+        "first-row-1",
+        289.333344,
+        290,
+        429,
+        42
+      ],
+      [
+        "checkbox-1",
+        293.333344,
+        305,
+        16,
+        16
+      ],
+      [
+        "permission-name-1",
+        313.333344,
+        294,
+        112.958336,
+        18
+      ],
+      [
+        "permission-code-1",
+        313.333344,
+        312,
+        112.958336,
+        16
+      ],
+      [
+        "permission-scope-1",
+        620.729187,
+        294,
+        93.604172,
+        16
+      ],
+      [
+        "group-2",
+        758.333374,
+        252.666672,
+        465.666687,
+        430
+      ],
+      [
+        "group-title-2",
+        767,
+        261.333344,
+        448.333344,
+        24.666668
+      ],
+      [
+        "group-list-2",
+        767,
+        290,
+        448.333344,
+        384
+      ],
+      [
+        "first-row-2",
+        767,
+        290,
+        429,
+        42
+      ],
+      [
+        "checkbox-2",
+        771,
+        305,
+        16,
+        16
+      ],
+      [
+        "permission-name-2",
+        791,
+        294,
+        143.145844,
+        18
+      ],
+      [
+        "permission-code-2",
+        791,
+        312,
+        143.145844,
+        16
+      ],
+      [
+        "permission-scope-2",
+        1134.395874,
+        294,
+        57.604168,
+        16
+      ],
+      [
+        "group-3",
+        280.666687,
+        694.666687,
+        465.666687,
+        430
+      ],
+      [
+        "group-title-3",
+        289.333344,
+        703.333374,
+        448.333344,
+        24.666668
+      ],
+      [
+        "group-list-3",
+        289.333344,
+        732,
+        448.333344,
+        384
+      ],
+      [
+        "first-row-3",
+        289.333344,
+        732,
+        429,
+        42
+      ],
+      [
+        "checkbox-3",
+        293.333344,
+        747,
+        16,
+        16
+      ],
+      [
+        "permission-name-3",
+        313.333344,
+        736,
+        83.229172,
+        18
+      ],
+      [
+        "permission-code-3",
+        313.333344,
+        754,
+        83.229172,
+        16
+      ],
+      [
+        "permission-scope-3",
+        656.729187,
+        736,
+        57.604168,
+        16
+      ],
+      [
+        "group-4",
+        758.333374,
+        694.666687,
+        465.666687,
+        430
+      ],
+      [
+        "group-title-4",
+        767,
+        703.333374,
+        448.333344,
+        24.666668
+      ],
+      [
+        "group-list-4",
+        767,
+        732,
+        448.333344,
+        384
+      ],
+      [
+        "first-row-4",
+        767,
+        732,
+        429,
+        42
+      ],
+      [
+        "checkbox-4",
+        771,
+        747,
+        16,
+        16
+      ],
+      [
+        "permission-name-4",
+        791,
+        736,
+        112.520836,
+        18
+      ],
+      [
+        "permission-code-4",
+        791,
+        754,
+        112.520836,
+        16
+      ],
+      [
+        "permission-scope-4",
+        1134.395874,
+        736,
+        57.604168,
+        16
+      ],
+      [
+        "footer",
+        280.666687,
+        1136.666748,
+        943.333374,
+        48.666668
+      ],
+      [
+        "review",
+        927.375,
+        1145.333374,
+        191.46875,
+        40
+      ],
+      [
+        "save",
+        1126.84375,
+        1145.333374,
+        97.15625,
+        40
+      ]
+    ],
+    "region_count": 49,
+    "exact_to_six_decimals": 48,
+    "differences": [
+      {
+        "region": "review",
+        "actual": [
+          927.375,
+          1145.333374,
+          191.46875,
+          40
+        ],
+        "source": [
+          927.520874,
+          1145.333374,
+          191.322922,
+          40
+        ],
+        "delta": [
+          -0.145874,
+          0.0,
+          0.145828,
+          0
+        ]
+      }
+    ],
+    "fonts_loaded": true,
+    "screenshot_visually_inspected": true,
+    "method": "CUA readonly DOM actual49 directly observed; compact transcription copies48 source-identical rows from the retained initial source1280x1024/scrollTop0 evidence and replaces review with its explicitly measured rectangle.",
+    "excluded_inactive_source_trial": "The immediate live inactive-source comparison ran source1280x720 atscrollTop202 versus actual1280x1024 and was discarded; actual49 was then compared to retained authoritative initialsource49.",
+    "original_measured_assets": {
+      "js": "Roles-BvyEjW6Y.js",
+      "css": "Roles-BT27Dk8z.css"
+    },
+    "final_markup_css_continuity": {
+      "schema": 1,
+      "screen": "ST-017 light",
+      "scope": "Filesystem-only template/CSS continuity across the version-order guard; no new browser measurement or whole-frame pixel certification.",
+      "current_vue": {
+        "path": "backend/resources/js/Pages/Crm/Roles.vue",
+        "sha256": "ce3521cac9d5eade0688495f7e452692bf423e5a8d50bdfef9a8bfec02d70adc"
+      },
+      "reconstruction": {
+        "method": "Remove each exact string once from current Vue text in memory only. No source files are rewritten.",
+        "removals": [
+          {
+            "exact_string": "roleVersionConflictIsTerminal, ",
+            "occurrences": 1
+          },
+          {
+            "exact_string": " && roleVersionConflictIsTerminal(error.body, command, wasUnknown)",
+            "occurrences": 1
+          }
+        ],
+        "reconstructed_sha256": "6cb92b5e737be3a8729f0623455079fafe8937a8228bfa226f9fcf59c0852539",
+        "expected_sha256_from": ".runtime/st017-frontend-freeze-before-version-order-guard.json",
+        "expected_vue_sha256": "6cb92b5e737be3a8729f0623455079fafe8937a8228bfa226f9fcf59c0852539",
+        "match": true
+      },
+      "template": {
+        "slice": "From <template> through end of Vue file",
+        "current_sha256": "c975a67d288ee3d23b1cd7aa0a373a3b52f883df300c92e6074e570a20915e30",
+        "reconstructed_sha256": "c975a67d288ee3d23b1cd7aa0a373a3b52f883df300c92e6074e570a20915e30",
+        "byte_identical": true
+      },
+      "css": {
+        "path": "backend/resources/css/stitch-roles.css",
+        "current_raw_sha256": "a7f252d8b55e13b621917f9a245c6aae56c775d90daa0cf68a3a77c4241403e6",
+        "old_raw_sha256": "a7f252d8b55e13b621917f9a245c6aae56c775d90daa0cf68a3a77c4241403e6",
+        "old_freeze": ".runtime/st017-frontend-freeze-before-version-order-guard.json",
+        "byte_hash_identical": true
+      },
+      "current_assets": {
+        "file": "assets/Roles-5x09Ql9n.js",
+        "name": "Roles",
+        "src": "resources/js/Pages/Crm/Roles.vue",
+        "isDynamicEntry": true,
+        "imports": [
+          "resources/js/app.ts",
+          "_StitchLayout-CFSXU4n-.js",
+          "_SearchSelect-DHzCaall.js",
+          "_api-DmoXbezh.js"
+        ],
+        "css": [
+          "assets/Roles-BT27Dk8z.css"
+        ]
+      },
+      "asset_sha256": {
+        "assets/Roles-5x09Ql9n.js": "51572c947c1797e2974cfe7ab15a922133f4a7336b143f4466cb1e961fc3eae0",
+        "assets/Roles-BT27Dk8z.css": "5d73334ffeb5b1280c5b5f557082f8df4c5ac8c3485e7ca87dd303fc36dda3e0"
+      },
+      "source_changes_proven": "Only the imported version-conflict helper and its branch condition differ from the recorded Bvy-era Vue. The template and CSS used for the 49-region layout remain unchanged.",
+      "limitations": [
+        "No new CUA/browser/layout measurement was performed.",
+        "Template/CSS identity does not certify full-frame pixels or unchanged runtime data."
+      ],
+      "application_source_modified": false,
+      "build_or_tests_rerun": false,
+      "database_accessed": false
+    },
+    "interrupted_redundant_recheck_is_not_a_pass": true,
+    "whole_frame_pixel_diff_certified": false
+  },
+  "desktop_longdata": {
+    "status": "PASS",
+    "method": "Direct readonly CUA DOM metrics transcribed from completed tool output before the user paused. Explicit GET payload passed to fulfil response; actual DOM lengths verified before measuring.",
+    "source": "Roles-5x09Ql9n.js / Roles-BT27Dk8z.css",
+    "get_only": true,
+    "native_writers_and_prepare_blocked": true,
+    "member_count": 2147483647,
+    "selected_permissions": 31,
+    "total_permissions": 55,
+    "measurements": [
+      {
+        "viewport": [
+          1366,
+          1024
+        ],
+        "document_client_scroll": [
+          1366,
+          1366
+        ],
+        "main_bbox_client_scroll": [
+          1126,
+          1111,
+          1111
+        ],
+        "form_width": 1062.666748,
+        "metadata_width": 1029.333374,
+        "code_bbox_client_scroll": [
+          257.333344,
+          240,
+          720
+        ],
+        "name_bbox_client_scroll": [
+          236,
+          219,
+          1523
+        ],
+        "members_bbox_client_scroll": [
+          240,
+          239,
+          239
+        ],
+        "selected_bbox_client_scroll": [
+          260,
+          260,
+          260
+        ],
+        "group_widths": [
+          508.666687,
+          508.666687,
+          508.666687,
+          508.666687
+        ],
+        "lists_client_scroll_height_scrollheight": [
+          [
+            476,
+            476,
+            384,
+            1700
+          ],
+          [
+            476,
+            476,
+            384,
+            2402
+          ],
+          [
+            476,
+            476,
+            384,
+            1202
+          ],
+          [
+            476,
+            476,
+            384,
+            2274
+          ]
+        ],
+        "labels_do_not_overlap_scopes": true,
+        "name_length": 160,
+        "code_length": 100,
+        "permission_name_length": 160,
+        "permission_code_length": 100,
+        "fonts_loaded": true
+      },
+      {
+        "viewport": [
+          1920,
+          1024
+        ],
+        "document_client_scroll": [
+          1920,
+          1920
+        ],
+        "main_bbox_client_scroll": [
+          1680,
+          1665,
+          1665
+        ],
+        "form_width": 1616.666748,
+        "metadata_width": 1583.333374,
+        "code_bbox_client_scroll": [
+          395.833344,
+          379,
+          720
+        ],
+        "name_bbox_client_scroll": [
+          651.5,
+          634,
+          1523
+        ],
+        "members_bbox_client_scroll": [
+          240,
+          239,
+          239
+        ],
+        "selected_bbox_client_scroll": [
+          260,
+          260,
+          260
+        ],
+        "group_widths": [
+          785.666687,
+          785.666687,
+          785.666687,
+          785.666687
+        ],
+        "lists_client_scroll_height_scrollheight": [
+          [
+            753,
+            753,
+            384,
+            1172
+          ],
+          [
+            753,
+            753,
+            384,
+            1710
+          ],
+          [
+            753,
+            753,
+            384,
+            878
+          ],
+          [
+            753,
+            753,
+            384,
+            1662
+          ]
+        ],
+        "labels_do_not_overlap_scopes": true,
+        "name_length": 160,
+        "code_length": 100,
+        "permission_name_length": 160,
+        "permission_code_length": 100,
+        "fonts_loaded": true
+      },
+      {
+        "viewport": [
+          2560,
+          1024
+        ],
+        "document_client_scroll": [
+          2560,
+          2560
+        ],
+        "main_bbox_client_scroll": [
+          2320,
+          2305,
+          2305
+        ],
+        "form_width": 2256.666748,
+        "metadata_width": 2223.333496,
+        "code_bbox_client_scroll": [
+          400,
+          383,
+          720
+        ],
+        "name_bbox_client_scroll": [
+          1287.333374,
+          1270,
+          1523
+        ],
+        "members_bbox_client_scroll": [
+          240,
+          239,
+          239
+        ],
+        "selected_bbox_client_scroll": [
+          260,
+          260,
+          260
+        ],
+        "group_widths": [
+          1105.666748,
+          1105.666748,
+          1105.666748,
+          1105.666748
+        ],
+        "lists_client_scroll_height_scrollheight": [
+          [
+            1073,
+            1073,
+            384,
+            764
+          ],
+          [
+            1073,
+            1073,
+            384,
+            1084
+          ],
+          [
+            1073,
+            1073,
+            384,
+            572
+          ],
+          [
+            1073,
+            1073,
+            384,
+            1084
+          ]
+        ],
+        "labels_do_not_overlap_scopes": true,
+        "name_length": 160,
+        "code_length": 100,
+        "permission_name_length": 160,
+        "permission_code_length": 100,
+        "fonts_loaded": true
+      }
+    ],
+    "reduced_motion": {
+      "main_form_save_dialog_animation": "0s",
+      "main_form_save_dialog_transition": "0s"
+    },
+    "long_review_dialog": {
+      "width": 720,
+      "client_width": 719,
+      "scroll_width": 719,
+      "document_client_scroll": [
+        2560,
+        2560
+      ]
+    },
+    "no_mobile_qa": true
+  },
+  "browser": {
+    "initial_index": {
+      "implicit_selection": false,
+      "form_inputs": 0,
+      "picker_search": "qa_st017_fixture",
+      "chosen_role": "01a24f60-e92e-7814-be7b-8014204993a2",
+      "actual_permissions": 55,
+      "selected": 2,
+      "members": 3
+    },
+    "required_field": {
+      "one_visual_toast_observed_in_AX": true,
+      "toast_role_alert_count": 0,
+      "focus": "st-role-code",
+      "aria_invalid": "true",
+      "aria_describedby": "st-role-code-error",
+      "toast_autodismissed_before_manual_close_attempt": true
+    },
+    "review_keyboard": {
+      "initial_focus": "st-role-review-title",
+      "shift_tab_from_heading": "Lưu vai trò",
+      "tab_wrap": "Quay lại",
+      "escape_closes": true,
+      "escape_restores_trigger_region": "save"
+    },
+    "native_version_conflict": {
+      "get_only_fault_version": 1,
+      "native_current_version": 2,
+      "native_status": 409,
+      "native_code": "VERSION_CONFLICT",
+      "native_details_version_type": "int",
+      "input_preserved": "Bản nhập ST017 giữ lại sau xung đột",
+      "inherited_fieldset_disabled": true,
+      "input_own_disabled_property_is_not_the_inherited_state": true,
+      "recovery_panels": 0,
+      "dialog_save_disabled": true,
+      "cancel_reloaded_native_v2": true,
+      "native_name_after_cancel": "Vai trò kiểm tra ST017 · Đã giảm quyền",
+      "selected_after_cancel": 1
+    },
+    "dirty_prepare_403": {
+      "before_server": true,
+      "alerts": 1,
+      "editor_inputs": 0,
+      "dialogs": 0,
+      "description_contains_old_catalog_counts": false,
+      "focus": "Thử lại",
+      "retry_native_name": "Vai trò kiểm tra ST017 · Đã giảm quyền",
+      "retry_selected": 1,
+      "retry_total": 55,
+      "retry_inputs": 57,
+      "retry_focus": "st-roles-main",
+      "native_writer_attempts": 0
+    },
+    "get_500": {
+      "method": "GET-only interception after full document reload from a populated role page; fresh component, not same-instance refresh",
+      "alerts": 1,
+      "editor_inputs": 0,
+      "initial_error_focus_tag": "BODY",
+      "description_contains_old_catalog_counts": false,
+      "retry_native_name": "Vai trò kiểm tra ST017 · Đã giảm quyền",
+      "retry_selected": 1,
+      "retry_total": 55,
+      "retry_focus": "st-roles-main",
+      "retry_alerts": 0,
+      "native_writer_attempts": 0
+    },
+    "reduced_motion": {
+      "main_form_save_dialog_animation": "0s",
+      "main_form_save_dialog_transition": "0s"
+    },
+    "long_review_dialog": {
+      "width": 720,
+      "client_width": 719,
+      "scroll_width": 719,
+      "document_client_scroll": [
+        2560,
+        2560
+      ]
+    },
+    "cleanup": {
+      "current_tab": 14,
+      "fetch_patterns_cleared": true,
+      "emulated_media_cleared": true,
+      "viewport_reset": true,
+      "native_fixture_v2_restored": true,
+      "native_selected_permissions": 1,
+      "native_total_permissions": 55,
+      "native_members": 3,
+      "native_name": "Vai trò kiểm tra ST017 · Đã giảm quyền",
+      "native_screenshot_visually_inspected": true,
+      "deliverable_marked": true,
+      "old_error_tab_closed": false,
+      "old_error_tab_left_unmarked": true,
+      "reason": "Permitted browser API refused the old data-URL error document; no bypass attempted."
+    },
+    "interruption_recovery": {
+      "old_tab": 5,
+      "fresh_tab": 14,
+      "fresh_navigation_initially_timed_out": true,
+      "same_live_tab_later_verified_healthy": true,
+      "live_server_pid": 18272,
+      "server_restarted": false,
+      "logged_transient_error": "max_execution_time in ClassLoader, then existing error-render session cascade",
+      "source_changed_to_recover": false,
+      "native_writes_replayed_after_resume": false
+    },
+    "live_pending_full_reload": {
+      "proven": false,
+      "basis": "Actual-SFC journal restoration and async logic covered; no browser full document reload while a native result remained unknown is claimed."
+    },
+    "first_after_commit_loss": {
+      "status_before_response_aborted": 200,
+      "mode": "create",
+      "version": 1,
+      "unknown_disabled_inputs": 57,
+      "total_inputs": 57,
+      "focus": "st-role-recovery-title",
+      "lookup_status": 200,
+      "lookup_method": "GET readonly",
+      "original_ack5_identical": true,
+      "native_writes_during_lookup": 0,
+      "server_canonical_code": "st017_ui_empty",
+      "trimmed_name_confirmed_in_native_body": true,
+      "new_permission_count": 0,
+      "new_member_count": 0,
+      "original_ack_field_count": 5
+    },
+    "second_before_backend_loss": {
+      "request_intercepted_before_backend": true,
+      "method": "PUT",
+      "unknown_disabled_inputs": 57,
+      "lookup_status": 404,
+      "retry_completed": true,
+      "preserved_existing_disabled_permission": "transfers.create",
+      "removed_only_permission": "catalog.view",
+      "review_added": 0,
+      "review_removed": 1,
+      "native_revocation_effect_explained": true,
+      "lookup_method": "GET readonly",
+      "explicit_retry": true,
+      "same_idempotency_key": true,
+      "body_byte_identical": true,
+      "readonly_reprepare_before_retry": true,
+      "reprepare_status": 200,
+      "retry_status": 200,
+      "ack_version": 2,
+      "final_selected": 1,
+      "final_members": 3,
+      "retired_selected": 1,
+      "recovery_panels_after_ack": 0,
+      "original_ack_field_count": 5
+    },
+    "native_ui_completed_writes": 2,
+    "native_writer_attempts": 4,
+    "native_save_qa_complete": true,
+    "all_writes_on_final_guard_asset": true,
+    "native_put_after_resume": 0,
+    "native_write_during_readonly_failure_qa": 0
+  },
+  "database_comparison": {
+    "database": "marketcrm_browser_test",
+    "actual_guard": {
+      "mysql": "marketcrm_browser_test",
+      "mysql_report": "marketcrm_browser_test"
+    },
+    "protected_tables": 75,
+    "completed_ui_writes": 2,
+    "new_empty_unassigned_role_count": 1,
+    "new_role_version": 1,
+    "fixture_role_version_before": 1,
+    "fixture_role_version_after": 2,
+    "appended_counts": {
+      "audit_logs": 4,
+      "request_results": 2,
+      "roles": 1
+    },
+    "fixture_role_rows_changed": 1,
+    "only_removed_pivot": "fixture role / catalog.view",
+    "retired_existing_permission_preserved": "transfers.create",
+    "all_other_old_protected_projections_unchanged": true,
+    "all_users_business_projections_unchanged": true,
+    "fixture_members": 3,
+    "native_auth_rotated_fixture_members": 3,
+    "excluded_auth_only_user_fields": [
+      "remember_token",
+      "updated_at"
+    ],
+    "auth_count_observations": {
+      "before": {
+        "sessions": 2,
+        "auth_devices": 0,
+        "personal_access_tokens": 0
+      },
+      "after": {
+        "sessions": 2,
+        "auth_devices": 0,
+        "personal_access_tokens": 0
+      }
+    },
+    "global_auth_rows_fully_fingerprinted": false,
+    "exact_original_ack_pair_modes_versions": {
+      "create": 1,
+      "update": 2
+    },
+    "http_ack_field_count": 5,
+    "http_global_site_id": null,
+    "same_role_original_ack_after_later_edit": {
+      "backend_verified": true,
+      "browser_verified": false
+    },
+    "final_readonly_proof_after_failed_409_and_all_qa": {
+      "status": "PASS",
+      "canonical_75_projection_sha256": "8fb63c5bcea8cdd7ff44b25cf619c6ef9317092116e0fade2e6a43a4b6579d21",
+      "after_and_proof_unchanged_from_their_respective_initial_snapshots": true
+    },
+    "source_database_accessed": false,
+    "source_database_changed": false,
+    "source_sql_backup_or_cleanup": false,
+    "no_raw_table_identity_claim": true
+  },
+  "recovery": {
+    "native_writer_unchanged": true,
+    "full_permission_ids_replacement": true,
+    "no_credential_or_cipher_proof": true,
+    "original_audit_permission_id_order_preserved": true,
+    "owned_claim_full_safe_input_hash_proven": true,
+    "no_original_ack_recomputed_from_current_role": true,
+    "retry_version_conflict_terminal_only_when_strict_native_current_version_greater_than_frozen": true,
+    "unknown_422_or_missing_malformed_equal_lower_current_version_retains_journal": true,
+    "known_terminal_retry_restores_original_frozen_body_after_fresh_read": true,
+    "no_automatic_replay_after_reload": true
+  },
+  "wip_preservation": {
+    "unrelated_raw_files": 35,
+    "warehouse_route_lines_excluded": 3,
+    "office_spa_test_lines_excluded": 38,
+    "must_be_revalidated_at_staging": false,
+    "raw_hashes_verified_before_staging": true
+  },
+  "private_artifact_sha256": {
+    "st017-backend-validation.json": "f27da56892181cf7218c97afc11a182c760c32762784ef0209152fbf20944e20",
+    "st017-build-evidence.json": "c900d205bb7fd07ad6bbae9886f3a40a98fdffe9ab0d3efd937764444f647eff",
+    "st017-auth-state-check.json": "640673b95ea7247dcad04f34f1fc22777245e8d2bbb9fd744208de69037d18af",
+    "st017-browser-before.json": "af53d45e3930c9ef75b2253daf14d155698653ace4abbc2ee83ab29f3352a54d",
+    "st017-browser-after.json": "4bd101831a6a205eb2ec446bb5ae11adb261979ee7a1c59f10c2690b011cc81b",
+    "st017-browser-final-proof.json": "418d7cf961d8bbbe6a8251103bd3fb5e133914da9a591d6af8d515b958a8446e",
+    "st017-browser-ui-intents.json": "9f70c7a6ba54cc5dcd61b486b5b6dc15dc8553ea7a998b8e04b9c3c72ff9c29f",
+    "st017-browser-ui-observations.json": "039d69bcd4ee480e8422ff74d31ab3cb0927597c507a75e563826449f3c1f578",
+    "st017-desktop-observations.json": "15572b512cadd754006cc8769a34e2501c5d233fc17d4090bbd335ce461b0f62",
+    "st017-geometry-first.json": "6edf2b0a557ca6253e80ad648ab4ffc4034999224cd8629c1c1851f5e542ca57",
+    "st017-markup-continuity.json": "3d2303eeacc7d289ecb473d4b4afd116697e679cea46ffaaec70a6181b9c514e"
+  },
+  "acceptance": {
+    "UI-STITCH18A": true,
+    "UI-STITCH18B": false,
+    "master_ST017": false,
+    "master_pairs_completed": 0,
+    "master_pairs_total": 89
+  },
+  "open_gates": [
+    "Dark frame and whole-frame pixel-diff acceptance; review button font metric residual below0.15CSSpx remains.",
+    "Live browser full document reload while native result remains unknown is not proven; actual-SFC probe is not full reload certification.",
+    "20,000-row bounded source guard is not production-scale certification."
+  ],
+  "artifact_scope": "Source/log file hashes and safe summary outcomes only; no credentials, raw native request keys or password-derived native input hashes."
+}

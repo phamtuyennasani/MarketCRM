@@ -1,0 +1,907 @@
+{
+  "screen": "ST-017 CRM Admin · ADM03 Vai trò & Quyền",
+  "project": "12100456644064816762",
+  "light_node": "node_9428342281736177120",
+  "dark_node": "node_9653879187261927793",
+  "html_sha256": "900fb27114efcbaf4a6fee69ed6e41ff801e04384e426bfb9789d2b9d04ea2be",
+  "html_bytes": 70919,
+  "method": "CUA readonly DOM measurements of unchanged original MCP HTML on18017; screenshots at top and footer visually inspected. Source evidence, not implementation acceptance.",
+  "viewport": [
+    1280,
+    1024
+  ],
+  "device_pixel_ratio": 1.0000000298023224,
+  "fonts_loaded": true,
+  "rect_order": [
+    "x",
+    "y",
+    "width",
+    "height"
+  ],
+  "region_count": 49,
+  "regions": [
+    [
+      "main",
+      240,
+      56,
+      1040,
+      968
+    ],
+    [
+      "heading",
+      264,
+      80,
+      976.666687,
+      70
+    ],
+    [
+      "title",
+      264,
+      80,
+      768,
+      30
+    ],
+    [
+      "description",
+      264,
+      114,
+      768,
+      36
+    ],
+    [
+      "create",
+      1104.9375,
+      80,
+      135.729172,
+      40
+    ],
+    [
+      "form",
+      264,
+      166,
+      976.666687,
+      1036
+    ],
+    [
+      "metadata",
+      280.666687,
+      182.666672,
+      943.333374,
+      58
+    ],
+    [
+      "code-field",
+      280.666687,
+      182.666672,
+      226.833344,
+      58
+    ],
+    [
+      "code-control",
+      280.666687,
+      200.666672,
+      226.833344,
+      40
+    ],
+    [
+      "name-field",
+      519.5,
+      182.666672,
+      226.833344,
+      58
+    ],
+    [
+      "name-control",
+      519.5,
+      200.666672,
+      226.833344,
+      40
+    ],
+    [
+      "members",
+      758.333374,
+      203.333344,
+      226.833344,
+      37.333336
+    ],
+    [
+      "selected",
+      997.166687,
+      204.666672,
+      226.833344,
+      36
+    ],
+    [
+      "matrix",
+      280.666687,
+      252.666672,
+      943.333374,
+      872
+    ],
+    [
+      "group-1",
+      280.666687,
+      252.666672,
+      465.666687,
+      430
+    ],
+    [
+      "group-title-1",
+      289.333344,
+      261.333344,
+      448.333344,
+      24.666668
+    ],
+    [
+      "group-list-1",
+      289.333344,
+      290,
+      448.333344,
+      384
+    ],
+    [
+      "first-row-1",
+      289.333344,
+      290,
+      429,
+      42
+    ],
+    [
+      "checkbox-1",
+      293.333344,
+      305,
+      16,
+      16
+    ],
+    [
+      "permission-name-1",
+      313.333344,
+      294,
+      112.958336,
+      18
+    ],
+    [
+      "permission-code-1",
+      313.333344,
+      312,
+      112.958336,
+      16
+    ],
+    [
+      "permission-scope-1",
+      620.729187,
+      294,
+      93.604172,
+      16
+    ],
+    [
+      "group-2",
+      758.333374,
+      252.666672,
+      465.666687,
+      430
+    ],
+    [
+      "group-title-2",
+      767,
+      261.333344,
+      448.333344,
+      24.666668
+    ],
+    [
+      "group-list-2",
+      767,
+      290,
+      448.333344,
+      384
+    ],
+    [
+      "first-row-2",
+      767,
+      290,
+      429,
+      42
+    ],
+    [
+      "checkbox-2",
+      771,
+      305,
+      16,
+      16
+    ],
+    [
+      "permission-name-2",
+      791,
+      294,
+      143.145844,
+      18
+    ],
+    [
+      "permission-code-2",
+      791,
+      312,
+      143.145844,
+      16
+    ],
+    [
+      "permission-scope-2",
+      1134.395874,
+      294,
+      57.604168,
+      16
+    ],
+    [
+      "group-3",
+      280.666687,
+      694.666687,
+      465.666687,
+      430
+    ],
+    [
+      "group-title-3",
+      289.333344,
+      703.333374,
+      448.333344,
+      24.666668
+    ],
+    [
+      "group-list-3",
+      289.333344,
+      732,
+      448.333344,
+      384
+    ],
+    [
+      "first-row-3",
+      289.333344,
+      732,
+      429,
+      42
+    ],
+    [
+      "checkbox-3",
+      293.333344,
+      747,
+      16,
+      16
+    ],
+    [
+      "permission-name-3",
+      313.333344,
+      736,
+      83.229172,
+      18
+    ],
+    [
+      "permission-code-3",
+      313.333344,
+      754,
+      83.229172,
+      16
+    ],
+    [
+      "permission-scope-3",
+      656.729187,
+      736,
+      57.604168,
+      16
+    ],
+    [
+      "group-4",
+      758.333374,
+      694.666687,
+      465.666687,
+      430
+    ],
+    [
+      "group-title-4",
+      767,
+      703.333374,
+      448.333344,
+      24.666668
+    ],
+    [
+      "group-list-4",
+      767,
+      732,
+      448.333344,
+      384
+    ],
+    [
+      "first-row-4",
+      767,
+      732,
+      429,
+      42
+    ],
+    [
+      "checkbox-4",
+      771,
+      747,
+      16,
+      16
+    ],
+    [
+      "permission-name-4",
+      791,
+      736,
+      112.520836,
+      18
+    ],
+    [
+      "permission-code-4",
+      791,
+      754,
+      112.520836,
+      16
+    ],
+    [
+      "permission-scope-4",
+      1134.395874,
+      736,
+      57.604168,
+      16
+    ],
+    [
+      "footer",
+      280.666687,
+      1136.666748,
+      943.333374,
+      48.666668
+    ],
+    [
+      "review",
+      927.520874,
+      1145.333374,
+      191.322922,
+      40
+    ],
+    [
+      "save",
+      1126.84375,
+      1145.333374,
+      97.15625,
+      40
+    ]
+  ],
+  "main_client_scroll": [
+    1025,
+    1025,
+    1170
+  ],
+  "typography": {
+    "title": [
+      "Plus Jakarta Sans",
+      24,
+      30,
+      700,
+      -0.2
+    ],
+    "group_title": [
+      "Be Vietnam Pro",
+      15,
+      20,
+      600
+    ],
+    "mono_input": [
+      "Source Code Pro",
+      12,
+      16,
+      500
+    ],
+    "button": [
+      "Be Vietnam Pro",
+      12,
+      16,
+      600,
+      0.2
+    ],
+    "permission_name": [
+      "Be Vietnam Pro",
+      13,
+      18,
+      400
+    ],
+    "permission_code": [
+      "Source Code Pro",
+      12,
+      16,
+      500
+    ]
+  },
+  "checkbox": {
+    "width": 16,
+    "height": 16,
+    "radius": 12,
+    "checked_color": "#254B36",
+    "checked_border": "transparent",
+    "unchecked_border": "#6b7280",
+    "background_size": "100% 100%",
+    "background_position": "50% 50%",
+    "svg_path": "M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z"
+  },
+  "tokens": {
+    "surface": "#F9FAF6",
+    "card": "#FFFFFF",
+    "group": "#F3F4F0",
+    "text": "#1A1C1A",
+    "muted": "#414843",
+    "outline": "#C1C8C1",
+    "primary": "#254B36",
+    "selected": "#CDE9D7",
+    "page_padding": 24,
+    "card_padding": 16,
+    "group_padding": 8,
+    "main_gap": 16,
+    "form_gap": 12,
+    "group_list_max_height": 384
+  },
+  "groups": [
+    {
+      "id": "administration",
+      "title": "Nhóm 1 · Quản trị, Danh mục & Báo cáo (12 quyền)",
+      "permissions": [
+        {
+          "name": "Quản lý danh mục",
+          "code": "catalog.manage",
+          "is_site_scoped": false,
+          "scope_label": "Toàn hệ thống",
+          "disabled": false,
+          "checked": true
+        },
+        {
+          "name": "Quản lý NCC",
+          "code": "suppliers.manage",
+          "is_site_scoped": false,
+          "scope_label": "Toàn hệ thống",
+          "disabled": false,
+          "checked": true
+        },
+        {
+          "name": "Quản lý khách",
+          "code": "customers.manage",
+          "is_site_scoped": false,
+          "scope_label": "Toàn hệ thống",
+          "disabled": false,
+          "checked": true
+        },
+        {
+          "name": "Quản lý tài khoản và vai trò",
+          "code": "identity.manage",
+          "is_site_scoped": false,
+          "scope_label": "Toàn hệ thống",
+          "disabled": false,
+          "checked": false
+        },
+        {
+          "name": "Xem tồn toàn chợ",
+          "code": "stock.market.view",
+          "is_site_scoped": false,
+          "scope_label": "Toàn hệ thống",
+          "disabled": false,
+          "checked": true
+        },
+        {
+          "name": "Quản lý kỳ",
+          "code": "periods.manage",
+          "is_site_scoped": false,
+          "scope_label": "Toàn hệ thống",
+          "disabled": false,
+          "checked": true
+        },
+        {
+          "name": "Xem danh mục",
+          "code": "catalog.view",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": true
+        },
+        {
+          "name": "Xem NCC",
+          "code": "suppliers.view",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": true
+        },
+        {
+          "name": "Xem khách",
+          "code": "customers.view",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": true
+        },
+        {
+          "name": "Tạo khách",
+          "code": "customers.create",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": true
+        },
+        {
+          "name": "Xem thông báo",
+          "code": "notifications.view",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": true
+        },
+        {
+          "name": "Xem báo cáo",
+          "code": "reports.view",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": true
+        }
+      ]
+    },
+    {
+      "id": "inventory",
+      "title": "Nhóm 2 · Kho, Giá vốn, Nhập & Điều chuyển (17 quyền)",
+      "permissions": [
+        {
+          "name": "Xem giá vốn và lãi gộp",
+          "code": "costs.view",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": true
+        },
+        {
+          "name": "Nhập/sửa giá vốn",
+          "code": "costs.manage",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": false
+        },
+        {
+          "name": "Xem tồn tại sạp",
+          "code": "stock.view",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": true
+        },
+        {
+          "name": "Điều chỉnh kho",
+          "code": "inventory.adjust",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": false
+        },
+        {
+          "name": "Lập kiểm kê",
+          "code": "inventory.count",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": false
+        },
+        {
+          "name": "Nhập/ghi sổ tồn đầu",
+          "code": "opening-balances.manage",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": true
+        },
+        {
+          "name": "Xem kế hoạch nhập",
+          "code": "purchase-plans.view",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": true
+        },
+        {
+          "name": "Lập/sửa kế hoạch nhập",
+          "code": "purchase-plans.manage",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": true
+        },
+        {
+          "name": "Xem thực nhận",
+          "code": "goods-receipts.view",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": true
+        },
+        {
+          "name": "Xác nhận thực nhận",
+          "code": "goods-receipts.create",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": false
+        },
+        {
+          "name": "Tạm giữ hàng",
+          "code": "hold.create",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": false
+        },
+        {
+          "name": "Giải tỏa hàng",
+          "code": "hold.release",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": false
+        },
+        {
+          "name": "Ghi nhận hao hụt",
+          "code": "wastage.create",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": false
+        },
+        {
+          "name": "Xem điều chuyển",
+          "code": "transfers.view",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": true
+        },
+        {
+          "name": "Lập/xuất điều chuyển",
+          "code": "transfers.create",
+          "is_site_scoped": true,
+          "scope_label": null,
+          "disabled": true,
+          "checked": false
+        },
+        {
+          "name": "Nhận điều chuyển",
+          "code": "transfers.receive",
+          "is_site_scoped": true,
+          "scope_label": null,
+          "disabled": true,
+          "checked": false
+        },
+        {
+          "name": "Đối soát điều chuyển",
+          "code": "transfers.reconcile",
+          "is_site_scoped": true,
+          "scope_label": null,
+          "disabled": true,
+          "checked": false
+        }
+      ]
+    },
+    {
+      "id": "sales",
+      "title": "Nhóm 3 · Bán hàng & Ca làm việc (9 quyền)",
+      "permissions": [
+        {
+          "name": "Xem đơn bán",
+          "code": "sales.view",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": true
+        },
+        {
+          "name": "Bán hàng",
+          "code": "sales.create",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": false
+        },
+        {
+          "name": "Đảo đơn sai",
+          "code": "sales.reverse",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": true
+        },
+        {
+          "name": "Lập trả hàng",
+          "code": "sales.return",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": false
+        },
+        {
+          "name": "Điều chỉnh giá bán",
+          "code": "sales.prices.correct",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": true
+        },
+        {
+          "name": "Xem ca",
+          "code": "shifts.view",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": true
+        },
+        {
+          "name": "Mở ca",
+          "code": "shifts.open",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": false
+        },
+        {
+          "name": "Đề nghị chốt ca",
+          "code": "shifts.close.request",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": false
+        },
+        {
+          "name": "Xác nhận chốt ca",
+          "code": "shifts.close",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": false
+        }
+      ]
+    },
+    {
+      "id": "finance",
+      "title": "Nhóm 4 · Tiền, Quỹ & Công nợ (17 quyền)",
+      "permissions": [
+        {
+          "name": "Xem tiền/công nợ",
+          "code": "payments.view",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": true
+        },
+        {
+          "name": "Ghi nhận thu tiền",
+          "code": "payments.receive",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": false
+        },
+        {
+          "name": "Sửa phiếu thu",
+          "code": "payments.correct",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": true
+        },
+        {
+          "name": "Duyệt hồ sơ hoàn",
+          "code": "refund.approve",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": true
+        },
+        {
+          "name": "Chi hoàn",
+          "code": "refund.pay",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": false
+        },
+        {
+          "name": "Bàn giao quỹ",
+          "code": "cash.handover",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": false
+        },
+        {
+          "name": "Chuẩn bị chuyển sổ tiền",
+          "code": "payments.cutover.manage",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": false
+        },
+        {
+          "name": "Nhập công nợ đầu",
+          "code": "receivables.initialize",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": true
+        },
+        {
+          "name": "Điều chỉnh công nợ",
+          "code": "receivables.adjust",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": true
+        },
+        {
+          "name": "Xem quỹ",
+          "code": "cash.view",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": true
+        },
+        {
+          "name": "Xác nhận nguồn quỹ",
+          "code": "cash.sources.confirm",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": false
+        },
+        {
+          "name": "Xác nhận tiền đầu ca",
+          "code": "cash.sessions.open",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": false
+        },
+        {
+          "name": "Nhận cấp thêm quỹ",
+          "code": "cash.sessions.fund",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": false
+        },
+        {
+          "name": "Nhập/trình kiểm quỹ",
+          "code": "cash.count",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": false
+        },
+        {
+          "name": "Duyệt kiểm quỹ",
+          "code": "cash.count.approve",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": true
+        },
+        {
+          "name": "Giao nhận nộp tiền",
+          "code": "cash.remit",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": true
+        },
+        {
+          "name": "Xử lý bàn giao thiếu",
+          "code": "cash.handover.resolve",
+          "is_site_scoped": true,
+          "scope_label": "Theo sạp",
+          "disabled": false,
+          "checked": true
+        }
+      ]
+    }
+  ],
+  "scope_note": "Retired rows replace the scope label with Ngừng sử dụng. Their three site-scoped flags are confirmed by the native PermissionSeeder definition, not independently visible in those prototype rows.",
+  "scope": "Source light desktop role create/edit form only. Prototype uppercase code and counts are examples; actual native metadata replaces them. No mobile or whole-frame100% claim."
+}
