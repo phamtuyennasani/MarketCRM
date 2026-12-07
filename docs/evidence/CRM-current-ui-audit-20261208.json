@@ -7,8 +7,8 @@
     "crmLight": 91,
     "crmDark": 89,
     "routes": 91,
-    "sourcePresent": 43,
-    "pendingImplementation": 48,
+    "sourcePresent": 49,
+    "pendingImplementation": 42,
     "visuallyAccepted": 0
   },
   "records": [
@@ -244,12 +244,12 @@
     },
     {
       "id": "ST-025",
-      "label": "FIN02 Phiếu thu & Sửa sai",
+      "label": "Phiếu thu & Chi hoàn",
       "path": "/receipts",
       "stitch": "projects/12100456644064816762/screens/node_1158312786692407492",
       "stitchTitle": "CRM Admin · FIN02 Phiếu thu & Sửa sai",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "Receipts",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -384,22 +384,22 @@
     },
     {
       "id": "ST-039",
-      "label": "Sửa phiếu thu (Đổi khách hàng — đủ nợ)",
+      "label": "Xem lại & Duyệt sửa phiếu thu",
       "path": "/receipts/corrections/customer",
       "stitch": "projects/12100456644064816762/screens/node_16085487897964449407",
       "stitchTitle": "CRM · Sửa phiếu thu (Đổi khách hàng — đủ nợ)",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "ReceiptCorrectionReview",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
       "id": "ST-040",
-      "label": "Sửa phiếu thu (Đổi khách — vượt nợ sinh hoàn tiền)",
+      "label": "Xem lại & Duyệt sửa phiếu thu",
       "path": "/receipts/corrections/customer-refund",
       "stitch": "projects/12100456644064816762/screens/node_9310915964967339864",
       "stitchTitle": "CRM · Sửa phiếu thu (Đổi khách — vượt nợ sinh hoàn tiền)",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "ReceiptCorrectionReview",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -724,32 +724,32 @@
     },
     {
       "id": "ST-073",
-      "label": "QA08 · Sửa phiếu thu — Form sửa số tiền",
+      "label": "Sửa số tiền phiếu thu",
       "path": "/receipts/corrections/amount",
       "stitch": "projects/12100456644064816762/screens/node_2826224618375592969",
       "stitchTitle": "QA08 · Sửa phiếu thu — Form sửa số tiền",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "ReceiptAmountCorrection",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
       "id": "ST-074",
-      "label": "QA09 · Sửa phiếu thu — Form sửa khách",
+      "label": "Sửa khách phần thu nợ",
       "path": "/receipts/corrections/customer/edit",
       "stitch": "projects/12100456644064816762/screens/node_653231246190865260",
       "stitchTitle": "QA09 · Sửa phiếu thu — Form sửa khách",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "ReceiptCustomerCorrection",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
       "id": "ST-075",
-      "label": "QA10 · Sửa phiếu thu — Preview & Chờ duyệt",
+      "label": "Xem lại & Duyệt sửa phiếu thu",
       "path": "/receipts/corrections/review",
       "stitch": "projects/12100456644064816762/screens/node_3536291000172413373",
       "stitchTitle": "QA10 · Sửa phiếu thu — Preview & Chờ duyệt",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "ReceiptCorrectionReview",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {

@@ -1,0 +1,195 @@
+{
+  "capture": "Native Chrome via CUA; Stitch photos render MCP-exported HTML. Dimensions are windows, not viewport claims.",
+  "images": [
+    {
+      "file": "ST-025-crm.png",
+      "stage": "final layout",
+      "sha256": "b4bc44b91b7fe1a2d3cca1c94974983c4f83a237a358edf9b194a4f09a87d413",
+      "bytes": 243383,
+      "windowSize": [
+        2560,
+        1409
+      ]
+    },
+    {
+      "file": "ST-025-original-and-effective.png",
+      "stage": "functional QA before final layout polish",
+      "sha256": "2b9354ee98929d3d79f6fc607f6fc36f2ad869533dd74e8206081d00eb072802",
+      "bytes": 257134,
+      "windowSize": [
+        2560,
+        1409
+      ]
+    },
+    {
+      "file": "ST-025-stitch-html.png",
+      "stage": "final layout",
+      "sha256": "02747c7cb5906fb533c74f965abf859d48bbd93422040ed5632b8ba97047fe25",
+      "bytes": 223057,
+      "windowSize": [
+        2560,
+        1409
+      ]
+    },
+    {
+      "file": "ST-039-approved.png",
+      "stage": "functional QA before final layout polish",
+      "sha256": "43a07d02a24088f6d69f0099026d04f1996188639479c221aad03f01479e29c5",
+      "bytes": 268853,
+      "windowSize": [
+        2560,
+        1409
+      ]
+    },
+    {
+      "file": "ST-039-crm.png",
+      "stage": "final layout",
+      "sha256": "80b934ea1c01225832d19b98797e58db77d312209b35f6e73dcd2c1daeb5ad68",
+      "bytes": 242047,
+      "windowSize": [
+        2560,
+        1409
+      ]
+    },
+    {
+      "file": "ST-039-stitch-html.png",
+      "stage": "final layout",
+      "sha256": "5de03ad626de02a7867138b899dd2bfd76085d1e2a482a24c152381be2ebdd51",
+      "bytes": 242890,
+      "windowSize": [
+        2560,
+        1409
+      ]
+    },
+    {
+      "file": "ST-040-approved.png",
+      "stage": "final layout",
+      "sha256": "f9efc825fe29bcf539109a9c40ecb0bcadf6efe1217321ed7aaa9ebf14987915",
+      "bytes": 290087,
+      "windowSize": [
+        2560,
+        1409
+      ]
+    },
+    {
+      "file": "ST-040-confirm.png",
+      "stage": "functional QA before final layout polish",
+      "sha256": "1a89ff9ef8783db3dee4045f36baacff8da0e109bdd5bc0ed4dff957ae155101",
+      "bytes": 263010,
+      "windowSize": [
+        2560,
+        1409
+      ]
+    },
+    {
+      "file": "ST-040-crm.png",
+      "stage": "final layout",
+      "sha256": "cc15d90cc9bdbcf850b095ee3850437f5c4d52d8c346a18938b457296bc76f84",
+      "bytes": 262515,
+      "windowSize": [
+        2560,
+        1409
+      ]
+    },
+    {
+      "file": "ST-040-desktop-narrow.png",
+      "stage": "final layout",
+      "sha256": "61255dd7695d93132c3b0da6faa960b3346a66330d6845d92bc70ba4dcac9e4b",
+      "bytes": 220214,
+      "windowSize": [
+        1267,
+        1405
+      ]
+    },
+    {
+      "file": "ST-040-stitch-html.png",
+      "stage": "final layout",
+      "sha256": "fd8be806749b61c40cd1d3d2381040e53d91a748ec25eb3d24783df9cae27ef7",
+      "bytes": 254787,
+      "windowSize": [
+        2560,
+        1409
+      ]
+    },
+    {
+      "file": "ST-073-crm.png",
+      "stage": "final layout",
+      "sha256": "787898f4f6c8ea149ae2591f18dfa45ee8e48cd30da3c4df99234c3336bf6354",
+      "bytes": 218926,
+      "windowSize": [
+        2560,
+        1409
+      ]
+    },
+    {
+      "file": "ST-073-invalid-change.png",
+      "stage": "functional QA before final layout polish",
+      "sha256": "d40177cf0b3a2e4a99badb879a49c2d4b3f0b1dec50f19391f473a8a9185d224",
+      "bytes": 229121,
+      "windowSize": [
+        2560,
+        1409
+      ]
+    },
+    {
+      "file": "ST-073-stitch-html.png",
+      "stage": "final layout",
+      "sha256": "9adc3391a75693d67f24231d8115451bf9b3a8001cb4b8a57be19a5aabc1276b",
+      "bytes": 209900,
+      "windowSize": [
+        2560,
+        1409
+      ]
+    },
+    {
+      "file": "ST-074-crm.png",
+      "stage": "final layout",
+      "sha256": "80b4c20868858cb486bf60e539b4aac3db9e325ed12082040a77a2329afe1a6d",
+      "bytes": 210170,
+      "windowSize": [
+        2560,
+        1409
+      ]
+    },
+    {
+      "file": "ST-074-stitch-html.png",
+      "stage": "final layout",
+      "sha256": "e07f4d8b7364fc94e5206c0214e2d77f21166ecc632608dbf9cef38871e31c00",
+      "bytes": 198281,
+      "windowSize": [
+        2560,
+        1409
+      ]
+    },
+    {
+      "file": "ST-075-approved.png",
+      "stage": "functional QA before final layout polish",
+      "sha256": "36619be036849eaf9acb95b8abf2fc083560fd1ad30789ff381378aa353f97e5",
+      "bytes": 260520,
+      "windowSize": [
+        2560,
+        1409
+      ]
+    },
+    {
+      "file": "ST-075-crm.png",
+      "stage": "final layout",
+      "sha256": "3352c08abf5e36ad3aa30a11cb1cc9c99f537e96c33a5b58116bb9152082ba62",
+      "bytes": 247445,
+      "windowSize": [
+        2560,
+        1409
+      ]
+    },
+    {
+      "file": "ST-075-stitch-html.png",
+      "stage": "final layout",
+      "sha256": "7aee8ca67cb964845a92688e2bb14084a33302bf99cb219c3e0c44a26a66af95",
+      "bytes": 251986,
+      "windowSize": [
+        2560,
+        1409
+      ]
+    }
+  ]
+}

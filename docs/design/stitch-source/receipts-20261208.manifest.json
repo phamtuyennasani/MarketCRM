@@ -1,0 +1,80 @@
+{
+  "observedDate": "2026-12-08",
+  "projectId": "12100456644064816762",
+  "sourceTools": [
+    "mcp__stitch__list_screens",
+    "mcp__stitch__get_screen",
+    "mcp__stitch__download_file"
+  ],
+  "inventory": {
+    "project": 244,
+    "crmLight": 91,
+    "crmDark": 89,
+    "sourcePresent": 49,
+    "pendingImplementation": 42,
+    "visuallyAccepted": 0
+  },
+  "normalization": "Strip trailing horizontal whitespace on every line, then trimEnd; UTF-8 SHA256.",
+  "screens": [
+    {
+      "id": "ST-025",
+      "name": "projects/12100456644064816762/screens/node_1158312786692407492",
+      "title": "CRM Admin · FIN02 Phiếu thu & Sửa sai",
+      "rawSha256": "6b4d18873599015edc7e1e716093cff6f723a0750097601c952fd186746af777",
+      "normalizedSha256": "134ebd11dd6c8dedb9fa15cc682e16ac2b039343c57e3e3db53c4a7b26e51854",
+      "storedFile": "docs/design/stitch-source/ST-025-receipts-20261208.html",
+      "screenshotAssetAvailable": false,
+      "storedSha256": "7475b20f06c1eac767df7531f9e79fe90fa14192409b22d3857c1ab3c586b8b5"
+    },
+    {
+      "id": "ST-039",
+      "name": "projects/12100456644064816762/screens/node_16085487897964449407",
+      "title": "CRM · Sửa phiếu thu (Đổi khách hàng — đủ nợ)",
+      "rawSha256": "fb90e09404eef8f9d65df624d30286ba1b564895d11d35668bec4af9c6550bf0",
+      "normalizedSha256": "fb90e09404eef8f9d65df624d30286ba1b564895d11d35668bec4af9c6550bf0",
+      "storedFile": "docs/design/stitch-source/ST-039-receipts-20261208.html",
+      "screenshotAssetAvailable": false,
+      "storedSha256": "86d4bcc4e46352fd1d4d698bf1844cd1f371a37d6dda948beba9543b674b7cb4"
+    },
+    {
+      "id": "ST-040",
+      "name": "projects/12100456644064816762/screens/node_9310915964967339864",
+      "title": "CRM · Sửa phiếu thu (Đổi khách — vượt nợ sinh hoàn tiền)",
+      "rawSha256": "53efabdb1b76c3635703d85d543d533676302a84b029b8bb7282a4630e693871",
+      "normalizedSha256": "53efabdb1b76c3635703d85d543d533676302a84b029b8bb7282a4630e693871",
+      "storedFile": "docs/design/stitch-source/ST-040-receipts-20261208.html",
+      "screenshotAssetAvailable": false,
+      "storedSha256": "3aea1f276263274a095bfa7081fc93389fd538915d96a7b42bcc089866571fdb"
+    },
+    {
+      "id": "ST-073",
+      "name": "projects/12100456644064816762/screens/node_2826224618375592969",
+      "title": "QA08 · Sửa phiếu thu — Form sửa số tiền",
+      "rawSha256": "d17117b5b09d092701263433f5bf2b9f4ad6a300d30f2d96c0669ed9fb43259c",
+      "normalizedSha256": "d17117b5b09d092701263433f5bf2b9f4ad6a300d30f2d96c0669ed9fb43259c",
+      "storedFile": "docs/design/stitch-source/ST-073-receipts-20261208.html",
+      "screenshotAssetAvailable": false,
+      "storedSha256": "53321e9159bc90cf0dcf62ab36907646f620e5534c0a656ba5131acd3d644ed0"
+    },
+    {
+      "id": "ST-074",
+      "name": "projects/12100456644064816762/screens/node_653231246190865260",
+      "title": "QA09 · Sửa phiếu thu — Form sửa khách",
+      "rawSha256": "69881f57012cf80b7f514512e267361a863f834727e79e179bb6a7c93b62baac",
+      "normalizedSha256": "69881f57012cf80b7f514512e267361a863f834727e79e179bb6a7c93b62baac",
+      "storedFile": "docs/design/stitch-source/ST-074-receipts-20261208.html",
+      "screenshotAssetAvailable": false,
+      "storedSha256": "7b2b80a8b4593487db4597faff899afd924df8462fb6fd69f8333f5b6859f679"
+    },
+    {
+      "id": "ST-075",
+      "name": "projects/12100456644064816762/screens/node_3536291000172413373",
+      "title": "QA10 · Sửa phiếu thu — Preview & Chờ duyệt",
+      "rawSha256": "cf2fefa8079c9418b636fb85099e7d39e880ed61127bf13179850950540b9969",
+      "normalizedSha256": "cf2fefa8079c9418b636fb85099e7d39e880ed61127bf13179850950540b9969",
+      "storedFile": "docs/design/stitch-source/ST-075-receipts-20261208.html",
+      "screenshotAssetAvailable": false,
+      "storedSha256": "6d0a1fd0589c09754ea2f89ce3599651a7b741748ac361bcb39d922f5893c3e1"
+    }
+  ]
+}
