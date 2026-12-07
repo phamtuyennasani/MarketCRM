@@ -1,5 +1,7 @@
 # Nhóm Kế hoạch & Phiếu nhập — giao diện Sáng ngày 08/12/2026
 
+**Kiểm lại yêu cầu làm các màn còn lại:** MCP hiện vẫn đủ bảy frame Sáng và cả bảy đã có component/router. Lần rà tiếp theo hoàn thiện trạng thái nháp/chờ nhận/đủ và lỗi ô giá vốn; build/typecheck +44kiểm tra, Chrome nhận đủ và5ảnh. Xem [checklist hiện hành](../evidence/purchase-final-20261208.md). Các giới hạn nghiệm thu toàn frame vẫn giữ mở.
+
 **Cập nhật mới nhất:** đã kiểm trực tiếp cả bảy màn trong nhóm và có bảy cặp ảnh nguồn MCP HTML/CRM tại [bằng chứng đối chiếu](../evidence/purchase-complete-20261208.md). Các dòng browser còn chờ bên dưới là lịch sử checkpoint trước; xem bằng chứng mới để biết phạm vi thực kiểm và phần nghiệm thu còn mở.
 
 Đọc mới trực tiếp Stitch MCP trong project12100456644064816762. HTML nguyên bản tại thư mục stitch-source/ST-xxx-group-20261208.html, SHA256 trong purchase-group-20261208.manifest.json. MCP trả screenshot rỗng; ảnh nguồn nếu render sẽ ghi rõ là render HTML xuất MCP.

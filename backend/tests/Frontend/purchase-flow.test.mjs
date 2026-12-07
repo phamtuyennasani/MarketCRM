@@ -102,3 +102,23 @@ test('exact quantities and price formatting preserve decimal precision and zero'
     assert.equal(priceLabel('0.0000'), '0đ');
     assert.equal(priceLabel(null), 'Chờ giá');
 });
+
+test('receipt field errors identify the selected line and input, preserving blank versus zero cost', () => {
+    const plan = waiting(), input = form(plan);
+    input.lines[0].selected = false;
+    input.lines[1].cost = '-1';
+    assert.throws(() => buildReceiptReview(plan, [], [plan], input, readySites, 'invalid-cost'), error => {
+        assert.equal(error.name, 'ReceiptInputError');
+        assert.equal(error.field, `receive-cost-${input.lines[1].id}`);
+        assert.match(error.message, /^Dòng 1: Giá/);
+        return true;
+    });
+    input.lines[1].cost = '';
+    input.lines[1].quantity = '0';
+    assert.throws(() => buildReceiptReview(plan, [], [plan], input, readySites, 'invalid-quantity'), error => error.field === `receive-quantity-${input.lines[1].id}`);
+    input.lines[1].quantity = '1';
+    assert.equal(buildReceiptReview(plan, [], [plan], input, readySites, 'blank-cost').lines[0].costPrice, null);
+    input.lines[1].cost = '0';
+    assert.equal(buildReceiptReview(plan, [], [plan], input, readySites, 'zero-cost').lines[0].costPrice, '0.0000');
+    assert.equal(purchaseTotals(plan).received, null);
+});

@@ -33,7 +33,6 @@ function suppliersLabel(names: string[]) {
 }
 function visibleStatus(row: PurchasePlan) {
     if (row.status === 'draft') return 'Nháp';
-    if (purchaseStatusKey(row) === 'received') return 'Đã nhận hàng';
     if (row.status === 'short') return `Nhận thiếu ${quantity(purchaseTotals(row).missing)} kg`;
     return purchaseStatusLabel(row);
 }

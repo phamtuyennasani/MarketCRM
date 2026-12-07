@@ -1,6 +1,9 @@
 import { buildPurchaseDraft, nextPurchaseCode, parsePurchasePrice, purchaseTotals, type PurchaseDraft, type PurchasePlan, type ProductOption, type SupplierOption } from './purchase-plans';
 
 export type ReceiptCondition = 'SELLABLE' | 'HOLD';
+export class ReceiptInputError extends Error {
+    constructor(message: string, readonly field: string) { super(message); this.name = 'ReceiptInputError'; }
+}
 export type ReceiptInput = { id: string; selected: boolean; quantity: string; condition: ReceiptCondition; cost: string };
 export type ReceiptForm = { deliveryRef: string; notes: string; excessReason: string; lines: ReceiptInput[] };
 export type ReceiptEventLine = { id: string; productName: string; supplierName: string; quantity: number; condition: ReceiptCondition; costPrice: string | null; lotCode: string };
@@ -53,12 +56,15 @@ export function buildReceiptReview(plan: PurchasePlan, events: readonly ReceiptE
     let excess = 0;
     const lines = selected.map((input, index) => {
         const line = plan.lines.find(item => item.id === input.id)!;
-        try {
-            const quantity = parseReceiptQuantity(input.quantity);
-            if (!['SELLABLE', 'HOLD'].includes(input.condition)) throw new Error('Vui lòng chọn tình trạng hàng.');
-            excess += Math.max(0, quantity - Math.max(0, line.planned - (line.received ?? 0)));
-            return { id: line.id, productName: line.productName, supplierName: line.supplierName, quantity, condition: input.condition, costPrice: parsePurchasePrice(input.cost) };
-        } catch (error) { throw new Error(`Dòng ${index + 1}: ${error instanceof Error ? error.message : 'Dữ liệu không hợp lệ.'}`); }
+        const read = <T>(field: string, parse: () => T): T => {
+            try { return parse(); }
+            catch (error) { throw new ReceiptInputError(`Dòng ${index + 1}: ${error instanceof Error ? error.message : 'Dữ liệu không hợp lệ.'}`, `receive-${field}-${line.id}`); }
+        };
+        const quantity = read('quantity', () => parseReceiptQuantity(input.quantity));
+        if (!['SELLABLE', 'HOLD'].includes(input.condition)) throw new ReceiptInputError(`Dòng ${index + 1}: Vui lòng chọn tình trạng hàng.`, `receive-condition-${line.id}`);
+        const costPrice = read('cost', () => parsePurchasePrice(input.cost));
+        excess += Math.max(0, quantity - Math.max(0, line.planned - (line.received ?? 0)));
+        return { id: line.id, productName: line.productName, supplierName: line.supplierName, quantity, condition: input.condition, costPrice };
     });
     if (excess > 0 && !form.excessReason.trim()) throw new Error('Vui lòng giải trình phần nhận thừa trước khi xem lại.');
     const remaining = plan.lines.reduce((sum, line) => sum + Math.max(0, line.planned - (line.received ?? 0) - (lines.find(input => input.id === line.id)?.quantity ?? 0)), 0);

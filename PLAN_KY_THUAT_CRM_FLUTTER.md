@@ -1,5 +1,7 @@
 # Kế hoạch kỹ thuật triển khai CRM và Flutter
 
+- [x] **UI-PURCHASE-STATE23 — 08/12/2026:** kiểm lại MCP đủ7frame/route trong nhóm, nguồn không đổi; hoàn thiện nhãn Đã nhận đủ, card nháp/chờ nhận/rỗng và focus/viền lỗi đúng ô giá vốn khi nhận. Build/typecheck+44kiểm tra đạt; Chrome sửa phiếu chờ nhận và nhận nốt4kg→đủ100kg, khóa cấu trúc/cập nhật KPI đúng; thêm5ảnh. [Checklist/ảnh/phạm vi](docs/evidence/purchase-final-20261208.md). Không tính thành màn mới, chưa nâng nghiệm thu100%; không backend/API/DB.
+
 - [x] **UI-INVENTORY-GROUP22 — 08/12/2026:** đọc4frame MCP ST-008/012/013/065; dựng tổng quan/FIFO, phân bổ điều chỉnh, lịch sử bất biến/tham chiếu và14nhóm biến động lô; nối sidebar/router/context. Fixture gram nguyên17lô/12cặp khớp1.797,5kg; không điều chuyển hoặc ghi DB. Build/typecheck+24kiểm tra đạt,13inventory chạy lại sau chỉnh cuối; Chrome lọc/rỗng/giảm/tăng có căn cứ/tham chiếu/1280,13ảnh gồm4cặp nguồn/CRM. Audit25source/91,66pending, chưa nâng nghiệm thu100%. [Bằng chứng](docs/evidence/inventory-ui-20261208.md).
 
 - [x] **UI-CASH-GROUP21 — 08/12/2026:** đối chiếu MCP5frame ST-007/027/029/082/083; KPI/tra cứu, duyệt kiểm quỹ, nhận/hủy tiền nộp theo context, guard quyền/sạp/người nhận/ca/snapshot và trạng thái phiên. Nối sidebar/router; không sửa quỹ/ghi sổ. Build/typecheck+25kiểm tra đạt, Chrome lọc/rỗng/trả đếm lại/nhận thiếu/hủy/readonly và16ảnh gồm5cặp nguồn/CRM. Audit21source/91,70pending; nghiệm thu100% còn mở. [Bằng chứng](docs/evidence/cash-ui-20261208.md).

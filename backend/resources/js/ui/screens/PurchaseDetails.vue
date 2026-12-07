@@ -20,6 +20,14 @@ const historyTime = (value: string) => new Intl.DateTimeFormat('vi-VN', { timeZo
 async function openPrices() { editingPrices.value = true; await nextTick(); document.querySelector<HTMLInputElement>('.pw-price-stack input')?.focus(); }
 function cancelPrices() { syncPrices(); editingPrices.value = false; }
 const received = computed(() => !!details.value && !canEditPurchaseProducts(details.value.plan));
+const remainingCaption = computed(() => {
+    if (!details.value) return '';
+    const { plan, missing, items } = details.value;
+    if (plan.status === 'draft') return items.length ? 'Chưa phát hành, chưa ghi nhận tồn kho' : 'Thêm sản phẩm trước khi phát hành';
+    if (canEditPurchaseProducts(plan)) return items.length ? 'Sạp chưa kiểm nhận hàng trên phiếu' : 'Phiếu chưa có sản phẩm để nhận';
+    if (plan.shortClosed) return 'Đã đóng phần chờ giao bù';
+    return missing > 0 ? 'Chờ nhận bù hoặc đóng thiếu riêng' : 'Đã nhận đủ hàng trên phiếu';
+});
 const quantity = (grams: number | null) => grams === null ? '—' : new Intl.NumberFormat('vi-VN', { minimumFractionDigits: 3, maximumFractionDigits: 3 }).format(grams / 1000);
 const modal = ref<'' | 'product' | 'delete' | 'publish'>('');
 const draft = ref<PurchaseLineDraft>({ productId: '', supplierId: '', quantity: '', notes: '' });
@@ -108,7 +116,7 @@ async function savePrices() {
             <section class="pw-detail-kpis dash-reveal dash-delay-1" aria-label="Tiến độ phiếu nhập">
                 <article><span>Kg dự kiến</span><strong>{{ quantity(details.planned) }} kg</strong><p>{{ details.products }} sản phẩm · {{ details.suppliers.length }} NCC</p></article>
                 <article><span>Thực nhận lũy kế</span><strong class="pw-green">{{ quantity(details.received) }}<template v-if="details.received !== null"> kg</template></strong><p>{{ received ? 'Đã ghi nhận hàng tại ' + details.plan.siteLabel : 'Chưa nhận hàng tại sạp' }}</p></article>
-                <article><span>{{ received ? 'Còn thiếu đối soát' : 'Còn chờ nhận' }}</span><strong :class="{ 'pw-red': received && details.missing > 0 }">{{ quantity(details.missing) }} kg</strong><p>{{ details.plan.shortClosed ? 'Đã đóng phần chờ giao bù' : details.missing > 0 ? 'Chờ nhận hoặc đóng thiếu riêng' : 'Đã nhận đủ hàng trên phiếu' }}</p></article>
+                <article><span>{{ received ? 'Còn thiếu đối soát' : 'Còn chờ nhận' }}</span><strong :class="{ 'pw-red': received && details.missing > 0 }">{{ quantity(details.missing) }} kg</strong><p>{{ remainingCaption }}</p></article>
                 <article><span>Chốt cước (Vốn / Bán)</span><strong :class="freight.cost.closed && freight.sales.closed ? 'pw-green' : 'pw-warning'">{{ freight.cost.count }}/{{ freight.cost.total }} · {{ freight.sales.count }}/{{ freight.sales.total }} SP</strong><p>Vốn: {{ freight.cost.closed ? 'Đã chốt' : 'Chưa chốt' }} · Bán: {{ freight.sales.closed ? 'Đã chốt' : 'Chưa chốt' }}</p></article>
             </section>
             <div class="pw-detail-grid" :class="{ 'has-shortage': details.plan.status === 'short' }">

@@ -1,5 +1,9 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Kiểm lại phần còn thiếu nhóm Kế hoạch và phiếu nhập — 08/12/2026
+
+MCP hiện đủ7frame Sáng và7router đã có source; cả7HTML tải lại khớp bản lưu, không có màn mới để thêm. Hoàn thiện nhãn Đã nhận đủ, card nháp/chờ nhận/rỗng và lỗi giá vốn focus đúng ô theo ID dòng. Build/typecheck+44kiểm tra đạt. Chrome sửa phiếu chờ nhận, giá−1 bị chặn/0đ hợp lệ, xem lại chưa báo thành công, nhận nốt4kg→đủ100kg và khóa cấu trúc; danh sách/KPI cập nhật đúng. Thêm5ảnh; [checklist và bằng chứng](evidence/purchase-final-20261208.md), liên kết7cặp Stitch/CRM trước. Không nâng số màn đã làm hoặc nghiệm thu100%, không backend/API/DB/SQL; WIP tồn đầu/sản phẩm/Inertia giữ nguyên.
+
 ## Tồn kho và điều chỉnh tồn theo MCP — 08/12/2026
 
 Thêm ST-008/012/013/065 từ4nguồn MCP: tổng quan3KPI/bảng7cột/FIFO, form phân bổ7:5, lịch sử6:6 giữ chứng từ gốc và14nhóm biến động. Router/sidebar/query chọn đúng lô/phiếu, tìm kiếm/filter/rỗng/phân trang; snapshot/phân bổ/tồn không âm/lý do/căn cứ/ngăn lặp trong phiên minh họa. Dùng17lô thực thay14cứng không khớp mẫu; tổng1.797,5kg, SELLABLE1.760/HOLD37,5. Build/typecheck+24kiểm tra đạt,13inventory chạy lại sau chỉnh CSS/template cuối. Chrome giảm22,5→18 rồi bù18→22,5 có căn cứ/reference, lọc/rỗng/khóa sạp kiểm kê/1280;13ảnh gồm4cặp nguồn/CRM. [Chi tiết/giới hạn](evidence/inventory-ui-20261208.md). Audit25source/91,66pending; chưa chốt100%, không backend/API/DB/SQL, giữ WIP khác.

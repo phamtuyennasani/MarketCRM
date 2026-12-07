@@ -3,7 +3,7 @@ import { computed, nextTick, ref, watch } from 'vue';
 import { RouterLink, useRoute, useRouter } from 'vue-router';
 import UiSelect from '../components/UiSelect.vue';
 import { purchaseRecords, purchaseReceipts, prepareReceiptReview, receiptReview, readyPurchaseSites } from '../purchase-review';
-import { canReceivePurchase, duplicateDelivery, parseReceiptQuantity, quantityLabel, deliveryReference, type ReceiptInput, type ReceiptCondition } from '../purchase-flow';
+import { canReceivePurchase, duplicateDelivery, parseReceiptQuantity, quantityLabel, deliveryReference, ReceiptInputError, type ReceiptInput, type ReceiptCondition } from '../purchase-flow';
 import { notify } from '../state';
 
 const route = useRoute(), router = useRouter();
@@ -36,7 +36,7 @@ async function review() {
         error.value = value instanceof Error ? value.message : 'Không thể xem lại lần nhận.';
         const index = Number(error.value.match(/^Dòng (\d+):/)?.[1]) - 1;
         const selected = inputs.value.filter(input => input.selected);
-        errorField.value = /mã lần giao/i.test(error.value) ? 'receive-reference' : /giải trình/i.test(error.value) ? 'receive-excess' : selected[index] ? `receive-quantity-${selected[index]!.id}` : 'receive-selection';
+        errorField.value = value instanceof ReceiptInputError ? value.field : /mã lần giao/i.test(error.value) ? 'receive-reference' : /giải trình/i.test(error.value) ? 'receive-excess' : selected[index] ? `receive-quantity-${selected[index]!.id}` : 'receive-selection';
         notify(error.value, 'error'); await nextTick(); document.getElementById(errorField.value)?.focus();
     }
 }
@@ -66,8 +66,8 @@ async function review() {
                                 <td><input v-model="inputs[index]!.selected" class="pw-checkbox" type="checkbox" :aria-label="`Nhận ${line.productName}`" :disabled="!allowed" /></td><th scope="row"><strong>{{ line.productName }}</strong><small>{{ line.supplierName }}</small></th>
                                 <td class="pw-numeric">{{ quantityLabel(line.planned) }} kg</td><td class="pw-numeric">{{ quantityLabel(line.received ?? 0) }} kg</td><td class="pw-numeric pw-green">{{ quantityLabel(remaining(line.id)) }} kg</td>
                                 <td class="pw-numeric"><input :id="`receive-quantity-${line.id}`" v-model="inputs[index]!.quantity" class="pw-input pw-input--numeric" type="text" inputmode="decimal" maxlength="13" :aria-label="`Kg thực nhận ${line.productName}`" :aria-invalid="errorField === `receive-quantity-${line.id}` || undefined" :aria-describedby="error ? 'receive-error' : undefined" :disabled="!allowed || !inputs[index]?.selected" /></td>
-                                <td><UiSelect :floating="true" :id="`receive-condition-${line.id}`" :model-value="inputs[index]!.condition" :options="conditions" :label="`Tình trạng ${line.productName}`" :disabled="!allowed || !inputs[index]?.selected" @update:model-value="inputs[index]!.condition = $event as ReceiptCondition" /></td>
-                                <td class="pw-numeric"><input v-model="inputs[index]!.cost" class="pw-input pw-input--numeric" type="text" inputmode="decimal" maxlength="19" :aria-label="`Giá vốn ${line.productName}`" placeholder="Chờ giá" :disabled="!allowed || !inputs[index]?.selected" /></td>
+                                <td><UiSelect :floating="true" :id="`receive-condition-${line.id}`" :model-value="inputs[index]!.condition" :options="conditions" :label="`Tình trạng ${line.productName}`" :invalid="errorField === `receive-condition-${line.id}`" :described-by="error ? 'receive-error' : undefined" :disabled="!allowed || !inputs[index]?.selected" @update:model-value="inputs[index]!.condition = $event as ReceiptCondition" /></td>
+                                <td class="pw-numeric"><input :id="`receive-cost-${line.id}`" v-model="inputs[index]!.cost" :aria-invalid="errorField === `receive-cost-${line.id}` || undefined" :aria-describedby="error ? 'receive-error' : undefined" class="pw-input pw-input--numeric" type="text" inputmode="decimal" maxlength="19" :aria-label="`Giá vốn ${line.productName}`" placeholder="Chờ giá" :disabled="!allowed || !inputs[index]?.selected" /></td>
                             </tr></tbody>
                         </table>
                     </div>

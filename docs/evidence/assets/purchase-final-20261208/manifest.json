@@ -1,0 +1,40 @@
+{
+  "source": "Computer Use, local UI-only CRM in Chrome",
+  "images": [
+    {
+      "file": "ST-002-received-full.jpg",
+      "width": 2560,
+      "height": 1409,
+      "bytes": 242336,
+      "sha256": "15507f6cf1d6308769992e931db7d411743088a3fc1326c83b252decd81bea23"
+    },
+    {
+      "file": "ST-010-received-full.jpg",
+      "width": 2560,
+      "height": 1409,
+      "bytes": 234999,
+      "sha256": "343b096b34b39250ab51294f99bb39b9405f5071a405b4daf1824f9340f7c1d6"
+    },
+    {
+      "file": "ST-010-waiting.jpg",
+      "width": 2560,
+      "height": 1409,
+      "bytes": 211257,
+      "sha256": "c35212f92e5ec7f69e7a947024be49a6e057d3956eec5f5cc76e574b00b8de68"
+    },
+    {
+      "file": "ST-049-invalid-cost.jpg",
+      "width": 2560,
+      "height": 1409,
+      "bytes": 224034,
+      "sha256": "edba8816659e33476dba72763a9d942e687cbed47c0b59b83ded76c1cbe6ade6"
+    },
+    {
+      "file": "ST-050-before-confirm.jpg",
+      "width": 2560,
+      "height": 1409,
+      "bytes": 165134,
+      "sha256": "b3a9c961f314685df516b9d3d13906a914ba1c08d97e58325f9aecc4b7c6835e"
+    }
+  ]
+}
