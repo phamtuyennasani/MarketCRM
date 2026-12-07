@@ -1,5 +1,11 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Làm nổi bật bốn KPI ST-002 — 07/12/2026
+
+Theo ảnh/yêu cầu KH, bốn KPI cũ thiếu phân cấp do số nhỏ và nhẹ gần giống mô tả. Giữ bốn cột giãn theo desktop, Inter, nhãn và số liệu theo bộ lọc; đổi riêng hình thức: số34px/700 và đơn vị13px/500 cùng baseline, header13px/600 với icon36px nền nhẹ, viền trên3px màu trạng thái, caption12px và nhấn lượng kg. Nháp xanh xám, Chờ nhận hổ phách, Xác nhận xanh lá, Nhận thiếu đỏ trên nền ấm nhạt; shadow xanh rất nhẹ. Dùng Material Symbols đang có, không thêm dependency, ảnh hoặc font khác. Card là thông tin, không giả tương tác click/hover.
+
+Đây là thay đổi hình thức KH yêu cầu sau khi xem bản dựng; snapshot HTML Stitch gốc được giữ nguyên để truy vết. Typecheck/build đạt, không đổi aggregation/fixture/router/backend/API/database và không backup SQL. Chưa dùng thay đổi source này để tick nghiệm thu toàn ST-002; browser/cặp ảnh đối chiếu cuối vẫn theo checklist.
+
 ## Router frontend và URL không có tiền tố — 07/12/2026
 
 Theo KH chốt tiếp, thay điều hướng hash/placeholder dialog của checkpoint trước bằng Vue Router4.6.5 (pin lockfile), riêng entry UI-only. URL gốc `/dashboard`, `/purchase-plans`, `/products`… không `/crm` và không `#ST-xxx`. [Danh mục 90 route](crm-frontend-routes.md) gắn tên ST ổn định; hiện chỉ ST-001/ST-002 có giao diện source đang review, các route khác có trang đang hoàn thiện, không giả đã triển khai.

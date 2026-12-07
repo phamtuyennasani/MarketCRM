@@ -31,11 +31,27 @@ function action(row: PurchasePlan) { return row.status === 'draft' ? 'Sửa / Ph
             <div class="flex flex-col gap-xs min-w-0 flex-1"><h1 class="font-headline text-headline-lg text-on-surface">Kế hoạch &amp; Danh sách phiếu nhập</h1><p class="font-body text-body-md text-on-surface-variant">Phân biệt rõ kế hoạch nháp (chưa tăng tồn) với phiếu nhập đã xác nhận (mới tăng tồn FIFO). Admin có thể lập kế hoạch chờ sạp nhận hoặc nhập kho trực tiếp không cần mở ca.</p></div>
             <div class="crm-purchases__actions"><RouterLink class="crm-purchases__button" :to="screenLocation('ST-011')"><span class="material-symbols-outlined text-title-md" aria-hidden="true">add_business</span>Nhập kho trực tiếp (Admin)</RouterLink><RouterLink class="crm-purchases__button crm-purchases__button--primary" :to="screenLocation('ST-009')"><span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>Lập kế hoạch nhập</RouterLink></div>
         </div>
-        <section aria-label="Tổng hợp phiếu nhập" class="grid grid-cols-4 gap-lg items-stretch dash-reveal dash-delay-1">
-            <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-sm"><span class="font-label text-label-md text-on-surface-variant">Kế hoạch nháp</span><span class="font-mono text-mono-lg text-on-surface-variant tabular-nums">{{ summary.drafts }} nháp</span><span class="font-body text-body-md text-on-surface-variant">Chưa phát hành · Chưa tăng tồn</span></article>
-            <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-sm"><span class="font-label text-label-md text-on-surface-variant">Chờ sạp nhận</span><span class="font-mono text-mono-lg text-warning tabular-nums">{{ summary.waiting }} phiếu</span><span class="font-body text-body-md text-on-surface-variant">Dự kiến {{ quantity(summary.planned) }} kg</span></article>
-            <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-sm"><span class="font-label text-label-md text-on-surface-variant">Đã xác nhận tăng tồn</span><span class="font-mono text-mono-lg text-primary tabular-nums">{{ summary.confirmed }} phiếu</span><span class="font-body text-body-md text-on-surface-variant">{{ summary.field }} sạp nhận + {{ summary.direct }} Admin nhập trực tiếp</span></article>
-            <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-sm"><span class="font-label text-label-md text-on-surface-variant">Nhận thiếu cần đóng</span><span class="font-mono text-mono-lg text-error tabular-nums">{{ summary.short }} phiếu</span><span class="font-body text-body-md text-on-surface-variant">{{ summary.short ? `${summary.shortCode}${summary.short > 1 ? ' và phiếu khác' : ''} thiếu ${quantity(summary.missing)} kg` : 'Không có phiếu nhận thiếu cần đóng' }}</span></article>
+        <section aria-label="Tổng hợp phiếu nhập" class="crm-purchase-kpis dash-reveal dash-delay-1">
+            <article class="crm-purchase-kpi crm-purchase-kpi--draft" aria-labelledby="purchase-kpi-drafts">
+                <div class="crm-purchase-kpi__heading"><h2 id="purchase-kpi-drafts">Kế hoạch nháp</h2><span class="crm-purchase-kpi__icon material-symbols-outlined" aria-hidden="true">draft</span></div>
+                <p class="crm-purchase-kpi__value"><strong>{{ summary.drafts }}</strong><span>nháp</span></p>
+                <p class="crm-purchase-kpi__caption">Chưa phát hành · Chưa tăng tồn</p>
+            </article>
+            <article class="crm-purchase-kpi crm-purchase-kpi--waiting" aria-labelledby="purchase-kpi-waiting">
+                <div class="crm-purchase-kpi__heading"><h2 id="purchase-kpi-waiting">Chờ sạp nhận</h2><span class="crm-purchase-kpi__icon material-symbols-outlined" aria-hidden="true">pending_actions</span></div>
+                <p class="crm-purchase-kpi__value"><strong>{{ summary.waiting }}</strong><span>phiếu</span></p>
+                <p class="crm-purchase-kpi__caption">Dự kiến <b>{{ quantity(summary.planned) }} kg</b></p>
+            </article>
+            <article class="crm-purchase-kpi crm-purchase-kpi--confirmed" aria-labelledby="purchase-kpi-confirmed">
+                <div class="crm-purchase-kpi__heading"><h2 id="purchase-kpi-confirmed">Đã xác nhận tăng tồn</h2><span class="crm-purchase-kpi__icon material-symbols-outlined" aria-hidden="true">inventory_2</span></div>
+                <p class="crm-purchase-kpi__value"><strong>{{ summary.confirmed }}</strong><span>phiếu</span></p>
+                <p class="crm-purchase-kpi__caption">{{ summary.field }} sạp nhận + {{ summary.direct }} Admin nhập trực tiếp</p>
+            </article>
+            <article class="crm-purchase-kpi crm-purchase-kpi--short" aria-labelledby="purchase-kpi-short">
+                <div class="crm-purchase-kpi__heading"><h2 id="purchase-kpi-short">Nhận thiếu cần đóng</h2><span class="crm-purchase-kpi__icon material-symbols-outlined" aria-hidden="true">assignment_late</span></div>
+                <p class="crm-purchase-kpi__value"><strong>{{ summary.short }}</strong><span>phiếu</span></p>
+                <p class="crm-purchase-kpi__caption"><template v-if="summary.short">{{ summary.shortCode }}{{ summary.short > 1 ? ' và phiếu khác' : '' }} thiếu <b>{{ quantity(summary.missing) }} kg</b></template><template v-else>Không có phiếu nhận thiếu cần đóng</template></p>
+            </article>
         </section>
         <section aria-label="Danh sách kế hoạch và phiếu nhập" class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-md dash-reveal dash-delay-2">
             <div class="crm-purchases__filters"><div class="crm-purchases__controls"><label class="crm-purchases__search"><span class="material-symbols-outlined" aria-hidden="true">search</span><input v-model="query" type="search" aria-label="Tìm mã phiếu, mã lần giao hoặc nhà cung cấp" placeholder="Tìm mã phiếu, mã lần giao, NCC..." maxlength="120" /></label><UiSelect id="purchase-site" v-model="siteId" label="Sạp nhận" :options="siteOptions" search-placeholder="Tìm sạp hoặc khu…" /><UiSelect id="purchase-status" v-model="status" label="Trạng thái phiếu" :options="statuses" search-placeholder="Tìm trạng thái…" /></div><span class="font-body text-body-md text-on-surface-variant whitespace-nowrap" aria-live="polite">Hiển thị {{ rows.length }} / {{ filtered.length }} phiếu</span></div>

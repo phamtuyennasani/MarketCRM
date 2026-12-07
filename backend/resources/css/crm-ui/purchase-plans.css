@@ -1,5 +1,20 @@
 .crm-ui .crm-purchases__heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
 .crm-ui .crm-purchases__actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+/* KPI hierarchy: status, large count, then supporting quantities. */
+.crm-ui .crm-purchase-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; gap: 16px; }
+.crm-ui .crm-purchase-kpi { --kpi-accent: #52645b; --kpi-icon-bg: #e8f0eb; --kpi-surface: #fff; --kpi-border: #bfcbc2; position: relative; display: flex; flex-direction: column; gap: 12px; min-width: 0; min-height: 164px; padding: 18px 20px 16px; border: 1px solid var(--kpi-border); border-top: 3px solid var(--kpi-accent); border-radius: 16px; background: var(--kpi-surface); box-shadow: 0 2px 5px #16332306; font-family: Inter, sans-serif; }
+.crm-ui .crm-purchase-kpi--waiting { --kpi-accent: #a94e08; --kpi-icon-bg: #fef0cd; --kpi-surface: #fffdf7; --kpi-border: #e5d7b8; }
+.crm-ui .crm-purchase-kpi--confirmed { --kpi-accent: #0f5132; --kpi-icon-bg: #dcefe3; --kpi-surface: #f8fcf9; --kpi-border: #b8d4c1; }
+.crm-ui .crm-purchase-kpi--short { --kpi-accent: #b42318; --kpi-icon-bg: #fce5df; --kpi-surface: #fffaf8; --kpi-border: #e8c9bf; }
+.crm-ui .crm-purchase-kpi__heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.crm-ui .crm-purchase-kpi__heading h2 { margin: 0; color: #3d4941; font-size: 13px; font-weight: 600; line-height: 18px; text-wrap: pretty; }
+.crm-ui .crm-purchase-kpi__icon { display: flex; flex: 0 0 36px; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 10px; color: var(--kpi-accent); background: var(--kpi-icon-bg); font-size: 21px; }
+.crm-ui .crm-purchase-kpi__value { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin: 0; color: var(--kpi-accent); font-variant-numeric: tabular-nums; }
+.crm-ui .crm-purchase-kpi__value strong { font-size: 34px; font-weight: 700; line-height: 36px; letter-spacing: -.8px; }
+.crm-ui .crm-purchase-kpi__value > span { font-size: 13px; font-weight: 500; line-height: 18px; }
+.crm-ui .crm-purchase-kpi__caption { margin: auto 0 0; color: #526057; font-size: 12px; font-weight: 400; line-height: 18px; text-wrap: pretty; }
+.crm-ui .crm-purchase-kpi__caption b { color: var(--kpi-accent); font-weight: 600; font-variant-numeric: tabular-nums; }
 .crm-ui .crm-purchases__button { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 44px; padding: 8px 12px; border: 1px solid #bfcbc2; border-radius: 12px; background: #fff; color: #0f5132; font: 600 12px/16px Inter, sans-serif; white-space: nowrap; transition: background-color 150ms ease, transform 150ms ease; }
 .crm-ui .crm-purchases__button:hover { background: #e8f0eb; }
 .crm-ui .crm-purchases__button:active, .crm-ui .crm-purchases__row-button:active { transform: translateY(1px); }

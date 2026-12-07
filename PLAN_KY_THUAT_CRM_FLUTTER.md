@@ -1,5 +1,7 @@
 # Kế hoạch kỹ thuật triển khai CRM và Flutter
 
+- [x] **UI-ST002-KPI — 07/12/2026:** theo yêu cầu KH làm nổi bật bốn KPI: số Inter34px/700, đơn vị nhỏ, icon nền màu/viền trên theo trạng thái, caption tách cấp, nhấn đỏ nhẹ Nhận thiếu. Giữ bốn cột full width và giá trị theo bộ lọc. Typecheck/build đạt; chưa nghiệm thu toàn ST-002.
+
 - [x] **UI-FRONTEND-ROUTES — 07/12/2026:** Vue Router4 cho entry UI-only theo KH; URL gốc `/dashboard`, `/purchase-plans` và 88 route dự kiến khác; sidebar/header/các link Dashboard/ST-002 đi router, có context phiếu, Back/Forward, mở trực tiếp/reload và fallback không tìm thấy. Typecheck/build + 33 test đạt. [Danh mục](docs/crm-frontend-routes.md). Chưa nối backend hoặc chứng nhận các màn chưa dựng.
 
 - [x] **UI-ST002-SIDEBAR — 07/12/2026:** mở sẵn nhóm Kho & Nhập hàng để thấy mục Kế hoạch & Phiếu nhập; click chuyển ST-002 ngay, đồng bộ hash/active/breadcrumb, Back/Forward dùng cùng điều hướng. Typecheck/build đạt; browser cuối còn chờ.
