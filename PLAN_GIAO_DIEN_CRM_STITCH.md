@@ -18,6 +18,7 @@ Cập nhật 07/12/2026. Theo chỉ đạo mới: **giao diện trước, chưa 
 - [x] Source dùng Inter cho chữ/số và thư viện lọc khoảng ngày.
 - [x] Sửa SVG theo chiều rộng, nhãn ngày ca, filter stacking; bỏ control/badge KH yêu cầu.
 - [x] Source có biểu đồ nhiều line tổng hệ thống/từng sạp, Tuần/Tháng/Quý độc lập và kiểm tổng hợp/rào ngày bằng node:test. Đây là tiến độ code, chưa chốt browser toàn màn.
+- [x] Bấm chú giải ẩn/hiện từng đường, giữ lựa chọn khi đổi chế độ; căn đều padding chân KPI. Tiến độ chốt ca tính theo đúng ngày/sạp đang xem, trạng thái thiếu dữ liệu/nghỉ ca rõ ràng. Source/build và test đạt; chưa chốt toàn màn.
 - [ ] Chốt browser QA đầy đủ cho sidebar/header, lịch và chuyển chế độ mới nhất; các lượt trước bị dừng bởi Computer Use.
 - [ ] Có đủ ảnh đối chiếu mới cho toàn ST-001; chưa tuyên bố 100% frame hoặc đã nối backend.
 

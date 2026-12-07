@@ -1,6 +1,16 @@
 import type { LocalOption } from '../state';
 import { format, subDays } from 'date-fns';
 import type { RevenueDay } from '../revenue-trend';
+import type { ShiftDay, ShiftStatus } from '../shift-progress';
+
+// Two explicit review snapshots; missing dates must show unavailable, not stale counts.
+export const shiftDays: ShiftDay[] = [
+    { businessDate: '2026-12-03', statuses: ['closed', 'closed', 'closed', 'closed', 'closed', 'off'] },
+    { businessDate: '2026-12-04', statuses: ['open', 'open', 'counting', 'closed', 'closed', 'off'] },
+].map(day => ({
+    businessDate: day.businessDate,
+    sites: day.statuses.map((status,index) => ({ id: String(index + 1), label: `Sạp ${index + 1}`, status: status as ShiftStatus })),
+}));
 
 export const revenueTrend = [
     { label: '28/11', value: 42.3 },

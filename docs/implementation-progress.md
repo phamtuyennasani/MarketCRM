@@ -1,5 +1,13 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Ngày đang xem, chú giải và chân KPI — 07/12/2026
+
+Box đổi thành **Tiến độ chốt ca ngày dd/MM/yyyy**, lấy snapshot đúng ngày ca và sạp của bộ lọc. Chọn khoảng nhiều ngày dùng ngày cuối, caption ghi rõ; không cộng dồn tiến độ nhiều ngày. Cả số đã chốt/mẫu số/tỷ lệ/thanh/nhóm tên và badge còn lại được tính từ cùng nguồn. Sạp nghỉ ca không vào mẫu số; nếu toàn bộ nghỉ thì không tính tỷ lệ. Ngày/sạp thiếu dữ liệu báo chưa có dữ liệu, không tái dùng snapshot ngày trước. Fixture riêng có 03/12 và 04/12 để review, không đại diện trạng thái vận hành thật.
+
+Chú giải biểu đồ là button ẩn/hiện từng line, có aria-pressed/focus bàn phím; mục ẩn mờ và gạch chữ, trục tự co theo các line còn hiện. Ẩn tổng không thay số tổng hệ thống; lựa chọn giữ qua Tuần/Tháng/Quý. Cả bốn footer KPI dùng padding trên/dưới 12px và bỏ padding đáy trùng trên card.
+
+`npm run ui:check` (vue-tsc + Vite) và 13 test node đạt: 9 aggregation doanh thu + 4 chọn ngày/sạp, loại nghỉ ca, thiếu dữ liệu. Chrome đã quan sát ẩn Tổng hệ thống và Sạp 1, đổi Tháng vẫn giữ hai mục ẩn và ngày lọc 04/12; [ảnh](evidence/assets/CRM-trend-toggle-20261207/month-hidden.jpg). Lượt kiểm ẩn tất cả/bàn phím bị công cụ lỗi rồi reset; lượt sau người dùng nhấn Escape. Chưa xác nhận trực quan bản tiến độ và padding mới nhất, chưa tick toàn ST-001. Database/API/backend không đổi, không backup SQL.
+
 ## Biểu đồ nhiều đường và phạm vi độc lập — 07/12/2026
 
 Theo KH chốt tiếp, **thay quyết định dùng chung khoảng ngày tại checkpoint trước**: biểu đồ xu hướng có Tuần/Tháng/Quý riêng, không lấy bộ lọc Sạp/ngày Dashboard và không thay `dateRange` khi bấm chế độ. Nguồn biểu đồ có một line Tổng hệ thống và một line cho mỗi sạp (fixture sáu sạp); cộng tổng từ các sạp ở từng điểm, chung bucket thời gian và giữ màu giữa các chế độ. Line tổng đậm hơn, chú giải đủ tên, tooltip ghi đúng sạp/ngày/giá trị. Bỏ vùng tô để không che các line thấp.

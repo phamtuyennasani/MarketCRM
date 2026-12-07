@@ -3,9 +3,10 @@ import { computed, onUnmounted, ref } from 'vue';
 import UiSelect from '../components/UiSelect.vue';
 import DateRangeFilter from '../components/DateRangeFilter.vue';
 import RevenueTrendChart from '../components/RevenueTrendChart.vue';
+import ShiftClosingProgress from '../components/ShiftClosingProgress.vue';
 import { notify } from '../state';
 import { format, isSameDay } from 'date-fns';
-import { siteOptions, revenueDays } from '../fixtures/dashboard';
+import { siteOptions, revenueDays, shiftDays } from '../fixtures/dashboard';
 import { revenueView, type RevenueView } from '../revenue-trend';
 import product1 from '../assets/st001-product-1.jpeg';
 import product2 from '../assets/st001-product-2.jpeg';
@@ -16,6 +17,7 @@ const siteId = ref('all');
 const dateRange = ref<[Date, Date]>([new Date(2026, 11, 4), new Date(2026, 11, 4)]);
 const refreshing = ref(false);
 const chartView = ref<RevenueView>('week');
+const hiddenChartSeries = ref<string[]>([]);
 const chartViews: { id: RevenueView; label: string }[] = [{ id: 'week', label: 'Tuần' }, { id: 'month', label: 'Tháng' }, { id: 'quarter', label: 'Quý' }];
 const rangeLabel = computed(() => isSameDay(dateRange.value[0], dateRange.value[1])
     ? `Ca ngày ${format(dateRange.value[0], 'dd/MM/yyyy')}`
@@ -87,7 +89,7 @@ onUnmounted(() => clearTimeout(refreshTimer));
 <section aria-label="Chỉ số KPI chính toàn chợ" class="flex flex-col gap-md dash-reveal dash-delay-2">
 <div class="grid grid-cols-4 gap-md items-stretch">
 
-<article class="bg-surface-container-lowest border border-outline-variant border-t-4 border-t-primary rounded-md p-lg flex flex-col justify-between gap-sm">
+<article class="crm-kpi-card bg-surface-container-lowest border border-outline-variant border-t-4 border-t-primary rounded-md p-lg flex flex-col justify-between gap-sm">
 <div class="flex items-center justify-between gap-xs">
 <span class="font-label text-label-md text-on-surface-variant">Doanh thu ròng trong khoảng</span>
 <span aria-hidden="true" class="material-symbols-outlined text-title-md text-primary">trending_up</span>
@@ -96,13 +98,13 @@ onUnmounted(() => clearTimeout(refreshTimer));
 <span class="font-mono text-[26px] leading-8 font-bold text-primary tabular-nums">54.850.000đ</span>
 <span class="font-body text-body-md text-on-surface-variant tabular-nums">92 đơn hợp lệ · Bán gốc 55.000.000đ − Trả 150.000đ</span>
 </div>
-<a @click.prevent="emit('destination', &quot;Xem báo cáo doanh thu&quot;)" class="pt-xs border-t border-outline-variant font-label text-label-md text-primary inline-flex items-center gap-xs whitespace-nowrap" href="#">
+<a @click.prevent="emit('destination', &quot;Xem báo cáo doanh thu&quot;)" class="crm-kpi-card__link border-t border-outline-variant font-label text-label-md text-primary inline-flex items-center gap-xs whitespace-nowrap" href="#">
 <span>Xem báo cáo doanh thu</span>
 <span aria-hidden="true" class="material-symbols-outlined text-body-md">arrow_forward</span>
 </a>
 </article>
 
-<article class="bg-surface-container-lowest border border-outline-variant border-t-4 border-t-success rounded-md p-lg flex flex-col justify-between gap-sm">
+<article class="crm-kpi-card bg-surface-container-lowest border border-outline-variant border-t-4 border-t-success rounded-md p-lg flex flex-col justify-between gap-sm">
 <div class="flex items-center justify-between gap-xs">
 <span class="font-label text-label-md text-on-surface-variant">Tổng thực thu trong khoảng</span>
 <span aria-hidden="true" class="material-symbols-outlined text-title-md text-success">payments</span>
@@ -111,13 +113,13 @@ onUnmounted(() => clearTimeout(refreshTimer));
 <span class="font-mono text-[26px] leading-8 font-bold text-success tabular-nums">52.600.000đ</span>
 <span class="font-body text-body-md text-on-surface-variant tabular-nums">Thu bán 46.200.000đ + Thu nợ 6.400.000đ</span>
 </div>
-<a @click.prevent="emit('destination', &quot;Xem báo cáo thực thu&quot;)" class="pt-xs border-t border-outline-variant font-label text-label-md text-success inline-flex items-center gap-xs whitespace-nowrap" href="#">
+<a @click.prevent="emit('destination', &quot;Xem báo cáo thực thu&quot;)" class="crm-kpi-card__link border-t border-outline-variant font-label text-label-md text-success inline-flex items-center gap-xs whitespace-nowrap" href="#">
 <span>Xem báo cáo thực thu</span>
 <span aria-hidden="true" class="material-symbols-outlined text-body-md">arrow_forward</span>
 </a>
 </article>
 
-<article class="bg-surface-container-lowest border border-outline-variant border-t-4 border-t-tertiary rounded-md p-lg flex flex-col justify-between gap-sm">
+<article class="crm-kpi-card bg-surface-container-lowest border border-outline-variant border-t-4 border-t-tertiary rounded-md p-lg flex flex-col justify-between gap-sm">
 <div class="flex items-center justify-between gap-xs">
 <span class="font-label text-label-md text-on-surface-variant">Dư nợ phải thu tại mốc</span>
 <span aria-hidden="true" class="material-symbols-outlined text-title-md text-tertiary">account_balance_wallet</span>
@@ -126,13 +128,13 @@ onUnmounted(() => clearTimeout(refreshTimer));
 <span class="font-mono text-[26px] leading-8 font-bold text-tertiary tabular-nums">48.650.000đ</span>
 <span class="font-body text-body-md text-on-surface-variant tabular-nums">18 khách sỉ đang có dư nợ · {{ closingLabel }}</span>
 </div>
-<a @click.prevent="emit('destination', &quot;Xem báo cáo công nợ&quot;)" class="pt-xs border-t border-outline-variant font-label text-label-md text-tertiary inline-flex items-center gap-xs whitespace-nowrap" href="#">
+<a @click.prevent="emit('destination', &quot;Xem báo cáo công nợ&quot;)" class="crm-kpi-card__link border-t border-outline-variant font-label text-label-md text-tertiary inline-flex items-center gap-xs whitespace-nowrap" href="#">
 <span>Xem báo cáo công nợ</span>
 <span aria-hidden="true" class="material-symbols-outlined text-body-md">arrow_forward</span>
 </a>
 </article>
 
-<article class="bg-surface-container-lowest border border-outline-variant border-t-4 border-t-warning rounded-md p-lg flex flex-col justify-between gap-sm">
+<article class="crm-kpi-card bg-surface-container-lowest border border-outline-variant border-t-4 border-t-warning rounded-md p-lg flex flex-col justify-between gap-sm">
 <div class="flex items-center justify-between gap-xs">
 <span class="font-label text-label-md text-on-surface-variant">Lãi gộp trong khoảng</span>
 <span aria-hidden="true" class="material-symbols-outlined text-title-md text-warning">price_change</span>
@@ -141,7 +143,7 @@ onUnmounted(() => clearTimeout(refreshTimer));
 <span class="font-headline text-[24px] leading-8 font-bold text-warning">Chờ giá vốn</span>
 <span class="font-body text-body-md text-on-surface-variant tabular-nums">Còn 4 lô thiếu giá vốn · Chưa đủ căn cứ tính lãi</span>
 </div>
-<a @click.prevent="emit('destination', &quot;Mở 4 lô thiếu giá vốn&quot;)" class="pt-xs border-t border-outline-variant font-label text-label-md text-warning inline-flex items-center gap-xs whitespace-nowrap" href="#">
+<a @click.prevent="emit('destination', &quot;Mở 4 lô thiếu giá vốn&quot;)" class="crm-kpi-card__link border-t border-outline-variant font-label text-label-md text-warning inline-flex items-center gap-xs whitespace-nowrap" href="#">
 <span>Mở 4 lô thiếu giá vốn</span>
 <span aria-hidden="true" class="material-symbols-outlined text-body-md">arrow_forward</span>
 </a>
@@ -224,7 +226,7 @@ onUnmounted(() => clearTimeout(refreshTimer));
 <div class="crm-chart-views" role="group" aria-label="Khoảng xem biểu đồ doanh thu"><button v-for="view in chartViews" :key="view.id" type="button" :aria-pressed="chartView === view.id" @click="applyChartView(view.id)">{{ view.label }}</button></div>
 </div>
 </header>
-<Transition name="crm-chart-change" mode="out-in"><RevenueTrendChart :key="chartView" :series="chart.series" :label="`Doanh thu tổng hệ thống và từng sạp · ${chart.title}. ${chart.caption}`" /></Transition>
+<Transition name="crm-chart-change" mode="out-in"><RevenueTrendChart :key="chartView" v-model:hidden-series="hiddenChartSeries" :series="chart.series" :label="`Doanh thu tổng hệ thống và từng sạp · ${chart.title}. ${chart.caption}`" /></Transition>
 </article>
 
 <article class="col-span-4 bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col justify-between gap-md">
@@ -346,45 +348,7 @@ onUnmounted(() => clearTimeout(refreshTimer));
 </div>
 </article>
 
-<article class="col-span-7 bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col justify-between gap-md">
-<header class="flex items-center justify-between gap-sm">
-<div class="flex flex-col gap-0.5">
-<h2 class="font-headline text-headline-md text-on-surface">Tiến độ chốt ca cuối khoảng</h2>
-<span class="font-body text-body-md text-on-surface-variant">{{ closingLabel }} · 5 sạp phải vận hành, Sạp 6 nghỉ ca không tính vào tỷ lệ</span>
-</div>
-<span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md whitespace-nowrap shrink-0">Còn 3 sạp chưa chốt</span>
-</header>
-<div class="flex flex-col gap-sm">
-<div class="flex items-baseline justify-between">
-<p class="crm-period-progress"><span class="crm-period-progress__count">2 / 5</span><span>sạp đã chốt</span><span class="crm-period-progress__percentage">(40%)</span></p>
-</div>
-
-<div aria-label="2 sạp đã chốt, 1 sạp đang kiểm kê, 2 sạp đang mở" class="w-full h-5 rounded-full bg-surface-container-low overflow-hidden flex border border-outline-variant" role="img">
-<div class="h-full bg-success flex items-center justify-center text-[11px] font-label text-on-success whitespace-nowrap" style="width: 40%">2 Đã chốt</div>
-<div class="h-full bg-warning flex items-center justify-center text-[11px] font-label text-on-warning whitespace-nowrap" style="width: 20%">1 Kiểm kê</div>
-<div class="h-full bg-secondary flex items-center justify-center text-[11px] font-label text-on-secondary whitespace-nowrap" style="width: 40%">2 Đang mở</div>
-</div>
-
-<div class="grid grid-cols-4 gap-sm pt-xs">
-<div class="p-sm rounded bg-success-container/40 border border-outline-variant flex flex-col gap-0.5">
-<span class="font-label text-label-sm text-success">Đã chốt (2)</span>
-<span class="font-body text-body-md text-on-surface">Sạp 4, Sạp 5</span>
-</div>
-<div class="p-sm rounded bg-warning-container/40 border border-outline-variant flex flex-col gap-0.5">
-<span class="font-label text-label-sm text-warning">Đang kiểm kê (1)</span>
-<span class="font-body text-body-md text-on-surface">Sạp 3 · Chờ duyệt</span>
-</div>
-<div class="p-sm rounded bg-secondary-container/40 border border-outline-variant flex flex-col gap-0.5">
-<span class="font-label text-label-sm text-secondary">Đang mở (2)</span>
-<span class="font-body text-body-md text-on-surface">Sạp 1, Sạp 2</span>
-</div>
-<div class="p-sm rounded bg-surface-container-low border border-outline-variant flex flex-col gap-0.5">
-<span class="font-label text-label-sm text-on-surface-variant">Nghỉ ca (1)</span>
-<span class="font-body text-body-md text-on-surface-variant">Sạp 6 (Ngoài mẫu số)</span>
-</div>
-</div>
-</div>
-</article>
+<ShiftClosingProgress class="col-span-7" :business-date="format(dateRange[1], 'yyyy-MM-dd')" :site-id="siteId" :days="shiftDays" :is-range="!isSameDay(dateRange[0], dateRange[1])" />
 </section>
 
 <section aria-label="Chi tiết 6 sạp và đầu việc cần xử lý hiện tại" class="grid grid-cols-12 gap-lg items-stretch">

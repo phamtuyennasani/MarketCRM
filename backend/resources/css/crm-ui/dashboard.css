@@ -3,10 +3,18 @@
 .crm-ui .crm-dashboard-filters:focus-within { z-index: 21; }
 .crm-ui .crm-dashboard-scope { color: #3d4941; font-size: 12px; line-height: 18px; }
 
+/* The footer owns both vertical insets, so its label sits between equal spaces. */
+.crm-ui .crm-kpi-card { padding-bottom: 0; }
+.crm-ui .crm-kpi-card__link { min-height: 40px; padding-block: 12px; }
+
 /* The SVG uses the measured viewport width: labels and circles remain undistorted. */
 .crm-ui .crm-revenue-chart { position: relative; width: 100%; min-width: 0; }
 .crm-ui .crm-revenue-chart__legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-bottom: 8px; color: #3d4941; font-family: Inter, sans-serif; font-size: 12px; line-height: 18px; }
-.crm-ui .crm-revenue-chart__legend > span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.crm-ui .crm-revenue-chart__legend > button { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 4px 6px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: inherit; font: inherit; white-space: nowrap; cursor: pointer; transition: background-color 150ms ease, opacity 150ms ease; }
+.crm-ui .crm-revenue-chart__legend > button:hover { background: #e8f0eb; }
+.crm-ui .crm-revenue-chart__legend > button:focus-visible { outline: 2px solid #0f5132; outline-offset: 2px; }
+.crm-ui .crm-revenue-chart__legend > .is-hidden { opacity: .5; }
+.crm-ui .crm-revenue-chart__legend > .is-hidden span { text-decoration: line-through; }
 .crm-ui .crm-revenue-chart__legend > .is-total { color: #161d18; font-weight: 600; }
 .crm-ui .crm-revenue-chart__legend i { display: inline-block; width: 18px; height: 3px; border-radius: 2px; }
 .crm-ui .crm-revenue-chart__legend .is-total i { height: 4px; }
@@ -32,4 +40,4 @@
 .crm-ui .crm-chart-change-leave-active { transition: opacity 100ms ease; }
 .crm-ui .crm-chart-change-enter-from { opacity: 0; transform: translateY(3px); }
 .crm-ui .crm-chart-change-leave-to { opacity: 0; }
-@media (prefers-reduced-motion: reduce) { .crm-ui .crm-revenue-chart__point { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .crm-ui .crm-revenue-chart__point, .crm-ui .crm-revenue-chart__legend > button { transition: none; } }

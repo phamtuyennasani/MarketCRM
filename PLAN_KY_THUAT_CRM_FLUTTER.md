@@ -1,5 +1,7 @@
 # Kế hoạch kỹ thuật triển khai CRM và Flutter
 
+- [x] **UI-DASH-REVIEW03 — 07/12/2026:** source tiến độ chốt ca lấy đúng ngày đang xem và sạp đã chọn, khoảng nhiều ngày dùng ngày cuối và ghi rõ ngày; không dùng snapshot ngày khác khi thiếu dữ liệu. Thêm ẩn/hiện từng line, giữ lựa chọn giữa Tuần/Tháng/Quý và cân padding liên kết cả bốn KPI. Typecheck/build + 13 test đạt; browser cuối còn chờ, chưa nghiệm thu toàn ST-001. [Chi tiết](docs/implementation-progress.md).
+
 - [x] **UI-DASH-TREND02 — 07/12/2026:** source biểu đồ Tuần/Tháng/Quý độc lập với bộ lọc Dashboard, một line tổng hệ thống và mỗi sạp một line; tổng được cộng từ các sạp theo cùng ngày/nhóm tuần. Xem [quy tắc](docs/dashboard-time-scope.md). Chưa nối backend hoặc đóng nghiệm thu toàn ST-001.
 
 **Vòng UI đang thực hiện:** [kế hoạch giao diện Stitch mới](PLAN_GIAO_DIEN_CRM_STITCH.md) theo dõi source foundation/ST-001 đang review và checklist nghiệm thu mới; dữ liệu fixture, chưa nối backend. [Phạm vi thời gian Dashboard](docs/dashboard-time-scope.md) thay các nhãn “kỳ” cũ tại Dashboard.
