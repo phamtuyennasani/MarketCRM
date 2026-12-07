@@ -10,7 +10,7 @@ Kế hoạch triển khai **CRM quản lý tại văn phòng**, backend/API dùn
 
 “Hoàn thiện CRM trước” nghĩa là hoàn thiện **web quản lý và backend/API**, có kiểm thử nghiệp vụ tại sạp qua API/action. Không yêu cầu xây màn POS trên web để thử nghiệp vụ. Khả năng bán hàng thực tế của nhân viên chỉ được nghiệm thu khi có client Flutter và kiểm thử thiết bị tương ứng.
 
-Phần 1 quản lý kho và bán hàng, kg tịnh, kỳ ca mang nhãn ngày bắt đầu → kết thúc; trả NCC ngoài MVP. Phần 2 bổ sung tiền mặt, nợ cộng dồn theo khách/sạp, kiểm đếm/bàn giao. KH đã chốt hàng trả ưu tiên cấn nợ hiện tại của khách tại sạp bán gốc, phần dư hoàn tiền mặt và ghi lịch sử cho CRM; chi tiết tại mục 24.12.
+Phần 1 quản lý kho và bán hàng, kg tịnh, kỳ ca mang nhãn ngày bắt đầu (ca chiều đến sáng hôm sau tính là ngày bắt đầu); trả NCC ngoài MVP. Phần 2 bổ sung tiền mặt, nợ cộng dồn theo khách/sạp, kiểm đếm/bàn giao. KH đã chốt hàng trả ưu tiên cấn nợ hiện tại của khách tại sạp bán gốc, phần dư hoàn tiền mặt và ghi lịch sử cho CRM; chi tiết tại mục 24.12.
 
 ## 1 Phạm vi MVP
 
@@ -80,7 +80,7 @@ Backend xác định chế độ `STOCK_ONLY` hoặc `STOCK_AND_CASH` khi mở c
 | Lô hàng | Một sản phẩm trong một lần thực nhận từ nhà cung cấp |
 | Tồn điểm bán | Số dư của một mã lô tại một điểm bán và trạng thái hàng |
 | Hàng đang chuyển (lịch sử) | Dữ liệu điều chuyển cũ nếu có phải audit trước rollout; không còn phát sinh hoặc workflow hiện hành |
-| Kỳ ca toàn chợ | Cặp ngày dùng chung cho các sạp tham gia, ví dụ 02/12/2026 → 03/12/2026 |
+| Kỳ ca toàn chợ | Ngày ca dùng chung cho các sạp tham gia, ví dụ ca ngày 02/12/2026 (chiều 02/12 đến sáng 03/12) |
 | Ca làm tại điểm | Khoảng vận hành của một điểm thuộc kỳ ca chung, có người chịu trách nhiệm và giờ mở đóng thực tế |
 | Sổ biến động kho | Các bút ghi số lượng tăng giảm, gắn với chứng từ nguồn |
 | Chốt giá nhập | Xác nhận giá vốn của lô, độc lập với chốt ca và số lượng |
@@ -91,7 +91,7 @@ Tồn được tính theo điểm bán, lô và trạng thái như hàng bán đ
 
 Số kg được nhập trực tiếp là trọng lượng hàng tịnh đã trừ bao bì; MVP không nhập cân tổng hoặc tự tính trừ bì. Lưu số lượng với 3 chữ số thập phân, giá và tiền bằng kiểu thập phân chính xác. Tiền bán tính theo nhóm sản phẩm cùng giá mà khách xác nhận, làm tròn HALF_UP đến đồng rồi phân bổ xuống các dòng lô; không làm tròn độc lập từng lô làm đổi tổng tiền. Thời điểm máy chủ lưu UTC và hiển thị UTC+7.
 
-Kỳ ca toàn chợ có ngày bắt đầu và ngày kết thúc kế tiếp, hiển thị đầy đủ như 02/12/2026 → 03/12/2026. Các sạp tham gia liên kết cùng một kỳ ca để tổng hợp; mỗi điểm lưu giờ mở và đóng thực tế riêng. Không quy đổi kỳ ca này thành chỉ ngày bắt đầu hoặc chỉ ngày kết thúc trên báo cáo.
+Theo KH chốt ngày 07/12/2026, kỳ ca toàn chợ hiển thị theo ngày bắt đầu: chiều 02/12 đến sáng 03/12 là **ca ngày 02/12/2026**. Các sạp tham gia liên kết cùng một kỳ ca để tổng hợp; mỗi điểm giữ giờ mở/đóng thực tế riêng. Ngày kết thúc kế tiếp vẫn được lưu, không dùng làm nhãn chính. Xem [quy tắc ngày ca](docs/crm-business-day.md).
 
 ## 3 Vai trò và phân quyền
 
@@ -262,13 +262,13 @@ Vận hành cần nhãn/khu vực tách lô tại sạp. Kiểm kê tổng sản
 
 Mỗi điểm bán chỉ có một ca đang mở hoặc đang kiểm kê tại một thời điểm; nhiều nhân viên có thể giao dịch trong ca. Ca chiều tối đến sáng hôm sau thuộc một kỳ ca toàn chợ, ví dụ 02/12/2026 → 03/12/2026. business_periods lưu ngày bắt đầu, ngày kết thúc kế tiếp và mã kỳ; shifts của từng điểm tham chiếu cùng business_period_id, lưu người chịu trách nhiệm và giờ mở đóng thực tế.
 
-Quản lý tạo hoặc chọn kỳ ca hiện hành chung; nhân viên mở ca tại sạp được phân công thuộc kỳ đó, không tự gõ một ngày kinh doanh riêng. Các lệnh tác nghiệp tại sạp lấy kỳ ca từ ca đang mở trên máy chủ. Nhập/điều chỉnh Admin đã có chứng từ và mốc ghi sổ quản lý riêng, không gắn ca POS; giữ kiểm sạp sẵn sàng/COUNTING và nguồn, không gán ca giả hoặc ghi vào kỳ đã khóa. Không lấy ngày lịch của thời điểm giao dịch để gán kỳ, không tự đổi kỳ lúc 00:00 hoặc khi đóng ca muộn. Kỳ của ca không được đổi sau khi có phát sinh; báo cáo hiển thị cặp ngày và giờ thực tế để nhận biết ca kéo dài.
+Quản lý tạo hoặc chọn kỳ ca hiện hành chung; nhân viên mở ca tại sạp được phân công thuộc kỳ đó, không tự gõ một ngày kinh doanh riêng. Các lệnh tác nghiệp tại sạp lấy kỳ ca từ ca đang mở trên máy chủ. Nhập/điều chỉnh Admin đã có chứng từ và mốc ghi sổ quản lý riêng, không gắn ca POS; giữ kiểm sạp sẵn sàng/COUNTING và nguồn, không gán ca giả hoặc ghi vào kỳ đã khóa. Không lấy ngày lịch của thời điểm giao dịch để gán kỳ, không tự đổi kỳ lúc 00:00 hoặc khi đóng ca muộn. Kỳ của ca không được đổi sau khi có phát sinh; báo cáo hiển thị ngày bắt đầu ca, chi tiết giữ giờ mở/đóng thực tế để nhận biết ca kéo dài.
 
-**Mặc định MVP cho lịch ca** là tối đa một ca cho mỗi cặp điểm và kỳ chung. Kỳ đi từ `DRAFT` sang `ACTIVE` khi quản lý kích hoạt. Kích hoạt kỳ kế tiếp chuyển kỳ cũ sang `CLOSING` trong cùng giao dịch. Chỉ kỳ `ACTIVE` cho mở ca mới, kể cả mở muộn. Ca đã mở ở kỳ `CLOSING` tiếp tục sử dụng đúng kỳ cho đến khi tự chốt tại điểm. Kỳ có thể chuyển sang `CLOSED` khi mọi điểm tham gia đã đóng ca hoặc được xác nhận nghỉ. Cho phép hủy kỳ nháp chưa sử dụng. Hai nhãn 02/12 → 03/12 và 03/12 → 04/12 liền kề hợp lệ dù giờ vận hành thực tế của hai điểm có thể giao nhau.
+**Mặc định MVP cho lịch ca** là tối đa một ca cho mỗi cặp điểm và kỳ chung. Kỳ đi từ `DRAFT` sang `ACTIVE` khi quản lý kích hoạt. Kích hoạt kỳ kế tiếp chuyển kỳ cũ sang `CLOSING` trong cùng giao dịch. Chỉ kỳ `ACTIVE` cho mở ca mới, kể cả mở muộn. Ca đã mở ở kỳ `CLOSING` tiếp tục sử dụng đúng kỳ cho đến khi tự chốt tại điểm. Kỳ có thể chuyển sang `CLOSED` khi mọi điểm tham gia đã đóng ca hoặc được xác nhận nghỉ. Cho phép hủy kỳ nháp chưa sử dụng. Hai ca ngày 02/12 và 03/12 liền kề hợp lệ dù giờ vận hành thực tế của hai điểm có thể giao nhau.
 
 Theo từng điểm, ca đi từ `OPEN` sang `COUNTING` rồi `CLOSED`. Chỉ phiên kiểm kê nháp có thể hủy để quay về `OPEN` và lần đếm sau lấy mốc mới. Ca đã đóng không mở lại. Điểm trong kỳ chưa có ca hiển thị **Chưa mở**. Quản lý xác nhận **Nghỉ kỳ** kèm lý do khi điểm thực sự nghỉ và chưa mở ca. Điểm chưa đưa vào vận hành hiển thị **Chưa vận hành**. Danh sách tham gia lưu theo kỳ để báo cáo quá khứ giữ đúng phạm vi. Có thể đưa điểm vừa sẵn sàng vào kỳ đang hiện hành trước khi mở ca đầu tiên. Các cập nhật mở ca, xác nhận nghỉ và chốt kỳ cùng kiểm tra trạng thái dưới khóa.
 
-Lọc một ca nghĩa là chọn cặp ngày, ví dụ ca 02/12 → 03/12, gồm cả giao dịch tối 02/12 và sáng 03/12 ở các sạp tham gia kỳ. Lọc nhiều ca chọn các cặp ngày liên tiếp. Tồn tại một thời điểm vẫn là truy vấn riêng theo as_of, không suy ra từ việc cộng các lần chốt ca khác giờ.
+Lọc một ca nghĩa là chọn ngày bắt đầu ca, ví dụ ca ngày 02/12, gồm cả giao dịch tối 02/12 và sáng 03/12 ở các sạp tham gia kỳ. Lọc nhiều ca chọn khoảng ngày bắt đầu ca liên tiếp, bao gồm hai đầu. Tồn tại một thời điểm vẫn là truy vấn riêng theo as_of, không suy ra từ việc cộng các lần chốt ca khác giờ.
 
 Hao hụt ghi theo điểm bán và lô, gồm số kg, lý do, ghi chú và ảnh khi cần. Ghi nhận khi phát hiện hoặc trong kiểm kê cuối ca. Hệ thống phải hiển thị hao hụt đã ghi trong ca để nhân viên không nhập lại.
 
@@ -310,7 +310,7 @@ Biên bản đã khóa không sửa đè. Sai sót phát hiện sau đó đượ
 
 ## 11 Dashboard thống kê và báo cáo
 
-CRM mặc định lọc theo kỳ ca hoặc khoảng kỳ ca, hiển thị cặp ngày như 02/12/2026 → 03/12/2026, kèm điểm bán, sản phẩm, nhân viên và khách hàng khi phù hợp. Tất cả điểm trong cùng kỳ dùng chung business_period_id. Bộ lọc nhân viên và khách chỉ áp dụng báo cáo bán hàng, không làm thay đổi ý nghĩa tồn tại điểm. Truy vấn tồn lịch sử có bộ lọc mốc thời gian as_of riêng, hiển thị rõ ngày giờ và múi giờ.
+CRM mặc định lọc theo kỳ ca hoặc khoảng kỳ ca, hiển thị ngày ca như ca ngày 02/12/2026 (chiều 02/12 đến sáng 03/12), kèm điểm bán, sản phẩm, nhân viên và khách hàng khi phù hợp. Tất cả điểm trong cùng kỳ dùng chung business_period_id. Bộ lọc nhân viên và khách chỉ áp dụng báo cáo bán hàng, không làm thay đổi ý nghĩa tồn tại điểm. Truy vấn tồn lịch sử có bộ lọc mốc thời gian as_of riêng, hiển thị rõ ngày giờ và múi giờ.
 
 | Chỉ số | Định nghĩa |
 |---|---|
@@ -331,7 +331,7 @@ Một đơn có nhiều sản phẩm hoặc nhiều lô vẫn đếm một lần
 
 Bảng nhập/xuất/tồn theo sản phẩm/sạp có tồn đầu, nhập NCC, xuất bán, khách trả/hoàn đảo, hao hụt, điều chỉnh và tồn cuối; SELLABLE/HOLD riêng, mở lô/nguồn. Phát sinh điều chuyển cũ nếu có đối chiếu lịch sử, không âm thầm bỏ khỏi số liệu kỳ cũ.
 
-Tồn hiện tại lấy số dư mới nhất và hiển thị thời điểm cập nhật. Tồn lịch sử dùng sổ kho tới mốc as_of, không dùng số dư hôm nay cho quá khứ. Bảng nhập xuất tồn theo thời gian có cùng mốc đầu và cuối cho mọi phát sinh; bảng đối soát ca dùng giờ mở và chốt của chính ca đó. Các KPI bán, số đơn và doanh thu lọc theo business_period_id, không cắt đôi ca lúc nửa đêm. Ca hoặc điểm chưa chốt được ghi rõ Chưa chốt. Báo cáo nhiều kỳ hiển thị các nhãn cặp ngày được chọn.
+Tồn hiện tại lấy số dư mới nhất và hiển thị thời điểm cập nhật. Tồn lịch sử dùng sổ kho tới mốc as_of, không dùng số dư hôm nay cho quá khứ. Bảng nhập xuất tồn theo thời gian có cùng mốc đầu và cuối cho mọi phát sinh; bảng đối soát ca dùng giờ mở và chốt của chính ca đó. Các KPI bán, số đơn và doanh thu lọc theo business_period_id, không cắt đôi ca lúc nửa đêm. Ca hoặc điểm chưa chốt được ghi rõ Chưa chốt. Báo cáo nhiều kỳ hiển thị các ngày bắt đầu ca được chọn, không cắt đôi ca qua đêm.
 
 Báo cáo chi tiết: bán theo kỳ/sạp/sản phẩm/nhân viên, mua khách sỉ, tồn/lô/tuổi lô, nhập NCC thiếu/thừa, hao hụt, bản chốt và giá chờ; CSV cùng filter/quyền. Không có công việc chờ nhận điều chuyển mới.
 
@@ -399,7 +399,7 @@ Luồng chính của nhân viên: đăng nhập, nhận ngữ cảnh một sạp
 
 | Màn hình | Nội dung |
 |---|---|
-| Trang công việc | Điểm hiện tại, nhãn kỳ ca 02/12 → 03/12, kết nối, phiếu chờ nhận |
+| Trang công việc | Điểm hiện tại, nhãn ca ngày 02/12, kết nối, phiếu chờ nhận |
 | Nhận nhà cung cấp | Dự kiến, đã nhận, thực nhận, ghi chú và ảnh |
 | Bán hàng | Tìm sản phẩm, số kg, giá đề xuất, giá bán, khách và lô FIFO |
 | Đơn nháp | Lưu trên thiết bị, tiếp tục nhập, kiểm tra lại khi có mạng |
@@ -590,7 +590,7 @@ Sau xác thực và kiểm tra quyền xem kết quả, dùng lại cùng mã v�
 
 Các mã trạng thái và lỗi nghiệp vụ cần thống nhất: INSUFFICIENT_STOCK, STOCK_CHANGED, SHIFT_NOT_OPEN, SHIFT_COUNTING, SHIFT_CLOSED, PERMISSION_DENIED, REQUEST_KEY_CONFLICT, REQUEST_IN_PROGRESS, SALE_ALREADY_REVERSED, SALE_HAS_RETURNS và RETURN_QTY_EXCEEDED. Phần 2 bổ sung SETTLEMENT_PREVIEW_STALE, ACCOUNT_NOT_INITIALIZED, OPENING_ALREADY_POSTED, RETURN_RESOLUTION_CONFLICT, REFUND_AMOUNT_EXCEEDED, INSUFFICIENT_CASH và HANDOVER_ALREADY_CONSUMED. Giao diện dịch thành tiếng Việt, nêu rõ bước cần làm như tải lại tồn hoặc chọn ca.
 
-Lỗi kiểm tra dữ liệu dùng HTTP 422; xung đột trạng thái dùng 409; chưa đăng nhập 401; thiếu quyền 403. Yêu cầu đang xử lý có thể trả HTTP 202 với REQUEST_IN_PROGRESS và mã để tra cứu. Danh sách có phân trang, tìm kiếm và sắp xếp ổn định. Báo cáo trả bộ lọc đã dùng, mốc thời gian dữ liệu và trạng thái đầy đủ của giá vốn. API báo cáo bán nhận business_period_id hoặc khoảng kỳ từ from_period đến to_period, trả cả start_date, end_date và nhãn cặp ngày. API tồn tại thời điểm dùng as_of có múi giờ; không diễn giải một ngày lịch đơn lẻ như toàn bộ ca qua đêm.
+Lỗi kiểm tra dữ liệu dùng HTTP 422; xung đột trạng thái dùng 409; chưa đăng nhập 401; thiếu quyền 403. Yêu cầu đang xử lý có thể trả HTTP 202 với REQUEST_IN_PROGRESS và mã để tra cứu. Danh sách có phân trang, tìm kiếm và sắp xếp ổn định. Báo cáo trả bộ lọc đã dùng, mốc thời gian dữ liệu và trạng thái đầy đủ của giá vốn. API báo cáo bán nhận business_period_id hoặc khoảng kỳ từ from_period đến to_period, trả cả start_date, end_date; giao diện dùng start_date làm ngày ca và giữ giờ thực tế trong chi tiết. API tồn tại thời điểm dùng as_of có múi giờ; không diễn giải một ngày lịch đơn lẻ như toàn bộ ca qua đêm.
 
 ## 17 Giao dịch đồng thời và tính nhất quán
 
@@ -632,7 +632,7 @@ Sự kiện thông báo được ghi vào outbox cùng transaction nghiệp vụ
 
 - Có giám sát lỗi API, giao dịch thất bại, job giá vốn chưa xong và chênh lệch số dư với sổ kho.
 
-- Mọi cấu hình về kỳ ca và nhãn cặp ngày, đơn vị kg tịnh, làm tròn, quyền duyệt và ngày chờ giá có lịch sử thay đổi khi ảnh hưởng báo cáo.
+- Mọi cấu hình về kỳ ca và nhãn ngày bắt đầu ca, đơn vị kg tịnh, làm tròn, quyền duyệt và ngày chờ giá có lịch sử thay đổi khi ảnh hưởng báo cáo.
 
 ## 19 Lộ trình triển khai CRM trước, app sau
 
@@ -781,7 +781,7 @@ Bộ nghiệm thu giữ nguyên 69 AC, 64 CN, 6 MB và 10 NT, tổng 149 mã bas
 | Đơn vị | Kg tịnh đã trừ bì, 3 chữ số thập phân; không tính trừ bì trong MVP |
 | Thời gian chờ giá | Ngày lịch thực nhận tại UTC+7 cộng 2 ngày. Cấu hình mới áp dụng cho lô nhập sau khi thay đổi |
 | Ca | Tối đa một ca mỗi điểm trong một kỳ và một ca OPEN hoặc COUNTING tại mỗi điểm. Nhiều nhân viên cùng tham gia |
-| Kỳ ca | Chiều tối đến sáng hôm sau, nhãn 02/12 → 03/12; business_period_id chung cho các sạp tham gia, giờ mở đóng thực tế riêng |
+| Kỳ ca | Chiều tối đến sáng hôm sau, nhãn ca ngày 02/12; business_period_id chung cho các sạp tham gia, giờ mở đóng thực tế riêng |
 | FIFO | Theo fifo_at: ngày nhận gốc với lô NCC hoặc mốc đầu kỳ được xác nhận; giữ trong sạp của lô, không điều chuyển |
 | Giữ tồn cho nháp | Không giữ; kiểm tra lại khi ghi sổ |
 | Giá bán | Đề xuất theo lô và điểm; người có quyền xác nhận giá bán thực tế |
@@ -971,7 +971,7 @@ Quy trình khóa ca và bàn giao tiền được mô tả tại mục 24.11. Kh
 
 **Báo cáo hiện hành:** tách giá trị hàng trả R, cấn nợ C, tiền phải hoàn F, tiền thực chi và còn phải hoàn. C không là thu nợ bằng tiền; chi F không giảm nợ lần hai, R không bị trừ doanh thu hai lần. Đọc lịch sử chính sách cũ theo căn cứ gốc, không tự tính lại bằng D hôm nay.
 
-Bộ lọc là kỳ ca hoặc khoảng kỳ ca, điểm hoặc toàn hệ thống, khách và người bán hoặc người thu khi phù hợp. Người bán và người thực thu có thể khác nhau. Giữ nhãn ca như 02/12/2026 → 03/12/2026.
+Bộ lọc là kỳ ca hoặc khoảng kỳ ca, điểm hoặc toàn hệ thống, khách và người bán hoặc người thu khi phù hợp. Người bán và người thực thu có thể khác nhau. Giữ nhãn ca ngày 02/12/2026 cho chiều 02/12 đến sáng 03/12; khoảng ngày lọc theo ngày bắt đầu ca.
 
 Báo cáo có hai chế độ rõ ràng. Biên bản đã chốt dùng ảnh chụp và mốc dữ liệu tại lúc chốt, không bị viết lại. Chế độ sau đối soát dùng các phiên bản sửa được duyệt đến thời điểm xem, hiển thị as_of và liên kết điều chỉnh. Đây là bản tính lại có lịch sử, không sửa biên bản cũ.
 

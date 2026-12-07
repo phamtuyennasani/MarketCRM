@@ -1,5 +1,9 @@
 # Kế hoạch viết lại toàn bộ giao diện CRM văn phòng
 
+**Vòng UI đang thực hiện:** [kế hoạch giao diện Stitch mới](PLAN_GIAO_DIEN_CRM_STITCH.md) theo dõi source foundation/ST-001 đang review và checklist nghiệm thu mới; dữ liệu fixture, chưa nối backend. [Phạm vi thời gian Dashboard](docs/dashboard-time-scope.md) thay các nhãn “kỳ” cũ tại Dashboard.
+
+**Quyết định KH mới nhất 07/12/2026:** [ngày ca](docs/crm-business-day.md) lấy ngày bắt đầu: 16h 07/12 đến sáng 08/12 là ca ngày 07/12. Nhãn chính/bộ lọc/biểu đồ dùng ngày ca; giữ timestamp mở/đóng và mốc tồn thực tế. Giai đoạn này dựng UI trước, chưa nối backend; làm sidebar/header tái sử dụng trước rồi tuần tự từ ST-001. Font CRM mới là **Inter cho chữ và số**, lịch dùng thư viện có khoảng Từ ngày–Đến ngày. Các hướng dẫn cũ khác với quyết định này nhường ưu tiên cho yêu cầu mới; tick lịch sử không chứng nhận vòng làm lại.
+
 Cập nhật ngày 04/12/2026 theo quyết định **Backend Laravel · CRM Vue.js · App mobile Flutter**. [Kiến trúc hiện hành](docs/architecture-laravel-vue-flutter.md) là nguồn chuẩn về ranh giới ba ứng dụng và các quyết định kỹ thuật còn mở.
 
 **Trạng thái: rà soát lại plan, chưa triển khai CRM Vue.js.** Công việc Livewire/Blade/Flux trước đây là baseline lịch sử **RW 13/46**, không chứng minh đã hoàn thành component, shell, pilot hoặc thiết kế Vue. Giữ nguyên 46 ID, thứ tự và trạng thái ở mục 6 để truy vết; không tính lại mẫu số hoặc đánh dấu thêm trong lượt này. B 210/278 và Flutter 0/68 cũng là baseline lịch sử, không phải tiến độ theo kiến trúc mới. Kết quả UI00–UI16 ở [plan trước](PLAN_REFACTOR_GIAO_DIEN_CRM.md) không chuyển thành nghiệm thu Vue.

@@ -1,0 +1,39 @@
+<script setup lang="ts">
+import { ref, watch } from 'vue';
+import type { CrmUser, NavigationGroup } from '../navigation';
+
+const props = defineProps<{ groups: NavigationGroup[]; activeId: string; collapsed: boolean; user: CrmUser }>();
+const emit = defineEmits<{ navigate: [id: string] }>();
+const openGroups = ref(new Set<string>());
+watch(() => props.activeId, id => {
+    const group = props.groups.find(group => group.items.some(item => item.id === id));
+    if (group) openGroups.value.add(group.label);
+}, { immediate: true });
+function toggle(label: string, event: Event) {
+    if (props.collapsed) return;
+    if ((event.target as HTMLDetailsElement).open) openGroups.value.add(label);
+    else openGroups.value.delete(label);
+}
+</script>
+
+<template>
+    <aside id="crm-sidebar" class="crm-sidebar" :class="{ 'is-collapsed': collapsed }" aria-label="Thanh điều hướng CRM">
+        <a href="#ST-001" class="crm-brand" :title="collapsed ? 'Chợ Đầu Mối CRM' : undefined" aria-label="Chợ Đầu Mối CRM — Dashboard" @click.prevent="emit('navigate', 'ST-001')">
+            <span class="crm-brand__mark"><span class="material-symbols-outlined" aria-hidden="true">storefront</span></span>
+            <span class="crm-brand__text"><strong>Chợ Đầu Mối CRM</strong><small>Quản trị đa điểm bán</small></span>
+        </a>
+        <nav aria-label="Điều hướng CRM Admin" class="crm-navigation">
+            <details v-for="group in groups" :key="group.label" class="crm-navigation__group" :open="collapsed || openGroups.has(group.label)" @toggle="toggle(group.label, $event)">
+                <summary class="crm-navigation__heading"><span>{{ group.label }}</span><span class="material-symbols-outlined" aria-hidden="true">expand_more</span></summary>
+                <div class="crm-navigation__items">
+                    <a v-for="item in group.items" :key="item.id" :href="`#${item.id}`" class="crm-navigation__link" :aria-current="activeId === item.id ? 'page' : undefined" :aria-label="item.badge ? `${item.label}, ${item.badge} cần xử lý` : item.label" :title="collapsed ? item.label : undefined" @click.prevent="emit('navigate', item.id)">
+                        <span class="material-symbols-outlined" aria-hidden="true">{{ item.icon }}</span><span class="crm-navigation__text">{{ item.label }}</span><span v-if="item.badge" class="crm-navigation__badge" aria-hidden="true">{{ item.badge }}</span>
+                    </a>
+                </div>
+            </details>
+        </nav>
+        <button type="button" class="crm-sidebar__account" :aria-label="`Tài khoản ${user.name}, ${user.role}`" :title="collapsed ? user.name : undefined" @click="emit('navigate', 'ST-023')">
+            <span class="crm-avatar crm-avatar--sidebar" aria-hidden="true">{{ user.initials }}</span><span class="crm-sidebar__account-text"><strong>{{ user.name }} · {{ user.role }}</strong><small>{{ user.caption }}</small></span>
+        </button>
+    </aside>
+</template>

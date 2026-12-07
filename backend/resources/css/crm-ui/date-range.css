@@ -1,0 +1,44 @@
+.crm-ui .crm-date-range { flex: 0 1 auto; min-width: 0; }
+.crm-ui .crm-date-range__trigger { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 6px 12px; border: 1px solid #bfcbc2; border-radius: 12px; background: #e8f0eb; color: #161d18; font-family: Inter, sans-serif; font-size: 12px; line-height: 16px; white-space: nowrap; transition: border-color 150ms ease, box-shadow 150ms ease; }
+.crm-ui .crm-date-range__trigger:hover { border-color: #0f513299; }
+.crm-ui .crm-date-range__trigger[aria-expanded='true'] { border-color: #0f5132; box-shadow: 0 0 0 3px #0f51324d; }
+.crm-ui .crm-date-range__trigger > .material-symbols-outlined { color: #0f5132; font-size: 18px; }
+.crm-ui .crm-date-range__trigger > .crm-date-range__separator, .crm-ui .crm-date-range__trigger > .crm-date-range__chevron { color: #3d4941; font-size: 14px; }
+.crm-ui .crm-date-range__field { display: inline-flex; align-items: baseline; gap: 6px; }
+.crm-ui .crm-date-range__field > span { color: #3d4941; font-size: 11px; }
+.crm-ui .crm-date-range__field > strong { font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* The library teleports its calendar to body, outside animated card stacking contexts. */
+.crm-date-menu {
+    --dp-font-family: Inter, sans-serif;
+    --dp-font-size: 13px;
+    --dp-preview-font-size: 12px;
+    --dp-border-radius: 12px;
+    --dp-cell-border-radius: 8px;
+    --dp-cell-size: 36px;
+    --dp-primary-color: #0f5132;
+    --dp-primary-disabled-color: #90b29f;
+    --dp-primary-text-color: #fff;
+    --dp-background-color: #fff;
+    --dp-text-color: #161d18;
+    --dp-hover-color: #e8f0eb;
+    --dp-hover-text-color: #0f5132;
+    --dp-hover-icon-color: #0f5132;
+    --dp-border-color: #bfcbc2;
+    --dp-menu-border-color: #bfcbc2;
+    --dp-border-color-hover: #0f5132;
+    --dp-border-color-focus: #0f5132;
+    --dp-secondary-color: #7c8980;
+    --dp-icon-color: #3d4941;
+    --dp-range-between-dates-background-color: #cbeee0;
+    --dp-range-between-dates-text-color: #0b4f47;
+    --dp-range-between-border-color: #cbeee0;
+    font-family: Inter, sans-serif;
+    box-shadow: 0 12px 32px #1633231f, 0 2px 6px #1633230d;
+}
+.crm-date-menu :where(button,input) { font-family: inherit; }
+.crm-date-menu :where(button,[tabindex]):focus-visible { outline: 2px solid #0f5132; outline-offset: 2px; }
+.crm-date-menu .dp--action-button { min-height: 32px; padding-inline: 12px; }
+@media (prefers-reduced-motion: reduce) {
+    .crm-ui .crm-date-range__trigger, .crm-date-menu *, .crm-date-menu *::before, .crm-date-menu *::after { transition: none !important; animation: none !important; }
+}

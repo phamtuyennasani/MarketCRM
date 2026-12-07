@@ -1,0 +1,29 @@
+/* Keep the filter's popovers above animated dashboard sections, below the header. */
+.crm-ui .crm-dashboard-filters { position: relative; z-index: 20; }
+.crm-ui .crm-dashboard-filters:focus-within { z-index: 21; }
+.crm-ui .crm-dashboard-scope { color: #3d4941; font-size: 12px; line-height: 18px; }
+
+/* The SVG uses the measured viewport width: labels and circles remain undistorted. */
+.crm-ui .crm-revenue-chart { position: relative; width: 100%; min-width: 0; }
+.crm-ui .crm-revenue-chart__scroll { width: 100%; overflow-x: auto; overflow-y: hidden; }
+.crm-ui .crm-revenue-chart__svg { display: block; width: 100%; min-width: 640px; height: 224px; }
+.crm-ui .crm-revenue-chart__label { fill: #3d4941; font-family: Inter, sans-serif; font-size: 11px; }
+.crm-ui .crm-revenue-chart__value { font-weight: 600; }
+.crm-ui .crm-revenue-chart__label.is-current { fill: #0f5132; font-weight: 700; }
+.crm-ui .crm-revenue-chart__point { cursor: pointer; transition: r 150ms ease, stroke-width 150ms ease; }
+.crm-ui .crm-revenue-chart__point:hover, .crm-ui .crm-revenue-chart__point:focus-visible { r: 6; stroke-width: 3; }
+.crm-ui .crm-revenue-chart__tooltip { position: absolute; z-index: 1; top: 8px; right: 16px; padding: 4px 12px; border-radius: 12px; color: #ebf2ec; background: #27332c; box-shadow: 0 4px 6px #0000001a; font-family: Inter, sans-serif; font-size: 12px; line-height: 16px; pointer-events: none; }
+.crm-ui .crm-period-progress { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; color: #0f5132; font-family: Inter, sans-serif; font-size: 24px; font-weight: 700; line-height: 28px; }
+.crm-ui .crm-period-progress__count { font-family: Inter, sans-serif; font-variant-numeric: tabular-nums; }
+.crm-ui .crm-period-progress__percentage { color: #3d4941; font-size: 15px; font-weight: 600; line-height: 20px; }
+.crm-ui .crm-trend-heading { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.crm-ui .crm-trend-tools { display: flex; flex-shrink: 0; flex-wrap: wrap; align-items: center; gap: 12px; }
+.crm-ui .crm-chart-views { display: inline-flex; gap: 4px; padding: 3px; border: 1px solid #bfcbc2; border-radius: 10px; background: #e8f0eb; }
+.crm-ui .crm-chart-views button { min-width: 54px; min-height: 30px; padding: 4px 12px; border-radius: 7px; color: #3d4941; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; line-height: 18px; transition: background-color 150ms ease, color 150ms ease; }
+.crm-ui .crm-chart-views button:hover { background: #ffffffa6; color: #0f5132; }
+.crm-ui .crm-chart-views button[aria-pressed='true'] { background: #0f5132; color: #fff; box-shadow: 0 1px 2px #0f51321a; }
+.crm-ui .crm-chart-change-enter-active { transition: opacity 180ms ease, transform 180ms ease; }
+.crm-ui .crm-chart-change-leave-active { transition: opacity 100ms ease; }
+.crm-ui .crm-chart-change-enter-from { opacity: 0; transform: translateY(3px); }
+.crm-ui .crm-chart-change-leave-to { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .crm-ui .crm-revenue-chart__point { transition: none; } }

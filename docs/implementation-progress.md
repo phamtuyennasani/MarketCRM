@@ -1,5 +1,16 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Vòng UI mới — foundation và rà soát Dashboard — 07/12/2026
+
+Có entry Vue frontend riêng `backend/crm.html`, `npm run ui:dev`/`ui:check`, chưa gọi backend/API/database. Tách CrmShell/CrmSidebar/CrmHeader và control dùng chung. Lấy HTML ST-001 hiện tại trực tiếp Stitch MCP, giữ snapshot gốc; Dashboard là bản đang review, chưa chốt toàn màn.
+
+Các điều chỉnh KH: Inter cho chữ/số, lịch Vue Datepicker 14.1.0 lọc khoảng ngày; ca chiều đến sáng hôm sau lấy ngày bắt đầu; bỏ dropdown chọn ca và ba badge cạnh H1; biểu đồ theo chiều rộng và có Tuần/Tháng/Quý dùng cùng khoảng ngày Dashboard. Nhãn box phân biệt phát sinh trong khoảng/số dư cuối khoảng/hàng đợi hiện tại theo [review](dashboard-time-scope.md). Mã aggregation chỉ cho dữ liệu minh họa UI, không ghi sổ hoặc xác định quyền.
+
+Full `ui:check` (vue-tsc + Vite) và 7 ca node:test đạt ở checkpoint. Browser cũ quan sát SVG giãn, chữ chốt, dropdown Sạp/Kỳ nổi trên KPI; đó là kiểm trước các sửa mới nhất, không chuyển thành QA cuối. Các lần kiểm lịch/Inter sau bị Computer Use dừng vì không xác định chắc URL Windows. Chưa có đủ cặp ảnh đối chiếu mới, chưa tick hoàn thành ST-001/sidebar/header. [Checklist vòng mới](../PLAN_GIAO_DIEN_CRM_STITCH.md) giữ 0/90; các tick lịch sử dưới đây giữ nguyên revision.
+
+Database nguồn không truy cập/thay đổi, không backup hoặc dọn SQL. Các WIP Warehouse/Finance/Reports/System, route và test Office ngoài hạng mục giữ nguyên, không stage vào mốc UI này.
+
+
 ## Loại đăng nhập và quên mật khẩu đã hoàn tất — 07/12/2026
 
 Theo yêu cầu KH, bỏ đăng nhập ST-022 khỏi cả hai checklist làm tiếp và không thêm quên mật khẩu thành đầu việc mới. Quên mật khẩu không có dòng riêng trong kiểm kê 91 frame CRM Sáng. Phạm vi hiện tại: **90 mục Sáng, 19 đã tích, 71 chưa chốt** (A 19/64, B 0/24, C 0/2); Tối làm sau với 88 frame trong phạm vi. Kiểm kê Stitch gốc 91 Sáng/89 Tối và bằng chứng cũ giữ nguyên. Không đánh lại mã ST; mục tiếp theo vẫn ST-023 — Tài khoản của tôi.

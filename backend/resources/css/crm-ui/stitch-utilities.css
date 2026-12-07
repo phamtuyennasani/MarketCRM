@@ -1,0 +1,1411 @@
+.crm-ui .pointer-events-none {
+  pointer-events: none
+}
+
+.crm-ui .fixed {
+  position: fixed
+}
+
+.crm-ui .absolute {
+  position: absolute
+}
+
+.crm-ui .relative {
+  position: relative
+}
+
+.crm-ui .sticky {
+  position: sticky
+}
+
+.crm-ui .inset-0 {
+  inset: 0px
+}
+
+.crm-ui .-right-1 {
+  right: -0.25rem
+}
+
+.crm-ui .-top-1 {
+  top: -0.25rem
+}
+
+.crm-ui .bottom-6 {
+  bottom: 1.5rem
+}
+
+.crm-ui .left-0 {
+  left: 0px
+}
+
+.crm-ui .left-sm {
+  left: 8px
+}
+
+.crm-ui .right-0 {
+  right: 0px
+}
+
+.crm-ui .right-4 {
+  right: 1rem
+}
+
+.crm-ui .right-6 {
+  right: 1.5rem
+}
+
+.crm-ui .top-0 {
+  top: 0px
+}
+
+.crm-ui .top-1\/2 {
+  top: 50%
+}
+
+.crm-ui .top-2 {
+  top: 0.5rem
+}
+
+.crm-ui .top-full {
+  top: 100%
+}
+
+.crm-ui .z-10 {
+  z-index: 10
+}
+
+.crm-ui .z-30 {
+  z-index: 30
+}
+
+.crm-ui .z-40 {
+  z-index: 40
+}
+
+.crm-ui .z-50 {
+  z-index: 50
+}
+
+.crm-ui .col-span-4 {
+  grid-column: span 4 / span 4
+}
+
+.crm-ui .col-span-5 {
+  grid-column: span 5 / span 5
+}
+
+.crm-ui .col-span-6 {
+  grid-column: span 6 / span 6
+}
+
+.crm-ui .col-span-7 {
+  grid-column: span 7 / span 7
+}
+
+.crm-ui .col-span-8 {
+  grid-column: span 8 / span 8
+}
+
+.crm-ui .mx-0\.5 {
+  margin-left: 0.125rem;
+  margin-right: 0.125rem
+}
+
+.crm-ui .mr-xs {
+  margin-right: 4px
+}
+
+.crm-ui .mt-1\.5 {
+  margin-top: 0.375rem
+}
+
+.crm-ui .mt-sm {
+  margin-top: 8px
+}
+
+.crm-ui .mt-xs {
+  margin-top: 4px
+}
+
+.crm-ui .block {
+  display: block
+}
+
+.crm-ui .inline-block {
+  display: inline-block
+}
+
+.crm-ui .flex {
+  display: flex
+}
+
+.crm-ui .inline-flex {
+  display: inline-flex
+}
+
+.crm-ui .table {
+  display: table
+}
+
+.crm-ui .grid {
+  display: grid
+}
+
+.crm-ui .hidden {
+  display: none
+}
+
+.crm-ui .h-1\.5 {
+  height: 0.375rem
+}
+
+.crm-ui .h-10 {
+  height: 2.5rem
+}
+
+.crm-ui .h-2\.5 {
+  height: 0.625rem
+}
+
+.crm-ui .h-3 {
+  height: 0.75rem
+}
+
+.crm-ui .h-36 {
+  height: 9rem
+}
+
+.crm-ui .h-4 {
+  height: 1rem
+}
+
+.crm-ui .h-5 {
+  height: 1.25rem
+}
+
+.crm-ui .h-56 {
+  height: 14rem
+}
+
+.crm-ui .h-6 {
+  height: 1.5rem
+}
+
+.crm-ui .h-7 {
+  height: 1.75rem
+}
+
+.crm-ui .h-9 {
+  height: 2.25rem
+}
+
+.crm-ui .h-\[72px\] {
+  height: 72px
+}
+
+.crm-ui .h-full {
+  height: 100%
+}
+
+.crm-ui .h-screen {
+  height: 100vh
+}
+
+.crm-ui .max-h-48 {
+  max-height: 12rem
+}
+
+.crm-ui .min-h-0 {
+  min-height: 0px
+}
+
+.crm-ui .min-h-\[32px\] {
+  min-height: 32px
+}
+
+.crm-ui .min-h-\[36px\] {
+  min-height: 36px
+}
+
+.crm-ui .min-h-\[40px\] {
+  min-height: 40px
+}
+
+.crm-ui .min-h-screen {
+  min-height: 100vh
+}
+
+.crm-ui .w-10 {
+  width: 2.5rem
+}
+
+.crm-ui .w-3 {
+  width: 0.75rem
+}
+
+.crm-ui .w-36 {
+  width: 9rem
+}
+
+.crm-ui .w-60 {
+  width: 15rem
+}
+
+.crm-ui .w-7 {
+  width: 1.75rem
+}
+
+.crm-ui .w-72 {
+  width: 18rem
+}
+
+.crm-ui .w-9 {
+  width: 2.25rem
+}
+
+.crm-ui .w-\[280px\] {
+  width: 280px
+}
+
+.crm-ui .w-full {
+  width: 100%
+}
+
+.crm-ui .w-px {
+  width: 1px
+}
+
+.crm-ui .min-w-0 {
+  min-width: 0px
+}
+
+.crm-ui .min-w-6 {
+  min-width: 1.5rem
+}
+
+.crm-ui .min-w-\[16px\] {
+  min-width: 16px
+}
+
+.crm-ui .max-w-md {
+  max-width: 28rem
+}
+
+.crm-ui .flex-1 {
+  flex: 1 1 0%
+}
+
+.crm-ui .shrink-0 {
+  flex-shrink: 0
+}
+
+.crm-ui .border-collapse {
+  border-collapse: collapse
+}
+
+.crm-ui .-translate-y-1\/2 {
+  --tw-translate-y: -50%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))
+}
+
+.crm-ui .-rotate-90 {
+  --tw-rotate: -90deg;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))
+}
+
+.crm-ui .transform {
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))
+}
+
+.crm-ui .cursor-not-allowed {
+  cursor: not-allowed
+}
+
+.crm-ui .cursor-pointer {
+  cursor: pointer
+}
+
+.crm-ui .select-none {
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none
+}
+
+.crm-ui .scroll-mt-6 {
+  scroll-margin-top: 1.5rem
+}
+
+.crm-ui .list-none {
+  list-style-type: none
+}
+
+.crm-ui .grid-cols-12 {
+  grid-template-columns: repeat(12, minmax(0, 1fr))
+}
+
+.crm-ui .grid-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr))
+}
+
+.crm-ui .grid-cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr))
+}
+
+.crm-ui .grid-cols-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr))
+}
+
+.crm-ui .flex-col {
+  flex-direction: column
+}
+
+.crm-ui .flex-wrap {
+  flex-wrap: wrap
+}
+
+.crm-ui .items-start {
+  align-items: flex-start
+}
+
+.crm-ui .items-center {
+  align-items: center
+}
+
+.crm-ui .items-baseline {
+  align-items: baseline
+}
+
+.crm-ui .items-stretch {
+  align-items: stretch
+}
+
+.crm-ui .justify-center {
+  justify-content: center
+}
+
+.crm-ui .justify-between {
+  justify-content: space-between
+}
+
+.crm-ui .gap-0\.5 {
+  gap: 0.125rem
+}
+
+.crm-ui .gap-1 {
+  gap: 0.25rem
+}
+
+.crm-ui .gap-1\.5 {
+  gap: 0.375rem
+}
+
+.crm-ui .gap-2 {
+  gap: 0.5rem
+}
+
+.crm-ui .gap-2\.5 {
+  gap: 0.625rem
+}
+
+.crm-ui .gap-4 {
+  gap: 1rem
+}
+
+.crm-ui .gap-lg {
+  gap: 16px
+}
+
+.crm-ui .gap-md {
+  gap: 12px
+}
+
+.crm-ui .gap-sm {
+  gap: 8px
+}
+
+.crm-ui .gap-xs {
+  gap: 4px
+}
+
+.crm-ui :is(.divide-y > :not([hidden]) ~ :not([hidden])) {
+  --tw-divide-y-reverse: 0;
+  border-top-width: calc(1px * calc(1 - var(--tw-divide-y-reverse)));
+  border-bottom-width: calc(1px * var(--tw-divide-y-reverse))
+}
+
+.crm-ui :is(.divide-outline-variant > :not([hidden]) ~ :not([hidden])) {
+  --tw-divide-opacity: 1;
+  border-color: rgb(191 203 194 / var(--tw-divide-opacity, 1))
+}
+
+.crm-ui .overflow-hidden {
+  overflow: hidden
+}
+
+.crm-ui .overflow-visible {
+  overflow: visible
+}
+
+.crm-ui .overflow-x-auto {
+  overflow-x: auto
+}
+
+.crm-ui .overflow-y-auto {
+  overflow-y: auto
+}
+
+.crm-ui .truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap
+}
+
+.crm-ui .whitespace-nowrap {
+  white-space: nowrap
+}
+
+.crm-ui .rounded {
+  border-radius: 12px
+}
+
+.crm-ui .rounded-\[10px\] {
+  border-radius: 10px
+}
+
+.crm-ui .rounded-\[6px\] {
+  border-radius: 6px
+}
+
+.crm-ui .rounded-\[8px\] {
+  border-radius: 8px
+}
+
+.crm-ui .rounded-full {
+  border-radius: 9999px
+}
+
+.crm-ui .rounded-md {
+  border-radius: 16px
+}
+
+.crm-ui .rounded-sm {
+  border-radius: 8px
+}
+
+.crm-ui .border {
+  border-width: 1px
+}
+
+.crm-ui .border-0 {
+  border-width: 0px
+}
+
+.crm-ui .border-b {
+  border-bottom-width: 1px
+}
+
+.crm-ui .border-l-4 {
+  border-left-width: 4px
+}
+
+.crm-ui .border-r {
+  border-right-width: 1px
+}
+
+.crm-ui .border-t {
+  border-top-width: 1px
+}
+
+.crm-ui .border-t-2 {
+  border-top-width: 2px
+}
+
+.crm-ui .border-t-4 {
+  border-top-width: 4px
+}
+
+.crm-ui .border-outline-variant {
+  --tw-border-opacity: 1;
+  border-color: rgb(191 203 194 / var(--tw-border-opacity, 1))
+}
+
+.crm-ui .border-outline-variant\/70 {
+  border-color: rgb(191 203 194 / 0.7)
+}
+
+.crm-ui .border-outline-variant\/80 {
+  border-color: rgb(191 203 194 / 0.8)
+}
+
+.crm-ui .border-primary {
+  --tw-border-opacity: 1;
+  border-color: rgb(15 81 50 / var(--tw-border-opacity, 1))
+}
+
+.crm-ui .border-transparent {
+  border-color: transparent
+}
+
+.crm-ui .border-l-warning {
+  --tw-border-opacity: 1;
+  border-left-color: rgb(180 83 9 / var(--tw-border-opacity, 1))
+}
+
+.crm-ui .border-t-primary {
+  --tw-border-opacity: 1;
+  border-top-color: rgb(15 81 50 / var(--tw-border-opacity, 1))
+}
+
+.crm-ui .border-t-success {
+  --tw-border-opacity: 1;
+  border-top-color: rgb(21 128 61 / var(--tw-border-opacity, 1))
+}
+
+.crm-ui .border-t-tertiary {
+  --tw-border-opacity: 1;
+  border-top-color: rgb(138 59 18 / var(--tw-border-opacity, 1))
+}
+
+.crm-ui .border-t-warning {
+  --tw-border-opacity: 1;
+  border-top-color: rgb(180 83 9 / var(--tw-border-opacity, 1))
+}
+
+.crm-ui .bg-error {
+  --tw-bg-opacity: 1;
+  background-color: rgb(186 26 26 / var(--tw-bg-opacity, 1))
+}
+
+.crm-ui .bg-error-container {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 218 214 / var(--tw-bg-opacity, 1))
+}
+
+.crm-ui .bg-error-container\/35 {
+  background-color: rgb(255 218 214 / 0.35)
+}
+
+.crm-ui .bg-error-container\/50 {
+  background-color: rgb(255 218 214 / 0.5)
+}
+
+.crm-ui .bg-error-container\/70 {
+  background-color: rgb(255 218 214 / 0.7)
+}
+
+.crm-ui .bg-info {
+  --tw-bg-opacity: 1;
+  background-color: rgb(3 105 161 / var(--tw-bg-opacity, 1))
+}
+
+.crm-ui .bg-info-container {
+  --tw-bg-opacity: 1;
+  background-color: rgb(224 242 254 / var(--tw-bg-opacity, 1))
+}
+
+.crm-ui .bg-info-container\/40 {
+  background-color: rgb(224 242 254 / 0.4)
+}
+
+.crm-ui .bg-info-container\/70 {
+  background-color: rgb(224 242 254 / 0.7)
+}
+
+.crm-ui .bg-inverse-surface {
+  --tw-bg-opacity: 1;
+  background-color: rgb(39 51 44 / var(--tw-bg-opacity, 1))
+}
+
+.crm-ui .bg-outline-variant {
+  --tw-bg-opacity: 1;
+  background-color: rgb(191 203 194 / var(--tw-bg-opacity, 1))
+}
+
+.crm-ui .bg-outline-variant\/80 {
+  background-color: rgb(191 203 194 / 0.8)
+}
+
+.crm-ui .bg-primary {
+  --tw-bg-opacity: 1;
+  background-color: rgb(15 81 50 / var(--tw-bg-opacity, 1))
+}
+
+.crm-ui .bg-primary-container {
+  --tw-bg-opacity: 1;
+  background-color: rgb(27 107 70 / var(--tw-bg-opacity, 1))
+}
+
+.crm-ui .bg-primary-container\/15 {
+  background-color: rgb(27 107 70 / 0.15)
+}
+
+.crm-ui .bg-primary-container\/20 {
+  background-color: rgb(27 107 70 / 0.2)
+}
+
+.crm-ui .bg-secondary {
+  --tw-bg-opacity: 1;
+  background-color: rgb(13 106 95 / var(--tw-bg-opacity, 1))
+}
+
+.crm-ui .bg-secondary-container {
+  --tw-bg-opacity: 1;
+  background-color: rgb(203 239 230 / var(--tw-bg-opacity, 1))
+}
+
+.crm-ui .bg-secondary-container\/40 {
+  background-color: rgb(203 239 230 / 0.4)
+}
+
+.crm-ui .bg-secondary-container\/45 {
+  background-color: rgb(203 239 230 / 0.45)
+}
+
+.crm-ui .bg-success {
+  --tw-bg-opacity: 1;
+  background-color: rgb(21 128 61 / var(--tw-bg-opacity, 1))
+}
+
+.crm-ui .bg-success-container {
+  --tw-bg-opacity: 1;
+  background-color: rgb(220 252 231 / var(--tw-bg-opacity, 1))
+}
+
+.crm-ui .bg-success-container\/40 {
+  background-color: rgb(220 252 231 / 0.4)
+}
+
+.crm-ui .bg-surface {
+  --tw-bg-opacity: 1;
+  background-color: rgb(242 246 243 / var(--tw-bg-opacity, 1))
+}
+
+.crm-ui .bg-surface-container {
+  --tw-bg-opacity: 1;
+  background-color: rgb(224 234 227 / var(--tw-bg-opacity, 1))
+}
+
+.crm-ui .bg-surface-container-low {
+  --tw-bg-opacity: 1;
+  background-color: rgb(232 240 235 / var(--tw-bg-opacity, 1))
+}
+
+.crm-ui .bg-surface-container-low\/50 {
+  background-color: rgb(232 240 235 / 0.5)
+}
+
+.crm-ui .bg-surface-container-low\/60 {
+  background-color: rgb(232 240 235 / 0.6)
+}
+
+.crm-ui .bg-surface-container-low\/70 {
+  background-color: rgb(232 240 235 / 0.7)
+}
+
+.crm-ui .bg-surface-container-low\/80 {
+  background-color: rgb(232 240 235 / 0.8)
+}
+
+.crm-ui .bg-surface-container-lowest {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1))
+}
+
+.crm-ui .bg-tertiary {
+  --tw-bg-opacity: 1;
+  background-color: rgb(138 59 18 / var(--tw-bg-opacity, 1))
+}
+
+.crm-ui .bg-tertiary-container\/15 {
+  background-color: rgb(163 73 24 / 0.15)
+}
+
+.crm-ui .bg-transparent {
+  background-color: transparent
+}
+
+.crm-ui .bg-warning {
+  --tw-bg-opacity: 1;
+  background-color: rgb(180 83 9 / var(--tw-bg-opacity, 1))
+}
+
+.crm-ui .bg-warning-container {
+  --tw-bg-opacity: 1;
+  background-color: rgb(254 243 199 / var(--tw-bg-opacity, 1))
+}
+
+.crm-ui .bg-warning-container\/30 {
+  background-color: rgb(254 243 199 / 0.3)
+}
+
+.crm-ui .bg-warning-container\/35 {
+  background-color: rgb(254 243 199 / 0.35)
+}
+
+.crm-ui .bg-warning-container\/40 {
+  background-color: rgb(254 243 199 / 0.4)
+}
+
+.crm-ui .bg-warning-container\/70 {
+  background-color: rgb(254 243 199 / 0.7)
+}
+
+.crm-ui .fill-\[\#0F5132\] {
+  fill: #0F5132
+}
+
+.crm-ui .fill-\[\#3D4941\] {
+  fill: #3D4941
+}
+
+.crm-ui .object-cover {
+  -o-object-fit: cover;
+     object-fit: cover
+}
+
+.crm-ui .p-0 {
+  padding: 0px
+}
+
+.crm-ui .p-lg {
+  padding: 16px
+}
+
+.crm-ui .p-md {
+  padding: 12px
+}
+
+.crm-ui .p-sm {
+  padding: 8px
+}
+
+.crm-ui .p-xl {
+  padding: 24px
+}
+
+.crm-ui .px-1 {
+  padding-left: 0.25rem;
+  padding-right: 0.25rem
+}
+
+.crm-ui .px-1\.5 {
+  padding-left: 0.375rem;
+  padding-right: 0.375rem
+}
+
+.crm-ui .px-2\.5 {
+  padding-left: 0.625rem;
+  padding-right: 0.625rem
+}
+
+.crm-ui .px-3 {
+  padding-left: 0.75rem;
+  padding-right: 0.75rem
+}
+
+.crm-ui .px-3\.5 {
+  padding-left: 0.875rem;
+  padding-right: 0.875rem
+}
+
+.crm-ui .px-6 {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem
+}
+
+.crm-ui .px-lg {
+  padding-left: 16px;
+  padding-right: 16px
+}
+
+.crm-ui .px-md {
+  padding-left: 12px;
+  padding-right: 12px
+}
+
+.crm-ui .px-sm {
+  padding-left: 8px;
+  padding-right: 8px
+}
+
+.crm-ui .px-xs {
+  padding-left: 4px;
+  padding-right: 4px
+}
+
+.crm-ui .py-0\.5 {
+  padding-top: 0.125rem;
+  padding-bottom: 0.125rem
+}
+
+.crm-ui .py-1 {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem
+}
+
+.crm-ui .py-md {
+  padding-top: 12px;
+  padding-bottom: 12px
+}
+
+.crm-ui .py-sm {
+  padding-top: 8px;
+  padding-bottom: 8px
+}
+
+.crm-ui .py-xs {
+  padding-top: 4px;
+  padding-bottom: 4px
+}
+
+.crm-ui .pl-1\.5 {
+  padding-left: 0.375rem
+}
+
+.crm-ui .pl-8 {
+  padding-left: 2rem
+}
+
+.crm-ui .pr-2 {
+  padding-right: 0.5rem
+}
+
+.crm-ui .pr-md {
+  padding-right: 12px
+}
+
+.crm-ui .pr-sm {
+  padding-right: 8px
+}
+
+.crm-ui .pr-xs {
+  padding-right: 4px
+}
+
+.crm-ui .pt-sm {
+  padding-top: 8px
+}
+
+.crm-ui .pt-xs {
+  padding-top: 4px
+}
+
+.crm-ui .text-left {
+  text-align: left
+}
+
+.crm-ui .text-center {
+  text-align: center
+}
+
+.crm-ui .text-right {
+  text-align: right
+}
+
+.crm-ui .font-body {
+  font-family: "Inter", sans-serif
+}
+
+.crm-ui .font-headline {
+  font-family: "Inter", sans-serif
+}
+
+.crm-ui .font-label {
+  font-family: "Inter", sans-serif
+}
+
+.crm-ui .font-mono {
+  font-family: Inter, sans-serif
+}
+
+.crm-ui .font-title {
+  font-family: "Inter", sans-serif
+}
+
+.crm-ui .text-\[10px\] {
+  font-size: 10px
+}
+
+.crm-ui .text-\[11px\] {
+  font-size: 11px
+}
+
+.crm-ui .text-\[12px\] {
+  font-size: 12px
+}
+
+.crm-ui .text-\[13px\] {
+  font-size: 13px
+}
+
+.crm-ui .text-\[14px\] {
+  font-size: 14px
+}
+
+.crm-ui .text-\[15px\] {
+  font-size: 15px
+}
+
+.crm-ui .text-\[16px\] {
+  font-size: 16px
+}
+
+.crm-ui .text-\[18px\] {
+  font-size: 18px
+}
+
+.crm-ui .text-\[19px\] {
+  font-size: 19px
+}
+
+.crm-ui .text-\[20px\] {
+  font-size: 20px
+}
+
+.crm-ui .text-\[24px\] {
+  font-size: 24px
+}
+
+.crm-ui .text-\[26px\] {
+  font-size: 26px
+}
+
+.crm-ui .text-body-md {
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0px;
+  font-weight: 400
+}
+
+.crm-ui .text-headline-lg {
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: -0.2px;
+  font-weight: 700
+}
+
+.crm-ui .text-headline-md {
+  font-size: 20px;
+  line-height: 26px;
+  letter-spacing: -0.1px;
+  font-weight: 700
+}
+
+.crm-ui .text-label-md {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600
+}
+
+.crm-ui .text-label-sm {
+  font-size: 11px;
+  line-height: 14px;
+  letter-spacing: 0.2px;
+  font-weight: 600
+}
+
+.crm-ui .text-mono-md {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-weight: 600
+}
+
+.crm-ui .text-mono-sm {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0px;
+  font-weight: 500
+}
+
+.crm-ui .text-title-lg {
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: 0px;
+  font-weight: 600
+}
+
+.crm-ui .text-title-md {
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  font-weight: 600
+}
+
+.crm-ui .font-bold {
+  font-weight: 700
+}
+
+.crm-ui .font-medium {
+  font-weight: 500
+}
+
+.crm-ui .font-semibold {
+  font-weight: 600
+}
+
+.crm-ui .uppercase {
+  text-transform: uppercase
+}
+
+.crm-ui .tabular-nums {
+  --tw-numeric-spacing: tabular-nums;
+  font-variant-numeric: var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)
+}
+
+.crm-ui .leading-7 {
+  line-height: 1.75rem
+}
+
+.crm-ui .leading-8 {
+  line-height: 2rem
+}
+
+.crm-ui .leading-none {
+  line-height: 1
+}
+
+.crm-ui .leading-tight {
+  line-height: 1.25
+}
+
+.crm-ui .tracking-wide {
+  letter-spacing: 0.025em
+}
+
+.crm-ui .text-error {
+  --tw-text-opacity: 1;
+  color: rgb(186 26 26 / var(--tw-text-opacity, 1))
+}
+
+.crm-ui .text-info {
+  --tw-text-opacity: 1;
+  color: rgb(3 105 161 / var(--tw-text-opacity, 1))
+}
+
+.crm-ui .text-inverse-on-surface {
+  --tw-text-opacity: 1;
+  color: rgb(235 242 236 / var(--tw-text-opacity, 1))
+}
+
+.crm-ui .text-inverse-on-surface\/80 {
+  color: rgb(235 242 236 / 0.8)
+}
+
+.crm-ui .text-on-error {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1))
+}
+
+.crm-ui .text-on-error-container {
+  --tw-text-opacity: 1;
+  color: rgb(147 0 10 / var(--tw-text-opacity, 1))
+}
+
+.crm-ui .text-on-info-container {
+  --tw-text-opacity: 1;
+  color: rgb(12 74 110 / var(--tw-text-opacity, 1))
+}
+
+.crm-ui .text-on-primary {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1))
+}
+
+.crm-ui .text-on-primary-container {
+  --tw-text-opacity: 1;
+  color: rgb(209 250 229 / var(--tw-text-opacity, 1))
+}
+
+.crm-ui .text-on-secondary {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1))
+}
+
+.crm-ui .text-on-secondary-container {
+  --tw-text-opacity: 1;
+  color: rgb(11 79 71 / var(--tw-text-opacity, 1))
+}
+
+.crm-ui .text-on-success {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1))
+}
+
+.crm-ui .text-on-success-container {
+  --tw-text-opacity: 1;
+  color: rgb(20 83 45 / var(--tw-text-opacity, 1))
+}
+
+.crm-ui .text-on-surface {
+  --tw-text-opacity: 1;
+  color: rgb(22 29 24 / var(--tw-text-opacity, 1))
+}
+
+.crm-ui .text-on-surface-variant {
+  --tw-text-opacity: 1;
+  color: rgb(61 73 65 / var(--tw-text-opacity, 1))
+}
+
+.crm-ui .text-on-tertiary {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1))
+}
+
+.crm-ui .text-on-warning {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1))
+}
+
+.crm-ui .text-on-warning-container {
+  --tw-text-opacity: 1;
+  color: rgb(120 53 15 / var(--tw-text-opacity, 1))
+}
+
+.crm-ui .text-outline {
+  --tw-text-opacity: 1;
+  color: rgb(102 116 106 / var(--tw-text-opacity, 1))
+}
+
+.crm-ui .text-primary {
+  --tw-text-opacity: 1;
+  color: rgb(15 81 50 / var(--tw-text-opacity, 1))
+}
+
+.crm-ui .text-secondary {
+  --tw-text-opacity: 1;
+  color: rgb(13 106 95 / var(--tw-text-opacity, 1))
+}
+
+.crm-ui .text-success {
+  --tw-text-opacity: 1;
+  color: rgb(21 128 61 / var(--tw-text-opacity, 1))
+}
+
+.crm-ui .text-tertiary {
+  --tw-text-opacity: 1;
+  color: rgb(138 59 18 / var(--tw-text-opacity, 1))
+}
+
+.crm-ui .text-warning {
+  --tw-text-opacity: 1;
+  color: rgb(180 83 9 / var(--tw-text-opacity, 1))
+}
+
+.crm-ui .antialiased {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale
+}
+
+.crm-ui .opacity-85 {
+  opacity: 0.85
+}
+
+.crm-ui .shadow-lg {
+  --tw-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --tw-shadow-colored: 0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)
+}
+
+.crm-ui .shadow-md {
+  --tw-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --tw-shadow-colored: 0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)
+}
+
+.crm-ui .shadow-sm {
+  --tw-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --tw-shadow-colored: 0 1px 2px 0 var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)
+}
+
+.crm-ui .outline {
+  outline-style: solid
+}
+
+.crm-ui .blur {
+  --tw-blur: blur(8px);
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)
+}
+
+.crm-ui .filter {
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)
+}
+
+.crm-ui .transition {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-backdrop-filter;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms
+}
+
+.crm-ui .transition-opacity {
+  transition-property: opacity;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms
+}
+
+.crm-ui .transition-transform {
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms
+}
+
+.crm-ui .duration-200 {
+  transition-duration: 200ms
+}
+
+.crm-ui .ease-out {
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1)
+}
+
+.crm-ui .placeholder\:text-on-surface-variant::-moz-placeholder {
+  --tw-text-opacity: 1;
+  color: rgb(61 73 65 / var(--tw-text-opacity, 1))
+}
+
+.crm-ui .placeholder\:text-on-surface-variant::placeholder {
+  --tw-text-opacity: 1;
+  color: rgb(61 73 65 / var(--tw-text-opacity, 1))
+}
+
+.crm-ui .focus-within\:border-primary:focus-within {
+  --tw-border-opacity: 1;
+  border-color: rgb(15 81 50 / var(--tw-border-opacity, 1))
+}
+
+.crm-ui .focus-within\:bg-surface-container-lowest:focus-within {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1))
+}
+
+.crm-ui .focus-within\:ring-2:focus-within {
+  --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)
+}
+
+.crm-ui .focus-within\:ring-primary\/15:focus-within {
+  --tw-ring-color: rgb(15 81 50 / 0.15)
+}
+
+.crm-ui .focus-within\:ring-primary\/30:focus-within {
+  --tw-ring-color: rgb(15 81 50 / 0.3)
+}
+
+.crm-ui .hover\:border-outline-variant\/70:hover {
+  border-color: rgb(191 203 194 / 0.7)
+}
+
+.crm-ui .hover\:border-primary\/60:hover {
+  border-color: rgb(15 81 50 / 0.6)
+}
+
+.crm-ui .hover\:bg-error-container:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 218 214 / var(--tw-bg-opacity, 1))
+}
+
+.crm-ui .hover\:bg-error-container\/80:hover {
+  background-color: rgb(255 218 214 / 0.8)
+}
+
+.crm-ui .hover\:bg-info-container:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(224 242 254 / var(--tw-bg-opacity, 1))
+}
+
+.crm-ui .hover\:bg-primary-container:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(27 107 70 / var(--tw-bg-opacity, 1))
+}
+
+.crm-ui .hover\:bg-surface-container:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(224 234 227 / var(--tw-bg-opacity, 1))
+}
+
+.crm-ui .hover\:bg-surface-container-low:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(232 240 235 / var(--tw-bg-opacity, 1))
+}
+
+.crm-ui .hover\:bg-surface-container-lowest:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1))
+}
+
+.crm-ui .hover\:bg-warning-container:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(254 243 199 / var(--tw-bg-opacity, 1))
+}
+
+.crm-ui .hover\:text-inverse-on-surface:hover {
+  --tw-text-opacity: 1;
+  color: rgb(235 242 236 / var(--tw-text-opacity, 1))
+}
+
+.crm-ui .hover\:text-on-surface:hover {
+  --tw-text-opacity: 1;
+  color: rgb(22 29 24 / var(--tw-text-opacity, 1))
+}
+
+.crm-ui .hover\:text-primary:hover {
+  --tw-text-opacity: 1;
+  color: rgb(15 81 50 / var(--tw-text-opacity, 1))
+}
+
+.crm-ui .hover\:underline:hover {
+  text-decoration-line: underline
+}
+
+.crm-ui .focus\:border-primary:focus {
+  --tw-border-opacity: 1;
+  border-color: rgb(15 81 50 / var(--tw-border-opacity, 1))
+}
+
+.crm-ui .focus\:outline-none:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px
+}
+
+.crm-ui .focus\:ring-0:focus {
+  --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(0px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)
+}
+
+.crm-ui .focus\:ring-2:focus {
+  --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)
+}
+
+.crm-ui .focus\:ring-primary\/20:focus {
+  --tw-ring-color: rgb(15 81 50 / 0.2)
+}
+
+.crm-ui .focus\:ring-primary\/25:focus {
+  --tw-ring-color: rgb(15 81 50 / 0.25)
+}
+
+.crm-ui .focus\:ring-primary\/30:focus {
+  --tw-ring-color: rgb(15 81 50 / 0.3)
+}
+
+.crm-ui .focus\:ring-primary\/40:focus {
+  --tw-ring-color: rgb(15 81 50 / 0.4)
+}
+
+.crm-ui :is(.group[open] .group-open\:rotate-180) {
+  --tw-rotate: 180deg;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))
+}
+
+@media (min-width: 1280px) {
+  .crm-ui .xl\:w-\[330px\] {
+    width: 330px
+  }
+}
