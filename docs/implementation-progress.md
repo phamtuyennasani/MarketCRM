@@ -1,5 +1,9 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Sổ nợ và Quỹ tiền theo Stitch MCP — 08/12/2026
+
+Thêm 4 frame ST-026/030/079/080 theo Stitch MCP mới: Quỹ tiền, Sổ nợ, form nợ đầu và drawer điều chỉnh; nối router/sidebar/khách/sạp/context. Nợ đầu0đ chỉ ghi một lần, điều chỉnh riêng không đổi quỹ, snapshot/stale/mã trùng và phạm vi được kiểm lại. Link Phiếu thu giữ đúng nguồn/context; loại quỹ đã chốt khỏi tổng hiện tại. Typecheck/build và35kiểm tra đạt; Chrome4cặp nguồn/CRM,16ảnh gồm kết quả/desktop hẹp. Audit53/91source,38pending,0nghiệm thu toàn frame. [Checklist và giới hạn](evidence/debt-funds-ui-20261208.md). Chưa nối backend/API/DB.
+
 ## Căn chỉnh nhóm Kế hoạch và phiếu nhập với Stitch — 08/12/2026
 
 Đọc mới đủ 7 frame Sáng qua Stitch MCP, nguồn/cache khớp và 7 UI/router đã có. Chỉnh fixture trang đầu đúng 5 phiếu, 2/2/3/2/2 mặt hàng/NCC; chi tiết PN-0312-01 đúng Su su 60/56 kg, Cà rốt 40/40 kg và tiến độ vốn/bán 1/2 · 2/2. Typecheck/build và 46 kiểm tra đạt; Chrome nhận bù→đủ, link chốt giá đúng mã, lọc/đóng thiếu giữ 96 kg, desktop hẹp và 9 ảnh gồm 2 cặp nguồn/CRM. [Checklist và giới hạn](evidence/purchase-stitch-alignment-20261208.md). Không tăng số màn hoặc chứng nhận 100%, không backend/API/DB.

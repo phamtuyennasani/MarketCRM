@@ -1,0 +1,89 @@
+/* ST-026/030/079/080 · exported Stitch light desktop layouts. */
+.crm-ui .df-ui { color: #161d18; font-family: Inter, sans-serif; }
+.crm-ui .df-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.crm-ui .df-heading > div:first-child { flex: 1; min-width: 0; }
+.crm-ui .df-heading h1 { font: 700 24px/30px Inter, sans-serif; letter-spacing: -.2px; }
+.crm-ui .df-heading p { margin-top: 4px; color: #3d4941; font: 400 13px/18px Inter, sans-serif; text-wrap: pretty; }
+.crm-ui .df-actions, .crm-ui .df-dialog-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
+.crm-ui .df-actions { flex-shrink: 0; }
+.crm-ui .df-button { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 44px; padding: 8px 12px; border: 1px solid #bfcbc2; border-radius: 12px; background: #fff; color: #0f5132; font: 600 12px/16px Inter, sans-serif; white-space: nowrap; transition: background-color 150ms ease, transform 150ms ease; }
+.crm-ui .df-button .material-symbols-outlined { font-size: 18px; }
+.crm-ui .df-button:hover:not(:disabled) { background: #e8f0eb; }
+.crm-ui .df-button:active:not(:disabled) { transform: translateY(1px); }
+.crm-ui .df-button--primary { padding-inline: 16px; background: #0f5132; border-color: #0f5132; color: #fff; }
+.crm-ui .df-button--primary:hover:not(:disabled) { background: #1b6b46; }
+.crm-ui .df-button--small { min-height: 36px; background: #e8f0eb; }
+.crm-ui .df-button:disabled { opacity: .5; cursor: not-allowed; }
+.crm-ui .df-ledger-grid { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(0, 2fr); gap: 16px; align-items: start; }
+.crm-ui .df-funds-grid { display: grid; grid-template-columns: minmax(300px, 5fr) minmax(0, 7fr); gap: 16px; align-items: start; }
+.crm-ui .df-form-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(320px, 5fr); gap: 16px; align-items: start; }
+.crm-ui .df-card { display: flex; min-width: 0; flex-direction: column; gap: 12px; padding: 16px; border: 1px solid #bfcbc2; border-radius: 16px; background: #fff; }
+.crm-ui .df-card h2 { font: 700 20px/26px Inter, sans-serif; letter-spacing: -.1px; }
+.crm-ui .df-card p, .crm-ui .df-kpis p { color: #3d4941; font: 400 13px/18px Inter, sans-serif; }
+.crm-ui .df-section-heading { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; }
+.crm-ui .df-section-heading > div { flex: 1 1 280px; min-width: 0; }
+.crm-ui .df-section-heading p { margin-top: 4px; }
+.crm-ui .df-section-heading .ui-select { flex: 0 1 180px; }
+.crm-ui .df-section-heading .ui-select__trigger { min-height: 36px; padding: 6px 8px; font-size: 11px; }
+.crm-ui .df-divider { padding-bottom: 12px; border-bottom: 1px solid #bfcbc2; }
+.crm-ui .df-divider-top { padding-top: 12px; border-top: 1px solid #bfcbc2; }
+.crm-ui .df-choices { display: flex; flex-direction: column; gap: 8px; }
+.crm-ui .df-choice { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; border: 1px solid #bfcbc2; border-radius: 12px; background: #e8f0eb; text-align: left; transition: background-color 150ms ease, border-color 150ms ease; }
+.crm-ui .df-choice.is-selected { background: #cbefe666; border-color: #bfcbc2; }
+.crm-ui .df-choice:hover { background: #dce8df; }
+.crm-ui .df-choice > span { min-width: 0; flex: 1; }
+.crm-ui .df-choice strong { display: block; font: 600 15px/20px Inter, sans-serif; overflow-wrap: anywhere; }
+.crm-ui .df-choice small { display: block; color: #3d4941; font: 400 13px/18px Inter, sans-serif; }
+.crm-ui .df-choice b { flex-shrink: 0; font: 600 14px/20px Inter, sans-serif; font-variant-numeric: tabular-nums; }
+.crm-ui .df-table-scroll { width: 100%; overflow-x: auto; border: 1px solid #bfcbc2; border-radius: 12px; scrollbar-width: thin; }
+.crm-ui .df-table { width: 100%; border-collapse: collapse; text-align: left; }
+.crm-ui .df-table thead { color: #0f5132; background: #cbefe673; }
+.crm-ui .df-table thead th { padding: 8px; font: 600 12px/16px Inter, sans-serif; white-space: nowrap; }
+.crm-ui .df-table tbody :is(td,th) { padding: 8px; border-top: 1px solid #bfcbc2; font: 400 13px/18px Inter, sans-serif; vertical-align: middle; }
+.crm-ui .df-opening-history tbody :is(td,th) { padding-block: 4px; }
+.crm-ui .df-table tbody th { min-width: 170px; }
+.crm-ui .df-table small { display: block; margin-top: 4px; color: #3d4941; font: 400 12px/18px Inter, sans-serif; overflow-wrap: anywhere; }
+.crm-ui .df-number { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.crm-ui .df-table .df-number { text-align: right; white-space: nowrap; font-weight: 500; }
+.crm-ui .df-green { color: #15803d; }
+.crm-ui .df-red { color: #ba1a1a; }
+.crm-ui .df-orange { color: #b45309; }
+.crm-ui .df-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.crm-ui .df-field { display: flex; min-width: 0; flex-direction: column; gap: 4px; }
+.crm-ui .df-field > label { color: #3d4941; font: 600 12px/16px Inter, sans-serif; }
+.crm-ui .df-field small, .crm-ui .df-help { color: #3d4941; font: 400 12px/18px Inter, sans-serif; }
+.crm-ui .df-input { width: 100%; min-width: 0; min-height: 44px; padding: 8px 12px; border: 1px solid #bfcbc2; border-radius: 12px; background: #fff; color: #161d18; font: 400 13px/18px Inter, sans-serif; transition: border-color 150ms ease, box-shadow 150ms ease; }
+.crm-ui .df-input:disabled { background: #f2f6f3; color: #66746a; cursor: not-allowed; }
+.crm-ui .df-field .ui-select__trigger { min-height: 44px; padding: 8px 12px; background: #fff; font: 400 13px/18px Inter, sans-serif; }
+.crm-ui .df-input[aria-invalid='true'] { border-color: #ba1a1a; }
+.crm-ui .df-stat { display: flex; flex-direction: column; gap: 4px; padding: 8px; border: 1px solid #bfcbc2; border-radius: 12px; background: #e8f0eb; }
+.crm-ui .df-stat small { color: #3d4941; font: 600 11px/16px Inter, sans-serif; }
+.crm-ui .df-stat strong { font: 600 14px/20px Inter, sans-serif; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.crm-ui .df-review-strip, .crm-ui .df-opening-result { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; border: 1px solid #bfcbc2; border-radius: 12px; background: #cbefe659; }
+.crm-ui .df-review-strip strong, .crm-ui .df-opening-result strong { font: 600 15px/20px Inter, sans-serif; }
+.crm-ui .df-review-strip p, .crm-ui .df-opening-result p { margin-top: 4px; overflow-wrap: anywhere; }
+.crm-ui .df-opening-result { align-items: flex-start; justify-content: flex-start; background: #dcfce759; }
+.crm-ui .df-opening-result > .material-symbols-outlined { flex-shrink: 0; }
+.crm-ui .df-adjustment { border-color: #0f5132; }
+.crm-ui .df-card--table { padding: 0; gap: 0; overflow: hidden; }
+.crm-ui .df-card--table > header { padding: 12px; border-bottom: 1px solid #bfcbc2; }
+.crm-ui .df-card--table .df-table-scroll { border: 0; border-radius: 0; }
+.crm-ui .df-card--table > footer { padding: 12px; border-top: 1px solid #bfcbc2; }
+.crm-ui .df-ui .df-adjustment form { display: flex; flex-direction: column; gap: 12px; }
+.crm-ui .df-adjustment :is(.df-input,.ui-select__trigger) { min-height: 40px; padding: 6px 8px; }
+.crm-ui .df-badge { display: inline-flex; flex-shrink: 0; padding: 4px 8px; border-radius: 999px; background: #cbefe6; color: #0b4f47; font: 600 11px/14px Inter, sans-serif; }
+.crm-ui .df-badge--success { background: #dcfce7; color: #14532d; }
+.crm-ui .df-badge--warning { background: #fef3c7; color: #78350f; }
+.crm-ui .df-kpis { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; }
+.crm-ui .df-kpis article { display: flex; flex-direction: column; gap: 4px; padding: 16px; border: 1px solid #bfcbc2; border-radius: 16px; background: #fff; }
+.crm-ui .df-kpis article > span { color: #3d4941; font: 600 12px/16px Inter, sans-serif; }
+.crm-ui .df-kpis strong { font: 700 18px/24px Inter, sans-serif; font-variant-numeric: tabular-nums; }
+.crm-ui .df-text-link { display: inline-flex; align-items: center; gap: 4px; color: #0f5132; font: 600 12px/18px Inter, sans-serif; }
+.crm-ui .df-text-link:hover { color: #1b6b46; }
+.crm-ui .df-prior { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: #3d4941; font: 400 12px/18px Inter, sans-serif; }
+.crm-ui .df-notice { padding: 12px; border: 1px solid #bfcbc2; border-radius: 12px; background: #fef3c740; color: #78350f; font: 400 13px/18px Inter, sans-serif; }
+.crm-ui .df-empty { padding: 24px 12px; color: #66746a; text-align: center; font: 400 13px/18px Inter, sans-serif; }
+.crm-ui .df-demo { color: #66746a; font: 400 11px/16px Inter, sans-serif; }
+.crm-ui .df-dialog-summary { display: flex; flex-direction: column; gap: 12px; padding-block: 16px; font: 400 14px/20px Inter, sans-serif; overflow-wrap: anywhere; }
+@media (max-width: 1390px) { .crm-ui .df-heading { flex-wrap: wrap; align-items: flex-start; } .crm-ui .df-heading > div:first-child { flex-basis: 100%; } .crm-ui .df-form-grid { grid-template-columns: minmax(0,1fr); } .crm-ui .df-ledger-grid { grid-template-columns: minmax(260px,1fr) minmax(0,2fr); } .crm-ui .df-funds-grid { grid-template-columns: minmax(0,1fr); } .crm-ui .df-review-strip { flex-wrap: wrap; } }
+@media (prefers-reduced-motion: reduce) { .crm-ui .df-ui :is(button,input,a) { transition: none; transform: none; } }

@@ -1,5 +1,7 @@
 # Phiếu thu & Sửa sai — checklist và đối chiếu Stitch
 
+**Liên kết đích đã triển khai tiếp:** ST-026/030/079/080 có UI/router trong [nhóm Sổ nợ và Quỹ tiền](debt-funds-ui-20261208.md). Link từ Phiếu thu giữ context/mã/khách/sạp/quỹ; bút sửa đã duyệt đọc đúng world. Các ghi chú “đích còn chờ” bên dưới là checkpoint trước nhóm này, không phải trạng thái hiện tại.
+
 Ngày 08/12/2026. Triển khai sáu frame Sáng trên standalone Vue UI-only; không backend/API/database. Đọc mới `list_screens`, `get_screen`, `download_file`; sáu nguồn khớp bản lưu sau chuẩn hóa whitespace. [Đặc tả và tính toán](../design/receipts-20261208.md), [manifest nguồn](../design/stitch-source/receipts-20261208.manifest.json).
 
 ## Checklist màn hình và hai ảnh đối chiếu

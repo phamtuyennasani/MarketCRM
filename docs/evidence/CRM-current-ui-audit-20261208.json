@@ -7,8 +7,8 @@
     "crmLight": 91,
     "crmDark": 89,
     "routes": 91,
-    "sourcePresent": 49,
-    "pendingImplementation": 42,
+    "sourcePresent": 53,
+    "pendingImplementation": 38,
     "visuallyAccepted": 0
   },
   "records": [
@@ -254,12 +254,12 @@
     },
     {
       "id": "ST-026",
-      "label": "FIN04 Quỹ & Nguồn tiền",
+      "label": "Quỹ tiền & Nguồn tiền",
       "path": "/cash-funds",
       "stitch": "projects/12100456644064816762/screens/node_3234960133533637012",
       "stitchTitle": "CRM Admin · FIN04 Quỹ & Nguồn tiền",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "CashFunds",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -294,12 +294,12 @@
     },
     {
       "id": "ST-030",
-      "label": "FIN08 Sổ nợ, Nợ đầu & Điều chỉnh",
+      "label": "Sổ nợ & Đối soát công nợ",
       "path": "/debt-ledger",
       "stitch": "projects/12100456644064816762/screens/node_178131545341720884",
       "stitchTitle": "CRM Admin · FIN08 Sổ nợ, Nợ đầu & Điều chỉnh",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "DebtLedger",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -784,22 +784,22 @@
     },
     {
       "id": "ST-079",
-      "label": "QA14 · Khởi tạo nợ đầu — Form & Xem lại",
+      "label": "Khởi tạo nợ đầu khách sỉ",
       "path": "/debt-ledger/opening",
       "stitch": "projects/12100456644064816762/screens/node_5565440691600643072",
       "stitchTitle": "QA14 · Khởi tạo nợ đầu — Form & Xem lại",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "DebtOpening",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
       "id": "ST-080",
-      "label": "QA15 · Điều chỉnh công nợ — Drawer thật",
+      "label": "Điều chỉnh công nợ",
       "path": "/debt-ledger/adjustments/create",
       "stitch": "projects/12100456644064816762/screens/node_18337018814054855185",
       "stitchTitle": "QA15 · Điều chỉnh công nợ — Drawer thật",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "DebtAdjustment",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {

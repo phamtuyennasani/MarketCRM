@@ -1,5 +1,7 @@
 # URL và điều hướng CRM frontend
 
+**Cập nhật 08/12:** ST-026/030/079/080 đã có Quỹ tiền, Sổ nợ, form nợ đầu và drawer điều chỉnh thật ở frontend. URL/context giữ nguồn Phiếu thu, form con active sidebar Sổ nợ. [Checklist/router và ảnh](evidence/debt-funds-ui-20261208.md).
+
 Quyết định KH 07/12/2026: URL trực tiếp ở gốc, **không có tiền tố `/crm`**, không dùng mã Stitch hoặc hash làm URL chính. Vue Router4.6.5 chỉ phục vụ entry frontend review, chưa nối backend/API hoặc thay điều hướng Inertia hiện có.
 
 Dashboard: `/dashboard`; kế hoạch & phiếu nhập: `/purchase-plans`. Tất cả mục sidebar, logo, breadcrumb home, tìm chức năng, tạo mới, thông báo, tài khoản và link chuyển màn từ Dashboard/ST-002 dùng RouterLink hoặc router.push. Link thật hỗ trợ mở tab mới; Back/Forward, active sidebar, breadcrumb và title theo route. Các hành động tại chỗ như xuất CSV/lọc/chuyển chế độ/cuộn đến hàng đợi giữ là thao tác tại trang.

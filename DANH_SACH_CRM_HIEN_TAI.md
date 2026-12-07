@@ -2,13 +2,15 @@
 
 Đối chiếu trực tiếp danh sách Stitch MCP ngày08/12/2026 với component thực tế của từng route Vue. “Có source” chỉ xác nhận component đã dựng; checkbox nghiệm thu vẫn để trống khi chưa đủ QA/ảnh đối chiếu.
 
-Toàn project **244 screen**; **91 CRM Sáng**, **89 CRM Tối**. Vòng UI-only có **49/91 route có source**, **42 chờ triển khai**, **0 nghiệm thu toàn frame**.
+Toàn project **244 screen**; **91 CRM Sáng**, **89 CRM Tối**. Vòng UI-only có **53/91 route có source**, **38 chờ triển khai**, **0 nghiệm thu toàn frame**.
 
 ST-022 đăng nhập không còn trên MCP hiện tại; không thêm lại vào phạm vi. Frame mới **Thêm sản phẩm mới (Modal)** được đặt mã **ST-092** để giữ nguyên các mã cũ, URL `/products/create`, được theo dõi cùng nhóm ST-005/ST-020 theo trạng thái source trong bảng. Số mục hiện tại là91, thay mốc90 của kiểm kê trước.
 
 ST-004/ST-087 hiện có cùng nội dung main trong HTML MCP, dùng chung component; ST-045 là bố cục thao tác riêng. Hai trạng thái Header có shell dùng chung nhưng vẫn chờ đối chiếu và triển khai frame riêng.
 
 Nhóm **Kế hoạch và phiếu nhập** đã có đủ 7 UI/router (ST-002/003/009/010/011/049/050). [Checklist và ảnh đối chiếu mới nhất](docs/evidence/purchase-stitch-alignment-20261208.md); giữ nghiệm thu toàn frame mở.
+
+Nhóm **Sổ nợ và Quỹ tiền** đã có thêm 4 UI/router (ST-026/030/079/080). [Checklist và ảnh đối chiếu](docs/evidence/debt-funds-ui-20261208.md); nghiệm thu toàn frame vẫn mở.
 
 | Mã | Tên | URL | Source | Nghiệm thu Sáng |
 | --- | --- | --- | --- | --- |
@@ -36,11 +38,11 @@ Nhóm **Kế hoạch và phiếu nhập** đã có đủ 7 UI/router (ST-002/003
 | ST-023 | CRM Admin · AUTH02 Tài khoản của tôi | `/account` | Chưa | [ ] |
 | ST-024 | CRM Admin · FIN01 Đơn bán, Hủy & Sửa giá | `/sales` | Có | [ ] |
 | ST-025 | CRM Admin · FIN02 Phiếu thu & Sửa sai | `/receipts` | Có | [ ] |
-| ST-026 | CRM Admin · FIN04 Quỹ & Nguồn tiền | `/cash-funds` | Chưa | [ ] |
+| ST-026 | CRM Admin · FIN04 Quỹ & Nguồn tiền | `/cash-funds` | Có | [ ] |
 | ST-027 | CRM Admin · FIN05 Duyệt kiểm quỹ | `/cash-counts` | Có | [ ] |
 | ST-028 | CRM Admin · FIN06 Bàn giao & Trách nhiệm | `/handoffs` | Chưa | [ ] |
 | ST-029 | CRM Admin · FIN07 Nộp tiền quản lý | `/cash-deposits` | Có | [ ] |
-| ST-030 | CRM Admin · FIN08 Sổ nợ, Nợ đầu & Điều chỉnh | `/debt-ledger` | Chưa | [ ] |
+| ST-030 | CRM Admin · FIN08 Sổ nợ, Nợ đầu & Điều chỉnh | `/debt-ledger` | Có | [ ] |
 | ST-031 | CRM Admin · FIN09 Chuyển sổ kỳ kế toán | `/accounting-periods` | Chưa | [ ] |
 | ST-032 | CRM Admin · INV01 Tồn đầu, Sổ kho & Lịch sử giữ hàng | `/opening-stock` | Có | [ ] |
 | ST-033 | CRM Admin · RPT01 Báo cáo & Xuất CSV | `/reports` | Chưa | [ ] |
@@ -89,8 +91,8 @@ Nhóm **Kế hoạch và phiếu nhập** đã có đủ 7 UI/router (ST-002/003
 | ST-076 | QA11 · Đảo toàn bộ đơn bán — Modal & Kết quả | `/sales/reversal` | Có | [ ] |
 | ST-077 | QA12 · Sửa giá đơn cũ — Form & Preview | `/sales/price-correction` | Có | [ ] |
 | ST-078 | QA13 · Hồ sơ cũ & Hủy đơn cần đối soát | `/sales/legacy-review` | Có | [ ] |
-| ST-079 | QA14 · Khởi tạo nợ đầu — Form & Xem lại | `/debt-ledger/opening` | Chưa | [ ] |
-| ST-080 | QA15 · Điều chỉnh công nợ — Drawer thật | `/debt-ledger/adjustments/create` | Chưa | [ ] |
+| ST-079 | QA14 · Khởi tạo nợ đầu — Form & Xem lại | `/debt-ledger/opening` | Có | [ ] |
+| ST-080 | QA15 · Điều chỉnh công nợ — Drawer thật | `/debt-ledger/adjustments/create` | Có | [ ] |
 | ST-081 | QA16 · Chuyển sang quản lý tiền (3 bước) | `/accounting-periods/wizard` | Chưa | [ ] |
 | ST-082 | QA17 · Xác nhận tiền nộp quản lý | `/cash-deposits/confirm` | Có | [ ] |
 | ST-083 | QA18 · Hủy phiếu nộp chưa giao — Modal | `/cash-deposits/cancel` | Có | [ ] |

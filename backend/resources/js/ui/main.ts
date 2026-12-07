@@ -26,6 +26,7 @@ import '../../css/crm-ui/opening-stock.css';
 import '../../css/crm-ui/admin.css';
 import '../../css/crm-ui/sales.css';
 import '../../css/crm-ui/receipts.css';
+import '../../css/crm-ui/debt-funds.css';
 import '../../css/crm-ui/date-range.css';
 import App from './App.vue';
 import { createCrmRouter } from './router';

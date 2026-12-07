@@ -1,0 +1,62 @@
+{
+  "observedDate": "2026-12-08",
+  "projectId": "12100456644064816762",
+  "tools": [
+    "mcp__stitch__list_screens",
+    "mcp__stitch__get_screen",
+    "mcp__stitch__download_file"
+  ],
+  "projectScreens": 244,
+  "catalogNamesTitlesMatchLive": true,
+  "normalization": "UTF-8 text, trimEnd before SHA256",
+  "screens": [
+    {
+      "id": "ST-026",
+      "name": "projects/12100456644064816762/screens/node_3234960133533637012",
+      "title": "CRM Admin · FIN04 Quỹ & Nguồn tiền",
+      "htmlFile": "projects/12100456644064816762/files/node_3234960133533637012",
+      "sha256Trimmed": "87e99550e0351af8d1ef0b6b5d04fbaf6f0cb9f0521c03be3405b7a4d5765aa6",
+      "chars": 39347,
+      "storedSource": "docs/design/stitch-source/ST-026-debt-funds-20261208.html",
+      "screenshotAvailable": false,
+      "storedBytesSha256": "39c63848655c2bb4c4a1d0b05befd51096dede5838a7d6e007b7f66139782841",
+      "renderCacheMatchesLive": true
+    },
+    {
+      "id": "ST-030",
+      "name": "projects/12100456644064816762/screens/node_178131545341720884",
+      "title": "CRM Admin · FIN08 Sổ nợ, Nợ đầu & Điều chỉnh",
+      "htmlFile": "projects/12100456644064816762/files/node_178131545341720884",
+      "sha256Trimmed": "4244196fa1e7883c760055e2c1acca51977cec75d8e6e5b710dc245d2b655782",
+      "chars": 37237,
+      "storedSource": "docs/design/stitch-source/ST-030-debt-funds-20261208.html",
+      "screenshotAvailable": false,
+      "storedBytesSha256": "534a66264a48d4a08350d21ec143c9561a91f749b44cad8903c99ee137c584fb",
+      "renderCacheMatchesLive": true
+    },
+    {
+      "id": "ST-079",
+      "name": "projects/12100456644064816762/screens/node_5565440691600643072",
+      "title": "QA14 · Khởi tạo nợ đầu — Form & Xem lại",
+      "htmlFile": "projects/12100456644064816762/files/node_5565440691600643072",
+      "sha256Trimmed": "b8bb587ac42c5c3519ac3937178d3b76bc21b6fbfdc4307f02fc586f3c710be8",
+      "chars": 37768,
+      "storedSource": "docs/design/stitch-source/ST-079-debt-funds-20261208.html",
+      "screenshotAvailable": false,
+      "storedBytesSha256": "48cb96ce3d7936ff5ac4e73d529ead15240eb83e97ca90d9ecd33f9a099388d4",
+      "renderCacheMatchesLive": true
+    },
+    {
+      "id": "ST-080",
+      "name": "projects/12100456644064816762/screens/node_18337018814054855185",
+      "title": "QA15 · Điều chỉnh công nợ — Drawer thật",
+      "htmlFile": "projects/12100456644064816762/files/node_18337018814054855185",
+      "sha256Trimmed": "c12bdeec940cf57613ad1bad3bfdb920e1f0b62299e17ef209e1d749bdd8d623",
+      "chars": 38245,
+      "storedSource": "docs/design/stitch-source/ST-080-debt-funds-20261208.html",
+      "screenshotAvailable": false,
+      "storedBytesSha256": "d5891fe71df45044367efb895466aafb9b15149dfca14315cde7204165721644",
+      "renderCacheMatchesLive": true
+    }
+  ]
+}
