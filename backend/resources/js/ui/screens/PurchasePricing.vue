@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue';
-import { RouterLink, useRoute } from 'vue-router';
+import { RouterLink, useRoute, useRouter } from 'vue-router';
 import UiSelect from '../components/UiSelect.vue';
 import UiDialog from '../components/UiDialog.vue';
 import { purchaseSites, purchaseSuppliers } from '../fixtures/purchase-plans';
@@ -12,17 +12,29 @@ import { purchasePriceInputIsValid, purchasePriceToDraft, purchasePriceToInput, 
 import { notify } from '../state';
 
 const route = useRoute();
-const tab = ref<'pending' | 'closed'>('pending'), site = ref('all'), supplier = ref('all'), missing = ref('all');
-const planFilter = computed(() => typeof route.query.code === 'string' ? route.query.code : '');
+const router = useRouter();
+function queryValue(key: string, fallback = 'all') { return route.query[key] == null ? fallback : typeof route.query[key] === 'string' ? route.query[key] as string : ''; }
+const tab = computed({ get: () => queryValue('tab', 'pending'), set: value => setFilter('tab', value) });
+const site = computed({ get: () => queryValue('site'), set: value => setFilter('site', value) });
+const supplier = computed({ get: () => queryValue('supplier'), set: value => setFilter('supplier', value) });
+const missing = computed({ get: () => queryValue('missing'), set: value => setFilter('missing', value) });
+function setFilter(key: string, value: string) {
+    dismissReview();
+    void router.push({ query: { ...route.query, [key]: value === (key === 'tab' ? 'pending' : 'all') ? undefined : value } });
+}
+const planFilter = computed(() => route.query.code == null ? '' : typeof route.query.code === 'string' ? route.query.code : 'Mã phiếu không hợp lệ');
 const drafts = ref<Record<string, PricingDraft>>({}), selected = ref(new Set<string>()), errorKey = ref(''), errorField = ref(''), confirm = ref(false);
 type ReviewLine = PricingDraft & { productName: string; supplierName: string; siteLabel: string; quantity: number };
 const reviewLines = ref<ReviewLine[]>([]);
 const rows = computed(() => purchasePricingLines(purchaseRecords.value));
-const pending = computed(() => rows.value.filter(row => !row.closed));
-const closed = computed(() => rows.value.filter(row => row.closed));
-const visible = computed(() => (tab.value === 'pending' ? pending.value : closed.value).filter(row =>
-    (!planFilter.value || row.plan.code === planFilter.value) && (site.value === 'all' || row.plan.siteId === site.value) && (supplier.value === 'all' || row.line.supplierId === supplier.value)
-    && (tab.value === 'closed' || missing.value === 'all' || missing.value === 'cost' && row.missingCost && !row.missingSale || missing.value === 'sale' && row.missingSale && !row.missingCost || missing.value === 'both' && row.missingCost && row.missingSale)));
+const scoped = computed(() => rows.value.filter(row =>
+    (!planFilter.value || row.plan.code === planFilter.value) && (site.value === 'all' || row.plan.siteId === site.value) && (supplier.value === 'all' || row.line.supplierId === supplier.value)));
+const pending = computed(() => scoped.value.filter(row => !row.closed));
+const closed = computed(() => scoped.value.filter(row => row.closed));
+const visible = computed(() => tab.value === 'closed' ? closed.value : tab.value === 'pending' ? pending.value.filter(row =>
+    missing.value === 'all' || missing.value === 'cost' && row.missingCost && !row.missingSale || missing.value === 'sale' && row.missingSale && !row.missingCost || missing.value === 'both' && row.missingCost && row.missingSale) : []);
+const scopedHistory = computed(() => purchasePricingHistory.value.filter(event => scoped.value.some(row => row.plan.code === event.code && row.line.id === event.id)));
+const allPlansLocation = computed(() => ({ name: 'ST-003', query: { ...route.query, code: undefined } }));
 const chosen = computed(() => tab.value === 'pending' ? visible.value.filter(row => selected.value.has(row.key)) : []);
 const allSelected = computed(() => visible.value.length > 0 && chosen.value.length === visible.value.length);
 const summary = computed(() => ({ plans: new Set(visible.value.map(row => row.plan.code)).size, cost: visible.value.filter(row => row.missingCost).length, sale: visible.value.filter(row => row.missingSale).length }));
@@ -70,7 +82,7 @@ const timeLabel = (value: string) => new Intl.DateTimeFormat('vi-VN', { timeZone
     <main id="crm-main" tabindex="-1" class="flex-1 p-xl flex flex-col gap-lg ui-main purchase-workflow purchase-pricing">
         <div class="pw-heading dash-reveal"><div><h1>Chờ chốt giá phiếu nhập</h1><p>Gom nhanh các dòng sản phẩm từ những phiếu nhập còn thiếu Giá vốn hoặc Giá bán để Admin nhập và chốt hàng loạt một lần.</p></div><button type="button" class="pw-button pw-button--primary" :disabled="!chosen.length" @click="review"><span class="material-symbols-outlined" aria-hidden="true">check_circle</span>Lưu &amp; Chốt giá hàng loạt<template v-if="chosen.length"> ({{ chosen.length }})</template></button></div>
         <div class="pp-tabs dash-reveal" aria-label="Chế độ xem giá sản phẩm"><button v-for="item in ([['pending', 'Còn thiếu giá', pending.length], ['closed', 'Đã chốt gần đây', closed.length]] as const)" :key="item[0]" type="button" :aria-pressed="tab === item[0]" @click="tab = item[0]"><span>{{ item[1] }}</span><b :class="{ 'pp-count--pending': item[0] === 'pending' }">{{ item[2] }}</b></button></div>
-        <div v-if="planFilter" class="pp-context"><span>Đang xem giá phiếu <strong>{{ planFilter }}</strong></span><RouterLink :to="{ name: 'ST-003' }">Xem tất cả phiếu <span aria-hidden="true">→</span></RouterLink></div>
+        <div v-if="planFilter" class="pp-context"><span>Đang xem giá phiếu <strong>{{ planFilter }}</strong></span><RouterLink :to="allPlansLocation">Xem tất cả phiếu <span aria-hidden="true">→</span></RouterLink></div>
         <section class="pp-filters pw-card dash-reveal dash-delay-1" aria-label="Bộ lọc dòng sản phẩm chờ chốt giá"><div><UiSelect id="pricing-site" v-model="site" :options="siteOptions" label="Lọc theo sạp" floating /><UiSelect id="pricing-supplier" v-model="supplier" :options="supplierOptions" label="Lọc nhà cung cấp" floating /><UiSelect v-if="tab === 'pending'" id="pricing-missing" v-model="missing" :options="missingOptions" label="Lọc loại giá còn thiếu" floating /></div><p aria-live="polite">{{ visible.length }} dòng · {{ summary.plans }} phiếu<template v-if="tab === 'pending'"> ({{ summary.cost }} thiếu vốn, {{ summary.sale }} thiếu bán)</template></p></section>
         <p id="pricing-price-help" class="pw-demo-note">{{ purchasePriceHelp }}</p>
         <section class="pp-table-card dash-reveal dash-delay-2" aria-label="Danh sách giá sản phẩm"><div class="pw-table-scroll" role="region" aria-label="Bảng giá sản phẩm, có thể cuộn ngang" tabindex="0"><table class="pw-table pp-table"><colgroup><col class="pp-col-check" /><col class="pp-col-document" /><col class="pp-col-product" /><col class="pp-col-quantity" /><col class="pp-col-price" /><col class="pp-col-price" /><col class="pp-col-status" /><col class="pp-col-notes" /></colgroup><thead><tr><th scope="col"><input v-if="tab === 'pending'" type="checkbox" class="pw-checkbox" :checked="allSelected" :indeterminate="chosen.length > 0 && !allSelected" :disabled="!visible.length" aria-label="Chọn tất cả dòng đang hiển thị" @change="toggleAll" /><span v-else class="ui-sr-only">Đã chốt</span></th><th scope="col">Phiếu nhập &amp; Sạp</th><th scope="col">Sản phẩm &amp; NCC</th><th scope="col" class="pw-numeric">SL nhận</th><th scope="col" class="pw-numeric">Giá vốn (đ/kg)</th><th scope="col" class="pw-numeric">Giá bán (đ/kg)</th><th scope="col">Trạng thái cước</th><th scope="col">Ghi chú</th></tr></thead><tbody>
@@ -79,7 +91,7 @@ const timeLabel = (value: string) => new Intl.DateTimeFormat('vi-VN', { timeZone
                 <td><span class="pw-badge" :class="row.closed ? 'pw-badge--success' : row.missingCost && row.missingSale ? 'pw-badge--danger' : 'pw-badge--warning'">{{ status(row) }}</span></td><td><input v-if="drafts[row.key] && tab === 'pending'" v-model="drafts[row.key]!.notes" class="pw-input pp-note" type="text" maxlength="1000" placeholder="Ghi chú chốt giá…" :aria-label="`Ghi chú chốt giá ${row.line.productName} phiếu ${row.plan.code}`" /><span v-else>{{ purchasePricingHistory.find(event => event.code === row.plan.code && event.id === row.line.id)?.notes || '—' }}</span></td></tr>
             <tr v-if="!visible.length"><td colspan="8" class="pp-empty">{{ tab === 'closed' ? 'Chưa có dòng sản phẩm đã chốt trong phạm vi này.' : 'Không có dòng sản phẩm chờ chốt giá trong phạm vi này.' }}</td></tr>
         </tbody></table></div></section>
-        <section class="pw-card pp-history dash-reveal dash-delay-3" aria-label="Lịch sử chốt giá phiếu nhập"><h2>Lịch sử chốt giá gần đây</h2><div class="pp-table-card pw-table-scroll" role="region" aria-label="Lịch sử chốt giá, có thể cuộn ngang" tabindex="0"><table class="pw-table"><thead><tr><th scope="col">Thời điểm &amp; Người chốt</th><th scope="col">Phiếu nhập · Sản phẩm</th><th scope="col">Giá đã chốt</th><th scope="col">Ghi chú</th></tr></thead><tbody><tr v-for="(event, index) in purchasePricingHistory.filter(event => !planFilter || event.code === planFilter)" :key="index"><td>{{ timeLabel(event.createdAt) }} · Chú Tư (Admin)</td><td><RouterLink :to="{ name: 'ST-010', params: { code: event.code } }">{{ event.code }}</RouterLink> · {{ event.productName }}</td><td class="pw-green">Giá vốn: {{ priceLabel(event.cost) }}/kg · Giá bán: {{ priceLabel(event.sale) }}/kg</td><td>{{ event.notes || '—' }}</td></tr><tr v-if="!purchasePricingHistory.some(event => !planFilter || event.code === planFilter)"><td colspan="4" class="pp-empty">Chưa có lần chốt giá trong phiên minh họa.</td></tr></tbody></table></div></section>
+        <section class="pw-card pp-history dash-reveal dash-delay-3" aria-label="Lịch sử chốt giá phiếu nhập"><h2>Lịch sử chốt giá gần đây</h2><div class="pp-table-card pw-table-scroll" role="region" aria-label="Lịch sử chốt giá, có thể cuộn ngang" tabindex="0"><table class="pw-table"><thead><tr><th scope="col">Thời điểm &amp; Người chốt</th><th scope="col">Phiếu nhập · Sản phẩm</th><th scope="col">Giá đã chốt</th><th scope="col">Ghi chú</th></tr></thead><tbody><tr v-for="(event, index) in scopedHistory" :key="index"><td>{{ timeLabel(event.createdAt) }} · Chú Tư (Admin)</td><td><RouterLink :to="{ name: 'ST-010', params: { code: event.code } }">{{ event.code }}</RouterLink> · {{ event.productName }}</td><td class="pw-green">Giá vốn: {{ priceLabel(event.cost) }}/kg · Giá bán: {{ priceLabel(event.sale) }}/kg</td><td>{{ event.notes || '—' }}</td></tr><tr v-if="!scopedHistory.length"><td colspan="4" class="pp-empty">Chưa có lần chốt giá trong phạm vi đang xem.</td></tr></tbody></table></div></section>
         <p class="pw-demo-note">Phiên giao diện minh họa · Chưa ghi dữ liệu vào hệ thống.</p>
         <UiDialog :open="confirm" title="Xác nhận chốt giá hàng loạt" @close="dismissReview"><p class="ui-dialog__message">Chốt đủ giá vốn và giá bán cho <strong>{{ reviewLines.length }} dòng sản phẩm</strong> đang chọn. Số lượng và thông tin sản phẩm trên phiếu được giữ nguyên.</p><div class="pw-review-lines"><article v-for="line in reviewLines" :key="line.code + ':' + line.id"><div><strong>{{ line.productName }}</strong><small>{{ line.code }} · {{ line.siteLabel }}</small><small>{{ line.supplierName }} · {{ quantityLabel(line.quantity) }} kg</small><small v-if="line.notes">{{ line.notes }}</small></div><div class="pp-review-prices"><span>Vốn <b>{{ priceLabel(line.cost.replace(',', '.')) }}/kg</b></span><span>Bán <b>{{ priceLabel(line.sale.replace(',', '.')) }}/kg</b></span></div></article></div><div class="crm-purchase-dialog-actions"><button class="pw-button" type="button" @click="dismissReview">Quay lại</button><button class="pw-button pw-button--primary" type="button" :disabled="!reviewLines.length" @click="save">Xác nhận chốt giá</button></div></UiDialog>
     </main>

@@ -1,0 +1,61 @@
+{
+  "capture": "Native Chrome via cua_repl; source images render unmodified HTML downloaded through Stitch MCP, not Stitch screenshot assets",
+  "images": [
+    {
+      "file": "ST-003-crm.png",
+      "width": 2560,
+      "height": 1409,
+      "bytes": 206005,
+      "sha256": "776f0ba32c8d392477cdea65aaba33eb4a63955d14627fbc412bae6e6425f9f6"
+    },
+    {
+      "file": "ST-003-filter-empty.png",
+      "width": 2560,
+      "height": 1409,
+      "bytes": 193038,
+      "sha256": "a299b56fc720d98d8110b338fdef2027edddf52720109c07355f7543fb793653"
+    },
+    {
+      "file": "ST-003-stitch-html.png",
+      "width": 2560,
+      "height": 1409,
+      "bytes": 236460,
+      "sha256": "f4a6e6d1fc2888d5f5553b83aa4ab81b76704e5a070fd5cfc99ee813d0fe9c3c"
+    },
+    {
+      "file": "ST-009-crm.png",
+      "width": 2560,
+      "height": 1409,
+      "bytes": 199165,
+      "sha256": "535c32079aff0cb4ab15100c9fb7da1ba1f54550042e5d3431fb95ca16d8d7ca"
+    },
+    {
+      "file": "ST-009-stitch-html.png",
+      "width": 2560,
+      "height": 1409,
+      "bytes": 202485,
+      "sha256": "0a43e72e3c7362dca1a7169b62b3c68c9462a525a82847dff3619e6b69b2fecd"
+    },
+    {
+      "file": "ST-050-before-confirm.png",
+      "width": 2560,
+      "height": 1409,
+      "bytes": 164924,
+      "sha256": "ff989eb0ac3e6d6fb60308d4ea5689d07ef93d4407fdfdb8562e465684770192"
+    },
+    {
+      "file": "ST-050-crm.png",
+      "width": 2560,
+      "height": 1409,
+      "bytes": 185888,
+      "sha256": "09ee1db7496aafcf17f73e3dd9d6c9ddce8fdc962f96ebefcedc20e8eeaab4ce"
+    },
+    {
+      "file": "ST-050-stitch-html.png",
+      "width": 2560,
+      "height": 1409,
+      "bytes": 191289,
+      "sha256": "9dfc12b98ddbf6e763a311d042bb4ebc44f39548df5d62cbcdbbcc3a49e56946"
+    }
+  ]
+}

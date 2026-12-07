@@ -1,5 +1,7 @@
 # URL và điều hướng CRM frontend
 
+Chốt giá `/lot-costs` giữ `code/tab/site/supplier/missing` trong URL; Back/Forward/Reload khôi phục phạm vi, số đếm và lịch sử cùng phiếu/sạp/NCC. Xem tất cả phiếu chỉ bỏ `code`, đổi phạm vi đóng review đang mở. [Checklist nhóm 7 màn](evidence/purchase-routing-20261208.md).
+
 **Cập nhật 08/12:** ST-026/030/079/080 đã có Quỹ tiền, Sổ nợ, form nợ đầu và drawer điều chỉnh thật ở frontend. URL/context giữ nguồn Phiếu thu, form con active sidebar Sổ nợ. [Checklist/router và ảnh](evidence/debt-funds-ui-20261208.md).
 
 Quyết định KH 07/12/2026: URL trực tiếp ở gốc, **không có tiền tố `/crm`**, không dùng mã Stitch hoặc hash làm URL chính. Vue Router4.6.5 chỉ phục vụ entry frontend review, chưa nối backend/API hoặc thay điều hướng Inertia hiện có.

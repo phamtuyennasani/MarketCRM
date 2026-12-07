@@ -1,5 +1,9 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Hoàn thiện nhóm Kế hoạch và phiếu nhập — 08/12/2026
+
+Rà mới đủ 7 frame Sáng qua Stitch MCP, nguồn/cache khớp và cả nhóm đã có UI/router. Hoàn thiện ST-003: số đếm và lịch sử cùng phạm vi phiếu/sạp/NCC; bộ lọc/tab lưu URL, Back/Reload giữ đúng, đổi phạm vi đóng review ngay. Typecheck/build và47kiểm tra đạt; Chrome kiểm các màn, nhận bù4kg→đủ, 8ảnh gồm3cặp nguồn/CRM. [Checklist và giới hạn](evidence/purchase-routing-20261208.md). Không cộng màn mới hoặc chứng nhận100%; không backend/API/DB.
+
 ## Sổ nợ và Quỹ tiền theo Stitch MCP — 08/12/2026
 
 Thêm 4 frame ST-026/030/079/080 theo Stitch MCP mới: Quỹ tiền, Sổ nợ, form nợ đầu và drawer điều chỉnh; nối router/sidebar/khách/sạp/context. Nợ đầu0đ chỉ ghi một lần, điều chỉnh riêng không đổi quỹ, snapshot/stale/mã trùng và phạm vi được kiểm lại. Link Phiếu thu giữ đúng nguồn/context; loại quỹ đã chốt khỏi tổng hiện tại. Typecheck/build và35kiểm tra đạt; Chrome4cặp nguồn/CRM,16ảnh gồm kết quả/desktop hẹp. Audit53/91source,38pending,0nghiệm thu toàn frame. [Checklist và giới hạn](evidence/debt-funds-ui-20261208.md). Chưa nối backend/API/DB.
