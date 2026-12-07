@@ -4,7 +4,7 @@
 
 Đọc lại get_screen/download_file của node15445459965038870615 và lưu HTML nguồn. Dựng lại giao diện bằng CSS scoped riêng: KPI trắng phẳng/số18, bảy cột NCC theo mặt hàng, Dự kiến/Nhận và cước hai dòng có n/N, badge theo nguồn, năm phiếu/trang và nút số. Nút Nháp mở đúng chi tiết có xác nhận phát hành mock, không tạo phiếu mới; giữ xóa Nháp/Chờ nhận bằng icon xác nhận và khóa cấu trúc ở các trạng thái đã nhận. Cước dựa cờ dòng, tách khỏi hai giá. Fixture giữ14phiếu/KPI2-4-7-1 và lượng cũ; không giả dữ liệu3dòng là2/2. [Đặc tả/nguồn và khác biệt](design/stitch-ST-002-refresh-20261208.md).
 
-Build/typecheck và test liên quan đạt; browser/cặp ảnh chưa chốt ở checkpoint này. Chỉ state phiên/frontend, không gọi backend/API/database nên không backup SQL. WIP ngoài phạm vi giữ nguyên.
+Build/typecheck và26test liên quan đạt. Browser đã thấy danh sách mới/KPI/phân trang số và mở bộ lọc trạng thái; lưu ảnh CRM trước chỉnh khoảng cách. Lệnh nhập lọc/chuyển tab nguồn bị Chrome báo thao tác người dùng, chưa chốt tương tác/cặp ảnh. KH yêu cầu tăng khoảng cách cột số lượng–cước: padding24/20px và nới cước16%, áp dụng cả header/body; ảnh hiện có chưa chứng nhận chỉnh này. Chỉ state phiên/frontend, không gọi backend/API/database nên không backup SQL. WIP ngoài phạm vi giữ nguyên.
 
 ## Tạo/chi tiết phiếu, chín cột và năm trạng thái — 08/12/2026
 

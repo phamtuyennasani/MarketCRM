@@ -22,7 +22,10 @@ Fixture14 phiếu giữ số lượng chứng từ, KPI2/4/7/1 và lượng củ
 
 ## Kiểm chứng
 
-Build/typecheck và test dữ liệu/guard/router/render được chạy ở checkpoint. Kiểm thêm cước theo dòng, tách giá/cước, thêm dòng chưa chốt, phát hành đúng phiếu/không nhận hàng/chặn phát hành lần hai. Browser/ảnh đối chiếu ghi riêng khi thực hiện, chưa dùng source để tick nghiệm thu toàn ST-002.
+Build/typecheck và 26 test dữ liệu/guard/router/render đạt ở checkpoint. Kiểm thêm cước theo dòng, tách giá/cước, thêm dòng chưa chốt, phát hành đúng phiếu/không nhận hàng/chặn phát hành lần hai. Browser/ảnh đối chiếu ghi riêng khi thực hiện, chưa dùng source để tick nghiệm thu toàn ST-002.
 
 Chỉ frontend dữ liệu phiên; refresh khôi phục fixture. Không API/backend/database, không backup SQL; không sửa WIP khác.
 
+
+
+Ngày08/12, KH yêu cầu tăng khoảng cách Dự kiến/Nhận–Chốt cước: số lượng padding phải24px, cước padding trái20px (khoảng cách nội dung44px), cột cước16% thay14%; mã/NCC nhường mỗi cột1%. Áp dụng cả header và body để giữ đường căn. Đã quan sát giao diện desktop và mở bộ lọc trạng thái; [ảnh CRM](../evidence/assets/ST-002-refresh-20261208/crm-list.jpg) chụp trước chỉnh khoảng cách. Chrome báo có thao tác người dùng, nên chưa xác nhận nhập lọc/phân trang hoặc chụp được ảnh nguồn đối chiếu. Không dùng ảnh cũ để nghiệm thu khoảng cách mới.

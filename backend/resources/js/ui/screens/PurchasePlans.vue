@@ -135,4 +135,3 @@ async function deletePlan() {
         </UiDialog>
     </main>
 </template>
-
