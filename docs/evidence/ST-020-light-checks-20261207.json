@@ -1,0 +1,580 @@
+{
+  "status": "PASS_SCOPED_LIGHT_IMPLEMENTATION_WHOLE_FRAME_AND_FULL_UNKNOWN_RELOAD_OPEN",
+  "milestone": "ST-020 light / ProductManagement",
+  "recorded_at": "2026-12-07T13:34:34.382931+00:00",
+  "base_commit": "95cd9a08fc33e46bc466aa667ceeadbf6244dd1d",
+  "source": {
+    "project": "12100456644064816762",
+    "light": "node_15876595415482115278",
+    "dark_reference_only": "node_14491085025783453972",
+    "html_bytes": 873519,
+    "html_sha256": "e06837288357d7fa00bccc47246cde9ce03ca7422042befc186d7ff951b9b900",
+    "source_json_sha256": "63b943dc23edf181255fa3b32526d46506c8489f21473bb74dc65d4e6fcc0bd4",
+    "viewport": [
+      1440,
+      1024
+    ],
+    "region_count": 54,
+    "source_fonts_loaded": true,
+    "source_screenshot_visually_inspected": true
+  },
+  "backend": {
+    "status": "PASS",
+    "unique_cases": 20,
+    "unique_assertions": 573,
+    "duration_ms": 283486,
+    "first_native_attempt_passed": true,
+    "initial_static_attempt_passed": false,
+    "initial_static_failure": "Two PHPStan typed-property redundant checks; zero PHPUnit cases executed before root raw getAttribute mixed-local fix. Initial artifacts retained.",
+    "groups": {
+      "new": {
+        "cases": 15,
+        "assertions": 510
+      },
+      "native_baselines": {
+        "cases": 5,
+        "assertions": 63
+      }
+    },
+    "App_autoload_classes_before_database": 14,
+    "actual_databases": {
+      "mysql": "marketcrm_test",
+      "mysql_report": "marketcrm_test"
+    },
+    "pint_files": 11,
+    "phpstan_app_files": 9,
+    "phpstan_level": 7,
+    "source_hashes_unchanged_during_run": true,
+    "junit_sha256": "e94a06a5fa48c05c811d4d09f2743fff12f504bee46b9011cf132742f8162299",
+    "stdout_sha256": "2fa0c1217060c0a9dd036bd683e62a02c2409f2e14066840370ba33b60a7e17e",
+    "native_baseline_git_lf_sha256": {
+      "backend/tests/Feature/Core/Catalog/CatalogActionTest.php": "f6de9b97345ed4cdf521965fcfd621e2417a4d3e4ae91527e54b8d60bf0ac405",
+      "backend/tests/Feature/Core/Catalog/CatalogImageTest.php": "8327b407de3b6b76890933c2425a1b1dd56fcf9c5c1142cc51bacdec0e680e38",
+      "backend/tests/Feature/Core/Office/OfficeSpaApiTest.php": "fde73cee973ea1c71472b52a4691c17f4491383592dc66cbd751819585873c4d"
+    },
+    "lease_final_status": "RELEASED",
+    "lease_final_sha256": "354e22d28998553a9c65cd6f5f170ed1fe7fd04b63b9a33d49ef400b37169611",
+    "lease_note": "Initial result captured ACTIVE; separate final artifact proves RELEASED.",
+    "CSS_only_continuity_sha256": "6c64006fa945c72185069f0eb19ae6db7de3ebf673116ca215f4aeb8efdaa838",
+    "business_tests_rerun_for_CSS": false
+  },
+  "frontend": {
+    "helper_groups": 11,
+    "helper_assertions": 73,
+    "actual_SFC_groups": 15,
+    "actual_SFC_assertions": 215,
+    "strict_TS_SFC_CSS": "two helpers, three SFC script/template, scoped CSS and scoped vue-tsc PASS",
+    "recorded_build_status": "PASS",
+    "stages": [
+      {
+        "stage": "typecheck",
+        "exit_code": 0,
+        "duration_ms": 8138
+      },
+      {
+        "stage": "build",
+        "exit_code": 0,
+        "duration_ms": 2371
+      }
+    ],
+    "node": "v26.13.1",
+    "recorded_assets": {
+      "js": "assets/ProductManagement-D97S7DAU.js",
+      "css": [
+        "assets/ProductManagement-wCjZDQpb.css",
+        "assets/stitch-profile-fonts-P73A7LH4.css"
+      ]
+    },
+    "recorded_asset_manifest_sha256": "7a4108c3a4df506827e7b10410a938b2b9bcaa748b69be650b8c8da6e268847f",
+    "verified_assets": 166,
+    "all_six_frontend_files_match_built_scope": true,
+    "later_change": "Initial build8003/2017ms retained. Explicit final post-nowrap full vue-tsc/Vite report verifies the exact current17 scope after CSS-only native table sizing: category col24%, status col144px and inactive inline-flex/nowrap badge. PHP9/TS/Page behavior unchanged; no native business rerun for CSS.",
+    "initial_build_stages": [
+      {
+        "stage": "typecheck",
+        "exit_code": 0,
+        "duration_ms": 8003
+      },
+      {
+        "stage": "build",
+        "exit_code": 0,
+        "duration_ms": 2017
+      }
+    ]
+  },
+  "geometry": {
+    "status": "PASS_SCOPED_LAYOUT_SEARCHABLE_FILTER_RESIDUAL_RETAINED",
+    "source_regions": 54,
+    "observed_regions": 54,
+    "matching_regions": 53,
+    "tolerance_CSS_px": 0.001,
+    "differences": {
+      "filter": [
+        0.5,
+        0,
+        -0.5,
+        0
+      ]
+    },
+    "maximum_delta_CSS_px": 0.5,
+    "fonts_loaded": true,
+    "screenshot_visually_inspected": true,
+    "whole_frame_pixel_diff_done": false,
+    "source_equivalent_GET_only": true,
+    "secondary1280": {
+      "document": [
+        1280,
+        1280
+      ],
+      "main": [
+        240,
+        72,
+        1040,
+        952
+      ],
+      "form": [
+        768,
+        233.333344,
+        488,
+        421.333344
+      ],
+      "image_panel": [
+        784.666687,
+        492,
+        454.666687,
+        89.333336
+      ],
+      "image": [
+        797.333374,
+        504.666687,
+        64,
+        64
+      ],
+      "image_actions": [
+        1017.46875,
+        518.666687,
+        209.197922,
+        36
+      ]
+    },
+    "app_observed_sha256": "69e6481674bd16228b756728984acfa4eb6c9239bc96de7e3e1a3c6a565c65e0",
+    "measurement_revision": "All54 application boxes actually remeasured AFTER final nowrap CSS, all equal initial actual boxes;53 match approved source within0.001px, searchablefilter0.5px residual retained.",
+    "initial_observation_placeholder_64px_no_image_FK": true,
+    "final_source_comparison": {
+      "viewport": [
+        1440,
+        1024
+      ],
+      "regions": 54,
+      "delta_from_initial_54_actual_UI_observation": {},
+      "matching_approved_source_within_0_001": 53,
+      "residual": {
+        "filter": [
+          0.5,
+          0,
+          -0.5,
+          0
+        ]
+      },
+      "source_equivalent_GET_only": true,
+      "photo": "Approved JPEG via authorized native QA fixture Office URL; no real metadata changed."
+    },
+    "final_photo": "Approved JPEG via authorized native QA fixture Office URL in GET-only source-equivalent data; no business Product metadata changed by layout measurement.",
+    "final_observations_sha256": "98caa6c13fa6ced54098e86569b7b65ac237da4225ee611c45eeec67d478cccb"
+  },
+  "desktop_longdata": {
+    "status": "PASS_SCOPED_GET_PRESENTATION_ONLY",
+    "desktop_full_width": true,
+    "CRM_mobile_in_scope": false,
+    "viewports": [
+      {
+        "viewport": 1366,
+        "document": [
+          1366,
+          1366
+        ],
+        "form": 531,
+        "table_client_scroll": [
+          498,
+          498
+        ],
+        "columns": [
+          218.21875,
+          112.28125,
+          39.84375,
+          127.32292175292967
+        ],
+        "code_width": 242.83334350585935,
+        "name_width": 242.83334350585935,
+        "category_width": 242.83334350585935,
+        "unit_width": 242.83334350585935,
+        "status_width": 497.6666870117187
+      },
+      {
+        "viewport": 1920,
+        "document": [
+          1920,
+          1920
+        ],
+        "form": 808,
+        "table_client_scroll": [
+          775,
+          775
+        ],
+        "columns": [
+          380.75,
+          185.9166717529297,
+          64,
+          144
+        ],
+        "code_width": 309.8645935058594,
+        "name_width": 452.8020935058594,
+        "category_width": 602.6666870117188,
+        "unit_width": 160,
+        "status_width": 260
+      },
+      {
+        "viewport": 2560,
+        "document": [
+          2560,
+          2560
+        ],
+        "form": 1128,
+        "table_client_scroll": [
+          1095,
+          1095
+        ],
+        "columns": [
+          623.9479370117188,
+          262.71875,
+          64,
+          144
+        ],
+        "code_width": 320,
+        "name_width": 762.6666870117188,
+        "category_width": 922.6666870117188,
+        "unit_width": 160,
+        "status_width": 260
+      }
+    ],
+    "field_lengths": {
+      "code": 40,
+      "name": 200,
+      "category": 100
+    },
+    "all_inputs_height": 40,
+    "all_inputs_contained": true,
+    "buttons_within_form": true,
+    "no_document_horizontal_overflow": true,
+    "no_table_horizontal_overflow": true,
+    "wide_code_cap": 320,
+    "wide_unit_cap": 160,
+    "wide_status_cap": 260,
+    "reduced_motion": {
+      "selectors": [
+        ".pm-main",
+        ".pm-card",
+        ".pm-primary",
+        ".pm-header-search"
+      ],
+      "observed_animation": "none",
+      "observed_transition": "0s",
+      "override_reset": true
+    },
+    "table_columns_after_sizing_fix": {
+      "category": "24% supported tablecol percentage",
+      "unit_px": 64,
+      "status_px": 144,
+      "product": "remaining priority width",
+      "category_220px_cap_claimed": false
+    },
+    "inactive_badge": {
+      "viewports": [
+        1280,
+        1366,
+        1920,
+        2560
+      ],
+      "natural_label_width": 111.30208587646484,
+      "height": 22,
+      "white_space": "nowrap",
+      "native_columns": [
+        {
+          "viewport": 1280,
+          "columns": [
+            190.89584350585935,
+            90.54167175292967,
+            45.91666793823242,
+            127.3125
+          ]
+        },
+        {
+          "viewport": 1366,
+          "columns": [
+            222.9479217529297,
+            99.83333587646484,
+            47.5625,
+            127.32292175292967
+          ]
+        },
+        {
+          "viewport": 1920,
+          "columns": [
+            380.75,
+            185.9166717529297,
+            64,
+            144
+          ]
+        },
+        {
+          "viewport": 2560,
+          "columns": [
+            623.9479370117188,
+            262.71875,
+            64,
+            144
+          ]
+        }
+      ]
+    }
+  },
+  "browser_native": {
+    "status": "PASS_RECORDED_FOUR_NATIVE_COMMITS_FULL_DOCUMENT_UNKNOWN_RELOAD_OPEN",
+    "completed_native_commands": 4,
+    "product_saves": 3,
+    "image_uploads": 1,
+    "workflow": [
+      "create Product v1: HTTP200 lost, GET exact original Product ACK8",
+      "file chooser625524-byte JPEG: server-MIME/SHA readonly prepare, upload HTTP200 lost, GET distinct image ACK8; Product stillv1/imageNULL",
+      "explicit link: pre-backend Request abort, GET404, manual matchingprepare/samekey/byte-identical JSON retry, Productv2/Office imageURL/natural1024",
+      "Remove stagesNULL while nativeGET stillv2/linked; explicit save Productv3/INACTIVE/categoryNULL/imageNULL"
+    ],
+    "version_conflict": "GETversion2 override/current3 caused native409; six frozen draft fields retained, fieldset/Save blocked, Huy read freshv3. No fifth commit.",
+    "upload_ack_has_no_status_version_posted_at": true,
+    "unknown_document_reload": {
+      "status": "OPEN",
+      "attempted": true,
+      "new_Document_requests_observed": 0,
+      "beforeunload_auto_dismiss": true,
+      "actual_SFC_is_not_substitute": true
+    },
+    "required_toast": {
+      "single_Vietnamese": true,
+      "focus": "pm-code",
+      "later_absent": true,
+      "exact_5000ms_measured": false
+    },
+    "cancel_focus": "pm-form-title",
+    "additional_readonly_observations_sha256": "98caa6c13fa6ced54098e86569b7b65ac237da4225ee611c45eeec67d478cccb",
+    "no_global_zero_writer_claim_from_network_history": true,
+    "observed_native_writer_attempts": 6,
+    "observed_noncommits": {
+      "pre_backend_Request_abort": 1,
+      "native_VERSION_CONFLICT_409": 1
+    }
+  },
+  "database_comparison": {
+    "status": "PASS",
+    "protected_tables": 75,
+    "completed_ui_writes": 4,
+    "appended_counts": {
+      "attachments": 1,
+      "audit_logs": 8,
+      "products": 1,
+      "request_results": 4
+    },
+    "appended_private_files": 1,
+    "all_other_old_protected_projections_unchanged": true,
+    "all_old_private_files_unchanged": true,
+    "uploaded_file_retained_after_product_remove": true,
+    "users_auth_only_fields_excluded": [
+      "remember_token",
+      "updated_at"
+    ],
+    "users_remember_tokens_unchanged": true,
+    "auth_rows_fully_fingerprinted": false,
+    "source_database_accessed": false,
+    "source_database_changed": false,
+    "test_database_accessed": false,
+    "after_helper_business_mutations": false,
+    "proof_sha256": "37ac554543045e3b0d5a9638b4c44055a6df1a15701c2d960240b99d94a26d2c",
+    "before_sha256": "3e8f189fa5746bb22e180c839fb2fb06f2f4bee516af74fe9195002ff9920371",
+    "after_sha256": "7609ea798ee83f9dba8aa3f6c423050a2113d623226b699c93232f35ecf41262",
+    "ui_intents_sha256": "250d7c0b38f245435bc52089c0d98dee8229a572fe229ffff18927bdc9f9c421"
+  },
+  "source_sha256_raw": {
+    "backend/app/Support/Crm/ProductManagementAccess.php": "c19dde9731b8e2df3dbd2cf306102cdf8ad518c72759b05273fa64e313eb9e29",
+    "backend/app/Support/Crm/ProductManagementFilters.php": "e9e000012841b49cc198e208f78bddb593aea4dc7e20715926d4d3e633aa8d4e",
+    "backend/app/Support/Crm/ProductManagementReadModel.php": "27f03f330644ea3789ede871e95be8e969b388c8363c9aa5c0a3fd9dfd7cedd4",
+    "backend/app/Support/Crm/ProductManagementUrls.php": "f3c585b5d1a42056f9511905a4df9192bc4aff8f3f5faa01aa3729acd4070802",
+    "backend/app/Http/Controllers/Web/ProductManagementController.php": "d57d3c80bc2098262d37ea28468b187b915e8de1fcef8fc1aaf377c9a1f0b589",
+    "backend/app/Support/Crm/ProductManagementSaveIntent.php": "689368903f97c5de53fac5ea7b86dc656f260ef6245271cce852c69a25b36399",
+    "backend/app/Support/Crm/ProductManagementSaveResultLookup.php": "cc8b8cc3e88251089e6fe3b8169e48a66f1b5e20cca485c510ea7c8fb8d03d22",
+    "backend/tests/Feature/Core/Web/ProductManagementPageTest.php": "7c872b62a0c2e53e498c8586d59bc4d12f263acf1b49a44b0a69bdb6689c9d7b",
+    "backend/resources/js/Pages/Crm/ProductManagement.vue": "59f88479aa9fb3808f7d3c440f3c50783df01fc7c29dc8fbd22dcb9c1f1f404f",
+    "backend/resources/js/Layouts/ProductManagementLayout.vue": "57d12769381aa68accd0dee5b807e8e8a0c8af12ac397ec4b90ca0c5eeeb7ddc",
+    "backend/resources/js/crm/product-management.ts": "12e29072f9b9c02a57c5ff0fd8adc80b9c02c9c2f13f4447cf8721d63600f772",
+    "backend/resources/js/crm/product-management-intent.ts": "374c8415cb48e032e6cd199829ef5ef6acffa5a49bd811e6cd37d905e44c7e44",
+    "backend/resources/css/stitch-product-management.css": "0826214051b51e636128791f17baa56b71ab0a6857af63610aea0c7c5ce852f9",
+    "backend/resources/js/Pages/Crm/ProductCatalog.vue": "7f8039d6ad45d6dbc26b22777bd6ae795b3d667a1156a68e3e548bd895a168d6",
+    "backend/tests/Feature/Core/Web/ProductImageUploadPageTest.php": "dd422b66452507847342932458f19445c02edfe3a74d18cdcb76e70b8c7ff255",
+    "backend/app/Support/Crm/ProductImageUploadIntent.php": "e8f2f3669c894e0d65e2d92b90fba9bc82b4cde63d88dd30eaf58527820c59a1",
+    "backend/app/Support/Crm/ProductImageUploadResultLookup.php": "d8805b8eeb7c3d4a33b271f979ed793d454025f62d5c10768a3c96c47e76866b"
+  },
+  "source_sha256_git_lf": {
+    "backend/app/Support/Crm/ProductManagementAccess.php": "c19dde9731b8e2df3dbd2cf306102cdf8ad518c72759b05273fa64e313eb9e29",
+    "backend/app/Support/Crm/ProductManagementFilters.php": "e9e000012841b49cc198e208f78bddb593aea4dc7e20715926d4d3e633aa8d4e",
+    "backend/app/Support/Crm/ProductManagementReadModel.php": "27f03f330644ea3789ede871e95be8e969b388c8363c9aa5c0a3fd9dfd7cedd4",
+    "backend/app/Support/Crm/ProductManagementUrls.php": "f3c585b5d1a42056f9511905a4df9192bc4aff8f3f5faa01aa3729acd4070802",
+    "backend/app/Http/Controllers/Web/ProductManagementController.php": "d57d3c80bc2098262d37ea28468b187b915e8de1fcef8fc1aaf377c9a1f0b589",
+    "backend/app/Support/Crm/ProductManagementSaveIntent.php": "689368903f97c5de53fac5ea7b86dc656f260ef6245271cce852c69a25b36399",
+    "backend/app/Support/Crm/ProductManagementSaveResultLookup.php": "cc8b8cc3e88251089e6fe3b8169e48a66f1b5e20cca485c510ea7c8fb8d03d22",
+    "backend/tests/Feature/Core/Web/ProductManagementPageTest.php": "7c872b62a0c2e53e498c8586d59bc4d12f263acf1b49a44b0a69bdb6689c9d7b",
+    "backend/resources/js/Pages/Crm/ProductManagement.vue": "59f88479aa9fb3808f7d3c440f3c50783df01fc7c29dc8fbd22dcb9c1f1f404f",
+    "backend/resources/js/Layouts/ProductManagementLayout.vue": "57d12769381aa68accd0dee5b807e8e8a0c8af12ac397ec4b90ca0c5eeeb7ddc",
+    "backend/resources/js/crm/product-management.ts": "12e29072f9b9c02a57c5ff0fd8adc80b9c02c9c2f13f4447cf8721d63600f772",
+    "backend/resources/js/crm/product-management-intent.ts": "374c8415cb48e032e6cd199829ef5ef6acffa5a49bd811e6cd37d905e44c7e44",
+    "backend/resources/css/stitch-product-management.css": "0826214051b51e636128791f17baa56b71ab0a6857af63610aea0c7c5ce852f9",
+    "backend/resources/js/Pages/Crm/ProductCatalog.vue": "7f8039d6ad45d6dbc26b22777bd6ae795b3d667a1156a68e3e548bd895a168d6",
+    "backend/tests/Feature/Core/Web/ProductImageUploadPageTest.php": "dd422b66452507847342932458f19445c02edfe3a74d18cdcb76e70b8c7ff255",
+    "backend/app/Support/Crm/ProductImageUploadIntent.php": "e8f2f3669c894e0d65e2d92b90fba9bc82b4cde63d88dd30eaf58527820c59a1",
+    "backend/app/Support/Crm/ProductImageUploadResultLookup.php": "d8805b8eeb7c3d4a33b271f979ed793d454025f62d5c10768a3c96c47e76866b"
+  },
+  "scope_sha256": "31fb591058950c49688e804a07d9569d184624df808f3a778ad53d70312a15a2",
+  "clean_route_sha256": "4875bd8541cd6861a18382192406f0f2cc9794794daad1177266bbe1208137f6",
+  "scoped_route_lines": 9,
+  "private_artifact_sha256": {
+    ".runtime/st020-scope-freeze.json": "31fb591058950c49688e804a07d9569d184624df808f3a778ad53d70312a15a2",
+    ".runtime/st020-backend-validation-gen2-summary.json": "1fcb654c3fdfaa280e185d3f1820e34f77073ec2293ea0eb658000d71480047d",
+    ".runtime/st020-static-validation-initial.json": "376f8ba8ee79335008c04ed86019a935d1fdb3e640b8027d9e356d4d26be098c",
+    ".runtime/st020-static-validation-gen2.json": "9c4cb5f1362b03e26dc9ce1309d90f8577ba0ef980610c74180b744b29742658",
+    ".runtime/st020-test-lease-final-gen2.json": "354e22d28998553a9c65cd6f5f170ed1fe7fd04b63b9a33d49ef400b37169611",
+    ".runtime/st020-frontend-freeze.json": "80713fdc0ef38c12f90955af64d6cb67ad2f8230fdd2dc35c3125e3803c96444",
+    ".runtime/st020-helper-check.json": "80f698e1dfb28561e2040f07c8359cf00308fea9824176ddfba947893c0fa755",
+    ".runtime/st020-state-check.json": "5f746c8482651531135ae0fdfee1d899e909a2d5c71f51e16c75d0310ca60912",
+    ".runtime/st020-frontend-initial-report.json": "ee7ac3d9bd9cc2ccd39f6fdd207063bf0e598c7cdf7907b81fce81a3fa3a5b0b",
+    ".runtime/st020-frontend-final-nowrap-report.json": "27c4f74c6a3b7865bfcbd1cacdbde22b26b5a90982750a19a5a906f18c0a0fc7",
+    ".runtime/st020-native-table-css-fix.json": "302f6002feb3dc034de36f3e48b3975683169995fd610762a98aa8c5d70910ae",
+    ".runtime/st020-inactive-nowrap-fix.json": "df1ac3fdd9e96cc108375199dfa1ce6688d2425631533a30aa1d9b27c1090bdb",
+    ".runtime/st020-css-only-backend-continuity.json": "6c64006fa945c72185069f0eb19ae6db7de3ebf673116ca215f4aeb8efdaa838",
+    ".runtime/st020-app-observed.json": "69e6481674bd16228b756728984acfa4eb6c9239bc96de7e3e1a3c6a565c65e0",
+    ".runtime/st020-browser-ui-observations.json": "98caa6c13fa6ced54098e86569b7b65ac237da4225ee611c45eeec67d478cccb",
+    ".runtime/st020-browser-final-proof.json": "37ac554543045e3b0d5a9638b4c44055a6df1a15701c2d960240b99d94a26d2c",
+    ".runtime/st020-browser-ui-intents.json": "250d7c0b38f245435bc52089c0d98dee8229a572fe229ffff18927bdc9f9c421"
+  },
+  "acceptance": {
+    "UI-STITCH21A": true,
+    "UI-STITCH21B": false,
+    "master_ST020": false,
+    "master_pairs_completed": 0,
+    "master_pairs_total": 89,
+    "scope": "Light desktop implementation only; source filter0.5px residual/fullframe/dark/unknown full-document reload/20k production gates open",
+    "broader_B_RW_UI_CRM_Flutter_mobile_gates_changed": false
+  },
+  "remaining_gates": [
+    "Dark node_14491085025783453972 and whole-pair acceptance",
+    "Whole-frame pixel diff and searchable filter X+0.5/width-0.5px residual",
+    "UNKNOWN full-document reload: attempted reload produced0new Document requests after beforeunload dismissal; actual-SFC mocks do not replace it",
+    "Production-volume certification for20,000-source bounds",
+    "No claim of browser DB permission revocation or exact5-second toast timing"
+  ],
+  "source_database_accessed": false,
+  "source_database_changed": false,
+  "SQL_backup_created": false,
+  "unrelated_WIP_preserved": 35,
+  "Warehouse_route_WIP_lines_preserved": 3,
+  "OfficeSpa_WIP_lines_preserved": 38,
+  "scoped_light_implementation_pass": true,
+  "whole_pair_accepted": false,
+  "scope_freeze_sha256": "31fb591058950c49688e804a07d9569d184624df808f3a778ad53d70312a15a2",
+  "browser_readonly": {
+    "status": "PASS_FINAL_NATIVE_UI_AND_DESKTOP_QA",
+    "category_lookup": {
+      "native_lookup": true,
+      "ArrowDown_Enter_select": true,
+      "selected_record_independent_of_filtered_list": true,
+      "Escape_closes_and_restores_button_focus": true
+    },
+    "keyboard_and_context": {
+      "CtrlK_opens_permission_filtered_functions": true,
+      "Escape_restores_header_search_focus": true,
+      "dirty_breadcrumb_navigation_prevented": true,
+      "dirty_name_and_URL_preserved": true,
+      "dirty_search_disabled": true,
+      "Cancel_restores_clean_native_record": true,
+      "collapsed_main_x_width": [
+        0,
+        1280
+      ],
+      "collapsed_document_client_scroll": [
+        1280,
+        1280
+      ]
+    },
+    "synthetic_failure_states": [
+      {
+        "HTTP": 403,
+        "forms": 0,
+        "rows": 0,
+        "images": 0,
+        "create_CTA": 0,
+        "focus": "Thu lai retry button",
+        "fresh_native_GET_restores_enabled_editor": true,
+        "native_permission_revocation": false
+      },
+      {
+        "HTTP": 500,
+        "forms": 0,
+        "rows": 0,
+        "images": 0,
+        "create_CTA": 0,
+        "focus": "Thu lai retry button",
+        "fresh_native_GET_restores_enabled_editor": true,
+        "native_permission_revocation": false
+      }
+    ],
+    "failure_scope": "GET-only/synthetic403/500 observations, not a real DB permission revocation; backend tests cover current ACL.",
+    "ST005_CTA": {
+      "all_three_actual_passed": true,
+      "Add": "create blank form",
+      "Details": "manage browse with no implicit first editor",
+      "Edit": "exact requested UUID with current Office photo",
+      "data_ready_barrier": "First Details click during loading correctly ignored; actual CTA passed after data ready."
+    },
+    "required_toast": {
+      "one_visible_Vietnamese_toast": true,
+      "focus": "pm-code",
+      "later_toast_absent": true,
+      "exact_5000ms_measured": false
+    },
+    "unknown_document_reload": {
+      "attempted": true,
+      "new_Document_requests": 0,
+      "beforeunload_automatically_dismissed": true,
+      "original_pending_card_retained": true,
+      "full_document_reload_proven": false,
+      "actual_SFC_mock_restore_is_not_a_substitute": true
+    },
+    "handoff": {
+      "pending_product_journals": 0,
+      "Fetch_patterns_cleared": true,
+      "media_override_reset": true,
+      "temporary_viewport_metrics_cleared": true,
+      "native_data_restored": true,
+      "viewport_after_reset": [
+        1280,
+        720
+      ],
+      "document_after_reset": [
+        1280,
+        1280
+      ],
+      "image_decoded": true,
+      "natural_image_size": [
+        1024,
+        1024
+      ],
+      "final_full_1920_CSS_screenshot": "Captured after decode; visually inspected and emitted inline, no local JPEG file claimed."
+    }
+  }
+}

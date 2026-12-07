@@ -1,0 +1,39 @@
+export const productRecord=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v);
+export const productKeys=(v:Record<string,unknown>,keys:readonly string[])=>Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
+export const productUuid=(v:unknown):v is string=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
+export const productVersion=(v:unknown):v is number=>Number.isInteger(v)&&Number(v)>=1&&Number(v)<=4294967295;
+export const productHash=(v:unknown):v is string=>typeof v==='string'&&/^[0-9a-f]{64}$/.test(v);
+export const productInstant=(v:unknown):v is string=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{6}Z$/.test(v)&&!Number.isNaN(Date.parse(v))&&new Date(Date.parse(v)).toISOString()===v.slice(0,23)+'Z';
+const text=(v:unknown,n:number):v is string=>typeof v==='string'&&[...v].length<=n;
+const optional=(v:unknown,n:number)=>v===null||text(v,n);
+export type ProductFields={code:string;name:string;category:string|null;image_attachment_id:string|null;unit:'kg';is_active:boolean};
+export type ProductEntry=ProductFields&{id:string;version:number;created_at:string|null;updated_at:string|null;image_url:string|null};
+export type ProductMode='create'|'update';
+export type ProductBody=ProductFields&{version?:number};
+export type ProductDraft={code:string;name:string;category:string;image_attachment_id:string|null;unit:'kg';is_active:boolean};
+export type ProductFilters={search:string;category:string|null;page:number;product_id:string|null};
+export type ProductPagination={page:number;last_page:number;total:number;per_page:number};
+export type ProductData={as_of:string;filters:ProductFilters;capabilities:{manage:boolean};scope:{manage:boolean;site_ids:string[];catalog_site_ids:string[];label:string};products:ProductEntry[];selected_product:ProductEntry|null;pagination:ProductPagination};
+export type ProductCategories={as_of:string;search:string;rows:{value:string;label:string}[];pagination:ProductPagination};
+export const productFieldNames=['code','name','category','image_attachment_id','unit','is_active'] as const;
+export function productFields(v:ProductFields):ProductFields{return{code:v.code,name:v.name,category:v.category,image_attachment_id:v.image_attachment_id,unit:v.unit,is_active:v.is_active};}
+export function validProductFields(v:unknown):v is ProductFields{return productRecord(v)&&typeof v.code==='string'&&/^[A-Z0-9][A-Z0-9_-]{0,39}$/.test(v.code)&&text(v.name,200)&&!!v.name&&v.name.trim()===v.name&&optional(v.category,100)&&(v.image_attachment_id===null||productUuid(v.image_attachment_id))&&v.unit==='kg'&&typeof v.is_active==='boolean';}
+export function validProductEntry(v:unknown):v is ProductEntry{return productRecord(v)&&productKeys(v,[...productFieldNames,'id','version','created_at','updated_at','image_url'])&&productUuid(v.id)&&productVersion(v.version)&&(v.created_at===null||productInstant(v.created_at))&&(v.updated_at===null||productInstant(v.updated_at))&&optional(v.image_url,8192)&&(v.image_attachment_id!==null||v.image_url===null)&&validProductFields(v);}
+export function validProductBody(v:unknown,mode:ProductMode):v is ProductBody{return productRecord(v)&&productKeys(v,[...productFieldNames,...(mode==='update'?['version']:[])])&&(mode==='create'||productVersion(v.version))&&validProductFields(v)&&(v.category===null||!!v.category&&v.category.trim()===v.category);}
+export function sameProductFields(a:ProductFields,b:ProductFields){return productFieldNames.every(k=>a[k]===b[k]);}
+export function sameProductBody(a:ProductBody,b:ProductBody){return sameProductFields(a,b)&&a.version===b.version&&Object.hasOwn(a,'version')===Object.hasOwn(b,'version');}
+export function productDraft(v:ProductFields|null=null):ProductDraft{return{code:v?.code??'',name:v?.name??'',category:v?.category??'',image_attachment_id:v?.image_attachment_id??null,unit:'kg',is_active:v?.is_active??true};}
+export function validProductDraft(v:unknown):v is ProductDraft{return productRecord(v)&&productKeys(v,productFieldNames)&&text(v.code,10000)&&text(v.name,10000)&&text(v.category,10000)&&(v.image_attachment_id===null||productUuid(v.image_attachment_id))&&v.unit==='kg'&&typeof v.is_active==='boolean';}
+export function productDraftBody(v:ProductDraft,version?:number):ProductBody{return{code:v.code.trim().toUpperCase(),name:v.name.trim(),category:v.category.trim()||null,image_attachment_id:v.image_attachment_id,unit:'kg',is_active:v.is_active,...(version===undefined?{}:{version})};}
+export function productDraftErrors(v:ProductDraft):Record<string,string>{const e:Record<string,string>={},b=productDraftBody(v);if(!b.code)e.code='Nhập mã sản phẩm.';else if(!/^[A-Za-z0-9][A-Za-z0-9_-]{0,39}$/.test(v.code.trim()))e.code='Mã tối đa 40 ký tự, bắt đầu bằng chữ hoặc số; chỉ gồm chữ, số, gạch ngang và gạch dưới.';if(!b.name)e.name='Nhập tên sản phẩm.';else if([...b.name].length>200)e.name='Tên sản phẩm không vượt quá 200 ký tự.';if(b.category!==null&&[...b.category].length>100)e.category='Nhóm hàng không vượt quá 100 ký tự.';return e;}
+const ids=(v:unknown):v is string[]=>Array.isArray(v)&&v.every(productUuid)&&new Set(v).size===v.length;
+export function validProductFilters(v:unknown):v is ProductFilters{return productRecord(v)&&text(v.search,100)&&(v.category===null||text(v.category,100))&&Number.isSafeInteger(v.page)&&Number(v.page)>=1&&(v.product_id===null||productUuid(v.product_id));}
+function pagination(v:unknown,per:number):v is ProductPagination{return productRecord(v)&&v.per_page===per&&Number.isSafeInteger(v.page)&&Number(v.page)>=1&&Number.isSafeInteger(v.total)&&Number(v.total)>=0&&v.last_page===Math.max(1,Math.ceil(Number(v.total)/per))&&Number(v.page)<=Number(v.last_page);}
+export function validProductData(v:unknown):v is ProductData{
+ if(!productRecord(v)||!productInstant(v.as_of)||!validProductFilters(v.filters)||!productRecord(v.capabilities)||typeof v.capabilities.manage!=='boolean'||!productRecord(v.scope)||!ids(v.scope.site_ids)||!ids(v.scope.catalog_site_ids)||!text(v.scope.label,1000)||!Array.isArray(v.products)||!v.products.every(validProductEntry)||!pagination(v.pagination,2))return false;
+ const siteIds=v.scope.site_ids,catalogIds=v.scope.catalog_site_ids;
+ return (v.scope.manage===undefined||v.scope.manage===v.capabilities.manage)&&catalogIds.every(id=>siteIds.includes(id))&&v.filters.page===v.pagination.page&&v.products.length<=2&&v.products.length<=v.pagination.total&&new Set(v.products.map(p=>p.id)).size===v.products.length&&(v.filters.product_id===null?v.selected_product===null:validProductEntry(v.selected_product)&&v.selected_product.id===v.filters.product_id);
+}
+export function validProductCategories(v:unknown):v is ProductCategories{return productRecord(v)&&productInstant(v.as_of)&&text(v.search,100)&&Array.isArray(v.rows)&&v.rows.length<=20&&v.rows.every(r=>productRecord(r)&&text(r.value,100)&&!!r.value&&r.value.trim()===r.value&&text(r.label,100))&&new Set(v.rows.map(r=>r.value)).size===v.rows.length&&pagination(v.pagination,20)&&v.rows.length<=v.pagination.total;}
+export function productImageUrl(value:unknown,id:string|null,origin:string):string{if(!id||typeof value!=='string')return'';try{const url=new URL(value,origin),base=new URL(origin);return url.origin===base.origin&&url.pathname.endsWith('/api/office/v1/attachments/'+id)&&!url.username&&!url.password?url.href:'';}catch{return'';}}
+export function productFieldErrors(body:Record<string,unknown>):Record<string,string>{const d=productRecord(body.details)?body.details:{},raw=productRecord(d.errors)?d.errors:productRecord(body.errors)?body.errors:{},out:Record<string,string>={};for(const[k,v]of Object.entries(raw)){const key=k.replace(/^body\./,'');if([...productFieldNames,'image'].includes(key as typeof productFieldNames[number])&&!out[key])out[key]=Array.isArray(v)?String(v[0]??''):String(v);}return out;}

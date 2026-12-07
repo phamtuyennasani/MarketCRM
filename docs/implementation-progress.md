@@ -1,5 +1,17 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## UI-STITCH21A — ST-020 ADM06 Chi tiết & Form Sản phẩm Sáng — 07/12/2026
+
+Chốt scopedLight desktop implementation theo [source54](evidence/ST-020-source-20261207.json), shell240/72/Inter/list4cột-page2/categorylookup20 và form6field/kgreadonly/ảnh64/Lưu-Hủy. Globalcatalogmanage hoặc assignedcatalogview/snapshot/finalexactACL, không auto-first. ST005 Add/Details/Edit nối create/manage/UUID; không thêm giá/tồn/NCC/notes/description/KPI/CSV vào form.
+
+ProductSave và imageUpload là hai command/key/ACK8 riêng; image không status/version/time, serverMIME/bytes chuẩn/readonlyprepare2MiB. Upload chỉ stageFK, explicitSave mới link, RemoveNULLkhôngDelete. NativeUI4commit: createv1lost200→GEToriginalACK8; JPEG625524Buploadlost200→GETImageACK8/Productv1NULL; linkabort→GET404→matchingprepare/cùngkey+byteJSON/v2/ảnh1024; RemoveUIstageNULLrồiSavev3INACTIVE/categoryNULL/imageNULL. Native409 formv2/current3 giữ6draft/khóaSave/Hủyfresh.75protectedprojection+privatefile chỉ thêm1Product1Attachment4claim8audit1file; oldother/privatefiles giữ nguyên, auth-only exclusions rõ. FullUNKNOWNdocumentreload vẫn mở: beforeunloadautodismiss/0Document, actualSFC không thay thế.
+
+Backend20/573/283486msfirstnative (15mới510+5native63),guard14App/bothactualtestDB/Pint11/Stan9app-level7 PASS; initialStan2prePHPUnit0 giữ nguyên và rootfixrawgetAttribute. LeaseRELEASED. Helper11/73+actualSFC15/215/strictTS-SFC-CSS/fullvue-tsc8138ms/Vite2371ms PASS; build cuối gồm CSS co giãn bảng,11PHP khớp lượt backend đã chạy; assets `ProductManagement-D97S7DAU.js`/`ProductManagement-wCjZDQpb.css`.
+
+Actualgeometry53/54trong0,001CSSpx; searchablecategoryfilter X+0,5/width−0,5px, không pixel100.1280form/imagekhớp;1440CDPscreenshot/fonts xem. LongGET1366/1920/2560code40/name200/category100 nooverflow/input40/caps320-160-260, GET-onlylayoutkhôngnativebusinessproof. Toastrequired/focuspm-code/rồivắng, chưa đoexact5s. [Bằng chứng](evidence/ST-020-light-20261207.md)/[checks](evidence/ST-020-light-checks-20261207.json).
+
+**21A[x] scopedLight;21B/masterST-020[ ],0/89cặp.** Tối, fullframe/pixel-diff/filterresidual, UNKNOWNreload vàproduction20.000 mở; không mobile/đóng B/RW/UI-CRM/Flutter. Tiếp **ST-021 Sáng — ADM07 Danh mục Lý do**.35WIP/3Warehouse routes/38OfficeSpa giữ ngoài phạm vi; sourceDBkhôngtruycập/khôngđổi/noSQLbackup.
+
 ## UI-STITCH20A — ST-019 ADM05 Hồ sơ & Form Khách hàng Sáng — 07/12/2026
 
 Chốt scoped Light desktop implementation theo [nguồn51vùng](evidence/ST-019-source-20261207.json): shell240/72, hai panel/7field, Inter/Source Code Pro đúng token, font nguyên byte/OFL. NativeglobalNULL metadata create/update không tự mở account/ledger; customers.manage hoặc assignedcustomers.view xem metadata, tài chính đòi customers.view+payments.view từng sạp. READY0/unknown/NO_PERMISSION/knownsubtotal không trộn; một snapshot/proof/finalACL, ledger20dòng. ST006 Add/profile và ST014 links đã nối code/tests tới đúng ST019 UUID+site, kể cả RETAIL; không claim click live riêng CTA ST006.
