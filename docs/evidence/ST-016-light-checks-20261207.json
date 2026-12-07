@@ -1,0 +1,801 @@
+{
+  "schema": 1,
+  "screen": "ST-016 · ADM02 Quản lý Nhân viên · edit account and assignment history",
+  "date": "2026-12-07",
+  "base_commit": "7eea850540e4758e3745a552851e0284767000cd",
+  "scope": "UI-STITCH17A: light interior desktop, global user selection, existing account native update and assignment history. Dark, create QA23, mobile and master acceptance excluded.",
+  "project": "12100456644064816762",
+  "light_node": "node_18111355230430897674",
+  "dark_node": "node_2187474737269589353",
+  "source_html_bytes": 35761,
+  "source_html_sha256": "29e0b7b8111b06ac068a6cde2f078acd4317f48a61b9b08a3835e1db683ef8bc",
+  "source_sha256_raw": {
+    "backend/app/Support/Crm/UserManagementAccess.php": "4895581c5a3fd2ce83f0dda537929b7d83dbf8a2b837119a7e48889a84a0f76c",
+    "backend/app/Support/Crm/UserManagementFilters.php": "fadb8f3a8343c0b75b7059ee6e8a44a2ad6dd92d59b27ff42976f2ced2fd5cd1",
+    "backend/app/Support/Crm/UserManagementReadModel.php": "ee9f876a5e0ccf7c02553378139a92fe1e9a02b6accae90948a595d102d34e1b",
+    "backend/app/Support/Crm/UserSaveIntent.php": "205442b7319906195c9c0bf80157503c08f33a30fd2710f49af13fd43334f98a",
+    "backend/app/Support/Crm/UserSaveResultLookup.php": "daf01e7fb1ee1e91fd560e68eb9621e1e018307efc93bda2fee22e0788c8a612",
+    "backend/app/Http/Controllers/Web/UserManagementController.php": "edf822185b5c8c590300742fa114ce7f8f664719cf37fd0d903cf5a9c7172017",
+    "backend/tests/Feature/Core/Web/UserManagementPageTest.php": "f7dd167d8ac5a8cf5f4b964fb2db811da3309a3f946024938bbe5d4f9ec5267a",
+    "backend/resources/js/Pages/Crm/Users.vue": "fa486e093de9d96efb0fdb67e92379cbf59eee038a2bb7b034e61fa6018af152",
+    "backend/resources/js/crm/user-management.ts": "b33e5f9353afc97ac216d667955cde2aabeb5ec9f8dd5f220226f2758bd45017",
+    "backend/resources/js/crm/user-save-intent.ts": "38de7c816c96f65f355aa89887a4f65743214fcd9a87036455a9cf6355926ee2",
+    "backend/resources/css/stitch-users.css": "8b94eca70effd7c267058ec018399b6ba5b8395d94d6d4843b1f7d351894bd46"
+  },
+  "source_sha256_git_lf": {
+    "backend/app/Support/Crm/UserManagementAccess.php": "4895581c5a3fd2ce83f0dda537929b7d83dbf8a2b837119a7e48889a84a0f76c",
+    "backend/app/Support/Crm/UserManagementFilters.php": "fadb8f3a8343c0b75b7059ee6e8a44a2ad6dd92d59b27ff42976f2ced2fd5cd1",
+    "backend/app/Support/Crm/UserManagementReadModel.php": "ee9f876a5e0ccf7c02553378139a92fe1e9a02b6accae90948a595d102d34e1b",
+    "backend/app/Support/Crm/UserSaveIntent.php": "205442b7319906195c9c0bf80157503c08f33a30fd2710f49af13fd43334f98a",
+    "backend/app/Support/Crm/UserSaveResultLookup.php": "daf01e7fb1ee1e91fd560e68eb9621e1e018307efc93bda2fee22e0788c8a612",
+    "backend/app/Http/Controllers/Web/UserManagementController.php": "edf822185b5c8c590300742fa114ce7f8f664719cf37fd0d903cf5a9c7172017",
+    "backend/tests/Feature/Core/Web/UserManagementPageTest.php": "f7dd167d8ac5a8cf5f4b964fb2db811da3309a3f946024938bbe5d4f9ec5267a",
+    "backend/resources/js/Pages/Crm/Users.vue": "090b26f7fa38c8cc22344a8848deb0ca72f8930f6302480e8736915c215c2414",
+    "backend/resources/js/crm/user-management.ts": "b33e5f9353afc97ac216d667955cde2aabeb5ec9f8dd5f220226f2758bd45017",
+    "backend/resources/js/crm/user-save-intent.ts": "38de7c816c96f65f355aa89887a4f65743214fcd9a87036455a9cf6355926ee2",
+    "backend/resources/css/stitch-users.css": "149ce08f12590a381c22fd263e6a30880efe7216f93f90b8fde2c23b1d278205"
+  },
+  "clean_route_sha256": "f4de9e7176f8087ad0e35927c31d35a0f932a880798efc9f27d996a4bf238ba5",
+  "scoped_route_lines": 10,
+  "backend": {
+    "status": "PASS",
+    "new_cases": 8,
+    "new_assertions": 388,
+    "native_baseline_cases": 2,
+    "native_baseline_assertions": 30,
+    "unique_cases": 10,
+    "unique_assertions": 418,
+    "actual_databases": {
+      "mysql": "marketcrm_test",
+      "mysql_report": "marketcrm_test"
+    },
+    "first_attempt": {
+      "cases": 10,
+      "passed": 9,
+      "failed": 1,
+      "passed_assertions": 387,
+      "failed_attempt_assertions": 15
+    },
+    "correction": "Only fixture fresh()->version hydrates the existing DB default; no app change or weakened assertions. Retry only the failed case, 1/31 PASS.",
+    "six_app_unchanged_across_test_trials": true,
+    "phpstan": {
+      "scope": "six new app files",
+      "level": 7,
+      "errors": 0
+    },
+    "pint": "six app + one new test PASS",
+    "clean_checkout_source_environment_copied": false
+  },
+  "frontend": {
+    "typecheck_build": "PASS",
+    "helper_cases": 9,
+    "strict_ts_sfc_css": "PASS",
+    "main_clean_four_hashes_match": true,
+    "assets": {
+      "file": "assets/Users-5VUprOh1.js",
+      "name": "Users",
+      "src": "resources/js/Pages/Crm/Users.vue",
+      "isDynamicEntry": true,
+      "imports": [
+        "resources/js/app.ts",
+        "_dashboard-BViUkRlz.js",
+        "_SearchSelect-CxElImBe.js",
+        "_api-BgeA2e6X.js",
+        "_site-management-Dl9WKHug.js"
+      ],
+      "css": [
+        "assets/Users-CrS9te5e.css"
+      ]
+    },
+    "layout_unchanged_sha256": "d87d6b4f0c57f747247142fc632bfc010444d744bfba21a165265a9bbbb7cec1",
+    "user_public_hot_preserved": true
+  },
+  "actual_sfc_private_probe": {
+    "status": "PASS",
+    "method": "Actual compileScript + TypeScript transpile, in-memory defineExpose, Vue createRenderer mounted lifecycle; actual helpers; mocked API promises deliberately ignore AbortSignal.",
+    "source_sha256": "fa486e093de9d96efb0fdb67e92379cbf59eee038a2bb7b034e61fa6018af152",
+    "harness_sha256": "4c67fc4dd9bc4c624f40a1c00a2db1653481ad55460a94c99f48773247af9acc",
+    "scenarios": [
+      {
+        "name": "dirty_prepare_403_can_retry_read",
+        "status": "PASS",
+        "assertions": 17
+      },
+      {
+        "name": "catalog_403_ignores_late_prepare_200",
+        "status": "PASS",
+        "assertions": 15
+      },
+      {
+        "name": "catalog_403_quarantines_inflight_native_ack",
+        "status": "PASS",
+        "assertions": 20
+      },
+      {
+        "name": "late_lookup_ack_is_ignored_then_fresh_lookup_recovers",
+        "status": "PASS",
+        "assertions": 17
+      }
+    ],
+    "assertions": 69,
+    "exclusions": [
+      "No browser or DOM rendering certification",
+      "No HTTP server or database",
+      "No product test flags or source edits",
+      "No full-page reload claim"
+    ]
+  },
+  "geometry": {
+    "viewport": [
+      1280,
+      1024
+    ],
+    "region_count": 41,
+    "exact_to_six_decimals": 38,
+    "method": "CUA readonly DOM; final asset remeasured and screenshot visually inspected. Compact transcription: 38 source-identical regions copied by name from source evidence, three measured residuals explicitly replaced.",
+    "rect_order": [
+      "x",
+      "y",
+      "width",
+      "height"
+    ],
+    "regions": [
+      [
+        "main",
+        240,
+        56,
+        1040,
+        968
+      ],
+      [
+        "heading",
+        264,
+        80,
+        992,
+        70
+      ],
+      [
+        "title",
+        264,
+        80,
+        768,
+        30
+      ],
+      [
+        "description",
+        264,
+        114,
+        768,
+        36
+      ],
+      [
+        "back",
+        1106.770874,
+        80,
+        149.229172,
+        40
+      ],
+      [
+        "columns",
+        264,
+        166,
+        992,
+        444
+      ],
+      [
+        "form-card",
+        264,
+        166,
+        572,
+        444
+      ],
+      [
+        "form-title",
+        280.666687,
+        182.666672,
+        538.666687,
+        20
+      ],
+      [
+        "field-grid",
+        280.666687,
+        214.666672,
+        538.666687,
+        198
+      ],
+      [
+        "field-1",
+        280.666687,
+        214.666672,
+        263.333344,
+        58
+      ],
+      [
+        "control-1",
+        280.666687,
+        232.666672,
+        263.333344,
+        40
+      ],
+      [
+        "field-2",
+        556,
+        214.666672,
+        263.333344,
+        58
+      ],
+      [
+        "control-2",
+        556,
+        232.666672,
+        263.333344,
+        40
+      ],
+      [
+        "field-3",
+        280.666687,
+        284.666687,
+        263.333344,
+        58
+      ],
+      [
+        "control-3",
+        280.666687,
+        302.666687,
+        263.333344,
+        40
+      ],
+      [
+        "field-4",
+        556,
+        284.666687,
+        263.333344,
+        58
+      ],
+      [
+        "control-4",
+        556,
+        302.666687,
+        263.333344,
+        40
+      ],
+      [
+        "field-5",
+        280.666687,
+        354.666687,
+        263.333344,
+        58
+      ],
+      [
+        "control-5",
+        280.666687,
+        372.666687,
+        263.333344,
+        40
+      ],
+      [
+        "field-6",
+        556,
+        354.666687,
+        263.333344,
+        58
+      ],
+      [
+        "control-6",
+        556,
+        372.666687,
+        263.333344,
+        40
+      ],
+      [
+        "roles",
+        280.666687,
+        424.666687,
+        538.666687,
+        42
+      ],
+      [
+        "role-chips",
+        280.666687,
+        442.666687,
+        538.666687,
+        24
+      ],
+      [
+        "role-chip-1",
+        280.666687,
+        442.666687,
+        154.989594,
+        24
+      ],
+      [
+        "role-chip-2",
+        443.65625,
+        442.666687,
+        165.375,
+        24
+      ],
+      [
+        "note-field",
+        280.666687,
+        478.666687,
+        538.666687,
+        58
+      ],
+      [
+        "note-control",
+        280.666687,
+        496.666687,
+        538.666687,
+        40
+      ],
+      [
+        "footer",
+        280.666687,
+        548.666687,
+        538.666687,
+        44.666668
+      ],
+      [
+        "button-1",
+        539.135437,
+        553.333374,
+        48.916668,
+        40
+      ],
+      [
+        "button-2",
+        596.052124,
+        553.333374,
+        223.28125,
+        40
+      ],
+      [
+        "history-card",
+        852,
+        166,
+        404,
+        174
+      ],
+      [
+        "history-title",
+        868.666687,
+        182.666672,
+        370.666687,
+        20
+      ],
+      [
+        "history-list",
+        868.666687,
+        210.666672,
+        370.666687,
+        112.666672
+      ],
+      [
+        "history-row-1",
+        868.666687,
+        210.666672,
+        370.666687,
+        56
+      ],
+      [
+        "history-row-title-1",
+        868.666687,
+        218.666672,
+        91.333336,
+        18
+      ],
+      [
+        "history-row-time-1",
+        1124.125,
+        218.666672,
+        115.208336,
+        18
+      ],
+      [
+        "history-row-note-1",
+        868.666687,
+        240.666672,
+        370.666687,
+        18
+      ],
+      [
+        "history-row-2",
+        868.666687,
+        266.666687,
+        370.666687,
+        56.666668
+      ],
+      [
+        "history-row-title-2",
+        868.666687,
+        275.333344,
+        103.208336,
+        18
+      ],
+      [
+        "history-row-time-2",
+        1124.125,
+        275.333344,
+        115.208336,
+        18
+      ],
+      [
+        "history-row-note-2",
+        868.666687,
+        297.333344,
+        370.666687,
+        18
+      ]
+    ],
+    "residuals": {
+      "role-chip-2": [
+        0.0,
+        0.0,
+        0.177078,
+        0
+      ],
+      "button-1": [
+        -0.145813,
+        0.0,
+        0.0,
+        0
+      ],
+      "button-2": [
+        -0.145813,
+        0.0,
+        0.145828,
+        0
+      ]
+    },
+    "fonts_loaded": true,
+    "computed_typography_matches_source": true,
+    "site_trigger": {
+      "font_weight": "400",
+      "letter_spacing": "normal",
+      "source_svg_present": true,
+      "background_size_px": 19.5,
+      "right_inset_px": 8
+    },
+    "back_enabled_and_dirty_navigation_guarded": true,
+    "get_only_presentation": true,
+    "native_writer_and_prepare_blocked": true,
+    "whole_frame_pixel_diff_certified": false,
+    "source_differences": "Native history has no role snapshot; actual name used for native H1. Prototype unsaved fields and short H1 are GET-only presentation data."
+  },
+  "desktop_longdata": {
+    "get_only": true,
+    "name_length": 255,
+    "username_length": 64,
+    "email_length": 253,
+    "role_and_site_label_length": 160,
+    "note_length": 1000,
+    "verified_dom_h1_length": 281,
+    "history_note_lengths": [
+      1284,
+      1284
+    ],
+    "measurements": [
+      {
+        "viewport": [
+          1366,
+          1024
+        ],
+        "document_client_scroll": [
+          1366,
+          1366
+        ],
+        "main_bbox_client_scroll": [
+          1126,
+          1111,
+          1111
+        ],
+        "editor_width": 613.21875,
+        "history_width": 433.4479370117187,
+        "control_widths": {
+          "name": 283.9375,
+          "email": 283.94793701171875,
+          "username": 283.9375,
+          "password": 283.94793701171875,
+          "state": 283.9375,
+          "site": 283.94793701171875
+        },
+        "note_bbox_client_scroll": [
+          579.8854370117188,
+          563,
+          10179
+        ],
+        "roles_client_scroll": [
+          580,
+          580
+        ],
+        "history_client_scroll": [
+          400,
+          400
+        ],
+        "h1_text_length": 281,
+        "selected_site_chips": 2,
+        "history_title_date_do_not_overlap": true
+      },
+      {
+        "viewport": [
+          1920,
+          1024
+        ],
+        "document_client_scroll": [
+          1920,
+          1920
+        ],
+        "main_bbox_client_scroll": [
+          1680,
+          1665,
+          1665
+        ],
+        "editor_width": 936.3854370117188,
+        "history_width": 664.2708740234375,
+        "control_widths": {
+          "name": 445.5208435058594,
+          "email": 445.53125,
+          "username": 445.5208435058594,
+          "password": 445.53125,
+          "state": 360,
+          "site": 445.53125
+        },
+        "note_bbox_client_scroll": [
+          903.0521240234376,
+          886,
+          10179
+        ],
+        "roles_client_scroll": [
+          903,
+          903
+        ],
+        "history_client_scroll": [
+          631,
+          631
+        ],
+        "h1_text_length": 281,
+        "selected_site_chips": 2,
+        "history_title_date_do_not_overlap": true
+      },
+      {
+        "viewport": [
+          2560,
+          1024
+        ],
+        "document_client_scroll": [
+          2560,
+          2560
+        ],
+        "main_bbox_client_scroll": [
+          2320,
+          2305,
+          2305
+        ],
+        "editor_width": 1309.71875,
+        "history_width": 930.9479370117188,
+        "control_widths": {
+          "name": 632.1875,
+          "email": 480,
+          "username": 480,
+          "password": 480,
+          "state": 360,
+          "site": 480
+        },
+        "note_bbox_client_scroll": [
+          1276.385498046875,
+          1259,
+          10179
+        ],
+        "roles_client_scroll": [
+          1276,
+          1276
+        ],
+        "history_client_scroll": [
+          898,
+          898
+        ],
+        "h1_text_length": 281,
+        "selected_site_chips": 2,
+        "history_title_date_do_not_overlap": true
+      }
+    ],
+    "first_invalid_baseline_payload_run_excluded": true,
+    "no_mobile_qa": true
+  },
+  "browser": {
+    "first_after_commit_loss": {
+      "method": "PUT",
+      "status_before_aborted_response": 200,
+      "version": 3,
+      "lookup_method": "POST readonly",
+      "lookup_status": 200,
+      "original_ack7_identical": true,
+      "native_put_during_lookup": 0
+    },
+    "second_before_backend_loss": {
+      "method": "PUT",
+      "request_aborted_before_backend": true,
+      "lookup_method": "POST readonly",
+      "lookup_status": 404,
+      "manual_retry": true,
+      "same_idempotency_key": true,
+      "body_byte_identical": true,
+      "reprepare_original_proof_header": true,
+      "returned_proof_unchanged": true,
+      "ack_version": 4
+    },
+    "password_key_absent_all_observed_writes": true,
+    "native_version_conflict": {
+      "attempts": 2,
+      "method": "GET-only presentation version faults4vsnative3 then5vsnative4",
+      "native_status": 409,
+      "code": "VERSION_CONFLICT",
+      "input_preserved_visually": true,
+      "note": "A readonly DOM input-value equality check returned false/unproven; a deliberate repeat and screenshot showed the expected draft text intact. No app reset defect observed.",
+      "fresh_reload_after_conflict": true
+    },
+    "history_pagination": {
+      "total": 3,
+      "pages": 2,
+      "page2_creation_row_seen": true,
+      "focus_after_paging": "st-users-main"
+    },
+    "required_field": {
+      "single_toast": true,
+      "focus": "st-user-name"
+    },
+    "role_popup_escape_focus": "st-user-role_ids",
+    "native_writes_asset_continuity": {
+      "writes_asset": "Users-eu-qemH2.js",
+      "final_asset": "Users-5VUprOh1.js",
+      "backend_six_and_two_ts_helpers_unchanged": true,
+      "final_control_auth_guards_checked_without_more_native_writes": true
+    },
+    "multisite_preservation": {
+      "inactive_sites": 2,
+      "after_select_active_sites": 2,
+      "local_validation_single_toast": true,
+      "focused_id": "st-user-site_ids",
+      "aria_invalid": true,
+      "aria_describedby": "st-user-site_ids-error",
+      "error_border": "rgb(186, 26, 26)",
+      "prepare_attempts": 0,
+      "native_put_attempts": 0
+    },
+    "dirty_prepare_403": {
+      "intercepted_before_server": true,
+      "alerts": 1,
+      "editor_inputs": 0,
+      "old_title_suffix_masked": true,
+      "retry_native_v4": true,
+      "native_put_attempts": 0
+    },
+    "populated_refresh_500": {
+      "readonly_get": "/crm/users/data?user_id=<fixture>&history_page=2",
+      "alerts": 1,
+      "editor_inputs": 0,
+      "h1": "Sửa tài khoản & Đổi sạp",
+      "focus": "Thử lại",
+      "retry_native_page2_creation_row": true,
+      "retry_focus": "st-users-main",
+      "returned_native_page1": true,
+      "native_put_attempts": 0
+    },
+    "create_entry": {
+      "reserved": true,
+      "neutral_notice": true,
+      "generic_resource_or_create_writer": false
+    },
+    "reduced_motion": {
+      "main_editor_save_animation_seconds": 0,
+      "main_editor_save_transition_seconds": 0
+    },
+    "cleanup": {
+      "fetch_patterns_cleared": true,
+      "emulated_media_cleared": true,
+      "viewport_reset": true,
+      "native_v4_page1_restored": true,
+      "full_actor_restored": true,
+      "deliverable_tab_marked": true
+    },
+    "pending_reload": {
+      "proven": false,
+      "dialog_opening": "beforeunload",
+      "dialog_closed_result": false,
+      "document_request_observed": false,
+      "manual_handle": "No dialog showing after browser handler dismissed; no suppression of listeners"
+    },
+    "password_browser_entry": false
+  },
+  "database_comparison": {
+    "database": "marketcrm_browser_test",
+    "actual_guard": {
+      "mysql": "marketcrm_browser_test",
+      "mysql_report": "marketcrm_browser_test"
+    },
+    "protected_tables": 75,
+    "ui_native_completed_writes": 2,
+    "fixture_version_before": 2,
+    "fixture_version_after": 4,
+    "appended_counts": {
+      "audit_logs": 4,
+      "request_results": 2,
+      "user_site_assignment_histories": 1,
+      "user_sites": 1
+    },
+    "removed_old_pivots": 1,
+    "changed_old_user_rows": 1,
+    "all_other_old_protected_projections_unchanged": true,
+    "fixture_password_roles_username_email_preserved": true,
+    "excluded_auth_only_user_fields": [
+      "remember_token",
+      "updated_at"
+    ],
+    "auth_counts": {
+      "before": {
+        "sessions": 2,
+        "auth_devices": 0,
+        "personal_access_tokens": 0
+      },
+      "after": {
+        "sessions": 2,
+        "auth_devices": 0,
+        "personal_access_tokens": 0
+      }
+    },
+    "original_ack_versions": [
+      3,
+      4
+    ],
+    "typed_http_ack_field_count": 7,
+    "http_global_site_id": null,
+    "proof_origin": "Final readonly proof reprepared the exact observed non-password body and matched original claim hash; not original browser ciphertext. Browser UI lookup used its original encrypted proof.",
+    "no_raw_table_identity_claim": true,
+    "source_database_accessed": false,
+    "source_database_changed": false,
+    "source_sql_backup_or_cleanup": false
+  },
+  "recovery_security": {
+    "plaintext_password_journaled": false,
+    "password_derived_native_hash_journaled": false,
+    "proof_in_url": false,
+    "original_bool_independently_audit_proven": false,
+    "audit_redacted_input_reconstructed": false,
+    "claim_original_typed_bool": true,
+    "reprepare_mismatch_has_no_writer": true,
+    "post_save_result_readonly": true
+  },
+  "wip_preservation": {
+    "unrelated_raw_files": 35,
+    "warehouse_route_lines_excluded": 3,
+    "office_spa_test_lines_excluded": 38,
+    "must_be_revalidated_at_staging": false,
+    "raw_hashes_verified_before_staging": true
+  },
+  "private_artifact_sha256": {
+    "st016-backend-validation.json": "44f9f8b086ab2038d7dc8ef4fa612adf404a3d47ce74ece830c935ee493c1fd3",
+    "st016-build-evidence.json": "28737caae4692a646fcc3d1b2663f529c7e9a9ad86c425bf3856091fbe1a53a0",
+    "st016-auth-state-check.json": "d5834f0a3f4e903310e3239094a22a880a33808de047e53baca9bab52e66135a",
+    "st016-browser-before.json": "30b2fce4a8eb12b99833e944434b688d8a7cdf0bdb7165439e47d095ceedc224",
+    "st016-browser-after.json": "314c9f5aa4d08c8f4010dcbe47fd36fff6f47bedf7ce842a555389dc502ae1b8",
+    "st016-browser-final-proof.json": "44b568886c5ab7cf8b1dd982c2e2f95a5343c6c702dfaab225c1ac488eda4d27",
+    "st016-browser-ui-observations.json": "6bc26bfea75d3637b02d167a832dc8d5dc399a668f7c1c83307cdde23332ce2a",
+    "st016-geometry-final.json": "d82c1b99632e40885e2ebe19bc4f5c88be3ccde9e118fe6468f4772b2619ae82"
+  },
+  "acceptance": {
+    "UI-STITCH17A": true,
+    "UI-STITCH17B": false,
+    "master_ST016": false,
+    "master_pairs_completed": 0,
+    "master_pairs_total": 89
+  },
+  "open_gates": [
+    "Dark frame and whole-frame pixel-diff acceptance; three subpixel font metric residuals remain.",
+    "Live pending journal through full reload not proven; browser dismissed beforeunload without Document request.",
+    "Password browser entry/change requires manual workflow; PHP/helper coverage does not certify this browser step.",
+    "Create account QA23 is reserved, not delivered.",
+    "20,000-row guard is not production scale certification."
+  ],
+  "artifact_scope": "Source/log file hashes only; no credentials, opaque encrypted intent proofs or native password-derived input hashes."
+}
