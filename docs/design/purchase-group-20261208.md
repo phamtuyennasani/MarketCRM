@@ -1,5 +1,7 @@
 # Nhóm Kế hoạch & Phiếu nhập — giao diện Sáng ngày 08/12/2026
 
+**Rà các màn còn lại:** MCP mới vẫn đủ7frame và nguồn khớp; cả7đã có UI/router. Chỉnh tiêu đề panel Đóng thiếu20/26, kiểm luồng nhận bù→đủ và chốt giá đúng mã;44kiểm tra+typecheck/build đạt. [Checklist và ảnh mới](../evidence/purchase-group-review-20261208.md). Không tính thêm màn, nghiệm thu100% vẫn mở.
+
 **Đối chiếu tiếp:** cả7nguồn MCP mới vẫn khớp bản lưu; chỉnh token typography form tạo/nhập trực tiếp và chi tiết,44kiểm tra+typecheck/build đạt và2cặp ảnh mới. [Checklist/ảnh](../evidence/purchase-recheck-20261208.md). Không có màn mới còn thiếu trong nhóm; nghiệm thu toàn frame vẫn mở.
 
 **Kiểm lại yêu cầu làm các màn còn lại:** MCP hiện vẫn đủ bảy frame Sáng và cả bảy đã có component/router. Lần rà tiếp theo hoàn thiện trạng thái nháp/chờ nhận/đủ và lỗi ô giá vốn; build/typecheck +44kiểm tra, Chrome nhận đủ và5ảnh. Xem [checklist hiện hành](../evidence/purchase-final-20261208.md). Các giới hạn nghiệm thu toàn frame vẫn giữ mở.

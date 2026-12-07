@@ -1,5 +1,7 @@
 # Kế hoạch kỹ thuật triển khai CRM và Flutter
 
+- [x] **UI-PURCHASE-REVIEW27 — 08/12/2026:** rà mới MCP đủ7frame nhóm Kế hoạch/Phiếu nhập, HTML khớp và UI/router đã có; không tính màn mới. Sửa override tiêu đề panel Đóng thiếu từ18→20px đúng headline-md. Typecheck/build+44kiểm tra đạt; Chrome tạo/Direct/chi tiết/nhận4kg→xem lại→đủ100kg/khóa cấu trúc/chốt giá đúng mã, thêm4ảnh. [Checklist và ảnh](docs/evidence/purchase-group-review-20261208.md). Nghiệm thu100% còn mở, không backend/API/DB.
+
 - [x] **UI-ADMIN-GROUP26 — 08/12/2026:** thêm7frame ST-015/016/017/018/021/046/088 theo MCP;5component chính và router/sidebar, form danh mục/nhân viên, lịch sử đổi sạp,55quyền và review. Guard snapshot/unique/một sạp/password và READY theo tồn đầu; chỉ state phiên. Typecheck/build+28kiểm tra đạt,11admin chạy lại sau chỉnh cuối; Chrome7cặp ảnh và QA quyền/đổi sạp/email/NCC/desktop1267px. Audit38source/91,53pending; chưa nghiệm thu100%. [Checklist/ảnh](docs/evidence/admin-ui-20261208.md). Không backend/API/DB.
 
 - [x] **UI-PURCHASE-RECHECK25 — 08/12/2026:** MCP mới xác nhận cả7nguồn trong nhóm vẫn khớp và7router đã có; chỉnh typography form tạo/nhập trực tiếp và tiêu đề chi tiết đúng token Stitch. Typecheck/build và44kiểm tra đạt; Chrome mở từ danh sách, chi tiết đúng mã và2cặp ảnh sau chỉnh. [Checklist/ảnh](docs/evidence/purchase-recheck-20261208.md). Không tính màn mới, nghiệm thu100% vẫn mở; không backend/API/DB.

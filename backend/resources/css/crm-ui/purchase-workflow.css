@@ -114,7 +114,6 @@
 .crm-ui .pw-price-stack input { width: 120px; min-height: 34px; padding: 4px 8px; font-size: 12px; }
 .crm-ui .pw-short-card { gap: 16px; }
 .crm-ui .pw-short-card .pw-card-heading { padding-bottom: 12px; border-bottom: 1px solid #bfcbc2; }
-.crm-ui .pw-short-card h2 { font-size: 18px; }
 .crm-ui .pw-short-card.is-requested { border-color: #b45309; }
 .crm-ui .pw-short-card .pw-muted { margin-top: 4px; }
 .crm-ui .pw-short-actions { display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid #bfcbc2; }

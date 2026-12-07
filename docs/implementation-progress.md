@@ -1,5 +1,9 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Rà các giao diện còn lại nhóm Kế hoạch và phiếu nhập — 08/12/2026
+
+MCP mới xác nhận đủ7frame Sáng, nguồn khớp và UI/router đã có; không thêm số màn. Sửa tiêu đề panel Đóng thiếu theo headline-md20/26; build/typecheck+44kiểm tra đạt. Chrome kiểm tạo/Direct/chi tiết và nhận bù4kg qua xem lại→đủ100kg, khóa cấu trúc, chốt giá giữ đúng mã. Thêm4ảnh; [checklist và giới hạn](evidence/purchase-group-review-20261208.md). Không chứng nhận100%, không backend/API/DB/SQL; WIP khác giữ nguyên.
+
 ## Quản trị theo Stitch MCP — 08/12/2026
 
 Thêm7frame ST-015/016/017/018/021/046/088: danh mục Sạp/NCC/Lý do đúng panel, form tạo/sửa nhân viên và lịch sử đổi sạp, ma trận55quyền/4nhóm và review. Main016/046giống nhau; sidebar/URL/query giữ đúng bản ghi. Guard snapshot/unique/một sạp/mật khẩu, không hard delete hoặc bật READY tay; mở đúng nháp tồn đầu. Chỉ mô phỏng phiên, không tạo tài khoản/quyền thật. Typecheck/build+28kiểm tra đạt,11admin chạy lại; Chrome7cặp ảnh, đổi quyền/đổi sạp/email sai/NCC thiếu phone và desktop1267px. [Bằng chứng/giới hạn](evidence/admin-ui-20261208.md). Audit38source/91,53pending,0nghiệm thu toàn frame. Không backend/API/DB/SQL; WIP khác giữ nguyên.
