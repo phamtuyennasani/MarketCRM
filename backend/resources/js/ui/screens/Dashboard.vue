@@ -5,9 +5,10 @@ import DateRangeFilter from '../components/DateRangeFilter.vue';
 import RevenueTrendChart from '../components/RevenueTrendChart.vue';
 import ShiftClosingProgress from '../components/ShiftClosingProgress.vue';
 import DebtMovement from '../components/DebtMovement.vue';
+import CashComposition from '../components/CashComposition.vue';
 import { notify } from '../state';
 import { format, isSameDay } from 'date-fns';
-import { siteOptions, revenueDays, shiftDays, debtDays } from '../fixtures/dashboard';
+import { siteOptions, revenueDays, shiftDays, debtDays, cashDays } from '../fixtures/dashboard';
 import { revenueView, type RevenueView } from '../revenue-trend';
 import product1 from '../assets/st001-product-1.jpeg';
 import product2 from '../assets/st001-product-2.jpeg';
@@ -20,6 +21,7 @@ const refreshing = ref(false);
 const chartView = ref<RevenueView>('week');
 const hiddenChartSeries = ref<string[]>([]);
 const debtView = ref<'summary' | 'sites'>('summary');
+const cashView = ref<'summary' | 'sites'>('summary');
 const chartViews: { id: RevenueView; label: string }[] = [{ id: 'week', label: 'Tuần' }, { id: 'month', label: 'Tháng' }, { id: 'quarter', label: 'Quý' }];
 const rangeLabel = computed(() => isSameDay(dateRange.value[0], dateRange.value[1])
     ? `Ca ngày ${format(dateRange.value[0], 'dd/MM/yyyy')}`
@@ -550,37 +552,9 @@ onUnmounted(() => clearTimeout(refreshTimer));
 </section>
 
 <section aria-label="Cấu phần thực thu, biến động dư nợ và tóm tắt phiên quỹ" class="flex flex-col gap-lg">
-<div class="crm-cash-debt-grid grid grid-cols-12 gap-lg items-start" :class="{ 'is-site-view': debtView === 'sites' }">
+<div class="crm-cash-debt-grid grid grid-cols-12 gap-lg items-start" :class="{ 'is-site-view': debtView === 'sites' || cashView === 'sites' }">
 
-<article class="col-span-6 bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-md">
-<header class="flex items-center justify-between gap-sm">
-<div class="flex flex-col gap-0.5">
-<h2 class="font-headline text-headline-md text-on-surface">Cấu phần thực thu trong khoảng</h2>
-<span class="font-body text-body-md text-on-surface-variant">Phiếu thu hiệu lực cùng phạm vi · Không trộn với chi hoàn</span>
-</div>
-<span class="font-mono text-title-lg font-bold text-success tabular-nums">52.600.000đ</span>
-</header>
-<div class="flex flex-col gap-sm">
-<div aria-label="Thu bán 46.200.000đ và Thu nợ 6.400.000đ" class="w-full h-6 rounded-full bg-surface-container-low overflow-hidden flex border border-outline-variant" role="img">
-<div class="h-full bg-success flex items-center justify-center text-[11px] font-label text-on-success whitespace-nowrap" style="width: 87.8%">Thu bán 46.200.000đ (87,8%)</div>
-<div class="h-full bg-secondary flex items-center justify-center text-[11px] font-label text-on-secondary whitespace-nowrap" style="width: 12.2%">12,2%</div>
-</div>
-<div class="grid grid-cols-2 gap-sm">
-<div class="p-sm rounded bg-surface-container-low border border-outline-variant flex items-center justify-between">
-<span class="font-label text-label-sm text-on-surface-variant">Thu lúc bán hàng</span>
-<span class="font-mono text-mono-md font-semibold text-success tabular-nums">46.200.000đ</span>
-</div>
-<div class="p-sm rounded bg-surface-container-low border border-outline-variant flex items-center justify-between">
-<span class="font-label text-label-sm text-on-surface-variant">Thu nợ khách sỉ</span>
-<span class="font-mono text-mono-md font-semibold text-secondary tabular-nums">6.400.000đ</span>
-</div>
-</div>
-</div>
-<div class="p-sm rounded bg-info-container/40 border border-outline-variant flex items-center justify-between gap-sm">
-<span class="font-body text-body-md text-on-surface">Chi hoàn trong khoảng: <strong class="font-mono">20.000đ</strong> (từ hồ sơ 50.000đ trước khoảng xem, còn 30.000đ)</span>
-<span class="font-label text-label-sm text-info whitespace-nowrap shrink-0">Tổng thu ≠ Số dư quỹ</span>
-</div>
-</article>
+<CashComposition v-model:view="cashView" class="col-span-6" :from="format(dateRange[0], 'yyyy-MM-dd')" :to="format(dateRange[1], 'yyyy-MM-dd')" :site-id="siteId" :days="cashDays" />
 
 <DebtMovement v-model:view="debtView" class="col-span-6" :business-date="format(dateRange[1], 'yyyy-MM-dd')" :site-id="siteId" :days="debtDays" :is-range="!isSameDay(dateRange[0], dateRange[1])" />
 </div>

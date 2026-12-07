@@ -3,6 +3,12 @@ import { format, subDays } from 'date-fns';
 import type { RevenueDay } from '../revenue-trend';
 import type { ShiftDay, ShiftStatus } from '../shift-progress';
 import type { DebtDay } from '../debt-movement';
+import type { CashDay } from '../cash-composition';
+
+export const cashDays: CashDay[] = [
+    { businessDate: '2026-12-03', values: [[7.6, .8, 0], [10.2, 1, 0], [8, .6, .01], [8.4, .8, 0], [10.8, .4, 0], [0, 0, 0]] },
+    { businessDate: '2026-12-04', values: [[9, 1, .02], [10.2, 1.6, 0], [8.1, 1.2, 0], [8.9, 1.1, 0], [10, 1.5, 0], [0, 0, 0]] },
+].map(day => ({ businessDate: day.businessDate, sites: day.values.map((values,index) => ({ id: String(index + 1), sales: Math.round(values[0]! * 1_000_000), debt: Math.round(values[1]! * 1_000_000), refunds: Math.round(values[2]! * 1_000_000) })) }));
 
 // Integer VND fixtures, kept separate from range KPIs and the revenue chart.
 export const debtDays: DebtDay[] = [

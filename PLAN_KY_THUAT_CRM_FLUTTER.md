@@ -1,5 +1,7 @@
 # Kế hoạch kỹ thuật triển khai CRM và Flutter
 
+- [x] **UI-DASH-CASH06 — 07/12/2026:** Thực thu có Tổng hợp/Theo sạp, bảng thu bán/thu nợ/tổng thực thu/chi hoàn và tổng cộng. Theo cùng khoảng ngày ca + sạp, chi hoàn tách khỏi tổng thu; khi một trong hai box mở bảng thì xếp hàng riêng full width. Typecheck/build + 22 test đạt, browser cuối còn chờ; dữ liệu minh họa, chưa nối backend.
+
 - [x] **UI-DASH-LAYOUT05 — 07/12/2026:** bỏ stretch/space-between làm giãn box Thực thu; khi xem dư nợ Theo sạp, hai box xếp thành các hàng full width riêng, Thực thu cao theo nội dung. Tổng hợp giữ hai cột căn đầu. Build/typecheck đạt; trực quan Chrome cuối chưa xác nhận.
 
 - [x] **UI-DASH-DEBT04 — 07/12/2026:** Biến động dư nợ theo ngày ca đang xem và bộ lọc Sạp; chọn nhiều ngày dùng ngày cuối, không cộng số dư. Có Tổng hợp/Theo sạp với bảng đối soát năm chỉ tiêu và tổng cộng. Typecheck/build + 18 test đạt; chưa nối backend, chưa xác nhận browser cuối/toàn ST-001. [Quy tắc](docs/dashboard-time-scope.md).

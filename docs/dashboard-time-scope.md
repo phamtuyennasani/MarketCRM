@@ -20,6 +20,8 @@ Các box vẫn cần thiết, nhưng nhãn “kỳ” của mẫu cũ không cò
 | Nhập NCC và hao hụt | Phát sinh trong khoảng |
 | Việc cần xử lý hiện tại | Trạng thái vận hành mới nhất, có nhãn không phụ thuộc khoảng ngày báo cáo; không biến hàng đợi quá khứ thành lệnh xử lý hiện tại |
 
+**Cấu phần thực thu:** có Tổng hợp/Theo sạp, dùng cùng khoảng ngày ca và Sạp. Bảng gồm thu lúc bán, thu nợ, tổng thực thu, chi hoàn và dòng tổng cộng. Tổng thực thu luôn bằng thu bán + thu nợ; chi hoàn là dòng chi riêng, không giảm số tổng thu hoặc bị xem là cấn nợ. Một trong hai box Thực thu/Dư nợ mở bảng thì mỗi box chiếm một hàng full width, tránh kéo giãn box cạnh bên. Thiếu ngày hoặc sạp trong phạm vi fixture phải báo chưa đủ dữ liệu, không lấy tổng một phần thay toàn khoảng.
+
 ## Bộ lọc Dashboard và phạm vi riêng của biểu đồ
 
 Dashboard chỉ giữ **Sạp** và **Khoảng ngày ca** cho các box thống kê. Bỏ dropdown ca bị trùng và ba badge cạnh H1 theo yêu cầu KH.

@@ -1,5 +1,13 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Cấu phần thực thu theo từng sạp — 07/12/2026
+
+Theo KH, tách box Thực thu thành component CashComposition có **Tổng hợp / Theo sạp**. Tổng hợp giữ thanh tỷ trọng và hai khoản thu; Theo sạp hiển thị bảng thu bán/thu nợ/tổng thực thu/chi hoàn, sáu sạp fixture và tổng cộng. Cả hai dùng chung khoảng ngày ca inclusive và bộ lọc Sạp trên Dashboard. Tổng thực thu = thu bán + thu nợ, chi hoàn riêng, không trừ vào tổng; nhãn vẫn phân biệt tổng thu với số dư quỹ. Bỏ diễn giải hồ sơ hoàn tĩnh khỏi footer vì không còn đúng cho mọi khoảng/sạp.
+
+Cộng các ngày đúng phạm vi từ fixture 03–04/12; ngày/sạp thiếu dữ liệu hoặc thiếu một phần khoảng thì báo chưa có dữ liệu đầy đủ, không hiển thị tổng thiếu như tổng hoàn chỉnh. Sạp có số 0 vẫn là dữ liệu hợp lệ, không chia 0 khi vẽ tỷ trọng. CashView và DebtView độc lập; chỉ cần một box chọn Theo sạp thì hai box xếp hàng full width riêng, không kéo giãn box cạnh bên. Hai box cùng Tổng hợp trở lại hai cột căn đầu.
+
+`ui:check` (vue-tsc + Vite) và **22 test node** đạt: thêm 4 test thực thu (tổng/bảng, nhiều ngày và một sạp, số 0, thiếu ngày/sạp); giữ 18 test dư nợ/chốt ca/doanh thu. Chưa thực hiện lại Chrome sau các lượt người dùng nhấn Escape; chưa có cặp ảnh đối chiếu mới, ST-001 vẫn chưa nghiệm thu toàn màn. Chỉ fixture/UI, không truy cập hoặc thay đổi backend/API/database; không backup SQL.
+
 ## Giữ box Thực thu gọn khi mở bảng từng sạp — 07/12/2026
 
 Theo ảnh KH, grid `items-stretch` làm box Thực thu cao bằng bảng dư nợ, còn `justify-between` đẩy header/thanh/ghi chú ra xa nhau. Đổi hàng này thành căn đầu, bỏ space-between ở box Thực thu. Chế độ dư nợ được đưa lên Dashboard bằng v-model: Tổng hợp giữ hai box cạnh nhau, Theo sạp cho hai box chiếm hàng full width riêng; bảng sáu sạp có đủ bề rộng và không ép box Thực thu tăng chiều cao. Các phần trong Thực thu vẫn cách nhau theo gap của thiết kế, không thêm dữ liệu hoặc thay phạm vi tính.

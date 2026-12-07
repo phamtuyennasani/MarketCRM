@@ -21,6 +21,7 @@ Cập nhật 07/12/2026. Theo chỉ đạo mới: **giao diện trước, chưa 
 - [x] Bấm chú giải ẩn/hiện từng đường, giữ lựa chọn khi đổi chế độ; căn đều padding chân KPI. Tiến độ chốt ca tính theo đúng ngày/sạp đang xem, trạng thái thiếu dữ liệu/nghỉ ca rõ ràng. Source/build và test đạt; chưa chốt toàn màn.
 - [x] Biến động dư nợ theo ngày ca đang xem, đầu ca/cuối ca; thêm Tổng hợp/Theo sạp và bảng năm chỉ tiêu có tổng cộng theo bộ lọc Sạp. Source/build + test đối soát đạt, browser cuối còn chờ.
 - [x] Sửa bố cục Thực thu bị kéo cao theo bảng dư nợ: Theo sạp xếp các box thành hàng full width riêng, Tổng hợp hai cột căn đầu; nội dung Thực thu giữ khoảng cách cố định, không giãn dọc. Browser cuối còn chờ.
+- [x] Thực thu có Tổng hợp/Theo sạp, bốn cột thu bán/thu nợ/tổng thực thu/chi hoàn và tổng cộng theo khoảng ngày/sạp. Một trong hai box mở bảng đều xếp hàng full width; source/build + 22 test đạt, browser cuối còn chờ.
 - [ ] Chốt browser QA đầy đủ cho sidebar/header, lịch và chuyển chế độ mới nhất; các lượt trước bị dừng bởi Computer Use.
 - [ ] Có đủ ảnh đối chiếu mới cho toàn ST-001; chưa tuyên bố 100% frame hoặc đã nối backend.
 
