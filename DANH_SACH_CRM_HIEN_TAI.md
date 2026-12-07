@@ -2,7 +2,7 @@
 
 Đối chiếu trực tiếp danh sách Stitch MCP ngày08/12/2026 với component thực tế của từng route Vue. “Có source” chỉ xác nhận component đã dựng; checkbox nghiệm thu vẫn để trống khi chưa đủ QA/ảnh đối chiếu.
 
-Toàn project **244 screen**; **91 CRM Sáng**, **89 CRM Tối**. Vòng UI-only có **38/91 route có source**, **53 chờ triển khai**, **0 nghiệm thu toàn frame**.
+Toàn project **244 screen**; **91 CRM Sáng**, **89 CRM Tối**. Vòng UI-only có **43/91 route có source**, **48 chờ triển khai**, **0 nghiệm thu toàn frame**.
 
 ST-022 đăng nhập không còn trên MCP hiện tại; không thêm lại vào phạm vi. Frame mới **Thêm sản phẩm mới (Modal)** được đặt mã **ST-092** để giữ nguyên các mã cũ, URL `/products/create`, được theo dõi cùng nhóm ST-005/ST-020 theo trạng thái source trong bảng. Số mục hiện tại là91, thay mốc90 của kiểm kê trước.
 
@@ -23,7 +23,7 @@ ST-004/ST-087 hiện có cùng nội dung main trong HTML MCP, dùng chung compo
 | ST-011 | CRM Admin · Nhập kho trực tiếp | `/goods-receipts/create` | Có | [ ] |
 | ST-012 | CRM Admin · Điều chỉnh tồn | `/inventory/adjustments/create` | Có | [ ] |
 | ST-013 | CRM Admin · Lịch sử điều chỉnh tồn | `/inventory/adjustments` | Có | [ ] |
-| ST-014 | CRM Admin · Trả hàng & Cấn nợ | `/returns` | Chưa | [ ] |
+| ST-014 | CRM Admin · Trả hàng & Cấn nợ | `/returns` | Có | [ ] |
 | ST-015 | CRM Admin · ADM01 Quản lý Sạp | `/sites` | Có | [ ] |
 | ST-016 | CRM Admin · ADM02 Quản lý Nhân viên | `/employees` | Có | [ ] |
 | ST-017 | CRM Admin · ADM03 Vai trò & Quyền | `/roles` | Có | [ ] |
@@ -32,7 +32,7 @@ ST-004/ST-087 hiện có cùng nội dung main trong HTML MCP, dùng chung compo
 | ST-020 | CRM Admin · ADM06 Chi tiết & Form Sản phẩm | `/products/details/:id?` | Có | [ ] |
 | ST-021 | CRM Admin · ADM07 Danh mục Lý do | `/reasons` | Có | [ ] |
 | ST-023 | CRM Admin · AUTH02 Tài khoản của tôi | `/account` | Chưa | [ ] |
-| ST-024 | CRM Admin · FIN01 Đơn bán, Hủy & Sửa giá | `/sales` | Chưa | [ ] |
+| ST-024 | CRM Admin · FIN01 Đơn bán, Hủy & Sửa giá | `/sales` | Có | [ ] |
 | ST-025 | CRM Admin · FIN02 Phiếu thu & Sửa sai | `/receipts` | Chưa | [ ] |
 | ST-026 | CRM Admin · FIN04 Quỹ & Nguồn tiền | `/cash-funds` | Chưa | [ ] |
 | ST-027 | CRM Admin · FIN05 Duyệt kiểm quỹ | `/cash-counts` | Có | [ ] |
@@ -84,9 +84,9 @@ ST-004/ST-087 hiện có cùng nội dung main trong HTML MCP, dùng chung compo
 | ST-073 | QA08 · Sửa phiếu thu — Form sửa số tiền | `/receipts/corrections/amount` | Chưa | [ ] |
 | ST-074 | QA09 · Sửa phiếu thu — Form sửa khách | `/receipts/corrections/customer/edit` | Chưa | [ ] |
 | ST-075 | QA10 · Sửa phiếu thu — Preview & Chờ duyệt | `/receipts/corrections/review` | Chưa | [ ] |
-| ST-076 | QA11 · Đảo toàn bộ đơn bán — Modal & Kết quả | `/sales/reversal` | Chưa | [ ] |
-| ST-077 | QA12 · Sửa giá đơn cũ — Form & Preview | `/sales/price-correction` | Chưa | [ ] |
-| ST-078 | QA13 · Hồ sơ cũ & Hủy đơn cần đối soát | `/sales/legacy-review` | Chưa | [ ] |
+| ST-076 | QA11 · Đảo toàn bộ đơn bán — Modal & Kết quả | `/sales/reversal` | Có | [ ] |
+| ST-077 | QA12 · Sửa giá đơn cũ — Form & Preview | `/sales/price-correction` | Có | [ ] |
+| ST-078 | QA13 · Hồ sơ cũ & Hủy đơn cần đối soát | `/sales/legacy-review` | Có | [ ] |
 | ST-079 | QA14 · Khởi tạo nợ đầu — Form & Xem lại | `/debt-ledger/opening` | Chưa | [ ] |
 | ST-080 | QA15 · Điều chỉnh công nợ — Drawer thật | `/debt-ledger/adjustments/create` | Chưa | [ ] |
 | ST-081 | QA16 · Chuyển sang quản lý tiền (3 bước) | `/accounting-periods/wizard` | Chưa | [ ] |

@@ -18,9 +18,12 @@ const functions = screens.map(screen => {
     const item = group?.items.find(item => item.id === screen.id);
     return { id: screen.id, label: item?.label ?? screen.label, icon: item?.icon ?? 'description', keywords: `${group?.label ?? 'CRM'} · ${screen.label}` };
 });
-watch(() => route.fullPath, async () => {
+watch(() => route.fullPath, () => {
     dismissToast();
     document.title = `${String(route.meta.title ?? 'CRM')} · Chợ Đầu Mối CRM`;
+}, { immediate: true });
+// Query changes update filters and tabs within the current page. Keep their focus.
+watch(() => route.path, async () => {
     await nextTick();
     document.getElementById('crm-main')?.focus({ preventScroll: true });
 }, { immediate: true });

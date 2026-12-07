@@ -1,0 +1,118 @@
+{
+  "images": [
+    {
+      "file": "ST-014-crm.png",
+      "width": 2560,
+      "height": 1409,
+      "sha256": "3ce049328987249e9f7b979512e1074e600d7de6f4c430eb0baa4f2b48ca557e"
+    },
+    {
+      "file": "ST-014-desktop-1267.png",
+      "width": 1267,
+      "height": 1405,
+      "sha256": "69eb111e6ceb1273a83932ee74b8f4bafd013c46a8899115e5006a3320ac4f32"
+    },
+    {
+      "file": "ST-014-stitch-html.png",
+      "width": 2560,
+      "height": 1409,
+      "sha256": "bd5c4367f9b5eabe9787096b0e803d3fe2a2f094a8ffc4a9b6f2b52aee8ee897"
+    },
+    {
+      "file": "ST-024-crm.png",
+      "width": 2560,
+      "height": 1409,
+      "sha256": "e6118deb526b061b76e44121100af88dc36cd35ff6a764d414e1daf293320af9"
+    },
+    {
+      "file": "ST-024-desktop-1267.png",
+      "width": 1267,
+      "height": 1405,
+      "sha256": "89c216391bbe02df4d66f4469a8ca9cecc18900078aae82ca5c88b2a651339ab"
+    },
+    {
+      "file": "ST-024-keyboard-search-1267.png",
+      "width": 1267,
+      "height": 1405,
+      "sha256": "9eb91d018199b60b43046d21f3a78518fbab5bd37db937875f37697bba2fcdcd"
+    },
+    {
+      "file": "ST-024-stitch-html.png",
+      "width": 2560,
+      "height": 1409,
+      "sha256": "68e1904b2c0e85600c6c203701ddd52a346dd72b2e15d5ce3e20cf8ddb01d4e2"
+    },
+    {
+      "file": "ST-076-crm.png",
+      "width": 2560,
+      "height": 1409,
+      "sha256": "e61f067c67173ccdf84066fbb0db95a33aeb1db173da5d6b6d46afff9dc5518a"
+    },
+    {
+      "file": "ST-076-desktop-1267.png",
+      "width": 1267,
+      "height": 1405,
+      "sha256": "7c1256850509481a34a31dbe23e60004af65f8cdf52da415629256cb68318fd8"
+    },
+    {
+      "file": "ST-076-result-crm.png",
+      "width": 2560,
+      "height": 1409,
+      "sha256": "1be23068c8c6f93893a917909c9fbaad52e2f9aeaf7ad49d307ae67799cb0d9c"
+    },
+    {
+      "file": "ST-076-stitch-html.png",
+      "width": 2560,
+      "height": 1409,
+      "sha256": "8ce954ea4f85a8f052515b0283f5c29a2a47d7d469c05b2a3a4261633cfe0669"
+    },
+    {
+      "file": "ST-077-crm.png",
+      "width": 2560,
+      "height": 1409,
+      "sha256": "6240d5a7a9c8f101a5c4e68ed6dfeba4826dc86e0e61a5a07b0b78e16682a76f"
+    },
+    {
+      "file": "ST-077-desktop-1267.png",
+      "width": 1267,
+      "height": 1405,
+      "sha256": "a5d12f6821c5ac2012b81fa533ffa144f4fa8596b52b531e9f5618bb22c042ff"
+    },
+    {
+      "file": "ST-077-saved-crm.png",
+      "width": 2560,
+      "height": 1409,
+      "sha256": "9ec62041e0bb433ae44e3fc0dcd2d63471a86c1e4bbd56e6f4baaa623aed6607"
+    },
+    {
+      "file": "ST-077-stitch-html.png",
+      "width": 2560,
+      "height": 1409,
+      "sha256": "44011710f05e6a7c6353803d8c44e54d48038f04257da78cca94f806ba63f6da"
+    },
+    {
+      "file": "ST-078-approved-unpaid-crm.png",
+      "width": 2560,
+      "height": 1409,
+      "sha256": "3c0b2d3f1a288d50715691914710661b8e571f1cb94ca972319cb940b30bf9db"
+    },
+    {
+      "file": "ST-078-crm.png",
+      "width": 2560,
+      "height": 1409,
+      "sha256": "9edbb732a65fc012c779850b41f8ab8d23f34229c8911aebcac8357fa2e88b7c"
+    },
+    {
+      "file": "ST-078-stitch-html.png",
+      "width": 2560,
+      "height": 1409,
+      "sha256": "de0968e7edaf4a1391676832853b7f1c46737e284eb063b09851ee04b30d3f34"
+    },
+    {
+      "file": "ST-078-unknown-desktop-1267.png",
+      "width": 1267,
+      "height": 1405,
+      "sha256": "8a89ba66762b959e1027530221bfbff5802e789b6da6b9541b039a1ee7aaf9d9"
+    }
+  ]
+}

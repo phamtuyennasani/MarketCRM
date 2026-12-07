@@ -7,8 +7,8 @@
     "crmLight": 91,
     "crmDark": 89,
     "routes": 91,
-    "sourcePresent": 38,
-    "pendingImplementation": 53,
+    "sourcePresent": 43,
+    "pendingImplementation": 48,
     "visuallyAccepted": 0
   },
   "records": [
@@ -148,8 +148,8 @@
       "path": "/returns",
       "stitch": "projects/12100456644064816762/screens/node_5139677274564046650",
       "stitchTitle": "CRM Admin · Trả hàng & Cấn nợ",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "Returns",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -234,12 +234,12 @@
     },
     {
       "id": "ST-024",
-      "label": "FIN01 Đơn bán, Hủy & Sửa giá",
+      "label": "Đơn bán toàn chợ",
       "path": "/sales",
       "stitch": "projects/12100456644064816762/screens/node_13568559108569870504",
       "stitchTitle": "CRM Admin · FIN01 Đơn bán, Hủy & Sửa giá",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "Sales",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -754,32 +754,32 @@
     },
     {
       "id": "ST-076",
-      "label": "QA11 · Đảo toàn bộ đơn bán — Modal & Kết quả",
+      "label": "Đảo toàn bộ đơn bán",
       "path": "/sales/reversal",
       "stitch": "projects/12100456644064816762/screens/node_10404728542152288434",
       "stitchTitle": "QA11 · Đảo toàn bộ đơn bán — Modal & Kết quả",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "SaleReversal",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
       "id": "ST-077",
-      "label": "QA12 · Sửa giá đơn cũ — Form & Preview",
+      "label": "Sửa giá đơn ca kho cũ",
       "path": "/sales/price-correction",
       "stitch": "projects/12100456644064816762/screens/node_7784998765703925270",
       "stitchTitle": "QA12 · Sửa giá đơn cũ — Form & Preview",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "SalePriceCorrection",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
       "id": "ST-078",
-      "label": "QA13 · Hồ sơ cũ & Hủy đơn cần đối soát",
+      "label": "Hồ sơ cũ & Đối soát hủy đơn",
       "path": "/sales/legacy-review",
       "stitch": "projects/12100456644064816762/screens/node_9492244215134554483",
       "stitchTitle": "QA13 · Hồ sơ cũ & Hủy đơn cần đối soát",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "SaleLegacyReview",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {

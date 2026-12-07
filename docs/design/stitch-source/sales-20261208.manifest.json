@@ -1,0 +1,79 @@
+{
+  "project": "12100456644064816762",
+  "checked": "2026-12-08",
+  "method": "Fresh Stitch get_screen and download_file; HTML source compared with raw public rendering copy and repository copy",
+  "screens": [
+    {
+      "code": "ST-014",
+      "name": "projects/12100456644064816762/screens/node_5139677274564046650",
+      "title": "CRM Admin · Trả hàng & Cấn nợ",
+      "htmlFile": "projects/12100456644064816762/files/node_5139677274564046650",
+      "originalMcpSha256": "c6562be44e759cee0a6be9bd8a3b36b97fe311ccfd24b2d129a418fa10657e4e",
+      "trimmedMcpSha256": "c6562be44e759cee0a6be9bd8a3b36b97fe311ccfd24b2d129a418fa10657e4e",
+      "hasScreenshotAsset": false,
+      "file": "docs/design/stitch-source/ST-014-sales-20261208.html",
+      "storedFileSha256": "06ce77c094e3ea1e540cc1f40326a683dc3dba4f0f78adf9edac2e85e16e2ca1",
+      "rawPublicMatchesMcpAfterTrailingFileWhitespace": true,
+      "storedMatchesMcpAfterTrailingLineAndFileWhitespace": true
+    },
+    {
+      "code": "ST-024",
+      "name": "projects/12100456644064816762/screens/node_13568559108569870504",
+      "title": "CRM Admin · FIN01 Đơn bán, Hủy & Sửa giá",
+      "htmlFile": "projects/12100456644064816762/files/node_13568559108569870504",
+      "originalMcpSha256": "06d7eb4780329f06374b6caedd151d311a6f24f50962f53e9427461f3e5681c6",
+      "trimmedMcpSha256": "06d7eb4780329f06374b6caedd151d311a6f24f50962f53e9427461f3e5681c6",
+      "hasScreenshotAsset": false,
+      "file": "docs/design/stitch-source/ST-024-sales-20261208.html",
+      "storedFileSha256": "50790ad36c7b3c1d395340eacd49a2cea28b0870e1d6a520ed43bc88400bffab",
+      "rawPublicMatchesMcpAfterTrailingFileWhitespace": true,
+      "storedMatchesMcpAfterTrailingLineAndFileWhitespace": true
+    },
+    {
+      "code": "ST-076",
+      "name": "projects/12100456644064816762/screens/node_10404728542152288434",
+      "title": "QA11 · Đảo toàn bộ đơn bán — Modal & Kết quả",
+      "htmlFile": "projects/12100456644064816762/files/node_10404728542152288434",
+      "originalMcpSha256": "9c666112246a5de34eaf93861c70a068909d51acd92ae5fe6ef83acffff98c16",
+      "trimmedMcpSha256": "9c666112246a5de34eaf93861c70a068909d51acd92ae5fe6ef83acffff98c16",
+      "hasScreenshotAsset": false,
+      "file": "docs/design/stitch-source/ST-076-sales-20261208.html",
+      "storedFileSha256": "4b8afe6c307976c9a9efcd318d1b11c8d0f9aef256ea0f617a62bff2e9321d68",
+      "rawPublicMatchesMcpAfterTrailingFileWhitespace": true,
+      "storedMatchesMcpAfterTrailingLineAndFileWhitespace": true
+    },
+    {
+      "code": "ST-077",
+      "name": "projects/12100456644064816762/screens/node_7784998765703925270",
+      "title": "QA12 · Sửa giá đơn cũ — Form & Preview",
+      "htmlFile": "projects/12100456644064816762/files/node_7784998765703925270",
+      "originalMcpSha256": "9e8b009d6742036e4be7a078274274fd66911429b1cfdde7ac13637157b4cd22",
+      "trimmedMcpSha256": "9e8b009d6742036e4be7a078274274fd66911429b1cfdde7ac13637157b4cd22",
+      "hasScreenshotAsset": false,
+      "file": "docs/design/stitch-source/ST-077-sales-20261208.html",
+      "storedFileSha256": "95c087f4e4ac37094f84f5d896ea063fe84f533405d11a90483b99bdb11af673",
+      "rawPublicMatchesMcpAfterTrailingFileWhitespace": true,
+      "storedMatchesMcpAfterTrailingLineAndFileWhitespace": true
+    },
+    {
+      "code": "ST-078",
+      "name": "projects/12100456644064816762/screens/node_9492244215134554483",
+      "title": "QA13 · Hồ sơ cũ & Hủy đơn cần đối soát",
+      "htmlFile": "projects/12100456644064816762/files/node_9492244215134554483",
+      "originalMcpSha256": "9b22ed222d9ea1c989ac67b1a9a907e891e9242cfed25843474684ee9fe92a94",
+      "trimmedMcpSha256": "9b22ed222d9ea1c989ac67b1a9a907e891e9242cfed25843474684ee9fe92a94",
+      "hasScreenshotAsset": false,
+      "file": "docs/design/stitch-source/ST-078-sales-20261208.html",
+      "storedFileSha256": "15bf326f3022aaebb4833439787cb9d74876bdbe2fca0796c46021d5800d3dba",
+      "rawPublicMatchesMcpAfterTrailingFileWhitespace": true,
+      "storedMatchesMcpAfterTrailingLineAndFileWhitespace": true
+    }
+  ],
+  "catalogRevalidated": {
+    "count": 244,
+    "namesAndTitlesSha256": "b1f06c9a230d2ab58a5cf04c9cf740c5fe44722d0a4a494e4f57416c9a2b29a3",
+    "matchesSavedCatalog": true,
+    "crmLight": 91,
+    "crmDark": 89
+  }
+}
