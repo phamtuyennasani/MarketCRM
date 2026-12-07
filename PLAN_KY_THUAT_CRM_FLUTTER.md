@@ -1,5 +1,7 @@
 # Kế hoạch kỹ thuật triển khai CRM và Flutter
 
+- [x] **UI-PURCHASE-FORMS10 — 08/12/2026:** tách chín cột/ngày giao, mũi tên select bên phải; tạo phiếu nhiều NCC theo dòng với ngày thư viện/xem lại/lưu mock/router; chi tiết sáu cột và tiến độ ST-010. KH chốt năm trạng thái, chỉ Nháp/Chờ nhận được sửa-xóa; Nhận thiếu có form Đóng thiếu giữ nguyên lượng. Build/typecheck + 24 test đạt, frontend phiên; chưa nối backend hoặc nghiệm thu toàn frame. [Đặc tả](docs/design/purchase-ui-20261208.md).
+
 - [x] **UI-PURCHASE-EDIT09 — 07/12/2026:** chưa nhận được xóa phiếu/thêm-sửa-xóa sản phẩm; đã nhận chỉ xem ở danh sách và cập nhật giá bán/vốn trong chi tiết. Có xác nhận, select tìm kiếm, kiểm số lượng/giá, state phiên minh họa dùng chung và guard trước lệnh. Build/typecheck + test dữ liệu/guard/render theo hai trạng thái đạt; chưa gọi backend, chưa nghiệm thu toàn màn. [Ma trận](docs/design/ST-010-purchase-details-ui.md).
 
 - [x] **UI-PURCHASE-DETAIL08 — 07/12/2026:** bỏ Dòng hàng/bảng bung trong ST-002; mỗi phiếu mở ST-010 read-only theo code với sáu cột KH yêu cầu, giá nhập/bán trống. Trạng thái danh sách/chi tiết/lọc còn Mới tạo/Đã nhận hàng. Source UI-only; không tick workflow ghi/close-short hoặc toàn màn. [Thiết kế](docs/design/ST-010-purchase-details-ui.md).

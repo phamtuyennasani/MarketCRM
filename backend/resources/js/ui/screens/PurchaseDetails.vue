@@ -4,14 +4,14 @@ import { RouterLink, useRoute } from 'vue-router';
 import UiDialog from '../components/UiDialog.vue';
 import UiSelect from '../components/UiSelect.vue';
 import { purchaseProducts, purchaseSuppliers } from '../fixtures/purchase-plans';
-import { purchaseRecords, saveProductReview, deleteProductReview, savePricesReview } from '../purchase-review';
-import { purchaseDetails, purchaseReceiptStatus, purchasePriceInputIsValid, type PurchaseLineDraft } from '../purchase-plans';
+import { purchaseRecords, saveProductReview, deleteProductReview, savePricesReview, closePurchaseReview } from '../purchase-review';
+import { purchaseDetails, canEditPurchaseProducts, purchaseStatusLabel, purchaseStatusKey, purchasePriceInputIsValid, purchaseDateLabel, type PurchaseLineDraft } from '../purchase-plans';
 import { notify } from '../state';
 
 const route = useRoute();
 const code = computed(() => String(route.params.code ?? ''));
 const details = computed(() => purchaseDetails(purchaseRecords.value, code.value));
-const received = computed(() => !!details.value && purchaseReceiptStatus(details.value.plan) === 'received');
+const received = computed(() => !!details.value && !canEditPurchaseProducts(details.value.plan));
 const quantity = (grams: number | null) => grams === null ? '—' : new Intl.NumberFormat('vi-VN', { minimumFractionDigits: 3, maximumFractionDigits: 3 }).format(grams / 1000);
 const modal = ref<'' | 'product' | 'delete'>('');
 const draft = ref<PurchaseLineDraft>({ productId: '', supplierId: '', quantity: '', notes: '' });
@@ -19,6 +19,25 @@ const deletingId = ref('');
 const deletingName = computed(() => details.value?.items.find(line => line.id === deletingId.value)?.productName ?? '');
 const prices = ref<Record<string, { cost: string; sale: string }>>({});
 const priceError = ref(false);
+const shortReason = ref(''), shortEvidence = ref(''), shortError = ref('');
+const shortOptions = computed(() => [
+    { id: 'no-more', label: 'Nhà cung cấp không giao bù phần thiếu' },
+    { id: 'damaged', label: 'Hàng hư, sạp từ chối nhận phần thiếu' },
+    { id: 'weighed', label: 'Chốt số lượng theo thực tế cân' },
+]);
+async function closeShort() {
+    try {
+        const reason = shortOptions.value.find(option => option.id === shortReason.value);
+        if (!reason) throw new Error('Vui lòng chọn lý do đóng thiếu.');
+        if (!shortEvidence.value.trim()) throw new Error('Vui lòng nhập căn cứ đối soát.');
+        closePurchaseReview(code.value, reason.label + '\nCăn cứ: ' + shortEvidence.value.trim());
+        shortError.value = '';
+        notify('Đã đóng phần thiếu trong phiên minh họa. Số lượng thực nhận giữ nguyên.');
+    } catch (error) {
+        shortError.value = errorMessage(error); notify(shortError.value, 'error');
+        await nextTick(); document.getElementById(!shortReason.value ? 'short-reason' : 'short-evidence')?.focus();
+    }
+}
 const priceErrorText = ref(''), productError = ref(''), productErrorField = ref('');
 const productOptions = purchaseProducts.map(product => ({ ...product, keywords: product.sku }));
 const inputPrice = (value: string | null | undefined) => value ? value.replace('.', ',') : '';
@@ -26,8 +45,8 @@ function syncPrices() {
     prices.value = Object.fromEntries((details.value?.items ?? []).map(line => [line.id, { cost: inputPrice(line.purchasePrice), sale: inputPrice(line.salePrice) }]));
     priceError.value = false;
 }
-watch(() => details.value?.plan, syncPrices, { immediate: true });
-watch(code, () => { modal.value = ''; });
+watch(() => JSON.stringify([code.value, details.value?.items.map(line => [line.id, line.purchasePrice, line.salePrice])]), syncPrices, { immediate: true });
+watch(code, () => { modal.value = ''; shortReason.value = ''; shortEvidence.value = ''; shortError.value = ''; });
 const priceDirty = computed(() => (details.value?.items ?? []).some(line => prices.value[line.id]?.cost !== inputPrice(line.purchasePrice) || prices.value[line.id]?.sale !== inputPrice(line.salePrice)));
 function editProduct(id?: string) {
     if (received.value || !details.value) return;
@@ -78,10 +97,16 @@ async function savePrices() {
             <RouterLink :to="{ name: 'ST-002' }" class="crm-purchases__button"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>Danh sách phiếu nhập</RouterLink>
         </div>
         <template v-if="details">
-            <section class="crm-purchase-detail__overview dash-reveal dash-delay-1" aria-label="Thông tin phiếu nhập">
-                <dl><div><dt>Mã phiếu</dt><dd>{{ details.plan.code }}</dd></div><div><dt>Sạp nhận</dt><dd>{{ details.plan.siteLabel }}</dd></div><div><dt>Lần giao / Kế hoạch</dt><dd>{{ details.plan.detail }}</dd></div><div><dt>Trạng thái</dt><dd><span class="crm-purchases__badge" :class="received ? 'crm-purchases__badge--received' : 'crm-purchases__badge--new'">{{ received ? 'Đã nhận hàng' : 'Mới tạo' }}</span></dd></div></dl>
+            <section class="purchase-detail-kpis dash-reveal dash-delay-1" aria-label="Tiến độ phiếu nhập">
+                <article><span>Dự kiến</span><strong>{{ quantity(details.planned) }} <small>kg</small></strong><p>{{ details.products }} sản phẩm trong phiếu</p></article>
+                <article><span>Thực nhận</span><strong class="purchase-value-green">{{ quantity(details.received) }}<small v-if="details.received !== null"> kg</small></strong><p>{{ received ? 'Đã ghi nhận hàng tại sạp' : 'Chưa nhận hàng' }}</p></article>
+                <article><span>{{ received ? 'Chênh lệch thiếu' : 'Chờ nhận' }}</span><strong :class="{ 'text-error': received && details.missing > 0 }">{{ quantity(details.missing) }} <small>kg</small></strong><p>{{ received ? 'Tính riêng từng sản phẩm' : 'Theo số lượng dự kiến' }}</p></article>
+                <article><span>Nhà cung cấp</span><strong>{{ details.suppliers.length }} <small>nhà cung cấp</small></strong><p>Mỗi sản phẩm có nhà cung cấp riêng</p></article>
             </section>
-            <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-md dash-reveal dash-delay-2" aria-labelledby="purchase-products-title">
+            <section class="crm-purchase-detail__overview dash-reveal dash-delay-1" aria-label="Thông tin phiếu nhập">
+                <dl><div><dt>Mã phiếu</dt><dd>{{ details.plan.code }}</dd></div><div><dt>Sạp nhận</dt><dd>{{ details.plan.siteLabel }}</dd></div><div><dt>Ngày giao</dt><dd><time :datetime="details.plan.deliveryDate">{{ purchaseDateLabel(details.plan.deliveryDate) }}</time></dd></div><div><dt>Trạng thái</dt><dd><span class="crm-purchases__badge" :class="`crm-purchases__badge--${purchaseStatusKey(details.plan)}`">{{ purchaseStatusLabel(details.plan) }}</span></dd></div></dl><p v-if="details.plan.notes" class="purchase-detail-note"><strong>Ghi chú:</strong> {{ details.plan.notes }}</p>
+            </section>
+            <div class="purchase-detail-content" :class="{ 'has-shortage': details.plan.status === 'short' }"><section class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-md dash-reveal dash-delay-2" aria-labelledby="purchase-products-title">
                 <header class="crm-purchase-detail__table-heading"><div><h2 id="purchase-products-title" tabindex="-1" class="font-headline text-headline-md text-on-surface">Sản phẩm trong phiếu</h2><p class="font-body text-body-md text-on-surface-variant">{{ details.products }} sản phẩm · {{ details.suppliers.length }} nhà cung cấp · {{ details.isPlanned ? 'Số lượng dự kiến' : 'Số lượng thực nhận' }}</p></div><button v-if="!received" type="button" class="crm-purchases__button crm-purchases__button--primary" @click="editProduct()"><span class="material-symbols-outlined" aria-hidden="true">add</span>Thêm sản phẩm</button></header>
                 <p v-if="priceError" id="purchase-price-error" class="crm-purchase-visually-hidden">{{ priceErrorText }}</p>
                 <form id="purchase-prices" class="crm-purchase-detail__prices" :class="{ 'is-error': priceError }" novalidate @submit.prevent="savePrices">
@@ -101,6 +126,16 @@ async function savePrices() {
                     <footer v-if="received" class="crm-purchase-price-footer"><p>Giá tính theo đồng/kg. Có thể để trống giá chưa có.</p><button type="submit" class="crm-purchases__button crm-purchases__button--primary" :disabled="!priceDirty">Lưu giá</button></footer>
                 </form>
             </section>
+            <aside v-if="details.plan.status === 'short'" class="purchase-short-panel dash-reveal dash-delay-3" :class="{ 'is-requested': route.query.action === 'close-short' }" aria-labelledby="purchase-short-title">
+                <header><div><h2 id="purchase-short-title">Xử lý phần thiếu</h2><p>{{ quantity(details.missing) }} kg · Không thay đổi số lượng thực nhận</p></div><span class="crm-purchases__badge" :class="details.plan.shortClosed ? 'crm-purchases__badge--received' : 'crm-purchases__badge--waiting'">{{ details.plan.shortClosed ? 'Đã đóng thiếu' : 'Chờ xử lý' }}</span></header>
+                <template v-if="details.plan.shortClosed"><p class="purchase-short-confirmed"><span class="material-symbols-outlined" aria-hidden="true">check_circle</span>Phần thiếu đã được đóng</p><p class="purchase-short-reason">{{ details.plan.shortReason }}</p><p class="purchase-short-caption">Giữ nguyên số lượng dự kiến, thực nhận và chênh lệch để đối soát.</p></template>
+                <form v-else novalidate @submit.prevent="closeShort">
+                    <p v-if="shortError" id="short-error" class="crm-purchase-visually-hidden">{{ shortError }}</p>
+                    <div class="purchase-field"><label for="short-reason">Lý do đóng thiếu <span aria-hidden="true">*</span></label><UiSelect id="short-reason" v-model="shortReason" label="Lý do đóng thiếu" :options="shortOptions" :invalid="!!shortError && !shortReason" :described-by="shortError ? 'short-error' : undefined" placeholder="Chọn lý do" search-placeholder="Tìm lý do…" /></div>
+                    <div class="purchase-field"><label for="short-evidence">Căn cứ đối soát <span aria-hidden="true">*</span></label><textarea id="short-evidence" v-model="shortEvidence" class="purchase-form-input" rows="3" maxlength="900" :aria-invalid="!!shortError && !!shortReason || undefined" :aria-describedby="shortError ? 'short-error' : undefined" placeholder="Ghi nhận thỏa thuận với nhà cung cấp hoặc kết quả kiểm nhận…"></textarea></div>
+                    <footer><button type="submit" class="crm-purchases__button crm-purchases__button--primary"><span class="material-symbols-outlined" aria-hidden="true">task_alt</span>Xác nhận đóng thiếu phiếu</button><p>Đóng phần chờ giao bù, không tính là hao hụt của sạp.</p></footer>
+                </form>
+            </aside></div>
         </template>
         <section v-else class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg" role="status"><p class="font-body text-body-md text-on-surface-variant">{{ route.params.code ? 'Không tìm thấy phiếu nhập này trong dữ liệu đang xem.' : 'Chọn một phiếu từ danh sách để xem chi tiết.' }}</p></section>
         <UiDialog :open="!!modal" :title="modal === 'delete' ? 'Xóa sản phẩm' : draft.id ? 'Sửa sản phẩm' : 'Thêm sản phẩm'" @close="modal = ''">

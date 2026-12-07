@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { filterPurchasePlans, purchaseSummary, purchaseTotals, purchaseDetails, purchaseReceiptStatus, removePurchase, savePurchaseProduct, removePurchaseProduct, savePurchasePrices } from '../../resources/js/ui/purchase-plans.ts';
-import { purchasePlans, purchaseProducts, purchaseSuppliers } from '../../resources/js/ui/fixtures/purchase-plans.ts';
+import { filterPurchasePlans, purchaseSummary, purchaseTotals, purchaseDetails, purchaseReceiptStatus, removePurchase, savePurchaseProduct, removePurchaseProduct, savePurchasePrices, buildPurchaseDraft, nextPurchaseCode, purchaseStatusLabel, purchaseStatusKey, closePurchaseShort, canEditPurchaseProducts } from '../../resources/js/ui/purchase-plans.ts';
+import { purchasePlans, purchaseProducts, purchaseSuppliers, purchaseSites } from '../../resources/js/ui/fixtures/purchase-plans.ts';
 
 test('the complete fixture matches the four Stitch KPIs and first page', () => {
     assert.equal(purchasePlans.length, 14);
@@ -78,22 +78,31 @@ test('detail quantities distinguish planned documents from actual receipts', () 
 
 test('combined filters and KPIs use the whole result, not the displayed page', () => {
     const rows = filterPurchasePlans(purchasePlans, '', 'all', 'received');
-    assert.equal(rows.length, 8);
-    assert.equal(purchaseSummary(rows).confirmed, 7);
-    assert.equal(rows.slice(4,8).length, 4);
-    const siteRows = filterPurchasePlans(purchasePlans, 'PN-0312-01', '1', 'received');
+    assert.equal(rows.length, 5);
+    assert.equal(purchaseSummary(rows).confirmed, 5);
+    assert.equal(rows.slice(4,8).length, 1);
+    const siteRows = filterPurchasePlans(purchasePlans, 'PN-0312-01', '1', 'short');
     assert.equal(siteRows.length, 1);
     assert.equal(purchaseSummary(siteRows).missing, 4000);
     assert.deepEqual(filterPurchasePlans(purchasePlans, 'khong co du lieu', 'all', 'all'), []);
 });
 
-test('display status and filters expose only newly created or received documents', () => {
-    assert.equal(purchaseReceiptStatus(purchasePlans[0]), 'new');
-    assert.equal(purchaseReceiptStatus(purchasePlans[1]), 'received');
-    assert.equal(purchaseReceiptStatus(purchasePlans[2]), 'received');
-    assert.equal(purchaseReceiptStatus(purchasePlans[3]), 'new');
-    assert.equal(filterPurchasePlans(purchasePlans, '', 'all', 'new').length, 6);
-    assert.equal(filterPurchasePlans(purchasePlans, '', 'all', 'received').length, 8);
+test('all five business statuses have distinct labels, filters and edit rules', () => {
+    assert.equal(purchaseStatusLabel(purchasePlans[0]), 'Nháp - Chưa áp dụng');
+    assert.equal(purchaseStatusLabel(purchasePlans[1]), 'Admin nhập trực tiếp');
+    assert.equal(purchaseStatusLabel(purchasePlans[2]), 'Nhận thiếu 4,000 kg');
+    assert.equal(purchaseStatusLabel(purchasePlans[3]), 'Chờ sạp nhận');
+    assert.equal(purchaseStatusLabel(purchasePlans[9]), 'Đã nhận đủ');
+    const counts = { draft: 2, direct: 2, short: 1, waiting: 4, received: 5 };
+    for (const [key, count] of Object.entries(counts)) {
+        const rows = filterPurchasePlans(purchasePlans, '', 'all', key);
+        assert.equal(rows.length, count);
+        assert.ok(rows.every(row => purchaseStatusKey(row) === key));
+        assert.ok(rows.every(row => canEditPurchaseProducts(row) === ['draft', 'waiting'].includes(key)));
+    }
+    const zeroDirect = { ...purchasePlans[1], lines: purchasePlans[1].lines.map(line => ({ ...line, received: 0 })) };
+    assert.equal(canEditPurchaseProducts(zeroDirect), false);
+    assert.throws(() => removePurchase([zeroDirect], zeroDirect.code), /đã nhận hàng/);
 });
 
 const productDraft = { productId: 'product-6', supplierId: 'supplier-2', quantity: '12,345', notes: '  Đóng bao riêng  ' };
@@ -160,4 +169,39 @@ test('invalid values and stale line lists cannot partially mutate a document', (
     assert.throws(() => savePurchasePrices(purchasePlans, purchasePlans[0].code, []), /sau khi nhận hàng/);
     for (const value of ['', '0', '-1', '1e3', '1.1234']) assert.throws(() => savePurchaseProduct(purchasePlans, purchasePlans[0].code, { ...productDraft, quantity: value }, purchaseProducts, purchaseSuppliers), /Số lượng/);
     assert.equal(purchasePlans[1].lines[0].costPrice, undefined);
+});
+
+const newDraft = { siteId: '2', deliveryDate: '2026-12-08', notes: '  Cổng A  ', lines: [
+    { productId: 'product-1', supplierId: 'supplier-1', quantity: '100,125', notes: 'Bao riêng' },
+    { productId: 'product-2', supplierId: 'supplier-2', quantity: '10.001', notes: '' },
+] };
+test('creating a multi-supplier document validates before changing state and preserves blank prices', () => {
+    const plan = buildPurchaseDraft(purchasePlans, newDraft, purchaseSites, purchaseProducts, purchaseSuppliers);
+    assert.equal(plan.deliveryDate, '2026-12-08');
+    assert.equal(plan.notes, 'Cổng A');
+    assert.equal(plan.status, 'draft');
+    assert.equal(purchaseTotals(plan).planned, 110126);
+    assert.equal(purchaseTotals(plan).received, null);
+    assert.equal(purchaseTotals(plan).suppliers.length, 2);
+    assert.ok(plan.lines.every(line => line.costPrice == null && line.salePrice == null));
+    assert.equal(plan.salesFreightClosed, false);
+    assert.notEqual(nextPurchaseCode([...purchasePlans, plan], plan.deliveryDate), plan.code);
+    assert.equal(buildPurchaseDraft(purchasePlans, newDraft, purchaseSites, purchaseProducts, purchaseSuppliers, 'waiting').status, 'waiting');
+    assert.equal(purchasePlans.length, 14);
+    for (const change of [{ siteId: '' }, { deliveryDate: '2026-02-30' }, { lines: [] }, { lines: [{ ...newDraft.lines[0], quantity: '0' }] }, { lines: [{ ...newDraft.lines[0], supplierId: 'missing' }] }])
+        assert.throws(() => buildPurchaseDraft(purchasePlans, { ...newDraft, ...change }, purchaseSites, purchaseProducts, purchaseSuppliers));
+});
+test('closing a shortage keeps received quantities and prices intact and cannot run twice', () => {
+    const original = purchasePlans[2];
+    assert.throws(() => closePurchaseShort(purchasePlans, original.code, ' '));
+    assert.throws(() => closePurchaseShort(purchasePlans, purchasePlans[1].code, 'Không giao bù'));
+    const rows = closePurchaseShort(purchasePlans, original.code, 'Không giao bù: đã đối soát.');
+    const closed = rows.find(row => row.code === original.code);
+    assert.equal(closed.shortClosed, true);
+    assert.deepEqual(closed.lines, original.lines);
+    assert.equal(purchaseTotals(closed).missing, 4000);
+    assert.equal(purchaseStatusLabel(closed), 'Nhận thiếu 4,000 kg');
+    assert.equal(purchaseSummary(rows).short, 0);
+    assert.throws(() => closePurchaseShort(rows, original.code, 'Lần hai'));
+    assert.equal(original.shortClosed, undefined);
 });

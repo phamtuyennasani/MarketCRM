@@ -90,8 +90,8 @@ body { margin: 0; }
 .crm-ui .ui-select__trigger:hover:not(:disabled) { border-color: #0f513299; }
 .crm-ui .ui-select__trigger[aria-expanded='true'] { border-color: var(--ui-primary); box-shadow: 0 0 0 3px var(--ui-ring); }
 .crm-ui .ui-select__trigger .ui-select__icon { font-size: 15px; color: var(--ui-primary); }
-.crm-ui .ui-select__trigger .ui-select__chevron { font-size: 13px; color: var(--ui-muted); }
-.crm-ui .ui-select__value { overflow: hidden; text-overflow: ellipsis; }
+.crm-ui .ui-select__trigger .ui-select__chevron { flex: 0 0 auto; margin-left: auto; font-size: 16px; color: var(--ui-muted); }
+.crm-ui .ui-select__value { min-width: 0; overflow: hidden; text-overflow: ellipsis; text-align: left; }
 .crm-ui .ui-select__panel { position: absolute; z-index: 45; top: calc(100% + 4px); left: 0; width: max(288px, 100%); max-width: 400px; padding: 8px; border: 1px solid var(--ui-border); border-radius: 16px; background: #fff; box-shadow: var(--ui-popover-shadow); transform-origin: top left; }
 .crm-ui .ui-select__search { display: flex; align-items: center; gap: 4px; padding-inline: 8px 0; margin-bottom: 4px; border: 1px solid var(--ui-border); border-radius: 12px; background: var(--ui-low); }
 .crm-ui .ui-select__search > .material-symbols-outlined { font-size: 16px; color: var(--ui-muted); }
@@ -105,6 +105,9 @@ body { margin: 0; }
 .crm-ui .ui-select__option[aria-selected='true'] { color: var(--ui-primary); background: #1b6b4633; font-weight: 600; }
 .crm-ui .ui-select__option .material-symbols-outlined { font-size: 16px; }
 .crm-ui .ui-select__message { padding: 16px 8px; color: var(--ui-muted); font-size: 13px; line-height: 18px; }
+.crm-ui.ui-select-layer { position: fixed; z-index: 1000; min-height: 0; background: transparent; }
+.crm-ui.ui-select-layer .ui-select__panel { position: static; width: 100%; max-width: none; }
+.crm-ui.ui-select-layer .ui-select__list { max-height: var(--select-list-height, 240px); }
 .crm-ui .ui-icon-button { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 32px; width: 32px; height: 32px; border-radius: 8px; transition: background-color 150ms ease, transform 100ms ease; }
 .crm-ui .ui-icon-button:hover { background: #0f51320d; }
 .crm-ui .ui-icon-button:active { transform: scale(.96); }

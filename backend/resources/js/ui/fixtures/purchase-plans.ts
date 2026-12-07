@@ -15,7 +15,8 @@ export const purchaseSuppliers = [
 ];
 
 // Local review fixture. Quantities are integer grams; no inventory is written.
-type Seed = Omit<PurchasePlan, 'lines' | 'salesFreightClosed' | 'costFreightClosed'> & { supplier: string; planned: number; received: number | null };
+export const purchaseSites = ['Sạp 1 · Khu A', 'Sạp 2 · Khu A', 'Sạp 3 · Khu B', 'Sạp 4 · Khu C', 'Sạp 5 · Khu D', 'Sạp 6 · Khu D'].map((label, index) => ({ id: String(index + 1), label }));
+type Seed = Omit<PurchasePlan, 'lines' | 'salesFreightClosed' | 'costFreightClosed' | 'deliveryDate'> & { supplier: string; planned: number; received: number | null };
 const seedRows: Seed[] = [
     { code: 'KH-0512-06', detail: 'Kế hoạch nháp · 05/12', supplier: 'HTX Rau Sạch Lâm Đồng', siteId: '2', siteLabel: 'Sạp 2 · Khu A', planned: 180000, received: null, status: 'draft' },
     { code: 'PN-0512-05', detail: 'Lần giao: LG-0512-A2', supplier: 'Vựa Đà Lạt Xanh', siteId: '1', siteLabel: 'Sạp 1 · Khu A', planned: 150000, received: 150000, status: 'confirmed', direct: true },
@@ -31,7 +32,8 @@ export const purchasePlans: PurchasePlan[] = seedRows.map(({ supplier, planned, 
     const firstSupplier = purchaseSuppliers.find(item => item.label === supplier)!;
     const quantities = [Math.floor(planned * 40 / 100), Math.floor(planned * 35 / 100)];
     quantities.push(planned - quantities[0]! - quantities[1]!);
-    return { ...row, salesFreightClosed: freightStates[index]![0], costFreightClosed: freightStates[index]![1], lines: quantities.map((quantity,line) => {
+    const dayMonth = row.code.split('-')[1]!;
+    return { ...row, deliveryDate: `2026-${dayMonth.slice(2, 4)}-${dayMonth.slice(0, 2)}`, salesFreightClosed: freightStates[index]![0], costFreightClosed: freightStates[index]![1], lines: quantities.map((quantity,line) => {
         const product = purchaseProducts[(index + line) % purchaseProducts.length]!;
         const vendor = line === 0 ? firstSupplier : purchaseSuppliers[(purchaseSuppliers.indexOf(firstSupplier) + line) % purchaseSuppliers.length]!;
         const actual = received === null ? null : received === 0 ? 0 : quantity - (line === 1 ? planned - received : 0);

@@ -1,14 +1,29 @@
 export type PurchaseStatus = 'draft' | 'waiting' | 'confirmed' | 'short';
 export type PurchaseLine = { id: string; productId: string; productName: string; sku: string; supplierId: string; supplierName: string; planned: number; received: number | null; notes?: string; costPrice?: string | null; salePrice?: string | null };
 export type PurchasePlan = {
-    code: string; detail: string; siteId: string; siteLabel: string;
+    code: string; detail: string; deliveryDate: string; siteId: string; siteLabel: string;
     lines: PurchaseLine[]; status: PurchaseStatus; direct?: boolean; notes?: string;
-    salesFreightClosed: boolean; costFreightClosed: boolean;
+    salesFreightClosed: boolean; costFreightClosed: boolean; shortClosed?: boolean; shortReason?: string;
 };
+
+export function purchaseStatusKey(row: PurchasePlan) { return row.status === 'confirmed' ? row.direct ? 'direct' : 'received' : row.status; }
+export function purchaseStatusLabel(row: PurchasePlan) {
+    const key = purchaseStatusKey(row);
+    if (key === 'short') return `Nhận thiếu ${new Intl.NumberFormat('vi-VN', { minimumFractionDigits: 3, maximumFractionDigits: 3 }).format(purchaseTotals(row).missing / 1000)} kg`;
+    return { draft: 'Nháp - Chưa áp dụng', direct: 'Admin nhập trực tiếp', waiting: 'Chờ sạp nhận', received: 'Đã nhận đủ' }[key];
+}
+
+export function closePurchaseShort(rows: readonly PurchasePlan[], code: string, reason: string): PurchasePlan[] {
+    const plan = requirePurchase(rows, code);
+    if (plan.status !== 'short' || plan.shortClosed || purchaseTotals(plan).missing <= 0) throw new Error('Phiếu không còn phần thiếu cần đóng.');
+    if (!reason.trim() || reason.trim().length > 1000) throw new Error('Vui lòng nhập lý do đóng thiếu, tối đa 1.000 ký tự.');
+    return rows.map(row => row.code === code ? { ...row, shortClosed: true, shortReason: reason.trim() } : row);
+}
 
 export function purchaseReceiptStatus(row: PurchasePlan): 'new' | 'received' {
     return row.lines.some(line => (line.received ?? 0) > 0) ? 'received' : 'new';
 }
+export function canEditPurchaseProducts(row: PurchasePlan) { return (row.status === 'draft' || row.status === 'waiting') && purchaseReceiptStatus(row) === 'new'; }
 
 export function purchaseTotals(row: PurchasePlan) {
     return {
@@ -37,6 +52,34 @@ export function purchaseDetails(rows: readonly PurchasePlan[], code: string) {
 
 export type PurchaseLineDraft = { id?: string; productId: string; supplierId: string; quantity: string; notes: string };
 export type PurchasePriceDraft = { id: string; cost: string; sale: string };
+export type PurchaseDraft = { siteId: string; deliveryDate: string; notes: string; lines: PurchaseLineDraft[] };
+
+export function purchaseDateLabel(value: string) {
+    const [year, month, day] = value.split('-');
+    return `${day}/${month}/${year}`;
+}
+
+export function nextPurchaseCode(rows: readonly PurchasePlan[], date: string) {
+    const prefix = `KH-${date.slice(8, 10)}${date.slice(5, 7)}-`;
+    let number = 1;
+    while (rows.some(row => row.code === `${prefix}${String(number).padStart(2, '0')}`)) number++;
+    return `${prefix}${String(number).padStart(2, '0')}`;
+}
+
+export function buildPurchaseDraft(rows: readonly PurchasePlan[], draft: PurchaseDraft, sites: readonly SupplierOption[], products: readonly ProductOption[], suppliers: readonly SupplierOption[], status: 'draft' | 'waiting' = 'draft'): PurchasePlan {
+    const site = sites.find(option => option.id === draft.siteId);
+    if (!site) throw new Error('Vui lòng chọn sạp nhận.');
+    const date = new Date(`${draft.deliveryDate}T12:00:00Z`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(draft.deliveryDate) || Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== draft.deliveryDate) throw new Error('Vui lòng chọn ngày giao hợp lệ.');
+    if (draft.notes.length > 1000) throw new Error('Ghi chú phiếu tối đa 1.000 ký tự.');
+    if (!draft.lines.length || draft.lines.length > 200) throw new Error('Phiếu cần từ 1 đến 200 dòng sản phẩm.');
+    let plan: PurchasePlan = { code: nextPurchaseCode(rows, draft.deliveryDate), detail: status === 'draft' ? 'Kế hoạch nháp' : 'Chờ sạp nhận', deliveryDate: draft.deliveryDate, siteId: site.id, siteLabel: site.label, status, notes: draft.notes.trim(), lines: [], salesFreightClosed: false, costFreightClosed: false };
+    for (const [index, line] of draft.lines.entries()) {
+        try { plan = savePurchaseProduct([plan], plan.code, { ...line, id: undefined }, products, suppliers)[0]!; }
+        catch (error) { throw new Error(`Dòng ${index + 1}: ${error instanceof Error ? error.message : 'Dữ liệu không hợp lệ.'}`); }
+    }
+    return plan;
+}
 type ProductOption = { id: string; label: string; sku: string };
 type SupplierOption = { id: string; label: string };
 
@@ -46,7 +89,7 @@ function requirePurchase(rows: readonly PurchasePlan[], code: string) {
     return plan;
 }
 function requireUnreceived(plan: PurchasePlan) {
-    if (purchaseReceiptStatus(plan) === 'received') throw new Error('Phiếu đã nhận hàng, chỉ được cập nhật giá bán và giá vốn.');
+    if (!canEditPurchaseProducts(plan)) throw new Error('Phiếu đã nhận hàng, chỉ được cập nhật giá bán và giá vốn.');
 }
 export function removePurchase(rows: readonly PurchasePlan[], code: string): PurchasePlan[] {
     requireUnreceived(requirePurchase(rows, code));
@@ -92,7 +135,7 @@ function parsePurchasePrice(value: string) {
 }
 export function savePurchasePrices(rows: readonly PurchasePlan[], code: string, drafts: readonly PurchasePriceDraft[]): PurchasePlan[] {
     const plan = requirePurchase(rows, code);
-    if (purchaseReceiptStatus(plan) !== 'received') throw new Error('Chỉ cập nhật giá bán và giá vốn sau khi nhận hàng.');
+    if (canEditPurchaseProducts(plan)) throw new Error('Chỉ cập nhật giá bán và giá vốn sau khi nhận hàng.');
     if (drafts.length !== plan.lines.length || new Set(drafts.map(line => line.id)).size !== plan.lines.length) throw new Error('Danh sách sản phẩm đã thay đổi. Vui lòng kiểm tra lại.');
     const prices = new Map(drafts.map(draft => {
         if (!plan.lines.some(line => line.id === draft.id)) throw new Error('Sản phẩm này không còn trong phiếu.');
@@ -104,14 +147,14 @@ export function savePurchasePrices(rows: readonly PurchasePlan[], code: string, 
 export function filterPurchasePlans(rows: readonly PurchasePlan[], query: string, siteId: string, status: string) {
     const normalize = (value: string) => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
     const term = normalize(query.trim());
-    return rows.filter(row => (siteId === 'all' || row.siteId === siteId) && (status === 'all' || purchaseReceiptStatus(row) === status)
+    return rows.filter(row => (siteId === 'all' || row.siteId === siteId) && (status === 'all' || purchaseStatusKey(row) === status)
         && normalize(`${row.code} ${row.detail} ${row.lines.map(line => `${line.productName} ${line.sku} ${line.supplierName}`).join(' ')}`).includes(term));
 }
 
 export function purchaseSummary(rows: readonly PurchasePlan[]) {
     const waiting = rows.filter(row => row.status === 'waiting');
     const confirmed = rows.filter(row => row.status === 'confirmed');
-    const short = rows.filter(row => row.status === 'short');
+    const short = rows.filter(row => row.status === 'short' && !row.shortClosed);
     return {
         drafts: rows.filter(row => row.status === 'draft').length,
         waiting: waiting.length, planned: waiting.reduce((sum,row) => sum + purchaseTotals(row).planned, 0),

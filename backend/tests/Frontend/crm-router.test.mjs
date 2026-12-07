@@ -60,7 +60,15 @@ test('frontend routes resolve real URLs, context, browser history and missing sc
             const list = await renderCurrent();
             assert.ok(list.includes('Xóa phiếu KH-0512-06'));
             assert.ok(!list.includes('Xóa phiếu PN-0512-05'));
-            assert.ok(!list.includes('Sửa / Phát hành') && !list.includes('Đóng thiếu'));
+            assert.ok(!list.includes('Sửa / Phát hành') && list.includes('Đóng thiếu'));
+            const header = list.match(/<thead>([\s\S]*?)<\/thead>/)[1];
+            assert.equal((header.match(/scope="col"/g) ?? []).length, 9);
+            assert.ok(header.includes('Ngày giao'));
+            await router.push('/purchase-plans/create');
+            assert.equal(router.currentRoute.value.meta.ready, true);
+            const create = await renderCurrent();
+            assert.ok(create.includes('Nhà cung cấp dòng 1'));
+            assert.ok(create.includes('Xem lại &amp; Phát hành'));
             await router.push('/purchase-plans/details/KH-0512-06');
             const draft = await renderCurrent();
             assert.ok(draft.includes('crm-purchase-product-actions'));
@@ -80,7 +88,7 @@ test('direct entry and reload URLs receive the frontend HTML without a backend',
         http.listen(0, '127.0.0.1');
         await once(http, 'listening');
         const base = `http://127.0.0.1:${http.address().port}`;
-        for (const path of ['/dashboard', '/purchase-plans', '/purchase-plans/details/PN-0312-01?action=close-short', '/no-such-screen']) {
+        for (const path of ['/dashboard', '/purchase-plans', '/purchase-plans/create', '/purchase-plans/details/PN-0312-01?action=close-short', '/no-such-screen']) {
             const response = await fetch(base + path, { headers: { Accept: 'text/html' } });
             assert.equal(response.status, 200, path);
             assert.match(await response.text(), /resources\/js\/ui\/main.ts/);

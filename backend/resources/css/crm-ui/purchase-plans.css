@@ -89,3 +89,95 @@
 .crm-ui .crm-purchases__empty .crm-purchases__row-button { margin-top: 12px; }
 @media (max-width: 1180px) { .crm-ui .crm-purchases__heading { flex-wrap: wrap; } .crm-ui .crm-purchases__heading > div:first-child { flex-basis: 100%; } }
 @media (prefers-reduced-motion: reduce) { .crm-ui .crm-purchases__button, .crm-ui .crm-purchases__row-button, .crm-ui .crm-purchases__page-button { transition: none; transform: none; } }
+
+/* List: a separate, consistently aligned column for each value. */
+.crm-ui .crm-purchase-list-table { table-layout: fixed; min-width: 1360px; }
+.crm-ui .crm-purchase-list-table .purchase-col-code { width: 12%; }
+.crm-ui .crm-purchase-list-table .purchase-col-date { width: 10%; }
+.crm-ui .crm-purchase-list-table .purchase-col-site { width: 12%; }
+.crm-ui .crm-purchase-list-table .purchase-col-quantity { width: 9%; }
+.crm-ui .crm-purchase-list-table .purchase-col-status { width: 10%; }
+.crm-ui .crm-purchase-list-table .purchase-col-freight { width: 9%; }
+.crm-ui .crm-purchase-list-table .purchase-col-actions { width: 20%; }
+.crm-ui .crm-purchase-list-table tbody th { width: auto; }
+.crm-ui .crm-purchase-list-table .crm-purchases__badge { max-width: 100%; white-space: normal; text-wrap: balance; vertical-align: middle; }
+.crm-ui .crm-purchase-list-table tbody :is(th, td) { height: 72px; padding-block: 16px; }
+.crm-ui .crm-purchases__table .purchase-cell-center { text-align: center; }
+.crm-ui .purchase-code-link { font-weight: 600; color: #161d18; }
+.crm-ui .purchase-code-link:hover { color: #0f5132; }
+.crm-ui .purchase-date-cell, .crm-ui .purchase-quantity-cell { font-variant-numeric: tabular-nums; }
+.crm-ui .crm-purchases__table .purchase-quantity-cell { font-weight: 600; }
+.crm-ui .purchase-unit { color: #526057; font-size: 11px; font-weight: 400; }
+
+/* Form structure follows ST-009; suppliers belong to each product line. */
+.crm-ui .purchase-form-card { padding: 24px; border: 1px solid #bfcbc2; border-radius: 16px; background: #fff; }
+.crm-ui .purchase-form-card__header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 16px; margin-bottom: 20px; border-bottom: 1px solid #bfcbc2; }
+.crm-ui .purchase-form-card__header > div { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.crm-ui .purchase-form-code { color: #161d18; font: 700 18px/24px Inter, sans-serif; font-variant-numeric: tabular-nums; }
+.crm-ui .purchase-form-hint { display: inline-flex; align-items: center; gap: 6px; color: #526057; font: 400 12px/18px Inter, sans-serif; }
+.crm-ui .purchase-form-hint .material-symbols-outlined { font-size: 17px; }
+.crm-ui .purchase-create-form, .crm-ui .purchase-form-products { display: flex; flex-direction: column; gap: 20px; }
+.crm-ui .purchase-form-products { gap: 12px; }
+.crm-ui .purchase-form-meta { display: grid; grid-template-columns: minmax(240px, 1fr) minmax(200px, .65fr) 1fr; gap: 16px; }
+.crm-ui .purchase-field { min-width: 0; }
+.crm-ui .purchase-field > label { display: block; margin-bottom: 6px; color: #3d4941; font: 600 12px/18px Inter, sans-serif; }
+.crm-ui .purchase-field .ui-select__trigger, .crm-ui .purchase-form-input, .crm-ui .purchase-date-trigger { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid #bfcbc2; border-radius: 12px; background: #fff; color: #161d18; font: 400 13px/20px Inter, sans-serif; }
+.crm-ui .purchase-date-trigger { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-variant-numeric: tabular-nums; }
+.crm-ui .purchase-date-trigger .material-symbols-outlined { font-size: 18px; color: #526057; }
+.crm-ui .purchase-date-trigger .is-placeholder, .crm-ui .purchase-form-input::placeholder { color: #66746b; }
+.crm-ui .purchase-form-table { table-layout: fixed; min-width: 1160px; }
+.crm-ui .purchase-form-table th:nth-child(1) { width: 24%; }
+.crm-ui .purchase-form-table th:nth-child(2) { width: 12%; }
+.crm-ui .purchase-form-table th:nth-child(3) { width: 24%; }
+.crm-ui .purchase-form-table th:nth-child(4), .crm-ui .purchase-form-table th:nth-child(5) { width: 10%; }
+.crm-ui .purchase-form-table th:nth-child(6) { width: 16%; }
+.crm-ui .purchase-form-table th:nth-child(7) { width: 4%; }
+.crm-ui .purchase-form-table .ui-select__trigger { min-height: 44px; padding: 8px 12px; background: #fff; font-size: 13px; font-weight: 500; }
+.crm-ui .purchase-form-input--quantity { text-align: right; font-variant-numeric: tabular-nums; }
+.crm-ui .purchase-price-empty { display: block; min-height: 44px; }
+.crm-ui .purchase-delete-line { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 8px; color: #526057; }
+.crm-ui .purchase-delete-line .material-symbols-outlined { font-size: 19px; }
+.crm-ui .purchase-delete-line:hover { color: #b42318; background: #fff0ed; }
+.crm-ui .purchase-create-form [aria-invalid='true'] { border-color: #b42318; }
+.crm-ui .purchase-form-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 16px; border-top: 1px solid #bfcbc2; }
+.crm-ui .purchase-form-footer p { color: #3d4941; font: 500 13px/20px Inter, sans-serif; }
+.crm-ui .purchase-form-footer strong { color: #0f5132; font-variant-numeric: tabular-nums; }
+.crm-ui .purchase-form-footer p > span { font-weight: 400; }
+.crm-ui .purchase-form-footer > div { display: flex; gap: 8px; }
+.crm-ui .purchase-review-lines { display: flex; flex-direction: column; max-height: 300px; overflow-y: auto; margin-top: 16px; }
+.crm-ui .purchase-review-lines article { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid #bfcbc2; font: 500 13px/20px Inter, sans-serif; }
+.crm-ui .purchase-review-lines small { display: block; color: #526057; font-weight: 400; overflow-wrap: anywhere; }
+.crm-ui .purchase-review-lines b { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.crm-ui .purchase-review-total { display: flex; justify-content: space-between; gap: 12px; padding-top: 12px; border-top: 1px solid #bfcbc2; color: #0f5132; font: 600 13px/20px Inter, sans-serif; }
+.crm-ui .purchase-review-notes { margin-top: 12px; color: #526057; font: 400 12px/18px Inter, sans-serif; overflow-wrap: anywhere; }
+
+/* ST-010 progress cards, followed by the six-column detail required by KH. */
+.crm-ui .purchase-detail-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.crm-ui .purchase-detail-kpis article { display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid #bfcbc2; border-radius: 16px; background: #fff; }
+.crm-ui .purchase-detail-kpis article > span { color: #526057; font: 600 12px/16px Inter, sans-serif; }
+.crm-ui .purchase-detail-kpis strong { font: 700 20px/26px Inter, sans-serif; font-variant-numeric: tabular-nums; }
+.crm-ui .purchase-detail-kpis small { font-size: 12px; font-weight: 500; }
+.crm-ui .purchase-detail-kpis p { color: #526057; font: 400 12px/18px Inter, sans-serif; }
+.crm-ui .purchase-value-green { color: #0f5132; }
+.crm-ui .purchase-detail-note { margin-top: 16px; padding-top: 12px; border-top: 1px solid #bfcbc2; color: #526057; font: 400 13px/20px Inter, sans-serif; overflow-wrap: anywhere; }
+.crm-ui .crm-purchases__badge--draft { color: #526057; background: #e8f0eb; }
+.crm-ui .crm-purchases__badge--direct { color: #075985; background: #e0f2fe; }
+.crm-ui .crm-purchases__badge--waiting { color: #78350f; background: #fef3c7; }
+.crm-ui .crm-purchases__badge--short { color: #93000a; background: #ffdad6; }
+.crm-ui .purchase-short-closed { display: block; margin-top: 4px; color: #526057; font: 400 11px/16px Inter, sans-serif; }
+.crm-ui .purchase-short-action { color: #8a3b12; border-color: #e5d7b8; background: #fff8e6; }
+.crm-ui .purchase-detail-content { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 16px; }
+.crm-ui .purchase-detail-content > section { min-width: 0; }
+.crm-ui .purchase-short-panel { display: flex; flex-direction: column; gap: 20px; padding: 20px; border: 1px solid #bfcbc2; border-radius: 16px; background: #fff; }
+.crm-ui .purchase-short-panel.is-requested { border-color: #a94e08; }
+.crm-ui .purchase-short-panel header { display: flex; justify-content: space-between; align-items: start; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid #bfcbc2; }
+.crm-ui .purchase-short-panel h2 { font: 700 18px/24px Inter, sans-serif; }
+.crm-ui .purchase-short-panel header p, .crm-ui .purchase-short-caption { margin-top: 6px; color: #526057; font: 400 12px/18px Inter, sans-serif; }
+.crm-ui .purchase-short-panel form { display: flex; flex-direction: column; gap: 16px; }
+.crm-ui .purchase-short-panel textarea { resize: vertical; }
+.crm-ui .purchase-short-panel footer { display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 1px solid #bfcbc2; }
+.crm-ui .purchase-short-panel footer p { color: #526057; font: 400 12px/18px Inter, sans-serif; }
+.crm-ui .purchase-short-panel [aria-invalid='true'] { border-color: #b42318; }
+.crm-ui .purchase-short-confirmed { display: flex; align-items: center; gap: 8px; color: #0f5132; font: 600 13px/20px Inter, sans-serif; }
+.crm-ui .purchase-short-reason { white-space: pre-wrap; overflow-wrap: anywhere; color: #3d4941; font: 400 13px/20px Inter, sans-serif; }
+@media (min-width: 1700px) { .crm-ui .purchase-detail-content.has-shortage { grid-template-columns: minmax(0, 1fr) 340px; } }

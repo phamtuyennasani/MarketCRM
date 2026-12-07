@@ -1,5 +1,11 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Tạo/chi tiết phiếu, chín cột và năm trạng thái — 08/12/2026
+
+Đọc lại ST-009/ST-010 trực tiếp Stitch MCP và lưu HTML nguyên bản. Triển khai route tạo phiếu thật, form nhiều sản phẩm/NCC theo dòng, lịch thư viện, lượng/ghi chú, tổng, lưu nháp và xem lại phát hành vào state phiên. Chi tiết có tiến độ, ngày giao, bảng sáu cột và form Đóng thiếu theo KH mới nhất. Danh sách tách Mã/Ngày giao và Dự kiến/Thực nhận, status/cước căn giữa, select arrow phải. Năm trạng thái được lọc riêng, chỉ Nháp/Chờ sạp nhận được xóa/sửa cấu trúc; Direct/Đã đủ/Nhận thiếu khóa cấu trúc. Đóng thiếu mock không đổi lượng/giá/cước và không chạy lần hai; giá nháp giữ khi đóng thiếu. [Đặc tả](design/purchase-ui-20261208.md).
+
+Build/typecheck + 24 test dữ liệu/guard/router/render đạt. Chưa gọi API/backend, không thay DB nên không backup SQL. Browser và ảnh đối chiếu cập nhật sau lượt kiểm thực tế; không chuyển tick lịch sử sang nghiệm thu vòng mới. Các WIP ngoài phạm vi giữ nguyên.
+
 ## Thao tác phiếu nhập theo trạng thái nhận hàng — 07/12/2026
 
 KH chốt tiếp: bỏ Sửa/Phát hành/Đóng thiếu khỏi danh sách. Phiếu chưa nhận có Xem chi tiết/Xóa phiếu (xác nhận), đã nhận chỉ Xem chi tiết. Chi tiết chưa nhận có Thêm/Sửa/Xóa sản phẩm, chọn sản phẩm/NCC bằng select tìm kiếm, lượng kg3lẻ và ghi chú; giữ bảng sáu cột, thao tác dòng đặt trong ô sản phẩm. Đã nhận, gồm nhận thiếu, khóa cấu trúc/số lượng/NCC/ghi chú và chỉ cho cập nhật giá vốn/giá bán. Giá ban đầu trống, có thể để trống hoặc nhập0, tối đa4lẻ, lưu chuỗi không qua float. Lưu giá không đổi cờ chốt cước. [Ma trận/giới hạn](design/ST-010-purchase-details-ui.md).
