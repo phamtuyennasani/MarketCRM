@@ -19,7 +19,8 @@
 - [x] ST-050: hai panel Xem lại/Kết quả theo frame. Chỉ sau xác nhận mới hiện kết quả; reload không tự ghi hoặc giả thành công khi mất state. Back giữ bản xem lại chưa xác nhận; link chi tiết/đóng thiếu đúng mã.
 - [x] Inter, desktop full width, control CSS/focus/disabled/invalid, select có tìm/arrow phải, lịch thư viện, checkbox CSS, animation chung/reduced motion. Lazy load màn con, entry471,93kB.
 - [x] Build/typecheck và35test liên quan đạt:18dữ liệu/guard +7flow +10router/render/devfallback. Chạy lại10router/render sau tách bundle.
-- [ ] Browser QA/ảnh đối chiếu từng màn và nghiệm thu toàn frame.
+- [x] Browser đã mở ST-009 qua URL trực tiếp, thấy card/form3trường, bảng NCC trước sản phẩm/giá, tổng và các CTA. [Ảnh CRM](../evidence/assets/purchase-group-20261208/ST-009-crm.jpg).
+- [ ] Chưa đủ browser QA/ảnh đối chiếu5màn và nghiệm thu toàn frame: hai lệnh chuyển sang HTML nguồn bị Computer Use báo có thao tác đồng thời trong Chrome; đọc lại AX vẫn ở đúng form tạo, chưa chụp được nguồn và các màn khác. Không dùng ảnh ST-009 để chứng nhận toàn luồng.
 
 ## Dữ liệu và quy tắc mô phỏng
 

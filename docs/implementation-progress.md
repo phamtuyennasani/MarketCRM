@@ -4,7 +4,7 @@
 
 KH giao làm các màn còn lại trong nhóm; đọc lại5frame MCP ST-009/010/011/049/050, lưu nguồn. Form chung bố cục mới3trường/NCC trước sản phẩm/giá tùy chọn/tổng và xem lại; chi tiết4KPI/bảng5cột/lịch sử/panel đóng thiếu, giá Xem–Sửa–Lưu/Hủy. Thêm Direct chống trùng/khóa sạp fixture, nhận theo kế hoạch/SELLABLE-HOLD/giải trình thừa và trang xem lại-kết quả có context router. Snapshot/stale/duplicate/replay kiểm trong state phiên; không hiện thành công trước xác nhận, không cộng đôi, code thiếu không tự mở phiếu khác. [Đặc tả + nguồn + giới hạn](design/purchase-group-20261208.md).
 
-Build/typecheck +35test đạt, chạy lại10router/render/fallback sau lazy load; entry471,93kB. Chưa chốt browser/cặp ảnh5màn hoặc100%frame. Không gọi API/backend/DB, không thêm writer Office; mã/lịch sử DEMO chỉ minh họa, refresh reset. Không backup SQL vì DB nguồn không đổi. WIP khác giữ nguyên.
+Build/typecheck +35test đạt, chạy lại10router/render/fallback sau lazy load; entry471,93kB. Browser đã thấy/chụp ST-009 (form3trường/bảng NCC–sản phẩm/giá/tổng/CTA); chuyển sang nguồn hai lần bị Computer Use báo thao tác đồng thời trong Chrome. Chưa chốt cặp ảnh5màn hoặc100%frame. Không gọi API/backend/DB, không thêm writer Office; mã/lịch sử DEMO chỉ minh họa, refresh reset. Không backup SQL vì DB nguồn không đổi. WIP khác giữ nguyên.
 
 ## Làm lại ST-002 theo frame Stitch mới — 08/12/2026
 
