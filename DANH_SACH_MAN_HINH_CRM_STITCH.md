@@ -10,28 +10,155 @@ Nguồn: [Dự án Stitch](https://stitch.google.com/projects/121004566440648167
 
 | Nhóm | Số màn/trạng thái khác tên | Bản Sáng | Bản Tối | Tổng frame |
 |---|---:|---:|---:|---:|
-| Frame có tiền tố CRM Admin / CRM | 65 | 65 | 65 | 130 |
+| 65 màn CRM đã kiểm kê trước | 65 | 65 | 65 | 130 |
 | Frame bổ sung QA01–QA24 | 24 | 24 | 24 | 48 |
-| **Tổng** | **89** | **89** | **89** | **178** |
+| Header CRM bổ sung | 2 | 2 | 0 | 2 |
+| **Tổng hiện tại** | **91** | **91** | **89** | **180** |
 
-Mỗi dòng checklist đại diện cho **một cặp Sáng + Tối**. Các form, modal, drawer, bước xem lại và kết quả là các frame/trạng thái riêng theo tên trên Stitch; không đồng nghĩa có 89 module hoặc 178 URL ứng dụng. Giữ các tên gần nhau hoặc trùng phạm vi nghiệp vụ thành các dòng riêng vì chúng là các frame khác nhau đã được thiết kế.
+Mỗi dòng ở mục A/B/C theo dõi **một màn hoặc trạng thái bản Sáng** trong đợt hiện tại. 89 màn cũ có hai frame thiết kế Sáng/Tối; hai trạng thái Header mới hiện chỉ có bản Sáng. Bản Tối được làm sau và theo dõi riêng, không chặn tick bản Sáng. Các form, modal, drawer, bước xem lại và kết quả là các trạng thái riêng theo tên trên Stitch; không đồng nghĩa có 91 module hoặc 180 URL ứng dụng.
 
 Đối chiếu Stitch MCP ở mốc ST-011: cả89 tên bản Sáng trong checklist khớp trong242 screen của project;242 không phải số màn CRM hoặc số cặp nghiệm thu. **Đính chính liên kết nghiệp vụ:** ST-011 là **Nhập kho trực tiếp**; nhận hàng theo kế hoạch là **ST-049/ST-050**. Các ghi chú cũ gọi luồng nhận kế hoạch là ST-011 được hiểu theo đính chính này; số kiểm thử và bằng chứng lịch sử giữ nguyên.
 
-## Quy tắc đánh dấu hoàn thành
+**Kiểm kê mới qua Stitch MCP ngày 07/12/2026:** 244 screen toàn project, trong đó **91 frame CRM Sáng + 89 frame CRM Tối = 180 frame CRM/QA**. So với danh sách cũ có thêm hai frame Header (ST-090/ST-091). Không lọc chỉ `DESKTOP` vì bộ chọn thời gian ST-063 thiếu metadata thiết bị. [Danh sách gọn Tên – checklist](DANH_SACH_MAN_HINH_CRM_SANG_STITCH.md) · [Bằng chứng MCP](docs/evidence/CRM-light-inventory-20261207.json).
 
-- `[x]` chỉ khi **cả bản Sáng và bản Tối** của đúng frame đã triển khai xong, hoạt động đúng và được đối chiếu đạt **100% thiết kế Stitch đã duyệt**.
-- `[ ]` khi chưa làm, đang làm, đã có code nhưng còn lệch thiết kế, hoặc chưa đủ bằng chứng đối chiếu. Có route, API, component dùng chung hoặc build/test đạt không tự làm hoàn thành một dòng.
-- Đối chiếu đúng bố cục từng frame: sidebar/header, vị trí và tỷ lệ các vùng, typography, màu, nền, viền, bo góc, khoảng cách, icon, control, bảng/cột, bộ lọc, KPI, tab, form, modal/drawer và trạng thái đang mở. Không tự gộp màn, đổi bảng thành thẻ, thay drawer bằng trang riêng hoặc thay bố cục bằng mẫu CRUD chung làm lệch thiết kế.
-- Kiểm bằng browser với nội dung và trạng thái tương đương ở cùng kích thước viewport; lưu đường dẫn bằng chứng đối chiếu Sáng/Tối và revision source trước khi tick. Theo yêu cầu hiện tại, CRM chỉ desktop: main/form/bảng giãn theo viewport trừ sidebar, không đóng khung1280; không yêu cầu phát triển/QA mobile CRM ở đợt này. Kiểm bàn phím/focus, validation, loading/empty/error, pending/stale/unknown và reduced motion trong phạm vi màn; kiểm mobile cũ vẫn là bằng chứng lịch sử.
-- Số liệu nghiệp vụ phải lấy từ Laravel theo quyền; dữ liệu demo trên Stitch dùng để đối chiếu hình thức, không được hard-code thành số liệu vận hành. Không tự thêm quyền hoặc nghiệp vụ trái ma trận CRM để bắt chước một bản vẽ cũ.
-- Sau mỗi màn hoàn tất, cập nhật dòng tương ứng, bảng bằng chứng và tổng tiến độ. Tick một dòng nghĩa là hoàn tất đủ hai theme; nếu mới xong một theme thì ghi rõ ở ghi chú và giữ `[ ]`.
+## Quy tắc đánh dấu hiện hành — bản Sáng trước
 
-## Tiến độ nghiệm thu 100% Stitch
+Theo yêu cầu mới nhất ngày **07/12/2026**: “check list hết, vì giao diện tối làm sau”. Checkbox chính ở mục A/B/C chỉ theo dõi tiến độ **bản Sáng**; bản Tối làm trong đợt riêng.
 
-**Đã xác nhận đạt: 0/89 cặp, tương ứng 0/178 frame. Còn 89/89 cặp cần đối chiếu và hoàn thiện.**
+- `[x]`: đã triển khai và kiểm tra phạm vi bản Sáng được ghi trong bằng chứng, hoặc giao diện hiện có được KH xác nhận giữ nguyên. Không chờ bản Tối mới tick Sáng.
+- `[ ]`: chưa triển khai/chưa kiểm đủ phạm vi Sáng hoặc còn phần chưa chốt. ST-006 và ST-009 đã có nền nhưng vẫn giữ trống vì các gate riêng của bản Sáng.
+- Thiết kế Stitch đã duyệt vẫn là chuẩn: giữ bố cục, typography, màu, spacing và control; dùng dữ liệu Laravel theo quyền. Không tự thêm nghiệp vụ hoặc số liệu mẫu vào vận hành.
+- CRM hiện chỉ desktop: trang, bảng, form và phần tử bên trong giãn hợp lý theo viewport; không đóng khung theo chiều rộng frame và không mở việc mobile.
+- Các sai khác hình thức, workflow phụ thuộc, pixel-diff, phục hồi hoặc kiểm tải còn mở trong bằng chứng vẫn phải theo dõi. Tick tiến độ Sáng không tự đóng những gate đó hay chứng nhận toàn bộ cặp Sáng/Tối đạt 100%.
+- Sau mỗi màn: kiểm tra phù hợp, cập nhật checklist/bằng chứng, commit, push và xác minh remote. Ghi riêng kết quả bản Tối khi đến đợt đó.
 
-Hiện chưa chốt màn toàn phạm vi100%. ST-001, ST-002, ST-003, ST-004, ST-005, ST-007, ST-008, ST-010, ST-011, ST-012, ST-013, ST-014, ST-015, ST-016, ST-017, ST-018, ST-019, ST-020 và ST-021 đã chốt phạm vi trình bày/control nội trang bản Sáng nêu trong bằng chứng; bản Tối cùng các phần còn chờ vẫn theo dõi riêng bên dưới. ST-011 có thêm QA co giãn thành phần desktop/wrap ASCII và build/smoke cuối; bài wrap dùng dữ liệu trình bày GET riêng, không thay bằng chứng nghiệp vụ native. ST-012 có ghi sổ/phục hồi native, proof66 bảng và QA desktop/số lớn; bài số lớn chỉ override GET, không POST. ST-006 đã triển khai nền Sáng và kết nối công nợ, còn gate màu trạng thái/hạn mức nêu riêng bên dưới. ST-009 đã triển khai/kiểm nền Sáng/create, còn mapping mã và các gate toàn phạm vi nêu bên dưới. Các màn WIP khác chưa được chốt. Không tick hoàn tất chỉ dựa trên phần code đã tạo.
+## Tiến độ bản Sáng hiện tại
+
+| Nhóm | Đã tích bản Sáng | Phần còn lại |
+|---|---:|---|
+| A — 65 màn và biến thể CRM | **20/65** | 2 màn đã có nền còn gate; 43 màn chưa chốt theo frame riêng |
+| B — 24 màn QA bổ sung | **0/24** | 24 màn chưa chốt theo frame riêng |
+| C — 2 trạng thái Header bổ sung | **0/2** | 2 frame chưa chốt riêng |
+| **Tổng bản Sáng** | **20/91** | **71 màn còn lại** |
+
+Trong 20 màn được tích: **19 màn đã triển khai và có QA** (ST-001–005, ST-007–008, ST-010–021); **ST-022** giữ giao diện đăng nhập hiện có theo yêu cầu KH, không triển khai lại và không cộng thành một lượt QA Stitch mới. ST-006 và ST-009 giữ `[ ]`. Tiếp theo **ST-023 Sáng — Tài khoản của tôi**.
+
+**130 frame nhóm A** là tổng thiết kế Sáng/Tối của 65 màn cũ. Tổng hiện tại có **180 frame CRM/QA**: 91 Sáng, 89 Tối; đây là số lượng thiết kế, không phải số frame đã hoàn thành.
+
+## A. 65 màn và biến thể CRM — 130 frame
+
+- [x] **ST-001 — CRM Admin · Dashboard toàn chợ** — [Bằng chứng bản Sáng](docs/evidence/ST-001-light-controls-20261207.md).
+- [x] **ST-002 — CRM Admin · Kế hoạch & Danh sách phiếu nhập** — [Bằng chứng bản Sáng](docs/evidence/ST-002-light-20261207.md).
+- [x] **ST-003 — CRM Admin · Lô chờ giá & Tất cả lô** — [Bằng chứng bản Sáng](docs/evidence/ST-003-light-20261207.md).
+- [x] **ST-004 — CRM Admin · Kỳ vận hành & Duyệt kiểm kê** — [Bằng chứng bản Sáng](docs/evidence/ST-004-light-20261207.md).
+- [x] **ST-005 — CRM Admin · Quản lý sản phẩm** — [Bằng chứng bản Sáng](docs/evidence/ST-005-light-20261207.md).
+- [ ] **ST-006 — CRM Admin · Khách sỉ & Công nợ** — Đã có nền Sáng; còn gate màu trạng thái/hạn mức trong nhật ký.
+- [x] **ST-007 — CRM Admin · Đối soát quỹ & Phiếu thu** — [Bằng chứng bản Sáng](docs/evidence/ST-007-light-20261207.md).
+- [x] **ST-008 — CRM Admin · Tồn kho toàn chợ** — [Bằng chứng bản Sáng](docs/evidence/ST-008-light-20261207.md).
+- [ ] **ST-009 — CRM Admin · Tạo phiếu nhập dự kiến** — Đã có nền Sáng; còn khác biệt mã giữa mẫu và backend trong nhật ký.
+- [x] **ST-010 — CRM Admin · Chi tiết phiếu nhập & Đóng thiếu** — [Bằng chứng bản Sáng](docs/evidence/ST-010-light-20261207.md).
+- [x] **ST-011 — CRM Admin · Nhập kho trực tiếp** — [Bằng chứng bản Sáng](docs/evidence/ST-011-light-20261207.md).
+- [x] **ST-012 — CRM Admin · Điều chỉnh tồn** — [Bằng chứng bản Sáng](docs/evidence/ST-012-light-20261207.md).
+- [x] **ST-013 — CRM Admin · Lịch sử điều chỉnh tồn** — [Bằng chứng bản Sáng](docs/evidence/ST-013-light-20261207.md).
+- [x] **ST-014 — CRM Admin · Trả hàng & Cấn nợ** — [Bằng chứng bản Sáng](docs/evidence/ST-014-light-20261207.md).
+- [x] **ST-015 — CRM Admin · ADM01 Quản lý Sạp** — [Bằng chứng bản Sáng](docs/evidence/ST-015-light-20261207.md).
+- [x] **ST-016 — CRM Admin · ADM02 Quản lý Nhân viên** — [Bằng chứng bản Sáng](docs/evidence/ST-016-light-20261207.md).
+- [x] **ST-017 — CRM Admin · ADM03 Vai trò & Quyền** — [Bằng chứng bản Sáng](docs/evidence/ST-017-light-20261207.md).
+- [x] **ST-018 — CRM Admin · ADM04 Nhà cung cấp** — [Bằng chứng bản Sáng](docs/evidence/ST-018-light-20261207.md).
+- [x] **ST-019 — CRM Admin · ADM05 Hồ sơ & Form Khách hàng** — [Bằng chứng bản Sáng](docs/evidence/ST-019-light-20261207.md).
+- [x] **ST-020 — CRM Admin · ADM06 Chi tiết & Form Sản phẩm** — [Bằng chứng bản Sáng](docs/evidence/ST-020-light-20261207.md).
+- [x] **ST-021 — CRM Admin · ADM07 Danh mục Lý do** — [Bằng chứng bản Sáng](docs/evidence/ST-021-light-20261207.md).
+- [x] **ST-022 — CRM Admin · AUTH01 Đăng nhập CRM** — Giữ giao diện đăng nhập hiện có theo yêu cầu KH; không làm lại hoặc coi là một lượt đối chiếu Stitch mới.
+- [ ] **ST-023 — CRM Admin · AUTH02 Tài khoản của tôi** — Màn tiếp theo của đợt bản Sáng.
+- [ ] **ST-024 — CRM Admin · FIN01 Đơn bán, Hủy & Sửa giá**
+- [ ] **ST-025 — CRM Admin · FIN02 Phiếu thu & Sửa sai**
+- [ ] **ST-026 — CRM Admin · FIN04 Quỹ & Nguồn tiền**
+- [ ] **ST-027 — CRM Admin · FIN05 Duyệt kiểm quỹ**
+- [ ] **ST-028 — CRM Admin · FIN06 Bàn giao & Trách nhiệm**
+- [ ] **ST-029 — CRM Admin · FIN07 Nộp tiền quản lý**
+- [ ] **ST-030 — CRM Admin · FIN08 Sổ nợ, Nợ đầu & Điều chỉnh**
+- [ ] **ST-031 — CRM Admin · FIN09 Chuyển sổ kỳ kế toán**
+- [ ] **ST-032 — CRM Admin · INV01 Tồn đầu, Sổ kho & Lịch sử giữ hàng**
+- [ ] **ST-033 — CRM Admin · RPT01 Báo cáo & Xuất CSV**
+- [ ] **ST-034 — CRM Admin · NTF01 Hộp thư thông báo**
+- [ ] **ST-035 — CRM Admin · NTF02 Tùy chọn thông báo đẩy**
+- [ ] **ST-036 — CRM Admin · NTF03 Thông báo tổng Admin**
+- [ ] **ST-037 — CRM Admin · NTF04 Trạng thái thông báo**
+- [ ] **ST-038 — CRM Admin · SYS01 Bộ trạng thái UI & Toast**
+- [ ] **ST-039 — CRM · Sửa phiếu thu (Đổi khách hàng — đủ nợ)**
+- [ ] **ST-040 — CRM · Sửa phiếu thu (Đổi khách — vượt nợ sinh hoàn tiền)**
+- [ ] **ST-041 — CRM · Chuyển sang quản lý tiền · Bước 1: Chuẩn bị**
+- [ ] **ST-042 — CRM · Chuyển sang quản lý tiền · Bước 2: Đóng băng cơ sở cũ**
+- [ ] **ST-043 — CRM · Tồn đầu · Bước Xem lại & Xác nhận kiểm đếm**
+- [ ] **ST-044 — CRM · Tồn đầu · Kết quả Đã ghi sổ**
+- [ ] **ST-045 — CRM · Quản lý kỳ · Kích hoạt / Hủy / Bỏ qua sạp / Chặn đóng kỳ**
+- [ ] **ST-046 — CRM · Quản trị · Sửa tài khoản & Đổi sạp**
+- [ ] **ST-047 — CRM · Tài khoản cá nhân · Đổi mật khẩu**
+- [ ] **ST-048 — CRM · Báo cáo Vận hành chi tiết**
+- [ ] **ST-049 — CRM · Nhận hàng theo kế hoạch (Form mở)**
+- [ ] **ST-050 — CRM · Nhận hàng theo kế hoạch (Xem lại & Kết quả)**
+- [ ] **ST-051 — CRM · Tồn đầu · Drawer Thêm/Sửa 1 dòng**
+- [ ] **ST-052 — CRM · Báo cáo Tài chính · Doanh thu**
+- [ ] **ST-053 — CRM · Báo cáo Tài chính · Thực thu**
+- [ ] **ST-054 — CRM · Báo cáo Tài chính · Công nợ**
+- [ ] **ST-055 — CRM · Báo cáo Tài chính · Quỹ tiền mặt**
+- [ ] **ST-056 — CRM · Báo cáo Tài chính · Bàn giao - Người giữ tiền**
+- [ ] **ST-057 — CRM · Báo cáo Vận hành · Tổng quan**
+- [ ] **ST-058 — CRM · Báo cáo Vận hành · Bán hàng**
+- [ ] **ST-059 — CRM · Báo cáo Vận hành · Tồn kho**
+- [ ] **ST-060 — CRM · Báo cáo Vận hành · Hao hụt**
+- [ ] **ST-061 — CRM · Báo cáo Vận hành · Điều chuyển cũ (Lịch sử)**
+- [ ] **ST-062 — CRM · Báo cáo · Xuất CSV & Trạng thái Số liệu đã thay đổi**
+- [ ] **ST-063 — CRM · Báo cáo · Bộ chọn thời gian 4 chế độ**
+- [ ] **ST-064 — CRM · Bàn giao · Hoạt động trong khoảng**
+- [ ] **ST-065 — CRM · Tồn kho · Chi tiết biến động lô**
+
+## B. 24 màn/trạng thái bổ sung mã QA — 48 frame
+
+- [ ] **ST-066 — QA01 · Thông báo tổng — Danh sách**
+- [ ] **ST-067 — QA02 · Thông báo tổng — Soạn**
+- [ ] **ST-068 — QA03 · Thông báo tổng — Xem lại và gửi**
+- [ ] **ST-069 — QA04 · Thông báo tổng — Chi tiết đã gửi**
+- [ ] **ST-070 — QA05 · Trạng thái thông báo — Admin**
+- [ ] **ST-071 — QA06 · Tùy chọn push (8 công tắc)**
+- [ ] **ST-072 — QA07 · Hộp thư — Chi tiết thông báo mở**
+- [ ] **ST-073 — QA08 · Sửa phiếu thu — Form sửa số tiền**
+- [ ] **ST-074 — QA09 · Sửa phiếu thu — Form sửa khách**
+- [ ] **ST-075 — QA10 · Sửa phiếu thu — Preview & Chờ duyệt**
+- [ ] **ST-076 — QA11 · Đảo toàn bộ đơn bán — Modal & Kết quả**
+- [ ] **ST-077 — QA12 · Sửa giá đơn cũ — Form & Preview**
+- [ ] **ST-078 — QA13 · Hồ sơ cũ & Hủy đơn cần đối soát**
+- [ ] **ST-079 — QA14 · Khởi tạo nợ đầu — Form & Xem lại**
+- [ ] **ST-080 — QA15 · Điều chỉnh công nợ — Drawer thật**
+- [ ] **ST-081 — QA16 · Chuyển sang quản lý tiền (3 bước)**
+- [ ] **ST-082 — QA17 · Xác nhận tiền nộp quản lý**
+- [ ] **ST-083 — QA18 · Hủy phiếu nộp chưa giao — Modal**
+- [ ] **ST-084 — QA19 · Bàn giao — Giải quyết trách nhiệm**
+- [ ] **ST-085 — QA20 · Tồn đầu — Nháp, Xem lại & Ghi sổ**
+- [ ] **ST-086 — QA21 · Sổ kho & Lịch sử giữ hàng/hao hụt**
+- [ ] **ST-087 — QA22 · Quản lý kỳ — Tabs mở & Modal**
+- [ ] **ST-088 — QA23 · Nhân viên — Form tạo/sửa tài khoản**
+- [ ] **ST-089 — QA24 · Báo cáo tách bạch & Bộ trạng thái UI**
+
+## C. 2 trạng thái Header bổ sung — 2 frame Sáng
+
+- [ ] **ST-090 — CRM · Header · Tìm chức năng**
+- [ ] **ST-091 — CRM · Header · Thông báo & Tạo mới**
+
+## Bản Tối — làm sau
+
+**Bản Tối: 0/89 frame hiện có được chốt trong đợt đối chiếu Stitch.** Hai trạng thái Header bổ sung chưa có frame Tối trong kết quả MCP hiện tại. Giao diện Tối hoặc theme cũ đã có không tự được tính là đã đối chiếu đúng frame mới.
+
+- [ ] Triển khai và đối chiếu riêng 89 frame bản Tối sau đợt bản Sáng. Khi làm đến từng màn, ghi bằng chứng và tiến độ Tối riêng; không đổi lại tick Sáng đã hoàn tất.
+
+## Bằng chứng và các gate còn mở
+
+Các dòng Sáng đã tích ở mục A liên kết tới bằng chứng tương ứng. Đăng nhập ST-022 là trường hợp KH yêu cầu giữ giao diện hiện có; xem [bằng chứng chức năng UI-AUTH](docs/evidence/UI-AUTH-inertia-vue-20261205.md).
+
+Nhật ký dưới đây giữ nguyên số đo, kết quả kiểm thử, revision và các gate còn mở. Những câu “master vẫn `[ ]`”, “0/89 cặp” hoặc yêu cầu đủ hai theme là **cách ghi tại mốc lịch sử trước khi tách checklist Sáng/Tối**; trạng thái hiện hành nằm ở mục A/B/C phía trên. Không sửa bằng chứng cũ thành một lượt nghiệm thu mới.
+
+<details>
+<summary>Nhật ký triển khai và bằng chứng trước khi đổi cách đánh dấu</summary>
 
 ### Triển khai bản Sáng trước — ST-001
 
@@ -261,107 +388,7 @@ Các mốc chức năng đã có bằng chứng từ trước vẫn được gi�
 | Sạp, nhân sự, vai trò, sản phẩm, NCC, khách, lý do | [UI-CRM01](docs/evidence/UI-CRM01-foundation-20261207.md) | Có nền chức năng; các dòng liên quan còn chờ hoàn thiện theo đúng từng frame |
 | Kho, tài chính, báo cáo và hệ thống đang bổ sung | Working tree chưa chốt của lượt triển khai bị dừng | Đang làm; chưa nghiệm thu theo Stitch |
 
-## A. 65 màn và biến thể CRM — 130 frame
-
-- [ ] **ST-001 — CRM Admin · Dashboard toàn chợ**
-- [ ] **ST-002 — CRM Admin · Kế hoạch & Danh sách phiếu nhập**
-- [ ] **ST-003 — CRM Admin · Lô chờ giá & Tất cả lô**
-- [ ] **ST-004 — CRM Admin · Kỳ vận hành & Duyệt kiểm kê**
-- [ ] **ST-005 — CRM Admin · Quản lý sản phẩm**
-- [ ] **ST-006 — CRM Admin · Khách sỉ & Công nợ**
-- [ ] **ST-007 — CRM Admin · Đối soát quỹ & Phiếu thu**
-- [ ] **ST-008 — CRM Admin · Tồn kho toàn chợ**
-- [ ] **ST-009 — CRM Admin · Tạo phiếu nhập dự kiến**
-- [ ] **ST-010 — CRM Admin · Chi tiết phiếu nhập & Đóng thiếu**
-- [ ] **ST-011 — CRM Admin · Nhập kho trực tiếp**
-- [ ] **ST-012 — CRM Admin · Điều chỉnh tồn**
-- [ ] **ST-013 — CRM Admin · Lịch sử điều chỉnh tồn**
-- [ ] **ST-014 — CRM Admin · Trả hàng & Cấn nợ**
-- [ ] **ST-015 — CRM Admin · ADM01 Quản lý Sạp**
-- [ ] **ST-016 — CRM Admin · ADM02 Quản lý Nhân viên**
-- [ ] **ST-017 — CRM Admin · ADM03 Vai trò & Quyền**
-- [ ] **ST-018 — CRM Admin · ADM04 Nhà cung cấp**
-- [ ] **ST-019 — CRM Admin · ADM05 Hồ sơ & Form Khách hàng**
-- [ ] **ST-020 — CRM Admin · ADM06 Chi tiết & Form Sản phẩm**
-- [ ] **ST-021 — CRM Admin · ADM07 Danh mục Lý do**
-- [ ] **ST-022 — CRM Admin · AUTH01 Đăng nhập CRM**
-- [ ] **ST-023 — CRM Admin · AUTH02 Tài khoản của tôi**
-- [ ] **ST-024 — CRM Admin · FIN01 Đơn bán, Hủy & Sửa giá**
-- [ ] **ST-025 — CRM Admin · FIN02 Phiếu thu & Sửa sai**
-- [ ] **ST-026 — CRM Admin · FIN04 Quỹ & Nguồn tiền**
-- [ ] **ST-027 — CRM Admin · FIN05 Duyệt kiểm quỹ**
-- [ ] **ST-028 — CRM Admin · FIN06 Bàn giao & Trách nhiệm**
-- [ ] **ST-029 — CRM Admin · FIN07 Nộp tiền quản lý**
-- [ ] **ST-030 — CRM Admin · FIN08 Sổ nợ, Nợ đầu & Điều chỉnh**
-- [ ] **ST-031 — CRM Admin · FIN09 Chuyển sổ kỳ kế toán**
-- [ ] **ST-032 — CRM Admin · INV01 Tồn đầu, Sổ kho & Lịch sử giữ hàng**
-- [ ] **ST-033 — CRM Admin · RPT01 Báo cáo & Xuất CSV**
-- [ ] **ST-034 — CRM Admin · NTF01 Hộp thư thông báo**
-- [ ] **ST-035 — CRM Admin · NTF02 Tùy chọn thông báo đẩy**
-- [ ] **ST-036 — CRM Admin · NTF03 Thông báo tổng Admin**
-- [ ] **ST-037 — CRM Admin · NTF04 Trạng thái thông báo**
-- [ ] **ST-038 — CRM Admin · SYS01 Bộ trạng thái UI & Toast**
-- [ ] **ST-039 — CRM · Sửa phiếu thu (Đổi khách hàng — đủ nợ)**
-- [ ] **ST-040 — CRM · Sửa phiếu thu (Đổi khách — vượt nợ sinh hoàn tiền)**
-- [ ] **ST-041 — CRM · Chuyển sang quản lý tiền · Bước 1: Chuẩn bị**
-- [ ] **ST-042 — CRM · Chuyển sang quản lý tiền · Bước 2: Đóng băng cơ sở cũ**
-- [ ] **ST-043 — CRM · Tồn đầu · Bước Xem lại & Xác nhận kiểm đếm**
-- [ ] **ST-044 — CRM · Tồn đầu · Kết quả Đã ghi sổ**
-- [ ] **ST-045 — CRM · Quản lý kỳ · Kích hoạt / Hủy / Bỏ qua sạp / Chặn đóng kỳ**
-- [ ] **ST-046 — CRM · Quản trị · Sửa tài khoản & Đổi sạp**
-- [ ] **ST-047 — CRM · Tài khoản cá nhân · Đổi mật khẩu**
-- [ ] **ST-048 — CRM · Báo cáo Vận hành chi tiết**
-- [ ] **ST-049 — CRM · Nhận hàng theo kế hoạch (Form mở)**
-- [ ] **ST-050 — CRM · Nhận hàng theo kế hoạch (Xem lại & Kết quả)**
-- [ ] **ST-051 — CRM · Tồn đầu · Drawer Thêm/Sửa 1 dòng**
-- [ ] **ST-052 — CRM · Báo cáo Tài chính · Doanh thu**
-- [ ] **ST-053 — CRM · Báo cáo Tài chính · Thực thu**
-- [ ] **ST-054 — CRM · Báo cáo Tài chính · Công nợ**
-- [ ] **ST-055 — CRM · Báo cáo Tài chính · Quỹ tiền mặt**
-- [ ] **ST-056 — CRM · Báo cáo Tài chính · Bàn giao - Người giữ tiền**
-- [ ] **ST-057 — CRM · Báo cáo Vận hành · Tổng quan**
-- [ ] **ST-058 — CRM · Báo cáo Vận hành · Bán hàng**
-- [ ] **ST-059 — CRM · Báo cáo Vận hành · Tồn kho**
-- [ ] **ST-060 — CRM · Báo cáo Vận hành · Hao hụt**
-- [ ] **ST-061 — CRM · Báo cáo Vận hành · Điều chuyển cũ (Lịch sử)**
-- [ ] **ST-062 — CRM · Báo cáo · Xuất CSV & Trạng thái Số liệu đã thay đổi**
-- [ ] **ST-063 — CRM · Báo cáo · Bộ chọn thời gian 4 chế độ**
-- [ ] **ST-064 — CRM · Bàn giao · Hoạt động trong khoảng**
-- [ ] **ST-065 — CRM · Tồn kho · Chi tiết biến động lô**
-
-## B. 24 màn/trạng thái bổ sung mã QA — 48 frame
-
-- [ ] **ST-066 — QA01 · Thông báo tổng — Danh sách**
-- [ ] **ST-067 — QA02 · Thông báo tổng — Soạn**
-- [ ] **ST-068 — QA03 · Thông báo tổng — Xem lại và gửi**
-- [ ] **ST-069 — QA04 · Thông báo tổng — Chi tiết đã gửi**
-- [ ] **ST-070 — QA05 · Trạng thái thông báo — Admin**
-- [ ] **ST-071 — QA06 · Tùy chọn push (8 công tắc)**
-- [ ] **ST-072 — QA07 · Hộp thư — Chi tiết thông báo mở**
-- [ ] **ST-073 — QA08 · Sửa phiếu thu — Form sửa số tiền**
-- [ ] **ST-074 — QA09 · Sửa phiếu thu — Form sửa khách**
-- [ ] **ST-075 — QA10 · Sửa phiếu thu — Preview & Chờ duyệt**
-- [ ] **ST-076 — QA11 · Đảo toàn bộ đơn bán — Modal & Kết quả**
-- [ ] **ST-077 — QA12 · Sửa giá đơn cũ — Form & Preview**
-- [ ] **ST-078 — QA13 · Hồ sơ cũ & Hủy đơn cần đối soát**
-- [ ] **ST-079 — QA14 · Khởi tạo nợ đầu — Form & Xem lại**
-- [ ] **ST-080 — QA15 · Điều chỉnh công nợ — Drawer thật**
-- [ ] **ST-081 — QA16 · Chuyển sang quản lý tiền (3 bước)**
-- [ ] **ST-082 — QA17 · Xác nhận tiền nộp quản lý**
-- [ ] **ST-083 — QA18 · Hủy phiếu nộp chưa giao — Modal**
-- [ ] **ST-084 — QA19 · Bàn giao — Giải quyết trách nhiệm**
-- [ ] **ST-085 — QA20 · Tồn đầu — Nháp, Xem lại & Ghi sổ**
-- [ ] **ST-086 — QA21 · Sổ kho & Lịch sử giữ hàng/hao hụt**
-- [ ] **ST-087 — QA22 · Quản lý kỳ — Tabs mở & Modal**
-- [ ] **ST-088 — QA23 · Nhân viên — Form tạo/sửa tài khoản**
-- [ ] **ST-089 — QA24 · Báo cáo tách bạch & Bộ trạng thái UI**
-
-## Bằng chứng hoàn tất từng cặp
-
-Chỉ thêm dòng nghiệm thu sau khi đã thực kiểm đủ Sáng/Tối. Hiện **chưa có cặp nào được chốt đạt 100%** theo checklist này.
-
-| Mã ST | Frame Sáng/Tối trên Stitch | Route và trạng thái Vue | Bằng chứng đối chiếu Sáng/Tối | Revision source | Kết quả |
-|---|---|---|---|---|---|
+</details>
 
 ## Liên kết theo dõi
 
@@ -370,4 +397,4 @@ Chỉ thêm dòng nghiệm thu sau khi đã thực kiểm đủ Sáng/Tối. Hi�
 - [Hướng dẫn bắt buộc cho agent](Agent.md).
 - [Ma trận CRM văn phòng / Flutter](docs/crm-office-workflow.md).
 
-Các tick B/RW, UI-AUTH, UI-STOCK và UI-CRM01 lịch sử giữ nguyên ý nghĩa và revision của bằng chứng cũ. Không dùng các tick đó để tuyên bố 89 cặp trên đã giống 100% Stitch. Hạng mục lập checklist này không thay schema/dữ liệu database ứng dụng nguồn; không phát sinh backup hoặc dọn SQL.
+Các tick B/RW, UI-AUTH, UI-STOCK và UI-CRM01 lịch sử giữ nguyên ý nghĩa và revision của bằng chứng cũ. Không dùng các tick đó để tuyên bố 89 cặp trên đã giống 100% Stitch. Việc cập nhật cách đánh dấu này chỉ sửa tài liệu; không truy cập hoặc thay đổi database ứng dụng nguồn, không phát sinh backup hoặc dọn SQL.

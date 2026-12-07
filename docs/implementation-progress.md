@@ -1,5 +1,15 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Cập nhật checklist bản Sáng trước, bản Tối làm sau — 07/12/2026
+
+Kiểm kê mới trực tiếp bằng Stitch MCP có **91 frame CRM Sáng và 89 frame Tối**, tổng 180 frame CRM/QA trong 244 screen toàn project. Có thêm ST-090/ST-091 cho hai trạng thái Header; hai frame này chưa có bản Tối. Đã lập [danh sách Tên – checklist](../DANH_SACH_MAN_HINH_CRM_SANG_STITCH.md) và [bằng chứng MCP](evidence/CRM-light-inventory-20261207.json).
+
+Theo yêu cầu KH, checkbox chính ở [danh sách màn hình](../DANH_SACH_MAN_HINH_CRM_STITCH.md) nay theo dõi riêng bản Sáng: **20/91** (nhóm A **20/65**, nhóm B **0/24**, nhóm C Header **0/2**). Bản Tối theo dõi riêng **0/89** và làm sau; không dùng việc chưa có Tối để giữ trống màn Sáng đã chốt.
+
+Đã tích 19 màn Sáng có route, Vue và bằng chứng QA đã commit: ST-001–005, ST-007–008, ST-010–021. ST-022 được tích theo yêu cầu giữ giao diện đăng nhập hiện có, không làm lại và không coi là một lượt QA Stitch mới. ST-006 và ST-009 đã có nền Sáng nhưng còn gate nên vẫn trống; nhóm A còn thêm 43 màn ST-023–065 chưa chốt theo frame riêng. Màn tiếp theo: **ST-023 Sáng — Tài khoản của tôi**.
+
+Chỉ thay cách theo dõi và tài liệu hướng dẫn. Số đo, kết quả test, revision và các gate còn mở ở bằng chứng lịch sử giữ nguyên; các số “0/89 cặp” ở mốc cũ không phải tiến độ Sáng hiện hành. Không sửa ứng dụng, không truy cập/thay đổi database nguồn và không backup/dọn SQL. Giữ nguyên 35 WIP, 3 dòng route Warehouse và 38 dòng OfficeSpa ngoài phạm vi.
+
 ## UI-STITCH22A — ST-021 ADM07 Danh mục Lý do Sáng — 07/12/2026
 
 Đã chốt phạm vi Sáng desktop: danh mục dùng chung với bốn trường code/name/type/is_active, hai loại WASTE/ADJUSTMENT, hai dòng mỗi trang và lựa chọn hồ sơ độc lập. Không thêm bộ lọc, trường nghiệp vụ hoặc writer ngoài native. Quyền và snapshot được kiểm tra lại khi trả dữ liệu.

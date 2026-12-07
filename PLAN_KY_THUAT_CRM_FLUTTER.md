@@ -84,6 +84,18 @@ Mốc môi trường này độc lập với **B 210/278**, **RW 13/46**, **Flut
 
 #### UI-STITCH — checklist theo thiết kế KH đã duyệt, 07/12/2026
 
+**Cách đánh dấu hiện hành:** theo yêu cầu KH ngày 07/12/2026, checklist chính theo dõi bản Sáng; bản Tối làm sau và không chặn tick Sáng. [Checklist màn hình](DANH_SACH_MAN_HINH_CRM_STITCH.md) hiện **20/91 Sáng** (A **20/65**, B **0/24**, C **0/2**); Tối theo dõi riêng **0/89**. Các gate hình thức, workflow, phục hồi và production còn mở vẫn giữ trong bằng chứng, không tự đóng B/RW/UI-CRM/Flutter.
+
+- [x] **UI-STITCH-INVENTORY** Kiểm kê mới trực tiếp bằng Stitch MCP: 91 frame Sáng, 89 frame Tối trong 244 screen toàn project; thêm ST-090/ST-091 cho hai trạng thái Header. Lập [danh sách Tên – checklist](DANH_SACH_MAN_HINH_CRM_SANG_STITCH.md) và [bằng chứng kiểm kê](docs/evidence/CRM-light-inventory-20261207.json).
+- [x] **UI-STITCH-LIGHT-TRACK** Đồng bộ quy tắc và tick 19 màn Sáng đã có bằng chứng (ST-001–005, ST-007–008, ST-010–021); ST-006/ST-009 còn gate Sáng nên giữ trống. Không dùng bản Tối chưa làm để bỏ tick Sáng.
+- [x] **UI-STITCH23A** ST-022 — Đăng nhập CRM: giữ giao diện hiện có theo yêu cầu KH, bỏ qua triển khai lại. Đây là mốc chấp nhận hiện trạng, không phải lượt code hoặc đối chiếu Stitch mới. Tiếp theo ST-023 Sáng — Tài khoản của tôi.
+- [ ] **UI-STITCH-DARK** Thực hiện và đối chiếu các frame Tối sau đợt Sáng; theo dõi riêng, không đổi trạng thái Sáng đã chốt.
+
+<details>
+<summary>Nhật ký UI-STITCH trước khi tách checklist Sáng/Tối</summary>
+
+Các ghi chú “master [ ]” hoặc “0/89 cặp” bên dưới là trạng thái lịch sử theo tiêu chí cũ; dùng bảng Sáng hiện hành phía trên để tiếp tục công việc. Giữ nguyên kết quả kiểm và các gate còn mở.
+
 - [x] **UI-STITCH01** Lập [danh sách màn hình CRM](DANH_SACH_MAN_HINH_CRM_STITCH.md): 65 cặp CRM + 24 cặp QA = 89 cặp Sáng/Tối, tổng 178 frame. Ghi yêu cầu giống 100% thiết kế Stitch đã được KH duyệt, tiêu chí tick theo từng cặp và tách bằng chứng chức năng lịch sử khỏi nghiệm thu hình thức. Hiện chưa chốt cặp nào đạt 100%; không tick màn chỉ vì có code/build/test. Không thay baseline B/RW/Flutter hoặc tự đóng UI-CRM02–06.
 - [x] **UI-STITCH02A** Nền ST-001 bản Sáng: Vue riêng theo HTML/token/khung đo trực tiếp từ Stitch, snapshot Dashboard theo quyền và cutoff, 5 KPI, bảng sạp 4 dòng/trang, đầu việc, mặt hàng và CSV trang đang xem. Backend10/97, hồi quy4/27, PHPStan/Pint và build/typecheck đạt trong [bằng chứng](docs/evidence/ST-001-light-foundation-20261207.md). Đây là mốc chức năng và bố cục, **chưa phải nghiệm thu frame 100%**; database nguồn không thay đổi.
 - [x] **UI-STITCH02B** Đối chiếu ST-001 Sáng về hình thức và điều khiển tại trang: frame gốc1280×1024, font/token/icon, bốn ảnh attachment, bốn đầu việc có dữ liệu, lọc/phân trang/CSV và phản hồi lỗi; responsive/bàn phím/reduced motion đã kiểm theo [bằng chứng](docs/evidence/ST-001-light-controls-20261207.md). Đây là phạm vi để chuyển tuần tự sang ST-002 Sáng; không chứng nhận workflow màn đích hoặc toàn bộ cặp Sáng/Tối100%.
@@ -152,6 +164,8 @@ Mốc môi trường này độc lập với **B 210/278**, **RW 13/46**, **Flut
 Bổ sung QA chỉ đọc cuối cho13A: actor có đúng inventory.adjust+stock.view, không identity/shifts/catalog, vào sidebar/page/tìm lý do và review DELTA−0,001 (25,5→25,499; lô đầu18→17,999) rồi hủy không POST. ST-008 native HOLD25,5/hai lô có latest điều chỉnh−4,5 ở lô đầu18, lô sau7,5 giữ receipt gốc; link đúng lô thứ hai giữ site/product/HOLD/lot2 và focus ô thứ hai, không tự nhập amount/phân bổ. Header giữ site/product, không bịa lô. Snapshot500 mô phỏng khóa confirm/xóa dòng stale; retry native SELLABLE0/hai lô0 có proof/focus main rồi HOLD25,5 fresh, không POST. Cleanup/full actor/native form phục hồi; proof66 bảng cuối giống proof sau ghi sổ, không có tác dụng ghi thêm, nguồn1280 vẫn70/72. Xem correction tại [thiết kế ST-008](docs/design/stitch-ST-008-light.md) và [bằng chứng lịch sử ST-008](docs/evidence/ST-008-light-20261207.md); các số kiểm ban đầu giữ nguyên.
 
 Các checkbox UI-AUTH/UI-STOCK/UI-CRM01 đã đóng bên dưới là mốc chức năng theo bằng chứng/revision cũ; trạng thái giống 100% thiết kế được theo dõi riêng ở checklist UI-STITCH. Các thay đổi UI đang dở chưa được nghiệm thu theo yêu cầu này.
+
+</details>
 
 #### UI-CRM — hoàn thiện các màn quản lý Vue theo yêu cầu tiếp 06/12/2026
 
