@@ -1,0 +1,580 @@
+{
+  "milestone": "UI-STITCH16A",
+  "screen": "ST-015 Sáng · ADM01 Quản lý Sạp",
+  "date": "2026-12-07",
+  "scope_status": "PASS for scoped light desktop implementation and native CRUD; master/full acceptance remains open",
+  "baseline": "13c3704179f49db49ba369b15426a4cf2ea8d2cb",
+  "source": {
+    "project": "12100456644064816762",
+    "light_node": "node_10230593262711736773",
+    "dark_node": "node_17261894792176389935",
+    "html_sha256": "9a5d04fde4460b0cab8b866a7f344c5f017bf0566a3adbe93652039c81a097cc",
+    "regions_file": "ST-015-source-20261207.json"
+  },
+  "source_sha256_raw": {
+    "backend/app/Support/Crm/SiteManagementAccess.php": "e0bc479f20231c886298e3ce540a42a668250efad0bad862af636a3e4c85102f",
+    "backend/app/Support/Crm/SiteManagementFilters.php": "656b6ef99a151a2b1ab6901e170763c63725040f5cb2bf8784d560cf44d40027",
+    "backend/app/Support/Crm/SiteManagementReadModel.php": "c921db30124044e6692e2542c92c8e6ef7fb1e988d564e47f55b9c11a6c6f545",
+    "backend/app/Support/Crm/SiteSaveIntent.php": "af15a1121394623cf4a9255da598ae993f58cee08ca38c819c0a1a28f301321d",
+    "backend/app/Support/Crm/SiteSaveResultLookup.php": "cef08b3d53311e8807234f554ebf52320d0f1a02f396a4e18952198b16c8fb6b",
+    "backend/app/Http/Controllers/Web/SiteManagementController.php": "315c1ec2e4bfd14faf887d9607e37e5f669064bd23a680ba83704c0b6df95d44",
+    "backend/tests/Feature/Core/Web/SiteManagementPageTest.php": "89e1e817fb1e20204e15b6281f5da9e1408854149f7db8ebca5de042e8cf9d7d",
+    "backend/resources/js/Pages/Crm/Sites.vue": "9eca5cd4273f29c482d5c18bfbde6b91183fe5f3664cbd50a2639ddf6459e9d0",
+    "backend/resources/js/crm/site-management.ts": "ebb4f97a9fef0037bed69634cb8a0d593d7778393c9b344ce99f4c3469eb814e",
+    "backend/resources/js/crm/site-save-intent.ts": "6a36dd53c0543bedd2cdd75c360d6fe26086db7c8c753d47e25e650bcb60ade2",
+    "backend/resources/css/stitch-sites.css": "e20369b8018c939bbc18df67eb69edd9bb9b46c5328915c0621dc080e0592388"
+  },
+  "source_sha256_git_lf": {
+    "backend/app/Support/Crm/SiteManagementAccess.php": "e0bc479f20231c886298e3ce540a42a668250efad0bad862af636a3e4c85102f",
+    "backend/app/Support/Crm/SiteManagementFilters.php": "656b6ef99a151a2b1ab6901e170763c63725040f5cb2bf8784d560cf44d40027",
+    "backend/app/Support/Crm/SiteManagementReadModel.php": "c921db30124044e6692e2542c92c8e6ef7fb1e988d564e47f55b9c11a6c6f545",
+    "backend/app/Support/Crm/SiteSaveIntent.php": "af15a1121394623cf4a9255da598ae993f58cee08ca38c819c0a1a28f301321d",
+    "backend/app/Support/Crm/SiteSaveResultLookup.php": "cef08b3d53311e8807234f554ebf52320d0f1a02f396a4e18952198b16c8fb6b",
+    "backend/app/Http/Controllers/Web/SiteManagementController.php": "315c1ec2e4bfd14faf887d9607e37e5f669064bd23a680ba83704c0b6df95d44",
+    "backend/tests/Feature/Core/Web/SiteManagementPageTest.php": "89e1e817fb1e20204e15b6281f5da9e1408854149f7db8ebca5de042e8cf9d7d",
+    "backend/resources/js/Pages/Crm/Sites.vue": "d3ae354e88087e81bfcfe80cdb42211d574d896b20a6e8998fd3044beb4cbfa6",
+    "backend/resources/js/crm/site-management.ts": "ebb4f97a9fef0037bed69634cb8a0d593d7778393c9b344ce99f4c3469eb814e",
+    "backend/resources/js/crm/site-save-intent.ts": "6a36dd53c0543bedd2cdd75c360d6fe26086db7c8c753d47e25e650bcb60ade2",
+    "backend/resources/css/stitch-sites.css": "c05aed3d4c22e0713e95b12d40d71d71a65fd4ccc372bef205729aa36524f54a"
+  },
+  "clean_source_hashes_match": 11,
+  "clean_route_sha256": "30ec1b3c342242f6153b6e5b7e8d46c8627602ae876102cde449803c4a34571a",
+  "scoped_route_lines": 6,
+  "backend": {
+    "distinct_tests": 10,
+    "assertions": 237,
+    "new_tests": 8,
+    "new_assertions": 223,
+    "native_regressions": 2,
+    "native_assertions": 14,
+    "initial_attempt_passed": true,
+    "phpstan_level": 7,
+    "phpstan_app_files": 6,
+    "phpstan_errors": 0,
+    "pint_scope": "6 app +1 focused test",
+    "source_env_copied": false,
+    "actual_test_databases": {
+      "mysql": "marketcrm_test",
+      "mysql_report": "marketcrm_test"
+    },
+    "junit_sha256": "eb01614b3d1f51c9bbfcbefd0f2870368ee7d2cf60ad39914be08524f811539b",
+    "stdout_sha256": "c365d158cff26001d6ab9d14fcc2dec53f224d20907cf98ae18c79b0955dc1b3"
+  },
+  "frontend": {
+    "helper_groups": 9,
+    "strict_ts": "PASS",
+    "sfc_template": "PASS",
+    "full_clean_typecheck": "PASS before final CSS-only amendment; all Vue/TS hashes unchanged",
+    "final_css_parse": "PASS",
+    "final_clean_vite_build": "PASS",
+    "assets": {
+      "file": "assets/Sites-CCTYw0tc.js",
+      "name": "Sites",
+      "src": "resources/js/Pages/Crm/Sites.vue",
+      "isDynamicEntry": true,
+      "imports": [
+        "resources/js/app.ts",
+        "_dashboard-BZ8J2Paj.js",
+        "_api-BtrpFxMw.js"
+      ],
+      "css": [
+        "assets/Sites-DkLO92I0.css"
+      ]
+    },
+    "layout_unchanged_sha256": "d87d6b4f0c57f747247142fc632bfc010444d744bfba21a165265a9bbbb7cec1",
+    "user_hot_file_preserved": true
+  },
+  "geometry": {
+    "method": "Final CUA readonly DOM output transcribed explicitly; GET-only presentation fixture, visually inspected screenshot; no DB write.",
+    "viewport": [
+      1280,
+      1024
+    ],
+    "fonts_loaded": true,
+    "regions": [
+      [
+        "main",
+        240,
+        56,
+        1040,
+        968
+      ],
+      [
+        "heading",
+        264,
+        80,
+        992,
+        70
+      ],
+      [
+        "title",
+        264,
+        80,
+        768,
+        30
+      ],
+      [
+        "description",
+        264,
+        114,
+        768,
+        36
+      ],
+      [
+        "create",
+        1137.416748,
+        80,
+        118.583336,
+        40
+      ],
+      [
+        "banner",
+        264,
+        166,
+        992,
+        53.333336
+      ],
+      [
+        "columns",
+        264,
+        235.333344,
+        992,
+        495.333344
+      ],
+      [
+        "list-card",
+        264,
+        235.333344,
+        572,
+        273.333344
+      ],
+      [
+        "filters",
+        280.666687,
+        252,
+        538.666687,
+        40
+      ],
+      [
+        "search",
+        280.666687,
+        252,
+        256,
+        40
+      ],
+      [
+        "active-filter",
+        691.333374,
+        252,
+        128,
+        40
+      ],
+      [
+        "table",
+        280.666687,
+        304,
+        538.666687,
+        188
+      ],
+      [
+        "table-head",
+        280.666687,
+        304,
+        538.666687,
+        30.333334
+      ],
+      [
+        "row-1",
+        280.666687,
+        334.333344,
+        538.666687,
+        52.666668
+      ],
+      [
+        "row-2",
+        280.666687,
+        387,
+        538.666687,
+        52.666668
+      ],
+      [
+        "row-3",
+        280.666687,
+        439.666687,
+        538.666687,
+        52.333336
+      ],
+      [
+        "form-card",
+        852,
+        235.333344,
+        404,
+        495.333344
+      ],
+      [
+        "form-title",
+        868.666687,
+        252,
+        370.666687,
+        20
+      ],
+      [
+        "field-1",
+        868.666687,
+        284,
+        370.666687,
+        58
+      ],
+      [
+        "field-2",
+        868.666687,
+        354,
+        370.666687,
+        58
+      ],
+      [
+        "field-3",
+        868.666687,
+        424,
+        370.666687,
+        58
+      ],
+      [
+        "field-4",
+        868.666687,
+        494,
+        370.666687,
+        58
+      ],
+      [
+        "control-1",
+        868.666687,
+        302,
+        370.666687,
+        40
+      ],
+      [
+        "control-2",
+        868.666687,
+        372,
+        370.666687,
+        40
+      ],
+      [
+        "control-3",
+        868.666687,
+        442,
+        370.666687,
+        40
+      ],
+      [
+        "control-4",
+        868.666687,
+        512,
+        370.666687,
+        40
+      ],
+      [
+        "opening-panel",
+        868.666687,
+        564,
+        370.666687,
+        93.333336
+      ],
+      [
+        "opening-title",
+        877.333374,
+        590.666687,
+        353.333344,
+        40
+      ],
+      [
+        "opening-link",
+        877.333374,
+        634.666687,
+        353.333344,
+        14
+      ],
+      [
+        "footer",
+        868.666687,
+        669.333374,
+        370.666687,
+        44.666668
+      ],
+      [
+        "button-1",
+        1102.40625,
+        674,
+        48.916668,
+        40
+      ],
+      [
+        "button-2",
+        1159.322998,
+        674,
+        80.010422,
+        40
+      ]
+    ],
+    "exact_region_matches_at_six_decimals": 32,
+    "region_count": 32,
+    "source_column_widths": [
+      177.65625,
+      113.916672,
+      140.510422,
+      106.583336
+    ],
+    "actual_column_widths": [
+      187.4791717529297,
+      111.35417175292967,
+      136.20834350585938,
+      103.625
+    ],
+    "column_deltas_css_px": [
+      9.822922,
+      -2.5625,
+      -4.302078,
+      -2.958336
+    ],
+    "maximum_column_delta_css_px": 9.822922,
+    "whole_frame_pixel_diff": false,
+    "presentation_fixture_sha256": "ff41cdeaf152b0e2ec01544f7e30bcdcc9dcdda4e7724cb4dfc667940298f643"
+  },
+  "desktop_stress": {
+    "method": "Final CSS, GET-only names160/code40/note500; no DB writes",
+    "height": 1080,
+    "measurements": [
+      {
+        "width": 1366,
+        "document": [
+          1366,
+          1366
+        ],
+        "list": 613.21875,
+        "form": 433.4479370117187,
+        "search": 407.96875,
+        "filter": 163.9166717529297,
+        "code": 400,
+        "name": 400.1145935058594,
+        "operation": 320,
+        "table": 579.8854370117188,
+        "columns": [
+          231.9479217529297,
+          106.875,
+          142.5416717529297,
+          98.52083587646484
+        ]
+      },
+      {
+        "width": 1920,
+        "document": [
+          1920,
+          1920
+        ],
+        "list": 945.3333740234376,
+        "form": 670.6666870117188,
+        "search": 560,
+        "filter": 220,
+        "code": 400,
+        "name": 637.3333740234375,
+        "operation": 320,
+        "table": 912,
+        "columns": [
+          456,
+          136,
+          176,
+          144
+        ]
+      },
+      {
+        "width": 2560,
+        "document": [
+          2560,
+          2560
+        ],
+        "list": 1318.666748046875,
+        "form": 937.3333740234376,
+        "search": 560,
+        "filter": 220,
+        "code": 400,
+        "name": 904,
+        "operation": 320,
+        "table": 1285.3333740234375,
+        "columns": [
+          829.3333740234375,
+          136,
+          176,
+          144
+        ]
+      }
+    ]
+  },
+  "browser_ui": {
+    "method": "Observed CUA UI actions and CDP network metadata; no direct HTTP writer outside UI.",
+    "actor": "identity.manage-only sandbox manager with zero assigned sites",
+    "required_fields": {
+      "single_toast": true,
+      "focus": "st-site-code"
+    },
+    "opening_authority": {
+      "full_actor_sees_native_progress_and_draft": true,
+      "identity_only_sees_progress_but_no_draft_code_or_link": true,
+      "ready_create_cta_absent": true,
+      "opening_screen_link": "single neutral not-yet-implemented toast; no writer"
+    },
+    "create": {
+      "native_method": "POST",
+      "native_status": 200,
+      "response_aborted_after_commit": true,
+      "server_trimmed_unicode_body": true,
+      "lookup_method": "GET",
+      "lookup_status": 200,
+      "original_ack_version": 1
+    },
+    "version_conflict": {
+      "native_method": "PUT",
+      "native_status": 409,
+      "code": "VERSION_CONFLICT",
+      "method": "GET-only presentation version=2 against actual native site version=1; native command otherwise normal",
+      "input_preserved": true,
+      "save_disabled_until_reload_or_cancel": true,
+      "fresh_reload_pass": true
+    },
+    "update": {
+      "native_method": "PUT",
+      "request_aborted_before_backend": true,
+      "lookup_status": 404,
+      "explicit_manual_retry": true,
+      "readonly_prepare_before_retry": true,
+      "network_body_byte_identical": true,
+      "idempotency_key_identical": true,
+      "native_status": 200,
+      "original_ack_version": 2,
+      "new_unassigned_site_deactivated": true,
+      "inactive_filter_verified": true
+    },
+    "reload_while_unknown": {
+      "proven": false,
+      "note": "Reload attempted but no Document network request observed; do not claim live persisted-reload QA. Journal/reload semantics checked in source/helper cases."
+    },
+    "read_error_500": {
+      "single_alert": true,
+      "old_data_masked": true,
+      "retry_native_success": true,
+      "retry_focus": "st-sites-main"
+    },
+    "read_denial_403": {
+      "method": "GET-only fault injection",
+      "single_alert": true,
+      "editor_inputs": 0,
+      "header_suffix_masked": true,
+      "old_rows_masked": true,
+      "retry_native_success": true,
+      "retry_focus": "st-sites-main"
+    },
+    "reduced_motion": {
+      "main_animation_transition": "0s",
+      "form_animation_transition": "0s",
+      "save_animation_transition": "0s"
+    },
+    "cleanup": {
+      "fetch_patterns_cleared": true,
+      "media_cleared": true,
+      "viewport_reset": true,
+      "full_actor_restored": true,
+      "native_final_state": "ST001-A01 READY, real active catalog; tab5 marked deliverable"
+    },
+    "mobile_crm_work_or_qa": false
+  },
+  "browser_database_proof": {
+    "status": "PASS",
+    "database": "marketcrm_browser_test",
+    "guard": {
+      "mysql": "marketcrm_browser_test",
+      "mysql_report": "marketcrm_browser_test"
+    },
+    "protected_table_count": 75,
+    "all_old_protected_projections_unchanged": true,
+    "users_auth_only_fields_excluded": [
+      "remember_token",
+      "updated_at"
+    ],
+    "auth_observed_counts": {
+      "before": {
+        "sessions": 2,
+        "auth_devices": 0,
+        "personal_access_tokens": 0
+      },
+      "after": {
+        "sessions": 2,
+        "auth_devices": 0,
+        "personal_access_tokens": 0
+      }
+    },
+    "appended_counts": {
+      "audit_logs": 4,
+      "request_results": 2,
+      "sites": 1
+    },
+    "new_site": {
+      "id": "01a24ef8-38aa-7f8d-9e85-570d6ad2c230",
+      "code": "ST015-UI-NATIVE",
+      "version": 2,
+      "is_active": false,
+      "opening_status": "NOT_READY",
+      "ready_at": null
+    },
+    "native_original_results": [
+      {
+        "request_result_id": "01a24ef8-35ee-7600-94a0-d1582bfdc108",
+        "request_key_sha256": "262f53186a1663c529565ab33d10cd32d999079797839e1be58e478a5c393173",
+        "document_id": "01a24ef8-38aa-7f8d-9e85-570d6ad2c230",
+        "version": 1,
+        "operation": "identity.site.save",
+        "site_id": null
+      },
+      {
+        "request_result_id": "01a24efa-1609-74fd-9b35-2f8ac1c2c6eb",
+        "request_key_sha256": "54eacd75461bee42895194f75d5b13b15ac53e77d3c9367039c73a2b560196bc",
+        "document_id": "01a24ef8-38aa-7f8d-9e85-570d6ad2c230",
+        "version": 2,
+        "operation": "identity.site.save",
+        "site_id": null
+      }
+    ],
+    "before_sha256": "b212d269c7761fe88a8473d9d400cf050551f10e29d9c9c71588d8c7ae65ca92",
+    "after_sha256": "6ca333c210c01f99a4fe9bc386bb5a952d2f80a79b6f2357f6d197425571eb2a",
+    "business_mutations": false,
+    "source_database_accessed": false,
+    "test_database_accessed": false
+  },
+  "private_artifact_sha256": {
+    ".runtime/st015-backend-validation.json": "066ac9ed3c9b88ee5a33ba7e42b706a5a839e4c64d2c1bb7a1ca3036bb007f9e",
+    ".runtime/st015-build-evidence.json": "255e0add5573cc3c79a184c79f7b5869df510eab2a34cd5cea59422c70e310be",
+    ".runtime/st015-browser-final-proof.json": "a575a1eb9c3e19cc2388b57205851ea971312d2dc050c7bc85b56f909ea4258c",
+    ".runtime/st015-browser-before.json": "b212d269c7761fe88a8473d9d400cf050551f10e29d9c9c71588d8c7ae65ca92",
+    ".runtime/st015-browser-after.json": "6ca333c210c01f99a4fe9bc386bb5a952d2f80a79b6f2357f6d197425571eb2a",
+    ".runtime/st015-browser-ui-observations.json": "b1f9be089852c9304310c4c9337f71065438f9a655bc1fdfb5a1167d32492e3c",
+    ".runtime/st015-geometry-final.json": "ae082d6c02c2c0e274f7e07ccdb9808df15651434eb9714b53259b27c6e24b0a",
+    ".runtime/st015-clean-frontend-check-20261207.log": "9c2ffa37bcba6293b2f2fccd2595bb5ac7e16aba3adab1fa9e3eecd80d8c5f49",
+    ".runtime/st015-clean-css-build-20261207.log": "ca04c7738784ce06214fc63c193aea6a432d32ae2fc16a95d02ac098c51028ea"
+  },
+  "wip_preservation": {
+    "unrelated_file_count": 35,
+    "warehouse_route_lines_excluded": 3,
+    "office_spa_test_lines_excluded": 38,
+    "must_be_revalidated_at_staging": false,
+    "raw_hashes_verified_before_staging": true
+  },
+  "source_database_accessed": false,
+  "source_database_changed": false,
+  "sql_backup_or_cleanup": false,
+  "open_gates": [
+    "Dark theme and masterST-015/0of89 pair acceptance",
+    "Whole-frame pixel-diff and intrinsic table-column discrepancy up to9.822922CSSpx",
+    "Live persisted-reload proof while unknown is not established",
+    "QA20/ST-032 native opening screen",
+    "Production-scale20000 query guard certification"
+  ]
+}
