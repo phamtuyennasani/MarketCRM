@@ -15,9 +15,20 @@ export const revenueTrend = [
 // Local design fixture only: enough business dates to review all three chart views.
 export const revenueDays: RevenueDay[] = Array.from({ length: 120 }, (_,index) => {
     const value = revenueTrend[index % revenueTrend.length]!.value;
+    const total = index >= 113 ? revenueTrend[index - 113]!.value : Math.round((value * (.72 + index / 420) + index % 5 * .37) * 100) / 100;
+    const weights = [18 + index % 7, 20 + index % 5, 15 + index % 11, 17 + index % 3, 18 + index % 9, index % 8 ? 5 + index % 4 : 0];
+    const weightTotal = weights.reduce((sum,weight) => sum + weight, 0);
+    let allocated = 0;
+    const shares = weights.map((weight,site) => {
+        const cents = site === weights.length - 1 ? Math.round(total * 100) - allocated : Math.floor(total * 100 * weight / weightTotal);
+        allocated += cents; return cents / 100;
+    });
+    // Last day matches the six per-site values in the approved design exactly.
+    if (index === 119) shares.splice(0, 6, 10, 12.45, 9.8, 10.4, 12.2, 0);
     return {
         businessDate: format(subDays(new Date(2026, 11, 4), 119 - index), 'yyyy-MM-dd'),
-        value: index >= 113 ? revenueTrend[index - 113]!.value : Math.round((value * (.72 + index / 420) + index % 5 * .37) * 100) / 100,
+        value: total,
+        sites: shares.map((value,site) => ({ id: `site-${site + 1}`, label: `Sạp ${site + 1}`, value })),
     };
 });
 

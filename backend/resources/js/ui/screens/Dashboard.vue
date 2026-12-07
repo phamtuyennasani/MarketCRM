@@ -6,7 +6,7 @@ import RevenueTrendChart from '../components/RevenueTrendChart.vue';
 import { notify } from '../state';
 import { format, isSameDay } from 'date-fns';
 import { siteOptions, revenueDays } from '../fixtures/dashboard';
-import { revenueRangeStart, revenueView, type RevenueView } from '../revenue-trend';
+import { revenueView, type RevenueView } from '../revenue-trend';
 import product1 from '../assets/st001-product-1.jpeg';
 import product2 from '../assets/st001-product-2.jpeg';
 import product3 from '../assets/st001-product-3.jpeg';
@@ -21,11 +21,9 @@ const rangeLabel = computed(() => isSameDay(dateRange.value[0], dateRange.value[
     ? `Ca ngày ${format(dateRange.value[0], 'dd/MM/yyyy')}`
     : `Ca ngày ${format(dateRange.value[0], 'dd/MM/yyyy')} – ${format(dateRange.value[1], 'dd/MM/yyyy')}`);
 const closingLabel = computed(() => `Cuối ca ngày ${format(dateRange.value[1], 'dd/MM/yyyy')}`);
-const chart = computed(() => revenueView(revenueDays, chartView.value, dateRange.value));
-const activeChartView = computed(() => chartViews.find(view => isSameDay(dateRange.value[0], revenueRangeStart(dateRange.value[1], view.id)))?.id);
+const chart = computed(() => revenueView(revenueDays, chartView.value));
 function applyChartView(view: RevenueView) {
     chartView.value = view;
-    dateRange.value = [revenueRangeStart(dateRange.value[1], view), dateRange.value[1]];
 }
 let refreshTimer: ReturnType<typeof setTimeout> | undefined;
 function refresh() {
@@ -220,17 +218,13 @@ onUnmounted(() => clearTimeout(refreshTimer));
 <h2 class="font-headline text-headline-md text-on-surface">Xu hướng doanh thu · {{ chart.title }}</h2>
 <span class="px-sm py-0.5 rounded-full bg-primary-container/20 text-primary font-label text-label-sm whitespace-nowrap">Triệu đồng</span>
 </div>
-<span class="font-body text-body-md text-on-surface-variant" aria-live="polite">{{ chart.caption }}</span>
+<span class="font-body text-body-md text-on-surface-variant" aria-live="polite">Toàn hệ thống · {{ chart.caption }}</span>
 </div>
 <div class="crm-trend-tools">
-<div class="crm-chart-views" role="group" aria-label="Khoảng xem biểu đồ doanh thu"><button v-for="view in chartViews" :key="view.id" type="button" :aria-pressed="activeChartView === view.id" @click="applyChartView(view.id)">{{ view.label }}</button></div>
-<span class="inline-flex items-center gap-xs font-label text-label-sm text-on-surface">
-<span class="w-3 h-3 rounded-full bg-primary inline-block"></span>
-<span>Doanh thu ròng</span>
-</span>
+<div class="crm-chart-views" role="group" aria-label="Khoảng xem biểu đồ doanh thu"><button v-for="view in chartViews" :key="view.id" type="button" :aria-pressed="chartView === view.id" @click="applyChartView(view.id)">{{ view.label }}</button></div>
 </div>
 </header>
-<Transition name="crm-chart-change" mode="out-in"><RevenueTrendChart :key="chartView" :items="chart.items" :label="`Xu hướng doanh thu · ${chart.title}. ${chart.caption}`" /></Transition>
+<Transition name="crm-chart-change" mode="out-in"><RevenueTrendChart :key="chartView" :series="chart.series" :label="`Doanh thu tổng hệ thống và từng sạp · ${chart.title}. ${chart.caption}`" /></Transition>
 </article>
 
 <article class="col-span-4 bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col justify-between gap-md">

@@ -9,7 +9,7 @@ Cập nhật 07/12/2026. Theo chỉ đạo mới: **giao diện trước, chưa 
 - Select dữ liệu có tìm kiếm; ngày dùng thư viện Vue Datepicker, chọn Từ ngày–Đến ngày, lịch Việt và Áp dụng/Hủy.
 - Ngày ca lấy ngày bắt đầu; chiều hôm nay đến sáng mai tính là hôm nay. Xem [quy tắc](docs/crm-business-day.md).
 - Dashboard chỉ giữ Sạp + Khoảng ngày ca. Bỏ dropdown ca trùng và ba nhãn cạnh H1. Các box theo [phạm vi thời gian](docs/dashboard-time-scope.md).
-- Tuần/Tháng/Quý vẽ lại biểu đồ và dùng chung khoảng ngày Dashboard; không để nhãn kỳ cũ hoặc mốc demo cố định trong caption.
+- Biểu đồ có ba khoảng Tuần/Tháng/Quý cố định riêng, độc lập với bộ lọc Sạp/ngày Dashboard. Một line tổng hệ thống và mỗi sạp một line; tổng bằng tổng các sạp, màu/chú giải nhất quán, bấm chế độ vẽ lại biểu đồ mà không đổi bộ lọc trang.
 - Hoàn tất mỗi màn: build/typecheck, kiểm tương tác desktop, checklist và hai ảnh gốc Stitch/CRM; commit/push theo Agent.md. Không đánh dấu toàn màn chỉ vì source/build đạt.
 
 ## Foundation và các chỉnh sửa hiện tại
@@ -17,7 +17,7 @@ Cập nhật 07/12/2026. Theo chỉ đạo mới: **giao diện trước, chưa 
 - [x] Có source Vue riêng cho sidebar/header và entry frontend không gọi Laravel/API.
 - [x] Source dùng Inter cho chữ/số và thư viện lọc khoảng ngày.
 - [x] Sửa SVG theo chiều rộng, nhãn ngày ca, filter stacking; bỏ control/badge KH yêu cầu.
-- [x] Source có Tuần/Tháng/Quý và bộ lọc thời gian chung; helper kiểm tổng hợp/rào ngày đạt 7 ca test.
+- [x] Source có biểu đồ nhiều line tổng hệ thống/từng sạp, Tuần/Tháng/Quý độc lập và kiểm tổng hợp/rào ngày bằng node:test. Đây là tiến độ code, chưa chốt browser toàn màn.
 - [ ] Chốt browser QA đầy đủ cho sidebar/header, lịch và chuyển chế độ mới nhất; các lượt trước bị dừng bởi Computer Use.
 - [ ] Có đủ ảnh đối chiếu mới cho toàn ST-001; chưa tuyên bố 100% frame hoặc đã nối backend.
 

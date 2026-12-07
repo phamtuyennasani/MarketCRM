@@ -11,7 +11,8 @@ Các box vẫn cần thiết, nhưng nhãn “kỳ” của mẫu cũ không cò
 | Doanh thu ròng, thực thu, lãi gộp | Phát sinh trong khoảng ngày ca đã chọn; lãi gộp giữ trạng thái thiếu giá vốn khi chưa đủ căn cứ |
 | Sản lượng bán, nợ mới, cấn nợ trả hàng, chi hoàn | Phát sinh trong cùng khoảng; không coi cấn nợ là tiền thực thu |
 | Dư nợ phải thu, tồn kho, còn phải hoàn | Số dư tại mốc cuối khoảng, không cộng số dư từng ca |
-| Biểu đồ và doanh thu theo sạp | Cùng bộ lọc ngày ca với các box phát sinh |
+| Biểu đồ xu hướng doanh thu | Khoảng Tuần/Tháng/Quý riêng, toàn hệ thống và từng sạp; độc lập với bộ lọc Dashboard |
+| Doanh thu theo sạp | Cùng bộ lọc ngày ca với các box phát sinh |
 | Biến động dư nợ | Dư nợ đầu khoảng + nợ mới − thu nợ − cấn trả = dư nợ cuối khoảng |
 | Tiến độ chốt ca | Ca cuối khoảng đang xem; không lấy tổng số ca nhiều ngày chia cho số sạp |
 | Phiên quỹ | Phiên tại mốc cuối, không cộng số dư các phiên; chưa có kiểm quỹ ghi sổ vẫn hiển thị — |
@@ -19,11 +20,13 @@ Các box vẫn cần thiết, nhưng nhãn “kỳ” của mẫu cũ không cò
 | Nhập NCC và hao hụt | Phát sinh trong khoảng |
 | Việc cần xử lý hiện tại | Trạng thái vận hành mới nhất, có nhãn không phụ thuộc khoảng ngày báo cáo; không biến hàng đợi quá khứ thành lệnh xử lý hiện tại |
 
-## Một nguồn bộ lọc
+## Bộ lọc Dashboard và phạm vi riêng của biểu đồ
 
-Dashboard chỉ giữ **Sạp** và **Khoảng ngày ca**. Bỏ dropdown ca bị trùng và ba badge cạnh H1 theo yêu cầu KH. Nút **Tuần/Tháng/Quý** là lối chọn nhanh cùng bộ lọc ngày của Dashboard, kết thúc tại ngày cuối đang chọn; không duy trì một khoảng ngày riêng cho biểu đồ. Khoảng tùy chọn có thể không khớp ba nút này.
+Dashboard chỉ giữ **Sạp** và **Khoảng ngày ca** cho các box thống kê. Bỏ dropdown ca bị trùng và ba badge cạnh H1 theo yêu cầu KH.
 
-Tuần chọn 7 ngày ca; Tháng chọn một tháng gần nhất; Quý chọn ba tháng gần nhất và biểu đồ tổng hợp theo tuần để nhãn dễ đọc. Thay khoảng bằng lịch cũng cập nhật caption và phạm vi dữ liệu biểu đồ. Quy tắc ca qua đêm theo [ngày bắt đầu ca](crm-business-day.md).
+**KH chốt tiếp:** biểu đồ xu hướng có ba khoảng cố định riêng, không phụ thuộc Sạp hoặc khoảng ngày bên trên. Tuần xem 7 ngày ca, Tháng một tháng gần nhất, Quý ba tháng gần nhất (tổng hợp theo tuần). Mốc cuối lấy từ nguồn biểu đồ; fixture hiện tại đến 04/12/2026. Bấm chế độ chỉ đổi biểu đồ, không sửa `dateRange` Dashboard; thay lịch/Sạp không đổi biểu đồ. Caption ghi rõ toàn hệ thống và khoảng biểu đồ. Quy tắc ca qua đêm theo [ngày bắt đầu ca](crm-business-day.md).
+
+Biểu đồ có một line **Tổng hệ thống** và một line cho **từng sạp**. Tổng tại mỗi điểm bằng tổng các sạp cùng ngày/nhóm tuần; dùng cùng bucket thời gian, màu sạp nhất quán khi đổi chế độ. Đường tổng đậm hơn, có chú giải và tooltip tên sạp/ngày/giá trị. Không vẽ nhiều vùng tô chồng lên nhau che các line.
 
 ## Giai đoạn nối backend
 

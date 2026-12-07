@@ -5,6 +5,12 @@
 
 /* The SVG uses the measured viewport width: labels and circles remain undistorted. */
 .crm-ui .crm-revenue-chart { position: relative; width: 100%; min-width: 0; }
+.crm-ui .crm-revenue-chart__legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-bottom: 8px; color: #3d4941; font-family: Inter, sans-serif; font-size: 12px; line-height: 18px; }
+.crm-ui .crm-revenue-chart__legend > span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.crm-ui .crm-revenue-chart__legend > .is-total { color: #161d18; font-weight: 600; }
+.crm-ui .crm-revenue-chart__legend i { display: inline-block; width: 18px; height: 3px; border-radius: 2px; }
+.crm-ui .crm-revenue-chart__legend .is-total i { height: 4px; }
+.crm-ui .crm-revenue-chart__empty { padding: 16px; color: #3d4941; font-size: 13px; text-align: center; }
 .crm-ui .crm-revenue-chart__scroll { width: 100%; overflow-x: auto; overflow-y: hidden; }
 .crm-ui .crm-revenue-chart__svg { display: block; width: 100%; min-width: 640px; height: 224px; }
 .crm-ui .crm-revenue-chart__label { fill: #3d4941; font-family: Inter, sans-serif; font-size: 11px; }

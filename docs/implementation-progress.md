@@ -1,5 +1,11 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Biểu đồ nhiều đường và phạm vi độc lập — 07/12/2026
+
+Theo KH chốt tiếp, **thay quyết định dùng chung khoảng ngày tại checkpoint trước**: biểu đồ xu hướng có Tuần/Tháng/Quý riêng, không lấy bộ lọc Sạp/ngày Dashboard và không thay `dateRange` khi bấm chế độ. Nguồn biểu đồ có một line Tổng hệ thống và một line cho mỗi sạp (fixture sáu sạp); cộng tổng từ các sạp ở từng điểm, chung bucket thời gian và giữ màu giữa các chế độ. Line tổng đậm hơn, chú giải đủ tên, tooltip ghi đúng sạp/ngày/giá trị. Bỏ vùng tô để không che các line thấp.
+
+Đây vẫn là nguồn minh họa giao diện; backend/API/database không đổi, không backup SQL. `ui:check` (TypeScript + Vite) và 9 ca `node:test` đạt, gồm ngày qua tháng/năm, tổng sạp bằng tổng hệ thống, số 0, gộp tuần và màu nhất quán giữa các chế độ. Browser cuối và ảnh đối chiếu toàn ST-001 vẫn theo checklist vòng mới, không dùng tick này để chốt toàn màn.
+
 ## Vòng UI mới — foundation và rà soát Dashboard — 07/12/2026
 
 Có entry Vue frontend riêng `backend/crm.html`, `npm run ui:dev`/`ui:check`, chưa gọi backend/API/database. Tách CrmShell/CrmSidebar/CrmHeader và control dùng chung. Lấy HTML ST-001 hiện tại trực tiếp Stitch MCP, giữ snapshot gốc; Dashboard là bản đang review, chưa chốt toàn màn.
