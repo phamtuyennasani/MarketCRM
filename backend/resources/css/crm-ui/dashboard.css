@@ -7,6 +7,18 @@
 .crm-ui .crm-kpi-card { padding-bottom: 0; }
 .crm-ui .crm-kpi-card__link { min-height: 40px; padding-block: 12px; }
 
+.crm-ui .crm-debt-header, .crm-ui .crm-debt-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.crm-ui .crm-debt-tools { margin-left: auto; justify-content: flex-end; }
+.crm-ui .crm-debt-table-scroll { min-width: 0; overflow-x: auto; }
+.crm-ui .crm-debt-table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 12px; line-height: 18px; font-variant-numeric: tabular-nums; }
+.crm-ui .crm-debt-table__caption { padding-bottom: 8px; color: #3d4941; text-align: left; }
+.crm-ui .crm-debt-table th, .crm-ui .crm-debt-table td { padding: 10px 12px; border-bottom: 1px solid #bfcbc2; text-align: right; white-space: nowrap; }
+.crm-ui .crm-debt-table th:first-child { text-align: left; }
+.crm-ui .crm-debt-table thead { background: #e5f7f2; color: #0f5132; }
+.crm-ui .crm-debt-table th, .crm-ui .crm-debt-table__closing { font-weight: 600; }
+.crm-ui .crm-debt-table tbody tr:hover { background: #f2f6f3; }
+.crm-ui .crm-debt-table tfoot { border-top: 2px solid #bfcbc2; background: #f2f6f3; font-weight: 600; }
+
 /* The SVG uses the measured viewport width: labels and circles remain undistorted. */
 .crm-ui .crm-revenue-chart { position: relative; width: 100%; min-width: 0; }
 .crm-ui .crm-revenue-chart__legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding-bottom: 8px; color: #3d4941; font-family: Inter, sans-serif; font-size: 12px; line-height: 18px; }

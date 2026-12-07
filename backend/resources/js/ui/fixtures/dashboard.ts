@@ -2,6 +2,27 @@ import type { LocalOption } from '../state';
 import { format, subDays } from 'date-fns';
 import type { RevenueDay } from '../revenue-trend';
 import type { ShiftDay, ShiftStatus } from '../shift-progress';
+import type { DebtDay } from '../debt-movement';
+
+// Integer VND fixtures, kept separate from range KPIs and the revenue chart.
+export const debtDays: DebtDay[] = [
+    { businessDate: '2026-12-03', values: [
+        [7.4, 1.4, .8, 0, 9, 0], [11.2, 1.8, 1, 0, 12, 0],
+        [8.8, 1.4, .6, .2, 9.6, .2], [9.2, 1.6, .8, 0, 10, 0],
+        [6.2, 1.2, .4, 0, 12, 0], [0, 0, 0, 0, 0, 0],
+    ] },
+    { businessDate: '2026-12-04', values: [
+        [8, 1.5, 1, .15, 10.15, .15], [12, 2, 1.6, 0, 12.45, 0],
+        [9.4, 1.8, 1.2, 0, 9.8, 0], [10, 1.6, 1.1, 0, 10.4, 0],
+        [7, 1.9, 1.5, 0, 12.2, 0], [0, 0, 0, 0, 0, 0],
+    ] },
+].map(day => ({
+    businessDate: day.businessDate,
+    sites: day.values.map((values,index) => {
+        const [opening, newDebt, collected, offset, grossSales, returns] = values.map(value => Math.round(value * 1_000_000)) as [number, number, number, number, number, number];
+        return { id: String(index + 1), opening, newDebt, collected, offset, grossSales, returns };
+    }),
+}));
 
 // Two explicit review snapshots; missing dates must show unavailable, not stale counts.
 export const shiftDays: ShiftDay[] = [

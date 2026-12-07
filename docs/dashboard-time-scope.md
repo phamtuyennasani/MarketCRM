@@ -13,7 +13,7 @@ Các box vẫn cần thiết, nhưng nhãn “kỳ” của mẫu cũ không cò
 | Dư nợ phải thu, tồn kho, còn phải hoàn | Số dư tại mốc cuối khoảng, không cộng số dư từng ca |
 | Biểu đồ xu hướng doanh thu | Khoảng Tuần/Tháng/Quý riêng, toàn hệ thống và từng sạp; độc lập với bộ lọc Dashboard |
 | Doanh thu theo sạp | Cùng bộ lọc ngày ca với các box phát sinh |
-| Biến động dư nợ | Dư nợ đầu khoảng + nợ mới − thu nợ − cấn trả = dư nợ cuối khoảng |
+| Biến động dư nợ | Ngày ca đang xem: dư nợ đầu ca + nợ mới − thu nợ − cấn trả = dư nợ cuối ca; xem tổng hợp hoặc bảng từng sạp |
 | Tiến độ chốt ca | Đúng ngày ca đang xem và sạp đã chọn; khoảng nhiều ngày lấy ngày cuối và ghi rõ ngày, không cộng số ca nhiều ngày |
 | Phiên quỹ | Phiên tại mốc cuối, không cộng số dư các phiên; chưa có kiểm quỹ ghi sổ vẫn hiển thị — |
 | Sản lượng và tồn theo mặt hàng | Sản lượng trong khoảng, tồn tại mốc cuối; hai chỉ tiêu ghi rõ ý nghĩa khác nhau |
@@ -35,6 +35,8 @@ Bấm chú giải ẩn/hiện từng đường; giữ lựa chọn khi đổi Tu
 Tiêu đề ghi **Tiến độ chốt ca ngày dd/MM/yyyy**. Khi chọn một ngày, lấy đúng snapshot ca của ngày đó; chọn khoảng thì dùng ngày cuối và ghi “Ngày cuối khoảng đang xem”. Cùng bộ lọc Sạp cho số đã chốt, số phải vận hành, thanh trạng thái và danh sách tên. Sạp nghỉ ca ở nhóm riêng, ngoài mẫu số; toàn bộ nghỉ thì không hiển thị 0% gây hiểu nhầm. Thiếu dữ liệu đúng ngày/sạp thì báo chưa có dữ liệu, không lấy bản gần nhất thay thế. Fixture hiện có hai ngày 03/12 và 04/12/2026, chưa truy vấn trạng thái từ backend.
 
 ## Giai đoạn nối backend
+
+**KH chốt tiếp — biến động dư nợ theo ngày và theo sạp:** box dùng đúng ngày ca đang xem, chọn khoảng nhiều ngày thì dùng ngày cuối và ghi rõ ngày. Các nhãn đổi thành “Dư nợ đầu ca” và “Dư nợ cuối ca”. Chế độ **Tổng hợp / Theo sạp** chuyển giữa sơ đồ đối soát và bảng từng sạp gồm năm cột đầu ca/nợ mới/thu nợ/cấn trả/cuối ca, có tổng cộng theo cùng phạm vi. Bộ lọc Sạp của Dashboard giới hạn cả hai chế độ; tổng từng cột phải bằng số ở chế độ Tổng hợp. Các số 0 thực có vẫn hiển thị, ngày/sạp thiếu dữ liệu báo chưa có dữ liệu, không lấy ngày gần nhất thay thế. Dòng bán gốc/trả hàng/doanh thu ròng thuộc cùng ngày/sạp, không dùng số của khoảng ngày chung.
 
 Các số/card/table còn là nội dung minh họa từ thiết kế. Backend phải cung cấp cùng scope/filter cho toàn Dashboard, tổng theo khoảng và snapshot số dư thực tế cuối ca; chưa có dữ liệu tại mốc phải trả unavailable, không suy ra bằng phép nhân hoặc tự giả định giờ kết thúc ca. Timestamp kiểm kê/quỹ, người giữ tiền và hàng đợi hiện tại cần nguồn riêng rõ ràng.
 

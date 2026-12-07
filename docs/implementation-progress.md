@@ -1,5 +1,13 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Biến động dư nợ theo ngày và từng sạp — 07/12/2026
+
+Theo hai yêu cầu KH tiếp theo, box **Biến động dư nợ ngày dd/MM/yyyy** dùng ngày ca đang xem (ngày cuối nếu chọn khoảng), ghi rõ đối soát đầu ca đến cuối ca. Fixture riêng 03/12 và 04/12 có số dư liên tục từng sạp; không lấy chỉ tiêu nhiều ngày hoặc ngày gần nhất thay thế khi thiếu dữ liệu. Số dư đầu ca + nợ mới − thu nợ − cấn trả = số dư cuối ca. Bán gốc/trả hàng/doanh thu ròng và nợ phát sinh ghi cùng phạm vi ngày/sạp.
+
+Thêm **Tổng hợp / Theo sạp** trong box. Tổng hợp giữ năm ô đối soát; Theo sạp có sáu hàng fixture, cột đầu ca/nợ mới/thu nợ/cấn trả/cuối ca và tổng cộng. Chọn một sạp trên bộ lọc Dashboard giới hạn cả bảng lẫn tổng hợp; số 0 khác với chưa có dữ liệu. Table giãn theo khối, cuộn ngang cục bộ khi thiếu bề rộng, Inter và màu theo các chỉ tiêu cũ.
+
+`ui:check` (vue-tsc + Vite) và **18 test node** đạt: 9 doanh thu, 4 chốt ca, 5 dư nợ. Test đối chiếu từng cột của bảng bằng tổng hợp, liên tục dư nợ từng sạp qua hai ngày, rào ngày/sạp và số 0/thiếu dữ liệu. Browser đã đọc nhãn tiến độ chốt ca ngày 04/12 và 40% ở checkpoint trước; thao tác tiếp bị người dùng nhấn Escape. Không thực hiện lại điều khiển Chrome ở lượt này; tương tác/ảnh đối chiếu mới của box dư nợ vẫn chờ, không tick toàn ST-001. Backend/API/database không truy cập hoặc thay đổi, không backup SQL. Giữ nguyên WIP Warehouse/Finance/Reports/System ngoài phạm vi.
+
 ## Ngày đang xem, chú giải và chân KPI — 07/12/2026
 
 Box đổi thành **Tiến độ chốt ca ngày dd/MM/yyyy**, lấy snapshot đúng ngày ca và sạp của bộ lọc. Chọn khoảng nhiều ngày dùng ngày cuối, caption ghi rõ; không cộng dồn tiến độ nhiều ngày. Cả số đã chốt/mẫu số/tỷ lệ/thanh/nhóm tên và badge còn lại được tính từ cùng nguồn. Sạp nghỉ ca không vào mẫu số; nếu toàn bộ nghỉ thì không tính tỷ lệ. Ngày/sạp thiếu dữ liệu báo chưa có dữ liệu, không tái dùng snapshot ngày trước. Fixture riêng có 03/12 và 04/12 để review, không đại diện trạng thái vận hành thật.

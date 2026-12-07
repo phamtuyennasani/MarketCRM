@@ -4,9 +4,10 @@ import UiSelect from '../components/UiSelect.vue';
 import DateRangeFilter from '../components/DateRangeFilter.vue';
 import RevenueTrendChart from '../components/RevenueTrendChart.vue';
 import ShiftClosingProgress from '../components/ShiftClosingProgress.vue';
+import DebtMovement from '../components/DebtMovement.vue';
 import { notify } from '../state';
 import { format, isSameDay } from 'date-fns';
-import { siteOptions, revenueDays, shiftDays } from '../fixtures/dashboard';
+import { siteOptions, revenueDays, shiftDays, debtDays } from '../fixtures/dashboard';
 import { revenueView, type RevenueView } from '../revenue-trend';
 import product1 from '../assets/st001-product-1.jpeg';
 import product2 from '../assets/st001-product-2.jpeg';
@@ -580,40 +581,7 @@ onUnmounted(() => clearTimeout(refreshTimer));
 </div>
 </article>
 
-<article class="col-span-6 bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col justify-between gap-md">
-<header class="flex items-center justify-between gap-sm">
-<div class="flex flex-col gap-0.5">
-<h2 class="font-headline text-headline-md text-on-surface">Biến động dư nợ</h2>
-<span class="font-body text-body-md text-on-surface-variant">{{ rangeLabel }} · Đối soát từ đầu khoảng đến mốc cuối</span>
-</div>
-<span class="font-mono text-title-lg font-bold text-tertiary tabular-nums">48.650.000đ</span>
-</header>
-<div class="grid grid-cols-5 gap-xs items-stretch text-center">
-<div class="p-sm rounded bg-surface-container-low border border-outline-variant flex flex-col justify-center gap-0.5">
-<span class="font-label text-label-sm text-on-surface-variant">Dư nợ đầu khoảng</span>
-<span class="font-mono text-mono-md font-semibold text-on-surface tabular-nums">46.400.000</span>
-</div>
-<div class="p-sm rounded bg-tertiary-container/15 border border-outline-variant flex flex-col justify-center gap-0.5">
-<span class="font-label text-label-sm text-tertiary">+ Nợ mới</span>
-<span class="font-mono text-mono-md font-semibold text-tertiary tabular-nums">8.800.000</span>
-</div>
-<div class="p-sm rounded bg-success-container/40 border border-outline-variant flex flex-col justify-center gap-0.5">
-<span class="font-label text-label-sm text-success">− Thu nợ</span>
-<span class="font-mono text-mono-md font-semibold text-success tabular-nums">6.400.000</span>
-</div>
-<div class="p-sm rounded bg-info-container/40 border border-outline-variant flex flex-col justify-center gap-0.5">
-<span class="font-label text-label-sm text-info">− Cấn trả</span>
-<span class="font-mono text-mono-md font-semibold text-info tabular-nums">150.000</span>
-</div>
-<div class="p-sm rounded bg-primary-container/15 border border-primary flex flex-col justify-center gap-0.5">
-<span class="font-label text-label-sm text-primary">= Tại mốc</span>
-<span class="font-mono text-mono-md font-bold text-primary tabular-nums">48.650.000</span>
-</div>
-</div>
-<div class="p-sm rounded bg-surface-container-low border border-outline-variant font-body text-body-md text-on-surface-variant">
-        Bán gốc <strong class="font-mono text-on-surface">55.000.000đ</strong> − Trả hàng cấn nợ <strong class="font-mono text-on-surface">150.000đ</strong> = Doanh thu ròng <strong class="font-mono text-primary">54.850.000đ</strong> · Nợ phát sinh tại bán gốc <strong class="font-mono text-tertiary">8.800.000đ</strong>.
-      </div>
-</article>
+<DebtMovement class="col-span-6" :business-date="format(dateRange[1], 'yyyy-MM-dd')" :site-id="siteId" :days="debtDays" :is-range="!isSameDay(dateRange[0], dateRange[1])" />
 </div>
 
 <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-md">
