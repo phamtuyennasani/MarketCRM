@@ -1,5 +1,9 @@
 # Kế hoạch kỹ thuật triển khai CRM và Flutter
 
+- [x] **UI-FRONTEND-ROUTES — 07/12/2026:** Vue Router4 cho entry UI-only theo KH; URL gốc `/dashboard`, `/purchase-plans` và 88 route dự kiến khác; sidebar/header/các link Dashboard/ST-002 đi router, có context phiếu, Back/Forward, mở trực tiếp/reload và fallback không tìm thấy. Typecheck/build + 33 test đạt. [Danh mục](docs/crm-frontend-routes.md). Chưa nối backend hoặc chứng nhận các màn chưa dựng.
+
+- [x] **UI-ST002-SIDEBAR — 07/12/2026:** mở sẵn nhóm Kho & Nhập hàng để thấy mục Kế hoạch & Phiếu nhập; click chuyển ST-002 ngay, đồng bộ hash/active/breadcrumb, Back/Forward dùng cùng điều hướng. Typecheck/build đạt; browser cuối còn chờ.
+
 - [x] **UI-ST002-SOURCE — 07/12/2026:** dựng ST-002 bản Sáng UI-only từ HTML Stitch MCP mới (1440×1024), dùng chung shell/Inter, 14 phiếu minh họa, bốn KPI, lọc tìm kiếm không dấu/Sạp/trạng thái, phân trang và trạng thái rỗng. Điều hướng ST-001/ST-002 có hash/back/forward. Typecheck/build + 25 test đạt; browser và ảnh đối chiếu mới còn chờ, chưa nghiệm thu ST-002.
 
 - [x] **UI-DASH-CASH06 — 07/12/2026:** Thực thu có Tổng hợp/Theo sạp, bảng thu bán/thu nợ/tổng thực thu/chi hoàn và tổng cộng. Theo cùng khoảng ngày ca + sạp, chi hoàn tách khỏi tổng thu; khi một trong hai box mở bảng thì xếp hàng riêng full width. Typecheck/build + 22 test đạt, browser cuối còn chờ; dữ liệu minh họa, chưa nối backend.

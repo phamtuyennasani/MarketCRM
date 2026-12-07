@@ -21,7 +21,8 @@
         "@phosphor-icons/vue": "2.2.1",
         "@vuepic/vue-datepicker": "14.1.0",
         "date-fns": "4.4.0",
-        "vue": "3.5.47"
+        "vue": "3.5.47",
+        "vue-router": "4.6.5"
     },
     "devDependencies": {
         "@types/node": "26.6.11",

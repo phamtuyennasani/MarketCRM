@@ -1,0 +1,106 @@
+# URL và điều hướng CRM frontend
+
+Quyết định KH 07/12/2026: URL trực tiếp ở gốc, **không có tiền tố `/crm`**, không dùng mã Stitch hoặc hash làm URL chính. Vue Router4.6.5 chỉ phục vụ entry frontend review, chưa nối backend/API hoặc thay điều hướng Inertia hiện có.
+
+Dashboard: `/dashboard`; kế hoạch & phiếu nhập: `/purchase-plans`. Tất cả mục sidebar, logo, breadcrumb home, tìm chức năng, tạo mới, thông báo, tài khoản và link chuyển màn từ Dashboard/ST-002 dùng RouterLink hoặc router.push. Link thật hỗ trợ mở tab mới; Back/Forward, active sidebar, breadcrumb và title theo route. Các hành động tại chỗ như xuất CSV/lọc/chuyển chế độ/cuộn đến hàng đợi giữ là thao tác tại trang.
+
+Mỗi route dưới đây có tên ổn định theo mã ST. ST-001/ST-002 có source giao diện đang review; các route còn lại mở trang đang hoàn thiện với tiêu đề tương ứng. **Có route không có nghĩa màn đã được triển khai/nghiệm thu.** Đăng nhập/quên/đặt lại mật khẩu không thuộc router review này.
+
+Chi tiết phiếu: `/purchase-plans/details/PN-0312-01?action=close-short`; sửa nháp: `/purchase-plans/create?code=KH-0512-06`. Mã và thao tác là ngữ cảnh frontend, không phát sinh request ghi hoặc xử lý nghiệp vụ. Route chi tiết giữ sidebar Kế hoạch & Phiếu nhập active. Các trang báo cáo con giữ nhóm Báo cáo active.
+
+`/` và entry cũ `/crm.html` chuyển về Dashboard; `/crm.html#ST-002` chuyển về `/purchase-plans`. URL lạ có trang không tìm thấy và link về Dashboard. Vite dev và preview có HTML fallback cho URL mở trực tiếp/tải lại; assets/module/API không bị rewrite thành trang CRM. Khi triển khai ngoài Vite, host tĩnh cần fallback các URL giao diện về `public/crm-ui/crm.html`, giữ assets dưới `/crm-ui/`; chưa cấu hình deploy hoặc route Laravel trong hạng mục này. [Cơ chế history của Vue Router](https://router.vuejs.org/guide/essentials/history-mode).
+
+## Danh mục route
+
+| Mã | Màn hình | URL |
+|---|---|---|
+| ST-001 | Dashboard toàn chợ | `/dashboard` |
+| ST-002 | Kế hoạch & Danh sách phiếu nhập | `/purchase-plans` |
+| ST-003 | Lô chờ giá & Tất cả lô | `/lot-costs` |
+| ST-004 | Kỳ vận hành & Duyệt kiểm kê | `/business-periods` |
+| ST-005 | Quản lý sản phẩm | `/products` |
+| ST-006 | Khách sỉ & Công nợ | `/customers` |
+| ST-007 | Đối soát quỹ & Phiếu thu | `/cash-reconciliation` |
+| ST-008 | Tồn kho toàn chợ | `/inventory` |
+| ST-009 | Tạo phiếu nhập dự kiến | `/purchase-plans/create` |
+| ST-010 | Chi tiết phiếu nhập & Đóng thiếu | `/purchase-plans/details/:code?` |
+| ST-011 | Nhập kho trực tiếp | `/goods-receipts/create` |
+| ST-012 | Điều chỉnh tồn | `/inventory/adjustments/create` |
+| ST-013 | Lịch sử điều chỉnh tồn | `/inventory/adjustments` |
+| ST-014 | Trả hàng & Cấn nợ | `/returns` |
+| ST-015 | ADM01 Quản lý Sạp | `/sites` |
+| ST-016 | ADM02 Quản lý Nhân viên | `/employees` |
+| ST-017 | ADM03 Vai trò & Quyền | `/roles` |
+| ST-018 | ADM04 Nhà cung cấp | `/suppliers` |
+| ST-019 | ADM05 Hồ sơ & Form Khách hàng | `/customers/details` |
+| ST-020 | ADM06 Chi tiết & Form Sản phẩm | `/products/details` |
+| ST-021 | ADM07 Danh mục Lý do | `/reasons` |
+| ST-023 | AUTH02 Tài khoản của tôi | `/account` |
+| ST-024 | FIN01 Đơn bán, Hủy & Sửa giá | `/sales` |
+| ST-025 | FIN02 Phiếu thu & Sửa sai | `/receipts` |
+| ST-026 | FIN04 Quỹ & Nguồn tiền | `/cash-funds` |
+| ST-027 | FIN05 Duyệt kiểm quỹ | `/cash-counts` |
+| ST-028 | FIN06 Bàn giao & Trách nhiệm | `/handoffs` |
+| ST-029 | FIN07 Nộp tiền quản lý | `/cash-deposits` |
+| ST-030 | FIN08 Sổ nợ, Nợ đầu & Điều chỉnh | `/debt-ledger` |
+| ST-031 | FIN09 Chuyển sổ kỳ kế toán | `/accounting-periods` |
+| ST-032 | INV01 Tồn đầu, Sổ kho & Lịch sử giữ hàng | `/opening-stock` |
+| ST-033 | RPT01 Báo cáo & Xuất CSV | `/reports` |
+| ST-034 | NTF01 Hộp thư thông báo | `/notifications` |
+| ST-035 | NTF02 Tùy chọn thông báo đẩy | `/notifications/preferences` |
+| ST-036 | NTF03 Thông báo tổng Admin | `/broadcasts` |
+| ST-037 | NTF04 Trạng thái thông báo | `/notifications/status` |
+| ST-038 | SYS01 Bộ trạng thái UI & Toast | `/ui-states` |
+| ST-039 | Sửa phiếu thu (Đổi khách hàng — đủ nợ) | `/receipts/corrections/customer` |
+| ST-040 | Sửa phiếu thu (Đổi khách — vượt nợ sinh hoàn tiền) | `/receipts/corrections/customer-refund` |
+| ST-041 | Chuyển sang quản lý tiền · Bước 1: Chuẩn bị | `/accounting-periods/prepare` |
+| ST-042 | Chuyển sang quản lý tiền · Bước 2: Đóng băng cơ sở cũ | `/accounting-periods/freeze` |
+| ST-043 | Tồn đầu · Bước Xem lại & Xác nhận kiểm đếm | `/opening-stock/review` |
+| ST-044 | Tồn đầu · Kết quả Đã ghi sổ | `/opening-stock/result` |
+| ST-045 | Quản lý kỳ · Kích hoạt / Hủy / Bỏ qua sạp / Chặn đóng kỳ | `/business-periods/actions` |
+| ST-046 | Quản trị · Sửa tài khoản & Đổi sạp | `/employees/edit` |
+| ST-047 | Tài khoản cá nhân · Đổi mật khẩu | `/account/password` |
+| ST-048 | Báo cáo Vận hành chi tiết | `/reports/operations/details` |
+| ST-049 | Nhận hàng theo kế hoạch (Form mở) | `/purchase-plans/receive` |
+| ST-050 | Nhận hàng theo kế hoạch (Xem lại & Kết quả) | `/purchase-plans/receive/review` |
+| ST-051 | Tồn đầu · Drawer Thêm/Sửa 1 dòng | `/opening-stock/line` |
+| ST-052 | Báo cáo Tài chính · Doanh thu | `/reports/finance/revenue` |
+| ST-053 | Báo cáo Tài chính · Thực thu | `/reports/finance/receipts` |
+| ST-054 | Báo cáo Tài chính · Công nợ | `/reports/finance/debt` |
+| ST-055 | Báo cáo Tài chính · Quỹ tiền mặt | `/reports/finance/cash` |
+| ST-056 | Báo cáo Tài chính · Bàn giao - Người giữ tiền | `/reports/finance/handoffs` |
+| ST-057 | Báo cáo Vận hành · Tổng quan | `/reports/operations` |
+| ST-058 | Báo cáo Vận hành · Bán hàng | `/reports/operations/sales` |
+| ST-059 | Báo cáo Vận hành · Tồn kho | `/reports/operations/inventory` |
+| ST-060 | Báo cáo Vận hành · Hao hụt | `/reports/operations/losses` |
+| ST-061 | Báo cáo Vận hành · Điều chuyển cũ (Lịch sử) | `/reports/operations/legacy-transfers` |
+| ST-062 | Báo cáo · Xuất CSV & Trạng thái Số liệu đã thay đổi | `/reports/export` |
+| ST-063 | Báo cáo · Bộ chọn thời gian 4 chế độ | `/reports/date-filter` |
+| ST-064 | Bàn giao · Hoạt động trong khoảng | `/handoffs/activity` |
+| ST-065 | Tồn kho · Chi tiết biến động lô | `/inventory/lots/movements` |
+| ST-066 | QA01 · Thông báo tổng — Danh sách | `/broadcasts/list-preview` |
+| ST-067 | QA02 · Thông báo tổng — Soạn | `/broadcasts/create` |
+| ST-068 | QA03 · Thông báo tổng — Xem lại và gửi | `/broadcasts/review` |
+| ST-069 | QA04 · Thông báo tổng — Chi tiết đã gửi | `/broadcasts/details` |
+| ST-070 | QA05 · Trạng thái thông báo — Admin | `/notifications/status/admin` |
+| ST-071 | QA06 · Tùy chọn push (8 công tắc) | `/notifications/preferences/preview` |
+| ST-072 | QA07 · Hộp thư — Chi tiết thông báo mở | `/notifications/details` |
+| ST-073 | QA08 · Sửa phiếu thu — Form sửa số tiền | `/receipts/corrections/amount` |
+| ST-074 | QA09 · Sửa phiếu thu — Form sửa khách | `/receipts/corrections/customer/edit` |
+| ST-075 | QA10 · Sửa phiếu thu — Preview & Chờ duyệt | `/receipts/corrections/review` |
+| ST-076 | QA11 · Đảo toàn bộ đơn bán — Modal & Kết quả | `/sales/reversal` |
+| ST-077 | QA12 · Sửa giá đơn cũ — Form & Preview | `/sales/price-correction` |
+| ST-078 | QA13 · Hồ sơ cũ & Hủy đơn cần đối soát | `/sales/legacy-review` |
+| ST-079 | QA14 · Khởi tạo nợ đầu — Form & Xem lại | `/debt-ledger/opening` |
+| ST-080 | QA15 · Điều chỉnh công nợ — Drawer thật | `/debt-ledger/adjustments/create` |
+| ST-081 | QA16 · Chuyển sang quản lý tiền (3 bước) | `/accounting-periods/wizard` |
+| ST-082 | QA17 · Xác nhận tiền nộp quản lý | `/cash-deposits/confirm` |
+| ST-083 | QA18 · Hủy phiếu nộp chưa giao — Modal | `/cash-deposits/cancel` |
+| ST-084 | QA19 · Bàn giao — Giải quyết trách nhiệm | `/handoffs/resolution` |
+| ST-085 | QA20 · Tồn đầu — Nháp, Xem lại & Ghi sổ | `/opening-stock/wizard` |
+| ST-086 | QA21 · Sổ kho & Lịch sử giữ hàng/hao hụt | `/inventory/ledger` |
+| ST-087 | QA22 · Quản lý kỳ — Tabs mở & Modal | `/business-periods/review` |
+| ST-088 | QA23 · Nhân viên — Form tạo/sửa tài khoản | `/employees/form` |
+| ST-089 | QA24 · Báo cáo tách bạch & Bộ trạng thái UI | `/reports/states` |
+| ST-090 | Header · Tìm chức năng | `/ui/header/search` |
+| ST-091 | Header · Thông báo & Tạo mới | `/ui/header/notifications` |

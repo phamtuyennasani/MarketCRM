@@ -16,5 +16,8 @@ import '../../css/crm-ui/dashboard.css';
 import '../../css/crm-ui/purchase-plans.css';
 import '../../css/crm-ui/date-range.css';
 import App from './App.vue';
+import { createCrmRouter } from './router';
 
-createApp(App).mount('#app');
+const router = createCrmRouter();
+const app = createApp(App).use(router);
+router.isReady().then(() => app.mount('#app'));

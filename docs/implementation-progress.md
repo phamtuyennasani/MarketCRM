@@ -1,5 +1,21 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Router frontend và URL không có tiền tố — 07/12/2026
+
+Theo KH chốt tiếp, thay điều hướng hash/placeholder dialog của checkpoint trước bằng Vue Router4.6.5 (pin lockfile), riêng entry UI-only. URL gốc `/dashboard`, `/purchase-plans`, `/products`… không `/crm` và không `#ST-xxx`. [Danh mục 90 route](crm-frontend-routes.md) gắn tên ST ổn định; hiện chỉ ST-001/ST-002 có giao diện source đang review, các route khác có trang đang hoàn thiện, không giả đã triển khai.
+
+Sidebar mở sẵn Tổng quan/Kho & Nhập hàng; Dashboard/logo, Kế hoạch & Phiếu nhập và toàn bộ menu dùng RouterLink. Header tìm chức năng bằng chuột/phím, tạo mới, thông báo và tài khoản dùng router; active/breadcrumb/title/focus theo route. Các link báo cáo/tồn/chốt ca/hàng đợi trên Dashboard và CTA ST-002 đều có route đích. Chi tiết/sửa nháp/đóng thiếu giữ code/action trong params/query; route chi tiết giữ active mục cha. Giữ hành động tại chỗ như lọc, xuất CSV, cuộn đến hàng đợi ở trang hiện tại.
+
+Vite dev/preview có fallback URL HTML mở trực tiếp hoặc reload vào entry frontend; assets/module/API không bị đổi sang trang. Entry cũ chuyển về URL mới, có 404 frontend. Backend/Inertia/API/database không truy cập/thay đổi, không backup SQL; các WIP khác giữ nguyên. Chưa cấu hình hosting production hoặc chứng nhận các route tương lai là UI hoàn tất.
+
+Typecheck/build và 33 test node đạt: 25ca dữ liệu trước đó, 7ca router/dev HTTP (tính cả nhóm cha), 1ca preview bản build. Kiểm 90 route không trùng/tên đúng, Dashboard/ST-002 ready, context code/action, Back/Forward, entry cũ/404; dev/preview trả HTML khi mở URL trực tiếp và tải được module/bundle. Preview test phát hiện base asset sai khi command serve, đã sửa nhận isPreview và kiểm lại đạt. Server đang chạy18032 cũng trả200 và đúng entry cho `/dashboard`, `/purchase-plans`. Browser trực quan cuối vẫn chờ do các lần trước Computer Use chặn URL Windows.
+
+## Nối ST-002 vào sidebar dễ bấm — 07/12/2026
+
+Nhóm Kho & Nhập hàng mở sẵn cùng Tổng quan để mục **Kế hoạch & Phiếu nhập** hiển thị ngay. Sidebar nhận cấu hình `initiallyExpanded` theo nhóm, không gắn mã màn hình vào component dùng chung. Click ST-002 cập nhật screen ngay trong handler, rồi đồng bộ hash, breadcrumb và aria-current; không đợi hashchange để render. Handler hashchange chỉ xử lý khi route thật sự khác, giữ Back/Forward và mở trực tiếp `crm.html#ST-002`. Nhóm đang active tự mở như trước.
+
+Typecheck/build đạt; chưa xác nhận lại browser do các lượt trước công cụ chặn URL Windows. Source UI-only, không thay backend/API/database, không backup SQL; chưa tick nghiệm thu toàn ST-002.
+
 ## Vòng UI mới ST-002 — source giao diện trước — 07/12/2026
 
 Theo yêu cầu tiếp tục màn sau Dashboard, dựng `ui/screens/PurchasePlans.vue` và fixture riêng, chưa gọi backend. Đọc trực tiếp Stitch MCP node `node_15445459965038870615` hiện 1440×1024, lưu [HTML nguồn](design/stitch-source/ST-002.html). Đây là revision thiết kế mới với shell sidebar240/header72/Inter, khác hồ sơ QA1280/sidebar256/font cũ; không dùng bằng chứng cũ nghiệm thu vòng mới.

@@ -7,14 +7,13 @@ defineProps<{
     activeId: string; user: CrmUser; groups: NavigationGroup[]; breadcrumbs: Breadcrumb[];
     functions: NavigationItem[]; notifications: CrmNotification[]; quickActions: NavigationItem[];
 }>();
-const emit = defineEmits<{ navigate: [id: string] }>();
 const collapsed = ref(false);
 </script>
 <template>
     <div class="ui-layout">
-        <CrmSidebar :groups="groups" :active-id="activeId" :user="user" :collapsed="collapsed" @navigate="emit('navigate', $event)" />
+        <CrmSidebar :groups="groups" :active-id="activeId" :user="user" :collapsed="collapsed" />
         <div class="ui-workspace">
-            <CrmHeader :collapsed="collapsed" :user="user" :breadcrumbs="breadcrumbs" :functions="functions" :notifications="notifications" :quick-actions="quickActions" @toggle-sidebar="collapsed = !collapsed" @navigate="emit('navigate', $event)" />
+            <CrmHeader :collapsed="collapsed" :user="user" :breadcrumbs="breadcrumbs" :functions="functions" :notifications="notifications" :quick-actions="quickActions" @toggle-sidebar="collapsed = !collapsed" />
             <slot />
         </div>
     </div>

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { RouterLink } from 'vue-router';
+import { screenLocation } from '../screen-routes';
 import { computed, onUnmounted, ref } from 'vue';
 import UiSelect from '../components/UiSelect.vue';
 import DateRangeFilter from '../components/DateRangeFilter.vue';
@@ -14,7 +16,6 @@ import product1 from '../assets/st001-product-1.jpeg';
 import product2 from '../assets/st001-product-2.jpeg';
 import product3 from '../assets/st001-product-3.jpeg';
 import product4 from '../assets/st001-product-4.jpeg';
-const emit = defineEmits<{ destination: [label: string] }>();
 const siteId = ref('all');
 const dateRange = ref<[Date, Date]>([new Date(2026, 11, 4), new Date(2026, 11, 4)]);
 const refreshing = ref(false);
@@ -69,14 +70,14 @@ onUnmounted(() => clearTimeout(refreshTimer));
 <span :class="{ 'ui-spin': refreshing }" aria-hidden="true" class="material-symbols-outlined text-title-md shrink-0">refresh</span>
 <span>Làm mới</span>
 </button>
-<a @click.prevent="emit('destination', &quot;bar_chart Xem báo cáo&quot;)" class="min-h-[40px] px-md py-xs bg-surface-container-lowest text-primary border border-outline-variant hover:bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary/30 rounded font-label text-label-md inline-flex items-center gap-xs shrink-0 whitespace-nowrap" href="#">
+<RouterLink :to="screenLocation('ST-033')" class="min-h-[40px] px-md py-xs bg-surface-container-lowest text-primary border border-outline-variant hover:bg-surface-container-low focus:outline-none focus:ring-2 focus:ring-primary/30 rounded font-label text-label-md inline-flex items-center gap-xs shrink-0 whitespace-nowrap">
 <span aria-hidden="true" class="material-symbols-outlined text-title-md shrink-0">bar_chart</span>
 <span>Xem báo cáo</span>
-</a>
-<a @click.prevent="exportDemo" class="min-h-[40px] px-md py-xs bg-primary text-on-primary hover:bg-primary-container focus:outline-none focus:ring-2 focus:ring-primary/40 rounded font-label text-label-md inline-flex items-center gap-xs shrink-0 whitespace-nowrap" href="#">
+</RouterLink>
+<button type="button" @click="exportDemo" class="min-h-[40px] px-md py-xs bg-primary text-on-primary hover:bg-primary-container focus:outline-none focus:ring-2 focus:ring-primary/40 rounded font-label text-label-md inline-flex items-center gap-xs shrink-0 whitespace-nowrap">
 <span aria-hidden="true" class="material-symbols-outlined text-title-md shrink-0">download</span>
 <span>Xuất CSV</span>
-</a>
+</button>
 </div>
 </div>
 
@@ -102,10 +103,10 @@ onUnmounted(() => clearTimeout(refreshTimer));
 <span class="font-mono text-[26px] leading-8 font-bold text-primary tabular-nums">54.850.000đ</span>
 <span class="font-body text-body-md text-on-surface-variant tabular-nums">92 đơn hợp lệ · Bán gốc 55.000.000đ − Trả 150.000đ</span>
 </div>
-<a @click.prevent="emit('destination', &quot;Xem báo cáo doanh thu&quot;)" class="crm-kpi-card__link border-t border-outline-variant font-label text-label-md text-primary inline-flex items-center gap-xs whitespace-nowrap" href="#">
+<RouterLink :to="screenLocation('ST-052')" class="crm-kpi-card__link border-t border-outline-variant font-label text-label-md text-primary inline-flex items-center gap-xs whitespace-nowrap">
 <span>Xem báo cáo doanh thu</span>
 <span aria-hidden="true" class="material-symbols-outlined text-body-md">arrow_forward</span>
-</a>
+</RouterLink>
 </article>
 
 <article class="crm-kpi-card bg-surface-container-lowest border border-outline-variant border-t-4 border-t-success rounded-md p-lg flex flex-col justify-between gap-sm">
@@ -117,10 +118,10 @@ onUnmounted(() => clearTimeout(refreshTimer));
 <span class="font-mono text-[26px] leading-8 font-bold text-success tabular-nums">52.600.000đ</span>
 <span class="font-body text-body-md text-on-surface-variant tabular-nums">Thu bán 46.200.000đ + Thu nợ 6.400.000đ</span>
 </div>
-<a @click.prevent="emit('destination', &quot;Xem báo cáo thực thu&quot;)" class="crm-kpi-card__link border-t border-outline-variant font-label text-label-md text-success inline-flex items-center gap-xs whitespace-nowrap" href="#">
+<RouterLink :to="screenLocation('ST-053')" class="crm-kpi-card__link border-t border-outline-variant font-label text-label-md text-success inline-flex items-center gap-xs whitespace-nowrap">
 <span>Xem báo cáo thực thu</span>
 <span aria-hidden="true" class="material-symbols-outlined text-body-md">arrow_forward</span>
-</a>
+</RouterLink>
 </article>
 
 <article class="crm-kpi-card bg-surface-container-lowest border border-outline-variant border-t-4 border-t-tertiary rounded-md p-lg flex flex-col justify-between gap-sm">
@@ -132,10 +133,10 @@ onUnmounted(() => clearTimeout(refreshTimer));
 <span class="font-mono text-[26px] leading-8 font-bold text-tertiary tabular-nums">48.650.000đ</span>
 <span class="font-body text-body-md text-on-surface-variant tabular-nums">18 khách sỉ đang có dư nợ · {{ closingLabel }}</span>
 </div>
-<a @click.prevent="emit('destination', &quot;Xem báo cáo công nợ&quot;)" class="crm-kpi-card__link border-t border-outline-variant font-label text-label-md text-tertiary inline-flex items-center gap-xs whitespace-nowrap" href="#">
+<RouterLink :to="screenLocation('ST-054')" class="crm-kpi-card__link border-t border-outline-variant font-label text-label-md text-tertiary inline-flex items-center gap-xs whitespace-nowrap">
 <span>Xem báo cáo công nợ</span>
 <span aria-hidden="true" class="material-symbols-outlined text-body-md">arrow_forward</span>
-</a>
+</RouterLink>
 </article>
 
 <article class="crm-kpi-card bg-surface-container-lowest border border-outline-variant border-t-4 border-t-warning rounded-md p-lg flex flex-col justify-between gap-sm">
@@ -147,10 +148,10 @@ onUnmounted(() => clearTimeout(refreshTimer));
 <span class="font-headline text-[24px] leading-8 font-bold text-warning">Chờ giá vốn</span>
 <span class="font-body text-body-md text-on-surface-variant tabular-nums">Còn 4 lô thiếu giá vốn · Chưa đủ căn cứ tính lãi</span>
 </div>
-<a @click.prevent="emit('destination', &quot;Mở 4 lô thiếu giá vốn&quot;)" class="crm-kpi-card__link border-t border-outline-variant font-label text-label-md text-warning inline-flex items-center gap-xs whitespace-nowrap" href="#">
+<RouterLink :to="screenLocation('ST-003')" class="crm-kpi-card__link border-t border-outline-variant font-label text-label-md text-warning inline-flex items-center gap-xs whitespace-nowrap">
 <span>Mở 4 lô thiếu giá vốn</span>
 <span aria-hidden="true" class="material-symbols-outlined text-body-md">arrow_forward</span>
-</a>
+</RouterLink>
 </article>
 </div>
 
@@ -309,10 +310,10 @@ onUnmounted(() => clearTimeout(refreshTimer));
 <h2 class="font-headline text-headline-md text-on-surface">Cơ cấu tồn tại mốc cuối</h2>
 <span class="font-body text-body-md text-on-surface-variant">{{ closingLabel }} · Tồn thực tế tại sạp</span>
 </div>
-<a @click.prevent="emit('destination', &quot;Chi tiết tồn&quot;)" class="font-label text-label-md text-primary inline-flex items-center gap-xs whitespace-nowrap shrink-0" href="#">
+<RouterLink :to="screenLocation('ST-008')" class="font-label text-label-md text-primary inline-flex items-center gap-xs whitespace-nowrap shrink-0">
 <span>Chi tiết tồn</span>
 <span aria-hidden="true" class="material-symbols-outlined text-body-md">arrow_forward</span>
-</a>
+</RouterLink>
 </header>
 <div class="flex items-center gap-lg">
 <div class="relative w-36 h-36 shrink-0 flex items-center justify-center">
@@ -364,10 +365,10 @@ onUnmounted(() => clearTimeout(refreshTimer));
 <h2 class="font-headline text-headline-md text-on-surface">Hoạt động sạp trong khoảng</h2>
 <span class="font-body text-body-md text-on-surface-variant">{{ rangeLabel }} · Tồn khả dụng tại mốc cuối khoảng</span>
 </div>
-<a @click.prevent="emit('destination', &quot;Quản lý kỳ/ca&quot;)" class="font-label text-label-md text-primary inline-flex items-center gap-xs whitespace-nowrap shrink-0" href="#">
+<RouterLink :to="screenLocation('ST-004')" class="font-label text-label-md text-primary inline-flex items-center gap-xs whitespace-nowrap shrink-0">
 <span>Quản lý kỳ/ca</span>
 <span aria-hidden="true" class="material-symbols-outlined text-body-md">arrow_forward</span>
-</a>
+</RouterLink>
 </header>
 <div class="overflow-x-auto">
 <table class="w-full text-left border-collapse">
@@ -403,7 +404,7 @@ onUnmounted(() => clearTimeout(refreshTimer));
 <td class="py-sm px-sm text-right font-mono text-mono-md text-success tabular-nums whitespace-nowrap">10.200.000đ</td>
 <td class="py-sm px-sm text-right font-mono text-mono-sm text-on-surface tabular-nums whitespace-nowrap">510,000 kg</td>
 <td class="py-sm px-sm text-right whitespace-nowrap">
-<a @click.prevent="emit('destination', &quot;1 chờ xử lý&quot;)" class="px-xs py-0.5 rounded bg-error-container text-on-error-container font-label text-label-sm inline-flex items-center gap-xs whitespace-nowrap" href="#">1 chờ xử lý</a>
+<RouterLink :to="screenLocation('ST-028')" class="px-xs py-0.5 rounded bg-error-container text-on-error-container font-label text-label-sm inline-flex items-center gap-xs whitespace-nowrap">1 chờ xử lý</RouterLink>
 </td>
 </tr>
 <tr>
@@ -487,7 +488,7 @@ onUnmounted(() => clearTimeout(refreshTimer));
 <span class="px-sm py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm whitespace-nowrap shrink-0">6 nhóm việc</span>
 </header>
 <div class="flex flex-col gap-xs">
-<a @click.prevent="emit('destination', &quot;Cao 4 lô thiếu giá vốn (2 quá hạn) Phạm vi toàn chợ · Cần nhập giá vốn&quot;)" class="p-sm rounded bg-error-container/35 border border-outline-variant hover:bg-surface-container-low flex items-center justify-between gap-sm" href="#">
+<RouterLink :to="screenLocation('ST-003')" class="p-sm rounded bg-error-container/35 border border-outline-variant hover:bg-surface-container-low flex items-center justify-between gap-sm">
 <div class="flex items-center gap-sm min-w-0">
 <span class="px-xs py-0.5 rounded bg-error text-on-error font-label text-label-sm shrink-0">Cao</span>
 <div class="flex flex-col min-w-0">
@@ -496,8 +497,8 @@ onUnmounted(() => clearTimeout(refreshTimer));
 </div>
 </div>
 <span aria-hidden="true" class="material-symbols-outlined text-error shrink-0">arrow_forward</span>
-</a>
-<a @click.prevent="emit('destination', &quot;Duyệt 1 kiểm kê kho chờ duyệt Sạp 3 · Khu B (Lệch -1,000 kg Bắp cải)&quot;)" class="p-sm rounded bg-warning-container/35 border border-outline-variant hover:bg-surface-container-low flex items-center justify-between gap-sm" href="#">
+</RouterLink>
+<RouterLink :to="screenLocation('ST-004')" class="p-sm rounded bg-warning-container/35 border border-outline-variant hover:bg-surface-container-low flex items-center justify-between gap-sm">
 <div class="flex items-center gap-sm min-w-0">
 <span class="px-xs py-0.5 rounded bg-warning text-on-warning font-label text-label-sm shrink-0">Duyệt</span>
 <div class="flex flex-col min-w-0">
@@ -506,8 +507,8 @@ onUnmounted(() => clearTimeout(refreshTimer));
 </div>
 </div>
 <span aria-hidden="true" class="material-symbols-outlined text-warning shrink-0">arrow_forward</span>
-</a>
-<a @click.prevent="emit('destination', &quot;Duyệt 1 kiểm quỹ chờ duyệt Sạp 3 · Khu B · Chờ ghi sổ đối soát&quot;)" class="p-sm rounded bg-warning-container/35 border border-outline-variant hover:bg-surface-container-low flex items-center justify-between gap-sm" href="#">
+</RouterLink>
+<RouterLink :to="screenLocation('ST-027')" class="p-sm rounded bg-warning-container/35 border border-outline-variant hover:bg-surface-container-low flex items-center justify-between gap-sm">
 <div class="flex items-center gap-sm min-w-0">
 <span class="px-xs py-0.5 rounded bg-warning text-on-warning font-label text-label-sm shrink-0">Duyệt</span>
 <div class="flex flex-col min-w-0">
@@ -516,8 +517,8 @@ onUnmounted(() => clearTimeout(refreshTimer));
 </div>
 </div>
 <span aria-hidden="true" class="material-symbols-outlined text-warning shrink-0">arrow_forward</span>
-</a>
-<a @click.prevent="emit('destination', &quot;Kho 2 lô tạm giữ (37,500 kg) Sạp 2 &amp; Sạp 5 · Kiểm tra chất lượng/điều chỉnh&quot;)" class="p-sm rounded bg-surface-container-low border border-outline-variant hover:bg-surface-container flex items-center justify-between gap-sm" href="#">
+</RouterLink>
+<RouterLink :to="screenLocation('ST-008')" class="p-sm rounded bg-surface-container-low border border-outline-variant hover:bg-surface-container flex items-center justify-between gap-sm">
 <div class="flex items-center gap-sm min-w-0">
 <span class="px-xs py-0.5 rounded bg-info-container text-on-info-container font-label text-label-sm shrink-0">Kho</span>
 <div class="flex flex-col min-w-0">
@@ -526,8 +527,8 @@ onUnmounted(() => clearTimeout(refreshTimer));
 </div>
 </div>
 <span aria-hidden="true" class="material-symbols-outlined text-on-surface-variant shrink-0">arrow_forward</span>
-</a>
-<a @click.prevent="emit('destination', &quot;Hoàn 1 hồ sơ hoàn còn 30.000đ Sạp 1 · Nghĩa vụ từ trước khoảng xem 50.000đ, đã chi 20.000đ&quot;)" class="p-sm rounded bg-surface-container-low border border-outline-variant hover:bg-surface-container flex items-center justify-between gap-sm" href="#">
+</RouterLink>
+<RouterLink :to="screenLocation('ST-014')" class="p-sm rounded bg-surface-container-low border border-outline-variant hover:bg-surface-container flex items-center justify-between gap-sm">
 <div class="flex items-center gap-sm min-w-0">
 <span class="px-xs py-0.5 rounded bg-tertiary text-on-tertiary font-label text-label-sm shrink-0">Hoàn</span>
 <div class="flex flex-col min-w-0">
@@ -536,8 +537,8 @@ onUnmounted(() => clearTimeout(refreshTimer));
 </div>
 </div>
 <span aria-hidden="true" class="material-symbols-outlined text-on-surface-variant shrink-0">arrow_forward</span>
-</a>
-<a @click.prevent="emit('destination', &quot;Treo 1 bàn giao chờ xử lý (500.000đ) Sạp 2 · BG-0512-03 Hoàng Nam → Thanh Tùng&quot;)" class="p-sm rounded bg-surface-container-low border border-outline-variant hover:bg-surface-container flex items-center justify-between gap-sm" href="#">
+</RouterLink>
+<RouterLink :to="screenLocation('ST-028')" class="p-sm rounded bg-surface-container-low border border-outline-variant hover:bg-surface-container flex items-center justify-between gap-sm">
 <div class="flex items-center gap-sm min-w-0">
 <span class="px-xs py-0.5 rounded bg-error-container text-on-error-container font-label text-label-sm shrink-0">Treo</span>
 <div class="flex flex-col min-w-0">
@@ -546,7 +547,7 @@ onUnmounted(() => clearTimeout(refreshTimer));
 </div>
 </div>
 <span aria-hidden="true" class="material-symbols-outlined text-on-surface-variant shrink-0">arrow_forward</span>
-</a>
+</RouterLink>
 </div>
 </article>
 </section>
@@ -566,14 +567,14 @@ onUnmounted(() => clearTimeout(refreshTimer));
 <span class="font-body text-body-md text-on-surface-variant">{{ closingLabel }} · Không cộng dồn số dư nhiều ca; chưa có phiếu kiểm ghi sổ hiển thị —</span>
 </div>
 <div class="flex items-center gap-md shrink-0">
-<a @click.prevent="emit('destination', &quot;Báo cáo quỹ tiền mặt&quot;)" class="font-label text-label-md text-primary inline-flex items-center gap-xs whitespace-nowrap" href="#">
+<RouterLink :to="screenLocation('ST-055')" class="font-label text-label-md text-primary inline-flex items-center gap-xs whitespace-nowrap">
 <span>Báo cáo quỹ tiền mặt</span>
 <span aria-hidden="true" class="material-symbols-outlined text-body-md">arrow_forward</span>
-</a>
-<a @click.prevent="emit('destination', &quot;Báo cáo bàn giao&quot;)" class="font-label text-label-md text-secondary inline-flex items-center gap-xs whitespace-nowrap" href="#">
+</RouterLink>
+<RouterLink :to="screenLocation('ST-056')" class="font-label text-label-md text-secondary inline-flex items-center gap-xs whitespace-nowrap">
 <span>Báo cáo bàn giao</span>
 <span aria-hidden="true" class="material-symbols-outlined text-body-md">arrow_forward</span>
-</a>
+</RouterLink>
 </div>
 </header>
 <div class="overflow-x-auto">
@@ -634,10 +635,10 @@ onUnmounted(() => clearTimeout(refreshTimer));
 <h2 class="font-headline text-headline-md text-on-surface">Sản lượng bán &amp; Tồn kho theo mặt hàng</h2>
 <span class="font-body text-body-md text-on-surface-variant">Bán trong khoảng: 2.185,500 kg · Tồn tại mốc cuối: 1.797,500 kg</span>
 </div>
-<a @click.prevent="emit('destination', &quot;Báo cáo bán hàng&quot;)" class="font-label text-label-md text-primary inline-flex items-center gap-xs whitespace-nowrap shrink-0" href="#">
+<RouterLink :to="screenLocation('ST-058')" class="font-label text-label-md text-primary inline-flex items-center gap-xs whitespace-nowrap shrink-0">
 <span>Báo cáo bán hàng</span>
 <span aria-hidden="true" class="material-symbols-outlined text-body-md">arrow_forward</span>
-</a>
+</RouterLink>
 </header>
 <div class="grid grid-cols-2 gap-sm flex-1">
 <div class="p-sm rounded bg-surface-container-low border border-outline-variant flex items-center gap-sm">
@@ -718,22 +719,22 @@ onUnmounted(() => clearTimeout(refreshTimer));
 <span class="font-body text-body-md text-on-surface-variant">Theo dõi chứng từ nhập hàng và hao hụt phát sinh trong khoảng đã chọn</span>
 </header>
 <div class="flex flex-col gap-sm flex-1">
-<a @click.prevent="emit('destination', &quot;Nhập từ nhà cung cấp — Chưa có dữ liệu trong khoảng · Mở báo cáo nhập hàng&quot;)" class="p-md rounded bg-surface-container-low border border-outline-variant hover:bg-surface-container flex items-center justify-between gap-sm" href="#">
+<RouterLink :to="screenLocation('ST-002')" class="p-md rounded bg-surface-container-low border border-outline-variant hover:bg-surface-container flex items-center justify-between gap-sm">
 <div class="flex flex-col gap-0.5">
 <span class="font-label text-label-sm text-on-surface-variant">Nhập từ nhà cung cấp</span>
 <span class="font-mono text-title-lg font-bold text-on-surface-variant tabular-nums">—</span>
 <span class="font-body text-body-md text-on-surface-variant">Chưa có dữ liệu trong khoảng · Mở báo cáo nhập hàng</span>
 </div>
 <span aria-hidden="true" class="material-symbols-outlined text-primary shrink-0">arrow_forward</span>
-</a>
-<a @click.prevent="emit('destination', &quot;Hao hụt đã ghi sổ — Chưa có dữ liệu trong khoảng · Mở báo cáo hao hụt&quot;)" class="p-md rounded bg-surface-container-low border border-outline-variant hover:bg-surface-container flex items-center justify-between gap-sm" href="#">
+</RouterLink>
+<RouterLink :to="screenLocation('ST-060')" class="p-md rounded bg-surface-container-low border border-outline-variant hover:bg-surface-container flex items-center justify-between gap-sm">
 <div class="flex flex-col gap-0.5">
 <span class="font-label text-label-sm text-on-surface-variant">Hao hụt đã ghi sổ</span>
 <span class="font-mono text-title-lg font-bold text-on-surface-variant tabular-nums">—</span>
 <span class="font-body text-body-md text-on-surface-variant">Chưa có dữ liệu trong khoảng · Mở báo cáo hao hụt</span>
 </div>
 <span aria-hidden="true" class="material-symbols-outlined text-warning shrink-0">arrow_forward</span>
-</a>
+</RouterLink>
 </div>
 </article>
 </section>

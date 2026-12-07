@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
+import { RouterLink, useRouter } from 'vue-router';
+import { screenLocation } from '../screen-routes';
 import type { Breadcrumb, CrmNotification, CrmUser, NavigationItem } from '../navigation';
 import { notify, searchText } from '../state';
 
@@ -7,7 +9,7 @@ const props = defineProps<{
     collapsed: boolean; user: CrmUser; breadcrumbs: Breadcrumb[]; functions: NavigationItem[];
     notifications: CrmNotification[]; quickActions: NavigationItem[];
 }>();
-const emit = defineEmits<{ 'toggle-sidebar': []; navigate: [id: string] }>();
+const emit = defineEmits<{ 'toggle-sidebar': [] }>();
 type Panel = '' | 'search' | 'create' | 'notifications' | 'account';
 const panel = ref<Panel>(''), query = ref(''), active = ref(0);
 const root = ref<HTMLElement>(), searchInput = ref<HTMLInputElement>();
@@ -22,7 +24,8 @@ const results = computed(() => {
 const hint = computed(() => /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘K' : 'Ctrl K');
 const activeId = computed(() => results.value[active.value] ? `crm-function-${active.value}` : undefined);
 watch(query, () => { active.value = 0; });
-function navigate(id: string) { close(); emit('navigate', id); }
+const router = useRouter();
+function navigate(id: string) { close(); router.push(screenLocation(id)); }
 function close(restore = false) {
     const old = panel.value; panel.value = '';
     if (restore) nextTick(() => ({ search: searchInput, create: createTrigger, notifications: notificationTrigger, account: accountTrigger }[old || 'search']).value?.focus());
@@ -58,8 +61,8 @@ onUnmounted(() => { window.removeEventListener('keydown', shortcut); document.re
                 <span role="tooltip" class="crm-tooltip crm-tooltip--left">{{ collapsed ? 'Mở rộng sidebar' : 'Thu gọn sidebar' }}</span>
             </div>
             <nav class="crm-breadcrumb" aria-label="Breadcrumb">
-                <a href="#ST-001" aria-label="Trang chủ Dashboard" @click.prevent="navigate('ST-001')"><span class="material-symbols-outlined" aria-hidden="true">home</span></a>
-                <template v-for="(crumb,index) in breadcrumbs" :key="index"><span class="material-symbols-outlined crm-breadcrumb__separator" aria-hidden="true">chevron_right</span><a v-if="crumb.screenId && index < breadcrumbs.length - 1" :href="`#${crumb.screenId}`" @click.prevent="navigate(crumb.screenId)">{{ crumb.label }}</a><span v-else :class="{ 'crm-breadcrumb__current': index === breadcrumbs.length - 1 }" :title="crumb.label" :aria-current="index === breadcrumbs.length - 1 ? 'page' : undefined">{{ crumb.label }}</span></template>
+                <RouterLink :to="screenLocation('ST-001')" aria-label="Trang chủ Dashboard" @click="close()"><span class="material-symbols-outlined" aria-hidden="true">home</span></RouterLink>
+                <template v-for="(crumb,index) in breadcrumbs" :key="index"><span class="material-symbols-outlined crm-breadcrumb__separator" aria-hidden="true">chevron_right</span><RouterLink v-if="crumb.screenId && index < breadcrumbs.length - 1" :to="screenLocation(crumb.screenId)" @click="close()">{{ crumb.label }}</RouterLink><span v-else :class="{ 'crm-breadcrumb__current': index === breadcrumbs.length - 1 }" :title="crumb.label" :aria-current="index === breadcrumbs.length - 1 ? 'page' : undefined">{{ crumb.label }}</span></template>
             </nav>
         </div>
         <div class="crm-function-search">
@@ -72,9 +75,9 @@ onUnmounted(() => { window.removeEventListener('keydown', shortcut); document.re
                 <section v-if="panel === 'search'" class="crm-header-popover crm-header-popover--search" aria-label="Kết quả tìm kiếm chức năng">
                     <div class="crm-header-popover__heading"><strong>Chức năng trong quyền</strong><small>Dữ liệu mẫu điều hướng</small></div>
                     <div id="crm-function-results" class="crm-function-results" role="listbox" aria-label="Chức năng CRM">
-                        <a v-for="(item,index) in results" :id="`crm-function-${index}`" :key="item.id" :href="`#${item.id}`" class="crm-function-result" :class="{ 'is-active': index === active }" role="option" :aria-selected="index === active" @pointerdown.prevent @click.prevent="navigate(item.id)">
+                        <RouterLink v-for="(item,index) in results" :id="`crm-function-${index}`" :key="item.id" :to="screenLocation(item.id)" class="crm-function-result" :class="{ 'is-active': index === active }" role="option" :aria-selected="index === active" @pointerdown.prevent @click="close()">
                             <span class="crm-function-result__icon"><span class="material-symbols-outlined" aria-hidden="true">{{ item.icon }}</span></span><span class="crm-function-result__text"><strong>{{ item.label }}</strong><small>{{ item.keywords }}</small></span><span v-if="index === active" class="crm-function-result__selected">Đang chọn</span><span v-else class="material-symbols-outlined crm-function-result__arrow" aria-hidden="true">arrow_forward</span>
-                        </a><p v-if="!results.length" class="crm-header-popover__empty" role="status">Không tìm thấy chức năng phù hợp.</p>
+                        </RouterLink><p v-if="!results.length" class="crm-header-popover__empty" role="status">Không tìm thấy chức năng phù hợp.</p>
                     </div>
                     <footer class="crm-header-popover__footer"><span>↑↓ Chọn · ↵ Mở trang · Esc Đóng</span><span>{{ results.length }} kết quả{{ query ? '' : ' ưu tiên' }}</span></footer>
                 </section>
@@ -83,7 +86,7 @@ onUnmounted(() => { window.removeEventListener('keydown', shortcut); document.re
         <div class="crm-header__actions">
             <div class="crm-header__anchor">
                 <button ref="createTrigger" type="button" class="crm-create-button" aria-haspopup="menu" aria-controls="crm-create-menu" :aria-expanded="panel === 'create'" @click="toggle('create')"><span class="material-symbols-outlined" aria-hidden="true">add</span><span>Tạo mới</span><span class="material-symbols-outlined crm-create-button__chevron" aria-hidden="true">expand_more</span></button>
-                <Transition name="ui-pop"><div v-if="panel === 'create'" id="crm-create-menu" class="crm-header-popover crm-header-popover--create" role="menu" aria-label="Tạo mới" data-panel="create"><a v-for="item in quickActions" :key="item.id" :href="`#${item.id}`" role="menuitem" class="crm-action-menu-item" @click.prevent="navigate(item.id)"><span class="material-symbols-outlined" aria-hidden="true">{{ item.icon }}</span>{{ item.label }}</a><p v-if="!quickActions.length" class="crm-header-popover__empty">Chưa có thao tác tạo mới.</p></div></Transition>
+                <Transition name="ui-pop"><div v-if="panel === 'create'" id="crm-create-menu" class="crm-header-popover crm-header-popover--create" role="menu" aria-label="Tạo mới" data-panel="create"><RouterLink v-for="item in quickActions" :key="item.id" :to="screenLocation(item.id)" role="menuitem" class="crm-action-menu-item" @click="close()"><span class="material-symbols-outlined" aria-hidden="true">{{ item.icon }}</span>{{ item.label }}</RouterLink><p v-if="!quickActions.length" class="crm-header-popover__empty">Chưa có thao tác tạo mới.</p></div></Transition>
             </div>
             <div class="crm-tooltip-wrap"><button type="button" class="crm-header__icon crm-header__theme" aria-label="Giao diện: Sáng" @click="notify('Giao diện Sáng đang được sử dụng.')"><span class="material-symbols-outlined" aria-hidden="true">light_mode</span></button><span role="tooltip" class="crm-tooltip">Giao diện: Sáng</span></div>
             <div class="crm-header__anchor">
@@ -91,15 +94,15 @@ onUnmounted(() => { window.removeEventListener('keydown', shortcut); document.re
                 <Transition name="ui-pop">
                     <section v-if="panel === 'notifications'" id="crm-notification-panel" class="crm-header-popover crm-header-popover--notifications" role="dialog" aria-label="Hộp thư thông báo nhanh" data-panel="notifications">
                         <div class="crm-header-popover__heading"><div class="crm-notification-heading"><strong>Thông báo</strong><span v-if="unread">{{ unread }} chưa đọc</span></div><small>Dữ liệu mẫu</small></div>
-                        <div class="crm-notification-list"><a v-for="(item,index) in notifications" :key="item.id" :href="`#${item.screenId}`" class="crm-notification" :class="{ 'is-highlighted': index === 0 }" @click.prevent="navigate(item.screenId)"><span class="crm-notification__icon" :class="`crm-notification__icon--${item.tone}`"><span class="material-symbols-outlined" aria-hidden="true">{{ item.icon }}</span></span><span class="crm-notification__content"><span class="crm-notification__title"><strong>{{ item.title }}</strong><span v-if="item.unread" class="crm-notification__dot" aria-label="Chưa đọc"></span></span><span>{{ item.description }}</span><small>{{ item.time }} · {{ item.group }}</small></span></a><p v-if="!notifications.length" class="crm-header-popover__empty" role="status">Không có thông báo mới</p></div>
-                        <footer class="crm-header-popover__footer"><span>{{ unread ? `${unread} thông báo chưa đọc` : 'Bạn đã xem hết thông báo' }}</span><a href="#ST-034" @click.prevent="navigate('ST-034')">Xem tất cả<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a></footer>
+                        <div class="crm-notification-list"><RouterLink v-for="(item,index) in notifications" :key="item.id" :to="screenLocation(item.screenId)" class="crm-notification" :class="{ 'is-highlighted': index === 0 }" @click="close()"><span class="crm-notification__icon" :class="`crm-notification__icon--${item.tone}`"><span class="material-symbols-outlined" aria-hidden="true">{{ item.icon }}</span></span><span class="crm-notification__content"><span class="crm-notification__title"><strong>{{ item.title }}</strong><span v-if="item.unread" class="crm-notification__dot" aria-label="Chưa đọc"></span></span><span>{{ item.description }}</span><small>{{ item.time }} · {{ item.group }}</small></span></RouterLink><p v-if="!notifications.length" class="crm-header-popover__empty" role="status">Không có thông báo mới</p></div>
+                        <footer class="crm-header-popover__footer"><span>{{ unread ? `${unread} thông báo chưa đọc` : 'Bạn đã xem hết thông báo' }}</span><RouterLink :to="screenLocation('ST-034')" @click="close()">Xem tất cả<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></RouterLink></footer>
                     </section>
                 </Transition>
             </div>
             <span class="crm-header__divider" aria-hidden="true"></span>
             <div class="crm-header__anchor">
                 <button ref="accountTrigger" type="button" class="crm-account-button" aria-haspopup="menu" aria-controls="crm-account-menu" :aria-expanded="panel === 'account'" @click="toggle('account')"><span class="crm-avatar" aria-hidden="true">{{ user.initials }}</span><span class="crm-account-button__text"><strong>{{ user.name }}</strong><small>{{ user.role }}</small></span><span class="material-symbols-outlined" aria-hidden="true">expand_more</span></button>
-                <Transition name="ui-pop"><div v-if="panel === 'account'" id="crm-account-menu" class="crm-header-popover crm-header-popover--account" role="menu" aria-label="Tài khoản" data-panel="account"><a href="#ST-023" role="menuitem" class="crm-action-menu-item" @click.prevent="navigate('ST-023')"><span class="material-symbols-outlined" aria-hidden="true">manage_accounts</span>Tài khoản của tôi</a><div class="crm-account-menu-caption">{{ user.caption }}</div></div></Transition>
+                <Transition name="ui-pop"><div v-if="panel === 'account'" id="crm-account-menu" class="crm-header-popover crm-header-popover--account" role="menu" aria-label="Tài khoản" data-panel="account"><RouterLink :to="screenLocation('ST-023')" role="menuitem" class="crm-action-menu-item" @click="close()"><span class="material-symbols-outlined" aria-hidden="true">manage_accounts</span>Tài khoản của tôi</RouterLink><div class="crm-account-menu-caption">{{ user.caption }}</div></div></Transition>
             </div>
         </div>
     </header>

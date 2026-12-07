@@ -1,16 +1,16 @@
 export type NavigationItem = { id: string; label: string; icon: string; badge?: number; keywords?: string };
-export type NavigationGroup = { label: string; items: NavigationItem[] };
+export type NavigationGroup = { label: string; items: NavigationItem[]; initiallyExpanded?: boolean };
 export type CrmUser = { name: string; role: string; initials: string; caption: string };
 export type Breadcrumb = { label: string; screenId?: string };
 export type CrmNotification = { id: string; title: string; description: string; time: string; group: string; icon: string; tone: 'warning' | 'info' | 'success'; screenId: string; unread: boolean };
 
 export const navigation: NavigationGroup[] = [
-    { label: 'Tổng quan', items: [
+    { label: 'Tổng quan', initiallyExpanded: true, items: [
         { id: 'ST-001', label: 'Dashboard toàn chợ', icon: 'dashboard' },
         { id: 'ST-004', label: 'Kỳ vận hành & Kiểm kê', icon: 'event_available' },
         { id: 'ST-033', label: 'Báo cáo & Tổng hợp', icon: 'bar_chart' },
     ] },
-    { label: 'Kho & Nhập hàng', items: [
+    { label: 'Kho & Nhập hàng', initiallyExpanded: true, items: [
         { id: 'ST-002', label: 'Kế hoạch & Phiếu nhập', icon: 'receipt_long' },
         { id: 'ST-011', label: 'Nhập kho trực tiếp', icon: 'add_business' },
         { id: 'ST-003', label: 'Lô chờ giá & Tất cả lô', icon: 'price_change', badge: 4 },

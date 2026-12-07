@@ -12,5 +12,5 @@
         "types": ["vite/client"],
         "noEmit": true
     },
-    "include": ["resources/js/**/*.ts", "resources/js/**/*.vue", "vite.config.ts"]
+    "include": ["resources/js/**/*.ts", "resources/js/**/*.vue", "vite.config.ts", "vite.ui.config.ts"]
 }

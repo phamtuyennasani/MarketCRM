@@ -23,6 +23,8 @@ Cập nhật 07/12/2026. Theo chỉ đạo mới: **giao diện trước, chưa 
 - [x] Sửa bố cục Thực thu bị kéo cao theo bảng dư nợ: Theo sạp xếp các box thành hàng full width riêng, Tổng hợp hai cột căn đầu; nội dung Thực thu giữ khoảng cách cố định, không giãn dọc. Browser cuối còn chờ.
 - [x] Thực thu có Tổng hợp/Theo sạp, bốn cột thu bán/thu nợ/tổng thực thu/chi hoàn và tổng cộng theo khoảng ngày/sạp. Một trong hai box mở bảng đều xếp hàng full width; source/build + 22 test đạt, browser cuối còn chờ.
 - [x] ST-002 có source UI-only theo HTML Stitch MCP mới: shell dùng chung, bốn KPI, bảng 14 phiếu minh họa, tìm/lọc/phân trang/rỗng. Chưa tick dòng nghiệm thu ST-002 khi thiếu browser/cặp ảnh; không kế thừa tick revision backend cũ.
+- [x] Sidebar mở sẵn Kho & Nhập hàng, bấm Kế hoạch & Phiếu nhập mở ST-002 ngay và cập nhật breadcrumb/active/hash; chưa chốt QA toàn màn.
+- [x] Theo KH cập nhật: dùng Vue Router và URL gốc `/dashboard`, `/purchase-plans` (thay hash ở checkpoint trước); toàn bộ link chuyển màn dùng route, các màn chưa dựng có trang chờ riêng. [90 URL dự kiến](docs/crm-frontend-routes.md), không đồng nghĩa 90 màn đã làm.
 - [ ] Chốt browser QA đầy đủ cho sidebar/header, lịch và chuyển chế độ mới nhất; các lượt trước bị dừng bởi Computer Use.
 - [ ] Có đủ ảnh đối chiếu mới cho toàn ST-001; chưa tuyên bố 100% frame hoặc đã nối backend.
 
