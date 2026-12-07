@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Head } from '@inertiajs/vue3';
+import { Head, Link, router, usePage } from '@inertiajs/vue3';
 import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue';
 import StitchLayout from '../../Layouts/StitchLayout.vue';
 import SearchSelect from '../../Components/Stitch/SearchSelect.vue';
@@ -10,6 +10,8 @@ import type { InventoryStockData, InventoryStockFilters, InventoryStockLotRow, I
 import '../../../css/stitch-inventory-stock.css';
 
 const props = defineProps<{ user: { id?: string; name: string; username?: string | null }; navigationKeys?: string[]; initialFilters?: Partial<InventoryStockFilters>; canAdjustStock?: boolean; initialAttention?: 'SELLABLE' | 'HOLD' | null }>();
+const inertia = usePage();
+const stockAdjustmentHref = computed(() => inertia.props.stockAdjustmentCreateUrl === '/crm/stock-adjustments/create' ? '/crm/stock-adjustments/create' : null);
 const data = ref<InventoryStockData | null>(null), loading = ref(true), failure = ref(''), exporting = ref(false), selecting = ref(false);
 const productId = ref(props.initialFilters?.product_id ?? ''), siteId = ref(props.initialFilters?.site_id ?? ''), page = ref(props.initialFilters?.page ?? 1);
 const detailProductId = ref(props.initialFilters?.detail_product_id ?? ''), detailSiteId = ref(props.initialFilters?.detail_site_id ?? '');
@@ -18,8 +20,8 @@ const main = ref<HTMLElement>(), detailHeading = ref<HTMLElement>(), sellableKpi
 let request: AbortController | undefined, generation = 0, exportRequest: AbortController | undefined, exportGeneration = 0, mounted = false;
 const rows = computed(() => data.value?.stocks.rows ?? []);
 const detail = computed(() => loading.value || failure.value ? null : data.value?.detail ?? null);
-const canAdjust = computed(() => data.value?.capabilities.adjust ?? props.canAdjustStock ?? false);
-const canAdjustDetail = computed(() => detail.value?.permissions?.adjust ?? rows.value.find(row => row.product.id === detail.value?.product.id && row.site.id === detail.value?.site.id)?.permissions.adjust ?? false);
+const canAdjust = computed(() => stockAdjustmentHref.value !== null && (data.value?.capabilities.adjust ?? props.canAdjustStock ?? false));
+const canAdjustDetail = computed(() => stockAdjustmentHref.value !== null && (detail.value?.permissions?.adjust ?? rows.value.find(row => row.product.id === detail.value?.product.id && row.site.id === detail.value?.site.id)?.permissions.adjust ?? false));
 const pagination = computed(() => data.value?.stocks.pagination ?? { page: page.value, last_page: 1, total: 0, per_page: 4 });
 const range = computed(() => pagination.value.total ? `${(pagination.value.page - 1) * pagination.value.per_page + 1}–${Math.min(pagination.value.page * pagination.value.per_page, pagination.value.total)}` : '0');
 const snapshotTitle = computed(() => data.value ? `${data.value.scope.label}. Cập nhật ${timestamp(data.value.as_of)}. ${data.value.semantics.stock}` : 'Tồn kho hiện tại trong phạm vi sạp được phân quyền.');
@@ -60,7 +62,24 @@ async function pageTo(value: number) {
 }
 async function retry() { resetDetail(); const work = load(), current = generation; await work; if (current !== generation || !mounted) return; await nextTick(); if (failure.value) retryButton.value?.focus(); else main.value?.focus(); }
 function plannedHistory() { notify('Màn Lịch sử điều chỉnh tồn đang được hoàn thiện theo thiết kế Stitch.', 'success'); }
-function plannedAdjustment() { if (canAdjust.value) notify('Màn Điều chỉnh tồn Admin đang được hoàn thiện theo thiết kế Stitch.', 'success'); }
+function openAdjustment() {
+    if (!canAdjust.value || loading.value || failure.value || !stockAdjustmentHref.value) return;
+    const params: Record<string, string> = {};
+    if (siteId.value) params.site_id = siteId.value;
+    if (productId.value) params.product_id = productId.value;
+    router.visit(stockAdjustmentHref.value + (Object.keys(params).length ? '?' + queryString(params) : ''));
+}
+function lotAdjustmentHref(row?: InventoryStockLotRow) {
+    if (!detail.value || !canAdjustDetail.value || !stockAdjustmentHref.value) return '';
+    const params: Record<string, string> = { site_id: detail.value.site.id, product_id: detail.value.product.id };
+    const selected = row ?? (detail.value.rows.length === 1 ? detail.value.rows[0] : undefined);
+    if (selected) { params.lot_id = selected.lot.id; params.condition = selected.condition; }
+    return stockAdjustmentHref.value + '?' + queryString(params);
+}
+function openDetailAdjustment() {
+    const href = lotAdjustmentHref();
+    if (href && !loading.value && !failure.value) router.visit(href);
+}
 function positiveQuantity(value: string) { return /^\d+(?:\.\d+)?$/.test(value) && /[1-9]/.test(value); }
 function lotDate(row: InventoryStockLotRow) { return row.lot.origin_received_at ? localDate(row.lot.origin_received_at).split('-').reverse().join('/') : '—'; }
 function lotDateTitle(row: InventoryStockLotRow) { return row.lot.origin_received_at ? `Ngày nhận gốc: ${timestamp(row.lot.origin_received_at)}` : `Chưa có thời điểm nhận gốc; thứ tự FIFO theo ${timestamp(row.lot.fifo_at)}${row.lot.fifo_date_estimated ? ' (mốc ước tính)' : ''}.`; }
@@ -96,7 +115,7 @@ onUnmounted(() => { mounted = false; request?.abort(); generation++; cancelExpor
     <Head title="Tồn kho toàn chợ theo Sạp & Lô FIFO" />
     <StitchLayout class="st-inventory-stock" :user="user" :navigation-keys="navigationKeys ?? []" active-key="inventory" :loading="loading" :failure="failure" :exporting="exporting" :export-disabled="loading || !!failure || !data || exporting" main-id="st-stock-main" @export="exportCsv">
         <main id="st-stock-main" ref="main" class="st-main" tabindex="-1" :aria-busy="loading">
-            <div class="st-page-heading"><div><h1>Tồn kho toàn chợ theo Sạp &amp; Lô FIFO</h1><p class="st-page-description">Theo dõi tồn kho độc lập tại từng sạp (một dòng sản phẩm + sạp), phân tách SELLABLE / HOLD và tra cứu chi tiết lô FIFO, sổ kho. Giá chỉ quản lý tại Lô nhập.</p></div><div class="st-stock-heading-actions"><button type="button" class="st-btn st-stock-history" @click="plannedHistory"><span class="st-icon" aria-hidden="true">history</span>Lịch sử điều chỉnh</button><button v-if="canAdjust" type="button" class="st-btn st-btn--primary st-stock-adjust" :disabled="loading || !!failure" @click="plannedAdjustment"><span class="st-icon" aria-hidden="true">tune</span><span>Điều chỉnh tồn Admin</span></button></div></div>
+            <div class="st-page-heading"><div><h1>Tồn kho toàn chợ theo Sạp &amp; Lô FIFO</h1><p class="st-page-description">Theo dõi tồn kho độc lập tại từng sạp (một dòng sản phẩm + sạp), phân tách SELLABLE / HOLD và tra cứu chi tiết lô FIFO, sổ kho. Giá chỉ quản lý tại Lô nhập.</p></div><div class="st-stock-heading-actions"><button type="button" class="st-btn st-stock-history" @click="plannedHistory"><span class="st-icon" aria-hidden="true">history</span>Lịch sử điều chỉnh</button><button v-if="canAdjust" type="button" class="st-btn st-btn--primary st-stock-adjust" :disabled="loading || !!failure" @click="openAdjustment"><span class="st-icon" aria-hidden="true">tune</span><span>Điều chỉnh tồn Admin</span></button></div></div>
             <section class="st-stock-kpis" aria-label="Tổng hợp tồn kho theo phạm vi đã chọn" :title="snapshotTitle" aria-describedby="st-stock-basis">
                 <article class="st-stock-kpi"><span class="st-stock-kpi-label">Tổng tồn toàn chợ</span><strong class="st-stock-kpi-value">{{ quantityWithUnit(data?.summary.qty) }}</strong><span class="st-stock-kpi-caption">{{ data ? `Đang nằm tại ${countLabel(data.summary.lot_count)} lô FIFO độc lập theo sạp` : unavailable() }}</span></article>
                 <article ref="sellableKpi" class="st-stock-kpi" tabindex="-1"><span class="st-stock-kpi-label">Bán được (SELLABLE)</span><strong class="st-stock-kpi-value st-stock-kpi-value--sellable">{{ quantityWithUnit(data?.summary.sellable_qty) }}</strong><span class="st-stock-kpi-caption">Sẵn sàng xuất bán tại từng sạp riêng biệt</span></article>
@@ -110,8 +129,8 @@ onUnmounted(() => { mounted = false; request?.abort(); generation++; cancelExpor
                 <footer class="st-stock-list-footer"><span>{{ data ? `Hiển thị ${range} / ${pagination.total} dòng tồn sản phẩm + sạp` : loading ? 'Đang tải các dòng tồn…' : 'Chưa có dữ liệu dòng tồn' }}</span><nav class="st-stock-pagination" aria-label="Phân trang tồn sản phẩm và sạp"><button type="button" class="st-btn st-btn--small" :disabled="loading || pagination.page <= 1" @click="pageTo(pagination.page - 1)">Trước</button><button type="button" class="st-btn st-btn--small" :disabled="loading || pagination.page >= pagination.last_page" @click="pageTo(pagination.page + 1)">Sau</button></nav></footer>
             </section>
             <section v-if="detail || loading || failure" class="st-stock-card" aria-labelledby="st-stock-detail-title" :aria-busy="loading">
-                <header class="st-stock-detail-heading"><h2 id="st-stock-detail-title" ref="detailHeading" tabindex="-1">{{ detail ? `Chi tiết lô FIFO · ${detail.product.name} (${detail.site.name})` : 'Chi tiết lô FIFO' }}</h2><button v-if="detail && canAdjustDetail" type="button" class="st-stock-detail-action" :disabled="loading || !!failure" @click="plannedAdjustment">Mở Điều chỉnh tồn cho lô này →</button></header>
-                <div v-if="detail" class="st-stock-table-wrap"><div class="st-stock-table-scroll" tabindex="0" role="region" aria-label="Bảng lô FIFO của sản phẩm tại sạp đã chọn, có thể cuộn ngang" aria-describedby="st-stock-basis"><table class="st-stock-lots-table"><colgroup><col style="width:185.197922px" /><col style="width:133.46875px" /><col style="width:138.75px" /><col style="width:150.15625px" /><col style="width:333.760437px" /></colgroup><thead><tr><th scope="col">Mã lô FIFO</th><th scope="col">Ngày nhập</th><th scope="col">Trạng thái</th><th scope="col" class="st-stock-number">Tồn còn lại</th><th scope="col">Sổ kho gần nhất</th></tr></thead><tbody><tr v-for="row in detail.rows" :key="row.lot.id + ':' + row.condition"><td><span class="st-stock-lot-code">{{ row.lot.lot_code }}</span></td><td><span class="st-stock-lot-date" :title="lotDateTitle(row)">{{ lotDate(row) }}</span></td><td><span class="st-stock-condition" :class="'st-stock-condition--' + row.condition">{{ row.condition }}</span></td><td class="st-stock-number"><span class="st-stock-quantity" :class="row.condition === 'SELLABLE' ? 'st-stock-quantity--sellable' : 'st-stock-quantity--hold'">{{ quantityWithUnit(row.qty) }}</span></td><td><span class="st-stock-movement" :title="movementTitle(row)">{{ row.latest_movement ? `${row.latest_movement.label} · ${movementTime(row.latest_movement.posted_at)}` : '—' }}</span></td></tr><tr v-if="!detail.rows.length"><td colspan="5" class="st-stock-empty" role="status">Không còn lô có số dư dương trong chi tiết đã chọn.</td></tr></tbody></table></div></div>
+                <header class="st-stock-detail-heading"><h2 id="st-stock-detail-title" ref="detailHeading" tabindex="-1">{{ detail ? `Chi tiết lô FIFO · ${detail.product.name} (${detail.site.name})` : 'Chi tiết lô FIFO' }}</h2><button v-if="detail && canAdjustDetail" type="button" class="st-stock-detail-action" :disabled="loading || !!failure" @click="openDetailAdjustment">Mở Điều chỉnh tồn cho lô này →</button></header>
+                <div v-if="detail" class="st-stock-table-wrap"><div class="st-stock-table-scroll" tabindex="0" role="region" aria-label="Bảng lô FIFO của sản phẩm tại sạp đã chọn, có thể cuộn ngang" aria-describedby="st-stock-basis"><table class="st-stock-lots-table"><colgroup><col style="width:185.197922px" /><col style="width:133.46875px" /><col style="width:138.75px" /><col style="width:150.15625px" /><col style="width:333.760437px" /></colgroup><thead><tr><th scope="col">Mã lô FIFO</th><th scope="col">Ngày nhập</th><th scope="col">Trạng thái</th><th scope="col" class="st-stock-number">Tồn còn lại</th><th scope="col">Sổ kho gần nhất</th></tr></thead><tbody><tr v-for="row in detail.rows" :key="row.lot.id + ':' + row.condition"><td><Link v-if="canAdjustDetail && !loading && !failure" :href="lotAdjustmentHref(row)" class="st-stock-lot-code" :aria-label="`Mở Điều chỉnh tồn cho lô ${row.lot.lot_code}, ${row.condition}`">{{ row.lot.lot_code }}</Link><span v-else class="st-stock-lot-code">{{ row.lot.lot_code }}</span></td><td><span class="st-stock-lot-date" :title="lotDateTitle(row)">{{ lotDate(row) }}</span></td><td><span class="st-stock-condition" :class="'st-stock-condition--' + row.condition">{{ row.condition }}</span></td><td class="st-stock-number"><span class="st-stock-quantity" :class="row.condition === 'SELLABLE' ? 'st-stock-quantity--sellable' : 'st-stock-quantity--hold'">{{ quantityWithUnit(row.qty) }}</span></td><td><span class="st-stock-movement" :title="movementTitle(row)">{{ row.latest_movement ? `${row.latest_movement.label} · ${movementTime(row.latest_movement.posted_at)}` : '—' }}</span></td></tr><tr v-if="!detail.rows.length"><td colspan="5" class="st-stock-empty" role="status">Không còn lô có số dư dương trong chi tiết đã chọn.</td></tr></tbody></table></div></div>
                 <p v-else class="st-stock-empty" role="status">{{ loading ? 'Đang tải chi tiết lô trong cùng mốc dữ liệu…' : 'Chưa tải được chi tiết lô. Tải lại trước khi tra cứu.' }}</p>
             </section>
         </main>

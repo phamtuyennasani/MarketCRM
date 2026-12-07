@@ -1,0 +1,899 @@
+{
+  "status": "PASS_WITH_OPEN_DESIGN_GATES",
+  "recorded_at": "2026-12-07T03:16:02.839908+00:00",
+  "base_commit": "863612b42182c2ef478957b31de7b256a8d6a13a",
+  "scope": "ST-012 light Admin stock adjustment; desktop full width with controls sized to their data. No CRM mobile work.",
+  "source": {
+    "source": "https://stitch.google.com/projects/12100456644064816762",
+    "title": "CRM Admin · Điều chỉnh tồn",
+    "light_node": "node_13052883942406886214",
+    "dark_node": "node_2041472985761390798",
+    "mcp_screen_name": "projects/12100456644064816762/screens/node_13052883942406886214",
+    "mcp_file_name": "projects/12100456644064816762/files/node_13052883942406886214",
+    "mcp_html_sha256": "4c5885ee64862c7b038f1bba668e4744c1377ca877451cd54959b1f80ff53c9b",
+    "mcp_screenshot_available": false
+  },
+  "geometry": {
+    "viewport": [
+      1280,
+      1024
+    ],
+    "dpr": 1.5,
+    "fonts_loaded": true,
+    "font_checks": [
+      true,
+      true,
+      true
+    ],
+    "regions": 72,
+    "exact_region_count": 70,
+    "max_absolute_css_px_delta": 0.19793701171875,
+    "per_region_max_delta": {
+      "after_th": 0,
+      "allocation_card": 0,
+      "allocation_h2": 0,
+      "allocation_heading": 0,
+      "allocation_help": 0,
+      "allocation_notice": 0,
+      "allocation_notice_help": 0,
+      "allocation_notice_label": 0,
+      "allocation_th": 0,
+      "amounts": 0,
+      "back": 0,
+      "before": 0,
+      "before_field": 0,
+      "before_label": 0,
+      "before_th": 0,
+      "condition": 0,
+      "condition_field": 0,
+      "condition_label": 0,
+      "confirm": 0,
+      "confirm_icon": 0,
+      "confirm_text": 0,
+      "delta": 0,
+      "delta_field": 0,
+      "delta_label": 0,
+      "delta_mode": 0,
+      "description": 0,
+      "fields": 0,
+      "form": 0,
+      "grid": 0,
+      "h1": 0,
+      "heading": 0,
+      "heading_text": 0,
+      "lot_th": 0,
+      "main": 0,
+      "method": 0,
+      "method_heading": 0,
+      "method_label": 0,
+      "modes": 0,
+      "notes": 0,
+      "notes_field": 0,
+      "notes_label": 0,
+      "product": 0,
+      "product_field": 0,
+      "product_label": 0,
+      "reason": 0,
+      "reason_field": 0,
+      "reason_label": 0,
+      "reasons": 0,
+      "reload": 0,
+      "row1": 0,
+      "row1_after_td": 0,
+      "row1_allocation": 0,
+      "row1_allocation_td": 0,
+      "row1_before_td": 0,
+      "row1_lot_td": 0,
+      "site": 0,
+      "site_field": 0,
+      "site_label": 0,
+      "source": 0,
+      "source_field": 0,
+      "source_label": 0,
+      "stale": 0,
+      "stale_content": 0.19793701171875,
+      "stale_icon": 0,
+      "stale_text": 0.19793701171875,
+      "table": 0,
+      "table_wrap": 0,
+      "target": 0,
+      "target_field": 0,
+      "target_label": 0,
+      "target_mode": 0,
+      "thead": 0
+    },
+    "method": "Original MCP HTML rendered unchanged. Presentation GET options/snapshot use actual fixture IDs with source names/code and one lot; native POST409 rejects intentionally mismatched balance version2 vs actual1. No business write in this comparison.",
+    "source_sample_control_state_difference": "Approved sample shows active inputs/green confirmation while final known native409 locks the form until explicit reload. Geometry is not full rendered pixel equivalence.",
+    "supplemental_changes": "Final lookup trigger fills its measured wrapper. All numeric table sizing refinements start above1280; the72-region baseline dimensions remain unchanged.",
+    "pixel_diff_full_frame": false,
+    "light_dark_pair_certified": false
+  },
+  "desktop_element_sizing": {
+    "status": "PASS",
+    "control_order": [
+      "site",
+      "product_lookup",
+      "condition",
+      "aggregate_amount",
+      "lot_allocation"
+    ],
+    "form_grid_columns": [
+      7,
+      5
+    ],
+    "header_weights": [
+      1.1,
+      1.3,
+      0.8
+    ],
+    "table_weights": [
+      40,
+      18,
+      24,
+      18
+    ],
+    "table_layout": "auto; number cells retain intrinsic width, local horizontal scrolling when necessary",
+    "bounds_css_px": {
+      "site_condition_amount_max": 240,
+      "lot_allocation_min": 80,
+      "lot_allocation_max": 160,
+      "lot_code_min": 120,
+      "confirm_observed_width": 240
+    },
+    "normal_measurements": [
+      {
+        "viewport": 1366,
+        "document_scroll": 1366,
+        "main_width": 1110,
+        "form_width": 612.8333740234375,
+        "allocation_width": 433.1666870117187,
+        "control_widths": [
+          190.9479217529297,
+          225.67709350585935,
+          138.875,
+          176.71875,
+          80
+        ],
+        "product_fills_field": true,
+        "table_client": 399,
+        "table_scroll": 399,
+        "confirm_width": 240
+      },
+      {
+        "viewport": 1440,
+        "document_scroll": 1440,
+        "main_width": 1184,
+        "form_width": 656,
+        "allocation_width": 464,
+        "control_widths": [
+          205.7916717529297,
+          243.20834350585935,
+          149.6666717529297,
+          191.11459350585935,
+          87.03125
+        ],
+        "product_fills_field": true,
+        "table_client": 429,
+        "table_scroll": 429,
+        "confirm_width": 240
+      },
+      {
+        "viewport": 1600,
+        "document_scroll": 1600,
+        "main_width": 1344,
+        "form_width": 749.3333740234375,
+        "allocation_width": 530.6666870117188,
+        "control_widths": [
+          237.875,
+          281.1145935058594,
+          173,
+          222.21875,
+          103.03125
+        ],
+        "product_fills_field": true,
+        "table_client": 496,
+        "table_scroll": 496,
+        "confirm_width": 240
+      },
+      {
+        "viewport": 1920,
+        "document_scroll": 1920,
+        "main_width": 1664,
+        "form_width": 936,
+        "allocation_width": 664,
+        "control_widths": [
+          240,
+          356.9583435058594,
+          219.6666717529297,
+          240,
+          135.03125
+        ],
+        "product_fills_field": true,
+        "table_client": 629,
+        "table_scroll": 629,
+        "confirm_width": 240
+      },
+      {
+        "viewport": 2560,
+        "document_scroll": 2560,
+        "main_width": 2304,
+        "form_width": 1309.3333740234375,
+        "allocation_width": 930.6666870117188,
+        "control_widths": [
+          240,
+          508.625,
+          240,
+          240,
+          160
+        ],
+        "product_fills_field": true,
+        "table_client": 896,
+        "table_scroll": 896,
+        "confirm_width": 240
+      }
+    ],
+    "large_decimal_presentation_only": {
+      "value": "999999999999999.999",
+      "no_post": true,
+      "all_text_ranges_inside_their_cells": true,
+      "measurements": [
+        {
+          "viewport": 1366,
+          "document_scroll": 1366,
+          "table_client": 399,
+          "table_scroll": 579,
+          "input_width": 80,
+          "lot_cell_width": 120
+        },
+        {
+          "viewport": 1920,
+          "document_scroll": 1920,
+          "table_client": 629,
+          "table_scroll": 629,
+          "input_width": 94.76042175292967,
+          "lot_cell_width": 155.3541717529297
+        },
+        {
+          "viewport": 2560,
+          "document_scroll": 2560,
+          "table_client": 896,
+          "table_scroll": 896,
+          "input_width": 160,
+          "lot_cell_width": 331.29168701171875
+        }
+      ]
+    },
+    "initial_exact_lot_focus": "PASS first and second distinct lot after stockLoading ends; no amount or allocation autofill",
+    "reduced_motion": {
+      "main_animation": "0s",
+      "input_transition": "0s"
+    },
+    "mobile_qa": false
+  },
+  "backend": {
+    "tests": 10,
+    "assertions": 251,
+    "focused": {
+      "cases": 8,
+      "assertions": 223
+    },
+    "selected_native_regressions": {
+      "cases": 2,
+      "assertions": 28
+    },
+    "initial_attempt_passed": false,
+    "preserved_trials": [
+      {
+        "tests": 10,
+        "passed": 4,
+        "errors": 0,
+        "failures": 6,
+        "junit_sha256": "c5b6dff9f837730f0191bbe14af9ea14e2336f532989fd90c7e8168131546c8f",
+        "stdout_sha256": "800bd7a2afefd1eefc814fbdb64f99a2927ea8d5c0f778e8ff5534c85a2b87ab",
+        "source_manifest_sha256": "f2698dfaaf04bee29cdc4edf4eb575395fdcb62dccd4e65095897680fbf738ba",
+        "assertions_including_failed_fixture_attempts": 196
+      },
+      {
+        "tests": 6,
+        "passed": 5,
+        "errors": 1,
+        "failures": 0,
+        "junit_sha256": "95f59e3e30bcc69228cc689881d08aa91623fdf96603d3361f93420dbd406202",
+        "stdout_sha256": "ca6653ff6a38a212a1e1b55573bd7c095e57264817f715f5cb9f1c5faaf4dcc1",
+        "source_manifest_sha256": "2b283f8459fdcda90eac6281c98f88780018a299e8dbebc3900397a58bbbb78e",
+        "assertions_including_failed_fixture_attempts": 172
+      },
+      {
+        "tests": 1,
+        "passed": 1,
+        "errors": 0,
+        "failures": 0,
+        "junit_sha256": "ffca197acf732bee7f55b03040f19663ab74e117284e369a60d22e5315973d82",
+        "stdout_sha256": "c61613ee9f58afacfed6260ce1d3c9c867bb3864ef13f10ca461a3ccb49596da",
+        "source_manifest_sha256": "975d2415e88b98177e6f5984932bc69e178aca69942453c9d87def9223247823",
+        "assertions_including_failed_fixture_attempts": 17
+      }
+    ],
+    "trial_summary": [
+      "Initial10:4passed/6test assertion failures;196 raw assertions.",
+      "Targeted6:5passed/1fixture helper error;172 raw assertions.",
+      "Targeted1:passed/17 assertions. Final distinct10 passed/251 assertions excludes assertions from failed attempts."
+    ],
+    "trial_causes": "Correct plain-web302 validation expectation, change the expected nested error.code path to the actual top-level code, compare JSON object values/types rather than associative key order, and use existing authenticateApiDevice fixture helper. Six app files unchanged across all trials.",
+    "private_log_stem": "Adapted helper retains direct-receipt text in private log filenames; actual test class/filter are ST012 adjustment8 plus2 native Admin adjustment regressions.",
+    "actual_test_databases": {
+      "mysql": "marketcrm_test",
+      "mysql_report": "marketcrm_test"
+    },
+    "fresh_guard_completed_before_each_trial": true,
+    "pint_files": 7,
+    "pint": "PASS",
+    "phpstan_level": 7,
+    "phpstan_app_files": 6,
+    "phpstan_errors": 0,
+    "pat_writer_added": false,
+    "pat_operation_recovery_supported": false
+  },
+  "frontend": {
+    "helper_groups": 8,
+    "helper_semantics_sfc_template_css_markers": "PASS",
+    "source_markers": 72,
+    "typecheck": "PASS including final Vue initial-lot-focus fix; subsequent min-width refinement CSS only, all four JS/TS sources identical.",
+    "final_build": "PASS",
+    "page_asset": "assets/StockAdjustment-W_FFkLM3.js",
+    "page_css": [
+      "assets/StockAdjustment-2yavHYxy.css"
+    ],
+    "build_manifest_sha256": "03c6fbcf8568d1748b82a4d8dd4a49b00669b8bc73975bb4f0d238deb36aa61d",
+    "user_vite_hot_preserved": true,
+    "independent_audit": "PASS12/12 source hashes, clean route and build entry/assets main==clean==manifest"
+  },
+  "browser": {
+    "database": "marketcrm_browser_test",
+    "native_document_id": "01a24e79-26d1-7d43-b4b0-b36b45591618",
+    "native_document_code": "DC-20261207-114D62886D23",
+    "status": "POSTED",
+    "version": 1,
+    "posted_at": "2026-12-07T03:08:12.368585Z",
+    "aggregate_before": "30.000",
+    "aggregate_after": "25.500",
+    "line": {
+      "line_no": 1,
+      "lot_id": "01a24e64-ce47-7abc-bd29-ef94a84dbb18",
+      "product_id": "01a24e64-c82f-7f37-97ce-898d2788de5b",
+      "condition": "HOLD",
+      "qty_before": "22.500",
+      "qty_delta": "-4.500",
+      "qty_after": "18.000",
+      "lot_balance_version_before": 1,
+      "source_basis": null,
+      "notes": null
+    },
+    "checks": [
+      "Required amount and allocation-sum mismatch focus correct inputs; neither submits POST.",
+      "Any positive allocation requires source basis even when net delta is negative; correct field focus, no POST.",
+      "Native paged reason search works; client-intent review focuses heading, traps Tab, background inert, Escape returns trigger; review never POSTs.",
+      "Intentionally wrong presentation balance version2 reaches native writer and returns409 STOCK_BALANCE_VERSION_CONFLICT(current1), not a stock mutation.",
+      "Known409 locks confirmation until explicit reload; native30/2lots return, amount/allocations cleared, main focus restored.",
+      "Fail Request before write: journal unknown survives reload; no autoPOST, retry disabled until exact native404 REQUEST_RESULT_NOT_FOUND.",
+      "Retry uses same key and byte-identical body including original expected_qty_before22.500 and expected_balance_version1.",
+      "Response pause observes nativeHTTP200 after commit; deliberate response failure keeps journal unknown.",
+      "Reload remains locked; explicit nativeGET200 recovers original strict12-field ACK/10-field line, no extra POST; immutable result heading focus and form read-only.",
+      "Minimal actor has only inventory.adjust+stock.view, without identity/shifts/catalog; loads nav/page/reason search and DELTA-0.001 review25.500→25.499, then cancels without POST.",
+      "Full actor restored. Native ST008 shows25.500HOLD/two lots18.000 and7.500; first latest movement is Admin adjustment-4.500.",
+      "Exact second-lot link opens correct site/product/lot2/HOLD and focuses second allocation, leaving amount and both allocations blank.",
+      "ST008 header preserves selected site/product, without inventing a lot.",
+      "Snapshot500 clears rows and blocks confirmation; retry restores nativeSELLABLE0.000/two true zero condition baselines/main focus. SwitchingHOLD loads25.500, no POST."
+    ],
+    "preparation_note": "Initial private fixture attempt found no ADJUSTMENT reason after two native stock-preparation receipts. Added a catalog-only reason fixture and resumed using the same idempotency keys; baseline created after preparation, no duplicate prep stock.",
+    "cleanup": {
+      "fetch_patterns_cleared": true,
+      "media_cleared": true,
+      "viewport_cleared": true,
+      "full_actor_restored": true,
+      "native_condition": "HOLD",
+      "native_qty": "25.500",
+      "native_lot_rows": 2,
+      "amount_empty": true
+    },
+    "proof": {
+      "protected_tables": 66,
+      "changed_old_rows": [
+        {
+          "table": "stock_balances",
+          "id": "01a24e64-cf1f-7d5c-ae33-e4e2284c37e5"
+        }
+      ],
+      "all_other_old_rows_unchanged": true,
+      "balance_before": {
+        "qty": "22.500",
+        "version": 1
+      },
+      "balance_after": {
+        "qty": "18.000",
+        "version": 2
+      },
+      "appended_rows": {
+        "stock_events": 1,
+        "stock_movements": 1,
+        "stock_balances": 0,
+        "request_results": 1,
+        "audit_logs": 2,
+        "admin_stock_adjustments": 1,
+        "admin_stock_adjustment_lines": 1
+      },
+      "cash_sales_notifications_unchanged": true,
+      "before_sha256": "42924bf1f36d456aae6048940c20ebd2479837077537d71ce2b846351b70fa8d",
+      "initial_after_sha256": "1166c7b07747a89342062d6ca762141b8d6d24f330eb260ace0457155d4369f4",
+      "final_after_sha256": "e1c473f347bcc216f550d95115e927df10f34d4151414fbdb82c269a6a72dd0f",
+      "tables": {
+        "customers": {
+          "before_count": 3,
+          "after_count": 3,
+          "before_sha256": "ac922a03e6ec0bf4ce84a79653d48e562ac016a95caf2c95210030eae2d4679f",
+          "after_sha256": "ac922a03e6ec0bf4ce84a79653d48e562ac016a95caf2c95210030eae2d4679f"
+        },
+        "customer_site_accounts": {
+          "before_count": 1,
+          "after_count": 1,
+          "before_sha256": "badcdabf2be0d0e4239fcb914b565878130906453d924f9a47d71a3857929aa8",
+          "after_sha256": "badcdabf2be0d0e4239fcb914b565878130906453d924f9a47d71a3857929aa8"
+        },
+        "receivable_entries": {
+          "before_count": 5,
+          "after_count": 5,
+          "before_sha256": "e3b2264d671ab6a0334917e236bcf0f658a2271613f0782ece4853204fdf4fbf",
+          "after_sha256": "e3b2264d671ab6a0334917e236bcf0f658a2271613f0782ece4853204fdf4fbf"
+        },
+        "opening_receivables": {
+          "before_count": 1,
+          "after_count": 1,
+          "before_sha256": "a53b80fc42063e98d24e808730def4f760695866fd7c8e3de65e886b402ebc70",
+          "after_sha256": "a53b80fc42063e98d24e808730def4f760695866fd7c8e3de65e886b402ebc70"
+        },
+        "receivable_adjustments": {
+          "before_count": 0,
+          "after_count": 0,
+          "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "payment_receipts": {
+          "before_count": 5,
+          "after_count": 5,
+          "before_sha256": "3357f6b070dada14f5e48cf3c0d4e06805545277ada5c530d6137b7aeba7f172",
+          "after_sha256": "3357f6b070dada14f5e48cf3c0d4e06805545277ada5c530d6137b7aeba7f172"
+        },
+        "sale_settlement_snapshots": {
+          "before_count": 5,
+          "after_count": 5,
+          "before_sha256": "221134a738178d0ad63255f35dc30e0284e85e0abbf55f569620ebe786a582b8",
+          "after_sha256": "221134a738178d0ad63255f35dc30e0284e85e0abbf55f569620ebe786a582b8"
+        },
+        "settlement_corrections": {
+          "before_count": 0,
+          "after_count": 0,
+          "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "return_financial_resolutions": {
+          "before_count": 2,
+          "after_count": 2,
+          "before_sha256": "17874bb43ceeb9507a0ed4a86e0b38022012b8fa0a5db34e125bda7f75eddb8e",
+          "after_sha256": "17874bb43ceeb9507a0ed4a86e0b38022012b8fa0a5db34e125bda7f75eddb8e"
+        },
+        "refund_obligations": {
+          "before_count": 1,
+          "after_count": 1,
+          "before_sha256": "253ade7516011fba956d3f1989138e13b02fb4f4fcce07c70d34242d31160d41",
+          "after_sha256": "253ade7516011fba956d3f1989138e13b02fb4f4fcce07c70d34242d31160d41"
+        },
+        "receivable_cutover_batches": {
+          "before_count": 2,
+          "after_count": 2,
+          "before_sha256": "2eb37bc65c7b73a0a356b62c97dc584fab97af7fac5f6c583227e2a9d722eed9",
+          "after_sha256": "2eb37bc65c7b73a0a356b62c97dc584fab97af7fac5f6c583227e2a9d722eed9"
+        },
+        "customer_financial_provenance": {
+          "before_count": 0,
+          "after_count": 0,
+          "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "stock_events": {
+          "before_count": 27,
+          "after_count": 28,
+          "before_sha256": "12b0b35986d9e26dd476bc215ce292b15cb999d699d44d9de177a9a882f37db8",
+          "after_sha256": "50a2bc1e76989dc2ac3f92d26fc9f34e182fa12862473f7f6df2e81ccb55a688"
+        },
+        "stock_movements": {
+          "before_count": 65,
+          "after_count": 66,
+          "before_sha256": "5cd28c284aa75d8fda888f89f7c197ce89c68c9dc4b6fd6bd815515a54c36c59",
+          "after_sha256": "ef5efe5ffe0d0fd8e8edfcec9c1a8ec914052afdf2f6c7f332ec13459e25529f"
+        },
+        "stock_balances": {
+          "before_count": 44,
+          "after_count": 44,
+          "before_sha256": "0313406d8b99929c2541ad152295bf46ab81d1dc60bdbbc0166b17aa45c72de1",
+          "after_sha256": "a5ee73a23942af732bd82fe752c73f1796aa5ca8f85bc60d03e3b268af58be27"
+        },
+        "sales": {
+          "before_count": 5,
+          "after_count": 5,
+          "before_sha256": "fdd46ad01cf32f56a3d565cf229d290aff8acacf1c157239ef11e9b23c86990b",
+          "after_sha256": "fdd46ad01cf32f56a3d565cf229d290aff8acacf1c157239ef11e9b23c86990b"
+        },
+        "sale_items": {
+          "before_count": 11,
+          "after_count": 11,
+          "before_sha256": "06b94e940b294a687b094b11badb2b13855bd4509db7f22b9921b2a49c555efb",
+          "after_sha256": "06b94e940b294a687b094b11badb2b13855bd4509db7f22b9921b2a49c555efb"
+        },
+        "sale_returns": {
+          "before_count": 2,
+          "after_count": 2,
+          "before_sha256": "8a70ebf1b67ec4716873eae861a3097ee77fb574b5e9cd5056d68658d4f45f00",
+          "after_sha256": "8a70ebf1b67ec4716873eae861a3097ee77fb574b5e9cd5056d68658d4f45f00"
+        },
+        "stock_counts": {
+          "before_count": 5,
+          "after_count": 5,
+          "before_sha256": "cc1bdd0eabf6fa813c258995c69453ebde30a89b452ec76efd9af71df0a80e26",
+          "after_sha256": "cc1bdd0eabf6fa813c258995c69453ebde30a89b452ec76efd9af71df0a80e26"
+        },
+        "stock_count_lines": {
+          "before_count": 40,
+          "after_count": 40,
+          "before_sha256": "a7f921bcf851ae385849dea62d912e1f4da6bd71b54d95a574cf2857af752d4d",
+          "after_sha256": "a7f921bcf851ae385849dea62d912e1f4da6bd71b54d95a574cf2857af752d4d"
+        },
+        "shifts": {
+          "before_count": 11,
+          "after_count": 11,
+          "before_sha256": "1d74bee5f719081b6dbbc549ab5768236a60471669eab094dbe813415526a2fd",
+          "after_sha256": "1d74bee5f719081b6dbbc549ab5768236a60471669eab094dbe813415526a2fd"
+        },
+        "shift_close_snapshots": {
+          "before_count": 3,
+          "after_count": 3,
+          "before_sha256": "5d12a094a0b20cd1d15aa990eaee7ed19b6b8f5592b503d2256cabb6e7220129",
+          "after_sha256": "5d12a094a0b20cd1d15aa990eaee7ed19b6b8f5592b503d2256cabb6e7220129"
+        },
+        "cash_events": {
+          "before_count": 8,
+          "after_count": 8,
+          "before_sha256": "e776161092cb37dbd22a89364310a3852c0e7a1f03a25d22565c5d84c867a16d",
+          "after_sha256": "e776161092cb37dbd22a89364310a3852c0e7a1f03a25d22565c5d84c867a16d"
+        },
+        "goods_receipts": {
+          "before_count": 8,
+          "after_count": 8,
+          "before_sha256": "6117f85b319e32d87f541441eb638e19b5cda2658c3ff81dd4bdbc9ec16ee1ab",
+          "after_sha256": "6117f85b319e32d87f541441eb638e19b5cda2658c3ff81dd4bdbc9ec16ee1ab"
+        },
+        "goods_receipt_lines": {
+          "before_count": 9,
+          "after_count": 9,
+          "before_sha256": "cba99bbdd7f59d74fa2f87963a73773facee1f728ee7719dae045a36b5e63694",
+          "after_sha256": "cba99bbdd7f59d74fa2f87963a73773facee1f728ee7719dae045a36b5e63694"
+        },
+        "request_results": {
+          "before_count": 125,
+          "after_count": 126,
+          "before_sha256": "3f2c1e6e178ea5f5b411d72cf50e1940dfe2f76b7c43e8065903eda7631f42fd",
+          "after_sha256": "05635d6ceecae6c7181159f31e88d9b2672efa8f53d2ed219a61aa0a9dd2d184"
+        },
+        "audit_logs": {
+          "before_count": 254,
+          "after_count": 256,
+          "before_sha256": "67735cb51a1189fd28611b71002eded5046dc97829f80d34377a4bb1c787f590",
+          "after_sha256": "017d3fe95059411494d30872af875b493fff37e01f9a979a3bdbe5d7bc48c46d"
+        },
+        "business_periods": {
+          "before_count": 7,
+          "after_count": 7,
+          "before_sha256": "ab08ee2f756cc8dbf4d96424074cd85c05f0fd53d389b02683f9be04de12e0f1",
+          "after_sha256": "ab08ee2f756cc8dbf4d96424074cd85c05f0fd53d389b02683f9be04de12e0f1"
+        },
+        "business_period_sites": {
+          "before_count": 68,
+          "after_count": 68,
+          "before_sha256": "3f9f79a83995a2d32c3391e5cf2f9bf664a3480ec30f8c8b00f38ec6d1f34eb6",
+          "after_sha256": "3f9f79a83995a2d32c3391e5cf2f9bf664a3480ec30f8c8b00f38ec6d1f34eb6"
+        },
+        "cash_counts": {
+          "before_count": 1,
+          "after_count": 1,
+          "before_sha256": "7e9138aa604862152eb80b6637d25e63276426bb067e39d211f78c21d95a11f9",
+          "after_sha256": "7e9138aa604862152eb80b6637d25e63276426bb067e39d211f78c21d95a11f9"
+        },
+        "cash_fund_movements": {
+          "before_count": 1,
+          "after_count": 1,
+          "before_sha256": "16c4a6c6991f4f5cb4bf7e6af37d1af01c43796c8660b8b075d077b716e5bb8b",
+          "after_sha256": "16c4a6c6991f4f5cb4bf7e6af37d1af01c43796c8660b8b075d077b716e5bb8b"
+        },
+        "cash_sessions": {
+          "before_count": 2,
+          "after_count": 2,
+          "before_sha256": "36e313f8897697578eb650ca7e1f47f27c1342e9ce025c677636c09851a62c7e",
+          "after_sha256": "36e313f8897697578eb650ca7e1f47f27c1342e9ce025c677636c09851a62c7e"
+        },
+        "refund_payouts": {
+          "before_count": 0,
+          "after_count": 0,
+          "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "refund_payout_intents": {
+          "before_count": 0,
+          "after_count": 0,
+          "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "sale_return_lines": {
+          "before_count": 5,
+          "after_count": 5,
+          "before_sha256": "6f45f9100c7be7b1485d39bb012ebb1d0136adf0a9351936d213d4a108f39ea6",
+          "after_sha256": "6f45f9100c7be7b1485d39bb012ebb1d0136adf0a9351936d213d4a108f39ea6"
+        },
+        "receipt_components": {
+          "before_count": 5,
+          "after_count": 5,
+          "before_sha256": "8035baadff56cb11edd092c660bc8bad32a0fdb4f40b1e787556068f6e0ebd75",
+          "after_sha256": "8035baadff56cb11edd092c660bc8bad32a0fdb4f40b1e787556068f6e0ebd75"
+        },
+        "products": {
+          "before_count": 10,
+          "after_count": 10,
+          "before_sha256": "9b8e328f46e0073c178b158eed6d90eb280bcf246e23681b23f6c8b79b2b9d89",
+          "after_sha256": "9b8e328f46e0073c178b158eed6d90eb280bcf246e23681b23f6c8b79b2b9d89"
+        },
+        "sites": {
+          "before_count": 11,
+          "after_count": 11,
+          "before_sha256": "91b60c6e23a2ddafa13675e0edc298f95a8da46bc744ccac523b76b33857bf41",
+          "after_sha256": "91b60c6e23a2ddafa13675e0edc298f95a8da46bc744ccac523b76b33857bf41"
+        },
+        "stock_locations": {
+          "before_count": 9,
+          "after_count": 9,
+          "before_sha256": "0086198d7d9fc58f7bfb56f3af2ba1f7f49448d557bd3beb2269797e263aeded",
+          "after_sha256": "0086198d7d9fc58f7bfb56f3af2ba1f7f49448d557bd3beb2269797e263aeded"
+        },
+        "lots": {
+          "before_count": 35,
+          "after_count": 35,
+          "before_sha256": "40ad2a2865339b2b1c569b259f981704277b78dec2476609e8f19e0c1e6bd478",
+          "after_sha256": "40ad2a2865339b2b1c569b259f981704277b78dec2476609e8f19e0c1e6bd478"
+        },
+        "opening_balances": {
+          "before_count": 8,
+          "after_count": 8,
+          "before_sha256": "a1a7c3d1d768d5d6f030d5833cf96e163771854e894782feabc7bee847d8d2ce",
+          "after_sha256": "a1a7c3d1d768d5d6f030d5833cf96e163771854e894782feabc7bee847d8d2ce"
+        },
+        "opening_balance_lines": {
+          "before_count": 32,
+          "after_count": 32,
+          "before_sha256": "39e56665c128b924b4b920f96dd8290d2d0aa8761654d37251c2f0d22a679af1",
+          "after_sha256": "39e56665c128b924b4b920f96dd8290d2d0aa8761654d37251c2f0d22a679af1"
+        },
+        "admin_stock_adjustments": {
+          "before_count": 0,
+          "after_count": 1,
+          "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "after_sha256": "b98bb73d55bef695e932c3da1ba035ba1e204103cee6b72c284b7ecc29127dab"
+        },
+        "admin_stock_adjustment_lines": {
+          "before_count": 0,
+          "after_count": 1,
+          "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "after_sha256": "7381acdad393e68c4f6ccb1c6466ab8d7241e4468943c129e7a14e00218a6891"
+        },
+        "stock_condition_changes": {
+          "before_count": 0,
+          "after_count": 0,
+          "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "stock_condition_change_lines": {
+          "before_count": 0,
+          "after_count": 0,
+          "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "waste_documents": {
+          "before_count": 0,
+          "after_count": 0,
+          "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "waste_document_lines": {
+          "before_count": 0,
+          "after_count": 0,
+          "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "lot_cost_versions": {
+          "before_count": 14,
+          "after_count": 14,
+          "before_sha256": "a352199a7211ce34a735c3b539d2c70acd20d114b37723b02437a399a341a12a",
+          "after_sha256": "a352199a7211ce34a735c3b539d2c70acd20d114b37723b02437a399a341a12a"
+        },
+        "lot_sale_price_suggestions": {
+          "before_count": 4,
+          "after_count": 4,
+          "before_sha256": "507c95d81cc302e9f747c4fd65fd88dbd5f1838613833df9ff1f52e33b0d509e",
+          "after_sha256": "507c95d81cc302e9f747c4fd65fd88dbd5f1838613833df9ff1f52e33b0d509e"
+        },
+        "suppliers": {
+          "before_count": 2,
+          "after_count": 2,
+          "before_sha256": "13251d793be069d6eaf5667ba8837ca379c0a19328e2798198efac251cc84601",
+          "after_sha256": "13251d793be069d6eaf5667ba8837ca379c0a19328e2798198efac251cc84601"
+        },
+        "purchase_plans": {
+          "before_count": 13,
+          "after_count": 13,
+          "before_sha256": "84f77849dd0f45ce733def8d266ea3a478b2035e99e686c5d0e1a7fa28e0df1f",
+          "after_sha256": "84f77849dd0f45ce733def8d266ea3a478b2035e99e686c5d0e1a7fa28e0df1f"
+        },
+        "purchase_plan_lines": {
+          "before_count": 15,
+          "after_count": 15,
+          "before_sha256": "42f8a764ed159be7099e653335a079dc2f18761ee5dd11cac46a772201d009f5",
+          "after_sha256": "42f8a764ed159be7099e653335a079dc2f18761ee5dd11cac46a772201d009f5"
+        },
+        "attachments": {
+          "before_count": 4,
+          "after_count": 4,
+          "before_sha256": "a4e6e54c38e7ad8586b9f579e884191d2ff90a7cf108c812856969f1a30a7cef",
+          "after_sha256": "a4e6e54c38e7ad8586b9f579e884191d2ff90a7cf108c812856969f1a30a7cef"
+        },
+        "site_payment_settings": {
+          "before_count": 2,
+          "after_count": 2,
+          "before_sha256": "1cbad706c1d1cf6e9671b994d733dcea9e405074c880bd534a173277901520ec",
+          "after_sha256": "1cbad706c1d1cf6e9671b994d733dcea9e405074c880bd534a173277901520ec"
+        },
+        "cash_sources": {
+          "before_count": 2,
+          "after_count": 2,
+          "before_sha256": "2d3da3647c7172fd8eb9853a3af885f84803b0222db5de33381ca6d133f42b10",
+          "after_sha256": "2d3da3647c7172fd8eb9853a3af885f84803b0222db5de33381ca6d133f42b10"
+        },
+        "cash_source_uses": {
+          "before_count": 2,
+          "after_count": 2,
+          "before_sha256": "0fb5c5108cb8ec7beeaab879003a489ac28674e416d3523adf1e49290b4bcf5d",
+          "after_sha256": "0fb5c5108cb8ec7beeaab879003a489ac28674e416d3523adf1e49290b4bcf5d"
+        },
+        "sale_groups": {
+          "before_count": 11,
+          "after_count": 11,
+          "before_sha256": "406e15056f584bab5adc7eb5c0ca401240da70f0fd383d93e7cea88e5c7fbdec",
+          "after_sha256": "406e15056f584bab5adc7eb5c0ca401240da70f0fd383d93e7cea88e5c7fbdec"
+        },
+        "notification_events": {
+          "before_count": 31,
+          "after_count": 31,
+          "before_sha256": "09be9c1ec0db3acb68201e341b76a7e94534c41d0300c5bbecb1c2689d789556",
+          "after_sha256": "09be9c1ec0db3acb68201e341b76a7e94534c41d0300c5bbecb1c2689d789556"
+        },
+        "notification_inbox": {
+          "before_count": 0,
+          "after_count": 0,
+          "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "notification_deliveries": {
+          "before_count": 0,
+          "after_count": 0,
+          "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "notification_cursors": {
+          "before_count": 0,
+          "after_count": 0,
+          "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "notification_preferences": {
+          "before_count": 0,
+          "after_count": 0,
+          "before_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "after_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "lot_valuation_requests": {
+          "before_count": 14,
+          "after_count": 14,
+          "before_sha256": "82d941fb2a2528bc914d1afcbd6c8b8774b4820f544b440954daf0c7e7c2b5bd",
+          "after_sha256": "82d941fb2a2528bc914d1afcbd6c8b8774b4820f544b440954daf0c7e7c2b5bd"
+        },
+        "lot_valuation_runs": {
+          "before_count": 12,
+          "after_count": 12,
+          "before_sha256": "f92f642123e25493bb9f9e859680477d4c1a2feebe958ba429d91c8c464ff050",
+          "after_sha256": "f92f642123e25493bb9f9e859680477d4c1a2feebe958ba429d91c8c464ff050"
+        },
+        "lot_valuation_rows": {
+          "before_count": 12,
+          "after_count": 12,
+          "before_sha256": "080f153739967bd905e1658577bdb460db02387f782c0d304e8d1c3ede7c56a3",
+          "after_sha256": "080f153739967bd905e1658577bdb460db02387f782c0d304e8d1c3ede7c56a3"
+        }
+      }
+    }
+  },
+  "source_hashes": {
+    "backend/app/Http/Controllers/Web/StockAdjustmentCreateController.php": {
+      "raw_sha256": "a67e3e1b396fbd5c89cb1f013a55544e48f8dec8cca6ce2eb9b3ad09efab290f",
+      "canonical_lf_sha256": "a67e3e1b396fbd5c89cb1f013a55544e48f8dec8cca6ce2eb9b3ad09efab290f"
+    },
+    "backend/app/Support/Crm/StockAdjustmentCreateAccess.php": {
+      "raw_sha256": "51a0189e662150681f55a34db3afbc9825e27325ee91a790410297a7e5329a96",
+      "canonical_lf_sha256": "51a0189e662150681f55a34db3afbc9825e27325ee91a790410297a7e5329a96"
+    },
+    "backend/app/Support/Crm/StockAdjustmentCreateReadModel.php": {
+      "raw_sha256": "bbbd4ebcbd3ca90ba32cd3258208b6bf5900e9d8cab189e6fb3d446909449cc4",
+      "canonical_lf_sha256": "bbbd4ebcbd3ca90ba32cd3258208b6bf5900e9d8cab189e6fb3d446909449cc4"
+    },
+    "backend/app/Support/Commands/OfficeStockAdjustmentResultLookup.php": {
+      "raw_sha256": "4b60fbe8737a38e05535737489798a216b8c05f57ab36e4febe5a826d2f6dd89",
+      "canonical_lf_sha256": "4b60fbe8737a38e05535737489798a216b8c05f57ab36e4febe5a826d2f6dd89"
+    },
+    "backend/app/Http/Middleware/HandleInertiaRequests.php": {
+      "raw_sha256": "dad41f43bc8d04e501c6912d8d0a2f3fa522dff7b2a0e921e28c4d4fb5424db9",
+      "canonical_lf_sha256": "dad41f43bc8d04e501c6912d8d0a2f3fa522dff7b2a0e921e28c4d4fb5424db9"
+    },
+    "backend/app/Support/Commands/RequestResultLookup.php": {
+      "raw_sha256": "00cae01ff2ad6c17c4916a88f60edb5ef25d9f25bbd3620d4f9599a097e720e3",
+      "canonical_lf_sha256": "00cae01ff2ad6c17c4916a88f60edb5ef25d9f25bbd3620d4f9599a097e720e3"
+    },
+    "backend/tests/Feature/Core/Office/StockAdjustmentCreatePageTest.php": {
+      "raw_sha256": "6b55e71b07322351b57920c5137b5aded502a0ff33c6a22ab9ae90ad13aefef7",
+      "canonical_lf_sha256": "6b55e71b07322351b57920c5137b5aded502a0ff33c6a22ab9ae90ad13aefef7"
+    },
+    "backend/resources/js/Pages/Crm/StockAdjustment.vue": {
+      "raw_sha256": "4bdb520cbe8b971624fbeeca61766616f4fa7747baeae1e8e62270ec7f27de86",
+      "canonical_lf_sha256": "cd5cbbf55829140545dcbbb0e5d38facaf6b04f534849599e94f35f3aa08a8ef"
+    },
+    "backend/resources/js/crm/stock-adjustment.ts": {
+      "raw_sha256": "690aefc0ab7aa482c8718be990d4a7836d1cb7168b1f43e940423b20449b157b",
+      "canonical_lf_sha256": "690aefc0ab7aa482c8718be990d4a7836d1cb7168b1f43e940423b20449b157b"
+    },
+    "backend/resources/css/stitch-stock-adjustment.css": {
+      "raw_sha256": "bf5274082d9885ef44ecac0eded3f01d7bc693912a66c2eb64149c04617a2d3b",
+      "canonical_lf_sha256": "bf5274082d9885ef44ecac0eded3f01d7bc693912a66c2eb64149c04617a2d3b"
+    },
+    "backend/resources/js/Layouts/StitchLayout.vue": {
+      "raw_sha256": "7341eaed1c71596dd92234fc847298e55758d4832c1761aec13471ddbae54325",
+      "canonical_lf_sha256": "7341eaed1c71596dd92234fc847298e55758d4832c1761aec13471ddbae54325"
+    },
+    "backend/resources/js/Pages/Crm/InventoryStock.vue": {
+      "raw_sha256": "b9f6e6631a23b20a45392e5ca3abdbb2f7b89c23ec444f580cbf713d0de6f462",
+      "canonical_lf_sha256": "b9f6e6631a23b20a45392e5ca3abdbb2f7b89c23ec444f580cbf713d0de6f462"
+    }
+  },
+  "shared_scope": {
+    "backend/routes/web.php": {
+      "canonical_lf_sha256": "cd18e7437596b97ce871c7c60290b288380695badb0890c9805cd1230e4acad0",
+      "scoped_insertions": 6,
+      "unrelated_unstaged_insertions": 3
+    }
+  },
+  "source_database_accessed": false,
+  "source_database_changed": false,
+  "sql_backup_created": false,
+  "open_gates": [
+    "Dark frame and full89-pair acceptance",
+    "Full-frame pixel comparison and active sample vs known409 disabled state",
+    "Independent review-modal frame",
+    "ST013 adjustment history",
+    "Production-scale20,000-source certification",
+    "Full reload after losing create admission returns403; typedGET recovery still supports current stock.view and an already-open page, but that reload UI path is not certified."
+  ],
+  "master_completed_pairs": 0,
+  "master_st012_checked": false
+}

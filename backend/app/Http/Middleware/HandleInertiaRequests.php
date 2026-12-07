@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Modules\Identity\Access;
 use App\Support\Crm\DirectReceiptCreateAccess;
 use App\Support\Crm\Screens;
+use App\Support\Crm\StockAdjustmentCreateAccess;
 use Closure;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
@@ -25,6 +26,8 @@ final class HandleInertiaRequests extends Middleware
             'status' => fn () => $request->session()->get('status'),
             'directReceiptCreateUrl' => fn () => $request->user() instanceof User && app(DirectReceiptCreateAccess::class)->canEnter($request->user())
                 ? '/crm/goods-receipts/create' : null,
+            'stockAdjustmentCreateUrl' => fn () => $request->user() instanceof User && app(StockAdjustmentCreateAccess::class)->canEnter($request->user())
+                ? '/crm/stock-adjustments/create' : null,
             'navigation' => fn () => $request->user() instanceof User ? app(Screens::class)->navigation($request->user(), app(Access::class)) : [],
         ];
     }

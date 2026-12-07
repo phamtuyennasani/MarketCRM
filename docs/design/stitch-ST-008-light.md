@@ -6,7 +6,7 @@ Nguồn KH duyệt: [Stitch](https://stitch.google.com/projects/1210045664406481
 
 Shell chuẩn sidebar256/header64. H1 **Tồn kho toàn chợ theo Sạp & Lô FIFO**. Mô tả: “Theo dõi tồn kho độc lập tại từng sạp (một dòng sản phẩm + sạp), phân tách SELLABLE / HOLD và tra cứu chi tiết lô FIFO, sổ kho. Giá chỉ quản lý tại Lô nhập.”
 
-Hai liên kết phía trên: icon `history` + **Lịch sử điều chỉnh** → ST-013; icon `tune` + **Điều chỉnh tồn Admin** → ST-012. Liên kết trong phần lô **Mở Điều chỉnh tồn cho lô này →** cũng đến ST-012. Các màn đích còn chờ; không phục hồi Warehouse CRUD WIP hoặc mở writer điều chỉnh khác mẫu. Quyền quyết định hiển thị lệnh điều chỉnh theo native tại sạp; lịch sử và dữ liệu đọc không đòi quyền ghi.
+Hai liên kết phía trên: icon `history` + **Lịch sử điều chỉnh** → ST-013 còn chờ; icon `tune` + **Điều chỉnh tồn Admin** → ST-012 Sáng đã nối native theo [mốc ST-012](stitch-ST-012-light.md). CTA header giữ site/product hiện tại nếu có, không tự chọn lô. Link đúng mã lô và liên kết trong phần lô mở ST-012 theo site/product/condition/lot_id của lô được chọn, focus đúng ô phân bổ nhưng không tự nhập amount hoặc phân bổ. Không phục hồi Warehouse CRUD WIP hoặc mở writer khác mẫu. Quyền quyết định hiển thị lệnh điều chỉnh theo native tại sạp; lịch sử và dữ liệu đọc không đòi quyền ghi.
 
 Ba KPI, không có TRANSIT hoặc giá:
 
@@ -94,4 +94,4 @@ DTO gồm as_of/basis/filters/scope/summary/stocks/detail/semantics/source_finge
 
 Liên kết Dashboard cũ `condition=HOLD` chỉ là yêu cầu chú ý HOLD trên trang mới: server nhận show-only, UI thông báo bảng hiện đủ SELLABLE/HOLD trong phạm vi và đưa focus KPI HOLD. Không tạo filter ẩn, không ghi SELLABLE0 khi thực tế còn hàng. Reader adapter không nhận condition, còn contract API web cũ vẫn giữ.
 
-ST-012/ST-013 và bản Tối còn chờ; chỉ chốt phần thật đã triển khai/QA. Không thay đổi database ứng dụng nguồn; test/browser riêng được guard trước khi đọc/ghi fixture, không phát sinh backup SQL nguồn.
+ST-012 Sáng đã được nối và kiểm native qua [bằng chứng ST-012](../evidence/ST-012-light-20261207.md); ST-013, bản Tối và các gate toàn frame vẫn mở. QA nối cuối đọc HOLD25,5/hai lô, lô đầu18/latest điều chỉnh−4,5 và lô sau7,5/latest receipt gốc; click đúng link lô thứ hai focus ô thứ hai của ST-012 với amount/cả hai phân bổ trống. Header giữ site/product mà không bịa lot_id. Các số đo/kiểm thử ban đầu của ST-008 vẫn là bằng chứng lịch sử riêng; không dùng integration mới để thay tổng8/318 hoặc proof58 bảng cũ. Không thay đổi database ứng dụng nguồn; test/browser riêng được guard trước khi đọc/ghi fixture, không phát sinh backup SQL nguồn.

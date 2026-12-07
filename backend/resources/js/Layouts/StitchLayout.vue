@@ -30,6 +30,7 @@ const props = defineProps<{
 const emit = defineEmits<{ export: [] }>();
 const page = usePage();
 const directReceiptHref = computed(() => page.props.directReceiptCreateUrl === '/crm/goods-receipts/create' ? '/crm/goods-receipts/create' : null);
+const stockAdjustmentHref = computed(() => page.props.stockAdjustmentCreateUrl === '/crm/stock-adjustments/create' ? '/crm/stock-adjustments/create' : null);
 function keepOverlayFocus(event: PointerEvent) { if (props.dialogOpen || isMobile.value && menuOpen.value) event.preventDefault(); }
 const menuOpen = ref(false), isMobile = ref(false), menuTrigger = ref<HTMLButtonElement>(), navigation = ref<HTMLElement>(), sidebar = ref<HTMLElement>();
 let mobileQuery: MediaQueryList | undefined;
@@ -76,11 +77,16 @@ const menu: { label: string; items: NavItem[] }[] = [
         { key: 'reasons', label: 'Danh mục lý do', icon: 'rule' }, { key: 'account', label: 'Tài khoản', icon: 'manage_accounts' },
     ] },
 ];
-const permitted = computed(() => new Set(['account', props.activeKey, ...props.navigationKeys]));
+const permitted = computed(() => new Set(['account', props.activeKey, ...props.navigationKeys, ...(stockAdjustmentHref.value ? ['stock-adjustments'] : [])]));
 const brandHref = computed(() => permitted.value.has('dashboard') ? '/crm/dashboard'
     : props.activeHref ?? menu.flatMap(group => group.items).find(item => item.key === props.activeKey)?.href ?? '/crm/' + props.activeKey);
-function destination(item: NavItem) { return item.key === props.activeKey && props.activeHref ? props.activeHref : item.key === 'goods-receipts' ? directReceiptHref.value! : item.href ?? '/crm/' + item.key; }
-function isDelivered(item: NavItem) { return delivered.has(item.key) || item.key === 'goods-receipts' && directReceiptHref.value !== null; }
+function destination(item: NavItem) {
+    if (item.key === props.activeKey && props.activeHref) return props.activeHref;
+    if (item.key === 'goods-receipts') return directReceiptHref.value!;
+    if (item.key === 'stock-adjustments') return stockAdjustmentHref.value!;
+    return item.href ?? '/crm/' + item.key;
+}
+function isDelivered(item: NavItem) { return delivered.has(item.key) || item.key === 'goods-receipts' && directReceiptHref.value !== null || item.key === 'stock-adjustments' && stockAdjustmentHref.value !== null; }
 const groups = computed(() => menu.map(group => ({ ...group, items: group.items.filter(item => permitted.value.has(item.key)) })).filter(group => group.items.length));
 // Other destinations remain explicit placeholders until their Stitch screen is delivered.
 const delivered = new Set(['dashboard', 'purchase-plans', 'lot-costs', 'business-periods', 'inventory', 'sites', 'users', 'roles', 'products', 'suppliers', 'customers', 'payment-receipts', 'reasons']);
