@@ -14,6 +14,8 @@ Nguồn nguyên bản: [HTML MCP](stitch-source/ST-003-pricing-20261208.html); c
 - [x] Build/typecheck và40test liên quan đạt. Test gồm giá chính xác/0, khóa cấu trúc, chỉ dòng chọn, all-or-nothing, stale/replay, router/render, form/nhận/chi tiết và reload URL.
 - [ ] Browser tương tác, đối chiếu ảnh nguồn/CRM và nghiệm thu toàn frame còn chờ; không tick nghiệm thu chỉ từ build/test.
 
+Lượt QA sau commit e9eada0: công cụ tìm được Chrome window2949830 nhưng getApp báo cửa sổ minimized; launch_app Chrome rồi thử lại vẫn cùng lỗi. Browser connector báo Local browser access is unavailable for this chat. Chưa mở được màn mới hoặc chụp ảnh trong lượt này; không dùng screenshot cũ để chứng nhận. Cần Chrome được khôi phục hoặc kết nối browser khả dụng để kiểm trực tiếp tiếp tục.
+
 Fixture hiện có24dòng thực nhận; không giả số4/12 của frame. Bảng giới hạn chiều cao540px và cuộn, giữ header để danh sách nhiều dòng không kéo dài trang vô hạn. Lịch sử rỗng trước lần chốt đầu tiên, không bịa người/thời điểm chốt. Dòng có đủ hai giá nhưng chưa chốt vẫn nằm hàng đợi với nhãn Chờ chốt giá; filter mặc định giữ các dòng này để có thể chốt tiếp.
 
 Các frame ST-009/010/011/049/050 đã tải lại từ MCP và SHA256 trùng bản source nhóm đã lưu. ST-002 và chi tiết tiếp tục giữ khoảng cách cột và5trạng thái KH chốt. Toàn bộ luồng là mock trong bộ nhớ, refresh khôi phục fixture; chưa ghi API/kho/FIFO/giá vốn thật. Database không đổi, không backup SQL.

@@ -2,6 +2,8 @@
 
 ## Bổ sung Chờ chốt giá trong nhóm phiếu nhập — 08/12/2026
 
+Source đã push main e9eada0. QA mới chưa lấy được ảnh: Chrome minimized, gọi launch_app rồi getApp vẫn minimized; browser connector chưa khả dụng trong chat. Đây là giới hạn kiểm chứng trình duyệt, không phải dấu nghiệm thu; source/checklist vẫn tách riêng.
+
 ST-003 theo HTML MCP mới, gom sản phẩm đã nhận từ phiếu để nhập/chốt hai giá hàng loạt; hai tab/bộ lọc/table/history theo nguồn, Inter/full width. Có select tìm kiếm/portal, checkbox dòng, dialog/toast/focus, batch atomic/snapshot/replay, giữ số lượng/sản phẩm/NCC. Nối `/lot-costs` từ sidebar và chi tiết qua querycode; danh sách/chi tiết phản ánh cờ chốt theo dòng. Build/typecheck +40test đạt; source5frame còn lại đọc mới SHA trùng. Browser/cặp ảnh chưa đủ để chốt100%. [Phạm vi](design/purchase-pricing-20261208.md). Không API/DB, không backup SQL, giữ WIP ngoài phạm vi.
 
 ## Nhóm Kế hoạch & Phiếu nhập — 08/12/2026
