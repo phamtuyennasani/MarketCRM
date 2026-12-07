@@ -19,6 +19,7 @@ const dateRange = ref<[Date, Date]>([new Date(2026, 11, 4), new Date(2026, 11, 4
 const refreshing = ref(false);
 const chartView = ref<RevenueView>('week');
 const hiddenChartSeries = ref<string[]>([]);
+const debtView = ref<'summary' | 'sites'>('summary');
 const chartViews: { id: RevenueView; label: string }[] = [{ id: 'week', label: 'Tuần' }, { id: 'month', label: 'Tháng' }, { id: 'quarter', label: 'Quý' }];
 const rangeLabel = computed(() => isSameDay(dateRange.value[0], dateRange.value[1])
     ? `Ca ngày ${format(dateRange.value[0], 'dd/MM/yyyy')}`
@@ -549,9 +550,9 @@ onUnmounted(() => clearTimeout(refreshTimer));
 </section>
 
 <section aria-label="Cấu phần thực thu, biến động dư nợ và tóm tắt phiên quỹ" class="flex flex-col gap-lg">
-<div class="grid grid-cols-12 gap-lg items-stretch">
+<div class="crm-cash-debt-grid grid grid-cols-12 gap-lg items-start" :class="{ 'is-site-view': debtView === 'sites' }">
 
-<article class="col-span-6 bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col justify-between gap-md">
+<article class="col-span-6 bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-md">
 <header class="flex items-center justify-between gap-sm">
 <div class="flex flex-col gap-0.5">
 <h2 class="font-headline text-headline-md text-on-surface">Cấu phần thực thu trong khoảng</h2>
@@ -581,7 +582,7 @@ onUnmounted(() => clearTimeout(refreshTimer));
 </div>
 </article>
 
-<DebtMovement class="col-span-6" :business-date="format(dateRange[1], 'yyyy-MM-dd')" :site-id="siteId" :days="debtDays" :is-range="!isSameDay(dateRange[0], dateRange[1])" />
+<DebtMovement v-model:view="debtView" class="col-span-6" :business-date="format(dateRange[1], 'yyyy-MM-dd')" :site-id="siteId" :days="debtDays" :is-range="!isSameDay(dateRange[0], dateRange[1])" />
 </div>
 
 <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-md">

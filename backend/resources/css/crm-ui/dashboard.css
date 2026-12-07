@@ -9,6 +9,9 @@
 
 .crm-ui .crm-debt-header, .crm-ui .crm-debt-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .crm-ui .crm-debt-tools { margin-left: auto; justify-content: flex-end; }
+/* A six-site table gets its own row; it must not stretch the compact cash card. */
+.crm-ui .crm-cash-debt-grid > * { min-width: 0; }
+.crm-ui .crm-cash-debt-grid.is-site-view > * { grid-column: 1 / -1; }
 .crm-ui .crm-debt-table-scroll { min-width: 0; overflow-x: auto; }
 .crm-ui .crm-debt-table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 12px; line-height: 18px; font-variant-numeric: tabular-nums; }
 .crm-ui .crm-debt-table__caption { padding-bottom: 8px; color: #3d4941; text-align: left; }

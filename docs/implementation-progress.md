@@ -1,5 +1,11 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Giữ box Thực thu gọn khi mở bảng từng sạp — 07/12/2026
+
+Theo ảnh KH, grid `items-stretch` làm box Thực thu cao bằng bảng dư nợ, còn `justify-between` đẩy header/thanh/ghi chú ra xa nhau. Đổi hàng này thành căn đầu, bỏ space-between ở box Thực thu. Chế độ dư nợ được đưa lên Dashboard bằng v-model: Tổng hợp giữ hai box cạnh nhau, Theo sạp cho hai box chiếm hàng full width riêng; bảng sáu sạp có đủ bề rộng và không ép box Thực thu tăng chiều cao. Các phần trong Thực thu vẫn cách nhau theo gap của thiết kế, không thêm dữ liệu hoặc thay phạm vi tính.
+
+`ui:check` (vue-tsc + Vite) đạt. Thay đổi bố cục/control thuần frontend, không thay aggregation đã kiểm ở 18 test checkpoint trước; không thêm test lặp lại CSS. Chưa điều khiển lại Chrome sau các lần người dùng nhấn Escape, chưa có ảnh mới xác nhận bố cục này. Checklist chỉ ghi tiến độ source, ST-001 vẫn chưa nghiệm thu toàn màn. Backend/API/database không đổi, không backup SQL.
+
 ## Biến động dư nợ theo ngày và từng sạp — 07/12/2026
 
 Theo hai yêu cầu KH tiếp theo, box **Biến động dư nợ ngày dd/MM/yyyy** dùng ngày ca đang xem (ngày cuối nếu chọn khoảng), ghi rõ đối soát đầu ca đến cuối ca. Fixture riêng 03/12 và 04/12 có số dư liên tục từng sạp; không lấy chỉ tiêu nhiều ngày hoặc ngày gần nhất thay thế khi thiếu dữ liệu. Số dư đầu ca + nợ mới − thu nợ − cấn trả = số dư cuối ca. Bán gốc/trả hàng/doanh thu ròng và nợ phát sinh ghi cùng phạm vi ngày/sạp.

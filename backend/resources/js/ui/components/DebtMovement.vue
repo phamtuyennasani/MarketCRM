@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed } from 'vue';
 import { format, parseISO } from 'date-fns';
 import { debtMovement, debtMovementBySite, type DebtDay } from '../debt-movement';
 
 const props = defineProps<{ businessDate: string; siteId: string; days: readonly DebtDay[]; isRange: boolean }>();
 const movement = computed(() => debtMovement(props.days, props.businessDate, props.siteId));
 const siteMovements = computed(() => debtMovementBySite(props.days, props.businessDate, props.siteId));
-const view = ref<'summary' | 'sites'>('summary');
+const view = defineModel<'summary' | 'sites'>('view', { default: 'summary' });
 const dateLabel = computed(() => format(parseISO(props.businessDate), 'dd/MM/yyyy'));
 const money = new Intl.NumberFormat('vi-VN');
 const cells = [
