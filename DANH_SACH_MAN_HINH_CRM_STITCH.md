@@ -1,5 +1,8 @@
 # Danh sách và checklist màn hình CRM theo Stitch
 
+- [x] **UI-CUTOVER-SOURCE42 — 08/12/2026:** Thêm bốn frame ST-031/041/042/081 theo MCP mới: chuẩn bị, đóng băng và kích hoạt; ST-031/081 cùng main dùng chung Cutover. Router giữ code/site và sidebar ST-031; khởi tạo nợ đầu đúng đợt/sạp trước hoặc sau kích hoạt, không ép khách chưa khởi tạo thành0. Typecheck/build và toàn bộ frontend268/268kiểm tra đạt; audit91/91source,0pending,0nghiệm thu toàn frame. QA native/bốn cặp ảnh còn chờ. [Checklist/giới hạn](docs/evidence/cutover-ui-20261208.md). Không backend/API/DB.
+- [ ] **UI-CUTOVER-QA42:** Chờ QA native và bốn cặp ảnh mới, chưa chứng nhận100% mọi trạng thái toàn frame.
+
 - [x] **UI-PURCHASE-CONTEXT41 — 08/12/2026:** Rà mới MCP đủ 7 frame Sáng của nhóm Kế hoạch và phiếu nhập; nguồn không đổi, đã đủ UI/router. Hoàn thiện ST-002 giữ q/site/status/page trong URL, Back/Forward/reload, URL lỗi và đóng xác nhận xóa khi đổi phạm vi. Typecheck/build và 51/51 kiểm tra đạt. Không tăng số màn: 87/91 source, 4 pending, 0 nghiệm thu toàn frame. [Checklist/giới hạn](docs/evidence/purchase-list-context-20261208.md). Không backend/API/DB.
 - [ ] **UI-PURCHASE-QA41:** Chờ QA native và ảnh mới; không dùng các ảnh lịch sử để tick nghiệm thu lượt này.
 
@@ -18,7 +21,7 @@
 
 - [x] **UI-PURCHASE-HISTORY35 — vòng UI-only Sáng:** Rà mới MCP đủ7frame Sáng của nhóm, HTML khớp và7UI/router đã có. Hoàn thiện lịch sử thực nhận ST-050 theo code/receipt, nối từ chi tiết và cảnh báo trùng; chỉ xem, giữ lượng/giá/phần chờ tại từng lần nhận. Căn chỉnh bảng ST-049 theo Stitch và lượng nguyên trong chi tiết. Typecheck/build,49kiểm tra và16kiểm tra sau chỉnh cuối đạt; Chrome3cặp nguồn/CRM,10ảnh gồm desktop hẹp/focus/URL sai. [Checklist và giới hạn](docs/evidence/purchase-history-20261208.md). Không cộng frame mới hoặc chứng nhận100%; không backend/API/DB.
 
-**Vòng UI-only hiện tại:** xem [danh sách kiểm kê mới](DANH_SACH_CRM_HIEN_TAI.md) ngày08/12/2026:91frame Sáng trong phạm vi,87route có source,4chờ triển khai, chưa chốt toàn frame. Các tick bên dưới là bằng chứng revision cũ, không phải nghiệm thu vòng viết lại.
+**Vòng UI-only hiện tại:** xem [danh sách kiểm kê mới](DANH_SACH_CRM_HIEN_TAI.md) ngày08/12/2026:91frame Sáng, **91route có source,0chờ triển khai,0nghiệm thu toàn frame**. Các tick lịch sử bên dưới không chứng nhận vòng viết lại; QA native và ảnh mới còn mở.
 
 Cập nhật ngày **07/12/2026**.
 

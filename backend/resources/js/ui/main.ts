@@ -27,6 +27,7 @@ import '../../css/crm-ui/admin.css';
 import '../../css/crm-ui/sales.css';
 import '../../css/crm-ui/receipts.css';
 import '../../css/crm-ui/debt-funds.css';
+import '../../css/crm-ui/cutover.css';
 import '../../css/crm-ui/handoffs.css';
 import '../../css/crm-ui/reports.css';
 import '../../css/crm-ui/notifications.css';

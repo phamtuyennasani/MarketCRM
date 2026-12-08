@@ -7,8 +7,8 @@
     "crmLight": 91,
     "crmDark": 89,
     "routes": 91,
-    "sourcePresent": 87,
-    "pendingImplementation": 4,
+    "sourcePresent": 91,
+    "pendingImplementation": 0,
     "visuallyAccepted": 0
   },
   "records": [
@@ -308,8 +308,8 @@
       "path": "/accounting-periods",
       "stitch": "projects/12100456644064816762/screens/node_15206697967428870410",
       "stitchTitle": "CRM Admin · FIN09 Chuyển sổ kỳ kế toán",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "Cutover",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -408,8 +408,8 @@
       "path": "/accounting-periods/prepare",
       "stitch": "projects/12100456644064816762/screens/node_11789959774666030166",
       "stitchTitle": "CRM · Chuyển sang quản lý tiền · Bước 1: Chuẩn bị",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "Cutover",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -418,8 +418,8 @@
       "path": "/accounting-periods/freeze",
       "stitch": "projects/12100456644064816762/screens/node_12082597743108823114",
       "stitchTitle": "CRM · Chuyển sang quản lý tiền · Bước 2: Đóng băng cơ sở cũ",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "Cutover",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -808,8 +808,8 @@
       "path": "/accounting-periods/wizard",
       "stitch": "projects/12100456644064816762/screens/node_3273640068034285531",
       "stitchTitle": "QA16 · Chuyển sang quản lý tiền (3 bước)",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "Cutover",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {

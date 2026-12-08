@@ -2,7 +2,7 @@
 
 Đối chiếu trực tiếp danh sách Stitch MCP ngày08/12/2026 với component thực tế của từng route Vue. “Có source” chỉ xác nhận component đã dựng; checkbox nghiệm thu vẫn để trống khi chưa đủ QA/ảnh đối chiếu.
 
-Toàn project **244 screen**; **91 CRM Sáng**, **89 CRM Tối**. Vòng UI-only có **87/91 route có source**, **4 chờ triển khai**, **0 nghiệm thu toàn frame**.
+Toàn project **244 screen**; **91 CRM Sáng**, **89 CRM Tối**. Vòng UI-only có **91/91 route có source**, **0 chờ triển khai**, **0 nghiệm thu toàn frame**.
 
 ST-022 đăng nhập không còn trên MCP hiện tại; không thêm lại vào phạm vi. Frame mới **Thêm sản phẩm mới (Modal)** được đặt mã **ST-092** để giữ nguyên các mã cũ, URL `/products/create`, được theo dõi cùng nhóm ST-005/ST-020 theo trạng thái source trong bảng. Số mục hiện tại là91, thay mốc90 của kiểm kê trước.
 
@@ -21,6 +21,8 @@ Nhóm **Báo cáo vận hành** có thêm6UI/router ST-048/057/058/059/060/061; 
 Nhóm **Thông báo** thêm11UI/router ST-034/035/036/037/066–072; header cùng hộp thư, phát hành và retry chỉ state phiên. [Checklist và QA còn chờ](docs/evidence/notifications-ui-20261208.md); chưa nghiệm thu100%.
 
 Nhóm **Tài khoản, bộ trạng thái và Header** thêm5UI/router ST-023/047/038/090/091. [Checklist và QA còn chờ](docs/evidence/system-views-ui-20261208.md); chưa nghiệm thu100%.
+
+Nhóm **Chuyển sang quản lý tiền** thêm4UI/router ST-031/041/042/081 theo MCP mới; source toàn CRM đủ91/91, không còn route chờ triển khai. [Checklist và giới hạn](docs/evidence/cutover-ui-20261208.md);268/268kiểm tra toàn frontend và build đạt. QA native, ảnh mới và nghiệm thu100% còn chờ.
 
 | Mã | Tên | URL | Source | Nghiệm thu Sáng |
 | --- | --- | --- | --- | --- |
@@ -53,7 +55,7 @@ Nhóm **Tài khoản, bộ trạng thái và Header** thêm5UI/router ST-023/047
 | ST-028 | CRM Admin · FIN06 Bàn giao & Trách nhiệm | `/handoffs` | Có | [ ] |
 | ST-029 | CRM Admin · FIN07 Nộp tiền quản lý | `/cash-deposits` | Có | [ ] |
 | ST-030 | CRM Admin · FIN08 Sổ nợ, Nợ đầu & Điều chỉnh | `/debt-ledger` | Có | [ ] |
-| ST-031 | CRM Admin · FIN09 Chuyển sổ kỳ kế toán | `/accounting-periods` | Chưa | [ ] |
+| ST-031 | CRM Admin · FIN09 Chuyển sổ kỳ kế toán | `/accounting-periods` | Có | [ ] |
 | ST-032 | CRM Admin · INV01 Tồn đầu, Sổ kho & Lịch sử giữ hàng | `/opening-stock` | Có | [ ] |
 | ST-033 | CRM Admin · RPT01 Báo cáo & Xuất CSV | `/reports` | Có | [ ] |
 | ST-034 | CRM Admin · NTF01 Hộp thư thông báo | `/notifications` | Có | [ ] |
@@ -63,8 +65,8 @@ Nhóm **Tài khoản, bộ trạng thái và Header** thêm5UI/router ST-023/047
 | ST-038 | CRM Admin · SYS01 Bộ trạng thái UI & Toast | `/ui-states` | Có | [ ] |
 | ST-039 | CRM · Sửa phiếu thu (Đổi khách hàng — đủ nợ) | `/receipts/corrections/customer` | Có | [ ] |
 | ST-040 | CRM · Sửa phiếu thu (Đổi khách — vượt nợ sinh hoàn tiền) | `/receipts/corrections/customer-refund` | Có | [ ] |
-| ST-041 | CRM · Chuyển sang quản lý tiền · Bước 1: Chuẩn bị | `/accounting-periods/prepare` | Chưa | [ ] |
-| ST-042 | CRM · Chuyển sang quản lý tiền · Bước 2: Đóng băng cơ sở cũ | `/accounting-periods/freeze` | Chưa | [ ] |
+| ST-041 | CRM · Chuyển sang quản lý tiền · Bước 1: Chuẩn bị | `/accounting-periods/prepare` | Có | [ ] |
+| ST-042 | CRM · Chuyển sang quản lý tiền · Bước 2: Đóng băng cơ sở cũ | `/accounting-periods/freeze` | Có | [ ] |
 | ST-043 | CRM · Tồn đầu · Bước Xem lại & Xác nhận kiểm đếm | `/opening-stock/review` | Có | [ ] |
 | ST-044 | CRM · Tồn đầu · Kết quả Đã ghi sổ | `/opening-stock/result` | Có | [ ] |
 | ST-045 | CRM · Quản lý kỳ · Kích hoạt / Hủy / Bỏ qua sạp / Chặn đóng kỳ | `/business-periods/actions` | Có | [ ] |
@@ -103,7 +105,7 @@ Nhóm **Tài khoản, bộ trạng thái và Header** thêm5UI/router ST-023/047
 | ST-078 | QA13 · Hồ sơ cũ & Hủy đơn cần đối soát | `/sales/legacy-review` | Có | [ ] |
 | ST-079 | QA14 · Khởi tạo nợ đầu — Form & Xem lại | `/debt-ledger/opening` | Có | [ ] |
 | ST-080 | QA15 · Điều chỉnh công nợ — Drawer thật | `/debt-ledger/adjustments/create` | Có | [ ] |
-| ST-081 | QA16 · Chuyển sang quản lý tiền (3 bước) | `/accounting-periods/wizard` | Chưa | [ ] |
+| ST-081 | QA16 · Chuyển sang quản lý tiền (3 bước) | `/accounting-periods/wizard` | Có | [ ] |
 | ST-082 | QA17 · Xác nhận tiền nộp quản lý | `/cash-deposits/confirm` | Có | [ ] |
 | ST-083 | QA18 · Hủy phiếu nộp chưa giao — Modal | `/cash-deposits/cancel` | Có | [ ] |
 | ST-084 | QA19 · Bàn giao — Giải quyết trách nhiệm | `/handoffs/resolution` | Có | [ ] |

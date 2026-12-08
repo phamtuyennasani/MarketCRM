@@ -1,0 +1,64 @@
+{
+  "observedDate": "2026-12-08",
+  "projectId": "12100456644064816762",
+  "tools": [
+    "mcp__stitch__list_screens",
+    "mcp__stitch__get_screen",
+    "mcp__stitch__download_file"
+  ],
+  "normalization": "Raw UTF-8 HTML exactly as returned by download_file; no extra newline",
+  "screens": [
+    {
+      "id": "ST-031",
+      "name": "projects/12100456644064816762/screens/node_15206697967428870410",
+      "title": "CRM Admin · FIN09 Chuyển sổ kỳ kế toán",
+      "width": "1440",
+      "height": "1024",
+      "htmlFile": "projects/12100456644064816762/files/node_15206697967428870410",
+      "path": "docs/design/stitch-source/ST-031-cutover-20261208.html",
+      "sha256": "990126846eb07117557d5e629e5c3a808133602ba4526c33d3aeecba526fc8ee",
+      "characters": 37112,
+      "renderCache": "backend/public/stitch-reference/ST-031.html",
+      "screenshotAvailable": false
+    },
+    {
+      "id": "ST-041",
+      "name": "projects/12100456644064816762/screens/node_11789959774666030166",
+      "title": "CRM · Chuyển sang quản lý tiền · Bước 1: Chuẩn bị",
+      "width": "1440",
+      "height": "1024",
+      "htmlFile": "projects/12100456644064816762/files/node_11789959774666030166",
+      "path": "docs/design/stitch-source/ST-041-cutover-20261208.html",
+      "sha256": "a8c933d381aaa1a4806f1f10f6c12c2d1320c80ee91b10b767286bc654bc1659",
+      "characters": 36916,
+      "renderCache": "backend/public/stitch-reference/ST-041.html",
+      "screenshotAvailable": false
+    },
+    {
+      "id": "ST-042",
+      "name": "projects/12100456644064816762/screens/node_12082597743108823114",
+      "title": "CRM · Chuyển sang quản lý tiền · Bước 2: Đóng băng cơ sở cũ",
+      "width": "1440",
+      "height": "1024",
+      "htmlFile": "projects/12100456644064816762/files/node_12082597743108823114",
+      "path": "docs/design/stitch-source/ST-042-cutover-20261208.html",
+      "sha256": "ccc3d3a64de738db598083b75a22aa84e108b81f90e10e060f8e1ff6b1f99424",
+      "characters": 37997,
+      "renderCache": "backend/public/stitch-reference/ST-042.html",
+      "screenshotAvailable": false
+    },
+    {
+      "id": "ST-081",
+      "name": "projects/12100456644064816762/screens/node_3273640068034285531",
+      "title": "QA16 · Chuyển sang quản lý tiền (3 bước)",
+      "width": "1440",
+      "height": "1024",
+      "htmlFile": "projects/12100456644064816762/files/node_3273640068034285531",
+      "path": "docs/design/stitch-source/ST-081-cutover-20261208.html",
+      "sha256": "d1f5c15ce529b030f5d07f45d694baf62c39bcad20cd716d358080d74579131c",
+      "characters": 37124,
+      "renderCache": "backend/public/stitch-reference/ST-081.html",
+      "screenshotAvailable": false
+    }
+  ]
+}

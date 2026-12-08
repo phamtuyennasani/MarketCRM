@@ -2,7 +2,7 @@ import { parseSalesPrice, type Money } from './sales';
 
 export class DebtError extends Error { constructor(public field: string, message: string) { super(message); this.name = 'DebtError'; } }
 export type DebtAccount = { id: string; customerId: string; name: string; siteId: string; initialized: boolean; opening: Money | null; debt: Money | null; limit: Money | null; overdue: number; version: number };
-export type DebtSite = { id: string; ready: boolean; finance: boolean; cashOpen: boolean; keeper: string; frozen: string | null; basis: string | null; version: number };
+export type DebtSite = { id: string; ready: boolean; finance: boolean; cashOpen: boolean; keeper: string; frozen: string | null; basis: string | null; version: number; cutoverState?: 'frozen' | 'active' };
 export type DebtEvent = { code: string; accountId: string; kind: 'opening'|'sale'|'collection'|'return'|'adjustment'|'correction'; label: string; before: Money; amount: Money; after: Money; at: string; by: string; note: string; source?: string };
 export type DebtWorld = { accounts: DebtAccount[]; sites: DebtSite[]; events: DebtEvent[] };
 export type DebtActor = { name: string; sites: readonly string[]; opening: boolean; adjust: boolean };
@@ -18,7 +18,7 @@ const required = (value: string, field: string) => { const text = value.trim(); 
 export function debtBlock(world: DebtWorld, account: DebtAccount, kind: DebtInput['kind'], actor: DebtActor) {
     if (!actor.sites.includes(account.siteId) || !(kind === 'opening' ? actor.opening : actor.adjust)) return 'Bạn không có quyền quản lý công nợ tại sạp này.';
     const site = world.sites.find(row => row.id === account.siteId);
-    if (!site?.ready || !site.finance) return 'Sạp chưa sẵn sàng hoặc chưa bật quản lý tiền.';
+    if (!site?.ready || !(site.finance || kind === 'opening' && site.cutoverState === 'frozen')) return 'Sạp chưa sẵn sàng hoặc chưa bật quản lý tiền.';
     if (kind === 'opening') {
         if (account.initialized || account.debt !== null || account.opening !== null) return 'Khách đã khởi tạo nợ đầu. Không được ghi đè hoặc khởi tạo lại.';
         if (!site.frozen || !site.basis) return 'Chưa có đợt đóng băng và cơ sở ca kho đã xác minh.';
