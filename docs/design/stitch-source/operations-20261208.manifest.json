@@ -1,0 +1,71 @@
+{
+  "observedDate": "2026-12-08",
+  "projectId": "12100456644064816762",
+  "tools": [
+    "mcp__stitch__get_screen",
+    "mcp__stitch__download_file"
+  ],
+  "normalization": "Raw UTF-8 HTML; source bytes preserved without adding a final newline.",
+  "screens": [
+    {
+      "id": "ST-048",
+      "name": "projects/12100456644064816762/screens/node_7316735334476009935",
+      "title": "CRM · Báo cáo Vận hành chi tiết",
+      "sha256": "b53b334055a14cc7a4c408547389f68ab10ccc4bf2b01542f94bccbee5aa97c3",
+      "chars": 44866,
+      "screenshotAvailable": false,
+      "storedSource": "docs/design/stitch-source/ST-048-reports-20261208.html",
+      "renderCache": "backend/public/stitch-reference/ST-048.html"
+    },
+    {
+      "id": "ST-057",
+      "name": "projects/12100456644064816762/screens/node_6509455543485770958",
+      "title": "CRM · Báo cáo Vận hành · Tổng quan",
+      "sha256": "66f926b199790422f78034a9c58a4170e587aad9b5aee357dc6ac93675aa5950",
+      "chars": 45404,
+      "screenshotAvailable": false,
+      "storedSource": "docs/design/stitch-source/ST-057-reports-20261208.html",
+      "renderCache": "backend/public/stitch-reference/ST-057.html"
+    },
+    {
+      "id": "ST-058",
+      "name": "projects/12100456644064816762/screens/node_13890729409223500069",
+      "title": "CRM · Báo cáo Vận hành · Bán hàng",
+      "sha256": "60b085cc4c9cf69ead82655dfa2e6c0f4ded0dcf2954b0238bb71f058c2c9e02",
+      "chars": 44083,
+      "screenshotAvailable": false,
+      "storedSource": "docs/design/stitch-source/ST-058-reports-20261208.html",
+      "renderCache": "backend/public/stitch-reference/ST-058.html"
+    },
+    {
+      "id": "ST-059",
+      "name": "projects/12100456644064816762/screens/node_4239313142711688702",
+      "title": "CRM · Báo cáo Vận hành · Tồn kho",
+      "sha256": "207cc9235dffd40fd3d714c9959d9dc84a41822cffac507bcf6ae83b7a777c44",
+      "chars": 46676,
+      "screenshotAvailable": false,
+      "storedSource": "docs/design/stitch-source/ST-059-reports-20261208.html",
+      "renderCache": "backend/public/stitch-reference/ST-059.html"
+    },
+    {
+      "id": "ST-060",
+      "name": "projects/12100456644064816762/screens/node_18205980387909141653",
+      "title": "CRM · Báo cáo Vận hành · Hao hụt",
+      "sha256": "1c3877095ab1fd5702bcf006daf54773e00a12b1b9e90471ae958ed1a11ef437",
+      "chars": 42135,
+      "screenshotAvailable": false,
+      "storedSource": "docs/design/stitch-source/ST-060-reports-20261208.html",
+      "renderCache": "backend/public/stitch-reference/ST-060.html"
+    },
+    {
+      "id": "ST-061",
+      "name": "projects/12100456644064816762/screens/node_5748776245791468990",
+      "title": "CRM · Báo cáo Vận hành · Điều chuyển cũ (Lịch sử)",
+      "sha256": "7136886f78c9a1962db65986a8e640c07f876393ba6bf6dfbd9559cc0152957f",
+      "chars": 43091,
+      "screenshotAvailable": false,
+      "storedSource": "docs/design/stitch-source/ST-061-reports-20261208.html",
+      "renderCache": "backend/public/stitch-reference/ST-061.html"
+    }
+  ]
+}

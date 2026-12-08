@@ -2,7 +2,7 @@
 
 Đối chiếu trực tiếp danh sách Stitch MCP ngày08/12/2026 với component thực tế của từng route Vue. “Có source” chỉ xác nhận component đã dựng; checkbox nghiệm thu vẫn để trống khi chưa đủ QA/ảnh đối chiếu.
 
-Toàn project **244 screen**; **91 CRM Sáng**, **89 CRM Tối**. Vòng UI-only có **65/91 route có source**, **26 chờ triển khai**, **0 nghiệm thu toàn frame**.
+Toàn project **244 screen**; **91 CRM Sáng**, **89 CRM Tối**. Vòng UI-only có **71/91 route có source**, **20 chờ triển khai**, **0 nghiệm thu toàn frame**.
 
 ST-022 đăng nhập không còn trên MCP hiện tại; không thêm lại vào phạm vi. Frame mới **Thêm sản phẩm mới (Modal)** được đặt mã **ST-092** để giữ nguyên các mã cũ, URL `/products/create`, được theo dõi cùng nhóm ST-005/ST-020 theo trạng thái source trong bảng. Số mục hiện tại là91, thay mốc90 của kiểm kê trước.
 
@@ -14,7 +14,9 @@ Nhóm **Sổ nợ và Quỹ tiền** đã có thêm 4 UI/router (ST-026/030/079/
 
 Nhóm **Bàn giao và trách nhiệm** đã có thêm3 UI/router (ST-028/064/084). [Checklist và ảnh đối chiếu](docs/evidence/handoffs-ui-20261208.md); ST-056 báo cáo cha và xuất CSV còn chờ, nghiệm thu toàn frame vẫn mở.
 
-Nhóm **Báo cáo tài chính và tổng hợp** thêm9UI/router (ST-033/052/053/054/055/056/062/063/089). [Checklist](docs/evidence/financial-ui-20261208.md); source có, browser QA và ảnh còn chờ vì Computer Use không xác định được URL. Còn6frame vận hành ST-048/057–061 trong nhóm báo cáo.
+Nhóm **Báo cáo tài chính và tổng hợp** thêm9UI/router (ST-033/052/053/054/055/056/062/063/089). [Checklist](docs/evidence/financial-ui-20261208.md); source có, browser QA và ảnh còn chờ vì Computer Use không xác định được URL. Sáu frame vận hành ST-048/057–061 hiện đã có source ở nhóm dưới.
+
+Nhóm **Báo cáo vận hành** có thêm6UI/router ST-048/057/058/059/060/061; toàn nhóm Báo cáo15frame đã có source. [Checklist/source và QA còn chờ](docs/evidence/operations-ui-20261208.md); chưa nghiệm thu100%.
 
 | Mã | Tên | URL | Source | Nghiệm thu Sáng |
 | --- | --- | --- | --- | --- |
@@ -64,7 +66,7 @@ Nhóm **Báo cáo tài chính và tổng hợp** thêm9UI/router (ST-033/052/053
 | ST-045 | CRM · Quản lý kỳ · Kích hoạt / Hủy / Bỏ qua sạp / Chặn đóng kỳ | `/business-periods/actions` | Có | [ ] |
 | ST-046 | CRM · Quản trị · Sửa tài khoản & Đổi sạp | `/employees/edit` | Có | [ ] |
 | ST-047 | CRM · Tài khoản cá nhân · Đổi mật khẩu | `/account/password` | Chưa | [ ] |
-| ST-048 | CRM · Báo cáo Vận hành chi tiết | `/reports/operations/details` | Chưa | [ ] |
+| ST-048 | CRM · Báo cáo Vận hành chi tiết | `/reports/operations/details` | Có | [ ] |
 | ST-049 | CRM · Nhận hàng theo kế hoạch (Form mở) | `/purchase-plans/receive` | Có | [ ] |
 | ST-050 | CRM · Nhận hàng theo kế hoạch (Xem lại & Kết quả) | `/purchase-plans/receive/review` | Có | [ ] |
 | ST-051 | CRM · Tồn đầu · Drawer Thêm/Sửa 1 dòng | `/opening-stock/line` | Có | [ ] |
@@ -73,11 +75,11 @@ Nhóm **Báo cáo tài chính và tổng hợp** thêm9UI/router (ST-033/052/053
 | ST-054 | CRM · Báo cáo Tài chính · Công nợ | `/reports/finance/debt` | Có | [ ] |
 | ST-055 | CRM · Báo cáo Tài chính · Quỹ tiền mặt | `/reports/finance/cash` | Có | [ ] |
 | ST-056 | CRM · Báo cáo Tài chính · Bàn giao - Người giữ tiền | `/reports/finance/handoffs` | Có | [ ] |
-| ST-057 | CRM · Báo cáo Vận hành · Tổng quan | `/reports/operations` | Chưa | [ ] |
-| ST-058 | CRM · Báo cáo Vận hành · Bán hàng | `/reports/operations/sales` | Chưa | [ ] |
-| ST-059 | CRM · Báo cáo Vận hành · Tồn kho | `/reports/operations/inventory` | Chưa | [ ] |
-| ST-060 | CRM · Báo cáo Vận hành · Hao hụt | `/reports/operations/losses` | Chưa | [ ] |
-| ST-061 | CRM · Báo cáo Vận hành · Điều chuyển cũ (Lịch sử) | `/reports/operations/legacy-transfers` | Chưa | [ ] |
+| ST-057 | CRM · Báo cáo Vận hành · Tổng quan | `/reports/operations` | Có | [ ] |
+| ST-058 | CRM · Báo cáo Vận hành · Bán hàng | `/reports/operations/sales` | Có | [ ] |
+| ST-059 | CRM · Báo cáo Vận hành · Tồn kho | `/reports/operations/inventory` | Có | [ ] |
+| ST-060 | CRM · Báo cáo Vận hành · Hao hụt | `/reports/operations/losses` | Có | [ ] |
+| ST-061 | CRM · Báo cáo Vận hành · Điều chuyển cũ (Lịch sử) | `/reports/operations/legacy-transfers` | Có | [ ] |
 | ST-062 | CRM · Báo cáo · Xuất CSV & Trạng thái Số liệu đã thay đổi | `/reports/export` | Có | [ ] |
 | ST-063 | CRM · Báo cáo · Bộ chọn thời gian 4 chế độ | `/reports/date-filter` | Có | [ ] |
 | ST-064 | CRM · Bàn giao · Hoạt động trong khoảng | `/handoffs/activity` | Có | [ ] |

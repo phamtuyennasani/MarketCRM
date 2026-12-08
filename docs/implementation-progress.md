@@ -1,5 +1,9 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Báo cáo vận hành — source và router, chờ QA native — 08/12/2026
+
+Thêm source 6 frame ST-048/057/058/059/060/061 theo HTML MCP mới: Tổng quan, Bán hàng, Tồn kho, Giá vốn, Hao hụt và Điều chuyển cũ chỉ đọc. Nối router/sidebar Báo cáo, bộ lọc bán/kho độc lập, mốc giá riêng, truy nguyên lô/chứng từ và CSV toàn kết quả. Typecheck/build và46/46kiểm tra đạt. Audit71/91source,20pending,0nghiệm thu toàn frame. QA native và6cặp ảnh còn chờ vì Computer Use dừng do không xác định được URL Chrome. [Checklist/giới hạn](evidence/operations-ui-20261208.md). Không backend/API/DB.
+
 ## Rà lại các màn còn lại trong nhóm Kế hoạch và phiếu nhập — 08/12/2026
 
 MCP hiện có đúng 7 frame Sáng trong nhóm; tải mới cả 7 HTML và đối chiếu SHA256 đều khớp lượt trước. Đã đủ 7 component/router, không có màn mới để cộng thêm hoặc cần dựng lại. Bộ purchase/router 49/49 đạt, typecheck/build đạt. Giữ nghiệm thu toàn frame và ảnh mới mở vì Computer Use dừng do không xác định được URL Chrome; các ảnh trước chỉ là bằng chứng lịch sử. [Checklist và nguồn mới](evidence/purchase-mcp-audit-20261208.md). Không backend/API/DB; giữ WIP ngoài nhóm.

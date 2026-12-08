@@ -17,12 +17,12 @@ export function reportFixture():ReportWorld{const world:ReportWorld={
     trades:[
         {...meta('1'),id:'TRADE-CT',product:'ct',lot:'LOT-CT-01',supplier:'htx',seller:'be-hai',customer:'lan',orders:Array.from({length:8},(_,i)=>`DH-0412-${String(i+1).padStart(2,'0')}`),grams:100000,gross:M(2000000),cancellations:[{at:at('10:00'),grams:10000,money:M(200000)}],returns:[{at:at('11:00'),grams:5000,money:M(100000)}],prices:[{at:at('12:00'),money:M(-50000)}]},
         {...meta('1'),id:'TRADE-CR',product:'cr',lot:'LOT-CR-02',supplier:'duc-trong',seller:'be-hai',customer:'co-ba',orders:[1,2,3,9,10,11].map(i=>`DH-0412-${String(i).padStart(2,'0')}`),grams:90000,gross:M(1800000),cancellations:[],returns:[{at:at('11:00'),grams:10000,money:M(250000)}],prices:[{at:at('12:00'),money:M(-50000)}]},
-        {...meta('2'),id:'TRADE-KT',product:'kt',lot:'LOT-KT-SOLD-02',supplier:'da-lat',seller:'anh-ba',customer:'anh-tu',orders:Array.from({length:7},(_,i)=>`DH-0412-${String(i+12).padStart(2,'0')}`),grams:80000,gross:M(1400000),cancellations:[],returns:[],prices:[]},
+        {...meta('2'),id:'TRADE-KT',costs:[{at:at('05:00'),unit:'120000000',version:1,code:'GV-KT-SOLD-02-v1'}],product:'kt',lot:'LOT-KT-SOLD-02',supplier:'da-lat',seller:'anh-ba',customer:'anh-tu',orders:Array.from({length:7},(_,i)=>`DH-0412-${String(i+12).padStart(2,'0')}`),grams:80000,gross:M(1400000),cancellations:[],returns:[],prices:[]},
     ],
     stock:[
-        {...meta('1'),id:'LOT-CT-01',product:'ct',supplier:'htx',condition:'SELLABLE',opening:100000,openingAt:at('23:00','03'),movements:[{code:'PN-0412-01',at:at('09:00'),kind:'receipt',grams:50000},{code:'8 đơn bán',at:at('11:00'),kind:'sale',grams:-40000},{code:'TH-0412-02',at:at('12:00'),kind:'return',grams:5000},{code:'HH-0412-01',at:at('13:00'),kind:'waste',grams:-3000},{code:'KK-0412-S1',at:at('14:00'),kind:'count',grams:2000}],prices:[{code:'GV-CT-01-v1',at:at('05:00'),unit:'100000000',version:1},{code:'GV-CT-01-v2',at:at('06:15'),unit:'120000000',version:2}],age:2,legacyWaste:2000},
-        {...meta('1'),id:'LOT-CR-02',product:'cr',supplier:'duc-trong',condition:'SELLABLE',opening:120000,openingAt:at('23:00','03'),movements:[{code:'PN-0412-02',at:at('09:00'),kind:'receipt',grams:80000},{code:'6 đơn bán',at:at('11:00'),kind:'sale',grams:-35000},{code:'HH-0412-02',at:at('13:00'),kind:'waste',grams:-5000}],prices:[{code:'GV-CR-02-v1',at:at('05:00'),unit:'120000000',version:1}],age:1,legacyWaste:0},
-        {...meta('2'),id:'LOT-KT-03',product:'kt',supplier:'da-lat',condition:'HOLD',opening:50000,openingAt:at('23:00','03'),movements:[{code:'HH-0412-03',at:at('13:00'),kind:'waste',grams:-2000},{code:'DC-0412-03',at:at('14:00'),kind:'admin',grams:-8000}],prices:[],age:3,legacyWaste:2000},
+        {...meta('1'),id:'LOT-CT-01',product:'ct',supplier:'htx',condition:'SELLABLE',opening:100000,openingAt:at('23:00','03'),movements:[{code:'PN-0412-01',at:at('09:00'),kind:'receipt',grams:50000},{code:'8 đơn bán',at:at('11:00'),kind:'sale',grams:-40000},{code:'TH-0412-02',at:at('12:00'),kind:'return',grams:5000},{code:'HH-0412-01',at:at('13:00'),kind:'waste',grams:-3000},{code:'KK-0412-S1',at:at('14:00'),kind:'count',grams:2000}],prices:[{code:'GV-CT-01-v1',at:at('05:00'),unit:'100000000',version:1},{code:'GV-CT-01-v2',at:at('06:15'),unit:'120000000',version:2}],age:2,legacyWaste:2000,legacyLosses:[{code:'HH-OLD-CT',at:at('12:30'),grams:2000}]},
+        {...meta('1'),id:'LOT-CR-02',product:'cr',supplier:'duc-trong',condition:'SELLABLE',opening:120000,openingAt:at('23:00','03'),movements:[{code:'PN-0412-02',at:at('09:00'),kind:'receipt',grams:80000},{code:'6 đơn bán',at:at('11:00'),kind:'sale',grams:-35000},{code:'HH-0412-02',at:at('13:00'),kind:'waste',grams:-5000}],prices:[{code:'GV-CR-02-v1',at:at('05:00'),unit:'120000000',version:1}],age:1,legacyWaste:0,legacyLosses:[]},
+        {...meta('2'),id:'LOT-KT-03',product:'kt',supplier:'da-lat',condition:'HOLD',opening:50000,openingAt:at('23:00','03'),movements:[{code:'HH-0412-03',at:at('13:00'),kind:'waste',grams:-2000},{code:'DC-0412-03',at:at('14:00'),kind:'admin',grams:-8000}],prices:[],age:3,legacyWaste:2000,legacyLosses:[{code:'HH-OLD-KT',at:at('12:30'),grams:2000}]},
     ],
     receipts:[
         {...meta('1',{at:at('08:15')}),code:'PT-0412-08',collector:'be-hai',seller:'be-hai',customers:['lan','co-ba'],versions:[{at:at('08:15'),version:1,sale:M(1000000),debt:M(1000000),historicalRefund:M(120000),given:M(2320000),change:M(200000),reason:'Phần phải hoàn tách khỏi thu bán và thu nợ.',segments:[{customer:'lan',sale:M(1000000),debt:M(500000),historicalRefund:M(0)},{customer:'co-ba',sale:M(0),debt:M(500000),historicalRefund:M(120000)}]}]},
@@ -54,9 +54,9 @@ export function reportFixture():ReportWorld{const world:ReportWorld={
     ],
     custodyBalances:[{site:'1',at:at('19:00'),unallocated:M(1400000),unused:M(700000),used:M(9000000)},{site:'2',at:at('19:00'),unallocated:M(700000),unused:M(500000),used:M(3800000)}],
     legacy:[
-        {...meta('1'),code:'DC-OLD-009',destination:'2',product:'kt',lot:'LOT-KT-03',planned:80000,sent:80000,received:75000,returned:0,missing:5000,excess:0},
-        {...meta('2'),code:'DC-OLD-008',destination:'1',product:'cr',lot:'LOT-CR-01',planned:60000,sent:60000,received:55000,returned:5000,missing:0,excess:0},
-        {...meta('1'),code:'DC-OLD-007',destination:'3',product:'ct',lot:'LOT-CT-00',planned:40000,sent:40000,received:35000,returned:0,missing:5000,excess:0},
+        {...meta('1'),code:'DC-OLD-009',status:'completed',supplier:'da-lat',destination:'2',product:'kt',lot:'LOT-KT-03',planned:80000,sent:80000,received:75000,returned:0,missing:5000,excess:0},
+        {...meta('2'),code:'DC-OLD-008',status:'completed',supplier:'duc-trong',destination:'1',product:'cr',lot:'LOT-CR-01',planned:60000,sent:60000,received:55000,returned:5000,missing:0,excess:0},
+        {...meta('1'),code:'DC-OLD-007',status:'completed',supplier:'htx',destination:'3',product:'ct',lot:'LOT-CT-00',planned:40000,sent:40000,received:35000,returned:0,missing:5000,excess:0},
     ],
 
 };
@@ -65,5 +65,6 @@ export function reportFixture():ReportWorld{const world:ReportWorld={
     world.frozen=[{site:'1',day:'2026-12-03',cutoff:'2026-12-04T06:00',data:structuredClone({
         trades:[],stock:[],receipts:[],debts:world.debts.filter(row=>row.site==='1'&&row.knownAt!==null&&Date.parse(row.knownAt)<=Date.parse('2026-12-04T06:00:00+07:00')),refunds:[],cash:world.cash.filter(row=>row.code==='PQ-0312-S1'),custody:[],custodyBalances:[],legacy:[],
     })}];
+    world.periodStates=Array.from({length:6},(_,i)=>({site:String(i+1),day:'2026-12-04',events:[{at:at('08:00'),state:i===5?'not-operating' as const:'open' as const},...(i>=2&&i<=4?[{at:at('18:00'),state:'closed' as const}]:[])]}));
     return world;
 }

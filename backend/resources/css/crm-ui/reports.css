@@ -110,8 +110,41 @@
 .crm-ui .rp-home-kpis small { color: #3d4941; font: 600 12px/16px Inter,sans-serif; }
 .crm-ui .rp-home-kpis strong { font: 700 24px/30px Inter,sans-serif; font-variant-numeric: tabular-nums; }
 .crm-ui .rp-home-kpis p { color: #3d4941; }
+.crm-ui .rp-op-filter-group { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 8px; border: 1px solid #bfcbc2; border-radius: 12px; background: #e8f0eb; }
+.crm-ui .rp-op-filter-group > strong { color: #3d4941; font: 600 11px/14px Inter, sans-serif; }
+.crm-ui .rp-op-shared { display: grid; grid-template-columns: minmax(150px,.8fr) minmax(160px,1fr) minmax(140px,1fr) minmax(160px,1.2fr) minmax(230px,.95fr) minmax(230px,.95fr); gap: 8px; align-items: end; }
+.crm-ui .rp-op-shared .rp-field, .crm-ui .rp-op-stock-fields .rp-field { width: auto; min-width: 0; }
+.crm-ui .rp-op-groups { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.crm-ui .rp-op-groups--one { grid-template-columns: minmax(0,1fr); }
+.crm-ui .rp-op-groups > .rp-op-filter-group > strong { color: #0f5132; }
+.crm-ui .rp-op-stock-fields { display: grid; grid-template-columns: minmax(160px,1fr) minmax(230px,1fr); gap: 8px; }
+.crm-ui .rp-op-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; color: #3d4941; font: 500 11px/16px Inter, sans-serif; }
+.crm-ui .rp-op-chips .rp-badge { background: #cbefe6; color: #0b4f47; }
+.crm-ui .rp-op-data { gap: 12px; }
+.crm-ui .rp-operational .rp-table { min-width: 1080px; }
+.crm-ui .rp-operational .rp-table th { background: #fff; color: #3d4941; font-size: 11px; line-height: 14px; }
+.crm-ui .rp-operational .rp-table th:first-child, .crm-ui .rp-operational .rp-table td:first-child { position: sticky; left: 0; z-index: 1; background: #fff; }
+.crm-ui .rp-operational .rp-table th:first-child { z-index: 2; }
+.crm-ui .rp-operations-overview .rp-kpis { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.crm-ui .rp-op-chart { display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid #bfcbc2; border-radius: 12px; background: #e8f0eb; }
+.crm-ui .rp-op-chart h2 { color: #3d4941; font: 600 11px/14px Inter, sans-serif; }
+.crm-ui .rp-op-chart-row { display: grid; grid-template-columns: 80px minmax(0,1fr) minmax(170px,auto); gap: 8px; align-items: center; font: 400 13px/18px Inter, sans-serif; }
+.crm-ui .rp-op-chart-row > strong { text-align: right; font-weight: 500; font-variant-numeric: tabular-nums; }
+.crm-ui .rp-op-chart-track { height: 12px; border-radius: 6px; background: #dce6df; overflow: hidden; }
+.crm-ui .rp-op-chart-track > div { height: 100%; width: 100%; min-width: 0; border-radius: 6px; background: #0f5132; transform-origin: left; transition: transform 240ms ease; }
+.crm-ui .rp-op-chart-row:nth-of-type(2n) .rp-op-chart-track > div { background: #446b54; }
+.crm-ui .rp-op-chart-row .rp-op-chart-track > .is-negative { background: #ba1a1a; }
+.crm-ui .rp-op-detail { display: flex; flex-direction: column; gap: 12px; padding: 12px; border: 1px solid #bfcbc2; border-radius: 12px; background: #f5f8f6; }
+.crm-ui .rp-op-detail h2 { font: 600 15px/20px Inter, sans-serif; }
+.crm-ui .rp-op-detail header p { margin-top: 4px; color: #3d4941; font: 400 13px/18px Inter, sans-serif; }
+.crm-ui .rp-op-detail .rp-table { min-width: 700px; }
+.crm-ui .rp-op-detail .rp-table th:first-child, .crm-ui .rp-op-detail .rp-table td:first-child { position: static; }
+.crm-ui .rp-op-detail .rp-table td { padding-block: 8px; }
+@media (max-width: 1600px) { .crm-ui .rp-op-shared { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media (max-width: 1280px) { .crm-ui .rp-op-shared { grid-template-columns: repeat(2,minmax(0,1fr)); } .crm-ui .rp-op-stock-fields { grid-template-columns: minmax(0,1fr); } }
 .crm-ui #report-record-dialog { width: min(800px,calc(100vw - 48px)); }
 .crm-ui #report-record-dialog .ui-dialog__content { display: flex; flex-direction: column; gap: 16px; }
 @keyframes rp-menu-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 1440px) { .crm-ui .rp-heading, .crm-ui .rp-section-heading { flex-wrap: wrap; } .crm-ui .rp-kpis { grid-template-columns: repeat(4,minmax(0,1fr)); } }
 @media (prefers-reduced-motion: reduce) { .crm-ui .rp-ui :is(button,a), .crm-ui .rp-mode-panel { transition: none; animation: none; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .crm-ui .rp-op-chart-track > div { transition: none; } }

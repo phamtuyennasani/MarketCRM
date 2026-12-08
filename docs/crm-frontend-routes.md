@@ -1,10 +1,12 @@
 # URL và điều hướng CRM frontend
 
+Báo cáo vận hành: ST-057 Tổng quan, ST-058 Bán hàng, ST-059 Tồn kho, ST-048 Giá vốn, ST-060 Hao hụt và ST-061 lịch sử điều chuyển đã có source riêng theo family trong OperationalReport. Cả6giữ sidebar ST-033; tab/URL gửi đúng bộ lọc áp dụng. `detail` mở panel biến động kho, `record` mở chứng từ thuộc snapshot; page/detail không tạo capture mới. ST-062 xuất toàn bộ kết quả của capture. Không có writer điều chuyển. [Checklist6màn](evidence/operations-ui-20261208.md).
+
 Nhóm Báo cáo: ST-033 mở tổng hợp thật, ST-052/053/054/055/056/089 dùng FinancialReport theo family; ST-062 xuất snapshot phiên, ST-063 chọn4mode. Giữ sidebar Báo cáo active, URL lọc/record/page; ALL bỏ ngày ca/from/to. Chứng từ nguồn mở readonly trong cùng snapshot, không trỏ nhầm fixture quản lý. Xuất ST-064 giữ đúng nguồn activity. [Source9màn và QA còn chờ](evidence/financial-ui-20261208.md).
 
 ST-050 hỗ trợ `/purchase-plans/receive/review?code=…&receipt=…` để xem đúng chứng từ đã nhận từ lịch sử/cảnh báo trùng. Query phải khớp phiếu và sạp; chế độ này không xác nhận lại. Không có `receipt` giữ luồng xem lại/xác nhận phiên hiện tại. [Bằng chứng](evidence/purchase-history-20261208.md).
 
-Bàn giao `/handoffs` giữ `site/code/event/asof`; `/handoffs/resolution` giữ mã/sạp, active sidebar Bàn giao ca; `/handoffs/activity` active Báo cáo, giữ `site/mode/cutoff/from/to/firstDay/lastDay/basis/page`. Link gốc/chứng từ giữ đúng mốc lịch sử chỉ đọc. Bàn giao phát sinh trong khoảng chuyển đúng ST-056, các báo cáo/CSV còn chờ. [Checklist3màn](evidence/handoffs-ui-20261208.md).
+Bàn giao `/handoffs` giữ `site/code/event/asof`; `/handoffs/resolution` giữ mã/sạp, active sidebar Bàn giao ca; `/handoffs/activity` active Báo cáo, giữ `site/mode/cutoff/from/to/firstDay/lastDay/basis/page`. Link gốc/chứng từ giữ đúng mốc lịch sử chỉ đọc. Bàn giao phát sinh trong khoảng chuyển đúng ST-056; các báo cáo/CSV hiện đã có source, QA native còn chờ. [Checklist3màn](evidence/handoffs-ui-20261208.md).
 
 Chốt giá `/lot-costs` giữ `code/tab/site/supplier/missing` trong URL; Back/Forward/Reload khôi phục phạm vi, số đếm và lịch sử cùng phiếu/sạp/NCC. Xem tất cả phiếu chỉ bỏ `code`, đổi phạm vi đóng review đang mở. [Checklist nhóm 7 màn](evidence/purchase-routing-20261208.md).
 
@@ -14,7 +16,7 @@ Quyết định KH 07/12/2026: URL trực tiếp ở gốc, **không có tiền 
 
 Dashboard: `/dashboard`; kế hoạch & phiếu nhập: `/purchase-plans`. Tất cả mục sidebar, logo, breadcrumb home, tìm chức năng, tạo mới, thông báo, tài khoản và link chuyển màn từ Dashboard/ST-002 dùng RouterLink hoặc router.push. Link thật hỗ trợ mở tab mới; Back/Forward, active sidebar, breadcrumb và title theo route. Các hành động tại chỗ như xuất CSV/lọc/chuyển chế độ/cuộn đến hàng đợi giữ là thao tác tại trang.
 
-Mỗi route có tên ổn định theo mã ST. ST-001–021, ST-024–025, ST-027, ST-029, ST-032, ST-039–040, ST-043–046, ST-049–051, ST-065, ST-073–078, ST-082–083, ST-085–088 và ST-092 hiện có source frontend đang review; các route khác mở trang chờ riêng. Có source/route không đồng nghĩa đã nghiệm thu. Tạo, Direct, nhận, đóng thiếu, điều chỉnh tồn và các quyết định kiểm quỹ/phiếu nộp chỉ là state phiên minh họa, không gọi backend/API. Đăng nhập/quên/đặt lại mật khẩu không thuộc router review này.
+Mỗi route có tên ổn định theo mã ST. Kiểm kê hiện tại71/91route có source đang review,20route còn chờ; danh sách từng màn và component tại [audit hiện tại](../DANH_SACH_CRM_HIEN_TAI.md). Có source/route không đồng nghĩa đã nghiệm thu. Tạo, Direct, nhận, đóng thiếu, điều chỉnh tồn và các quyết định kiểm quỹ/phiếu nộp chỉ là state phiên minh họa, không gọi backend/API. Đăng nhập/quên/đặt lại mật khẩu không thuộc router review này.
 
 Phiếu thu `/receipts` dùng `site/kind/from/to/q/page/code/context`; sửa tiền `/receipts/corrections/amount`, sửa khách `/receipts/corrections/customer/edit` giữ mã phiếu. Các route xem lại `review/customer/customer-refund` giữ `request/context/code`, trở lại form bằng `draft`; tất cả giữ sidebarST-025. Hai snapshot minh họa `standard/refund` độc lập. Gửi chưa đổi nợ/quỹ, duyệt có xác nhận; link Sổ nợ/Quỹ giữ context nhưng màn đích chưa triển khai. [Checklist/ảnh/giới hạn](evidence/receipts-ui-20261208.md).
 

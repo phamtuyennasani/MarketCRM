@@ -1,15 +1,19 @@
 import { financialReport } from './report-financial';
 import { revenueReport } from './report-revenue';
-import { validateReportFilter, reportQuery, type ReportActor, type ReportFilter, type ReportKind } from './report-time';
+import { validateReportFilter, reportQuery, operationalKinds, salesFilterKinds, type ReportActor, type ReportFilter, type ReportKind } from './report-time';
 import { reportBounds, emptyReport } from './report-common';
 import type { ReportWorld, ReportCapture, ReportResult } from './report-types';
 import { activityReport } from './report-handoff-activity';
+import { operationalReport } from './report-operations';
 
 export function queryReport(world:ReportWorld,kind:ReportKind,filter:ReportFilter,actor:ReportActor,source?:ReportCapture['source']):ReportResult{
     const {scope}=validateReportFilter(filter,kind,actor,world.observedAt);
     if(source==='handoff-activity')return activityReport(filter,actor,scope);
+    if(operationalKinds.includes(kind)){
+        if(salesFilterKinds.includes(kind))reportBounds(filter,world.periods);
+        return operationalReport(world,kind,filter,actor,scope);
+    }
     reportBounds(filter,world.periods);
-    if(!['revenue','collections','debt','cash','refunds','handoffs'].includes(kind))throw new Error('Báo cáo vận hành đang được triển khai riêng.');
     if(filter.basis==='original'){
         const saved=world.frozen.find(item=>scope.length===1&&scope[0]===item.site&&['period','periods'].includes(filter.mode)&&filter.firstDay===item.day&&(filter.mode==='period'||filter.lastDay===item.day));
         if(!saved||filter.cutoff<saved.cutoff){
