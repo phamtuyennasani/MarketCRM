@@ -1,5 +1,8 @@
 # URL và điều hướng CRM frontend
 
+ST-002 `/purchase-plans` giữ `q/site/status/page` trong URL; mở trực tiếp, tải lại và Back/Forward khôi phục phạm vi. Đổi bộ lọc về trang 1, tìm kiếm thay mục lịch sử hiện tại, URL lặp/sai không mở rộng phạm vi. Đổi URL đóng xác nhận xóa cũ. Nhóm phiếu nhập đủ 7 UI/router theo MCP mới; không cộng màn mới. [Checklist và kiểm tra](evidence/purchase-list-context-20261208.md).
+
+
 Tài khoản `/account` và `/account/password` dùng chung form theo2main MCP giống nhau; chỉ kiểm constraint, không đổi credential/session. `/ui-states` có6nhóm báo cáo/15trạng thái và CSV đúng6nhóm. `/ui/header/search` và `/ui/header/notifications` dùng Dashboard hiện tại, mở đúng panel của CrmHeader; menu tạo mới dùng chung HeaderQuickActions. Rời preview đóng panel, route con tài khoản/sidebar Dashboard active đúng cha. [Checklist5frame](evidence/system-views-ui-20261208.md).
 
 Thông báo: ST-034/072 hộp thư và chi tiết `id`; ST-035/071 tùy chọn8push; ST-036 lượt gửi; ST-037 ví dụ kết nối; ST-066 danh sách bản tin, ST-067 soạn, ST-068 review theo `request`, ST-069 chi tiết theo `code`, ST-070 cấu hình/retry. Query lỗi không tự mở hồ sơ khác. Router/sidebar/header đã nối; hộp thư cùng số chưa đọc, review/unknown giữ nguyên request. Chưa có gửi push/backend thật. [Checklist11màn](evidence/notifications-ui-20261208.md).

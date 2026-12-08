@@ -8,7 +8,7 @@ ST-022 đăng nhập không còn trên MCP hiện tại; không thêm lại vào
 
 ST-004/ST-087 hiện có cùng nội dung main trong HTML MCP, dùng chung component; ST-045 là bố cục thao tác riêng. Hai trạng thái Header đã có source trên Dashboard hiện tại với panel tương ứng mở; QA hình ảnh vẫn còn chờ.
 
-Nhóm **Kế hoạch và phiếu nhập** đã có đủ7UI/router (ST-002/003/009/010/011/049/050). [Lượt rà MCP mới nhất](docs/evidence/purchase-mcp-audit-20261208.md): cả7nguồn khớp SHA256, không có màn thiếu;49/49kiểm tra và build đạt. [Ảnh gần nhất từ lượt trước](docs/evidence/purchase-history-20261208.md); QA/ảnh mới và nghiệm thu toàn frame vẫn mở.
+Nhóm **Kế hoạch và phiếu nhập** đã đủ7UI/router (ST-002/003/009/010/011/049/050). [Đối chiếu MCP và hoàn thiện URL danh sách](docs/evidence/purchase-list-context-20261208.md): cả7nguồn không đổi, giữ bộ lọc/trang qua router;51/51kiểm tra và build đạt. [Ảnh lịch sử gần nhất](docs/evidence/purchase-history-20261208.md); QA/ảnh mới và nghiệm thu toàn frame vẫn mở.
 
 Nhóm **Sổ nợ và Quỹ tiền** đã có thêm 4 UI/router (ST-026/030/079/080). [Checklist và ảnh đối chiếu](docs/evidence/debt-funds-ui-20261208.md); nghiệm thu toàn frame vẫn mở.
 

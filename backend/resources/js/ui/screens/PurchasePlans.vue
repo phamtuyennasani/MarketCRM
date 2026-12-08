@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue';
-import { RouterLink } from 'vue-router';
+import { RouterLink, useRoute, useRouter } from 'vue-router';
 import UiSelect from '../components/UiSelect.vue';
 import UiDialog from '../components/UiDialog.vue';
 import { purchaseRecords, deletePurchaseReview } from '../purchase-review';
@@ -9,7 +9,19 @@ import { notify } from '../state';
 import { filterPurchasePlans, purchaseSummary, purchaseTotals, purchaseFreightProgress, canEditPurchaseProducts, purchaseStatusLabel, purchaseStatusKey, type PurchasePlan } from '../purchase-plans';
 
 const pageSize = 5;
-const query = ref(''), siteId = ref('all'), status = ref('all'), page = ref(1), deleteCode = ref('');
+const route = useRoute(), router = useRouter();
+const deleteCode = ref('');
+function queryValue(key: string, fallback: string) {
+    const value = route.query[key];
+    return value === undefined ? fallback : typeof value === 'string' ? value : '';
+}
+function setFilter(key: string, value: string, replace = false) {
+    const next = { ...route.query, page: undefined, [key]: value === (key === 'q' ? '' : 'all') ? undefined : value };
+    void router[replace ? 'replace' : 'push']({ query: next });
+}
+const query = computed({ get: () => queryValue('q', ''), set: value => setFilter('q', value, true) });
+const siteId = computed({ get: () => queryValue('site', 'all'), set: value => setFilter('site', value) });
+const status = computed({ get: () => queryValue('status', 'all'), set: value => setFilter('status', value) });
 const siteOptions = [{ id: 'all', label: 'Tất cả sạp trong quyền' }, ...purchaseSites];
 const statuses = [
     { id: 'all', label: 'Tất cả trạng thái' },
@@ -19,9 +31,18 @@ const statuses = [
     { id: 'direct', label: 'Admin nhập trực tiếp' },
     { id: 'short', label: 'Nhận thiếu' },
 ];
-const filtered = computed(() => filterPurchasePlans(purchaseRecords.value, query.value, siteId.value, status.value));
+const invalidFilters = computed(() =>
+    route.query.q !== undefined && (typeof route.query.q !== 'string' || route.query.q.length > 120)
+    || !siteOptions.some(option => option.id === siteId.value)
+    || !statuses.some(option => option.id === status.value)
+    || route.query.page !== undefined && (typeof route.query.page !== 'string' || !/^[1-9]\d{0,5}$/.test(route.query.page)));
+const filtered = computed(() => invalidFilters.value ? [] : filterPurchasePlans(purchaseRecords.value, query.value, siteId.value, status.value));
 const summary = computed(() => purchaseSummary(filtered.value));
 const pages = computed(() => Math.max(1, Math.ceil(filtered.value.length / pageSize)));
+const page = computed({
+    get: () => invalidFilters.value ? 1 : Math.min(Number(queryValue('page', '1')), pages.value),
+    set: value => { void router.push({ query: { ...route.query, page: value === 1 ? undefined : String(value) } }); },
+});
 const rows = computed(() => filtered.value.slice((page.value - 1) * pageSize, page.value * pageSize).map(row => ({
     ...row, totals: purchaseTotals(row), freight: purchaseFreightProgress(row),
 })));
@@ -36,9 +57,8 @@ function visibleStatus(row: PurchasePlan) {
     if (row.status === 'short') return `Nhận thiếu ${quantity(purchaseTotals(row).missing)} kg`;
     return purchaseStatusLabel(row);
 }
-watch([query, siteId, status], () => { page.value = 1; });
-watch(pages, count => { page.value = Math.min(page.value, count); });
-function resetFilters() { query.value = ''; siteId.value = 'all'; status.value = 'all'; }
+watch(() => route.fullPath, () => { deleteCode.value = ''; });
+function resetFilters() { void router.push({ query: { ...route.query, q: undefined, site: undefined, status: undefined, page: undefined } }); }
 async function deletePlan() {
     try {
         deletePurchaseReview(deleteCode.value); deleteCode.value = '';
@@ -113,7 +133,7 @@ async function deletePlan() {
                                 <button v-if="canEditPurchaseProducts(row)" type="button" class="st-purchase-list__delete" :aria-label="`Xóa phiếu ${row.code}`" title="Xóa phiếu chưa nhận hàng" @click="deleteCode = row.code"><span class="material-symbols-outlined" aria-hidden="true">delete</span></button>
                             </div></td>
                         </tr>
-                        <tr v-if="!rows.length"><td colspan="7" class="st-purchase-list__empty"><p role="status">Không tìm thấy phiếu phù hợp với bộ lọc.</p><button type="button" class="st-purchase-list__row-button" @click="resetFilters">Xóa bộ lọc</button></td></tr>
+                        <tr v-if="!rows.length"><td colspan="7" class="st-purchase-list__empty"><p role="status">{{ invalidFilters ? 'Bộ lọc trong URL không hợp lệ. Vui lòng chọn lại bộ lọc.' : 'Không tìm thấy phiếu phù hợp với bộ lọc.' }}</p><button type="button" class="st-purchase-list__row-button" @click="resetFilters">Xóa bộ lọc</button></td></tr>
                     </tbody>
                 </table>
             </div>

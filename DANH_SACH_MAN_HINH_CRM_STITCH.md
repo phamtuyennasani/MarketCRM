@@ -1,5 +1,9 @@
 # Danh sách và checklist màn hình CRM theo Stitch
 
+- [x] **UI-PURCHASE-CONTEXT41 — 08/12/2026:** Rà mới MCP đủ 7 frame Sáng của nhóm Kế hoạch và phiếu nhập; nguồn không đổi, đã đủ UI/router. Hoàn thiện ST-002 giữ q/site/status/page trong URL, Back/Forward/reload, URL lỗi và đóng xác nhận xóa khi đổi phạm vi. Typecheck/build và 51/51 kiểm tra đạt. Không tăng số màn: 87/91 source, 4 pending, 0 nghiệm thu toàn frame. [Checklist/giới hạn](docs/evidence/purchase-list-context-20261208.md). Không backend/API/DB.
+- [ ] **UI-PURCHASE-QA41:** Chờ QA native và ảnh mới; không dùng các ảnh lịch sử để tick nghiệm thu lượt này.
+
+
 - [x] **UI-SYSTEM-SOURCE40 — source/router UI-only:** Thêm source5frame ST-023/047/038/090/091 theo MCP: form tài khoản chung,6nhóm tổng hợp/15trạng thái UI, Dashboard với search hoặc thông báo mở và mẫu Tạo mới/Giao diện. Header/menu tái sử dụng, không dựng Dashboard mock khác. Password chỉ kiểm constraint rồi xóa input; CSV6nhóm giữ phạm vi và guard snapshot. Typecheck/build,53kiểm tra và7kiểm tra sau guard CSV đạt. Audit87/91source,4pending,0nghiệm thu toàn frame. QA native/5cặp ảnh còn chờ. [Checklist/giới hạn](docs/evidence/system-views-ui-20261208.md). Không backend/API/DB hoặc đổi mật khẩu thật.
 - [ ] **UI-SYSTEM-QA40:** Chờ5cặp ảnh và QA native, chưa chốt100% toàn frame.
 
