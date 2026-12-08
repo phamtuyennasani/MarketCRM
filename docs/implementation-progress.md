@@ -1,5 +1,9 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Thông báo CRM — source và router — 08/12/2026
+
+Thêm source11frame ST-034/035/036/037/066–072 theo HTML MCP mới: hộp thư/chi tiết,8tùy chọn push, lượt gửi, kết nối, danh sách/soạn/xem lại/chi tiết thông báo tổng và cấu hình. Nối router/sidebar/header cùng số chưa đọc; đọc không duyệt chứng từ, chưa rõ kết quả giữ cùng request, retry chỉ lỗi cấu hình còn hạn. Typecheck/build,22kiểm tra và11notifications sau guard đạt. Audit82/91source,9pending,0nghiệm thu toàn frame. QA native/11cặp ảnh còn chờ. [Checklist/giới hạn](evidence/notifications-ui-20261208.md). Không backend/API/DB hoặc gửi thông báo thật.
+
 ## Báo cáo vận hành — source và router, chờ QA native — 08/12/2026
 
 Thêm source 6 frame ST-048/057/058/059/060/061 theo HTML MCP mới: Tổng quan, Bán hàng, Tồn kho, Giá vốn, Hao hụt và Điều chuyển cũ chỉ đọc. Nối router/sidebar Báo cáo, bộ lọc bán/kho độc lập, mốc giá riêng, truy nguyên lô/chứng từ và CSV toàn kết quả. Typecheck/build và46/46kiểm tra đạt. Audit71/91source,20pending,0nghiệm thu toàn frame. QA native và6cặp ảnh còn chờ vì Computer Use dừng do không xác định được URL Chrome. [Checklist/giới hạn](evidence/operations-ui-20261208.md). Không backend/API/DB.

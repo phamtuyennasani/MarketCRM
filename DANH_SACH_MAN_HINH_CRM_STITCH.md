@@ -1,5 +1,8 @@
 # Danh sách và checklist màn hình CRM theo Stitch
 
+- [x] **UI-NOTIFICATIONS-SOURCE39 — source/router UI-only:** Thêm source11frame ST-034/035/036/037/066–072 theo HTML MCP mới: hộp thư/chi tiết,8tùy chọn push, lượt gửi, kết nối, danh sách/soạn/xem lại/chi tiết thông báo tổng và cấu hình. Nối router/sidebar/header cùng số chưa đọc; đọc không duyệt chứng từ, chưa rõ kết quả giữ cùng request, retry chỉ lỗi cấu hình còn hạn. Typecheck/build,22kiểm tra và11notifications sau guard đạt. Audit82/91source,9pending,0nghiệm thu toàn frame. QA native/11cặp ảnh còn chờ. [Checklist/giới hạn](docs/evidence/notifications-ui-20261208.md). Không backend/API/DB hoặc gửi thông báo thật.
+- [ ] **UI-NOTIFICATIONS-QA39:** QA native và11cặp ảnh còn chờ.
+
 - [x] **UI-OPERATIONS-SOURCE38 — source/router UI-only:** Thêm source 6 frame ST-048/057/058/059/060/061 theo HTML MCP mới: Tổng quan, Bán hàng, Tồn kho, Giá vốn, Hao hụt và Điều chuyển cũ chỉ đọc. Nối router/sidebar Báo cáo, bộ lọc bán/kho độc lập, mốc giá riêng, truy nguyên lô/chứng từ và CSV toàn kết quả. Typecheck/build và46/46kiểm tra đạt. Audit71/91source,20pending,0nghiệm thu toàn frame. QA native và6cặp ảnh còn chờ vì Computer Use dừng do không xác định được URL Chrome. [Checklist/giới hạn](docs/evidence/operations-ui-20261208.md). Không backend/API/DB.
 - [ ] **UI-OPERATIONS-QA38:** Chờ QA native và6cặp ảnh, chưa chốt100% toàn frame.
 
@@ -8,7 +11,7 @@
 
 - [x] **UI-PURCHASE-HISTORY35 — vòng UI-only Sáng:** Rà mới MCP đủ7frame Sáng của nhóm, HTML khớp và7UI/router đã có. Hoàn thiện lịch sử thực nhận ST-050 theo code/receipt, nối từ chi tiết và cảnh báo trùng; chỉ xem, giữ lượng/giá/phần chờ tại từng lần nhận. Căn chỉnh bảng ST-049 theo Stitch và lượng nguyên trong chi tiết. Typecheck/build,49kiểm tra và16kiểm tra sau chỉnh cuối đạt; Chrome3cặp nguồn/CRM,10ảnh gồm desktop hẹp/focus/URL sai. [Checklist và giới hạn](docs/evidence/purchase-history-20261208.md). Không cộng frame mới hoặc chứng nhận100%; không backend/API/DB.
 
-**Vòng UI-only hiện tại:** xem [danh sách kiểm kê mới](DANH_SACH_CRM_HIEN_TAI.md) ngày08/12/2026:91frame Sáng trong phạm vi,71route có source,20chờ triển khai, chưa chốt toàn frame. Các tick bên dưới là bằng chứng revision cũ, không phải nghiệm thu vòng viết lại.
+**Vòng UI-only hiện tại:** xem [danh sách kiểm kê mới](DANH_SACH_CRM_HIEN_TAI.md) ngày08/12/2026:91frame Sáng trong phạm vi,82route có source,9chờ triển khai, chưa chốt toàn frame. Các tick bên dưới là bằng chứng revision cũ, không phải nghiệm thu vòng viết lại.
 
 Cập nhật ngày **07/12/2026**.
 

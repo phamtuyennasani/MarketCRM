@@ -34,6 +34,9 @@ const paths: Record<number, string> = {
 export function screenPath(id: string) { return paths[Number(id.slice(3))] ?? '/not-found'; }
 export function screenNavigationId(id: string) {
     const number = Number(id.slice(3));
+    if ([67,68,69].includes(number)) return 'ST-066';
+    if (number === 71) return 'ST-035';
+    if ([37,72].includes(number)) return 'ST-034';
     if (number === 48 || number >= 52 && number <= 63 || number === 89 || number === 64) return 'ST-033';
     if ([9, 10, 49, 50].includes(number)) return 'ST-002';
     if ([20, 92].includes(number)) return 'ST-005';

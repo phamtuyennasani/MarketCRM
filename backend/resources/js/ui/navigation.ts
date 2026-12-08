@@ -2,7 +2,7 @@ export type NavigationItem = { id: string; label: string; icon: string; badge?: 
 export type NavigationGroup = { label: string; items: NavigationItem[]; initiallyExpanded?: boolean };
 export type CrmUser = { name: string; role: string; initials: string; caption: string };
 export type Breadcrumb = { label: string; screenId?: string };
-export type CrmNotification = { id: string; title: string; description: string; time: string; group: string; icon: string; tone: 'warning' | 'info' | 'success'; screenId: string; unread: boolean };
+export type CrmNotification = { id: string; title: string; description: string; time: string; group: string; icon: string; tone: 'warning' | 'info' | 'success'; screenId: string; query?: Record<string,string>; unread: boolean };
 
 export const navigation: NavigationGroup[] = [
     { label: 'Tổng quan', initiallyExpanded: true, items: [
@@ -36,6 +36,9 @@ export const navigation: NavigationGroup[] = [
     { label: 'Thông báo & Hệ thống', items: [
         { id: 'ST-034', label: 'Hộp thư thông báo', icon: 'notifications' },
         { id: 'ST-035', label: 'Tùy chọn Push', icon: 'notifications_active' },
+        { id: 'ST-066', label: 'Thông báo tổng', icon: 'campaign' },
+        { id: 'ST-036', label: 'Lượt gửi thông báo', icon: 'mark_email_read' },
+        { id: 'ST-070', label: 'Cấu hình thông báo', icon: 'settings_applications' },
     ] },
     { label: 'Quản trị', items: [
         { id: 'ST-015', label: 'Sạp', icon: 'store' },

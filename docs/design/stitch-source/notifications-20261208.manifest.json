@@ -1,0 +1,122 @@
+{
+  "observedDate": "2026-12-08",
+  "projectId": "12100456644064816762",
+  "tools": [
+    "mcp__stitch__list_screens",
+    "mcp__stitch__get_screen",
+    "mcp__stitch__download_file"
+  ],
+  "normalization": "Raw UTF-8 HTML; no added final newline.",
+  "screens": [
+    {
+      "id": "ST-034",
+      "name": "projects/12100456644064816762/screens/node_14058771871437854852",
+      "title": "CRM Admin · NTF01 Hộp thư thông báo",
+      "chars": 38650,
+      "sha256": "31b8a223e1b72b025949a5657ca57f3618fec79013b06b4082b9adf8e3fa4ed7",
+      "storedSource": "docs/design/stitch-source/ST-034-notifications-20261208.html",
+      "renderCache": "backend/public/stitch-reference/ST-034.html",
+      "screenshotAvailable": false
+    },
+    {
+      "id": "ST-035",
+      "name": "projects/12100456644064816762/screens/node_14398692331186034717",
+      "title": "CRM Admin · NTF02 Tùy chọn thông báo đẩy",
+      "chars": 36541,
+      "sha256": "9f878a4a1ddbfe6620241184c632326a9b27febf7bbf2076059cc6a71d1813ab",
+      "storedSource": "docs/design/stitch-source/ST-035-notifications-20261208.html",
+      "renderCache": "backend/public/stitch-reference/ST-035.html",
+      "screenshotAvailable": false
+    },
+    {
+      "id": "ST-036",
+      "name": "projects/12100456644064816762/screens/node_14357098399106596607",
+      "title": "CRM Admin · NTF03 Thông báo tổng Admin",
+      "chars": 40830,
+      "sha256": "bd8393b05b8c36fc65943bbe461106146b204dc0a3b52349628360c284bcf01f",
+      "storedSource": "docs/design/stitch-source/ST-036-notifications-20261208.html",
+      "renderCache": "backend/public/stitch-reference/ST-036.html",
+      "screenshotAvailable": false
+    },
+    {
+      "id": "ST-037",
+      "name": "projects/12100456644064816762/screens/node_2558289485960427285",
+      "title": "CRM Admin · NTF04 Trạng thái thông báo",
+      "chars": 35193,
+      "sha256": "0db90ce134c31dc069f5dca2212a744f6bd427840af383f18512f8664da7aafa",
+      "storedSource": "docs/design/stitch-source/ST-037-notifications-20261208.html",
+      "renderCache": "backend/public/stitch-reference/ST-037.html",
+      "screenshotAvailable": false
+    },
+    {
+      "id": "ST-066",
+      "name": "projects/12100456644064816762/screens/node_7293016689528164286",
+      "title": "QA01 · Thông báo tổng — Danh sách",
+      "chars": 37889,
+      "sha256": "3af389c83ab5cb0e903343449f4a1173d4cc43eae12b2e9f4729d480eede0fb2",
+      "storedSource": "docs/design/stitch-source/ST-066-notifications-20261208.html",
+      "renderCache": "backend/public/stitch-reference/ST-066.html",
+      "screenshotAvailable": false
+    },
+    {
+      "id": "ST-067",
+      "name": "projects/12100456644064816762/screens/node_15431050628453163370",
+      "title": "QA02 · Thông báo tổng — Soạn",
+      "chars": 38995,
+      "sha256": "f2731bf115241153ee9c2fb8d1d09051eb2d9dd786d1d21c312fc8bdb0db3ddc",
+      "storedSource": "docs/design/stitch-source/ST-067-notifications-20261208.html",
+      "renderCache": "backend/public/stitch-reference/ST-067.html",
+      "screenshotAvailable": false
+    },
+    {
+      "id": "ST-068",
+      "name": "projects/12100456644064816762/screens/node_12610564391662432560",
+      "title": "QA03 · Thông báo tổng — Xem lại và gửi",
+      "chars": 36195,
+      "sha256": "11d9bacdfcae01c6467f83aada12dcf3b714ebd95c073a0b6bb70f811947ba12",
+      "storedSource": "docs/design/stitch-source/ST-068-notifications-20261208.html",
+      "renderCache": "backend/public/stitch-reference/ST-068.html",
+      "screenshotAvailable": false
+    },
+    {
+      "id": "ST-069",
+      "name": "projects/12100456644064816762/screens/node_9115870925308401290",
+      "title": "QA04 · Thông báo tổng — Chi tiết đã gửi",
+      "chars": 36288,
+      "sha256": "873b85a8462d9926cd4c674aa3298704150f071a787bf4984cd1f9bf1f6d0bbf",
+      "storedSource": "docs/design/stitch-source/ST-069-notifications-20261208.html",
+      "renderCache": "backend/public/stitch-reference/ST-069.html",
+      "screenshotAvailable": false
+    },
+    {
+      "id": "ST-070",
+      "name": "projects/12100456644064816762/screens/node_10139418076089382166",
+      "title": "QA05 · Trạng thái thông báo — Admin",
+      "chars": 38069,
+      "sha256": "e2c228689ea12ca581ee7ce6116de9dab26b786d2ed252837f84af5fb954d25e",
+      "storedSource": "docs/design/stitch-source/ST-070-notifications-20261208.html",
+      "renderCache": "backend/public/stitch-reference/ST-070.html",
+      "screenshotAvailable": false
+    },
+    {
+      "id": "ST-071",
+      "name": "projects/12100456644064816762/screens/node_1308618473174326631",
+      "title": "QA06 · Tùy chọn push (8 công tắc)",
+      "chars": 36541,
+      "sha256": "9f878a4a1ddbfe6620241184c632326a9b27febf7bbf2076059cc6a71d1813ab",
+      "storedSource": "docs/design/stitch-source/ST-071-notifications-20261208.html",
+      "renderCache": "backend/public/stitch-reference/ST-071.html",
+      "screenshotAvailable": false
+    },
+    {
+      "id": "ST-072",
+      "name": "projects/12100456644064816762/screens/node_12637819864074657247",
+      "title": "QA07 · Hộp thư — Chi tiết thông báo mở",
+      "chars": 37092,
+      "sha256": "e5ac613ef121b1fb287bd84601f4084975540d664d1089ad16fac539fd9cd43a",
+      "storedSource": "docs/design/stitch-source/ST-072-notifications-20261208.html",
+      "renderCache": "backend/public/stitch-reference/ST-072.html",
+      "screenshotAvailable": false
+    }
+  ]
+}

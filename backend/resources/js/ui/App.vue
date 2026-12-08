@@ -5,7 +5,8 @@ import CrmShell from './components/CrmShell.vue';
 import UiToastRegion from './components/UiToastRegion.vue';
 import { dismissToast } from './state';
 import { screens } from './screens';
-import { navigation, demoUser, demoNotifications, quickActions } from './navigation';
+import { headerNotices } from './notification-review';
+import { navigation, demoUser, quickActions } from './navigation';
 
 const route = useRoute();
 const activeId = computed(() => String(route.meta.navigationId ?? ''));
@@ -34,7 +35,7 @@ function skipToMain() { document.getElementById('crm-main')?.focus(); }
 <template>
     <div class="crm-ui">
         <a href="#crm-main" class="ui-skip" @click.prevent="skipToMain">Đến nội dung chính</a>
-        <CrmShell :active-id="activeId" :user="demoUser" :groups="navigation" :breadcrumbs="breadcrumbs" :functions="functions" :notifications="demoNotifications" :quick-actions="quickActions"><RouterView /></CrmShell>
+        <CrmShell :active-id="activeId" :user="demoUser" :groups="navigation" :breadcrumbs="breadcrumbs" :functions="functions" :notifications="headerNotices" :quick-actions="quickActions"><RouterView /></CrmShell>
         <UiToastRegion />
     </div>
 </template>

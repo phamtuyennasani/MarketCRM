@@ -7,8 +7,8 @@
     "crmLight": 91,
     "crmDark": 89,
     "routes": 91,
-    "sourcePresent": 71,
-    "pendingImplementation": 20,
+    "sourcePresent": 82,
+    "pendingImplementation": 9,
     "visuallyAccepted": 0
   },
   "records": [
@@ -338,8 +338,8 @@
       "path": "/notifications",
       "stitch": "projects/12100456644064816762/screens/node_14058771871437854852",
       "stitchTitle": "CRM Admin · NTF01 Hộp thư thông báo",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "NotificationInbox",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -348,18 +348,18 @@
       "path": "/notifications/preferences",
       "stitch": "projects/12100456644064816762/screens/node_14398692331186034717",
       "stitchTitle": "CRM Admin · NTF02 Tùy chọn thông báo đẩy",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "NotificationPreferences",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
       "id": "ST-036",
-      "label": "NTF03 Thông báo tổng Admin",
+      "label": "Trạng thái gửi thông báo hệ thống",
       "path": "/broadcasts",
       "stitch": "projects/12100456644064816762/screens/node_14357098399106596607",
       "stitchTitle": "CRM Admin · NTF03 Thông báo tổng Admin",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "NotificationDelivery",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -368,8 +368,8 @@
       "path": "/notifications/status",
       "stitch": "projects/12100456644064816762/screens/node_2558289485960427285",
       "stitchTitle": "CRM Admin · NTF04 Trạng thái thông báo",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "NotificationConnection",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -654,12 +654,12 @@
     },
     {
       "id": "ST-066",
-      "label": "QA01 · Thông báo tổng — Danh sách",
+      "label": "Thông báo tổng",
       "path": "/broadcasts/list-preview",
       "stitch": "projects/12100456644064816762/screens/node_7293016689528164286",
       "stitchTitle": "QA01 · Thông báo tổng — Danh sách",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "BroadcastList",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -668,8 +668,8 @@
       "path": "/broadcasts/create",
       "stitch": "projects/12100456644064816762/screens/node_15431050628453163370",
       "stitchTitle": "QA02 · Thông báo tổng — Soạn",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "BroadcastCompose",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -678,8 +678,8 @@
       "path": "/broadcasts/review",
       "stitch": "projects/12100456644064816762/screens/node_12610564391662432560",
       "stitchTitle": "QA03 · Thông báo tổng — Xem lại và gửi",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "BroadcastReview",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -688,8 +688,8 @@
       "path": "/broadcasts/details",
       "stitch": "projects/12100456644064816762/screens/node_9115870925308401290",
       "stitchTitle": "QA04 · Thông báo tổng — Chi tiết đã gửi",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "BroadcastDetails",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -698,8 +698,8 @@
       "path": "/notifications/status/admin",
       "stitch": "projects/12100456644064816762/screens/node_10139418076089382166",
       "stitchTitle": "QA05 · Trạng thái thông báo — Admin",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "NotificationStatus",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -708,8 +708,8 @@
       "path": "/notifications/preferences/preview",
       "stitch": "projects/12100456644064816762/screens/node_1308618473174326631",
       "stitchTitle": "QA06 · Tùy chọn push (8 công tắc)",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "NotificationPreferences",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -718,8 +718,8 @@
       "path": "/notifications/details",
       "stitch": "projects/12100456644064816762/screens/node_12637819864074657247",
       "stitchTitle": "QA07 · Hộp thư — Chi tiết thông báo mở",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "NotificationInbox",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {

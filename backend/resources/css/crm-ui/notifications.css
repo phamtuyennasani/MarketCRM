@@ -1,0 +1,111 @@
+/* Stitch NTF / QA01–QA07: light desktop, Inter, shared controls. */
+.crm-ui .nt-ui { color: #161d18; font: 400 14px/20px Inter,sans-serif; }
+.crm-ui .nt-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.crm-ui .nt-heading > div:first-child { flex: 1; min-width: 0; }
+.crm-ui .nt-heading h1 { font: 700 24px/30px Inter,sans-serif; letter-spacing: -.2px; }
+.crm-ui .nt-heading p { margin-top: 4px; color: #3d4941; }
+.crm-ui .nt-card { min-width: 0; display: flex; flex-direction: column; gap: 16px; padding: 24px; background: #fff; border: 1px solid #bfcbc2; border-radius: 16px; }
+.crm-ui .nt-card h2 { font: 600 20px/26px Inter,sans-serif; }
+.crm-ui .nt-card h3 { font: 600 18px/24px Inter,sans-serif; }
+.crm-ui .nt-card > header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.crm-ui .nt-card footer { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 12px; padding-top: 16px; border-top: 1px solid #bfcbc2; }
+.crm-ui .nt-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+.crm-ui .nt-button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 8px 16px; border-radius: 12px; border: 1px solid #bfcbc2; background: #fff; color: #0f5132; font: 600 13px/18px Inter,sans-serif; white-space: nowrap; transition: background-color 150ms ease,transform 150ms ease; }
+.crm-ui .nt-button .material-symbols-outlined { font-size: 18px; }
+.crm-ui .nt-button:hover:not(:disabled) { background: #e8f0eb; }
+.crm-ui .nt-primary { background: #0f5132; color: #fff; border-color: #0f5132; }
+.crm-ui .nt-primary:hover:not(:disabled) { background: #1a6844; }
+.crm-ui .nt-button:active:not(:disabled) { transform: translateY(1px); }
+.crm-ui .nt-button:disabled { opacity: .5; cursor: not-allowed; }
+.crm-ui .nt-ui :is(button,a,input,textarea):focus-visible { outline: 2px solid #0f5132; outline-offset: 3px; }
+.crm-ui .nt-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid #bfcbc2; }
+.crm-ui .nt-tabs .nt-button { border-color: transparent; background: transparent; color: #3d4941; }
+.crm-ui .nt-tabs .is-active { background: #cbefe6; color: #0b4f47; }
+.crm-ui .nt-badge { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 999px; font: 600 11px/16px Inter,sans-serif; color: #3d4941; background: #e1e9e3; white-space: nowrap; }
+.crm-ui .nt-unread { background: #ba1a1a; color: #fff; }
+.crm-ui .nt-alert { padding: 16px; border: 1px solid #bfcbc2; border-radius: 12px; background: #fff8df; color: #6d5100; }
+.crm-ui .nt-success { color: #007c39; background: #effcf3; }
+.crm-ui .nt-error { color: #93000a; background: #ffeded; }
+.crm-ui .nt-green { color: #007c39; }
+.crm-ui .nt-red { color: #ba1a1a; }
+.crm-ui .nt-muted,.crm-ui .nt-field small { color: #3d4941; }
+.crm-ui .nt-demo { color: #536158; font: 400 12px/18px Inter,sans-serif; }
+.crm-ui .nt-link { color: #0f5132; font-weight: 600; }
+.crm-ui .nt-link:hover { color: #007c39; text-decoration: none; }
+.crm-ui .nt-preserve { white-space: pre-wrap; overflow-wrap: anywhere; }
+.crm-ui .nt-notice { display: flex; align-items: flex-start; gap: 16px; padding: 24px; border-bottom: 1px solid #bfcbc2; }
+.crm-ui .nt-notice:last-child { border-bottom: 0; }
+.crm-ui .nt-notice.is-unread { background: #fffae9; }
+.crm-ui .nt-notice > div { flex: 1; min-width: 0; }
+.crm-ui .nt-notice-icon { color: #8d6500; margin-top: 4px; }
+.crm-ui .nt-notice-title { display: flex; align-items: center; gap: 8px; }
+.crm-ui .nt-notice h2 { font: 600 15px/20px Inter,sans-serif; }
+.crm-ui .nt-notice p { color: #3d4941; margin: 4px 0; }
+.crm-ui .nt-notice time { color: #3d4941; font: 400 12px/18px Inter,sans-serif; font-variant-numeric: tabular-nums; }
+.crm-ui .nt-inbox-list { padding: 0; gap: 0; overflow: hidden; }
+.crm-ui .nt-inbox-grid { display: grid; grid-template-columns: minmax(0,5fr) minmax(0,7fr); gap: 24px; align-items: start; }
+.crm-ui .nt-inbox-selector { padding: 16px; gap: 8px; }
+.crm-ui .nt-inbox-item { display: flex; flex-direction: column; gap: 4px; padding: 16px; border: 1px solid #bfcbc2; border-radius: 12px; background: #f1f6f2; }
+.crm-ui .nt-inbox-item > div { display: flex; align-items: start; justify-content: space-between; gap: 8px; }
+.crm-ui .nt-inbox-item.is-selected { border-color: #0f5132; background: #e6f4ee; }
+.crm-ui .nt-inbox-item small,.crm-ui .nt-notice-detail small { color: #3d4941; }
+.crm-ui .nt-notice-detail header { padding-bottom: 16px; border-bottom: 1px solid #bfcbc2; }
+.crm-ui .nt-load { align-self: center; }
+.crm-ui .nt-empty { padding: 32px; text-align: center; color: #536158; }
+.crm-ui .nt-two,.crm-ui .nt-preference-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.crm-ui .nt-preference-grid label { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px; border: 1px solid #bfcbc2; background: #e8f0eb; border-radius: 12px; cursor: pointer; font-weight: 600; }
+.crm-ui .nt-ui input[type=checkbox],.crm-ui .nt-ui input[type=radio] { appearance: none; display: inline-grid; place-content: center; width: 20px; height: 20px; flex-shrink: 0; border: 1px solid #6f7971; border-radius: 4px; background: #fff; }
+.crm-ui .nt-ui input[type=checkbox]:checked { background: #0f5132; border-color: #0f5132; }
+.crm-ui .nt-ui input[type=checkbox]:checked::after { content: ''; width: 5px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-1px); }
+.crm-ui .nt-ui input[type=radio] { border-radius: 50%; }
+.crm-ui .nt-ui input[type=radio]:checked::after { content: ''; width: 10px; height: 10px; border-radius: 50%; background: #0f5132; }
+.crm-ui .nt-ui input:disabled { opacity: .5; cursor: not-allowed; }
+.crm-ui .nt-filters { flex-direction: row; flex-wrap: wrap; align-items: center; padding: 16px; position: relative; z-index: 4; }
+.crm-ui .nt-filters .ui-select { flex: 0 1 240px; min-width: 200px; }
+.crm-ui .nt-input { width: 100%; min-height: 40px; padding: 10px 12px; border: 1px solid #bfcbc2; border-radius: 12px; background: #e8f0eb; color: #161d18; font: 400 14px/20px Inter,sans-serif; }
+.crm-ui .nt-input[aria-invalid=true] { border-color: #ba1a1a; }
+.crm-ui .nt-search { flex: 1; min-width: 240px; }
+.crm-ui .nt-field { display: flex; flex-direction: column; gap: 8px; }
+.crm-ui .nt-field > label { font-weight: 600; }
+.crm-ui .nt-compose fieldset { min-width: 0; display: flex; flex-direction: column; gap: 24px; border: 0; padding: 0; }
+.crm-ui .nt-compose fieldset:disabled { opacity: .6; pointer-events: none; }
+.crm-ui .nt-compose footer { justify-content: space-between; }
+.crm-ui .nt-radio-group { display: flex; flex-wrap: wrap; gap: 24px; }
+.crm-ui .nt-radio-group label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.crm-ui .nt-audience { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.crm-ui .nt-audience .ui-select { width: 260px; }
+.crm-ui .nt-chip { display: inline-flex; gap: 8px; padding: 6px 10px; border-radius: 999px; border: 1px solid #bfcbc2; background: #cbefe6; color: #0b4f47; }
+.crm-ui .nt-hours > div { display: flex; align-items: center; gap: 8px; }
+.crm-ui .nt-hours input { max-width: 160px; font-variant-numeric: tabular-nums; }
+.crm-ui .nt-seven-five { display: grid; grid-template-columns: minmax(0,7fr) minmax(0,5fr); gap: 24px; align-items: start; }
+.crm-ui .nt-review footer { justify-content: space-between; }
+.crm-ui .nt-content { padding: 16px; border: 1px solid #bfcbc2; border-radius: 12px; background: #e8f0eb; }
+.crm-ui .nt-uncertain { background: #fffae9; }
+.crm-ui .nt-kpis { display: grid; gap: 24px; }
+.crm-ui .nt-kpis-three { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.crm-ui .nt-kpis-four { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.crm-ui .nt-kpis .nt-card { gap: 4px; }
+.crm-ui .nt-kpis strong { font: 700 24px/32px Inter,sans-serif; font-variant-numeric: tabular-nums; }
+.crm-ui .nt-stat { display: flex; justify-content: space-between; gap: 12px; padding: 12px; border-radius: 12px; border: 1px solid #bfcbc2; }
+.crm-ui .nt-stat strong { font-size: 20px; font-variant-numeric: tabular-nums; }
+.crm-ui .nt-table-card { padding: 0; gap: 0; overflow: hidden; }
+.crm-ui .nt-table-scroll { overflow-x: auto; }
+.crm-ui .nt-table { width: 100%; min-width: 1000px; border-collapse: collapse; text-align: left; }
+.crm-ui .nt-table th { padding: 12px 16px; background: #e5f6f0; color: #0f5132; font: 600 13px/18px Inter,sans-serif; }
+.crm-ui .nt-table td { padding: 16px; border-top: 1px solid #bfcbc2; }
+.crm-ui .nt-table td:nth-child(2) { min-width: 260px; }
+.crm-ui .nt-number { text-align: right; font-variant-numeric: tabular-nums; }
+.crm-ui .nt-table-card .nt-pagination { justify-content: space-between; align-items: center; padding: 16px; background: #f1f6f2; }
+.crm-ui .nt-config-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+.crm-ui .nt-config-grid > div { padding: 12px; border: 1px solid #bfcbc2; border-radius: 12px; background: #e8f0eb; }
+.crm-ui .nt-config-grid dt { color: #3d4941; font-size: 12px; }
+.crm-ui .nt-config-grid dd { margin-top: 4px; font: 600 20px/26px Inter,sans-serif; }
+.crm-ui .nt-retry-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.crm-ui .nt-retry-row p { flex: 1; }
+.crm-ui .nt-connection { align-items: center; text-align: center; padding: 40px 24px; }
+.crm-ui .nt-connection > .material-symbols-outlined { font-size: 48px; color: #6f7971; }
+.crm-ui .nt-offline { background: #fff8df; }
+.crm-ui .nt-secondary-nav { justify-content: flex-start; gap: 24px; }
+@media (max-width: 1440px) { .crm-ui .nt-heading { align-items: flex-start; flex-wrap: wrap; } .crm-ui .nt-kpis-four { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (prefers-reduced-motion: reduce) { .crm-ui .nt-ui :is(a,button) { transition: none; } }
+@media (forced-colors: active) { .crm-ui .nt-ui input:is([type=checkbox],[type=radio]) { appearance: auto; } }

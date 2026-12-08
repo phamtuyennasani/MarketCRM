@@ -29,6 +29,7 @@ import '../../css/crm-ui/receipts.css';
 import '../../css/crm-ui/debt-funds.css';
 import '../../css/crm-ui/handoffs.css';
 import '../../css/crm-ui/reports.css';
+import '../../css/crm-ui/notifications.css';
 import '../../css/crm-ui/date-range.css';
 import App from './App.vue';
 import { createCrmRouter } from './router';

@@ -2,7 +2,7 @@
 
 Đối chiếu trực tiếp danh sách Stitch MCP ngày08/12/2026 với component thực tế của từng route Vue. “Có source” chỉ xác nhận component đã dựng; checkbox nghiệm thu vẫn để trống khi chưa đủ QA/ảnh đối chiếu.
 
-Toàn project **244 screen**; **91 CRM Sáng**, **89 CRM Tối**. Vòng UI-only có **71/91 route có source**, **20 chờ triển khai**, **0 nghiệm thu toàn frame**.
+Toàn project **244 screen**; **91 CRM Sáng**, **89 CRM Tối**. Vòng UI-only có **82/91 route có source**, **9 chờ triển khai**, **0 nghiệm thu toàn frame**.
 
 ST-022 đăng nhập không còn trên MCP hiện tại; không thêm lại vào phạm vi. Frame mới **Thêm sản phẩm mới (Modal)** được đặt mã **ST-092** để giữ nguyên các mã cũ, URL `/products/create`, được theo dõi cùng nhóm ST-005/ST-020 theo trạng thái source trong bảng. Số mục hiện tại là91, thay mốc90 của kiểm kê trước.
 
@@ -17,6 +17,8 @@ Nhóm **Bàn giao và trách nhiệm** đã có thêm3 UI/router (ST-028/064/084
 Nhóm **Báo cáo tài chính và tổng hợp** thêm9UI/router (ST-033/052/053/054/055/056/062/063/089). [Checklist](docs/evidence/financial-ui-20261208.md); source có, browser QA và ảnh còn chờ vì Computer Use không xác định được URL. Sáu frame vận hành ST-048/057–061 hiện đã có source ở nhóm dưới.
 
 Nhóm **Báo cáo vận hành** có thêm6UI/router ST-048/057/058/059/060/061; toàn nhóm Báo cáo15frame đã có source. [Checklist/source và QA còn chờ](docs/evidence/operations-ui-20261208.md); chưa nghiệm thu100%.
+
+Nhóm **Thông báo** thêm11UI/router ST-034/035/036/037/066–072; header cùng hộp thư, phát hành và retry chỉ state phiên. [Checklist và QA còn chờ](docs/evidence/notifications-ui-20261208.md); chưa nghiệm thu100%.
 
 | Mã | Tên | URL | Source | Nghiệm thu Sáng |
 | --- | --- | --- | --- | --- |
@@ -52,10 +54,10 @@ Nhóm **Báo cáo vận hành** có thêm6UI/router ST-048/057/058/059/060/061; 
 | ST-031 | CRM Admin · FIN09 Chuyển sổ kỳ kế toán | `/accounting-periods` | Chưa | [ ] |
 | ST-032 | CRM Admin · INV01 Tồn đầu, Sổ kho & Lịch sử giữ hàng | `/opening-stock` | Có | [ ] |
 | ST-033 | CRM Admin · RPT01 Báo cáo & Xuất CSV | `/reports` | Có | [ ] |
-| ST-034 | CRM Admin · NTF01 Hộp thư thông báo | `/notifications` | Chưa | [ ] |
-| ST-035 | CRM Admin · NTF02 Tùy chọn thông báo đẩy | `/notifications/preferences` | Chưa | [ ] |
-| ST-036 | CRM Admin · NTF03 Thông báo tổng Admin | `/broadcasts` | Chưa | [ ] |
-| ST-037 | CRM Admin · NTF04 Trạng thái thông báo | `/notifications/status` | Chưa | [ ] |
+| ST-034 | CRM Admin · NTF01 Hộp thư thông báo | `/notifications` | Có | [ ] |
+| ST-035 | CRM Admin · NTF02 Tùy chọn thông báo đẩy | `/notifications/preferences` | Có | [ ] |
+| ST-036 | CRM Admin · NTF03 Thông báo tổng Admin | `/broadcasts` | Có | [ ] |
+| ST-037 | CRM Admin · NTF04 Trạng thái thông báo | `/notifications/status` | Có | [ ] |
 | ST-038 | CRM Admin · SYS01 Bộ trạng thái UI & Toast | `/ui-states` | Chưa | [ ] |
 | ST-039 | CRM · Sửa phiếu thu (Đổi khách hàng — đủ nợ) | `/receipts/corrections/customer` | Có | [ ] |
 | ST-040 | CRM · Sửa phiếu thu (Đổi khách — vượt nợ sinh hoàn tiền) | `/receipts/corrections/customer-refund` | Có | [ ] |
@@ -84,13 +86,13 @@ Nhóm **Báo cáo vận hành** có thêm6UI/router ST-048/057/058/059/060/061; 
 | ST-063 | CRM · Báo cáo · Bộ chọn thời gian 4 chế độ | `/reports/date-filter` | Có | [ ] |
 | ST-064 | CRM · Bàn giao · Hoạt động trong khoảng | `/handoffs/activity` | Có | [ ] |
 | ST-065 | CRM · Tồn kho · Chi tiết biến động lô | `/inventory/lots/movements` | Có | [ ] |
-| ST-066 | QA01 · Thông báo tổng — Danh sách | `/broadcasts/list-preview` | Chưa | [ ] |
-| ST-067 | QA02 · Thông báo tổng — Soạn | `/broadcasts/create` | Chưa | [ ] |
-| ST-068 | QA03 · Thông báo tổng — Xem lại và gửi | `/broadcasts/review` | Chưa | [ ] |
-| ST-069 | QA04 · Thông báo tổng — Chi tiết đã gửi | `/broadcasts/details` | Chưa | [ ] |
-| ST-070 | QA05 · Trạng thái thông báo — Admin | `/notifications/status/admin` | Chưa | [ ] |
-| ST-071 | QA06 · Tùy chọn push (8 công tắc) | `/notifications/preferences/preview` | Chưa | [ ] |
-| ST-072 | QA07 · Hộp thư — Chi tiết thông báo mở | `/notifications/details` | Chưa | [ ] |
+| ST-066 | QA01 · Thông báo tổng — Danh sách | `/broadcasts/list-preview` | Có | [ ] |
+| ST-067 | QA02 · Thông báo tổng — Soạn | `/broadcasts/create` | Có | [ ] |
+| ST-068 | QA03 · Thông báo tổng — Xem lại và gửi | `/broadcasts/review` | Có | [ ] |
+| ST-069 | QA04 · Thông báo tổng — Chi tiết đã gửi | `/broadcasts/details` | Có | [ ] |
+| ST-070 | QA05 · Trạng thái thông báo — Admin | `/notifications/status/admin` | Có | [ ] |
+| ST-071 | QA06 · Tùy chọn push (8 công tắc) | `/notifications/preferences/preview` | Có | [ ] |
+| ST-072 | QA07 · Hộp thư — Chi tiết thông báo mở | `/notifications/details` | Có | [ ] |
 | ST-073 | QA08 · Sửa phiếu thu — Form sửa số tiền | `/receipts/corrections/amount` | Có | [ ] |
 | ST-074 | QA09 · Sửa phiếu thu — Form sửa khách | `/receipts/corrections/customer/edit` | Có | [ ] |
 | ST-075 | QA10 · Sửa phiếu thu — Preview & Chờ duyệt | `/receipts/corrections/review` | Có | [ ] |

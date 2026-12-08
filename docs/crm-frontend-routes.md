@@ -1,5 +1,7 @@
 # URL và điều hướng CRM frontend
 
+Thông báo: ST-034/072 hộp thư và chi tiết `id`; ST-035/071 tùy chọn8push; ST-036 lượt gửi; ST-037 ví dụ kết nối; ST-066 danh sách bản tin, ST-067 soạn, ST-068 review theo `request`, ST-069 chi tiết theo `code`, ST-070 cấu hình/retry. Query lỗi không tự mở hồ sơ khác. Router/sidebar/header đã nối; hộp thư cùng số chưa đọc, review/unknown giữ nguyên request. Chưa có gửi push/backend thật. [Checklist11màn](evidence/notifications-ui-20261208.md).
+
 Báo cáo vận hành: ST-057 Tổng quan, ST-058 Bán hàng, ST-059 Tồn kho, ST-048 Giá vốn, ST-060 Hao hụt và ST-061 lịch sử điều chuyển đã có source riêng theo family trong OperationalReport. Cả6giữ sidebar ST-033; tab/URL gửi đúng bộ lọc áp dụng. `detail` mở panel biến động kho, `record` mở chứng từ thuộc snapshot; page/detail không tạo capture mới. ST-062 xuất toàn bộ kết quả của capture. Không có writer điều chuyển. [Checklist6màn](evidence/operations-ui-20261208.md).
 
 Nhóm Báo cáo: ST-033 mở tổng hợp thật, ST-052/053/054/055/056/089 dùng FinancialReport theo family; ST-062 xuất snapshot phiên, ST-063 chọn4mode. Giữ sidebar Báo cáo active, URL lọc/record/page; ALL bỏ ngày ca/from/to. Chứng từ nguồn mở readonly trong cùng snapshot, không trỏ nhầm fixture quản lý. Xuất ST-064 giữ đúng nguồn activity. [Source9màn và QA còn chờ](evidence/financial-ui-20261208.md).
@@ -16,7 +18,7 @@ Quyết định KH 07/12/2026: URL trực tiếp ở gốc, **không có tiền 
 
 Dashboard: `/dashboard`; kế hoạch & phiếu nhập: `/purchase-plans`. Tất cả mục sidebar, logo, breadcrumb home, tìm chức năng, tạo mới, thông báo, tài khoản và link chuyển màn từ Dashboard/ST-002 dùng RouterLink hoặc router.push. Link thật hỗ trợ mở tab mới; Back/Forward, active sidebar, breadcrumb và title theo route. Các hành động tại chỗ như xuất CSV/lọc/chuyển chế độ/cuộn đến hàng đợi giữ là thao tác tại trang.
 
-Mỗi route có tên ổn định theo mã ST. Kiểm kê hiện tại71/91route có source đang review,20route còn chờ; danh sách từng màn và component tại [audit hiện tại](../DANH_SACH_CRM_HIEN_TAI.md). Có source/route không đồng nghĩa đã nghiệm thu. Tạo, Direct, nhận, đóng thiếu, điều chỉnh tồn và các quyết định kiểm quỹ/phiếu nộp chỉ là state phiên minh họa, không gọi backend/API. Đăng nhập/quên/đặt lại mật khẩu không thuộc router review này.
+Mỗi route có tên ổn định theo mã ST. Kiểm kê hiện tại82/91route có source đang review,9route còn chờ; danh sách từng màn và component tại [audit hiện tại](../DANH_SACH_CRM_HIEN_TAI.md). Có source/route không đồng nghĩa đã nghiệm thu. Tạo, Direct, nhận, đóng thiếu, điều chỉnh tồn và các quyết định kiểm quỹ/phiếu nộp chỉ là state phiên minh họa, không gọi backend/API. Đăng nhập/quên/đặt lại mật khẩu không thuộc router review này.
 
 Phiếu thu `/receipts` dùng `site/kind/from/to/q/page/code/context`; sửa tiền `/receipts/corrections/amount`, sửa khách `/receipts/corrections/customer/edit` giữ mã phiếu. Các route xem lại `review/customer/customer-refund` giữ `request/context/code`, trở lại form bằng `draft`; tất cả giữ sidebarST-025. Hai snapshot minh họa `standard/refund` độc lập. Gửi chưa đổi nợ/quỹ, duyệt có xác nhận; link Sổ nợ/Quỹ giữ context nhưng màn đích chưa triển khai. [Checklist/ảnh/giới hạn](evidence/receipts-ui-20261208.md).
 
