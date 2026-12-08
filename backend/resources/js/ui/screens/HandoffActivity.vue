@@ -9,6 +9,9 @@ import { filterHandoffReport, handoffTotals, type HandoffTime } from '../handoff
 import { openingDate, openingMoment } from '../opening-stock';
 import { salesMoney } from '../sales';
 import { notify } from '../state';
+import { captureReport } from '../report-engine';
+import { reportWorld, currentReportActor, rememberReport } from '../report-review';
+import { defaultReportFilter, reportQuery } from '../report-time';
 const route=useRoute(),router=useRouter();
 function read(key:string,fallback=''){const value=route.query[key];return typeof value==='string'?value:value==null?fallback:'';}
 const filter=computed<HandoffTime>(()=>({site:read('site','all'),mode:read('mode','range') as HandoffTime['mode'],cutoff:read('cutoff','2026-12-04T20:00'),from:read('from','2026-12-04T00:00'),to:read('to','2026-12-05T00:00'),firstDay:read('firstDay','2026-12-04'),lastDay:read('lastDay','2026-12-04'),basis:read('basis','effective') as HandoffTime['basis']}));
@@ -29,13 +32,18 @@ const reportTabs=[{id:'ST-052',label:'Doanh thu'},{id:'ST-053',label:'Thực thu
 const momentLabel=(value:string)=>{try{openingMoment(value);return openingDate(value);}catch{return 'Ngày giờ không hợp lệ';}};
 const money=(value:string|null|undefined)=>value==null?'—':salesMoney(value);
 const stamp=(value:string)=>new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(value));
-function update(patch:Record<string,string>){router.replace({name:'ST-064',query:{...route.query,...patch,page:undefined,code:undefined}});}
+function update(patch:Record<string,string>){router.replace({name:'ST-064',query:{...reportQuery({...defaultReportFilter('handoffs'),...filter.value,...patch},'handoffs'),tab:patch.tab??tab.value}});}
+function exportActivity(){
+    if(!result.value.data)return;
+    try{const capture=captureReport(reportWorld.value,'handoffs',{...defaultReportFilter('handoffs'),...filter.value},currentReportActor.value,'handoff-activity');rememberReport(capture);router.push({name:'ST-062',query:{capture:capture.id}});}
+    catch(error){notify(error instanceof Error?error.message:'Không thể xuất báo cáo.','error');}
+}
 function changePage(page:number){router.replace({name:'ST-064',query:{...route.query,page:String(page)}});}
 watch(()=>result.value.error,(value,old)=>{if(value&&value!==old)notify(value,'error');});
 </script>
 <template>
     <main id="crm-main" tabindex="-1" class="flex-1 p-xl flex flex-col gap-lg ui-main hf-ui hf-report">
-        <header class="df-heading dash-reveal"><div><h1>Báo cáo Tài chính · Bàn giao · Hoạt động trong khoảng</h1><p>Báo cáo chỉ đọc theo phạm vi sạp được phân quyền. Liệt kê hoạt động phát sinh trong khoảng ngày-giờ của bàn giao ca trước tính đến mốc dữ liệu.</p></div><div class="df-actions"><RouterLink class="df-button" :to="{name:'ST-057',query:{...route.query}}">Sang Vận hành<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></RouterLink><RouterLink class="df-button df-button--primary" :to="{name:'ST-062',query:{...route.query,report:'handoff-activity',...filter,tab}}"><span class="material-symbols-outlined" aria-hidden="true">download</span>Xuất CSV</RouterLink></div></header>
+        <header class="df-heading dash-reveal"><div><h1>Báo cáo Tài chính · Bàn giao · Hoạt động trong khoảng</h1><p>Báo cáo chỉ đọc theo phạm vi sạp được phân quyền. Liệt kê hoạt động phát sinh trong khoảng ngày-giờ của bàn giao ca trước tính đến mốc dữ liệu.</p></div><div class="df-actions"><RouterLink class="df-button" :to="{name:'ST-057',query:{...route.query}}">Sang Vận hành<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></RouterLink><button type="button" class="df-button df-button--primary" :disabled="!result.data" @click="exportActivity"><span class="material-symbols-outlined" aria-hidden="true">download</span>Xuất CSV</button></div></header>
         <section class="df-card hf-report-filters dash-reveal dash-delay-1" aria-label="Bộ lọc báo cáo bàn giao"><div class="df-section-heading"><nav class="hf-pills" aria-label="Nhóm báo cáo tài chính"><RouterLink v-for="item in reportTabs" :key="item.id" :to="{name:item.id,query:{...route.query,...filter}}" :class="{'is-active':item.id==='ST-056'}" :aria-current="item.id==='ST-056'?'true':undefined">{{ item.label }}</RouterLink></nav><div class="hf-pills hf-basis" role="group" aria-label="Cơ sở số liệu"><button v-for="item in [{id:'original',label:'Số gốc'},{id:'effective',label:'Hiệu lực'}]" :key="item.id" type="button" :class="{'is-active':filter.basis===item.id}" :aria-pressed="filter.basis===item.id" @click="update({basis:item.id})">{{ item.label }}</button></div></div>
             <div class="hf-time-fields"><div class="df-field"><label for="activity-site">Sạp</label><UiSelect id="activity-site" :model-value="filter.site" :options="sites" label="Sạp báo cáo" @update:model-value="update({site:$event})" /></div><div class="df-field"><label for="activity-cutoff">Mốc dữ liệu</label><OpeningMomentField id="activity-cutoff" :model-value="filter.cutoff" label="Mốc dữ liệu" @update:model-value="update({cutoff:$event})" /></div><div class="df-field"><label for="activity-mode">Kiểu thời gian</label><UiSelect id="activity-mode" :model-value="filter.mode" :options="modes" label="Kiểu thời gian" @update:model-value="update({mode:$event})" /></div></div>
             <div v-if="filter.mode==='range'" class="hf-time-range"><div class="df-field"><label for="activity-from">Từ ngày-giờ (bao gồm)</label><OpeningMomentField id="activity-from" :model-value="filter.from" label="Từ ngày giờ, bao gồm" :invalid="!!result.error" @update:model-value="update({from:$event})" /></div><div class="df-field"><label for="activity-to">Đến ngày-giờ (không bao gồm)</label><OpeningMomentField id="activity-to" :model-value="filter.to" label="Đến ngày giờ, không bao gồm" :invalid="!!result.error" @update:model-value="update({to:$event})" /></div><p>Dữ liệu chỉ tính đến Mốc dữ liệu đã chọn ({{ momentLabel(filter.cutoff) }}).</p></div>

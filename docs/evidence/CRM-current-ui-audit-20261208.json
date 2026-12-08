@@ -7,8 +7,8 @@
     "crmLight": 91,
     "crmDark": 89,
     "routes": 91,
-    "sourcePresent": 56,
-    "pendingImplementation": 35,
+    "sourcePresent": 65,
+    "pendingImplementation": 26,
     "visuallyAccepted": 0
   },
   "records": [
@@ -328,8 +328,8 @@
       "path": "/reports",
       "stitch": "projects/12100456644064816762/screens/node_12698044466946960559",
       "stitchTitle": "CRM Admin · RPT01 Báo cáo & Xuất CSV",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "ReportsHome",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -518,8 +518,8 @@
       "path": "/reports/finance/revenue",
       "stitch": "projects/12100456644064816762/screens/node_10430649234317067939",
       "stitchTitle": "CRM · Báo cáo Tài chính · Doanh thu",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "FinancialReport",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -528,8 +528,8 @@
       "path": "/reports/finance/receipts",
       "stitch": "projects/12100456644064816762/screens/node_1194705818175699641",
       "stitchTitle": "CRM · Báo cáo Tài chính · Thực thu",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "FinancialReport",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -538,8 +538,8 @@
       "path": "/reports/finance/debt",
       "stitch": "projects/12100456644064816762/screens/node_3797389128715312587",
       "stitchTitle": "CRM · Báo cáo Tài chính · Công nợ",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "FinancialReport",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -548,8 +548,8 @@
       "path": "/reports/finance/cash",
       "stitch": "projects/12100456644064816762/screens/node_11456766064714470402",
       "stitchTitle": "CRM · Báo cáo Tài chính · Quỹ tiền mặt",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "FinancialReport",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -558,8 +558,8 @@
       "path": "/reports/finance/handoffs",
       "stitch": "projects/12100456644064816762/screens/node_9475812105066979051",
       "stitchTitle": "CRM · Báo cáo Tài chính · Bàn giao - Người giữ tiền",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "FinancialReport",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -618,8 +618,8 @@
       "path": "/reports/export",
       "stitch": "projects/12100456644064816762/screens/node_17427723991389977067",
       "stitchTitle": "CRM · Báo cáo · Xuất CSV & Trạng thái Số liệu đã thay đổi",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "ReportExport",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -628,8 +628,8 @@
       "path": "/reports/date-filter",
       "stitch": "projects/12100456644064816762/screens/node_15989147914160490325",
       "stitchTitle": "CRM · Báo cáo · Bộ chọn thời gian 4 chế độ",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "ReportTimeFilter",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -888,8 +888,8 @@
       "path": "/reports/states",
       "stitch": "projects/12100456644064816762/screens/node_694600682115149966",
       "stitchTitle": "QA24 · Báo cáo tách bạch & Bộ trạng thái UI",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "FinancialReport",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {

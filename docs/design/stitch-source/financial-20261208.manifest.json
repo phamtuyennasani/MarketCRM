@@ -1,0 +1,102 @@
+{
+  "observedDate": "2026-12-08",
+  "projectId": "12100456644064816762",
+  "tools": [
+    "list_screens",
+    "get_screen",
+    "download_file"
+  ],
+  "normalization": "SHA256 of raw UTF-8 HTML",
+  "screens": [
+    {
+      "id": "ST-033",
+      "name": "projects/12100456644064816762/screens/node_12698044466946960559",
+      "title": "CRM Admin · RPT01 Báo cáo & Xuất CSV",
+      "chars": 38472,
+      "sha256": "75ba5fb357a97d1ddb5c456a305f231ff6fc01b7944215176dae5ed0ca267985",
+      "storedSource": "docs/design/stitch-source/ST-033-reports-20261208.html",
+      "renderCache": "backend/public/stitch-reference/ST-033.html",
+      "screenshotAvailable": false
+    },
+    {
+      "id": "ST-052",
+      "name": "projects/12100456644064816762/screens/node_10430649234317067939",
+      "title": "CRM · Báo cáo Tài chính · Doanh thu",
+      "chars": 43426,
+      "sha256": "56a805e5020e7b51baaf91b140d372b7c5b35805dbe3f355d1ddf57c0eef6c6f",
+      "storedSource": "docs/design/stitch-source/ST-052-reports-20261208.html",
+      "renderCache": "backend/public/stitch-reference/ST-052.html",
+      "screenshotAvailable": false
+    },
+    {
+      "id": "ST-053",
+      "name": "projects/12100456644064816762/screens/node_1194705818175699641",
+      "title": "CRM · Báo cáo Tài chính · Thực thu",
+      "chars": 43559,
+      "sha256": "0305b7ee6068ebe8ffbdb175e9975b3d4ccfcb21e50852f849ef88520c691e03",
+      "storedSource": "docs/design/stitch-source/ST-053-reports-20261208.html",
+      "renderCache": "backend/public/stitch-reference/ST-053.html",
+      "screenshotAvailable": false
+    },
+    {
+      "id": "ST-054",
+      "name": "projects/12100456644064816762/screens/node_3797389128715312587",
+      "title": "CRM · Báo cáo Tài chính · Công nợ",
+      "chars": 41666,
+      "sha256": "99bf7123fa21b184f6adc36944818ea70eabd656ebed2f26199dc569eceaa8dd",
+      "storedSource": "docs/design/stitch-source/ST-054-reports-20261208.html",
+      "renderCache": "backend/public/stitch-reference/ST-054.html",
+      "screenshotAvailable": false
+    },
+    {
+      "id": "ST-055",
+      "name": "projects/12100456644064816762/screens/node_11456766064714470402",
+      "title": "CRM · Báo cáo Tài chính · Quỹ tiền mặt",
+      "chars": 42700,
+      "sha256": "01bce391fc946783b113d2421685077aa34901cb4acaa05e7bcc2e3b189fcd77",
+      "storedSource": "docs/design/stitch-source/ST-055-reports-20261208.html",
+      "renderCache": "backend/public/stitch-reference/ST-055.html",
+      "screenshotAvailable": false
+    },
+    {
+      "id": "ST-056",
+      "name": "projects/12100456644064816762/screens/node_9475812105066979051",
+      "title": "CRM · Báo cáo Tài chính · Bàn giao - Người giữ tiền",
+      "chars": 42291,
+      "sha256": "ac99d834898de33655fe5eea64edb7fcaadaf71a255e0863485b3d998e15a59d",
+      "storedSource": "docs/design/stitch-source/ST-056-reports-20261208.html",
+      "renderCache": "backend/public/stitch-reference/ST-056.html",
+      "screenshotAvailable": false
+    },
+    {
+      "id": "ST-062",
+      "name": "projects/12100456644064816762/screens/node_17427723991389977067",
+      "title": "CRM · Báo cáo · Xuất CSV & Trạng thái Số liệu đã thay đổi",
+      "chars": 37094,
+      "sha256": "8004ead72b318950586b433f7f1fb9386c4db893f0880c266262d7b6a8110171",
+      "storedSource": "docs/design/stitch-source/ST-062-reports-20261208.html",
+      "renderCache": "backend/public/stitch-reference/ST-062.html",
+      "screenshotAvailable": false
+    },
+    {
+      "id": "ST-063",
+      "name": "projects/12100456644064816762/screens/node_15989147914160490325",
+      "title": "CRM · Báo cáo · Bộ chọn thời gian 4 chế độ",
+      "chars": 11147,
+      "sha256": "b75feae3de9abebfb69828d07c25faa56ce80d8f208c378ebfc61ee934eb1d12",
+      "storedSource": "docs/design/stitch-source/ST-063-reports-20261208.html",
+      "renderCache": "backend/public/stitch-reference/ST-063.html",
+      "screenshotAvailable": false
+    },
+    {
+      "id": "ST-089",
+      "name": "projects/12100456644064816762/screens/node_694600682115149966",
+      "title": "QA24 · Báo cáo tách bạch & Bộ trạng thái UI",
+      "chars": 42709,
+      "sha256": "fccd676f56f898fbac061abcd3b7b25879916d80f85a90c8be0c8bc9c422ce7f",
+      "storedSource": "docs/design/stitch-source/ST-089-reports-20261208.html",
+      "renderCache": "backend/public/stitch-reference/ST-089.html",
+      "screenshotAvailable": false
+    }
+  ]
+}

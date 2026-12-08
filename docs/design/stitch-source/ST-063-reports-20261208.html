@@ -1,0 +1,213 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRM · Báo cáo · Bộ chọn thời gian 4 chế độ</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6d7f6b1cbd193448===../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F5132',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1B6B46',
+        'on-primary-container': '#D1FAE5',
+        'secondary': '#0D6A5F',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#CBEFE6',
+        'on-secondary-container': '#0B4F47',
+        'tertiary': '#8A3B12',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#A34918',
+        'on-tertiary-container': '#FFE4D6',
+        'info': '#0369A1',
+        'on-info': '#FFFFFF',
+        'info-container': '#E0F2FE',
+        'on-info-container': '#0C4A6E',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F2F6F3',
+        'on-background': '#161D18',
+        'surface': '#F2F6F3',
+        'surface-dim': '#D4DDD7',
+        'surface-bright': '#F7FAF7',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#E8F0EB',
+        'surface-container': '#E0EAE3',
+        'surface-container-high': '#D8E4DC',
+        'surface-container-highest': '#D0DDD4',
+        'on-surface': '#161D18',
+        'surface-variant': '#D9E4DC',
+        'on-surface-variant': '#3D4941',
+        'outline': '#66746A',
+        'outline-variant': '#BFCBC2',
+        'inverse-surface': '#27332C',
+        'inverse-on-surface': '#EBF2EC',
+        'inverse-primary': '#8FD8B0',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased p-lg">
+  <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-md">
+    <div class="flex items-start justify-between gap-md">
+      <div class="flex flex-col gap-xs">
+        <h1 class="font-headline text-title-lg text-on-surface">Bộ chọn thời gian 4 chế độ · Báo cáo Tài chính</h1>
+        <p class="font-body text-body-md text-on-surface-variant">Minh họa dropdown <strong>Kiểu thời gian</strong> đang mở với đủ 4 chế độ (<span class="font-mono">ONE / RANGE / DATES / ALL</span>) và trạng thái khi chọn <strong>Tất cả đến mốc dữ liệu</strong>.</p>
+      </div>
+      <div class="flex items-center gap-xs bg-surface-container p-xs rounded-full shrink-0">
+        <span class="px-sm py-xs rounded-full text-on-surface-variant font-label text-label-sm">Số gốc</span>
+        <span class="px-sm py-xs rounded-full bg-primary text-on-primary font-label text-label-sm">Hiệu lực</span>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap gap-sm items-start pb-xs">
+      <label class="flex flex-col gap-xs min-w-[200px]">
+        <span class="font-label text-label-sm text-on-surface-variant">Sạp</span>
+        <select class="min-h-[40px] px-sm bg-surface-container-lowest border border-outline-variant rounded font-body text-body-md">
+          <option selected>Tất cả sạp trong quyền</option>
+        </select>
+      </label>
+
+      <label class="flex flex-col gap-xs min-w-[230px]">
+        <span class="font-label text-label-sm text-on-surface-variant">Mốc dữ liệu</span>
+        <input type="datetime-local" value="2026-12-04T20:00" class="min-h-[40px] px-sm bg-surface-container-lowest border border-outline-variant rounded font-mono text-mono-sm">
+      </label>
+
+      <div class="flex flex-col gap-xs min-w-[290px] relative">
+        <span class="font-label text-label-sm text-primary">Kiểu thời gian (đang mở)</span>
+        <button type="button" aria-expanded="true" class="min-h-[40px] px-sm bg-surface-container-lowest border-2 border-primary rounded font-body text-body-md flex items-center justify-between gap-sm text-left">
+          <span class="font-medium text-on-surface">Tất cả đến mốc dữ liệu</span>
+          <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">expand_less</span>
+        </button>
+
+        <!-- Menu dropdown đang mở hiển thị rõ cả 4 lựa chọn -->
+        <div role="listbox" aria-label="Kiểu thời gian" class="mt-xs bg-surface-container-lowest border border-outline-variant rounded-md shadow-lg p-xs flex flex-col gap-xs">
+          <div role="option" class="px-sm py-xs rounded hover:bg-surface-container-low flex items-center justify-between gap-sm">
+            <div class="flex flex-col">
+              <span class="font-label text-label-md text-on-surface">Một kỳ</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Hiện thêm bộ chọn 1 kỳ</span>
+            </div>
+            <span class="font-mono text-mono-sm text-on-surface-variant">ONE</span>
+          </div>
+
+          <div role="option" class="px-sm py-xs rounded hover:bg-surface-container-low flex items-center justify-between gap-sm">
+            <div class="flex flex-col">
+              <span class="font-label text-label-md text-on-surface">Khoảng kỳ</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Hiện thêm Từ kỳ &amp; Đến kỳ</span>
+            </div>
+            <span class="font-mono text-mono-sm text-on-surface-variant">RANGE</span>
+          </div>
+
+          <div role="option" class="px-sm py-xs rounded hover:bg-surface-container-low flex items-center justify-between gap-sm">
+            <div class="flex flex-col">
+              <span class="font-label text-label-md text-on-surface">Khoảng ngày-giờ [Từ, Đến)</span>
+              <span class="font-body text-body-sm text-on-surface-variant">Hiện thêm 2 ô ngày-giờ Từ &amp; Đến</span>
+            </div>
+            <span class="font-mono text-mono-sm text-on-surface-variant">DATES</span>
+          </div>
+
+          <div role="option" aria-selected="true" class="px-sm py-xs rounded bg-primary-container text-on-primary-container flex items-center justify-between gap-sm">
+            <div class="flex flex-col">
+              <span class="font-label text-label-md font-semibold flex items-center gap-xs">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+                <span>Tất cả đến mốc dữ liệu</span>
+              </span>
+              <span class="font-body text-body-sm">Không hiện/gửi Kỳ, Từ, Đến</span>
+            </div>
+            <span class="font-mono text-mono-sm font-semibold">ALL</span>
+          </div>
+        </div>
+      </div>
+
+      <label class="flex flex-col gap-xs min-w-[170px]">
+        <span class="font-label text-label-sm text-on-surface-variant">Khách hàng (bộ lọc riêng)</span>
+        <select class="min-h-[40px] px-sm bg-surface-container-lowest border border-outline-variant rounded font-body text-body-md">
+          <option selected>Tất cả</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="p-sm rounded bg-surface-container-low border border-outline-variant flex items-center justify-between gap-md font-body text-body-md text-on-surface-variant">
+      <span>Khi chọn <strong>Tất cả đến mốc dữ liệu</strong>: không hiển thị hay gửi trường <span class="font-mono">Kỳ / Từ / Đến</span>; chỉ lọc theo <strong>Sạp + Mốc dữ liệu</strong> và các bộ lọc riêng được phép của từng báo cáo.</span>
+      <span class="px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm whitespace-nowrap shrink-0">Khác Số gốc / Hiệu lực</span>
+    </div>
+  </section>
+
+
+</body></html>

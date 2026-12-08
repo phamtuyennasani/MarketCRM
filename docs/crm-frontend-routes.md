@@ -1,5 +1,7 @@
 # URL và điều hướng CRM frontend
 
+Nhóm Báo cáo: ST-033 mở tổng hợp thật, ST-052/053/054/055/056/089 dùng FinancialReport theo family; ST-062 xuất snapshot phiên, ST-063 chọn4mode. Giữ sidebar Báo cáo active, URL lọc/record/page; ALL bỏ ngày ca/from/to. Chứng từ nguồn mở readonly trong cùng snapshot, không trỏ nhầm fixture quản lý. Xuất ST-064 giữ đúng nguồn activity. [Source9màn và QA còn chờ](evidence/financial-ui-20261208.md).
+
 ST-050 hỗ trợ `/purchase-plans/receive/review?code=…&receipt=…` để xem đúng chứng từ đã nhận từ lịch sử/cảnh báo trùng. Query phải khớp phiếu và sạp; chế độ này không xác nhận lại. Không có `receipt` giữ luồng xem lại/xác nhận phiên hiện tại. [Bằng chứng](evidence/purchase-history-20261208.md).
 
 Bàn giao `/handoffs` giữ `site/code/event/asof`; `/handoffs/resolution` giữ mã/sạp, active sidebar Bàn giao ca; `/handoffs/activity` active Báo cáo, giữ `site/mode/cutoff/from/to/firstDay/lastDay/basis/page`. Link gốc/chứng từ giữ đúng mốc lịch sử chỉ đọc. Bàn giao phát sinh trong khoảng chuyển đúng ST-056, các báo cáo/CSV còn chờ. [Checklist3màn](evidence/handoffs-ui-20261208.md).
