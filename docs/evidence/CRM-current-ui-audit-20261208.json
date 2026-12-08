@@ -7,8 +7,8 @@
     "crmLight": 91,
     "crmDark": 89,
     "routes": 91,
-    "sourcePresent": 82,
-    "pendingImplementation": 9,
+    "sourcePresent": 87,
+    "pendingImplementation": 4,
     "visuallyAccepted": 0
   },
   "records": [
@@ -228,8 +228,8 @@
       "path": "/account",
       "stitch": "projects/12100456644064816762/screens/node_9746345810827392573",
       "stitchTitle": "CRM Admin · AUTH02 Tài khoản của tôi",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "AccountPassword",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -378,8 +378,8 @@
       "path": "/ui-states",
       "stitch": "projects/12100456644064816762/screens/node_5296588597251818668",
       "stitchTitle": "CRM Admin · SYS01 Bộ trạng thái UI & Toast",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "UiStates",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -468,8 +468,8 @@
       "path": "/account/password",
       "stitch": "projects/12100456644064816762/screens/node_3967457583004747067",
       "stitchTitle": "CRM · Tài khoản cá nhân · Đổi mật khẩu",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "AccountPassword",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending"
     },
     {
@@ -898,10 +898,10 @@
       "path": "/ui/header/search",
       "stitch": "projects/12100456644064816762/screens/node_13530947540850887066",
       "stitchTitle": "CRM · Header · Tìm chức năng",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "HeaderPreview",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending",
-      "note": "Shared header exists; standalone frame still pending."
+      "note": "Dashboard with the matching shared header panel open; visual QA pending."
     },
     {
       "id": "ST-091",
@@ -909,10 +909,10 @@
       "path": "/ui/header/notifications",
       "stitch": "projects/12100456644064816762/screens/node_10612110748628649036",
       "stitchTitle": "CRM · Header · Thông báo & Tạo mới",
-      "component": "PendingScreen",
-      "codeStatus": "pending_implementation",
+      "component": "HeaderPreview",
+      "codeStatus": "source_present_pending_visual_QA",
       "acceptance": "pending",
-      "note": "Shared header exists; standalone frame still pending."
+      "note": "Dashboard with the matching shared header panel open; visual QA pending."
     },
     {
       "id": "ST-092",

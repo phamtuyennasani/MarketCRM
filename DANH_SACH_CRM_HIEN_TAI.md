@@ -2,11 +2,11 @@
 
 Đối chiếu trực tiếp danh sách Stitch MCP ngày08/12/2026 với component thực tế của từng route Vue. “Có source” chỉ xác nhận component đã dựng; checkbox nghiệm thu vẫn để trống khi chưa đủ QA/ảnh đối chiếu.
 
-Toàn project **244 screen**; **91 CRM Sáng**, **89 CRM Tối**. Vòng UI-only có **82/91 route có source**, **9 chờ triển khai**, **0 nghiệm thu toàn frame**.
+Toàn project **244 screen**; **91 CRM Sáng**, **89 CRM Tối**. Vòng UI-only có **87/91 route có source**, **4 chờ triển khai**, **0 nghiệm thu toàn frame**.
 
 ST-022 đăng nhập không còn trên MCP hiện tại; không thêm lại vào phạm vi. Frame mới **Thêm sản phẩm mới (Modal)** được đặt mã **ST-092** để giữ nguyên các mã cũ, URL `/products/create`, được theo dõi cùng nhóm ST-005/ST-020 theo trạng thái source trong bảng. Số mục hiện tại là91, thay mốc90 của kiểm kê trước.
 
-ST-004/ST-087 hiện có cùng nội dung main trong HTML MCP, dùng chung component; ST-045 là bố cục thao tác riêng. Hai trạng thái Header có shell dùng chung nhưng vẫn chờ đối chiếu và triển khai frame riêng.
+ST-004/ST-087 hiện có cùng nội dung main trong HTML MCP, dùng chung component; ST-045 là bố cục thao tác riêng. Hai trạng thái Header đã có source trên Dashboard hiện tại với panel tương ứng mở; QA hình ảnh vẫn còn chờ.
 
 Nhóm **Kế hoạch và phiếu nhập** đã có đủ7UI/router (ST-002/003/009/010/011/049/050). [Lượt rà MCP mới nhất](docs/evidence/purchase-mcp-audit-20261208.md): cả7nguồn khớp SHA256, không có màn thiếu;49/49kiểm tra và build đạt. [Ảnh gần nhất từ lượt trước](docs/evidence/purchase-history-20261208.md); QA/ảnh mới và nghiệm thu toàn frame vẫn mở.
 
@@ -19,6 +19,8 @@ Nhóm **Báo cáo tài chính và tổng hợp** thêm9UI/router (ST-033/052/053
 Nhóm **Báo cáo vận hành** có thêm6UI/router ST-048/057/058/059/060/061; toàn nhóm Báo cáo15frame đã có source. [Checklist/source và QA còn chờ](docs/evidence/operations-ui-20261208.md); chưa nghiệm thu100%.
 
 Nhóm **Thông báo** thêm11UI/router ST-034/035/036/037/066–072; header cùng hộp thư, phát hành và retry chỉ state phiên. [Checklist và QA còn chờ](docs/evidence/notifications-ui-20261208.md); chưa nghiệm thu100%.
+
+Nhóm **Tài khoản, bộ trạng thái và Header** thêm5UI/router ST-023/047/038/090/091. [Checklist và QA còn chờ](docs/evidence/system-views-ui-20261208.md); chưa nghiệm thu100%.
 
 | Mã | Tên | URL | Source | Nghiệm thu Sáng |
 | --- | --- | --- | --- | --- |
@@ -43,7 +45,7 @@ Nhóm **Thông báo** thêm11UI/router ST-034/035/036/037/066–072; header cùn
 | ST-019 | CRM Admin · ADM05 Hồ sơ & Form Khách hàng | `/customers/details/:id?` | Có | [ ] |
 | ST-020 | CRM Admin · ADM06 Chi tiết & Form Sản phẩm | `/products/details/:id?` | Có | [ ] |
 | ST-021 | CRM Admin · ADM07 Danh mục Lý do | `/reasons` | Có | [ ] |
-| ST-023 | CRM Admin · AUTH02 Tài khoản của tôi | `/account` | Chưa | [ ] |
+| ST-023 | CRM Admin · AUTH02 Tài khoản của tôi | `/account` | Có | [ ] |
 | ST-024 | CRM Admin · FIN01 Đơn bán, Hủy & Sửa giá | `/sales` | Có | [ ] |
 | ST-025 | CRM Admin · FIN02 Phiếu thu & Sửa sai | `/receipts` | Có | [ ] |
 | ST-026 | CRM Admin · FIN04 Quỹ & Nguồn tiền | `/cash-funds` | Có | [ ] |
@@ -58,7 +60,7 @@ Nhóm **Thông báo** thêm11UI/router ST-034/035/036/037/066–072; header cùn
 | ST-035 | CRM Admin · NTF02 Tùy chọn thông báo đẩy | `/notifications/preferences` | Có | [ ] |
 | ST-036 | CRM Admin · NTF03 Thông báo tổng Admin | `/broadcasts` | Có | [ ] |
 | ST-037 | CRM Admin · NTF04 Trạng thái thông báo | `/notifications/status` | Có | [ ] |
-| ST-038 | CRM Admin · SYS01 Bộ trạng thái UI & Toast | `/ui-states` | Chưa | [ ] |
+| ST-038 | CRM Admin · SYS01 Bộ trạng thái UI & Toast | `/ui-states` | Có | [ ] |
 | ST-039 | CRM · Sửa phiếu thu (Đổi khách hàng — đủ nợ) | `/receipts/corrections/customer` | Có | [ ] |
 | ST-040 | CRM · Sửa phiếu thu (Đổi khách — vượt nợ sinh hoàn tiền) | `/receipts/corrections/customer-refund` | Có | [ ] |
 | ST-041 | CRM · Chuyển sang quản lý tiền · Bước 1: Chuẩn bị | `/accounting-periods/prepare` | Chưa | [ ] |
@@ -67,7 +69,7 @@ Nhóm **Thông báo** thêm11UI/router ST-034/035/036/037/066–072; header cùn
 | ST-044 | CRM · Tồn đầu · Kết quả Đã ghi sổ | `/opening-stock/result` | Có | [ ] |
 | ST-045 | CRM · Quản lý kỳ · Kích hoạt / Hủy / Bỏ qua sạp / Chặn đóng kỳ | `/business-periods/actions` | Có | [ ] |
 | ST-046 | CRM · Quản trị · Sửa tài khoản & Đổi sạp | `/employees/edit` | Có | [ ] |
-| ST-047 | CRM · Tài khoản cá nhân · Đổi mật khẩu | `/account/password` | Chưa | [ ] |
+| ST-047 | CRM · Tài khoản cá nhân · Đổi mật khẩu | `/account/password` | Có | [ ] |
 | ST-048 | CRM · Báo cáo Vận hành chi tiết | `/reports/operations/details` | Có | [ ] |
 | ST-049 | CRM · Nhận hàng theo kế hoạch (Form mở) | `/purchase-plans/receive` | Có | [ ] |
 | ST-050 | CRM · Nhận hàng theo kế hoạch (Xem lại & Kết quả) | `/purchase-plans/receive/review` | Có | [ ] |
@@ -110,8 +112,8 @@ Nhóm **Thông báo** thêm11UI/router ST-034/035/036/037/066–072; header cùn
 | ST-087 | QA22 · Quản lý kỳ — Tabs mở & Modal | `/business-periods/review` | Có | [ ] |
 | ST-088 | QA23 · Nhân viên — Form tạo/sửa tài khoản | `/employees/form` | Có | [ ] |
 | ST-089 | QA24 · Báo cáo tách bạch & Bộ trạng thái UI | `/reports/states` | Có | [ ] |
-| ST-090 | CRM · Header · Tìm chức năng | `/ui/header/search` | Chưa | [ ] |
-| ST-091 | CRM · Header · Thông báo & Tạo mới | `/ui/header/notifications` | Chưa | [ ] |
+| ST-090 | CRM · Header · Tìm chức năng | `/ui/header/search` | Có | [ ] |
+| ST-091 | CRM · Header · Thông báo & Tạo mới | `/ui/header/notifications` | Có | [ ] |
 | ST-092 | CRM Admin · Thêm sản phẩm mới (Modal) | `/products/create` | Có | [ ] |
 
 Kiểm kê máy đọc: [JSON](docs/evidence/CRM-current-ui-audit-20261208.json). Nguồn MCP: [catalog](docs/design/stitch-source/catalog-20261208.json). Chạy lại từ thư mục backend: `node scripts/audit-crm-screens.mjs`. Không kế thừa19tick QA revision Inertia cũ vào vòng UI-only.

@@ -55,6 +55,7 @@ onUnmounted(() => clearTimeout(refreshTimer));
 
 <template>
 <main class="flex-1 p-xl flex flex-col gap-lg ui-main" id="crm-main" tabindex="-1">
+<slot name="before-summary" />
 
 <div class="flex items-start justify-between gap-lg dash-reveal">
 <div class="flex flex-col gap-xs min-w-0 flex-1">

@@ -39,6 +39,7 @@ export const navigation: NavigationGroup[] = [
         { id: 'ST-066', label: 'Thông báo tổng', icon: 'campaign' },
         { id: 'ST-036', label: 'Lượt gửi thông báo', icon: 'mark_email_read' },
         { id: 'ST-070', label: 'Cấu hình thông báo', icon: 'settings_applications' },
+        { id: 'ST-038', label: 'Bộ trạng thái UI', icon: 'widgets' },
     ] },
     { label: 'Quản trị', items: [
         { id: 'ST-015', label: 'Sạp', icon: 'store' },
@@ -51,9 +52,9 @@ export const navigation: NavigationGroup[] = [
 ];
 export const demoUser: CrmUser = { name: 'Chú Tư', role: 'Chủ chợ', initials: 'CT', caption: 'Quản trị toàn hệ thống' };
 export const quickActions: NavigationItem[] = [
-    { id: 'ST-009', label: 'Lập kế hoạch nhập', icon: 'receipt_long' },
-    { id: 'ST-011', label: 'Nhập kho trực tiếp', icon: 'add_business' },
-    { id: 'ST-092', label: 'Thêm sản phẩm', icon: 'category' },
+    { id: 'ST-009', label: 'Phiếu nhập', icon: 'add_notes', keywords: 'Chọn sạp trong biểu mẫu' },
+    { id: 'ST-092', label: 'Sản phẩm', icon: 'category', keywords: 'Danh mục hàng hóa' },
+    { id: 'ST-019', label: 'Khách hàng', icon: 'person_add', keywords: 'Hồ sơ khách sỉ & lẻ' },
 ];
 export const demoNotifications: CrmNotification[] = [
     { id: 'costs', title: '4 lô thiếu giá vốn cần nhập', description: 'Sạp 1 & Sạp 2 · Có 2 lô quá hạn xử lý', time: '5 phút trước', group: 'Kho & Nhập hàng', icon: 'receipt_long', tone: 'warning', screenId: 'ST-003', unread: true },

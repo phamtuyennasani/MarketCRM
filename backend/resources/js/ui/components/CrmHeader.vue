@@ -1,17 +1,19 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import { RouterLink, useRouter } from 'vue-router';
+import HeaderQuickActions from './HeaderQuickActions.vue';
 import { screenLocation } from '../screen-routes';
 import type { Breadcrumb, CrmNotification, CrmUser, NavigationItem } from '../navigation';
 import { notify, searchText } from '../state';
 
 const props = defineProps<{
     collapsed: boolean; user: CrmUser; breadcrumbs: Breadcrumb[]; functions: NavigationItem[];
-    notifications: CrmNotification[]; quickActions: NavigationItem[];
+    notifications: CrmNotification[]; quickActions: NavigationItem[]; previewState?: 'search'|'notifications';
 }>();
 const emit = defineEmits<{ 'toggle-sidebar': [] }>();
 type Panel = '' | 'search' | 'create' | 'notifications' | 'account';
 const panel = ref<Panel>(''), query = ref(''), active = ref(0);
+watch(() => props.previewState, value => { panel.value = value ?? ''; query.value = value === 'search' ? 'tồn' : ''; active.value = 0; }, { immediate: true });
 const root = ref<HTMLElement>(), searchInput = ref<HTMLInputElement>();
 const createTrigger = ref<HTMLButtonElement>(), notificationTrigger = ref<HTMLButtonElement>(), accountTrigger = ref<HTMLButtonElement>();
 const unread = computed(() => props.notifications.filter(item => item.unread).length);
@@ -21,7 +23,7 @@ const results = computed(() => {
     if (term) return props.functions.filter(item => searchText(`${item.label} ${item.keywords ?? ''}`).includes(term)).slice(0, 8);
     return prioritizedIds.flatMap(id => props.functions.find(item => item.id === id) ?? []);
 });
-const hint = computed(() => /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘K' : 'Ctrl K');
+const hint = computed(() => typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘K' : 'Ctrl K');
 const activeId = computed(() => results.value[active.value] ? `crm-function-${active.value}` : undefined);
 watch(query, () => { active.value = 0; });
 const router = useRouter();
@@ -49,8 +51,8 @@ function shortcut(event: KeyboardEvent) {
 }
 function outside(event: PointerEvent) { if (event.target instanceof Node && !root.value?.contains(event.target)) close(); }
 function blur(event: FocusEvent) { if (event.relatedTarget instanceof Node && !root.value?.contains(event.relatedTarget)) close(); }
-onMounted(() => { window.addEventListener('keydown', shortcut); document.addEventListener('pointerdown', outside); });
-onUnmounted(() => { window.removeEventListener('keydown', shortcut); document.removeEventListener('pointerdown', outside); });
+onMounted(() => { if (typeof window !== 'undefined') window.addEventListener('keydown', shortcut); if (typeof document !== 'undefined') document.addEventListener('pointerdown', outside); });
+onUnmounted(() => { if (typeof window !== 'undefined') window.removeEventListener('keydown', shortcut); if (typeof document !== 'undefined') document.removeEventListener('pointerdown', outside); });
 </script>
 
 <template>
@@ -86,7 +88,7 @@ onUnmounted(() => { window.removeEventListener('keydown', shortcut); document.re
         <div class="crm-header__actions">
             <div class="crm-header__anchor">
                 <button ref="createTrigger" type="button" class="crm-create-button" aria-haspopup="menu" aria-controls="crm-create-menu" :aria-expanded="panel === 'create'" @click="toggle('create')"><span class="material-symbols-outlined" aria-hidden="true">add</span><span>Tạo mới</span><span class="material-symbols-outlined crm-create-button__chevron" aria-hidden="true">expand_more</span></button>
-                <Transition name="ui-pop"><div v-if="panel === 'create'" id="crm-create-menu" class="crm-header-popover crm-header-popover--create" role="menu" aria-label="Tạo mới" data-panel="create"><RouterLink v-for="item in quickActions" :key="item.id" :to="screenLocation(item.id)" role="menuitem" class="crm-action-menu-item" @click="close()"><span class="material-symbols-outlined" aria-hidden="true">{{ item.icon }}</span>{{ item.label }}</RouterLink><p v-if="!quickActions.length" class="crm-header-popover__empty">Chưa có thao tác tạo mới.</p></div></Transition>
+                <Transition name="ui-pop"><div v-if="panel === 'create'" id="crm-create-menu" class="crm-header-popover crm-header-popover--create" role="menu" aria-label="Tạo mới" data-panel="create"><HeaderQuickActions :items="quickActions" @choose="close()" /></div></Transition>
             </div>
             <div class="crm-tooltip-wrap"><button type="button" class="crm-header__icon crm-header__theme" aria-label="Giao diện: Sáng" @click="notify('Giao diện Sáng đang được sử dụng.')"><span class="material-symbols-outlined" aria-hidden="true">light_mode</span></button><span role="tooltip" class="crm-tooltip">Giao diện: Sáng</span></div>
             <div class="crm-header__anchor">
@@ -102,7 +104,7 @@ onUnmounted(() => { window.removeEventListener('keydown', shortcut); document.re
             <span class="crm-header__divider" aria-hidden="true"></span>
             <div class="crm-header__anchor">
                 <button ref="accountTrigger" type="button" class="crm-account-button" aria-haspopup="menu" aria-controls="crm-account-menu" :aria-expanded="panel === 'account'" @click="toggle('account')"><span class="crm-avatar" aria-hidden="true">{{ user.initials }}</span><span class="crm-account-button__text"><strong>{{ user.name }}</strong><small>{{ user.role }}</small></span><span class="material-symbols-outlined" aria-hidden="true">expand_more</span></button>
-                <Transition name="ui-pop"><div v-if="panel === 'account'" id="crm-account-menu" class="crm-header-popover crm-header-popover--account" role="menu" aria-label="Tài khoản" data-panel="account"><RouterLink :to="screenLocation('ST-023')" role="menuitem" class="crm-action-menu-item" @click="close()"><span class="material-symbols-outlined" aria-hidden="true">manage_accounts</span>Tài khoản của tôi</RouterLink><div class="crm-account-menu-caption">{{ user.caption }}</div></div></Transition>
+                <Transition name="ui-pop"><div v-if="panel === 'account'" id="crm-account-menu" class="crm-header-popover crm-header-popover--account" role="menu" aria-label="Tài khoản" data-panel="account"><RouterLink :to="screenLocation('ST-023')" role="menuitem" class="crm-action-menu-item" @click="close()"><span class="material-symbols-outlined" aria-hidden="true">manage_accounts</span>Tài khoản của tôi</RouterLink><RouterLink :to="screenLocation('ST-047')" role="menuitem" class="crm-action-menu-item" @click="close()"><span class="material-symbols-outlined" aria-hidden="true">lock_reset</span>Đổi mật khẩu</RouterLink><div class="crm-account-menu-caption">{{ user.caption }}</div></div></Transition>
             </div>
         </div>
     </header>

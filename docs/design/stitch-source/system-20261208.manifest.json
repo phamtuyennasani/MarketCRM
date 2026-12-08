@@ -1,0 +1,61 @@
+{
+  "observedDate": "2026-12-08",
+  "projectId": "12100456644064816762",
+  "tools": [
+    "mcp__stitch__get_screen",
+    "mcp__stitch__download_file"
+  ],
+  "normalization": "Raw UTF-8 HTML; no added final newline.",
+  "screens": [
+    {
+      "id": "ST-023",
+      "name": "projects/12100456644064816762/screens/node_9746345810827392573",
+      "title": "CRM Admin · AUTH02 Tài khoản của tôi",
+      "chars": 34890,
+      "sha256": "72388d7640eee430f816d192a51a0c8dd2fe1a52a3f262ac2e0166b19f42b0b0",
+      "storedSource": "docs/design/stitch-source/ST-023-system-20261208.html",
+      "renderCache": "backend/public/stitch-reference/ST-023.html",
+      "screenshotAvailable": false
+    },
+    {
+      "id": "ST-047",
+      "name": "projects/12100456644064816762/screens/node_3967457583004747067",
+      "title": "CRM · Tài khoản cá nhân · Đổi mật khẩu",
+      "chars": 34905,
+      "sha256": "9bbff2293e1d804f7962413cb4132a4452100db9cc7318bef59d3bff8dadcb8f",
+      "storedSource": "docs/design/stitch-source/ST-047-system-20261208.html",
+      "renderCache": "backend/public/stitch-reference/ST-047.html",
+      "screenshotAvailable": false
+    },
+    {
+      "id": "ST-038",
+      "name": "projects/12100456644064816762/screens/node_5296588597251818668",
+      "title": "CRM Admin · SYS01 Bộ trạng thái UI & Toast",
+      "chars": 39083,
+      "sha256": "af93022287a22f9e1445c4ee1896d16f29c6061590bffce46fd3de2f1d3d0bbf",
+      "storedSource": "docs/design/stitch-source/ST-038-system-20261208.html",
+      "renderCache": "backend/public/stitch-reference/ST-038.html",
+      "screenshotAvailable": false
+    },
+    {
+      "id": "ST-090",
+      "name": "projects/12100456644064816762/screens/node_13530947540850887066",
+      "title": "CRM · Header · Tìm chức năng",
+      "chars": 3435284,
+      "sha256": "bb009c52ff8d70179a000bb5579797630108eb93d99e9b4b1d52e8b2851a6455",
+      "storedSource": "docs/design/stitch-source/ST-090-system-20261208.html",
+      "renderCache": "backend/public/stitch-reference/ST-090.html",
+      "screenshotAvailable": false
+    },
+    {
+      "id": "ST-091",
+      "name": "projects/12100456644064816762/screens/node_10612110748628649036",
+      "title": "CRM · Header · Thông báo & Tạo mới",
+      "chars": 3439197,
+      "sha256": "1c83eaaf54c3ac8208df3afc0dc5aef256ad08715b6aced283dea1f3a59b460f",
+      "storedSource": "docs/design/stitch-source/ST-091-system-20261208.html",
+      "renderCache": "backend/public/stitch-reference/ST-091.html",
+      "screenshotAvailable": false
+    }
+  ]
+}
