@@ -1,5 +1,7 @@
 # Danh sách và checklist màn hình CRM theo Stitch
 
+- [x] **UI-PURCHASE-HISTORY35 — vòng UI-only Sáng:** Rà mới MCP đủ7frame Sáng của nhóm, HTML khớp và7UI/router đã có. Hoàn thiện lịch sử thực nhận ST-050 theo code/receipt, nối từ chi tiết và cảnh báo trùng; chỉ xem, giữ lượng/giá/phần chờ tại từng lần nhận. Căn chỉnh bảng ST-049 theo Stitch và lượng nguyên trong chi tiết. Typecheck/build,49kiểm tra và16kiểm tra sau chỉnh cuối đạt; Chrome3cặp nguồn/CRM,10ảnh gồm desktop hẹp/focus/URL sai. [Checklist và giới hạn](docs/evidence/purchase-history-20261208.md). Không cộng frame mới hoặc chứng nhận100%; không backend/API/DB.
+
 **Vòng UI-only hiện tại:** xem [danh sách kiểm kê mới](DANH_SACH_CRM_HIEN_TAI.md) ngày08/12/2026:91frame Sáng trong phạm vi,14route có source,77chờ triển khai, chưa chốt toàn frame. Các tick bên dưới là bằng chứng revision cũ, không phải nghiệm thu vòng viết lại.
 
 Cập nhật ngày **07/12/2026**.

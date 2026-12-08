@@ -1,0 +1,86 @@
+{
+  "capturedDate": "2026-12-08",
+  "source": "Native Chrome via cua_repl; source images render exported Stitch HTML, no screenshot asset provided",
+  "images": [
+    {
+      "file": "ST-010-crm.jpg",
+      "width": 2560,
+      "height": 1409,
+      "mimeType": "image/jpeg",
+      "bytes": 234958,
+      "sha256": "4f85b54018ee81255a1d3a6959af9901c9c1277b63f80d8c7f6976b3880b991f"
+    },
+    {
+      "file": "ST-010-stitch-html.jpg",
+      "width": 2560,
+      "height": 1409,
+      "mimeType": "image/jpeg",
+      "bytes": 234942,
+      "sha256": "fcbe20fbbf261459cfced4dc55f9df7fa59f0264046590dd7c7b91a531d3ba10"
+    },
+    {
+      "file": "ST-049-crm.jpg",
+      "width": 2560,
+      "height": 1409,
+      "mimeType": "image/jpeg",
+      "bytes": 209132,
+      "sha256": "7d74aa19f9fdca9d9355f02a66fff248320dd536025b7aefbf3292cc4129bd94"
+    },
+    {
+      "file": "ST-049-duplicate-crm.jpg",
+      "width": 2560,
+      "height": 1409,
+      "mimeType": "image/jpeg",
+      "bytes": 221849,
+      "sha256": "94340a59285c6cbda00e77aaf08101597f428b95aae51eda4ef064196c77355c"
+    },
+    {
+      "file": "ST-049-narrow.jpg",
+      "width": 1267,
+      "height": 1405,
+      "mimeType": "image/jpeg",
+      "bytes": 154741,
+      "sha256": "aae14a42c4f3e5795014e27371250d847ab3253657e0d6bdbcbbcfa1091d51e0"
+    },
+    {
+      "file": "ST-049-stitch-html.jpg",
+      "width": 2560,
+      "height": 1409,
+      "mimeType": "image/jpeg",
+      "bytes": 243064,
+      "sha256": "506d144e6f5eca7762033077901ee0e2980ce6c3d890e63b2dc3d6137284ef64"
+    },
+    {
+      "file": "ST-050-history-crm.jpg",
+      "width": 2560,
+      "height": 1409,
+      "mimeType": "image/jpeg",
+      "bytes": 199694,
+      "sha256": "724f832030b793f5ea1ceba00e391f91084feefc9e37cfe982790656c3590332"
+    },
+    {
+      "file": "ST-050-history-narrow.jpg",
+      "width": 1267,
+      "height": 1405,
+      "mimeType": "image/jpeg",
+      "bytes": 151372,
+      "sha256": "31ff070a2cfeecdad9199c838a0a84dfa067c7b1f5617e87f257fb838dc2098b"
+    },
+    {
+      "file": "ST-050-invalid-document.jpg",
+      "width": 2560,
+      "height": 1409,
+      "mimeType": "image/jpeg",
+      "bytes": 145570,
+      "sha256": "3ce671c57046ca930dd0e4bd043c4e1c007eb8c223833fb27ee32cf48021d83d"
+    },
+    {
+      "file": "ST-050-stitch-html.jpg",
+      "width": 2560,
+      "height": 1409,
+      "mimeType": "image/jpeg",
+      "bytes": 191169,
+      "sha256": "4efc8619d98f60b18afc53d5af424d573fc862b9a960832146c8e9da10ac711c"
+    }
+  ]
+}

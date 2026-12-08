@@ -2,7 +2,7 @@ import { ref, shallowRef, toRaw } from 'vue';
 import { purchasePlans } from './fixtures/purchase-plans';
 import { productSuppliers } from './fixtures/products';
 import { activeProductOptions, productOptions } from './product-review';
-import { removePurchase, savePurchaseProduct, removePurchaseProduct, savePurchasePrices, closePurchaseShort, publishPurchaseDraft, type PurchasePlan, type PurchaseLineDraft, type PurchasePriceDraft } from './purchase-plans';
+import { removePurchase, savePurchaseProduct, removePurchaseProduct, savePurchasePrices, closePurchaseShort, publishPurchaseDraft, purchaseTotals, type PurchasePlan, type PurchaseLineDraft, type PurchasePriceDraft } from './purchase-plans';
 import { applyReceiptReview, deliveryReference, duplicateDelivery, type ReceiptEvent, type ReceiptForm, type ReceiptReview, buildReceiptReview } from './purchase-flow';
 import { closePurchasePrices, type PricingDraft, type PricingHistory } from './purchase-pricing';
 
@@ -19,7 +19,7 @@ let receiptSequence = 0;
 // Historical examples for the review UI only; no real receipt or FIFO lot is claimed.
 export const purchaseReceipts = ref<ReceiptEvent[]>(purchasePlans.filter(plan => plan.lines.some(line => (line.received ?? 0) > 0)).map((plan, index) => ({
     id: `fixture-${index}`, code: `PTN-DEMO-${String(index + 1).padStart(3, '0')}`, planCode: plan.code, deliveryRef: deliveryReference(plan), siteId: plan.siteId,
-    createdAt: `${plan.deliveryDate}T02:45:00`, notes: 'Kiểm nhận hàng tại sạp (dữ liệu minh họa).', excessReason: '',
+    createdAt: `${plan.deliveryDate}T02:45:00+07:00`, notes: 'Kiểm nhận hàng tại sạp (dữ liệu minh họa).', excessReason: '', outcome: { remaining: purchaseTotals(plan).missing, excess: 0 },
     lines: plan.lines.filter(line => (line.received ?? 0) > 0).map((line, position) => ({ id: line.id, productName: line.productName, supplierName: line.supplierName, quantity: line.received!, condition: 'SELLABLE', costPrice: line.costPrice ?? null, lotCode: `LO-DEMO-${index + 1}-${position + 1}` })),
 })));
 export function prepareReceiptReview(code: string, form: ReceiptForm) {
@@ -41,7 +41,7 @@ export function createPurchaseReview(plan: PurchasePlan) {
     purchaseRecords.value = [structuredClone(toRaw(plan)), ...purchaseRecords.value];
     if (plan.direct) purchaseReceipts.value.push({
         id: `direct-${plan.code}`, code: plan.code, planCode: plan.code, deliveryRef: deliveryReference(plan), siteId: plan.siteId, createdAt: new Date().toISOString(), notes: plan.notes ?? '', excessReason: '',
-        lines: plan.lines.map((line, position) => ({ id: line.id, productName: line.productName, supplierName: line.supplierName, quantity: line.received ?? 0, condition: 'SELLABLE', costPrice: line.costPrice ?? null, lotCode: `LO-DEMO-${plan.code}-${position + 1}` })),
+        lines: plan.lines.map((line, position) => ({ id: line.id, productName: line.productName, supplierName: line.supplierName, quantity: line.received ?? 0, condition: 'SELLABLE', costPrice: line.costPrice ?? null, lotCode: `LO-DEMO-${plan.code}-${position + 1}` })), outcome: { remaining: 0, excess: 0 },
     });
 }
 export function deletePurchaseReview(code: string) { purchaseRecords.value = removePurchase(purchaseRecords.value, code); }

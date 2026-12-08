@@ -7,7 +7,7 @@ export class ReceiptInputError extends Error {
 export type ReceiptInput = { id: string; selected: boolean; quantity: string; condition: ReceiptCondition; cost: string };
 export type ReceiptForm = { deliveryRef: string; notes: string; excessReason: string; lines: ReceiptInput[] };
 export type ReceiptEventLine = { id: string; productName: string; supplierName: string; quantity: number; condition: ReceiptCondition; costPrice: string | null; lotCode: string };
-export type ReceiptEvent = { id: string; code: string; planCode: string; deliveryRef: string; siteId: string; createdAt: string; notes: string; excessReason: string; lines: ReceiptEventLine[] };
+export type ReceiptEvent = { id: string; code: string; planCode: string; deliveryRef: string; siteId: string; createdAt: string; notes: string; excessReason: string; lines: ReceiptEventLine[]; outcome?: { remaining: number; excess: number } };
 export type ReceiptReview = { id: string; planCode: string; snapshot: string; siteLabel: string; deliveryRef: string; notes: string; excessReason: string; lines: Omit<ReceiptEventLine, 'lotCode'>[]; excess: number; remaining: number };
 export function quantityLabel(grams: number | null) { return grams === null ? '—' : new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 3 }).format(grams / 1000); }
 export function priceLabel(value: string | null | undefined) {
@@ -80,7 +80,7 @@ export function applyReceiptReview(rows: readonly PurchasePlan[], events: readon
     const index = events.length + 1;
     const result: ReceiptEvent = {
         id: review.id, code: `PTN-DEMO-${String(index).padStart(3, '0')}`, planCode: plan.code, deliveryRef: review.deliveryRef, siteId: plan.siteId, createdAt,
-        notes: review.notes, excessReason: review.excessReason,
+        notes: review.notes, excessReason: review.excessReason, outcome: { remaining: review.remaining, excess: review.excess },
         lines: review.lines.map((line, position) => ({ ...line, lotCode: `LO-DEMO-${index}-${position + 1}` })),
     };
     const lines = plan.lines.map(line => {

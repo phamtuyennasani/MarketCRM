@@ -13,6 +13,7 @@ import { buildDirectReceipt, duplicateDelivery, priceLabel, quantityLabel } from
 import { createPurchaseReview, purchaseReceipts, purchaseRecords, readyPurchaseSites } from '../purchase-review';
 import { purchasePriceInputIsValid, purchasePriceToDraft, purchasePriceHelp } from '../purchase-price-input';
 import { notify } from '../state';
+import { duplicatePurchaseReceiptLink } from '../purchase-receipt-context';
 
 const props = defineProps<{ direct?: boolean }>();
 const router = useRouter();
@@ -77,7 +78,7 @@ async function save(plan: PurchasePlan) {
             <div><h1>{{ title }}</h1><p>{{ direct ? 'Nhập thẳng hàng vào kho của sạp nhận và sinh lô FIFO mà không yêu cầu sạp phải mở ca làm việc.' : 'Kế hoạch nháp chưa làm tăng tồn kho. Tồn kho chỉ tăng khi sạp kiểm nhận thực tế hoặc khi Admin xác nhận Nhập kho trực tiếp.' }}</p></div>
             <div class="pw-heading-actions"><RouterLink :to="{ name: 'ST-002' }" class="pw-button"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>Danh sách phiếu nhập</RouterLink><span v-if="direct" class="pw-badge pw-badge--info">Không yêu cầu ca nhân viên</span><RouterLink v-else :to="{ name: 'ST-011' }" class="pw-button"><span class="material-symbols-outlined" aria-hidden="true">add_business</span>Chuyển sang Nhập kho trực tiếp</RouterLink></div>
         </div>
-        <div v-if="duplicate" id="doc-duplicate" class="pw-alert pw-alert--warning dash-reveal" role="status"><div><span class="material-symbols-outlined" aria-hidden="true">warning</span><p>Mã lần giao <strong>{{ reference.toUpperCase() }}</strong> đã được nhận trên phiếu <strong>{{ duplicate }}</strong>. Mở phiếu để đối chiếu hoặc đổi sang mã lần giao mới.</p></div><RouterLink :to="{ name: 'ST-010', params: { code: duplicate } }" class="pw-button"><span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>Mở phiếu đã nhận</RouterLink></div>
+        <div v-if="duplicate" id="doc-duplicate" class="pw-alert pw-alert--warning dash-reveal" role="status"><div><span class="material-symbols-outlined" aria-hidden="true">warning</span><p>Mã lần giao <strong>{{ reference.toUpperCase() }}</strong> đã được nhận trên phiếu <strong>{{ duplicate }}</strong>. Mở phiếu để đối chiếu hoặc đổi sang mã lần giao mới.</p></div><RouterLink :to="duplicatePurchaseReceiptLink(duplicate, reference, purchaseReceipts)" class="pw-button"><span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>Mở phiếu đã nhận</RouterLink></div>
         <section class="pw-card pw-editor dash-reveal dash-delay-1" :aria-label="direct ? 'Biểu mẫu nhập kho trực tiếp' : 'Biểu mẫu lập kế hoạch nhập'">
             <header v-if="!direct" class="pw-editor-header"><strong>{{ reference.split('·')[0]?.trim() || 'Phiếu nhập mới' }}</strong><span class="pw-badge">Kế hoạch nháp</span></header>
             <form novalidate @submit.prevent="submit(true)">

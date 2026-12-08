@@ -6,6 +6,7 @@ import { purchaseRecords, purchaseReceipts, prepareReceiptReview, receiptReview,
 import { canReceivePurchase, duplicateDelivery, parseReceiptQuantity, quantityLabel, deliveryReference, ReceiptInputError, type ReceiptInput, type ReceiptCondition } from '../purchase-flow';
 import { purchasePriceToDraft, purchasePriceToInput, purchasePriceHelp } from '../purchase-price-input';
 import { notify } from '../state';
+import { duplicatePurchaseReceiptLink } from '../purchase-receipt-context';
 
 const route = useRoute(), router = useRouter();
 const code = computed(() => String(route.query.code ?? ''));
@@ -58,14 +59,14 @@ async function review() {
                     <div class="pw-field"><span>Nhà cung cấp</span><strong>{{ new Set(plan.lines.map(line => line.supplierId)).size }} NCC theo từng sản phẩm</strong></div><div class="pw-field"><span>Sạp nhận</span><strong>{{ plan.siteLabel }}</strong></div>
                     <div class="pw-field"><label for="receive-reference">Mã lần giao (chống nhận trùng) *</label><input id="receive-reference" v-model="reference" class="pw-input" type="text" maxlength="80" placeholder="Nhập mã lần giao mới" :aria-invalid="!!duplicate || errorField === 'receive-reference' || undefined" :aria-describedby="duplicate ? 'receive-duplicate' : error ? 'receive-error' : undefined" :disabled="!allowed" /></div><div class="pw-field"><span>Mã phiếu / Lô mới</span><p class="pw-muted">Cấp khi xác nhận lần nhận</p></div>
                 </div>
-                <div v-if="duplicate" id="receive-duplicate" class="pw-alert pw-alert--danger" role="status"><div><span class="material-symbols-outlined" aria-hidden="true">block</span><p>Mã lần giao <strong>{{ reference.toUpperCase() }}</strong> đã được ghi nhận. Không thể xác nhận trùng.</p></div><RouterLink class="pw-button" :to="{ name: 'ST-010', params: { code: duplicate } }">Mở phiếu đã nhận<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></RouterLink></div>
+                <div v-if="duplicate" id="receive-duplicate" class="pw-alert pw-alert--danger" role="status"><div><span class="material-symbols-outlined" aria-hidden="true">block</span><p>Mã lần giao <strong>{{ reference.toUpperCase() }}</strong> đã được ghi nhận. Không thể xác nhận trùng.</p></div><RouterLink class="pw-button" :to="duplicatePurchaseReceiptLink(duplicate, reference, purchaseReceipts)">Mở phiếu đã nhận<span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></RouterLink></div>
                 <p v-else-if="deliveryReference(plan)" class="pw-muted">Lần giao tham chiếu: {{ deliveryReference(plan) }}. Mỗi chuyến đã nhận cần một mã riêng.</p>
             </section>
             <section class="pw-card dash-reveal dash-delay-2">
                 <form novalidate @submit.prevent="review">
                     <header class="pw-products-heading"><h2 id="receive-selection" tabindex="-1">Chọn dòng hàng thực nhận</h2><p>Giá vốn bỏ trống = “Chờ giá” (khác 0đ).</p></header>
                     <p v-if="error" id="receive-error" class="ui-sr-only">{{ error }}</p>
-                    <div class="pw-table-scroll" role="region" aria-label="Dòng hàng thực nhận, có thể cuộn ngang" tabindex="0">
+                    <div class="pw-table-scroll pw-receive-scroll" role="region" aria-label="Dòng hàng thực nhận, có thể cuộn ngang" tabindex="0">
                         <table class="pw-table pw-receive-table"><thead><tr><th scope="col">Nhận</th><th scope="col">Sản phẩm &amp; NCC</th><th scope="col" class="pw-numeric">Dự kiến</th><th scope="col" class="pw-numeric">Đã nhận</th><th scope="col" class="pw-numeric">Còn chờ</th><th scope="col" class="pw-numeric">Kg thực nhận (&gt;0) *</th><th scope="col">Tình trạng</th><th scope="col" class="pw-numeric">Giá vốn (tùy chọn)</th></tr></thead>
                             <tbody><tr v-for="(line, index) in plan.lines" :key="line.id" :class="{ 'is-selected': inputs[index]?.selected }">
                                 <td><input v-model="inputs[index]!.selected" class="pw-checkbox" type="checkbox" :aria-label="`Nhận ${line.productName}`" :disabled="!allowed" /></td><th scope="row"><strong>{{ line.productName }}</strong><small>{{ line.supplierName }}</small></th>

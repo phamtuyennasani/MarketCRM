@@ -120,12 +120,20 @@
 .crm-ui .pw-history { display: flex; flex-direction: column; gap: 4px; padding: 12px; border: 1px solid #bfcbc2; border-radius: 12px; background: #e8f0eb; }
 .crm-ui .pw-history header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
 .crm-ui .pw-history header strong { font: 600 14px/20px Inter, sans-serif; }
+.crm-ui .pw-history-link { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; color: #0f5132; border-radius: 4px; }
+.crm-ui .pw-history-link:hover { color: #1b6b46; }
+.crm-ui .pw-history-link .material-symbols-outlined { font-size: 16px; }
+.crm-ui .pw-history-notice { display: flex; align-items: flex-start; gap: 8px; padding-top: 12px; border-top: 1px solid #bfcbc2; color: #3d4941; }
+.crm-ui .pw-history-notice .material-symbols-outlined { flex-shrink: 0; font-size: 18px; }
 .crm-ui .pw-history :is(time, small) { color: #3d4941; font: 400 12px/18px Inter, sans-serif; overflow-wrap: anywhere; }
 .crm-ui .pw-checkbox { appearance: none; display: inline-grid; place-content: center; width: 16px; height: 16px; border: 1px solid #66746a; border-radius: 4px; background: #fff; cursor: pointer; }
 .crm-ui .pw-checkbox:checked { border-color: #0f5132; background: #0f5132; }
 .crm-ui .pw-checkbox:checked::after { content: ''; width: 8px; height: 4px; border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: translateY(-1px) rotate(-45deg); }
 .crm-ui .pw-checkbox:disabled { opacity: .5; cursor: not-allowed; }
-.crm-ui .pw-receive-table { min-width: 1300px; table-layout: fixed; }
+.crm-ui .pw-receive-scroll { border: 0; border-radius: 0; }
+.crm-ui .pw-receive-table { min-width: 1120px; table-layout: fixed; }
+.crm-ui .pw-receive-table thead { background: transparent; color: #3d4941; }
+.crm-ui .pw-receive-table thead th { font-size: 11px; line-height: 14px; }
 .crm-ui .pw-receive-table thead th:nth-child(1) { width: 4%; }
 .crm-ui .pw-receive-table thead th:nth-child(2) { width: 25%; }
 .crm-ui .pw-receive-table thead th:nth-child(3), .crm-ui .pw-receive-table thead th:nth-child(4), .crm-ui .pw-receive-table thead th:nth-child(5) { width: 9%; }
@@ -135,7 +143,7 @@
 .crm-ui .pw-receive-table .pw-numeric > .pw-input { margin-left: auto; }
 .crm-ui .purchase-workflow [aria-invalid='true']:focus-visible, .crm-ui .purchase-workflow [aria-invalid='true']:focus { outline-color: #ba1a1a; box-shadow: 0 0 0 3px #ba1a1a1a; }
 .crm-ui .pw-receive-table .pw-input { max-width: 140px; min-height: 36px; padding: 4px 8px; }
-.crm-ui .pw-receive-table .ui-select { min-width: 180px; }
+.crm-ui .pw-receive-table .ui-select { width: 100%; min-width: 0; max-width: 220px; }
 .crm-ui .pw-receive-table .ui-select__trigger { min-height: 36px; background: #fff; }
 .crm-ui .pw-receive-table .is-selected { background: #e8f0eb80; }
 .crm-ui .pw-excess { padding: 12px; border: 1px solid #bfcbc2; border-radius: 12px; background: #ffe4d64d; }
