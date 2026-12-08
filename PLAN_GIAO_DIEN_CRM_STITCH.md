@@ -82,6 +82,9 @@ Cập nhật 07/12/2026. Theo chỉ đạo mới: **giao diện trước, chưa 
 
 ## Checklist vòng mới — 0/91 màn được chốt
 
+- [x] 08/12/2026 — rà lại các màn còn lại của nhóm Kế hoạch và phiếu nhập: MCP đủ 7 frame Sáng, HTML mới khớp SHA256 đã lưu; đã có đủ UI/router, không cộng màn mới. 49/49 kiểm tra purchase/router và typecheck/build đạt. [Bằng chứng](docs/evidence/purchase-mcp-audit-20261208.md).
+- [ ] QA và ảnh đối chiếu mới cho lượt rà lại nhóm phiếu nhập: Computer Use dừng vì không xác định được URL Chrome; giữ các khác biệt và nghiệm thu toàn frame mở.
+
 - [x] Source nhóm tồn kho ST-008/012/013/065 theo MCP mới, sidebar/router/context và state phiên; build/typecheck+24kiểm tra,13inventory chạy lại,13ảnh gồm4cặp nguồn/CRM. [Bằng chứng](docs/evidence/inventory-ui-20261208.md). Toàn vòng25source/91,66pending; nghiệm thu toàn frame bên dưới tiếp tục mở.
 
 - [x] Source nhóm quỹ ST-007/027/029/082/083, sidebar/router/context và guard mô phỏng theo MCP mới; build/typecheck+25kiểm tra,16ảnh gồm5cặp nguồn/CRM. [Bằng chứng](docs/evidence/cash-ui-20261208.md). Toàn vòng21source/91,70pending; các dòng nghiệm thu toàn frame bên dưới tiếp tục mở.

@@ -1,5 +1,9 @@
 # Tiến độ triển khai CRM trước, app sau
 
+## Rà lại các màn còn lại trong nhóm Kế hoạch và phiếu nhập — 08/12/2026
+
+MCP hiện có đúng 7 frame Sáng trong nhóm; tải mới cả 7 HTML và đối chiếu SHA256 đều khớp lượt trước. Đã đủ 7 component/router, không có màn mới để cộng thêm hoặc cần dựng lại. Bộ purchase/router 49/49 đạt, typecheck/build đạt. Giữ nghiệm thu toàn frame và ảnh mới mở vì Computer Use dừng do không xác định được URL Chrome; các ảnh trước chỉ là bằng chứng lịch sử. [Checklist và nguồn mới](evidence/purchase-mcp-audit-20261208.md). Không backend/API/DB; giữ WIP ngoài nhóm.
+
 ## Báo cáo tài chính — source và router, chờ browser QA — 08/12/2026
 
 Thêm source9frame ST-033/052/053/054/055/056/062/063/089 theo HTML MCP mới, nối router/sidebar Báo cáo và chứng từ. Bộ lọc4mode, Số gốc/Hiệu lực, prefix/null và CSV toàn kết quả có fingerprint/quyền/SHA256; ST-064 xuất đúng activity riêng. Typecheck/build và34kiểm tra đạt. Audit65/91source,26pending,0nghiệm thu toàn frame. Computer Use dừng vì không xác định được URL Chrome; QA native và9cặp ảnh còn chờ. [Checklist/giới hạn](evidence/financial-ui-20261208.md). Không backend/API/DB.
